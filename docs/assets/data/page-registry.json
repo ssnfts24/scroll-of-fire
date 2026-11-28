@@ -1300,7 +1300,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:319e52cda08c",
+      "content_version": "sha256:a95ed10e367a",
       "maintenance_status": "active"
     },
     {
@@ -12812,7 +12812,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9cfaa6195aef",
+      "content_version": "sha256:c2d61580396f",
       "maintenance_status": "active"
     }
   ]

@@ -1651,13 +1651,13 @@
      "area": "systems"
     },
     {
-     "path": "scripture/index.html",
-     "title": "Genesis & Exodus Scripture",
-     "area": "scroll-scripture"
+     "path": "witness.html",
+     "title": "Witness",
+     "area": "artifacts"
     },
     {
-     "path": "scroll/search.html",
-     "title": "Search the Scroll",
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
      "area": "scroll-scripture"
     }
    ],
@@ -1698,7 +1698,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 27,
+   "outTotal": 28,
    "inTotal": 7
   },
   "install.html": {
@@ -18934,6 +18934,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "witness-world.html",
      "title": "The Witness World — Redirect",
      "area": "codex"
@@ -18945,7 +18950,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 3
+   "inTotal": 4
   }
  }
 }
