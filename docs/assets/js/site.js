@@ -5,6 +5,27 @@
 (function () {
   "use strict";
 
+  /* No uninvited install prompting — Aaron's standing law
+   * (Nov 29, 2026): "the pop up web installer needs to go. We
+   * need everything running and functioning properly to start
+   * installs. We want as many first installs to stay installed."
+   * The site's custom pop-up was already removed (PR #413); what
+   * remained was the browser's own install sheet, which Chrome
+   * surfaces over a page merely for standing installable. The
+   * one road a site has to close that sheet is to meet the
+   * browser's install event and decline it — so the event is
+   * met here, on the one script every page carries, and
+   * prevented, and prompt() is never called on it, anywhere, by
+   * any module. Installing stays possible exactly one way: the
+   * visitor opens their browser's own menu and chooses it — a
+   * deliberate act. The manifest and the service worker are
+   * untouched; this listener is the whole of the site's install
+   * machinery, and no install prompting returns without Aaron's
+   * word. Pinned by tests/no-install-prompting.test.js. */
+  window.addEventListener("beforeinstallprompt", function (event) {
+    event.preventDefault();
+  });
+
   const MOBILE_BREAKPOINT = 760;
 
   document.documentElement.classList.add("js-ready");
