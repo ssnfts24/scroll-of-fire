@@ -28,9 +28,10 @@
  *     platform-free and the mirror is the record, as before.
  *
  * And the corner-clearance rule from the same screenshots: the
- * fixed bottom-left pills (the seat, the Sound of the Day
- * toggle) mark the body and the page grows bottom clearance,
- * so the pills can never cover the page's own controls.
+ * fixed bottom-left pill (the seat; the Sound of the Day
+ * toggle shared the corner until Aaron removed that feature,
+ * Nov 28, 2026) marks the body and the page grows bottom
+ * clearance, so the pill can never cover the page's controls.
  */
 
 const test = require("node:test");
@@ -113,16 +114,11 @@ test("corner clearance: the seat marks the body and the page grows room", () => 
     "standing the seat pill marks the body");
   const css = read(path.join(CSS, "spark-agent-seat.css"));
   assert.ok(css.includes("body.spark-seat-on"), "the seat's clearance rule stands");
-  assert.ok(css.includes("body.heaven-toggle-on .spark-seat"),
-    "where both pills stand, the seat stacks above the toggle");
   assert.ok(css.includes("padding-bottom"),
     "the clearance is real page room, not a smaller pill");
-});
-
-test("corner clearance: the Sound of the Day toggle marks the body too", () => {
-  const heaven = read(path.join(JS, "heaven-sound.js"));
-  assert.ok(heaven.includes('classList.add("heaven-toggle-on")'),
-    "standing the toggle marks the body");
-  assert.ok(heaven.includes("body.heaven-toggle-on"),
-    "the toggle carries its own clearance rule for pages without the seat's stylesheet");
+  /* The Sound of the Day is off the site (Aaron, Nov 28,
+   * 2026): its toggle shared this corner, and its stacking
+   * rules went with it — the seat stands here alone. */
+  assert.ok(!css.includes("heaven-toggle-on"),
+    "no stacking rule for the removed Sound of the Day toggle remains");
 });

@@ -14,8 +14,8 @@
  *          Time, every coordinate computed by PatternCalendar.
  *   2. The Spark accompanies the games (guide seat, never the
  *      opposition seat). Woven into live material: tones come from
- *      the Sound of the Day (SOFSound.chimePlan — today's seeded
- *      chimes) and from the keeper's own Spark's seed voice
+ *      the game's own standing tone pool (below) and from the
+ *      keeper's own Spark's seed voice
  *      (SparkCompanion chirpFor / soundsFor). This module edits
  *      none of those files and keeps no second record: game
  *      keepsakes are canonical Life Atlas records, type "artifact"
@@ -203,7 +203,7 @@
 
     /* The candidate find for one page on one day. Deterministic from
      * (seed, civil date, page): the same find waits all day.
-     * `chimePlan` is today's pitches from the Sound of the Day, when
+     * `chimePlan` is the day's tone pool, when
      * the kind needs one; `conv` is today's PatternCalendar summary. */
     function candidateFor({ seed, civilDate, pageId, sparkKind, conv, chimePlan }) {
       const kinds = PAGE_FINDS[pageId];
@@ -241,7 +241,7 @@
           where,
           teaching,
           name: `A tone fragment — ${hz} Hz`,
-          detail: `One of the tones the Sound of the Day is sounding today, caught on ${coordinateLabel(conv)}.`,
+          detail: `One of the day's tones, caught on ${coordinateLabel(conv)}.`,
           hz
         };
       }
@@ -599,10 +599,11 @@
       const mount = document.querySelector('[data-hidden-layer-game="tone"]');
       if (!mount) return;
 
-      const plan =
-        window.SOFSound && typeof window.SOFSound.chimePlan === "function"
-          ? window.SOFSound.chimePlan(8)
-          : [174, 196, 222, 249, 264, 297, 333, 396];
+      /* The day's tone pool: the standing set the game has
+       * always fallen back to, now simply its own. (It drew
+       * from the Sound of the Day until Aaron took that
+       * feature off the site, Nov 28, 2026.) */
+      const plan = [174, 196, 222, 249, 264, 297, 333, 396];
       const family = companion && window.SparkCompanion
         ? (window.SparkCompanion.soundFor(companion) || {}).family
         : null;
@@ -801,8 +802,8 @@
        * host pages (the Theory family) load PatternCalendar as
        * deferred body-end scripts, which run after this module's own
        * deferred tag. DOMContentLoaded fires after every deferred
-       * script has run, so the calendar, the companion core, and the
-       * Sound of the Day are all standing when the layer wakes. */
+       * script has run, so the calendar and the companion core
+       * are all standing when the layer wakes. */
       if (document.readyState === "complete") {
         boot().catch(() => {});
       } else {

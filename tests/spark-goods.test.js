@@ -262,3 +262,15 @@ test("the detail card renders the unified sections and reads the story from the 
   assert.match(js, /data-game/);
   assert.match(js, /d\.story \|\| rarityLine\(it\)/);
 });
+
+test("the stall shows the keeper's actual Spark — and no stand-in (Aaron, Nov 28, 2026)", () => {
+  const glue = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
+  assert.ok(glue.includes("Core.renderSVG(keeper.companion"),
+    "the stage figure is the record's own Spark, rendered by the shared core");
+  assert.ok(!glue.includes('fill="#f4f1e8"/><circle cx="160" cy="118" r="15"'),
+    "the generic placeholder face is gone from the stall");
+  assert.ok(glue.includes("drawn as itself"),
+    "with no Spark record, the copy says the good stands as itself");
+  assert.ok(!glue.includes("On the Spark now:"),
+    "no copy claims a Spark stands on the stage when none does");
+});

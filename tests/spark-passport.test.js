@@ -158,6 +158,19 @@ test("the door stands on the page twice, and the module reaches for no network",
     "a replaced Spark is set aside whole, so the move can be undone");
 });
 
+test("the passport carries a clear copy door (Aaron, Nov 28, 2026)", () => {
+  const page = read("docs/companions.html");
+  assert.ok(page.includes('id="spark-passport-copy"'), "the COPY THE CODE door stands beside the passport");
+  assert.ok(page.includes("COPY THE CODE"), "the door's words are plain");
+  assert.ok(page.includes('id="spark-passport-copy-note"'), "the copied word has its own line");
+  const glue = read("docs/assets/js/spark-passport.js");
+  assert.ok(glue.includes("Copied — your Spark's code is on your clipboard"),
+    "the confirmation is the plain sentence, word for word");
+  assert.ok(glue.includes("function wireCopy()"), "the copy is wired by the door's own glue");
+  assert.ok(!/writeRecord|localStorage\.setItem\(Core\.STORAGE_KEY/.test(glue.slice(glue.indexOf("function wireCopy()"), glue.indexOf("function start()"))),
+    "the copy reads the record and writes nothing back");
+});
+
 test("the page's own play stands: find-the-tone at the meeting, the echo game at home", () => {
   const page = read("docs/companions.html");
   for (const id of [

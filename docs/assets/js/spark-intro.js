@@ -56,6 +56,14 @@
  * meeting is not its business. Its marks are its own: the
  * introductory's seen/offered flags, and one seen/rest mark
  * per page tour.
+ *
+ * And Nov 28, 2026: "the spark shouldn't introduce the page
+ * everytime. Only first time." So a room's introduction —
+ * the per-room offer above — is made on the keeper's first
+ * visit to that room and marked offered the moment it is
+ * shown; later visits the Spark is simply present, and the
+ * Tour door in the launcher dock stays the standing way
+ * back to the walk.
  */
 (function () {
   if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -1048,19 +1056,30 @@
     });
   }
 
-  /* The per-room offer: on a room whose tour is unseen and
-   * unresting, the Spark comes up and offers the walk once.
-   * A "not now" rests that room's offer for a Moon; the Tour
-   * button never rests. */
+  /* The per-room offer — the Spark introduces a room ONCE,
+   * on the keeper's first visit to it (Aaron, Nov 28, 2026:
+   * "the spark shouldn't introduce the page everytime. Only
+   * first time"). The offer is marked in the Spark's own
+   * local marks the moment it is shown — taken, declined,
+   * or simply left to settle home, it is not made again;
+   * on later visits the Spark is simply present. A "not
+   * now" still rests the room (kept for the marks' shape),
+   * and the Tour button never rests: the walk is always
+   * one tap away, it is only the introduction that happens
+   * once. The marks are surface progress in the Spark's own
+   * namespace — a surface reset may show introductions
+   * again; the Spark itself is never re-minted by this. */
   function offerPageTour(record) {
     const page = pageKey();
     if (page === "index.html") return;
     const marks = tourMarks()[page] || {};
     if (marks.seen) return;
+    if (marks.offered) return;
     if (marks.rest && marks.rest > Date.now()) return;
     const companion = Core.generate(record.seed);
     if (!companion) return;
     const name = Core.displayName(record, companion);
+    writeTourMark(page, { offered: Date.now() });
     showOffer({
       record, companion,
       text: `${name} can show you this room — a short walk, led by me, about what I do here.`,
@@ -1431,15 +1450,27 @@
     }, 60);
   }
 
-  /* ============ THE TOUR BUTTON ============
-   * The standing way back in: a small quiet button in the
-   * corner of every room the Spark walks, for keepers only.
-   * On the first page it calls the quick tour; elsewhere it
-   * calls that room's guided tour. */
+  /* ============ THE LAUNCHER DOCK ============
+   * The standing way back in: the Tour and Ask doors stand
+   * in one slim dock at the bottom-right corner of every
+   * room the Spark walks, for keepers only. On the first
+   * page Tour calls the quick tour; elsewhere it calls that
+   * room's guided tour.
+   *
+   * The dock (Aaron, Nov 28, 2026): the two doors used to
+   * float as separate translucent pills, and on his phone —
+   * at his font scale — they lay across the page's own
+   * words (his screenshot: the pills over Luor's facts, and
+   * a sound pill over a line at the bottom). Now they stand
+   * together on one opaque tray in the corner: nothing
+   * shows through it, and the body carries clearance at
+   * least the tray's height (the corner-clearance law, in
+   * the styles), so the page's last words can always scroll
+   * fully clear of it. */
   /* The first page's path rail owns the bottom of the screen
    * on small screens (pass 8 — Aaron's phone: the Tour button
    * stood wholly underneath the rail, and the Ask button sat
-   * on the doorstep's own "Not now"). The buttons rise by the
+   * on the doorstep's own "Not now"). The dock rises by the
    * rail's own measure, the way the presence lifts its
    * furniture; where no rail stands, the stylesheet's measure
    * stands untouched. */
@@ -1455,15 +1486,17 @@
 
   function liftLaunchers() {
     const lift = railLift();
-    const tour = document.querySelector(".spark-tour-launcher");
-    const ask = document.querySelector(".spark-ask-launcher");
-    if (tour) tour.style.bottom = lift > 0 ? `${12 + lift}px` : "";
-    if (ask) ask.style.bottom = lift > 0 ? `${68 + lift}px` : "";
+    const dock = document.querySelector(".spark-launcher-dock");
+    if (dock) dock.style.bottom = lift > 0 ? `${lift}px` : "";
   }
 
   function renderLauncher() {
-    if (document.querySelector(".spark-tour-launcher")) return;
+    if (document.querySelector(".spark-launcher-dock")) return;
     if (!readRecord()) return;
+    const dock = document.createElement("div");
+    dock.className = "spark-launcher-dock";
+    dock.setAttribute("role", "group");
+    dock.setAttribute("aria-label", "Your Spark's doors");
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "spark-tour-launcher";
@@ -1474,7 +1507,7 @@
       if (pageKey() === "index.html") startQuickTour();
       else startPageTour();
     });
-    document.body.appendChild(btn);
+    dock.appendChild(btn);
     const askBtn = document.createElement("button");
     askBtn.type = "button";
     askBtn.className = "spark-ask-launcher";
@@ -1484,7 +1517,9 @@
       dismissOffer();
       startAsk();
     });
-    document.body.appendChild(askBtn);
+    dock.appendChild(askBtn);
+    document.body.appendChild(dock);
+    document.body.classList.add("spark-launchers-on");
     liftLaunchers();
     window.addEventListener("resize", liftLaunchers);
   }

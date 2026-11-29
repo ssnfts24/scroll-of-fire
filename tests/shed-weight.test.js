@@ -8,7 +8,9 @@
  * the weight now rides behind the doors it belongs to, every
  * door still opens onto the whole of what it held, and the
  * homepage's script stack runs deferred in its own order (52 at
- * the diet; 53 with the Living Look front-door layer riding last).
+ * the diet; 53 with the Living Look front-door layer riding last;
+ * 52 again from Nov 28, 2026, when the Sound of the Day came off
+ * the site on Aaron's word and its script left the stack).
  */
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -72,7 +74,7 @@ test("the fragments are marked as data, based at their host page, and deep links
 test("the homepage's script stack is deferred, in its own order", () => {
   const index = read("index.html");
   const tags = [...index.matchAll(/<script[^>]*src="[^"]+"[^>]*>/g)].map((m) => m[0]);
-  assert.equal(tags.length, 53, "the stack is whole");
+  assert.equal(tags.length, 52, "the stack is whole");
   assert.ok(tags.every((t) => /\bdefer\b/.test(t)), "every script in the stack defers");
 });
 

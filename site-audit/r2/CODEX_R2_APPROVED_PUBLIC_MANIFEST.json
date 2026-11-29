@@ -5,7 +5,7 @@
   "approved": [
     {
       "path": "docs/13-moon-whitepaper.html",
-      "sha256": "363fa2f94e85511aaa8999b4c197de482e979b43fb72e1d3596f6cb1a8254f63",
+      "sha256": "69105f25713e22b70815ee87fb9c966ff776fe2517fea90a97f660815cd9e2d0",
       "publicUrl": "https://codexofreality.org/13-moon-whitepaper.html",
       "status": "operational"
     },
@@ -17,13 +17,13 @@
     },
     {
       "path": "docs/ab.html",
-      "sha256": "3e8a7d85c1d630f53e89e08520b52c911e4332305ed32eb52e43f6df7c34fbf8",
+      "sha256": "874f0348b6a9566d5388f627121afe9a4edf7283eaf72c21777ee7b7ef4eecfd",
       "publicUrl": "https://codexofreality.org/ab.html",
       "status": "operational"
     },
     {
       "path": "docs/about-aaron.html",
-      "sha256": "3189ee2de83b59faafb3b90f7b469f94f7298e2b19ccc43a1e098a0359e92471",
+      "sha256": "741f794f949c2f727203be45edbb497069d365f0ece788e668e69e74a7ec6091",
       "publicUrl": "https://codexofreality.org/about-aaron.html",
       "status": "operational"
     },
@@ -47,7 +47,7 @@
     },
     {
       "path": "docs/alignment-ledger.html",
-      "sha256": "43a56743450994b003bb06aef160bc2870cada819b77037b4e561306461c57a1",
+      "sha256": "c771f8953c8502bf4a0dd866393e86b1ce580357f8a3d0529fca167c1dd8e3e9",
       "publicUrl": "https://codexofreality.org/alignment-ledger.html",
       "status": "operational"
     },
@@ -419,7 +419,7 @@
     },
     {
       "path": "docs/assets/css/spark-agent-seat.css",
-      "sha256": "f3511cbd4a625879516090da4ab16b29311e1734306570d7d4bd0da87a42ec6d",
+      "sha256": "dea3f1f301dd03a4fdfa6e4e240488ce74f2d8a6bfa21e5717104d13e2d9b414",
       "publicUrl": "https://codexofreality.org/assets/css/spark-agent-seat.css",
       "status": "operational"
     },
@@ -455,7 +455,7 @@
     },
     {
       "path": "docs/assets/css/spark-intro.css",
-      "sha256": "7d06c991ee13a8478cbfb3411cbb781c519d2e111ebd36f6b957a05bc75dec8c",
+      "sha256": "96a17bd9ddc030566a89a4fbfa725d92d2015913bfb0bd4d6f1220b13cc3731c",
       "publicUrl": "https://codexofreality.org/assets/css/spark-intro.css",
       "status": "operational"
     },
@@ -725,7 +725,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "e4d7ca04c5e8b522a7653a0afe410a449f2d3722b6306ef81a41587b6846940a",
+      "sha256": "3ab651686f564f1682ebde06b4028edd71d3741203de63bd210a7e1062a62c58",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -2302,12 +2302,6 @@
       "status": "operational"
     },
     {
-      "path": "docs/assets/js/heaven-sound.js",
-      "sha256": "42fdd6a6ac08d40c0b637e0a93d6840709ed7ec35c4531dd9fc2b0bc40d3e8a4",
-      "publicUrl": "https://codexofreality.org/assets/js/heaven-sound.js",
-      "status": "operational"
-    },
-    {
       "path": "docs/assets/js/hebrew-pronunciation.js",
       "sha256": "e9825a7bb947c6949daa4ae7b4fafcba3512a34c27f5c91ed4f8fca00359ecd4",
       "publicUrl": "https://codexofreality.org/assets/js/hebrew-pronunciation.js",
@@ -2315,7 +2309,7 @@
     },
     {
       "path": "docs/assets/js/hidden-layer.js",
-      "sha256": "92aa70383aa4b25500248f4cd190a962d9db1023aa1d43e6dce9c143c04fcd72",
+      "sha256": "76bbb2fa2952c0fc41692c0b59341a136e69af5eb3f65bd8b064c596cff99317",
       "publicUrl": "https://codexofreality.org/assets/js/hidden-layer.js",
       "status": "operational"
     },
@@ -2915,19 +2909,19 @@
     },
     {
       "path": "docs/assets/js/spark-goods.js",
-      "sha256": "f1beffa2c264fdc0e90dba940ec938821665baec7d24f8f87e77de9ae3546f45",
+      "sha256": "965423d2465b4ea536949040a4df81ce78c62e5c12899a5c1c485de2c8d80650",
       "publicUrl": "https://codexofreality.org/assets/js/spark-goods.js",
       "status": "operational"
     },
     {
       "path": "docs/assets/js/spark-home-world.js",
-      "sha256": "3ea3371d9e11dbd4b63f41522a8e3ceb436fb308fb3bf83cf20f5774dbbc5001",
+      "sha256": "e82dba9f6a31e6fbdd9a0bd2c54714dfd8e5903c1150015a2e5dfce2101dd616",
       "publicUrl": "https://codexofreality.org/assets/js/spark-home-world.js",
       "status": "operational"
     },
     {
       "path": "docs/assets/js/spark-intro.js",
-      "sha256": "d2289e2c3ad84461db9069189caa8da39805996bccdf7d3e9ada2d3a9a1a2023",
+      "sha256": "ab12040dbd6dee3c7fc602518c1db9ed1e0e4a828a0f4a5efeb70dd1eca26e00",
       "publicUrl": "https://codexofreality.org/assets/js/spark-intro.js",
       "status": "operational"
     },
@@ -2951,7 +2945,7 @@
     },
     {
       "path": "docs/assets/js/spark-passport.js",
-      "sha256": "2f923a7b054a2907d1d27f31e31c89af749c5bd59e51e727c5d729770e9fae72",
+      "sha256": "5e85b4c3093741ea941021ca84f55c3452f85ffc2fc49764b6a5a28d6ad4d6dc",
       "publicUrl": "https://codexofreality.org/assets/js/spark-passport.js",
       "status": "operational"
     },
@@ -4571,13 +4565,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "12a656bb39a436c10adaba5dc0f388585cd145ff0bbf0667e247571f05ba4036",
+      "sha256": "88d9a078e42d46800a66b56dd6c2e29a8cfb53441c7c0bf86ac215ed976738ce",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "ccb5769ad9d1cf0528ddf4949fee9f3ea1b664d6774a0b2420b851c15a37d6c7",
+      "sha256": "56dd6cf24268e0adda7701b79a19bfae4cd5c526edcec1b14f50459ed42c73df",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -4625,43 +4619,43 @@
     },
     {
       "path": "docs/circle.html",
-      "sha256": "babefd0f926081d20dcd7908ec5ba87900909d5599ade34cd4da5fb48baf295d",
+      "sha256": "13fb57990cb83c250ea80acf829dcd12e1f1f365561a337967b0f8371e0d244f",
       "publicUrl": "https://codexofreality.org/circle.html",
       "status": "operational"
     },
     {
       "path": "docs/claims-atlas.html",
-      "sha256": "3b7a5e83079078362448857e59e78bf95a05e7d8dc7470f78c01736a06e7ef2f",
+      "sha256": "cbeba0411fd6e80e31dfb9967e6ecef8f368f1a944db1396ed1604ae57b01be8",
       "publicUrl": "https://codexofreality.org/claims-atlas.html",
       "status": "operational"
     },
     {
       "path": "docs/codex-atlas.html",
-      "sha256": "ebfa1fe0e88e9ae3781ca2c016adf58d5e46ae64577121b0c9185abaccc3292f",
+      "sha256": "cddcce2ab6374dfb9392f96e35388e47c8ef74774c08a4a201c64e7fae5580fb",
       "publicUrl": "https://codexofreality.org/codex-atlas.html",
       "status": "operational"
     },
     {
       "path": "docs/codex-guide.html",
-      "sha256": "f2ac2afe39115f7018a6f702c5d9b73ec1f14776fdae25de0c2d9dd65798e648",
+      "sha256": "2529a46ac17eebebe2b0ebd803b8f50b6aaa7e49f6561e6ab24a8775577371a0",
       "publicUrl": "https://codexofreality.org/codex-guide.html",
       "status": "operational"
     },
     {
       "path": "docs/codex-white-paper.html",
-      "sha256": "9cdadb31df11bac0dc7a699b304e9aaf552653433fd6ff286146d01b65dc53a1",
+      "sha256": "4ecca390d055168e00347677de2254c193e51b68a09eb9543830b2905aa272c7",
       "publicUrl": "https://codexofreality.org/codex-white-paper.html",
       "status": "operational"
     },
     {
       "path": "docs/companions.html",
-      "sha256": "a271ee52f503c45476a672c5a0b7a3bbed349bc0ebe249c9e787b226a2b3c9f7",
+      "sha256": "7c1862578ba05128000a7073ea5d194f84a6fbce9b58b719d87e7e33e6411b60",
       "publicUrl": "https://codexofreality.org/companions.html",
       "status": "operational"
     },
     {
       "path": "docs/covenant-caravan.html",
-      "sha256": "9dcf0dc92d43adc452333c93e8432dd3f1cb3d69cb593dee9e68a06b8fab8a52",
+      "sha256": "9838206b025862fcefcc7c243deba40f13617b74595c684bbbd3a6d0cd29b0ef",
       "publicUrl": "https://codexofreality.org/covenant-caravan.html",
       "status": "operational"
     },
@@ -4697,79 +4691,79 @@
     },
     {
       "path": "docs/downloads.html",
-      "sha256": "9dbd739b9200af4b3b6e0e8e726e978cc03c0f140c48944378ac220df7633173",
+      "sha256": "9d3d9a1088e83535e0fd297730c253e4f784229b4e19fa37cb1d2ce3fba64313",
       "publicUrl": "https://codexofreality.org/downloads.html",
       "status": "operational"
     },
     {
       "path": "docs/episodes.html",
-      "sha256": "3ea2b34627750bdb0c6565c843e673e8dfb1550c4b0354668c2150002d2f1f3e",
+      "sha256": "e2176d28886eb0aadb9928503222f4bab0fe2adecea0ee2b827e832955ed6f4c",
       "publicUrl": "https://codexofreality.org/episodes.html",
       "status": "operational"
     },
     {
       "path": "docs/equinox-passage.html",
-      "sha256": "4f25eb1be15548bfbc011829b4255a3947d4cabc498429f573369c2679c2b2bb",
+      "sha256": "effda525db9399c2ab04668c2da6621b231defe840905635aaa2d8831cf72ade",
       "publicUrl": "https://codexofreality.org/equinox-passage.html",
       "status": "operational"
     },
     {
       "path": "docs/ethics.html",
-      "sha256": "e450e3d357adf740c028ae3e581dd4c7a709608888a4cc514a993954c8ccfd2b",
+      "sha256": "b5dc57977c00364483b4968dd358d3b1df9b6de75d61404ec31c476d0b3e15be",
       "publicUrl": "https://codexofreality.org/ethics.html",
       "status": "operational"
     },
     {
       "path": "docs/garden.html",
-      "sha256": "855dd36aaec50246dbfb2dad18fd1091c8332ee67acb7b04914ca66c34854f03",
+      "sha256": "7fb51b273df9f3391b87820b932f131e8a27c65069add1c5c6bdbec3b3a1ef86",
       "publicUrl": "https://codexofreality.org/garden.html",
       "status": "operational"
     },
     {
       "path": "docs/genesis-5-timeline.html",
-      "sha256": "e494baa79a172afbc6d9a2e7b0ade9216a7b8187c10faeb1bac859316500ae8d",
+      "sha256": "0d2c61c2f6a4853e66bbf5c3ae0c918956b3cbcc4cd4d5418ec43576537c27f6",
       "publicUrl": "https://codexofreality.org/genesis-5-timeline.html",
       "status": "operational"
     },
     {
       "path": "docs/genesis-oracle.html",
-      "sha256": "8ea74017e6ce864f74efb8af08942cc9748eeece72e3515d3a6d6e5e44afc9da",
+      "sha256": "e98697bf3b6b43d72a94f4b3f57999e607a2f8bfacd0ff5e38596ab4a4ac0358",
       "publicUrl": "https://codexofreality.org/genesis-oracle.html",
       "status": "operational"
     },
     {
       "path": "docs/glossary.html",
-      "sha256": "22361dfbad9690026034c55f4d8049f4bd69dde16c1729b0755949605e86132a",
+      "sha256": "dbcec5229ad806bfafd10a1d51913dab9a3c11ae33bd5ecde10cff87fbaebbbf",
       "publicUrl": "https://codexofreality.org/glossary.html",
       "status": "operational"
     },
     {
       "path": "docs/glyphs.html",
-      "sha256": "82d4b086afdba6c1f5dc6189ea45afaff834d0b758c36dba795cd49d460b9da7",
+      "sha256": "ca1a692fca2ad3208ddba71bdaf0c1f8ea9c7922e35919db434f37e1513db34e",
       "publicUrl": "https://codexofreality.org/glyphs.html",
       "status": "operational"
     },
     {
       "path": "docs/guide.html",
-      "sha256": "0e1cd0d8d04afffc5fc5c3f8cc33643fd60034297d6ff8fd331494c16f0c37cf",
+      "sha256": "46604e0575f60c379a68a3e4f6139ac738999c9325656d829c15a89090f95bfb",
       "publicUrl": "https://codexofreality.org/guide.html",
       "status": "operational"
     },
     {
       "path": "docs/how-buying-works.html",
-      "sha256": "c1e79e3686e55c118ea6be2d991cf817daba40b01160f153872a4eeb9ab8cb79",
+      "sha256": "973f0de4e57f6603ad0ed4f318376cf4652655dabfcfda487fd0f0b8f8fc9cc7",
       "publicUrl": "https://codexofreality.org/how-buying-works.html",
       "status": "operational"
     },
     {
       "path": "docs/hub.html",
-      "sha256": "1f0381e69058e70446ad63ff824eb4c0db9e6611d3515bea524c910bc0b660eb",
+      "sha256": "c2618267414658a86286383acba238d43f67e39aafcda96131e35f994f9242a9",
       "publicUrl": "https://codexofreality.org/hub.html",
       "status": "operational"
     },
     {
       "path": "docs/index.html",
-      "sha256": "1d05e0c67e624ee223a5cac2705d28c967f2455b821a1280b4a5035f2be46bda",
+      "sha256": "b68386558b59f9b44179a1fc4541f4ccd9d3756cc647c28123ffd328876789ec",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -4781,19 +4775,19 @@
     },
     {
       "path": "docs/invoke.html",
-      "sha256": "4eadb07025b1e7c62c477ec31b487a67c0fb8987b493360e525e2d3ce4988472",
+      "sha256": "55513854ecb9e21ae6ddd842bc020306cf8cb1a70b32018208d28cf99c0b9799",
       "publicUrl": "https://codexofreality.org/invoke.html",
       "status": "operational"
     },
     {
       "path": "docs/lab.html",
-      "sha256": "8ba95545c0ff35abf42930b6dcba89047ec26fa918ffdf73f62ce04e002754e6",
+      "sha256": "78935a9310907e437458b27af27c6a6509697393b0a0d3756b3995387bd1eb41",
       "publicUrl": "https://codexofreality.org/lab.html",
       "status": "operational"
     },
     {
       "path": "docs/ledger.html",
-      "sha256": "714b16667de96a584347dafd55c30edc0825a6b9905859c36ffb14d0f0da6265",
+      "sha256": "a31a24fd911005fc5ce893349528a7d392b7aec2bf5501d228408197835aa43c",
       "publicUrl": "https://codexofreality.org/ledger.html",
       "status": "operational"
     },
@@ -4805,25 +4799,25 @@
     },
     {
       "path": "docs/map.html",
-      "sha256": "7aa3a7af342109d45c60316736c03152d436f632998774bb2dc583bb114ed0a8",
+      "sha256": "99221519a4e21770612d24f2075ff89e30c712e75d7bf17add06656ee573d996",
       "publicUrl": "https://codexofreality.org/map.html",
       "status": "operational"
     },
     {
       "path": "docs/methods.html",
-      "sha256": "f5d7e695399dbff19458658daa2f7ce48d8b4812a5d3f2bc3672d16bcf7a1db2",
+      "sha256": "de344a168524cb637fb1e3f4a3e1f743a8068e4f265340cb7ae77d09310784a2",
       "publicUrl": "https://codexofreality.org/methods.html",
       "status": "operational"
     },
     {
       "path": "docs/micro.html",
-      "sha256": "3f8b632e1770d35226da8b98c21042bff4f7723c60018a7b670e4619f86d5684",
+      "sha256": "f3e9fcad30ee7e2948cdbfcee67dbdcf386cc10f974538374b321a9e49d335a3",
       "publicUrl": "https://codexofreality.org/micro.html",
       "status": "operational"
     },
     {
       "path": "docs/moons.html",
-      "sha256": "716de9a03b793a05973c3300e1aff8a98faf55adacb626ef62dae4c5ca9c0515",
+      "sha256": "8cb49e6f4ada329e7e02e0c3a61e088e570bb75a2e6eda03479428abe2c7a96c",
       "publicUrl": "https://codexofreality.org/moons.html",
       "status": "operational"
     },
@@ -4847,13 +4841,13 @@
     },
     {
       "path": "docs/privacy-policy.html",
-      "sha256": "d14deacb2556e13c1a146e72e376423a7175372a4ef4802aa6a69f6ef803ff71",
+      "sha256": "9ee8d2b0dd2ece81892d521201d4dbdfc2a2780af444ee81638ec99f5382be0b",
       "publicUrl": "https://codexofreality.org/privacy-policy.html",
       "status": "operational"
     },
     {
       "path": "docs/provenance.html",
-      "sha256": "0e2726d182a1d844fa064c772c0276e7ca732b9256c53bf081a60246b7a22d31",
+      "sha256": "2322112f1f016cc3d75454f9eec63c50d9042fd257d42f0a1ace8a988474c358",
       "publicUrl": "https://codexofreality.org/provenance.html",
       "status": "operational"
     },
@@ -11273,25 +11267,25 @@
     },
     {
       "path": "docs/search.html",
-      "sha256": "4c02dbc5c8f434a2b8fe0a82287d8737dac1bbe7e89a9cdeb5ce402de3cf1b07",
+      "sha256": "30a57520f1c27e47b78a7a5018703c8598900bc2ae8929a226b3635484d0f001",
       "publicUrl": "https://codexofreality.org/search.html",
       "status": "operational"
     },
     {
       "path": "docs/sending-test.html",
-      "sha256": "f4f6ffca95f5e4bddf021563530a12357b7a4a05e4165da4b29c2a43f01e1fda",
+      "sha256": "50f98725c0e9a04412b827a11f2ccad15f13751eb504e06f0eb87e907639cfe7",
       "publicUrl": "https://codexofreality.org/sending-test.html",
       "status": "operational"
     },
     {
       "path": "docs/shop.html",
-      "sha256": "fd27a5ff6b0897db17d379e2497dab320b105354aa1a826031a03bace06d1430",
+      "sha256": "2badf954168d9c02f200bc2f5255989ed77f0d4ed18f44e6d4e8b44e6946074d",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
     {
       "path": "docs/spark-echo.html",
-      "sha256": "ec71ce081659669941e3e06b77153948e5398d435bb02a584dad0508c35cf8b8",
+      "sha256": "cc1af5fdb012dc23cc4606156ffcbb4ac59d0e8bbb7fce4dbcbe1f61d2fbbd39",
       "publicUrl": "https://codexofreality.org/spark-echo.html",
       "status": "operational"
     },
@@ -11303,187 +11297,187 @@
     },
     {
       "path": "docs/systems/archive.html",
-      "sha256": "a03ac81d91d100d56cafb421bbf0786bd6c313ac3efec4e85699cb99759a33f5",
+      "sha256": "3915ccff1b6529c17af561efea4cfbd59b53e861963978a5e747fb7c4c74078f",
       "publicUrl": "https://codexofreality.org/systems/archive.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/frequencies.html",
-      "sha256": "5972c9aea41f0b0849c81c8695842051f1883b77533b2c58593a04a554042a00",
+      "sha256": "4f766ca77e5c44376e7bd177a6e2a69345dc6c349de5379e67e0813062558f16",
       "publicUrl": "https://codexofreality.org/systems/frequencies.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/mind-renewal.html",
-      "sha256": "89aab7d0b6e61747e45d3c444148dd58b53484b4810242936772805db7b8cd5c",
+      "sha256": "a04696c66e551e179a3e1d85e51b2756c2def61fb7469986252604df10932319",
       "publicUrl": "https://codexofreality.org/systems/mind-renewal.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/recoder.html",
-      "sha256": "7b59b2fc8cad1bde64233c089dedfa4db7643253fd61dc30e2a25c78d77b1909",
+      "sha256": "5a5ddcbc102198ed0e2ff3dcf2dfb51a16667d1692338c89e0f748c43d2af658",
       "publicUrl": "https://codexofreality.org/systems/recoder.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/t-7.html",
-      "sha256": "39f60a8393ffbbe378d033271b984a914da0ae8957b200ed25985b0a3da8dbf3",
+      "sha256": "b669750bcf9893e7d5686e6ca27550e69b394f88dd6e3572f42e938c93383136",
       "publicUrl": "https://codexofreality.org/systems/t-7.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/witness.html",
-      "sha256": "ca22c25b99deddaf39001b5ad9d68cb48e8786728d19f50403be49f603afe0ed",
+      "sha256": "a4ebccc2b65feee9548166cee62479db010082c713e1610c8f4cd2f4c13876d5",
       "publicUrl": "https://codexofreality.org/systems/witness.html",
       "status": "operational"
     },
     {
       "path": "docs/teach.html",
-      "sha256": "92413fe918662d61377ad07ae17fc31809c7797435abd93fda279b194d3988ee",
+      "sha256": "d5afb44ecd69f6d325e7ece370dc05ff42822cd37125c9b5b1522bf3060df39b",
       "publicUrl": "https://codexofreality.org/teach.html",
       "status": "operational"
     },
     {
       "path": "docs/theory.html",
-      "sha256": "bfb0cc39788e9a0d91ed9b8f0d4963757598b45c08569c24c3f2f2c2ea54b520",
+      "sha256": "56ada64050b747a500a1145eb149fb655ce2af1aed88b0e7bae8952d983ff028",
       "publicUrl": "https://codexofreality.org/theory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/artifact-theory.html",
-      "sha256": "6e089eab5eb3edb31d8b9b200a7b8190bff688aa4368bda10d2488502f03b376",
+      "sha256": "38842a459e2ca35f6998df97a7a97fbb04e230d351a951766b8ba8ba35932465",
       "publicUrl": "https://codexofreality.org/theory/artifact-theory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/bibliography.html",
-      "sha256": "5ce8a17ecc372789df8af2d5d0fe464da21343f3397911531a7e5df39d679ce2",
+      "sha256": "667eb81b95e41d063e92d62f584fe48b6bfde1b8665144074dc80426358855c0",
       "publicUrl": "https://codexofreality.org/theory/bibliography.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/canon.html",
-      "sha256": "c8fa6a80d9a3a04796ac917975deeb9ae99195d9fd2cf63d477e59e671392a21",
+      "sha256": "e0f8b203b151ed54ecb713565b13779fa306c7915ac040a370e4c672c34cbd37",
       "publicUrl": "https://codexofreality.org/theory/canon.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/delta-framework.html",
-      "sha256": "a543e005c7b7c810b2f136e48b91bb5535a765857b1295940e60ef8f058b8691",
+      "sha256": "dd86e93f8cfc898afffdec00d24728fa601fd1a781cbd978587b796ae64b0949",
       "publicUrl": "https://codexofreality.org/theory/delta-framework.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/equations/eq00.html",
-      "sha256": "476b53fb616f9e6adda7a29fd4b177af98bf8d614a67bd482d1f812652922e0c",
+      "sha256": "c8e47d24974af6d6c08eef76b4d31f59d432ad1a14677286bba7431b8d59bdda",
       "publicUrl": "https://codexofreality.org/theory/equations/eq00.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/equations/eq01.html",
-      "sha256": "e0387a878118aeb059e8f68bad3a30304126dc9f08d000dfe0cc78db158b292e",
+      "sha256": "bdcb8b4767e79b5d833393915fe4f55990493453547a3e82980e75ff5e15e86e",
       "publicUrl": "https://codexofreality.org/theory/equations/eq01.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq02.html",
-      "sha256": "144758874f46394d524bf43b780a23f858421c7744cead09874c7cb37fbe6fa7",
+      "sha256": "9581568bb52347a3cbf7b3d8ca528441c944e1e8eb9d391dcf59363499813db4",
       "publicUrl": "https://codexofreality.org/theory/equations/eq02.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq03.html",
-      "sha256": "110538ffdfc9935fca9b3163f3a131bd89ed3be53f53ae71cde147fd41eb0028",
+      "sha256": "6bb0a5626b5ed7b50de61d409fa2283d2eb5f887a3f584262167992dce938850",
       "publicUrl": "https://codexofreality.org/theory/equations/eq03.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq04.html",
-      "sha256": "091b1b5b2fdde4c562c0f49aa52b4c02b6e601b7b0122e316826f6da9817888b",
+      "sha256": "451e50ec396bdb2b0ba93a3e40345867b86339203a3aff438d9274e2c6a7742d",
       "publicUrl": "https://codexofreality.org/theory/equations/eq04.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq04b.html",
-      "sha256": "e6af5d196f086774af8a2e4ea662a40c038cf5a921c0efca24b1492f6289977c",
+      "sha256": "52f73ead8011ac8ec5405ea649c44587255267b7e8d0c3ef045c04991b56ec9c",
       "publicUrl": "https://codexofreality.org/theory/equations/eq04b.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq05.html",
-      "sha256": "cabe30b1d3607e94226eba5423776e44f2c6fa9bdc91989791127dadefacaaed",
+      "sha256": "05202d6db9f4331ec18b57f17183b8a25bd50f19130e3279e67501558e3d8418",
       "publicUrl": "https://codexofreality.org/theory/equations/eq05.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq06.html",
-      "sha256": "1a36ead51165c1367efe4052c63bc5d93671e1104da55f95b29fb799352b34ea",
+      "sha256": "a4c2a1d64bbad1c623a1fd80352b8a0c883f10288b2450aea44604f7c0f90af6",
       "publicUrl": "https://codexofreality.org/theory/equations/eq06.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq07.html",
-      "sha256": "31de858cfb441d5975039a4c6776a49a159866633e62bbefd771f3ccbd580a5c",
+      "sha256": "35b0ded064885b53a3d55e916dd7756d36584b227dcde32bae67889438f94f7d",
       "publicUrl": "https://codexofreality.org/theory/equations/eq07.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq08.html",
-      "sha256": "9ebc4db58c831a81a87d833a14998f01fd5a9f0ab25de529610143c6d98b3594",
+      "sha256": "2a0d5076cdebbffa1cc3b5d40880f078773fa7cbd41fc67f2113966248536322",
       "publicUrl": "https://codexofreality.org/theory/equations/eq08.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq09.html",
-      "sha256": "d650209685b8886c8399c582b55876925c9101931d3da101a42775f08aa9cc79",
+      "sha256": "965d178550390d4ede953774974a04ae4e33af9611075e0d1144d04efd2bbce3",
       "publicUrl": "https://codexofreality.org/theory/equations/eq09.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq10.html",
-      "sha256": "0385f980280ae9c35308196dc4b32fe97398c126d9733f0f556393ce3059f371",
+      "sha256": "d685ee87bed77555ffe6f5d196a50236fa6af18625d9c8fcaf8708662428565b",
       "publicUrl": "https://codexofreality.org/theory/equations/eq10.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq11.html",
-      "sha256": "8f82ccd0125399d8953213dce0c094aef5fc23f6df94df7a611e9268a006fadc",
+      "sha256": "88c826ad2073954985e412084226da8b236d0fc0143e1e8e10aa4377f5920c77",
       "publicUrl": "https://codexofreality.org/theory/equations/eq11.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq12.html",
-      "sha256": "be16ae25026544938bcaf69a2541dd0ffe22a36154c9f105fab1195f730d65d4",
+      "sha256": "b915fd6bebe18f9171b952fc31c0da4af93c8a6b83866696447b5de173a09932",
       "publicUrl": "https://codexofreality.org/theory/equations/eq12.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq13.html",
-      "sha256": "e77b8cdf70a099b8e861f87c5f74ab4a04475ceb7fa77b3a594e8ca042ad7c15",
+      "sha256": "db54c2719e76c604712b74e4076d413224d8a57e8f3b21a584ad1cc4f9befe67",
       "publicUrl": "https://codexofreality.org/theory/equations/eq13.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq14.html",
-      "sha256": "1843db6639d04c2d9e578ea365bf39520a4c198ea09ed48c856b79cd561ed767",
+      "sha256": "31a3f298efca76f480e22b544fd5f6b3e2f05efed74aed3d17b7ce6fe61fec78",
       "publicUrl": "https://codexofreality.org/theory/equations/eq14.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq15.html",
-      "sha256": "f6c0378ac5e379fedf10698fd1502ea258d517974c52c18896678c373b652a4f",
+      "sha256": "2ef22539795becac5a9e3fdc6293352371d94f3ea2d8be6738a60fe6b221e3ec",
       "publicUrl": "https://codexofreality.org/theory/equations/eq15.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq16.html",
-      "sha256": "113fff423e55eabfb170239d3a4b74ba1b697a194439e380253de3a77cd58ca2",
+      "sha256": "60e65d3f58dadba040ba550ada4138bc789caeeeca8f98e462c7220381553d00",
       "publicUrl": "https://codexofreality.org/theory/equations/eq16.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq17.html",
-      "sha256": "22081fad23c53bb877f6dcd8aaeccf57732cf3275a21de0cbd5c76c2bb0c29c2",
+      "sha256": "afe66eab14631cd2b334bea19b76e27089734de0bb67ce2be45172fd95d41d07",
       "publicUrl": "https://codexofreality.org/theory/equations/eq17.html",
       "status": "unverified"
     },
@@ -11507,43 +11501,43 @@
     },
     {
       "path": "docs/theory/living-technology.html",
-      "sha256": "c8fa1e799e67208244af91105872f3b54aea54cff9af627d991ea26736ed1d99",
+      "sha256": "716ad8c84eb395395a7a1f4ccfb53a3386afd49eb9c61ed5cf5c14347433cfc9",
       "publicUrl": "https://codexofreality.org/theory/living-technology.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/master-equation.html",
-      "sha256": "69006151e7dc03c8ee508e2b6c5307a10a94740c8a23750246957e5a813c2527",
+      "sha256": "ea6d477d99e67c8a644c50d898d5c6a628c21514067c51ec06704c8e91080fff",
       "publicUrl": "https://codexofreality.org/theory/master-equation.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/memory.html",
-      "sha256": "004cb50b3b86f57553ad1a4a023059700cea3890a96892d3f83bfaa5fffa41e4",
+      "sha256": "3bb6a5760fc1635110589a8d0cb0527176ef32891ee6f7d8fc69f6aad3689fdf",
       "publicUrl": "https://codexofreality.org/theory/memory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/notation.html",
-      "sha256": "c393e6685b373ef9727f0bdcc240007eeb61e7794a005bcd7594653edcc4dda2",
+      "sha256": "d6acf7e9a80259f78da9bb25e56507b4faaa34741a0fc67871ba4b56bc0ccdd5",
       "publicUrl": "https://codexofreality.org/theory/notation.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/operators.html",
-      "sha256": "1458bc8541c9d3fd3b4fa088edda8205a5e49fb25680b22d8e817bd77b279198",
+      "sha256": "485757bf38d87051a665a08eb18f01ebd97d2681ca8fc0ca0d3e5e00bc679905",
       "publicUrl": "https://codexofreality.org/theory/operators.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/thirteen-moons.html",
-      "sha256": "4bce7ef38ca3b793573a107477fb9b388291e9dde62821dc9416c086ce56bba3",
+      "sha256": "04ffa4546460873bb1289d75e3e7aa6a898b7a82046472946b06d8ea57349436",
       "publicUrl": "https://codexofreality.org/theory/thirteen-moons.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/unified-field.html",
-      "sha256": "d0395ac2c78baff601b5b1d78e0a3fccfcfd1d1531eb1f68b7d9f11b7d87c9a2",
+      "sha256": "3671dbc370bbf220874979bb15706f4f308360583998ff1bea0830ce59efe1d3",
       "publicUrl": "https://codexofreality.org/theory/unified-field.html",
       "status": "operational"
     },
@@ -11555,13 +11549,13 @@
     },
     {
       "path": "docs/timeline.html",
-      "sha256": "7077e60199e1aeb02e19ed52b7e4a64a5971d70091d0bfb5c1895ecac217a4bc",
+      "sha256": "8472ed8968b7605e042fc126c0ebfdca587712f2fe62240a7947a79221ebd1c6",
       "publicUrl": "https://codexofreality.org/timeline.html",
       "status": "operational"
     },
     {
       "path": "docs/witness-method.html",
-      "sha256": "45c722091dde51378efa1888d16703413e18a587b6eb9f95102556932fc6578f",
+      "sha256": "66f3890b82d7f182d03728cb84fce099daa13ea2e0758c4f6915732a27ad5766",
       "publicUrl": "https://codexofreality.org/witness-method.html",
       "status": "operational"
     },
@@ -11573,7 +11567,7 @@
     },
     {
       "path": "docs/witness.html",
-      "sha256": "c2d61580396f61e442f52f5b6dad5d5db6cb5026212e102f6a5a8dbf95cdf4f1",
+      "sha256": "37749bad5064f05eff1f675504548ceed2a092c1640e7f94df7aa87f27639ce6",
       "publicUrl": "https://codexofreality.org/witness.html",
       "status": "operational"
     }

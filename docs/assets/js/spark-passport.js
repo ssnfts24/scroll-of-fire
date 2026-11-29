@@ -269,9 +269,56 @@
     });
   }
 
+  /* The clear copy (Aaron, Nov 28, 2026): one plain door —
+   * COPY THE CODE — beside the keeper's own passport, with a
+   * plain word when the copy lands. Read-only: it takes the
+   * code from the record exactly as the passport draws it,
+   * and writes nothing back. Where the clipboard is refused
+   * (an old browser, a denied permission), the word says so
+   * and the code above stays copyable by hand. */
+  function wireCopy() {
+    const button = $("spark-passport-copy");
+    if (!button) return;
+    button.addEventListener("click", async () => {
+      const noteEl = $("spark-passport-copy-note");
+      const record = readRecord();
+      const code = record ? Core.passportCodeFor(record) : "";
+      if (!code) {
+        if (noteEl) noteEl.textContent = "No Spark lives here yet, so there is no code to copy.";
+        return;
+      }
+      let copied = false;
+      try {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch { /* fall through to the hand method */ }
+      if (!copied) {
+        try {
+          const area = document.createElement("textarea");
+          area.value = code;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          copied = document.execCommand("copy");
+          area.remove();
+        } catch { copied = false; }
+      }
+      if (noteEl) {
+        noteEl.textContent = copied
+          ? "Copied — your Spark's code is on your clipboard"
+          : "The copy did not take here — the code is right above, and copying it by hand works the same.";
+      }
+    });
+  }
+
   function start() {
     if (!$("spark-passport")) return;
     drawPassport();
+    wireCopy();
     wireReturn();
     wireScan();
     const go = $("spark-passport-go");

@@ -18,9 +18,11 @@
    good Living Day reads and the game's wardrobe answers to.
    The stage draws the keeper's own Spark — the same generate +
    renderSVG every other surface uses, from the record at
-   sof.spark.v1 — and dresses it with the goods a keeper taps;
-   only when no Spark record stands on this device does the
-   stage fall back to a plain figure. Rarity is carried honestly:
+   sof.spark.v1 — and dresses it with the goods a keeper taps.
+   When no Spark record stands on this device, the stage and
+   tiles draw each good as itself, in its own stage place —
+   never a placeholder figure standing in as "the Spark"
+   (Aaron, Nov 28, 2026). Rarity is carried honestly:
    editions and their issue day, one-Moon windows, seed variants,
    and the earned-only tier marked "Earned, never sold". */
 (function () {
@@ -204,7 +206,8 @@
 
   /* One figure, one code path: stage and shelf tiles alike are
      drawn here — a tile with its single good, the stage with all
-     the goods standing on the Spark. */
+     the goods standing on the keeper's own Spark; with no Spark
+     record on the device, the goods stand as themselves. */
   function figureSVG(wornItems, label) {
     var wrapItem = null, groundItem = null, body = [], field = [], front = [], pieces = [];
     wornItems.forEach(function (it) {
@@ -236,16 +239,22 @@
       if (wrapItem) s += tag(196, 158);
       s += "</g>";
     } else {
-      // No Spark record on this device: the plain figure, dressed
-      // the way the stall has always dressed it.
+      // No Spark record on this device: the goods stand as
+      // THEMSELVES — each drawn in its own stage place, the
+      // wrap's petals as the wrap's own ring — and never on a
+      // placeholder figure (Aaron, Nov 28, 2026: goods are
+      // shown on the actual Spark a keeper has, or as
+      // themselves; a generic figure standing in as "the
+      // Spark" is a stand-in, and the stall is where that
+      // matters most). Bring a Spark by passport and the same
+      // goods stand on it, by the branch above.
       body.forEach(function (it) { s += overlay(it.stage); });
       var petalFill = "#d99545", petalLen = 30;
       if (wrapKey === "wrap-hearth") { petalFill = "#b85c2a"; petalLen = 24; }
       if (wrapKey === "wrap-storm") { petalFill = "#e8a33d"; petalLen = 40; }
       if (wrapKey === "wrap-petal") { petalFill = "#e8a8bf"; petalLen = 28; }
-      s += petalRing(160, 118, petalLen, petalFill, 11);
+      if (wrapItem) s += petalRing(160, 118, petalLen, petalFill, 11);
       if (wrapKey === "wrap-spiral") s += SPIRAL_PATH;
-      s += '<circle cx="160" cy="118" r="24" fill="#f4f1e8"/><circle cx="160" cy="118" r="15" fill="#f3c97a"/><circle cx="153" cy="111" r="3.4" fill="#05070d"/><circle cx="167" cy="111" r="3.4" fill="#05070d"/><path d="M152 126 q8 6 16 0" fill="none" stroke="#05070d" stroke-width="2.4"/>';
       front.forEach(function (it) { s += overlay(it.stage); });
       if (wrapItem) s += tag(196, 158);
     }
@@ -259,13 +268,13 @@
   }
   function drawStage() {
     var items = wornItems();
-    var label = keeper ? keeper.name + " on the stall stage, wearing the goods you have tapped" : "A Spark on the stall stage, wearing the goods you have tapped";
+    var label = keeper ? keeper.name + " on the stall stage, wearing the goods you have tapped" : "The stall stage, with the goods you have tapped drawn as themselves";
     stageEl.innerHTML = figureSVG(items, label);
     var names = items.map(function (it) { return it.name; });
     if (names.length) {
-      noteEl.textContent = (keeper ? "On " + keeper.name + " now: " : "On the Spark now: ") + names.join(" · ") + ". Every bought good carries its brass tag.";
+      noteEl.textContent = (keeper ? "On " + keeper.name + " now: " : "On the stage now: ") + names.join(" · ") + ". Every bought good carries its brass tag.";
     } else {
-      noteEl.textContent = keeper ? "This is " + keeper.name + ", your own Spark. Tap a good on a shelf and it stands here, tag and all." : "Tap a good on a shelf and it stands here, on the Spark, tag and all.";
+      noteEl.textContent = keeper ? "This is " + keeper.name + ", your own Spark. Tap a good on a shelf and it stands here, tag and all." : "Tap a good on a shelf and it stands here, drawn as itself, tag and all. When your Spark stands here, the goods stand on it.";
     }
   }
 
@@ -377,14 +386,14 @@
     if (!detailItem) return;
     var btn = detailEl.querySelector(".stall-detail-toggle");
     var on = !!wornIds[detailItem.id];
-    btn.textContent = on ? "Take it off the stage" : "Stand it on " + (keeper ? keeper.name : "the Spark");
+    btn.textContent = on ? "Take it off the stage" : "Stand it on " + (keeper ? keeper.name : "the stage");
   }
   function openDetail(id, btn) {
     var it = itemsById[id];
     if (!it || !detailEl) return;
     detailItem = it;
     lastDetailBtn = btn || null;
-    detailEl.querySelector(".stall-detail-art").innerHTML = figureSVG([it], it.name + ", shown on the Spark in full");
+    detailEl.querySelector(".stall-detail-art").innerHTML = figureSVG([it], keeper ? it.name + ", shown on " + keeper.name + " in full" : it.name + ", drawn as itself, in full");
     detailEl.querySelector("#stall-detail-name").textContent = it.name;
     detailEl.querySelector(".stall-detail-price").textContent = priceLine(it) + (it.category === "game" ? " · a SPARK! game good" : "");
     var d = it.detail || {};
@@ -456,7 +465,7 @@
         var stamp = tileStamp(it);
         html += '<div class="stall-tile" data-tile="' + it.id + '">' +
           '<button type="button" class="stall-tile-wear" data-item="' + it.id + '" aria-pressed="false">' +
-          '<span class="stall-tile-art">' + figureSVG([it], it.name + ", shown on the Spark") + "</span>" +
+          '<span class="stall-tile-art">' + figureSVG([it], keeper ? it.name + ", shown on " + keeper.name : it.name + ", drawn as itself") + "</span>" +
           '<span class="stall-tile-name">' + it.name + "</span>" +
           '<span class="stall-tile-price">' + tilePrice(it) + "</span>" +
           (stamp ? '<span class="stall-tile-stamp">' + stamp + "</span>" : "") +

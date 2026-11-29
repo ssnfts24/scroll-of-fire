@@ -202,12 +202,14 @@ test("the living layer stands the doorstep clear of the rail and of the Spark's 
   assert.match(js, /chip\.style\.maxWidth/, "the invitation narrows to the seat's clear side");
 });
 
-test("the Tour and Ask buttons rise clear of the first page's rail, by its own measure", () => {
+test("the Tour and Ask dock rises clear of the first page's rail, by its own measure", () => {
   const js = read("docs/assets/js/spark-intro.js");
   assert.match(js, /function railLift\(\)/);
   assert.match(js, /function liftLaunchers\(\)/);
-  assert.match(js, /12 \+ lift/);
-  assert.match(js, /68 \+ lift/);
+  /* the doors stand in one dock now (Aaron, Nov 28, 2026);
+   * the dock itself rises by the rail's measure */
+  assert.match(js, /spark-launcher-dock/);
+  assert.match(js, /dock\.style\.bottom = lift > 0/);
   assert.match(js, /addEventListener\("resize", liftLaunchers\)/);
 });
 

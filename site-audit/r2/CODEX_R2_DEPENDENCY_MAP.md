@@ -65,7 +65,6 @@
 
 | Script | Referenced output paths (first 8) |
 | --- | --- |
-| `scripts/apply-heaven-sound.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html` |
 | `scripts/apply-living-nav.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html` |
 | `scripts/apply-one-nav.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/aiyanas-world.html` |
 | `scripts/apply-site-mobile.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html` |
@@ -125,12 +124,12 @@
 | `docs/assets/js/living-ui.js` | 157 |
 | `docs/scripture/assets/scripture.js` | 102 |
 | `docs/assets/js/spark-relations.js` | 84 |
-| `docs/assets/js/heaven-sound.js` | 78 |
 | `docs/assets/js/spark-agent-seat.js` | 77 |
 | `docs/assets/js/spark-3d.js` | 71 |
 | `docs/assets/js/calendar/pattern-calendar-version.js` | 53 |
 | `docs/assets/js/calendar/pattern-calendar-data.js` | 53 |
 | `docs/assets/js/calendar/pattern-calendar-format.js` | 53 |
+| `docs/assets/js/calendar/pattern-calendar-boundary.js` | 53 |
 
 ## Protected systems (do not modify)
 

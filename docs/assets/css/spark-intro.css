@@ -322,13 +322,38 @@ body:has(.evo-opening) .spark-ask-launcher {
   box-shadow: 0 0 0 5px rgba(243, 201, 122, 0.18);
 }
 
+/* ---- the launcher dock: the Tour and Ask doors together ----
+ * The doors stand in one slim opaque tray at the bottom-right
+ * corner (Aaron, Nov 28, 2026): as separate translucent pills
+ * they floated over the page's own words at his font scale.
+ * The tray is opaque — nothing shows through it — it hugs the
+ * corner only (the text column beside it stays readable), and
+ * the body grows clearance at least the tray's height, so the
+ * page's last words can always scroll fully clear of it: the
+ * corner-clearance law the seat already keeps. */
+.spark-launcher-dock {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  background: rgba(5, 8, 16, 0.97);
+  border-top: 1px solid rgba(217, 149, 69, 0.35);
+  border-left: 1px solid rgba(217, 149, 69, 0.35);
+  border-top-left-radius: 16px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
+}
+
+body.spark-launchers-on {
+  padding-bottom: 4.5rem;
+}
+
 /* ---- the Tour button: the standing way back in ---- */
 .spark-tour-launcher {
-  position: fixed;
-  right: 12px;
-  bottom: calc(12px + env(safe-area-inset-bottom));
   min-height: 44px;
-  z-index: 110;
   font: inherit;
   font-size: 0.88rem;
   cursor: pointer;
@@ -412,13 +437,9 @@ body:has(.evo-opening) .spark-ask-launcher {
   padding: 8px 4px;
 }
 
-/* ---- the Ask button: stacked over the Tour button ---- */
+/* ---- the Ask button: beside Tour in the dock ---- */
 .spark-ask-launcher {
-  position: fixed;
-  right: 12px;
-  bottom: calc(68px + env(safe-area-inset-bottom));
   min-height: 44px;
-  z-index: 110;
   font: inherit;
   font-size: 0.88rem;
   cursor: pointer;
