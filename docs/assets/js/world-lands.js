@@ -612,6 +612,12 @@
       "title": "Get the App",
       "path": "install.html",
       "reason": "The install door — a plain how-to page that puts the Codex on a phone's home screen. A doorway, not a room of the world; flat by design."
+    },
+    {
+      "id": "how-buying-works",
+      "title": "How Buying Works",
+      "path": "how-buying-works.html",
+      "reason": "The buying guide — a plain how-to page that names what the Stall sells, where the one till stands, and how a good travels home with the Spark. A doorway, not a room of the world; flat by design."
     }
   ]
 };

@@ -649,7 +649,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 70,
+   "outTotal": 71,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -752,6 +752,11 @@
    "area": "living-time",
    "out": [
     {
+     "path": "how-buying-works.html",
+     "title": "How Buying Works — The Stall",
+     "area": "artifacts"
+    },
+    {
      "path": "moons.html",
      "title": "Remnant 13 Moons — Living Calendar",
      "area": "living-time"
@@ -779,6 +784,11 @@
      "area": "codex"
     },
     {
+     "path": "how-buying-works.html",
+     "title": "How Buying Works — The Stall",
+     "area": "artifacts"
+    },
+    {
      "path": "spark-echo.html",
      "title": "Spark Echo — the Memory Game",
      "area": "living-time"
@@ -794,8 +804,8 @@
      "area": "codex"
     }
    ],
-   "outTotal": 2,
-   "inTotal": 6
+   "outTotal": 3,
+   "inTotal": 7
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -1450,6 +1460,36 @@
    ],
    "outTotal": 1,
    "inTotal": 5
+  },
+  "how-buying-works.html": {
+   "title": "How Buying Works — The Stall",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    },
+    {
+     "path": "shop.html",
+     "title": "Artifact Registry & Shop",
+     "area": "artifacts"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    }
+   ],
+   "outTotal": 2,
+   "inTotal": 2
   },
   "hub.html": {
    "title": "Systems Hub",
@@ -17537,6 +17577,11 @@
      "area": "scroll-scripture"
     },
     {
+     "path": "how-buying-works.html",
+     "title": "How Buying Works — The Stall",
+     "area": "artifacts"
+    },
+    {
      "path": "teach.html",
      "title": "Manifest — Remnant Visual Exercise",
      "area": "systems"
@@ -17553,7 +17598,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 8
+   "inTotal": 9
   },
   "spark-echo.html": {
    "title": "Spark Echo — the Memory Game",

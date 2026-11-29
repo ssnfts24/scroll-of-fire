@@ -267,16 +267,16 @@
           "label": "Artifact Theory"
         },
         {
+          "href": "how-buying-works.html",
+          "label": "How Buying Works"
+        },
+        {
           "href": "codex-atlas.html",
           "label": "the Codex Atlas"
         },
         {
           "href": "hub.html",
           "label": "the Documentation Hub"
-        },
-        {
-          "href": "ledger.html",
-          "label": "Witness Ledger"
         }
       ],
       "start.html": [
