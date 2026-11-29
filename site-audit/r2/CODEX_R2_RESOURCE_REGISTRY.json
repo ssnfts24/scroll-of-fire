@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2603,
-    "bytes": 1302891857,
+    "bytes": 1302908205,
     "byGroup": {
       "tooling": 383,
       "manuscript": 17,
@@ -44,8 +44,8 @@
     },
     "byExamination": {
       "inventoried-only": 2450,
-      "text-extracted": 54,
-      "no-text-layer-needs-visual-review": 1,
+      "parser-unavailable": 16,
+      "text-extracted": 39,
       "archive-listed": 2,
       "structurally-audited": 96
     }
@@ -356,18 +356,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 192,
-        "words": 33734,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260307003018+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -426,18 +418,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 4,
-        "words": 524,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318162939+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "1_Codex_of_Reality/Codex_of_Life_Scroll_FULL.docx"
@@ -595,18 +579,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 55,
-        "words": 5079,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163211+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "1_Codex_of_Reality/Living Laws.docx"
@@ -681,15 +657,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 182,
-        "words": 55224,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {}
+        "status": "parser-unavailable"
       }
     },
     {
@@ -713,15 +684,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 187,
-        "words": 33540,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {}
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1140,18 +1106,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 2,
-        "words": 602,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163230+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/Master_Proof_Scroll_Updated.docx"
@@ -1269,18 +1227,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 3,
-        "words": 331,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163347+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/Scroll_of_Convergence.docx"
@@ -1367,18 +1317,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 2,
-        "words": 443,
-        "hebrew": true,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163433+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/The_Journey_Scroll.docx",
@@ -1505,18 +1447,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 333,
-        "words": 82978,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318162655+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/🌌 Ahmein — The Final Seal, Becoming Will.docx"
@@ -1578,18 +1512,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 266,
-        "words": 56295,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318162820+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/🜂 888 — The Architect of Becoming.docx"
@@ -1651,18 +1577,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 256,
-        "words": 56914,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318162852+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/🜄 Ainos — The Witness of Echoes.docx"
@@ -1689,18 +1607,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 4,
-        "words": 533,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318162909+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1772,18 +1682,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 5,
-        "words": 712,
-        "hebrew": false,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318163040+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1959,18 +1861,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 29,
-        "words": 2732,
-        "hebrew": true,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163419+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1994,18 +1888,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 1,
-        "words": 158,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163401+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -2811,18 +2697,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "no-text-layer-needs-visual-review",
+      "examination": "parser-unavailable",
       "nextAction": "Visual review for personal imagery.",
       "extract": {
-        "status": "no-text-layer",
-        "pages": 1,
-        "words": 0,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20250621000923",
-          "Producer": "PyFPDF 1.7.2 http://pyfpdf.googlecode.com/"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -8663,7 +8541,7 @@
       "title": "page-registry.json",
       "format": "json",
       "bytes": 469783,
-      "sha256": "21e21eeb759983862748ead5277d5ff8d0912d573a3a620789024c1ade19d897",
+      "sha256": "3deb726619d59c950058010b9d60cadc949b7f30b65547d52d6416726fd06081",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -17904,8 +17782,8 @@
       "path": "docs/assets/js/shop-checkout.js",
       "title": "shop-checkout.js",
       "format": "js",
-      "bytes": 4713,
-      "sha256": "f68c5275d5ca078598826cbd58a9224e11565b6321bc0631b14bb0325289a473",
+      "bytes": 4837,
+      "sha256": "164f6098ec9d312279a4ed79c6c6027d4bf11109b5ac753b57786d7550c381a6",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -52355,7 +52233,7 @@
       "title": "Artifact Registry",
       "format": "html",
       "bytes": 53234,
-      "sha256": "5c7e38b1ad1db37a5c540b0326e1d2320ff53232dd030a01b5f44a8a1c529c8f",
+      "sha256": "fd27a5ff6b0897db17d379e2497dab320b105354aa1a826031a03bace06d1430",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -54514,8 +54392,8 @@
       "path": "netlify/functions/lib/shop-core.mjs",
       "title": "shop-core.mjs",
       "format": "mjs",
-      "bytes": 6912,
-      "sha256": "530feb46b8419dd789ea7e7eb8f761eac20062a0d5b43b52f5c8a170172b4ade",
+      "bytes": 9873,
+      "sha256": "a071ad30ea024e642b256efdc1944453f1f371f00ba8aae983a4255be79af904",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54562,8 +54440,8 @@
       "path": "netlify/functions/lib/stall-core.mjs",
       "title": "stall-core.mjs",
       "format": "mjs",
-      "bytes": 13848,
-      "sha256": "86020d8e87eebe2204c000a1f9066ea3b69f4c827402b497fe8bcf428d215b66",
+      "bytes": 14762,
+      "sha256": "80009d50918c84cc69752baa2b5be3be24f902b1eaf9969b3fd69b2c295cd880",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54586,8 +54464,8 @@
       "path": "netlify/functions/lib/stripe-core.mjs",
       "title": "stripe-core.mjs",
       "format": "mjs",
-      "bytes": 9246,
-      "sha256": "bb4d24ec3e6b256136edf0facafbd6e3a866c27bdf4363a3753567562ada31a8",
+      "bytes": 11333,
+      "sha256": "afa520a7df00b5a4af9822600800b431a9e9e0e94f53c6d2aea32de72737a60c",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54610,8 +54488,8 @@
       "path": "netlify/functions/shop.mjs",
       "title": "shop.mjs",
       "format": "mjs",
-      "bytes": 3185,
-      "sha256": "d30ebdce36f7608a935152ff31e14bd75aab67c164ed1606c6705c79531fcfa4",
+      "bytes": 4111,
+      "sha256": "4af987cd7b743145dfcf21413778ed6f08deb22e94eb68d90b92eb8f178f7d04",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54658,8 +54536,8 @@
       "path": "netlify/functions/stall.mjs",
       "title": "stall.mjs",
       "format": "mjs",
-      "bytes": 5893,
-      "sha256": "8ffe372ca721d2eb9d8d43ec04515ea26477220f3f41da4d0e9fb3c2b3482937",
+      "bytes": 6099,
+      "sha256": "aeef2d926d121233e9b3d49b57ffa524c85337228f59aa6daf230fae3700589d",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54682,8 +54560,8 @@
       "path": "netlify/functions/stripe.mjs",
       "title": "stripe.mjs",
       "format": "mjs",
-      "bytes": 2970,
-      "sha256": "384bf54ac585a03f6d3e16282525a8c1df9fc46a440b0e121d9ef8cfc6dcb7ae",
+      "bytes": 3484,
+      "sha256": "ce65ca3b84d32bdb7ddc10616c3af8f98389f5b9d5ba4d9956f7e27444e1415d",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -61094,8 +60972,8 @@
       "path": "tests/shop-stripe.test.js",
       "title": "shop-stripe.test.js",
       "format": "js",
-      "bytes": 9578,
-      "sha256": "bb2756ee5d321ab75eeede50ed07f2e8bd84f5ee92cf46759aed3b5859088e7a",
+      "bytes": 17002,
+      "sha256": "6e649e30fe1f83d6edfe9df01dd242667f01f9db66cb2105f2ee6226a0205d12",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -62966,8 +62844,8 @@
       "path": "tests/stall-stripe.test.js",
       "title": "stall-stripe.test.js",
       "format": "js",
-      "bytes": 28099,
-      "sha256": "066bb76cacfcc4e656997da1c2ca2de426c38b0a26d8feb76283a5b31ecca286",
+      "bytes": 29291,
+      "sha256": "17b32f4620fd2d9202d8d4a48a5db5ecbf08ca50c968caa2fef96494648c9835",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
