@@ -213,3 +213,18 @@ test("centre: source pins — the extension writes nothing and the shell carries
     fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8")),
     "the page-layer Spark yields while the keeper stands at the centre");
 });
+
+test("centre: the ship's log speaks the record in plain words, and only the record", () => {
+  const empty = centre.shipsLogFor({ sparkRecord: null, wholeRecord: null });
+  assert.equal(empty.length, 1);
+  assert.match(empty[0], /waiting for its keeper/);
+  const lines = centre.shipsLogFor({
+    sparkRecord: { seed: "x", daysSeen: [1, 2, 3], practiceDays: [2], bornCivil: "2026-11-25" },
+    wholeRecord: { cards: { "first-card": "earned", "moon-card": "earned" }, honours: ["ember-cap"], goods: { a: "earned" } },
+    sparkName: "Luor",
+  });
+  assert.match(lines[0], /Luor stands aboard/);
+  assert.match(lines[1], /3 days witnessed — 3 embers banked/);
+  assert.ok(lines.some((l) => /First Card first/.test(l)));
+  assert.ok(lines.some((l) => /ember-cap/i.test(l) || /Ember Cap/.test(l)));
+});

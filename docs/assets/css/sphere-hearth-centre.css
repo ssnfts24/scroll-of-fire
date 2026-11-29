@@ -112,6 +112,19 @@ html.hearth-centre-active [data-inhabitant-driven="1"] {
   margin-top: 0.7rem;
 }
 
+.hearth-centre-log-title {
+  margin: 1rem 0 0.2rem;
+  color: #ffd98f;
+  font-size: 1.02rem;
+  letter-spacing: 0.02em;
+}
+
+.hearth-centre-log {
+  margin: 0.4rem 0 0.2rem;
+  padding-left: 1.1rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 480px) {
   .hearth-centre-controls {
     right: 0.45rem;

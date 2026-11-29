@@ -215,6 +215,44 @@
     });
   }
 
+  /* The ship's log, kept at the lectern (Aaron's adopted
+   * ideas, Nov 29, 2026): the keeper's witnessed days and what
+   * the record holds, in plain words. Read from the record
+   * alone — a surface may show it, nothing here writes it. */
+  function shipsLogFor({ sparkRecord, wholeRecord, sparkName } = {}) {
+    if (!sparkRecord) {
+      return ["The log stands unwritten — the hearth is lit, and waiting for its keeper."];
+    }
+    const lines = [];
+    const kept = validDays(sparkRecord.daysSeen).length;
+    const practiced = validDays(sparkRecord.practiceDays).length;
+    lines.push(`${sparkName || "Your Spark"} stands aboard, crew of this ship.`);
+    lines.push(kept === 1
+      ? "1 day witnessed — 1 ember banked in the fire."
+      : `${kept} days witnessed — ${kept} embers banked in the fire.`);
+    if (practiced) {
+      lines.push(practiced === 1 ? "1 day stood in practice." : `${practiced} days stood in practice.`);
+    }
+    if (sparkRecord.bornCivil) {
+      lines.push(`Aboard since ${String(sparkRecord.bornCivil).slice(0, 10)} — the day this Spark was met.`);
+    }
+    const cards = wholeRecord && wholeRecord.cards ? Object.keys(wholeRecord.cards) : [];
+    if (cards.length) {
+      lines.push(cards.length === 1
+        ? "1 card rests on the lectern — the First Card."
+        : `${cards.length} cards rest on the lectern, the First Card first.`);
+    }
+    const honours = wholeRecord && Array.isArray(wholeRecord.honours) ? wholeRecord.honours : [];
+    if (honours.length) {
+      lines.push(`${honours.length} honour${honours.length === 1 ? "" : "s"} burn at the rim: ${honours.map(plainId).join(", ")}.`);
+    }
+    const goods = wholeRecord && wholeRecord.goods ? Object.keys(wholeRecord.goods) : [];
+    if (goods.length) {
+      lines.push(`${goods.length} carried thing${goods.length === 1 ? "" : "s"} rest at the plate's edge.`);
+    }
+    return lines;
+  }
+
   function moonElementFor(moon, moonsData) {
     const list = Array.isArray(moonsData) ? moonsData : [];
     const rec = list[Number(moon) - 1];
@@ -815,6 +853,36 @@
     return ring;
   }
 
+  /* The crew's stations, designed-in (Aaron's adopted ideas,
+   * Nov 29, 2026): three plain brass posts stand in the room —
+   * the fire's tended post, the lectern post, and the post by
+   * the years' line. They are POPULATED when the team-roster
+   * record build lands; no crew figures stand in this build,
+   * and no fake work is shown aboard. */
+  const STATIONS = Object.freeze([
+    { name: "fire", angle: -0.7, radius: 0.104, label: "The fire post — the Ember's station, when it comes aboard: tending the fire that is the keeper's witnessed days." },
+    { name: "lectern", angle: 2.5, radius: 0.128, label: "The lectern post — the Hearth-Keeper's station: the lectern, the ship's log, and the shelves where the carried things rest." },
+    { name: "years", angle: 3.55, radius: 0.166, label: "The years'-line post — a Crossing friend's station: keeping the line from a day to the same day in other years." },
+  ]);
+
+  function buildStations(THREE) {
+    const posts = new THREE.InstancedMesh(
+      new THREE.CylinderGeometry(0.005, 0.0065, 0.02, 8),
+      lam(THREE, COLORS.brassDark, { metalness: 0.7, roughness: 0.45 }),
+      STATIONS.length
+    );
+    const dummy = new THREE.Object3D();
+    STATIONS.forEach((s, i) => {
+      dummy.position.set(Math.sin(s.angle) * s.radius, PLATE_Y + 0.01, -Math.cos(s.angle) * s.radius);
+      dummy.rotation.set(0, 0, 0);
+      dummy.updateMatrix();
+      posts.setMatrixAt(i, dummy.matrix);
+    });
+    posts.name = "hearth-centre-stations";
+    posts.userData.hearthPick = { kind: "stations" };
+    return posts;
+  }
+
   function disposeObject(obj) {
     if (!obj) return;
     obj.traverse?.((child) => {
@@ -989,6 +1057,7 @@
       if (state.parts.lectern) targets.push(state.parts.lectern);
       if (state.parts.honours) targets.push(state.parts.honours);
       if (state.parts.goods) targets.push(state.parts.goods);
+      if (state.parts.stations) targets.push(state.parts.stations);
       if (!targets.length) return null;
       const hits = context.raycaster.intersectObjects(targets, true);
       if (!hits.length) return null;
@@ -1061,6 +1130,17 @@
           label: "Honour flames",
           title: "Honours",
           summary: `${state.contents.honours.length} honour${state.contents.honours.length === 1 ? "" : "s"} burn at the heart: ${state.contents.honours.map(plainId).join(", ")}.`,
+          position: null,
+        };
+      }
+      if (pickData.kind === "stations") {
+        return {
+          handled: true,
+          type: "hearth-centre-stations",
+          label: "The crew's stations",
+          title: "Stations of the ship",
+          summary: STATIONS.map((s) => s.label).join(" ")
+            + " The posts stand ready; the crew themselves come aboard as they are won in the game, by the record.",
           position: null,
         };
       }
@@ -1203,6 +1283,12 @@
     disposeObject(parts.goods);
     parts.goods = buildGoods(THREE, state.contents);
     if (parts.goods) state.group.add(parts.goods);
+    // The crew's stations stand whether or not the room is
+    // furnished — posts, not people, until the roster lands.
+    if (!parts.stations) {
+      parts.stations = buildStations(THREE);
+      state.group.add(parts.stations);
+    }
     context.requestRender?.();
   }
 
@@ -1279,6 +1365,39 @@
     if (leaveBtn) leaveBtn.hidden = !active;
     const place = doc.getElementById("hearth-centre-place");
     if (place) place.hidden = !active;
+    if (active) refreshPlaceTruth(root);
+  }
+
+  /* The place speaks only what the record says, at the moment
+   * the keeper enters: the ship's log at the lectern, and the
+   * Stall door carrying the count of what the Spark holds —
+   * the living doors' site-side truth. */
+  function refreshPlaceTruth(root) {
+    const doc = root.document;
+    if (!state.contents) {
+      try { readRecords(root); } catch { /* the log says what it can */ }
+    }
+    const logEl = doc.getElementById("hearth-centre-log");
+    if (logEl) {
+      const lines = shipsLogFor({
+        sparkRecord: state.sparkRecord,
+        wholeRecord: state.wholeRecord,
+        sparkName: sparkName(root),
+      });
+      logEl.innerHTML = "";
+      for (const line of lines) {
+        const li = doc.createElement("li");
+        li.textContent = line;
+        logEl.appendChild(li);
+      }
+    }
+    const stallNote = doc.getElementById("hearth-door-stall-note");
+    if (stallNote && state.contents) {
+      const n = state.contents.goods.length;
+      stallNote.textContent = n
+        ? `What your Spark can carry — the shop, kept presence-only. Your Spark already carries ${n} thing${n === 1 ? "" : "s"}.`
+        : "What your Spark can carry — the shop, kept presence-only.";
+    }
   }
 
   /* The Hearth as its own place (Aaron's shape, Nov 29, 2026,
@@ -1301,7 +1420,7 @@
     place.hidden = !state.centreActive;
     place.setAttribute("aria-label", "The Hearth — the inner world at the centre of the Sphere");
     const doors = [
-      { href: "companions.html#spark-stall", label: "The Stall", note: "What your Spark can carry — the shop, kept presence-only." },
+      { href: "companions.html#spark-stall", label: "The Stall", note: "What your Spark can carry — the shop, kept presence-only.", noteId: "hearth-door-stall-note" },
       { href: "downloads.html", label: "Spark. Living Day — the app", note: "The day instrument for your phone; your Spark travels with you." },
       { href: "card-album.html", label: "The Card Album", note: "The cards your Spark carries, the First Card first." },
       { href: "companions.html", label: "Companions", note: "Your Spark's home room on the site." },
@@ -1314,9 +1433,12 @@
       its lectern, the honours that burn here are your record's own.</p>
       <p>From the Hearth you can go out to everything it ties into:</p>
       <ul class="hearth-centre-doors">
-        ${doors.map((d) => `<li><a href="${d.href}">${d.label}<span class="hearth-door-note">${d.note}</span></a></li>`).join("")}
+        ${doors.map((d) => `<li><a href="${d.href}">${d.label}<span class="hearth-door-note"${d.noteId ? ` id="${d.noteId}"` : ""}>${d.note}</span></a></li>`).join("")}
         <li><span class="hearth-door-soon">SPARK! Wake the World — the game<span class="hearth-door-note">On its way — the road is still being woken. Your Spark and its teammates will stand aboard here when it lands.</span></span></li>
-      </ul>`;
+      </ul>
+      <h3 class="hearth-centre-log-title">The ship's log</h3>
+      <p>Kept at the lectern, in plain words — your witnessed days and what your Spark carries, read from your own record.</p>
+      <ul class="hearth-centre-log" id="hearth-centre-log"></ul>`;
     const exit = doc.createElement("button");
     exit.type = "button";
     exit.className = "hearth-centre-btn hearth-centre-exit";
@@ -1453,6 +1575,7 @@
     gildedDaysFor,
     embersFor,
     roomContentsFor,
+    shipsLogFor,
     moonElementFor,
     moonTintHex,
     extension,
