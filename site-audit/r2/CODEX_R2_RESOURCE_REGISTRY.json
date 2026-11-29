@@ -3,10 +3,10 @@
   "purpose": "Development-only registry of every tracked or intended repository file. Not a publication list.",
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
-    "files": 2601,
-    "bytes": 1302852757,
+    "files": 2606,
+    "bytes": 1302966497,
     "byGroup": {
-      "tooling": 381,
+      "tooling": 384,
       "manuscript": 17,
       "unlabelled-image": 21,
       "witness-record": 20,
@@ -25,7 +25,7 @@
       "legacy-asset": 1,
       "site-page": 68,
       "deployed-dev-doc": 64,
-      "site-asset": 754,
+      "site-asset": 756,
       "vendor": 4,
       "site-data": 5,
       "scroll-library": 837,
@@ -35,17 +35,17 @@
       "scripture-source": 15
     },
     "byPublicationEligibility": {
-      "development-only": 425,
+      "development-only": 428,
       "pending-publication-review": 43,
       "restricted-review": 180,
       "protected-immutable": 21,
       "public-unreviewed": 6,
-      "approved-public": 1926
+      "approved-public": 1928
     },
     "byExamination": {
-      "inventoried-only": 2448,
-      "parser-unavailable": 16,
-      "text-extracted": 39,
+      "inventoried-only": 2453,
+      "text-extracted": 54,
+      "no-text-layer-needs-visual-review": 1,
       "archive-listed": 2,
       "structurally-audited": 96
     }
@@ -356,10 +356,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 192,
+        "words": 33734,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260307003018+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -418,10 +426,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 4,
+        "words": 524,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318162939+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "1_Codex_of_Reality/Codex_of_Life_Scroll_FULL.docx"
@@ -579,10 +595,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 55,
+        "words": 5079,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163211+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "1_Codex_of_Reality/Living Laws.docx"
@@ -657,10 +681,15 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 182,
+        "words": 55224,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {}
       }
     },
     {
@@ -684,10 +713,15 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 187,
+        "words": 33540,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {}
       }
     },
     {
@@ -1106,10 +1140,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 2,
+        "words": 602,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163230+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/Master_Proof_Scroll_Updated.docx"
@@ -1227,10 +1269,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 3,
+        "words": 331,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163347+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/Scroll_of_Convergence.docx"
@@ -1317,10 +1367,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 2,
+        "words": 443,
+        "hebrew": true,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163433+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/The_Journey_Scroll.docx",
@@ -1447,10 +1505,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 333,
+        "words": 82978,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318162655+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/🌌 Ahmein — The Final Seal, Becoming Will.docx"
@@ -1512,10 +1578,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 266,
+        "words": 56295,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318162820+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/🜂 888 — The Architect of Becoming.docx"
@@ -1577,10 +1651,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 256,
+        "words": 56914,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318162852+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/🜄 Ainos — The Witness of Echoes.docx"
@@ -1607,10 +1689,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 4,
+        "words": 533,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318162909+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -1682,10 +1772,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 5,
+        "words": 712,
+        "hebrew": false,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318163040+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -1861,10 +1959,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 29,
+        "words": 2732,
+        "hebrew": true,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163419+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -1888,10 +1994,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 1,
+        "words": 158,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163401+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -2697,10 +2811,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "no-text-layer-needs-visual-review",
       "nextAction": "Visual review for personal imagery.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "no-text-layer",
+        "pages": 1,
+        "words": 0,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20250621000923",
+          "Producer": "PyFPDF 1.7.2 http://pyfpdf.googlecode.com/"
+        }
       }
     },
     {
@@ -6788,8 +6910,8 @@
       "path": "docs/assets/css/living-time-sphere.css",
       "title": "living-time-sphere.css",
       "format": "css",
-      "bytes": 131341,
-      "sha256": "83e4c6171a59ae61e57af7a009ee63b0576fb7baffcb1613e48b1c40f7183a4a",
+      "bytes": 131410,
+      "sha256": "94a3fc1b76c38ab2bac93af492ee89936094cb8d09a980dd6e6c2bcfb6ddfb9d",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -7364,8 +7486,8 @@
       "path": "docs/assets/css/spark-companion.css",
       "title": "spark-companion.css",
       "format": "css",
-      "bytes": 39626,
-      "sha256": "75b807ca3e15c745cddc3f8459177452b2a1eb3de5e2611a56a3e10574df865a",
+      "bytes": 39917,
+      "sha256": "63e9920b781564348a6e0ff6dbc2d6fcf4f3695c3cc6b3b3da4f26987e2abb6d",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -7580,8 +7702,8 @@
       "path": "docs/assets/css/sphere-armillary.css",
       "title": "sphere-armillary.css",
       "format": "css",
-      "bytes": 52055,
-      "sha256": "9bbe801bbe96d1b4928bd63333384429db1cc485d18cc6260a296a51eeb06d43",
+      "bytes": 54824,
+      "sha256": "f6b3c2a40b3c5e70af983da53b20b59dfcb3bd96eed596861d60340b4af6e6df",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -7700,8 +7822,8 @@
       "path": "docs/assets/css/sphere-evolution-opening.css",
       "title": "sphere-evolution-opening.css",
       "format": "css",
-      "bytes": 9427,
-      "sha256": "f60a004084c27a4c7c94ca17fc39e4f3a2979b04105ac1bcd0d8dac40fcc6c27",
+      "bytes": 10293,
+      "sha256": "27a5f393e8dc176dc3b7ef198eaeaf65903c1dac58c83e9365aab46ce0de7997",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -8300,8 +8422,8 @@
       "path": "docs/assets/data/codex-updates.json",
       "title": "codex-updates.json",
       "format": "json",
-      "bytes": 218115,
-      "sha256": "58b8b5874704a41c9cb2061ef61db543c0c2e804960eaad9695a9e321166904a",
+      "bytes": 220903,
+      "sha256": "5b27de2000b0b202593ab1caa8717467ba2cfae76a5e527d7ec9182ce192afcd",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -8541,7 +8663,7 @@
       "title": "page-registry.json",
       "format": "json",
       "bytes": 469783,
-      "sha256": "9e5f67630c0e8fe8ce5a85109e1a6d74355e1e7bab71b28d8d95d098e17f0d3d",
+      "sha256": "2cf10438404e40e1c3a5988d1e07d1b2577bdae90a634f97811433afdcb9d23a",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18070,8 +18192,8 @@
       "path": "docs/assets/js/spark-companion.js",
       "title": "spark-companion.js",
       "format": "js",
-      "bytes": 150117,
-      "sha256": "ee3703266e9b9d4f4161f5a05da46d9bf9065dc384f18006456a5da3ac69b2b8",
+      "bytes": 151817,
+      "sha256": "3c537117fa96462791c7003127ba101c2b5518dee23f3a23661b0ae9323587e3",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18094,8 +18216,8 @@
       "path": "docs/assets/js/spark-companions-page.js",
       "title": "spark-companions-page.js",
       "format": "js",
-      "bytes": 26819,
-      "sha256": "0758ed21c41c8118b466d6583717c1be5fd6c7a3b8351290267365082c9396d3",
+      "bytes": 27562,
+      "sha256": "79daf6167591b6b05c9064b0fd6ad6c2161d422fd8c3406fbd31fd6c52daaf13",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18502,8 +18624,8 @@
       "path": "docs/assets/js/spark-voice.js",
       "title": "spark-voice.js",
       "format": "js",
-      "bytes": 25543,
-      "sha256": "bd6a1b3e76898488465d10e503b4cce4568fa2053fe6076819363ca9264ae7db",
+      "bytes": 28217,
+      "sha256": "16f686347286db5db5c8d05a6a88fd730f271c7d7a7014a65a61fb80fcc95ae1",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18522,12 +18644,60 @@
       "nextAction": "Functionality audit in R2-03/R2-06."
     },
     {
+      "id": "r2:docs-assets-js-spark-whole-record-link-js-698ac6",
+      "path": "docs/assets/js/spark-whole-record-link.js",
+      "title": "spark-whole-record-link.js",
+      "format": "js",
+      "bytes": 9020,
+      "sha256": "b6ca321b186173d9c0a8c5bfcfe54b20611f766cca217097b9b569aaf22d4d40",
+      "group": "site-asset",
+      "role": "Runtime stylesheet, script, data or image",
+      "deployed": true,
+      "publicUrl": "https://codexofreality.org/assets/js/spark-whole-record-link.js",
+      "publicationEligibility": "approved-public",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Functionality audit in R2-03/R2-06."
+    },
+    {
+      "id": "r2:docs-assets-js-spark-whole-record-js-3db566",
+      "path": "docs/assets/js/spark-whole-record.js",
+      "title": "spark-whole-record.js",
+      "format": "js",
+      "bytes": 37441,
+      "sha256": "0d5563d2709442f247ed17cd9c0a06d0cce1e4c05e1dd2e111fdb6b351464321",
+      "group": "site-asset",
+      "role": "Runtime stylesheet, script, data or image",
+      "deployed": true,
+      "publicUrl": "https://codexofreality.org/assets/js/spark-whole-record.js",
+      "publicationEligibility": "approved-public",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Functionality audit in R2-03/R2-06."
+    },
+    {
       "id": "r2:docs-assets-js-sphere-ambient-js-c537de",
       "path": "docs/assets/js/sphere-ambient.js",
       "title": "sphere-ambient.js",
       "format": "js",
-      "bytes": 9848,
-      "sha256": "4cce2f1c3b7f1c3353dde410c11be4131fb9534bcaa1561714a2a6fc363a0ba5",
+      "bytes": 10330,
+      "sha256": "7d28659d00d3904a539a5a25128762bd0c661c283ca406f03f7a44b17ecc5371",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18598,8 +18768,8 @@
       "path": "docs/assets/js/sphere-companion-layer.js",
       "title": "sphere-companion-layer.js",
       "format": "js",
-      "bytes": 43081,
-      "sha256": "812db51730755ff2961512f8e60f616316166f38fa3f2681f48de1833bde30be",
+      "bytes": 43996,
+      "sha256": "2641067b17519e7e05d075d74ffb90e188b2393246b4f0969bafeccda86b8858",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18694,8 +18864,8 @@
       "path": "docs/assets/js/sphere-evolution-opening.js",
       "title": "sphere-evolution-opening.js",
       "format": "js",
-      "bytes": 45634,
-      "sha256": "7cb9dee2ec8df02cce0fd5c7408f4bf8238eed692a621ddfefd8bd1c497a78cb",
+      "bytes": 46198,
+      "sha256": "6a3b287ebaba6afbd9baf814b3a0a9e99a1e8ad133d1b137845899df0370eefe",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18814,8 +18984,8 @@
       "path": "docs/assets/js/sphere-play.js",
       "title": "sphere-play.js",
       "format": "js",
-      "bytes": 35920,
-      "sha256": "2193bbb9d60c3b68688019b7899171c76608f3e0464dfd4de1dbfd3a3eec7857",
+      "bytes": 36455,
+      "sha256": "60939c795dea6bdf84a665d0427cbf64fce35a3b57b0faae9912f44dac2b6275",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18958,8 +19128,8 @@
       "path": "docs/assets/js/sphere-spark.js",
       "title": "sphere-spark.js",
       "format": "js",
-      "bytes": 88740,
-      "sha256": "cf55849b5c74ad4b36bc631c074dc119b2e74cf0c1824d2e745a8a1ec1ccd159",
+      "bytes": 88951,
+      "sha256": "2e560a1c3b6f98c104a3088d6084fd62e8769fc19491c2175e696515b874c7e3",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24286,8 +24456,8 @@
       "path": "docs/assets/media/theory-hub-explainer.mp4",
       "title": "theory-hub-explainer.mp4",
       "format": "mp4",
-      "bytes": 6408402,
-      "sha256": "7fd39c10fdfad8fbf19110e14ae68a5b1f83d3263c49be865671f44274f2bc82",
+      "bytes": 6411138,
+      "sha256": "c20ce25154d8847eefa56afdc4d17bf32b5807390cf9f79b9aa7446f893bcca4",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24767,7 +24937,7 @@
       "title": "manifest.json",
       "format": "json",
       "bytes": 2917,
-      "sha256": "0640a9df0b0e816b01310c418577dbcb7fe924a6f0c335a93e6e1e41f97ffbc1",
+      "sha256": "77e5d588382c3e85bb4fd16ac6d03515b3c668a7dad28d284478e46dd8c38f8a",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24790,8 +24960,8 @@
       "path": "docs/assets/search/pages.json",
       "title": "pages.json",
       "format": "json",
-      "bytes": 1684217,
-      "sha256": "b721bceddfaa3a88abc8cced5d48a4e002d36c0e6b092b7b542a26c457faafd0",
+      "bytes": 1689916,
+      "sha256": "5ef2f59ca2234880c23f4c15a54d8b09cd5bcee0ea43367afee252eb87bb1e82",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -25090,8 +25260,8 @@
       "path": "docs/codex-white-paper.html",
       "title": "The Codex of Reality and the Living Sphere — A White Paper",
       "format": "html",
-      "bytes": 147221,
-      "sha256": "19f5b786162be97f31b613a5689acf543b1b903c2a026865facaab02eb77acff",
+      "bytes": 147682,
+      "sha256": "9cdadb31df11bac0dc7a699b304e9aaf552653433fd6ff286146d01b65dc53a1",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -25114,8 +25284,8 @@
       "path": "docs/companions.html",
       "title": "Companions",
       "format": "html",
-      "bytes": 29934,
-      "sha256": "590b500657f923b7175b6adc4e1c57c721c7cef8b53643179b899eb8e8f586a8",
+      "bytes": 33313,
+      "sha256": "895bb2efb0057ca6a37663e93db5d91d8026fd174faf74504f39008c4e9607cf",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -25810,8 +25980,8 @@
       "path": "docs/index.html",
       "title": "Homepage",
       "format": "html",
-      "bytes": 143450,
-      "sha256": "96e2e9b8bafca1ba111cc5946494d821e1d8120df265543740ebc983a88bb091",
+      "bytes": 143358,
+      "sha256": "a95ed10e367ac6679085f2d5ca9cbc74044830492155e915e475e0822b9c2413",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -25930,8 +26100,8 @@
       "path": "docs/living-time-sphere.html",
       "title": "Living Time Sphere",
       "format": "html",
-      "bytes": 135408,
-      "sha256": "bdfe6378c52b71b2ff872cedcafc2c8400274af821325e3dc42d41cef7285c87",
+      "bytes": 135410,
+      "sha256": "551a132ffff6e984decd6e2eb4c09b34a1d9ac27fd89f84d58e1b6e6b4fe9946",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -26002,8 +26172,8 @@
       "path": "docs/methods.html",
       "title": "How the Sphere Knows — Methods",
       "format": "html",
-      "bytes": 18185,
-      "sha256": "65cbaa8128cf8fb8027a668bb52ee262a6e72a8442c90a9216652da33bd269d1",
+      "bytes": 18373,
+      "sha256": "f5d7e695399dbff19458658daa2f7ce48d8b4812a5d3f2bc3672d16bcf7a1db2",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -52664,8 +52834,8 @@
       "path": "docs/theory.html",
       "title": "Theory Hub",
       "format": "html",
-      "bytes": 35767,
-      "sha256": "1702d91c002e7e2c19654a2fad9668c8856516a014b2c3c7ede3e7d47a2faece",
+      "bytes": 36544,
+      "sha256": "bfb0cc39788e9a0d91ed9b8f0d4963757598b45c08569c24c3f2f2c2ea54b520",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -53576,8 +53746,8 @@
       "path": "docs/witness.html",
       "title": "Witness",
       "format": "html",
-      "bytes": 74786,
-      "sha256": "9cfaa6195aefaa0d67b4f63ca4585bf090c7425162767122750bc749d3cf1ea0",
+      "bytes": 77258,
+      "sha256": "c2d61580396f61e442f52f5b6dad5d5db6cb5026212e102f6a5a8dbf95cdf4f1",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -55981,7 +56151,7 @@
       "title": "site-master-inventory.json",
       "format": "json",
       "bytes": 747562,
-      "sha256": "d4a30ea18204f3d4921ddd24bd2f9469dfee9c6dd111af8d98df368fc384e744",
+      "sha256": "1e421b63c81ecf0c159522803097a2fcc94cc8d2fba986e8c88a1980bb9731e5",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -57324,8 +57494,8 @@
       "path": "tests/episode-library.test.js",
       "title": "episode-library.test.js",
       "format": "js",
-      "bytes": 20678,
-      "sha256": "b2c74cca90d0b7817d857b90c9e149611f8460726c0944e4159ea5d5d07969f1",
+      "bytes": 20988,
+      "sha256": "020759fdceb70d2f0d74c4876ffa5547c3035ab8aef52be148f31b053918fcbb",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -57373,7 +57543,7 @@
       "title": "page-weight-budget.json",
       "format": "json",
       "bytes": 3821,
-      "sha256": "5f87a922c5be79316abd9ed6b55fa121c38179b8f983696c6fb85ace930b5a73",
+      "sha256": "71a1075fc4ca0a15ce7e43f18a7c6853fa6cdd509b54a5227e7517bd1fb828d8",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -57468,8 +57638,8 @@
       "path": "tests/front-door-surfaces.test.js",
       "title": "front-door-surfaces.test.js",
       "format": "js",
-      "bytes": 5482,
-      "sha256": "930ba3c873a6fb1541b43a6898385ef8139544d54420d996e5d45a8955314990",
+      "bytes": 5472,
+      "sha256": "64309d108e19ef874ad11ff0d172e1fe6f468432b6d29f3756c3dfa8725e7e0a",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -61880,6 +62050,30 @@
       "nextAction": "Keep green."
     },
     {
+      "id": "r2:tests-spark-whole-record-test-js-14e349",
+      "path": "tests/spark-whole-record.test.js",
+      "title": "spark-whole-record.test.js",
+      "format": "js",
+      "bytes": 18026,
+      "sha256": "c94bf89c04da218863bfe530f97d2876a41f32992021f46bb02f47a83f8af546",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
       "id": "r2:tests-sphere-ambient-test-js-5d00dd",
       "path": "tests/sphere-ambient.test.js",
       "title": "sphere-ambient.test.js",
@@ -61957,7 +62151,31 @@
       "title": "sphere-chip-midnight.test.js",
       "format": "js",
       "bytes": 10581,
-      "sha256": "c8543e32d093f1af7e5811a6fbc73d37232b9412b42afee33d2b3f5c372a6f82",
+      "sha256": "2356da63edc1bf30f335abdb4adb375900e29b99eb635901d08c078dcb6f8556",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
+      "id": "r2:tests-sphere-day-align-test-js-d7edbc",
+      "path": "tests/sphere-day-align.test.js",
+      "title": "sphere-day-align.test.js",
+      "format": "js",
+      "bytes": 9636,
+      "sha256": "d876fa74ed37fc5d5576aa4747d31026338a8a331399805855ef978372431ec4",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -62340,8 +62558,8 @@
       "path": "tests/sphere-mobile-stage.test.js",
       "title": "sphere-mobile-stage.test.js",
       "format": "js",
-      "bytes": 3686,
-      "sha256": "d6d3327d5fa42dea0794cf0d740d5112e6b4e11fbd767891aed995349ac95f96",
+      "bytes": 4593,
+      "sha256": "7f7341ddd292feb564df276e8971d680c5dd35f47a1cd458d7859dc02f4b7c34",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -62366,6 +62584,30 @@
       "format": "js",
       "bytes": 2158,
       "sha256": "8144cb432625eded4f9fd1457e450f87eddbbee19763747b5aa2eb1a90cda2f5",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
+      "id": "r2:tests-sphere-page-layout-fit-test-js-f1c530",
+      "path": "tests/sphere-page-layout-fit.test.js",
+      "title": "sphere-page-layout-fit.test.js",
+      "format": "js",
+      "bytes": 7936,
+      "sha256": "a4f57d96a8115586ca5d1ca225b129eadf3fd9463d66b943b877725f2690fe76",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -62412,8 +62654,8 @@
       "path": "tests/sphere-play.test.js",
       "title": "sphere-play.test.js",
       "format": "js",
-      "bytes": 4849,
-      "sha256": "fbd71206a51015c83eb3be7d9a09095d6550baa0240501a9e18581bc181df176",
+      "bytes": 4955,
+      "sha256": "628be106ca7e3978578b15e859c836fc2502c534eda0936ff9cb77f8a5b25bee",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -62844,8 +63086,8 @@
       "path": "tests/story-map-sphere-link.test.js",
       "title": "story-map-sphere-link.test.js",
       "format": "js",
-      "bytes": 27594,
-      "sha256": "f75aff19adcda01bce8ef043fe76c3105725d22dd716f47e32ed5b574017497b",
+      "bytes": 27733,
+      "sha256": "5f4bd4fed574e8453afe688cc94e1bc10ae21775919c12d9257143fa939291dd",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
