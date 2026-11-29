@@ -222,8 +222,8 @@
     {
       "id": "account",
       "path": "account.html",
-      "title": "Your Account — Not Yet Open | Codex of Reality",
-      "description": "Accounts for the Codex of Reality are built but not yet open. When they open, one account will link Spark. Living Day and this site — and the account will never hold your Spark's identity, which stays with your Spark, on your device.",
+      "title": "Your Account | Codex of Reality",
+      "description": "One account links Spark. Living Day and this site. Your account holds your email and a sealed copy of your Spark's carried things — sealed means this server cannot read them. Your Spark itself lives on your devices, as it always has.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -247,7 +247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:82fbedd02eb0",
+      "content_version": "sha256:2191271d31a6",
       "maintenance_status": "active"
     },
     {
@@ -730,7 +730,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7c1862578ba0",
+      "content_version": "sha256:748e49c18291",
       "maintenance_status": "active"
     },
     {

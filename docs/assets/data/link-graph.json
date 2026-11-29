@@ -253,7 +253,7 @@
    "inTotal": 1
   },
   "account.html": {
-   "title": "Your Account — Not Yet Open",
+   "title": "Your Account",
    "area": "codex",
    "out": [
     {
@@ -800,7 +800,7 @@
     },
     {
      "path": "account.html",
-     "title": "Your Account — Not Yet Open",
+     "title": "Your Account",
      "area": "codex"
     }
    ],
@@ -1739,7 +1739,7 @@
     },
     {
      "path": "account.html",
-     "title": "Your Account — Not Yet Open",
+     "title": "Your Account",
      "area": "codex"
     }
    ],
