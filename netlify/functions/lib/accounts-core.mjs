@@ -451,7 +451,18 @@ export async function pushLines(store, accountId, lines) {
       refused.push({ address: line.address, reason: "line-id-mismatch" });
       continue;
     }
-    if (isChildMarked(line.value)) {
+    /* Sealed lines (Account-Carried Travel, design §3.2):
+     * the value is an envelope this door cannot open, so
+     * the value-shape child check cannot read it — for
+     * sealed lines the fence stands on the surfaces, where
+     * the data is visible and child-marked records are
+     * refused before dealing. The lineId check above still
+     * binds the envelope whole: a tampered seal fails it,
+     * exactly as a tampered value does. */
+    const sealed = line.value && typeof line.value === "object"
+      && !Array.isArray(line.value)
+      && line.value.sealed === "v1" && typeof line.value.ct === "string";
+    if (!sealed && isChildMarked(line.value)) {
       refused.push({ address: line.address, reason: "child-record-never-syncs" });
       continue;
     }
