@@ -19,7 +19,11 @@
  * POST { action: "checkout", item, passport,
  * successUrl, cancelUrl } creates a session for one
  * catalogue good and answers its hosted URL. Return
- * addresses must be the site's own.
+ * addresses must be the site's own. Since the basket
+ * (Nov 29, 2026) the same action also takes `items` —
+ * the whole basket — and creates ONE session with a
+ * line item per good; the webhook then records one
+ * order naming every good in it.
  *
  * POST { action: "fulfilment", sessionId } answers
  * the keeper's returning page: the recorded order for
@@ -142,7 +146,7 @@ export default async function handler(req) {
   if (body.action === "checkout") {
     const session = await createStallCheckout({
       env, transport: fetchTransport, catalogue,
-      item: body.item, passport: body.passport,
+      item: body.item, items: body.items, passport: body.passport,
       successUrl: body.successUrl, cancelUrl: body.cancelUrl,
       siteOrigin: origin,
     });
