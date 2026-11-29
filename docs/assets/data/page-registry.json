@@ -1291,6 +1291,7 @@
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "garden.html",
         "genesis-oracle.html",
@@ -1333,7 +1334,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b68386558b59",
+      "content_version": "sha256:d70e4eedf839",
       "maintenance_status": "active"
     },
     {
@@ -12845,7 +12846,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:37749bad5064",
+      "content_version": "sha256:6976a1fed844",
       "maintenance_status": "active"
     }
   ]

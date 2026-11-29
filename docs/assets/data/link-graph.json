@@ -973,13 +973,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "map.html",
      "title": "The Traveller's Map",
      "area": "systems"
     }
    ],
    "outTotal": 0,
-   "inTotal": 3
+   "inTotal": 4
   },
   "equinox-passage.html": {
    "title": "Equinox Passage — The 13 Moons Remnant Living Time Observatory",
@@ -1696,9 +1701,9 @@
      "area": "artifacts"
     },
     {
-     "path": "scripture/index.html",
-     "title": "Genesis & Exodus Scripture",
-     "area": "scroll-scripture"
+     "path": "episodes.html",
+     "title": "The Episode Library",
+     "area": "living-time"
     }
    ],
    "in": [
@@ -1738,7 +1743,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 28,
+   "outTotal": 29,
    "inTotal": 7
   },
   "install.html": {
