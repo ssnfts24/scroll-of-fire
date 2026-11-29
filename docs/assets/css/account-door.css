@@ -1,0 +1,46 @@
+/* The account door strip's styles (Nov 29, 2026), carried only by
+ * the pages that carry the strip — the homepage and Companions —
+ * so the other pages that load the living layer do not pay for
+ * them (the page-weight diet). */
+
+/* ------------------------------------------------------------------ */
+/* The account door strip (Nov 29, 2026): a plain, visible           */
+/* "Your Account" entry standing in the top area of the page, right  */
+/* under the travel bar — Aaron judged the footer-only signpost      */
+/* not clear enough. It lives OUTSIDE the pinned travel bar, whose   */
+/* ten anchors the nav census counts exactly.                        */
+/* ------------------------------------------------------------------ */
+
+.account-door-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px;
+}
+.account-door-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--lnav-gold, #d9a441);
+  border-radius: 999px;
+  color: var(--lnav-gold, #d9a441);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.account-door-link:hover,
+.account-door-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.account-door-note {
+  color: var(--living-dim, #a7b0c6);
+  font-size: 0.92rem;
+}
+
+/* ------------------------------------------------------------------ */

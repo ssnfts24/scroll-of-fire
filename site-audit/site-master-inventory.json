@@ -8,13 +8,12 @@
     "catalogEntries": 80,
     "issueCounts": {
       "no-global-navigation": 81,
-      "not-linked-directly-from-homepage": 31,
       "deployed-but-unlinked": 65,
-      "unreachable-from-homepage": 6,
+      "unreachable-from-homepage": 2,
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
-      "reachable-only-through-atlas": 1
+      "not-linked-directly-from-homepage": 11
     }
   },
   "resources": [
@@ -56,15 +55,14 @@
         "path": "ab.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -180,15 +178,13 @@
         "path": "aiyanas-world.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "not-linked-directly-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "alignment-ledger",
@@ -219,15 +215,14 @@
         "path": "alignment-ledger.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -260,15 +255,14 @@
         "path": "card-album.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -354,10 +348,10 @@
         "path": "scroll/editorial.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 114,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 113,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -559,15 +553,14 @@
         "path": "codex-guide.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -604,15 +597,14 @@
         "path": "codex-white-paper.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 6,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -630,6 +622,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "aiyanas-world.html",
         "card-album.html",
         "downloads.html",
@@ -1298,15 +1291,13 @@
         "path": "account.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "unreachable-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "docs:aiyana-dashboard.html",
@@ -1328,15 +1319,13 @@
         "path": "aiyana-dashboard.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "unreachable-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "docs:assets/data/downloads-archive.html",
@@ -1919,14 +1908,13 @@
         "path": "caravan.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "unreachable-from-homepage",
         "compatibility-redirect-page"
       ]
     },
@@ -2171,34 +2159,53 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "ab.html",
         "about-aaron.html",
+        "account.html",
+        "aiyana-dashboard.html",
+        "aiyanas-world.html",
+        "alignment-ledger.html",
+        "caravan.html",
+        "card-album.html",
         "circle.html",
         "claims-atlas.html",
         "codex-atlas.html",
+        "codex-guide.html",
+        "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
         "episodes.html",
+        "equinox-passage.html",
         "ethics.html",
         "garden.html",
+        "genesis-5-timeline.html",
         "genesis-oracle.html",
         "glossary.html",
+        "glyphs.html",
         "guide.html",
+        "how-buying-works.html",
         "hub.html",
         "install.html",
         "invoke.html",
         "lab.html",
         "ledger.html",
         "living-time-sphere.html",
+        "map.html",
+        "methods.html",
+        "micro.html",
         "moons.html",
+        "one-word.html",
+        "practices.html",
+        "privacy-policy.html",
+        "provenance.html",
         "read-your-own-day.html",
-        "scripture/index.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-        "scroll/editorial.html",
         "scroll/index.html",
         "scroll/lexicon.html",
-        "scroll/search.html",
+        "search.html",
         "shop.html",
+        "spark-echo.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -2209,6 +2216,8 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
+        "timeline.html",
+        "witness-method.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -2401,15 +2410,13 @@
         "path": "privacy-policy.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "unreachable-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "docs:reports/codex-advanced-rebuild-audit-2026-07-31.md",
@@ -2713,8 +2720,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 101,
         "pagesWithNavLinkToIt": 102
       },
@@ -2801,8 +2808,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -2889,8 +2896,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -2977,8 +2984,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3065,8 +3072,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3153,8 +3160,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3241,8 +3248,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3329,8 +3336,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3417,8 +3424,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3505,8 +3512,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3593,8 +3600,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3681,8 +3688,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3769,8 +3776,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3857,8 +3864,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -3945,8 +3952,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4033,8 +4040,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4121,8 +4128,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4209,8 +4216,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4297,8 +4304,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4385,8 +4392,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4473,8 +4480,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4561,8 +4568,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4649,8 +4656,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4737,8 +4744,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4825,8 +4832,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -4913,8 +4920,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5001,8 +5008,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5089,8 +5096,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5177,8 +5184,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5265,8 +5272,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5353,8 +5360,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5441,8 +5448,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5529,8 +5536,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5617,8 +5624,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5705,8 +5712,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5793,8 +5800,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5881,8 +5888,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -5969,8 +5976,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -6057,8 +6064,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -6145,8 +6152,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 40,
         "pagesWithNavLinkToIt": 0
       },
@@ -6243,8 +6250,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 101,
         "pagesWithNavLinkToIt": 102
       },
@@ -6341,8 +6348,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 52,
         "pagesWithNavLinkToIt": 0
       },
@@ -6439,8 +6446,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -6537,8 +6544,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 51,
         "pagesWithNavLinkToIt": 0
       },
@@ -6733,8 +6740,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -6831,8 +6838,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -6929,8 +6936,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7027,8 +7034,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7125,8 +7132,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7223,8 +7230,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7321,8 +7328,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7419,8 +7426,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7517,8 +7524,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7615,8 +7622,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 51,
         "pagesWithNavLinkToIt": 0
       },
@@ -7713,8 +7720,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7811,8 +7818,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -7909,8 +7916,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8007,8 +8014,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8105,8 +8112,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8203,8 +8210,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8301,8 +8308,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8399,8 +8406,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8497,8 +8504,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8595,8 +8602,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8693,8 +8700,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8791,8 +8798,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8889,8 +8896,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -8987,8 +8994,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9085,8 +9092,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9183,8 +9190,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9281,8 +9288,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9379,8 +9386,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9477,8 +9484,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9575,8 +9582,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9673,8 +9680,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9771,8 +9778,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9869,8 +9876,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -9967,8 +9974,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10065,8 +10072,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10163,8 +10170,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10261,8 +10268,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10359,8 +10366,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10457,8 +10464,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10555,8 +10562,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10653,8 +10660,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10751,8 +10758,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10849,8 +10856,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -10947,8 +10954,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 50,
         "pagesWithNavLinkToIt": 0
       },
@@ -11045,8 +11052,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 51,
         "pagesWithNavLinkToIt": 0
       },
@@ -13145,15 +13152,14 @@
         "path": "equinox-passage.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 5,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13294,15 +13300,14 @@
         "path": "genesis-5-timeline.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13501,15 +13506,14 @@
         "path": "glyphs.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13646,15 +13650,14 @@
         "path": "how-buying-works.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14005,15 +14008,14 @@
         "path": "methods.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14055,15 +14057,14 @@
         "path": "micro.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14209,15 +14210,14 @@
         "path": "one-word.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14307,15 +14307,14 @@
         "path": "timeline.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14366,15 +14365,14 @@
         "path": "practices.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 6,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14418,15 +14416,14 @@
         "path": "provenance.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14813,7 +14810,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (287 files)",
+      "title": "tests/ (288 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19009,10 +19006,10 @@
         "path": "scripture/index.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 106,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 105,
         "pagesWithNavLinkToIt": 102
       },
       "issues": []
@@ -19238,10 +19235,10 @@
         "path": "scroll/search.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 114,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 113,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -19381,15 +19378,14 @@
         "path": "search.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 6,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -19423,16 +19419,14 @@
         "path": "spark-echo.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -20326,15 +20320,14 @@
         "path": "map.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -20457,15 +20450,14 @@
         "path": "witness-method.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {

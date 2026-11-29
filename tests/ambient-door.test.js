@@ -71,7 +71,7 @@ test("the door invites, and every door below keeps its place", () => {
   assert.match(door, /href="#home-sphere-observatory"/, "Sit with the Sphere here");
   for (const needle of [
     'id="home-title"',
-    'id="front-door"',
+    'id="site-menu"',
     'id="living-activity"',
     'id="home-sphere-observatory"',
     'id="living-phone-app"'

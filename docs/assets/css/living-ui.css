@@ -689,84 +689,12 @@ html[data-codex-motion="off"] body.living-ui main :is(
   scale: none;
 }
 
-/* ------------------------------------------------------------------ */
-/* The account door strip (Nov 29, 2026): a plain, visible           */
-/* "Your Account" entry standing in the top area of the page, right  */
-/* under the travel bar — Aaron judged the footer-only signpost      */
-/* not clear enough. It lives OUTSIDE the pinned travel bar, whose   */
-/* ten anchors the nav census counts exactly.                        */
-/* ------------------------------------------------------------------ */
-
-.account-door-strip {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 8px 16px;
-}
-.account-door-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 18px;
-  border: 1px solid var(--lnav-gold, #d9a441);
-  border-radius: 999px;
-  color: var(--lnav-gold, #d9a441);
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-.account-door-link:hover,
-.account-door-link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-.account-door-note {
-  color: var(--living-dim, #a7b0c6);
-  font-size: 0.92rem;
-}
 
 /* ------------------------------------------------------------------ */
-/* The governing menu (Nov 29, 2026): the homepage's own menu into   */
-/* every page on the site — grouped, plain, and obvious on a phone.  */
-/* ------------------------------------------------------------------ */
+/* The account door strip's styles live in account-door.css, and
+ * the governing menu's in home.css — each carried only by the
+ * pages that show them (the page-weight diet, Nov 29, 2026). */
 
-.home-menu-groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px 28px;
-  margin-top: 18px;
-}
-.home-menu-group h3 {
-  margin: 0 0 6px;
-  color: var(--lnav-gold, #d9a441);
-  font-size: 1.02rem;
-}
-.home-menu-group ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.home-menu-group a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 6px 2px;
-  color: inherit;
-  text-decoration: none;
-  border-bottom: 1px solid rgba(167, 176, 198, 0.16);
-}
-.home-menu-group a:hover,
-.home-menu-group a:focus-visible {
-  color: var(--lnav-gold, #d9a441);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-/* ------------------------------------------------------------------ */
 /* Reduced motion: the layer rests                                     */
 /* ------------------------------------------------------------------ */
 

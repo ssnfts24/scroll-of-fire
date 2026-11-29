@@ -5,7 +5,9 @@
  * day whole in one welcome line, one clear action (Enter the Sphere)
  * with every door still working, the Spark at its station with no
  * bubble, memory drawn only from the homepage's own existing records,
- * and the generated front-door block untouched. */
+ * and the generated front-door block's ground respected — the block
+ * itself is gone since Aaron's declutter (Nov 29, 2026), and the pin
+ * below holds that line. */
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -67,13 +69,14 @@ test("motion has a still twin", () => {
   assert.ok(css.includes("@media (prefers-reduced-motion: reduce)"), "the still design stands whole");
 });
 
-test("the generated front-door block is pipeline-owned and untouched", () => {
-  const start = html.indexOf("<!-- site-catalog:front-door:start -->");
-  const end = html.indexOf("<!-- site-catalog:front-door:end -->");
-  assert.ok(start > -1 && end > start, "the generated block still stands");
-  const block = html.slice(start, end);
-  assert.ok(!block.includes("home-living-look") && !block.includes("data-ll-") && !block.includes("ll-spark") && !block.includes("ll-day-line"), "no Living Look edits inside the generated block");
-  assert.ok(block.includes('id="front-door"'), "the Front Door section keeps its place");
+test("the generated front-door block is gone, and its ground stays the layer's no-place", () => {
+  // Aaron's declutter (Nov 29, 2026) removed the generated block
+  // and its splice; the Living Look layer never stood there and
+  // does not stand where it was.
+  assert.ok(!html.includes("site-catalog:front-door"), "no front-door markers on the homepage");
+  assert.ok(!html.includes('id="front-door"'), "no front-door section on the homepage");
+  const gen = read("scripts/build-site-catalog.mjs");
+  assert.ok(!gen.includes('replaceBlock(html, "front-door"'), "the generator carries no front-door splice");
 });
 
 test("no protected R1.7 file is the layer's business", () => {

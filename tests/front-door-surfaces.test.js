@@ -12,6 +12,16 @@
  * light thread out (§n), and the keeper's one-tap share (§d) on
  * the Observatory, which must capture through the renderer's own
  * exportPng route and must never reach the network.
+ *
+ * Nov 29, 2026 (Aaron's declutter): the generated front-door
+ * block itself is gone from the homepage — the governing menu
+ * replaced it. The surfaces this file pins were re-homed, not
+ * dropped: the three hungers' roads stand in the menu, and the
+ * promises, the farm honesty, the children's fence, and the
+ * light thread stand at the menu's foot. The pins below follow
+ * them there, and one new pin holds the door shut: no
+ * front-door block, and no generator splice that could
+ * resurrect one.
  */
 
 const assert = require("node:assert/strict");
@@ -28,19 +38,23 @@ const SPHERE_HTML = read("docs/living-time-sphere.html");
 const SHARE_JS = read("docs/assets/js/front-door-share.js");
 
 function frontDoorSection() {
-  const start = HTML.indexOf('id="front-door"');
-  assert.ok(start >= 0, "front door section exists");
-  const end = HTML.indexOf("<!-- site-catalog:front-door:end -->", start);
-  assert.ok(end > start, "front door section ends");
+  // The menu section is the door's heir: its roads above, its
+  // promises and honest notes at its foot.
+  const start = HTML.indexOf('id="site-menu"');
+  assert.ok(start >= 0, "the governing menu stands on the homepage");
+  const end = HTML.indexOf("</section>", start);
+  assert.ok(end > start, "the menu section ends");
   return HTML.slice(start, end);
 }
 
-test("the sorting offers three hungers, each landing on its first gift", () => {
+test("the sorting's three hungers land on their first gifts from the menu", () => {
   const section = frontDoorSection();
-  assert.match(section, /front-door-sorting/);
-  assert.match(section, /<a class="front-door-card" href="living-time-sphere\.html"><strong>Curious<\/strong>/);
-  assert.match(section, /<a class="front-door-card" href="garden\.html"><strong>Gardening<\/strong>/);
-  assert.match(section, /<a class="front-door-card" href="companions\.html"><strong>With children<\/strong>/);
+  // Curious -> the Sphere; Gardening -> the Pattern Garden;
+  // With children -> Companions. The menu names the rooms
+  // themselves now; the roads are the same roads.
+  assert.match(section, /<a href="living-time-sphere\.html">The Sphere<\/a>/);
+  assert.match(section, /<a href="garden\.html">The Pattern Garden<\/a>/);
+  assert.match(section, /<a href="companions\.html">Companions<\/a>/);
   // The children's door carries its fence in its own words.
   assert.match(section, /Nothing a child types ever leaves the device/);
 });
@@ -54,6 +68,7 @@ test("place honesty: the farm edge is stated and the sky is offered instead", ()
 test("the promises panel prints only the lines true today", () => {
   const section = frontDoorSection();
   assert.match(section, /front-door-promises/);
+  assert.match(section, /home-menu-promises-title/);
   for (const line of ["<li>Free.</li>", "<li>No ads.</li>", "<li>No account needed to begin.</li>", "<li>Your record lives on your device, and it is yours.</li>"]) {
     assert.ok(section.includes(line), `panel prints: ${line}`);
   }
@@ -71,9 +86,14 @@ test("the light thread out asks for nothing", () => {
   assert.match(section, /No account, no list, nothing asked of you/);
 });
 
-test("the door surfaces are generated, so regeneration cannot drop them", () => {
-  for (const marker of ["front-door-sorting", "front-door-promises", "front-door-thread"]) {
-    assert.ok(GENERATOR.includes(marker), `generator carries ${marker}`);
+test("the door block stays gone — no splice can resurrect it", () => {
+  assert.ok(!HTML.includes('id="front-door"'), "no front-door block on the homepage");
+  assert.ok(!HTML.includes("site-catalog:front-door"), "no front-door markers on the homepage");
+  assert.ok(!GENERATOR.includes('replaceBlock(html, "front-door"'), "the generator carries no front-door splice");
+  // The re-homed surfaces are hand-written in the menu section,
+  // so regeneration cannot drop them either.
+  for (const marker of ["front-door-promises", "front-door-thread"]) {
+    assert.ok(HTML.includes(marker), `homepage carries ${marker}`);
   }
 });
 

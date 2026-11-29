@@ -229,16 +229,15 @@ test("living entry stylesheet carries a reduced-motion guard", () => {
 
 test("existing homepage hooks survive the restructure", () => {
   for (const needle of [
-    'id="front-door"',
-    "<!-- site-catalog:front-door:start -->",
-    "<!-- site-catalog:front-door:end -->",
-    'id="front-door-recent"',
+    'id="site-menu"',
+    'id="home-recent-title"',
     'class="front-door-list"',
-    /* The Front Door shows the four newest growth entries; the pin
-     * follows the newest date in the record (2026-11-29 — the
-     * Nov 28 night wave and the Nov 29 tending filled the door,
-     * rotating the Nov 27 entries off the door, not out
-     * of the record). */
+    /* The homepage's Recent additions show the three newest
+     * growth entries (Aaron's declutter trim, Nov 29, 2026 —
+     * Witness's named judgment call); the activity panel below
+     * carries the four newest, and the record itself stands
+     * whole. The pin follows the newest date in the record
+     * (2026-11-29). */
     '<time datetime="2026-11-29">',
     'id="home-sphere-observatory"',
     'id="home-title"',
@@ -257,10 +256,10 @@ test("existing homepage hooks survive the restructure", () => {
 /* ------------------------------------------------------------------ */
 
 test("the activity panel sits in the Witness step with its three slots", () => {
-  const frontDoorEnd = HTML.indexOf("site-catalog:front-door:end");
+  const recentAt = HTML.indexOf('id="home-recent-title"');
   const panelAt = HTML.indexOf('id="living-activity"');
   const sphereAt = HTML.indexOf('id="home-sphere-observatory"');
-  assert.ok(panelAt > frontDoorEnd, "panel follows the Front Door");
+  assert.ok(panelAt > recentAt, "panel follows the Recent additions");
   assert.ok(panelAt < sphereAt, "panel precedes the sphere observatory");
   assert.match(HTML, /data-le-today/);
   assert.match(HTML, /data-le-growth/);
@@ -268,15 +267,26 @@ test("the activity panel sits in the Witness step with its three slots", () => {
   assert.match(HTML, /data-le-teaching-source/);
 });
 
-test("the panel's static growth items mirror the Front Door record verbatim", () => {
+test("the panel's static growth items mirror the growth record verbatim", () => {
   const panel = HTML.slice(HTML.indexOf('id="living-activity"'), HTML.indexOf('id="home-sphere-observatory"'));
   const panelItems = [...panel.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/\s+/g, " ").trim());
   assert.ok(panelItems.length >= 3, "panel carries at least three static additions");
-  const frontDoor = HTML.slice(HTML.indexOf('id="front-door"'), HTML.indexOf("site-catalog:front-door:end"));
+  // The mirror's source is the record itself (codex-updates.json),
+  // rendered the way the homepage renders it — the generated
+  // front-door block that used to carry the mirror is gone
+  // (Aaron's declutter, Nov 29, 2026), and the homepage's own
+  // Recent additions carry its newest three in the same form.
+  const updates = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "docs/assets/data/codex-updates.json"), "utf8"));
+  const rendered = updates.map((u) => `<time datetime="${u.date}">${u.date}</time> <a href="${u.url}">${u.title}</a>`);
   for (const item of panelItems) {
-    assert.ok(frontDoor.replace(/\s+/g, " ").includes(item),
-      "panel item must appear verbatim in the Front Door growth record: " + item);
+    assert.ok(rendered.includes(item),
+      "panel item must appear verbatim in the growth record: " + item);
     assert.match(item, /<time datetime="\d{4}-\d{2}-\d{2}">/);
+  }
+  const recent = HTML.slice(HTML.indexOf('id="home-recent-title"'), HTML.indexOf("</main>"));
+  for (const item of rendered.slice(0, 3)) {
+    assert.ok(recent.replace(/\s+/g, " ").includes(item),
+      "Recent additions must mirror the record's newest three: " + item);
   }
 });
 

@@ -1821,7 +1821,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 58,
+   "outTotal": 55,
    "inTotal": 7
   },
   "install.html": {
@@ -16314,11 +16314,6 @@
      "area": "archive"
     },
     {
-     "path": "index.html",
-     "title": "Codex of Reality",
-     "area": "codex"
-    },
-    {
      "path": "scripture/word-studies/davar.html",
      "title": "Davar — דָּבָר — Hebrew Word Studies",
      "area": "scroll-scripture"
@@ -16367,10 +16362,15 @@
      "path": "scripture/word-studies/shem.html",
      "title": "Shem — שֵׁם — Hebrew Word Studies",
      "area": "scroll-scripture"
+    },
+    {
+     "path": "scripture/about.html",
+     "title": "Sources, licences and limits — Scripture",
+     "area": "scroll-scripture"
     }
    ],
    "outTotal": 95,
-   "inTotal": 16
+   "inTotal": 15
   },
   "scripture/lemma.html": {
    "title": "Lemma study — Scripture",
@@ -17316,11 +17316,6 @@
      "area": "archive"
     },
     {
-     "path": "index.html",
-     "title": "Codex of Reality",
-     "area": "codex"
-    },
-    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
@@ -17337,7 +17332,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 5
+   "inTotal": 4
   },
   "scroll/index.html": {
    "title": "Scroll of Fire — Unsealed Library",
@@ -17536,11 +17531,6 @@
      "area": "archive"
     },
     {
-     "path": "index.html",
-     "title": "Codex of Reality",
-     "area": "codex"
-    },
-    {
      "path": "downloads.html",
      "title": "Downloads & Integrity",
      "area": "archive"
@@ -17557,7 +17547,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 5
+   "inTotal": 4
   },
   "search.html": {
    "title": "Search",
