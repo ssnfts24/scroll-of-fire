@@ -73,6 +73,24 @@
   let _driftRate     = 0.00008;   // radians per millisecond
   let _lastDriftTime = 0;
 
+  // ── Centre mode (P1 — Aaron's approval, Nov 29, 2026) ─────────
+  // The Hearth stands at the Sphere's centre, inside the fit
+  // distance the shipped behaviours defend. Centre mode is the
+  // one named exception: entered and left only by the keeper's
+  // own act (the page layer's "The Hearth" / "See the whole
+  // Sphere" controls), it suspends the two stand-back behaviours
+  // — the resize fit stand-back in resize() and the drift
+  // fit-floor ease in tick() — for centre only, so a keeper can
+  // DWELL at the heart instead of being carried back out.
+  // Everything outside centre mode is exactly as shipped: same
+  // clamps (the centre distance itself respects MIN_ZOOM), same
+  // presets, same feel. Leaving restores the saved state whole —
+  // distance, angles, target, and drift as they stood.
+  const CENTRE_DIST = 0.8;    // inside the membrane, within MIN_ZOOM's law
+  const CENTRE_PHI  = 0.42;   // a standing eye, slightly above the plate
+  let _centreActive = false;
+  let _centreSaved  = null;   // { dist, phi, theta, targetX/Y/Z, driftEnabled }
+
   // Transition state for smooth mode changes
   let _transition    = null;      // { fromDist, fromPhi, fromTheta, toDist, toPhi, toTheta, startMs, durationMs }
 
@@ -131,8 +149,10 @@
     // settling, a resize) must never leave the resting view
     // cropped: if the current distance no longer frames the
     // instrument, stand back to the fit — never zoom in.
+    // Centre mode (P1) is the one named exception: a keeper
+    // dwelling at the heart is not stood back by a resize.
     const fit = _fitDistance();
-    if (fit && _dist < fit && !_dragging) {
+    if (fit && _dist < fit && !_dragging && !_centreActive) {
       _dist = Math.min(fit, MAX_ZOOM);
       _apply();
     }
@@ -298,8 +318,10 @@
         // the frame instead of turning inside a cropped face.
         // A keeper's own zoom is untouched: dragging stops
         // drift, and this branch never runs under their hand.
+        // Centre mode (P1) suspends this ease for centre only:
+        // a keeper dwelling at the heart stays there.
         const fit = _fitDistance();
-        if (fit && _dist < fit) {
+        if (fit && _dist < fit && !_centreActive) {
           const goal = Math.min(fit, MAX_ZOOM);
           _dist += (goal - _dist) * 0.08;
           if (goal - _dist < 0.002) _dist = goal;
@@ -465,9 +487,79 @@
   // ── Named positions ───────────────────────────────────────────────
 
   function setMode(mode, nowMs, animated, focus) {
+    // A deliberate new view ends centre mode (P1): the keeper
+    // has chosen another place to stand, so the stand-back
+    // behaviours are the shipped ones again from here.
+    _centreActive = false;
+    _centreSaved = null;
     _mode = mode || _mode;
     moveTo({ ..._resolveFocusTarget(_mode, focus), nowMs, animated });
   }
+
+  // ── Centre mode (P1) ───────────────────────────────────────────
+
+  function _reducedMotion() {
+    return typeof globalThis.matchMedia === "function"
+      && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  // Enter centre mode: save the standing state whole, stop the
+  // drift, and fly to the heart — inside the shipped clamps, at
+  // a distance a keeper's own pinch could already reach. Only
+  // the keeper's act (the page layer's Hearth control) calls
+  // this. Returns false when already at the centre.
+  function enterCentre(nowMs, animated = true) {
+    if (_centreActive) return false;
+    _centreSaved = {
+      dist: _dist,
+      phi: _phi,
+      theta: _theta,
+      targetX: _target.x,
+      targetY: _target.y,
+      targetZ: _target.z,
+      driftEnabled: _driftEnabled,
+    };
+    _centreActive = true;
+    stopDrift();
+    moveTo({
+      dist: CENTRE_DIST,
+      phi: CENTRE_PHI,
+      targetX: 0,
+      targetY: 0,
+      targetZ: 0,
+      nowMs,
+      animated: animated && !_reducedMotion(),
+      durationMs: 900,
+    });
+    return true;
+  }
+
+  // Leave centre mode: restore the saved state whole — the same
+  // distance, angles and target the keeper left, and drift as it
+  // stood — and hand the camera back to the shipped behaviours.
+  function exitCentre(nowMs) {
+    if (!_centreActive) return false;
+    const saved = _centreSaved;
+    _centreActive = false;
+    _centreSaved = null;
+    if (saved) {
+      moveTo({
+        dist: saved.dist,
+        phi: saved.phi,
+        theta: saved.theta,
+        targetX: saved.targetX,
+        targetY: saved.targetY,
+        targetZ: saved.targetZ,
+        nowMs,
+        animated: !_reducedMotion(),
+        durationMs: 900,
+      });
+      if (saved.driftEnabled) startDrift(nowMs || performance.now());
+    }
+    return true;
+  }
+
+  function isCentreActive() { return _centreActive; }
 
   function moveTo({ dist, phi, theta, targetX, targetY, targetZ, nowMs, animated, durationMs } = {}) {
     _glide = null;      // a named flight owns the camera
@@ -556,6 +648,9 @@
     moveTo,
     resetView,
     focusMarker,
+    enterCentre,
+    exitCentre,
+    isCentreActive,
     onChangeCallback,
     getState,
     setState,
