@@ -659,7 +659,7 @@
     },
     {
       "path": "docs/assets/data/codex-story.json",
-      "sha256": "b9b999cfbeda85d4b1f981d6b1777fcdfc43d2554bd458c6918cd866ae294d4c",
+      "sha256": "9ea8f207eb48b1651bd869a548c9c9f0817d47ed0cfa5c7155fa67e28759d665",
       "publicUrl": "https://codexofreality.org/assets/data/codex-story.json",
       "status": "operational"
     },
@@ -701,7 +701,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "8e1ca55e71190eb29970ce72d4ea6d3ba8ce5b33190ea34b47c77c8031084597",
+      "sha256": "f9dd8c0008536ab5644aa37ce3b06ac08e3236194aeef016dbb0a5d778ff4c4f",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -725,13 +725,13 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "2cf10438404e40e1c3a5988d1e07d1b2577bdae90a634f97811433afdcb9d23a",
+      "sha256": "59471e8d67ccd4bd7e01a7c497790ec6ebfedca50b8d23ce39d7cb21f90576a8",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/data/spark-goods.json",
-      "sha256": "8b56de00157bcb49c95d2b9b902ee295279b9a6e9e0f0cffb1889dc916ca9752",
+      "sha256": "7a81182dbde3d703dc6d2cdf7dd50fea7a8ac42a05092ab667b47ab31bfad0bb",
       "publicUrl": "https://codexofreality.org/assets/data/spark-goods.json",
       "status": "operational"
     },
@@ -2813,7 +2813,7 @@
     },
     {
       "path": "docs/assets/js/shop-checkout.js",
-      "sha256": "f68c5275d5ca078598826cbd58a9224e11565b6321bc0631b14bb0325289a473",
+      "sha256": "164f6098ec9d312279a4ed79c6c6027d4bf11109b5ac753b57786d7550c381a6",
       "publicUrl": "https://codexofreality.org/assets/js/shop-checkout.js",
       "status": "operational"
     },
@@ -2915,7 +2915,7 @@
     },
     {
       "path": "docs/assets/js/spark-goods.js",
-      "sha256": "9826ed3e78ff69ed70f631bcadc46e0a9e5724f613594b91929f5258814f792e",
+      "sha256": "f1beffa2c264fdc0e90dba940ec938821665baec7d24f8f87e77de9ae3546f45",
       "publicUrl": "https://codexofreality.org/assets/js/spark-goods.js",
       "status": "operational"
     },
@@ -2969,7 +2969,7 @@
     },
     {
       "path": "docs/assets/js/spark-relations.js",
-      "sha256": "16f25ffab0a7c876a5f17361c380d6acc71c385907e4db5eb450922174571070",
+      "sha256": "30289f4be18faf3c40b58e86c8c069b68930e8876cf4ef2d53d26d11a92bbdf2",
       "publicUrl": "https://codexofreality.org/assets/js/spark-relations.js",
       "status": "operational"
     },
@@ -3167,7 +3167,7 @@
     },
     {
       "path": "docs/assets/js/sphere/living-time-sphere-animation.js",
-      "sha256": "d5d28d4da74d0cd2eefff58386b6a640ff3556718eac201dcbf06de0c07ef67b",
+      "sha256": "d9ea6302e3e7830cff041de2102586e0407541da721dbc0a8ee4b6fa3acddd0c",
       "publicUrl": "https://codexofreality.org/assets/js/sphere/living-time-sphere-animation.js",
       "status": "operational"
     },
@@ -3449,7 +3449,7 @@
     },
     {
       "path": "docs/assets/js/world-lands.js",
-      "sha256": "52a59022c93a77093fd22393e8ea4324a376c257a05062ddd6c71167596b2efe",
+      "sha256": "1d04d6809194b06e61e3b0ab3def520cacf7b90e4437fd8e79e7d762816391d9",
       "publicUrl": "https://codexofreality.org/assets/js/world-lands.js",
       "status": "operational"
     },
@@ -4553,7 +4553,7 @@
     },
     {
       "path": "docs/assets/search/atlas.json",
-      "sha256": "0b1763f465ef2569090d853d7191cbc13a8278eb743737b02a916945f9c790b4",
+      "sha256": "a4f0d8959ff775e6d6e2197df2da3b9b41e51a4c7ea38e18b95903fea14eda38",
       "publicUrl": "https://codexofreality.org/assets/search/atlas.json",
       "status": "operational"
     },
@@ -4571,13 +4571,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "77e5d588382c3e85bb4fd16ac6d03515b3c668a7dad28d284478e46dd8c38f8a",
+      "sha256": "12a656bb39a436c10adaba5dc0f388585cd145ff0bbf0667e247571f05ba4036",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "5ef2f59ca2234880c23f4c15a54d8b09cd5bcee0ea43367afee252eb87bb1e82",
+      "sha256": "ccb5769ad9d1cf0528ddf4949fee9f3ea1b664d6774a0b2420b851c15a37d6c7",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -4637,7 +4637,7 @@
     },
     {
       "path": "docs/codex-atlas.html",
-      "sha256": "d43b64464c569eda11a551660e03707ce97ed8d1375c0512963fa29607a9bc83",
+      "sha256": "ebfa1fe0e88e9ae3781ca2c016adf58d5e46ae64577121b0c9185abaccc3292f",
       "publicUrl": "https://codexofreality.org/codex-atlas.html",
       "status": "operational"
     },
@@ -4655,7 +4655,7 @@
     },
     {
       "path": "docs/companions.html",
-      "sha256": "895bb2efb0057ca6a37663e93db5d91d8026fd174faf74504f39008c4e9607cf",
+      "sha256": "a271ee52f503c45476a672c5a0b7a3bbed349bc0ebe249c9e787b226a2b3c9f7",
       "publicUrl": "https://codexofreality.org/companions.html",
       "status": "operational"
     },
@@ -4691,7 +4691,7 @@
     },
     {
       "path": "docs/data/site-catalog.json",
-      "sha256": "a32ddf9b11bf59233e00f685a05218769f3b24bcedb54153665d5804d4f2fab6",
+      "sha256": "97bada002115fdb29ea4bc3a4344c9d981ac322139ce6efa77a8e51b05d3816a",
       "publicUrl": "https://codexofreality.org/data/site-catalog.json",
       "status": "operational"
     },
@@ -4756,6 +4756,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/how-buying-works.html",
+      "sha256": "c1e79e3686e55c118ea6be2d991cf817daba40b01160f153872a4eeb9ab8cb79",
+      "publicUrl": "https://codexofreality.org/how-buying-works.html",
+      "status": "operational"
+    },
+    {
       "path": "docs/hub.html",
       "sha256": "1f0381e69058e70446ad63ff824eb4c0db9e6611d3515bea524c910bc0b660eb",
       "publicUrl": "https://codexofreality.org/hub.html",
@@ -4763,7 +4769,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "a95ed10e367ac6679085f2d5ca9cbc74044830492155e915e475e0822b9c2413",
+      "sha256": "1d05e0c67e624ee223a5cac2705d28c967f2455b821a1280b4a5035f2be46bda",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -11279,7 +11285,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "5c7e38b1ad1db37a5c540b0326e1d2320ff53232dd030a01b5f44a8a1c529c8f",
+      "sha256": "fd27a5ff6b0897db17d379e2497dab320b105354aa1a826031a03bace06d1430",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
@@ -11636,6 +11642,12 @@
     {
       "path": "docs/LIVING_CODEX_STATUS.md",
       "publicUrl": "https://codexofreality.org/LIVING_CODEX_STATUS.md",
+      "eligibility": "restricted-review",
+      "reason": "Markdown document stored under the publish tree"
+    },
+    {
+      "path": "docs/SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md",
+      "publicUrl": "https://codexofreality.org/SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md",
       "eligibility": "restricted-review",
       "reason": "Markdown document stored under the publish tree"
     },

@@ -2,7 +2,7 @@
 
 "Unlinked does not mean private." Everything under `docs/` is deployed (Netlify `publish = "docs"`, no build command).
 
-## Deployed files that need an explicit decision (73)
+## Deployed files that need an explicit decision (74)
 
 | Path | Eligibility | What it is |
 | --- | --- | --- |
@@ -17,6 +17,7 @@
 | `docs/LIVING-CODEX-PHASE-2.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/LIVING-CODEX-SHARE-THE-DAY.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/LIVING_CODEX_STATUS.md` | restricted-review | Markdown document stored under the publish tree |
+| `docs/SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/aiyana-dashboard.webmanifest` | public-unreviewed | Site page or support file |
 | `docs/assets/glyphs/README.md` | restricted-review | Asset folder README stored under the publish tree |
 | `docs/assets/img/IMAGE-INVENTORY.md` | restricted-review | Image pipeline note stored under the publish tree |
@@ -91,6 +92,7 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/about-aaron.html` | codexofrealityshop@gmail.com | — |
 | `docs/assets/js/astronomy/sky-engine.js` | — | 4 |
 | `docs/assets/search/pages.json` | codexofrealityshop@gmail.com | 1 |
+| `docs/how-buying-works.html` | codexofrealityshop@gmail.com | — |
 | `docs/index.html` | codexofrealityshop@gmail.com | — |
 | `docs/invoke.html` | friend@node.org, team@example.com | — |
 | `docs/shop.html` | codexofrealityshop@gmail.com | — |
@@ -104,4 +106,4 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 
 ## Image-only or non-text documents
 
-- `6_Images_and_Symbols/The_Mirror_of_the_Tongues_YHWH.pdf` — no extractable text; visual review required.
+None.

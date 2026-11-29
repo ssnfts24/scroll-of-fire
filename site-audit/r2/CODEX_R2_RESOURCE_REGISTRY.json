@@ -3,10 +3,10 @@
   "purpose": "Development-only registry of every tracked or intended repository file. Not a publication list.",
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
-    "files": 2606,
-    "bytes": 1302966497,
+    "files": 2609,
+    "bytes": 1303101213,
     "byGroup": {
-      "tooling": 384,
+      "tooling": 385,
       "manuscript": 17,
       "unlabelled-image": 21,
       "witness-record": 20,
@@ -23,8 +23,8 @@
       "frozen-archive": 6,
       "legacy-site": 3,
       "legacy-asset": 1,
-      "site-page": 68,
-      "deployed-dev-doc": 64,
+      "site-page": 69,
+      "deployed-dev-doc": 65,
       "site-asset": 756,
       "vendor": 4,
       "site-data": 5,
@@ -35,19 +35,19 @@
       "scripture-source": 15
     },
     "byPublicationEligibility": {
-      "development-only": 428,
+      "development-only": 429,
       "pending-publication-review": 43,
-      "restricted-review": 180,
+      "restricted-review": 181,
       "protected-immutable": 21,
       "public-unreviewed": 6,
-      "approved-public": 1928
+      "approved-public": 1929
     },
     "byExamination": {
-      "inventoried-only": 2453,
-      "text-extracted": 54,
-      "no-text-layer-needs-visual-review": 1,
+      "inventoried-only": 2455,
+      "parser-unavailable": 16,
+      "text-extracted": 39,
       "archive-listed": 2,
-      "structurally-audited": 96
+      "structurally-audited": 97
     }
   },
   "statusVocabulary": [
@@ -356,18 +356,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 192,
-        "words": 33734,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260307003018+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -426,18 +418,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 4,
-        "words": 524,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318162939+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "1_Codex_of_Reality/Codex_of_Life_Scroll_FULL.docx"
@@ -595,18 +579,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 55,
-        "words": 5079,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163211+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "1_Codex_of_Reality/Living Laws.docx"
@@ -681,15 +657,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 182,
-        "words": 55224,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {}
+        "status": "parser-unavailable"
       }
     },
     {
@@ -713,15 +684,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 187,
-        "words": 33540,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {}
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1140,18 +1106,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 2,
-        "words": 602,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163230+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/Master_Proof_Scroll_Updated.docx"
@@ -1269,18 +1227,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 3,
-        "words": 331,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163347+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/Scroll_of_Convergence.docx"
@@ -1367,18 +1317,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 2,
-        "words": 443,
-        "hebrew": true,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163433+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/The_Journey_Scroll.docx",
@@ -1505,18 +1447,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 333,
-        "words": 82978,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318162655+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/🌌 Ahmein — The Final Seal, Becoming Will.docx"
@@ -1578,18 +1512,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 266,
-        "words": 56295,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318162820+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/🜂 888 — The Architect of Becoming.docx"
@@ -1651,18 +1577,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "text-extracted",
-        "pages": 256,
-        "words": 56914,
-        "hebrew": true,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318162852+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       },
       "variants": [
         "2_Witness_Scrolls/🜄 Ainos — The Witness of Echoes.docx"
@@ -1689,18 +1607,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 4,
-        "words": 533,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318162909+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1772,18 +1682,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 5,
-        "words": 712,
-        "hebrew": false,
-        "greek": true,
-        "metadata": {
-          "CreationDate": "D:20260318163040+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1959,18 +1861,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 29,
-        "words": 2732,
-        "hebrew": true,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163419+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -1994,18 +1888,10 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "text-extracted",
+      "examination": "parser-unavailable",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "text-extracted",
-        "pages": 1,
-        "words": 158,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20260318163401+00'00'",
-          "Creator": "Microsoft Word"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -2811,18 +2697,10 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "no-text-layer-needs-visual-review",
+      "examination": "parser-unavailable",
       "nextAction": "Visual review for personal imagery.",
       "extract": {
-        "status": "no-text-layer",
-        "pages": 1,
-        "words": 0,
-        "hebrew": false,
-        "greek": false,
-        "metadata": {
-          "CreationDate": "D:20250621000923",
-          "Producer": "PyFPDF 1.7.2 http://pyfpdf.googlecode.com/"
-        }
+        "status": "parser-unavailable"
       }
     },
     {
@@ -5802,6 +5680,30 @@
       "nextAction": "Decide: move out of docs/ or mark intentionally public."
     },
     {
+      "id": "r2:docs-spark-goods-unified-design-2026-11-27-md-d3da79",
+      "path": "docs/SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md",
+      "title": "SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md",
+      "format": "md",
+      "bytes": 10453,
+      "sha256": "6b25df72402591707f548f99f461593e6d1b75e097576002d0e83f7c033817a5",
+      "group": "deployed-dev-doc",
+      "role": "Markdown document stored under the publish tree",
+      "deployed": true,
+      "publicUrl": "https://codexofreality.org/SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md",
+      "publicationEligibility": "restricted-review",
+      "status": "unverified",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Decide: move out of docs/ or mark intentionally public."
+    },
+    {
       "id": "r2:docs-ab-html-063ae5",
       "path": "docs/ab.html",
       "title": "A/B Carrier Protocol",
@@ -8398,8 +8300,8 @@
       "path": "docs/assets/data/codex-story.json",
       "title": "codex-story.json",
       "format": "json",
-      "bytes": 59881,
-      "sha256": "b9b999cfbeda85d4b1f981d6b1777fcdfc43d2554bd458c6918cd866ae294d4c",
+      "bytes": 59932,
+      "sha256": "9ea8f207eb48b1651bd869a548c9c9f0817d47ed0cfa5c7155fa67e28759d665",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -8566,8 +8468,8 @@
       "path": "docs/assets/data/link-graph.json",
       "title": "link-graph.json",
       "format": "json",
-      "bytes": 461993,
-      "sha256": "8e1ca55e71190eb29970ce72d4ea6d3ba8ce5b33190ea34b47c77c8031084597",
+      "bytes": 462940,
+      "sha256": "f9dd8c0008536ab5644aa37ce3b06ac08e3236194aeef016dbb0a5d778ff4c4f",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -8662,8 +8564,8 @@
       "path": "docs/assets/data/page-registry.json",
       "title": "page-registry.json",
       "format": "json",
-      "bytes": 469783,
-      "sha256": "2cf10438404e40e1c3a5988d1e07d1b2577bdae90a634f97811433afdcb9d23a",
+      "bytes": 471049,
+      "sha256": "59471e8d67ccd4bd7e01a7c497790ec6ebfedca50b8d23ce39d7cb21f90576a8",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -8686,8 +8588,8 @@
       "path": "docs/assets/data/spark-goods.json",
       "title": "spark-goods.json",
       "format": "json",
-      "bytes": 81062,
-      "sha256": "8b56de00157bcb49c95d2b9b902ee295279b9a6e9e0f0cffb1889dc916ca9752",
+      "bytes": 146729,
+      "sha256": "7a81182dbde3d703dc6d2cdf7dd50fea7a8ac42a05092ab667b47ab31bfad0bb",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -17904,8 +17806,8 @@
       "path": "docs/assets/js/shop-checkout.js",
       "title": "shop-checkout.js",
       "format": "js",
-      "bytes": 4713,
-      "sha256": "f68c5275d5ca078598826cbd58a9224e11565b6321bc0631b14bb0325289a473",
+      "bytes": 4837,
+      "sha256": "164f6098ec9d312279a4ed79c6c6027d4bf11109b5ac753b57786d7550c381a6",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18312,8 +18214,8 @@
       "path": "docs/assets/js/spark-goods.js",
       "title": "spark-goods.js",
       "format": "js",
-      "bytes": 41850,
-      "sha256": "9826ed3e78ff69ed70f631bcadc46e0a9e5724f613594b91929f5258814f792e",
+      "bytes": 43072,
+      "sha256": "f1beffa2c264fdc0e90dba940ec938821665baec7d24f8f87e77de9ae3546f45",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -18528,8 +18430,8 @@
       "path": "docs/assets/js/spark-relations.js",
       "title": "spark-relations.js",
       "format": "js",
-      "bytes": 8929,
-      "sha256": "16f25ffab0a7c876a5f17361c380d6acc71c385907e4db5eb450922174571070",
+      "bytes": 8941,
+      "sha256": "30289f4be18faf3c40b58e86c8c069b68930e8876cf4ef2d53d26d11a92bbdf2",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -19320,8 +19222,8 @@
       "path": "docs/assets/js/sphere/living-time-sphere-animation.js",
       "title": "living-time-sphere-animation.js",
       "format": "js",
-      "bytes": 11548,
-      "sha256": "d5d28d4da74d0cd2eefff58386b6a640ff3556718eac201dcbf06de0c07ef67b",
+      "bytes": 12530,
+      "sha256": "d9ea6302e3e7830cff041de2102586e0407541da721dbc0a8ee4b6fa3acddd0c",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -20448,8 +20350,8 @@
       "path": "docs/assets/js/world-lands.js",
       "title": "world-lands.js",
       "format": "js",
-      "bytes": 18224,
-      "sha256": "52a59022c93a77093fd22393e8ea4324a376c257a05062ddd6c71167596b2efe",
+      "bytes": 18558,
+      "sha256": "1d04d6809194b06e61e3b0ab3def520cacf7b90e4437fd8e79e7d762816391d9",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24864,8 +24766,8 @@
       "path": "docs/assets/search/atlas.json",
       "title": "atlas.json",
       "format": "json",
-      "bytes": 21948,
-      "sha256": "0b1763f465ef2569090d853d7191cbc13a8278eb743737b02a916945f9c790b4",
+      "bytes": 22333,
+      "sha256": "a4f0d8959ff775e6d6e2197df2da3b9b41e51a4c7ea38e18b95903fea14eda38",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24937,7 +24839,7 @@
       "title": "manifest.json",
       "format": "json",
       "bytes": 2917,
-      "sha256": "77e5d588382c3e85bb4fd16ac6d03515b3c668a7dad28d284478e46dd8c38f8a",
+      "sha256": "12a656bb39a436c10adaba5dc0f388585cd145ff0bbf0667e247571f05ba4036",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24960,8 +24862,8 @@
       "path": "docs/assets/search/pages.json",
       "title": "pages.json",
       "format": "json",
-      "bytes": 1689916,
-      "sha256": "5ef2f59ca2234880c23f4c15a54d8b09cd5bcee0ea43367afee252eb87bb1e82",
+      "bytes": 1698210,
+      "sha256": "ccb5769ad9d1cf0528ddf4949fee9f3ea1b664d6774a0b2420b851c15a37d6c7",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -25212,8 +25114,8 @@
       "path": "docs/codex-atlas.html",
       "title": "Codex Atlas",
       "format": "html",
-      "bytes": 69529,
-      "sha256": "d43b64464c569eda11a551660e03707ce97ed8d1375c0512963fa29607a9bc83",
+      "bytes": 70360,
+      "sha256": "ebfa1fe0e88e9ae3781ca2c016adf58d5e46ae64577121b0c9185abaccc3292f",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -25284,8 +25186,8 @@
       "path": "docs/companions.html",
       "title": "Companions",
       "format": "html",
-      "bytes": 33313,
-      "sha256": "895bb2efb0057ca6a37663e93db5d91d8026fd174faf74504f39008c4e9607cf",
+      "bytes": 34696,
+      "sha256": "a271ee52f503c45476a672c5a0b7a3bbed349bc0ebe249c9e787b226a2b3c9f7",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -25428,8 +25330,8 @@
       "path": "docs/data/site-catalog.json",
       "title": "site-catalog.json",
       "format": "json",
-      "bytes": 48080,
-      "sha256": "a32ddf9b11bf59233e00f685a05218769f3b24bcedb54153665d5804d4f2fab6",
+      "bytes": 48764,
+      "sha256": "97bada002115fdb29ea4bc3a4344c9d981ac322139ce6efa77a8e51b05d3816a",
       "group": "site-data",
       "role": "Public data consumed by pages",
       "deployed": true,
@@ -25952,6 +25854,30 @@
       "nextAction": "Functionality review."
     },
     {
+      "id": "r2:docs-how-buying-works-html-1569cc",
+      "path": "docs/how-buying-works.html",
+      "title": "How Buying Works",
+      "format": "html",
+      "bytes": 12622,
+      "sha256": "c1e79e3686e55c118ea6be2d991cf817daba40b01160f153872a4eeb9ab8cb79",
+      "group": "site-page",
+      "role": "Site page or support file",
+      "deployed": true,
+      "publicUrl": "https://codexofreality.org/how-buying-works.html",
+      "publicationEligibility": "approved-public",
+      "status": "operational",
+      "catalogId": "how-buying-works",
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "structurally-audited"
+      },
+      "examination": "structurally-audited",
+      "nextAction": "Functionality review."
+    },
+    {
       "id": "r2:docs-hub-html-540d08",
       "path": "docs/hub.html",
       "title": "Systems Hub",
@@ -25980,8 +25906,8 @@
       "path": "docs/index.html",
       "title": "Homepage",
       "format": "html",
-      "bytes": 143358,
-      "sha256": "a95ed10e367ac6679085f2d5ca9cbc74044830492155e915e475e0822b9c2413",
+      "bytes": 143420,
+      "sha256": "1d05e0c67e624ee223a5cac2705d28c967f2455b821a1280b4a5035f2be46bda",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -52403,7 +52329,7 @@
       "title": "Artifact Registry",
       "format": "html",
       "bytes": 53234,
-      "sha256": "5c7e38b1ad1db37a5c540b0326e1d2320ff53232dd030a01b5f44a8a1c529c8f",
+      "sha256": "fd27a5ff6b0897db17d379e2497dab320b105354aa1a826031a03bace06d1430",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -52426,8 +52352,8 @@
       "path": "docs/sitemap.xml",
       "title": "sitemap.xml",
       "format": "xml",
-      "bytes": 22597,
-      "sha256": "6d0fa42522c6c9c5b7df16b577671da966690822fcf341bb743c673964c53ebc",
+      "bytes": 22744,
+      "sha256": "b48be26910135984eebfb5d358fc82ef64b4f0bcead3f3e8f44a18a5bb8fef64",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -54562,8 +54488,8 @@
       "path": "netlify/functions/lib/shop-core.mjs",
       "title": "shop-core.mjs",
       "format": "mjs",
-      "bytes": 6912,
-      "sha256": "530feb46b8419dd789ea7e7eb8f761eac20062a0d5b43b52f5c8a170172b4ade",
+      "bytes": 9873,
+      "sha256": "a071ad30ea024e642b256efdc1944453f1f371f00ba8aae983a4255be79af904",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54610,8 +54536,8 @@
       "path": "netlify/functions/lib/stall-core.mjs",
       "title": "stall-core.mjs",
       "format": "mjs",
-      "bytes": 13848,
-      "sha256": "86020d8e87eebe2204c000a1f9066ea3b69f4c827402b497fe8bcf428d215b66",
+      "bytes": 14762,
+      "sha256": "80009d50918c84cc69752baa2b5be3be24f902b1eaf9969b3fd69b2c295cd880",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54634,8 +54560,8 @@
       "path": "netlify/functions/lib/stripe-core.mjs",
       "title": "stripe-core.mjs",
       "format": "mjs",
-      "bytes": 9246,
-      "sha256": "bb4d24ec3e6b256136edf0facafbd6e3a866c27bdf4363a3753567562ada31a8",
+      "bytes": 11333,
+      "sha256": "afa520a7df00b5a4af9822600800b431a9e9e0e94f53c6d2aea32de72737a60c",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54658,8 +54584,8 @@
       "path": "netlify/functions/shop.mjs",
       "title": "shop.mjs",
       "format": "mjs",
-      "bytes": 3185,
-      "sha256": "d30ebdce36f7608a935152ff31e14bd75aab67c164ed1606c6705c79531fcfa4",
+      "bytes": 4111,
+      "sha256": "4af987cd7b743145dfcf21413778ed6f08deb22e94eb68d90b92eb8f178f7d04",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54706,8 +54632,8 @@
       "path": "netlify/functions/stall.mjs",
       "title": "stall.mjs",
       "format": "mjs",
-      "bytes": 5893,
-      "sha256": "8ffe372ca721d2eb9d8d43ec04515ea26477220f3f41da4d0e9fb3c2b3482937",
+      "bytes": 6099,
+      "sha256": "aeef2d926d121233e9b3d49b57ffa524c85337228f59aa6daf230fae3700589d",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -54730,8 +54656,8 @@
       "path": "netlify/functions/stripe.mjs",
       "title": "stripe.mjs",
       "format": "mjs",
-      "bytes": 2970,
-      "sha256": "384bf54ac585a03f6d3e16282525a8c1df9fc46a440b0e121d9ef8cfc6dcb7ae",
+      "bytes": 3484,
+      "sha256": "ce65ca3b84d32bdb7ddc10616c3af8f98389f5b9d5ba4d9956f7e27444e1415d",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -55070,8 +54996,8 @@
       "path": "scripts/build-page-registry.mjs",
       "title": "build-page-registry.mjs",
       "format": "mjs",
-      "bytes": 12439,
-      "sha256": "db6550215bccab3740d0e2e39d49f75ffaea76a76a4ea360ab4b57a19ebc00a1",
+      "bytes": 12464,
+      "sha256": "b5ff2237eacb73c87807da4e2b8da32739ebcb1118e3c072e46f7d8331846000",
       "group": "tooling",
       "role": "Build or audit script",
       "deployed": false,
@@ -55694,8 +55620,8 @@
       "path": "scripts/site-catalog-curation.json",
       "title": "site-catalog-curation.json",
       "format": "json",
-      "bytes": 41468,
-      "sha256": "3fb82aa00e1f5021fc7b2e133272e99665386dd9f7c2d09aebd7b01bf6bcc0d8",
+      "bytes": 42036,
+      "sha256": "da53f0066eafbb36f3babf1b1caf9c62658a7b6426b9ec6e91f0f8fd76bc1c90",
       "group": "tooling",
       "role": "Build or audit script",
       "deployed": false,
@@ -55742,8 +55668,8 @@
       "path": "scripts/world-lands.json",
       "title": "world-lands.json",
       "format": "json",
-      "bytes": 10095,
-      "sha256": "8fce26bd285bc60e18046872aba969988dc02f078d4a411bb369711eaa79539d",
+      "bytes": 10358,
+      "sha256": "5d8da12873735e83bcde12c6178c4073d9209f19c72a646751ccd0e88c4f9f5d",
       "group": "tooling",
       "role": "Build or audit script",
       "deployed": false,
@@ -55790,8 +55716,8 @@
       "path": "site-audit/CONTENT-COVERAGE.md",
       "title": "CONTENT-COVERAGE.md",
       "format": "md",
-      "bytes": 15240,
-      "sha256": "d00daab8e3643e6407f048d28dee099317819db2709d618889c55b24c5a2e430",
+      "bytes": 15501,
+      "sha256": "20b5f069b9ead804503ed6b7ff1b22d406e9dedc9a212b227f4054908f216f2b",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -55814,8 +55740,8 @@
       "path": "site-audit/DISCOVERABILITY_REPORT.md",
       "title": "DISCOVERABILITY_REPORT.md",
       "format": "md",
-      "bytes": 23720,
-      "sha256": "b305ca99a3d4658544249e62cdf292ed944363757c1f6daa0a55d4ff028a599e",
+      "bytes": 23891,
+      "sha256": "3735ce644ceed5791f058ac655e1ef8a5f94b3ca64ad69252b66371bbdc1ff44",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -56150,8 +56076,8 @@
       "path": "site-audit/site-master-inventory.json",
       "title": "site-master-inventory.json",
       "format": "json",
-      "bytes": 747562,
-      "sha256": "1e421b63c81ecf0c159522803097a2fcc94cc8d2fba986e8c88a1980bb9731e5",
+      "bytes": 749819,
+      "sha256": "83eed8cfd6217be6de0cac26622c897c0caafdfed994a7889a7dab9cab7f9149",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -57542,8 +57468,8 @@
       "path": "tests/fixtures/page-weight-budget.json",
       "title": "page-weight-budget.json",
       "format": "json",
-      "bytes": 3821,
-      "sha256": "71a1075fc4ca0a15ce7e43f18a7c6853fa6cdd509b54a5227e7517bd1fb828d8",
+      "bytes": 3858,
+      "sha256": "3fedee8de53ca89d1e26284eea33e02c9ea3b5ef5e46ceda67f6e4b49754e7ba",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -61142,8 +61068,8 @@
       "path": "tests/shop-stripe.test.js",
       "title": "shop-stripe.test.js",
       "format": "js",
-      "bytes": 9578,
-      "sha256": "bb2756ee5d321ab75eeede50ed07f2e8bd84f5ee92cf46759aed3b5859088e7a",
+      "bytes": 17002,
+      "sha256": "6e649e30fe1f83d6edfe9df01dd242667f01f9db66cb2105f2ee6226a0205d12",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -61670,8 +61596,8 @@
       "path": "tests/spark-goods.test.js",
       "title": "spark-goods.test.js",
       "format": "js",
-      "bytes": 8516,
-      "sha256": "96d42aff26a1d6af89d7e4bed311fd5a54542eacbf922a9366a05a772ddb7222",
+      "bytes": 13603,
+      "sha256": "d42dfd1443c8fad7426216b0e4a9b1a010d3831fd762d7d869ae0c3db5660f8a",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -62080,6 +62006,30 @@
       "format": "js",
       "bytes": 7652,
       "sha256": "7551ae96a8e35dd18d318bafcb45aec347f1a3f04f3113dea4c30eb214a9a8f5",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
+      "id": "r2:tests-sphere-animation-visibility-test-js-0a1e84",
+      "path": "tests/sphere-animation-visibility.test.js",
+      "title": "sphere-animation-visibility.test.js",
+      "format": "js",
+      "bytes": 4337,
+      "sha256": "540ac7e33f7c6b258c3c7f321b4436ac33d56f320a3650bf66a750c987c93330",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -63038,8 +62988,8 @@
       "path": "tests/stall-stripe.test.js",
       "title": "stall-stripe.test.js",
       "format": "js",
-      "bytes": 28099,
-      "sha256": "066bb76cacfcc4e656997da1c2ca2de426c38b0a26d8feb76283a5b31ecca286",
+      "bytes": 29291,
+      "sha256": "17b32f4620fd2d9202d8d4a48a5db5ecbf08ca50c968caa2fef96494648c9835",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -63374,8 +63324,8 @@
       "path": "tests/world-gate.test.js",
       "title": "world-gate.test.js",
       "format": "js",
-      "bytes": 14538,
-      "sha256": "5a53fc282ba286abb250f3b441ec0a94cb7c56916db6b45100dc42943dc4064b",
+      "bytes": 14558,
+      "sha256": "b7327202a31799b9bed882337081b79fec786fa5c125c89cc2484bac84e0273c",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,

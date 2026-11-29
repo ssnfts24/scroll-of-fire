@@ -993,6 +993,23 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "how-buying-works",
+      "title": "How Buying Works",
+      "description": "How buying works in the Codex, in plain words: what the Stall sells and what it never sells, where the one till stands, the three steps of buying, how a good travels home with your Spark, and what to do if something goes wrong.",
+      "area": "artifacts",
+      "category": "Guide",
+      "resourceType": "page",
+      "status": "live",
+      "path": "how-buying-works.html",
+      "url": "https://codexofreality.org/how-buying-works.html",
+      "related": [
+        "shop",
+        "companions"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "circle",
       "title": "Covenant Circle",
       "description": "Circle protocol: shared cadence and a single closing seal.",
