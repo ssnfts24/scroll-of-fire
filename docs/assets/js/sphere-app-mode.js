@@ -58,6 +58,19 @@
  *     stands first. When the viewport grows past the line —
  *     or the mode itself is released — the panels go back to
  *     the caption, in their order. Desktop never moves them.
+ *   - the caption's two prose lines ride the same road, by
+ *     Aaron's ruling of Nov 29, 2026 ("Yes — the stage takes
+ *     the column"): the season line and the ambient line move
+ *     out of the caption and into the guide sheet with the
+ *     panels, and the stage takes the column they stood in.
+ *     The Phase 2 lab measured the standing page at 54.9–65.3%
+ *     stage share across phone viewports and font scales —
+ *     the two paragraphs alone grew to 385px at font scale
+ *     1.3 — and this move, prototyped there, at 82.3–87.6%.
+ *     The lines are moved, never deleted: each keeps its own
+ *     module, its words, and its wiring (the season line's
+ *     Set location control included), and each goes home to
+ *     the caption with the panels when the mode is released.
  *
  * What it never does: touch the renderer, the calendar, the
  * temporal cursor, selection, labels, or any protected module.
@@ -122,8 +135,16 @@
    * arrival, raised only by the keeper's tap. The panels' own
    * modules keep their references across the move; nothing
    * about their insides changes, only where the section
-   * stands, and each goes home to its own seat. */
-  var PANEL_SELECTORS = ["[data-sphere-sky-dome]", "[data-sphere-test-layers]", ".sphere-story-doors"];
+   * stands, and each goes home to its own seat.
+   * The caption's two prose lines — the season line and the
+   * ambient line — ride with them (Aaron, Nov 29, 2026: the
+   * stage takes the column). The rebuild seats the ambient
+   * line in the caption on its own polling schedule, after
+   * this module's first pass; the caption watcher below calls
+   * the sync on every seating, so whenever a line lands in
+   * the caption while the riders should ride, it is carried
+   * into the sheet, and the settled page keeps it there. */
+  var PANEL_SELECTORS = ["[data-sphere-sky-dome]", "[data-sphere-test-layers]", ".sphere-story-doors", ".sphere-season-line", ".sphere-ambient-line"];
   var panelMq = window.matchMedia ? window.matchMedia(SMALL_SCREEN) : null;
   var movedPanels = [];
 

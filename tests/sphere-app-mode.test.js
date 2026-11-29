@@ -71,7 +71,11 @@ test("the page links the app-mode stylesheet once, after the app stylesheet", ()
 });
 
 test("the page loads the app-mode module once, beside the app shell", () => {
-  const tag = 'src="assets/js/sphere-app-mode.js?v=20261123-gated"';
+  // The stamp moved Nov 29, 2026 (online Sphere performance
+  // pass): the stage-column landing changed the module's
+  // content (the season and ambient lines ride into the sheet),
+  // so the cache-bust names the new build.
+  const tag = 'src="assets/js/sphere-app-mode.js?v=20261129-stagecolumn"';
   assert.equal(PAGE.split(tag).length - 1, 1,
     "exactly one app-mode script tag");
   assert.ok(
