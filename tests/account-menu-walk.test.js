@@ -35,7 +35,11 @@ const walk = fs.readFileSync(
   path.join(root, "docs", "assets", "js", "spark-account-walk.js"), "utf8");
 
 test("account-menu: the travel bar stretches full width on the account page", () => {
-  assert.ok(page.includes("[data-living-nav]{align-self:stretch;width:100%}"),
+  /* The rule targets the bar's class, not its data attribute —
+   * the one-navigation census counts data-living-nav strings,
+   * and the bar must count once (reconciled in the validate
+   * triage, Nov 29, 2026). */
+  assert.ok(page.includes(".living-nav{align-self:stretch;width:100%}"),
     "the page stretches the pinned bar instead of centring it to content width");
   assert.ok(!page.includes("nav.rooms"),
     "the leftover rooms-row styles are gone");
