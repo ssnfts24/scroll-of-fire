@@ -308,20 +308,14 @@ body.living-ui main > section.lui-reveal-pending {
     font-size: 0.9rem;
   }
 
-  /* The fit-whole re-set (Aaron, Nov 29, 2026 — the all-screens
-   * bar, applied to the nav first of all). Measured at 390px:
-   * the nine room labels total 712px of content (925px at font
-   * 1.3) inside a 208px scrolling window squeezed beside the
-   * Share button, so the window's edge cut "Companions" mid-word
-   * against the button — his screenshot, and his verdict. The
-   * bar's markup and its ten anchors do not change; at phone
-   * width the links leave the squeezed row and wrap, whole, on
-   * their own full-width row(s) inside the same bar: brand and
-   * Share keep the top row, every label stands fully readable,
-   * nothing is cut, nothing scrolls sideways. The bar grows
-   * taller on phones — that is the honest price of whole
-   * labels, and it is paid here, in the bar's own sheet, so
-   * every page pays it identically. */
+  /* The fit-whole re-set (Aaron, Nov 29, 2026): at 390px the
+   * nine labels totalled 712px (925px at font 1.3) inside a
+   * 208px scrolling window beside the Share button, whose edge
+   * cut "Companions" mid-word. Markup and anchors unchanged;
+   * at phone width the links wrap whole on their own rows in
+   * the same bar — brand + Share keep the top row, nothing cut,
+   * nothing scrolls sideways. The bar grows taller: the honest
+   * price of whole labels, paid identically on every page. */
   /* (Specificity raised on purpose: social-bridge.css zeroes
    * the in-bar bridge's margins at (0,2,0), later in the
    * cascade — at phone width the re-set needs the auto margin
