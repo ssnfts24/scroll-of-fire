@@ -3017,13 +3017,13 @@
     },
     {
       "path": "docs/assets/js/spark-whole-record-link.js",
-      "sha256": "b6ca321b186173d9c0a8c5bfcfe54b20611f766cca217097b9b569aaf22d4d40",
+      "sha256": "2b07d42ad27faa3dec7a96299d63918acac575ba57e39088070bde559bd3f7b7",
       "publicUrl": "https://codexofreality.org/assets/js/spark-whole-record-link.js",
       "status": "operational"
     },
     {
       "path": "docs/assets/js/spark-whole-record.js",
-      "sha256": "0d5563d2709442f247ed17cd9c0a06d0cce1e4c05e1dd2e111fdb6b351464321",
+      "sha256": "ff40deab36c1f17f34b98fc53a54637ecebf5290018b231293ca9bb06095a918",
       "publicUrl": "https://codexofreality.org/assets/js/spark-whole-record.js",
       "status": "operational"
     },
