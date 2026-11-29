@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2606,
-    "bytes": 1303026611,
+    "bytes": 1303026648,
     "byGroup": {
       "tooling": 384,
       "manuscript": 17,
@@ -57420,8 +57420,8 @@
       "path": "tests/fixtures/page-weight-budget.json",
       "title": "page-weight-budget.json",
       "format": "json",
-      "bytes": 3821,
-      "sha256": "5ebe7c357532e97121dc942218cac630e0bbd395cf8a9f9eba2c585a1813f7c6",
+      "bytes": 3858,
+      "sha256": "550c2b8cf4c891b66f4217c9e6af535869d96eaa4715bfb773b6924591fbde75",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
