@@ -25,7 +25,23 @@
  *         record's own order — the First Card first;
  *   "#H:" the HONOURS, comma-joined in canonical order;
  *   "#V:" the VOICE profile, born of the Spark's seed;
- *   "#R:" the record's version mark ("2" for this shape).
+ *   "#R:" the record's version mark ("2" for this shape);
+ *   "#S:" the SEAL — a whole-record checksum (the checksum
+ *         fix, Nov 29, 2026, closing the Recovery Proof's one
+ *         failure): the lowercase hex SHA-256 of the record's
+ *         canonical base text (everything above, in canonical
+ *         order, preserved sections included, the seal itself
+ *         excluded), standing at the head of the record,
+ *         immediately after the passport — so a shortened
+ *         copy still carries the seal it fails. A
+ *         record whose seal does not check out is refused
+ *         whole before any restore is offered; a record with
+ *         no seal is a legacy record — never refused, named
+ *         plainly as uncheckable, and sealed at its next
+ *         write or merge on an updated surface. To a build
+ *         from before the seal, "#S:" is an unknown section
+ *         and is preserved verbatim by law 3, so the seal
+ *         survives the pass and still verifies after it.
  * A section this build does not know is preserved verbatim and
  * written back after the known sections (law 3 — forward only,
  * losslessly). Origins are the record's own words — "earned",
@@ -199,6 +215,81 @@
       };
     }
 
+    /* ------------------- the seal's digest ------------------ */
+
+    /* SHA-256, lowercase hex, over the text's UTF-8 bytes —
+     * the seal's one digest, defined identically in the app
+     * and the game (MessageDigest there). The record module
+     * is synchronous, so the digest is computed here in plain
+     * arithmetic; it is pinned against the standard vectors
+     * and cross-checked against Node's crypto by test. */
+    const SHA256_K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+
+    function sha256Hex(text) {
+      const s = String(text);
+      const bytes = [];
+      for (let i = 0; i < s.length; i++) {
+        let cp = s.charCodeAt(i);
+        if (cp < 0x80) {
+          bytes.push(cp);
+        } else if (cp < 0x800) {
+          bytes.push(0xc0 | (cp >> 6), 0x80 | (cp & 0x3f));
+        } else if (cp >= 0xd800 && cp <= 0xdbff && i + 1 < s.length &&
+            s.charCodeAt(i + 1) >= 0xdc00 && s.charCodeAt(i + 1) <= 0xdfff) {
+          cp = 0x10000 + ((cp - 0xd800) << 10) + (s.charCodeAt(++i) - 0xdc00);
+          bytes.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 0x3f),
+            0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+        } else {
+          bytes.push(0xe0 | (cp >> 12), 0x80 | ((cp >> 6) & 0x3f), 0x80 | (cp & 0x3f));
+        }
+      }
+      const bitLenHi = Math.floor(bytes.length / 0x20000000);
+      const bitLenLo = bytes.length << 3;
+      bytes.push(0x80);
+      while (bytes.length % 64 !== 56) bytes.push(0);
+      for (let i = 3; i >= 0; i--) bytes.push((bitLenHi >>> (i * 8)) & 0xff);
+      for (let i = 3; i >= 0; i--) bytes.push((bitLenLo >>> (i * 8)) & 0xff);
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      const w = new Array(64);
+      const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+      for (let block = 0; block < bytes.length; block += 64) {
+        for (let t = 0; t < 16; t++) {
+          const o = block + t * 4;
+          w[t] = (bytes[o] << 24) | (bytes[o + 1] << 16) | (bytes[o + 2] << 8) | bytes[o + 3];
+        }
+        for (let t = 16; t < 64; t++) {
+          const s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+          const s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+          w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let t = 0; t < 64; t++) {
+          const s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (h + s1 + ch + SHA256_K[t] + w[t]) | 0;
+          const s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (s0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + t1) | 0;
+          d = c; c = b; b = a; a = (t1 + t2) | 0;
+        }
+        h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+        h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+      }
+      return [h0, h1, h2, h3, h4, h5, h6, h7]
+        .map((x) => (x >>> 0).toString(16).padStart(8, "0")).join("");
+    }
+
     /* ------------------- the voice profile ------------------ */
 
     /* The seed-born voice (the game's SparkVoice, ported draw
@@ -255,7 +346,7 @@
 
     /* --------------------- the sections --------------------- */
 
-    const MARKS = ["#W:", "#G:", "#D:", "#C:", "#H:", "#V:", "#R:"];
+    const MARKS = ["#W:", "#G:", "#D:", "#C:", "#H:", "#V:", "#R:", "#S:"];
 
     function parseWardrobe(text) {
       const out = {};
@@ -450,7 +541,7 @@
         }
       }
       const voiceProfile = sec[5] == null ? null : voiceParse(sec[5]);
-      return {
+      const rec = {
         passportCode: passportPart && passportPart.trim()
           ? canonicalCode(passportPart, core) : null,
         wardrobe: parseWardrobe(sec[0] || ""),
@@ -461,19 +552,33 @@
         voice: voiceProfile ? voiceEncode(voiceProfile) : null,
         voiceProfile,
         versionMark: sec[6] == null || !sec[6].trim() ? null : sec[6].trim(),
-        preserved
+        preserved,
+        seal: sec[7] == null ? null : sec[7],
+        sealState: "legacy"
       };
+      /* The seal's verdict, computed over the canonical base
+       * text: a seal that stands and matches is "verified";
+       * a seal that stands and does not — malformed,
+       * duplicated into its own segment, or simply not the
+       * digest of what stands here — is "damaged"; no seal
+       * at all is "legacy", the record before the seal's day. */
+      if (rec.seal != null) {
+        rec.sealState = /^[0-9a-f]{64}$/.test(rec.seal) &&
+            sha256Hex(baseText(rec, core)) === rec.seal
+          ? "verified" : "damaged";
+      }
+      return rec;
     }
 
-    /* Compose the Whole Record: every section, in canonical
-     * order. The version mark stands when any v2 section
-     * (cards, honours, voice) holds something, or when a mark
-     * is handed in. A passport that does not verify is left
-     * out whole — the record never carries a doubtful Spark. */
-    function compose(rec, core) {
-      if (!rec) return "";
+    /* The record composed in three parts: the passport,
+     * the body (every known section, the version mark last)
+     * and the tail (the preserved unknown sections). The
+     * seal stands between the passport and the body, at the
+     * head of the record. */
+    function composeParts(rec, core) {
+      if (!rec) return { passport: "", body: "", tail: "" };
       const code = rec.passportCode
-        ? canonicalCode(rec.passportCode, core) : null;
+        ? (core ? canonicalCode(rec.passportCode, core) : rec.passportCode) : null;
       const w = encodeWardrobe(rec.wardrobe);
       const g = encodeGoods(rec.goods);
       const dr = encodeDress(rec.dress);
@@ -482,17 +587,52 @@
       const vp = rec.voice ? voiceParse(rec.voice) : null;
       const vc = vp ? voiceEncode(vp) : "";
       const v2 = Boolean(cd || hn || vc || rec.versionMark);
-      let out = "";
-      if (code) out += code;
-      if (w) out += "#W:" + w;
-      if (g) out += "#G:" + g;
-      if (dr) out += "#D:" + dr;
-      if (cd) out += "#C:" + cd;
-      if (hn) out += "#H:" + hn;
-      if (vc) out += "#V:" + vc;
-      if (v2) out += "#R:" + (rec.versionMark || RECORD_VERSION);
-      if (Array.isArray(rec.preserved)) out += rec.preserved.join("");
-      return out;
+      let body = "";
+      if (w) body += "#W:" + w;
+      if (g) body += "#G:" + g;
+      if (dr) body += "#D:" + dr;
+      if (cd) body += "#C:" + cd;
+      if (hn) body += "#H:" + hn;
+      if (vc) body += "#V:" + vc;
+      if (v2) body += "#R:" + (rec.versionMark || RECORD_VERSION);
+      const tail = Array.isArray(rec.preserved) ? rec.preserved.join("") : "";
+      return { passport: code || "", body, tail };
+    }
+
+    /* The canonical base text the seal covers: the whole
+     * record composed with no seal section. */
+    function baseText(rec, core) {
+      const parts = composeParts(rec, core);
+      return parts.passport + parts.body + parts.tail;
+    }
+
+    /* Compose the Whole Record: every section, in canonical
+     * order. The version mark stands when any v2 section
+     * (cards, honours, voice) holds something, or when a mark
+     * is handed in. A passport that does not verify is left
+     * out whole — the record never carries a doubtful Spark.
+     * A seal that stands on the record is reproduced
+     * verbatim: compose never mints a seal and never repairs
+     * one, so a sealed record round-trips byte-identically,
+     * seal included, and a damaged seal is never laundered
+     * into a fresh one by a mere read-and-rewrite. Seals are
+     * minted only at the write doors — withSeal, below. */
+    function compose(rec, core) {
+      if (!rec) return "";
+      const parts = composeParts(rec, core);
+      const seal = typeof rec.seal === "string" && rec.seal
+        ? "#S:" + rec.seal : "";
+      return parts.passport + seal + parts.body + parts.tail;
+    }
+
+    /* A write door: this record with its seal computed (or
+     * recomputed) over its canonical base text. An empty
+     * record carries no seal. */
+    function withSeal(rec, core) {
+      if (!rec) return rec;
+      const base = baseText(rec, core);
+      if (!base) return { ...rec, seal: null, sealState: "legacy" };
+      return { ...rec, seal: sha256Hex(base), sealState: "verified" };
     }
 
     /* ------------------------ the merge --------------------- */
@@ -503,7 +643,7 @@
      * the wardrobe and dressing fill only empty slots; the
      * incoming voice stands when it carries one; unknown
      * sections from either side survive. */
-    function mergedWith(standing, incoming) {
+    function mergedWith(standing, incoming, core) {
       if (!incoming) return standing;
       if (!standing) return incoming;
       const wardrobe = { ...standing.wardrobe };
@@ -528,15 +668,19 @@
       for (const p of incoming.preserved || []) {
         if (!preserved.includes(p)) preserved.push(p);
       }
-      return {
+      /* A merge is a write: the merged whole is sealed over
+       * its result, whatever either side carried before. */
+      return withSeal({
         passportCode: incoming.passportCode || standing.passportCode,
         wardrobe, goods, dress, cards, honours,
         voice: incoming.voice || standing.voice,
         voiceProfile: (incoming.voice ? voiceParse(incoming.voice) : null) ||
           standing.voiceProfile || null,
         versionMark: standing.versionMark || incoming.versionMark,
-        preserved
-      };
+        preserved,
+        seal: null,
+        sealState: "legacy"
+      }, core);
     }
 
     /* ---------------------- plain words --------------------- */
@@ -691,7 +835,9 @@
         voice: profile ? voiceEncode(profile) : null,
         voiceProfile: profile,
         versionMark: RECORD_VERSION,
-        preserved: []
+        preserved: [],
+        seal: null,
+        sealState: "legacy"
       };
     }
 
@@ -750,9 +896,12 @@
       const standingText = readStored(storage);
       const standing = standingText ? parse(standingText, core) : null;
       const merged = standing && standing.passportCode === assembled.passportCode
-        ? mergedWith(standing, assembled) : assembled;
-      writeStored(storage, compose(merged, core));
-      return merged;
+        ? mergedWith(standing, assembled, core) : assembled;
+      /* A refresh is a write: what is stored stands sealed,
+       * so a legacy record gains its seal here. */
+      const sealed = withSeal(merged, core);
+      writeStored(storage, compose(sealed, core));
+      return sealed;
     }
 
     /* The Link's receiving road, storage side: parse the
@@ -761,11 +910,29 @@
      * is the only door, and it calls applyIncoming. */
     function previewIncoming(storage, core, text) {
       const incoming = parse(text, core);
+      const sealState = incoming.sealState || "legacy";
+      /* The seal is verified BEFORE any restore is offered:
+       * a damaged seal refuses the code whole, in the
+       * passport-refusal family — nothing is offered,
+       * nothing can be applied. */
+      if (sealState === "damaged") {
+        return {
+          incoming, readable: false, sealState,
+          summary: "This copy is damaged — nothing was brought in."
+        };
+      }
       const readable = incoming.passportCode ||
         Object.keys(incoming.goods).length || Object.keys(incoming.cards).length ||
         incoming.honours.length || Object.keys(incoming.wardrobe).length ||
         incoming.voice || incoming.preserved.length;
-      return { incoming, readable: Boolean(readable), summary: linkSummary(incoming, core) };
+      let summary = linkSummary(incoming, core);
+      /* A legacy record is never refused — and is named
+       * plainly for what it is: a record from before the
+       * seal, which cannot be checked for damage. */
+      if (sealState === "legacy") {
+        summary += " This record predates the seal and cannot be checked for damage.";
+      }
+      return { incoming, readable: Boolean(readable), summary, sealState };
     }
 
     /* Apply a confirmed incoming record, additions only:
@@ -778,15 +945,25 @@
      * moving a different Spark in stays the passport door's
      * own deliberate act. */
     function applyIncoming(storage, core, incoming) {
+      /* Defence in depth: even called directly, a record
+       * whose seal does not check out is refused whole —
+       * nothing is written, nothing joins the shelf or the
+       * album, and what stands here stands untouched. */
+      if (incoming && incoming.sealState === "damaged") {
+        const standingText = readStored(storage);
+        return standingText ? parse(standingText, core) : null;
+      }
       const standingText = readStored(storage);
       const standing = standingText ? parse(standingText, core)
         : refreshStored(storage, core);
-      const merged = standing ? mergedWith(standing, incoming) : incoming;
-      writeStored(storage, compose(merged, core));
+      const merged = standing ? mergedWith(standing, incoming, core) : incoming;
+      /* What is written home stands sealed over the result. */
+      const sealed = withSeal(merged, core);
+      writeStored(storage, compose(sealed, core));
       try { storage.setItem(LINKED_KEY, "1"); } catch { /* a courtesy flag */ }
       mergeGoodsIntoShelf(storage, incoming.goods);
       mergeCardsIntoAlbum(storage, core, incoming.cards);
-      return merged;
+      return sealed;
     }
 
     function mergeGoodsIntoShelf(storage, goods) {
@@ -843,6 +1020,9 @@
       HONOURS,
       hashString,
       mulberry32,
+      sha256Hex,
+      baseText,
+      withSeal,
       voiceForSeed,
       voiceEncode,
       voiceParse,
