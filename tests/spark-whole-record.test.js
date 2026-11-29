@@ -351,3 +351,127 @@ test("the embedded catalogue is spark-goods.json's own list, in its own order", 
     }
   }
 });
+
+/* ------------------------- THE SEAL -------------------------
+ * The checksum fix (Nov 29, 2026), closing the Recovery
+ * Proof's one failure: the sections carry an integrity
+ * check of their own. The seal literals below were
+ * computed independently of this code (system sha256sum
+ * over the base texts) and are pinned as literals in the
+ * app and game suites too — one record, one seal value,
+ * every surface. */
+
+const SEAL_OF_WHOLE = "ac29a5d4d8b430845a9adac1af7d0684261adcfcc087d8086faab880e1c23665";
+const SEALED_WHOLE_STRING = WHOLE_STRING.replace(
+  SELOR_CODE, SELOR_CODE + "#S:" + SEAL_OF_WHOLE);
+/* The shared cross-surface fixture: the Recovery Proof's
+ * rich record, six goods and a preserved section. */
+const RICH_STRING =
+  SELOR_CODE +
+  "#W:hat=moon-circlet;glow=candle-glow" +
+  "#G:the-wayfarers-lantern=purchased,the-seed-pouch=gifted,the-astrolabe-charm=earned,the-north-bead=earned,the-long-ribbon=purchased,episode-hums---the-first-shelf=earned" +
+  "#D:carried=the-wayfarers-lantern;trail=the-long-ribbon" +
+  "#C:first-card=earned,moon-8-deep-mirror=earned,a-card-the-game-cannot-name=gifted,word-or=earned" +
+  "#H:ember-cap,star-crown,river-wrap" +
+  "#V:" + SELOR_VOICE +
+  "#R:2" +
+  "#X:a-future-section=with-stuff";
+const SEAL_OF_RICH = "d5680475b25c0b7a70539bf948bdcd4330f4c9e29a4c3247ec71f45d0e65d51e";
+const SEALED_RICH_STRING = RICH_STRING.replace(
+  SELOR_CODE, SELOR_CODE + "#S:" + SEAL_OF_RICH);
+
+test("the seal's digest is SHA-256, pinned against the standard vectors", () => {
+  assert.equal(Whole.sha256Hex(""),
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+  assert.equal(Whole.sha256Hex("abc"),
+    "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+  assert.equal(Whole.sha256Hex("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"),
+    "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1");
+  assert.equal(Whole.sha256Hex(WHOLE_STRING), SEAL_OF_WHOLE,
+    "the fixture's seal is the independently computed digest of its base text");
+  assert.equal(Whole.sha256Hex(RICH_STRING), SEAL_OF_RICH,
+    "the shared fixture's seal is the Recovery Proof's own recorded digest");
+});
+
+test("UPDATE GATE, SEALED: a sealed record goes in and comes out identical, seal included", () => {
+  const rec = Whole.parse(SEALED_RICH_STRING, Core);
+  assert.equal(rec.seal, SEAL_OF_RICH);
+  assert.equal(rec.sealState, "verified");
+  assert.equal(Whole.compose(rec, Core), SEALED_RICH_STRING,
+    "a sealed Whole Record goes in, the identical sealed Whole Record comes out");
+  const whole = Whole.parse(SEALED_WHOLE_STRING, Core);
+  assert.equal(whole.sealState, "verified");
+  assert.equal(Whole.compose(whole, Core), SEALED_WHOLE_STRING);
+});
+
+test("a legacy record is legacy: never refused, and a mere read does not seal it", () => {
+  const rec = Whole.parse(WHOLE_STRING, Core);
+  assert.equal(rec.seal, null);
+  assert.equal(rec.sealState, "legacy");
+  assert.equal(Whole.compose(rec, Core), WHOLE_STRING,
+    "compose reproduces a legacy record as itself — seals are minted at write doors only");
+});
+
+test("the seal catches the Recovery Proof's three damages", () => {
+  const cut = SEALED_RICH_STRING.slice(0, Math.floor(SEALED_RICH_STRING.length / 2));
+  assert.equal(Whole.parse(cut, Core).sealState, "damaged",
+    "a backup truncated at 50% still carries its head seal — and fails it");
+  const cardFlip = SEALED_RICH_STRING.replace("first-card", "first-carb");
+  assert.equal(Whole.parse(cardFlip, Core).sealState, "damaged",
+    "a flipped letter in #C is caught");
+  const goodFlip = SEALED_RICH_STRING.replace("the-wayfarers-lantern", "the-wayfarers-lanterm");
+  assert.equal(Whole.parse(goodFlip, Core).sealState, "damaged",
+    "a flipped letter in #G is caught");
+  const sealFlip = SEALED_RICH_STRING.replace("#S:d", "#S:e");
+  assert.equal(Whole.parse(sealFlip, Core).sealState, "damaged",
+    "a flipped letter in the seal itself is caught");
+});
+
+test("the Bring preview refuses a damaged seal whole, and names a legacy record plainly", () => {
+  const sparkRecord = Core.newRecord({ seed: SELOR_SEED, name: "", civilDate: "2026-11-27" });
+  const storage = fakeStorage(sparkRecord, [], null, null);
+  const damaged = Whole.previewIncoming(storage, Core,
+    SEALED_RICH_STRING.replace("first-card", "first-carb"));
+  assert.equal(damaged.sealState, "damaged");
+  assert.equal(damaged.readable, false, "a damaged copy is never offered");
+  assert.equal(damaged.summary, "This copy is damaged — nothing was brought in.");
+  const legacy = Whole.previewIncoming(storage, Core, WHOLE_STRING);
+  assert.equal(legacy.sealState, "legacy");
+  assert.equal(legacy.readable, true, "a legacy record is never refused");
+  assert.match(legacy.summary,
+    /This record predates the seal and cannot be checked for damage\./);
+  const sealed = Whole.previewIncoming(storage, Core, SEALED_RICH_STRING);
+  assert.equal(sealed.sealState, "verified");
+  assert.equal(sealed.readable, true);
+});
+
+test("applyIncoming refuses a damaged seal even called directly, and seals what it writes", () => {
+  const sparkRecord = Core.newRecord({ seed: SELOR_SEED, name: "", civilDate: "2026-11-27" });
+  const storage = fakeStorage(sparkRecord, [], null, null);
+  const damagedRec = Whole.parse(
+    SEALED_RICH_STRING.replace("first-card", "first-carb"), Core);
+  const refused = Whole.applyIncoming(storage, Core, damagedRec);
+  assert.equal(refused, null, "nothing stands to be returned — nothing was applied");
+  assert.equal(storage.getItem(Whole.RECORD_KEY), null, "nothing was written");
+  assert.deepEqual(JSON.parse(storage.getItem(Whole.GOODS_SHELF_KEY) || "[]"), [],
+    "nothing joined the shelf");
+  /* a legacy record brought in gains its seal at the write */
+  const legacyRec = Whole.parse(WHOLE_STRING, Core);
+  const applied = Whole.applyIncoming(storage, Core, legacyRec);
+  assert.equal(applied.sealState, "verified");
+  assert.equal(applied.seal, SEAL_OF_WHOLE);
+  assert.equal(storage.getItem(Whole.RECORD_KEY), SEALED_WHOLE_STRING,
+    "the stored record is the sealed whole");
+});
+
+test("a merge is a write: the merged whole is sealed over its result", () => {
+  const standing = Whole.parse(SELOR_CODE +
+    "#G:the-kind-scarf=earned#C:first-card=earned#V:" + SELOR_VOICE + "#R:2", Core);
+  const merged = Whole.mergedWith(standing, Whole.parse(WHOLE_STRING, Core), Core);
+  assert.equal(merged.sealState, "verified");
+  const text = Whole.compose(merged, Core);
+  assert.equal(Whole.parse(text, Core).sealState, "verified",
+    "the merged record's seal verifies against its own text");
+  assert.equal(Whole.compose(Whole.parse(text, Core), Core), text,
+    "and the sealed merge round-trips byte-identically");
+});

@@ -85,6 +85,16 @@ const SUBSET_STRING =
   "#C:first-card=earned" +
   "#V:" + SELOR_VOICE +
   "#R:2";
+/* The rich record under its seal (the checksum fix,
+ * Nov 29, 2026): the seal value is the SHA-256 of
+ * WHOLE_STRING, computed independently of the code under
+ * test (system sha256sum over the base text) and pinned
+ * here as a literal. A write door seals what it writes,
+ * so this is the form a record takes after any push,
+ * pull-merge or refresh on an updated surface. */
+const SEALED_WHOLE_STRING = WHOLE_STRING.replace(
+  SELOR_CODE,
+  SELOR_CODE + "#S:07e10fe5046c914fc7a5f20899cf2bc3a53e04e25ffe21b7950e87a9a90cc8b7");
 
 /* ---------------------- fixtures ---------------------- */
 
@@ -153,8 +163,9 @@ test("UPDATE GATE THROUGH THE DOOR: a rich record round-trips byte-identically",
   const pulled = await carrierFor(storageB, client).pullAndMerge();
   assert.equal(pulled.ok, true, JSON.stringify(pulled));
   assert.equal(pulled.changed, true);
-  assert.equal(storageB.getItem(Whole.RECORD_KEY), WHOLE_STRING,
-    "a Whole Record goes in, the identical Whole Record comes out — through the server");
+  assert.equal(storageB.getItem(Whole.RECORD_KEY), SEALED_WHOLE_STRING,
+    "a Whole Record goes in, the identical Whole Record comes out — through the server, " +
+    "sealed at the write door, its base byte-identical and its seal the pinned literal");
 });
 
 test("UPDATE GATE THROUGH THE DOOR: merging into a subset holder equals the standing merge", async () => {
@@ -303,7 +314,10 @@ test("sign-out and account end leave the device record byte-identical", async ()
     "the double holds nothing of the account");
   const h3 = await hash();
   assert.equal(h3, h1, "account end touched nothing on this device");
-  assert.equal(storage.getItem(Whole.RECORD_KEY), WHOLE_STRING);
+  /* The record standing is the sealed form: the push at
+   * the head of this test was a write, and a legacy record
+   * gains its seal at its next write (the checksum fix). */
+  assert.equal(storage.getItem(Whole.RECORD_KEY), SEALED_WHOLE_STRING);
 });
 
 /* ---------------- (e) the stall's road ---------------- */

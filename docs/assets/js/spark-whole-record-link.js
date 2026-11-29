@@ -123,7 +123,16 @@
       note("Paste or type a Whole Record code first — or scan one.");
       return;
     }
-    const { incoming, readable, summary } = Whole.previewIncoming(storage, Core, text);
+    const { incoming, readable, summary, sealState } = Whole.previewIncoming(storage, Core, text);
+    /* A copy whose seal does not check out is refused
+     * whole, before anything is offered — the same refusal
+     * family as a damaged passport, in plain words. */
+    if (sealState === "damaged") {
+      armed = null;
+      if (panel) panel.hidden = true;
+      note("This copy is damaged — nothing was brought in.");
+      return;
+    }
     if (!readable) {
       armed = null;
       if (panel) panel.hidden = true;
