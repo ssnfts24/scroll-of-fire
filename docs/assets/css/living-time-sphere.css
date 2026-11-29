@@ -4635,3 +4635,45 @@ details[open] .sphere-what-summary::before { content: "▼ "; }
   font-size: 0.82rem;
   opacity: 0.85;
 }
+
+/* ── The Uncovered Sphere law — hero compaction (Nov 29, 2026) ──
+ * Aaron: "Nothing should ever cover the sphere except lightly
+ * and if it makes sense" — and the text above the stage must
+ * not eat the stage's height at phone size. At ≤560px the hero
+ * stands compact: the same words, the same sigil, the same
+ * capability chips, in roughly half the height, so the
+ * instrument arrives sooner and taller in the first scroll.
+ * A named R1.7 improvement-release change (the online perf
+ * pass, item H): layout only — nothing the hero says changes,
+ * and wider screens keep the standing hero untouched.
+ * Measured before/after in the pass report. */
+@media (max-width: 560px) {
+  .sphere-hero {
+    padding: 1rem 1rem 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .sphere-hero-sigil {
+    margin: 0.4rem auto 0.35rem;
+    font-size: 1.35rem;
+  }
+
+  .sphere-hero-title {
+    margin-bottom: 0.45rem;
+  }
+
+  .sphere-hero-description {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .sphere-hero-meta {
+    gap: 0.35rem 0.5rem;
+    margin-top: 0.8rem;
+  }
+
+  .sphere-hero-meta span {
+    padding: 0.18rem 0.55rem;
+    font-size: 0.72rem;
+  }
+}

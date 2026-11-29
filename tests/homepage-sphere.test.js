@@ -874,7 +874,7 @@ test("no R1.7 protected file is touched by this branch", () => {
    * improvement release, this change set declares itself by
    * carrying its signature file (the pass's pin test, which
    * lives outside the protected directories), and its declared
-   * set names exactly the two protected paths it touches:
+   * set names exactly the three protected paths it touches:
    *   - the Sphere page (boot sequencing only, measured: 155
    *     requests / 5,060,660 bytes landed before the first WebGL
    *     frame at baseline. Five Spark-family tags — companion
@@ -896,12 +896,23 @@ test("no R1.7 protected file is touched by this branch", () => {
    *     port judges each stream against its own adopted
    *     cadence; the detail the presets intend is the detail
    *     the Sphere keeps. No geometry, rendering, camera,
-   *     motion, selection, or label content changes).
+   *     motion, selection, or label content changes);
+   *   - the Sphere stylesheet (item H, added the same day —
+   *     Aaron's Uncovered Sphere law: "Nothing should ever
+   *     cover the sphere except lightly and if it makes
+   *     sense", and the text above the stage must not eat the
+   *     stage's height at phone size. One appended block only:
+   *     at ≤560px the hero stands compact — same words, same
+   *     sigil, same chips, roughly half the height. Layout
+   *     only; no rule the sheet already carries is edited, and
+   *     wider screens are untouched. The zoom furniture itself
+   *     is lightened in the adapter's own unprotected sheet).
    * Every other protected path still fails this test loudly.
    */
   const onlinePerfDeclaredProtected = new Set([
     "docs/living-time-sphere.html",
-    "docs/assets/js/sphere/living-time-sphere-quality-governor.js"
+    "docs/assets/js/sphere/living-time-sphere-quality-governor.js",
+    "docs/assets/css/living-time-sphere.css"
   ]);
   const carriesOnlinePerf = changed.has(
     "tests/sphere-online-perf.test.js"

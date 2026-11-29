@@ -15,11 +15,13 @@
  * This file is the pass's signature for the R1.7 guard in
  * homepage-sphere.test.js: the change set declares itself by
  * carrying this test, and its declared protected set names
- * exactly the two protected paths it touches — the Sphere page
+ * exactly the three protected paths it touches — the Sphere page
  * (tag sequencing only: five Spark-family tags join the page's
  * own late set, in their original order; no content, control,
- * or module is removed) and the quality governor (the cadence
- * fix ported back from the app-carried copy, Nov 29, 2026).
+ * or module is removed), the quality governor (the cadence
+ * fix ported back from the app-carried copy, Nov 29, 2026),
+ * and the Sphere stylesheet (item H: one appended phone-width
+ * hero-compaction block, nothing edited in place).
  *
  * The pins below hold the new boot shape:
  *  - the five Spark-family modules ride the late set, in order;
@@ -87,4 +89,23 @@ test("online-perf: the midnight layer and the schedule core stay at boot", () =>
 test("online-perf: the late loader still stands at the end of the body", () => {
   assert.ok(page.includes('script[data-sphere-late][data-src]'));
   assert.ok(page.includes("__sphereLateLoaded"));
+});
+
+test("online-perf: item H — the zoom furniture stands lighter at phone width", () => {
+  const adapter = fs.readFileSync(
+    path.join(root, "docs/assets/css/sphere-day-world-adapter.css"),
+    "utf8"
+  );
+  assert.ok(adapter.includes("The Uncovered Sphere law"),
+    "the adapter sheet carries the law's own section");
+  assert.ok(adapter.includes("background: rgba(12, 8, 5, 0.62)"),
+    "the orientation chip stands translucent at phone width");
+  assert.ok(adapter.includes("max-height: 26dvh"),
+    "the inspector's cap drops from 38dvh to 26dvh at phone width");
+  const sheet = fs.readFileSync(
+    path.join(root, "docs/assets/css/living-time-sphere.css"),
+    "utf8"
+  );
+  assert.ok(sheet.includes("hero compaction (Nov 29, 2026)"),
+    "the hero compaction block stands in the Sphere stylesheet");
 });
