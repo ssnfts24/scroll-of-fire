@@ -40,6 +40,26 @@
  *     witnessed while the keeper stands here — one ring of
  *     light crosses the face to the Pattern ring, once.
  *
+ * THE ROOM (Aaron's correction, Nov 29, 2026, 15:13 PST —
+ * "Think 3d room"): entering the centre brings the keeper
+ * INSIDE a sphere-shaped room whose wall is the Sphere
+ * itself — a floor the Sparks walk on, and stations around
+ * the wall, each the site made spatial and showing its real
+ * state: the fire (witnessed days), the lectern (the album),
+ * the log desk (the ship's log), the shelves (the Stall's
+ * carried goods), the planters (the Garden's thirteen
+ * Moons), the practice stone, the porthole (the game road),
+ * the day desk (today's packet), the years' line, and the
+ * Exit door. The keeper's Spark works a round of the
+ * stations; the crew from the record's roster (#T:) take
+ * theirs. Entry is by button, doorway, window, and address —
+ * zoom-to-centre is HELD OFF by Aaron's own flag (Nov 29,
+ * 2026, 15:16 PST: two zoom targets on one gesture, his
+ * ruling to come) behind the ZOOM_ENTRY_ENABLED switch
+ * below; the protected day-zoom is untouched. The docked
+ * panel of door-cards from the first presentation is gone —
+ * the doors are walked, in the room.
+ *
  * The extension WRITES NOTHING. It reads the Spark record and
  * the Whole Record through the same doors the home module
  * uses, and it never calls a writer. Performance fences from
@@ -65,7 +85,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "1.0.0";
+  const VERSION = "1.1.0";
   const EXTENSION_ID = "hearth-centre";
 
   /* The instrument's own table (living-time-sphere-materials.js),
@@ -181,11 +201,187 @@
     return String(id || "").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   }
 
+  /* ── The crew: the roster (#T:) and its cradles ─────────────
+   * The friends won in the game stand in the Whole Record as
+   * joins alone (role@world — PR #415's grammar: additions
+   * only, no origin word, earned by definition). A friend's
+   * identity is never stored; it is re-grown from the keeper's
+   * seed by the game's cradles. What follows is a draw-for-draw
+   * port of those cradles (the game's CompanionGen, by way of
+   * the roster build's site port), with the arithmetic the
+   * record itself keeps (FNV-1a, mulberry32). The tests pin
+   * this port against the roster build's shared fixtures, so
+   * the room's crew cannot drift from the record's crew
+   * silently. When the roster build's module lands on this
+   * page's record door it speaks the same fixtures; this port
+   * is how the room raises the crew until — and after — then. */
+
+  function hashString(text) {
+    let h = 0x811c9dc5;
+    const s = String(text);
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 0x01000193);
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const LADDER_STEPS = 15;
+
+  /* The #T: section's text, cut from the record text whole.
+   * Sections stand in canonical order and each begins with
+   * its mark; the team section runs to the next mark or to
+   * the record's end. */
+  function teamSectionText(recordText) {
+    if (recordText == null) return "";
+    const text = String(recordText);
+    const at = text.indexOf("#T:");
+    if (at < 0) return "";
+    const rest = text.slice(at + 3);
+    const next = rest.search(/#[A-Z]:/);
+    return next < 0 ? rest : rest.slice(0, next);
+  }
+
+  /* The roster, read leniently in the record's own manner:
+   * malformed entries drop, a repeated role keeps its first
+   * standing, shape is checked and never membership. */
+  function parseTeam(sectionText) {
+    const out = [];
+    if (!sectionText) return out;
+    for (const part of String(sectionText).split(",")) {
+      const at = part.indexOf("@");
+      if (at <= 0) continue;
+      const role = part.slice(0, at).trim();
+      const world = Number(part.slice(at + 1).trim());
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(role)) continue;
+      if (!Number.isInteger(world) || world < 1 || world > 9999) continue;
+      if (out.some((m) => m.role === role)) continue;
+      out.push({ role, world });
+    }
+    return out;
+  }
+
+  const TEAM_MIDDLES = ["a", "e", "i", "o"];
+  const EMBER_OPENERS = ["Kes", "Ash", "Em", "Tal", "Rin", "Vel", "Cor", "Sef", "Ond", "Mir"];
+  const EMBER_CLOSERS = ["a", "ek", "or", "ith", "an", "el", "is", "um"];
+  const EMBER_FORMS = ["coal", "teardrop", "shard", "orb"];
+  const EMBER_TEMPERAMENTS = ["bold", "gentle", "patient", "bright", "steady", "quick"];
+  const KEEPER_OPENERS = ["Tor", "Bran", "Ost", "Karg", "Rud", "Fen", "Grom", "Hal", "Sed", "Alm"];
+  const KEEPER_CLOSERS = ["ak", "orn", "ek", "ath", "um", "or", "is", "an"];
+  const KEEPER_FORMS = ["boulder", "pillar", "arch", "cairn"];
+  const KEEPER_TEMPERAMENTS = ["steady", "patient", "slow", "sure", "gentle", "vast"];
+  const TEAM_RADII = [30, 34, 38];
+  const EMBER_WORLD = 24;   /* 0-based: world 25, The Ember Kept */
+  const KEEPER_WORLD = 41;  /* 0-based: world 42, The Shoulder */
+
+  function cradleName(rand, openers, closers) {
+    let name = openers[Math.floor(rand() * openers.length)];
+    if (rand() < 0.45) name += TEAM_MIDDLES[Math.floor(rand() * TEAM_MIDDLES.length)];
+    return name + closers[Math.floor(rand() * closers.length)];
+  }
+
+  function cradleVoice(rand, rateBase, rateSpan, paceBase, paceSpan) {
+    const ratePct = rateBase + Math.floor(rand() * rateSpan);
+    const pacePct = paceBase + Math.floor(rand() * paceSpan);
+    const warmth = Math.floor(rand() * 101);
+    const steps = [2 + Math.floor(rand() * 6)];
+    for (let i = 1; i < 4; i++) {
+      const move = Math.floor(rand() * 6) - 2;
+      steps.push(Math.max(0, Math.min(LADDER_STEPS - 1, steps[i - 1] + move)));
+    }
+    return { ratePct, pacePct, warmth, callSteps: steps };
+  }
+
+  function deriveMate(seed, entry) {
+    if (seed == null || !entry) return null;
+    const worldIndex = entry.world - 1;
+    if (entry.role === "ember") {
+      const rand = mulberry32(hashString("ember-companion:" + seed + ":" + worldIndex));
+      const name = cradleName(rand, EMBER_OPENERS, EMBER_CLOSERS);
+      const form = EMBER_FORMS[Math.floor(rand() * EMBER_FORMS.length)];
+      const hue = 16 + rand() * 34;
+      const accentHue = hue + 24 + rand() * 30;
+      const bodyHsl = [Math.round(hue), Math.round(68 + rand() * 16), Math.round(50 + rand() * 12)];
+      const glowHsl = [Math.round(hue), 88, Math.round(66 + rand() * 10)];
+      const accentHsl = [Math.round(accentHue), 74, Math.round(60 + rand() * 10)];
+      const temperament = EMBER_TEMPERAMENTS[Math.floor(rand() * EMBER_TEMPERAMENTS.length)];
+      const voice = cradleVoice(rand, 88, 27, 85, 36);
+      const touchRadius = TEAM_RADII[Math.floor(rand() * TEAM_RADII.length)];
+      const trailScale = Math.round((0.8 + rand() * 0.4) * 100) / 100;
+      return { name, form, bodyHsl, glowHsl, accentHsl, temperament, voice, touchRadius, trailScale };
+    }
+    if (entry.role === "keeper") {
+      const rand = mulberry32(hashString("keeper-companion:" + seed + ":" + worldIndex));
+      const name = cradleName(rand, KEEPER_OPENERS, KEEPER_CLOSERS);
+      const form = KEEPER_FORMS[Math.floor(rand() * KEEPER_FORMS.length)];
+      const hue = 20 + rand() * 20;
+      const accentHue = 80 + rand() * 40;
+      const bodyHsl = [Math.round(hue), Math.round(24 + rand() * 16), Math.round(36 + rand() * 14)];
+      const glowHsl = [Math.round(36 + rand() * 12), 85, Math.round(60 + rand() * 10)];
+      const accentHsl = [Math.round(accentHue), Math.round(34 + rand() * 20), Math.round(44 + rand() * 12)];
+      const temperament = KEEPER_TEMPERAMENTS[Math.floor(rand() * KEEPER_TEMPERAMENTS.length)];
+      const voice = cradleVoice(rand, 76, 16, 78, 22);
+      const touchRadius = TEAM_RADII[Math.floor(rand() * TEAM_RADII.length)];
+      const trailScale = Math.round((0.8 + rand() * 0.4) * 100) / 100;
+      return { name, form, bodyHsl, glowHsl, accentHsl, temperament, voice, touchRadius, trailScale };
+    }
+    return null;
+  }
+
+  function mateTitle(role) {
+    if (role === "ember") return "the Ember";
+    if (role === "keeper") return "the Hearth-Keeper";
+    return role;
+  }
+
+  function matePlace(role, world) {
+    if (role === "ember" && world === EMBER_WORLD + 1) return "The Ember Kept";
+    if (role === "keeper" && world === KEEPER_WORLD + 1) return "The Shoulder";
+    return null;
+  }
+
+  /* One crew line, in the plain words every surface speaks. */
+  function crewLine(entry, seed) {
+    const c = deriveMate(seed, entry);
+    const place = matePlace(entry.role, entry.world);
+    const won = place != null
+      ? "won at " + place + " (world " + entry.world + ")"
+      : "won at world " + entry.world;
+    if (c != null) {
+      return c.name + " — " + mateTitle(entry.role) + " · " + won + ", earned by waking";
+    }
+    return "A friend of the road · " + entry.role + ", " + won + ", earned by waking";
+  }
+
+  function hslTripleHex(triple, fallbackHex) {
+    if (!Array.isArray(triple) || triple.length < 3) return fallbackHex;
+    return colorHexFor(`hsl(${triple[0]} ${triple[1]}% ${triple[2]}%)`, fallbackHex);
+  }
+
+  /* A friend's station aboard the ship, assigned from the
+   * role the ship already knows (the roster build's seam:
+   * stations live in the Hearth build, not the record). */
+  function stationForRole(role) {
+    if (role === "ember") return "fire";
+    if (role === "keeper") return "keeper-round";
+    return "years";
+  }
+
   /* Everything the room holds, as plain data — the record's
    * contents and nothing else. The tests pin this shape: the
    * room is the record, so what is counted here is what stands
    * there. */
-  function roomContentsFor({ sparkRecord, wholeRecord, genesisPd, shownYear, recordYear } = {}) {
+  function roomContentsFor({ sparkRecord, wholeRecord, genesisPd, shownYear, recordYear, team, seed, moonsData, todayMoon, shownMoon, todayPatternDay } = {}) {
     const embers = embersFor({ record: sparkRecord, shownYear, recordYear, genesisPd });
     const cards = wholeRecord && wholeRecord.cards ? Object.keys(wholeRecord.cards) : [];
     const goods = wholeRecord && wholeRecord.goods
@@ -197,6 +393,33 @@
     const wardrobe = wholeRecord && wholeRecord.wardrobe
       ? Object.keys(wholeRecord.wardrobe)
       : [];
+    // The crew: the roster's joins, each friend re-grown from
+    // the keeper's seed where a cradle knows its role. A role
+    // with no cradle is carried whole and named in words —
+    // never drawn, because a drawn figure would be invented.
+    const crew = (Array.isArray(team) ? team : []).map((entry) => {
+      const mate = deriveMate(seed != null ? seed : null, entry);
+      return Object.freeze({
+        role: entry.role,
+        world: entry.world,
+        title: mateTitle(entry.role),
+        place: matePlace(entry.role, entry.world),
+        station: stationForRole(entry.role),
+        mate: mate ? Object.freeze(mate) : null,
+        line: crewLine(entry, seed != null ? seed : null),
+      });
+    });
+    const moonOf = (n) => {
+      if (!Number.isInteger(n) || n < 1) return null;
+      const rec = Array.isArray(moonsData) ? moonsData[n - 1] : null;
+      return Object.freeze({
+        n,
+        name: rec && rec.name ? String(rec.name) : null,
+        element: rec && rec.element ? String(rec.element) : null,
+        practice: rec && rec.practice ? String(rec.practice) : null,
+      });
+    };
+    const practiced = sparkRecord ? validDays(sparkRecord.practiceDays) : [];
     return Object.freeze({
       hasSpark: Boolean(sparkRecord),
       embers: Object.freeze({
@@ -212,6 +435,13 @@
       honours: Object.freeze(honours),
       goods: Object.freeze(goods.map((g) => Object.freeze(g))),
       wardrobe: Object.freeze(wardrobe.slice()),
+      crew: Object.freeze(crew),
+      roadWorlds: Object.freeze(crew.map((c) => c.world).sort((a, b) => a - b)),
+      practiceToday: sparkRecord && Number.isInteger(todayPatternDay)
+        ? practiced.includes(todayPatternDay)
+        : null,
+      todayMoon: moonOf(todayMoon),
+      shownMoon: moonOf(shownMoon),
     });
   }
 
@@ -291,12 +521,76 @@
     roam: { leg: 0, from: null, to: null, startedAt: 0, legMs: 0, dwellUntil: 0, greeting: false },
     recordHandler: null,
     disposed: false,
+    // The room (Aaron's correction, Nov 29, 2026): the roster
+    // read from the record text, the room's standing, and the
+    // crew's page-session seen-state — the arrival seam's
+    // surface-local progress, held in memory only, because
+    // this extension writes nothing.
+    team: [],
+    roomGroup: null,
+    roomDyn: null,
+    roomStanding: false,
+    seenCrew: new Set(),
+    crewParts: [],
+    settleTimer: null,
   };
 
   const WAYPOINTS = [
     { name: "fire", angle: -0.7, radius: 0.082, dwellMs: 5200 },
     { name: "lectern", angle: 2.25, radius: 0.118, dwellMs: 3400 },
     { name: "rim", angle: 0.9, radius: 0.163, dwellMs: 4200 },
+  ];
+
+  /* ── The room's shape (Aaron's correction) ────────────────
+   * The floor stops inside the wooden band's inner rail
+   * (0.615); the stations stand at 0.47; the planters ring
+   * the floor's edge at 0.545; the keeper's Spark walks its
+   * round just inside the stations, at 0.40. The eye settles
+   * to standing height (phi 1.08) once the centre flight
+   * lands. Zoom-to-centre entry is HELD OFF — Aaron's own
+   * flag (Nov 29, 2026, 15:16 PST): zoom-to-day and
+   * zoom-to-centre are two targets on one gesture and he is
+   * deciding. The switch keeps the arming code intact but
+   * inert, so the entry can be switched on or left out
+   * without rework; this build's entries are the button, the
+   * Companions doorway and window, and the address. */
+  const ZOOM_ENTRY_ENABLED = false;
+  const STANDING_PHI = 1.08;
+  const ROOM_FLOOR_Y = 0.0012;
+  const ROOM_FLOOR_R = 0.58;
+  const ROOM_STATION_R = 0.47;
+  const ROOM_PLANTER_R = 0.545;
+  const ROOM_SPARK_R = 0.40;
+  const ROOM_SPARK_SCALE = 1.9;
+
+  const ROOM_STATIONS = Object.freeze([
+    Object.freeze({ id: "lectern", name: "The lectern", angle: 2.25 }),
+    Object.freeze({ id: "log-desk", name: "The log desk", angle: 2.95 }),
+    Object.freeze({ id: "shelves", name: "The shelves", angle: 1.55 }),
+    Object.freeze({ id: "planters", name: "The planters", angle: 3.85 }),
+    Object.freeze({ id: "practice", name: "The practice stone", angle: 0.55 }),
+    Object.freeze({ id: "porthole", name: "The porthole", angle: -0.35 }),
+    Object.freeze({ id: "day-desk", name: "The day desk", angle: -1.15 }),
+    Object.freeze({ id: "years", name: "The years' line", angle: 3.55 }),
+    Object.freeze({ id: "exit", name: "The Exit door", angle: 0.0 }),
+  ]);
+
+  function roomStation(id) {
+    return ROOM_STATIONS.find((s) => s.id === id) || null;
+  }
+
+  /* The keeper's Spark's round of the room: each stop stands
+   * just inside its station, facing the work. */
+  const ROOM_WAYPOINTS = [
+    { name: "fire", angle: -0.7, radius: 0.10, dwellMs: 5200, face: "centre" },
+    { name: "lectern", angle: 2.25, radius: ROOM_SPARK_R, dwellMs: 3600, face: "out" },
+    { name: "log-desk", angle: 2.95, radius: ROOM_SPARK_R, dwellMs: 3200, face: "out" },
+    { name: "shelves", angle: 1.55, radius: ROOM_SPARK_R, dwellMs: 3200, face: "out" },
+    { name: "planters", angle: 3.85, radius: ROOM_SPARK_R, dwellMs: 3000, face: "out" },
+    { name: "practice", angle: 0.55, radius: ROOM_SPARK_R, dwellMs: 2800, face: "out" },
+    { name: "day-desk", angle: -1.15, radius: ROOM_SPARK_R, dwellMs: 3000, face: "out" },
+    { name: "porthole", angle: -0.35, radius: ROOM_SPARK_R, dwellMs: 3400, face: "out" },
+    { name: "years", angle: 3.55, radius: 0.44, dwellMs: 4200, face: "rim" },
   ];
 
   function storage(root) {
@@ -385,12 +679,21 @@
       } catch { state.genesisPd = null; }
     }
     let wholeRecord = null;
+    let team = [];
     if (state.doors.whole && store) {
       try {
         const text = state.doors.whole.readStored(store);
-        if (text) wholeRecord = state.doors.whole.parse(text, Core);
-      } catch { wholeRecord = null; }
+        if (text) {
+          wholeRecord = state.doors.whole.parse(text, Core);
+          // The roster rides the record's own text (#T:). The
+          // crew stands only when the record stands — a damaged
+          // sealed record furnishes no crew, as it furnishes
+          // nothing at this door.
+          if (wholeRecord) team = parseTeam(teamSectionText(text));
+        }
+      } catch { wholeRecord = null; team = []; }
     }
+    state.team = team;
     // The seal's law (PR #414): a record whose seal does not
     // check out is damaged, and damaged goods are never
     // presented as true. The centre furnishes nothing from a
@@ -414,6 +717,8 @@
       patternYear: Number(pos?.patternYear || context?.selectedYear || 0) || null,
       selectedYear: Number(context?.selectedYear || pos?.patternYear || 0) || null,
       todayPatternDay: Number(today?.dayOfPatternYear || 0) || null,
+      todayMoon: Number(today?.moon || 0) || null,
+      todayMoonDay: Number(today?.day ?? today?.moonDay ?? 0) || null,
       todayYear: Number(today?.patternYear || 0) || null,
       archetype: Array.isArray(pos?.dayArchetype) ? pos.dayArchetype : null,
       summary: pos,
@@ -423,12 +728,21 @@
   function refreshContents(root, context) {
     const shown = shownFromContext(context);
     state.shown = shown;
+    const seed = state.wholeRecord && state.wholeRecord.seed
+      ? state.wholeRecord.seed
+      : (state.sparkRecord ? state.sparkRecord.seed : null);
     const contents = roomContentsFor({
       sparkRecord: state.sparkRecord,
       wholeRecord: state.wholeRecord,
       genesisPd: state.genesisPd,
       shownYear: shown.selectedYear,
       recordYear: shown.todayYear,
+      team: state.team,
+      seed,
+      moonsData: root.PatternCalendarData?.moons || null,
+      todayMoon: shown.todayMoon,
+      shownMoon: shown.moon,
+      todayPatternDay: shown.todayPatternDay,
     });
     const key = [
       contents.hasSpark ? state.sparkRecord.seed : "none",
@@ -437,6 +751,9 @@
       contents.cards.join(","),
       contents.honours.join(","),
       contents.goods.map((g) => `${g.id}=${g.origin}`).join(","),
+      contents.crew.map((c) => `${c.role}@${c.world}`).join(","),
+      contents.practiceToday === null ? "?" : contents.practiceToday ? "1" : "0",
+      contents.todayMoon ? contents.todayMoon.n : 0,
       shown.selectedYear || 0,
     ].join("|");
     const changed = key !== state.contentsKey;
@@ -907,7 +1224,8 @@
   }
 
   function waypointPosition(wp, out) {
-    out.set(Math.sin(wp.angle) * wp.radius, PLATE_Y, -Math.cos(wp.angle) * wp.radius);
+    const y = ROOM_WAYPOINTS.includes(wp) ? ROOM_FLOOR_Y : PLATE_Y;
+    out.set(Math.sin(wp.angle) * wp.radius, y, -Math.cos(wp.angle) * wp.radius);
     return out;
   }
 
@@ -990,23 +1308,39 @@
     render(context, nowMs) {
       const parts = state.parts;
       if (!parts.hearth || state.disposed) return;
-      // Aaron's shape: entering by zoom stands beside entering
-      // by the button. A keeper who flies the camera in close
-      // to the heart (inside the centre distance, having first
-      // stood at a normal viewing distance) has arrived — the
-      // visit opens, and Exit restores where they were.
-      const camDist = Number(context.cameraState?.dist);
-      if (!state.centreActive && Number.isFinite(camDist)) {
-        if (camDist > 1.5) state.zoomArmed = true;
-        else if (state.zoomArmed && camDist <= 0.95) {
-          state.zoomArmed = false;
-          enterCentreView(globalThis);
+      // Zoom-to-centre entry is HELD OFF (Aaron's own flag,
+      // Nov 29, 2026, 15:16 PST): zooming into a day and
+      // zooming into the centre are two zoom targets on one
+      // gesture, and he is deciding whether zoom-to-day comes
+      // out entirely. The arming below stays intact but inert
+      // behind ZOOM_ENTRY_ENABLED, so the entry can be
+      // switched on or left out without rework; this build's
+      // entries are the button, the Companions doorway and
+      // window, and the address. The protected day-zoom is
+      // untouched either way.
+      if (ZOOM_ENTRY_ENABLED) {
+        const camDist = Number(context.cameraState?.dist);
+        if (!state.centreActive && Number.isFinite(camDist)) {
+          if (camDist > 1.5) state.zoomArmed = true;
+          else if (state.zoomArmed && camDist <= 0.95) {
+            state.zoomArmed = false;
+            enterCentreView(globalThis);
+          }
         }
       }
       const root = globalThis;
       const reduced = Boolean(context.reducedMotion)
         || String(context.motionMode || "") === "still";
       const shed = Boolean(context.quality && context.quality.breathing === false);
+      // The governor sheds the room's dressing before the
+      // instrument's own detail: ribs and latitude rings go
+      // first, then the planter sprouts; the stations' cores,
+      // the figures, and the fire shed last.
+      if (state.parts.roomRibs) state.parts.roomRibs.visible = !shed;
+      if (Array.isArray(state.parts.roomRings)) {
+        for (const r of state.parts.roomRings) r.visible = !shed;
+      }
+      if (state.parts.planterSprouts) state.parts.planterSprouts.visible = !shed;
       const breath = !reduced && root.LivingTimeSphereAnimation?.breathValue
         ? root.LivingTimeSphereAnimation.breathValue()
         : 0.5;
@@ -1067,6 +1401,7 @@
       if (state.parts.honours) targets.push(state.parts.honours);
       if (state.parts.goods) targets.push(state.parts.goods);
       if (state.parts.stations) targets.push(state.parts.stations);
+      if (state.roomStanding && state.roomGroup) targets.push(state.roomGroup);
       if (!targets.length) return null;
       const hits = context.raycaster.intersectObjects(targets, true);
       if (!hits.length) return null;
@@ -1143,13 +1478,17 @@
         };
       }
       if (pickData.kind === "stations") {
+        const crew = state.contents && Array.isArray(state.contents.crew)
+          ? state.contents.crew : [];
         return {
           handled: true,
           type: "hearth-centre-stations",
           label: "The crew's stations",
           title: "Stations of the ship",
           summary: STATIONS.map((s) => s.label).join(" ")
-            + " The posts stand ready; the crew themselves come aboard as they are won in the game, by the record.",
+            + (crew.length
+              ? ` Aboard: ${crew.map((m) => m.line).join("; ")}. Step inside the Hearth and you will find them at their work.`
+              : " The posts stand ready; the crew themselves come aboard as they are won in the game, by the record."),
           position: null,
         };
       }
@@ -1162,6 +1501,135 @@
           summary: `${state.contents.goods.length} carried thing${state.contents.goods.length === 1 ? "" : "s"} at the plate's edge. Purchased pieces keep their small brass tag; earned pieces are never tagged.`,
           position: null,
         };
+      }
+      if (pickData.kind === "exit") {
+        leaveCentreView(globalThis);
+        return {
+          handled: true,
+          type: "hearth-centre-exit",
+          label: "The Exit door",
+          title: "Leaving the Hearth",
+          summary: "You step back out to the whole Sphere — the room stays as you left it, and the fire stays lit.",
+          position: null,
+        };
+      }
+      if (pickData.kind === "station") {
+        // Doors between stations are walked: the eye turns to
+        // the station and the Spark walks to it.
+        travelToStation(globalThis, pickData.station);
+        const c = state.contents || {};
+        const pos = hits[0].point
+          ? { x: hits[0].point.x, y: hits[0].point.y, z: hits[0].point.z }
+          : null;
+        const base = { handled: true, position: pos };
+        if (pickData.station === "lectern") {
+          return {
+            ...base,
+            type: "hearth-centre-lectern",
+            label: "The lectern",
+            title: "The First Card",
+            summary: "✦ Never tradable, never sold, never reissued. "
+              + (c.cards && c.cards.length > 1
+                ? `${c.cards.length} cards stand on the lectern, the First Card first; the rest stand as backs, counted honestly.`
+                : c.cards && c.cards.length === 1
+                  ? "The First Card stands here, first and unmoving."
+                  : "The lectern stands ready. When your Spark carries cards, they stand here — the First Card first."),
+          };
+        }
+        if (pickData.station === "log-desk") {
+          const lines = shipsLogFor({
+            sparkRecord: state.sparkRecord,
+            wholeRecord: state.wholeRecord,
+            sparkName: name,
+          });
+          return {
+            ...base,
+            type: "hearth-centre-log",
+            label: "The log desk",
+            title: "The ship's log",
+            summary: lines.join(" "),
+          };
+        }
+        if (pickData.station === "shelves") {
+          const goods = c.goods || [];
+          return {
+            ...base,
+            type: "hearth-centre-shelves",
+            label: "The shelves",
+            title: "The Stall's shelves",
+            summary: goods.length
+              ? `${goods.length} carried thing${goods.length === 1 ? "" : "s"} stand on the shelves. Purchased pieces keep their small brass tag; earned pieces are never tagged.`
+              : "The shelves stand empty, and say so plainly. What your Spark carries will stand here.",
+          };
+        }
+        if (pickData.station === "planters") {
+          const today = c.todayMoon;
+          const shownM = c.shownMoon;
+          return {
+            ...base,
+            type: "hearth-centre-planters",
+            label: "The planters",
+            title: "The Garden's thirteen Moons",
+            summary: (today && today.name
+              ? `Today's Moon is ${today.name}${today.element ? ` (${today.element})` : ""} — its planter blooms. `
+              : "")
+              + (shownM && shownM.name
+                ? `The Moon on show, ${shownM.name}, wears the brass ring.`
+                : "Thirteen planters, one for each Moon, ring the floor."),
+          };
+        }
+        if (pickData.station === "practice") {
+          const moon = c.todayMoon;
+          return {
+            ...base,
+            type: "hearth-centre-practice",
+            label: "The practice stone",
+            title: "The day's practice",
+            summary: c.practiceToday === true
+              ? `Today's practice stands — the stone is lit.${moon && moon.practice ? ` ${moon.practice}` : ""}`
+              : c.practiceToday === false
+                ? `Today's practice has not been stood yet; the stone waits, unlit.${moon && moon.practice ? ` Today's practice: ${moon.practice}` : ""}`
+                : "The stone waits for a record to speak for it.",
+          };
+        }
+        if (pickData.station === "porthole") {
+          const worlds = c.roadWorlds || [];
+          return {
+            ...base,
+            type: "hearth-centre-porthole",
+            label: "The porthole",
+            title: "The road",
+            summary: worlds.length
+              ? `The road your Spark has walked: friends were won at world${worlds.length === 1 ? "" : "s"} ${worlds.join(", ")} — those resting places burn gold. The road beyond stands unlit, on its way.`
+              : "The road stands at its beginning through this glass. Friends won along it will light their resting places gold.",
+          };
+        }
+        if (pickData.station === "day-desk") {
+          const moon = c.todayMoon;
+          return {
+            ...base,
+            type: "hearth-centre-day-desk",
+            label: "The day desk",
+            title: "Today's packet",
+            summary: moon && moon.name && shown.todayPatternDay
+              ? `Today: Moon ${moon.n} · ${moon.name}, Day ${shown.todayMoonDay || "—"} — Pattern Day ${shown.todayPatternDay}${shown.todayYear ? ` of Pattern Year ${shown.todayYear}` : ""}. The day desk keeps today where the keeper can see it.`
+              : "The day desk keeps today's packet — today stands as the Sphere reads it.",
+          };
+        }
+        if (pickData.station === "years") {
+          const atYears = (c.crew || []).filter((m) => m.station === "years");
+          return {
+            ...base,
+            type: "hearth-centre-years",
+            label: "The years' line",
+            title: "The years' line",
+            summary: "From this post a line of light runs to the day on the ring — and from that day to the same day in other years, last year, next, and the long years back."
+              + (atYears.length
+                ? ` ${atYears.map((m) => (m.mate ? m.mate.name : m.title)).join(", ")} keep${atYears.length === 1 ? "s" : ""} this line.`
+                : ""),
+          };
+        }
+        return { ...base, type: "hearth-centre-station", label: "A station of the room", title: "The Hearth", summary: "A working place of the room." };
       }
       return null;
     },
@@ -1193,7 +1661,7 @@
           interactive: true,
         });
       }
-      if (state.parts.lectern) {
+      if (state.parts.lectern && !state.roomStanding) {
         const p = state.parts.lectern.position;
         targets.push({
           id: "hearth-centre-lectern",
@@ -1206,11 +1674,43 @@
           interactive: true,
         });
       }
+      if (state.roomStanding) {
+        // The room's stations stand as targets while the
+        // keeper is inside — each one the site, made spatial.
+        const details = {
+          lectern: "The First Card — never tradable, never sold, never reissued",
+          "log-desk": "The ship's log — signs and witnessed days, in plain words",
+          shelves: "The Stall's shelves — what your Spark carries",
+          planters: "The Garden's thirteen Moons, one planter each",
+          practice: "The day's practice, standing or waiting",
+          porthole: "The game road, as far as your record knows it",
+          "day-desk": "Living Day — today's packet",
+          years: "The line from a day to the same day in other years",
+          exit: "Step back out to the whole Sphere",
+        };
+        for (const st of ROOM_STATIONS) {
+          const p = stationPos(st.angle, st.id === "exit" ? 0.56 : st.id === "years" ? 0.52 : ROOM_STATION_R, ROOM_FLOOR_Y);
+          targets.push({
+            id: `hearth-room-${st.id}`,
+            label: st.name,
+            detail: details[st.id] || "A working place of the room",
+            kind: "hearth-centre-station",
+            worldX: p.x, worldY: p.y + 0.22, worldZ: p.z,
+            priority: 88,
+            showDistance: 1.6, resetDistance: 1.9, detailDistance: 1.0,
+            interactive: true,
+          });
+        }
+      }
       return targets;
     },
 
     dispose() {
       state.disposed = true;
+      if (state.settleTimer) {
+        try { clearTimeout(state.settleTimer); } catch { /* gone */ }
+        state.settleTimer = null;
+      }
       if (state.recordHandler) {
         globalThis.removeEventListener?.("sof:life-atlas-records-changed", state.recordHandler);
         globalThis.removeEventListener?.("storage", state.recordHandler);
@@ -1265,7 +1765,12 @@
       if (built) {
         parts.sparkGroup = built.group;
         parts.wrapMesh = built.wrapMesh;
-        const start = waypointPosition(WAYPOINTS[0], new THREE.Vector3());
+        parts.sparkScale = built.group.scale.x;
+        if (state.roomStanding) {
+          parts.sparkGroup.scale.setScalar(parts.sparkScale * ROOM_SPARK_SCALE);
+        }
+        const start = waypointPosition(
+          state.roomStanding ? ROOM_WAYPOINTS[0] : WAYPOINTS[0], new THREE.Vector3());
         parts.sparkGroup.position.copy(start);
         state.roam = {
           leg: 0, from: start.clone(), to: start.clone(),
@@ -1298,7 +1803,491 @@
       parts.stations = buildStations(THREE);
       state.group.add(parts.stations);
     }
+    // The room (Aaron's correction): its bones stand once;
+    // its furnishings are rebuilt with the record. The room
+    // itself stands only while the keeper is inside it, and
+    // while it stands the plate's own lectern, goods, and
+    // station posts yield to their room-scale stations — one
+    // standing of each truth, never two.
+    if (!state.roomGroup) {
+      const room = buildRoom(THREE);
+      state.roomGroup = room.group;
+      parts.roomRibs = room.ribs;
+      parts.roomRings = room.rings;
+      state.roomGroup.visible = state.roomStanding;
+      state.group.add(state.roomGroup);
+      state.roomDyn = new THREE.Group();
+      state.roomDyn.name = "hearth-centre-room-dynamic";
+      state.roomGroup.add(state.roomDyn);
+    }
+    if (state.roomDyn) {
+      while (state.roomDyn.children.length) {
+        const child = state.roomDyn.children[0];
+        state.roomDyn.remove(child);
+        disposeObject(child);
+      }
+      const c = state.contents;
+      state.roomDyn.add(buildRoomLectern(THREE, c));
+      state.roomDyn.add(buildLogDesk(THREE));
+      state.roomDyn.add(buildShelves(THREE, c));
+      const planters = buildPlanters(THREE, c, root.PatternCalendarData?.moons || null);
+      parts.planterSprouts = planters.userData.sprouts || null;
+      state.roomDyn.add(planters);
+      state.roomDyn.add(buildPracticeStone(THREE, c));
+      state.roomDyn.add(buildPorthole(THREE, c));
+      state.roomDyn.add(buildDayDesk(THREE, c, state.shown));
+      state.roomDyn.add(buildYearsPost(THREE));
+      state.roomDyn.add(buildExitDoor(THREE));
+    }
+    if (parts.lectern) parts.lectern.visible = !state.roomStanding;
+    if (parts.goods) parts.goods.visible = !state.roomStanding;
+    if (parts.stations) parts.stations.visible = !state.roomStanding;
     context.requestRender?.();
+  }
+
+  /* ── The room (Aaron's correction) ──────────────────────────
+   * The room stands only while the keeper is inside it. Its
+   * static bones (floor, ribs, rings) are built once; its
+   * truth-bearing furnishings are rebuilt with the record, in
+   * state.roomDyn, beside the plate's own dynamic parts. */
+
+  function stationPos(angle, radius, y) {
+    return { x: Math.sin(angle) * radius, y, z: -Math.cos(angle) * radius };
+  }
+
+  function faceCentre(angle) { return -angle; }
+
+  function buildRoom(THREE) {
+    const g = new THREE.Group();
+    g.name = "hearth-centre-room";
+    // The floor: a stone disc the Sparks walk on, stopping
+    // inside the wooden band's inner rail.
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(ROOM_FLOOR_R, 48),
+      lam(THREE, 0x2e2a33, { roughness: 0.95, metalness: 0.05 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = ROOM_FLOOR_Y;
+    g.add(floor);
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(ROOM_FLOOR_R, 0.006, 8, 64),
+      lam(THREE, COLORS.brass, { roughness: 0.35, metalness: 0.8 })
+    );
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = ROOM_FLOOR_Y + 0.002;
+    g.add(rim);
+    const walkway = new THREE.Mesh(
+      new THREE.TorusGeometry(ROOM_SPARK_R, 0.0022, 6, 64),
+      lam(THREE, COLORS.brassDim, { roughness: 0.5, metalness: 0.6 })
+    );
+    walkway.rotation.x = Math.PI / 2;
+    walkway.position.y = ROOM_FLOOR_Y + 0.0015;
+    g.add(walkway);
+    // The wall's skeleton: ten brass meridian ribs (one
+    // instanced draw) curving overhead — enough structure to
+    // feel the sphere's shape, with the instrument itself
+    // standing beyond them as the room's sky.
+    const ribGeo = new THREE.TorusGeometry(0.585, 0.0035, 6, 40, Math.PI);
+    const ribs = new THREE.InstancedMesh(ribGeo, lam(THREE, COLORS.brassDim, { roughness: 0.4, metalness: 0.75 }), 10);
+    ribs.name = "hearth-room-ribs";
+    const m4 = new THREE.Matrix4();
+    const q = new THREE.Quaternion();
+    const up = new THREE.Vector3(0, 1, 0);
+    const one = new THREE.Vector3(1, 1, 1);
+    const zero = new THREE.Vector3(0, 0, 0);
+    for (let i = 0; i < 10; i++) {
+      q.setFromAxisAngle(up, (i / 10) * Math.PI);
+      m4.compose(zero, q, one);
+      ribs.setMatrixAt(i, m4);
+    }
+    ribs.instanceMatrix.needsUpdate = true;
+    g.add(ribs);
+    // Two latitude rings on the same sphere.
+    const rings = [];
+    for (const [r, y] of [[0.502, 0.30], [0.334, 0.48]]) {
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(r, 0.0028, 6, 56),
+        lam(THREE, COLORS.brassDim, { roughness: 0.4, metalness: 0.75 })
+      );
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = y;
+      g.add(ring);
+      rings.push(ring);
+    }
+    return { group: g, ribs, rings };
+  }
+
+  function pickable(group, pick) {
+    group.userData.hearthPick = pick;
+    group.traverse((o) => { o.userData.hearthPick = pick; });
+    return group;
+  }
+
+  function buildRoomLectern(THREE, contents) {
+    const st = roomStation("lectern");
+    const g = new THREE.Group();
+    g.name = "hearth-room-lectern";
+    const p = stationPos(st.angle, ROOM_STATION_R, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    g.rotation.y = faceCentre(st.angle);
+    const wood = lam(THREE, COLORS.woodDark, { roughness: 0.8, metalness: 0.05 });
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.15, 0.045), wood);
+    post.position.y = 0.075;
+    g.add(post);
+    const desk = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.012, 0.11), wood);
+    desk.position.set(0, 0.155, 0.01);
+    desk.rotation.x = -0.42;
+    g.add(desk);
+    // The First Card's face, drawn true by the album's own
+    // hand — the same canvas the plate lectern carries.
+    const faceTex = contents.firstCardId ? cardFaceTexture(contents.firstCardId) : null;
+    const face = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.062, 0.086),
+      faceTex
+        ? new THREE.MeshBasicMaterial({ map: faceTex })
+        : lam(THREE, 0x3a2c18, { roughness: 0.7 })
+    );
+    face.position.set(-0.032, 0.168, 0.016);
+    face.rotation.x = -0.42;
+    g.add(face);
+    // The other cards stand as backs beside it, counted
+    // honestly — the album's order, the First Card unmoving.
+    const rest = Math.min(Math.max(contents.cards.length - 1, 0), 5);
+    for (let i = 0; i < rest; i++) {
+      const back = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.05, 0.07),
+        lam(THREE, 0x2c2418, { roughness: 0.75 })
+      );
+      back.position.set(0.018 + i * 0.012, 0.163, 0.012 - i * 0.002);
+      back.rotation.x = -0.42;
+      back.rotation.z = 0.05 * i;
+      g.add(back);
+    }
+    return pickable(g, { kind: "station", station: "lectern" });
+  }
+
+  function buildLogDesk(THREE) {
+    const st = roomStation("log-desk");
+    const g = new THREE.Group();
+    g.name = "hearth-room-log-desk";
+    const p = stationPos(st.angle, ROOM_STATION_R, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    g.rotation.y = faceCentre(st.angle);
+    const wood = lam(THREE, COLORS.woodDark, { roughness: 0.8, metalness: 0.05 });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.012, 0.10), wood);
+    top.position.y = 0.105;
+    g.add(top);
+    for (const sx of [-0.07, 0.07]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.105, 0.08), wood);
+      leg.position.set(sx, 0.052, 0);
+      g.add(leg);
+    }
+    // The ship's log, open on the desk.
+    const pageMat = lam(THREE, 0xd8c9a3, { roughness: 0.9, metalness: 0.0 });
+    for (const s of [-1, 1]) {
+      const page = new THREE.Mesh(new THREE.BoxGeometry(0.058, 0.003, 0.082), pageMat);
+      page.position.set(s * 0.029, 0.115, 0);
+      page.rotation.z = s * 0.10;
+      g.add(page);
+    }
+    return pickable(g, { kind: "station", station: "log-desk" });
+  }
+
+  function buildShelves(THREE, contents) {
+    const st = roomStation("shelves");
+    const g = new THREE.Group();
+    g.name = "hearth-room-shelves";
+    const p = stationPos(st.angle, ROOM_STATION_R, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    g.rotation.y = faceCentre(st.angle);
+    const wood = lam(THREE, COLORS.woodDark, { roughness: 0.8, metalness: 0.05 });
+    for (const sx of [-0.105, 0.105]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.24, 0.05), wood);
+      post.position.set(sx, 0.12, 0);
+      g.add(post);
+    }
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.224, 0.014, 0.05), wood);
+    lintel.position.y = 0.24;
+    g.add(lintel);
+    const boardY = [0.085, 0.165];
+    for (const y of boardY) {
+      const board = new THREE.Mesh(new THREE.BoxGeometry(0.21, 0.008, 0.055), wood);
+      board.position.y = y;
+      g.add(board);
+    }
+    // The carried goods stand on the shelves — the same
+    // tokens as the plate's edge, purchased pieces keeping
+    // their brass tags, earned never tagged.
+    const shownGoods = contents.goods.slice(0, 16);
+    if (shownGoods.length) {
+      const geo = new THREE.SphereGeometry(0.0105, 10, 8);
+      const inst = new THREE.InstancedMesh(geo, lam(THREE, 0xb9a06a, { roughness: 0.45, metalness: 0.5 }), shownGoods.length);
+      const dummy = new THREE.Object3D();
+      shownGoods.forEach((good, i) => {
+        const row = i < 8 ? 0 : 1;
+        const col = i % 8;
+        dummy.position.set(-0.084 + col * 0.024, boardY[row] + 0.0145, 0);
+        dummy.rotation.set(0, 0, 0);
+        dummy.updateMatrix();
+        inst.setMatrixAt(i, dummy.matrix);
+        if (good.origin === "purchased") {
+          const tag = new THREE.Mesh(
+            new THREE.BoxGeometry(0.006, 0.009, 0.0016),
+            lam(THREE, COLORS.brass, { roughness: 0.3, metalness: 0.85 })
+          );
+          tag.position.set(-0.084 + col * 0.024 + 0.008, boardY[row] + 0.006, 0.006);
+          g.add(tag);
+        }
+      });
+      inst.instanceMatrix.needsUpdate = true;
+      g.add(inst);
+    }
+    return pickable(g, { kind: "station", station: "shelves" });
+  }
+
+  function buildPlanters(THREE, contents, moonsData) {
+    const g = new THREE.Group();
+    g.name = "hearth-room-planters";
+    const potGeo = new THREE.CylinderGeometry(0.017, 0.0125, 0.022, 8);
+    const pots = new THREE.InstancedMesh(potGeo, lam(THREE, 0x5a4030, { roughness: 0.9, metalness: 0.05 }), 13);
+    const sproutGeo = new THREE.ConeGeometry(0.008, 0.03, 6);
+    const sprouts = new THREE.InstancedMesh(sproutGeo, new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0.05 }), 13);
+    const dummy = new THREE.Object3D();
+    const color = new THREE.Color();
+    for (let i = 0; i < 13; i++) {
+      const angle = (i / 13) * Math.PI * 2;
+      const p = stationPos(angle, ROOM_PLANTER_R, ROOM_FLOOR_Y);
+      dummy.position.set(p.x, ROOM_FLOOR_Y + 0.011, p.z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      pots.setMatrixAt(i, dummy.matrix);
+      const moon = Array.isArray(moonsData) ? moonsData[i] : null;
+      const el = moon && moon.element ? moon.element : null;
+      const hex = el && ELEMENT_COLORS[el] != null ? ELEMENT_COLORS[el] : 0x7fae5a;
+      const isToday = contents.todayMoon && contents.todayMoon.n === i + 1;
+      dummy.position.y = ROOM_FLOOR_Y + 0.022 + (isToday ? 0.026 : 0.015);
+      dummy.scale.setScalar(isToday ? 1.7 : 1);
+      dummy.updateMatrix();
+      sprouts.setMatrixAt(i, dummy.matrix);
+      color.set(hex);
+      sprouts.setColorAt(i, color);
+    }
+    pots.instanceMatrix.needsUpdate = true;
+    sprouts.instanceMatrix.needsUpdate = true;
+    if (sprouts.instanceColor) sprouts.instanceColor.needsUpdate = true;
+    g.add(pots);
+    g.add(sprouts);
+    // The shown Moon's planter wears a brass ring.
+    if (contents.shownMoon) {
+      const angle = ((contents.shownMoon.n - 1) / 13) * Math.PI * 2;
+      const p = stationPos(angle, ROOM_PLANTER_R, ROOM_FLOOR_Y);
+      const ringMark = new THREE.Mesh(
+        new THREE.TorusGeometry(0.024, 0.0022, 6, 20),
+        lam(THREE, COLORS.brass, { roughness: 0.3, metalness: 0.85 })
+      );
+      ringMark.rotation.x = Math.PI / 2;
+      ringMark.position.set(p.x, ROOM_FLOOR_Y + 0.003, p.z);
+      g.add(ringMark);
+    }
+    g.userData.sprouts = sprouts;
+    return pickable(g, { kind: "station", station: "planters" });
+  }
+
+  function buildPracticeStone(THREE, contents) {
+    const st = roomStation("practice");
+    const g = new THREE.Group();
+    g.name = "hearth-room-practice";
+    const p = stationPos(st.angle, ROOM_STATION_R, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    const stone = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.055, 0.062, 0.012, 18),
+      lam(THREE, COLORS.stone, { roughness: 0.9, metalness: 0.05 })
+    );
+    stone.position.y = 0.006;
+    g.add(stone);
+    const lit = contents.practiceToday === true;
+    const ringMat = new THREE.MeshStandardMaterial({
+      color: lit ? COLORS.gold : 0x4a4438,
+      emissive: lit ? COLORS.gold : 0x000000,
+      emissiveIntensity: lit ? 0.85 : 0,
+      roughness: 0.5, metalness: 0.4,
+    });
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.038, 0.0028, 6, 28), ringMat);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.0135;
+    g.add(ring);
+    return pickable(g, { kind: "station", station: "practice" });
+  }
+
+  function roadTexture(THREE, contents) {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 256; canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      ctx.fillStyle = "#0d1420";
+      ctx.beginPath(); ctx.arc(128, 128, 126, 0, Math.PI * 2); ctx.fill();
+      // The road: a rising arc of forty resting places.
+      const pts = [];
+      for (let i = 0; i < 40; i++) {
+        const t = i / 39;
+        pts.push([26 + t * 204, 208 - Math.sin(t * Math.PI * 0.92) * 132 - t * 22]);
+      }
+      ctx.strokeStyle = "rgba(201,151,63,0.55)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => { if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+      ctx.stroke();
+      const won = new Set(contents.roadWorlds || []);
+      pts.forEach(([x, y], i) => {
+        const litWorld = won.has(i + 1);
+        ctx.fillStyle = litWorld ? "#ffd700" : "rgba(220,225,235,0.5)";
+        ctx.beginPath(); ctx.arc(x, y, litWorld ? 5 : 3, 0, Math.PI * 2); ctx.fill();
+      });
+      return new THREE.CanvasTexture(canvas);
+    } catch { return null; }
+  }
+
+  function buildPorthole(THREE, contents) {
+    const st = roomStation("porthole");
+    const g = new THREE.Group();
+    g.name = "hearth-room-porthole";
+    const p = stationPos(st.angle, ROOM_STATION_R, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    g.rotation.y = faceCentre(st.angle);
+    const post = new THREE.Mesh(
+      new THREE.BoxGeometry(0.03, 0.15, 0.03),
+      lam(THREE, COLORS.woodDark, { roughness: 0.8, metalness: 0.05 })
+    );
+    post.position.y = 0.075;
+    g.add(post);
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.078, 0.009, 8, 36),
+      lam(THREE, COLORS.brass, { roughness: 0.3, metalness: 0.85 })
+    );
+    ring.position.y = 0.185;
+    g.add(ring);
+    const tex = roadTexture(THREE, contents);
+    const disc = new THREE.Mesh(
+      new THREE.CircleGeometry(0.074, 32),
+      tex ? new THREE.MeshBasicMaterial({ map: tex }) : lam(THREE, 0x0d1420, { roughness: 0.9 })
+    );
+    disc.position.y = 0.185;
+    disc.position.z = -0.002;
+    g.add(disc);
+    return pickable(g, { kind: "station", station: "porthole" });
+  }
+
+  function parchmentTexture(THREE, contents, shown) {
+    try {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512; canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      ctx.fillStyle = "#d9c9a3";
+      ctx.fillRect(0, 0, 512, 256);
+      ctx.fillStyle = "#3a2c18";
+      ctx.textAlign = "center";
+      ctx.font = "600 30px Georgia, serif";
+      ctx.fillText("TODAY", 256, 62);
+      ctx.font = "26px Georgia, serif";
+      const moon = contents.todayMoon;
+      const line1 = moon && moon.name
+        ? `Moon ${moon.n} · ${moon.name}`
+        : "The day stands unwritten";
+      ctx.fillText(line1, 256, 116);
+      ctx.font = "24px Georgia, serif";
+      const line2 = shown && shown.todayMoonDay && shown.todayPatternDay
+        ? `Day ${shown.todayMoonDay} — Pattern Day ${shown.todayPatternDay}`
+        : "";
+      if (line2) ctx.fillText(line2, 256, 158);
+      const line3 = shown && shown.todayYear ? `Pattern Year ${shown.todayYear}` : "";
+      if (line3) ctx.fillText(line3, 256, 198);
+      return new THREE.CanvasTexture(canvas);
+    } catch { return null; }
+  }
+
+  function buildDayDesk(THREE, contents, shown) {
+    const st = roomStation("day-desk");
+    const g = new THREE.Group();
+    g.name = "hearth-room-day-desk";
+    const p = stationPos(st.angle, ROOM_STATION_R, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    g.rotation.y = faceCentre(st.angle);
+    const wood = lam(THREE, COLORS.woodDark, { roughness: 0.8, metalness: 0.05 });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.012, 0.10), wood);
+    top.position.y = 0.10;
+    g.add(top);
+    for (const sx of [-0.065, 0.065]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.10, 0.08), wood);
+      leg.position.set(sx, 0.05, 0);
+      g.add(leg);
+    }
+    const tex = parchmentTexture(THREE, contents, shown);
+    const sheet = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.13, 0.065),
+      tex ? new THREE.MeshBasicMaterial({ map: tex }) : lam(THREE, 0xd8c9a3, { roughness: 0.9 })
+    );
+    sheet.position.set(0, 0.115, 0.008);
+    sheet.rotation.x = -0.5;
+    g.add(sheet);
+    return pickable(g, { kind: "station", station: "day-desk" });
+  }
+
+  function buildYearsPost(THREE) {
+    const st = roomStation("years");
+    const g = new THREE.Group();
+    g.name = "hearth-room-years";
+    const p = stationPos(st.angle, 0.52, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    const post = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.006, 0.008, 0.21, 8),
+      lam(THREE, COLORS.brassDim, { roughness: 0.4, metalness: 0.75 })
+    );
+    post.position.y = 0.105;
+    g.add(post);
+    // The thread of light running out toward the Pattern ring.
+    const thread = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.0012, 0.0012, 0.34, 4),
+      new THREE.MeshBasicMaterial({ color: COLORS.gold })
+    );
+    thread.position.set(Math.sin(st.angle) * 0.17, 0.26, -Math.cos(st.angle) * 0.17);
+    thread.rotation.z = Math.PI / 2 - 0.5;
+    thread.rotation.y = -st.angle;
+    g.add(thread);
+    const knob = new THREE.Mesh(
+      new THREE.SphereGeometry(0.009, 10, 8),
+      new THREE.MeshBasicMaterial({ color: COLORS.gold })
+    );
+    knob.position.y = 0.215;
+    g.add(knob);
+    return pickable(g, { kind: "station", station: "years" });
+  }
+
+  function buildExitDoor(THREE) {
+    const st = roomStation("exit");
+    const g = new THREE.Group();
+    g.name = "hearth-room-exit";
+    const p = stationPos(st.angle, 0.56, ROOM_FLOOR_Y);
+    g.position.set(p.x, p.y, p.z);
+    g.rotation.y = faceCentre(st.angle);
+    const wood = lam(THREE, COLORS.woodDark, { roughness: 0.8, metalness: 0.05 });
+    for (const sx of [-0.055, 0.055]) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.24, 0.03), wood);
+      post.position.set(sx, 0.12, 0);
+      g.add(post);
+    }
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(0.124, 0.016, 0.03), wood);
+    lintel.position.y = 0.245;
+    g.add(lintel);
+    const glow = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.096, 0.225),
+      new THREE.MeshBasicMaterial({ color: 0x36415a, transparent: true, opacity: 0.5, side: THREE.DoubleSide })
+    );
+    glow.position.y = 0.118;
+    g.add(glow);
+    return pickable(g, { kind: "exit" });
   }
 
   /* The Spark's round, on its own gait: fire → lectern → rim
@@ -1310,8 +2299,12 @@
     const spark = state.parts.sparkGroup;
     if (!spark) return;
     const THREE = context.THREE;
+    // Two circuits, one Spark: the plate's round outside the
+    // visit, the room's round of the stations inside it.
+    const circuit = state.roomStanding ? ROOM_WAYPOINTS : WAYPOINTS;
+    const floorY = state.roomStanding ? ROOM_FLOOR_Y : PLATE_Y;
     if (reduced) {
-      const fire = waypointPosition(WAYPOINTS[0], new THREE.Vector3());
+      const fire = waypointPosition(circuit[0], new THREE.Vector3());
       spark.position.set(fire.x, fire.y, fire.z);
       spark.rotation.y = Math.atan2(-fire.x, -fire.z);
       return;
@@ -1319,9 +2312,9 @@
     const roam = state.roam;
     const pace = Math.max(0.5, Math.min(2, state.companion?.shape?.pace || 1));
     if (!roam.from) {
-      const start = waypointPosition(WAYPOINTS[0], new THREE.Vector3());
+      const start = waypointPosition(circuit[0], new THREE.Vector3());
       roam.from = start.clone(); roam.to = start.clone();
-      roam.dwellUntil = nowMs + WAYPOINTS[0].dwellMs;
+      roam.dwellUntil = nowMs + circuit[0].dwellMs;
       spark.position.copy(start);
     }
     if (roam.legMs > 0) {
@@ -1329,7 +2322,7 @@
       const eased = t * t * (3 - 2 * t);
       spark.position.lerpVectors(roam.from, roam.to, eased);
       // Bob as it travels — its own small gait bob.
-      spark.position.y = PLATE_Y + Math.abs(Math.sin(t * Math.PI * 3)) * 0.006;
+      spark.position.y = floorY + Math.abs(Math.sin(t * Math.PI * 3)) * 0.006;
       const dx = roam.to.x - roam.from.x;
       const dz = roam.to.z - roam.from.z;
       if (Math.abs(dx) + Math.abs(dz) > 0.001) {
@@ -1337,11 +2330,14 @@
       }
       if (t >= 1) {
         roam.legMs = 0;
-        const wp = roam.greeting ? null : WAYPOINTS[roam.leg];
+        const wp = roam.greeting ? null : circuit[roam.leg];
         roam.dwellUntil = nowMs + (roam.greeting ? 4200 : (wp ? wp.dwellMs : 3000));
         roam.greeting = false;
-        // At the rim it witnesses: it faces outward, to the ring.
-        if (wp && wp.name === "rim") {
+        // Facing the work: at a station it turns out to the
+        // station it serves; at the rim it witnesses outward;
+        // at the fire it faces the heart.
+        const faceOut = wp && (wp.face === "rim" || wp.face === "out" || wp.name === "rim");
+        if (faceOut) {
           spark.rotation.y = Math.atan2(spark.position.x, spark.position.z);
         } else {
           spark.rotation.y = Math.atan2(-spark.position.x, -spark.position.z);
@@ -1350,12 +2346,12 @@
       return;
     }
     // Dwelling; the wrap breathes (its own seed pace).
-    spark.position.y = PLATE_Y + Math.sin(nowMs / 1100) * 0.0022;
+    spark.position.y = floorY + Math.sin(nowMs / 1100) * 0.0022;
     if (nowMs >= roam.dwellUntil) {
-      const next = (roam.leg + 1) % WAYPOINTS.length;
+      const next = (roam.leg + 1) % circuit.length;
       roam.leg = next;
       roam.from = spark.position.clone();
-      roam.to = waypointPosition(WAYPOINTS[next], new THREE.Vector3());
+      roam.to = waypointPosition(circuit[next], new THREE.Vector3());
       const dist = roam.from.distanceTo(roam.to);
       roam.legMs = Math.max(600, (dist / (0.055 * pace)) * 1000);
       roam.startedAt = nowMs;
@@ -1372,89 +2368,34 @@
     const leaveBtn = doc.getElementById("hearth-centre-leave");
     if (enterBtn) enterBtn.hidden = active;
     if (leaveBtn) leaveBtn.hidden = !active;
-    const place = doc.getElementById("hearth-centre-place");
-    if (place) place.hidden = !active;
-    if (active) refreshPlaceTruth(root);
   }
 
-  /* The place speaks only what the record says, at the moment
-   * the keeper enters: the ship's log at the lectern, and the
-   * Stall door carrying the count of what the Spark holds —
-   * the living doors' site-side truth. */
-  function refreshPlaceTruth(root) {
-    const doc = root.document;
-    if (!state.contents) {
-      try { readRecords(root); } catch { /* the log says what it can */ }
-    }
-    const logEl = doc.getElementById("hearth-centre-log");
-    if (logEl) {
-      const lines = shipsLogFor({
-        sparkRecord: state.sparkRecord,
-        wholeRecord: state.wholeRecord,
-        sparkName: sparkName(root),
-      });
-      logEl.innerHTML = "";
-      for (const line of lines) {
-        const li = doc.createElement("li");
-        li.textContent = line;
-        logEl.appendChild(li);
-      }
-    }
-    const stallNote = doc.getElementById("hearth-door-stall-note");
-    if (stallNote && state.contents) {
-      const n = state.contents.goods.length;
-      stallNote.textContent = n
-        ? `What your Spark can carry — the shop, kept presence-only. Your Spark already carries ${n} thing${n === 1 ? "" : "s"}.`
-        : "What your Spark can carry — the shop, kept presence-only.";
+
+  /* The room stands while the keeper is inside it — and
+   * while it stands, the plate's lectern, goods, and station
+   * posts yield to their room-scale stations, and the Spark
+   * grows to stand on the floor and works the room's round. */
+  function setRoomStanding(root, standing) {
+    state.roomStanding = standing;
+    if (state.roomGroup) state.roomGroup.visible = standing;
+    const parts = state.parts;
+    if (parts.lectern) parts.lectern.visible = !standing;
+    if (parts.goods) parts.goods.visible = !standing;
+    if (parts.stations) parts.stations.visible = !standing;
+    if (parts.sparkGroup && parts.sparkScale) {
+      parts.sparkGroup.scale.setScalar(
+        parts.sparkScale * (standing ? ROOM_SPARK_SCALE : 1));
+      // The round restarts on the circuit of the new standing.
+      state.roam.from = null;
+      state.roam.to = null;
+      state.roam.legMs = 0;
+      state.roam.leg = 0;
     }
   }
 
-  /* The Hearth as its own place (Aaron's shape, Nov 29, 2026,
-   * 14:19 PST): entering brings the keeper to the Hearth — its
-   * own room with its own address (#hearth-centre) — whose sky
-   * is the Sphere seen from inside, and from which the keeper
-   * goes out to everything the Hearth ties into. The place is
-   * a VIEW on the one instrument, not a second page with a
-   * second Sphere: a separate page would have to boot a second
-   * scene, and then the sky would be a copy, not the Sphere.
-   * The room docks below the stage (Uncovered Sphere law). */
-  function buildPlace(root) {
-    const doc = root.document;
-    if (doc.getElementById("hearth-centre-place")) return;
-    const wrap = doc.querySelector(".sphere-canvas-wrap");
-    if (!wrap || !wrap.parentElement) return;
-    const place = doc.createElement("section");
-    place.id = "hearth-centre-place";
-    place.className = "hearth-centre-place";
-    place.hidden = !state.centreActive;
-    place.setAttribute("aria-label", "The Hearth — the inner world at the centre of the Sphere");
-    const doors = [
-      { href: "companions.html#spark-stall", label: "The Stall", note: "What your Spark can carry — the shop, kept presence-only.", noteId: "hearth-door-stall-note" },
-      { href: "downloads.html", label: "Spark. Living Day — the app", note: "The day instrument for your phone; your Spark travels with you." },
-      { href: "card-album.html", label: "The Card Album", note: "The cards your Spark carries, the First Card first." },
-      { href: "companions.html", label: "Companions", note: "Your Spark's home room on the site." },
-    ];
-    place.innerHTML = `
-      <h2>The Hearth</h2>
-      <p>You are at the heart of the Sphere. The rings around you are the Sphere itself,
-      seen from inside — turn, and the Moons and days turn with you. Change the day,
-      and what stands at this fire answers: the embers of the year, the First Card on
-      its lectern, the honours that burn here are your record's own.</p>
-      <p>From the Hearth you can go out to everything it ties into:</p>
-      <ul class="hearth-centre-doors">
-        ${doors.map((d) => `<li><a href="${d.href}">${d.label}<span class="hearth-door-note"${d.noteId ? ` id="${d.noteId}"` : ""}>${d.note}</span></a></li>`).join("")}
-        <li><span class="hearth-door-soon">SPARK! Wake the World — the game<span class="hearth-door-note">On its way — the road is still being woken. Your Spark and its teammates will stand aboard here when it lands.</span></span></li>
-      </ul>
-      <h3 class="hearth-centre-log-title">The ship's log</h3>
-      <p>Kept at the lectern, in plain words — your witnessed days and what your Spark carries, read from your own record.</p>
-      <ul class="hearth-centre-log" id="hearth-centre-log"></ul>`;
-    const exit = doc.createElement("button");
-    exit.type = "button";
-    exit.className = "hearth-centre-btn hearth-centre-exit";
-    exit.textContent = "Exit — back to the whole Sphere";
-    exit.addEventListener("click", () => leaveCentreView(root));
-    place.appendChild(exit);
-    wrap.parentElement.insertBefore(place, wrap.nextSibling);
+  function prefersReducedMotion(root) {
+    try { return Boolean(root.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches); }
+    catch { return false; }
   }
 
   function enterCentreView(root, { instant = false } = {}) {
@@ -1464,15 +2405,35 @@
     state.centreActive = true;
     state.sparkSpokenThisVisit = false;
     setCentreUi(root, true);
+    setRoomStanding(root, true);
+    // Once the centre flight lands, the eye settles to
+    // standing height — the camera's own moveTo, which does
+    // not clear centre mode; leaving restores the saved
+    // outside state whole, settle and all.
+    if (state.settleTimer) { try { root.clearTimeout(state.settleTimer); } catch { /* gone */ } }
+    state.settleTimer = root.setTimeout?.(() => {
+      state.settleTimer = null;
+      if (!state.centreActive) return;
+      const camNow = root.LivingTimeSphereCamera;
+      const s = camNow?.getState?.();
+      if (!camNow?.moveTo || !s) return;
+      camNow.moveTo({
+        dist: s.dist, phi: STANDING_PHI,
+        nowMs: root.performance?.now?.() || Date.now(),
+        animated: !instant && !prefersReducedMotion(root),
+        durationMs: 1100,
+      });
+    }, instant ? 40 : 940);
     // The Spark comes to the keeper: a greeting leg to the
-    // plate's edge on the keeper's side, then its round.
+    // room's near floor on the keeper's side, then its round
+    // of the stations.
     if (state.parts.sparkGroup && cam.getState) {
       const theta = cam.getState().theta || 0;
       const THREE = state.context?.THREE;
       if (THREE) {
         const roam = state.roam;
         roam.from = state.parts.sparkGroup.position.clone();
-        roam.to = new THREE.Vector3(Math.sin(theta) * 0.13, PLATE_Y, -Math.cos(theta) * 0.13);
+        roam.to = new THREE.Vector3(Math.sin(theta) * 0.30, ROOM_FLOOR_Y, -Math.cos(theta) * 0.30);
         const dist = roam.from.distanceTo(roam.to);
         roam.legMs = Math.max(500, (dist / 0.06) * 1000);
         roam.startedAt = root.performance?.now?.() || Date.now();
@@ -1491,12 +2452,54 @@
     const cam = root.LivingTimeSphereCamera;
     cam?.exitCentre?.(root.performance?.now?.() || Date.now());
     state.centreActive = false;
+    if (state.settleTimer) {
+      try { root.clearTimeout(state.settleTimer); } catch { /* gone */ }
+      state.settleTimer = null;
+    }
+    setRoomStanding(root, false);
     setCentreUi(root, false);
     try {
       const url = new root.URL(root.location.href);
       url.hash = "";
       root.history?.replaceState?.(null, "", url);
     } catch { /* the leaving stands without the mark */ }
+  }
+
+  /* Doors between stations are walked: tapping a station
+   * turns the keeper's eye to face it (the camera's own
+   * moveTo, the short way round, staying inside centre mode)
+   * and sends the keeper's Spark walking to that station,
+   * where its round resumes. */
+  function travelToStation(root, stationId) {
+    if (!state.centreActive) return;
+    const st = roomStation(stationId);
+    if (!st) return;
+    const cam = root.LivingTimeSphereCamera;
+    const s = cam?.getState?.();
+    if (cam?.moveTo && s) {
+      const target = st.angle + Math.PI;
+      const twoPi = Math.PI * 2;
+      const delta = ((target - s.theta) % twoPi + Math.PI * 3) % twoPi - Math.PI;
+      cam.moveTo({
+        dist: s.dist, phi: STANDING_PHI, theta: s.theta + delta,
+        nowMs: root.performance?.now?.() || Date.now(),
+        animated: !prefersReducedMotion(root),
+        durationMs: 1100,
+      });
+    }
+    const idx = ROOM_WAYPOINTS.findIndex((w) => w.name === stationId);
+    const THREE = state.context?.THREE;
+    if (idx >= 0 && state.parts.sparkGroup && THREE) {
+      const roam = state.roam;
+      roam.leg = idx;
+      roam.from = state.parts.sparkGroup.position.clone();
+      roam.to = waypointPosition(ROOM_WAYPOINTS[idx], new THREE.Vector3());
+      const dist = roam.from.distanceTo(roam.to);
+      const pace = Math.max(0.5, Math.min(2, state.companion?.shape?.pace || 1));
+      roam.legMs = Math.max(600, (dist / (0.055 * pace)) * 1000);
+      roam.startedAt = root.performance?.now?.() || Date.now();
+      roam.greeting = false;
+    }
   }
 
   function mountPage(root) {
@@ -1535,7 +2538,6 @@
       bar.appendChild(enter);
       bar.appendChild(leave);
       wrap.appendChild(bar);
-      buildPlace(root);
       return true;
     };
 
@@ -1592,6 +2594,13 @@
     shipsLogFor,
     moonElementFor,
     moonTintHex,
+    teamSectionText,
+    parseTeam,
+    deriveMate,
+    crewLine,
+    mateTitle,
+    matePlace,
+    stationForRole,
     extension,
     enterCentreView,
     leaveCentreView,
