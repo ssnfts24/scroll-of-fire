@@ -33,6 +33,17 @@
   var DOOR = "/.netlify/functions/accounts";
   var SESSION_KEY = "sof.account.session.v1";
   var EMAIL_KEY = "sof.account.email.v1";
+  /* The account id, held beside the session so the
+   * Whole Record's sealed carrying (spark-whole-record-
+   * account.js) can salt its key without asking the door
+   * again. Sign-out drops it with the session. */
+  var ID_KEY = "sof.account.id.v1";
+  /* The keeper's standing choice — "Let my account
+   * carry my Spark's things" — a device preference, not
+   * session state: it survives sign-out (with no session
+   * nothing syncs anyway), and signing out drops the
+   * session and nothing else. */
+  var CARRY_KEY = "sof.account.carry.v1";
 
   function storage() {
     try {
@@ -85,6 +96,7 @@
         if (s) {
           s.setItem(SESSION_KEY, r.data.session);
           s.setItem(EMAIL_KEY, r.data.email || "");
+          if (r.data.accountId) s.setItem(ID_KEY, r.data.accountId);
         }
       }
       return r;
@@ -96,6 +108,25 @@
     if (s) {
       s.removeItem(SESSION_KEY);
       s.removeItem(EMAIL_KEY);
+      s.removeItem(ID_KEY);
+    }
+  }
+
+  function accountId() {
+    var s = storage();
+    return s ? s.getItem(ID_KEY) : null;
+  }
+
+  function carry() {
+    var s = storage();
+    return s ? s.getItem(CARRY_KEY) === "1" : false;
+  }
+
+  function setCarry(on) {
+    var s = storage();
+    if (s) {
+      if (on) s.setItem(CARRY_KEY, "1");
+      else s.removeItem(CARRY_KEY);
     }
   }
 
@@ -126,6 +157,9 @@
     endAccount: endAccount,
     session: session,
     email: email,
+    accountId: accountId,
+    carry: carry,
+    setCarry: setCarry,
     DOOR: DOOR,
   };
 })(typeof window !== "undefined" ? window : globalThis);

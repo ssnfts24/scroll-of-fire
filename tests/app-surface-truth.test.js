@@ -91,10 +91,23 @@ test("no surface calls the app wholly offline or account-free", () => {
 });
 
 test("the account page keeps its promise honest", () => {
-  assert.ok(account.includes("Accounts are not yet open"),
-    "until the store is configured, the account page must say so on its face");
-  assert.ok(!account.includes("and your record follows you"),
-    "the present-tense sign-in promise stays off the page until it can be kept");
+  /* The pin's first form held the page to "not yet open"
+   * until the store was configured. The store IS
+   * configured now (the door answers store:"atlas" in
+   * production), and the Account-Carried Travel build
+   * (§5.1) replaced the copy with the live shape — so the
+   * pin now holds the page to the new truth, with the one
+   * remaining limit stated on its face: the sending
+   * account for sign-in links is Aaron's final switch,
+   * not yet set. */
+  assert.ok(account.includes("Accounts are open"),
+    "with the store configured, the account page says so on its face");
+  assert.ok(!account.includes("Accounts are not yet open"),
+    "the closed-door wording stays off the page now that the door stands open");
+  assert.ok(account.includes("this server cannot read them"),
+    "the §3.1 disclosure — what the server holds, in plain words — stands on the page");
+  assert.ok(account.includes("not being sent yet"),
+    "the one unkept piece — sign-in links wait on the sending account — is stated, not hidden");
 });
 
 test("the theory doorway merges hold: stubs redirect and the folds stand whole", () => {

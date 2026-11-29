@@ -161,6 +161,20 @@
               esc(out.order.name || "Your good") + " is yours: its brass " +
               "tag is written in your goods record on this device, " +
               "marked purchased, forever.");
+            /* Account-Carried Travel (§5.1 item 4): if the
+             * keeper is signed in and has said yes to
+             * carrying, the account takes the new good to
+             * their other devices in this same flow. Off or
+             * signed out, nothing above changes by a word. */
+            var carrier = window.SparkWholeRecordAccount;
+            if (carrier && typeof carrier.pushAfterPurchase === "function") {
+              carrier.pushAfterPurchase().then(function (carried) {
+                if (carried) {
+                  bar.innerHTML +=
+                    " Your account is carrying it to your other devices.";
+                }
+              }).catch(function () {});
+            }
           });
         } else {
           say("Your payment is being recorded. If you re-open this page " +
