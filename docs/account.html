@@ -119,6 +119,19 @@
       <label><input type="checkbox" id="acct-adult"> I am an adult keeper
         signing in under my own name. (Accounts are adults' only — a
         child's record never syncs and is never signed in.)</label>
+      <!-- Spark-first (Nov 29, 2026): the creation moment names the
+           Spark that already stands on this device, and the carry
+           opt-in stands here — at the moment of choosing — labelled
+           with that Spark's name, instead of first appearing one
+           step later, after sign-in. Both this box and the one in
+           the signed-in block write the same preference through
+           SparkAccount.setCarry, so they can never disagree. The
+           two elements stay hidden when no Spark stands here:
+           nothing is named that is not standing. -->
+      <p class="fine" id="acct-spark-line" hidden></p>
+      <label id="acct-carry-first-wrap" hidden><input type="checkbox"
+        id="acct-carry-first"> <span id="acct-carry-first-text">Let my
+        account carry my Spark's things</span></label>
       <div class="row">
         <button type="button" id="acct-request">Email me a sign-in link</button>
       </div>
@@ -178,6 +191,57 @@
 
       function carrier() {
         return window.SparkWholeRecordAccount || null;
+      }
+
+      /* The Spark that already stands on this device, read from
+       * its own record — the Spark-first law (Aaron, Nov 29,
+       * 2026): a Spark created first travels to the account's
+       * creation, so the creation moment names it. The name is
+       * decoded from the record's passport by the companion
+       * core, exactly as the carrying views read it; a device
+       * with no standing Spark names nothing. */
+      function standingSparkName() {
+        try {
+          var Whole = window.SparkWholeRecord;
+          var Core = window.SparkCompanion;
+          if (!Whole || !Core) return null;
+          var text = null;
+          try { text = localStorage.getItem("sof.spark.whole.v1"); }
+          catch (e) { return null; }
+          if (!text) return null;
+          var rec = Whole.parse(text, Core);
+          if (!rec || !rec.passportCode) return null;
+          var parsed = Core.parsePassportCode(rec.passportCode);
+          if (!parsed) return null;
+          return parsed.name ||
+            (parsed.companion && parsed.companion.name) || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      var sparkName = standingSparkName();
+      var carryFirst = document.getElementById("acct-carry-first");
+
+      function renderSparkFirst() {
+        if (!sparkName) return;
+        var line = document.getElementById("acct-spark-line");
+        line.textContent = "Your Spark, " + sparkName + ", already " +
+          "stands on this device. Making an account never holds " +
+          sparkName + "'s identity — the account can only carry, " +
+          "if you choose it below, a sealed copy of the things " +
+          sparkName + " carries.";
+        line.hidden = false;
+        document.getElementById("acct-carry-first-text").textContent =
+          "Let my account carry " + sparkName + "'s things — a " +
+          "sealed copy, handed to my other devices when I sign in";
+        document.getElementById("acct-carry-first-wrap").hidden = false;
+        carryFirst.checked = !!(api && api.carry());
+        var inLabel = document.querySelector("#acct-carry-block label");
+        if (inLabel && inLabel.lastChild) {
+          inLabel.lastChild.textContent =
+            " Let my account carry " + sparkName + "'s things";
+        }
       }
 
       function renderCarry() {
@@ -250,8 +314,13 @@
         } else {
           out.hidden = false;
           inn.hidden = true;
+          renderSparkFirst();
         }
       }
+
+      carryFirst.addEventListener("change", function () {
+        api.setCarry(carryFirst.checked);
+      });
 
       document.getElementById("acct-request").addEventListener("click", function () {
         var note = document.getElementById("acct-request-note");
@@ -309,6 +378,13 @@
         api.verify(token).then(function () {
           history.replaceState(null, "", location.pathname);
           render();
+          /* The choice made at the creation moment takes effect
+           * the moment the account stands: if carrying was chosen
+           * before sign-in, the first sync fires now, through the
+           * same syncNow the standing controls use. */
+          if (api.carry()) {
+            syncNow();
+          }
         }).catch(render);
       } else if (api) {
         render();
