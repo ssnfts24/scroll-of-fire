@@ -21,6 +21,20 @@
  *
  * The speech wears the one board-wide treatment
  * (assets/css/spark-speech.css).
+ *
+ * The walk stands WITH the keeper's actual Spark (Aaron,
+ * Nov 29, 2026): where a Spark stands on this device, its own
+ * seed-born figure — the canonical core's renderSVG, the same
+ * drawing every other surface uses — stands beside the words
+ * for the whole walk, offer and steps alike. Where none
+ * stands, no figure is borrowed: the walk is offered by the
+ * page, unsigned, as before. While the walk runs, its control
+ * bar (Back · Next · Skip the walk) sticks under the travel
+ * bar, so the way out is reachable on every step without
+ * scrolling, however far a step's pointing has scrolled the
+ * page; one tap on Skip ends the walk kindly, and the walk
+ * never raises itself unasked — it starts only at the keeper's
+ * tap, as it always has.
  */
 (function () {
   "use strict";
@@ -54,6 +68,14 @@
     var endBtn = document.getElementById("acct-walk-end");
 
     var spark = standingSpark();
+    var figureEl = document.getElementById("acct-walk-figure");
+    if (spark && figureEl && window.SparkCompanion.renderSVG) {
+      try {
+        figureEl.innerHTML =
+          window.SparkCompanion.renderSVG(spark.companion, { stage: 0 });
+        figureEl.hidden = false;
+      } catch (e) { /* no figure rather than a broken one */ }
+    }
     if (spark) {
       offerWho.hidden = false;
       offerWho.textContent = spark.name;
@@ -195,10 +217,13 @@
       point(step.target);
     }
 
+    var section = document.getElementById("acct-walk");
+
     function end() {
       clearPoint();
       stepsBox.hidden = true;
       startBtn.hidden = false;
+      if (section) section.classList.remove("acct-walk-live");
     }
 
     startBtn.addEventListener("click", function () {
@@ -206,6 +231,7 @@
       at = 0;
       startBtn.hidden = true;
       stepsBox.hidden = false;
+      if (section) section.classList.add("acct-walk-live");
       show();
     });
     backBtn.addEventListener("click", function () {
