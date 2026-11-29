@@ -247,7 +247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2191271d31a6",
+      "content_version": "sha256:140b4fd10fc5",
       "maintenance_status": "active"
     },
     {
@@ -731,7 +731,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7ddcdadcb235",
+      "content_version": "sha256:b192feda67b1",
       "maintenance_status": "active"
     },
     {
@@ -1327,6 +1327,7 @@
         "provenance.html",
         "read-your-own-day.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
+        "scroll/editorial.html",
         "scroll/index.html",
         "scroll/lexicon.html",
         "search.html",
@@ -1356,7 +1357,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c63e63a859c4",
+      "content_version": "sha256:443ffd6ffdf8",
       "maintenance_status": "active"
     },
     {

@@ -348,10 +348,10 @@
         "path": "scroll/editorial.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 113,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 114,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -734,7 +734,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (101 files)",
+      "title": "docs/assets/css (103 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -819,7 +819,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (265 files)",
+      "title": "docs/assets/js (266 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2201,6 +2201,7 @@
         "provenance.html",
         "read-your-own-day.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
+        "scroll/editorial.html",
         "scroll/index.html",
         "scroll/lexicon.html",
         "search.html",
@@ -14810,7 +14811,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (288 files)",
+      "title": "tests/ (292 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,

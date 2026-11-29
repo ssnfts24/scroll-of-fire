@@ -1821,7 +1821,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 55,
+   "outTotal": 56,
    "inTotal": 7
   },
   "install.html": {
@@ -17316,6 +17316,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
@@ -17332,7 +17337,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 4
+   "inTotal": 5
   },
   "scroll/index.html": {
    "title": "Scroll of Fire — Unsealed Library",
