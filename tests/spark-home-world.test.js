@@ -604,3 +604,24 @@ test("the Hearth: the scene is a room — hearth, window sky, doors, resident ro
   assert.ok(src.includes("30 fps"), "the frame budget is stated in the scene's own words");
   assert.ok(!src.includes("CircleGeometry(17, 40)"), "the old outdoor ground is gone — this is a room now");
 });
+
+test("colour: the palette's space-separated hsl parses to the colour itself — never white (the white-glow fix, Nov 29, 2026)", () => {
+  /* Phase A proof: the companion core speaks its palette as
+   * "hsl(206 78% 62%)"; the vendored THREE r167 reads that
+   * string as #ffffff and the comma form as #53a8ea — so the
+   * Spark stood in its home as a featureless white glow while
+   * every readout named it truly. colorHexFor parses the hsl
+   * in the pure half; these pins hold the exact hex THREE
+   * itself produces for the comma form. */
+  assert.equal(World.colorHexFor("hsl(206 78% 62%)", 0), 0x53a8ea, "the space form parses to the true colour");
+  assert.equal(World.colorHexFor("hsl(206, 78%, 62%)", 0), 0x53a8ea, "the comma form parses the same");
+  assert.equal(World.colorHexFor("hsl(270 72% 65%)", 0), 0xa665e6, "an accent parses true");
+  assert.equal(World.colorHexFor("#e8a34c", 0), 0xe8a34c, "a hex string passes through");
+  assert.equal(World.colorHexFor(0xd8a03c, 0), 0xd8a03c, "a hex number passes through");
+  assert.equal(World.colorHexFor("not a colour", 0xd8a03c), 0xd8a03c, "the unreadable takes the fallback");
+  assert.equal(World.colorHexFor(null, 0xd8a03c), 0xd8a03c, "nothing takes the fallback");
+  const src = read("assets/js/spark-home-world.js");
+  assert.ok(!/new THREE\.Color\(pal\./.test(src), "no raw palette string reaches THREE.Color in the Spark's build");
+  assert.ok(!/new THREE\.Color\(model\.spark\.palette/.test(src), "the goods' kind tint parses through colorHexFor too");
+  assert.ok(!/new THREE\.Color\(bannerColor\)/.test(src), "the banner parses through colorHexFor too");
+});

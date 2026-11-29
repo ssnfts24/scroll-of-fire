@@ -471,6 +471,40 @@
     return { form: HOME_FORMS[stageIndex].form, stageIndex, line: HOME_FORMS[stageIndex].line };
   }
 
+  /* ----------------------------- colour -----------------------------
+   * The palette arrives as CSS hsl() strings in the modern
+   * space-separated form — "hsl(206 78% 62%)", SparkCompanion's
+   * own output. THREE.Color does not parse that form: it silently
+   * yields white (proven Nov 29, 2026: the vendored r167 build
+   * reads "hsl(206 78% 62%)" as #ffffff and the comma form as
+   * #53a8ea), which is how the Spark stood in its home as a
+   * featureless white glow — body, crest, wings, wrap, and light
+   * all white at once. spark-3d.js carries the same lesson as its
+   * parseColor; this is the home's own copy of it, kept in the
+   * pure half where a test can pin it: parse the hsl numbers
+   * here and hand THREE a hex number it cannot misread. Hex
+   * strings and plain numbers pass through; anything unreadable
+   * takes the fallback. */
+  function colorHexFor(text, fallbackHex) {
+    const fallback = Number.isInteger(fallbackHex) ? fallbackHex : 0xe8a34c;
+    if (typeof text === "number" && Number.isFinite(text)) return text;
+    const s = String(text || "");
+    const m = /hsl\(\s*([\d.]+)[\s,]+([\d.]+)%[\s,]+([\d.]+)%/.exec(s);
+    if (m) {
+      let h = ((Number(m[1]) % 360) + 360) % 360 / 360;
+      const sat = Math.min(1, Math.max(0, Number(m[2]) / 100));
+      const lig = Math.min(1, Math.max(0, Number(m[3]) / 100));
+      const k = (n) => (n + h * 12) % 12;
+      const a = sat * Math.min(lig, 1 - lig);
+      const f = (n) => lig - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+      const byte = (v) => Math.round(Math.min(1, Math.max(0, v)) * 255);
+      return (byte(f(0)) << 16) | (byte(f(8)) << 8) | byte(f(4));
+    }
+    const hex = /^#?([0-9a-f]{6})$/i.exec(s.trim());
+    if (hex) return parseInt(hex[1], 16);
+    return fallback;
+  }
+
   /* ----------------------------- model ----------------------------- */
 
   function dayWord(n) {
@@ -744,6 +778,7 @@
     homeFullnessFor,
     stoneDaysFromRecord,
     homeForStage,
+    colorHexFor,
     buildModel
   };
 });
@@ -1654,7 +1689,7 @@
         if (big) {
           const bannerColor = model.spark && model.spark.palette ? model.spark.palette.accent : "#d8a03c";
           const banner = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.15, 0.05),
-            new THREE.MeshBasicMaterial({ color: new THREE.Color(bannerColor) }));
+            new THREE.MeshBasicMaterial({ color: World.colorHexFor(bannerColor, 0xd8a03c) }));
           banner.position.set(2.3, 2.2, 0.3);
           homeGroup.add(banner);
           const secondWindow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20),
@@ -1893,7 +1928,7 @@
     if (model.spark) {
       const pal = model.spark.palette || { body: "#e8a34c", glow: "#ffd98f", accent: "#d86a3c" };
       sparkGroup = new THREE.Group();
-      const bodyColor = new THREE.Color(pal.body);
+      const bodyColor = new THREE.Color(World.colorHexFor(pal.body, 0xe8a34c));
       let bodyGeo;
       switch (model.spark.form) {
         case "shard": bodyGeo = new THREE.OctahedronGeometry(0.42); break;
@@ -1918,7 +1953,7 @@
         sparkGroup.add(leaf);
       }
       if (model.spark.form === "moth") {
-        const wingMat = lam(new THREE.Color(pal.accent).getHex(), { transparent: true, opacity: 0.75, side: THREE.DoubleSide });
+        const wingMat = lam(World.colorHexFor(pal.accent, 0xd86a3c), { transparent: true, opacity: 0.75, side: THREE.DoubleSide });
         for (const s of [-1, 1]) {
           const wing = new THREE.Mesh(new THREE.CircleGeometry(0.3, 10), wingMat);
           wing.position.set(s * 0.36, 0.66, -0.05);
@@ -1928,13 +1963,13 @@
       }
       if (model.spark.form === "comet") {
         const tail = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.7, 8),
-          new THREE.MeshBasicMaterial({ color: new THREE.Color(pal.glow), transparent: true, opacity: 0.55 }));
+          new THREE.MeshBasicMaterial({ color: World.colorHexFor(pal.glow, 0xffd98f), transparent: true, opacity: 0.55 }));
         tail.position.set(0, 0.55, -0.65);
         tail.rotation.x = Math.PI / 2 + 0.35;
         sparkGroup.add(tail);
       }
       const crest = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.34, 6),
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(pal.accent) }));
+        new THREE.MeshBasicMaterial({ color: World.colorHexFor(pal.accent, 0xd86a3c) }));
       crest.position.y = 1.02;
       sparkGroup.add(crest);
       const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.145, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
@@ -1959,7 +1994,7 @@
       sprite.scale.set(2.4, 2.4, 1);
       sprite.position.y = 0.55;
       sparkGroup.add(sprite);
-      const light = new THREE.PointLight(new THREE.Color(pal.glow), 0.85, 6.5);
+      const light = new THREE.PointLight(World.colorHexFor(pal.glow, 0xffd98f), 0.85, 6.5);
       light.position.y = 0.7;
       sparkGroup.add(light);
       /* Slice 5: the carried keepsake's light — a small steady
@@ -1981,8 +2016,8 @@
       if (model.spark.wrap && model.spark.wrap.licks.length) {
         const wrapGroup = new THREE.Group();
         wrapGroup.name = "flame-wrap";
-        const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(pal.glow), transparent: true, opacity: model.spark.wrap.opacity });
-        const accentMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(pal.accent), transparent: true, opacity: model.spark.wrap.opacity });
+        const glowMat = new THREE.MeshBasicMaterial({ color: World.colorHexFor(pal.glow, 0xffd98f), transparent: true, opacity: model.spark.wrap.opacity });
+        const accentMat = new THREE.MeshBasicMaterial({ color: World.colorHexFor(pal.accent, 0xd86a3c), transparent: true, opacity: model.spark.wrap.opacity });
         for (const lick of model.spark.wrap.licks) {
           const h = Math.max(0.08, lick.height * 0.02);
           const lickMesh = new THREE.Mesh(new THREE.ConeGeometry(Math.max(0.03, lick.width * 0.014), h, 5),
@@ -2011,7 +2046,7 @@
      * the word. Previews wear a pale ring at their base and are
      * named previews when touched. */
     const kindColorHex = model.spark && model.spark.palette
-      ? new THREE.Color(model.spark.palette.accent).getHex() : 0xd8a03c;
+      ? World.colorHexFor(model.spark.palette.accent, 0xd8a03c) : 0xd8a03c;
     function brassTag(parent) {
       const tag = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.13, 0.02),
         new THREE.MeshBasicMaterial({ color: 0xc9a24b }));

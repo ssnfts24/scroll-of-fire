@@ -150,3 +150,50 @@
   font-size: 0.9rem;
   opacity: 0.85;
 }
+
+/* ------------------------------------------------------------------
+   Companions rooms (Aaron, Nov 28, 2026): the page stands in six
+   rooms, one open at a time, chosen from the room bar — doing
+   over one long scroll. The bar dresses like the stall's shelf
+   tabs, the page's own family. Panels carry no styling of their
+   own; the sections inside them keep theirs. Hiding lives only
+   under the rooms-on class the switcher sets when it runs, so
+   without script the whole long page stands as it always did.
+   ------------------------------------------------------------------ */
+
+#comp-rooms {
+  display: none;
+}
+
+#main.rooms-on #comp-rooms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1.4rem 0 0.4rem;
+}
+
+.comp-room-tab {
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #2a3342;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.comp-room-tab.on {
+  border-color: #d99545;
+  color: #f3c97a;
+}
+
+.comp-room-tab:focus-visible {
+  outline: 2px solid #d99545;
+  outline-offset: 2px;
+}
+
+#main.rooms-on [data-room-panel][hidden] {
+  display: none;
+}
