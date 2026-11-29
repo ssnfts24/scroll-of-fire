@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2609,
-    "bytes": 1303144189,
+    "bytes": 1303145694,
     "byGroup": {
       "tooling": 385,
       "manuscript": 17,
@@ -23758,8 +23758,8 @@
       "path": "docs/assets/media/story-episode-16-the-registry-stall.mp4",
       "title": "story-episode-16-the-registry-stall.mp4",
       "format": "mp4",
-      "bytes": 30401460,
-      "sha256": "56ffe0e4c11e3abd5247ea9475ac4d94a0483d8882e744e0501908f49440017b",
+      "bytes": 30402965,
+      "sha256": "fa77ea4d3ece65c9a39bc1dd003c5b425f859d04b21c336eab18f9c0b8cfede7",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
