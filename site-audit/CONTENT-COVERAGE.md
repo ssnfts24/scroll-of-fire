@@ -91,11 +91,12 @@ Theory chapters, the claim register and the editorial evidence edition.
 - **Where Every Number Comes From** — Live; The receipt shelf for the Sphere: every dataset it shows, with its publisher, span, read date, and honest gaps.
 - **How the Sphere Knows — Methods** — Live; How the Sphere and the Pattern Calendar compute what they claim, in plain words — and the evidence labels the whole site uses, explained once.
 
-### Artifacts and Creative Works (6 catalog entries)
+### Artifacts and Creative Works (7 catalog entries)
 
 Artifact registry, covenant works, circles and author pages.
 
 - **Artifact Registry** — Live; Registry of artifacts and creative works.
+- **How Buying Works** — Live; How buying works in the Codex, in plain words: what the Stall sells and what it never sells, where the one till stands, the three steps of buying, how a good travels home with your Spark, and what to do if something goes wrong.
 - **Covenant Circle** — Live; Circle protocol: shared cadence and a single closing seal.
 - **The Covenant Caravan** — Live; A living blueprint for resilience, craftsmanship, family and travel.
 - **About Aaron** — Live; Author, craftsman and independent researcher behind the Codex.
@@ -115,9 +116,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **213**.
-- Total master-inventory records: **518**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **79**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **214**.
+- Total master-inventory records: **519**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **80**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -133,7 +134,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 66
-- HTML pages: 213
+- HTML pages: 214
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 10

@@ -3,12 +3,12 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 518,
-    "publicHtmlPages": 213,
-    "catalogEntries": 79,
+    "resources": 519,
+    "publicHtmlPages": 214,
+    "catalogEntries": 80,
     "issueCounts": {
-      "no-global-navigation": 80,
-      "not-linked-directly-from-homepage": 31,
+      "no-global-navigation": 81,
+      "not-linked-directly-from-homepage": 32,
       "deployed-but-unlinked": 65,
       "unreachable-from-homepage": 6,
       "compatibility-redirect-page": 8,
@@ -453,6 +453,7 @@
         "glossary.html",
         "glyphs.html",
         "guide.html",
+        "how-buying-works.html",
         "hub.html",
         "index.html",
         "install.html",
@@ -632,6 +633,7 @@
         "aiyanas-world.html",
         "card-album.html",
         "downloads.html",
+        "how-buying-works.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
@@ -649,7 +651,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 191,
+        "inboundPages": 192,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -2218,7 +2220,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13000,7 +13002,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 192,
+        "inboundPages": 193,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13055,7 +13057,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 193,
+        "inboundPages": 194,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13615,6 +13617,47 @@
       "issues": []
     },
     {
+      "id": "how-buying-works",
+      "title": "How Buying Works — The Stall | Codex of Reality",
+      "description": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to do if something goes wrong.",
+      "category": "Guide",
+      "area": "artifacts",
+      "relatedProjects": [
+        "shop",
+        "companions"
+      ],
+      "sourcePath": "docs/how-buying-works.html",
+      "publicUrl": "https://codexofreality.org/how-buying-works.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/how-buying-works.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "how-buying-works.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "hub",
       "title": "Systems Hub — Scroll of Fire | Codex of Reality",
       "description": "Hub for Codex of Reality systems: Resonant Physics Engine (T-7), Sound Observatory, Mind-Renewal Protocol, Remnant Network, Linguistic Recoder, and Interactive Archive.",
@@ -13870,7 +13913,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 193,
+        "inboundPages": 194,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14117,7 +14160,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -19293,7 +19336,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 192,
+        "inboundPages": 193,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20374,7 +20417,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 193,
+        "inboundPages": 194,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
