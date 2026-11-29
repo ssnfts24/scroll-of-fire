@@ -11,7 +11,6 @@
     APP_SCOPE,
     MANIFEST_PATH
   } = window.SOF_13_MOONS;
-  let promptEvent = null;
   let registration = null;
   let reloadPending = false;
   let manifestDetails = null;
@@ -118,17 +117,6 @@
       };
     }
 
-    if (promptEvent) {
-      return {
-        key: "ready",
-        label: "Install 13 Moons",
-        note: "Installation is ready in this browser. Local logs and settings stay on this device.",
-        action: "prompt",
-        disabled: false,
-        status: "Installation is ready. Press Install 13 Moons."
-      };
-    }
-
     if (!("serviceWorker" in navigator)) {
       return {
         key: "unsupported-service-worker",
@@ -162,17 +150,19 @@
       };
     }
 
+    /* Aaron, Nov 29, 2026: "Remove the pop up web download." The
+     * site never captures the browser's install prompt and never
+     * calls prompt() — installing lives in the browser's own menu,
+     * and this state simply says so. */
     return {
-      key: "not-ready",
-      label: "Installation unavailable in this browser",
+      key: "browser-menu",
+      label: "Install from Chrome's menu",
       note: previousInstall
-        ? "The install prompt is not available yet. Chrome still remembers an earlier 13 Moons install on this device, so reopen this page in Chrome and use Chrome menu → Install app/Add to Home screen if the prompt does not return."
-        : "The install prompt is not available yet. Let the page finish loading, confirm the service worker is active, or use Chrome menu → Install app/Add to Home screen.",
+        ? "This site never pops an install offer. Chrome still remembers an earlier 13 Moons install on this device — if it is gone from your home screen, open Chrome's menu and tap Install app to bring it back."
+        : "This site never pops an install offer. Open Chrome's menu and tap Install app/Add to Home screen — 13 Moons appears with your other apps. Local logs and settings stay on this device.",
       action: "settings-help",
       disabled: false,
-      status: previousInstall
-        ? "Chrome is re-checking install availability after a previous installation."
-        : "Installation is not available yet."
+      status: "Installing lives in Chrome's menu — this site never pops an install offer."
     };
   }
 
@@ -190,7 +180,7 @@
     setText("networkStatus", navigator.onLine ? "Online" : "Offline");
     setText("savedRecordCount", String(window.MoonsStorage?.recordCount() || 0));
     setText("lastUpdateDate", localStorage.getItem("sof_moons_last_update") || "Not recorded");
-    setText("beforeInstallPromptStatus", promptEvent ? "Captured" : "Not captured");
+    setText("beforeInstallPromptStatus", "Never captured — by design");
     setText("appInstalledEventStatus", appInstalledSeen ? "Seen" : "Not seen");
     document.documentElement.classList.toggle("is-standalone", standalone());
 
@@ -337,28 +327,8 @@
     }
   }
 
-  async function install() {
-    if (!promptEvent) {
-      updateInstallUI();
-      return;
-    }
-    const currentPrompt = promptEvent;
-    promptEvent = null;
-    await currentPrompt.prompt();
-    const choice = await currentPrompt.userChoice;
-    localStorage.setItem("sof_moons_install_result", choice.outcome);
-    appInstalledSeen = choice.outcome === "accepted" || appInstalledSeen;
-    status(choice.outcome === "accepted"
-      ? "Installation accepted. 13 Moons is being added."
-      : "Installation dismissed. You can retry from the browser menu.");
-    updateInstallUI();
-  }
-
   async function onInstallAction() {
     switch (installUiState?.action) {
-      case "prompt":
-        await install();
-        return;
       case "ios-help":
         byId("iosInstallInstructions")?.scrollIntoView?.({ behavior: scrollMode(), block: "nearest" });
         status(installUiState.note);
@@ -473,13 +443,10 @@
       status("App file refresh cancelled. Your previous recovery files remain available.");
     });
     bindStorageControls();
-    addEventListener("beforeinstallprompt", event => {
-      event.preventDefault();
-      promptEvent = event;
-      updateInstallUI();
-    });
+    /* No beforeinstallprompt listener, on purpose: the site does
+     * not capture the browser's install prompt, so the browser's
+     * own menu stays the one road to installing. */
     addEventListener("appinstalled", () => {
-      promptEvent = null;
       appInstalledSeen = true;
       localStorage.setItem("sof_moons_install_result", "accepted");
       updateInstallUI();

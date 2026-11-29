@@ -945,22 +945,29 @@ function pwaUiHarness({
   };
 }
 
-test("install UI shows prompt-ready state and diagnostics", async () => {
+test("install UI never captures the browser prompt — guidance points at the browser menu", async () => {
   const harness = pwaUiHarness();
   await harness.flush();
+  let promptCalls = 0;
   harness.dispatchWindow("beforeinstallprompt", {
     preventDefault() {},
-    async prompt() {},
+    async prompt() { promptCalls += 1; },
     userChoice: Promise.resolve({ outcome: "accepted" })
   });
   await harness.flush();
 
-  assert.equal(harness.nodes.installApp.textContent, "Install 13 Moons");
+  /* Aaron, Nov 29, 2026: "Remove the pop up web download." The
+   * event is not captured, the button offers the browser-menu
+   * road, and clicking it can never call prompt(). */
+  assert.equal(harness.nodes.installApp.textContent, "Install from Chrome's menu");
   assert.equal(harness.nodes.installApp.disabled, false);
-  assert.match(harness.nodes.installStateNote.textContent, /Installation is ready/);
-  assert.equal(harness.nodes.installedStatus.textContent, "Install 13 Moons");
-  assert.equal(harness.nodes.beforeInstallPromptStatus.textContent, "Captured");
+  assert.match(harness.nodes.installStateNote.textContent, /never pops an install offer/);
+  assert.equal(harness.nodes.installedStatus.textContent, "Install from Chrome's menu");
+  assert.equal(harness.nodes.beforeInstallPromptStatus.textContent, "Never captured — by design");
   assert.equal(harness.nodes.serviceWorkerRegistrations.textContent, "1");
+  harness.nodes.installApp.click();
+  await harness.flush();
+  assert.equal(promptCalls, 0);
 });
 
 test("install UI does not treat a previous accepted install as a current install", async () => {
@@ -971,7 +978,7 @@ test("install UI does not treat a previous accepted install as a current install
 
   assert.equal(
     harness.nodes.installApp.textContent,
-    "Installation unavailable in this browser"
+    "Install from Chrome's menu"
   );
   assert.match(harness.nodes.installStateNote.textContent, /Chrome still remembers an earlier 13 Moons install/i);
   harness.nodes.installApp.click();
