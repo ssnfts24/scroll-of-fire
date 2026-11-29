@@ -620,10 +620,11 @@ test("UPDATE GATE: the stall's writes land in the Whole Record as purchased, and
   assert.deepEqual(parsed.goods, rec.goods);
   assert.equal(Whole.compose(parsed, Core), text,
     "the record the stall fed comes back out identical");
-  /* The seal (PR #414, on main): when the module seals
-   * what it writes, the sealed record must verify. */
-  if (parsed && "sealState" in parsed) {
-    assert.equal(parsed.sealState, "verified",
-      "the sealed record the stall's writes fed verifies whole");
-  }
+  /* The seal (PR #414, landed on main 83cd44f14): the
+   * record module seals what it writes, so the record
+   * the stall's writes fed must carry its seal and
+   * verify whole. */
+  assert.ok(text.includes("#S:"), "the written record carries its seal");
+  assert.equal(parsed.sealState, "verified",
+    "the sealed record the stall's writes fed verifies whole");
 });
