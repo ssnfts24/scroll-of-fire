@@ -3,10 +3,10 @@
   "purpose": "Development-only registry of every tracked or intended repository file. Not a publication list.",
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
-    "files": 2604,
-    "bytes": 1302991488,
+    "files": 2605,
+    "bytes": 1302996807,
     "byGroup": {
-      "tooling": 383,
+      "tooling": 384,
       "manuscript": 17,
       "unlabelled-image": 21,
       "witness-record": 20,
@@ -35,7 +35,7 @@
       "scripture-source": 15
     },
     "byPublicationEligibility": {
-      "development-only": 427,
+      "development-only": 428,
       "pending-publication-review": 43,
       "restricted-review": 181,
       "protected-immutable": 21,
@@ -43,7 +43,7 @@
       "approved-public": 1926
     },
     "byExamination": {
-      "inventoried-only": 2451,
+      "inventoried-only": 2452,
       "parser-unavailable": 16,
       "text-extracted": 39,
       "archive-listed": 2,
@@ -19174,8 +19174,8 @@
       "path": "docs/assets/js/sphere/living-time-sphere-animation.js",
       "title": "living-time-sphere-animation.js",
       "format": "js",
-      "bytes": 11548,
-      "sha256": "d5d28d4da74d0cd2eefff58386b6a640ff3556718eac201dcbf06de0c07ef67b",
+      "bytes": 12530,
+      "sha256": "d9ea6302e3e7830cff041de2102586e0407541da721dbc0a8ee4b6fa3acddd0c",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -56005,7 +56005,7 @@
       "title": "site-master-inventory.json",
       "format": "json",
       "bytes": 748348,
-      "sha256": "e9c11dc864aee0d47299c5bdb3bbe7ab752edecab1660b30cca6edb6bef174ea",
+      "sha256": "3c9af3493fab4c290824b21f9e0d6874d516a03c52cc3715378becfb8c4c6dc1",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -61910,6 +61910,30 @@
       "format": "js",
       "bytes": 7652,
       "sha256": "7551ae96a8e35dd18d318bafcb45aec347f1a3f04f3113dea4c30eb214a9a8f5",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
+      "id": "r2:tests-sphere-animation-visibility-test-js-0a1e84",
+      "path": "tests/sphere-animation-visibility.test.js",
+      "title": "sphere-animation-visibility.test.js",
+      "format": "js",
+      "bytes": 4337,
+      "sha256": "540ac7e33f7c6b258c3c7f321b4436ac33d56f320a3650bf66a750c987c93330",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
