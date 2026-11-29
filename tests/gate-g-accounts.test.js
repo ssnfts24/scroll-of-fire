@@ -30,6 +30,8 @@ import {
   canonical,
   dealLines,
   endAccount,
+  lineIdFor,
+  makeLine,
   mergeLines,
   payloadFromValues,
   pullLines,
@@ -246,4 +248,70 @@ test("the function answers end to end against the double", async () => {
   const afterEnd = await (await post({ action: "pull", session: verified.session })).json();
   assert.equal(afterEnd.ok, false);
   assert.equal(afterEnd.reason, "session");
+});
+
+/* ---- Account-Carried Travel §5.0: the door accepts
+ * sealed lines. The envelope is opaque to the door; the
+ * lineId check still binds it whole, and the child fence
+ * for sealed lines stands on the surfaces (design §3.2),
+ * while unsealed child-marked lines are refused here as
+ * they always were. ---- */
+
+function sealedLine(address, ct) {
+  const value = { sealed: "v1", n: "AAECAwQFBgcICQoL", ct };
+  return {
+    lineId: lineIdFor(address, value),
+    section: "whole",
+    address,
+    value,
+    stamp: { at: "2026-11-28T18:00:00.000Z", surface: "website" },
+  };
+}
+
+test("sealed lines: accepted whole, returned byte-identical, forged seals refused", async () => {
+  const store = createDoubleStore();
+  const { account } = await signedIn(store);
+  const line = sealedLine("s1:0123456789abcdef01234567", "aGVsbG8td29ybGQ=");
+  const pushed = await pushLines(store, account.id, [line]);
+  assert.equal(pushed.ok, true);
+  assert.deepEqual(pushed.accepted, [line.lineId]);
+  assert.deepEqual(pushed.refused, []);
+
+  const held = await pullLines(store, account.id);
+  assert.equal(held.lines.length, 1);
+  assert.equal(canonical(held.lines[0]), canonical(line),
+    "what the door holds is what was pushed, byte for byte");
+
+  // A sealed line whose id does not match its envelope
+  // is refused exactly as an unsealed forgery is.
+  const forged = sealedLine("s1:0123456789abcdef01234567", "aGVsbG8td29ybGQ=");
+  forged.value = { ...forged.value, ct: "dGFtcGVyZWQ=" };
+  const refused = await pushLines(store, account.id, [forged]);
+  assert.equal(refused.refused.length, 1);
+  assert.equal(refused.refused[0].reason, "line-id-mismatch");
+});
+
+test("sealed lines: the unsealed child fence still stands at the door", async () => {
+  const store = createDoubleStore();
+  const { account } = await signedIn(store);
+  const child = makeLine("standing", "record:S-01:record",
+    { name: "Kid", childMode: true }, "2026-11-28T18:00:00.000Z", "website");
+  const res = await pushLines(store, account.id, [child]);
+  assert.equal(res.accepted.length, 0);
+  assert.equal(res.refused.length, 1);
+  assert.equal(res.refused[0].reason, "child-record-never-syncs");
+});
+
+test("sealed lines: account end deletes them with the rest", async () => {
+  const store = createDoubleStore();
+  const { account } = await signedIn(store);
+  await pushLines(store, account.id, [
+    sealedLine("s1:aaaaaaaaaaaaaaaaaaaaaaaa", "b25l"),
+    sealedLine("s1:bbbbbbbbbbbbbbbbbbbbbbbb", "dHdv"),
+  ]);
+  const ended = await endAccount(store, account);
+  assert.equal(ended.ok, true);
+  assert.equal(ended.deleted.lines, 2);
+  const after = await store.countAll();
+  assert.deepEqual(after, { accounts: 0, magicTokens: 0, lines: 0 });
 });

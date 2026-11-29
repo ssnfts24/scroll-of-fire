@@ -10,7 +10,7 @@
       "no-global-navigation": 81,
       "not-linked-directly-from-homepage": 31,
       "deployed-but-unlinked": 65,
-      "unreachable-from-homepage": 6,
+      "unreachable-from-homepage": 5,
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
@@ -630,6 +630,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "aiyanas-world.html",
         "card-album.html",
         "downloads.html",
@@ -826,7 +827,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (264 files)",
+      "title": "docs/assets/js (265 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1273,8 +1274,8 @@
     },
     {
       "id": "docs:account.html",
-      "title": "Your Account — Not Yet Open | Codex of Reality",
-      "description": "Accounts for the Codex of Reality are built but not yet open. When they open, one account will link Spark. Living Day and this site — and the account will never hold your Spark's identity, which stays with your Spark, on your device.",
+      "title": "Your Account | Codex of Reality",
+      "description": "One account links Spark. Living Day and this site. Your account holds your email and a sealed copy of your Spark's carried things — sealed means this server cannot read them. Your Spark itself lives on your devices, as it always has.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -1298,15 +1299,13 @@
         "path": "account.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "unreachable-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "docs:aiyana-dashboard.html",
@@ -2172,6 +2171,7 @@
       "relatedPages": [
         "13-moon-whitepaper.html",
         "about-aaron.html",
+        "account.html",
         "circle.html",
         "claims-atlas.html",
         "codex-atlas.html",
@@ -13631,6 +13631,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -14813,7 +14814,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (286 files)",
+      "title": "tests/ (287 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
