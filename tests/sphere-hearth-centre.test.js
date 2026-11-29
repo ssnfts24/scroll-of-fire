@@ -258,3 +258,130 @@ test("centre: a SEALED Whole Record (PR #414's #S:) reads whole at the centre", 
   const damaged = Whole.parse(sealedText.replace("first-card", "first-carb"), Core);
   assert.equal(damaged.sealState, "damaged");
 });
+
+/* ── The room (Aaron's correction, Nov 29, 2026, 15:13 PST) ──
+ * The centre is a real 3D room: stations around a floor, every
+ * Spark at work, the crew from the record's roster (#T:)
+ * re-grown by cradles pinned to the roster build's shared
+ * fixtures. Entry by button, doorway, window, and address —
+ * zoom-to-centre is held off by Aaron's own flag (15:16 PST)
+ * behind a named switch, and the panel of door-cards is gone. */
+
+test("room: the cradle port re-grows the roster build's shared fixtures, draw for draw", () => {
+  const voice = (v) => `v1.${v.ratePct}.${v.pacePct}.${v.warmth}.${v.callSteps.join(".")}`;
+  const ember = centre.deriveMate("spark1-8-217-1-iuebk69z", { role: "ember", world: 25 });
+  assert.equal(ember.name, "Coris");
+  assert.equal(ember.form, "teardrop");
+  assert.deepEqual(ember.bodyHsl, [42, 80, 56]);
+  assert.deepEqual(ember.glowHsl, [42, 88, 70]);
+  assert.deepEqual(ember.accentHsl, [68, 74, 68]);
+  assert.equal(ember.temperament, "patient");
+  assert.equal(voice(ember.voice), "v1.114.107.32.5.5.8.8");
+  assert.equal(ember.touchRadius, 30);
+  assert.equal(ember.trailScale, 1.19);
+  const keeper = centre.deriveMate("spark1-8-217-1-iuebk69z", { role: "keeper", world: 42 });
+  assert.equal(keeper.name, "Rudoek");
+  assert.equal(keeper.form, "cairn");
+  assert.deepEqual(keeper.bodyHsl, [24, 38, 44]);
+  assert.deepEqual(keeper.glowHsl, [40, 85, 64]);
+  assert.deepEqual(keeper.accentHsl, [89, 49, 48]);
+  assert.equal(keeper.temperament, "sure");
+  assert.equal(voice(keeper.voice), "v1.85.98.66.5.8.10.12");
+  assert.equal(keeper.touchRadius, 30);
+  assert.equal(keeper.trailScale, 1.16);
+  const ember2 = centre.deriveMate("spark1-1-1-0-00000000", { role: "ember", world: 25 });
+  assert.equal(ember2.name, "Emel");
+  assert.equal(ember2.form, "shard");
+  assert.equal(ember2.temperament, "bright");
+  assert.equal(voice(ember2.voice), "v1.90.105.41.5.6.7.6");
+  assert.equal(ember2.touchRadius, 30);
+  assert.equal(ember2.trailScale, 0.9);
+  const keeper2 = centre.deriveMate("spark1-1-1-0-00000000", { role: "keeper", world: 42 });
+  assert.equal(keeper2.name, "Almaorn");
+  assert.equal(keeper2.form, "boulder");
+  assert.equal(keeper2.temperament, "vast");
+  assert.equal(voice(keeper2.voice), "v1.84.99.12.7.9.11.9");
+  assert.equal(keeper2.touchRadius, 38);
+  assert.equal(keeper2.trailScale, 1.05);
+  // No seed, no cradle, no figure — derivation refuses plainly.
+  assert.equal(centre.deriveMate(null, { role: "ember", world: 25 }), null);
+  assert.equal(centre.deriveMate("spark1-8-217-1-iuebk69z", { role: "scout", world: 9 }), null);
+});
+
+test("room: the roster is read from the record text, leniently, first standing kept", () => {
+  const text = "SPK1-8-217-1-IUEBK69Z-SELOR-8I#W:dawn-wrap#T:ember@25,keeper@42#V:v1.90.90.50.2.4.4.4#R:2";
+  assert.equal(centre.teamSectionText(text), "ember@25,keeper@42");
+  assert.equal(centre.teamSectionText("SPK1-X#W:a#R:2"), "");
+  assert.equal(centre.teamSectionText(null), "");
+  assert.deepEqual(centre.parseTeam("ember@25,keeper@42"),
+    [{ role: "ember", world: 25 }, { role: "keeper", world: 42 }]);
+  assert.deepEqual(centre.parseTeam("ember@25,ember@26,bad,scout@x,@9,keeper@0"),
+    [{ role: "ember", world: 25 }], "malformed drops; a repeated role keeps its first standing");
+  assert.deepEqual(centre.parseTeam(""), []);
+});
+
+test("room: crew lines and stations are assigned from the role, in plain words", () => {
+  assert.equal(centre.mateTitle("ember"), "the Ember");
+  assert.equal(centre.mateTitle("keeper"), "the Hearth-Keeper");
+  assert.equal(centre.matePlace("ember", 25), "The Ember Kept");
+  assert.equal(centre.matePlace("keeper", 42), "The Shoulder");
+  assert.equal(centre.matePlace("ember", 30), null);
+  assert.equal(centre.stationForRole("ember"), "fire");
+  assert.equal(centre.stationForRole("keeper"), "keeper-round");
+  assert.equal(centre.stationForRole("ferrier"), "years");
+  assert.match(centre.crewLine({ role: "ember", world: 25 }, "spark1-8-217-1-iuebk69z"),
+    /Coris — the Ember · won at The Ember Kept \(world 25\), earned by waking/);
+  assert.match(centre.crewLine({ role: "ferrier", world: 17 }, "spark1-8-217-1-iuebk69z"),
+    /A friend of the road · ferrier, won at world 17, earned by waking/);
+});
+
+test("room: contents carry the crew, the road, today's practice, and the Moons", () => {
+  const moons = [
+    { name: "Seed Flame", element: "Fire", practice: "Start clean." },
+    { name: "Root Waters", element: "Water", practice: "Cleanse memory." },
+  ];
+  const room = centre.roomContentsFor({
+    sparkRecord: { seed: "spark1-8-217-1-iuebk69z", daysSeen: [227], practiceDays: [227] },
+    wholeRecord: { cards: { "first-card": "earned" }, goods: {}, honours: [] },
+    team: [{ role: "keeper", world: 42 }, { role: "ember", world: 25 }, { role: "ferrier", world: 17 }],
+    seed: "spark1-8-217-1-iuebk69z",
+    moonsData: moons,
+    todayMoon: 2, shownMoon: 1, todayPatternDay: 227,
+  });
+  assert.equal(room.crew.length, 3);
+  const ember = room.crew.find((c) => c.role === "ember");
+  assert.equal(ember.mate.name, "Coris");
+  assert.equal(ember.station, "fire");
+  const keeper = room.crew.find((c) => c.role === "keeper");
+  assert.equal(keeper.mate.name, "Rudoek");
+  assert.equal(keeper.station, "keeper-round");
+  const ferrier = room.crew.find((c) => c.role === "ferrier");
+  assert.equal(ferrier.mate, null, "a role with no cradle is carried whole and never drawn");
+  assert.equal(ferrier.station, "years");
+  assert.deepEqual([...room.roadWorlds], [17, 25, 42], "the road the record knows, in order");
+  assert.equal(room.practiceToday, true);
+  assert.equal(room.todayMoon.name, "Root Waters");
+  assert.equal(room.shownMoon.element, "Fire");
+  const notStood = centre.roomContentsFor({
+    sparkRecord: { seed: "s", daysSeen: [], practiceDays: [] },
+    wholeRecord: null, todayPatternDay: 227,
+  });
+  assert.equal(notStood.practiceToday, false);
+  const noRecord = centre.roomContentsFor({ sparkRecord: null, wholeRecord: null, todayPatternDay: 227 });
+  assert.equal(noRecord.practiceToday, null);
+  assert.deepEqual([...noRecord.crew], []);
+});
+
+test("room: source pins — the panel is gone, zoom entry is held off, the room stands in the scene", () => {
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(!/hearth-centre-place|buildPlace|refreshPlaceTruth/.test(src),
+    "the docked panel of door-cards does not ship as the Hearth's face");
+  assert.ok(/const ZOOM_ENTRY_ENABLED = false;/.test(src),
+    "zoom-to-centre entry is held off behind its named switch (Aaron, Nov 29 2026, 15:16 PST)");
+  assert.ok(/if \(ZOOM_ENTRY_ENABLED\) \{[\s\S]{0,400}enterCentreView/.test(src),
+    "the zoom arming stands inert behind the switch, kept for Aaron's ruling");
+  assert.ok(/hearth-centre-room/.test(src), "the room stands in the scene");
+  assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing");
+  const css = fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8");
+  assert.ok(!/hearth-centre-place|hearth-centre-doors/.test(css), "the panel's styles are gone with it");
+});

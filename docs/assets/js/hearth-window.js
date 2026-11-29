@@ -13,8 +13,13 @@
  * reads, through the same doors (the companion core, the Whole
  * Record): the fire banked with the keeper's witnessed days as
  * embers (gilded where the record marks them strongly), the
- * keeper's own Spark at its round inside (fire, lectern, rim),
- * the lectern with its cards. A visitor with no record sees
+ * room's stations standing around the floor (the lectern, the
+ * log desk, the shelves, the planters, the practice stone, the
+ * porthole, the day desk, the years' line, the Exit door), the
+ * keeper's own Spark at its round of the stations, and the
+ * crew the record carries at their work — named only where
+ * the record's own module aboard this page can re-grow them,
+ * counted honestly until then. A visitor with no record sees
  * the hearth lit and untended — no stand-in Spark, ever.
  *
  * The view moves: drag to look around through the window.
@@ -49,13 +54,52 @@
     const stage = companion ? (Core.stageOf(record, companion)?.index || 0) : 0;
 
     let whole = null;
+    let wholeText = null;
     try {
       if (root.SparkWholeRecord) {
-        const text = root.SparkWholeRecord.readStored(root.localStorage);
-        if (text) whole = root.SparkWholeRecord.parse(text, Core);
+        wholeText = root.SparkWholeRecord.readStored(root.localStorage);
+        if (wholeText) whole = root.SparkWholeRecord.parse(wholeText, Core);
       }
-    } catch { whole = null; }
+    } catch { whole = null; wholeText = null; }
     const cardCount = whole && whole.cards ? Object.keys(whole.cards).length : 0;
+    const goodsCount = whole && whole.goods ? Object.keys(whole.goods).length : 0;
+
+    // The crew aboard, from the record's roster (#T:). Names
+    // are spoken only where the record module aboard this
+    // page can re-grow a friend from the seed (its deriveMate);
+    // until then the window counts friends and invents none.
+    const crew = [];
+    try {
+      if (whole && wholeText) {
+        const at = wholeText.indexOf("#T:");
+        if (at >= 0) {
+          const rest = wholeText.slice(at + 3);
+          const next = rest.search(/#[A-Z]:/);
+          const section = next < 0 ? rest : rest.slice(0, next);
+          const seenRoles = new Set();
+          for (const part of section.split(",")) {
+            const atSign = part.indexOf("@");
+            if (atSign <= 0) continue;
+            const role = part.slice(0, atSign).trim();
+            const world = Number(part.slice(atSign + 1).trim());
+            if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(role)) continue;
+            if (!Number.isInteger(world) || world < 1 || world > 9999) continue;
+            if (seenRoles.has(role)) continue;
+            seenRoles.add(role);
+            let mate = null;
+            if (typeof root.SparkWholeRecord.deriveMate === "function" && whole.seed) {
+              try { mate = root.SparkWholeRecord.deriveMate(whole.seed, { role, world }); } catch { mate = null; }
+            }
+            crew.push({ role, world, mate });
+          }
+        }
+      }
+    } catch { crew.length = 0; }
+    const crewNames = crew.filter((c) => c.mate).map((c) => c.mate.name);
+    const crewPhrase = crew.length === 0 ? ""
+      : crewNames.length === crew.length
+        ? `, with ${crewNames.join(" and ")} at their work inside`
+        : `, with ${crew.length} friend${crew.length === 1 ? "" : "s"} at their work inside`;
 
     const days = Array.isArray(record?.daysSeen)
       ? [...new Set(record.daysSeen.filter((d) => Number.isInteger(d) && d >= 1 && d <= 364))].sort((a, b) => a - b)
@@ -71,9 +115,19 @@
     const caption = root.document.getElementById("hearth-window-caption");
     if (caption) {
       caption.textContent = record
-        ? `Through the window: the Hearth at the centre of the Sphere — ${days.length} ember${days.length === 1 ? "" : "s"} banked from your witnessed days, ${Core.displayName(record, companion)} at its round inside${cardCount ? `, ${cardCount} card${cardCount === 1 ? "" : "s"} on the lectern` : ""}. Drag to look around; the button below takes you in.`
-        : "Through the window: the Hearth at the centre of the Sphere — lit, and untended. No Spark stands there until one is yours. The button below takes you in to see it.";
+        ? `Through the window: the Hearth room at the centre of the Sphere — ${days.length} ember${days.length === 1 ? "" : "s"} banked from your witnessed days, ${Core.displayName(record, companion)} at its round of the stations inside${cardCount ? `, ${cardCount} card${cardCount === 1 ? "" : "s"} on the lectern` : ""}${crewPhrase}. Drag to look around; the button below takes you in.`
+        : "Through the window: the Hearth room at the centre of the Sphere — lit, and untended. No Spark stands there until one is yours. The button below takes you in to see it.";
     }
+
+    // Today's practice standing, for the practice stone's
+    // light — read from the same record and the same cursor.
+    let practiceToday = false;
+    try {
+      if (record && root.SOFTemporalCursor?.resolvePosition) {
+        const todayPd = Number(root.SOFTemporalCursor.resolvePosition(new Date())?.dayOfPatternYear || 0);
+        practiceToday = todayPd >= 1 && Array.isArray(record.practiceDays) && record.practiceDays.includes(todayPd);
+      }
+    } catch { practiceToday = false; }
 
     // The Spark's figure, from the core's own drawing.
     let sparkImg = null;
@@ -123,10 +177,13 @@
     canvas.addEventListener("pointerup", endDrag);
     canvas.addEventListener("pointercancel", endDrag);
 
+    // The Spark's round of the room's stations, in the room's
+    // own angle convention — the same stations the room holds.
     const POSTS = [
-      { x: -0.18, y: 0.10 },  // the fire
-      { x: 0.30, y: 0.16 },   // the lectern
-      { x: 0.05, y: -0.20 },  // the rim, witnessing outward
+      { a: -0.7, f: 0.30 },   // the fire
+      { a: 2.25, f: 0.80 },   // the lectern
+      { a: 1.55, f: 0.80 },   // the shelves
+      { a: 3.55, f: 0.88 },   // the years' line, witnessing outward
     ];
     let visible = true;
     const io = root.IntersectionObserver
@@ -147,13 +204,88 @@
         ctx.fillRect(0, 0, W, H);
         ctx.save();
         ctx.translate(pan.x, pan.y);
-        const cx = W / 2, cy = H * 0.58, rx = W * 0.36, ry = H * 0.21;
-        // The hub plate.
+        const cx = W / 2, cy = H * 0.60, rx = W * 0.42, ry = H * 0.26;
+        // The room's floor, with the fire's dais at its centre.
         ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#3d2c17"; ctx.fill();
+        ctx.fillStyle = "#2e2a33"; ctx.fill();
         ctx.lineWidth = 3; ctx.strokeStyle = "#c9973f"; ctx.stroke();
-        ctx.beginPath(); ctx.ellipse(cx, cy, rx * 0.86, ry * 0.86, 0, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx * 0.33, ry * 0.33, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "#3d2c17"; ctx.fill();
         ctx.lineWidth = 1; ctx.strokeStyle = "rgba(255,202,122,.4)"; ctx.stroke();
+        // A point on the floor from the room's angle convention.
+        const at = (a, f) => [cx + Math.sin(a) * rx * f, cy - Math.cos(a) * ry * f];
+        // The planters: thirteen small pots around the rim.
+        for (let i = 0; i < 13; i++) {
+          const [px, py] = at((i / 13) * Math.PI * 2, 0.97);
+          ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#7fae5a"; ctx.fill();
+        }
+        // The stations, standing around the floor.
+        const glyph = (a, drawGlyph) => { const [gx, gy] = at(a, 0.88); ctx.save(); ctx.translate(gx, gy); drawGlyph(); ctx.restore(); };
+        // The shelves, with the carried goods as points of light.
+        glyph(1.55, () => {
+          ctx.strokeStyle = "#8a6428"; ctx.lineWidth = 1.6;
+          ctx.strokeRect(-9, -11, 18, 22);
+          ctx.beginPath(); ctx.moveTo(-9, 0); ctx.lineTo(9, 0); ctx.stroke();
+          ctx.fillStyle = "#ffd98f";
+          const n = Math.min(goodsCount, 6);
+          for (let i = 0; i < n; i++) { ctx.beginPath(); ctx.arc(-6 + i * 2.6, -5, 1.1, 0, Math.PI * 2); ctx.fill(); }
+        });
+        // The log desk: an open book.
+        glyph(2.95, () => {
+          ctx.fillStyle = "#d8c9a3";
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-8, -3); ctx.lineTo(-8, 4); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(8, -3); ctx.lineTo(8, 4); ctx.lineTo(0, 6); ctx.closePath(); ctx.fill();
+        });
+        // The practice stone: lit when today's practice stands.
+        glyph(0.55, () => {
+          ctx.beginPath(); ctx.ellipse(0, 2, 8, 3.4, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#4a4438"; ctx.fill();
+          ctx.beginPath(); ctx.ellipse(0, 2, 5.4, 2.1, 0, 0, Math.PI * 2);
+          ctx.strokeStyle = practiceToday ? "#ffd700" : "rgba(255,202,122,.35)"; ctx.lineWidth = 1.4; ctx.stroke();
+        });
+        // The porthole: a brass ring onto the road.
+        glyph(-0.35, () => {
+          ctx.beginPath(); ctx.arc(0, -2, 6.5, 0, Math.PI * 2);
+          ctx.strokeStyle = "#c9973f"; ctx.lineWidth = 2; ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -2, 4.4, 0, Math.PI * 2);
+          ctx.fillStyle = "#0d1420"; ctx.fill();
+        });
+        // The day desk: a parchment sheet.
+        glyph(-1.15, () => {
+          ctx.fillStyle = "#d9c9a3";
+          ctx.fillRect(-7, -5, 14, 10);
+        });
+        // The years' line: a post with its golden knob.
+        glyph(3.55, () => {
+          ctx.strokeStyle = "#8a6428"; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(0, 7); ctx.lineTo(0, -7); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -8, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffd700"; ctx.fill();
+        });
+        // The Exit door, at the room's near edge.
+        glyph(0, () => {
+          ctx.strokeStyle = "#8a6428"; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.moveTo(-6, 8); ctx.lineTo(-6, -8); ctx.lineTo(6, -8); ctx.lineTo(6, 8); ctx.stroke();
+        });
+        // The crew at their posts — small lights in their
+        // cradle colours where the record's module could
+        // re-grow them; unnamed lights are never drawn,
+        // because a drawn figure would be invented.
+        for (const c of crew) {
+          if (!c.mate) continue;
+          const spot = c.role === "ember" ? at(-0.55, 0.38)
+            : c.role === "keeper" ? at(1.9, 0.84)
+            : at(3.55, 0.93);
+          const [mx, my] = spot;
+          const hsl = c.mate.bodyHsl || [42, 80, 56];
+          ctx.beginPath(); ctx.arc(mx, my, 5, 0, Math.PI * 2);
+          ctx.fillStyle = `hsl(${hsl[0]}, ${hsl[1]}%, ${hsl[2]}%)`;
+          ctx.fill();
+          ctx.beginPath(); ctx.arc(mx, my, 9, 0, Math.PI * 2);
+          ctx.fillStyle = `hsla(${hsl[0]}, ${hsl[1]}%, ${hsl[2]}%, 0.25)`;
+          ctx.fill();
+        }
         // The embers of the witnessed days, banked at the edge.
         for (const d of days) {
           const a = (d / 364) * Math.PI * 2;
@@ -165,7 +297,7 @@
         }
         // The lectern, with its cards as backs and the First
         // Card's face turned to the room.
-        const lx = cx + rx * 0.52, ly = cy - ry * 0.5;
+        const [lx, ly] = at(2.25, 0.88);
         ctx.fillStyle = "#54340f";
         ctx.fillRect(lx - 2, ly + 8, 4, 16);
         ctx.save();
@@ -195,13 +327,13 @@
           ctx.fillStyle = i % 2 ? "#ffb35c" : "#ffe0a0";
           ctx.fill();
         }
-        // The Spark at its round.
+        // The Spark at its round of the stations.
         if (sparkImg) {
           const legMs = 4600;
           const leg = reduced ? 0 : Math.floor(now / legMs) % POSTS.length;
           const post = POSTS[leg];
-          const sx = cx + post.x * rx * 2 * 0.5 + post.x * 40;
-          const sy = cy + post.y * H - 26 + (reduced ? 0 : Math.sin(now / 700) * 2);
+          const [sx, sy0] = at(post.a, post.f);
+          const sy = sy0 - 14 + (reduced ? 0 : Math.sin(now / 700) * 2);
           const s = 54;
           ctx.drawImage(sparkImg, sx - s / 2, sy - s / 2, s, s);
         }

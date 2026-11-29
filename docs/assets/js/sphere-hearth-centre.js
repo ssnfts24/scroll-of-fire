@@ -531,7 +531,9 @@
     roomDyn: null,
     roomStanding: false,
     seenCrew: new Set(),
+    crewGroup: null,
     crewParts: [],
+    arrivalsPending: [],
     settleTimer: null,
   };
 
@@ -679,21 +681,13 @@
       } catch { state.genesisPd = null; }
     }
     let wholeRecord = null;
-    let team = [];
+    let wholeText = null;
     if (state.doors.whole && store) {
       try {
-        const text = state.doors.whole.readStored(store);
-        if (text) {
-          wholeRecord = state.doors.whole.parse(text, Core);
-          // The roster rides the record's own text (#T:). The
-          // crew stands only when the record stands — a damaged
-          // sealed record furnishes no crew, as it furnishes
-          // nothing at this door.
-          if (wholeRecord) team = parseTeam(teamSectionText(text));
-        }
-      } catch { wholeRecord = null; team = []; }
+        wholeText = state.doors.whole.readStored(store);
+        if (wholeText) wholeRecord = state.doors.whole.parse(wholeText, Core);
+      } catch { wholeRecord = null; wholeText = null; }
     }
-    state.team = team;
     // The seal's law (PR #414): a record whose seal does not
     // check out is damaged, and damaged goods are never
     // presented as true. The centre furnishes nothing from a
@@ -704,6 +698,12 @@
       wholeRecord = null;
     }
     state.wholeRecord = wholeRecord;
+    // The roster rides the record's own text (#T:), read only
+    // once the record stands whole — a damaged sealed record
+    // furnishes no crew, as it furnishes nothing at this door.
+    state.team = wholeRecord && wholeText
+      ? parseTeam(teamSectionText(wholeText))
+      : [];
   }
 
   function shownFromContext(context) {
@@ -1374,6 +1374,15 @@
       if (parts.sparkGroup) {
         updateRoam(context, nowMs, reduced);
       }
+      // The crew at work at their stations.
+      if (state.crewParts.length) {
+        updateCrew(context, nowMs, reduced);
+      }
+      // Shed order, last step: the crew's glow goes before
+      // the figures themselves ever would.
+      for (const part of state.crewParts) {
+        if (part.glowSprite) part.glowSprite.visible = !shed;
+      }
       // The one ring, while it crosses.
       if (state.ring.active && parts.ring) {
         const t = Math.min(1, (nowMs - state.ring.startedAt) / 1600);
@@ -1542,6 +1551,11 @@
             wholeRecord: state.wholeRecord,
             sparkName: name,
           });
+          // The log names this visit's arrivals, once read.
+          if (state.arrivalsPending.length) {
+            lines.push(`Newly aboard this visit: ${state.arrivalsPending.join(", ")}.`);
+            state.arrivalsPending = [];
+          }
           return {
             ...base,
             type: "hearth-centre-log",
@@ -1838,6 +1852,12 @@
       state.roomDyn.add(buildDayDesk(THREE, c, state.shown));
       state.roomDyn.add(buildYearsPost(THREE));
       state.roomDyn.add(buildExitDoor(THREE));
+      if (!state.crewGroup) {
+        state.crewGroup = new THREE.Group();
+        state.crewGroup.name = "hearth-centre-crew";
+        state.roomGroup.add(state.crewGroup);
+      }
+      rebuildCrew(root, THREE);
     }
     if (parts.lectern) parts.lectern.visible = !state.roomStanding;
     if (parts.goods) parts.goods.visible = !state.roomStanding;
@@ -2288,6 +2308,209 @@
     glow.position.y = 0.118;
     g.add(glow);
     return pickable(g, { kind: "exit" });
+  }
+
+  /* ── The crew at work ───────────────────────────────────────
+   * Each friend the record carries is re-grown from the
+   * keeper's seed (the cradles above) and stands in the room
+   * as a figure of its cradle form, in its cradle colours,
+   * working the station its role assigns: the Ember tends
+   * the fire, the Hearth-Keeper carries between the lectern
+   * and the shelves, a friend of the road keeps the years'
+   * line. A role with no cradle is never drawn — it is named
+   * in words at the years'-line post instead. */
+
+  function mateGlowSprite(THREE, root, hex) {
+    try {
+      const cnv = root.document.createElement("canvas");
+      cnv.width = 128; cnv.height = 128;
+      const ctx = cnv.getContext("2d");
+      if (!ctx) return null;
+      const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+      const c = "#" + new THREE.Color(hex).getHexString();
+      grad.addColorStop(0, c);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 128, 128);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(cnv), transparent: true, opacity: 0.55, depthWrite: false,
+      }));
+      sprite.scale.setScalar(0.16);
+      return sprite;
+    } catch { return null; }
+  }
+
+  function buildMateFigure(THREE, root, mate) {
+    const g = new THREE.Group();
+    g.name = "hearth-room-crew";
+    const bodyHex = hslTripleHex(mate.bodyHsl, 0xb9a06a);
+    const glowHex = hslTripleHex(mate.glowHsl, 0xffca7a);
+    const accentHex = hslTripleHex(mate.accentHsl, 0x8a6a3a);
+    const bodyMat = lam(THREE, bodyHex, { roughness: 0.5, metalness: 0.2 });
+    let body = null;
+    if (mate.form === "coal") {
+      body = new THREE.Mesh(new THREE.IcosahedronGeometry(0.030, 0), bodyMat);
+      body.scale.y = 0.8; body.position.y = 0.026;
+    } else if (mate.form === "teardrop") {
+      body = new THREE.Mesh(new THREE.SphereGeometry(0.028, 12, 10), bodyMat);
+      body.scale.set(1, 1.35, 1); body.position.y = 0.036;
+    } else if (mate.form === "shard") {
+      body = new THREE.Mesh(new THREE.ConeGeometry(0.026, 0.078, 4), bodyMat);
+      body.position.y = 0.039;
+    } else if (mate.form === "boulder") {
+      body = new THREE.Mesh(new THREE.DodecahedronGeometry(0.034, 0), bodyMat);
+      body.position.y = 0.030;
+    } else if (mate.form === "pillar") {
+      body = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.025, 0.088, 8), bodyMat);
+      body.position.y = 0.044;
+    } else if (mate.form === "arch") {
+      body = new THREE.Mesh(new THREE.TorusGeometry(0.030, 0.0115, 6, 12, Math.PI), bodyMat);
+      body.position.y = 0.004;
+    } else if (mate.form === "cairn") {
+      body = new THREE.Group();
+      let y = 0;
+      for (const r of [0.030, 0.022, 0.014]) {
+        const s = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), bodyMat);
+        s.scale.y = 0.72;
+        s.position.y = y + r * 0.72;
+        body.add(s);
+        y += r * 1.15;
+      }
+    } else { // orb and anything unnamed: a plain orb, honestly
+      body = new THREE.Mesh(new THREE.SphereGeometry(0.030, 12, 10), bodyMat);
+      body.position.y = 0.032;
+    }
+    g.add(body);
+    const accent = new THREE.Mesh(
+      new THREE.SphereGeometry(0.008, 8, 6),
+      lam(THREE, accentHex, { roughness: 0.35, metalness: 0.4 })
+    );
+    accent.position.set(0, 0.062, 0.020);
+    g.add(accent);
+    const eye = new THREE.Mesh(
+      new THREE.SphereGeometry(0.0055, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xfff6e0 })
+    );
+    eye.position.set(0, 0.048, 0.027);
+    g.add(eye);
+    const glow = mateGlowSprite(THREE, root, glowHex);
+    if (glow) { glow.position.y = 0.045; g.add(glow); }
+    g.scale.setScalar(0.9 * (mate.trailScale || 1));
+    return { group: g, glowSprite: glow };
+  }
+
+  /* A friend's working stops, from its station. */
+  function crewStopsFor(station) {
+    if (station === "fire") {
+      return [
+        { angle: -0.55, radius: 0.085, dwellMs: 3800, face: "centre" },
+        { angle: 1.15, radius: 0.155, dwellMs: 2600, face: "centre" },
+      ];
+    }
+    if (station === "keeper-round") {
+      return [
+        { angle: 2.25, radius: ROOM_SPARK_R, dwellMs: 3000, face: "out" },
+        { angle: 1.55, radius: ROOM_SPARK_R, dwellMs: 3000, face: "out" },
+      ];
+    }
+    return [
+      { angle: 3.55, radius: 0.44, dwellMs: 4200, face: "out" },
+      { angle: 3.85, radius: ROOM_SPARK_R, dwellMs: 2600, face: "out" },
+    ];
+  }
+
+  function stopPosition(THREE, stop) {
+    return new THREE.Vector3(
+      Math.sin(stop.angle) * stop.radius, ROOM_FLOOR_Y, -Math.cos(stop.angle) * stop.radius);
+  }
+
+  function rebuildCrew(root, THREE) {
+    if (!state.crewGroup) return;
+    while (state.crewGroup.children.length) {
+      const child = state.crewGroup.children[0];
+      state.crewGroup.remove(child);
+      disposeObject(child);
+    }
+    state.crewParts = [];
+    const crew = state.contents && Array.isArray(state.contents.crew)
+      ? state.contents.crew : [];
+    const nowMs = root.performance?.now?.() || Date.now();
+    for (const entry of crew) {
+      if (!entry.mate) continue; // no cradle — named in words, never drawn
+      const built = buildMateFigure(THREE, root, entry.mate);
+      if (!built) continue;
+      const stops = crewStopsFor(entry.station);
+      const key = `${entry.role}@${entry.world}`;
+      const arriving = !state.seenCrew.has(key);
+      state.seenCrew.add(key);
+      let startPos;
+      if (arriving) {
+        // The arrival: in through the Exit door, then to work.
+        startPos = stopPosition(THREE, { angle: 0, radius: 0.52 });
+        state.arrivalsPending.push(entry.mate.name);
+      } else {
+        startPos = stopPosition(THREE, stops[0]);
+      }
+      built.group.position.copy(startPos);
+      state.crewGroup.add(built.group);
+      state.crewParts.push({
+        entry,
+        group: built.group,
+        glowSprite: built.glowSprite,
+        stops,
+        idx: 0,
+        from: startPos.clone(),
+        to: stopPosition(THREE, stops[0]),
+        startedAt: nowMs,
+        legMs: arriving ? 2600 : 0,
+        dwellUntil: arriving ? 0 : nowMs + stops[0].dwellMs,
+        arriving,
+      });
+    }
+  }
+
+  function updateCrew(context, nowMs, reduced) {
+    const THREE = context.THREE;
+    if (!THREE) return;
+    for (const part of state.crewParts) {
+      const g = part.group;
+      if (reduced) {
+        const home = stopPosition(THREE, part.stops[0]);
+        g.position.copy(home);
+        g.rotation.y = Math.atan2(-home.x, -home.z);
+        continue;
+      }
+      if (part.legMs > 0) {
+        const t = Math.min(1, (nowMs - part.startedAt) / part.legMs);
+        const eased = t * t * (3 - 2 * t);
+        g.position.lerpVectors(part.from, part.to, eased);
+        g.position.y = ROOM_FLOOR_Y + Math.abs(Math.sin(t * Math.PI * 3)) * 0.003;
+        const dx = part.to.x - part.from.x;
+        const dz = part.to.z - part.from.z;
+        if (Math.abs(dx) + Math.abs(dz) > 0.001) g.rotation.y = Math.atan2(dx, dz);
+        if (t >= 1) {
+          part.legMs = 0;
+          part.arriving = false;
+          part.dwellUntil = nowMs + part.stops[part.idx].dwellMs;
+        }
+        continue;
+      }
+      g.position.y = ROOM_FLOOR_Y + Math.sin(nowMs / 1300 + part.idx) * 0.0012;
+      const stop = part.stops[part.idx];
+      if (stop.face === "centre") {
+        g.rotation.y = Math.atan2(-g.position.x, -g.position.z);
+      } else {
+        g.rotation.y = Math.atan2(g.position.x, g.position.z);
+      }
+      if (nowMs >= part.dwellUntil) {
+        part.idx = (part.idx + 1) % part.stops.length;
+        part.from = g.position.clone();
+        part.to = stopPosition(THREE, part.stops[part.idx]);
+        const dist = part.from.distanceTo(part.to);
+        part.legMs = Math.max(700, (dist / 0.045) * 1000);
+        part.startedAt = nowMs;
+      }
+    }
   }
 
   /* The Spark's round, on its own gait: fire → lectern → rim
