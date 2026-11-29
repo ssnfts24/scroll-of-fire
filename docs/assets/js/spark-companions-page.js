@@ -737,6 +737,35 @@
     panels[name].querySelectorAll("[id]").forEach((el) => { roomOf[el.id] = name; });
   });
   let current = null;
+  /* The Spark greets each room as the keeper walks in
+   * (Aaron, Nov 29, 2026 — the page played, not read: more
+   * active, more living). Only the keeper's own Spark speaks,
+   * and only when one stands on this device: where no Spark
+   * stands, the line stays empty and the meeting flow owns
+   * the welcome — no stand-in ever greets in its place. The
+   * first opening is the page settling, not a walk-in, so the
+   * greeting waits for the keeper's own steps. */
+  const GREETINGS = {
+    watch: "The Watch. Watch a film through, and its token comes home with us.",
+    spark: "Here I stand. Tap me, and I answer.",
+    stall: "The Stall. Everything here is a thing to wear or to keep — presence only, never power.",
+    home: "The Hearth — the heart of the house. The fire here answers the day: low under the sun, deep at night.",
+    carrying: "Carrying. What I hold stands here, and the passport beside it — nothing travels until you say so.",
+    about: "About. The plain words — what all of this is, and what it never does."
+  };
+  let settled = false;
+  function greetRoom(name) {
+    const line = document.getElementById("comp-room-speech");
+    if (!line) return;
+    let stands = false;
+    try {
+      const Core = window.SparkCompanion;
+      const raw = Core && window.localStorage.getItem(Core.STORAGE_KEY);
+      const record = raw ? JSON.parse(raw) : null;
+      stands = !!(record && Core.parseSeed(record.seed));
+    } catch { stands = false; }
+    line.textContent = stands && GREETINGS[name] ? GREETINGS[name] : "";
+  }
   function openRoom(name) {
     if (!panels[name]) name = "spark";
     current = name;
@@ -746,6 +775,7 @@
       t.classList.toggle("on", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
     });
+    if (settled) greetRoom(name);
   }
   main.classList.add("rooms-on");
   const startHash = (window.location.hash || "").slice(1);
@@ -754,6 +784,7 @@
     const target = document.getElementById(startHash);
     if (target) target.scrollIntoView();
   }
+  settled = true;
   tabs.forEach((t) => {
     t.addEventListener("click", () => {
       const name = t.getAttribute("data-room-tab");

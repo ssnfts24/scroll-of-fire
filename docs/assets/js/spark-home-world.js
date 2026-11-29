@@ -1479,6 +1479,20 @@
   };
   const SEASON_GROUND = { spring: 0x4d7f3e, summer: 0x59873c, autumn: 0x7d6c38, winter: 0xa8bcc2 };
 
+  /* The hearth fire answers the same phase the sky reads
+   * (Aaron, Nov 29, 2026 — the Hearth becoming the heart of
+   * the house): under the day's sun the fire rests low and
+   * pale; at night it deepens and carries the room. The
+   * flicker in the tick rides on the phase's base, and the
+   * base itself is set at the build, so a still room (reduced
+   * motion) still keeps the right fire for the hour. */
+  const FIRE_BY_PHASE = {
+    night: { color: 0xff7a2e, base: 1.35 },
+    dawn: { color: 0xff9a3c, base: 1.05 },
+    day: { color: 0xffa64d, base: 0.8 },
+    dusk: { color: 0xff8438, base: 1.2 }
+  };
+
   function hash01(text) {
     let h = 0x811c9dc5;
     const s = String(text);
@@ -1652,7 +1666,8 @@
      * the words do. */
     const homeGroup = new THREE.Group();
     homeGroup.position.set(-2.8, 0, -5.3);
-    const fireLight = new THREE.PointLight(0xff9a3c, 1.1, 7);
+    const fireSpec = FIRE_BY_PHASE[model.sky.phase] || FIRE_BY_PHASE.day;
+    const fireLight = new THREE.PointLight(fireSpec.color, fireSpec.base, 7);
     fireLight.position.set(0, 0.9, 0.7);
     homeGroup.add(fireLight);
     {
@@ -1664,7 +1679,7 @@
       firebox.position.set(0, 0.62, 0.27);
       homeGroup.add(firebox);
       const fire = new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.8, 8),
-        new THREE.MeshBasicMaterial({ color: 0xffa63e }));
+        new THREE.MeshBasicMaterial({ color: fireSpec.color }));
       fire.name = "home-fire";
       fire.position.set(0, 0.5, 0.35);
       homeGroup.add(fire);
@@ -2517,7 +2532,7 @@
         if (fire) {
           const f = 0.9 + Math.sin(t * 11) * 0.08 + Math.sin(t * 23.7) * 0.05;
           fire.scale.set(f, 0.92 + Math.sin(t * 9.3) * 0.12, f);
-          fireLight.intensity = 1.0 + Math.sin(t * 13.7) * 0.18;
+          fireLight.intensity = fireSpec.base + Math.sin(t * 13.7) * 0.18;
         }
         if (sparkGroup) {
           if (fetchAnim) {
