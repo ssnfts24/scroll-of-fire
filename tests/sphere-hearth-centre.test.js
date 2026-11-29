@@ -228,3 +228,33 @@ test("centre: the ship's log speaks the record in plain words, and only the reco
   assert.ok(lines.some((l) => /First Card first/.test(l)));
   assert.ok(lines.some((l) => /ember-cap/i.test(l) || /Ember Cap/.test(l)));
 });
+
+test("centre: a SEALED Whole Record (PR #414's #S:) reads whole at the centre", () => {
+  const Whole = require("../docs/assets/js/spark-whole-record.js");
+  const Core = require("../docs/assets/js/spark-companion.js");
+  const rich = {
+    wardrobe: { hat: "moon-circlet" },
+    goods: { "the-wayfarers-lantern": "purchased", "the-astrolabe-charm": "earned" },
+    dress: {},
+    cards: { "first-card": "earned", "word-or": "earned" },
+    honours: ["ember-cap", "star-crown"],
+    voice: null,
+    preserved: [],
+  };
+  const sealedText = Whole.compose(Whole.withSeal(rich, Core), Core);
+  assert.ok(sealedText.includes("#S:"), "the write door seals the record");
+  const parsed = Whole.parse(sealedText, Core);
+  assert.equal(parsed.sealState, "verified");
+  const room = centre.roomContentsFor({
+    sparkRecord: { seed: "x", daysSeen: [92] }, wholeRecord: parsed,
+  });
+  assert.equal(room.firstCardId, "first-card");
+  assert.deepEqual([...room.honours], ["ember-cap", "star-crown"]);
+  assert.deepEqual(room.goods.map((g) => `${g.id}:${g.origin}`),
+    ["the-wayfarers-lantern:purchased", "the-astrolabe-charm:earned"]);
+  // A damaged sealed record is refused by the record module
+  // itself; the centre never sees a partial room from it —
+  // parse marks it damaged and the record's doors refuse it.
+  const damaged = Whole.parse(sealedText.replace("first-card", "first-carb"), Core);
+  assert.equal(damaged.sealState, "damaged");
+});

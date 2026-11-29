@@ -391,6 +391,15 @@
         if (text) wholeRecord = state.doors.whole.parse(text, Core);
       } catch { wholeRecord = null; }
     }
+    // The seal's law (PR #414): a record whose seal does not
+    // check out is damaged, and damaged goods are never
+    // presented as true. The centre furnishes nothing from a
+    // damaged record — the fire and the Spark stand; the
+    // lectern, honours, and goods wait for a whole record.
+    // Legacy (unsealed) records are never refused.
+    if (wholeRecord && wholeRecord.sealState === "damaged") {
+      wholeRecord = null;
+    }
     state.wholeRecord = wholeRecord;
   }
 
