@@ -485,15 +485,20 @@ test("slice 5 — a standing carry is normalized into the journey and named in t
  * a preview is shown, never bought; a bought good keeps its
  * marks; the doors are the site's real pages. */
 
-test("the Hearth: the proposed name stands on the model and the page, as a proposal", () => {
+test("Their Home: the record's name frames the page; the Hearth is its fire (Aaron, Nov 28, 2026)", () => {
+  /* The model's hearth name stands — it names the fire kept
+   * at the home's centre, and the model's own lines speak
+   * from inside the room. The page's frame is Their Home:
+   * the Whole Record rendered as a place, the game's home
+   * shape, with nothing sold inside it. */
   assert.equal(World.HOME_NAME, "The Hearth");
   const m = model();
   assert.equal(m.homeName, "The Hearth");
   assert.match(m.lines.home, /The Hearth/);
   const html = read("companions.html");
   const section = html.slice(html.indexOf('id="spark-home"'), html.indexOf('id="spark-travel"'));
-  assert.ok(section.includes("The Hearth — where your Spark lives"), "the surface wears the proposed name so Aaron can see it");
-  assert.ok(section.includes("Aaron&rsquo;s to settle"), "the proposal is named as Aaron's call on the page itself");
+  assert.ok(section.includes("Their Home — where your Spark lives"), "the surface wears the record's own name, as the game's home does");
+  assert.ok(section.includes("Nothing is sold inside the home"), "the home is a home, not a shop");
   assert.ok(section.includes('id="spark-home-doors"'), "the doors stand in the section");
 });
 
@@ -525,7 +530,7 @@ test("the Hearth: owned goods stand in the room with their marks; previews never
   assert.equal(m.goods.catalogue[0].status, "preview");
   assert.match(m.lines.goods, /The Kind Scarf/);
   assert.match(m.lines.goods, /purchased/);
-  assert.match(m.lines.catalogue, /Try it in The Hearth/);
+  assert.match(m.lines.catalogue, /visiting The Hearth/);
   assert.match(m.lines.catalogue, /shown, not bought/);
   assert.match(m.lines.catalogue, /till is dark/);
 });

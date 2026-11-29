@@ -681,9 +681,11 @@
             "A bought good keeps its brass tag and the word purchased; an earned good never carries the tag."
           : `No shop goods stand in ${HOME_NAME} yet. What the Spark earns by living fills this room first; goods join it only when they are the keeper's own.`,
       catalogue: goods.catalogue.length
-        ? `Try it in ${HOME_NAME}: ${goods.catalogue.map(g => g.name).join("; ")}. ` +
-          "A preview stands in the room so the keeper can see it in place — shown, not bought. The till is dark."
-        : `The goods catalogue has not plugged into ${HOME_NAME} yet. When it does, its pieces arrive by category and can be tried in the room — shown, not bought, while the till is dark.`,
+        ? `Pieces from the stall are visiting ${HOME_NAME}: ${goods.catalogue.map(g => g.name).join("; ")}. ` +
+          "They stand here as a look only — shown, not bought. Nothing is sold inside the home; " +
+          "a piece stands here for good only when it is the keeper's own. The till is dark."
+        : `No pieces from the stall are visiting ${HOME_NAME}. The home holds what is the Spark's own; ` +
+          "the stall itself stands above, on this page — its pieces shown, not bought, while the till is dark.",
       guestHums: guestHums.length
         ? `Guest hums kept here: ${guestHums.map(h => `the hum ${h.from} left as a greeting`).join("; ")}. Touch one and the Spark sounds it.`
         : "Guest hums: none kept yet. When another keeper's Spark leaves a greeting hum, it rests here, at its own plate.",
@@ -1305,8 +1307,8 @@
           (g.line ? ` ${g.line}` : "")
       });
     }
-    /* Catalogue goods: a preview in place — shown, not bought. */
-    items.push({ key: "catalogue", label: "Try it in the home", line: model.lines.catalogue });
+    /* Catalogue goods: visiting from the stall — shown, not bought. */
+    items.push({ key: "catalogue", label: "The stall's pieces, visiting", line: model.lines.catalogue });
     for (const g of (model.goods && model.goods.catalogue) || []) {
       items.push({
         key: "catalogue-good",
@@ -1357,22 +1359,23 @@
         li.appendChild(fetchBtn);
       }
       if (item.previewGood) {
-        /* Try it in the home: the scene stands the good in its
-         * slot as a preview — clearly a preview in the readout,
-         * removed by a second tap or by trying another. Where
-         * the 3D cannot stand, the words carry the preview: the
-         * good is described in place, and nothing pretends. */
+        /* A look, not a sale: the scene stands the stall's good
+         * in its slot so the keeper can see it in place —
+         * clearly a visit in the readout, removed by a second
+         * tap or by looking at another. Where the 3D cannot
+         * stand, the words carry the look: the good is
+         * described in place, and nothing pretends. */
         const tryBtn = document.createElement("button");
         tryBtn.type = "button";
         tryBtn.className = "spark-home-item spark-home-fetch-btn spark-home-preview-btn";
         const tStrong = document.createElement("strong");
-        tStrong.textContent = `Try ${item.previewGood.name} in ${World.HOME_NAME}`;
+        tStrong.textContent = `See ${item.previewGood.name} standing in ${World.HOME_NAME}`;
         const tSpan = document.createElement("span");
-        tSpan.textContent = "A preview in place — shown, not bought. The till is dark.";
+        tSpan.textContent = "Visiting from the stall — a look only: shown, not bought. The till is dark.";
         tryBtn.append(tStrong, tSpan);
         tryBtn.addEventListener("click", () => {
           if (actions && typeof actions.preview === "function" && actions.preview(item.previewGood)) return;
-          say(`${item.previewGood.name} — picture it ${item.previewGood.slot}. A preview in words, here in the still form: shown, not bought. The till is dark.`);
+          say(`${item.previewGood.name} — picture it ${item.previewGood.slot}. Visiting from the stall, in words: shown, not bought. The till is dark.`);
         });
         li.appendChild(tryBtn);
       }
@@ -2095,7 +2098,7 @@
       }
       if (good.purchased) brassTag(g);
       pickable(g, `${good.name} — ${good.slot}. ` +
-        (good.status === "preview" ? "A preview: shown, not bought. The till is dark."
+        (good.status === "preview" ? "Visiting from the stall: shown, not bought. The till is dark."
           : good.purchased ? "Purchased — the brass tag stands on it, here and in its record."
           : "Earned — it carries no tag."));
       return g;
@@ -2749,8 +2752,8 @@
         void writeCarriedLineOnce(target);
         return sceneApi.fetch(target);
       };
-      /* Try it in the home: the scene stands the catalogue good
-       * in its slot as a preview and says so. A preview writes
+      /* A look from the stall: the scene stands the catalogue
+       * good in its slot as a visit and says so. A visit writes
        * nothing, buys nothing, and leaves with a second tap. */
       actions.preview = (good) => {
         if (typeof sceneApi.previewGood !== "function") return false;

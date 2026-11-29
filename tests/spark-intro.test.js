@@ -131,6 +131,28 @@ test("every main room has its guided tour — the Sphere stage among them", () =
   assert.match(intro, /function startPageTour/);
 });
 
+test("a room is introduced once: the offer is marked when shown (Aaron, Nov 28, 2026)", () => {
+  assert.match(intro, /if \(marks\.offered\) return;/,
+    "an already-introduced room is never re-introduced");
+  assert.match(intro, /writeTourMark\(page, \{ offered: Date\.now\(\) \}\);[\s\S]{0,300}showOffer\(\{/,
+    "the introduction is marked in the Spark's own marks as it is shown, before the offer stands");
+});
+
+test("the Tour and Ask doors stand in one dock, clear of the words (Aaron, Nov 28, 2026)", () => {
+  assert.match(intro, /spark-launcher-dock/,
+    "both doors stand in the one dock");
+  assert.match(intro, /classList\.add\("spark-launchers-on"\)/,
+    "standing the dock marks the body for its clearance");
+  assert.match(introCss, /\.spark-launcher-dock\s*\{[^}]*position: fixed/,
+    "the dock is the fixed element, not the buttons");
+  assert.match(introCss, /body\.spark-launchers-on\s*\{\s*padding-bottom/,
+    "the page grows clearance at least the dock's height");
+  assert.ok(!/\.spark-tour-launcher\s*\{[^}]*position: fixed/.test(introCss),
+    "the Tour door no longer floats on its own");
+  assert.ok(!/\.spark-ask-launcher\s*\{[^}]*position: fixed/.test(introCss),
+    "the Ask door no longer floats on its own");
+});
+
 test("page tours point at the room itself: targets scroll into view and wear the ring of light", () => {
   assert.match(intro, /scrollIntoView/);
   assert.match(intro, /spark-tour-spot/);
