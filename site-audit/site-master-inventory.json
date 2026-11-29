@@ -10,7 +10,7 @@
       "no-global-navigation": 81,
       "not-linked-directly-from-homepage": 31,
       "deployed-but-unlinked": 65,
-      "unreachable-from-homepage": 6,
+      "unreachable-from-homepage": 5,
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
@@ -630,6 +630,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "aiyanas-world.html",
         "card-album.html",
         "downloads.html",
@@ -1298,15 +1299,13 @@
         "path": "account.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "unreachable-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "docs:aiyana-dashboard.html",
@@ -2172,6 +2171,7 @@
       "relatedPages": [
         "13-moon-whitepaper.html",
         "about-aaron.html",
+        "account.html",
         "circle.html",
         "claims-atlas.html",
         "codex-atlas.html",
@@ -13631,6 +13631,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",

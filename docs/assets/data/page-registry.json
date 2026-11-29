@@ -239,7 +239,7 @@
         "witness.html"
       ],
       "search_keywords": "unsourced",
-      "navigation_visibility": "unlisted",
+      "navigation_visibility": "linked",
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
       "temporal_context": "pattern-calendar",
@@ -709,6 +709,7 @@
       "canonical_url": "https://codexofreality.org/companions.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "aiyanas-world.html",
         "card-album.html",
         "downloads.html",
@@ -730,7 +731,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:748e49c18291",
+      "content_version": "sha256:24b6da3c3a0d",
       "maintenance_status": "active"
     },
     {
@@ -1202,6 +1203,7 @@
       "canonical_url": "https://codexofreality.org/how-buying-works.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -1220,7 +1222,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:973f0de4e57f",
+      "content_version": "sha256:51d7e99fe4bb",
       "maintenance_status": "active"
     },
     {
@@ -1285,6 +1287,7 @@
       "related_pages": [
         "13-moon-whitepaper.html",
         "about-aaron.html",
+        "account.html",
         "circle.html",
         "claims-atlas.html",
         "codex-atlas.html",
@@ -1334,7 +1337,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d70e4eedf839",
+      "content_version": "sha256:219a8bd14fd9",
       "maintenance_status": "active"
     },
     {
