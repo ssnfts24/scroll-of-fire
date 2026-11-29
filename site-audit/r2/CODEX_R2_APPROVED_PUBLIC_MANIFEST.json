@@ -731,7 +731,7 @@
     },
     {
       "path": "docs/assets/data/spark-goods.json",
-      "sha256": "8b56de00157bcb49c95d2b9b902ee295279b9a6e9e0f0cffb1889dc916ca9752",
+      "sha256": "7a81182dbde3d703dc6d2cdf7dd50fea7a8ac42a05092ab667b47ab31bfad0bb",
       "publicUrl": "https://codexofreality.org/assets/data/spark-goods.json",
       "status": "operational"
     },
@@ -2915,7 +2915,7 @@
     },
     {
       "path": "docs/assets/js/spark-goods.js",
-      "sha256": "9826ed3e78ff69ed70f631bcadc46e0a9e5724f613594b91929f5258814f792e",
+      "sha256": "f1beffa2c264fdc0e90dba940ec938821665baec7d24f8f87e77de9ae3546f45",
       "publicUrl": "https://codexofreality.org/assets/js/spark-goods.js",
       "status": "operational"
     },
@@ -11624,6 +11624,12 @@
     {
       "path": "docs/LIVING_CODEX_STATUS.md",
       "publicUrl": "https://codexofreality.org/LIVING_CODEX_STATUS.md",
+      "eligibility": "restricted-review",
+      "reason": "Markdown document stored under the publish tree"
+    },
+    {
+      "path": "docs/SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md",
+      "publicUrl": "https://codexofreality.org/SPARK-GOODS-UNIFIED-DESIGN-2026-11-27.md",
       "eligibility": "restricted-review",
       "reason": "Markdown document stored under the publish tree"
     },
