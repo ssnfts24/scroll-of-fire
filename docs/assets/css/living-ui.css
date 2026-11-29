@@ -730,6 +730,43 @@ html[data-codex-motion="off"] body.living-ui main :is(
 }
 
 /* ------------------------------------------------------------------ */
+/* The governing menu (Nov 29, 2026): the homepage's own menu into   */
+/* every page on the site — grouped, plain, and obvious on a phone.  */
+/* ------------------------------------------------------------------ */
+
+.home-menu-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px 28px;
+  margin-top: 18px;
+}
+.home-menu-group h3 {
+  margin: 0 0 6px;
+  color: var(--lnav-gold, #d9a441);
+  font-size: 1.02rem;
+}
+.home-menu-group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-menu-group a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 2px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(167, 176, 198, 0.16);
+}
+.home-menu-group a:hover,
+.home-menu-group a:focus-visible {
+  color: var(--lnav-gold, #d9a441);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ------------------------------------------------------------------ */
 /* Reduced motion: the layer rests                                     */
 /* ------------------------------------------------------------------ */
 
