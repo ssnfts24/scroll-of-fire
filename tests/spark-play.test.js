@@ -220,7 +220,7 @@ test("every mannerism and trick the layer can show has its animation", () => {
     assert.ok(css.includes(`.is-${form.id}`), `stylesheet is missing the ${form.id} mote form`);
   }
   assert.ok(css.includes("prefers-reduced-motion: reduce"), "the stylesheet stills the layer under reduced motion");
-  assert.ok(css.includes(".is-greeting"), "Their Home's greeting shimmer is styled");
+  assert.ok(css.includes(".is-greeting"), "the Hearth's greeting shimmer is styled");
 });
 
 test("the calendar's shape: pattern days fall in their Moons", () => {

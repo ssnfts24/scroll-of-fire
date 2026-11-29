@@ -249,7 +249,7 @@ test("the road marker counts chapters the trail found AND the spine tells", () =
 
 /* --------------------------- the page itself --------------------------- */
 
-test("the companions page carries Their Home: the stage, the readout, the words", () => {
+test("the companions page carries the Hearth: the stage, the readout, the words", () => {
   const html = read("companions.html");
   assert.ok(html.includes('id="spark-home"'), "the section stands on the page");
   assert.ok(html.includes('id="spark-home-stage"'), "the 3D stage has a home");
@@ -257,7 +257,7 @@ test("the companions page carries Their Home: the stage, the readout, the words"
   assert.ok(html.includes('id="spark-home-list"'), "the world in words is on the page");
   assert.ok(html.includes("spark-home-world.js"), "the world module is loaded");
   assert.ok(html.includes("spark-home-world.css"), "the world's styles are loaded");
-  assert.ok(html.includes("Their Home"), "the room carries Aaron's settled name");
+  assert.ok(html.includes("The Hearth"), "the room carries Aaron's settled name — the Hearth, across the board (Nov 29, 2026)");
   /* the page's existing doors all keep working */
   assert.ok(html.includes('id="spark-meet"'), "the meeting still stands");
   assert.ok(html.includes('id="spark-companion"'), "the companion card still stands");
@@ -317,11 +317,11 @@ test("speech is filtered to honest strings, and a Spark-less world is silent", (
   assert.equal(empty.sparkSpeech, null, "no Spark, no speech — the world does not invent a voice");
 });
 
-test("the home page offers the passport door inside Their Home", () => {
+test("the home page offers the passport door inside the Hearth", () => {
   const html = read("companions.html");
   const section = html.slice(html.indexOf('id="spark-home"'), html.indexOf('id="spark-travel"'));
-  assert.ok(section.includes('id="spark-home-passport-input"'), "the door's field stands in Their Home");
-  assert.ok(section.includes('id="spark-home-passport-go"'), "the door's button stands in Their Home");
+  assert.ok(section.includes('id="spark-home-passport-input"'), "the door's field stands in the Hearth");
+  assert.ok(section.includes('id="spark-home-passport-go"'), "the door's button stands in the Hearth");
   assert.ok(section.includes("Tap your Spark itself and it answers"),
     "the hint tells the keeper the Spark answers a tap, and what it says first");
 });
@@ -485,19 +485,20 @@ test("slice 5 — a standing carry is normalized into the journey and named in t
  * a preview is shown, never bought; a bought good keeps its
  * marks; the doors are the site's real pages. */
 
-test("Their Home: the record's name frames the page; the Hearth is its fire (Aaron, Nov 28, 2026)", () => {
+test("the Hearth: one name across the board — the record's name frames the page and names its fire (Aaron, Nov 29, 2026)", () => {
   /* The model's hearth name stands — it names the fire kept
    * at the home's centre, and the model's own lines speak
-   * from inside the room. The page's frame is Their Home:
-   * the Whole Record rendered as a place, the game's home
-   * shape, with nothing sold inside it. */
+   * from inside the room. The page's frame now wears the
+   * same name (Aaron, Nov 29, 2026: the Hearth across the
+   * board): the Whole Record rendered as a place, the game's
+   * home shape, with nothing sold inside it. */
   assert.equal(World.HOME_NAME, "The Hearth");
   const m = model();
   assert.equal(m.homeName, "The Hearth");
   assert.match(m.lines.home, /The Hearth/);
   const html = read("companions.html");
   const section = html.slice(html.indexOf('id="spark-home"'), html.indexOf('id="spark-travel"'));
-  assert.ok(section.includes("Their Home — where your Spark lives"), "the surface wears the record's own name, as the game's home does");
+  assert.ok(section.includes("The Hearth — where your Spark lives"), "the surface wears the record's own name, as the game's home does");
   assert.ok(section.includes("Nothing is sold inside the home"), "the home is a home, not a shop");
   assert.ok(section.includes('id="spark-home-doors"'), "the doors stand in the section");
 });

@@ -736,7 +736,7 @@
       },
       {
         anim: "breathe", who: name, place: stagePoint(0.68, 0.44),
-        text: `I have a home — Their Home, and the Hearth — and shelves of things I can wear and carry. What I wear, you will see me wearing, here and everywhere.`
+        text: `I have a home — the Hearth — and shelves of things I can wear and carry. What I wear, you will see me wearing, here and everywhere.`
       },
       {
         anim: "kindle", who: name, final: true, place: stagePoint(0.5, 0.4),
@@ -794,7 +794,7 @@
   const PAGE_TOURS = {
     "companions.html": (ctx) => [
       { anim: "kindle", speak: true, target: "#spark-companion",
-        text: `This is Their Home — the room where I live on the site. My name, my kind, and the day I was born from all stand here.` },
+        text: `This is the Hearth — the room where I live on the site. My name, my kind, and the day I was born from all stand here.` },
       { anim: "point", target: "#spark-big-art",
         text: `This is me, drawn from my seed alone. No two Sparks are drawn alike, and this drawing is mine on every page and every device.` },
       { anim: "breathe",

@@ -1156,7 +1156,7 @@
     if (!learnedIds.has("fetch-the-token")) {
       unlearned.push({
         trick: "fetch-the-token", name: TRICK_NAMES["fetch-the-token"],
-        teachLine: "Learned with the Bearer stage itself — the stage where the Spark visibly carries. It is performed in Their Home, where the Spark brings you what you name.",
+        teachLine: "Learned with the Bearer stage itself — the stage where the Spark visibly carries. It is performed in the Hearth, where the Spark brings you what you name.",
       });
     }
     if (!learnedIds.has("carry-the-lantern")) {
@@ -1175,7 +1175,7 @@
     /* Where a learned trick is performed, when its stage is
      * not this face. Face tricks carry no `where`. */
     const WHERE_BY_TRICK = {
-      "fetch-the-token": "performed in Their Home",
+      "fetch-the-token": "performed in the Hearth",
       "carry-the-lantern": "carried at an opened day",
     };
 
@@ -2706,7 +2706,7 @@
         const p = document.createElement("p");
         p.className = "sphere-spark-care-line sphere-spark-care-carrying";
         const title = carryTitles[state.openCarry.ref] || "a keepsake";
-        p.textContent = `${name} is carrying ${title} for you today — its light rides with ${name} here too. Take it back in Their Home, and the carrying is complete.`;
+        p.textContent = `${name} is carrying ${title} for you today — its light rides with ${name} here too. Take it back in the Hearth, and the carrying is complete.`;
         careSection.appendChild(p);
       }
     }

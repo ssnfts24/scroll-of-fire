@@ -751,7 +751,7 @@ test("the book names the carrying tricks' stages, learned or not, and lists the 
   const book = layer.trickBookFrom({ name: "Selor", kind: "water", record, facts });
   const fetch = book.learned.find((l) => l.trick === "fetch-the-token");
   const lantern = book.learned.find((l) => l.trick === "carry-the-lantern");
-  assert.equal(fetch.where, "performed in Their Home");
+  assert.equal(fetch.where, "performed in the Hearth");
   assert.equal(fetch.viaPlain, "the Bearer stage");
   assert.equal(lantern.where, "carried at an opened day");
   assert.match(lantern.viaPlain, /skill met/);
@@ -763,7 +763,7 @@ test("the book names the carrying tricks' stages, learned or not, and lists the 
   const kindledBook = layer.trickBookFrom({ name: "Selor", kind: "water", record: THIN_RECORD, facts: kindledFacts });
   const fetchU = kindledBook.unlearned.find((u) => u.trick === "fetch-the-token");
   const lanternU = kindledBook.unlearned.find((u) => u.trick === "carry-the-lantern");
-  assert.match(fetchU.teachLine, /Their Home/);
+  assert.match(fetchU.teachLine, /the Hearth/);
   assert.match(lanternU.teachLine, /opened day/);
 });
 

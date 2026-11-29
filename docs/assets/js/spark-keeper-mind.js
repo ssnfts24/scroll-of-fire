@@ -457,7 +457,7 @@
         lines.push(`Your Spark has found ${d.findsKept} small thing${d.findsKept === 1 ? "" : "s"} for you across the site, each resting in your Life Atlas.`);
       }
       if (Array.isArray(d.keepsakes) && d.keepsakes.length) {
-        lines.push(`Keepsakes resting in Their Home include ${d.keepsakes.slice(0, 3).map((t) => `\u201c${t}\u201d`).join(", ")}.`);
+        lines.push(`Keepsakes resting in the Hearth include ${d.keepsakes.slice(0, 3).map((t) => `\u201c${t}\u201d`).join(", ")}.`);
       }
       if (d.todayLine) lines.push(d.todayLine);
       return lines;
