@@ -865,6 +865,34 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLagPass = changed.has(
     "tests/sphere-lag-pass.test.js"
   );
+  /*
+   * Hearth Centre declaration (Nov 29, 2026 — Aaron directed
+   * the Hearth inside the actual Sphere that afternoon, then
+   * approved the two protected seams in plain words: P1, the
+   * centre camera mode — "Yeah I want everything I need"
+   * (14:10 PST) — and P3, the page shell's one script line,
+   * permitted as part of the same approval). This change set
+   * declares itself by carrying its signature test
+   * (tests/sphere-hearth-centre.test.js), and its declared set
+   * names exactly the two protected paths touched:
+   *   - the camera (P1: an additive centre state only —
+   *     enterCentre/exitCentre/isCentreActive; behaviour
+   *     outside centre mode is the shipped behaviour, proven
+   *     in the signature test: the resize stand-back and the
+   *     drift fit-floor ease both stand, and the shipped drift
+   *     line stands verbatim in the source);
+   *   - the page (P3: exactly one added script tag for the
+   *     centre module, which lives outside the protected
+   *     directories; the signature test pins the count at one).
+   * Every other protected path still fails this test loudly.
+   */
+  const hearthCentreDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-camera.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesHearthCentre = changed.has(
+    "tests/sphere-hearth-centre.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -886,7 +914,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesProtectedPerf && protectedPerfDeclaredProtected.has(file)) ||
         (carriesPwaIdentity && pwaIdentityDeclaredProtected.has(file)) ||
         (carriesImprovementRelease && improvementReleaseDeclaredProtected.has(file)) ||
-        (carriesLagPass && lagPassDeclaredProtected.has(file)),
+        (carriesLagPass && lagPassDeclaredProtected.has(file)) ||
+        (carriesHearthCentre && hearthCentreDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

@@ -820,6 +820,11 @@
      "area": "living-time"
     },
     {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere — The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    },
+    {
      "path": "aiyanas-world.html",
      "title": "Aiyana's World",
      "area": "living-time"
@@ -862,7 +867,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 3,
+   "outTotal": 4,
    "inTotal": 7
   },
   "covenant-caravan.html": {
@@ -2126,6 +2131,11 @@
      "area": "codex"
     },
     {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    },
+    {
      "path": "equinox-passage.html",
      "title": "Equinox Passage — The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
@@ -2169,15 +2179,10 @@
      "path": "genesis-5-timeline.html",
      "title": "Walking the Long Line — Genesis 5",
      "area": "scroll-scripture"
-    },
-    {
-     "path": "provenance.html",
-     "title": "Where Every Number Comes From",
-     "area": "evidence"
     }
    ],
    "outTotal": 5,
-   "inTotal": 15
+   "inTotal": 16
   },
   "map.html": {
    "title": "The Traveller's Map",

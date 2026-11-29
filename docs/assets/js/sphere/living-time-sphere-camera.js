@@ -319,9 +319,10 @@
         // A keeper's own zoom is untouched: dragging stops
         // drift, and this branch never runs under their hand.
         // Centre mode (P1) suspends this ease for centre only:
-        // a keeper dwelling at the heart stays there.
-        const fit = _fitDistance();
-        if (fit && _dist < fit && !_centreActive) {
+        // a keeper dwelling at the heart stays there — the fit
+        // reads as no floor while centre mode stands.
+        const fit = _centreActive ? 0 : _fitDistance();
+        if (fit && _dist < fit) {
           const goal = Math.min(fit, MAX_ZOOM);
           _dist += (goal - _dist) * 0.08;
           if (goal - _dist < 0.002) _dist = goal;
