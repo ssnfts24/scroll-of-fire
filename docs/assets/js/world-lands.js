@@ -24,7 +24,7 @@
       "character": "A wooded clearing at the road's beginning, where the Sparks live — and where your own Spark's home stands.",
       "color": "#7fae5c",
       "door": "companions.html",
-      "doorLabel": "Companions — Their Home",
+      "doorLabel": "Companions — The Hearth",
       "nextStep": {
         "href": "moons.html",
         "label": "Read the year on the Wheel"

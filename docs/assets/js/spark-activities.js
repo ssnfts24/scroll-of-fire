@@ -481,7 +481,7 @@
       title: `Watched ${line}`,
       summary:
         `An episode watched through to its end on its own page. Its token — ${episode.token} — ` +
-        `stands in Their Home's story corner, the Spark has learned its hum, and ` +
+        `stands in the Hearth's story corner, the Spark has learned its hum, and ` +
         (episode.skill
           ? `the Waymaker skill it teaches, ${episode.skill.name}, is marked met.`
           : `this episode teaches by its walking, and carries no single skill mark.`),
@@ -801,7 +801,7 @@
       : "";
     line.textContent =
       `The token is home: ${episode.token} — watched through on ${token.watchedOn}. ` +
-      `It stands in Their Home's story corner, and the Spark has learned this episode's hum.` +
+      `It stands in the Hearth's story corner, and the Spark has learned this episode's hum.` +
       (token.skill ? ` The skill it teaches, ${token.skill.name}, is marked met.` : "") +
       again;
   }

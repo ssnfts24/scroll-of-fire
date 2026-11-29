@@ -160,7 +160,11 @@ test("recent activity includes the reviewed October and November library release
   assert.ok(newer.some(item => item.title.includes("Hebrew lexicon") && item.url === "./scroll/search.html"));
   assert.ok(newer.some(item => item.title.includes("archival edition")));
   const homepage = read("docs/index.html");
-  assert.match(homepage, /site-catalog:front-door:start[\s\S]*?Recent additions/);
+  // The Recent additions stand hand-written on the homepage now
+  // (the generated front-door block is gone — Aaron's declutter,
+  // Nov 29, 2026); the record above is still their source.
+  assert.match(homepage, /id="home-recent-title">Recent additions/);
+  assert.ok(!homepage.includes("site-catalog:front-door"), "no generated front door on the homepage");
 });
 
 test("Downloads reconciliation preserves snapshot accounting and reports rather than rewrites", () => {

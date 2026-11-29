@@ -708,3 +708,103 @@
     document.head.appendChild(script);
   })();
 })();
+
+/* ---------- the rooms (Aaron, Nov 28, 2026) ----------
+ * "That page needs to be made way better. It's too long. Too
+ * much scrolling. Too much reading. Needs to be more active."
+ * The page's sections now stand in six rooms, one open at a
+ * time, chosen from the room bar. Nothing moved out and
+ * nothing was cut: every section keeps its id, its order, and
+ * its insides, and every module on the page finds what it
+ * found before. The panels are hidden ONLY under the rooms-on
+ * class this switcher sets on <main> when it initialises —
+ * with no script, the whole long page stands exactly as it
+ * always did. Deep links keep their meaning: a hash naming a
+ * section opens its room first, and so does a tap on any
+ * in-page link into a closed room. */
+(function rooms() {
+  const main = document.getElementById("main");
+  const bar = document.getElementById("comp-rooms");
+  if (!main || !bar) return;
+  const tabs = Array.from(bar.querySelectorAll("[data-room-tab]"));
+  const panels = {};
+  document.querySelectorAll("[data-room-panel]").forEach((p) => {
+    panels[p.getAttribute("data-room-panel")] = p;
+  });
+  if (!tabs.length || !Object.keys(panels).length) return;
+  const roomOf = {}; // section id -> room name
+  Object.keys(panels).forEach((name) => {
+    panels[name].querySelectorAll("[id]").forEach((el) => { roomOf[el.id] = name; });
+  });
+  let current = null;
+  /* The Spark greets each room as the keeper walks in
+   * (Aaron, Nov 29, 2026 — the page played, not read: more
+   * active, more living). Only the keeper's own Spark speaks,
+   * and only when one stands on this device: where no Spark
+   * stands, the line stays empty and the meeting flow owns
+   * the welcome — no stand-in ever greets in its place. The
+   * first opening is the page settling, not a walk-in, so the
+   * greeting waits for the keeper's own steps. */
+  const GREETINGS = {
+    watch: "The Watch. Watch a film through, and its token comes home with us.",
+    spark: "Here I stand. Tap me, and I answer.",
+    stall: "The Stall. Everything here is a thing to wear or to keep — presence only, never power.",
+    home: "The Hearth — the heart of the house. The fire here answers the day: low under the sun, deep at night.",
+    carrying: "Carrying. What I hold stands here, and the passport beside it — nothing travels until you say so.",
+    about: "About. The plain words — what all of this is, and what it never does."
+  };
+  let settled = false;
+  function greetRoom(name) {
+    const line = document.getElementById("comp-room-speech");
+    if (!line) return;
+    let stands = false;
+    try {
+      const Core = window.SparkCompanion;
+      const raw = Core && window.localStorage.getItem(Core.STORAGE_KEY);
+      const record = raw ? JSON.parse(raw) : null;
+      stands = !!(record && Core.parseSeed(record.seed));
+    } catch { stands = false; }
+    line.textContent = stands && GREETINGS[name] ? GREETINGS[name] : "";
+  }
+  function openRoom(name) {
+    if (!panels[name]) name = "spark";
+    current = name;
+    Object.keys(panels).forEach((n) => { panels[n].hidden = n !== name; });
+    tabs.forEach((t) => {
+      const on = t.getAttribute("data-room-tab") === name;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (settled) greetRoom(name);
+  }
+  main.classList.add("rooms-on");
+  const startHash = (window.location.hash || "").slice(1);
+  openRoom(startHash && roomOf[startHash] ? roomOf[startHash] : "spark");
+  if (startHash && roomOf[startHash]) {
+    const target = document.getElementById(startHash);
+    if (target) target.scrollIntoView();
+  }
+  settled = true;
+  tabs.forEach((t) => {
+    t.addEventListener("click", () => {
+      const name = t.getAttribute("data-room-tab");
+      openRoom(name);
+      const first = panels[name] ? panels[name].querySelector("[id]") : null;
+      if (first) {
+        try { window.history.replaceState(null, "", `#${first.id}`); } catch { /* the hash is a courtesy */ }
+      }
+      const nav = document.querySelector(".living-nav");
+      const offset = nav ? nav.offsetHeight : 0;
+      const y = bar.getBoundingClientRect().top + window.scrollY - offset - 6;
+      window.scrollTo(0, Math.max(0, y));
+    });
+  });
+  /* A link into a closed room opens the room; the browser's
+   * own jump then lands on ground that stands. */
+  document.addEventListener("click", (ev) => {
+    const a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    const id = (a.getAttribute("href") || "").slice(1);
+    if (id && roomOf[id] && roomOf[id] !== current) openRoom(roomOf[id]);
+  });
+})();

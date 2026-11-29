@@ -61,7 +61,7 @@
   const ROOM_LABELS = [
     ["index.html", "the first page"],
     ["living-time-sphere.html", "the Sphere"],
-    ["companions.html", "Their Home"],
+    ["companions.html", "the Hearth"],
     ["garden.html", "the Garden"],
     ["card-album.html", "the Card Album"],
     ["moons.html", "the Moons"],

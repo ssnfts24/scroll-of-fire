@@ -689,7 +689,12 @@ html[data-codex-motion="off"] body.living-ui main :is(
   scale: none;
 }
 
+
 /* ------------------------------------------------------------------ */
+/* The account door strip's styles live in account-door.css, and
+ * the governing menu's in home.css — each carried only by the
+ * pages that show them (the page-weight diet, Nov 29, 2026). */
+
 /* Reduced motion: the layer rests                                     */
 /* ------------------------------------------------------------------ */
 

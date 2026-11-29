@@ -27,12 +27,14 @@
   <link rel="stylesheet" href="assets/css/codex.css">
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261117-1">
+  <link rel="stylesheet" href="assets/css/account-door.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/social-bridge.css">
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+  <link rel="stylesheet" href="assets/css/spark-speech.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/spark-goods.css?v=20261127-1">
-  <script defer src="assets/js/spark-goods.js?v=20261127-1"></script>
+  <script defer src="assets/js/spark-goods.js?v=20261129-1"></script>
   <script defer src="assets/js/spark-stall-checkout.js?v=20261127-1"></script>
-  <link rel="stylesheet" href="assets/css/spark-home-world.css?v=20261125-1">
+  <link rel="stylesheet" href="assets/css/spark-home-world.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/spark-play.css?v=20261125-1">
   <link rel="stylesheet" href="assets/css/cartoon-scenes.css?v=20261120-1">
 <link rel="stylesheet" href="assets/css/story-layer.css?v=20261120-1">
@@ -51,12 +53,12 @@
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
   <script defer src="assets/js/spark-evolution-path.js?v=20261126-1"></script>
   <script defer src="assets/js/spark-3d.js?v=20261119-1"></script>
-  <script defer src="assets/js/spark-companions-page.js?v=20261126-7"></script>
+  <script defer src="assets/js/spark-companions-page.js?v=20261129-1"></script>
   <script defer src="assets/js/codex-cards.js?v=20261125-cards1"></script>
   <script defer src="assets/js/codex-cards-layer.js?v=20261125-cards1"></script>
   <script defer src="assets/js/spark-bundle.js?v=20261119-1"></script>
   <script defer src="assets/js/spark-companions-travel.js?v=20261119-1"></script>
-  <script defer src="assets/js/spark-home-world.js?v=20261126-7"></script>
+  <script defer src="assets/js/spark-home-world.js?v=20261129-1"></script>
   <script defer src="assets/js/spark-play.js?v=20261126-7"></script>
   <script defer src="assets/js/spark-passport.js?v=20261122-1"></script>
   <script defer src="assets/js/spark-whole-record.js?v=20261127-1"></script>
@@ -92,6 +94,11 @@
     </nav>
   </div>
 
+  <div class="account-door-strip">
+    <a class="account-door-link" href="account.html">Your Account</a>
+    <span class="account-door-note">One account carries your Spark&rsquo;s things between this site and the app.</span>
+  </div>
+
   <main id="main" class="spark-wrap">
     <h1>A Spark of your own</h1>
     <p class="spark-lede">
@@ -119,6 +126,16 @@
     </figure>
     <div data-story-slot data-story-chapter="a-friend-for-the-road"></div>
 
+    <div id="comp-rooms" role="tablist" aria-label="The companions rooms">
+      <button type="button" class="comp-room-tab" data-room-tab="watch" role="tab" aria-selected="false">Watch</button>
+      <button type="button" class="comp-room-tab on" data-room-tab="spark" role="tab" aria-selected="true">Your Spark</button>
+      <button type="button" class="comp-room-tab" data-room-tab="stall" role="tab" aria-selected="false">The Stall</button>
+      <button type="button" class="comp-room-tab" data-room-tab="home" role="tab" aria-selected="false">The Hearth</button>
+      <button type="button" class="comp-room-tab" data-room-tab="carrying" role="tab" aria-selected="false">Carrying</button>
+      <button type="button" class="comp-room-tab" data-room-tab="about" role="tab" aria-selected="false">About</button>
+    </div>
+    <p class="spark-speech" id="comp-room-speech" role="status" aria-live="polite"></p>
+    <div data-room-panel="watch" role="tabpanel">
     <section id="spark-demo">
       <h2>Watch · Sparks — the trailer</h2>
       <p class="spark-note">
@@ -140,6 +157,8 @@
     </section>
 
     <!-- The meeting: shown until a Spark is adopted on this device. -->
+    </div>
+    <div data-room-panel="spark" role="tabpanel">
     <section id="spark-meet" hidden>
       <h2>Meet your Spark</h2>
       <p class="spark-note">
@@ -233,6 +252,8 @@
          till. Goods dress the Spark itself; every bought good carries
          the brass tag and is written "purchased" in the record.
          The plain guide to all of it: how-buying-works.html -->
+    </div>
+    <div data-room-panel="stall" role="tabpanel">
     <section id="spark-stall" aria-labelledby="spark-stall-title">
       <h2 id="spark-stall-title">The Stall — goods for your Spark</h2>
       <p>
@@ -286,12 +307,66 @@
         no loot boxes, and no random draws: you always see exactly what a
         thing is.
       </p>
-      <div class="stall-stage" id="stall-stage" aria-label="The stall stage: the goods you choose — standing on your own Spark when it is here, drawn as themselves until then"></div>
+      <div class="stall-stage" id="stall-stage" aria-label="The stall stage: the goods you choose — standing on your own Spark when it is here, and on a sample Spark until then"></div>
       <p class="spark-note" id="stall-note" role="status" aria-live="polite">The stall is setting out its goods…</p>
       <div id="stall-list"></div>
       <p class="spark-note" id="stall-lineage"></p>
     </section>
 
+    </div>
+    <div data-room-panel="home" role="tabpanel">
+    <!-- Their Home: the Spark's own 3D home — the Whole Record
+         rendered as a place, the same shape the game's home
+         takes (Aaron, Nov 28, 2026: Their Home "should go along
+         with the game"). The Spark at rest; what it carries
+         shown in place — what it wears, the keepsakes it found,
+         its tokens, its kept days as the path. Decorated only by
+         what the keeper's real records on this device say, and
+         nothing is sold inside it. At the home's centre its fire
+         is kept at the hearth (the name Hearth was Witness's
+         proposal for the room, Nov 25, 2026; the home itself is
+         Their Home, the record's own name). The stage stands
+         when the section nears the screen; the list under it is
+         the whole home in plain words, either way. -->
+    <section id="spark-home" aria-labelledby="spark-home-title">
+      <h2 id="spark-home-title">The Hearth — where your Spark lives</h2>
+      <p class="spark-note">
+        This is your Spark&rsquo;s home: its whole record, standing as a
+        place — the same home the game opens when the road comes
+        home. Your Spark rests here, and what it carries stands in
+        its place around it: the goods that are its own, worn and
+        placed; the keepsakes it has found, on the shelves; the
+        tokens of episodes watched through; and the path across the
+        floor, which grows a stone for every day you have kept
+        together. At the centre its fire is kept at the hearth, and
+        the round window&rsquo;s sky is today&rsquo;s. The thirteen
+        planters grow what the Pattern Garden says they grow, and
+        the room furnishes itself further as your Spark grows.
+        Nothing is sold inside the home — the stall stands above,
+        on this page; a piece stands here for good only when it is
+        your Spark&rsquo;s own. An empty place simply says so, and
+        waits.
+      </p>
+      <div class="spark-home-stage" id="spark-home-stage" role="img"
+           aria-label="A small 3D room: your Spark's home — a hearth, its shelves and planters, the path of kept days across the floor, and today's sky in the round window. Everything in it is listed in plain words below."></div>
+      <p class="spark-home-caption" id="spark-home-caption">The Hearth — the sky is read live from the calendar when the home stands.</p>
+      <p class="spark-home-readout" id="spark-home-readout" role="status" aria-live="polite">The home is waking…</p>
+      <p class="spark-home-hint">Drag to look around the room. Tap a thing in the room — or in the list below — to hear what it is. Tap your Spark itself and it answers: first with the day as it stands, then in its own voice.</p>
+      <div class="spark-home-doors" id="spark-home-doors" aria-label="The doors of the home — the site's real pages"></div>
+      <ul class="spark-home-list" id="spark-home-list"></ul>
+      <div class="spark-passport-door">
+        <h3 style="margin:14px 0 4px">Is your Spark on your phone?</h3>
+        <p class="spark-note">Bring it home: type its passport code here — in the app, open The Hearth and find &ldquo;Its passport&rdquo; — and the same Spark moves into this world.</p>
+        <div class="spark-passport-row">
+          <input id="spark-home-passport-input" type="text" autocomplete="off" spellcheck="false"
+                 aria-label="A Spark passport code" placeholder="SPK1-…">
+          <button type="button" class="spark-button" id="spark-home-passport-go">Bring it home</button>
+        </div>
+      </div>
+    </section>
+
+    </div>
+    <div data-room-panel="carrying" role="tabpanel">
     <!-- The passport: identity alone travels, in a short code a
          keeper can type or scan. The same seed grows the same
          Spark anywhere — so the Spark on your phone can move in
@@ -301,10 +376,15 @@
       <p class="spark-note">
         A Spark is one and the same on every door of the Codex — the one in
         the Living Day app on your phone and the one on this page are not two
-        Sparks. Until accounts arrive, a Spark travels by passport: a short
+        Sparks. A Spark travels by passport: a short
         code that carries its seed and the name it answers to, and nothing
-        else — no days, no garden, no record. Type the code from the app
-        (in the app, open Their Home and find &ldquo;Its passport&rdquo;), or
+        else — no days, no garden, no record. The passport is the road
+        that always works — no account, no sign-in — and it stays the
+        foundation under every other road: the account road stands
+        open beside it, carrying the record for you, sealed so the
+        door cannot read it, and the passport remains the way back
+        in. Type the code from the app
+        (in the app, open The Hearth and find &ldquo;Its passport&rdquo;), or
         scan it, and your own Spark moves in here, grown from the same seed,
         the same in name, kind, and look. Its whole history still travels
         the older way, as one file, under &ldquo;Their record travels&rdquo;
@@ -400,56 +480,6 @@
       <p class="spark-note" id="spark-whole-note" role="status" aria-live="polite"></p>
     </section>
 
-    <!-- Their Home: the Spark's own 3D home — the Whole Record
-         rendered as a place, the same shape the game's home
-         takes (Aaron, Nov 28, 2026: Their Home "should go along
-         with the game"). The Spark at rest; what it carries
-         shown in place — what it wears, the keepsakes it found,
-         its tokens, its kept days as the path. Decorated only by
-         what the keeper's real records on this device say, and
-         nothing is sold inside it. At the home's centre its fire
-         is kept at the hearth (the name Hearth was Witness's
-         proposal for the room, Nov 25, 2026; the home itself is
-         Their Home, the record's own name). The stage stands
-         when the section nears the screen; the list under it is
-         the whole home in plain words, either way. -->
-    <section id="spark-home" aria-labelledby="spark-home-title">
-      <h2 id="spark-home-title">Their Home — where your Spark lives</h2>
-      <p class="spark-note">
-        This is your Spark&rsquo;s home: its whole record, standing as a
-        place — the same home the game opens when the road comes
-        home. Your Spark rests here, and what it carries stands in
-        its place around it: the goods that are its own, worn and
-        placed; the keepsakes it has found, on the shelves; the
-        tokens of episodes watched through; and the path across the
-        floor, which grows a stone for every day you have kept
-        together. At the centre its fire is kept at the hearth, and
-        the round window&rsquo;s sky is today&rsquo;s. The thirteen
-        planters grow what the Pattern Garden says they grow, and
-        the room furnishes itself further as your Spark grows.
-        Nothing is sold inside the home — the stall stands above,
-        on this page; a piece stands here for good only when it is
-        your Spark&rsquo;s own. An empty place simply says so, and
-        waits.
-      </p>
-      <div class="spark-home-stage" id="spark-home-stage" role="img"
-           aria-label="A small 3D room: your Spark's home — a hearth, its shelves and planters, the path of kept days across the floor, and today's sky in the round window. Everything in it is listed in plain words below."></div>
-      <p class="spark-home-caption" id="spark-home-caption">Their Home — the sky is read live from the calendar when the home stands.</p>
-      <p class="spark-home-readout" id="spark-home-readout" role="status" aria-live="polite">The home is waking…</p>
-      <p class="spark-home-hint">Drag to look around the room. Tap a thing in the room — or in the list below — to hear what it is. Tap your Spark itself and it answers: first with the day as it stands, then in its own voice.</p>
-      <div class="spark-home-doors" id="spark-home-doors" aria-label="The doors of the home — the site's real pages"></div>
-      <ul class="spark-home-list" id="spark-home-list"></ul>
-      <div class="spark-passport-door">
-        <h3 style="margin:14px 0 4px">Is your Spark on your phone?</h3>
-        <p class="spark-note">Bring it home: type its passport code here — in the app, open Their Home and find &ldquo;Its passport&rdquo; — and the same Spark moves into this world.</p>
-        <div class="spark-passport-row">
-          <input id="spark-home-passport-input" type="text" autocomplete="off" spellcheck="false"
-                 aria-label="A Spark passport code" placeholder="SPK1-…">
-          <button type="button" class="spark-button" id="spark-home-passport-go">Bring it home</button>
-        </div>
-      </div>
-    </section>
-
     <!-- Their record travels: the bundle the Living Phone app speaks,
          carried by the keeper's own hand in either direction. -->
     <section id="spark-travel" aria-labelledby="spark-travel-title">
@@ -485,6 +515,8 @@
       </div>
     </section>
 
+    </div>
+    <div data-room-panel="about" role="tabpanel">
     <h2>How a Spark works</h2>
     <p class="spark-note">
       When you adopt, the site writes down a short seed — a line of letters and
@@ -492,9 +524,11 @@
       leaned toward, and a random twist. That seed alone builds your Spark&rsquo;s
       shape, markings, colours, and temperament, the same way every time, on any
       device. The seed — and any name of your own you gave it — is kept in this browser, on this
-      device. Nothing is sent to a server, because there is no account and no
-      server keeping Sparks. Clear this browser&rsquo;s site data and the Spark
-      is gone with it.
+      device. Nothing leaves this device unless you carry it — by
+      passport, by record file, or by an account at the door, which
+      carries the record sealed, so
+      the door itself cannot read it. Clear this browser&rsquo;s site data and the Spark
+      is gone with it — unless you have carried it somewhere first.
     </p>
     <p class="spark-note">
       Your Spark grows from what it can honestly see here: the days you come
@@ -525,13 +559,16 @@
     </p>
     <h2>What is not here yet</h2>
     <p class="spark-note">
-      Accounts and trading are later steps, and they are not open yet.
+      Trading is a later step, and it is not open yet.
       Keeping a Spark across devices is here, in the plainest forms: their
       identity travels as a short passport code you can type or scan, and
       their whole record travels as one file, both carried by your own
-      hand — there is still no account and no server keeping Sparks, and
-      their day-to-day memory does not yet flow on its own between
-      devices. A Spark is yours alone, on the
+      hand. The door is open now — accounts stand on the site — and the
+      account road for carrying the record is open: the record
+      carried between your devices, sealed so the door cannot read
+      what it carries. The passport stays the
+      foundation under it, and their day-to-day memory does not yet
+      flow on its own between devices. A Spark is yours alone, on the
       devices you carry them to — which is how the Codex keeps everything
       first: local, and shareable only by choice.
     </p>
@@ -551,6 +588,7 @@
       <h2>Keep Exploring</h2>
       <p><a class="text-link" href="./moons.html">13 Moons →</a></p>
     </section>
+    </div>
   </main>
 
   <footer class="site-footer">

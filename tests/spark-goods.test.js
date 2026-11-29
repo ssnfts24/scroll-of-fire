@@ -263,14 +263,26 @@ test("the detail card renders the unified sections and reads the story from the 
   assert.match(js, /d\.story \|\| rarityLine\(it\)/);
 });
 
-test("the stall shows the keeper's actual Spark — and no stand-in (Aaron, Nov 28, 2026)", () => {
+test("the stall shows the keeper's actual Spark — samples framed as samples, never a stand-in (Aaron, Nov 28, 2026)", () => {
   const glue = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
   assert.ok(glue.includes("Core.renderSVG(keeper.companion"),
     "the stage figure is the record's own Spark, rendered by the shared core");
   assert.ok(!glue.includes('fill="#f4f1e8"/><circle cx="160" cy="118" r="15"'),
     "the generic placeholder face is gone from the stall");
-  assert.ok(glue.includes("drawn as itself"),
-    "with no Spark record, the copy says the good stands as itself");
+  assert.ok(glue.includes("Sample Sparks wear them here"),
+    "with no Spark record, the copy frames the wearers plainly as sample Sparks (Aaron, Nov 28, 2026, 22:26)");
+  assert.ok(glue.includes("shown on a sample Spark"),
+    "the tile and detail labels carry the sample framing too");
   assert.ok(!glue.includes("On the Spark now:"),
-    "no copy claims a Spark stands on the stage when none does");
+    "no copy claims the visitor's own Spark stands on the stage when none does");
+});
+
+test("the sample cast: six kinds from fixed sample seeds, grown in memory only (Aaron, Nov 28, 2026, 22:26)", () => {
+  const glue = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
+  assert.ok(glue.includes('nonce: "sample" + k'),
+    "each sample grows from a fixed sample seed — the same cast for every visitor");
+  assert.ok(glue.includes("Core.generate(seed)"),
+    "samples are grown by the same generate as any Spark — real Sparks, framed as samples");
+  assert.ok(!glue.includes("localStorage.setItem"),
+    "the stall never writes storage — a sample is never written to any record");
 });

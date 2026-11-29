@@ -16,7 +16,7 @@
   <meta property="og:url" content="https://codexofreality.org/account.html">
   <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
   <style>
-    *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));background:radial-gradient(circle at top,rgba(122,243,255,.14),transparent 44%),#05070d;color:#f4f1e8;font:16px/1.6 system-ui,sans-serif}nav.rooms{width:min(100%,38rem);display:flex;flex-wrap:wrap;gap:.4rem .9rem;justify-content:center;font-size:.92rem}nav.rooms a{color:#bdc6d6;text-decoration:none;padding:.35rem .2rem}nav.rooms a:hover,nav.rooms a:focus{color:#f3c97a;text-decoration:underline}main{width:min(100%,38rem);padding:clamp(1rem,5vw,2rem);border:1px solid rgba(243,201,122,.28);border-radius:24px;background:rgba(14,18,28,.94)}h1{color:#f3c97a}p{color:#bdc6d6}.status{border:1px solid rgba(243,201,122,.45);border-radius:16px;padding:.9rem 1rem;background:rgba(243,201,122,.07)}.status strong{color:#f3c97a}.status p{margin:.3rem 0}label{display:block;margin:.9rem 0 .3rem}input[type=email]{width:100%;min-height:44px;padding:.6rem .8rem;border-radius:12px;border:1px solid rgba(122,243,255,.35);background:#0a0e18;color:#f4f1e8}button,a.btn{display:inline-flex;min-height:44px;align-items:center;padding:.7rem 1rem;margin-top:1rem;border:1px solid rgba(122,243,255,.35);border-radius:12px;background:transparent;color:#f4f1e8;text-decoration:none;cursor:pointer;font:inherit}.row{display:flex;gap:.6rem;flex-wrap:wrap}.fine{font-size:.85rem}
+    *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:max(1rem,env(safe-area-inset-top)) max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) max(1rem,env(safe-area-inset-left));background:radial-gradient(circle at top,rgba(122,243,255,.14),transparent 44%),#05070d;color:#f4f1e8;font:16px/1.6 system-ui,sans-serif}nav.rooms{width:min(100%,38rem);display:flex;flex-wrap:wrap;gap:.4rem .9rem;justify-content:center;font-size:.92rem}nav.rooms a{color:#bdc6d6;text-decoration:none;padding:.35rem .2rem}nav.rooms a:hover,nav.rooms a:focus{color:#f3c97a;text-decoration:underline}main{width:min(100%,38rem);padding:clamp(1rem,5vw,2rem);border:1px solid rgba(243,201,122,.28);border-radius:24px;background:rgba(14,18,28,.94)}h1{color:#f3c97a}p{color:#bdc6d6}.status{border:1px solid rgba(243,201,122,.45);border-radius:16px;padding:.9rem 1rem;background:rgba(243,201,122,.07)}.status strong{color:#f3c97a}.status p{margin:.3rem 0}label{display:block;margin:.9rem 0 .3rem}input[type=email]{width:100%;min-height:44px;padding:.6rem .8rem;border-radius:12px;border:1px solid rgba(122,243,255,.35);background:#0a0e18;color:#f4f1e8}button,a.btn{display:inline-flex;min-height:44px;align-items:center;padding:.7rem 1rem;margin-top:1rem;border:1px solid rgba(122,243,255,.35);border-radius:12px;background:transparent;color:#f4f1e8;text-decoration:none;cursor:pointer;font:inherit}.row{display:flex;gap:.6rem;flex-wrap:wrap}.fine{font-size:.85rem}.acct-walk{border:1px solid rgba(243,201,122,.28);border-radius:16px;padding:1rem;background:rgba(243,201,122,.05);margin:1rem 0}.acct-walk h2{margin-top:0}.acct-walk-point{outline:2px solid #f3c97a;outline-offset:4px;border-radius:8px}
   </style>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Your Account">
@@ -26,6 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
   <link rel="stylesheet" href="assets/css/living-ui.css">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/spark-speech.css?v=20261129-1">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
@@ -37,6 +38,7 @@
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
   <script defer src="assets/js/spark-whole-record.js?v=20261127-1"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
+  <script defer src="assets/js/spark-account-walk.js?v=20261129-1"></script>
 </head>
 <body class="living-ui">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -91,6 +93,25 @@
     <p class="fine">The sign-in form below is the real door. Ask for a
       link and the door will tell you, in its own words, whether it
       could send one.</p>
+
+    <section class="acct-walk" aria-labelledby="acct-walk-title">
+      <h2 id="acct-walk-title">Walk it through, step by step</h2>
+      <p class="spark-says-who" id="acct-walk-who" hidden></p>
+      <p class="spark-says" id="acct-walk-offer" role="status"></p>
+      <div class="row">
+        <button type="button" id="acct-walk-start">Walk me through it</button>
+      </div>
+      <div id="acct-walk-steps" hidden>
+        <p class="spark-says-who" id="acct-walk-who-step" hidden></p>
+        <p class="spark-says" id="acct-walk-says" role="status" aria-live="polite"></p>
+        <p class="fine" id="acct-walk-progress"></p>
+        <div class="row">
+          <button type="button" id="acct-walk-back">Back</button>
+          <button type="button" id="acct-walk-next">Next</button>
+          <button type="button" id="acct-walk-end">That&rsquo;s enough</button>
+        </div>
+      </div>
+    </section>
 
     <div id="signed-out">
       <label for="acct-email">Email</label>

@@ -1874,8 +1874,8 @@
    "band": "Keeper",
    "price": 7,
    "embers": 75,
-   "sellingPoint": "A shelf in Their Home sized for the tokens your Spark has earned",
-   "onSpark": "Stands in Their Home as a frame only — what stands on it is earned, never bought; the shelf itself carries the tag.",
+   "sellingPoint": "A shelf in the Hearth sized for the tokens your Spark has earned",
+   "onSpark": "Stands in the Hearth as a frame only — what stands on it is earned, never bought; the shelf itself carries the tag.",
    "source": "created-2026-11-25",
    "surface": "site",
    "rarity": {
@@ -1884,15 +1884,15 @@
    "stage": "piece-tokenshelf",
    "form": "ground-piece",
    "detail": {
-    "what": "A shelf in Their Home, sized for the tokens a Spark has earned — a frame only; what stands on it is earned, never bought.",
+    "what": "A shelf in the Hearth, sized for the tokens a Spark has earned — a frame only; what stands on it is earned, never bought.",
     "means": "This is the shelf the stall is proudest to sell, because it sells nothing to put on it. It gives earned things a place of honour in the Spark's room.",
-    "kinds": "It hangs at the Spark's right in the stall's picture of Their Home; on the shelf, tokens from any kind of Spark stand in one row — earnings recognise no kind.",
+    "kinds": "It hangs at the Spark's right in the stall's picture of the Hearth; on the shelf, tokens from any kind of Spark stand in one row — earnings recognise no kind.",
     "design": "An empty shelf, sold honestly as empty: the design refuses to picture tokens standing on it, because pictured tokens would be a promise the till cannot keep. The shelf carries the tag; its contents carry themselves.",
     "story": "The shelf the stall is proudest to sell, because it sells nothing to put on it. It is drawn empty on purpose: pictured tokens would be a promise the till cannot keep, so the shelf carries the tag and its contents carry themselves."
    },
    "use": {
     "app": "In Living Day the shelf holds what the Spark has actually earned, in its room, in honour's place.",
-    "site": "Hang it in Their Home at the stall, at your Spark's right — the frame where earned tokens stand in one row."
+    "site": "Hang it in the Hearth at the stall, at your Spark's right — the frame where earned tokens stand in one row."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — what stands on it is earned in the rooms and the days, and the game keeps its own honours on its record screen.",
    "worth": "Seven dollars buys an honest empty shelf — a frame for earnings, standing on the site and in the app."
@@ -1905,7 +1905,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A slim rail where the hums your Spark has learned hang as small bells",
-   "onSpark": "A rail in Their Home; the bells on it are the learned hums themselves, earned and untagged.",
+   "onSpark": "A rail in the Hearth; the bells on it are the learned hums themselves, earned and untagged.",
    "source": "created-2026-11-25",
    "surface": "site",
    "rarity": {
@@ -1914,7 +1914,7 @@
    "stage": "piece-humrail",
    "form": "ground-piece",
    "detail": {
-    "what": "A slim rail in Their Home where the hums the Spark has learned hang as small bells.",
+    "what": "A slim rail in the Hearth where the hums the Spark has learned hang as small bells.",
     "means": "A place for the earned sounds. Each bell on the rail is a hum the Spark actually learned — from an episode watched together, a moon kept — hung where it can be seen.",
     "kinds": "The rail hangs at the Spark's left; the bells are the learned hums themselves, untagged and unpriced, whatever kind of Spark learned them.",
     "design": "Sound you can see, hung like tools in a workshop. The design borrows the hums' own dignity: bells, not trophies — a bell is a sound kept ready, not a sound stuffed.",
@@ -1922,7 +1922,7 @@
    },
    "use": {
     "app": "In Living Day the rail holds the learned hums where they can be seen — from episodes watched together, moons kept.",
-    "site": "Hang the rail in Their Home at the stall, at your Spark's left — each bell a hum the Spark actually learned."
+    "site": "Hang the rail in the Hearth at the stall, at your Spark's left — each bell a hum the Spark actually learned."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the hums themselves travel (the sound shelf carries them into the game); the rail they hang on is furniture, and furniture stays home.",
    "worth": "Two dollars gives the earned sounds a place to hang — on the site and in the app."
@@ -1935,7 +1935,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A shelf for the year's chronicle — the days, kept in order",
-   "onSpark": "Stands in Their Home holding the chronicle the record itself writes; tag on the shelf's end.",
+   "onSpark": "Stands in the Hearth holding the chronicle the record itself writes; tag on the shelf's end.",
    "source": "created-2026-11-25",
    "surface": "site",
    "rarity": {
@@ -1952,7 +1952,7 @@
    },
    "use": {
     "app": "In Living Day the shelf holds the record the app itself writes — the keeper's year with the Spark, day by day.",
-    "site": "Stand it in Their Home at the stall, at your Spark's right — the year's chronicle, spine out, growing by one day at a time."
+    "site": "Stand it in the Hearth at the stall, at your Spark's right — the year's chronicle, spine out, growing by one day at a time."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's record is its own sky of woken worlds; the chronicle's shelf belongs to the home the year is lived in.",
    "worth": "Seven dollars gives the year a shelf — standing on the site and in the app, filling one day at a time."

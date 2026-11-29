@@ -372,7 +372,7 @@
       action.appendChild(a);
       if (doorLine) doorLine.textContent = `The road waits at ${next.title}.`;
     } else {
-      line.textContent = "Every film on the road has been watched through on this device. The tokens stand in Their Home's story corner, and the Spark carries their hums.";
+      line.textContent = "Every film on the road has been watched through on this device. The tokens stand in the Hearth's story corner, and the Spark carries their hums.";
       if (doorLine) doorLine.textContent = "The whole road stands watched on this device.";
     }
   }

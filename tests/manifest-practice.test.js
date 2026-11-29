@@ -440,5 +440,8 @@ test("pages carry the practice-loop wiring", () => {
   assert.match(moons, /manifest-practice\.css/);
 
   const index = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
-  assert.match(index, /front-door-card" href="teach\.html"><strong>Practice<\/strong>/);
+  // The homepage's road to the practice runs through the
+  // governing menu now (the front-door card is gone — Aaron's
+  // declutter, Nov 29, 2026).
+  assert.match(index, /href="teach\.html">Manifest — the Visual Exercise</);
 });

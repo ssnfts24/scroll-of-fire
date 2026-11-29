@@ -1,0 +1,36 @@
+/* ------------------------------------------------------------------ */
+/* The Spark's speech — ONE treatment, across the board               */
+/* (Aaron, Nov 29, 2026: the Spark's spoken wording stylized and      */
+/* standing out, the same way, everywhere the Spark speaks).          */
+/*                                                                    */
+/* The treatment is the house's own, the one the roaming Spark has    */
+/* always spoken in (spark-intro.css, .spark-roam-speech): the        */
+/* Spark's name in gold, its words standing in light — warm ink,      */
+/* upright, at reading weight — over a soft pool of shadow, never     */
+/* in a box. This file carries that same treatment for the places     */
+/* where the Spark speaks standing still: a line under its picture    */
+/* on the Companions page, and its walkthrough speech on the          */
+/* account page. The values are the roam's values, so a keeper        */
+/* meets one voice in one dress on every surface. Words are never     */
+/* changed by this file — styling only.                               */
+/* ------------------------------------------------------------------ */
+
+.spark-says-who {
+  margin: 0 0 2px;
+  color: #f3c97a;
+  font-weight: 700;
+  font-size: 1.07rem;
+}
+
+.spark-says {
+  margin: 0;
+  color: #f4f1e8;
+  font-size: 1.04rem;
+  font-weight: 500;
+  font-style: normal;
+  line-height: 1.58;
+  text-shadow:
+    0 1px 8px rgba(5, 8, 16, 0.95),
+    0 0 3px rgba(5, 8, 16, 0.95),
+    0 2px 22px rgba(5, 8, 16, 0.85);
+}

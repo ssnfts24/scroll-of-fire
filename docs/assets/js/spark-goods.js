@@ -19,10 +19,13 @@
    The stage draws the keeper's own Spark — the same generate +
    renderSVG every other surface uses, from the record at
    sof.spark.v1 — and dresses it with the goods a keeper taps.
-   When no Spark record stands on this device, the stage and
-   tiles draw each good as itself, in its own stage place —
-   never a placeholder figure standing in as "the Spark"
-   (Aaron, Nov 28, 2026). Rarity is carried honestly:
+   When no Spark record stands on this device, the goods stand
+   on a varied cast of sample Sparks (Aaron, Nov 28, 2026,
+   22:26, refining the same evening's stand-in ruling): six
+   samples, one per kind, grown by the same generate from fixed
+   sample seeds, framed plainly as samples in every line of
+   copy — never named as the visitor's own Spark, and never
+   written to any record. Rarity is carried honestly:
    editions and their issue day, one-Moon windows, seed variants,
    and the earned-only tier marked "Earned, never sold". */
 (function () {
@@ -37,6 +40,7 @@
   var itemsById = {};
   var keeper = null; // { record, companion, name } when a Spark record stands here
   var wornIds = {}; // item id -> true, for the goods standing on the stage
+  var lastStoodId = null; // the good most recently stood on the stage — its sample wears the stage
 
   /* ---- the shelves: six ways a good meets the Spark ---- */
   var SHELVES = [
@@ -73,6 +77,10 @@
     }
   }
   var SPARK_BOX = { x: 70, y: 22, size: 180 }; // the Spark's seat in the 320x240 canvas
+  function placeFigure(svg) {
+    if (!svg) return null;
+    return svg.replace("<svg ", '<svg x="' + SPARK_BOX.x + '" y="' + SPARK_BOX.y + '" width="' + SPARK_BOX.size + '" height="' + SPARK_BOX.size + '" ');
+  }
   function sparkFigure() {
     if (!keeper) return null;
     var Core = window.SparkCompanion;
@@ -82,9 +90,50 @@
       if (Core.revealsFor) revealed = Core.revealsFor({ record: keeper.record, companion: keeper.companion }).revealed;
       if (Core.wrapFor) wrap = Core.wrapFor(keeper.record);
     } catch (e) { /* the born look stands */ }
-    var svg = Core.renderSVG(keeper.companion, { stage: stage, revealed: revealed, wrap: wrap });
-    if (!svg) return null;
-    return svg.replace("<svg ", '<svg x="' + SPARK_BOX.x + '" y="' + SPARK_BOX.y + '" width="' + SPARK_BOX.size + '" height="' + SPARK_BOX.size + '" ');
+    return placeFigure(Core.renderSVG(keeper.companion, { stage: stage, revealed: revealed, wrap: wrap }));
+  }
+
+  /* ---- the sample cast: what a visitor with no Spark meets ----
+   * Six sample Sparks, one per kind, each grown by the same
+   * SparkCompanion.generate from a fixed sample seed — so the
+   * cast is the same cast for every visitor, and each good keeps
+   * one sample: the cast member a hash of its id chooses, on the
+   * tiles, in the detail view, and on the stage alike. A sample
+   * is an example, framed as one in every line of copy and every
+   * label; it is never the visitor's own Spark and it is never
+   * written anywhere — the cast lives in this page's memory
+   * only, and dies with the page. */
+  var sampleCast = null; // [companion, ...] once grown
+  function samples() {
+    if (sampleCast) return sampleCast;
+    var Core = window.SparkCompanion;
+    if (!Core || !Core.generate) return null;
+    var cast = [];
+    for (var k = 0; k < 6; k++) {
+      try {
+        var seed = Core.makeSeed
+          ? Core.makeSeed({ moon: 1, patternDay: 1, kindIndex: k, nonce: "sample" + k })
+          : "spark1-1-1-" + k + "-sample" + k;
+        var c = Core.generate(seed);
+        if (c) cast.push(c);
+      } catch (e) { /* that kind sits this showing out */ }
+    }
+    sampleCast = cast.length ? cast : null;
+    return sampleCast;
+  }
+  function sampleFor(it) {
+    var cast = samples();
+    if (!cast) return null;
+    if (!it) return cast[0];
+    var Core = window.SparkCompanion;
+    var h = Core && Core.hashString ? Core.hashString("stall-sample:" + it.id) : it.id.length;
+    return cast[Math.abs(h) % cast.length];
+  }
+  function sampleFigure(it) {
+    var c = sampleFor(it);
+    if (!c) return null;
+    var Core = window.SparkCompanion;
+    return placeFigure(Core.renderSVG(c, { stage: 0 }));
   }
   // The overlays were drawn around a body at (160, 118), r 24, in
   // this canvas; the keeper's Spark stands at (50, 54) in
@@ -206,9 +255,11 @@
 
   /* One figure, one code path: stage and shelf tiles alike are
      drawn here — a tile with its single good, the stage with all
-     the goods standing on the keeper's own Spark; with no Spark
-     record on the device, the goods stand as themselves. */
-  function figureSVG(wornItems, label) {
+     the goods standing on the figure; the figure is the keeper's
+     own Spark when a record stands on this device, and the
+     good's sample Spark (sampleItem, or the last good standing)
+     when none does. */
+  function figureSVG(wornItems, label, sampleItem) {
     var wrapItem = null, groundItem = null, body = [], field = [], front = [], pieces = [];
     wornItems.forEach(function (it) {
       var key = it.stage;
@@ -226,10 +277,12 @@
     s += groundItem ? groundBackdrop(groundItem.stage) : '<rect width="320" height="240" fill="#05070d"/><ellipse cx="160" cy="198" rx="110" ry="16" fill="#0d1420"/>';
     field.forEach(function (it) { s += overlay(it.stage); });
     pieces.forEach(function (it) { s += overlay(it.stage); });
-    var fig = sparkFigure();
+    var fig = keeper ? sparkFigure() : sampleFigure(sampleItem || wornItems[wornItems.length - 1]);
     if (fig) {
-      // The keeper's own Spark: the wrap's petals ring it from
-      // behind, and the goods ride on its body by the map above.
+      // A Spark stands on the stage — the keeper's own, or a
+      // sample wearing the goods as an example: the wrap's
+      // petals ring it from behind, and the goods ride on its
+      // body by the map above.
       if (look && wrapKey !== "wrap-spiral") s += petalRing(NEW_BODY.cx, NEW_BODY.cy, look.len, look.fill, 13);
       s += fig;
       s += '<g transform="' + bodyTransform() + '">';
@@ -239,15 +292,13 @@
       if (wrapItem) s += tag(196, 158);
       s += "</g>";
     } else {
-      // No Spark record on this device: the goods stand as
-      // THEMSELVES — each drawn in its own stage place, the
-      // wrap's petals as the wrap's own ring — and never on a
-      // placeholder figure (Aaron, Nov 28, 2026: goods are
-      // shown on the actual Spark a keeper has, or as
-      // themselves; a generic figure standing in as "the
-      // Spark" is a stand-in, and the stall is where that
-      // matters most). Bring a Spark by passport and the same
-      // goods stand on it, by the branch above.
+      // No figure could be grown at all — neither the keeper's
+      // Spark nor a sample (a core failure, not a state the page
+      // expects): the goods stand as THEMSELVES, each drawn in
+      // its own stage place, the wrap's petals as the wrap's own
+      // ring — never on a placeholder figure. Bring a Spark by
+      // passport and the same goods stand on it, by the branch
+      // above.
       body.forEach(function (it) { s += overlay(it.stage); });
       var petalFill = "#d99545", petalLen = 30;
       if (wrapKey === "wrap-hearth") { petalFill = "#b85c2a"; petalLen = 24; }
@@ -268,13 +319,16 @@
   }
   function drawStage() {
     var items = wornItems();
-    var label = keeper ? keeper.name + " on the stall stage, wearing the goods you have tapped" : "The stall stage, with the goods you have tapped drawn as themselves";
-    stageEl.innerHTML = figureSVG(items, label);
+    var label = keeper ? keeper.name + " on the stall stage, wearing the goods you have tapped" : "The stall stage: the goods you have tapped, worn by a sample Spark — a sample, not your own Spark";
+    var sampleItem = lastStoodId && wornIds[lastStoodId] ? itemsById[lastStoodId] : items[items.length - 1];
+    stageEl.innerHTML = figureSVG(items, label, sampleItem);
     var names = items.map(function (it) { return it.name; });
     if (names.length) {
-      noteEl.textContent = (keeper ? "On " + keeper.name + " now: " : "On the stage now: ") + names.join(" · ") + ". Every bought good carries its brass tag.";
+      noteEl.textContent = keeper
+        ? "On " + keeper.name + " now: " + names.join(" · ") + ". Every bought good carries its brass tag."
+        : "On a sample Spark now: " + names.join(" · ") + ". Sample Sparks wear them here — yours will wear them its own way.";
     } else {
-      noteEl.textContent = keeper ? "This is " + keeper.name + ", your own Spark. Tap a good on a shelf and it stands here, tag and all." : "Tap a good on a shelf and it stands here, drawn as itself, tag and all. When your Spark stands here, the goods stand on it.";
+      noteEl.textContent = keeper ? "This is " + keeper.name + ", your own Spark. Tap a good on a shelf and it stands here, tag and all." : "Sample Sparks wear them here — yours will wear them its own way. Tap a good on a shelf and it stands on a sample Spark, tag and all.";
     }
   }
 
@@ -343,6 +397,7 @@
         });
       }
       wornIds[id] = true;
+      lastStoodId = id;
     }
     syncTiles();
     drawStage();
@@ -393,7 +448,7 @@
     if (!it || !detailEl) return;
     detailItem = it;
     lastDetailBtn = btn || null;
-    detailEl.querySelector(".stall-detail-art").innerHTML = figureSVG([it], keeper ? it.name + ", shown on " + keeper.name + " in full" : it.name + ", drawn as itself, in full");
+    detailEl.querySelector(".stall-detail-art").innerHTML = figureSVG([it], keeper ? it.name + ", shown on " + keeper.name + " in full" : it.name + ", shown on a sample Spark, in full", it);
     detailEl.querySelector("#stall-detail-name").textContent = it.name;
     detailEl.querySelector(".stall-detail-price").textContent = priceLine(it) + (it.category === "game" ? " · a SPARK! game good" : "");
     var d = it.detail || {};
@@ -465,7 +520,7 @@
         var stamp = tileStamp(it);
         html += '<div class="stall-tile" data-tile="' + it.id + '">' +
           '<button type="button" class="stall-tile-wear" data-item="' + it.id + '" aria-pressed="false">' +
-          '<span class="stall-tile-art">' + figureSVG([it], keeper ? it.name + ", shown on " + keeper.name : it.name + ", drawn as itself") + "</span>" +
+          '<span class="stall-tile-art">' + figureSVG([it], keeper ? it.name + ", shown on " + keeper.name : it.name + ", shown on a sample Spark", it) + "</span>" +
           '<span class="stall-tile-name">' + it.name + "</span>" +
           '<span class="stall-tile-price">' + tilePrice(it) + "</span>" +
           (stamp ? '<span class="stall-tile-stamp">' + stamp + "</span>" : "") +

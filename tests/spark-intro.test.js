@@ -82,7 +82,7 @@ test("the quick tour is quick: six stops, each a thing the Spark does, each anim
   assert.match(intro, /You are standing in Moon/);
   assert.match(intro, /sphereSceneSVG/);
   assert.match(intro, /Cards are found by doing the work/);
-  assert.match(intro, /Their Home, and the Hearth/);
+  assert.match(intro, /I have a home — the Hearth —/);
   for (const anim of ["speak", "point", "travel", "delight", "breathe", "kindle"]) {
     assert.ok(intro.includes(`anim: "${anim}"`), `the quick tour has an ${anim} stop`);
     assert.match(introCss, new RegExp(`anim-${anim}`), `the ${anim} animation exists`);

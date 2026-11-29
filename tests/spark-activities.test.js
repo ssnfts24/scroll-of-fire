@@ -315,7 +315,7 @@ test("the Spark is never gendered in any copy this slice writes", () => {
   }
   lines.push(Activities.portraitFromRecords([]).line);
   const text = lines.join(" ");
-  assert.ok(!/\b(she|her|hers|he|him|his)\b/i.test(text.replace(/Their Home/g, "").replace(/the Spark has/g, "")), "no gendered pronoun for the Spark");
+  assert.ok(!/\b(she|her|hers|he|him|his)\b/i.test(text.replace(/the Hearth/g, "").replace(/the Spark has/g, "")), "no gendered pronoun for the Spark");
 });
 
 test("the story layer lazy-loads the module for episodes; no page carries it statically", () => {
@@ -329,8 +329,8 @@ test("the story layer lazy-loads the module for episodes; no page carries it sta
       `${chapter.page} carries no static tag — the lazy load keeps its weight budget`);
   }
   const home = read("docs/assets/js/spark-home-world.js");
-  assert.ok(home.includes("SparkActivities.foldWatches"), "Their Home folds the watch records into the story corner");
-  assert.ok(home.includes("SparkActivities.portraitFromRecords"), "Their Home reads the portrait of keeping");
+  assert.ok(home.includes("SparkActivities.foldWatches"), "The Hearth folds the watch records into the story corner");
+  assert.ok(home.includes("SparkActivities.portraitFromRecords"), "The Hearth reads the portrait of keeping");
   assert.ok(home.includes("storyCorner"), "the story corner stands in the home model");
 });
 

@@ -139,15 +139,12 @@
 
     <section class="install-step-block" aria-labelledby="android-h">
       <h2 id="android-h">Android — Chrome</h2>
-      <button type="button" class="install-button" id="install-app-button" hidden>
-        Install the Codex
-      </button>
-      <p id="install-result" role="status"></p>
+      <p>Installing lives in Chrome's own menu — this page never pops
+        an install offer of its own.</p>
       <details>
       <summary>Show the Android steps</summary>
       <ol>
-        <li>Tap <strong>Install the Codex</strong> above, if the button is lit.</li>
-        <li>Or open Chrome's <strong>⋮ menu</strong> and tap
+        <li>Open Chrome's <strong>⋮ menu</strong> and tap
           <strong>Install app</strong> (older Chrome says
           <strong>Add to Home screen</strong>).</li>
         <li>Tap <strong>Install</strong>. The Codex appears with your other apps.</li>
@@ -193,37 +190,16 @@
   <script>
     (function () {
       "use strict";
+      /* Aaron, Nov 29, 2026: "Remove the pop up web download." This
+       * page carries no install prompt machinery at all — no
+       * beforeinstallprompt capture, no prompt() call, no install
+       * banner. Installing stays where it belongs: the browser's
+       * own menu, by the steps above. The only script left here
+       * notices when the page is already running installed. */
       var standing = document.getElementById("install-standing");
-      var button = document.getElementById("install-app-button");
-      var result = document.getElementById("install-result");
       var standalone = window.matchMedia("(display-mode: standalone)").matches ||
         window.navigator.standalone === true;
       if (standalone && standing) standing.hidden = false;
-      var deferred = null;
-      window.addEventListener("beforeinstallprompt", function (event) {
-        event.preventDefault();
-        deferred = event;
-        if (button && !standalone) button.hidden = false;
-      });
-      if (button) {
-        button.addEventListener("click", function () {
-          if (!deferred) return;
-          deferred.prompt();
-          deferred.userChoice.then(function (choice) {
-            if (result) {
-              result.textContent = choice.outcome === "accepted"
-                ? "Done — look for the Codex on your home screen."
-                : "No hurry — the button stays here, and the menu road above works whenever you're ready.";
-            }
-            deferred = null;
-            button.hidden = true;
-          });
-        });
-      }
-      window.addEventListener("appinstalled", function () {
-        if (result) result.textContent = "Done — look for the Codex on your home screen.";
-        if (button) button.hidden = true;
-      });
     })();
   </script>
   <script defer src="assets/js/living-ui.js?v=20261117-1"></script>

@@ -363,7 +363,7 @@
      * but home is the place the keeper saw it leave, and
      * that is where it glides back to. */
     roam.home = cornerPoint();
-    placeRoam(roam, roam.home, true);
+    placeRoam(roam, roam.home, true, { ceil: 4 });
     window.requestAnimationFrame(() => el.classList.add("is-here"));
     return roam;
   }
@@ -376,7 +376,10 @@
    * floor reserve: the house's rooms carry their own fixed
    * bars along the bottom (the homepage's rail, the Sphere's
    * tabs), and the Spark stands above them, never on them;
-   * only the glide home may settle to the very corner. */
+   * only the glide home may settle to the very corner. It
+   * keeps a ceiling reserve too (Nov 29, 2026): the fixed
+   * travel bar along the top is measured live, and no
+   * stop's words may stand over it. */
   /* The figure's centre within the cluster, measured from
    * the live layout — never reckoned from the cluster's
    * size, because the speech grows after the Spark first
@@ -393,6 +396,20 @@
     };
   }
 
+  /* The ceiling reserve, the floor reserve's mirror: the
+   * height of the page's fixed top bar (the travel bar),
+   * measured live, plus a breath. A stop's speech may
+   * never stand over the bar — Aaron's phone, Nov 29,
+   * 2026: the Spark's words over the nav row. Where no
+   * bar stands, the old 4px edge holds. */
+  function topReserve() {
+    const nav = document.querySelector(".living-nav");
+    if (!nav) return 4;
+    const r = nav.getBoundingClientRect();
+    if (!r.height || r.top > 0 || r.bottom <= 0) return 4;
+    return Math.ceil(r.bottom) + 8;
+  }
+
   /* Where the cluster would stand if its figure-centre
    * were put on the point: the box it would occupy, and
    * which side its speech would take. placeRoam applies
@@ -405,7 +422,8 @@
     const h = el.offsetHeight || 170;
     const fig = figureOffset(roam);
     const floor = opts && opts.floor != null ? opts.floor : vh - 4;
-    const y = Math.max(4, Math.min(point.y - fig.dy, floor - h));
+    const ceil = opts && opts.ceil != null ? opts.ceil : topReserve();
+    const y = Math.max(ceil, Math.min(point.y - fig.dy, floor - h));
     /* The Spark can stand with its words on either side of
      * it, and on a phone's width the two stands land its
      * figure in different places. It takes the stand that
@@ -515,7 +533,7 @@
     if (roam.gone) return;
     roam.gone = true;
     stopSpeaking();
-    placeRoam(roam, roam.home || cornerPoint());
+    placeRoam(roam, roam.home || cornerPoint(), false, { ceil: 4 });
     roam.el.classList.add("is-leaving");
     window.setTimeout(() => {
       roam.el.remove();
@@ -736,7 +754,7 @@
       },
       {
         anim: "breathe", who: name, place: stagePoint(0.68, 0.44),
-        text: `I have a home — Their Home, and the Hearth — and shelves of things I can wear and carry. What I wear, you will see me wearing, here and everywhere.`
+        text: `I have a home — the Hearth — and shelves of things I can wear and carry. What I wear, you will see me wearing, here and everywhere.`
       },
       {
         anim: "kindle", who: name, final: true, place: stagePoint(0.5, 0.4),
@@ -794,7 +812,7 @@
   const PAGE_TOURS = {
     "companions.html": (ctx) => [
       { anim: "kindle", speak: true, target: "#spark-companion",
-        text: `This is Their Home — the room where I live on the site. My name, my kind, and the day I was born from all stand here.` },
+        text: `This is the Hearth — the room where I live on the site. My name, my kind, and the day I was born from all stand here.` },
       { anim: "point", target: "#spark-big-art",
         text: `This is me, drawn from my seed alone. No two Sparks are drawn alike, and this drawing is mine on every page and every device.` },
       { anim: "breathe",

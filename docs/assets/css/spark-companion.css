@@ -1461,12 +1461,22 @@
 /* ---- the passport and the page's own play (Nov 22, 2026) ---- */
 
 /* A line the Spark speaks on this page — under its picture,
- * never blocking anything. */
+ * never blocking anything. It wears the one speech treatment
+ * (spark-speech.css carries it board-wide; Aaron, Nov 29,
+ * 2026): upright words in warm ink at reading weight, over
+ * the soft pool of shadow — never a dim italic aside. */
 .spark-speech {
   min-height: 1.2em;
   margin: 6px 0 0;
-  font-style: italic;
-  color: var(--spark-dim);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 1.02rem;
+  line-height: 1.58;
+  color: var(--spark-ink);
+  text-shadow:
+    0 1px 8px rgba(5, 8, 16, 0.95),
+    0 0 3px rgba(5, 8, 16, 0.95),
+    0 2px 22px rgba(5, 8, 16, 0.85);
 }
 
 /* The pictures answer a tap; the cursor says so. */
