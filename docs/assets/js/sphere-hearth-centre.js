@@ -1531,7 +1531,12 @@
     };
 
     const armArrival = () => {
-      if (!String(root.location?.hash || "").includes("hearth-centre")) return;
+      // Arrival is signalled by the visit parameter (the
+      // Companions doors) or by the hash (the mark the visit
+      // itself leaves in the address on entry).
+      const arrived = String(root.location?.hash || "").includes("hearth-centre")
+        || String(root.location?.search || "").includes("visit=hearth-centre");
+      if (!arrived) return;
       state.centreActive = true; // the extension enters on mount
       let tries = 0;
       const timer = root.setInterval(() => {
