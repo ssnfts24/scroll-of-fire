@@ -1,0 +1,128 @@
+/* The Hearth at the Centre of the Sphere (Nov 29, 2026).
+   The visit's page layer: a light corner control on the stage
+   (the Uncovered Sphere law — nothing here covers the Sphere;
+   the control sits at the edge, translucent, and the Hearth
+   place panel docks BELOW the stage, never on it), and the
+   Hearth place itself: the inner world's room, shown while
+   the keeper stands at the centre. */
+
+/* While the keeper stands at the centre, the page-layer Spark
+   inhabitant yields: the Spark at the heart is the keeper's
+   Spark, and it never stands twice. */
+html.hearth-centre-active [data-inhabitant-driven="1"] {
+  display: none !important;
+}
+
+.hearth-centre-controls {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 6;
+  display: flex;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.hearth-centre-btn {
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid rgba(255, 202, 122, 0.55);
+  background: rgba(14, 12, 24, 0.62);
+  color: #ffe9c4;
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
+  font: 600 0.82rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+}
+
+.hearth-centre-btn:hover,
+.hearth-centre-btn:focus-visible {
+  background: rgba(46, 32, 12, 0.78);
+  outline: 2px solid rgba(255, 215, 0, 0.65);
+  outline-offset: 1px;
+}
+
+/* The Hearth place: docked below the stage in the page flow.
+   It is the hub of the inner world — from here the keeper
+   goes out to everything the Hearth ties into. */
+.hearth-centre-place {
+  margin: 1rem auto 0;
+  max-width: 44rem;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid rgba(201, 151, 63, 0.45);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(38, 26, 12, 0.92), rgba(18, 14, 10, 0.94));
+  color: #f3e6cf;
+}
+
+.hearth-centre-place h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.03em;
+  color: #ffd98f;
+}
+
+.hearth-centre-place p {
+  margin: 0.3rem 0;
+  line-height: 1.45;
+}
+
+.hearth-centre-doors {
+  list-style: none;
+  margin: 0.8rem 0 0.4rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.hearth-centre-doors a,
+.hearth-centre-doors .hearth-door-soon {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgba(255, 202, 122, 0.35);
+  border-radius: 10px;
+  background: rgba(255, 224, 160, 0.06);
+  color: #ffe9c4;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hearth-centre-doors a:hover,
+.hearth-centre-doors a:focus-visible {
+  background: rgba(255, 224, 160, 0.14);
+  outline: 2px solid rgba(255, 215, 0, 0.6);
+  outline-offset: 1px;
+}
+
+.hearth-centre-doors .hearth-door-note {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+.hearth-centre-doors .hearth-door-soon {
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+.hearth-centre-exit {
+  margin-top: 0.7rem;
+}
+
+@media (max-width: 480px) {
+  .hearth-centre-controls {
+    right: 0.45rem;
+    bottom: 0.45rem;
+  }
+  .hearth-centre-btn {
+    padding: 0.38rem 0.7rem;
+    font-size: 0.78rem;
+  }
+  .hearth-centre-place {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
+}

@@ -140,3 +140,76 @@ test("P1: choosing another view (setMode) ends centre mode and restores shipped 
   cam.resize(800, 1000);
   assert.ok(cam.getState().dist > 3.0, "the shipped stand-back stands again");
 });
+
+/* ── The centre extension: record truth ────────────────────── */
+
+const centre = require("../docs/assets/js/sphere-hearth-centre.js");
+
+test("centre: colour parsing keeps the companion palette true (the #413 lesson)", () => {
+  assert.equal(centre.colorHexFor("hsl(206 78% 62%)"), 0x53a8ea);
+  assert.equal(centre.colorHexFor("#e8a34c"), 0xe8a34c);
+  assert.equal(centre.colorHexFor("nonsense", 0x123456), 0x123456);
+});
+
+test("centre: no record — the room holds no Spark and the ember bed is bare", () => {
+  const room = centre.roomContentsFor({ sparkRecord: null, wholeRecord: null });
+  assert.equal(room.hasSpark, false);
+  assert.equal(room.embers.count, 0);
+  assert.equal(room.embers.bare, true);
+  assert.equal(room.embers.reason, "no-record");
+  assert.equal(room.firstCardId, null);
+  assert.deepEqual([...room.cards], []);
+  assert.deepEqual([...room.honours], []);
+  assert.deepEqual([...room.goods], []);
+});
+
+test("centre: embers are the shown year's witnessed days; another year stands bare", () => {
+  const record = { seed: "x", daysSeen: [300, 5, 5, 92, 999, -1, 92], practiceDays: [92] };
+  const room = centre.roomContentsFor({
+    sparkRecord: record, wholeRecord: null, genesisPd: 5, shownYear: 2, recordYear: 2,
+  });
+  assert.deepEqual([...room.embers.days], [5, 92, 300], "valid, de-duplicated, in day order");
+  assert.deepEqual([...room.embers.gilded], [5, 92], "practice days and the birth day burn gold");
+  const other = centre.roomContentsFor({
+    sparkRecord: record, wholeRecord: null, genesisPd: 5, shownYear: 1, recordYear: 2,
+  });
+  assert.equal(other.embers.count, 0);
+  assert.equal(other.embers.reason, "other-year");
+});
+
+test("centre: the room is the Whole Record — First Card first, origins kept", () => {
+  const whole = {
+    cards: { "first-card": "earned", "moon-card": "earned" },
+    goods: { "the-wayfarers-lantern": "purchased", "ember-stone": "earned" },
+    honours: ["ember-cap", "hearth-glow"],
+    wardrobe: { "dawn-wrap": "gifted" },
+  };
+  const room = centre.roomContentsFor({ sparkRecord: { seed: "x", daysSeen: [] }, wholeRecord: whole });
+  assert.equal(room.firstCardId, "first-card", "Whole Record order: the First Card first");
+  assert.deepEqual([...room.cards], ["first-card", "moon-card"]);
+  assert.deepEqual(room.goods.map((g) => `${g.id}:${g.origin}`),
+    ["the-wayfarers-lantern:purchased", "ember-stone:earned"]);
+  assert.deepEqual([...room.honours], ["ember-cap", "hearth-glow"]);
+  assert.deepEqual([...room.wardrobe], ["dawn-wrap"]);
+});
+
+test("centre: the Moon tint follows the shown Moon's element", () => {
+  const moons = [{ element: "Fire" }, { element: "Water" }];
+  assert.equal(centre.moonElementFor(2, moons), "Water");
+  assert.notEqual(centre.moonTintHex(1, moons), centre.moonTintHex(2, moons));
+  assert.equal(centre.moonTintHex(9, moons), centre.COLORS.centerGlow, "unknown Moon — the held light stands");
+});
+
+test("centre: source pins — the extension writes nothing and the shell carries it once", () => {
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(!/\.setItem\s*\(/.test(src), "no storage writes");
+  assert.ok(!/recordVisit|writeStored|writeHome/.test(src), "no record writers are called");
+  assert.ok(!/PointLight/.test(src), "zero added dynamic lights");
+  assert.ok(/new THREE\.Points\(/.test(src), "embers are one point draw");
+  const shell = fs.readFileSync(path.join(root, "docs/living-time-sphere.html"), "utf8");
+  assert.equal(shell.split("sphere-hearth-centre.js").length - 1, 1,
+    "P3: exactly one added shell line loads the centre module");
+  assert.ok(/hearth-centre-active \[data-inhabitant-driven="1"\]/.test(
+    fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8")),
+    "the page-layer Spark yields while the keeper stands at the centre");
+});
