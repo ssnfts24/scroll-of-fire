@@ -81,6 +81,38 @@ const DEFINITIONAL_URLS = new Set([
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html"
 ]);
 
+/*
+ * Is this URL a page whose job is to define things? The listed
+ * pages, and the Theory Hub's chapter pages: the hub heads the
+ * system, but the definitions themselves live in its chapters —
+ * each chapter exists to define the system it names. Used by
+ * the direct read's candidacy (guide-corpus.mjs): a routing
+ * set that stops at the hub reads the map and never the country.
+ */
+export function isDefinitionalUrl(url) {
+  if (!url) return false;
+  const page = String(url).split("#")[0];
+  if (DEFINITIONAL_URLS.has(page)) return true;
+  return page.startsWith("theory/");
+}
+
+/*
+ * Does a page's own title name the question's subject? The same
+ * thresholds definitionalWeight's title rule uses: every subject
+ * token in the title, or at least two of them. This is the
+ * record's own signpost that a page is the one that defines the
+ * thing asked about — "13 Moons Theory" for the 13 Moons
+ * question — as opposed to a page that merely carries the
+ * subject in its body.
+ */
+export function titleNamesSubject(title, analysis) {
+  const subjectTokens = analysis.subjectTokens || [];
+  if (!subjectTokens.length) return false;
+  const titleTokens = new Set(tokenizeLoose(title || ""));
+  const hits = subjectTokens.filter(token => titleTokens.has(token)).length;
+  return hits === subjectTokens.length || hits >= 2;
+}
+
 const DEFINITIONAL_AREA_BOOST = { lexicon: 1.25, claims: 1.15, atlas: 1.1 };
 
 export function analyzeQuestion(core, question) {

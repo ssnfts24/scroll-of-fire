@@ -28,7 +28,9 @@ import {
   buildVocabulary,
   definitionalWeight,
   expansionPhrases,
-  headingPhrases
+  headingPhrases,
+  isDefinitionalUrl,
+  titleNamesSubject
 } from "./guide-passages.mjs";
 
 const CALENDAR_FILES = [
@@ -343,12 +345,6 @@ export function buildCorpus({ modules, manifest, shards, claims }) {
        * direct read's window outranks the seated one, it takes
        * the seat — the defining page speaks with its definition,
        * not with whatever window the ranking happened to crown. */
-      const presentAt = new Map(
-        passages.map((passage, index) => [
-          String(passage.url || "").split("#")[0],
-          index
-        ])
-      );
       /* Every defining page is read whole: since the index began
        * chunking pages into passages, the definition may live in
        * any of the page's passages, not only its first — the
@@ -362,8 +358,27 @@ export function buildCorpus({ modules, manifest, shards, claims }) {
        * question, the Ledger for the Year Gate. The read still
        * happens for every defining page; only the extra seats are
        * rationed, and they go to the strongest definitions. */
+      /* The pages read directly: the listed definitional pages,
+       * plus a Theory Hub chapter when the chapter's own title
+       * names the question's subject — the record's signpost
+       * that this page is the one that defines the thing asked
+       * about. Chapters that merely carry the subject in their
+       * bodies stay with the ranking: reading every chapter for
+       * every question floods the seats the ration guards. */
+      const definitionalPages = [...DEFINITIONAL_URLS];
+      for (const doc of index.docs) {
+        if (
+          doc.a === "pages" &&
+          doc.g &&
+          isDefinitionalUrl(doc.g) &&
+          !definitionalPages.includes(doc.g) &&
+          titleNamesSubject(doc.t, analysis)
+        ) {
+          definitionalPages.push(doc.g);
+        }
+      }
       const directReads = [];
-      for (const url of DEFINITIONAL_URLS) {
+      for (const url of definitionalPages) {
         const pageDocs = index.docs.filter(
           candidate => candidate.a === "pages" && (candidate.g === url || candidate.u === url)
         );
@@ -388,19 +403,32 @@ export function buildCorpus({ modules, manifest, shards, claims }) {
       directReads.sort((a, b) => b.candidate.quality - a.candidate.quality);
       let newSeats = 0;
       for (const { page, candidate } of directReads) {
-        const seatedAt = presentAt.get(page);
-        if (seatedAt === undefined) {
+        /* A page can hold more than one seat: two of its groups
+         * ranked, or a cross-area namesake joined it. The page
+         * map above names only the last of them, and the seat
+         * that carries the candidate's own passage is the one
+         * the upgrade belongs to — a twin seat is the same page
+         * answering twice, not a stranger whose URL clashes.
+         * (Before this, a twice-seated page could never be
+         * upgraded at all: the map named its weakest seat, and
+         * the twin's identical URL read as a clash.) */
+        const seatIndexes = passages
+          .map((passage, index) =>
+            String(passage.url || "").split("#")[0] === page ? index : -1
+          )
+          .filter(index => index >= 0);
+        if (!seatIndexes.length) {
           if (newSeats >= 2) continue;
           newSeats += 1;
-          presentAt.set(page, passages.length);
           passages.push(candidate);
-        } else if (
-          candidate.quality > passages[seatedAt].quality &&
-          !passages.some(
-            (passage, index) => index !== seatedAt && passage.url === candidate.url
-          )
-        ) {
-          passages[seatedAt] = candidate;
+          continue;
+        }
+        const ownSeat = seatIndexes.find(
+          index => passages[index].url === candidate.url
+        );
+        const target = ownSeat !== undefined ? ownSeat : seatIndexes[seatIndexes.length - 1];
+        if (candidate.quality > passages[target].quality) {
+          passages[target] = candidate;
         }
       }
     }
