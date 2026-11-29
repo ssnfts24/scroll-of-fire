@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2606,
-    "bytes": 1303085434,
+    "bytes": 1303097105,
     "byGroup": {
       "tooling": 383,
       "manuscript": 17,
@@ -44,8 +44,8 @@
     },
     "byExamination": {
       "inventoried-only": 2452,
-      "parser-unavailable": 16,
-      "text-extracted": 39,
+      "text-extracted": 54,
+      "no-text-layer-needs-visual-review": 1,
       "archive-listed": 2,
       "structurally-audited": 97
     }
@@ -356,10 +356,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 192,
+        "words": 33734,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260307003018+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -418,10 +426,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 4,
+        "words": 524,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318162939+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "1_Codex_of_Reality/Codex_of_Life_Scroll_FULL.docx"
@@ -579,10 +595,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 55,
+        "words": 5079,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163211+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "1_Codex_of_Reality/Living Laws.docx"
@@ -657,10 +681,15 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 182,
+        "words": 55224,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {}
       }
     },
     {
@@ -684,10 +713,15 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Editorial and publication review.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 187,
+        "words": 33540,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {}
       }
     },
     {
@@ -1106,10 +1140,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 2,
+        "words": 602,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163230+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/Master_Proof_Scroll_Updated.docx"
@@ -1227,10 +1269,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 3,
+        "words": 331,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163347+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/Scroll_of_Convergence.docx"
@@ -1317,10 +1367,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 2,
+        "words": 443,
+        "hebrew": true,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163433+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/The_Journey_Scroll.docx",
@@ -1447,10 +1505,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 333,
+        "words": 82978,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318162655+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/🌌 Ahmein — The Final Seal, Becoming Will.docx"
@@ -1512,10 +1578,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 266,
+        "words": 56295,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318162820+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/🜂 888 — The Architect of Becoming.docx"
@@ -1577,10 +1651,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Preserve; review for personal content before any publication.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 256,
+        "words": 56914,
+        "hebrew": true,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318162852+00'00'",
+          "Creator": "Microsoft Word"
+        }
       },
       "variants": [
         "2_Witness_Scrolls/🜄 Ainos — The Witness of Echoes.docx"
@@ -1607,10 +1689,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 4,
+        "words": 533,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318162909+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -1682,10 +1772,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 5,
+        "words": 712,
+        "hebrew": false,
+        "greek": true,
+        "metadata": {
+          "CreationDate": "D:20260318163040+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -1861,10 +1959,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 29,
+        "words": 2732,
+        "hebrew": true,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163419+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -1888,10 +1994,18 @@
         "evidence": "not-started",
         "functionality": "not-validated"
       },
-      "examination": "parser-unavailable",
+      "examination": "text-extracted",
       "nextAction": "Separate engineering from interpretation (R2-05).",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "text-extracted",
+        "pages": 1,
+        "words": 158,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20260318163401+00'00'",
+          "Creator": "Microsoft Word"
+        }
       }
     },
     {
@@ -2697,10 +2811,18 @@
         "evidence": "not-started",
         "functionality": "not-started"
       },
-      "examination": "parser-unavailable",
+      "examination": "no-text-layer-needs-visual-review",
       "nextAction": "Visual review for personal imagery.",
       "extract": {
-        "status": "parser-unavailable"
+        "status": "no-text-layer",
+        "pages": 1,
+        "words": 0,
+        "hebrew": false,
+        "greek": false,
+        "metadata": {
+          "CreationDate": "D:20250621000923",
+          "Producer": "PyFPDF 1.7.2 http://pyfpdf.googlecode.com/"
+        }
       }
     },
     {
@@ -8324,8 +8446,8 @@
       "path": "docs/assets/data/codex-updates.json",
       "title": "codex-updates.json",
       "format": "json",
-      "bytes": 220903,
-      "sha256": "5b27de2000b0b202593ab1caa8717467ba2cfae76a5e527d7ec9182ce192afcd",
+      "bytes": 226019,
+      "sha256": "6d1b42210dacd1bf4286fe1e8c1eed53f5549bfb36247fd6c2479430358fbef6",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -8468,8 +8590,8 @@
       "path": "docs/assets/data/link-graph.json",
       "title": "link-graph.json",
       "format": "json",
-      "bytes": 462940,
-      "sha256": "f9dd8c0008536ab5644aa37ce3b06ac08e3236194aeef016dbb0a5d778ff4c4f",
+      "bytes": 463016,
+      "sha256": "ccb0ba9adeb5bcce664afc507b6752372ec2f21b60d74f6e77fec695781eec7a",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -8564,8 +8686,8 @@
       "path": "docs/assets/data/page-registry.json",
       "title": "page-registry.json",
       "format": "json",
-      "bytes": 471049,
-      "sha256": "3ab651686f564f1682ebde06b4028edd71d3741203de63bd210a7e1062a62c58",
+      "bytes": 471074,
+      "sha256": "eb552ab41151a61a4cc831d7c3a6e88f95bd7f8eebcfdc0b00e726e0980b9b8e",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24815,7 +24937,7 @@
       "title": "manifest.json",
       "format": "json",
       "bytes": 2917,
-      "sha256": "88d9a078e42d46800a66b56dd6c2e29a8cfb53441c7c0bf86ac215ed976738ce",
+      "sha256": "4252235ec6595bc045dfda92c5cfb0bc3ed72c78759a287c2ec5a2f0b18dc1b3",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -24838,8 +24960,8 @@
       "path": "docs/assets/search/pages.json",
       "title": "pages.json",
       "format": "json",
-      "bytes": 1698043,
-      "sha256": "56dd6cf24268e0adda7701b79a19bfae4cd5c526edcec1b14f50459ed42c73df",
+      "bytes": 1700974,
+      "sha256": "69b9654ea72e5a43a3f34624b4c32bb29d454261cff2c57d246dfa5cd979a4d2",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -25882,8 +26004,8 @@
       "path": "docs/index.html",
       "title": "Homepage",
       "format": "html",
-      "bytes": 143349,
-      "sha256": "b68386558b59f9b44179a1fc4541f4ccd9d3756cc647c28123ffd328876789ec",
+      "bytes": 143401,
+      "sha256": "d70e4eedf8395ef383c2d0b837ee6eb1802f1478caa3572fd492a6d85ab23b6e",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -53648,8 +53770,8 @@
       "path": "docs/witness.html",
       "title": "Witness",
       "format": "html",
-      "bytes": 77187,
-      "sha256": "37749bad5064f05eff1f675504548ceed2a092c1640e7f94df7aa87f27639ce6",
+      "bytes": 80046,
+      "sha256": "6976a1fed844b626dbef5fa48dc0526fb7f4adf98fba01e643061c5e2ebe24cd",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
@@ -55692,8 +55814,8 @@
       "path": "site-audit/DISCOVERABILITY_REPORT.md",
       "title": "DISCOVERABILITY_REPORT.md",
       "format": "md",
-      "bytes": 23891,
-      "sha256": "3735ce644ceed5791f058ac655e1ef8a5f94b3ca64ad69252b66371bbdc1ff44",
+      "bytes": 23873,
+      "sha256": "ae841de8d086272fe2c40fe5c99e34d7f5631b3dd4ae7b7acf1b7d2029e3cfdd",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -56028,8 +56150,8 @@
       "path": "site-audit/site-master-inventory.json",
       "title": "site-master-inventory.json",
       "format": "json",
-      "bytes": 749819,
-      "sha256": "7c82700d6d26634b59f91b665d60e85db83aa21f60521cf4e427c8480b6b6e8e",
+      "bytes": 749798,
+      "sha256": "7bdbc49cf59fafd5aecfa1c108e3bd88e98dc108a0711b7dc97f1b5399e32308",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -57372,8 +57494,8 @@
       "path": "tests/episode-library.test.js",
       "title": "episode-library.test.js",
       "format": "js",
-      "bytes": 20988,
-      "sha256": "020759fdceb70d2f0d74c4876ffa5547c3035ab8aef52be148f31b053918fcbb",
+      "bytes": 21458,
+      "sha256": "eade893381f55175833d741bb382b0b765921c006c3d79e46a72b12c3ab5818e",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -57516,8 +57638,8 @@
       "path": "tests/front-door-surfaces.test.js",
       "title": "front-door-surfaces.test.js",
       "format": "js",
-      "bytes": 5472,
-      "sha256": "64309d108e19ef874ad11ff0d172e1fe6f468432b6d29f3756c3dfa8725e7e0a",
+      "bytes": 5470,
+      "sha256": "519f81ec4691e652081ff1c4a4b8aa2c8be9ebbc7894944ae6d24bd4b21bc438",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -58260,8 +58382,8 @@
       "path": "tests/living-entry.test.js",
       "title": "living-entry.test.js",
       "format": "js",
-      "bytes": 12680,
-      "sha256": "196beb7d97c5a1e6063adcd2a734324aa8af5422b325b2471ca469f96f5b57d9",
+      "bytes": 12673,
+      "sha256": "b97a176a5f2dada727a9215b51e260375ae9c9f74aa340517a058473f3466db7",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
@@ -62964,8 +63086,8 @@
       "path": "tests/story-map-sphere-link.test.js",
       "title": "story-map-sphere-link.test.js",
       "format": "js",
-      "bytes": 27733,
-      "sha256": "5f4bd4fed574e8453afe688cc94e1bc10ae21775919c12d9257143fa939291dd",
+      "bytes": 27923,
+      "sha256": "c2bce23e53122a8b897190488813aaa922198623a535c816baefbaed5348188a",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
