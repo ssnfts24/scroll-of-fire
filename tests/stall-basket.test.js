@@ -383,7 +383,10 @@ async function runStall(opts) {
   const buyRow = (id) =>
     section.querySelectorAll("[data-buy-row]")
       .find((el) => el.getAttribute("data-buy-row") === id);
-  return { section, listEl, bar, click, buyRow, calls, local, session };
+  /* The words a keeper reads in an element whose innerHTML the
+   * page sets (the harness keeps textContent separate). */
+  const words = (el) => (el ? el.innerHTML.replace(/<[^>]+>/g, "") : "");
+  return { section, listEl, bar, click, buyRow, words, calls, local, session };
 }
 
 const readJson = (storage, key) => {
@@ -396,11 +399,11 @@ test("page: every card stands in its buy state", async () => {
   local.setItem(SHELF_KEY, JSON.stringify([
     { itemId: heirloom.id, obtained: "purchased", chainHash: "abc1234" },
   ]));
-  const { buyRow } = await runStall({ local });
-  assert.match(buyRow(pocket.id).innerHTML, /Add to basket — \$2/);
-  assert.match(buyRow(pocket.id).innerHTML, /Add to basket — 20 Embers/,
+  const { buyRow, words } = await runStall({ local });
+  assert.match(words(buyRow(pocket.id)), /Add to basket — \$2/);
+  assert.match(words(buyRow(pocket.id)), /Add to basket — 20 Embers/,
     "a good priced in Embers offers the Ember add too");
-  assert.match(buyRow(keeperBand.id).innerHTML, /Add to basket — \$7/);
+  assert.match(words(buyRow(keeperBand.id)), /Add to basket — \$7/);
   assert.match(buyRow(heirloom.id).innerHTML, /Yours — written in your Spark's record/);
   assert.ok(!/data-add/.test(buyRow(heirloom.id).innerHTML),
     "an owned good offers no buy");
@@ -413,7 +416,7 @@ test("page: the detail view carries the same states and the plain buying words",
   const { section, click } = await runStall({});
   click({ "data-detail": pocket.id });
   const wrap = section.querySelector("[data-detail-buy]");
-  assert.match(wrap.innerHTML, /Add to basket — \$2/);
+  assert.match(wrap.innerHTML.replace(/<[^>]+>/g, ""), /Add to basket — \$2/);
   const note = section.querySelector("[data-detail-note]");
   assert.match(note.textContent,
     /into your Spark's record as purchased, and it travels with your Spark/);
@@ -422,7 +425,7 @@ test("page: the detail view carries the same states and the plain buying words",
 });
 
 test("page: basket totals across several goods, in both currencies", async () => {
-  const { bar, click, buyRow, local } = await runStall({});
+  const { bar, click, buyRow, words, local } = await runStall({});
   click({ "data-add": pocket.id, "data-cur": "embers" });
   click({ "data-add": keeperBand.id, "data-cur": "usd" });
   click({ "data-add": heirloom.id, "data-cur": "usd" });
@@ -438,7 +441,7 @@ test("page: basket totals across several goods, in both currencies", async () =>
   /* remove one, and the totals answer */
   click({ "data-remove": keeperBand.id });
   assert.match(bar.innerHTML, /2 goods · \$19 · 20 Embers/);
-  assert.match(buyRow(keeperBand.id).innerHTML, /Add to basket — \$7/);
+  assert.match(words(buyRow(keeperBand.id)), /Add to basket — \$7/);
 });
 
 test("page: the basket persists on the device across a reopening", async () => {

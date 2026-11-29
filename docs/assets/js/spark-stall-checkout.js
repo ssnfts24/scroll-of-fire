@@ -424,11 +424,12 @@
         row.id + '">Remove</button>';
     }
     var html = '<button type="button" class="stall-add-btn" data-add="' +
-      row.id + '" data-cur="usd">Add to basket — $' + row.price + "</button>";
+      row.id + '" data-cur="usd">Add to basket <span class="stall-add-price">— $' +
+      row.price + "</span></button>";
     if (typeof row.embers === "number" && row.embers > 0) {
       html += '<button type="button" class="stall-add-btn" data-add="' +
-        row.id + '" data-cur="embers">Add to basket — ' + row.embers +
-        " Embers</button>";
+        row.id + '" data-cur="embers">Add to basket <span class="stall-add-price">— ' +
+        row.embers + " Embers</span></button>";
     }
     return html;
   }
