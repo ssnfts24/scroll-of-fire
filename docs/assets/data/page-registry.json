@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 213,
+    "pages": 214,
     "byDomain": {
       "Observatory": 7,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 7,
       "Community": 1,
       "Tools": 10,
-      "Products": 4
+      "Products": 5
     }
   },
   "pages": [
@@ -561,6 +561,7 @@
         "glossary.html",
         "glyphs.html",
         "guide.html",
+        "how-buying-works.html",
         "hub.html",
         "index.html",
         "install.html",
@@ -623,7 +624,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d43b64464c56",
+      "content_version": "sha256:ebfa1fe0e88e",
       "maintenance_status": "active"
     },
     {
@@ -711,6 +712,7 @@
         "aiyanas-world.html",
         "card-album.html",
         "downloads.html",
+        "how-buying-works.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
@@ -728,7 +730,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:590b500657f9",
+      "content_version": "sha256:433ee10a69f8",
       "maintenance_status": "active"
     },
     {
@@ -1191,6 +1193,37 @@
       "maintenance_status": "active"
     },
     {
+      "id": "how-buying-works",
+      "path": "how-buying-works.html",
+      "title": "How Buying Works — The Stall | Codex of Reality",
+      "description": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to do if something goes wrong.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/how-buying-works.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:c1e79e3686e5",
+      "maintenance_status": "active"
+    },
+    {
       "id": "hub",
       "path": "hub.html",
       "title": "Systems Hub — Scroll of Fire | Codex of Reality",
@@ -1300,7 +1333,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a95ed10e367a",
+      "content_version": "sha256:1d05e0c67e62",
       "maintenance_status": "active"
     },
     {
