@@ -23,7 +23,19 @@ const labelsSource = fs.readFileSync(labelsPath, "utf8");
 function makeEl(tag = "div") {
   return {
     tagName: tag.toUpperCase(),
-    style: {},
+    // The style stub models the two CSSStyleDeclaration methods
+    // every real element carries: since the batched web Sphere PR
+    // (Nov 30, 2026) the manager's hide/show writes route through
+    // _hideEl / _showEl, which set and clear the inline display
+    // with the important priority via setProperty /
+    // removeProperty. The values land as plain fields, exactly
+    // where the manager's reads (and this file's visibility rule)
+    // already look for them — the stub's fidelity changed, no
+    // behaviour did.
+    style: {
+      setProperty(name, value) { this[name] = String(value); },
+      removeProperty(name) { const v = this[name] || ""; delete this[name]; return v; }
+    },
     dataset: {},
     className: "",
     children: [],

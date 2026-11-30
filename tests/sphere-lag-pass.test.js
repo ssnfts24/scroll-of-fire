@@ -205,7 +205,7 @@ test("lag-pass 10: the content digest is memoized and dropped only when content 
   assert.match(watch, /attributeFilter: \["class", "hidden"\]/, "the observer covers the digest's attribute inputs — and not style, which the track loop writes every frame");
   assert.match(watch, /characterData: true/, "word changes drop the digest");
   assert.match(watch, /childList: true/, "child changes drop the digest");
-  assert.match(labelManager, /_invalidateLabelDigest\(el\);\n        el\.style\.display = "";/, "the semantic refresh — the one writer an observer cannot see in time — drops its own card's digest before the card's size is read");
+  assert.match(labelManager, /_invalidateLabelDigest\(el\);\n        _showEl\(el\);/, "the semantic refresh — the one writer an observer cannot see in time — drops its own card's digest before the card's size is read (the show itself routes through _showEl since the batched web Sphere PR, Nov 30, 2026 — every hide/show write in the manager carries the important priority; re-pinned, behaviour unchanged)");
 });
 
 test("lag-pass 11: the track frame's nearest neighbour compares squared distances", () => {
