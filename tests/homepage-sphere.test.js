@@ -994,6 +994,35 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesZoomRuling = changed.has(
     "tests/browser/sphere-focus-interactions.mjs"
   );
+  /*
+   * Layered Years declaration (Nov 30, 2026 — Aaron's direction
+   * of Nov 29, 2026, 15:25 PST, gated by his word of Nov 30,
+   * 2026, 07:58 PST: "Do all of that." The whole-year view opens
+   * into years as full designs on concentric shells: horizontal
+   * scroll moves the focused year, pinch adds and removes the
+   * standing pair, and the same-day corridor and the equinox
+   * thread run through the standing shells). This change set
+   * declares itself by carrying its signature file (the layered
+   * years extension module, which lives outside the protected
+   * directories and reaches the scene only through the extension
+   * host, calling the one design's geometry per year and the
+   * strata radius law — never forking either), and its declared
+   * set names exactly one protected path: the Sphere page,
+   * changed by exactly two insertions — one defer script tag
+   * beside the temporal-strata tag, and one control block inside
+   * the standing temporal-strata panel. No geometry, rendering,
+   * camera, motion, selection, label, or calendar file is
+   * touched; with the layers closed (one year standing) the
+   * module draws nothing and the single-year Sphere is exactly
+   * as shipped. Every other protected path still fails this
+   * test loudly.
+   */
+  const layeredYearsDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesLayeredYears = changed.has(
+    "docs/assets/js/sphere-layered-years.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1018,7 +1047,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLagPass && lagPassDeclaredProtected.has(file)) ||
         (carriesHearthCentre && hearthCentreDeclaredProtected.has(file)) ||
         (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)) ||
-        (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)),
+        (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)) ||
+        (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

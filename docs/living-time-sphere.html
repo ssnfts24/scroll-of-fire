@@ -316,6 +316,7 @@
 <script defer src="assets/js/sphere/living-time-sphere-extension-host.js?v=20260816-1"></script>
    <script defer src="assets/js/sphere/living-time-sphere-temporal-legibility.js?v=20260817-1"></script>
   <script defer src="assets/js/sphere/living-time-sphere-temporal-strata.js?v=20261123-details"></script>
+  <script defer src="assets/js/sphere-layered-years.js?v=20261130-stage1"></script>
    <script defer src="assets/js/sphere/life-atlas-record-sphere-extension.js?v=20260819-b750&r=20260820-b757&u=20260820-b7582-railalign&s=20260820-b7592b-laneswap&f=20260820-b7592c-face&d=20260821-b7592d7-unified"></script>
    <script defer src="assets/js/sphere-hearth-centre.js?v=20261129-1"></script>
    <!-- Life Atlas visual world projection temporarily disabled for recursive-sphere refactor -->
@@ -1186,6 +1187,15 @@
                 <label class="sphere-layer-row" data-layer-slot="strataEvidenceOnly"><input id="sphere-strata-evidence-only" type="checkbox"> Evidence shells only</label>
               </div>
               <p id="sphere-strata-detail" class="sphere-strata-detail">Enable Living Strata to wrap year membranes around the unchanged 13-Moon core.</p>
+
+              <div class="sphere-strata-layered" id="sphere-layered-years-panel">
+                <label class="sphere-layer-row sphere-strata-master"><input id="sphere-layered-enabled" type="checkbox" checked> Layered years — whole year-spheres around the focused year</label>
+                <div class="sphere-strata-grid">
+                  <label>Years standing<select id="sphere-layered-standing" class="sphere-control-select"><option value="1">Focused year only</option><option value="3" selected>Three years</option></select></label>
+                  <label>Focused year<span class="sphere-layered-steppers"><button id="sphere-layered-prev" type="button" aria-label="Year down">‹</button><button id="sphere-layered-next" type="button" aria-label="Year up">›</button></span></label>
+                </div>
+                <p id="sphere-layered-status" class="sphere-strata-detail">Three years standing around the focused year.</p>
+              </div>
 
               <section
                 id="sphere-strata-year-inspector"
