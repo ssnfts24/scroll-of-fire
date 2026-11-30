@@ -966,9 +966,30 @@ test("no R1.7 protected file is touched by this branch", () => {
    * and its declared set names exactly one protected path: the
    * day-zoom module. Every other protected path still fails
    * this test loudly.
+   *
+   * Extension (Nov 29, 2026 — the landing's second receipt):
+   * the same change set also carries the Sphere page itself,
+   * docs/living-time-sphere.html, whose edits are this build's
+   * own sanctioned surface under the reorganization Aaron
+   * directed on Nov 29, 2026 (~16:53 PST): the page's DOM
+   * order, the doors section, the load-timing attributes, and
+   * the Day Desk move (the six day fields standing at the head
+   * of the Selected day room under their live heading). No
+   * instrument module stands in the page's edit. The build's
+   * first guard run named only the day-zoom module (the
+   * guard's first-failure throw); the page's red stood behind
+   * it, and the first landing stopped on it rather than
+   * stretch the call it held. Aaron then named the page too,
+   * in his own words on Nov 29, 2026, 20:18 PST: "Name the
+   * page too — land it" — this extension is that call's
+   * receipt. The declared set below therefore names exactly
+   * two protected paths: the day-zoom module and the Sphere
+   * page. Every other protected path still fails this test
+   * loudly.
    */
   const zoomRulingDeclaredProtected = new Set([
-    "docs/assets/js/sphere/living-time-sphere-day-zoom.js"
+    "docs/assets/js/sphere/living-time-sphere-day-zoom.js",
+    "docs/living-time-sphere.html"
   ]);
   const carriesZoomRuling = changed.has(
     "tests/browser/sphere-focus-interactions.mjs"
