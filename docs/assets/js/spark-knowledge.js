@@ -927,6 +927,10 @@ window.SparkKnowledge = {
  "newest": [
   {
    "date": "2026-11-30",
+   "title": "The Spark knows the way, and the Sphere's face stands clear"
+  },
+  {
+   "date": "2026-11-30",
    "title": "The Sphere stands whole again, and the whole site speaks plainer"
   },
   {
@@ -940,11 +944,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "The Sphere page: hidden days let go, and the labels keep their cadence"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "Witness tended its page on the day the door gained its familiar road"
   }
  ],
- "growthCount": 351
+ "growthCount": 352
 };
