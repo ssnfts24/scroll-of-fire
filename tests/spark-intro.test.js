@@ -52,9 +52,14 @@ test("adoption comes first: there is no tour and no guide before the meeting", (
    * but the watch for the meeting completing */
   assert.match(intro, /if \(!record\) \{\s*\/\* A visitor: no tour/);
   assert.match(intro, /watchForAdoption/);
-  /* the meeting itself — the presence's pop-up — is the
-   * adoption offer, and it still stands on first arrival */
-  assert.match(presence, /else renderEncounter\(companion, seed, today\)/);
+  /* the meeting itself is the adoption offer. It stands on
+   * first arrival where a greeting belongs — the first page
+   * and the Sphere page (Aaron's manners, Nov 30, 2026,
+   * superseding the wherever-you-first-arrive meeting); a
+   * first arrival anywhere else renders the quiet ember, and
+   * the meeting comes by the visitor's own tap on it */
+  assert.match(presence, /if \(!hadPending && greetingPage\(\)\) renderEncounter\(companion, seed, today\);/);
+  assert.match(presence, /else renderEmber\(companion, seed, today\);/);
 });
 
 test("the Show me without a Spark leads back to the meeting, never to a tour", () => {

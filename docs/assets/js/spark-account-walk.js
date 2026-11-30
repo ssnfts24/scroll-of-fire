@@ -83,15 +83,16 @@
       offerWho.hidden = false;
       offerWho.textContent = spark.name;
       offer.textContent =
-        "I can walk you through setting up your account — one step at a " +
-        "time, pointing at each thing as we come to it. I never fill " +
-        "anything in and I never press anything: every tap stays yours.";
+        "Want me to walk you through it? One step at a time — I " +
+        "point at each thing as we come to it. I never fill " +
+        "anything in, and I never press anything: every tap " +
+        "stays yours.";
     } else {
       offer.textContent =
-        "The Spark can walk you through setting up your account — one " +
-        "step at a time, pointing at each thing as you come to it. It " +
-        "never fills anything in and never presses anything: every tap " +
-        "stays yours.";
+        "Want the Spark to walk you through it? One step at a " +
+        "time — it points at each thing as you come to it. It " +
+        "never fills anything in, and never presses anything: " +
+        "every tap stays yours.";
     }
 
     var reduced = window.matchMedia &&
@@ -105,29 +106,29 @@
           {
             target: "acct-carry-block",
             says:
-              "You are signed in — so the road left is the carrying " +
-              "choice. This box decides whether your account holds a " +
-              "sealed copy of your Spark's things and hands it to your " +
-              "other devices. It only ever adds things together; " +
-              "nothing you have can be overwritten by syncing."
+              "You are signed in. One choice is left: this box. It " +
+              "decides whether your account holds a sealed copy of " +
+              "the things your Spark carries, and hands it to your " +
+              "other devices. It only ever adds things together — " +
+              "nothing you have can be lost by syncing."
           },
           {
             target: null,
             says:
-              "And the fence around all of it: signing out drops the " +
-              "session and nothing else. Ending the account deletes " +
-              "the door's copy whole — account, tokens, every carried " +
-              "line — and touches nothing on any device. Your Spark " +
-              "and its record stay exactly as they were. That is the " +
-              "whole road."
+              "And the fence around all of it: signing out ends the " +
+              "session, and nothing else. Ending the account deletes " +
+              "the door's copy whole — the account, the password, " +
+              "every carried line — and touches nothing on any " +
+              "device. Your Spark and its record stay exactly as " +
+              "they were. That is the whole road."
           }
         ];
       }
       var first = spark
         ? "First, about me. I already stand on this device, and I am " +
           "older than any account. When you sign in and turn carrying " +
-          "on, my things travel in whole — you never start over, and " +
-          "an account can never rename me, replace me, or hold who I " +
+          "on, my things travel in whole — you never start over. An " +
+          "account can never rename me, replace me, or hold who I " +
           "am. That stays with my seed, on your devices."
         : "First: no Spark stands on this device yet. You can meet " +
           "yours first — Sparks are met on the Companions page — or " +
@@ -139,20 +140,21 @@
         {
           target: "acct-email",
           says:
-            "This field is the whole of what the account holds: your " +
-            "email. Type it yourself — I only point. Your email and " +
-            "a password you choose are the usual way in; the password " +
-            "guards the door only, and it is never my passport. If " +
-            "you would rather not use one, this same email is where " +
-            "your sign-in link arrives — links are being sent, and a " +
-            "link works once, for fifteen minutes."
+            "This field is your email — the whole of what the " +
+            "account holds about you. Type it yourself; I only " +
+            "point. Your email and a password you choose are the " +
+            "usual way in. The password guards the door only, and " +
+            "it is never my passport. Rather not use one? A sign-in " +
+            "link can come to this same email — links are being sent, " +
+            "and a link works once, for fifteen minutes."
         },
         {
           target: "acct-adult",
           says:
-            "This box says the account is a grown-up's own. Accounts " +
-            "are adults' only — a child's record never syncs and is " +
-            "never signed in. If it is true, the tick is yours to make."
+            "This box says this account is a grown-up's own. " +
+            "Accounts are for adults — a child's record never " +
+            "syncs, and is never signed in. If it is true, the " +
+            "tick is yours to make."
         },
         {
           target: "acct-request",
@@ -166,14 +168,14 @@
         {
           target: null,
           says:
-            "After you sign in, this same page gains one more choice: " +
-            "whether your account carries your Spark's things, " +
-            "sealed, to your other devices. It stays off until you " +
-            "turn it on; it only ever adds things together; and " +
-            "signing out — or ending the account — deletes only the " +
-            "door's copy. The record on your device is never touched. " +
-            "That is the whole road: it starts with your email, " +
-            "whenever you are ready."
+            "After you sign in, this page gains one more choice: " +
+            "whether your account carries the things your Spark " +
+            "carries, sealed, to your other devices. It stays off " +
+            "until you turn it on. It only ever adds things " +
+            "together. And signing out — or ending the account — " +
+            "deletes only the door's copy. The record on your " +
+            "device is never touched. That is the whole road. It " +
+            "starts with your email, whenever you are ready."
         }
       ];
     }

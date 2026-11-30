@@ -17,13 +17,19 @@ function loadSeat() {
   return context.module.exports;
 }
 
-test("Aaron's menu rule: the arrival self-opening is gated to once per visit", () => {
+test("Aaron's menu rule: the arrival self-opening is gated to once per page per visit, on the greeting pages", () => {
+  // The Nov 25, 2026 rule bounded the self-opening to once per
+  // visit; Aaron's manners (Nov 30, 2026) sharpen it: the
+  // greeting rises only on the greeting pages, at most once
+  // per page per visit — the key now keeps the greeted pages.
   const presence = read("docs/assets/js/spark-presence.js");
   assert.ok(presence.includes('const MENU_POP_KEY = "sof.spark.menuPopped";'), "the once is kept under the companion's own key family");
   assert.ok(presence.includes("window.sessionStorage.getItem(MENU_POP_KEY)"), "the once belongs to the visit (session storage)");
+  assert.ok(presence.includes("greetedPages().includes(pageKey())"), "the once is kept per page");
+  assert.ok(presence.includes('const GREETING_PAGES = new Set(["index.html", "living-time-sphere.html"]);'), "the greeting stands on the first page and the Sphere page");
   assert.ok(
     presence.includes("if ((arrival || growthLine) && !menuPopped()) {"),
-    "the arrival/growth self-opening runs only when the visit has not been greeted"
+    "the arrival/growth self-opening runs only when this page has not greeted this visit"
   );
   const gateAt = presence.indexOf("if ((arrival || growthLine) && !menuPopped()) {");
   const markAt = presence.indexOf("markMenuPopped();", gateAt);
