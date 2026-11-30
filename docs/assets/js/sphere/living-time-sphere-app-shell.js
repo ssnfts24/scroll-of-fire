@@ -165,13 +165,41 @@
     // sheet's own Location section cover their everyday roles).
     relocate(document.querySelector(".sphere-canvas-wrap .sphere-year-navigator"), toolsBox);
     relocate(document.querySelector(".sphere-canvas-wrap .sphere-location-season-strip"), toolsBox);
-    relocate(document.querySelector(".sphere-canvas-wrap .sphere-quick-nav"), toolsBox);
+    // The quick-nav is NOT relocated here any more (Sphere
+    // betterment batch, Nov 30, 2026): the rebuild shell seats
+    // it, with the mode group, in the stage dock under the
+    // stage, and this shell adopts that whole dock below
+    // (adoptStageDock). A relocation recorded here — against
+    // the canvas wrap, where the piece stood before its seat
+    // existed — would restore it into the covered wrap on
+    // exit, out of its seat.
     relocate(document.querySelector(".sphere-canvas-wrap .sphere-view-tools"), toolsBox);
     relocate(document.querySelector(".sphere-canvas-wrap .sphere-everyday-toolbar"), toolsBox);
     relocate(document.querySelector(".sphere-canvas-wrap .sphere-schedule-navigator"), toolsBox);
     relocate(document.querySelector(".sphere-canvas-wrap .sphere-data-safety"), toolsBox);
     relocate(document.querySelector(".sphere-wrapper > .sphere-legend"), toolsBox);
     relocatedNow = true;
+  }
+
+  // The stage dock's adoption (Sphere betterment batch,
+  // Nov 30, 2026): the rebuild shell seats the mode group and
+  // the quick-nav in one slim dock under the stage. In the app
+  // that dock stands down with the rest of the rebuild column,
+  // so on entering, the shell adopts the whole dock into the
+  // Day sheet's tools box — mode and "Go to" stay one tap away,
+  // together — and restoreMoved returns it to its stage seat
+  // verbatim on exit. The relocation is recorded at adoption
+  // time, against the seat the rebuild gave it. The dock is
+  // built by a late script, so the first enter (this script's
+  // own) may precede it; adoption is retried on every enter
+  // until it stands.
+  let stageDockAdopted = false;
+  function adoptStageDock() {
+    if (stageDockAdopted || !toolsBox) return;
+    const stageDock = document.querySelector(".sphere-stage-dock");
+    if (!stageDock) return;
+    relocate(stageDock, toolsBox);
+    stageDockAdopted = true;
   }
 
   let openSheetName = null;
@@ -204,6 +232,7 @@
   function enterApp() {
     document.body.classList.add("sphere-app");
     doRelocate();
+    adoptStageDock();
     window.scrollTo(0, 0);
   }
   function exitApp() {
@@ -211,6 +240,7 @@
     document.body.classList.remove("sphere-app");
     restoreMoved();
     relocatedNow = false;
+    stageDockAdopted = false;
   }
 
   // ── Actions (all proxied to the real controls) ───────────────────────

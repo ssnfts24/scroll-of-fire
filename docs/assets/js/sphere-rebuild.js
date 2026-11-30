@@ -323,17 +323,29 @@
     //     seat in the sidebar, so it stands as the first room
     //     of the rooms sheet, below only the sheet's own bar.
     // The other two stopped pieces — the mode dock and the
-    // "Go to" dock — do NOT move in this build, on measured
-    // evidence (the PR's deliverable carries the figures):
-    // the mode group and the quick-nav are load-bearing in
-    // their present seats (the app shell registers the
-    // controls bar as its Settings sheet and relocates the
-    // canvas wrap's quick-nav into its tools box), and any
-    // in-flow dock tall enough to hold them takes its height
-    // out of the stage's own flex share in this column —
-    // a collected dock measured 765px and the stage fell to
-    // zero. Their seats are a joint change with the app
-    // shell, named as a follow-on, not an improvisation.
+    // "Go to" dock — take their seats in THIS build (Sphere
+    // betterment batch, Nov 30, 2026, under Aaron's "Do all of
+    // that"), as the joint change with the app shell the stop
+    // named:
+    //   - they stand in ONE slim stage dock in main's flow
+    //     directly under the stage, dressed as a dock in
+    //     sphere-rebuild.css — not in their sheet dress (the
+    //     765px that felled the stage in the stopped build was
+    //     four pieces in sheet dress inside the column's flex;
+    //     these are two pieces in dock dress, and the stage
+    //     keeps its own seat: the dock is a sibling in the
+    //     column, never a child the wrapper sizes from);
+    //   - the app shell adopts the new seats: it no longer
+    //     relocates the canvas wrap's quick-nav into its Day
+    //     sheet (a relocation recorded before this seat existed
+    //     would restore the piece into the covered canvas wrap
+    //     on exit), and on entering the app it adopts the whole
+    //     stage dock into the Day sheet's tools box, restoring
+    //     it to this seat verbatim on exit — the relocation is
+    //     recorded at adoption time, against this seat;
+    //   - the armillary sweep spares the stage dock by class,
+    //     on the title-band precedent below.
+    // The signature suite pins the new seats, with this reason.
     // The armillary sweep spares the title band by class
     // (the dw-door-row precedent, Nov 27, 2026).
     const titleBand = document.createElement("div");
@@ -341,6 +353,26 @@
     main.insertBefore(titleBand, wrapper);
     const heroTitle = $("#sphereHeroTitle");
     if (heroTitle) titleBand.appendChild(heroTitle);
+
+    // The stage dock (the seat rule above): the mode group —
+    // with its summary line — and the quick-nav ("Go to" +
+    // time-scale), seated directly under the stage, ahead of
+    // the caption. Each piece keeps its own wiring wherever it
+    // stands; the only other reader of either piece reads the
+    // summary by id, which does not move.
+    const stageDock = document.createElement("div");
+    stageDock.className = "sphere-stage-dock";
+    stageDock.setAttribute("aria-label", "Sphere mode and go to");
+    const modeSeat = document.createElement("div");
+    modeSeat.className = "sphere-stage-dock-mode";
+    const modeControls = $(".sphere-mode-controls");
+    if (modeControls) modeSeat.appendChild(modeControls);
+    const modeSummary = $("#sphere-mode-summary");
+    if (modeSummary) modeSeat.appendChild(modeSummary);
+    if (modeSeat.children.length) stageDock.appendChild(modeSeat);
+    const quickNav = $(".sphere-quick-nav");
+    if (quickNav) stageDock.appendChild(quickNav);
+    if (stageDock.children.length) caption.before(stageDock);
 
     // The dock: every action, one plain name each.
     const dock = document.createElement("nav");
@@ -399,7 +431,6 @@
     for (const sel of [
       ".sphere-year-navigator",
       ".sphere-location-season-strip",
-      ".sphere-quick-nav",
       ".sphere-view-tools",
       ".sphere-everyday-toolbar",
       ".sphere-schedule-navigator",
