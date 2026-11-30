@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-11-30",
+  "type": "Site",
+  "title": "The Stall: adding from the closer look, fixed",
+  "summary": "At the Stall, opening a good's closer look and adding it to your basket now works from the moment the card opens — the adding seat is built into the card from its birth, no longer waited on the till's first answer. And the closer look now stands clear of the page's top bar, so the Spark wearing the good stands whole, head to hem, at phone size and at larger print alike. Nothing about buying itself changed: the same prices, the same basket, the same till.",
+  "url": "./companions.html",
+  "symbol": "✦"
+ },
+ {
   "date": "2026-11-29",
   "type": "Site",
   "title": "The Sphere page, set in order",

@@ -123,8 +123,8 @@ test("the share never reaches the network — nothing uploads", () => {
 
 test("the growth record carries the surfaces, and the homepage mirrors it", () => {
   const updates = JSON.parse(read("docs/assets/data/codex-updates.json"));
-  assert.equal(updates[0].date, "2026-11-29");
-  assert.equal(updates[0].title, "The Sphere page, set in order");
-  const mirror = HTML.match(/data-le-growth[\s\S]*?<li><time datetime="2026-11-29">2026-11-29<\/time> <a href="\.\/companions\.html">The Spark's words, easier to read<\/a><\/li>/);
-  assert.ok(mirror, "the homepage activity panel mirrors the newest entry (the speech-readability entry stands third in the mirror, as entries before it aged in their turn)");
+  assert.equal(updates[0].date, "2026-11-30");
+  assert.equal(updates[0].title, "The Stall: adding from the closer look, fixed");
+  const mirror = HTML.match(/data-le-growth[\s\S]*?<li><time datetime="2026-11-29">2026-11-29<\/time> <a href="\.\/living-time-sphere\.html">The Hearth at the centre of the Sphere<\/a><\/li>/);
+  assert.ok(mirror, "the homepage activity panel mirrors the newest entry (the Hearth-centre entry stands third in the mirror, as entries before it aged in their turn)");
 });
