@@ -521,6 +521,51 @@ body.sphere-app .dw-door-row {
   }
 }
 
+/* ── The Uncovered Sphere law (Aaron, Nov 29, 2026) ──────────
+ * "These boxes are too big. They cover the sphere. Nothing
+ * should ever cover the sphere except lightly and if it makes
+ * sense." At phone width the orientation chip stood 312px wide
+ * and up to 143px tall at 0.82 alpha — a sixth of the stage —
+ * and the inspector sheet ate 38% of the screen's height at
+ * 0.97. Both now stand lighter and slimmer: the chip becomes a
+ * small translucent edge strip (same crumb, title, line and
+ * nav — nothing it holds is lost, only tightened), and the
+ * inspector's cap drops to 26dvh with a lighter ground; it
+ * scrolls inside itself, so everything it holds stays
+ * reachable. Measured before/after in the pass report
+ * (sphere-online-perf, item H). */
+@media (max-width: 560px) {
+  .dw-chip {
+    max-width: 15.5rem;
+    padding: 0.35rem 0.5rem;
+    gap: 0.4rem;
+    background: rgba(12, 8, 5, 0.62);
+  }
+
+  .dw-chip-crumb {
+    font-size: 0.56rem;
+    gap: 0.1rem 0.35rem;
+  }
+
+  .dw-chip-title {
+    font-size: 0.78rem;
+  }
+
+  .dw-chip-line {
+    font-size: 0.68rem;
+  }
+
+  .dw-chip-btn {
+    min-width: 2rem;
+    min-height: 2rem;
+  }
+
+  .dw-inspector {
+    max-height: 26dvh;
+    background: rgba(16, 11, 6, 0.94);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dw-chip,
   .dw-inspector {

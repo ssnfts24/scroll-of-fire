@@ -1,3 +1,17 @@
+/*
+ * CADENCE FIX LANDED ON THE SITE — Nov 29, 2026 (online Sphere
+ * performance pass). This file is the app-carried governor fix
+ * (Living Day FULL REDO, Phase 1, Nov 29, 2026) ported back to
+ * its source: the governor judges frame intervals against the
+ * stream's own intentional cadence (see CADENCE below), where
+ * the previous site copy judged the raw interval against fixed
+ * thresholds and so mistook the animation loop's deliberate
+ * frame-rate cap for poor performance — shedding detail tiers
+ * it could never restore. The port is the app copy verbatim
+ * apart from this note; when the app bundle next re-syncs, the
+ * two copies agree again and the app test's dated exception
+ * note comes out there.
+ */
 (function (root, factory) {
   const api = factory();
 
@@ -44,6 +58,30 @@
      *
      * Pure decision core: feed it frame times, read the current tier.
      * The renderer applies the tier; this module touches no DOM/THREE.
+     *
+     * CADENCE (the fix, Nov 29, 2026 — proven in the app first,
+     * landed on the site the same day): the renderer feeds
+     * this governor the interval between rendered frames, and the
+     * animation loop deliberately caps that interval by quality
+     * preset (50 ms at pixelRatioMax <= 1, 33.3 ms at <= 1.5,
+     * 16.7 ms above) and at 33.3 ms during interaction. Judged
+     * raw, a healthy capped stream reads as sustained overload:
+     * at the 30 fps cap the governor shed to the bottom tier in
+     * five seconds on a device rendering exactly as intended,
+     * and restore was mathematically impossible everywhere —
+     * the restore line (15 ms) sits below the fastest cadence
+     * the loop ever allows (16.7 ms), so a shed tier could
+     * never be earned back. The governor now tracks the
+     * stream's intentional cadence — a metronomic window whose
+     * mean sits on one of the known caps is adopted as the
+     * cadence — and judges the EMA's excess over that cadence
+     * on the 60 Hz scale the thresholds were written for.
+     * Genuine overload still sheds: it jitters, which breaks
+     * the metronome, and its excess over the cadence is real.
+     * One named limit: a perfectly metronomic 33.3 ms stream
+     * is the interaction cap's own signature, so the governor
+     * defers to it; overload that steady is not distinguishable
+     * from the cap by interval alone.
      */
 
     const TIERS = Object.freeze([
@@ -78,10 +116,27 @@
     ]);
 
     const DEFAULTS = Object.freeze({
-      // Sustained frame time above this (ms) sheds a tier.
+      // Sustained frame time above this (ms, judged as excess
+      // over the stream's cadence on the 60 Hz scale) sheds.
       shedAboveMs: 24,
-      // Sustained frame time below this (ms) may restore a tier.
-      restoreBelowMs: 15,
+      // Sustained frame time below this (ms, same scale) may
+      // restore a tier. 17.5, not 15: the fastest cadence the
+      // animation loop allows is 16.7 ms, and a restore line
+      // below it can never be crossed — a shed tier could
+      // never be earned back. (The historic cloud governor
+      // used 17 ms for the same reason.)
+      restoreBelowMs: 17.5,
+      // The cadence the thresholds are written on: 60 Hz.
+      baseCadenceMs: 1000 / 60,
+      // The animation loop's intentional frame caps (its
+      // quality presets and its interaction cap). A metronomic
+      // window on one of these is the cap, not overload.
+      intentionalCapsMs: Object.freeze([1000 / 60, 1000 / 30, 1000 / 20]),
+      // How close a window's mean must sit to a known cap.
+      capTolerance: 0.12,
+      // A window is a metronome when its slowest frame is no
+      // more than this multiple of its fastest.
+      metronomeSpread: 1.25,
       /*
        * Evaluation windows are measured in accumulated frame time,
        * not frame count: on the struggling devices this governor
@@ -105,6 +160,36 @@
       let windowSamples = 0;
       let goodWindows = 0;
       let samples = 0;
+      // The stream's intentional cadence (see CADENCE above):
+      // the interval the animation loop means to hold. Starts
+      // at the 60 Hz base and adopts a known cap when a
+      // metronomic window proves one is in force.
+      let cadenceMs = config.baseCadenceMs;
+      let windowMinMs = Infinity;
+      let windowMaxMs = 0;
+
+      /*
+       * Adopt the cadence a just-closed window proves, before
+       * the window is judged. A faster metronome is adopted
+       * freely (the stream sped up — an interaction ended, a
+       * richer preset took over); a slower one is adopted
+       * only when it sits on one of the loop's known caps.
+       */
+      function adoptCadence(meanMs) {
+        if (!(windowMaxMs <= windowMinMs * config.metronomeSpread)) return;
+        if (meanMs < cadenceMs - 0.5) {
+          cadenceMs = Math.max(8, meanMs);
+          return;
+        }
+        if (meanMs > cadenceMs + 0.5) {
+          for (const cap of config.intentionalCapsMs) {
+            if (Math.abs(meanMs - cap) <= cap * config.capTolerance) {
+              cadenceMs = cap;
+              return;
+            }
+          }
+        }
+      }
 
       /*
        * Feed one rendered frame's duration. Returns
@@ -121,18 +206,29 @@
         emaMs = emaMs * (1 - config.emaAlpha) + ms * config.emaAlpha;
         windowTimeMs += ms;
         windowSamples += 1;
+        if (ms < windowMinMs) windowMinMs = ms;
+        if (ms > windowMaxMs) windowMaxMs = ms;
         if (windowTimeMs < config.windowMs || windowSamples < config.minSamples) {
           return { tier, changed: false };
         }
+        adoptCadence(windowTimeMs / windowSamples);
         windowTimeMs = 0;
         windowSamples = 0;
+        windowMinMs = Infinity;
+        windowMaxMs = 0;
 
-        if (emaMs > config.shedAboveMs && tier < TIERS.length - 1) {
+        // Judge the EMA's excess over the cadence, expressed
+        // on the base (60 Hz) scale the thresholds were
+        // written for: a stream holding its cap exactly has
+        // zero excess and reads as the base cadence itself.
+        const judgedMs = config.baseCadenceMs +
+          Math.max(0, emaMs - cadenceMs);
+        if (judgedMs > config.shedAboveMs && tier < TIERS.length - 1) {
           tier += 1;
           goodWindows = 0;
           return { tier, changed: true };
         }
-        if (emaMs < config.restoreBelowMs) {
+        if (judgedMs < config.restoreBelowMs) {
           goodWindows += 1;
           if (goodWindows >= config.restoreWindows && tier > 0) {
             tier -= 1;
@@ -146,7 +242,7 @@
       }
 
       function state() {
-        return { ...TIERS[tier], emaMs, samples };
+        return { ...TIERS[tier], emaMs, samples, cadenceMs };
       }
 
       function reset() {
@@ -156,6 +252,9 @@
         windowSamples = 0;
         goodWindows = 0;
         samples = 0;
+        cadenceMs = config.baseCadenceMs;
+        windowMinMs = Infinity;
+        windowMaxMs = 0;
       }
 
       return Object.freeze({

@@ -2,6 +2,14 @@
  {
   "date": "2026-11-29",
   "type": "Site",
+  "title": "The account can carry the Spark's things, sealed",
+  "summary": "An account now carries a keeper's Spark's carried things between the site and the app — sealed on the device itself, with a key drawn from the Spark's own seed and the account, so the door holds only ciphertext it cannot read and hands it to the keeper's other device at sign-in. The carrying is a choice, made in plain words — let my account carry my Spark's things — and a purchase at the stall offers its sealed push on the same road. The passport code remains the only recovery: what the door holds, it cannot open.",
+  "url": "./account.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
   "title": "Witness tended its page on the day the whole wave came home",
   "summary": "The Witness page carries November 29. In one night the whole waiting wave landed: every till on the site was brought to its one working road, the stall's goods were unified under one id everywhere, the Sphere's dark stage learned to light again, the shop learned to answer what, where, and how, the Whole Record took its stand on the site letter for letter with the game, fifteen episodes received the canonical Whistle, and the Spark's home was set right. The growth record, which the wave had outrun, was caught up in the same change. The new field note records the lesson: a wave is only home when the record can say what came in.",
   "url": "./witness.html",

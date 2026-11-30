@@ -27,7 +27,7 @@
 
   <link rel="stylesheet" href="assets/css/codex.css?v=2026-06-04">
   <link rel="stylesheet" href="assets/css/navigation.css">
-  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261117-1">
+  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
   <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
   <link rel="stylesheet" href="assets/css/social-bridge.css">
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
@@ -190,12 +190,15 @@
   <script>
     (function () {
       "use strict";
-      /* Aaron, Nov 29, 2026: "Remove the pop up web download." This
-       * page carries no install prompt machinery at all — no
-       * beforeinstallprompt capture, no prompt() call, no install
-       * banner. Installing stays where it belongs: the browser's
-       * own menu, by the steps above. The only script left here
-       * notices when the page is already running installed. */
+      /* Aaron, Nov 29, 2026: "Remove the pop up web download" —
+       * and "the pop up web installer needs to go." This page
+       * carries no install prompt machinery at all — no prompt()
+       * call, no install banner — and the browser's own install
+       * event is met and declined site-wide in site.js, so no
+       * install sheet surfaces uninvited here either. Installing
+       * stays where it belongs: the browser's own menu, by the
+       * steps above. The only script left here notices when the
+       * page is already running installed. */
       var standing = document.getElementById("install-standing");
       var standalone = window.matchMedia("(display-mode: standalone)").matches ||
         window.navigator.standalone === true;

@@ -19,24 +19,36 @@
   flex-wrap: wrap;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 8px 16px;
+  padding: 10px 16px;
+  /* The strip stands as its own band under the travel bar, so
+     the eye meets it as a doorway, not as another quiet line of
+     the page (Aaron, Nov 29, 2026: "The account thing is not
+     obvious" — the entry already stood in the first viewport as
+     an outline pill among outline pills; what failed was
+     prominence, and prominence is what changed). */
+  background: rgba(217, 164, 65, 0.08);
+  border-bottom: 1px solid rgba(217, 164, 65, 0.28);
 }
 .account-door-link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 8px 18px;
+  min-height: 48px;
+  padding: 10px 24px;
   border: 1px solid var(--lnav-gold, #d9a441);
   border-radius: 999px;
-  color: var(--lnav-gold, #d9a441);
+  /* Filled gold with dark words: the one solid button in the
+     top area, readable at a glance. */
+  background: var(--lnav-gold, #d9a441);
+  color: #1a1405;
   font-weight: 700;
+  font-size: 1.02rem;
   text-decoration: none;
   white-space: nowrap;
 }
 .account-door-link:hover,
 .account-door-link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  filter: brightness(1.08);
+  text-decoration: none;
 }
 .account-door-note {
   color: var(--living-dim, #a7b0c6);

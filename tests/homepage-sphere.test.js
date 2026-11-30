@@ -865,6 +865,58 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLagPass = changed.has(
     "tests/sphere-lag-pass.test.js"
   );
+  /*
+   * Online Sphere performance pass declaration (Nov 29, 2026 —
+   * Aaron: the online Sphere "needs to be made better… too many
+   * things maybe loading around or before it… whatever noise is
+   * causing it to lag needs to be reduced", and its details
+   * improved at the same time). Under the Nov 25, 2026 R1.7
+   * improvement release, this change set declares itself by
+   * carrying its signature file (the pass's pin test, which
+   * lives outside the protected directories), and its declared
+   * set names exactly the three protected paths it touches:
+   *   - the Sphere page (boot sequencing only, measured: 155
+   *     requests / 5,060,660 bytes landed before the first WebGL
+   *     frame at baseline. Five Spark-family tags — companion
+   *     core, the 3D figure, presence, the Sphere Spark, the app
+   *     bridge; ≈448 KB of overlay — join the page's own late
+   *     set in their original order and load after the first
+   *     frame; nothing the page holds is removed, and the move
+   *     also ends spark-3d's stand as the page's only
+   *     parser-blocking script. The companion layer and the
+   *     schedule core stay at boot, named in the page itself);
+   *   - the quality governor (the cadence fix ported back from
+   *     the app-carried copy proven in the Living Day redo
+   *     Phase 1, Nov 29, 2026: the governor judged raw frame
+   *     intervals against fixed thresholds, mistook the
+   *     animation loop's intentional frame-rate cap for
+   *     overload, shed to the bottom detail tier within
+   *     seconds, and could never restore — the restore line
+   *     sat below the fastest cadence the loop allows. The
+   *     port judges each stream against its own adopted
+   *     cadence; the detail the presets intend is the detail
+   *     the Sphere keeps. No geometry, rendering, camera,
+   *     motion, selection, or label content changes);
+   *   - the Sphere stylesheet (item H, added the same day —
+   *     Aaron's Uncovered Sphere law: "Nothing should ever
+   *     cover the sphere except lightly and if it makes
+   *     sense", and the text above the stage must not eat the
+   *     stage's height at phone size. One appended block only:
+   *     at ≤560px the hero stands compact — same words, same
+   *     sigil, same chips, roughly half the height. Layout
+   *     only; no rule the sheet already carries is edited, and
+   *     wider screens are untouched. The zoom furniture itself
+   *     is lightened in the adapter's own unprotected sheet).
+   * Every other protected path still fails this test loudly.
+   */
+  const onlinePerfDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-quality-governor.js",
+    "docs/assets/css/living-time-sphere.css"
+  ]);
+  const carriesOnlinePerf = changed.has(
+    "tests/sphere-online-perf.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -886,7 +938,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesProtectedPerf && protectedPerfDeclaredProtected.has(file)) ||
         (carriesPwaIdentity && pwaIdentityDeclaredProtected.has(file)) ||
         (carriesImprovementRelease && improvementReleaseDeclaredProtected.has(file)) ||
-        (carriesLagPass && lagPassDeclaredProtected.has(file)),
+        (carriesLagPass && lagPassDeclaredProtected.has(file)) ||
+        (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
