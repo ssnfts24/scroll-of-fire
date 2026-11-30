@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2641,
-    "bytes": 1303777686,
+    "bytes": 1303777781,
     "byGroup": {
       "tooling": 405,
       "manuscript": 17,
@@ -8612,8 +8612,8 @@
       "path": "docs/assets/data/link-graph.json",
       "title": "link-graph.json",
       "format": "json",
-      "bytes": 466460,
-      "sha256": "7dcf6fad3333a2814d84841725411b37602cf166f139444d410942c71f2b9a84",
+      "bytes": 466555,
+      "sha256": "f3a807c9bc104b721b83f7a68cd32f22bf37910f7d4d3ee4b4445a11e64751ab",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
