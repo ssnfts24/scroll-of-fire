@@ -100,18 +100,19 @@
 
   function recordSign(record) {
     if (!record || typeof record !== "object") return null;
-    var temporal = record.temporal || {};
+    var rawTemporal = record.temporal || {};
+    var temporal = rawTemporal.remnant13Moons || rawTemporal;
     var payload = record.payload || {};
     return normalizeSign({
       id: record.id,
       words: payload.words || payload.text || record.title,
-      civilDate: temporal.civilDate || payload.civilDate,
+      civilDate: rawTemporal.civilDate || (rawTemporal.gregorian && rawTemporal.gregorian.isoDate) || payload.civilDate,
       patternYear: temporal.patternYear,
       patternDay: temporal.patternDay,
       moon: temporal.moon,
       moonDay: temporal.moonDay,
       moonName: temporal.moonName || payload.moonName,
-      intercalary: temporal.intercalary === true,
+      intercalary: temporal.intercalary === true || temporal.isDayOutOfTime === true,
       at: payload.at || record.createdAt,
     });
   }
@@ -177,9 +178,20 @@
 
   /* ── The face year ───────────────────────────────────────── */
 
+  /* The published coordinate is a wrapper: the Pattern fields
+   * live in its remnant13Moons member (the engine's flat
+   * coordinate), with the civil date at gregorian.isoDate. Read
+   * through the wrapper — the flat shape is accepted too, for
+   * any road that publishes it directly. */
+  function patternOf(coord) {
+    if (!coord) return null;
+    return coord.remnant13Moons
+      || (coord.adapters && coord.adapters.remnant13Moons)
+      || coord;
+  }
   function facePatternYear() {
-    var coord = global.SOFCurrentTemporalCoordinate || null;
-    if (coord && coord.patternYear != null) return Number(coord.patternYear);
+    var p = patternOf(global.SOFCurrentTemporalCoordinate || null);
+    if (p && p.patternYear != null) return Number(p.patternYear);
     return null;
   }
   function selectedCoordinate() {
@@ -279,6 +291,7 @@
 
   function renderMarks() {
     if (!ensureLayer()) return;
+    marksYear = facePatternYear();
     var wanted = faceSigns();
     for (var entry of Array.from(markEls.entries())) {
       if (!wanted.has(entry[0])) { entry[1].el.remove(); markEls.delete(entry[0]); }
@@ -370,10 +383,11 @@
     var room = ensureRoom();
     if (!room) return;
     var coord = selectedCoordinate();
+    var pattern = patternOf(coord);
     var signs = [];
-    var patternDay = coord ? (coord.patternDay != null ? coord.patternDay : coord.dayOfPatternYear) : null;
-    if (coord && coord.patternYear != null && patternDay != null) {
-      signs = model.byDay.get(coord.patternYear + ":" + patternDay) || [];
+    var patternDay = pattern ? (pattern.patternDay != null ? pattern.patternDay : pattern.dayOfPatternYear) : null;
+    if (pattern && pattern.patternYear != null && patternDay != null) {
+      signs = model.byDay.get(pattern.patternYear + ":" + patternDay) || [];
     }
     var civil = coord ? (coord.civilDate || (coord.gregorian && coord.gregorian.isoDate)) : null;
     if (!signs.length && civil) {
@@ -412,10 +426,20 @@
   /* ── The loop (the audit's law: it sleeps) ───────────────── */
 
   var stageVisible = true;
+  var marksYear = null;
   function loop() {
     global.requestAnimationFrame(loop);
     if (document.hidden || !stageVisible) return;
     if (document.documentElement.classList.contains("sphere-frozen")) return;
+    /* The marks render on cursor events too, but this layer
+     * boots late (it rides the companion layer's road) and on
+     * a slow device the day's coordinate can stand without a
+     * fresh event reaching it — so the loop itself notices
+     * the face's year arriving or turning, the same frame the
+     * positioning pass runs. renderMarks is idempotent and
+     * the sets it walks are the record's own signs only. */
+    var year = facePatternYear();
+    if (year != null && year !== marksYear) renderMarks();
     positionMarks();
   }
 
