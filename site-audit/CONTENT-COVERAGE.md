@@ -23,7 +23,7 @@ Read the Scroll, search its text, study Hebrew roots and follow Genesis 1–50.
 - **Exodus Restored** — Source only; Root-level restored Exodus text, published through the Downloads catalog.
 - **Walking the Long Line — Genesis 5** — Live; Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.
 
-### Living Time and Observatory (13 catalog entries)
+### Living Time and Observatory (14 catalog entries)
 
 The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 
@@ -35,6 +35,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **13 Moons Rollout Whitepaper** — Live; Phased rollout plan for the 13 Moons Living Time Observatory.
 - **Witness Ledger** — Live; Browser-local record of witnessed days and SHA-256 hashes. Entries stay on this device and do not sync.
 - **Companions** — Live; Meet a Spark: a small companion made for you on the day you adopt it, named by you, kept on your own device. It grows as you return, visit, and practice, and roams the site with you.
+- **Your Circle** — Live; A Circle is a small group with one shared day on Living Time: the shared day, talk carried by each keeper's Spark, and one list on its face, with the animals, the garden, the projects, the people, the money, the equipment, and maintenance in their places. Held by the keeper's account; its record travels sealed.
 - **The Card Album** — Live; The Codex card album: cards found around the site through real acts — witnessing a day, hearing a word, meeting a Spark — kept on this device, each with its collection face and its game face.
 - **Spark Echo — the Memory Game** — Live; Spark Echo: the Spark plays a sequence of lights, tones and words, and you play it back. It grows by one step every round. Three modes — Light & Tone, Words from the Hebrew studies, and the frequency page's own tones, played exactly. Kept on your device only.
 - **Read Your Own Day** — Live; Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it — with your own hands, in a few minutes.
@@ -116,9 +117,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **214**.
-- Total master-inventory records: **519**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **80**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **215**.
+- Total master-inventory records: **520**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **81**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -134,7 +135,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 66
-- HTML pages: 214
+- HTML pages: 215
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 10

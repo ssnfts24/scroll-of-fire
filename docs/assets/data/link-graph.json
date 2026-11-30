@@ -697,7 +697,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 71,
+   "outTotal": 72,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -865,10 +865,15 @@
      "path": "account.html",
      "title": "Your Account",
      "area": "codex"
+    },
+    {
+     "path": "your-circle.html",
+     "title": "Your Circle",
+     "area": "living-time"
     }
    ],
    "outTotal": 4,
-   "inTotal": 7
+   "inTotal": 8
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -19151,6 +19156,26 @@
    ],
    "outTotal": 5,
    "inTotal": 4
+  },
+  "your-circle.html": {
+   "title": "Your Circle",
+   "area": "living-time",
+   "out": [
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 1,
+   "inTotal": 1
   }
  }
 }

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base href="./">
+  <script>
+    if (location.hostname === "ssnfts24.github.io") {
+      const base = document.querySelector("base");
+      if (base) base.setAttribute("href", "/scroll-of-fire/");
+    }
+  </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Circle — Codex of Reality</title>
+<meta name="description" content="A Circle is a small group with one shared day on Living Time: a shared day, a way to talk through your Sparks, and one list. Simple enough for anyone, deep enough to run a farm.">
+<link rel="canonical" href="https://codexofreality.org/your-circle.html">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/codex.css">
+<link rel="stylesheet" href="assets/css/navigation.css">
+<link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
+<link rel="stylesheet" href="assets/css/account-door.css?v=20261129-2">
+<link rel="stylesheet" href="assets/css/social-bridge.css">
+<link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+<link rel="stylesheet" href="assets/css/spark-speech.css?v=20261129-1">
+<link rel="stylesheet" href="assets/css/circle.css?v=20261129-1">
+<link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/living-ui.js?v=20261117-1"></script>
+<script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
+<script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
+<script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
+<script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
+<script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+<script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+<script defer src="assets/js/spark-whole-record.js?v=20261127-1"></script>
+<script defer src="assets/js/spark-account.js?v=20261128-1"></script>
+<script defer src="assets/js/circle-record.js?v=20261129-1"></script>
+<script defer src="assets/js/circle-door.js?v=20261129-1"></script>
+<script defer src="assets/js/circle-page.js?v=20261129-1"></script>
+</head>
+<body class="living-ui">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="living-nav travel-bar" data-living-nav data-travel-bar>
+    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
+      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+      <ul class="living-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="living-time-sphere.html">Sphere</a></li>
+        <li><a href="companions.html">Companions</a></li>
+        <li><a href="moons.html">13 Moons</a></li>
+        <li><a href="downloads.html">Library</a></li>
+        <li><a href="witness-world.html">Witness World</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="witness.html">Witness</a></li>
+        <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="account-door-strip">
+    <a class="account-door-link" href="account.html">Your Account</a>
+    <span class="account-door-note">A Circle is held by your account — and its record travels sealed, so the door can carry it but never read it.</span>
+  </div>
+
+  <main id="main" class="circle-wrap">
+    <h1>Your Circle</h1>
+    <p class="circle-lede">
+      A Circle is a small group with <strong>one shared day</strong> — the same day
+      for everyone in it, on Living Time. It has three things on its face:
+      the day you share, a way to talk through your Sparks, and one list.
+      Everything else lives in its place, one step in. Your Spark stands
+      here with you and carries what needs carrying.
+    </p>
+
+    <!-- The Spark's seat: the keeper's own Spark, or an honest line.
+         No stand-in ever stands here. -->
+    <div class="circle-spark-seat" id="circle-spark-seat" hidden>
+      <button type="button" class="circle-spark-figure" id="circle-spark-figure"
+        aria-label="Your Spark — tap to hear what stands for you"></button>
+      <div class="circle-spark-words">
+        <p class="spark-says-who" id="circle-spark-who" hidden></p>
+        <p class="spark-says" id="circle-spark-speech" role="status" aria-live="polite"></p>
+        <ul class="circle-offers" id="circle-offers"></ul>
+        <div class="circle-ask" id="circle-ask-row" hidden>
+          <input type="text" id="circle-ask-input" aria-label="Ask your Spark"
+            placeholder="Ask me for anything">
+          <button type="button" id="circle-ask-go">Ask</button>
+        </div>
+      </div>
+    </div>
+    <p class="circle-note" id="circle-nospark" hidden>
+      Your Spark stands here once you have met it on this device —
+      <a href="companions.html">meet your Spark</a> and it will stand
+      here too, and carry your words to the Circle.
+    </p>
+
+    <p class="circle-status" id="circle-loading" role="status">Opening your circle…</p>
+
+    <!-- Signed out: the honest front door. -->
+    <section id="circle-signin" hidden aria-labelledby="circle-signin-title">
+      <div class="circle-door-box">
+        <h2 id="circle-signin-title">Sign in to reach your circle</h2>
+        <p class="circle-note">A circle is held by your account, so the door
+          knows who may read it. Sign in with your email — the same account
+          as the rest of the site — and come back to this page.</p>
+        <label class="circle-field">Your email
+          <input type="email" id="circle-email" autocomplete="email">
+        </label>
+        <label class="circle-check">
+          <input type="checkbox" id="circle-adult"> I am an adult keeper
+        </label>
+        <button type="button" class="circle-big-btn" id="circle-request">Email me a sign-in link</button>
+        <p class="circle-note" id="circle-request-note" role="status"></p>
+      </div>
+    </section>
+
+    <!-- Signed in, no circle open: the front door. -->
+    <section id="circle-front" hidden aria-labelledby="circle-front-title">
+      <div class="circle-door-box" id="circle-mine-box" hidden>
+        <h2 id="circle-front-title">Your circles</h2>
+        <div id="circle-mine-list"></div>
+      </div>
+      <div class="circle-door-box">
+        <h2>Start your circle</h2>
+        <p class="circle-note">Name it for the place or the people. It starts
+          honestly empty — nothing is filled in for you.</p>
+        <label class="circle-field">The circle's name
+          <input type="text" id="circle-new-name" placeholder="The Farm Circle">
+        </label>
+        <label class="circle-field">Your name in the circle
+          <input type="text" id="circle-new-myname" placeholder="Your name">
+        </label>
+        <button type="button" class="circle-big-btn" id="circle-create">Start the circle</button>
+        <p class="circle-note" id="circle-create-note" role="status"></p>
+      </div>
+    </section>
+
+    <!-- Joining: the paste box and the one-sitting offer. -->
+    <section id="circle-join" hidden aria-labelledby="circle-join-title">
+      <div class="circle-door-box">
+        <h2 id="circle-join-title">Join a circle</h2>
+        <div id="circle-join-entry">
+          <label class="circle-field">An invite code, or a circle code of your own
+            <textarea id="circle-join-code" rows="3"
+              placeholder="Paste the code here"></textarea>
+          </label>
+          <button type="button" class="circle-big-btn secondary" id="circle-join-look">Look at it</button>
+          <p class="circle-note" id="circle-join-note" role="status"></p>
+        </div>
+        <div id="circle-join-offer" hidden>
+          <p class="circle-note" id="circle-join-words" role="status"></p>
+          <label class="circle-field">Your name in this circle
+            <input type="text" id="circle-join-myname" placeholder="Your name">
+          </label>
+          <button type="button" class="circle-big-btn" id="circle-join-yes">Yes, join</button>
+          <button type="button" class="circle-big-btn secondary" id="circle-join-no">Not now</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The circle itself. -->
+    <section id="circle-view" hidden>
+      <div class="circle-head">
+        <h2 class="circle-name-h" id="circle-name"></h2>
+        <p class="circle-members-line" id="circle-members-line"></p>
+        <p class="circle-note" id="circle-unsent" role="status" hidden></p>
+        <div class="circle-switcher" id="circle-switcher" hidden>
+          <label>Circle
+            <select id="circle-switch-select" aria-label="Choose a circle"></select>
+          </label>
+        </div>
+        <p class="circle-note"><button type="button" class="circle-entry-act" id="circle-to-front">Your circles and the front door</button></p>
+      </div>
+
+      <div class="circle-surface" role="tablist" aria-label="Your circle's face">
+        <button type="button" class="circle-door-btn" data-view="today" role="tab" aria-selected="true">Today</button>
+        <button type="button" class="circle-door-btn" data-view="talk" role="tab" aria-selected="false">Talk<span class="circle-badge" id="circle-talk-badge" hidden></span></button>
+        <button type="button" class="circle-door-btn" data-view="list" role="tab" aria-selected="false">The List<span class="circle-badge" id="circle-list-badge" hidden></span></button>
+      </div>
+
+      <div class="circle-panel" id="panel-today" role="tabpanel">
+        <p class="circle-today-line" id="circle-today-line"></p>
+        <div id="circle-pending"></div>
+        <h2>Today's shared day</h2>
+        <div id="circle-today-days"></div>
+        <h2>Coming up</h2>
+        <div id="circle-upcoming-days"></div>
+        <div class="circle-door-box">
+          <h2>Add to the shared day</h2>
+          <label class="circle-field">What
+            <input type="text" id="circle-day-title" placeholder="What happens">
+          </label>
+          <label class="circle-field">Pattern Day (this year)
+            <input type="text" id="circle-day-pd" inputmode="numeric">
+          </label>
+          <label class="circle-field">A note, if it needs one
+            <input type="text" id="circle-day-note" placeholder="Anything to add">
+          </label>
+          <button type="button" class="circle-big-btn" id="circle-day-add">Add it</button>
+          <p class="circle-note" id="circle-day-note-line" role="status"></p>
+        </div>
+      </div>
+
+      <div class="circle-panel" id="panel-talk" role="tabpanel" hidden>
+        <h2>Talk</h2>
+        <p class="circle-fine">Your Spark carries these words exactly as they
+          were given. A nudge carries no words at all — just the tap itself,
+          in the sender's Spark's own tone.</p>
+        <div id="circle-talk-stream"></div>
+        <div class="circle-door-box">
+          <label class="circle-field">Say something to the circle
+            <textarea id="circle-talk-text" rows="3"
+              placeholder="Your words, carried as you wrote them"></textarea>
+          </label>
+          <label class="circle-check">
+            <input type="checkbox" id="circle-talk-ask"> This is a question for the circle
+          </label>
+          <button type="button" class="circle-big-btn" id="circle-talk-send">Send it</button>
+          <p class="circle-note" id="circle-talk-note" role="status"></p>
+          <div id="circle-nudge-row"></div>
+        </div>
+      </div>
+
+      <div class="circle-panel" id="panel-list" role="tabpanel" hidden>
+        <h2>The List</h2>
+        <p class="circle-fine">One list for the whole circle. Whoever is
+          heading to town takes it with them.</p>
+        <div id="circle-list-open"></div>
+        <div class="circle-door-box">
+          <label class="circle-field">Add to the list
+            <input type="text" id="circle-list-text" placeholder="What's needed">
+          </label>
+          <button type="button" class="circle-big-btn" id="circle-list-add">Add it</button>
+          <p class="circle-note" id="circle-list-note" role="status"></p>
+        </div>
+        <h2>Got already</h2>
+        <div id="circle-list-done"></div>
+      </div>
+
+      <h2 class="circle-places-title">The places</h2>
+      <p class="circle-fine">Everything lives in its place. One step in,
+        nothing thrown at you all at once.</p>
+      <div class="circle-places" id="circle-places" role="tablist" aria-label="The places"></div>
+      <div class="circle-panel" id="panel-place" role="tabpanel" hidden>
+        <h2 id="circle-place-title"></h2>
+        <div id="circle-place-members"></div>
+        <div id="circle-place-entries"></div>
+        <div class="circle-door-box" id="circle-place-add-box">
+          <label class="circle-field">About
+            <input type="text" id="circle-place-subject" placeholder="What it's about">
+          </label>
+          <label class="circle-field">The note
+            <textarea id="circle-place-text" rows="3"
+              placeholder="Write it down as it stands"></textarea>
+          </label>
+          <button type="button" class="circle-big-btn" id="circle-place-add">Write it down</button>
+          <p class="circle-note" id="circle-place-note" role="status"></p>
+        </div>
+      </div>
+
+      <div class="circle-door-box">
+        <h2>Invite someone</h2>
+        <p class="circle-note">An invite is one code. Send it however you
+          send things — a text is fine. Whoever opens it, signed in, sees
+          the circle's name and your name, and taps once to join. The code
+          carries the circle's key inside it, so hand it only to the
+          people you mean to invite. It works once.</p>
+        <button type="button" class="circle-big-btn secondary" id="circle-invite-make">Make an invite code</button>
+        <div id="circle-invite-out" hidden>
+          <span class="circle-code" id="circle-invite-code"></span>
+          <button type="button" class="circle-big-btn secondary" id="circle-invite-copy">Copy the code</button>
+          <button type="button" class="circle-big-btn secondary" id="circle-invite-copylink">Copy a link instead</button>
+          <p class="circle-note" id="circle-invite-note" role="status"></p>
+        </div>
+      </div>
+
+      <div class="circle-door-box">
+        <h2>Your circle code</h2>
+        <p class="circle-note">This code is this device's way back into the
+          circle — keep a copy somewhere off this device, the way you keep
+          your Spark's code. With it, any signed-in device of yours can
+          hold the circle again.</p>
+        <span class="circle-code" id="circle-own-code"></span>
+        <button type="button" class="circle-big-btn secondary" id="circle-own-copy">Copy my circle code</button>
+      </div>
+
+      <div class="circle-settings" aria-labelledby="circle-settings-title">
+        <h2 id="circle-settings-title">How your Spark tells you</h2>
+        <p class="circle-fine">News from the circle is worked out here, on
+          this device, from the circle's own record — quietly, unless you
+          ask for more. Nothing nags, nothing repeats to hurry you.</p>
+        <div class="circle-setting-row">
+          <label for="circle-set-talk">New talk</label>
+          <select id="circle-set-talk">
+            <option value="quiet">In Today only</option>
+            <option value="light">My Spark's light and tone</option>
+            <option value="spoken">Spoken when I tap my Spark</option>
+          </select>
+        </div>
+        <div class="circle-setting-row">
+          <label for="circle-set-asks">Questions standing</label>
+          <select id="circle-set-asks">
+            <option value="quiet">In Today only</option>
+            <option value="light">My Spark's light and tone</option>
+            <option value="spoken">Spoken when I tap my Spark</option>
+          </select>
+        </div>
+        <div class="circle-setting-row">
+          <label for="circle-set-due">The day's plans coming due</label>
+          <select id="circle-set-due">
+            <option value="quiet">In Today only</option>
+            <option value="light">My Spark's light and tone</option>
+            <option value="spoken">Spoken when I tap my Spark</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="circle-door-box">
+        <button type="button" class="circle-big-btn secondary" id="circle-leave">Leave this circle</button>
+        <p class="circle-note" id="circle-leave-note" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="index.html">Home</a> · <a href="living-time-sphere.html">Sphere</a> · <a href="companions.html">Companions</a> · <a href="account.html">Your Account</a> · <a href="moons.html">13 Moons</a></p>
+  </footer>
+  <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+  <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
+  <script src="assets/js/living-trail.js?v=20261120-1"></script>
+  <script src="assets/js/story-layer.js?v=20261120-1"></script>
+</body>
+</html>

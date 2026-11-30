@@ -28,13 +28,13 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 214,
+    "pages": 215,
     "byDomain": {
       "Observatory": 7,
       "Knowledge": 120,
       "Research": 49,
       "Living": 10,
-      "Spark": 3,
+      "Spark": 4,
       "Play": 2,
       "Stories": 7,
       "Community": 1,
@@ -613,7 +613,8 @@
         "timeline.html",
         "witness-method.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -624,7 +625,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:210d63990982",
+      "content_version": "sha256:e0e06e6a4f95",
       "maintenance_status": "active"
     },
     {
@@ -12871,6 +12872,38 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:1d1d1c162b25",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "your-circle",
+      "path": "your-circle.html",
+      "title": "Your Circle — Codex of Reality",
+      "description": "A Circle is a small group with one shared day on Living Time: a shared day, a way to talk through your Sparks, and one list. Simple enough for anyone, deep enough to run a farm.",
+      "primary_domain": "Spark",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/your-circle.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:dfecb287c994",
       "maintenance_status": "active"
     }
   ]
