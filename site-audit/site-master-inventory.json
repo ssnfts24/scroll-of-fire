@@ -13,8 +13,7 @@
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
-      "not-linked-directly-from-homepage": 12,
-      "reachable-only-through-atlas": 1
+      "not-linked-directly-from-homepage": 11
     }
   },
   "resources": [
@@ -2222,7 +2221,8 @@
         "timeline.html",
         "witness-method.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/",
       "privacyEligibility": "utility",
@@ -20541,16 +20541,14 @@
         "path": "your-circle.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     }
   ]
