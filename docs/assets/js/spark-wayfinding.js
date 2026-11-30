@@ -227,6 +227,191 @@
     return null;
   }
 
+  /* ---- follow-ups (v2) ----
+   * Within a visit, a question may lean on the one before
+   * it: "and the game?" after the app, "where is it?" after
+   * a place was named. The layer hands the last subject in
+   * as ctx.last — { subject: {type:"place", path} or
+   * {type:"topic", id}, intent } — held in the session only,
+   * so a new visit starts clean by construction, and the
+   * Spark never claims a memory it does not hold. A
+   * follow-up is rewritten into the full question it means
+   * and answered by the same road as any question; if the
+   * rewriting grounds nothing, the question falls through
+   * and is answered (or not) on its own words. */
+  const FOLLOW_PREFIX = /^(and|what about|how about)\s+(.+)$/;
+  const IT_WORDS = /^(where is it|what is it|take me there|go there|show me it|and it)$/;
+
+  /* The words a person would say for a topic — the matcher
+   * keys are search words ("buy", "tensor"), not speech.
+   * Each phrase holds one of the topic's own keys inside
+   * it, so a question built from the phrase resolves to
+   * the topic by the same road as any typed question. */
+  const TOPIC_PHRASES = {
+    circle: "the circle",
+    buying: "buying",
+    account: "an account",
+    record: "the whole record",
+    spark: "the spark",
+    game: "the game",
+    app: "the app",
+    book: "Aaron's Laws",
+    films: "the films",
+    "living-time": "Living Time",
+    signs: "signs",
+    equation: "the equation",
+    settle: "the evening settle",
+    carryword: "asks and nudges",
+    manifest: "the Manifest"
+  };
+  function topicPhrase(topic) {
+    if (!topic) return null;
+    if (TOPIC_PHRASES[topic.id]) return TOPIC_PHRASES[topic.id];
+    const keys = (topic.keys || []).filter(Boolean);
+    if (!keys.length) return null;
+    return keys.slice().sort((a, b) => b.length - a.length)[0];
+  }
+  function topicQuestion(topic) {
+    const phrase = topicPhrase(topic);
+    return phrase ? `what is ${phrase}` : null;
+  }
+  function topicLabel(topic) {
+    if (topic && topic.id === "buying") return "How does buying work?";
+    const phrase = topicPhrase(topic);
+    return phrase ? `What is ${phrase}?` : null;
+  }
+
+  function subjectQuestion(subject, intent, knowledge) {
+    if (!subject) return null;
+    if (subject.type === "place") {
+      const p = ((knowledge && knowledge.places) || []).find((x) => x.path === subject.path);
+      if (!p) return null;
+      const name = (p.aliases && p.aliases[0]) || p.name;
+      return intent === "go" ? `take me to ${name}` : intent === "where" ? `where is ${name}` : `what is ${name}`;
+    }
+    if (subject.type === "topic") {
+      const t = ((knowledge && knowledge.topics) || []).find((x) => x.id === subject.id);
+      if (!t) return null;
+      const phrase = topicPhrase(t);
+      if (!phrase) return null;
+      return intent === "go" ? `take me to ${phrase}` : `what is ${phrase}`;
+    }
+    return null;
+  }
+
+  function followUp(normText, knowledge, ctx) {
+    const last = ctx && ctx.last && ctx.last.subject ? ctx.last : null;
+    if (!last) return null;
+    const bare = { here: ctx.here, today: ctx.today };
+    const fp = normText.match(FOLLOW_PREFIX);
+    if (fp) {
+      /* "What about X" frames itself — it asks what, whatever
+       * came before. Only a bare "and X" leans on the last
+       * question's shape. */
+      const lead = fp[1] !== "and" ? "what is "
+        : last.intent === "go" ? "take me to "
+        : last.intent === "where" ? "where is "
+        : last.intent === "what" ? "what is " : "";
+      return answer(lead + fp[2].trim(), knowledge, bare);
+    }
+    if (IT_WORDS.test(normText)) {
+      const wantsGo = /there|take|show/.test(normText);
+      const q = subjectQuestion(last.subject, wantsGo ? "go" : normText.startsWith("where") ? "where" : "what", knowledge);
+      if (q) return answer(q, knowledge, bare);
+    }
+    return null;
+  }
+
+  /* ---- true next questions (v2) ----
+   * After an answer, the Spark offers two or three tappable
+   * questions onward — drawn only from what this core can
+   * actually answer: the place's own topic, its same-domain
+   * neighbours, a topic's road and its neighbouring topics.
+   * Every offered question is a canonical string this core
+   * resolves; the tests walk the whole knowledge and prove
+   * each one lands. */
+  function offerList() {
+    const out = [];
+    const seen = new Set();
+    return {
+      out,
+      push(label, question) {
+        if (!label || !question || seen.has(question) || out.length >= 3) return;
+        seen.add(question);
+        out.push({ label, question });
+      }
+    };
+  }
+
+  function nextQuestions(knowledge, subject) {
+    const list = offerList();
+    if (!knowledge || !subject) return list.out;
+    if (subject.type === "place") {
+      const place = (knowledge.places || []).find((p) => p.path === subject.path);
+      if (!place) return list.out;
+      const topic = (knowledge.topics || []).find((t) => t.href === place.path);
+      if (topic) list.push(topicLabel(topic), topicQuestion(topic));
+      const sibs = (knowledge.places || []).filter((p) => p.path !== place.path && p.domain === place.domain && p.aliases && p.aliases.length);
+      for (const s of sibs) list.push(`Take me to ${s.aliases[0]}`, `take me to ${s.aliases[0]}`);
+      if (list.out.length < 2) {
+        const anySibs = (knowledge.places || []).filter((p) => p.path !== place.path && p.domain === place.domain);
+        for (const s of anySibs) list.push(`Take me to ${s.name}`, `take me to ${s.name}`);
+      }
+    }
+    if (subject.type === "topic") {
+      const topics = knowledge.topics || [];
+      const idx = topics.findIndex((t) => t.id === subject.id);
+      if (idx < 0) return list.out;
+      const topic = topics[idx];
+      if (topic.href) {
+        const p = (knowledge.places || []).find((x) => x.path === topic.href);
+        if (p) {
+          const nm = (p.aliases && p.aliases[0]) || p.name;
+          list.push(`Take me to ${nm}`, `take me to ${nm}`);
+        }
+      }
+      const next = topics[idx + 1] || topics[0];
+      if (next && next.id !== topic.id) list.push(topicLabel(next), topicQuestion(next));
+      const prev = topics[idx - 1];
+      if (prev) list.push(topicLabel(prev), topicQuestion(prev));
+    }
+    return list.out;
+  }
+
+  /* ---- page-aware first offers (v2) ----
+   * When the Spark is summoned on a page, its first offers
+   * fit the page it stands on: the topic that points here,
+   * this place's own telling, and a road to a neighbour.
+   * Same law as the next questions: every offer is a
+   * question this core resolves, proven across all places. */
+  function firstOffers(knowledge, here) {
+    const list = offerList();
+    if (!knowledge || !here) return list.out;
+    const place = (knowledge.places || []).find((p) => p.path === here);
+    if (!place) return list.out;
+    const topic = (knowledge.topics || []).find((t) => t.href === here);
+    if (topic) list.push(topicLabel(topic), topicQuestion(topic));
+    const nm = (place.aliases && place.aliases[0]) || place.name;
+    list.push("Tell me about this place", `tell me about ${nm}`);
+    const sibs = (knowledge.places || []).filter((p) => p.path !== here && p.domain === place.domain && p.aliases && p.aliases.length);
+    for (const s of sibs) list.push(`Take me to ${s.aliases[0]}`, `take me to ${s.aliases[0]}`);
+    return list.out;
+  }
+
+  /* ---- the whole place (v2) ----
+   * The short whole-site journey's stops, resolved from the
+   * knowledge: the Sphere, Companions, the Stall, your
+   * Circle. A stop the knowledge does not hold is dropped —
+   * the journey only ever walks to real places. */
+  const TOUR_PATHS = ["living-time-sphere.html", "companions.html", "shop.html", "your-circle.html"];
+  function tourStops(knowledge) {
+    const places = (knowledge && knowledge.places) || [];
+    return TOUR_PATHS
+      .map((path) => places.find((p) => p.path === path))
+      .filter(Boolean)
+      .map((p) => ({ path: p.path, name: p.name, line: `This is ${p.name}. ${p.about}` }));
+  }
+
   /* ---- the answering ----
    * context: { here } — the page the question is asked on;
    * { today } — today's coordinate ({ moon, moonName }) when
@@ -236,6 +421,14 @@
     const normText = normalize(question);
     if (!normText || !knowledge) return null;
     const intent = intentOf(normText);
+
+    /* A follow-up leaning on the visit's last subject is
+     * rewritten and answered first; if it grounds nothing,
+     * the question stands on its own words below. */
+    if (ctx.last) {
+      const followed = followUp(normText, knowledge, ctx);
+      if (followed) return followed;
+    }
 
     /* What's new — from the growth record's own head. */
     if (NEW_WORDS.test(normText) && !findPlace(normText, knowledge)) {
@@ -285,7 +478,7 @@
       const topicWins = !found || found.viaKind !== "alias" || family || topicHit.via.length >= (found.via || "").length;
       if (topicWins) {
         const t = topicHit.topic;
-        return { kind: "topic", text: t.line, more: t.more || null, href: t.href || null, label: t.label || null };
+        return { kind: "topic", text: t.line, more: t.more || null, href: t.href || null, label: t.label || null, topic: t };
       }
     }
     if (found) {
@@ -293,7 +486,7 @@
     }
     if (topicHit) {
       const t = topicHit.topic;
-      return { kind: "topic", text: t.line, more: t.more || null, href: t.href || null, label: t.label || null };
+      return { kind: "topic", text: t.line, more: t.more || null, href: t.href || null, label: t.label || null, topic: t };
     }
 
     /* A place was sought and none matched: say so plainly,
@@ -317,5 +510,5 @@
     return null;
   }
 
-  return { normalize, intentOf, findPlace, findTopic, findMoon, nearestPlaces, answer };
+  return { normalize, intentOf, findPlace, findTopic, findMoon, nearestPlaces, answer, nextQuestions, firstOffers, tourStops };
 });
