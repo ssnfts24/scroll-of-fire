@@ -26,6 +26,14 @@
  * sign-in request carries the keeper's adult
  * confirmation or the door refuses it, and no surface
  * offers this client in a child's name (§2.2, §9).
+ *
+ * The password road (Nov 30, 2026, Aaron's direction):
+ * register and signIn speak the same envelope shapes
+ * and hold the session exactly as verify does. The
+ * password itself crosses once, inside its request,
+ * and is never held, stored, or repeated by this
+ * client — it guards the door only, and it is never
+ * the Spark's passport.
  */
 (function (global) {
   "use strict";
@@ -86,20 +94,68 @@
     });
   }
 
+  /* Holds a session the door just granted — the one
+   * way every road's answer is kept, so verify, register
+   * and signIn can never drift apart in what they hold. */
+  function holdSession(data) {
+    if (data && data.ok && data.session) {
+      var s = storage();
+      if (s) {
+        s.setItem(SESSION_KEY, data.session);
+        s.setItem(EMAIL_KEY, data.email || "");
+        if (data.accountId) s.setItem(ID_KEY, data.accountId);
+      }
+    }
+  }
+
   /* Exchanges the link's token (the ?signin= parameter
    * the link carries) for the session both surfaces
    * accept. */
   function verify(token) {
     return call({ action: "verify", token: token }).then(function (r) {
-      if (r.data && r.data.ok && r.data.session) {
-        var s = storage();
-        if (s) {
-          s.setItem(SESSION_KEY, r.data.session);
-          s.setItem(EMAIL_KEY, r.data.email || "");
-          if (r.data.accountId) s.setItem(ID_KEY, r.data.accountId);
-        }
-      }
+      holdSession(r.data);
       return r;
+    });
+  }
+
+  /* Creates the account with an email and a password —
+   * "Create my account". The door refuses an email that
+   * already has an account; on success the keeper is
+   * signed in, with the same session verify returns. */
+  function register(emailAddress, password, adultConfirmed) {
+    return call({
+      action: "register",
+      email: emailAddress,
+      password: password,
+      adultConfirmed: adultConfirmed === true,
+    }).then(function (r) {
+      holdSession(r.data);
+      return r;
+    });
+  }
+
+  /* Signs in with email and password. The door's
+   * refusal does not say which half was wrong, and
+   * neither does this client. */
+  function signIn(emailAddress, password) {
+    return call({
+      action: "sign-in",
+      email: emailAddress,
+      password: password,
+    }).then(function (r) {
+      holdSession(r.data);
+      return r;
+    });
+  }
+
+  /* Sets (or replaces) the password for the signed-in
+   * keeper — the far end of the recovery road: arrive
+   * by link, set a password, sign in with it after. */
+  function setPassword(password) {
+    return call({
+      action: "set-password",
+      session: session(),
+      password: password,
     });
   }
 
@@ -151,6 +207,9 @@
   global.SparkAccount = {
     requestLink: requestLink,
     verify: verify,
+    register: register,
+    signIn: signIn,
+    setPassword: setPassword,
     signOut: signOut,
     pull: pull,
     push: push,

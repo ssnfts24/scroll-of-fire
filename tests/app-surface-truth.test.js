@@ -96,18 +96,31 @@ test("the account page keeps its promise honest", () => {
    * configured now (the door answers store:"atlas" in
    * production), and the Account-Carried Travel build
    * (§5.1) replaced the copy with the live shape — so the
-   * pin now holds the page to the new truth, with the one
+   * pin then held the page to that truth, with the one
    * remaining limit stated on its face: the sending
-   * account for sign-in links is Aaron's final switch,
-   * not yet set. */
+   * account for sign-in links was Aaron's final switch,
+   * not yet set.
+   * RE-PINNED Nov 30, 2026: the switch was set — the
+   * mailer is live and proven (a link answered
+   * delivery:"sent" Nov 29, 2026; the domain's DNS
+   * verified) — and Aaron directed the password road the
+   * same night. The pin now holds the page to the new
+   * truth: links are being sent, the password road
+   * stands, and the stale claim stays off the page. */
   assert.ok(account.includes("Accounts are open"),
     "with the store configured, the account page says so on its face");
   assert.ok(!account.includes("Accounts are not yet open"),
     "the closed-door wording stays off the page now that the door stands open");
   assert.ok(account.includes("this server cannot read them"),
     "the §3.1 disclosure — what the server holds, in plain words — stands on the page");
-  assert.ok(account.includes("not being sent yet"),
-    "the one unkept piece — sign-in links wait on the sending account — is stated, not hidden");
+  assert.ok(account.includes("links are\n        being sent") || account.includes("links are being sent"),
+    "sign-in links are sent now — the page says so on its face");
+  assert.ok(!account.includes("not being sent yet"),
+    "the stale claim — links waiting on the sending account — stays off the page");
+  assert.ok(account.includes("Create my account") && account.includes("Sign in"),
+    "the familiar road stands on the page: create an account, or sign in");
+  assert.ok(account.includes("not your Spark's passport"),
+    "the page says plainly what the password is not");
 });
 
 test("the theory doorway merges hold: stubs redirect and the folds stand whole", () => {
