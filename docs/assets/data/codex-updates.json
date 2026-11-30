@@ -2,6 +2,14 @@
  {
   "date": "2026-11-29",
   "type": "Site",
+  "title": "The Sphere page, set in order",
+  "summary": "The Sphere's page was taken apart and set in order. The instrument stands first when the page opens, and everything else waits its turn: the page's later machinery now holds back until the Sphere's first frame stands, so the instrument arrives sooner. One row of doors gathers the invitations — Calendar Atlas, Living Planner, What am I seeing, Living Day — and the day's six facts stand in a Day Desk under a heading that names today, or the day you have selected; no field shows a bare dash, it says why, in words. Zoom-to-day is gone, as ruled: a tap opens the day, and the zoom's one deep road leads to the Hearth at the centre.",
+  "url": "./living-time-sphere.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
   "title": "The Hearth at the centre of the Sphere",
   "summary": "The Sphere's centre is now a place of its own: zoom in toward the heart, or take the Hearth door, and you stand inside the instrument looking out — a fire burning on the days you have witnessed, your Spark at work on its round among the stations, and the sample crew standing in at the posts your own crew has not yet taken. From the Companions page, a window looks into the same room.",
   "url": "./living-time-sphere.html",
