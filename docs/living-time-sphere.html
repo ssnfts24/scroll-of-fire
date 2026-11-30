@@ -460,6 +460,20 @@
     }
     .sphere-door-btn:hover { background: rgba(243, 231, 211, 0.14); }
     .sphere-door-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    /* The Day Desk's heading and foot door (Stage 3 of the same
+       reorganization). The six fields keep the Observatory's own
+       sheet (observatory-workspace.css, class-scoped); only the
+       heading and the door are styled here. */
+    .sphere-day-desk-heading {
+      margin: 0.15rem 0 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .sphere-day-desk-archive-door {
+      display: block;
+      width: 100%;
+      margin-top: 0.85rem;
+    }
   </style>
 </head>
 <body class="lts-luxury">
@@ -1061,6 +1075,27 @@
           <!-- 4. Selected marker details -->
           <div class="sphere-sidebar-section">
             <h2 class="sphere-sidebar-heading">Selected day</h2>
+            <!-- The Day Desk (Sphere page reorganization, Nov 29,
+                 2026): the Observatory's six current-state fields
+                 stand here, at the head of the Selected day room,
+                 under a heading that names the day they describe.
+                 Same element ids, same filling module (the
+                 observatory workspace writes by id, wherever the
+                 fields stand — the Nov 20, 2026 precedent). The
+                 desk never stands empty: the page-order script
+                 turns a field with no value into words that say
+                 so, never a bare dash. The Archive proper stands
+                 below in its own section, reached by the door at
+                 this room's foot. -->
+            <p class="sphere-day-desk-heading" id="sphere-day-desk-heading">Today</p>
+            <div class="obs-current-grid" aria-label="Current canonical Observatory state">
+              <article><small>Pattern</small><strong id="obs-current-pattern">—</strong></article>
+              <article><small>Day of 364</small><strong id="obs-current-day">—</strong></article>
+              <article><small>Lunar</small><strong id="obs-current-lunar">—</strong></article>
+              <article><small>Passage</small><strong id="obs-current-passage">—</strong></article>
+              <article><small>Season</small><strong id="obs-current-season">—</strong></article>
+              <article><small>Daylight</small><strong id="obs-current-daylight">—</strong></article>
+            </div>
             <div class="sphere-field-range-controls" role="group" aria-label="Field Layer range">
               <button id="sphere-field-range-now" class="sphere-chip-btn" type="button" aria-pressed="true">Now</button>
               <button id="sphere-field-range-today" class="sphere-chip-btn" type="button" aria-pressed="false">Today</button>
@@ -1282,6 +1317,10 @@
               <a id="sphere-day-witness-link" class="sphere-btn" href="ledger.html">Witness / Log</a>
               <a id="sphere-day-mirror-link" class="sphere-btn" href="genesis-oracle.html">Mirror</a>
             </div>
+            <!-- The desk's foot door: the Archive proper (witness
+                 form, Gentle Guidance, tools, the 200-year field,
+                 recurrence) stands in its own section below. -->
+            <button id="sphere-day-desk-archive-door" class="sphere-door-btn sphere-day-desk-archive-door" type="button">Record this day in the Observatory Archive</button>
           </div>
 
           <!-- 5. Layer controls -->
@@ -1715,14 +1754,9 @@
           <div><p class="eyebrow">Living Witness Architecture</p><h2 id="observatory-console-title">Observatory Archive</h2><p>Preserve observations with the Pattern, astronomical, environmental, provenance, and privacy context needed for meaningful future comparison.</p></div>
           <span class="obs-live-seal">Local-first · Versioned · Portable</span>
         </header>
-        <div class="obs-current-grid" aria-label="Current canonical Observatory state">
-          <article><small>Pattern</small><strong id="obs-current-pattern">—</strong></article>
-          <article><small>Day of 364</small><strong id="obs-current-day">—</strong></article>
-          <article><small>Lunar</small><strong id="obs-current-lunar">—</strong></article>
-          <article><small>Passage</small><strong id="obs-current-passage">—</strong></article>
-          <article><small>Season</small><strong id="obs-current-season">—</strong></article>
-          <article><small>Daylight</small><strong id="obs-current-daylight">—</strong></article>
-        </div>
+        <!-- The six current-state fields moved to the Day Desk
+             at the head of the Selected day room (Nov 29, 2026);
+             the workspace module fills them there by id. -->
         <div class="obs-console-grid">
           <section class="obs-question-system" aria-labelledby="obs-question-system-title">
             <header class="obs-question-system-head">
@@ -2257,6 +2291,86 @@
       if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", bindDoors, { once: true });
       } else { bindDoors(); }
+    })();
+  </script>
+  <!-- The Day Desk (Sphere page reorganization, Nov 29, 2026):
+       the desk's heading, its no-dash guard, and its Archive
+       door. The heading reads the canonical temporal cursor —
+       the same coordinate every surface reads — and names the
+       day the six fields describe: "Today" while the cursor
+       stands on the day the page opened on (the cursor boots on
+       Live Today), "Selected" once it moves. The guard keeps
+       the desk's law: a field with no value says so in words,
+       never a bare dash — the observatory workspace writes real
+       values over the words the moment it wakes, and its own
+       dash fallbacks are translated the same way. -->
+  <script>
+    (function () {
+      var heading = document.getElementById("sphere-day-desk-heading");
+      var grid = document.querySelector(".sphere-sidebar-section .obs-current-grid");
+      var door = document.getElementById("sphere-day-desk-archive-door");
+      var todayIso = null;
+
+      var EMPTY_WORDS = {
+        "obs-current-pattern": "No reading yet",
+        "obs-current-day": "Outside the 364 count",
+        "obs-current-lunar": "No reading yet",
+        "obs-current-passage": "No reading yet",
+        "obs-current-season": "No reading yet",
+        "obs-current-daylight": "No reading yet"
+      };
+      function wordsFor(el) {
+        var text = (el.textContent || "").trim();
+        if (text === "" || text === "—" || text === "–" || text === "-") {
+          el.textContent = EMPTY_WORDS[el.id] || "No reading yet";
+        }
+      }
+      function guardGrid() {
+        if (!grid) return;
+        grid.querySelectorAll("strong[id]").forEach(wordsFor);
+      }
+      if (grid && window.MutationObserver) {
+        new MutationObserver(guardGrid).observe(grid, { subtree: true, characterData: true, childList: true });
+      }
+      guardGrid();
+
+      function updateHeading() {
+        if (!heading) return;
+        var cursor = window.SOFTemporalCursor;
+        var coordinate = cursor && cursor.getCoordinate ? cursor.getCoordinate() : null;
+        if (!coordinate) return;
+        var iso = coordinate.gregorian && coordinate.gregorian.isoDate;
+        if (iso && todayIso === null) todayIso = iso;
+        var r = coordinate.remnant13Moons || {};
+        var label = iso && todayIso && iso !== todayIso ? "Selected" : "Today";
+        var text;
+        if (r.patternDay != null && r.moon != null && r.moonDay != null) {
+          text = label + " — Pattern Day " + r.patternDay + " · Moon " + r.moon + ", Day " + r.moonDay;
+        } else if (r.patternDay != null) {
+          text = label + " — Pattern Day " + r.patternDay;
+        } else if (iso) {
+          text = label + " — " + iso + " · outside the Pattern count";
+        } else {
+          text = label;
+        }
+        heading.textContent = text;
+      }
+      // The cursor controller dispatches on window.
+      window.addEventListener("sof:temporal-cursor-ready", updateHeading);
+      window.addEventListener("sof:temporal-cursor-change", updateHeading);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", updateHeading, { once: true });
+      } else { updateHeading(); }
+      window.setTimeout(updateHeading, 1500);
+
+      if (door) {
+        door.addEventListener("click", function () {
+          var archive = document.getElementById("observatory-console");
+          if (archive) {
+            archive.scrollIntoView({ block: "start", behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          }
+        });
+      }
     })();
   </script>
   <!-- Sphere Performance Pass 3: the late loader. Once the
