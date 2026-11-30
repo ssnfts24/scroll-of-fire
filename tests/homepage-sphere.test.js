@@ -1088,6 +1088,40 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesEquinoxBetter = changed.has(
     "docs/assets/js/sphere-crossings.js"
   );
+  /*
+   * Observatory verdict declaration (Nov 30, 2026 — Aaron, over
+   * his screenshot of the section: "This needs to be changed.
+   * Rethought or redone entirely. Or just taken out if proven
+   * not useful."). The evidence: the Archive console duplicated
+   * the day room's work on the Sphere page, while its one
+   * irreplaceable kernel is the visitor's own saved records and
+   * the road out of them. The console section comes off the
+   * page; the Local Archive's tools (count, Export, Import —
+   * their existing ids) fold into the Selected day room, small,
+   * under the desk's archive door. This change set declares
+   * itself by carrying its signature suite
+   * (tests/sphere-observatory-verdict-2026-11-30.test.js,
+   * outside the protected directories), and its declared set
+   * names exactly the two protected paths it touches:
+   *   - the Sphere page (the console section removed; the
+   *     day-room archive block added; the desk door's scroll
+   *     target repointed to it; three small style rules);
+   *   - the observatory workspace module (two small changes:
+   *     init wakes on the day-room block instead of the
+   *     console, and the record count is set before the record
+   *     list's early return so it stays true with no list
+   *     standing. The store keys, the records engine and the
+   *     Day Desk readings are untouched; nothing a visitor
+   *     saved is deleted or moved).
+   * Every other protected path still fails this test loudly.
+   */
+  const observatoryVerdictDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-observatory-workspace.js"
+  ]);
+  const carriesObservatoryVerdict = changed.has(
+    "tests/sphere-observatory-verdict-2026-11-30.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1115,7 +1149,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)) ||
         (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)) ||
         (carriesBetterment && bettermentDeclaredProtected.has(file)) ||
-        (carriesEquinoxBetter && equinoxBetterDeclaredProtected.has(file)),
+        (carriesEquinoxBetter && equinoxBetterDeclaredProtected.has(file)) ||
+        (carriesObservatoryVerdict && observatoryVerdictDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
