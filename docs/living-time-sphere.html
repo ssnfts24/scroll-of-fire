@@ -46,11 +46,19 @@
   <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b752&r=20260820-b758&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified&h=20261129-uncovered&s=20261127-stagefit">
   <link rel="stylesheet" href="assets/css/living-time-sphere-app.css?v=20261118-b761-fixes">
   <link rel="stylesheet" href="assets/css/sphere-app-mode.css?v=20261123-gated">
-  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261118-3">
-  <link rel="stylesheet" href="assets/css/spark-app-bridge.css?v=20261124-1">
+  <!-- Sphere page reorganization (Nov 29, 2026): room stylesheets
+       whose machinery is late or phased stand dormant here
+       (data-sphere-late-css) and are woken by the late loader at
+       the foot of the page, in this order, the moment the first
+       frame lands — so they no longer compete with the
+       instrument's first paint. Sheets that carry page-wide rules
+       (the observatory workspace's hero rules, the ambient sheet's
+       canvas-wrap rule) stay live at boot on purpose. -->
+  <link data-sphere-late-css data-href="assets/css/spark-companion.css?v=20261118-3">
+  <link data-sphere-late-css data-href="assets/css/spark-app-bridge.css?v=20261124-1">
   <link rel="stylesheet" href="assets/css/sphere-deepening.css?v=20261118-1">
-  <link rel="stylesheet" href="assets/css/sphere-day-world.css?v=20261119-1">
-  <link rel="stylesheet" href="assets/css/sphere-deep-time.css?v=20261119-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-day-world.css?v=20261119-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-deep-time.css?v=20261119-1">
   <link rel="stylesheet" href="assets/css/sphere-ambient.css?v=20261120-1">
   <!-- B7.52 FAST BOOT: Three.js is a dynamic import, so advertise it before
        the renderer reaches init instead of discovering the module late. -->
@@ -58,8 +66,8 @@
   <link rel="preload" href="assets/js/sphere/living-time-sphere-renderer-3d.js?v=20260819-b7523&u=20260820-b7582-railalign&r=20260820-b7584-rootrail&a=20260820-b7585v3-auto&b=20260820-b7592a-farskeleton&s=20260820-b7592b-laneswap&f=20260820-b7592c-face&d=20260821-b7592d7-unified&t=20261117-b760-topviewgate&s=20261117-b7602-gatetied&u=20261117-b7603-selectedskeleton&w=20261117-b761-rework&v=20261120-daysseasons&df=20261122-deepfix&vp=20261122-vispass&p3=20261123-protectedthree&dt=20261123-details" as="script" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/living-time-sphere-metrics.css?v=20260814-1">
   <link rel="stylesheet" href="assets/css/observatory-workspace.css?v=20261122-1">
-  <link rel="stylesheet" href="assets/css/living-planner.css?v=20260818-1">
-  <link rel="stylesheet" href="assets/css/living-time-calendar-workbench.css?v=20260819-b728">
+  <link data-sphere-late-css data-href="assets/css/living-planner.css?v=20260818-1">
+  <link data-sphere-late-css data-href="assets/css/living-time-calendar-workbench.css?v=20260819-b728">
 <link rel="stylesheet" href="assets/css/temporal-coordinate-ui.css?v=20260816-1">
   <!-- Sphere page rebuild (Nov 20, 2026): the page's own app shell
        stylesheet — links and tags only, in the neighbourhood the
@@ -70,7 +78,7 @@
   <!-- The Sphere's portrait is the first thing the stage shows;
        start its fetch before the parser reaches the stage. -->
   <link rel="preload" as="image" href="assets/img/sphere/sphere-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/sphere-spark.css?v=20261124-2">
+  <link data-sphere-late-css data-href="assets/css/sphere-spark.css?v=20261124-2">
   <!-- Sphere Performance Pass 3 (Nov 25, 2026 — R1.7 improvement
        release): boot choreography. Before this pass the raw page
        painted first — site header, hero, controls — and the rebuilt
@@ -169,6 +177,24 @@
     let scheduled = false;
     let loading = false;
 
+    // Sphere page reorganization (Nov 29, 2026): the first-frame
+    // gate. Phases two and three wait for the instrument's first
+    // frame when the load-event fallback started this loader
+    // early, so the heavy room machinery never competes with the
+    // first paint. On the ordinary road the frame lands first and
+    // opens the gate before the loader even starts. A frame that
+    // never comes releases the gate on a timer in
+    // loadDeferredSphereTools — the rooms still arrive, after the
+    // stage instead of against it.
+    let releaseFirstFrameGate = null;
+    const firstFrameGate = new Promise(resolve => { releaseFirstFrameGate = resolve; });
+    const openFirstFrameGate = () => {
+      if (!releaseFirstFrameGate) return;
+      const release = releaseFirstFrameGate;
+      releaseFirstFrameGate = null;
+      release();
+    };
+
     const sphereBusy = () =>
       !!document.querySelector(".sphere-instrument-shell.is-camera-gesture-active") ||
       !!navigator?.scheduling?.isInputPending?.();
@@ -205,6 +231,13 @@
       if (loading || globalThis.__SOF_SPHERE_DEFERRED_TOOLS_READY__) return;
       loading = true;
       await loadScripts(phaseOne);
+      // First-frame gate (see above): phases two and three follow
+      // the frame, never race it. The timer is the fallback road's
+      // release, not the ordinary path.
+      await Promise.race([
+        firstFrameGate,
+        new Promise(resolve => setTimeout(resolve, 45000))
+      ]);
       // Give the calendar another quiet window before heavy import/runtime code.
       await new Promise(resolve => setTimeout(resolve, 900));
       await loadScripts(phaseTwo);
@@ -231,6 +264,7 @@
     }
 
     document.addEventListener("sof:sphere-first-frame", () => {
+      openFirstFrameGate();
       setTimeout(scheduleDeferredTools, 850);
     }, { once: true });
     window.addEventListener("load", () => setTimeout(scheduleDeferredTools, 2600), { once: true });
@@ -397,7 +431,7 @@
        }
      }, { once: true });
    </script>
-  <link rel="stylesheet" href="assets/css/story-layer.css?v=20261120-1">
+  <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
   <style id="sphere-page-order">
     /* Sphere page reorganization (Nov 29, 2026) — the doors
        row's own styling. Page CSS only; no instrument stylesheet
@@ -2226,20 +2260,42 @@
     })();
   </script>
   <!-- Sphere Performance Pass 3: the late loader. Once the
-       Sphere's first frame has landed (or, as a fallback, shortly
-       after the window load), it loads the data-sphere-late
+       Sphere's first frame has landed, it loads the data-sphere-late
        scripts in their original document order — async=false
        keeps dynamic scripts executing in insertion order — so
        the rooms, readouts and overlays mount progressively
        around a Sphere that is already standing. Nothing in the
        late set is needed for the first frame; every feature in
-       it is entered by a door that arrives with its script. -->
+       it is entered by a door that arrives with its script.
+       Sphere page reorganization (Nov 29, 2026): the loader first
+       wakes the dormant room stylesheets (data-sphere-late-css,
+       in the head), and the old unconditional six-second fallback
+       is gone — on a slow device it dumped the whole late set
+       against a frame that had not landed yet. The set now waits
+       for the page's own first-frame event (the same mark the
+       diagnostics and the phased loader use), or for a true
+       fallback standing: the renderer reporting failure, or the
+       fallback pill standing in the accessible view. (Neither
+       the renderer-fallback warning element nor the container's
+       SVG is a signal — both stand during ordinary boot.) A
+       forty-five-second hard cap remains for a page whose
+       renderer never reports at all; a failed renderer reports
+       within seconds, so the cap governs only silence. -->
   <script>
     (function () {
       var started = false;
+      var frameEventSeen = false;
+      document.addEventListener("sof:sphere-first-frame", function () { frameEventSeen = true; }, { once: true });
       function loadLate() {
         if (started) return;
         started = true;
+        var sheets = Array.prototype.slice.call(document.querySelectorAll("link[data-sphere-late-css][data-href]"));
+        sheets.forEach(function (tag) {
+          var l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = tag.getAttribute("data-href");
+          document.head.appendChild(l);
+        });
         var tags = Array.prototype.slice.call(document.querySelectorAll("script[data-sphere-late][data-src]"));
         tags.forEach(function (tag) {
           var s = document.createElement("script");
@@ -2250,17 +2306,36 @@
         window.__sphereLateLoaded = true;
       }
       function firstFrameSeen() {
+        // The page's own first-frame event only — the renderer's
+        // internal timestamp flips earlier, while the scene is
+        // still completing, and the late set used to drain into
+        // that gap. The listener above is registered while this
+        // script is parsed, before the mount's DOMContentLoaded
+        // handler can fire, so the event cannot be missed.
+        return frameEventSeen;
+      }
+      function fallbackStanding() {
+        // Terminal signals only. The renderer's stage reads
+        // "failed" once its first-frame attempt has failed (the
+        // event is never dispatched on that road), and the
+        // fallback pill stands un-hidden only after the page has
+        // settled into the accessible view. The container's SVG
+        // is NOT a signal — it stands in the container during
+        // ordinary 3D initialization.
         try {
+          var pill = document.getElementById("sphere-renderer-fallback-pill");
+          if (pill && !pill.hidden) return true;
           var d = window.LivingTimeSphereRenderer3d && window.LivingTimeSphereRenderer3d.getDiagnostics && window.LivingTimeSphereRenderer3d.getDiagnostics();
-          return !!(d && Number(d.firstFrameTimestamp || 0) > 0);
+          return !!(d && d.rendererState === "failed");
         } catch (e) { return false; }
       }
+      function ready() { return firstFrameSeen() || fallbackStanding(); }
       var poll = window.setInterval(function () {
-        if (firstFrameSeen()) { window.clearInterval(poll); loadLate(); }
+        if (ready()) { window.clearInterval(poll); loadLate(); }
       }, 200);
-      window.setTimeout(function () { window.clearInterval(poll); loadLate(); }, 6000);
+      window.setTimeout(function () { window.clearInterval(poll); loadLate(); }, 45000);
       window.addEventListener("load", function () {
-        window.setTimeout(function () { if (!started && firstFrameSeen()) { window.clearInterval(poll); loadLate(); } }, 1500);
+        window.setTimeout(function () { if (!started && ready()) { window.clearInterval(poll); loadLate(); } }, 1500);
       });
     })();
   </script>
