@@ -3,20 +3,26 @@
 /*
  * Spark companion — presence (browser glue).
  *
- * The meeting comes to the visitor: on a first arrival the Spark
- * pops up, introduces itself by its seed-grown name, and one tap
- * adopts it. "Not now" is remembered on this device — the same
- * Spark waits as an ember at the page's edge. No form, no quiz
+ * The meeting stands where a greeting belongs (Aaron, Nov 30,
+ * 2026 — the Spark's manners): on the first page and on the
+ * Sphere page, a first arrival meets the Spark — it introduces
+ * itself by its seed-grown name, and one tap adopts it. A first
+ * arrival anywhere else finds the same Spark waiting quietly
+ * as an ember at the page's edge; one tap on the ember brings
+ * the meeting, by the visitor's own act. "Not now" is
+ * remembered on this device the same way. No form, no quiz
  * stands in front of the meeting.
  *
- * Once adopted it is guide as well as companion: it roams the
- * page (shy or bold by temperament), names each new place, and
- * points to a fitting next door in short lines that never block
- * the page. Where the device can, it stands in 3D, grown from
- * the same seed. Its record — today's visit, the page seen, and
- * practice days sealed where the Life Atlas is already open —
- * is kept on this device only, in local storage. Nothing is
- * sent anywhere.
+ * Once adopted it is guide as well as companion. On the
+ * greeting pages it roams (shy or bold by temperament), rises
+ * after the page's intro, greets beside itself, and goes back
+ * to its seat. On every other page it keeps its seat: present,
+ * named, its menu one tap away — it does not rise, roam, or
+ * open its own speech uninvited. Where the device can, it
+ * stands in 3D, grown from the same seed. Its record — today's
+ * visit, the page seen, and practice days sealed where the
+ * Life Atlas is already open — is kept on this device only, in
+ * local storage. Nothing is sent anywhere.
  *
  * Today's coordinate comes from the canonical PatternCalendar;
  * if it is not on the page yet, the five calendar files load
@@ -303,6 +309,20 @@
     return last === "" ? "index.html" : last;
   }
 
+  /* The greeting pages (Aaron, Nov 30, 2026): the first page,
+   * after its intro, and the Sphere page — where the Spark's
+   * seat is the Sphere's own centre, so there it comes from
+   * the Sphere itself to greet, and goes back to its place on
+   * the Sphere. The account door carries its own guide (the
+   * walk in spark-account-walk.js), and Companions is the
+   * Spark's home ground, where the page itself is the meeting;
+   * neither rides this script's greeting. Everywhere else the
+   * Spark keeps its seat and does not rise uninvited. */
+  const GREETING_PAGES = new Set(["index.html", "living-time-sphere.html"]);
+  function greetingPage() {
+    return GREETING_PAGES.has(pageKey());
+  }
+
   /* Practice days, read from the Life Atlas when this page already
    * has it open. The Spark keeps no practice store of its own. */
   async function sensePractice(record) {
@@ -464,17 +484,31 @@
    * again from page to page. The once is kept in session
    * storage: within a visit it never re-pops; a new visit may
    * be greeted once more. Blocked storage reads as un-popped. */
+  /* The greeting memory: which pages have greeted this visit,
+   * kept as a list under the menu rule's own key. Aaron's menu
+   * rule (Nov 25, 2026) bounded the self-opening to once per
+   * visit; his manners (Nov 30, 2026) bound it per page — at
+   * most one greeting per page per visit, and only on the
+   * greeting pages at all. */
   const MENU_POP_KEY = "sof.spark.menuPopped";
-  function menuPopped() {
+  function greetedPages() {
     try {
-      return window.sessionStorage.getItem(MENU_POP_KEY) === "1";
+      const raw = JSON.parse(window.sessionStorage.getItem(MENU_POP_KEY) || "null");
+      return Array.isArray(raw) ? raw : [];
     } catch {
-      return false;
+      return [];
     }
+  }
+  function menuPopped() {
+    return greetedPages().includes(pageKey());
   }
   function markMenuPopped() {
     try {
-      window.sessionStorage.setItem(MENU_POP_KEY, "1");
+      const pages = greetedPages();
+      if (!pages.includes(pageKey())) {
+        pages.push(pageKey());
+        window.sessionStorage.setItem(MENU_POP_KEY, JSON.stringify(pages));
+      }
     } catch {
       /* storage blocked: nothing kept, nothing broken */
     }
@@ -2325,20 +2359,26 @@
     /* The menu is on this page: the seat's corner furniture
      * steps aside (its CSS reads this mark). */
     document.body.classList.add("spark-menu-present");
-    roam = startRoam({
-      walker,
-      button,
-      bubble,
-      art,
-      companion,
-      ctrl,
-      grew,
-      care: Core.careStateFor({
-        record: getRecord(),
-        companion,
-        todayPatternDay: today ? today.dayOfPatternYear : null
-      })
-    });
+    /* Off the greeting pages the Spark keeps its seat: the roam
+     * never starts, and it stands at its corner as it does for
+     * reduced motion — present, named, callable, never
+     * wandering the page uninvited (Aaron, Nov 30, 2026). */
+    roam = greetingPage()
+      ? startRoam({
+          walker,
+          button,
+          bubble,
+          art,
+          companion,
+          ctrl,
+          grew,
+          care: Core.careStateFor({
+            record: getRecord(),
+            companion,
+            todayPatternDay: today ? today.dayOfPatternYear : null
+          })
+        })
+      : null;
     refreshMood();
     /* ---- v6: they celebrate what the site itself completes ----
      * Only events the code truly fires, hooked as they stand:
@@ -2400,28 +2440,32 @@
      * the Spark, or anywhere else, folds it sooner. Pages open
      * with a living entry first, though — so while that door is
      * up, the guide waits, and speaks the moment it lifts.
-     * Aaron's menu rule bounds it: at most once per visit.
-     * Later pages: the Spark waits, lit, menu one tap away —
+     * Aaron's menu rule bounds it, and his manners (Nov 30,
+     * 2026) place it: the greeting rises only on the greeting
+     * pages, at most once per page per visit. Everywhere else
+     * the Spark waits at its seat, lit, menu one tap away —
      * greeting and growth line unchanged behind that tap. */
     if ((arrival || growthLine) && !menuPopped()) {
-      const openBubble = () => {
-        if (!bubble.hasAttribute("hidden")) return;
-        markMenuPopped();
-        /* Arriving, they open the talk themselves: greeting, the
-         * real day, their question — then they step back. */
-        openConvo();
-        arrivalTimer = window.setTimeout(closeBubble, 11000);
-      };
-      let waited = 0;
-      const speakWhenClear = () => {
-        if (!openingUp()) {
-          openBubble();
-          return;
-        }
-        waited += 250;
-        if (waited <= 20000) window.setTimeout(speakWhenClear, 250);
-      };
-      speakWhenClear();
+      if (greetingPage()) {
+        const openBubble = () => {
+          if (!bubble.hasAttribute("hidden")) return;
+          markMenuPopped();
+          /* Arriving, they open the talk themselves: greeting, the
+           * real day, their question — then they step back. */
+          openConvo();
+          arrivalTimer = window.setTimeout(closeBubble, 11000);
+        };
+        let waited = 0;
+        const speakWhenClear = () => {
+          if (!openingUp()) {
+            openBubble();
+            return;
+          }
+          waited += 250;
+          if (waited <= 20000) window.setTimeout(speakWhenClear, 250);
+        };
+        speakWhenClear();
+      }
     }
   }
 
@@ -3701,9 +3745,13 @@
       return;
     }
 
-    /* Not adopted yet: the meeting comes to the visitor, wherever
-     * they first arrive. A Spark already waiting from an earlier
-     * "Not now" does not pop up again — it keeps to its ember. */
+    /* Not adopted yet. The meeting stands where a greeting
+     * belongs — the first page and the Sphere page (Aaron,
+     * Nov 30, 2026). A first arrival anywhere else finds the
+     * Spark waiting as an ember; one tap on the ember brings
+     * the meeting, by the visitor's own act. A Spark already
+     * waiting from an earlier "Not now" keeps to its ember
+     * everywhere. */
     let seed = readPending();
     const hadPending = !!seed;
     if (!seed) {
@@ -3712,8 +3760,8 @@
     }
     const companion = Core.generate(seed);
     if (!companion) return;
-    if (hadPending) renderEmber(companion, seed, today);
-    else renderEncounter(companion, seed, today);
+    if (!hadPending && greetingPage()) renderEncounter(companion, seed, today);
+    else renderEmber(companion, seed, today);
   }
 
   if (document.readyState === "loading") {
