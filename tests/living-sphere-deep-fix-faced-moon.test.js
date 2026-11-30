@@ -580,8 +580,12 @@ test("overnight pass: the pill guard runs every frame, not at pass cadence", () 
   assert.match(labels, /entry\.kind === "pill" && entry\.sx != null && entry\.rectW > 0/);
   // Shifts stay inside the pass's own 90px bound and out of
   // blocked ground; the tracking context carries the rects.
+  // (The context no longer ENDS at blockedRects: the labeling
+  // pass, Nov 30, 2026, rides the day card's live ground in
+  // after it — chipEl, todayMoon, dayEntered.)
   assert.match(labels, /Math\.hypot\(tx, ty\) > 90/);
-  assert.match(labels, /blockedRects\n      \};/);
+  assert.match(labels, /blockedRects,\n/);
+  assert.match(labels, /chipEl,\n        todayMoon,\n        dayEntered,/);
   assert.match(labels, /const blocked = ctx\.blockedRects \|\| \[\];/);
   // Fades hit only non-exempt intruders: never the selected day,
   // never the pill's own Moon's plates.
@@ -649,12 +653,17 @@ test("landing: the membrane inspector is clamped to the stage's room (§10 fit r
 });
 
 test("landing: fit governs Moon names by default at stage widths of 320px or less", () => {
-  // The R2 post-pass condition is the fit-by-default rule: fit when
+  // The R2 post-pass condition was the fit-by-default rule: fit when
   // the keeper chose it, or at ≤320px unless the keeper explicitly
-  // chose "always".
+  // chose "always". Aaron's labeling law (Nov 30, 2026, 11:31 PST)
+  // widens it: fit governs every pass unless the keeper explicitly
+  // chose "always" — the ≤320px default stands inside the wider
+  // rule, and the narrow flag and the frame guard below are
+  // unchanged. The labeling pass's signature suite is
+  // tests/sphere-labeling-2026-11-30.test.js.
   assert.match(
     labels,
-    /const fitGoverns =\s*keeperLabelMode === "fit"\s*\|\| \(stageRect\.width <= 320 && keeperLabelMode !== "always"\);/
+    /const fitGoverns = keeperLabelMode !== "always";/
   );
   assert.match(labels, /fitGoverns\s*&& globalThis\.LivingTimeSphereLabelPlacement/);
   // Crossing the 320px line re-places: the narrow flag rides the
@@ -662,10 +671,13 @@ test("landing: fit governs Moon names by default at stage widths of 320px or les
   assert.match(labels, /stageRect\.width <= 320 \? "fit-default-narrow" : "wide"/);
   // The frame guard completes the rule between passes: a pair
   // still standing after every shift hides its lower-standing
-  // name at ≤320px — never the selected Moon's, never under an
-  // explicit "always".
+  // name — never the selected Moon's, never under an explicit
+  // "always". (Landed Nov 23, 2026 scoped to ≤320px; Aaron's
+  // labeling law, Nov 30, 2026, widened the pair-hide to every
+  // stage width after the labeling census measured a 240px²
+  // overlap standing at 390px, shifts and all.)
   assert.match(labels, /Narrow fit default \(Aaron, Nov 23, 2026/);
-  assert.match(labels, /if \(stageW <= 320\) \{/);
+  assert.match(labels, /Labeling law widening \(Aaron, Nov 30, 2026\)/);
   assert.match(labels, /victim\.guardHidden = true;/);
   assert.match(labels, /if \(a\.guardHidden \|\| b\.guardHidden\) continue;/);
   // The guard knows the standing facts because the pill

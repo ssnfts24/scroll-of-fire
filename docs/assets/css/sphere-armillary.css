@@ -1191,6 +1191,43 @@ html.living-time-sphere-page .sphere-moon-label {
   }
 }
 
+/* Labeling law (Aaron, Nov 30, 2026): the Moon label's stepped
+ * forms. At the whole-year view every Moon but the selected and
+ * today's stands as a bare NUMBER MARKER — a small tight disc
+ * carrying its number alone — and a label that cannot fit even
+ * as a marker steps down to a DOT, a plain small disc with no
+ * number, before it hides. The manager owns the form (it sets
+ * the classes and the text); these rules only dress them. No
+ * transition on the stepped forms: a form change must measure
+ * true the moment it is made, not mid-animation. */
+html.living-time-sphere-page .sphere-moon-label.is-marker {
+  min-width: 1.35rem;
+  padding: 0.11rem 0.30rem;
+  justify-content: center;
+  text-align: center;
+  border-radius: 999px;
+  transition: none;
+}
+html.living-time-sphere-page .sphere-moon-label.is-dot {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  max-width: 9px;
+  padding: 0;
+  border-radius: 50%;
+  transition: none;
+}
+/* A name pill must stand whole: the phone-width caps elsewhere
+ * (7.5–8.4rem) cut a long Moon's name mid-word inside its own
+ * pill ("Moon 11 · Star Rememb…") — the labeling census counted
+ * the selected Moon's pill as clipped in every day state. The
+ * pill form gets room for its whole name; the placement ladder
+ * measures the real box and arbitrates with it, so a wider pill
+ * is placed honestly or stepped down, never clipped. */
+html.living-time-sphere-page .sphere-moon-label[data-label-form="pill"] {
+  max-width: 12.5rem;
+}
+
 /* The season line: the current season and the next turn, in the
  * caption beside the sky line — plain words, real dates only. */
 .sphere-season-line {

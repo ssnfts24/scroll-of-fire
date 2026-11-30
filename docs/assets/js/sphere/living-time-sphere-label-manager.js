@@ -1444,6 +1444,42 @@
       el.classList.remove("is-selected", "is-front", "is-quiet");
     }
 
+    /*
+     * Labeling law (Aaron, Nov 30, 2026): a Moon label's FORM is
+     * decided per pass — "pill", the full name label (the
+     * selected Moon and today's Moon); "marker", the bare number
+     * (every other Moon at the whole-year view); "dot", a small
+     * disc with no number (the last step before hiding). The
+     * settled scheme is the floor: number markers 1–13 around
+     * the year, at most two name pills standing.
+     *
+     * The full pill text is composed exactly as the armillary's
+     * nameShownMoon composes it — the shown Moon carries its
+     * name ("Moon 9 · Return Path"), the rest read "Moon N" —
+     * so the two writers can never disagree, and the armillary
+     * in turn respects the form recorded here (it writes the
+     * number onto a marker, nothing onto a dot).
+     */
+    function _moonPillText(moon, shownMoon) {
+      let name = "";
+      try {
+        const data = globalThis.PatternCalendarData;
+        name = (data?.moons && data.moons[moon - 1] && data.moons[moon - 1].name) || "";
+      } catch { /* the name is decoration; the number is the fact */ }
+      return moon === shownMoon && name ? `Moon ${moon} · ${name}` : `Moon ${moon}`;
+    }
+
+    function _applyMoonForm(el, moon, form, shownMoon) {
+      if (!el) return;
+      if (el.dataset.labelForm !== form) el.dataset.labelForm = form;
+      el.classList.toggle("is-marker", form === "marker");
+      el.classList.toggle("is-dot", form === "dot");
+      const text = form === "pill"
+        ? _moonPillText(moon, shownMoon)
+        : form === "marker" ? String(moon) : "";
+      if (el.textContent !== text) el.textContent = text;
+    }
+
     function _hideConnector() {
       if (!_connectorEl) return;
       _hideEl(_connectorEl);
@@ -1572,6 +1608,98 @@
           entry.sy = sy;
           entry.dx = sx - entry.baseX;
           entry.dy = sy - entry.baseY;
+        }
+        /*
+         * Labeling law (Aaron, Nov 30, 2026) — the card law in
+         * motion: between layout passes a tracked pill or plate
+         * rides its anchor, and when that ride carries it under
+         * the day card it hides for the rest of the ride (the
+         * trackHidden pattern: the projection loop above
+         * re-shows it the frame its anchor leaves the card's
+         * ground, and layout passes rebuild visibility
+         * wholesale regardless). A label behind the card never
+         * peeks from its edges mid-drag either.
+         *
+         * The ground is read LIVE, not only as the last pass
+         * left it: a GO TO flight opens the day card mid-flight
+         * (the probe: the chip stands a full second before the
+         * stage flag turns), and the renderer's throttled
+         * passes can land behind the change. So the loop also
+         * answers ground the pass never saw — a zoom stage that
+         * has left the whole year, or the cached chip element
+         * standing now — and when a day stands entered between
+         * passes, the ring thins to the entered view's own Moon
+         * labels (the selected Moon's and today's) here, not at
+         * the next pass.
+         */
+        {
+          let liveCard = ctx.cardRect || null;
+          if (!liveCard && ctx.chipEl && !ctx.chipEl.hidden) {
+            if (!ctx._liveCardRect) {
+              try {
+                const chipRectNow = ctx.chipEl.getBoundingClientRect?.();
+                if (chipRectNow && chipRectNow.width > 0 && chipRectNow.height > 0) {
+                  ctx._liveCardRect = {
+                    x: chipRectNow.left - (ctx.containerLeft || 0),
+                    y: chipRectNow.top - (ctx.containerTop || 0),
+                    w: chipRectNow.width,
+                    h: chipRectNow.height
+                  };
+                }
+              } catch { /* the card's ground is best-effort between passes */ }
+            }
+            liveCard = ctx._liveCardRect || null;
+          }
+          if (ctx.chipEl && ctx.chipEl.hidden && ctx._liveCardRect) ctx._liveCardRect = null;
+          const stageLower = String(stageNow || "").toLowerCase();
+          const liveEntered =
+            !!ctx.dayEntered
+            || !!liveCard
+            || stageLower === "approach"
+            || stageLower === "living"
+            || stageLower === "immersive";
+          if (liveEntered && !ctx.dayEntered) {
+            for (const entry of _tracked) {
+              if (entry.kind !== "pill") continue;
+              if (entry.selected) continue;
+              if (ctx.todayMoon != null && Number(entry.moon || 0) === Number(ctx.todayMoon)) continue;
+              if (!entry.el || entry.el.style.display === "none") continue;
+              entry.trackHidden = true;
+              _hideEl(entry.el);
+            }
+          }
+          if (liveCard) {
+            const card = liveCard;
+            for (const entry of _tracked) {
+              if (entry.sx == null || entry.sy == null) continue;
+              if (entry.kind !== "pill" && entry.kind !== "plate") continue;
+              if (!entry.el || entry.el.style.display === "none") continue;
+              let cx;
+              let cy;
+              let halfW;
+              let halfH;
+              if (entry.kind === "pill") {
+                const scale = entry.pillScale || 1;
+                cx = entry.sx + (entry.cox || 0);
+                cy = entry.sy + (entry.coy || 0);
+                halfW = (entry.rectW || 0) * scale / 2;
+                halfH = (entry.rectH || 0) * scale / 2;
+              } else {
+                const side = (entry.discPx || 24) * (entry.baseScale || 1);
+                cx = entry.sx;
+                cy = entry.sy;
+                halfW = side / 2;
+                halfH = side / 2;
+              }
+              if (
+                cx + halfW > card.x && cx - halfW < card.x + card.w
+                && cy + halfH > card.y && cy - halfH < card.y + card.h
+              ) {
+                entry.trackHidden = true;
+                _hideEl(entry.el);
+              }
+            }
+          }
         }
         /*
          * Label cadence (Phase 3.1, Nov 29, 2026 — carried
@@ -2011,11 +2139,23 @@
                * visibility, exactly as the placement engine
                * hides what cannot shift. The selected Moon's
                * name never hides; a keeper who explicitly chose
-               * "always" keeps every name at any width. Wider
-               * stages are untouched: there the shifts suffice,
-               * as §10 measured.
+               * "always" keeps every name at any width.
+               *
+               * Labeling law widening (Aaron, Nov 30, 2026): the
+               * pair-hide now answers at EVERY stage width, not
+               * only ≤320px. The Nov 23 scoping rested on §10's
+               * measurement that wider stages' shifts suffice;
+               * the labeling census (Nov 30, 2026) measured a
+               * 240px² Moon-on-Moon overlap standing at 390px
+               * after a keeper's drag, shifts and all. Under the
+               * collision law — a label never overlaps another
+               * label — the hide is the only answer that always
+               * resolves a pair the shifts cannot separate, and
+               * it stays bounded exactly as before: never the
+               * selected Moon's, never under an explicit
+               * "always", and only until the next layout pass.
                */
-              if (stageW <= 320) {
+              {
                 const keeperMode =
                   globalThis.LivingTimeSphereOptions?.get?.()?.labelMode;
                 if (keeperMode !== "always") {
@@ -2249,6 +2389,61 @@
       } catch {
         /* chrome lookup is best-effort */
       }
+      /*
+       * Labeling law (Aaron, Nov 30, 2026 — "Something needs to
+       * be done with this labeling"): the day-world chip is a
+       * card standing over the stage, and the Hearth's
+       * enter/leave buttons are controls on it. Neither was
+       * ground the label pass knew, so pills and plates placed
+       * straight under the chip and peeked from its edges (his
+       * shot: "Moon 8" clipped to "loon 8" at the card's edge),
+       * and a plate could stand on the Hearth button. The
+       * buttons join the blocked ground like the Play bar. The
+       * chip's rect joins it too, and is also kept apart as
+       * cardRect: placement shifts clear of it like any blocked
+       * ground, and the post-placement law below then hides
+       * whatever still stands under it — a label behind the
+       * card hides; it never peeks from its edges.
+       */
+      let cardRect = null;
+      let chipEl = null;
+      const zoomStageNow = String(stage?.dataset?.zoomStage || "");
+      try {
+        const shell = stage?.closest?.(".sphere-instrument-shell");
+        const chip = shell?.querySelector?.(".dw-chip");
+        chipEl = chip || null;
+        if (chip && !chip.hidden) {
+          const chipStyle = typeof getComputedStyle === "function" ? getComputedStyle(chip) : null;
+          const chipLive = chip.getBoundingClientRect?.();
+          if (
+            chipLive && chipLive.width > 0 && chipLive.height > 0
+            && chipStyle?.display !== "none" && chipStyle?.visibility !== "hidden"
+          ) {
+            cardRect = normalizeRect(_plainRect(chipLive), containerRect);
+          }
+        }
+        const wrap = stage?.closest?.(".sphere-canvas-wrap");
+        for (const hearthId of ["hearth-centre-leave", "hearth-centre-enter"]) {
+          const btn = wrap?.querySelector?.(`#${hearthId}`);
+          if (!btn || btn.hidden) continue;
+          const btnLive = btn.getBoundingClientRect?.();
+          if (btnLive && btnLive.width > 0 && btnLive.height > 0) {
+            const normalizedBtn = normalizeRect(_plainRect(btnLive), containerRect);
+            if (normalizedBtn) blockedRects.push(normalizedBtn);
+          }
+        }
+      } catch {
+        /* chrome lookup is best-effort */
+      }
+      if (cardRect) blockedRects.push(cardRect);
+      // A day stands entered when the day-world chip stands or
+      // the zoom stage has left the whole year — the states in
+      // which only the entered view's own labels may stand.
+      const dayEntered =
+        !!cardRect
+        || zoomStageNow === "approach"
+        || zoomStageNow === "living"
+        || zoomStageNow === "immersive";
 
       const todayMoon = model?.todayPatternPosition?.moon || null;
       const selectedMoon = selectedPatternPosition?.moon || todayMoon || model?.sourceRecord?.equinox?.patternPosition?.moon || 1;
@@ -2280,6 +2475,8 @@
         stageRect.height,
         labelMode,
         viewMode,
+        zoomStageNow,
+        cardRect ? "card" : "nocard",
         selectedMoon,
         selectedDayMoon,
         todayMoon,
@@ -2328,7 +2525,27 @@
         // The in-motion pill guard (in _trackFrame) must keep
         // its shifts out of the same blocked ground the pass
         // respects.
-        blockedRects
+        blockedRects,
+        // Labeling law (Nov 30, 2026): the day card's ground
+        // rides into the track loop too — a tracked label whose
+        // anchor carries it under the card hides there until a
+        // layout pass rebuilds visibility (the trackHidden
+        // pattern below).
+        cardRect,
+        // Labeling law (Nov 30, 2026): the live ground rides
+        // too — the chip element itself, today's Moon, whether
+        // this pass already entered the day, and the label
+        // container's viewport corner, so the track loop can
+        // answer a card that opens BETWEEN passes (the GO TO
+        // flight shows the chip mid-flight, and the renderer's
+        // throttled passes can land a second behind it; the
+        // census caught year labels standing under the fresh
+        // card in that gap).
+        chipEl,
+        todayMoon,
+        dayEntered,
+        containerLeft: containerRect.left,
+        containerTop: containerRect.top
       };
       _trackLastSig = "";
 
@@ -2430,6 +2647,11 @@
         const moon = anchor?.moon;
         const el = _labelEls[i];
         if (!el || !showSet.has(moon)) continue;
+        // Labeling law (Nov 30, 2026): with a day entered, only
+        // that view's own Moon labels stand — the selected Moon
+        // and today's Moon. The rest of the ring's labels wait
+        // outside the day instead of fighting behind its card.
+        if (dayEntered && moon !== selectedMoon && moon !== todayMoon) continue;
         const isSelectedMoon = moon === selectedMoon;
 
         worldVec.set(anchor.worldX, anchor.worldY, anchor.worldZ);
@@ -2462,6 +2684,13 @@
           priority,
           frontness,
           selected: moon === selectedMoon,
+          // Labeling law (Nov 30, 2026): the form this Moon
+          // enters placement with — a name pill for the
+          // selected and today's Moons, a bare number marker
+          // for every other Moon. Placement may step a form
+          // down (pill → marker → dot → hidden); it never
+          // steps one up.
+          form: (moon === selectedMoon || moon === todayMoon) ? "pill" : "marker",
           quiet: moon !== selectedMoon && moon !== todayMoon,
           anchorX,
           anchorY,
@@ -2477,85 +2706,86 @@
 
       let selectedTarget = null;
       // R2 — placed Moon labels, kept for the placement-governance
-      // post-pass below (fit mode only).
+      // post-pass below.
       const moonPlacements = [];
       for (const candidate of candidates) {
         const { el, targetX, targetY, selected, quiet, frontness } = candidate;
-        _showEl(el);
-        const { w, h } = _measuredLabelSize(el, 62, 22);
-        const attempts = [
-          { x: targetX, y: targetY },
-          { x: targetX + (selected ? 26 : 18), y: targetY },
-          { x: targetX - (selected ? 26 : 18), y: targetY },
-          { x: targetX, y: targetY - (selected ? 24 : 16) },
-          { x: targetX, y: targetY + (selected ? 24 : 16) },
-        ];
+        /*
+         * Labeling law (Aaron, Nov 30, 2026): placement walks
+         * the step-down ladder — the candidate's own form
+         * first, then marker, then dot — and a form stands only
+         * where it collides with nothing already placed and no
+         * blocked ground. What cannot stand at any form hides
+         * for this pass. This retires the observatory
+         * force-place (the B7.55 persistent-identity doctrine
+         * that stacked every Moon name on a small screen,
+         * overlaps and all): a Moon's identity is its number
+         * marker and its medallion; the name pill belongs to
+         * the selected Moon and today's Moon, and even a pill
+         * steps down when the stage is tight. The selected Moon
+         * alone keeps a last resort (below), because the
+         * connector and the reading of the Sphere hang on it —
+         * and the card law still hides even it when that ground
+         * is the day card's.
+         */
+        const forms = selected
+          ? ["pill"]
+          : candidate.form === "pill"
+            ? ["pill", "marker", "dot"]
+            : ["marker", "dot"];
         let left = null;
         let top = null;
         let rectBox = null;
-        let collides = true;
-        for (const attempt of attempts) {
-          const nextLeft = clamp(attempt.x - w / 2, offsetX + STAGE_PADDING, Math.max(offsetX + STAGE_PADDING, offsetX + stageRect.width - w - STAGE_PADDING));
-          const nextTop = clamp(attempt.y - h / 2, offsetY + STAGE_PADDING, Math.max(offsetY + STAGE_PADDING, offsetY + stageRect.height - h - STAGE_PADDING));
-          const nextRectBox = { x: nextLeft, y: nextTop, w, h };
-          const collidesPlaced = placedRects.some(prev => rectsOverlap(nextRectBox, prev));
-          const collidesBlocked = blockedRects.some(blocked => rectsOverlap(nextRectBox, blocked));
-          if (!collidesPlaced && !collidesBlocked) {
-            left = nextLeft;
-            top = nextTop;
-            rectBox = nextRectBox;
-            collides = false;
-            break;
+        let w = 0;
+        let h = 0;
+        let form = candidate.form;
+        for (const stepForm of forms) {
+          form = stepForm;
+          _applyMoonForm(el, candidate.moon, stepForm, selectedMoon);
+          _showEl(el);
+          const size = _measuredLabelSize(
+            el,
+            stepForm === "pill" ? 62 : stepForm === "marker" ? 24 : 10,
+            stepForm === "dot" ? 10 : 22
+          );
+          w = size.w;
+          h = size.h;
+          const attempts = [
+            { x: targetX, y: targetY },
+            { x: targetX + (selected ? 26 : 18), y: targetY },
+            { x: targetX - (selected ? 26 : 18), y: targetY },
+            { x: targetX, y: targetY - (selected ? 24 : 16) },
+            { x: targetX, y: targetY + (selected ? 24 : 16) },
+          ];
+          for (const attempt of attempts) {
+            const nextLeft = clamp(attempt.x - w / 2, offsetX + STAGE_PADDING, Math.max(offsetX + STAGE_PADDING, offsetX + stageRect.width - w - STAGE_PADDING));
+            const nextTop = clamp(attempt.y - h / 2, offsetY + STAGE_PADDING, Math.max(offsetY + STAGE_PADDING, offsetY + stageRect.height - h - STAGE_PADDING));
+            const nextRectBox = { x: nextLeft, y: nextTop, w, h };
+            const collidesPlaced = placedRects.some(prev => rectsOverlap(nextRectBox, prev));
+            const collidesBlocked = blockedRects.some(blocked => rectsOverlap(nextRectBox, blocked));
+            if (!collidesPlaced && !collidesBlocked) {
+              left = nextLeft;
+              top = nextTop;
+              rectBox = nextRectBox;
+              break;
+            }
           }
+          if (rectBox) break;
         }
-        if (
-          collides
-          && !selected
-          && runtimeProfile !== "observatory"
-        ) {
+        if (!rectBox && !selected) {
           _hideLabel(el);
           continue;
         }
 
-        if (
-          collides
-          && !selected
-          && runtimeProfile === "observatory"
-        ) {
-          left = clamp(
-            targetX - w / 2,
-            offsetX + STAGE_PADDING,
-            Math.max(
-              offsetX + STAGE_PADDING,
-              offsetX
-                + stageRect.width
-                - w
-                - STAGE_PADDING
-            )
-          );
-
-          top = clamp(
-            targetY - h / 2,
-            offsetY + STAGE_PADDING,
-            Math.max(
-              offsetY + STAGE_PADDING,
-              offsetY
-                + stageRect.height
-                - h
-                - STAGE_PADDING
-            )
-          );
-
-          rectBox = {
-            x: left,
-            y: top,
-            w,
-            h
-          };
-
-          collides = false;
-        }
-        if (left == null || top == null || !rectBox) {
+        if (!rectBox) {
+          // The selected Moon's last resort (see the ladder
+          // note above): its pill form, clamped at its target.
+          form = "pill";
+          _applyMoonForm(el, candidate.moon, "pill", selectedMoon);
+          _showEl(el);
+          const size = _measuredLabelSize(el, 62, 22);
+          w = size.w;
+          h = size.h;
           left = clamp(targetX - w / 2, offsetX + STAGE_PADDING, Math.max(offsetX + STAGE_PADDING, offsetX + stageRect.width - w - STAGE_PADDING));
           top = clamp(targetY - h / 2, offsetY + STAGE_PADDING, Math.max(offsetY + STAGE_PADDING, offsetY + stageRect.height - h - STAGE_PADDING));
           rectBox = { x: left, y: top, w, h };
@@ -2566,6 +2796,7 @@
           moon: candidate.moon,
           priority: candidate.priority,
           selected,
+          form,
           el,
           rect: rectBox,
           anchorX: candidate.anchorX,
@@ -2579,8 +2810,8 @@
         el.style.top = `${top}px`;
         el.style.opacity = String(opacity);
         el.style.transform = `translateZ(0) scale(${selected ? 1.03 : frontness > 0.7 ? 1 : 0.96})`;
-        el.style.fontSize = selected ? "0.84rem" : candidate.priority >= 70 ? "0.74rem" : "0.68rem";
-        el.style.fontWeight = selected ? "700" : candidate.priority >= 70 ? "600" : "500";
+        el.style.fontSize = form === "marker" ? "0.62rem" : selected ? "0.84rem" : candidate.priority >= 70 ? "0.74rem" : "0.68rem";
+        el.style.fontWeight = form === "marker" ? "700" : selected ? "700" : candidate.priority >= 70 ? "600" : "500";
         el.classList.toggle("is-selected", selected);
         el.classList.toggle("is-front", frontness > 0.72);
         el.classList.toggle("is-quiet", quiet);
@@ -2620,9 +2851,20 @@
        */
       const keeperLabelMode =
         globalThis.LivingTimeSphereOptions?.get?.()?.labelMode;
-      const fitGoverns =
-        keeperLabelMode === "fit"
-        || (stageRect.width <= 320 && keeperLabelMode !== "always");
+      /*
+       * Labeling law (Aaron, Nov 30, 2026): in "fit" mode the
+       * governance pass now arbitrates EVERY pass, not only a
+       * keeper-chosen "fit" or a ≤320px stage. The collision
+       * law — a label never overlaps another label, the day
+       * card, or a control — is not a preference a stage width
+       * can switch off, and this pass is the final arbiter of
+       * Moon against Moon and Moon against blocked ground (the
+       * day card and the Hearth buttons ride in blockedRects
+       * now). The keeper's explicit "always" stays the one
+       * deliberate exception, and even there the card law below
+       * still hides whatever stands under the day card.
+       */
+      const fitGoverns = keeperLabelMode !== "always";
       if (
         fitGoverns
         && globalThis.LivingTimeSphereLabelPlacement
@@ -3431,7 +3673,14 @@
         // aperture governs density, as the deep-fix left it.
         const disciplineActive =
           semanticBand === "far"
-          || String(dayLabelMode || "").toLowerCase() === "all";
+          || String(dayLabelMode || "").toLowerCase() === "all"
+          // Labeling law (Aaron, Nov 30, 2026): with a day
+          // entered, the context discipline holds at EVERY band
+          // — the entered Moon keeps its days, the Moons around
+          // it keep week anchors only, so the ring's numbers
+          // thin to what reads cleanly instead of smearing
+          // along the arc.
+          || dayEntered;
         if (disciplineActive && disciplineCentreMoon) {
           const disciplinePitches = moonGridPitches(semanticCandidates);
           for (let i = dayRailCandidates.length - 1; i >= 0; i -= 1) {
@@ -4094,6 +4343,41 @@
           (target.kind === "pattern-day-number" || target.kind === "intercalary-day-number")
           && target.railLocked;
 
+        /*
+         * Labeling law (Aaron, Nov 30, 2026): a rail plate never
+         * stands on the day card, on blocked ground (the Hearth
+         * buttons, the Play bar, the protected chrome), or cut
+         * by the stage's edge — in his shot the lower arc's
+         * numbers ran under the "See the whole Sphere" button
+         * and off the rim. B7.6 above still holds for every
+         * plate that stands: anchored, unclamped, at its true
+         * angle. A plate whose anchor ground is covered or
+         * clipped simply hides for this pass; the ring's other
+         * plates keep their seats.
+         */
+        const railRectProbe = fixedRail
+          ? {
+              x: (interactionLite ? Math.round(candidate.anchorX * 2) / 2 : candidate.anchorX) - w / 2,
+              y: (interactionLite ? Math.round(candidate.anchorY * 2) / 2 : candidate.anchorY) - h / 2,
+              w,
+              h
+            }
+          : null;
+        const railSuppressed = !!railRectProbe && (
+          (cardRect && rectsOverlap(railRectProbe, cardRect))
+          || blockedRects.some(blocked => rectsOverlap(railRectProbe, blocked))
+          || railRectProbe.x < offsetX - 1
+          || railRectProbe.y < offsetY - 1
+          || railRectProbe.x + railRectProbe.w > offsetX + stageRect.width + 1
+          || railRectProbe.y + railRectProbe.h > offsetY + stageRect.height + 1
+        );
+        if (railSuppressed) {
+          _hideEl(el);
+          _hideSemanticLeader(target.id);
+          activeSemanticIds.delete(target.id);
+          continue;
+        }
+
         if (fixedRail) {
           if (target.kind === "pattern-day-number") {
             const targetMoon = Number(target.moon || 0);
@@ -4573,6 +4857,20 @@
           const top = clamp(candidate.anchorY - h - 10, offsetY + STAGE_PADDING, Math.max(offsetY + STAGE_PADDING, offsetY + stageRect.height - h - STAGE_PADDING));
           chosen = { left, top, box: { x: left, y: top, w, h } };
         }
+        /*
+         * Labeling law (Aaron, Nov 30, 2026): a floating card
+         * whose last-resort ground is the day card's hides
+         * instead — passage and equinox text steps down to
+         * absence rather than truncating under another card.
+         * (The ordinary attempts already avoid the card: its
+         * rect rides in blockedRects.)
+         */
+        if (cardRect && rectsOverlap(chosen.box, cardRect)) {
+          _hideEl(el);
+          _hideSemanticLeader(target.id);
+          activeSemanticIds.delete(target.id);
+          continue;
+        }
         placedRects.push(chosen.box);
         el.style.left = `${chosen.left}px`;
         el.style.top = `${chosen.top}px`;
@@ -4660,6 +4958,31 @@
             placed.el.style.top = `${py}px`;
             placed.rect.x = px;
             placed.rect.y = py;
+            /*
+             * Pair-hide settle repair (Nov 30, 2026 — the
+             * fold-in's named follow-up): this pass runs AFTER
+             * the Moon tracking registrations, and the track
+             * entry registered for this pill keeps the anchor
+             * offsets (cox/coy) of the pre-shift rect — so the
+             * in-motion guard, and with it the pair-hide,
+             * decided from the pill's phantom seat while the
+             * pill itself stood shifted. On the combined tree
+             * at 390×844 that divergence let the guard's own
+             * anti-plate shift set Moon 9's pill down on Moon
+             * 8's marker at rest while the guard's pair math
+             * read the pair as clear (oy −0.9 against a true
+             * 240px² overlap), and no settle frame could ever
+             * answer it. Refresh the entry's offsets from the
+             * moved rect — the same truth this pass already
+             * writes into the rect, the style and
+             * selectedTarget — so the settle frame's full
+             * guard and pair-hide judge the pair where the
+             * pill actually stands.
+             */
+            if (placed.trackEntry) {
+              placed.trackEntry.cox = (px + pw / 2) - placed.anchorX;
+              placed.trackEntry.coy = (py + ph / 2) - placed.anchorY;
+            }
             if (placed.selected && selectedTarget) {
               selectedTarget.centerX = px + pw / 2;
               selectedTarget.centerY = py + ph / 2;
@@ -4672,6 +4995,33 @@
             if (Number(pr.target?.moon || 0) === Number(placed.moon || 0)) continue;
             pr.el.style.opacity = "0";
             pr.el.dataset.pillProtected = "true";
+          }
+        }
+      }
+
+      /*
+       * Labeling law (Aaron, Nov 30, 2026) — the card law: after
+       * every shift above, any Moon label still standing on the
+       * day card's ground hides. Placement already shifts clear
+       * of the card (its rect rides in blockedRects); this is
+       * the guarantee for the paths that can force a label onto
+       * covered ground — the selected Moon's last resort and
+       * the governance pass's bounded shifts. A label behind
+       * the card hides; it never peeks from the card's edges.
+       */
+      if (cardRect) {
+        const cardPadded = {
+          x: cardRect.x - 2,
+          y: cardRect.y - 2,
+          w: cardRect.w + 4,
+          h: cardRect.h + 4
+        };
+        for (const placement of moonPlacements) {
+          if (placement.hidden) continue;
+          if (placement.rect && rectsOverlap(placement.rect, cardPadded)) {
+            _hideLabel(placement.el);
+            placement.hidden = true;
+            if (placement.selected) selectedTarget = null;
           }
         }
       }

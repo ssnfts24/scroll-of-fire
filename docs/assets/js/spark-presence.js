@@ -242,6 +242,29 @@
     }
   }
 
+  /* The arrival word (Aaron, Nov 30, 2026): when the Ask
+   * leads a journey, spark-intro.js leaves one note in the
+   * session under this key — the place's name and its
+   * one-line telling — and the seat here speaks it once on
+   * arrival. The journey was the keeper's own act, so the
+   * word is lawful wherever the seat stands; it is not a
+   * greeting, and it never repeats: spent on reading,
+   * stale in two minutes, silent, as ever. */
+  const ARRIVAL_KEY = "sof.spark.arrival.v1";
+  function readArrivalLine() {
+    try {
+      const raw = window.sessionStorage.getItem(ARRIVAL_KEY);
+      if (!raw) return null;
+      window.sessionStorage.removeItem(ARRIVAL_KEY);
+      const note = JSON.parse(raw);
+      if (!note || note.page !== pageKey() || typeof note.line !== "string" || !note.line) return null;
+      if (typeof note.at !== "number" || Date.now() - note.at > 120000) return null;
+      return note.line;
+    } catch {
+      return null;
+    }
+  }
+
   function civilToday() {
     const d = new Date();
     const pad = (n) => String(n).padStart(2, "0");
@@ -515,6 +538,11 @@
   }
 
   function renderPresence(record, companion, today, arrival, growthLine, grew, store) {
+    /* A journey the keeper asked the Spark to lead ends
+     * here: its arrival word, if one was left for this page,
+     * is read once (and spent) before anything else speaks. */
+    const journeyLine = readArrivalLine();
+    let journeyShown = false;
     const stage = Core.stageOf(record, companion);
     /* Arriving somewhere new — or just adopted — the Spark speaks
      * as a guide with a memory: today's coordinate first, then the
@@ -1850,6 +1878,13 @@
        * opens with the hour's greeting, flavored by the moon
        * they are under. A growth, when one is new, takes the
        * line first. */
+      /* A summoned journey's arrival word stands first:
+       * one line, once, then the ordinary day resumes. */
+      if (journeyLine && !journeyShown) {
+        journeyShown = true;
+        showHome(journeyLine);
+        return;
+      }
       const todayDay = today ? today.dayOfPatternYear : null;
       const askedDay = Core.playOf(getRecord()).askedDay;
       const question =
@@ -2467,6 +2502,28 @@
         speakWhenClear();
       }
     }
+    /* A summoned journey's arrival: the bubble opens once
+     * with the place's own line — the keeper asked to be
+     * brought, so the rising is theirs, not an uninvited
+     * greeting — and folds away on its own, silently. */
+    if (journeyLine && !menuPopped()) {
+      const openJourney = () => {
+        if (!bubble.hasAttribute("hidden")) return;
+        markMenuPopped();
+        openConvo();
+        arrivalTimer = window.setTimeout(closeBubble, 11000);
+      };
+      let waitedJ = 0;
+      const speakJourneyWhenClear = () => {
+        if (!openingUp()) {
+          openJourney();
+          return;
+        }
+        waitedJ += 250;
+        if (waitedJ <= 20000) window.setTimeout(speakJourneyWhenClear, 250);
+      };
+      speakJourneyWhenClear();
+    }
   }
 
   /* The Spark's little voice: two soft notes, pitched by its kind,
@@ -2787,6 +2844,23 @@
           if (out.length >= 600) return out;
         }
       }
+      /* The Spark's own doors are ground the name must
+       * never cover either: a name standing across the
+       * Ask or Tour word swallows the keeper's tap and
+       * leaves them no way in (found on the Garden, where
+       * the resting stand's name lay exactly over the Ask
+       * launcher). A covered door is worse than shaded
+       * words — the pool carries shaded reading, but no
+       * pool makes a covered button tappable — so the
+       * doors are weighed fourfold, like ground off the
+       * screen, in nameCover. */
+      for (const el of document.querySelectorAll(".spark-ask-launcher, .spark-tour-launcher")) {
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) continue;
+        if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
+        out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, control: true });
+        if (out.length >= 600) return out;
+      }
       return out;
     }
     function nameCover(rect, lines) {
@@ -2794,7 +2868,7 @@
       for (const r of lines) {
         const ox = Math.min(rect.right, r.right) - Math.max(rect.left, r.left);
         const oy = Math.min(rect.bottom, r.bottom) - Math.max(rect.top, r.top);
-        if (ox > 0 && oy > 0) score += ox * oy;
+        if (ox > 0 && oy > 0) score += ox * oy * (r.control ? 4 : 1);
       }
       /* Ground off the screen is no ground at all. */
       const offX = Math.max(0, -rect.left) + Math.max(0, rect.right - window.innerWidth);

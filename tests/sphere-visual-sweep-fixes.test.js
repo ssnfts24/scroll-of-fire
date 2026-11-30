@@ -47,9 +47,19 @@ test("one owner for the top strip: the year and plans cards retire inside the da
     "no retirement reaches the years line");
 });
 
-test("the Play lane stands: the chip still drops beneath the pill at phone widths", () => {
-  assert.match(adapterCss, /@media \(max-width: 900px\) \{\s*\.dw-chip \{\s*top: calc\(0\.5rem \+ 40px \+ 0\.75rem\);/,
-    "the chip's reserved-lane drop (Phase B) is intact");
+test("the Play lane stands: the chip has left the top strip entirely", () => {
+  // Superseded Nov 30, 2026 (the day card, made small — Aaron,
+  // over his screenshot: "Should be something small that pops
+  // up somewhere else. Not blocking the sphere."). The old pin
+  // held the chip's reserved-lane drop beneath the Play pill at
+  // phone widths; the card now seats at the stage's bottom
+  // edge, so there is no top seat left to drop. The bottom
+  // seat itself is pinned by the day-card suite
+  // (sphere-day-card-small-2026-11-30).
+  assert.doesNotMatch(adapterCss, /\.dw-chip \{\s*top:/,
+    "no top seat remains on the day card");
+  assert.doesNotMatch(adapterCss, /top: calc\(0\.5rem \+ 40px \+ 0\.75rem\)/,
+    "the reserved-lane drop is retired with the top seat");
 });
 
 test("year shells wear a plaque: the numeral stands clear of the wireframe", () => {
