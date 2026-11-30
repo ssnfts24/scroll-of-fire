@@ -25,12 +25,13 @@
 //   expand so the day's name is never clipped; above 560px the
 //   current depth word stands beside the name.
 // - One tap on the card (or its caret) opens the fuller text:
-//   the whole breadcrumb, the standing line, and the day
+//   the whole breadcrumb, the standing line, the folded year
+//   line (the one passenger the slim resting card cannot seat
+//   within its size budget — it lives in the expand, stated
+//   once, its dismiss control riding along), and the day
 //   room's door — which rides the day-zoom module's own
 //   scrollIntoView road to #sphere-day-zoom-panel. Everything
-//   the old panel reached is still reached; the folded year
-//   line stands as the card's own full-width row, with its
-//   dismiss control, exactly as before.
+//   the old panel reached is still reached.
 // - Size: the resting card measured ~65px at 390×844 — 14.0%
 //   of the stage's height, against the old panel's 29.3% —
 //   and it never covers the centre or the Hearth at 360, 390,
@@ -94,11 +95,11 @@ test("the Hearth's ground: the phone width reserves the stage's bottom-right cor
     "the card's width leaves the Hearth button's corner clear");
 });
 
-test("the folded year line stands as the card's own full-width row", () => {
-  assert.match(adapterCss, /\.dw-chip:not\(\[data-dw-expanded="true"\]\) \.dw-chip-year \{\s*flex-basis: 100%;/,
-    "the fold's row breaks under the resting row");
+test("the folded year line lives in the expand — the one passenger named", () => {
+  assert.match(adapterCss, /\.dw-chip:not\(\[data-dw-expanded="true"\]\) \.dw-chip-year \{\s*display: none;/,
+    "the year line does not stand at rest — the resting card's budget cannot seat it");
   assert.match(adapterJs, /chip\.append\(chipMain, chipNav, chipYear\);/,
-    "the year line is a direct child of the card, no longer stacked in the main column");
+    "the year line is a direct child of the card, shown when the fuller text opens");
 });
 
 test("the tap: the card opens its fuller text, and the door rides the day room's own road", () => {

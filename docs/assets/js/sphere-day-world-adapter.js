@@ -894,9 +894,10 @@
     chipExpand.setAttribute("aria-label", "More about this day");
     chipExpand.addEventListener("click", () => setChipExpanded(!state.chipExpanded));
     chipNav.append(prev, next, back, chipExpand);
-    // The folded year line stands as the card's own full-width
-    // row, under the resting row — a direct child of the card,
-    // no longer stacked inside the main column.
+    // The folded year line rides in the card's expand (Nov 30,
+    // 2026): it is the one passenger the slim resting card
+    // cannot seat within its size budget — a direct child of
+    // the card, shown when the fuller text opens.
     chip.append(chipMain, chipNav, chipYear);
     shell.appendChild(chip);
 
