@@ -338,6 +338,8 @@
   let equinoxPoints = null;
   let corridorLine = null;
   let lastKey = "";
+  let appliedEnabled = null;
+  let appliedStanding = null;
   let lastContext = null;
   let lastRenderMs = 0;
   let uiBound = false;
@@ -367,6 +369,8 @@
     rootGroup = null;
     sceneHost = null;
     lastKey = "";
+    appliedEnabled = null;
+    appliedStanding = null;
   }
 
   function makePoints(THREE, positions, color, size, opacity, name) {
@@ -515,6 +519,8 @@
       depth
     ].join("|");
     lastContext = { context, focus, win, depth, tier, selectedDay, today, active };
+    appliedEnabled = state.enabled;
+    appliedStanding = state.standing;
     if (key === lastKey && rootGroup) { syncUi(); return; }
     lastKey = key;
 
@@ -661,6 +667,13 @@
 
   function render(context, nowMs) {
     if (!rootGroup || !lastContext) return;
+    // The module's own controls (panel, pinch) change its state
+    // without a renderer refresh; reconcile here so a keeper's act
+    // on the layered view itself takes effect on the next frame,
+    // not whenever the renderer next happens to refresh.
+    if (appliedEnabled !== state.enabled || appliedStanding !== state.standing) {
+      reconcile(context);
+    }
     const now = Number(nowMs) || 0;
     const dt = lastRenderMs ? Math.min(100, Math.max(0, now - lastRenderMs)) : 16;
     lastRenderMs = now;
