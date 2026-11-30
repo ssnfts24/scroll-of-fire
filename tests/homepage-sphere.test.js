@@ -945,6 +945,55 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesOnlinePerf = changed.has(
     "tests/sphere-online-perf.test.js"
   );
+  /*
+   * Zoom ruling declaration (Nov 29, 2026 — Aaron's zoom ruling,
+   * confirmed in his own word at 17:41 PST: zoom-to-day comes out
+   * of the web Sphere; drag turns, pinch travels, tap opens the
+   * day; zoom-in's only destination is the centre. The behaviour
+   * self-starts inside the day-zoom module and has no page-level
+   * switch, so the ruling's one minimal edit stands inside that
+   * module: the watcher and the data-zoom-stage signal stay (the
+   * label manager reads them), the in-stage day card is no longer
+   * created, and the immersive door-press is removed. Taken under
+   * the Nov 25, 2026 R1.7 improvement release. The edit stood as
+   * this branch's one named red until Aaron accepted it by name
+   * and ordered the landing in his own words on Nov 29, 2026,
+   * 20:10 PST: "Land #423 as it stands" — this declaration is
+   * that landing's receipt, added at landing, not during the
+   * build). This change set declares itself by carrying its
+   * signature file (the browser harness whose scenario J pins
+   * the new zoom behaviour, outside the protected directories),
+   * and its declared set names exactly one protected path: the
+   * day-zoom module. Every other protected path still fails
+   * this test loudly.
+   *
+   * Extension (Nov 29, 2026 — the landing's second receipt):
+   * the same change set also carries the Sphere page itself,
+   * docs/living-time-sphere.html, whose edits are this build's
+   * own sanctioned surface under the reorganization Aaron
+   * directed on Nov 29, 2026 (~16:53 PST): the page's DOM
+   * order, the doors section, the load-timing attributes, and
+   * the Day Desk move (the six day fields standing at the head
+   * of the Selected day room under their live heading). No
+   * instrument module stands in the page's edit. The build's
+   * first guard run named only the day-zoom module (the
+   * guard's first-failure throw); the page's red stood behind
+   * it, and the first landing stopped on it rather than
+   * stretch the call it held. Aaron then named the page too,
+   * in his own words on Nov 29, 2026, 20:18 PST: "Name the
+   * page too — land it" — this extension is that call's
+   * receipt. The declared set below therefore names exactly
+   * two protected paths: the day-zoom module and the Sphere
+   * page. Every other protected path still fails this test
+   * loudly.
+   */
+  const zoomRulingDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-day-zoom.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesZoomRuling = changed.has(
+    "tests/browser/sphere-focus-interactions.mjs"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -968,7 +1017,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesImprovementRelease && improvementReleaseDeclaredProtected.has(file)) ||
         (carriesLagPass && lagPassDeclaredProtected.has(file)) ||
         (carriesHearthCentre && hearthCentreDeclaredProtected.has(file)) ||
-        (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)),
+        (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)) ||
+        (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

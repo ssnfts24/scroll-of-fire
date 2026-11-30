@@ -46,11 +46,19 @@
   <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b752&r=20260820-b758&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified&h=20261129-uncovered&s=20261127-stagefit">
   <link rel="stylesheet" href="assets/css/living-time-sphere-app.css?v=20261118-b761-fixes">
   <link rel="stylesheet" href="assets/css/sphere-app-mode.css?v=20261123-gated">
-  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261118-3">
-  <link rel="stylesheet" href="assets/css/spark-app-bridge.css?v=20261124-1">
+  <!-- Sphere page reorganization (Nov 29, 2026): room stylesheets
+       whose machinery is late or phased stand dormant here
+       (data-sphere-late-css) and are woken by the late loader at
+       the foot of the page, in this order, the moment the first
+       frame lands — so they no longer compete with the
+       instrument's first paint. Sheets that carry page-wide rules
+       (the observatory workspace's hero rules, the ambient sheet's
+       canvas-wrap rule) stay live at boot on purpose. -->
+  <link data-sphere-late-css data-href="assets/css/spark-companion.css?v=20261118-3">
+  <link data-sphere-late-css data-href="assets/css/spark-app-bridge.css?v=20261124-1">
   <link rel="stylesheet" href="assets/css/sphere-deepening.css?v=20261118-1">
-  <link rel="stylesheet" href="assets/css/sphere-day-world.css?v=20261119-1">
-  <link rel="stylesheet" href="assets/css/sphere-deep-time.css?v=20261119-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-day-world.css?v=20261119-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-deep-time.css?v=20261119-1">
   <link rel="stylesheet" href="assets/css/sphere-ambient.css?v=20261120-1">
   <!-- B7.52 FAST BOOT: Three.js is a dynamic import, so advertise it before
        the renderer reaches init instead of discovering the module late. -->
@@ -58,8 +66,8 @@
   <link rel="preload" href="assets/js/sphere/living-time-sphere-renderer-3d.js?v=20260819-b7523&u=20260820-b7582-railalign&r=20260820-b7584-rootrail&a=20260820-b7585v3-auto&b=20260820-b7592a-farskeleton&s=20260820-b7592b-laneswap&f=20260820-b7592c-face&d=20260821-b7592d7-unified&t=20261117-b760-topviewgate&s=20261117-b7602-gatetied&u=20261117-b7603-selectedskeleton&w=20261117-b761-rework&v=20261120-daysseasons&df=20261122-deepfix&vp=20261122-vispass&p3=20261123-protectedthree&dt=20261123-details" as="script" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/living-time-sphere-metrics.css?v=20260814-1">
   <link rel="stylesheet" href="assets/css/observatory-workspace.css?v=20261122-1">
-  <link rel="stylesheet" href="assets/css/living-planner.css?v=20260818-1">
-  <link rel="stylesheet" href="assets/css/living-time-calendar-workbench.css?v=20260819-b728">
+  <link data-sphere-late-css data-href="assets/css/living-planner.css?v=20260818-1">
+  <link data-sphere-late-css data-href="assets/css/living-time-calendar-workbench.css?v=20260819-b728">
 <link rel="stylesheet" href="assets/css/temporal-coordinate-ui.css?v=20260816-1">
   <!-- Sphere page rebuild (Nov 20, 2026): the page's own app shell
        stylesheet — links and tags only, in the neighbourhood the
@@ -70,7 +78,7 @@
   <!-- The Sphere's portrait is the first thing the stage shows;
        start its fetch before the parser reaches the stage. -->
   <link rel="preload" as="image" href="assets/img/sphere/sphere-portrait.webp" fetchpriority="high">
-  <link rel="stylesheet" href="assets/css/sphere-spark.css?v=20261124-2">
+  <link data-sphere-late-css data-href="assets/css/sphere-spark.css?v=20261124-2">
   <!-- Sphere Performance Pass 3 (Nov 25, 2026 — R1.7 improvement
        release): boot choreography. Before this pass the raw page
        painted first — site header, hero, controls — and the rebuilt
@@ -169,6 +177,24 @@
     let scheduled = false;
     let loading = false;
 
+    // Sphere page reorganization (Nov 29, 2026): the first-frame
+    // gate. Phases two and three wait for the instrument's first
+    // frame when the load-event fallback started this loader
+    // early, so the heavy room machinery never competes with the
+    // first paint. On the ordinary road the frame lands first and
+    // opens the gate before the loader even starts. A frame that
+    // never comes releases the gate on a timer in
+    // loadDeferredSphereTools — the rooms still arrive, after the
+    // stage instead of against it.
+    let releaseFirstFrameGate = null;
+    const firstFrameGate = new Promise(resolve => { releaseFirstFrameGate = resolve; });
+    const openFirstFrameGate = () => {
+      if (!releaseFirstFrameGate) return;
+      const release = releaseFirstFrameGate;
+      releaseFirstFrameGate = null;
+      release();
+    };
+
     const sphereBusy = () =>
       !!document.querySelector(".sphere-instrument-shell.is-camera-gesture-active") ||
       !!navigator?.scheduling?.isInputPending?.();
@@ -205,6 +231,13 @@
       if (loading || globalThis.__SOF_SPHERE_DEFERRED_TOOLS_READY__) return;
       loading = true;
       await loadScripts(phaseOne);
+      // First-frame gate (see above): phases two and three follow
+      // the frame, never race it. The timer is the fallback road's
+      // release, not the ordinary path.
+      await Promise.race([
+        firstFrameGate,
+        new Promise(resolve => setTimeout(resolve, 45000))
+      ]);
       // Give the calendar another quiet window before heavy import/runtime code.
       await new Promise(resolve => setTimeout(resolve, 900));
       await loadScripts(phaseTwo);
@@ -231,6 +264,7 @@
     }
 
     document.addEventListener("sof:sphere-first-frame", () => {
+      openFirstFrameGate();
       setTimeout(scheduleDeferredTools, 850);
     }, { once: true });
     window.addEventListener("load", () => setTimeout(scheduleDeferredTools, 2600), { once: true });
@@ -397,7 +431,50 @@
        }
      }, { once: true });
    </script>
-  <link rel="stylesheet" href="assets/css/story-layer.css?v=20261120-1">
+  <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
+  <style id="sphere-page-order">
+    /* Sphere page reorganization (Nov 29, 2026) — the doors
+       row's own styling. Page CSS only; no instrument stylesheet
+       is touched. The row stands in the "Sphere rooms" section
+       of the rooms sheet (see the section's own note for why the
+       seat is there and not in the stage column). This block
+       stands after the head's stylesheet links so its rules win
+       ties with them. */
+    .sphere-doors-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.35rem 0.25rem 0.45rem;
+    }
+    .sphere-door-btn {
+      flex: 1 1 auto;
+      min-height: 2.4rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid rgba(243, 231, 211, 0.35);
+      border-radius: 0.65rem;
+      background: rgba(243, 231, 211, 0.07);
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sphere-door-btn:hover { background: rgba(243, 231, 211, 0.14); }
+    .sphere-door-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    /* The Day Desk's heading and foot door (Stage 3 of the same
+       reorganization). The six fields keep the Observatory's own
+       sheet (observatory-workspace.css, class-scoped); only the
+       heading and the door are styled here. */
+    .sphere-day-desk-heading {
+      margin: 0.15rem 0 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .sphere-day-desk-archive-door {
+      display: block;
+      width: 100%;
+      margin-top: 0.85rem;
+    }
+  </style>
 </head>
 <body class="lts-luxury">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -431,7 +508,14 @@
 
     <main id="main" class="sphere-page">
 
-      <!-- 1. Hero -->
+      <!-- 1. Hero. (Sphere page reorganization, Nov 29, 2026: the
+           design's title band + "About this instrument" split was
+           built, measured, and stopped — under the page's app
+           frame the stage canvas stands over the canvas wrap's
+           flow at every screen size, so a band seated in the wrap
+           is never seen or tapped. The hero keeps its standing
+           seat and every one of its words; the stop and its
+           evidence are recorded in the build paper.) -->
       <section class="sphere-hero" aria-labelledby="sphereHeroTitle">
         <p class="eyebrow">The 13 Moons Remnant Living Time Observatory</p>
         <div class="sphere-hero-sigil" aria-hidden="true"><span>13</span><i>×</i><span>28</span></div>
@@ -902,6 +986,7 @@
             <button id="sphere-cam-passage" class="sphere-cam-btn" type="button" title="Tilted passage framing">Tilted View</button>
             <button id="sphere-cam-years"   class="sphere-cam-btn" type="button" title="Edge spiral framing">Edge View</button>
           </div>
+
         </div>
 
         <!-- Data table alternate view -->
@@ -942,6 +1027,27 @@
         </div>
 
         <aside class="sphere-sidebar">
+          <!-- Sphere rooms (Sphere page reorganization, Nov 29,
+               2026): the four near rooms as one room of doors, in
+               their decided order — Calendar Atlas, Living
+               Planner, What am I seeing, Living Day. The design
+               seats the doors row in the stage column below the
+               stage; under the page's app frame the stage canvas
+               stands over the canvas wrap's flow at every screen
+               size, so the row stands here instead — a room of the
+               rooms sheet, the seat the frame keeps reachable.
+               One tap each; wired by the page-order script at the
+               foot of the page through each room's own standing
+               control, so no room's machinery moves. -->
+          <section class="sphere-sidebar-section sphere-doors-section" aria-labelledby="sphereDoorsTitle">
+            <h2 class="sphere-sidebar-heading" id="sphereDoorsTitle">Sphere rooms</h2>
+            <nav class="sphere-doors-row" aria-label="Sphere room doors">
+              <button type="button" class="sphere-door-btn" data-sphere-door="atlas">Calendar Atlas</button>
+              <button type="button" class="sphere-door-btn" data-sphere-door="planner">Living Planner</button>
+              <button type="button" class="sphere-door-btn" data-sphere-door="seeing">What am I seeing</button>
+              <button type="button" class="sphere-door-btn" data-sphere-door="living-day">Living Day</button>
+            </nav>
+          </section>
           <div class="sphere-sidebar-section sphere-location-command" data-sof-location-command>
             <h2 class="sphere-sidebar-heading">Location</h2>
             <p class="sphere-location-state" data-location-state>LOCATION NOT SET</p>
@@ -969,6 +1075,27 @@
           <!-- 4. Selected marker details -->
           <div class="sphere-sidebar-section">
             <h2 class="sphere-sidebar-heading">Selected day</h2>
+            <!-- The Day Desk (Sphere page reorganization, Nov 29,
+                 2026): the Observatory's six current-state fields
+                 stand here, at the head of the Selected day room,
+                 under a heading that names the day they describe.
+                 Same element ids, same filling module (the
+                 observatory workspace writes by id, wherever the
+                 fields stand — the Nov 20, 2026 precedent). The
+                 desk never stands empty: the page-order script
+                 turns a field with no value into words that say
+                 so, never a bare dash. The Archive proper stands
+                 below in its own section, reached by the door at
+                 this room's foot. -->
+            <p class="sphere-day-desk-heading" id="sphere-day-desk-heading">Today</p>
+            <div class="obs-current-grid" aria-label="Current canonical Observatory state">
+              <article><small>Pattern</small><strong id="obs-current-pattern">—</strong></article>
+              <article><small>Day of 364</small><strong id="obs-current-day">—</strong></article>
+              <article><small>Lunar</small><strong id="obs-current-lunar">—</strong></article>
+              <article><small>Passage</small><strong id="obs-current-passage">—</strong></article>
+              <article><small>Season</small><strong id="obs-current-season">—</strong></article>
+              <article><small>Daylight</small><strong id="obs-current-daylight">—</strong></article>
+            </div>
             <div class="sphere-field-range-controls" role="group" aria-label="Field Layer range">
               <button id="sphere-field-range-now" class="sphere-chip-btn" type="button" aria-pressed="true">Now</button>
               <button id="sphere-field-range-today" class="sphere-chip-btn" type="button" aria-pressed="false">Today</button>
@@ -1190,6 +1317,10 @@
               <a id="sphere-day-witness-link" class="sphere-btn" href="ledger.html">Witness / Log</a>
               <a id="sphere-day-mirror-link" class="sphere-btn" href="genesis-oracle.html">Mirror</a>
             </div>
+            <!-- The desk's foot door: the Archive proper (witness
+                 form, Gentle Guidance, tools, the 200-year field,
+                 recurrence) stands in its own section below. -->
+            <button id="sphere-day-desk-archive-door" class="sphere-door-btn sphere-day-desk-archive-door" type="button">Record this day in the Observatory Archive</button>
           </div>
 
           <!-- 5. Layer controls -->
@@ -1623,14 +1754,9 @@
           <div><p class="eyebrow">Living Witness Architecture</p><h2 id="observatory-console-title">Observatory Archive</h2><p>Preserve observations with the Pattern, astronomical, environmental, provenance, and privacy context needed for meaningful future comparison.</p></div>
           <span class="obs-live-seal">Local-first · Versioned · Portable</span>
         </header>
-        <div class="obs-current-grid" aria-label="Current canonical Observatory state">
-          <article><small>Pattern</small><strong id="obs-current-pattern">—</strong></article>
-          <article><small>Day of 364</small><strong id="obs-current-day">—</strong></article>
-          <article><small>Lunar</small><strong id="obs-current-lunar">—</strong></article>
-          <article><small>Passage</small><strong id="obs-current-passage">—</strong></article>
-          <article><small>Season</small><strong id="obs-current-season">—</strong></article>
-          <article><small>Daylight</small><strong id="obs-current-daylight">—</strong></article>
-        </div>
+        <!-- The six current-state fields moved to the Day Desk
+             at the head of the Selected day room (Nov 29, 2026);
+             the workspace module fills them there by id. -->
         <div class="obs-console-grid">
           <section class="obs-question-system" aria-labelledby="obs-question-system-title">
             <header class="obs-question-system-head">
@@ -2110,21 +2236,180 @@
 
   <script data-sphere-late data-src="assets/js/living-trail.js?v=20261120-1"></script>
   <script data-sphere-late data-src="assets/js/story-layer.js?v=20261120-1"></script>
+  <!-- Sphere page reorganization (Nov 29, 2026): the doors row's
+       wiring. Each door presses its room's own standing control —
+       no room's machinery moves, and no new overlay is created:
+       the Atlas and the Planner open exactly as they open from
+       their standing seats, "What am I seeing" opens its own
+       panel below the stage, and Living Day goes to the app
+       bridge mount below the stage. A door whose machinery is
+       still landing retries briefly until the room answers. -->
+  <script>
+    (function () {
+      function $(sel) { return document.querySelector(sel); }
+      function scrollBehavior() {
+        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      }
+      function pressUntil(controlSel, isOpen) {
+        var tries = 0;
+        (function attempt() {
+          var control = $(controlSel);
+          if (control) control.click();
+          if (isOpen()) return;
+          tries += 1;
+          if (tries < 10) window.setTimeout(attempt, 500);
+        })();
+      }
+      function bindDoors() {
+        var row = $(".sphere-doors-row");
+        if (!row || row.dataset.sphereDoorsBound) return;
+        row.dataset.sphereDoorsBound = "1";
+        row.addEventListener("click", function (event) {
+          var btn = event.target && event.target.closest ? event.target.closest("[data-sphere-door]") : null;
+          if (!btn) return;
+          var door = btn.getAttribute("data-sphere-door");
+          if (door === "atlas") {
+            pressUntil("#calendar-atlas-open", function () {
+              return document.body.classList.contains("calendar-atlas-modal-open");
+            });
+          } else if (door === "planner") {
+            pressUntil("#living-planner-open", function () {
+              return document.body.classList.contains("living-planner-modal-open");
+            });
+          } else if (door === "seeing") {
+            var panel = $("#sphere-what-am-i-seeing");
+            if (panel) {
+              panel.open = true;
+              panel.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+            }
+          } else if (door === "living-day") {
+            var bridge = $("#spark-app-bridge");
+            if (bridge) bridge.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+          }
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindDoors, { once: true });
+      } else { bindDoors(); }
+    })();
+  </script>
+  <!-- The Day Desk (Sphere page reorganization, Nov 29, 2026):
+       the desk's heading, its no-dash guard, and its Archive
+       door. The heading reads the canonical temporal cursor —
+       the same coordinate every surface reads — and names the
+       day the six fields describe: "Today" while the cursor
+       stands on the day the page opened on (the cursor boots on
+       Live Today), "Selected" once it moves. The guard keeps
+       the desk's law: a field with no value says so in words,
+       never a bare dash — the observatory workspace writes real
+       values over the words the moment it wakes, and its own
+       dash fallbacks are translated the same way. -->
+  <script>
+    (function () {
+      var heading = document.getElementById("sphere-day-desk-heading");
+      var grid = document.querySelector(".sphere-sidebar-section .obs-current-grid");
+      var door = document.getElementById("sphere-day-desk-archive-door");
+      var todayIso = null;
+
+      var EMPTY_WORDS = {
+        "obs-current-pattern": "No reading yet",
+        "obs-current-day": "Outside the 364 count",
+        "obs-current-lunar": "No reading yet",
+        "obs-current-passage": "No reading yet",
+        "obs-current-season": "No reading yet",
+        "obs-current-daylight": "No reading yet"
+      };
+      function wordsFor(el) {
+        var text = (el.textContent || "").trim();
+        if (text === "" || text === "—" || text === "–" || text === "-") {
+          el.textContent = EMPTY_WORDS[el.id] || "No reading yet";
+        }
+      }
+      function guardGrid() {
+        if (!grid) return;
+        grid.querySelectorAll("strong[id]").forEach(wordsFor);
+      }
+      if (grid && window.MutationObserver) {
+        new MutationObserver(guardGrid).observe(grid, { subtree: true, characterData: true, childList: true });
+      }
+      guardGrid();
+
+      function updateHeading() {
+        if (!heading) return;
+        var cursor = window.SOFTemporalCursor;
+        var coordinate = cursor && cursor.getCoordinate ? cursor.getCoordinate() : null;
+        if (!coordinate) return;
+        var iso = coordinate.gregorian && coordinate.gregorian.isoDate;
+        if (iso && todayIso === null) todayIso = iso;
+        var r = coordinate.remnant13Moons || {};
+        var label = iso && todayIso && iso !== todayIso ? "Selected" : "Today";
+        var text;
+        if (r.patternDay != null && r.moon != null && r.moonDay != null) {
+          text = label + " — Pattern Day " + r.patternDay + " · Moon " + r.moon + ", Day " + r.moonDay;
+        } else if (r.patternDay != null) {
+          text = label + " — Pattern Day " + r.patternDay;
+        } else if (iso) {
+          text = label + " — " + iso + " · outside the Pattern count";
+        } else {
+          text = label;
+        }
+        heading.textContent = text;
+      }
+      // The cursor controller dispatches on window.
+      window.addEventListener("sof:temporal-cursor-ready", updateHeading);
+      window.addEventListener("sof:temporal-cursor-change", updateHeading);
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", updateHeading, { once: true });
+      } else { updateHeading(); }
+      window.setTimeout(updateHeading, 1500);
+
+      if (door) {
+        door.addEventListener("click", function () {
+          var archive = document.getElementById("observatory-console");
+          if (archive) {
+            archive.scrollIntoView({ block: "start", behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+          }
+        });
+      }
+    })();
+  </script>
   <!-- Sphere Performance Pass 3: the late loader. Once the
-       Sphere's first frame has landed (or, as a fallback, shortly
-       after the window load), it loads the data-sphere-late
+       Sphere's first frame has landed, it loads the data-sphere-late
        scripts in their original document order — async=false
        keeps dynamic scripts executing in insertion order — so
        the rooms, readouts and overlays mount progressively
        around a Sphere that is already standing. Nothing in the
        late set is needed for the first frame; every feature in
-       it is entered by a door that arrives with its script. -->
+       it is entered by a door that arrives with its script.
+       Sphere page reorganization (Nov 29, 2026): the loader first
+       wakes the dormant room stylesheets (data-sphere-late-css,
+       in the head), and the old unconditional six-second fallback
+       is gone — on a slow device it dumped the whole late set
+       against a frame that had not landed yet. The set now waits
+       for the page's own first-frame event (the same mark the
+       diagnostics and the phased loader use), or for a true
+       fallback standing: the renderer reporting failure, or the
+       fallback pill standing in the accessible view. (Neither
+       the renderer-fallback warning element nor the container's
+       SVG is a signal — both stand during ordinary boot.) A
+       forty-five-second hard cap remains for a page whose
+       renderer never reports at all; a failed renderer reports
+       within seconds, so the cap governs only silence. -->
   <script>
     (function () {
       var started = false;
+      var frameEventSeen = false;
+      document.addEventListener("sof:sphere-first-frame", function () { frameEventSeen = true; }, { once: true });
       function loadLate() {
         if (started) return;
         started = true;
+        var sheets = Array.prototype.slice.call(document.querySelectorAll("link[data-sphere-late-css][data-href]"));
+        sheets.forEach(function (tag) {
+          var l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = tag.getAttribute("data-href");
+          document.head.appendChild(l);
+        });
         var tags = Array.prototype.slice.call(document.querySelectorAll("script[data-sphere-late][data-src]"));
         tags.forEach(function (tag) {
           var s = document.createElement("script");
@@ -2135,17 +2420,36 @@
         window.__sphereLateLoaded = true;
       }
       function firstFrameSeen() {
+        // The page's own first-frame event only — the renderer's
+        // internal timestamp flips earlier, while the scene is
+        // still completing, and the late set used to drain into
+        // that gap. The listener above is registered while this
+        // script is parsed, before the mount's DOMContentLoaded
+        // handler can fire, so the event cannot be missed.
+        return frameEventSeen;
+      }
+      function fallbackStanding() {
+        // Terminal signals only. The renderer's stage reads
+        // "failed" once its first-frame attempt has failed (the
+        // event is never dispatched on that road), and the
+        // fallback pill stands un-hidden only after the page has
+        // settled into the accessible view. The container's SVG
+        // is NOT a signal — it stands in the container during
+        // ordinary 3D initialization.
         try {
+          var pill = document.getElementById("sphere-renderer-fallback-pill");
+          if (pill && !pill.hidden) return true;
           var d = window.LivingTimeSphereRenderer3d && window.LivingTimeSphereRenderer3d.getDiagnostics && window.LivingTimeSphereRenderer3d.getDiagnostics();
-          return !!(d && Number(d.firstFrameTimestamp || 0) > 0);
+          return !!(d && d.rendererState === "failed");
         } catch (e) { return false; }
       }
+      function ready() { return firstFrameSeen() || fallbackStanding(); }
       var poll = window.setInterval(function () {
-        if (firstFrameSeen()) { window.clearInterval(poll); loadLate(); }
+        if (ready()) { window.clearInterval(poll); loadLate(); }
       }, 200);
-      window.setTimeout(function () { window.clearInterval(poll); loadLate(); }, 6000);
+      window.setTimeout(function () { window.clearInterval(poll); loadLate(); }, 45000);
       window.addEventListener("load", function () {
-        window.setTimeout(function () { if (!started && firstFrameSeen()) { window.clearInterval(poll); loadLate(); } }, 1500);
+        window.setTimeout(function () { if (!started && ready()) { window.clearInterval(poll); loadLate(); } }, 1500);
       });
     })();
   </script>
