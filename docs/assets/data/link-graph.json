@@ -1831,7 +1831,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 56,
+   "outTotal": 57,
    "inTotal": 7
   },
   "install.html": {
@@ -19172,10 +19172,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     }
    ],
    "outTotal": 1,
-   "inTotal": 1
+   "inTotal": 2
   }
  }
 }
