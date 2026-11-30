@@ -398,6 +398,35 @@
      }, { once: true });
    </script>
   <link rel="stylesheet" href="assets/css/story-layer.css?v=20261120-1">
+  <style id="sphere-page-order">
+    /* Sphere page reorganization (Nov 29, 2026) — the doors
+       row's own styling. Page CSS only; no instrument stylesheet
+       is touched. The row stands in the "Sphere rooms" section
+       of the rooms sheet (see the section's own note for why the
+       seat is there and not in the stage column). This block
+       stands after the head's stylesheet links so its rules win
+       ties with them. */
+    .sphere-doors-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.35rem 0.25rem 0.45rem;
+    }
+    .sphere-door-btn {
+      flex: 1 1 auto;
+      min-height: 2.4rem;
+      padding: 0.45rem 0.8rem;
+      border: 1px solid rgba(243, 231, 211, 0.35);
+      border-radius: 0.65rem;
+      background: rgba(243, 231, 211, 0.07);
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sphere-door-btn:hover { background: rgba(243, 231, 211, 0.14); }
+    .sphere-door-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  </style>
 </head>
 <body class="lts-luxury">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -431,7 +460,14 @@
 
     <main id="main" class="sphere-page">
 
-      <!-- 1. Hero -->
+      <!-- 1. Hero. (Sphere page reorganization, Nov 29, 2026: the
+           design's title band + "About this instrument" split was
+           built, measured, and stopped — under the page's app
+           frame the stage canvas stands over the canvas wrap's
+           flow at every screen size, so a band seated in the wrap
+           is never seen or tapped. The hero keeps its standing
+           seat and every one of its words; the stop and its
+           evidence are recorded in the build paper.) -->
       <section class="sphere-hero" aria-labelledby="sphereHeroTitle">
         <p class="eyebrow">The 13 Moons Remnant Living Time Observatory</p>
         <div class="sphere-hero-sigil" aria-hidden="true"><span>13</span><i>×</i><span>28</span></div>
@@ -902,6 +938,7 @@
             <button id="sphere-cam-passage" class="sphere-cam-btn" type="button" title="Tilted passage framing">Tilted View</button>
             <button id="sphere-cam-years"   class="sphere-cam-btn" type="button" title="Edge spiral framing">Edge View</button>
           </div>
+
         </div>
 
         <!-- Data table alternate view -->
@@ -942,6 +979,27 @@
         </div>
 
         <aside class="sphere-sidebar">
+          <!-- Sphere rooms (Sphere page reorganization, Nov 29,
+               2026): the four near rooms as one room of doors, in
+               their decided order — Calendar Atlas, Living
+               Planner, What am I seeing, Living Day. The design
+               seats the doors row in the stage column below the
+               stage; under the page's app frame the stage canvas
+               stands over the canvas wrap's flow at every screen
+               size, so the row stands here instead — a room of the
+               rooms sheet, the seat the frame keeps reachable.
+               One tap each; wired by the page-order script at the
+               foot of the page through each room's own standing
+               control, so no room's machinery moves. -->
+          <section class="sphere-sidebar-section sphere-doors-section" aria-labelledby="sphereDoorsTitle">
+            <h2 class="sphere-sidebar-heading" id="sphereDoorsTitle">Sphere rooms</h2>
+            <nav class="sphere-doors-row" aria-label="Sphere room doors">
+              <button type="button" class="sphere-door-btn" data-sphere-door="atlas">Calendar Atlas</button>
+              <button type="button" class="sphere-door-btn" data-sphere-door="planner">Living Planner</button>
+              <button type="button" class="sphere-door-btn" data-sphere-door="seeing">What am I seeing</button>
+              <button type="button" class="sphere-door-btn" data-sphere-door="living-day">Living Day</button>
+            </nav>
+          </section>
           <div class="sphere-sidebar-section sphere-location-command" data-sof-location-command>
             <h2 class="sphere-sidebar-heading">Location</h2>
             <p class="sphere-location-state" data-location-state>LOCATION NOT SET</p>
@@ -2110,6 +2168,63 @@
 
   <script data-sphere-late data-src="assets/js/living-trail.js?v=20261120-1"></script>
   <script data-sphere-late data-src="assets/js/story-layer.js?v=20261120-1"></script>
+  <!-- Sphere page reorganization (Nov 29, 2026): the doors row's
+       wiring. Each door presses its room's own standing control —
+       no room's machinery moves, and no new overlay is created:
+       the Atlas and the Planner open exactly as they open from
+       their standing seats, "What am I seeing" opens its own
+       panel below the stage, and Living Day goes to the app
+       bridge mount below the stage. A door whose machinery is
+       still landing retries briefly until the room answers. -->
+  <script>
+    (function () {
+      function $(sel) { return document.querySelector(sel); }
+      function scrollBehavior() {
+        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+      }
+      function pressUntil(controlSel, isOpen) {
+        var tries = 0;
+        (function attempt() {
+          var control = $(controlSel);
+          if (control) control.click();
+          if (isOpen()) return;
+          tries += 1;
+          if (tries < 10) window.setTimeout(attempt, 500);
+        })();
+      }
+      function bindDoors() {
+        var row = $(".sphere-doors-row");
+        if (!row || row.dataset.sphereDoorsBound) return;
+        row.dataset.sphereDoorsBound = "1";
+        row.addEventListener("click", function (event) {
+          var btn = event.target && event.target.closest ? event.target.closest("[data-sphere-door]") : null;
+          if (!btn) return;
+          var door = btn.getAttribute("data-sphere-door");
+          if (door === "atlas") {
+            pressUntil("#calendar-atlas-open", function () {
+              return document.body.classList.contains("calendar-atlas-modal-open");
+            });
+          } else if (door === "planner") {
+            pressUntil("#living-planner-open", function () {
+              return document.body.classList.contains("living-planner-modal-open");
+            });
+          } else if (door === "seeing") {
+            var panel = $("#sphere-what-am-i-seeing");
+            if (panel) {
+              panel.open = true;
+              panel.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+            }
+          } else if (door === "living-day") {
+            var bridge = $("#spark-app-bridge");
+            if (bridge) bridge.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+          }
+        });
+      }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindDoors, { once: true });
+      } else { bindDoors(); }
+    })();
+  </script>
   <!-- Sphere Performance Pass 3: the late loader. Once the
        Sphere's first frame has landed (or, as a fallback, shortly
        after the window load), it loads the data-sphere-late

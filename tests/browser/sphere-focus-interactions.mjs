@@ -628,14 +628,15 @@ await scenario("I (faced moons — deep-fix)", async (track) => {
   check("no page errors during the faced-moon sweep", errors.length === 0, errors.slice(0, 2).join(" | "));
 });
 
-/* ── J. Zoom stages (Sphere deep-fix, Nov 22, 2026) ──────────── */
-/* Groundwork under the Living Sphere Evolution directive: as the
- * keeper zooms toward the selected day, the approach is staged —
- * Day Approach (the day's world card rises naming the day), Living
- * Day (the card stands open with the day's scheduled things, from
- * the same one planner record), Immersive Day (the Day Details
- * door itself opens; zooming back out folds it away). Stage waits
- * are condition-based: the day-zoom module polls the camera
+/* ── J. Zoom stages (Sphere deep-fix, Nov 22, 2026; zoom ruling,
+ * Nov 29, 2026) ─────────────────────────────────────────────── */
+/* As the keeper zooms, the approach is still staged and named on
+ * #sphere-container (the label manager reads the signal), but
+ * zoom no longer opens the day: no in-stage world card rises, and
+ * Immersive Day does not open the Day Details door. Tap opens the
+ * day as its own place; the day's contents stand in the Day
+ * Details panel, read from the same one planner record. Stage
+ * waits are condition-based: the day-zoom module polls the camera
  * distance and names the stage on #sphere-container. */
 await scenario("J (zoom stages — deep-fix)", async (track) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -672,43 +673,42 @@ await scenario("J (zoom stages — deep-fix)", async (track) => {
   check("the day-zoom view takes up the selected day (Moon 10 · Day 10)", viewReady);
 
   check("at rest the stage stands at Year View", (await stage()) === "year" || (await stage()) === "moon", `stage=${await stage()}`);
-  await setDist(1.9);
-  check("Day Approach: the world card rises as the keeper closes in", await waitStage("approach"));
-  // Card contents are read condition-first: on this lab's frame
-  // rate the card's element can be re-seated between reads, so
-  // wait for the words themselves rather than reading once.
-  const cardTextWhen = (pattern) => page.waitForFunction((re) => {
-    const card = document.getElementById("sphere-day-world-card");
-    return !!card && new RegExp(re, "i").test(card.innerText || "");
+  const cardAbsent = () => page.evaluate(() => !document.getElementById("sphere-day-world-card"));
+  const panelTextWhen = (pattern) => page.waitForFunction((re) => {
+    const panel = document.getElementById("sphere-day-zoom-panel");
+    return !!panel && new RegExp(re, "i").test(panel.innerText || "");
   }, pattern, { timeout: 60000, polling: 1000 }).then(() => true).catch(() => false);
-  const approachOk = await cardTextWhen("Moon 10");
-  const approachText = await page.evaluate(() => document.getElementById("sphere-day-world-card")?.innerText || "");
-  check("Day Approach names the day (Moon 10 · Day 10)", approachOk && /Day 10/.test(approachText), approachText.replace(/\s+/g, " ").slice(0, 80));
+  await setDist(1.9);
+  check("Day Approach: the stage signal names the approach", await waitStage("approach"));
+  check("Day Approach: no day world card rises in the stage (zoom ruling)", await cardAbsent());
   await setDist(1.45);
   // The stage may pass through Living Day inside one controller
   // tick on a starved main thread; reaching Immersive also
   // proves the deepening. Either landing counts.
   const deepened = await page.waitForFunction(() => ["living", "immersive"].includes(document.getElementById("sphere-container")?.dataset.zoomStage || ""), null, { timeout: 30000, polling: 500 }).then(() => true).catch(() => false);
   check("Living Day: the stage deepens at closest approach", deepened, `stage=${await stage()}`);
-  const livingOk = await cardTextWhen("tomatoes");
-  const livingText = await page.evaluate(() => document.getElementById("sphere-day-world-card")?.innerText || "");
-  check("Living Day lists the day's scheduled things from the one record", livingOk, livingText.replace(/\s+/g, " ").slice(0, 120));
-  await page.screenshot({ path: path.join(SHOTS, "phone-living-day-card.png") });
+  check("Living Day: still no card in the stage (zoom ruling)", await cardAbsent());
+  // The day's scheduled things stand in the Day Details panel —
+  // the tap-opened place — from the same one planner record.
+  const livingOk = await panelTextWhen("tomatoes");
+  const livingText = await page.evaluate(() => document.getElementById("sphere-day-zoom-panel")?.innerText || "");
+  check("the Day Details panel lists the day's scheduled things from the one record", livingOk, livingText.replace(/\s+/g, " ").slice(0, 120));
+  await page.screenshot({ path: path.join(SHOTS, "phone-zoom-stages.png") });
   await setDist(1.15);
-  const immersive = await page.waitForFunction(() => document.documentElement.classList.contains("armillary-rooms-open"), null, { timeout: 30000, polling: 500 }).then(() => true).catch(() => false);
-  check("Immersive Day opens the Day Details door at closest zoom", immersive);
+  check("Immersive Day: the stage signal reaches its deepest name", await waitStage("immersive"));
+  await page.waitForTimeout(2500);
+  const sheetStayedShut = await page.evaluate(() => !document.documentElement.classList.contains("armillary-rooms-open"));
+  check("Immersive Day: zoom does not open the Day Details door (zoom ruling)", sheetStayedShut);
   await setDist(2.6);
-  const folded = await page.waitForFunction(() => !document.documentElement.classList.contains("armillary-rooms-open"), null, { timeout: 30000, polling: 500 }).then(() => true).catch(() => false);
-  check("zooming back out folds the door away again", folded);
-  // An unscheduled day still shows its honest contents, never an
-  // empty box: select a bare day and deepen again.
+  const shallowed = await page.waitForFunction(() => ["year", "moon"].includes(document.getElementById("sphere-container")?.dataset.zoomStage || ""), null, { timeout: 30000, polling: 500 }).then(() => true).catch(() => false);
+  check("zooming back out shallows the stage signal again", shallowed, `stage=${await stage()}`);
+  // An unscheduled day still shows its honest contents in the
+  // panel, never an empty box: select a bare day and read it there.
   await page.evaluate(() => globalThis.SOFTemporalCursor.setPatternDay(200, { source: "interaction-test" }));
   await page.waitForFunction(() => (document.getElementById("sphere-day-zoom-coords")?.textContent || "").includes("Pattern Day 200"), null, { timeout: 120000, polling: 2000 }).catch(() => {});
-  await setDist(1.45);
-  await page.waitForFunction(() => ["living", "immersive"].includes(document.getElementById("sphere-container")?.dataset.zoomStage || ""), null, { timeout: 30000, polling: 500 }).catch(() => {});
-  const bareOk = await cardTextWhen("Pattern Day 200");
-  const bareText = await page.evaluate(() => document.getElementById("sphere-day-world-card")?.innerText || "");
-  check("an unscheduled day shows its coordinates and the honest empty line", bareOk && /No Life Atlas records/.test(bareText), bareText.replace(/\s+/g, " ").slice(0, 120));
+  const bareOk = await panelTextWhen("No Life Atlas records");
+  const bareText = await page.evaluate(() => document.getElementById("sphere-day-zoom-panel")?.innerText || "");
+  check("an unscheduled day shows its coordinates and the honest empty line in the panel", bareOk, bareText.replace(/\s+/g, " ").slice(0, 120));
   check("no page errors during the zoom stages", errors.length === 0, errors.slice(0, 2).join(" | "));
 });
 

@@ -1393,33 +1393,27 @@
      *   Moon View      — the faced Moon's numbers read at full
      *                    strength (label manager, this change set).
      *   Day Approach   — closing on the selected day (distance
-     *                    ≤ 2.0): its number and its schedule mark grow,
-     *                    and the day's world card rises inside the
-     *                    stage naming the day.
-     *   Living Day     — distance ≤ 1.5: the world card stands open —
-     *                    the day named, its scheduled things listed
-     *                    with the same glyphs the face itself carries,
-     *                    read from the same view model the Day
-     *                    Details panel renders (one record, one
-     *                    telling). A day with nothing scheduled shows
-     *                    its full coordinates and the honest empty
-     *                    line — never an empty box.
-     *   Immersive Day  — distance ≤ 1.22: the existing Day Details
-     *                    door opens (the page's own dock button is
-     *                    pressed, so the sheet, its focus handling,
-     *                    and the Day World door inside it behave
-     *                    exactly as a keeper's tap). Zooming back out
-     *                    past the exit distance folds it away — but
-     *                    only when zoom itself opened it; a sheet the
-     *                    keeper opened by hand is never closed by the
-     *                    camera.
+     *                    ≤ 2.0): its number and its schedule mark grow.
+     *   Living Day     — distance ≤ 1.5: the faced day reads at full
+     *                    strength (label manager disclosure).
+     *   Immersive Day  — distance ≤ 1.22: the deepest stage name;
+     *                    the stage signal only (see the ruling below).
      *
      * Stage changes are discrete and hysteretic (enter and exit
-     * distances differ, so resting on a boundary never flutters);
-     * CSS transitions carry the reveal between stages, so nothing
-     * pops. This controller never touches the calendar: it reads the
-     * camera's distance and the day-zoom view model, and its only
-     * outward acts are pressing the page's own buttons.
+     * distances differ, so resting on a boundary never flutters).
+     * This controller never touches the calendar: it reads the
+     * camera's distance and publishes the stage as the container's
+     * data-zoom-stage, which the label manager reads for its
+     * disclosure. That signal is the watcher's whole outward act.
+     *
+     * ZOOM RULING (Aaron, Nov 29, 2026, confirmed 17:41 PST):
+     * zoom-to-day is OUT. Drag turns, pinch travels, tap opens the
+     * day as its own place; zoom-in's only destination is the
+     * centre (the Hearth). The two day-opening acts this watcher
+     * once performed — the in-stage day world card and the
+     * Immersive Day press that opened Day Details — are removed.
+     * The stages, their bounds and the data-zoom-stage signal
+     * stay, because the label manager's disclosure reads them.
      * ------------------------------------------------------------------ */
 
     const ZOOM_STAGES = Object.freeze([
@@ -1568,61 +1562,13 @@
       });
     }
 
-    function buildDayWorldCard() {
-      const card =
-        document.createElement("aside");
-
-      card.id =
-        "sphere-day-world-card";
-
-      card.className =
-        "sphere-day-world-card";
-
-      card.dataset.stage =
-        "year";
-
-      card.setAttribute(
-        "aria-label",
-        "The selected day, in depth"
-      );
-
-      const kicker =
-        document.createElement("p");
-
-      kicker.className =
-        "sphere-day-world-kicker";
-
-      kicker.textContent =
-        "Living Day";
-
-      const date =
-        document.createElement("h3");
-
-      date.className =
-        "sphere-day-world-date";
-
-      const coords =
-        document.createElement("p");
-
-      coords.className =
-        "sphere-day-world-coords";
-
-      const list =
-        document.createElement("ul");
-
-      list.className =
-        "sphere-day-world-list";
-
-      const empty =
-        document.createElement("p");
-
-      empty.className =
-        "sphere-day-world-empty";
-
-      card.append(kicker, date, coords, list, empty);
-
-      return card;
-    }
+    /*
+     * buildDayWorldCard stood here until the zoom ruling
+     * (Nov 29, 2026): the in-stage day world card is no longer
+     * created. renderDayWorldCard below stays — the Day Details
+     * panel path calls it, and it returns quietly when no card
+     * element exists, as is now always the case.
+     */
 
     function renderDayWorldCard(view) {
       if (typeof document === "undefined" || !view) return;
@@ -1740,46 +1686,13 @@
         "year";
 
       /*
-       * The card is looked up — and if necessary re-seated — on
-       * every tick rather than captured once: the stage's contents
-       * are rebuilt around this module (the renderer's mount, the
-       * shell's rooms), and a card seated at DOMContentLoaded can
-       * be wiped by a later mount. Re-seating re-renders the last
-       * known view so the day is never lost with the element.
+       * Zoom ruling (Aaron, Nov 29, 2026): the watcher keeps the
+       * data-zoom-stage signal current and does nothing else. The
+       * in-stage day world card that once rose on approach is not
+       * created or seated here any more — tap opens the day as its
+       * own place, and renderDayWorldCard simply finds no card and
+       * returns, so the Day Details panel path is unaffected.
        */
-      const currentCard = () => {
-        const host =
-          document.getElementById("sphere-container");
-
-        if (!host) return null;
-
-        let card =
-          document.getElementById("sphere-day-world-card");
-
-        if (!card || card.parentElement !== host) {
-          card = buildDayWorldCard();
-          host.appendChild(card);
-
-          const view =
-            dayZoom?.getLastView?.();
-
-          if (view) {
-            renderDayWorldCard(view);
-          }
-        }
-
-        return card;
-      };
-
-      currentCard();
-
-      let openedByZoom = false;
-
-      const roomsOpen = () =>
-        document.documentElement.classList.contains(
-          "armillary-rooms-open"
-        );
-
       const depth = createZoomDepth({
         onStage(stage) {
           const host =
@@ -1790,83 +1703,19 @@
               stage;
           }
 
-          const card =
-            currentCard();
-
-          if (card) {
-            card.dataset.stage =
-              stage;
-          }
-
           
         }
       });
 
       /*
-       * The Immersive Day door is worked from the tick, not only
-       * from the stage flip: the dock's Day Details button is
-       * seated by the shell rebuild and may not exist in the same
-       * instant the zoom crosses the threshold. Entry therefore
-       * gets a short run of attempts (about three seconds). The
-       * attempts stop the moment the door opens, the stage leaves
-       * Immersive Day, or the run is spent — so a keeper who
-       * closes the sheet by hand at closest zoom is never fought:
-       * by then the run is over, and zoom only ever closes a
-       * sheet it opened itself.
+       * The tick only keeps the stage signal current (zoom ruling,
+       * Nov 29, 2026): zoom opens nothing — not the day, not the
+       * sheet. Tap opens the day; the centre is zoom-in's only
+       * destination, and the Hearth's entry there is armed in
+       * sphere-hearth-centre.js, untouched by this module.
        */
-      let immersiveAttempts = 0;
-      let wasImmersive = false;
-
       const tick = () => {
-        // A sheet the keeper closed by hand is no longer zoom's to
-        // close; forget the claim before the next stage change.
-        if (!roomsOpen()) {
-          openedByZoom = false;
-        }
-
-        currentCard();
-
-        const stageNow =
-          depth.update();
-
-        const immersive =
-          stageNow === "immersive";
-
-        if (immersive && !wasImmersive) {
-          immersiveAttempts = 15;
-        }
-
-        wasImmersive = immersive;
-
-        const fullPage =
-          document.documentElement.classList.contains(
-            "sphere-full-page"
-          );
-
-        if (immersive && immersiveAttempts > 0 && !roomsOpen() && !fullPage) {
-          immersiveAttempts -= 1;
-
-          const button =
-            document.querySelector(
-              "[data-sphere-rebuild-daydetails]"
-            );
-
-          if (button) {
-            openedByZoom = true;
-            button.click();
-            immersiveAttempts = 0;
-          }
-        }
-
-        if (!immersive && openedByZoom) {
-          openedByZoom = false;
-
-          if (roomsOpen()) {
-            document
-              .querySelector(".sphere-sheet-close")
-              ?.click();
-          }
-        }
+        depth.update();
       };
 
       const timer =
