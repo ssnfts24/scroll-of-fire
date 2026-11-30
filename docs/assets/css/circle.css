@@ -335,8 +335,9 @@
   margin: 0.6rem 0 0;
 }
 
-.circle-head h1 {
-  margin-bottom: 0.1rem;
+.circle-head .circle-name-h {
+  font-size: 2rem;
+  margin: 0.5rem 0 0.1rem;
 }
 
 .circle-members-line {
