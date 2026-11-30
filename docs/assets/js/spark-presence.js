@@ -242,6 +242,29 @@
     }
   }
 
+  /* The arrival word (Aaron, Nov 30, 2026): when the Ask
+   * leads a journey, spark-intro.js leaves one note in the
+   * session under this key — the place's name and its
+   * one-line telling — and the seat here speaks it once on
+   * arrival. The journey was the keeper's own act, so the
+   * word is lawful wherever the seat stands; it is not a
+   * greeting, and it never repeats: spent on reading,
+   * stale in two minutes, silent, as ever. */
+  const ARRIVAL_KEY = "sof.spark.arrival.v1";
+  function readArrivalLine() {
+    try {
+      const raw = window.sessionStorage.getItem(ARRIVAL_KEY);
+      if (!raw) return null;
+      window.sessionStorage.removeItem(ARRIVAL_KEY);
+      const note = JSON.parse(raw);
+      if (!note || note.page !== pageKey() || typeof note.line !== "string" || !note.line) return null;
+      if (typeof note.at !== "number" || Date.now() - note.at > 120000) return null;
+      return note.line;
+    } catch {
+      return null;
+    }
+  }
+
   function civilToday() {
     const d = new Date();
     const pad = (n) => String(n).padStart(2, "0");
@@ -515,6 +538,11 @@
   }
 
   function renderPresence(record, companion, today, arrival, growthLine, grew, store) {
+    /* A journey the keeper asked the Spark to lead ends
+     * here: its arrival word, if one was left for this page,
+     * is read once (and spent) before anything else speaks. */
+    const journeyLine = readArrivalLine();
+    let journeyShown = false;
     const stage = Core.stageOf(record, companion);
     /* Arriving somewhere new — or just adopted — the Spark speaks
      * as a guide with a memory: today's coordinate first, then the
@@ -1850,6 +1878,13 @@
        * opens with the hour's greeting, flavored by the moon
        * they are under. A growth, when one is new, takes the
        * line first. */
+      /* A summoned journey's arrival word stands first:
+       * one line, once, then the ordinary day resumes. */
+      if (journeyLine && !journeyShown) {
+        journeyShown = true;
+        showHome(journeyLine);
+        return;
+      }
       const todayDay = today ? today.dayOfPatternYear : null;
       const askedDay = Core.playOf(getRecord()).askedDay;
       const question =
@@ -2466,6 +2501,28 @@
         };
         speakWhenClear();
       }
+    }
+    /* A summoned journey's arrival: the bubble opens once
+     * with the place's own line — the keeper asked to be
+     * brought, so the rising is theirs, not an uninvited
+     * greeting — and folds away on its own, silently. */
+    if (journeyLine && !menuPopped()) {
+      const openJourney = () => {
+        if (!bubble.hasAttribute("hidden")) return;
+        markMenuPopped();
+        openConvo();
+        arrivalTimer = window.setTimeout(closeBubble, 11000);
+      };
+      let waitedJ = 0;
+      const speakJourneyWhenClear = () => {
+        if (!openingUp()) {
+          openJourney();
+          return;
+        }
+        waitedJ += 250;
+        if (waitedJ <= 20000) window.setTimeout(speakJourneyWhenClear, 250);
+      };
+      speakJourneyWhenClear();
     }
   }
 

@@ -1519,6 +1519,48 @@
     }
   }
 
+  /* The wayfinding (Aaron, Nov 30, 2026, 10:49 PST: "It
+   * needs to know how to bring you around the site or to
+   * pages if you ask about them"). The knowledge is built
+   * from the site's own registry ahead of time and shipped
+   * as data (spark-knowledge.js — the Spark fetches
+   * nothing); the core that matches a typed question to a
+   * place is pure, like the answers core. Both load lazily,
+   * only when a keeper asks, and rest quietly if absent —
+   * the record answers stand either way. */
+  let wayfindingLoad = null;
+  function ensureWayfinding() {
+    if (window.SparkWayfinding && window.SparkKnowledge) return Promise.resolve(true);
+    if (!wayfindingLoad) {
+      wayfindingLoad = (async () => {
+        try {
+          if (!window.SparkKnowledge) await loadScript(scriptBase() + "spark-knowledge.js?v=20261130-1");
+          if (!window.SparkWayfinding) await loadScript(scriptBase() + "spark-wayfinding.js?v=20261130-1");
+          return !!(window.SparkWayfinding && window.SparkKnowledge);
+        } catch {
+          return false;
+        }
+      })();
+    }
+    return wayfindingLoad;
+  }
+
+  /* The arrival note: when the Spark leads a journey across
+   * pages, it leaves one word in the session for its seat on
+   * the far side — the place's name and its one-line telling
+   * — and the presence there speaks it once, from the seat,
+   * when the keeper arrives (spark-presence.js reads the
+   * same key). A summoned journey is the keeper's own act,
+   * so the word is lawful on any page; it is spent on
+   * reading, and it stales in two minutes. */
+  const ARRIVAL_KEY = "sof.spark.arrival.v1";
+  function leaveArrival(href, line) {
+    if (!href || !line) return;
+    try {
+      window.sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify({ page: href, line, at: Date.now() }));
+    } catch { /* the journey still lands; the word rests */ }
+  }
+
   async function ensureLean() {
     if (window.SparkLean) return true;
     try {
@@ -1644,7 +1686,8 @@
       r.whoEl.textContent = name;
       r.textEl.textContent =
         "Ask me about your own world — the day, your cards, the days you've sealed. " +
-        "I answer from your records, here on this device. And when I don't know, I'll say so.";
+        "Or name any place here — Aiyana's room, the Stall, the Sphere — and I'll take you to it. " +
+        "And when I don't know, I'll say so.";
       r.hintEl.textContent = "Tap a question — or write your own on the line.";
     });
     roam.el.classList.add("is-ask");
@@ -1720,20 +1763,75 @@
       }
       add("What is this room?", () => ask("room"));
       add("What should I do next?", () => ask("next"));
-      if (extra && extra.href) {
-        add(extra.label || "Go", () => { window.location.href = extra.href; }, true);
+      add("Take me somewhere…", () => {
+        input.placeholder = "Name a place — Aiyana's room, the Stall, the Sphere…";
+        input.focus();
+      });
+      /* The roads an answer names: gold, and each carries
+       * its arrival word for the far side's seat. */
+      const roads = extra && extra.roads ? extra.roads : (extra && extra.href ? [extra] : []);
+      for (const road of roads) {
+        if (!road || !road.href) continue;
+        add(road.label || "Go", () => {
+          leaveArrival(road.href, road.arriveLine);
+          window.location.href = road.href;
+        }, true);
+      }
+      /* Depth on a follow-up tap: short first, then more. */
+      if (extra && extra.more) {
+        add("Tell me more", () => {
+          if (over) return;
+          armRest();
+          roam.textEl.textContent = extra.more;
+          speak(companion, extra.more);
+          showChoices({ roads });
+        });
       }
     }
 
+    /* A typed question is met by the wayfinding first when
+     * it grounds a place or a topic — a place question is a
+     * place question, whoever asks it — and by the record
+     * core for everything else, exactly as before. When
+     * neither can ground it, the wayfinding's honest
+     * not-known (with the nearest places offered as roads)
+     * stands over the record core's, because a keeper who
+     * named a place deserves the nearest doors. A journey
+     * the keeper's own words asked for ("take me…") is led,
+     * not just offered: the Spark speaks, leaves its arrival
+     * word, and brings them. */
     async function ask(question) {
       if (over) return;
       armRest();
       const { world, leanState } = await collectWorld(record, companion);
       if (over) return;
-      const a = Answers.answer(question, world, leanState);
+      let a = null;
+      const typed = typeof question === "string" && !Answers.QUESTIONS.some((q) => q.id === question);
+      if (typed && (await ensureWayfinding())) {
+        if (over) return;
+        const wf = window.SparkWayfinding.answer(question, window.SparkKnowledge, {
+          here: pageKey(),
+          today: world.today
+        });
+        if (wf && wf.kind !== "unknown-place") a = wf;
+        else {
+          const r = Answers.answer(question, world, leanState);
+          a = r.id === "unknown" && wf ? wf : { text: r.text, href: r.href, label: r.label };
+        }
+      } else {
+        const r = Answers.answer(question, world, leanState);
+        a = { text: r.text, href: r.href, label: r.label };
+      }
       roam.textEl.textContent = a.text;
       roam.hintEl.textContent = "Ask me another — or tap me, and I'll go home.";
-      showChoices(a.href ? { href: a.href, label: a.label } : null);
+      showChoices(a);
+      if (a.lead && a.href) {
+        window.setTimeout(() => {
+          if (over) return;
+          leaveArrival(a.href, a.arriveLine);
+          window.location.href = a.href;
+        }, 2800);
+      }
       /* The answer's words are longer or shorter than the
        * question's: once they are laid in, the stand is
        * weighed again, so an answer never grows down over
