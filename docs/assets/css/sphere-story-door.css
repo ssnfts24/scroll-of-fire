@@ -1,0 +1,16 @@
+/* The story on this Moon — the one door (Nov 29, 2026).
+   Aaron removed the story panel from the Sphere page; what
+   stands instead is this single line inside the Selected day
+   room, under the Day Desk: a door into the Episode Library,
+   nothing more. No box, no border, no list — a quiet line
+   among the room's own lines, its link in the house gold. */
+
+.sphere-story-door {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.sphere-story-door a {
+  color: #ffd97a;
+}

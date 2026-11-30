@@ -800,6 +800,30 @@
     document.head.appendChild(s);
   })();
 
+  // ── The story on this Moon: the one door (Nov 29, 2026) ────
+  // Aaron removed the story panel from this page ("getting in
+  // the way of the sphere and also the intro"); what rides
+  // this loader in its place is a single line seated inside
+  // the Selected day room, under the Day Desk — a door into
+  // the Episode Library, derived from the canonical cursor
+  // alone. No story spine is fetched on this page, no panel
+  // mounts, and nothing stands in the stage column or in the
+  // intro's road. The module presents; the instrument stays
+  // the instrument.
+  (() => {
+    if (document.querySelector("script[data-sphere-story-door]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-story-door.css?v=20261129-1";
+    css.setAttribute("data-sphere-story-door", "");
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-story-door.js?v=20261129-1";
+    s.async = false;
+    s.setAttribute("data-sphere-story-door", "");
+    document.head.appendChild(s);
+  })();
+
   // ── Your Genesis on the Sphere (Nov 23, 2026) ────────────────
   // Aaron's direction: the online Genesis Oracle works the same
   // way as the app's Living Genesis Profile — and the Sphere
