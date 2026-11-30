@@ -1535,7 +1535,7 @@
       wayfindingLoad = (async () => {
         try {
           if (!window.SparkKnowledge) await loadScript(scriptBase() + "spark-knowledge.js?v=20261130-1");
-          if (!window.SparkWayfinding) await loadScript(scriptBase() + "spark-wayfinding.js?v=20261130-1");
+          if (!window.SparkWayfinding) await loadScript(scriptBase() + "spark-wayfinding.js?v=20261130-2");
           return !!(window.SparkWayfinding && window.SparkKnowledge);
         } catch {
           return false;
@@ -1664,6 +1664,73 @@
     try {
       window.sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify({ page: href, line, at: Date.now() }));
     } catch { /* the journey still lands; the word rests */ }
+    /* Every led journey also notes the road back (v2):
+     * the page being left, so the far side's Ask can offer
+     * the way home as one tap. */
+    try {
+      window.sessionStorage.setItem(ROADBACK_KEY, JSON.stringify({ from: pageKey(), at: Date.now() }));
+    } catch { /* the road back rests; the journey still lands */ }
+  }
+
+  /* ---- the visit's roads (v2) ----
+   * Three small session notes carry the Ask's new reach:
+   * the visit's last subject (so a follow-up can lean on
+   * it), the road back (so a led journey can be walked
+   * home), and the whole-place journey's place in its
+   * stops. All three live in the session and nowhere else:
+   * a new visit starts clean by construction, and the
+   * Spark never claims a memory across visits. */
+  const VISIT_KEY = "sof.spark.visit.v1";
+  const ROADBACK_KEY = "sof.spark.roadback.v1";
+  const TOUR_KEY = "sof.spark.tour.v1";
+  function readSession(key) {
+    try {
+      const raw = window.sessionStorage.getItem(key);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+  function writeSession(key, value) {
+    try { window.sessionStorage.setItem(key, JSON.stringify(value)); } catch { /* the note rests */ }
+  }
+  function readVisit() {
+    const v = readSession(VISIT_KEY);
+    return v && v.subject ? v : null;
+  }
+  function writeVisit(subject, intent) {
+    writeSession(VISIT_KEY, { subject, intent: intent || null, at: Date.now() });
+  }
+  function readRoadBack() {
+    const b = readSession(ROADBACK_KEY);
+    if (!b || typeof b.from !== "string" || typeof b.at !== "number") return null;
+    return Date.now() - b.at <= 30 * 60 * 1000 ? b : null;
+  }
+  function readTour() {
+    const t = readSession(TOUR_KEY);
+    if (!t || !Array.isArray(t.stops) || t.stops.length < 2 || typeof t.origin !== "string") return null;
+    if (typeof t.at !== "number" || Date.now() - t.at > 60 * 60 * 1000) return null;
+    if (typeof t.idx !== "number") t.idx = -1;
+    return t;
+  }
+  function writeTour(t) {
+    writeSession(TOUR_KEY, t);
+  }
+  function clearTour() {
+    try { window.sessionStorage.removeItem(TOUR_KEY); } catch { /* rests */ }
+  }
+  /* A place's spoken name, from the knowledge when it has
+   * landed — the names the road back and the journey speak. */
+  function placeNameFor(path) {
+    const K = window.SparkKnowledge;
+    const p = K && (K.places || []).find((x) => x.path === path);
+    if (!p) return null;
+    return (p.aliases && p.aliases[0]) || p.name;
+  }
+  function arriveLineFor(path) {
+    const K = window.SparkKnowledge;
+    const p = K && (K.places || []).find((x) => x.path === path);
+    return p ? `This is ${p.name}. ${p.about}` : "This is where you were standing.";
   }
 
   async function ensureLean() {
@@ -1780,13 +1847,16 @@
   }
 
   async function runAsk(record) {
-    await ensureVoice();
-    if (!(await ensureAnswers())) return;
     const companion = Core.generate(record.seed);
     if (!companion) return;
-    const Answers = window.SparkAnswers;
     const name = Core.displayName(record, companion);
 
+    /* The first word comes first (v2): the Spark stands and
+     * greets at once, from the record alone, while its
+     * answer cores settle behind it — the voice, the record
+     * answers, the wayfinding. Nothing it says waits on the
+     * network, and nothing is spoken before it is true:
+     * speak() itself rests until the voice has landed. */
     const roam = createRoamer(record, companion, keeperFigure(record, companion), (r) => {
       r.whoEl.textContent = name;
       r.textEl.textContent =
@@ -1811,8 +1881,97 @@
     const send = askBar.querySelector(".spark-ask-send");
 
     let over = false;
+    let asked = false;
     let restTimer = null;
     const startY = window.scrollY;
+
+    /* ---- the typing stays on the screen (v2) ----
+     * Aaron, Nov 30, 2026, 11:52 PST: "the typing needs to
+     * work better. It should always appear in the screen."
+     * On a phone the keyboard shrinks only the VISUAL
+     * viewport; the stand was weighed against the layout
+     * viewport's full height, so the typing line, the typed
+     * words, and the answer all slid behind the keyboard.
+     * While the Ask stands, it now tracks the visual
+     * viewport — the rectangle actually visible — and pins
+     * the whole cluster inside it: the stand the keeper
+     * left is remembered, the answer's own measure takes
+     * the difference (its words scroll inside a shorter
+     * room, never the typing line), and the cluster shifts
+     * without its glide, tracking the keyboard's own
+     * motion. When the keyboard closes and the full screen
+     * returns, the remembered stand is restored. */
+    const vv = window.visualViewport || null;
+    let pinRaf = 0;
+    function visibleBox() {
+      if (vv) {
+        return {
+          left: vv.offsetLeft, top: vv.offsetTop,
+          right: vv.offsetLeft + vv.width, bottom: vv.offsetTop + vv.height,
+          height: vv.height
+        };
+      }
+      return { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight, height: window.innerHeight };
+    }
+    function currentTranslate() {
+      const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(roam.el.style.transform || "");
+      return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 0, y: 0 };
+    }
+    function pinToView() {
+      if (over) return;
+      const vis = visibleBox();
+      const shrunk = vis.height < window.innerHeight - 120;
+      let kbStand = null;
+      try { kbStand = window.sessionStorage.getItem("sof.spark.kbstand"); } catch { /* the stand rests */ }
+      if (!shrunk && kbStand) {
+        /* The keyboard is gone and the whole screen is
+         * back: settle to the stand the keeper left, and
+         * give the words their full measure again. */
+        try { window.sessionStorage.removeItem("sof.spark.kbstand"); } catch { /* rests */ }
+        roam.textEl.style.maxHeight = "";
+        if (kbStand) roam.el.style.transform = kbStand;
+        return;
+      }
+      let r = roam.el.getBoundingClientRect();
+      if (!r.width) return;
+      if (shrunk && !kbStand) {
+        try { window.sessionStorage.setItem("sof.spark.kbstand", roam.el.style.transform || ""); } catch { /* rests */ }
+      }
+      const avail = vis.height - 20;
+      if (r.height > avail) {
+        const textRoom = Math.max(64, avail - (r.height - roam.textEl.offsetHeight));
+        roam.textEl.style.maxHeight = textRoom + "px";
+        r = roam.el.getBoundingClientRect();
+      } else if (!shrunk) {
+        roam.textEl.style.maxHeight = "";
+      }
+      let dx = 0;
+      let dy = 0;
+      if (r.bottom > vis.bottom - 8) dy = vis.bottom - 8 - r.bottom;
+      if (r.top + dy < vis.top + 4) dy = vis.top + 4 - r.top;
+      if (r.right > vis.right - 4) dx = vis.right - 4 - r.right;
+      if (r.left + dx < vis.left + 4) dx = vis.left + 4 - r.left;
+      if (dx || dy) {
+        const t = currentTranslate();
+        roam.el.classList.add("no-glide");
+        roam.el.style.transform = `translate(${Math.round(t.x + dx)}px, ${Math.round(t.y + dy)}px)`;
+        void roam.el.offsetWidth;
+        roam.el.classList.remove("no-glide");
+      }
+    }
+    function onVvChange() {
+      if (pinRaf || over) return;
+      pinRaf = window.requestAnimationFrame(() => { pinRaf = 0; pinToView(); });
+    }
+    if (vv) {
+      vv.addEventListener("resize", onVvChange);
+      vv.addEventListener("scroll", onVvChange);
+    }
+    window.addEventListener("resize", onVvChange);
+    input.addEventListener("focus", () => {
+      window.setTimeout(onVvChange, 300);
+      window.setTimeout(onVvChange, 750);
+    });
 
     function armRest() {
       window.clearTimeout(restTimer);
@@ -1826,6 +1985,14 @@
       document.removeEventListener("pointerdown", onOutside, true);
       window.removeEventListener("scroll", onScroll, true);
       document.removeEventListener("keydown", onKey, true);
+      if (vv) {
+        vv.removeEventListener("resize", onVvChange);
+        vv.removeEventListener("scroll", onVvChange);
+      }
+      window.removeEventListener("resize", onVvChange);
+      if (pinRaf) window.cancelAnimationFrame(pinRaf);
+      try { window.sessionStorage.removeItem("sof.spark.kbstand"); } catch { /* rests */ }
+      roam.textEl.style.maxHeight = "";
       sendHome(roam);
     }
 
@@ -1835,6 +2002,10 @@
     }
 
     function onScroll() {
+      /* While the keeper types, the browser's own scroll —
+       * it moves the page to keep the typing line in view —
+       * is the typing's act, not a wandering-off. */
+      if (document.activeElement === input) return;
       if (Math.abs(window.scrollY - startY) > 160) end();
     }
 
@@ -1848,6 +2019,93 @@
     roam.figureBtn.setAttribute("aria-label",
       `You are asking ${name}. Tap the Spark, and it will go home.`);
     roam.figureBtn.addEventListener("click", end);
+
+    /* ---- the whole-place journey (v2) ----
+     * One tap walks a few stops — the Sphere, Companions,
+     * the Stall, your Circle — one true line at each, left
+     * whenever the keeper likes, ending with the road back
+     * to where it started. The journey's state lives in the
+     * session; each hop is the keeper's own tap, so the
+     * manners fences hold exactly as they do for any
+     * summoned journey. */
+    function tourStopsNow() {
+      if (!(window.SparkWayfinding && window.SparkKnowledge)) return [];
+      return window.SparkWayfinding.tourStops(window.SparkKnowledge);
+    }
+    function goTourStop(tour, nextIdx) {
+      const stop = tourStopsNow().find((s) => s.path === tour.stops[nextIdx]);
+      if (!stop) return;
+      writeTour({ ...tour, idx: nextIdx, at: Date.now() });
+      const last = nextIdx === tour.stops.length - 1;
+      const line = stop.line + (last
+        ? " That's the whole place — when you're ready, open Ask and I'll take you back to where we started."
+        : " When you're ready, open Ask and tap “Go on” — or end the journey there.");
+      leaveArrival(stop.path, line);
+      window.location.href = stop.path;
+    }
+    function startTour() {
+      const stops = tourStopsNow();
+      if (stops.length < 2) return;
+      const paths = stops.map((s) => s.path);
+      const here = pageKey();
+      const idx = paths.indexOf(here);
+      const tour = { stops: paths, idx, origin: here, at: Date.now() };
+      writeTour(tour);
+      const nextIdx = idx + 1;
+      if (nextIdx >= paths.length) { goTourStop(tour, 0); return; }
+      roam.textEl.textContent =
+        "Come — I'll show you the whole place, a few stops. Leave it whenever you like; it ends where we started.";
+      speak(companion, roam.textEl.textContent);
+      window.setTimeout(() => { if (!over) goTourStop(tour, nextIdx); }, 1600);
+    }
+    function addTourChoices(add, tour) {
+      const stops = tourStopsNow();
+      const standing = tour.stops.indexOf(pageKey());
+      const nextIdx = standing >= 0 ? standing + 1 : tour.idx;
+      if (nextIdx < tour.stops.length) {
+        const target = stops.find((s) => s.path === tour.stops[nextIdx]);
+        if (target) add(`Go on to ${target.name}`, () => goTourStop(tour, nextIdx), true);
+      } else {
+        const originName = placeNameFor(tour.origin) || "where we started";
+        add(`Take me back to ${originName}`, () => {
+          clearTour();
+          leaveArrival(tour.origin, arriveLineFor(tour.origin));
+          window.location.href = tour.origin;
+        }, true);
+      }
+      add("End the journey here", () => {
+        clearTour();
+        if (over) return;
+        armRest();
+        roam.textEl.textContent = "We'll rest here, then. Tap me when you want me.";
+        showChoices(null);
+      });
+    }
+
+    /* This page's own record-shaped first offer, where one
+     * stands — the keeper's record read by the observations
+     * core, pinned by its tests. */
+    const PAGE_OFFERS = {
+      "shop.html": { label: "What do I carry?", question: "what do I carry" },
+      "living-time-sphere.html": { label: "Have I witnessed today?", question: "have I witnessed today" },
+      "companions.html": { label: "Who works the Hearth?", question: "who works the hearth" }
+    };
+    function addFirstOffers(add) {
+      let used = 0;
+      const here = pageKey();
+      const extra = PAGE_OFFERS[here];
+      if (extra) { add(extra.label, () => ask(extra.question)); used += 1; }
+      if (window.SparkWayfinding && window.SparkKnowledge) {
+        for (const o of window.SparkWayfinding.firstOffers(window.SparkKnowledge, here)) {
+          if (used >= 3) break;
+          add(o.label, () => ask(o.question));
+          used += 1;
+        }
+      }
+      const qs = window.SparkAnswers ? window.SparkAnswers.QUESTIONS : [];
+      const room = used >= 3 ? 0 : 3 - used;
+      for (const q of qs.slice(0, room)) add(q.label, () => ask(q.id));
+    }
 
     /* The offered questions stand as big tappable words;
      * an answer that names a road adds its word beside
@@ -1863,15 +2121,50 @@
         b.addEventListener("click", fn);
         roam.choicesEl.appendChild(b);
       };
-      for (const q of Answers.QUESTIONS.slice(0, 3)) {
-        add(q.label, () => ask(q.id));
+      const tour = readTour();
+      if (tour) addTourChoices(add, tour);
+      /* The road back: while the keeper stands on a page a
+       * journey brought them to, the way home stands as one
+       * gold tap. A walking journey speaks for itself, so
+       * the plain road back rests while one is under way. */
+      const back = tour ? null : readRoadBack();
+      if (back && back.from !== pageKey()) {
+        const nm = placeNameFor(back.from) || "where you were";
+        add(`Take me back to ${nm}`, () => {
+          leaveArrival(back.from, arriveLineFor(back.from));
+          window.location.href = back.from;
+        }, true);
+      }
+      /* After an answer, its true next questions — each one
+       * a question the core can answer — take the standing
+       * offers' place; before any answer, this page's own
+       * first offers stand. */
+      const onward = extra && extra.next ? extra.next : null;
+      if (onward && onward.length) {
+        for (const n of onward) add(n.label, () => ask(n.question));
+      } else if (!extra) {
+        addFirstOffers(add);
+      } else if (window.SparkAnswers) {
+        for (const q of window.SparkAnswers.QUESTIONS.slice(0, 3)) {
+          add(q.label, () => ask(q.id));
+        }
       }
       add("What is this room?", () => ask("room"));
       add("What should I do next?", () => ask("next"));
+      if (!tour) add("Show me the whole place", () => startTour());
       add("Take me somewhere…", () => {
         input.placeholder = "Name a place — Aiyana's room, the Stall, the Sphere…";
         input.focus();
       });
+      /* Kind failure: when nothing could be grounded, the
+       * words themselves are offered again — try it in
+       * other words, with the line held open. */
+      if (extra && extra.unknown) {
+        add("Ask in other words", () => {
+          input.placeholder = "Try it another way — a place, a day, what you carry…";
+          input.focus();
+        });
+      }
       /* The roads an answer names: gold, and each carries
        * its arrival word for the far side's seat. */
       const roads = extra && extra.roads ? extra.roads : (extra && extra.href ? [extra] : []);
@@ -1892,6 +2185,7 @@
           showChoices({ roads });
         });
       }
+      window.requestAnimationFrame(pinToView);
     }
 
     /* A typed question is met by the wayfinding first when
@@ -1904,20 +2198,35 @@
      * named a place deserves the nearest doors. A journey
      * the keeper's own words asked for ("take me…") is led,
      * not just offered: the Spark speaks, leaves its arrival
-     * word, and brings them. */
+     * word, and brings them. Within a visit, a typed
+     * question also carries the visit's last subject, so
+     * "and the game?" chains from the app (v2). */
     async function ask(question) {
       if (over) return;
+      asked = true;
       armRest();
+      await ensureAnswers();
+      const Answers = window.SparkAnswers;
+      /* A walking journey hears "go on" before any core. */
+      const tourNow = readTour();
+      if (tourNow && typeof question === "string" && window.SparkWayfinding &&
+          /^(go on|continue|next stop|walk on)$/.test(window.SparkWayfinding.normalize(question))) {
+        const standing = tourNow.stops.indexOf(pageKey());
+        const nIdx = standing >= 0 ? standing + 1 : tourNow.idx;
+        if (nIdx < tourNow.stops.length) { goTourStop(tourNow, nIdx); return; }
+        clearTour();
+      }
       const { world, leanState } = await collectWorld(record, companion);
       if (over) return;
       let a = null;
-      const typed = typeof question === "string" && !Answers.QUESTIONS.some((q) => q.id === question);
+      const typed = typeof question === "string" && !(Answers && Answers.QUESTIONS.some((q) => q.id === question));
       let wf = null;
       if (typed && (await ensureWayfinding())) {
         if (over) return;
         wf = window.SparkWayfinding.answer(question, window.SparkKnowledge, {
           here: pageKey(),
-          today: world.today
+          today: world.today,
+          last: readVisit()
         });
       }
       /* The observations stand first among the typed
@@ -1934,11 +2243,34 @@
       }
       if (!a && wf && wf.kind !== "unknown-place") a = wf;
       if (!a) {
-        const r = Answers.answer(question, world, leanState);
-        a = r.id === "unknown" && wf ? wf : { text: r.text, href: r.href, label: r.label };
+        if (Answers) {
+          const r = Answers.answer(question, world, leanState);
+          a = r.id === "unknown" && wf ? wf : { text: r.text, href: r.href, label: r.label, unknown: r.id === "unknown" };
+        } else if (wf) {
+          a = wf;
+        } else {
+          a = { text: "I can't reach my answers just now. Give me a moment, and ask me again.", unknown: true };
+        }
+      }
+      if (a && a.kind === "unknown-place") a.unknown = true;
+      /* The visit remembers what this answer grounded —
+       * the session only, so a new visit starts clean, and
+       * nothing here is ever spoken of as a memory. And
+       * the answer's true next questions are gathered from
+       * the same ground it stood on. */
+      if (typed && a && (a.place || a.topic)) {
+        const subject = a.place
+          ? { type: "place", path: a.place.path }
+          : { type: "topic", id: a.topic.id };
+        writeVisit(subject, window.SparkWayfinding ? window.SparkWayfinding.intentOf(question) : null);
+        if (window.SparkWayfinding && window.SparkKnowledge) {
+          a.next = window.SparkWayfinding.nextQuestions(window.SparkKnowledge, subject);
+        }
       }
       roam.textEl.textContent = a.text;
-      roam.hintEl.textContent = "Ask me another — or tap me, and I'll go home.";
+      roam.hintEl.textContent = a.unknown
+        ? "Try it in other words — or tap one of these."
+        : "Ask me another — or tap me, and I'll go home.";
       showChoices(a);
       if (a.lead && a.href) {
         window.setTimeout(() => {
@@ -1950,13 +2282,15 @@
       /* The answer's words are longer or shorter than the
        * question's: once they are laid in, the stand is
        * weighed again, so an answer never grows down over
-       * the page's own words. */
+       * the page's own words — and the pin is checked, so
+       * the words stand inside the visible screen. */
       window.requestAnimationFrame(() => {
         if (over) return;
         const r = roam.el.getBoundingClientRect();
         const fig = figureOffset(roam);
         settleCalm(roam, { x: r.left + fig.dx, y: r.top + fig.dy }, false,
           { floor: window.innerHeight - 88, easeMax: 120 });
+        pinToView();
       });
       speak(companion, a.text);
     }
@@ -1975,7 +2309,13 @@
     });
     input.addEventListener("pointerdown", (e) => e.stopPropagation());
 
-    showChoices(null);
+    /* The greeting already stands; the first offers land
+     * as their cores do — the record answers first, then
+     * the wayfinding's page offers join them, until the
+     * keeper asks something of their own. */
+    ensureVoice();
+    ensureAnswers().then((ok) => { if (ok && !over && !asked) showChoices(null); });
+    ensureWayfinding().then(() => { if (!over && !asked) showChoices(null); });
     armRest();
     /* It comes up from its seat, as on a tour: a short
      * rise, settled on enforced-calm ground nearby. Its
@@ -1990,6 +2330,7 @@
       };
       settleCalm(roam, desired, false, { floor: window.innerHeight - 88, easeMax: 120 });
       reweigh(roam, { floor: window.innerHeight - 88, easeMax: 120 }, () => !over);
+      pinToView();
     }, 60);
   }
 

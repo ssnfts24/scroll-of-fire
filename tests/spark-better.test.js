@@ -162,7 +162,9 @@ test("typing: the Ask tracks the visual viewport and pins itself inside it", () 
 });
 
 test("typing: the browser's focus-scroll never ends the Ask mid-typing", () => {
-  const scrollFn = intro.slice(intro.indexOf("function onScroll()"), intro.indexOf("function onScroll()") + 220);
+  const askStart = intro.indexOf("async function runAsk");
+  const scrollAt = intro.indexOf("function onScroll()", askStart);
+  const scrollFn = intro.slice(scrollAt, scrollAt + 260);
   assert.match(scrollFn, /document\.activeElement === input/, "while the keeper types, scroll is not a wandering-off");
 });
 
