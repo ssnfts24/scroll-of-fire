@@ -2,6 +2,14 @@
  {
   "date": "2026-11-30",
   "type": "Site",
+  "title": "Your Circle: a shared day for a household",
+  "summary": "A Circle is a small, named company — a household first — keeping one shared day on Living Time. Its page stands on three plain faces: Today, Talk, and the List, with its places one step in — animals, garden, projects, people, money, equipment, maintenance, days — each honestly empty until the household fills it. The keeper's own Spark stands at the door with the rethought greeting: at most three spoken offers fitted to where you stand, or ask it for anything. Nothing the Circle holds ever enters anyone's own record uninvited; a day is shared only by the keeper's own choice.",
+  "url": "./your-circle.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-30",
+  "type": "Site",
   "title": "The Sphere page: the story panel steps aside",
   "summary": "The panel that stood over the Sphere — listing the Moon's one filmed episode and the ones planned — is gone; it covered the instrument and crowded the Spark's first words. The Moon's story is done differently now: one quiet line inside the selected day's own room, naming the story on this Moon and opening the Library's road shelf. The planned episodes keep their home on that shelf, and the Sphere stands uncovered, as it should.",
   "url": "./living-time-sphere.html",
