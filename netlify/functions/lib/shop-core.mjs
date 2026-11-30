@@ -53,10 +53,11 @@
  */
 
 import {
-  NOT_CONNECTED_WORDS, STRIPE_ENV, verifyWebhook,
+  NOT_CONNECTED_WORDS, PREVIEW_WORDS, STRIPE_ENV, deployContext,
+  verifyWebhook,
 } from "./stripe-core.mjs";
 
-export { NOT_CONNECTED_WORDS, verifyWebhook };
+export { NOT_CONNECTED_WORDS, PREVIEW_WORDS, verifyWebhook };
 
 /** Environment NAMES — never values. The shared key
  *  name lives in stripe-core's STRIPE_ENV
@@ -109,11 +110,17 @@ export function shopConfig(env) {
   }
   const connected = present(env, STRIPE_ENV.secretKey);
   const webhook = present(env, SHOP_ENV.webhookSecret);
+  const context = deployContext(env);
+  const preview = context !== "production";
   return {
     connected,
     webhook,
-    charging: connected && webhook,
+    /* The context law (stripe-core) stands over the
+     * whole-road rule: off production, never charging. */
+    charging: connected && webhook && !preview,
     items,
+    context,
+    preview,
   };
 }
 
@@ -171,6 +178,9 @@ export async function createShopCheckout({
   env, transport, item, successUrl, cancelUrl, siteOrigin,
 }) {
   const config = shopConfig(env);
+  if (config.preview) {
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
   if (!config.connected) return refuse("stripe-not-connected");
   const built = buildShopSessionForm({ item, successUrl, cancelUrl });
   if (!built.ok) return built;
