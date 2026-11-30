@@ -32,7 +32,7 @@
 //   room's door — which rides the day-zoom module's own
 //   scrollIntoView road to #sphere-day-zoom-panel. Everything
 //   the old panel reached is still reached.
-// - Size: the resting card measured ~65px at 390×844 — 14.0%
+// - Size: the resting card measured 64px at 390×844 — 13.8%
 //   of the stage's height, against the old panel's 29.3% —
 //   and it never covers the centre or the Hearth at 360, 390,
 //   or 412, at rest or expanded (the expand is height-capped
