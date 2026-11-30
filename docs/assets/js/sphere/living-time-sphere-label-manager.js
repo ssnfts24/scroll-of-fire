@@ -4958,6 +4958,31 @@
             placed.el.style.top = `${py}px`;
             placed.rect.x = px;
             placed.rect.y = py;
+            /*
+             * Pair-hide settle repair (Nov 30, 2026 — the
+             * fold-in's named follow-up): this pass runs AFTER
+             * the Moon tracking registrations, and the track
+             * entry registered for this pill keeps the anchor
+             * offsets (cox/coy) of the pre-shift rect — so the
+             * in-motion guard, and with it the pair-hide,
+             * decided from the pill's phantom seat while the
+             * pill itself stood shifted. On the combined tree
+             * at 390×844 that divergence let the guard's own
+             * anti-plate shift set Moon 9's pill down on Moon
+             * 8's marker at rest while the guard's pair math
+             * read the pair as clear (oy −0.9 against a true
+             * 240px² overlap), and no settle frame could ever
+             * answer it. Refresh the entry's offsets from the
+             * moved rect — the same truth this pass already
+             * writes into the rect, the style and
+             * selectedTarget — so the settle frame's full
+             * guard and pair-hide judge the pair where the
+             * pill actually stands.
+             */
+            if (placed.trackEntry) {
+              placed.trackEntry.cox = (px + pw / 2) - placed.anchorX;
+              placed.trackEntry.coy = (py + ph / 2) - placed.anchorY;
+            }
             if (placed.selected && selectedTarget) {
               selectedTarget.centerX = px + pw / 2;
               selectedTarget.centerY = py + ph / 2;
