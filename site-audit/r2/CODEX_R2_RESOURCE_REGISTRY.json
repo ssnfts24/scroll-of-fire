@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2624,
-    "bytes": 1303353071,
+    "bytes": 1303353086,
     "byGroup": {
       "tooling": 397,
       "manuscript": 17,
@@ -8637,7 +8637,7 @@
       "title": "page-registry.json",
       "format": "json",
       "bytes": 471693,
-      "sha256": "494066c7fe8d24a8026755ce09bc8c25e5a3d7136c50a86472f9b5d34e663bca",
+      "sha256": "f7e2943ed16030cb1d4163d64236f9bfd0a920880a121314296b8acb40e6e255",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -55164,8 +55164,8 @@
       "path": "scripts/build-scroll-library.mjs",
       "title": "build-scroll-library.mjs",
       "format": "mjs",
-      "bytes": 50955,
-      "sha256": "958893104b5b20e2f9fa1ec545231b1061fe884dbb3d932ecfe72726b32179cb",
+      "bytes": 50970,
+      "sha256": "7d075394f682b21ed294d7bf90e0d4e3aa7d18622f41869c51655d1b710b0cbc",
       "group": "tooling",
       "role": "Build or audit script",
       "deployed": false,
