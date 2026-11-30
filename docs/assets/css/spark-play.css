@@ -202,6 +202,29 @@
   margin: 8px 0 2px;
 }
 
+/* ---- The kept-clear ground (Nov 29, 2026, the landing
+   run's follow-on to the speech readability pass) ----
+   The Play together room keeps a clear standing ground at
+   its head, beside where the Spark presents itself: no
+   words, no controls, no pictures stand on it, ever, so
+   when the Spark rises here to speak — the room-walk offer
+   above all — its words can settle on ground the room
+   itself keeps clear, instead of across the room's own
+   paragraphs. The height is in rem on purpose: the ground
+   grows with the keeper's font, as the speech does. The
+   treatment is a quiet pool of light on the floor — a
+   background only; it carries no content and asks for no
+   interaction. */
+.spark-play-clear {
+  height: 19rem;
+  margin: 6px 0 2px;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse 62% 44% at 50% 58%, rgba(243, 201, 122, 0.10), rgba(243, 201, 122, 0.028) 55%, transparent 78%);
+  box-shadow: inset 0 0 0 1px rgba(243, 201, 122, 0.07);
+  pointer-events: none;
+}
+
 /* ---- Their Home answers: the greeting shimmer ---- */
 
 .spark-home-stage.is-greeting {
