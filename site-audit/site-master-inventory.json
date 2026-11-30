@@ -736,7 +736,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (106 files)",
+      "title": "docs/assets/css (107 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -821,7 +821,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (272 files)",
+      "title": "docs/assets/js (274 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1269,7 +1269,7 @@
     {
       "id": "docs:account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "One account links Spark. Living Day and this site. Your account holds your email and a sealed copy of your Spark's carried things — sealed means this server cannot read them. Your Spark itself lives on your devices, as it always has.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries — sealed means it cannot read it.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -14814,7 +14814,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (306 files)",
+      "title": "tests/ (310 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
