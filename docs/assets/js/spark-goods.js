@@ -409,6 +409,13 @@
     detailEl = document.createElement("div");
     detailEl.className = "stall-detail";
     detailEl.hidden = true;
+    /* The buy row's seat stands in the card from birth (the
+     * checkout fills it — spark-stall-checkout.js). It used to
+     * be inserted later by that script's decorator, after its
+     * status fetch landed; a detail opened before the till lit
+     * then held no way to add at all (Aaron's "did not add",
+     * Nov 29, 2026). The seat is the detail's own now; the
+     * fill still belongs to the checkout, on the till's terms. */
     detailEl.innerHTML =
       '<div class="stall-detail-card" role="dialog" aria-modal="true" aria-labelledby="stall-detail-name">' +
       '<button type="button" class="stall-detail-close" data-close>Close</button>' +
@@ -423,6 +430,8 @@
       '<h4>How you\'ll use it</h4><div data-use></div>' +
       '<div data-game hidden><h4>In the game</h4><p data-f="game"></p></div>' +
       '<div data-story hidden><h4>Its story</h4><p data-f="story"></p></div>' +
+      '<div class="stall-buy-row" data-detail-buy></div>' +
+      '<p class="stall-buy-note spark-note" data-detail-note hidden></p>' +
       '<button type="button" class="stall-detail-toggle"></button>' +
       "</div>";
     section.appendChild(detailEl);

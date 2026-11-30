@@ -365,6 +365,12 @@
   }
 
   /* ---- the standing probe: dark means invisible ---- */
+  /* The catalogue loads alongside the probe, not only after
+   * it: the detail view's buy row (its seat stands in the card
+   * from birth) can then be filled the moment the till lights
+   * or the moment it is opened, never waiting on a second
+   * fetch chained behind the status answer. */
+  withCatalogue(function () {});
   fetch("/.netlify/functions/stall", { headers: { accept: "application/json" } })
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (status) {
@@ -406,6 +412,7 @@
    * ================================================================== */
   var basketOpen = false;
   var detailId = null;
+  var tillLit = false;
 
   function stateOf(row, basket, owned) {
     if (!row) return "unknown";
@@ -463,6 +470,12 @@
   function syncDetailBuy(basket, owned) {
     var wrap = section.querySelector("[data-detail-buy]");
     if (!wrap || !detailId) return;
+    /* The detail's buy row stands in the card from birth now
+     * (spark-goods.js builds the seat), so this fill can be
+     * reached before the till lights — the Look-closer tap
+     * calls it directly. Until the till is lit the row stays
+     * empty, exactly as the card rows do. */
+    if (!tillLit) { wrap.innerHTML = ""; return; }
     basket = basket || readBasket();
     owned = owned || ownedIds();
     var row = catalogueById[detailId];
@@ -718,6 +731,7 @@
     return true;
   }
   function standStore() {
+    tillLit = true;
     if (decorate()) return;
     var tries = 0;
     var timer = window.setInterval(function () {
