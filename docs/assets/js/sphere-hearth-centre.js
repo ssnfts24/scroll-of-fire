@@ -78,6 +78,35 @@
  * stands still, the Spark stands by the fire, the visit is
  * instant). Sound: none added — the heart's resting state is
  * silence, as the papers rule.
+ *
+ * THE HEART ALWAYS THERE (Aaron's direction, Nov 30, 2026,
+ * 07:54 PST — "Make the hearth always there. And add in some
+ * animations. The the hearth is running the sphere."): the
+ * heart at the centre is the Sphere's own heart, and it does
+ * not come and go. What this build adds, on the plate, in the
+ * outside view as in the room:
+ *   - the flame and the ember bed burn partly in the keeper's
+ *     own Spark's colours (its seed-grown palette — glow in
+ *     the flame, body in the bed), mixed with the Moon tint
+ *     and the held light; with no record the heart burns in
+ *     the hearth's own neutral colours, untended and honest;
+ *   - today's gold thread: a thin line of gold light on the
+ *     plate from the fire out to today's place on the rim,
+ *     standing whenever the shown year is the year being
+ *     lived, pulsing gently;
+ *   - a lit rim: a thin ring of held light riding the plate's
+ *     rim, lit whether or not any honour stands there;
+ *   - rising embers: a handful of embers above the flame,
+ *     seeded from the keeper's seed, rising slowly and fading
+ *     as they climb — folded into the banked embers' one
+ *     point draw, never a second one.
+ * The presence law of this build: under the governor's shed,
+ * and in the still mode, the heart sheds its ANIMATION
+ * first — flicker, rise, and pulse hold — and never its
+ * presence: the fire, the bed, the embers, the thread, and
+ * the rim stand at their standing light in every state. The
+ * room's dressing keeps its older shed order; the heart is
+ * not dressing.
  */
 (function (root, factory) {
   const api = factory();
@@ -92,7 +121,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "1.1.0";
+  const VERSION = "1.2.0";
   const EXTENSION_ID = "hearth-centre";
 
   /* The instrument's own table (living-time-sphere-materials.js),
@@ -202,6 +231,70 @@
       bare: days.length === 0,
       reason: days.length === 0 ? "none-kept" : "banked",
     };
+  }
+
+  /* The heart's colours (Nov 30, 2026): the flame and the bed
+   * are the held light mixed with the shown Moon's tint — and,
+   * where a Spark stands in the record, mixed further with
+   * that Spark's own seed-grown colours, so the heart burns
+   * partly in its keeper's colours: the palette's glow in the
+   * flame, its body in the bed. With no Spark the mixes are
+   * exactly the ones the centre has always kept — the neutral
+   * hearth, burning untended. */
+  function heartTintFor({ moonTint, sparkGlow, sparkBody } = {}) {
+    const moon = Number.isInteger(moonTint) ? moonTint : COLORS.centerGlow;
+    let flame = mixHex(moon, COLORS.centerGlow, 0.3);
+    let bed = mixHex(moon, COLORS.centerGlow, 0.45);
+    if (Number.isInteger(sparkGlow)) flame = mixHex(flame, sparkGlow, 0.35);
+    if (Number.isInteger(sparkBody)) bed = mixHex(bed, sparkBody, 0.25);
+    return Object.freeze({ flame, bed });
+  }
+
+  /* Today's gold thread (Nov 30, 2026): the thread stands on
+   * the plate only in the year being lived — the shown year
+   * is today's year — and points at today's own place, at the
+   * banked embers' angle for that day. In any other year the
+   * thread does not stand: today is not in that year, and a
+   * thread pointing at another year's same-numbered day
+   * would be a claim the record does not make. */
+  function goldThreadFor({ shownYear, todayYear, todayPatternDay } = {}) {
+    if (!Number.isInteger(todayPatternDay) || todayPatternDay < 1 || todayPatternDay > 364) {
+      return null;
+    }
+    if (
+      Number.isInteger(shownYear) && Number.isInteger(todayYear)
+      && shownYear !== todayYear
+    ) {
+      return null;
+    }
+    return Object.freeze({
+      patternDay: todayPatternDay,
+      angle: (todayPatternDay / 364) * Math.PI * 2,
+    });
+  }
+
+  /* The rising embers (Nov 30, 2026): a handful of embers
+   * above the flame, grown from the keeper's seed — the same
+   * seed, the same embers, on every surface and every load.
+   * With no record they grow from the hearth's own word: the
+   * heart burns, and its embers rise, untended. Each mote
+   * carries its angle around the flame, its radius, the phase
+   * of its climb it starts at, its pace, and whether it burns
+   * gold. The climb itself is placed by the render hook. */
+  const RISING_EMBER_COUNT = 18;
+  function risingEmbersFor(seedText) {
+    const rand = mulberry32(hashString(`rising-embers:${String(seedText || "hearth")}`));
+    const motes = [];
+    for (let i = 0; i < RISING_EMBER_COUNT; i++) {
+      motes.push(Object.freeze({
+        angle: rand() * Math.PI * 2,
+        radius: 0.008 + rand() * 0.03,
+        phase: rand(),
+        speed: 0.05 + rand() * 0.05,
+        gold: i % 5 === 4,
+      }));
+    }
+    return Object.freeze(motes);
   }
 
   function plainId(id) {
@@ -902,6 +995,10 @@
       contents.practiceToday === null ? "?" : contents.practiceToday ? "1" : "0",
       contents.todayMoon ? contents.todayMoon.n : 0,
       shown.selectedYear || 0,
+      // Today's own coordinates: the gold thread is rebuilt
+      // when the day itself turns over.
+      shown.todayPatternDay || 0,
+      shown.todayYear || 0,
     ].join("|");
     const changed = key !== state.contentsKey;
     state.contents = contents;
@@ -959,11 +1056,30 @@
     return { group: g, bed, flame, flameCount };
   }
 
-  function buildEmbers(THREE, contents) {
+  /* One mote's place on its climb: it leaves the flame,
+   * spirals gently outward as it rises, and dims toward the
+   * top of its climb before it begins again. rise is the
+   * climb's fraction, 0 at the flame, 1 at the top. */
+  function motePose(mote, rise) {
+    const angle = mote.angle + rise * 0.9;
+    const radius = mote.radius * (1 + rise * 0.35);
+    return {
+      x: Math.sin(angle) * radius,
+      y: PLATE_Y + 0.02 + rise * 0.08,
+      z: -Math.cos(angle) * radius,
+      fade: 1 - rise * 0.72,
+    };
+  }
+
+  function buildEmbers(THREE, contents, seedText) {
     const days = contents.embers.days;
     const gilded = new Set(contents.embers.gilded);
-    const positions = new Float32Array(days.length * 3);
-    const colors = new Float32Array(days.length * 3);
+    // The rising embers ride in the same single point draw as
+    // the banked ones — the draw count does not grow.
+    const motes = risingEmbersFor(seedText);
+    const total = days.length + motes.length;
+    const positions = new Float32Array(total * 3);
+    const colors = new Float32Array(total * 3);
     const emberCol = new THREE.Color(COLORS.ember);
     const goldCol = new THREE.Color(COLORS.today);
     days.forEach((day, i) => {
@@ -977,6 +1093,22 @@
       const c = gilded.has(day) ? goldCol : emberCol;
       colors[i * 3] = c.r; colors[i * 3 + 1] = c.g; colors[i * 3 + 2] = c.b;
     });
+    // The motes start at their still pose (each at its own
+    // phase of the climb); the render hook walks them upward
+    // from there, or holds them when the heart is still.
+    const moteBase = new Float32Array(motes.length * 3);
+    motes.forEach((mote, k) => {
+      const i = days.length + k;
+      const pose = motePose(mote, mote.phase);
+      positions[i * 3] = pose.x;
+      positions[i * 3 + 1] = pose.y;
+      positions[i * 3 + 2] = pose.z;
+      const c = mote.gold ? goldCol : emberCol;
+      moteBase[k * 3] = c.r; moteBase[k * 3 + 1] = c.g; moteBase[k * 3 + 2] = c.b;
+      colors[i * 3] = c.r * pose.fade;
+      colors[i * 3 + 1] = c.g * pose.fade;
+      colors[i * 3 + 2] = c.b * pose.fade;
+    });
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
     geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
@@ -986,7 +1118,38 @@
     });
     const points = new THREE.Points(geo, mat);
     points.name = "hearth-centre-embers";
+    points.userData.hearthMotes = { banked: days.length, motes, base: moteBase, stillApplied: true };
     return points;
+  }
+
+  /* Walk the rising embers up their climbs (or set their
+   * still pose, once, when the heart is holding still). Only
+   * the mote slice of the one point draw moves; the banked
+   * embers — the record — never drift. */
+  function placeMotes(points, nowMs, still) {
+    const data = points?.userData?.hearthMotes;
+    if (!data || !data.motes.length) return;
+    if (still && data.stillApplied) return;
+    const pos = points.geometry.getAttribute("position");
+    const col = points.geometry.getAttribute("color");
+    if (!pos || !col) return;
+    data.motes.forEach((mote, k) => {
+      const i = data.banked + k;
+      const rise = still
+        ? mote.phase
+        : (mote.phase + (nowMs / 1000) * mote.speed) % 1;
+      const pose = motePose(mote, rise);
+      pos.setXYZ(i, pose.x, pose.y, pose.z);
+      col.setXYZ(
+        i,
+        data.base[k * 3] * pose.fade,
+        data.base[k * 3 + 1] * pose.fade,
+        data.base[k * 3 + 2] * pose.fade
+      );
+    });
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+    data.stillApplied = still;
   }
 
   function buildSpark(THREE, root) {
@@ -1326,6 +1489,49 @@
     return ring;
   }
 
+  /* The lit rim (Nov 30, 2026): a thin ring of held light
+   * riding the plate's rim — gold warmed with the held glow.
+   * It is the heart's own frame, not dressing: it is built
+   * with the hearth, it is lit in every state (resting,
+   * still, shed), and nothing ever turns it off. The honour
+   * flames stand inside it when honours stand; the rim is
+   * lit whether or not they do. */
+  function buildLitRim(THREE) {
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(PLATE_RADIUS, 0.0016, 6, 72),
+      new THREE.MeshBasicMaterial({
+        color: mixHex(COLORS.today, COLORS.centerGlow, 0.5),
+        transparent: true, opacity: 0.5, depthWrite: false,
+      })
+    );
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = PLATE_Y + 0.005;
+    rim.name = "hearth-centre-lit-rim";
+    return rim;
+  }
+
+  /* Today's gold thread (Nov 30, 2026): a thin line of gold
+   * light laid on the plate from the fire's edge out to the
+   * rim, at today's own angle — the day the keeper is living,
+   * tied to the heart. It pulses gently in the render hook;
+   * in the still mode and under the shed it holds steady. */
+  function buildGoldThread(THREE, thread) {
+    const from = 0.052;
+    const to = PLATE_RADIUS;
+    const mid = (from + to) / 2;
+    const mesh = new THREE.Mesh(
+      new THREE.BoxGeometry(0.0035, 0.0012, to - from),
+      new THREE.MeshBasicMaterial({
+        color: COLORS.today, transparent: true, opacity: 0.55, depthWrite: false,
+      })
+    );
+    mesh.position.set(
+      Math.sin(thread.angle) * mid, PLATE_Y + 0.0025, -Math.cos(thread.angle) * mid);
+    mesh.rotation.y = -thread.angle;
+    mesh.name = "hearth-centre-gold-thread";
+    return mesh;
+  }
+
   /* The crew's stations, designed-in (Aaron's adopted ideas,
    * Nov 29, 2026): three plain brass posts stand in the room —
    * the fire's tended post, the lectern post, and the post by
@@ -1394,6 +1600,8 @@
       const hearth = buildHearth(THREE);
       group.add(hearth.group);
       state.parts.hearth = hearth;
+      state.parts.litRim = buildLitRim(THREE);
+      group.add(state.parts.litRim);
       state.parts.ring = buildRing(THREE);
       group.add(state.parts.ring);
       context.scene.add(group);
@@ -1491,6 +1699,14 @@
       const breath = !reduced && root.LivingTimeSphereAnimation?.breathValue
         ? root.LivingTimeSphereAnimation.breathValue()
         : 0.5;
+      // The heart's presence law (Nov 30, 2026): in the still
+      // mode and under the governor's shed, the heart sheds
+      // its animation first — flicker, rise, and pulse hold
+      // at the neutral breath — and never its presence: the
+      // fire, the bed, the embers, the thread, and the rim
+      // keep their standing light in every state.
+      const heartStill = reduced || shed;
+      const heartBreath = heartStill ? 0.5 : breath;
       // The flame, shaped by the core's breath.
       const flame = parts.hearth.flame;
       if (flame) {
@@ -1498,7 +1714,7 @@
         const n = parts.hearth.flameCount;
         for (let i = 0; i < n; i++) {
           const angle = (i / n) * Math.PI * 2;
-          const flicker = reduced ? 1 : 0.82 + 0.3 * Math.sin(nowMs / 340 + i * 1.7) * breath + 0.18 * breath;
+          const flicker = heartStill ? 1 : 0.82 + 0.3 * Math.sin(nowMs / 340 + i * 1.7) * breath + 0.18 * breath;
           dummy.position.set(Math.sin(angle) * 0.024, PLATE_Y + 0.016, -Math.cos(angle) * 0.024);
           dummy.scale.set(1, Math.max(0.4, flicker), 1);
           dummy.rotation.set(0, 0, 0);
@@ -1506,13 +1722,27 @@
           flame.setMatrixAt(i, dummy.matrix);
         }
         flame.instanceMatrix.needsUpdate = true;
-        flame.material.opacity = shed ? 0.55 : 0.75 + 0.25 * breath;
+        flame.material.opacity = 0.75 + 0.25 * heartBreath;
       }
       if (parts.hearth.bed) {
-        parts.hearth.bed.material.opacity = reduced ? 0.7 : 0.6 + 0.3 * breath;
+        parts.hearth.bed.material.opacity = 0.6 + 0.3 * heartBreath;
       }
       if (parts.embers) {
-        parts.embers.material.opacity = shed ? 0.4 : 0.7 + 0.3 * breath;
+        parts.embers.material.opacity = 0.7 + 0.3 * heartBreath;
+        // The rising embers climb — or hold their still pose.
+        placeMotes(parts.embers, nowMs, heartStill);
+      }
+      // Today's gold thread pulses gently with the breath of
+      // the place; still, it holds its steady light.
+      if (parts.goldThread) {
+        parts.goldThread.material.opacity = heartStill
+          ? 0.55
+          : 0.42 + 0.3 * (0.5 + 0.5 * Math.sin(nowMs / 1500));
+      }
+      // The lit rim breathes low with the heart; still, it
+      // holds. It is never turned off.
+      if (parts.litRim) {
+        parts.litRim.material.opacity = 0.42 + 0.16 * heartBreath;
       }
       if (parts.honourFlames) {
         parts.honourFlames.visible = !shed;
@@ -1911,20 +2141,43 @@
     const shown = shownFromContext(context);
     const moons = globalThis.PatternCalendarData?.moons || null;
     const tint = moonTintHex(shown.moon, moons);
-    state.parts.hearth.bed.material.color.setHex(mixHex(tint, COLORS.centerGlow, 0.45));
-    state.parts.hearth.flame.material.color.setHex(mixHex(tint, COLORS.centerGlow, 0.3));
+    // The heart burns partly in the keeper's Spark's own
+    // colours, where a Spark stands in the record (Nov 30,
+    // 2026). The palette arrives as CSS colour strings; parse
+    // them the house way, never through THREE.Color.
+    const pal = state.companion?.palette || null;
+    const heart = heartTintFor({
+      moonTint: tint,
+      sparkGlow: pal ? colorHexFor(pal.glow, COLORS.centerGlow) : null,
+      sparkBody: pal ? colorHexFor(pal.body, COLORS.centerGlow) : null,
+    });
+    state.parts.hearth.bed.material.color.setHex(heart.bed);
+    state.parts.hearth.flame.material.color.setHex(heart.flame);
   }
 
   function rebuildDynamic(root, context) {
     const THREE = context.THREE;
     if (!THREE || !state.group) return;
     const parts = state.parts;
-    // Embers.
+    // Embers. The point draw stands even when the bed is
+    // bare: the rising embers ride in it, and the heart's
+    // embers rise whether or not any day is banked yet.
     disposeObject(parts.embers);
-    parts.embers = null;
-    if (state.contents.embers.count) {
-      parts.embers = buildEmbers(THREE, state.contents);
-      state.group.add(parts.embers);
+    parts.embers = buildEmbers(
+      THREE, state.contents, state.sparkRecord?.seed || "hearth");
+    state.group.add(parts.embers);
+    // Today's gold thread, in the year being lived.
+    disposeObject(parts.goldThread);
+    parts.goldThread = null;
+    const thread = goldThreadFor({
+      shownYear: state.shown?.selectedYear,
+      todayYear: state.shown?.todayYear,
+      todayPatternDay: state.shown?.todayPatternDay,
+    });
+    if (thread) {
+      parts.goldThread = buildGoldThread(THREE, thread);
+      parts.goldThread.visible = !state.roomStanding;
+      state.group.add(parts.goldThread);
     }
     // The Spark.
     disposeObject(parts.sparkGroup);
@@ -2018,6 +2271,10 @@
     if (parts.lectern) parts.lectern.visible = !state.roomStanding;
     if (parts.goods) parts.goods.visible = !state.roomStanding;
     if (parts.stations) parts.stations.visible = !state.roomStanding;
+    if (parts.goldThread) parts.goldThread.visible = !state.roomStanding;
+    // The heart's colours follow the record as it lands —
+    // a Spark read late still reaches its flame.
+    applyMoonTint(context);
     context.requestRender?.();
   }
 
@@ -2919,6 +3176,7 @@
     if (parts.lectern) parts.lectern.visible = !standing;
     if (parts.goods) parts.goods.visible = !standing;
     if (parts.stations) parts.stations.visible = !standing;
+    if (parts.goldThread) parts.goldThread.visible = !standing;
     if (parts.sparkGroup && parts.sparkScale) {
       parts.sparkGroup.scale.setScalar(
         parts.sparkScale * (standing ? ROOM_SPARK_SCALE : 1));
@@ -3127,6 +3385,10 @@
     validDays,
     gildedDaysFor,
     embersFor,
+    heartTintFor,
+    goldThreadFor,
+    risingEmbersFor,
+    RISING_EMBER_COUNT,
     roomContentsFor,
     shipsLogFor,
     moonElementFor,
@@ -3151,6 +3413,9 @@
         centreActive: state.centreActive,
         hasSpark: Boolean(state.contents?.hasSpark),
         embers: state.contents?.embers.count || 0,
+        risingEmbers: state.parts.embers?.userData?.hearthMotes?.motes.length || 0,
+        goldThread: Boolean(state.parts.goldThread),
+        litRim: Boolean(state.parts.litRim),
         cards: state.contents?.cards.length || 0,
         honours: state.contents?.honours.length || 0,
         goods: state.contents?.goods.length || 0,
