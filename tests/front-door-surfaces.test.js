@@ -124,8 +124,8 @@ test("the share never reaches the network — nothing uploads", () => {
 test("the growth record carries the surfaces, and the homepage mirrors it", () => {
   const updates = JSON.parse(read("docs/assets/data/codex-updates.json"));
   assert.equal(updates[0].date, "2026-11-30");
-  assert.equal(updates[0].title, "The years stand as shells around the Sphere");
-  assert.equal(updates[1].title, "The Sphere page: hidden days let go, and the labels keep their cadence", "the hidden-days entry stands under the layered-years entry");
-  const mirror = HTML.match(/data-le-growth[\s\S]*?<li><time datetime="2026-11-30">2026-11-30<\/time> <a href="\.\/account\.html">Accounts gain the familiar road — email and a password<\/a><\/li>/);
-  assert.ok(mirror, "the homepage activity panel mirrors the newest entries (the password entry stands fourth in the mirror, as entries before it aged in their turn)");
+  assert.equal(updates[0].title, "The Hearth stands at the centre always, and its embers are true");
+  assert.equal(updates[1].title, "The years stand as shells around the Sphere", "the layered-years entry stands under the Hearth-always entry");
+  const mirror = HTML.match(/data-le-growth[\s\S]*?<li><time datetime="2026-11-30">2026-11-30<\/time> <a href="\.\/witness\.html">Witness tended its page on the day the door gained its familiar road<\/a><\/li>/);
+  assert.ok(mirror, "the homepage activity panel mirrors the newest entries (the Nov 30 Witness tending entry stands fourth in the mirror, as entries before it aged in their turn)");
 });
