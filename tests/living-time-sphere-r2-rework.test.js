@@ -285,17 +285,25 @@ test("r2 options: set normalizes, notifies once, and syncs the governor", () => 
 
 /* ── Wiring (default behaviour untouched) ─────────────────────── */
 
-test("r2 wiring: label manager runs fit behind the switch — and by default at 320px or less", () => {
+test("r2 wiring: label manager runs fit behind the switch — widened by the labeling law (Nov 30, 2026)", () => {
   const source = read("docs/assets/js/sphere/living-time-sphere-label-manager.js");
-  // The switch still governs (landing update, Aaron, Nov 23, 2026):
-  // fit runs when the keeper chose it — or, the held §10 call
-  // approved at landing, by default at stage widths of 320px or
-  // less unless the keeper explicitly chose "always".
-  assert.match(source, /keeperLabelMode === "fit"/);
-  assert.match(source, /stageRect\.width <= 320 && keeperLabelMode !== "always"/);
+  // The switch governed as landed (Nov 23, 2026): fit ran when the
+  // keeper chose it — or by default at stage widths of 320px or
+  // less unless the keeper explicitly chose "always". Aaron's
+  // labeling law (Nov 30, 2026, 11:31 PST — "Something needs to be
+  // done with this labeling") widens the rule: the collision law
+  // is not a preference a stage width can switch off, so fit now
+  // governs every pass unless the keeper explicitly chose
+  // "always". The signature suite for that pass is
+  // tests/sphere-labeling-2026-11-30.test.js.
+  assert.match(source, /const fitGoverns = keeperLabelMode !== "always";/);
   assert.match(source, /resolveMoonLabelOverlaps/);
-  // The doctrine branch itself is untouched.
-  assert.match(source, /runtimeProfile === "observatory"/);
+  // The observatory force-place branch the R2 landing left
+  // untouched is retired by the same law: a colliding Moon label
+  // now steps down (pill → marker → dot) or hides instead of
+  // being forced onto covered ground.
+  assert.doesNotMatch(source, /runtimeProfile === "observatory"/);
+  assert.match(source, /\["pill", "marker", "dot"\]/);
 });
 
 test("r2 wiring: renderer consults the governor and the sky switch", () => {
