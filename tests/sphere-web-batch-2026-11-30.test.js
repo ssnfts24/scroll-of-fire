@@ -111,21 +111,25 @@ test("batch item 3: the rebuild shell seats the title band above the stage", () 
   assert.match(rebuild, /if \(heroTitle\) titleBand\.appendChild\(heroTitle\);/);
 });
 
-test("batch item 3: one stage dock collects the mode dock and the Go to dock", () => {
-  assert.match(rebuild, /stageDock\.className = "sphere-stage-dock";/);
-  assert.match(rebuild, /wrapper\.after\(stageDock\);/);
-  for (const sel of [".sphere-mode-controls", "#sphere-mode-summary", ".sphere-everyday-toolbar", ".sphere-year-navigator", ".sphere-quick-nav"]) {
-    assert.ok(rebuild.includes(`"${sel}",`), `stage dock collects ${sel}`);
-  }
+test("batch item 3: the mode dock and the Go to dock keep their seats in this build", () => {
+  // The measured stop, pinned so it cannot drift silently: no
+  // stage dock is built, and the rebuild shell collects
+  // neither the mode group nor the quick-nav. Their seats are
+  // load-bearing for the app shell (Settings sheet, tools
+  // relocation) and an in-flow dock takes its height out of
+  // the stage's flex share — the evidence is in the PR's
+  // deliverable.
+  assert.ok(!rebuild.includes("sphere-stage-dock"), "no stage dock is built");
+  assert.ok(!rebuildCss.includes(".sphere-stage-dock"), "no stage dock dress");
+  const seatBlock = rebuild.slice(rebuild.indexOf("The shell seat rule"), rebuild.indexOf("The dock: every action"));
+  assert.ok(!seatBlock.includes("appendChild(el)"), "the seat rule collects nothing into a dock");
 });
 
-test("batch item 3: the nav room no longer collects the docked pieces", () => {
+test("batch item 3: the nav room's collection stands as it was", () => {
   const navRoomBlock = rebuild.slice(rebuild.indexOf("sphere-rebuild-nav-room"), rebuild.indexOf("takeCoordinateRoot"));
-  assert.ok(!navRoomBlock.includes('".sphere-quick-nav"'), "quick-nav left the nav room list");
-  assert.ok(!navRoomBlock.includes('".sphere-everyday-toolbar"'), "everyday toolbar left the nav room list");
-  assert.ok(!navRoomBlock.includes('".sphere-year-navigator"'), "year navigator left the nav room list");
-  assert.ok(navRoomBlock.includes('".sphere-location-season-strip"'), "the season strip keeps its room seat");
-  assert.ok(navRoomBlock.includes('".sphere-view-tools"'), "the view tools keep their room seat");
+  for (const sel of [".sphere-year-navigator", ".sphere-location-season-strip", ".sphere-quick-nav", ".sphere-view-tools", ".sphere-everyday-toolbar", ".sphere-schedule-navigator", ".sphere-data-safety", ".sphere-environment-bridge", ".sphere-camera-controls"]) {
+    assert.ok(navRoomBlock.includes(`"${sel}"`), `nav room still collects ${sel}`);
+  }
 });
 
 test("batch item 3: the Day Desk's room takes the first seat in the sidebar", () => {
@@ -133,15 +137,14 @@ test("batch item 3: the Day Desk's room takes the first seat in the sidebar", ()
   assert.match(rebuild, /sidebar\.insertBefore\(deskRoom, sidebar\.firstChild\);/);
 });
 
-test("batch item 3: the armillary sweep spares the two column seats", () => {
+test("batch item 3: the armillary sweep spares the title band's seat", () => {
   assert.ok(armillary.includes('el.classList.contains("sphere-title-band")'), "the band is spared");
-  assert.ok(armillary.includes('el.classList.contains("sphere-stage-dock")'), "the stage dock is spared");
+  assert.ok(!armillary.includes("sphere-stage-dock"), "no stage dock seat to spare");
 });
 
-test("batch item 3: the seats are dressed in the rebuild sheet, and rest in the app shell", () => {
+test("batch item 3: the band is dressed in the rebuild sheet, and rests in the app shell", () => {
   assert.match(rebuildCss, /\.sphere-title-band \{/);
-  assert.match(rebuildCss, /\.sphere-stage-dock \{/);
-  assert.match(rebuildCss, /body\.sphere-app \.sphere-title-band,\nbody\.sphere-app \.sphere-stage-dock \{\n  display: none;\n\}/);
+  assert.match(rebuildCss, /body\.sphere-app \.sphere-title-band \{\n  display: none;\n\}/);
 });
 
 test("batch: the changed assets carry the batch version mark on the page", () => {

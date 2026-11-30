@@ -312,45 +312,35 @@
     // page furniture placed there is never seen or tapped;
     // the column the frame leaves standing is the one this
     // shell already seats its caption and dock in — main's
-    // own flow, beside the stage. One collection rule seats
-    // all four stopped pieces there:
+    // own flow, beside the stage. Two of the four stopped
+    // pieces take their seats here:
     //   - the title band: a one-line band directly above the
     //     stage, carrying the page's own title (the hero's
     //     heading moves here; the hero keeps its words and
     //     its seat as the About room below);
-    //   - the mode dock and the "Go to" dock: one stage dock
-    //     directly under the stage collecting the mode group
-    //     with its summary, the everyday toolbar, the year
-    //     navigator, and the quick-nav ("Go to" + the time
-    //     scale) — the pieces the "Navigate the year" room
-    //     below no longer collects;
     //   - the desk-first room order: the Selected day room
     //     (the Day Desk stands at its head) takes the first
     //     seat in the sidebar, so it stands as the first room
     //     of the rooms sheet, below only the sheet's own bar.
-    // Every control keeps its own wiring wherever it stands,
-    // as with every collection this shell makes. The
-    // armillary sweep spares the two column seats by class
+    // The other two stopped pieces — the mode dock and the
+    // "Go to" dock — do NOT move in this build, on measured
+    // evidence (the PR's deliverable carries the figures):
+    // the mode group and the quick-nav are load-bearing in
+    // their present seats (the app shell registers the
+    // controls bar as its Settings sheet and relocates the
+    // canvas wrap's quick-nav into its tools box), and any
+    // in-flow dock tall enough to hold them takes its height
+    // out of the stage's own flex share in this column —
+    // a collected dock measured 765px and the stage fell to
+    // zero. Their seats are a joint change with the app
+    // shell, named as a follow-on, not an improvisation.
+    // The armillary sweep spares the title band by class
     // (the dw-door-row precedent, Nov 27, 2026).
     const titleBand = document.createElement("div");
     titleBand.className = "sphere-title-band";
     main.insertBefore(titleBand, wrapper);
     const heroTitle = $("#sphereHeroTitle");
     if (heroTitle) titleBand.appendChild(heroTitle);
-    const stageDock = document.createElement("div");
-    stageDock.className = "sphere-stage-dock";
-    stageDock.setAttribute("aria-label", "Sphere stage controls");
-    wrapper.after(stageDock);
-    for (const sel of [
-      ".sphere-mode-controls",
-      "#sphere-mode-summary",
-      ".sphere-everyday-toolbar",
-      ".sphere-year-navigator",
-      ".sphere-quick-nav",
-    ]) {
-      const el = $(sel, canvasWrap) || $(sel);
-      if (el) stageDock.appendChild(el);
-    }
 
     // The dock: every action, one plain name each.
     const dock = document.createElement("nav");
@@ -407,8 +397,11 @@
     navRoom.innerHTML = `<h2 class="sphere-sidebar-heading">Navigate the year</h2>`;
     if (sidebar) sidebar.insertBefore(navRoom, sidebar.firstChild);
     for (const sel of [
+      ".sphere-year-navigator",
       ".sphere-location-season-strip",
+      ".sphere-quick-nav",
       ".sphere-view-tools",
+      ".sphere-everyday-toolbar",
       ".sphere-schedule-navigator",
       ".sphere-data-safety",
       ".sphere-environment-bridge",
