@@ -41,7 +41,7 @@
     },
     {
       "path": "docs/aiyanas-world.html",
-      "sha256": "ec73d6638b9866e663a0c6a4e293e3a4b4d1ee7ec1249fe2b4f4f369f2e11c8b",
+      "sha256": "56321a04d6778613c83b2448a80545b1a82c75b06e073fb6c7e850da20fa3b18",
       "publicUrl": "https://codexofreality.org/aiyanas-world.html",
       "status": "operational"
     },
@@ -65,7 +65,7 @@
     },
     {
       "path": "docs/assets/css/aiyanas-world.css",
-      "sha256": "1e47048783259d20bd9c73cc87e388d0887d71a9708b636bce55652701018cda",
+      "sha256": "b641150716c004e267a5a430a5f6aa2655de73f3ea0b07224f9f78ffafac733d",
       "publicUrl": "https://codexofreality.org/assets/css/aiyanas-world.css",
       "status": "operational"
     },
@@ -737,7 +737,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "28da37ca25019673fa654beece325b6a4ed41683c48742c9ed7e9cf498faf177",
+      "sha256": "21c48b61764a95c04172670f617b005d2beb025ab90bf343a25f2040e5668566",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -1895,7 +1895,7 @@
     },
     {
       "path": "docs/assets/js/aiyanas-world.js",
-      "sha256": "dba0710b4e27438e9160aae76164546b0af6fadc185c1bbea9cf5db2fa974dce",
+      "sha256": "a6592a840654f67896939fc8c38570b5fb6b6998f5b7b1f9adf71d63a4e1f838",
       "publicUrl": "https://codexofreality.org/assets/js/aiyanas-world.js",
       "status": "operational"
     },
