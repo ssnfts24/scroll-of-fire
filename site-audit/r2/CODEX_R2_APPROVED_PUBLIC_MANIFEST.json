@@ -245,7 +245,7 @@
     },
     {
       "path": "docs/assets/css/living-entry.css",
-      "sha256": "931ec1c89bc2e583269f78892c36945d0471763925f4b2ab6036b5b1fed2f2d5",
+      "sha256": "6f0002bb6a9bdaf7a6e91b33b85aca2dc2fe7e55cffb1be223f60dba35045918",
       "publicUrl": "https://codexofreality.org/assets/css/living-entry.css",
       "status": "operational"
     },
@@ -2519,7 +2519,7 @@
     },
     {
       "path": "docs/assets/js/living-entry.js",
-      "sha256": "f5517b40a0f4cd6d4ca85be33c807f1352d8b89630d609d58054b753b0811f06",
+      "sha256": "1eaacd6ef5d4c41b7c27914a8b60de5fac5f45c95e88f0e5ece79924ec9ecace",
       "publicUrl": "https://codexofreality.org/assets/js/living-entry.js",
       "status": "operational"
     },
@@ -2819,7 +2819,7 @@
     },
     {
       "path": "docs/assets/js/shop-checkout.js",
-      "sha256": "164f6098ec9d312279a4ed79c6c6027d4bf11109b5ac753b57786d7550c381a6",
+      "sha256": "a3906c120969cba74c9654cca41572d3343b894e6ba31fdad2c3ed4180cc24a4",
       "publicUrl": "https://codexofreality.org/assets/js/shop-checkout.js",
       "status": "operational"
     },
@@ -2993,7 +2993,7 @@
     },
     {
       "path": "docs/assets/js/spark-stall-checkout.js",
-      "sha256": "2e7cc194a663092cea78e31755e62d47c5fd4fb7f8eca4ca2b6701372d85cd1f",
+      "sha256": "1ea6c28864551ab954aa62963481aeb74d1bb8969773bd4ac62f1ae457004d64",
       "publicUrl": "https://codexofreality.org/assets/js/spark-stall-checkout.js",
       "status": "operational"
     },
