@@ -882,6 +882,10 @@ window.SparkKnowledge = {
  "newest": [
   {
    "date": "2026-11-30",
+   "title": "The Sphere stands whole again, and the whole site speaks plainer"
+  },
+  {
+   "date": "2026-11-30",
    "title": "The Hearth stands at the centre always, and its embers are true"
   },
   {
@@ -895,11 +899,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "Witness tended its page on the day the door gained its familiar road"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "Accounts gain the familiar road — email and a password"
   }
  ],
- "growthCount": 350
+ "growthCount": 351
 };
