@@ -1,0 +1,142 @@
+"use strict";
+
+// The day card, made small (Aaron, Nov 30, 2026, 13:47 PST, over
+// his screenshot of the PR #434 preview on his Galaxy A16 —
+// Moon 9 · Day 4 · Pattern Day 228 standing inside the day):
+// "I just don't like this label and how it sits there. Should
+// be something small that pops up somewhere else. Not blocking
+// the sphere."
+//
+// The label is the day-world chip: a 248×136 panel across the
+// Sphere's upper-left — 29.3% of the stage's height at
+// 390×844, 33.7% at 360×800, 25.4% at 412×915 (measured in the
+// lab, A16 profile, the day entered exactly as in his frame).
+//
+// The remake, on his direction:
+// - Seat: the stage's bottom edge, just above the dock — the
+//   chip's offset parent is the instrument shell, whose box is
+//   the stage's box in the full page and the app view alike,
+//   so a bottom seat on the chip is the stage's own bottom
+//   edge. The face and the centre stay clear; the top strip
+//   (and its reserved Play-pill lane) is retired.
+// - Resting form: one compact row set — the day's name in one
+//   line, the ‹ › steppers, "Back to the year", and the expand
+//   caret. At phone widths the depth word folds into the
+//   expand so the day's name is never clipped; above 560px the
+//   current depth word stands beside the name.
+// - One tap on the card (or its caret) opens the fuller text:
+//   the whole breadcrumb, the standing line, and the day
+//   room's door — which rides the day-zoom module's own
+//   scrollIntoView road to #sphere-day-zoom-panel. Everything
+//   the old panel reached is still reached; the folded year
+//   line stands as the card's own full-width row, with its
+//   dismiss control, exactly as before.
+// - Size: the resting card measured ~65px at 390×844 — 14.0%
+//   of the stage's height, against the old panel's 29.3% —
+//   and it never covers the centre or the Hearth at 360, 390,
+//   or 412, at rest or expanded (the expand is height-capped
+//   and grows upward from the bottom seat only).
+//
+// Protection: every file this pass touches (the adapter's JS
+// and CSS, the companion layer's cache stamps) lives OUTSIDE
+// the R1.7 guard's protected set, so no guard declaration is
+// needed; the protected stylesheet stands byte-unchanged,
+// pinned below by the same hash the labeling suite pins. The
+// labelling law's blocked ground follows the card on its own:
+// the label manager reads the chip's live rect, wherever it
+// sits — verified by the census re-run in the pass paper
+// (your_files/day-card-small-2026-11-30.md).
+
+const assert = require("node:assert/strict");
+const crypto = require("node:crypto");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const root = path.resolve(__dirname, "..");
+const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+
+const adapterCss = read("docs/assets/css/sphere-day-world-adapter.css");
+const adapterJs = read("docs/assets/js/sphere-day-world-adapter.js");
+const companion = read("docs/assets/js/sphere-companion-layer.js");
+
+test("the seat: the card stands at the stage's bottom edge, and no top seat remains", () => {
+  assert.match(adapterCss, /\.dw-chip \{\s*position: absolute;\s*\/\* The seat \(Nov 30, 2026\)[\s\S]*?bottom: max\(0\.6rem, env\(safe-area-inset-bottom\)\);/,
+    "the card seats on the stage's bottom edge");
+  assert.doesNotMatch(adapterCss, /\.dw-chip \{\s*position: absolute;\s*top:/,
+    "the old top-left seat is gone");
+  assert.doesNotMatch(adapterCss, /top: calc\(0\.5rem \+ 40px \+ 0\.75rem\)/,
+    "the reserved Play-pill lane is retired with the seat");
+});
+
+test("the resting form: name, steppers, back — the fuller text waits for the tap", () => {
+  assert.match(adapterCss, /\.dw-chip:not\(\[data-dw-expanded="true"\]\) \.dw-chip-line \{\s*display: none;/,
+    "the standing line does not stand at rest");
+  assert.match(adapterCss, /\.dw-chip:not\(\[data-dw-expanded="true"\]\) \.dw-chip-crumb-step:not\(\.dw-chip-crumb-now\) \{\s*display: none;/,
+    "the crumb shrinks to the current depth word at rest");
+  assert.match(adapterCss, /\.dw-chip-door-row \{\s*display: none;/,
+    "the day room's door waits in the expand");
+  assert.match(adapterCss, /@media \(max-width: 560px\) \{[\s\S]*?\.dw-chip:not\(\[data-dw-expanded="true"\]\) \.dw-chip-crumb \{\s*display: none;/,
+    "at phone widths the depth word folds into the expand — the day's name is never clipped");
+});
+
+test("the expand: capped, column-grown from the bottom seat, the line set free to wrap", () => {
+  assert.match(adapterCss, /\.dw-chip\[data-dw-expanded="true"\] \.dw-chip-main \{\s*max-height: 10rem;\s*overflow-y: auto;/,
+    "the expand is height-capped so it can never reach the centre");
+  assert.match(adapterCss, /\.dw-chip\[data-dw-expanded="true"\] \.dw-chip-line \{\s*white-space: normal;/,
+    "the fuller text stands whole, not ellipsized");
+  assert.match(adapterCss, /\.dw-chip\[data-dw-expanded="true"\] \.dw-chip-door-row \{\s*display: block;/,
+    "the door stands in the expand");
+});
+
+test("the Hearth's ground: the phone width reserves the stage's bottom-right corner", () => {
+  assert.match(adapterCss, /max-width: min\(15\.5rem, calc\(100% - 7\.5rem\)\);/,
+    "the card's width leaves the Hearth button's corner clear");
+});
+
+test("the folded year line stands as the card's own full-width row", () => {
+  assert.match(adapterCss, /\.dw-chip:not\(\[data-dw-expanded="true"\]\) \.dw-chip-year \{\s*flex-basis: 100%;/,
+    "the fold's row breaks under the resting row");
+  assert.match(adapterJs, /chip\.append\(chipMain, chipNav, chipYear\);/,
+    "the year line is a direct child of the card, no longer stacked in the main column");
+});
+
+test("the tap: the card opens its fuller text, and the door rides the day room's own road", () => {
+  assert.match(adapterJs, /chip\.dataset\.dwExpanded = "false";/,
+    "the card is born at rest");
+  assert.match(adapterJs, /function setChipExpanded\(open\) \{/,
+    "the expand is one named state");
+  assert.match(adapterJs, /dom\.chip\.dataset\.dwExpanded = state\.chipExpanded \? "true" : "false";/,
+    "the state stands on the card for the sheet to read");
+  assert.match(adapterJs, /chipMain\.addEventListener\("click", \(event\) => \{\s*if \(event\.target\.closest\("button"\)\) return;\s*setChipExpanded\(!state\.chipExpanded\);/,
+    "a tap on the card's face toggles the expand; its buttons keep their own work");
+  assert.match(adapterJs, /chipExpand\.setAttribute\("aria-expanded", state\.chipExpanded \? "true" : "false"\);/,
+    "the caret speaks its state");
+  assert.match(adapterJs, /document\.getElementById\("sphere-day-zoom-panel"\)\?\.scrollIntoView\?\.\(/,
+    "the door reaches the day room by the module's own scrollIntoView road");
+  assert.match(adapterJs, /if \(state\.chipExpanded\) setChipExpanded\(false\);/,
+    "each standing starts at rest — the fuller text never greets the keeper already open");
+});
+
+test("all function kept: the writers of the card's words are untouched", () => {
+  assert.match(adapterJs, /dom\.chipTitle\.textContent = dayTitle\(state\.view, state\.selection\)/,
+    "the day's name still comes from the cursor-fed state alone");
+  assert.match(adapterJs, /dom\.chipLine\.textContent = standingLineFor\(stage, state\.view \|\| state\.selection, state\.items\.length\)/,
+    "the standing line still comes from the stage");
+  assert.match(adapterJs, /backToYear\(\) \{/,
+    "back to the year still stands");
+  assert.match(adapterCss, /\.sphere-instrument-shell:has\(\.dw-chip\[data-dw-stage="immersive"\]\)/,
+    "the label-card retirements still key on the card's stage attribute");
+});
+
+test("the stamps: the companion layer carries the remake's cache stamps", () => {
+  assert.match(companion, /sphere-day-world-adapter\.css\?v=20261130-daycardsmall/);
+  assert.match(companion, /sphere-day-world-adapter\.js\?v=20261130-daycardsmall/);
+});
+
+test("the protected stylesheet stands byte-unchanged", () => {
+  const bytes = fs.readFileSync(path.join(root, "docs/assets/css/living-time-sphere.css"));
+  const hash = crypto.createHash("sha256").update(bytes).digest("hex");
+  assert.equal(hash, "dc461146e87871e7ac471decd96e6efa9c7d0ee97f8509260aa2081ba34fac49",
+    "living-time-sphere.css stands exactly as it stood on main 0d7c95b2; any future change must update this hash under its own named declaration");
+});

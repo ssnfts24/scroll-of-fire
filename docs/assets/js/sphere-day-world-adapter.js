@@ -773,6 +773,7 @@
     yearCache: { year: null, records: null },
     bloom: 0,
     stage: "year",
+    chipExpanded: false,      // the day card's tap-expand (Nov 30, 2026): rest is the slim card; the fuller text stands only on the keeper's tap
     lastContext: null,
     lastFrameMs: 0,
     inspector: { mode: "closed", itemId: null, cluster: null, confirmRemoveUntil: 0 },
@@ -813,6 +814,7 @@
     chip.hidden = true;
     chip.setAttribute("role", "group");
     chip.setAttribute("aria-label", "Day world orientation");
+    chip.dataset.dwExpanded = "false";
     const chipMain = el("div", "dw-chip-main");
     const crumb = el("div", "dw-chip-crumb");
     crumb.setAttribute("aria-label", "Depth");
@@ -846,7 +848,27 @@
       clearStrataFold(ensureDom());
     });
     chipYear.append(chipYearText, chipYearClose);
-    chipMain.append(crumb, chipTitle, chipLine, chipYear);
+    // The day room's door, carried in the card's expand (Nov 30,
+    // 2026 — the day card, made small): at rest the card is one
+    // slim row; one tap opens the fuller text, and this door
+    // rides the day-zoom module's own road to the day room
+    // below — the same scrollIntoView the module itself uses.
+    const chipDoorRow = el("div", "dw-chip-door-row");
+    const chipDoor = el("button", "dw-chip-btn dw-chip-door", "Open the day room");
+    chipDoor.type = "button";
+    chipDoor.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openDayRoom();
+    });
+    chipDoorRow.appendChild(chipDoor);
+    chipMain.append(crumb, chipTitle, chipLine, chipDoorRow);
+    // The card itself is the tap: anywhere on its main face
+    // (but not on a button it carries) opens or folds the
+    // fuller text.
+    chipMain.addEventListener("click", (event) => {
+      if (event.target.closest("button")) return;
+      setChipExpanded(!state.chipExpanded);
+    });
     // The fold rule lives in a style element the adapter owns,
     // so the label manager's own rendering is never edited —
     // the rule names the one card being folded, and only while
@@ -866,8 +888,16 @@
     const back = el("button", "dw-chip-btn dw-chip-back", "Back to the year");
     back.type = "button";
     back.dataset.dwBack = "";
-    chipNav.append(prev, next, back);
-    chip.append(chipMain, chipNav);
+    const chipExpand = el("button", "dw-chip-btn dw-chip-expand-btn", "⌄");
+    chipExpand.type = "button";
+    chipExpand.setAttribute("aria-expanded", "false");
+    chipExpand.setAttribute("aria-label", "More about this day");
+    chipExpand.addEventListener("click", () => setChipExpanded(!state.chipExpanded));
+    chipNav.append(prev, next, back, chipExpand);
+    // The folded year line stands as the card's own full-width
+    // row, under the resting row — a direct child of the card,
+    // no longer stacked inside the main column.
+    chip.append(chipMain, chipNav, chipYear);
     shell.appendChild(chip);
 
     // The membrane veil: the day bubble's skin passing the keeper
@@ -986,6 +1016,7 @@
 
     state.dom = {
       chip, chipTitle, chipLine, chipYear, chipYearText, foldStyle, back, crumbSteps, membrane,
+      chipDoor, chipExpand,
       patternsDoor, patternsPanel, pStanding, pGroups, pResult, pDays, pActions, doorRow,
       inspector, kind, title, line, sub, list, actions,
     };
@@ -1676,6 +1707,38 @@
   }
 
   /*
+   * The day card, made small (Nov 30, 2026 — Aaron, over his
+   * screenshot of the old panel: "Should be something small
+   * that pops up somewhere else. Not blocking the sphere.").
+   * The card rests slim at the stage's bottom edge — the day's
+   * name, the steppers, back to the year — and one tap opens
+   * the fuller text: the whole crumb, the standing line, and
+   * the day room's door. The expand is a state on the card
+   * (data-dw-expanded); the seat and the two forms live in the
+   * adapter's own sheet.
+   */
+  function setChipExpanded(open) {
+    state.chipExpanded = !!open;
+    const dom = state.dom;
+    if (!dom?.chip) return;
+    dom.chip.dataset.dwExpanded = state.chipExpanded ? "true" : "false";
+    if (dom.chipExpand) {
+      dom.chipExpand.setAttribute("aria-expanded", state.chipExpanded ? "true" : "false");
+      dom.chipExpand.setAttribute("aria-label", state.chipExpanded ? "Less about this day" : "More about this day");
+      dom.chipExpand.textContent = state.chipExpanded ? "⌃" : "⌄";
+    }
+  }
+
+  function openDayRoom() {
+    // The day room is the day-zoom panel below the stage; its
+    // own module reaches it with this same scrollIntoView.
+    document.getElementById("sphere-day-zoom-panel")?.scrollIntoView?.({
+      behavior: reducedMotionQuery.matches ? "auto" : "smooth",
+      block: "nearest",
+    });
+  }
+
+  /*
    * The fold (Nov 25, 2026 — Aaron, from his phone: the same
    * day stated three times over the Sphere, the Sphere itself
    * behind the furniture). At the day stages the chip and the
@@ -1752,6 +1815,9 @@
     dom.chip.hidden = !show;
     if (!show) {
       dom.chipTitle.hidden = false;
+      // Each standing starts at rest: the fuller text never
+      // greets the keeper already open.
+      if (state.chipExpanded) setChipExpanded(false);
       clearStrataFold(dom);
       return;
     }
