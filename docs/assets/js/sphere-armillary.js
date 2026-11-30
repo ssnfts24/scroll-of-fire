@@ -1265,14 +1265,31 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
   // "Moon N" — the page layer writes the name onto the shown
   // Moon's span and restores the rest. (Aaron, Nov 20, 2026:
   // "the shown Moon's name on its medallion".)
+  // The shown Moon's name rides its medallion's label: the label
+  // spans are the renderer's, their text set once at setup to
+  // "Moon N" — the page layer writes the name onto the shown
+  // Moon's span and restores the rest. (Aaron, Nov 20, 2026:
+  // "the shown Moon's name on its medallion".)
+  // Labeling law (Aaron, Nov 30, 2026): the label manager owns
+  // each span's FORM now — pill, number marker, or dot — and
+  // records it on the span. This writer respects the form: a
+  // marker carries the bare number, a dot carries nothing, and
+  // only a pill carries the name text composed exactly as
+  // before. The manager composes the identical strings, so the
+  // two writers converge instead of fighting.
   function nameShownMoon(pos) {
     var labels = document.getElementById("sphere-moon-labels");
     if (!labels || !pos) return;
     var data = window.PatternCalendarData || {};
     labels.querySelectorAll(".sphere-moon-label[data-moon]").forEach(function (el) {
       var n = Number(el.getAttribute("data-moon"));
+      var form = el.getAttribute("data-label-form") || "";
       var name = (data.moons && data.moons[n - 1] && data.moons[n - 1].name) || "";
-      var text = n === pos.moon && name ? "Moon " + n + " · " + name : "Moon " + n;
+      var text = form === "marker"
+        ? String(n)
+        : form === "dot"
+          ? ""
+          : n === pos.moon && name ? "Moon " + n + " · " + name : "Moon " + n;
       if (el.textContent !== text) el.textContent = text;
     });
   }

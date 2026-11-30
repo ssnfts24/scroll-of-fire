@@ -218,12 +218,14 @@ test("stale fallback returns last successful snapshot when provider fails", asyn
   assert.equal(second.snapshot.current.weather_code, 2);
 });
 
-test('label manager internals preserve persistent Observatory Moon identity labels', () => {
+test('label manager internals: Observatory Moon identity stands as markers under the labeling law', () => {
   const src = require('node:fs').readFileSync(
     'docs/assets/js/sphere/living-time-sphere-label-manager.js',
     'utf8'
   );
 
+  // The identity half of the B7.55 doctrine stands untouched:
+  // the observatory label set still carries all thirteen Moons.
   assert.match(
     src,
     /labelMode === "all"[\s\S]*profile === "observatory"/
@@ -234,9 +236,20 @@ test('label manager internals preserve persistent Observatory Moon identity labe
     /length:\s*13/
   );
 
-  assert.match(
+  // The placement half is superseded by Aaron's labeling law
+  // (Nov 30, 2026, 11:31 PST — "Something needs to be done with
+  // this labeling"): the observatory force-place that stacked
+  // every Moon name, overlaps and all, is retired. Identity is
+  // carried by the number markers 1–13; a colliding label steps
+  // down (pill → marker → dot) or hides. The labeling pass's
+  // signature suite is tests/sphere-labeling-2026-11-30.test.js.
+  assert.doesNotMatch(
     src,
     /runtimeProfile !== "observatory"/
+  );
+  assert.match(
+    src,
+    /\["pill", "marker", "dot"\]/
   );
 });
 

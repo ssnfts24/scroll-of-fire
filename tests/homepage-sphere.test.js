@@ -1122,6 +1122,64 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesObservatoryVerdict = changed.has(
     "tests/sphere-observatory-verdict-2026-11-30.test.js"
   );
+  /*
+   * Sphere labeling declaration (Nov 30, 2026 — Aaron, 11:31 PST,
+   * over his screenshot of the live Sphere page on his Galaxy
+   * A16 after PR #433 landed, the stage itself standing whole:
+   * "Something needs to be done with this labeling"). His shot
+   * showed Moon name pills crowding the top arc nine at once,
+   * colliding, half-hidden behind the open day card, Moon 8
+   * clipped to "loon 8" at the card's edge; the passage text
+   * truncated behind the pills; the day plates smeared into an
+   * overlapping stack along the lower arc, running under the
+   * "See the whole Sphere" button. The pass carries out his
+   * settled scheme (number markers 1–13 at the whole-year view;
+   * name pills only for the selected Moon and today's Moon;
+   * inside a Moon or a day, only that view's own labels stand)
+   * and a collision law for every Sphere label: no label ever
+   * overlaps another label, the day card, or a control; when
+   * space is short a label steps down — full pill → number
+   * marker → small dot → hidden — and a label behind the open
+   * day card hides, never peeking from its edges. This change
+   * set declares itself by carrying its signature suite
+   * (tests/sphere-labeling-2026-11-30.test.js, outside the
+   * protected directories), and its declared set names exactly
+   * the two protected paths it touches:
+   *   - the label manager (the day card's and the Hearth
+   *     buttons' rects join the blocked ground the pass
+   *     respects, and the card's rect rides into the track
+   *     loop; Moon labels gain per-pass forms with a step-down
+   *     placement ladder, retiring the observatory force-place
+   *     that stacked every Moon name overlaps and all; the fit
+   *     governance arbitrates every pass in fit mode; a
+   *     post-placement card law hides whatever still stands on
+   *     the card's ground; with a day entered, only the entered
+   *     view's Moon labels stand and the context discipline
+   *     thins the ring to week anchors at every band; a rail
+   *     plate whose anchor ground is covered or cut by the
+   *     stage's edge hides for the pass; a floating card whose
+   *     last-resort ground is the day card's hides instead of
+   *     truncating under it. No geometry, rendering, camera,
+   *     motion, selection, or calendar code changes; no record
+   *     code is touched);
+   *   - the Sphere page (three cache-stamp attributes only:
+   *     the label manager, the armillary script, and the
+   *     armillary sheet each gain the labeling stamp).
+   * The protected stylesheet (docs/assets/css/
+   * living-time-sphere.css) is byte-unchanged — the signature
+   * suite pins its hash. The stepped forms are dressed in the
+   * unprotected sphere-armillary.css, and sphere-armillary.js
+   * (outside the protected directories) learns to respect the
+   * form the manager records on each label span. Every other
+   * protected path still fails this test loudly.
+   */
+  const labelingDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-label-manager.js"
+  ]);
+  const carriesLabeling = changed.has(
+    "tests/sphere-labeling-2026-11-30.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1150,7 +1208,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)) ||
         (carriesBetterment && bettermentDeclaredProtected.has(file)) ||
         (carriesEquinoxBetter && equinoxBetterDeclaredProtected.has(file)) ||
-        (carriesObservatoryVerdict && observatoryVerdictDeclaredProtected.has(file)),
+        (carriesObservatoryVerdict && observatoryVerdictDeclaredProtected.has(file)) ||
+        (carriesLabeling && labelingDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
