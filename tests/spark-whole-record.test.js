@@ -475,3 +475,111 @@ test("a merge is a write: the merged whole is sealed over its result", () => {
   assert.equal(Whole.compose(Whole.parse(text, Core), Core), text,
     "and the sealed merge round-trips byte-identically");
 });
+
+/* ------------------------- the team roster -------------------------
+ * The roster build (Nov 29, 2026 — Aaron's ruling: the crew
+ * travels). The rostered string below is the game's own pinned
+ * crewed record (IdentityHarness carries the identical literal);
+ * the derivation literals were produced by running the game's
+ * CompanionGen itself, and are pinned identically in the game's
+ * harness and the app's suite. */
+
+const CREWED_STRING =
+  SELOR_CODE +
+  "#W:hat=moon-circlet;glow=candle-glow" +
+  "#C:first-card=earned" +
+  "#H:ember-cap,river-wrap" +
+  "#T:ember@25,keeper@42" +
+  "#V:" + SELOR_VOICE +
+  "#R:2";
+
+test("UPDATE GATE, CREWED: a record with a roster goes in and comes out identical — the game's bytes", () => {
+  const rec = Whole.parse(CREWED_STRING, Core);
+  assert.deepEqual(rec.team, [{ role: "ember", world: 25 }, { role: "keeper", world: 42 }]);
+  assert.equal(Whole.compose(rec, Core), CREWED_STRING,
+    "the site's crewed record is the game's crewed record, byte for byte");
+});
+
+test("the roster reads leniently: malformed entries drop, a repeated role keeps its first standing", () => {
+  const rec = Whole.parse(SELOR_CODE + "#T:ember@25,bogus,ember@99,keeper@42,UPPER@3,ember@x,keeper@0", Core);
+  assert.deepEqual(rec.team, [{ role: "ember", world: 25 }, { role: "keeper", world: 42 }]);
+  assert.deepEqual(Whole.parseTeam(""), []);
+  assert.equal(Whole.encodeTeam([{ role: "ember", world: 25 }, { role: "ember", world: 99 }]), "ember@25");
+});
+
+test("the cradle ports grow the game's own friends, fixture for fixture", () => {
+  const em = Whole.deriveMate(SELOR_SEED, { role: "ember", world: 25 });
+  assert.equal(em.name, "Coris");
+  assert.equal(em.form, "teardrop");
+  assert.deepEqual(em.bodyHsl, [42, 80, 56]);
+  assert.deepEqual(em.glowHsl, [42, 88, 70]);
+  assert.deepEqual(em.accentHsl, [68, 74, 68]);
+  assert.equal(em.temperament, "patient");
+  assert.equal(Whole.voiceEncode(em.voice), "v1.114.107.32.5.5.8.8");
+  assert.equal(em.touchRadius, 30);
+  assert.equal(em.trailScale.toFixed(2), "1.19");
+  const kp = Whole.deriveMate(SELOR_SEED, { role: "keeper", world: 42 });
+  assert.equal(kp.name, "Rudoek");
+  assert.equal(kp.form, "cairn");
+  assert.deepEqual(kp.bodyHsl, [24, 38, 44]);
+  assert.deepEqual(kp.glowHsl, [40, 85, 64]);
+  assert.deepEqual(kp.accentHsl, [89, 49, 48]);
+  assert.equal(kp.temperament, "sure");
+  assert.equal(Whole.voiceEncode(kp.voice), "v1.85.98.66.5.8.10.12");
+  assert.equal(kp.touchRadius, 30);
+  assert.equal(kp.trailScale.toFixed(2), "1.16");
+  const em0 = Whole.deriveMate("spark1-1-1-0-00000000", { role: "ember", world: 25 });
+  const kp0 = Whole.deriveMate("spark1-1-1-0-00000000", { role: "keeper", world: 42 });
+  assert.equal(em0.name, "Emel");
+  assert.equal(em0.form, "shard");
+  assert.equal(Whole.voiceEncode(em0.voice), "v1.90.105.41.5.6.7.6");
+  assert.equal(kp0.name, "Almaorn");
+  assert.equal(kp0.form, "boulder");
+  assert.equal(Whole.voiceEncode(kp0.voice), "v1.84.99.12.7.9.11.9");
+  assert.equal(kp0.touchRadius, 38);
+  assert.equal(Whole.deriveMate(SELOR_SEED, { role: "farfriend", world: 57 }), null,
+    "a role with no cradle here derives nothing — and is still carried whole");
+});
+
+test("the crew stands in plain words — the same lines the game speaks", () => {
+  const rec = Whole.parse(CREWED_STRING, Core);
+  const lines = Whole.carriesLines(rec, Core);
+  assert.ok(lines.includes("THE CREW"));
+  assert.ok(lines.includes("Coris — the Ember · won at The Ember Kept (world 25), earned by waking"));
+  assert.ok(lines.includes("Rudoek — the Hearth-Keeper · won at The Shoulder (world 42), earned by waking"));
+  assert.ok(Whole.linkSummary(rec, Core).includes("2 friends aboard"),
+    "the Link's permission line counts the crew aboard");
+});
+
+test("the merge unions the crew, additions only — a roster never shrinks", () => {
+  const onlyEmber = Whole.parse(SELOR_CODE + "#T:ember@25", Core);
+  const onlyKeeper = Whole.parse(SELOR_CODE + "#T:keeper@42", Core);
+  const merged = Whole.mergedWith(onlyEmber, onlyKeeper, Core);
+  assert.deepEqual(merged.team, [{ role: "ember", world: 25 }, { role: "keeper", world: 42 }]);
+  const unshrunk = Whole.mergedWith(merged, Whole.parse(SELOR_CODE, Core), Core);
+  assert.equal(unshrunk.team.length, 2, "a merge with a crewless record keeps the whole crew");
+});
+
+test("the seal covers the roster: a sealed crewed record verifies; a flipped letter in #T is refused", () => {
+  const sealed = Whole.withSeal(Whole.parse(CREWED_STRING, Core), Core);
+  const text = Whole.compose(sealed, Core);
+  assert.equal(Whole.parse(text, Core).sealState, "verified");
+  assert.equal(Whole.compose(Whole.parse(text, Core), Core), text,
+    "the sealed crewed record round-trips, seal included");
+  const tampered = text.replace("ember@25", "embeb@25");
+  assert.equal(Whole.parse(tampered, Core).sealState, "damaged");
+  const sparkRecord = Core.newRecord({ seed: SELOR_SEED, name: "", civilDate: "2026-11-27" });
+  const storage = fakeStorage(sparkRecord, [], null, null);
+  const refused = Whole.previewIncoming(storage, Core, tampered);
+  assert.equal(refused.readable, false, "a damaged roster is never offered");
+  assert.equal(refused.summary, "This copy is damaged — nothing was brought in.");
+});
+
+test("a role with no cradle here is carried whole, named plainly, never renamed", () => {
+  const rec = Whole.parse(SELOR_CODE + "#T:farfriend@57", Core);
+  assert.deepEqual(rec.team, [{ role: "farfriend", world: 57 }]);
+  assert.equal(Whole.compose(rec, Core), SELOR_CODE + "#T:farfriend@57#R:2",
+    "the roster alone stands the version mark, as in the game");
+  assert.ok(Whole.carriesLines(rec, Core).includes(
+    "A friend of the road · farfriend, won at world 57, earned by waking"));
+});

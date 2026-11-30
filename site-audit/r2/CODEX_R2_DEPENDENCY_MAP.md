@@ -118,7 +118,7 @@
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 194 |
+| `docs/assets/js/spark-companion.js` | 195 |
 | `docs/assets/js/spark-presence.js` | 190 |
 | `docs/assets/js/site.js` | 168 |
 | `docs/assets/js/living-ui.js` | 157 |

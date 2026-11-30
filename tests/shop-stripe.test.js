@@ -410,3 +410,54 @@ test("a paid shop session for the wrong amount records nothing", () => {
   assert.equal(exact.ok, true);
   assert.equal(exact.order.amountTotalCents, 4444);
 });
+
+test("the context law: previews never charge on any till", async () => {
+  /* Nov 29, 2026 — the same law as the stall's, on the
+   * shared core and the shop's own core (stripe-core's
+   * context helpers): off production, charging is false
+   * however complete the environment stands, the dark
+   * reason names the context, and every checkout road
+   * refuses before any transport call. */
+  const doorEnv = {
+    STRIPE_SECRET_KEY: "sk_test_double",
+    STRIPE_PRICE_CONNECTED: "price_connected_double",
+    STRIPE_PRICE_AGENT_HOSTED: "price_agent_double",
+    [DOOR_WEBHOOK_SECRET_ENV]: "whsec_door_double",
+    STRIPE_WEBHOOK_SECRET: "whsec_stall_double",
+    [SHOP_ENV.webhookSecret]: "whsec_shop_double",
+  };
+  const previewEnv = { ...doorEnv, CONTEXT: "deploy-preview" };
+  const tiers = stripeConfig(previewEnv, DOOR_WEBHOOK_SECRET_ENV);
+  assert.equal(tiers.connected, true);
+  assert.equal(tiers.webhook, true);
+  assert.equal(tiers.charging, false);
+  assert.equal(tiers.preview, true);
+  assert.equal(tiers.darkReason, "preview-context");
+  const tier = await createCheckoutSession({
+    env: previewEnv, transport: noTransport, tier: "connected",
+    keeper: "keeper-1",
+    successUrl: "https://codexofreality.org/ok",
+    cancelUrl: "https://codexofreality.org/no",
+  });
+  assert.equal(tier.ok, false);
+  assert.equal(tier.reason, "preview-context");
+  assert.match(tier.words, /preview copy of the site/);
+  const shopCfg = shopConfig(previewEnv);
+  assert.equal(shopCfg.connected, true);
+  assert.equal(shopCfg.webhook, true);
+  assert.equal(shopCfg.charging, false);
+  assert.equal(shopCfg.preview, true);
+  const shop = await createShopCheckout({
+    env: previewEnv, transport: noTransport, item: "tensor-band",
+    successUrl: "https://codexofreality.org/shop.html?order=placed",
+    cancelUrl: "https://codexofreality.org/shop.html?order=cancelled",
+    siteOrigin: "https://codexofreality.org",
+  });
+  assert.equal(shop.ok, false);
+  assert.equal(shop.reason, "preview-context");
+  /* Production named, and production by absence, stand
+   * exactly as before the law. */
+  assert.equal(stripeConfig(doorEnv, DOOR_WEBHOOK_SECRET_ENV).charging, true);
+  assert.equal(stripeConfig({ ...doorEnv, CONTEXT: "production" }, DOOR_WEBHOOK_SECRET_ENV).charging, true);
+  assert.equal(shopConfig(doorEnv).charging, true);
+});

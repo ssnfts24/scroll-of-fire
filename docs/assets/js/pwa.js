@@ -150,10 +150,12 @@
       };
     }
 
-    /* Aaron, Nov 29, 2026: "Remove the pop up web download." The
-     * site never captures the browser's install prompt and never
-     * calls prompt() — installing lives in the browser's own menu,
-     * and this state simply says so. */
+    /* Aaron, Nov 29, 2026: "Remove the pop up web download" —
+     * and, the same day, "the pop up web installer needs to go."
+     * The site never prompts an install and never calls prompt()
+     * on the browser's install event (site.js declines that
+     * event site-wide) — installing lives in the browser's own
+     * menu, and this state simply says so. */
     return {
       key: "browser-menu",
       label: "Install from Chrome's menu",
@@ -180,7 +182,7 @@
     setText("networkStatus", navigator.onLine ? "Online" : "Offline");
     setText("savedRecordCount", String(window.MoonsStorage?.recordCount() || 0));
     setText("lastUpdateDate", localStorage.getItem("sof_moons_last_update") || "Not recorded");
-    setText("beforeInstallPromptStatus", "Never captured — by design");
+    setText("beforeInstallPromptStatus", "Declined site-wide — by design");
     setText("appInstalledEventStatus", appInstalledSeen ? "Seen" : "Not seen");
     document.documentElement.classList.toggle("is-standalone", standalone());
 
@@ -443,9 +445,11 @@
       status("App file refresh cancelled. Your previous recovery files remain available.");
     });
     bindStorageControls();
-    /* No beforeinstallprompt listener, on purpose: the site does
-     * not capture the browser's install prompt, so the browser's
-     * own menu stays the one road to installing. */
+    /* No install prompting from this module, on purpose: the
+     * browser's install event is met and declined site-wide in
+     * site.js (Aaron's standing law, Nov 29, 2026), and prompt()
+     * is never called on it — the browser's own menu stays the
+     * one road to installing. */
     addEventListener("appinstalled", () => {
       appInstalledSeen = true;
       localStorage.setItem("sof_moons_install_result", "accepted");

@@ -53,6 +53,12 @@
     fetch("/.netlify/functions/stripe", { headers: { accept: "application/json" } })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (status) {
+        if (status && status.ok && status.preview) {
+          tiersStanding.textContent = "This is a preview copy " +
+            "of the site. Joining lives on the live site — " +
+            "codexofreality.org.";
+          return;
+        }
         if (status && status.ok && status.charging) {
           tiersStanding.textContent = "Stripe is connected. " +
             "Joining opens at the door — sign in on the account " +
@@ -66,6 +72,15 @@
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (status) {
       if (!status || !status.ok) { say(DARK_WORDS); return; }
+      if (status.preview) {
+        /* A preview copy says so plainly (Nov 29, 2026) —
+         * never the not-connected words, which are false
+         * about the live site this copy previews. */
+        say(status.words || "This is a preview copy of the " +
+          "site. Checkout is open on the live site — " +
+          "codexofreality.org; nothing can be bought here.");
+        return;
+      }
       if (!status.charging) { say(status.words || DARK_WORDS); return; }
       var anyLive = false;
       buttons.forEach(function (button) {

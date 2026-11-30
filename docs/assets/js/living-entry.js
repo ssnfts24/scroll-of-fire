@@ -249,16 +249,83 @@
     );
     if (!targets.length) return;
 
-    const observer = new IntersectionObserver(
+    /* ONE GATE ONLY (Nov 29, 2026 — Aaron's A16: below
+     * Recent Additions the homepage "gets blank off and
+     * on"). Until today TWO reveal systems gated these
+     * same sections: this staged reveal AND motion.js's
+     * shared .reveal, each with its own observer,
+     * threshold, and fade — a section stood visible only
+     * when BOTH had released it, and on a busy phone
+     * whole viewports sat at opacity 0 while he scrolled.
+     * This script runs before motion.js (script order,
+     * both on DOMContentLoaded), and motion.js skips any
+     * element already carrying .in — so every target is
+     * marked .in here, and the homepage's own sections
+     * answer to this one gate alone. Other pages, and
+     * elements this system does not own, keep motion.js's
+     * gate exactly as before. */
+    targets.forEach((target) => target.classList.add("in"));
+
+    const pending = new Set();
+    const fading = new Set();
+    let observer = null;
+    const release = (target) => {
+      if (!pending.has(target)) return;
+      pending.delete(target);
+      target.classList.remove("le-reveal-pending");
+      if (observer) observer.unobserve(target);
+      /* A released section still fades for most of a
+       * second. If the reader outruns the fade — a fling,
+       * a fast scroll — the sweep snaps it whole rather
+       * than leave it ghosting in view (see below). */
+      fading.add(target);
+      setTimeout(() => fading.delete(target), 1200);
+    };
+
+    /* The trigger leads the eye: a section starts its
+     * fade a third of a screen BEFORE it arrives, so it
+     * stands whole when the reader reaches it — never
+     * the old shape (4% in, bottom edge shaved) that
+     * started the fade only once he was looking at it. */
+    observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.classList.remove("le-reveal-pending");
-          observer.unobserve(entry.target);
+          release(entry.target);
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.04 }
+      { rootMargin: "0px 0px 30% 0px", threshold: 0 }
     );
+
+    /* The failsafe sweep: whatever the observer's state
+     * on a loaded main thread, a pending section the
+     * reader has actually reached is released on sight,
+     * and a released section still mid-fade in front of
+     * the reader is snapped whole (.le-reveal-instant —
+     * the fade is for sections arriving gently, never a
+     * veil over the one being read). The invariant this
+     * restores: what you are looking at is never held
+     * blank. It runs only while work remains, and stops
+     * itself when none does. */
+    const inView = (rect, lead) =>
+      rect.bottom > -lead && rect.top < window.innerHeight + lead;
+    const sweepOnce = () => {
+      const lead = window.innerHeight * 0.3;
+      pending.forEach((target) => {
+        if (inView(target.getBoundingClientRect(), lead)) release(target);
+      });
+      fading.forEach((target) => {
+        if (inView(target.getBoundingClientRect(), 0)) {
+          target.classList.add("le-reveal-instant");
+          fading.delete(target);
+        }
+      });
+      if (!pending.size && !fading.size && sweep) {
+        clearInterval(sweep);
+        sweep = null;
+      }
+    };
+    let sweep = setInterval(sweepOnce, 200);
 
     targets.forEach((target) => {
       const rect = target.getBoundingClientRect();
@@ -267,8 +334,13 @@
         return;
       }
       target.classList.add("le-reveal-pending");
+      pending.add(target);
       observer.observe(target);
     });
+    if (!pending.size) {
+      clearInterval(sweep);
+      sweep = null;
+    }
   }
 
   /* ---------------------------------------------------------------- */

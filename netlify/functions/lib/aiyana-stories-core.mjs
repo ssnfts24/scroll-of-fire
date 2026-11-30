@@ -303,6 +303,39 @@ function publicShape(s) {
   return { id: s.id, penName: s.penName, title: s.title, story: s.story, ts: s.ts };
 }
 
+/*
+ * Her Spark's public face — what her public page may show.
+ *
+ * Aaron's word (Nov 29, 2026): "Spark needs to appear on
+ * Aiyanas page too." Her Spark stands on her page the way her
+ * page words and her approved stories do: the record itself
+ * never leaves the store, but a shaped face of it is served to
+ * everyone, screened on the way out. The face carries exactly
+ * what the site's Spark core reads to draw her — the seed (her
+ * Spark's identity; it is not a credential: every write road
+ * still demands her gate token, and a save demands the token
+ * AND this seed), her name, her wrap flag, and the four growth
+ * COUNTS the core's stage law reads. Her day lists, her page
+ * paths, and her care detail stay behind her gate.
+ *
+ * Her name passes the guard on the way out, like every public
+ * word in her world: a name that trips falls back to none, and
+ * the seed-born name speaks instead.
+ */
+export function shapeSparkPublic(record) {
+  if (!record || !seedSpeaks(record.seed)) return null;
+  const name = typeof record.name === "string" ? record.name : "";
+  return {
+    seed: record.seed,
+    name: textIsClean(name) ? name : "",
+    wrap: Number.isInteger(record.wrap) ? record.wrap : 0,
+    days: Array.isArray(record.daysSeen) ? record.daysSeen.length : 0,
+    practice: Array.isArray(record.practiceDays) ? record.practiceDays.length : 0,
+    pages: Array.isArray(record.pagesSeen) ? record.pagesSeen.length : 0,
+    bond: record.care && Number.isFinite(record.care.bond) ? record.care.bond : 0
+  };
+}
+
 /* ------------------------------------------------------------------ */
 /* Stores                                                              */
 /* ------------------------------------------------------------------ */
@@ -689,6 +722,15 @@ export function createWaitingPlace({ store, dashWords, parentCode, now = () => D
     return { ok: true, record };
   }
 
+  /* Her Spark's public face, for her page: the shaped,
+     screened projection above — or null when she has not met
+     her Spark yet, in which case her page stands exactly as
+     it was and no figure of any kind is offered in its place. */
+  async function sparkPublic() {
+    const record = shapeSparkRecord(await store.get(SPARK_KEY));
+    return shapeSparkPublic(record);
+  }
+
   /*
    * The meeting is ONCE. The first record kept is her Spark,
    * forever: a later meeting attempt — from any device, with
@@ -829,6 +871,7 @@ export function createWaitingPlace({ store, dashWords, parentCode, now = () => D
     sparkGet,
     sparkMeet,
     sparkSave,
+    sparkPublic,
     heldList,
     heldRelease: (code, id) => heldDecide(code, id, "pending"),
     heldAway: (code, id) => heldDecide(code, id, "away"),

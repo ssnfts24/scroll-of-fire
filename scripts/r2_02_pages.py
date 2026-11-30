@@ -40,7 +40,7 @@ def head(title, desc, base, canonical_path, extra=""):
 <link rel="manifest" href="{base}../manifest.webmanifest">
 <title>{E(title)}</title>
 <link rel="stylesheet" href="{base}assets/scripture.css">
-<link rel="stylesheet" href="{base}../assets/css/living-ui.css?v=20261117-1">
+<link rel="stylesheet" href="{base}../assets/css/living-ui.css?v=20261129-navfit">
 <script defer src="{base}../assets/js/site.js"></script>
 <script defer src="{base}assets/scripture.js"></script>
 <link rel="stylesheet" href="{base}../assets/css/spark-companion.css?v=20261126-5">
