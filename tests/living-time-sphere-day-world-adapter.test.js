@@ -244,7 +244,9 @@ test("gold is today's colour only in the adapter's palette use", () => {
 test("the companion layer loads the adapter in the farm loader's pattern", () => {
   const companion = fs.readFileSync(path.join(root, "docs/assets/js/sphere-companion-layer.js"), "utf8");
   assert.match(companion, /sphere-day-world-adapter\.js\?v=20261122-3/);
-  assert.match(companion, /sphere-day-world-adapter\.css\?v=20261122-3/);
+  /* CSS stamp moved Nov 29, 2026 (online perf pass, item H — the
+   * Uncovered Sphere law appends its phone rules to this sheet). */
+  assert.match(companion, /sphere-day-world-adapter\.css\?v=20261129-uncovered/);
   assert.match(companion, /data-sphere-day-world/);
 });
 

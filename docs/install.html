@@ -27,12 +27,13 @@
 
   <link rel="stylesheet" href="assets/css/codex.css?v=2026-06-04">
   <link rel="stylesheet" href="assets/css/navigation.css">
-  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261117-1">
+  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
   <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
   <link rel="stylesheet" href="assets/css/social-bridge.css">
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
   <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
   <style>
     .install-wrap { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
@@ -66,6 +67,8 @@
   <script defer src="assets/js/day-notes.js?v=20261118-lw1"></script>
   <script defer src="assets/js/presence-guidance.js?v=20261118-lw1"></script>
   <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
+  <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
+  <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
 </head>
 <body class="living-ui">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -190,12 +193,15 @@
   <script>
     (function () {
       "use strict";
-      /* Aaron, Nov 29, 2026: "Remove the pop up web download." This
-       * page carries no install prompt machinery at all — no
-       * beforeinstallprompt capture, no prompt() call, no install
-       * banner. Installing stays where it belongs: the browser's
-       * own menu, by the steps above. The only script left here
-       * notices when the page is already running installed. */
+      /* Aaron, Nov 29, 2026: "Remove the pop up web download" —
+       * and "the pop up web installer needs to go." This page
+       * carries no install prompt machinery at all — no prompt()
+       * call, no install banner — and the browser's own install
+       * event is met and declined site-wide in site.js, so no
+       * install sheet surfaces uninvited here either. Installing
+       * stays where it belongs: the browser's own menu, by the
+       * steps above. The only script left here notices when the
+       * page is already running installed. */
       var standing = document.getElementById("install-standing");
       var standalone = window.matchMedia("(display-mode: standalone)").matches ||
         window.navigator.standalone === true;

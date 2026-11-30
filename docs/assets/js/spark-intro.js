@@ -343,6 +343,7 @@
     const roam = {
       el,
       figureBtn: el.querySelector(".spark-roam-figure"),
+      speechEl: el.querySelector(".spark-roam-speech"),
       visualEl: el.querySelector(".spark-roam-visual"),
       whoEl: el.querySelector(".spark-roam-who"),
       textEl: el.querySelector(".spark-roam-text"),
@@ -414,7 +415,12 @@
    * were put on the point: the box it would occupy, and
    * which side its speech would take. placeRoam applies
    * it; the calm sense below compares candidates with it. */
-  function roamBox(roam, point, opts) {
+  /* The cluster's box with the speech held on one named
+   * side: the figure-centre put on the point, clamped to
+   * the screen and the reserves, the words on the side the
+   * flip names. roamBox chooses between the two sides; the
+   * calm sense below weighs each side on its own. */
+  function boxForFlip(roam, point, opts, flip) {
     const el = roam.el;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -424,6 +430,12 @@
     const floor = opts && opts.floor != null ? opts.floor : vh - 4;
     const ceil = opts && opts.ceil != null ? opts.ceil : topReserve();
     const y = Math.max(ceil, Math.min(point.y - fig.dy, floor - h));
+    const cx = flip ? w - fig.dx : fig.dx;
+    const x = Math.max(4, Math.min(point.x - cx, vw - w - 4));
+    return { flip, w, h, x, y };
+  }
+
+  function roamBox(roam, point, opts) {
     /* The Spark can stand with its words on either side of
      * it, and on a phone's width the two stands land its
      * figure in different places. It takes the stand that
@@ -433,84 +445,242 @@
      * it can. (In the layout as it stands the figure may
      * sit on the other side; mirrored, its distance from
      * the cluster's far edge is the same measure.) */
-    const stands = roam.flipped
-      ? [{ flip: true, cx: fig.dx }, { flip: false, cx: w - fig.dx }]
-      : [{ flip: false, cx: fig.dx }, { flip: true, cx: w - fig.dx }];
+    const order = roam.flipped ? [true, false] : [false, true];
     let best = null;
-    for (const s of stands) {
-      const x = Math.max(4, Math.min(point.x - s.cx, vw - w - 4));
-      const miss = Math.abs(x + s.cx - point.x);
-      if (!best || miss < best.miss) best = { flip: s.flip, x, miss };
-    }
-    return { flip: best.flip, w, h, x: best.x, y };
-  }
-
-  /* ---- the calm sense ----
-   * The Spark settles where the ground is quietest: it
-   * weighs the page's own words (headings, paragraphs,
-   * lists) behind each nearby candidate stand and takes
-   * the one its speech covers least, so its words are
-   * never shouted over the room's. Aaron, Nov 26, 2026,
-   * 17:31: "Make the reading better somehow." */
-  function busyRects() {
-    const out = [];
-    const els = document.querySelectorAll("h1, h2, h3, p, li, blockquote, figcaption");
-    for (const el of els) {
-      if (el.closest(".spark-roam, .spark-presence, .spark-encounter-host, .spark-ember-host")) continue;
-      const r = el.getBoundingClientRect();
-      if (r.width < 8 || r.height < 8) continue;
-      if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
-      out.push(r);
-      if (out.length >= 420) break;
-    }
-    return out;
-  }
-
-  function calmScore(box, rects) {
-    let score = 0;
-    for (const r of rects) {
-      const ox = Math.min(box.x + box.w, r.right) - Math.max(box.x, r.left);
-      const oy = Math.min(box.y + box.h, r.bottom) - Math.max(box.y, r.top);
-      if (ox > 0 && oy > 0) score += ox * oy;
-    }
-    return score;
-  }
-
-  /* The calmest stand near the point the Spark was headed
-   * for: the point itself, or a short step in any direction
-   * — whichever leaves its words over the quietest ground. */
-  function calmPoint(roam, point, opts) {
-    const rects = busyRects();
-    if (!rects.length) return point;
-    const tries = [
-      point,
-      { x: point.x, y: point.y - 84 },
-      { x: point.x, y: point.y + 84 },
-      { x: point.x - 96, y: point.y },
-      { x: point.x + 96, y: point.y },
-      { x: point.x - 96, y: point.y - 84 },
-      { x: point.x + 96, y: point.y - 84 }
-    ];
-    let best = point;
-    let bestScore = Infinity;
-    for (const t of tries) {
-      const s = calmScore(roamBox(roam, t, opts), rects);
-      if (s < bestScore) { bestScore = s; best = t; }
+    for (const flip of order) {
+      const box = boxForFlip(roam, point, opts, flip);
+      const fig = figureOffset(roam);
+      const cx = flip ? box.w - fig.dx : fig.dx;
+      const miss = Math.abs(box.x + cx - point.x);
+      if (!best || miss < best.miss) best = { ...box, miss };
     }
     return best;
   }
 
-  function placeRoam(roam, point, instant, opts) {
+  /* ---- the calm sense ----
+   * The Spark settles where the ground is quietest — and,
+   * since Aaron's photographs of Nov 29, 2026 (the room-walk
+   * offer printed across the Companions room's own words;
+   * a chapter tour's speech across the episode's caption),
+   * quiet is ENFORCED, not merely preferred: the speech may
+   * not settle over another text block or a control at all.
+   * The weighing is the presence name's proven weighing,
+   * widened: the page's words are weighed as LINES (a stand
+   * between a paragraph's lines is calmer than one across
+   * its letters), and the page's controls and pictures are
+   * weighed too — a chip, a button, an episode's image are
+   * ground the words must not cover, controls heaviest of
+   * all, because covered they cannot be seen or tapped.
+   * What is scored is the SPEECH's own ground — the words,
+   * and whatever the Spark holds up above them — never the
+   * figure itself, which may stand where it likes. And
+   * when no stand near the mark is quiet, the sense
+   * escalates through the house's standing behaviours: a
+   * wider travel, a short ease of the page, the reserved
+   * clear band — before the pool is asked to carry anything.
+   * Aaron, Nov 26, 2026, 17:31: "Make the reading better
+   * somehow"; Nov 29, 2026: "more stylized and easier to
+   * read just a little bit." */
+  const BUSY_TEXT_SEL = "h1, h2, h3, h4, h5, h6, p, li, blockquote, figcaption, td, th, label, summary, dt, dd";
+  const BUSY_MEDIA_SEL = "img, video, figure, canvas";
+  const BUSY_CTRL_SEL = "button, a, input, select, textarea, [role='button']";
+  const CALM_EPS = 8; // weighted px² — a hair of a line's edge, no more
+
+  function busyRects() {
+    const out = [];
+    const range = document.createRange();
+    const inSpark = (el) => el.closest(".spark-roam, .spark-presence, .spark-encounter-host, .spark-ember-host");
+    const onScreen = (r) => !(r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth);
+    for (const el of document.querySelectorAll(BUSY_TEXT_SEL)) {
+      if (inSpark(el)) continue;
+      range.selectNodeContents(el);
+      for (const r of range.getClientRects()) {
+        if (r.width < 4 || r.height < 4 || !onScreen(r)) continue;
+        out.push({ r, w: 1 });
+        if (out.length >= 700) return out;
+      }
+    }
+    for (const el of document.querySelectorAll(BUSY_MEDIA_SEL)) {
+      if (inSpark(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8 || !onScreen(r)) continue;
+      out.push({ r, w: 2 });
+      if (out.length >= 900) return out;
+    }
+    for (const el of document.querySelectorAll(BUSY_CTRL_SEL)) {
+      if (inSpark(el)) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width < 8 || r.height < 8 || !onScreen(r)) continue;
+      out.push({ r, w: 4 });
+      if (out.length >= 1100) return out;
+    }
+    return out;
+  }
+
+  /* The ground the words themselves would cover at a stand,
+   * measured as the words' own lines — the name's line, the
+   * text's lines, the hint's line, the choice words' boxes —
+   * never the speech block's whole rectangle: a stand whose
+   * block crosses a paragraph but whose GLYPHS thread clear
+   * of every page line is calm ground, and one whose glyphs
+   * touch a single page letter is not. The lines are
+   * measured once per settling, relative to the speech's
+   * own corner (its width — and so its wrapping — is the
+   * same on either side), then carried to each candidate
+   * stand. Plus, when the Spark holds something up, the
+   * held thing's ground above the figure. */
+  function speechTemplate(roam) {
+    const el = roam.speechEl;
+    if (!el) return null;
+    const sw = el.offsetWidth;
+    const sh = el.offsetHeight;
+    if (!sw || !sh) return null;
+    const base = el.getBoundingClientRect();
+    const parts = [];
+    const range = document.createRange();
+    for (const part of [roam.whoEl, roam.textEl, roam.hintEl]) {
+      if (!part || part.hidden || !part.textContent.trim()) continue;
+      range.selectNodeContents(part);
+      for (const r of range.getClientRects()) {
+        const x = Math.max(0, r.left - base.left - 2);
+        const y = Math.max(0, r.top - base.top - 2);
+        const w = Math.min(sw - x, r.width + 4);
+        const h = Math.min(sh - y, r.height + 4);
+        if (w > 2 && h > 2) parts.push({ dx: x, dy: y, w, h });
+      }
+    }
+    if (roam.choicesEl && !roam.choicesEl.hidden) {
+      for (const choice of roam.choicesEl.children) {
+        const r = choice.getBoundingClientRect();
+        const x = Math.max(0, r.left - base.left - 2);
+        const y = Math.max(0, r.top - base.top - 2);
+        const w = Math.min(sw - x, r.width + 4);
+        const h = Math.min(sh - y, r.height + 4);
+        if (w > 2 && h > 2) parts.push({ dx: x, dy: y, w, h });
+      }
+    }
+    if (!parts.length) parts.push({ dx: 0, dy: 0, w: sw, h: sh });
+    return { sw, sh, parts };
+  }
+
+  function speechBoxes(roam, box, tpl) {
+    tpl = tpl || speechTemplate(roam);
+    if (!tpl) return [{ x: box.x, y: box.y, w: box.w, h: box.h }];
+    const ox = box.flip ? box.x : box.x + box.w - tpl.sw;
+    const oy = box.y + box.h - tpl.sh;
+    const out = tpl.parts.map((p) => ({ x: ox + p.dx, y: oy + p.dy, w: p.w, h: p.h }));
+    if (roam.visualEl && !roam.visualEl.hidden) {
+      const vw2 = roam.visualEl.offsetWidth || 148;
+      const vh2 = roam.visualEl.offsetHeight || 0;
+      if (vh2 > 4) {
+        const fig = figureOffset(roam);
+        const btnH = roam.figureBtn ? roam.figureBtn.offsetHeight || 100 : 100;
+        const bottom = box.y + fig.dy - btnH / 2 - 4;
+        out.push({ x: box.x + fig.dx - vw2 / 2, y: bottom - vh2, w: vw2, h: vh2 });
+      }
+    }
+    return out;
+  }
+
+  function scoreParts(boxes, rects) {
+    let total = 0;
+    let ctrl = 0;
+    for (const b of Array.isArray(boxes) ? boxes : [boxes]) {
+      for (const { r, w } of rects) {
+        const ox = Math.min(b.x + b.w, r.right) - Math.max(b.x, r.left);
+        const oy = Math.min(b.y + b.h, r.bottom) - Math.max(b.y, r.top);
+        if (ox > 0 && oy > 0) {
+          total += ox * oy * w;
+          if (w >= 4) ctrl += ox * oy;
+        }
+      }
+    }
+    return { total, ctrl };
+  }
+
+  function calmScore(box, rects) {
+    return scoreParts(box, rects).total;
+  }
+
+  /* Every stand the sense will consider near a point: the
+   * point itself, then two rings of short steps — each on
+   * both speech sides. The first wholly quiet stand wins;
+   * otherwise the quietest going is remembered. */
+  const CALM_STEPS = [
+    [0, 0],
+    [0, -28], [0, 28], [-32, 0], [32, 0],
+    [0, -56], [0, 56], [-64, 0], [64, 0],
+    [0, -84], [0, 84], [-96, 0], [96, 0],
+    [-96, -84], [96, -84], [-96, 84], [96, 84],
+    [0, -168], [0, 168], [-192, 0], [192, 0],
+    [-192, -168], [192, -168], [-192, 168], [192, 168],
+    [0, -252], [0, 252], [-288, 0], [288, 0]
+  ];
+
+  /* The wide travel — "travel to a calmer seat", the last
+   * of the standing behaviours: when no stand near the mark
+   * is quiet, the whole screen in view is weighed on a
+   * coarse lattice, and the Spark travels to the calmest
+   * seat on it. Controls are a hard fence here: a stand
+   * that touches no control is always preferred over one
+   * that does, however quiet its words. Only stage-like
+   * stands travel wide — a tour stop's speech stays near
+   * the thing it names (its callers fence this off). */
+  function wideStand(roam, opts, rects) {
+    const tpl = speechTemplate(roam);
+    const fig = figureOffset(roam);
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const h = roam.el.offsetHeight || 170;
+    const floor = opts && opts.floor != null ? opts.floor : vh - 4;
+    const ceil = opts && opts.ceil != null ? opts.ceil : topReserve();
+    let bestFree = null;
+    let bestAny = null;
+    for (let fy = ceil + fig.dy + 10; fy <= floor - h + fig.dy; fy += 20) {
+      for (let fx = 36; fx <= vw - 36; fx += 20) {
+        for (const flip of [false, true]) {
+          const box = boxForFlip(roam, { x: fx, y: fy }, opts, flip);
+          const parts = scoreParts(speechBoxes(roam, box, tpl), rects);
+          if (!bestAny || parts.total < bestAny.score) bestAny = { box, score: parts.total };
+          if (parts.ctrl === 0 && (!bestFree || parts.total < bestFree.score)) bestFree = { box, score: parts.total };
+        }
+      }
+    }
+    return bestFree || bestAny;
+  }
+
+  function calmStand(roam, point, opts, rects) {
+    const tpl = speechTemplate(roam);
+    let best = null;
+    for (const [dx, dy] of CALM_STEPS) {
+      const t = { x: point.x + dx, y: point.y + dy };
+      for (const flip of [roam.flipped, !roam.flipped]) {
+        const box = boxForFlip(roam, t, opts, flip);
+        const s = calmScore(speechBoxes(roam, box, tpl), rects);
+        if (!best || s < best.score) best = { point: t, box, score: s };
+        if (s <= CALM_EPS) return best;
+      }
+    }
+    return best;
+  }
+
+  /* The calmest stand near the point the Spark was headed
+   * for — kept for the callers that only need the point. */
+  function calmPoint(roam, point, opts) {
+    const rects = busyRects();
+    if (!rects.length) return point;
+    const stand = calmStand(roam, point, opts, rects);
+    return stand ? stand.point : point;
+  }
+
+  function placeBox(roam, box, instant) {
     const el = roam.el;
-    const box = roamBox(roam, point, opts);
     if (box.flip !== roam.flipped) {
       roam.flipped = box.flip;
       el.classList.toggle("is-flipped", box.flip);
     }
-    const x = box.x;
-    const y = box.y;
     if (instant) el.classList.add("no-glide");
-    el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    el.style.transform = `translate(${Math.round(box.x)}px, ${Math.round(box.y)}px)`;
     if (instant) {
       void el.offsetWidth;
       el.classList.remove("no-glide");
@@ -518,6 +688,98 @@
       el.classList.add("is-travelling");
       window.setTimeout(() => el.classList.remove("is-travelling"), 980);
     }
+  }
+
+  /* Settle the Spark's speech on enforced-calm ground near
+   * the point: the ring search first; if nowhere near the
+   * mark is quiet, the page eases a short scroll and the
+   * search runs again on the moved ground; if it is still
+   * not quiet, the reserved clear band — the stage mark the
+   * house keeps for a stand of the Spark's own — is weighed
+   * and taken when it is calmer; and a stage-like stand may
+   * travel wide to the calmest seat in view when that seat
+   * is plainly calmer than everything near the mark. Only
+   * then does the best stand going stand, with the
+   * strengthened pool carrying what is left. opts.easeMax
+   * caps the page ease (the Ask ends if its keeper scrolls
+   * far, so its ease stays short); opts.noEase, opts.noBand
+   * and opts.noWide fence the steps. */
+  function settleCalm(roam, point, instant, opts) {
+    opts = opts || {};
+    /* A mark far off the screen — the Spark's seat is down
+     * the page while the keeper stands here — would clamp
+     * every candidate onto the same screen edge and blind
+     * the search. The mark is first drawn to the nearest
+     * ground inside the screen, and the search walks from
+     * there. */
+    const vw0 = window.innerWidth;
+    const vh0 = window.innerHeight;
+    const ceil0 = opts.ceil != null ? opts.ceil : topReserve();
+    const floor0 = opts.floor != null ? opts.floor : vh0 - 4;
+    point = {
+      x: Math.min(Math.max(point.x, 28), vw0 - 28),
+      y: Math.min(Math.max(point.y, ceil0 + 56), floor0 - 56)
+    };
+    const rects = busyRects();
+    if (!rects.length) { placeRoam(roam, point, instant, opts); return { score: 0, eased: 0 }; }
+    let stand = calmStand(roam, point, opts, rects);
+    if (stand.score <= CALM_EPS) { placeBox(roam, stand.box, instant); return { score: stand.score, eased: 0 }; }
+    let eased = 0;
+    if (!opts.noEase) {
+      const maxEase = opts.easeMax != null ? opts.easeMax : 260;
+      const startY = window.scrollY;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      for (const dy of [140, -140, 260, -260]) {
+        if (Math.abs(dy) > maxEase) continue;
+        const to = Math.max(0, Math.min(maxScroll, startY + dy));
+        if (to === startY) continue;
+        window.scrollTo(0, to);
+        const moved = calmStand(roam, point, opts, busyRects());
+        if (moved.score < stand.score) { stand = moved; eased = to - startY; }
+        if (stand.score <= CALM_EPS) break;
+        window.scrollTo(0, startY + eased);
+      }
+    }
+    if (stand.score > CALM_EPS && !opts.noBand) {
+      const band = calmStand(roam, stagePoint(0.5, 0.66), opts, busyRects());
+      if (band && band.score < stand.score) stand = band;
+    }
+    if (stand.score > CALM_EPS && !opts.noWide) {
+      const wide = wideStand(roam, opts, busyRects());
+      if (wide && wide.score < stand.score * 0.45) stand = wide;
+    }
+    placeBox(roam, stand.box, instant);
+    return { score: stand.score, eased };
+  }
+
+  /* Weigh a standing Spark's ground once more, a breath
+   * later: pages finish moving and rendering after a stand
+   * is chosen — a tour's scroll is still gliding, a room's
+   * cards are still arriving — and ground that was quiet
+   * when it was weighed can be busy by the time the keeper
+   * reads. If it has gone busy, the Spark steps to the calm
+   * stand nearby. A local correction only: the reserved
+   * band is never taken from a re-weigh, and the guard —
+   * the caller's own still-standing check — runs first. */
+  function reweigh(roam, opts, guard, tries) {
+    window.setTimeout(() => {
+      if (roam.gone) return;
+      if (guard && !guard()) return;
+      const r0 = roam.el.getBoundingClientRect();
+      if (!r0.width) return;
+      const fig0 = figureOffset(roam);
+      const settled = settleCalm(roam, { x: r0.left + fig0.dx, y: r0.top + fig0.dy }, false,
+        { ...(opts || {}), noBand: true });
+      /* If the ground is still busy — the page was still
+       * moving when it was weighed — weigh again, a breath
+       * apart, up to twice more, before letting the stand
+       * be. */
+      if (settled.score > CALM_EPS && (tries || 0) < 2) reweigh(roam, opts, guard, (tries || 0) + 1);
+    }, tries ? 900 : 1100);
+  }
+
+  function placeRoam(roam, point, instant, opts) {
+    placeBox(roam, roamBox(roam, point, opts), instant);
   }
 
   /* A stage point, in fractions of the screen, for a stop
@@ -617,6 +879,7 @@
 
     async function show(i) {
       const token = ++walkToken;
+      tourScrollUntil = Date.now() + 1500; // the walk's own scrolling, from the first beat
       at = i;
       const stop = stops[i];
       roam.figureBtn.className = "spark-roam-figure anim-" + stop.anim;
@@ -667,19 +930,39 @@
           const cyPref = above ? r.top - 96 : r.bottom + 96;
           const cyAlt = above ? r.bottom + 96 : r.top - 96;
           const rects = busyRects();
-          const sPref = calmScore(roamBox(roam, { x: cx, y: cyPref }, { floor: vh - 88 }), rects);
-          const sAlt = calmScore(roamBox(roam, { x: cx, y: cyAlt }, { floor: vh - 88 }), rects);
+          const tpl = speechTemplate(roam);
+          const scoreAt = (cyv) => Math.min(
+            calmScore(speechBoxes(roam, boxForFlip(roam, { x: cx, y: cyv }, { floor: vh - 88 }, false), tpl), rects),
+            calmScore(speechBoxes(roam, boxForFlip(roam, { x: cx, y: cyv }, { floor: vh - 88 }, true), tpl), rects)
+          );
+          const sPref = scoreAt(cyPref);
+          const sAlt = scoreAt(cyAlt);
           cy = sAlt < sPref * 0.7 ? cyAlt : cyPref;
         }
-        placeRoam(roam, { x: cx, y: cy }, false, { floor: vh - 88 });
+        /* The chosen side is only a heading: the stand itself
+         * is settled on enforced-calm ground near it, so the
+         * words never lie across the thing they name — nor
+         * across its caption, its controls, or its picture.
+         * A target stop never travels wide: its words stay
+         * near the thing they are about. */
+        settleCalm(roam, { x: cx, y: cy }, false, { floor: vh - 88, noWide: true });
+        reweigh(roam, { floor: vh - 88, noWide: true }, () => {
+          if (token !== walkToken || over) return false;
+          tourScrollUntil = Date.now() + 1200; // the re-weigh's own ease is the walk's scrolling
+          return true;
+        });
         spotted = target;
         window.setTimeout(() => { if (spotted === target && !over) target.classList.add("spark-tour-spot"); }, 520);
         tourScrollUntil = Date.now() + 1200;
       } else {
         /* A stage stop: the Spark stands for itself, and
-         * settles on the calmest ground near its mark. */
-        const stand = calmPoint(roam, stop.place || stagePoint(0.5, 0.66), { floor: window.innerHeight - 88 });
-        placeRoam(roam, stand, false, { floor: window.innerHeight - 88 });
+         * settles on enforced-calm ground near its mark. */
+        settleCalm(roam, stop.place || stagePoint(0.5, 0.66), false, { floor: window.innerHeight - 88 });
+        reweigh(roam, { floor: window.innerHeight - 88 }, () => {
+          if (token !== walkToken || over) return false;
+          tourScrollUntil = Date.now() + 1200;
+          return true;
+        });
       }
       await sleep(smooth ? 500 : 40);
       if (token !== walkToken || over) return;
@@ -1049,8 +1332,8 @@
         x: seat.x + (seat.x > window.innerWidth / 2 ? -40 : 40),
         y: seat.y - 168
       };
-      placeRoam(roam, calmPoint(roam, desired, { floor: window.innerHeight - 88 }),
-        false, { floor: window.innerHeight - 88 });
+      settleCalm(roam, desired, false, { floor: window.innerHeight - 88 });
+      reweigh(roam, { floor: window.innerHeight - 88 }, () => !settled);
     }, 60);
   }
 
@@ -1173,7 +1456,8 @@
         placeRoam(roam, desired, false, floorOpts);
         return;
       }
-      placeRoam(roam, calmPoint(roam, desired, floorOpts), false, floorOpts);
+      settleCalm(roam, desired, false, floorOpts);
+      reweigh(roam, floorOpts, () => attendRoam === roam);
     }, 60);
     await ensureVoice();
     if (attendRoam === roam) speak(companion, line);
@@ -1435,6 +1719,17 @@
       roam.textEl.textContent = a.text;
       roam.hintEl.textContent = "Ask me another — or tap me, and I'll go home.";
       showChoices(a.href ? { href: a.href, label: a.label } : null);
+      /* The answer's words are longer or shorter than the
+       * question's: once they are laid in, the stand is
+       * weighed again, so an answer never grows down over
+       * the page's own words. */
+      window.requestAnimationFrame(() => {
+        if (over) return;
+        const r = roam.el.getBoundingClientRect();
+        const fig = figureOffset(roam);
+        settleCalm(roam, { x: r.left + fig.dx, y: r.top + fig.dy }, false,
+          { floor: window.innerHeight - 88, easeMax: 120 });
+      });
       speak(companion, a.text);
     }
 
@@ -1455,7 +1750,9 @@
     showChoices(null);
     armRest();
     /* It comes up from its seat, as on a tour: a short
-     * rise, settled on the calmest ground nearby. */
+     * rise, settled on enforced-calm ground nearby. Its
+     * page ease stays short — a keeper who scrolls far
+     * ends the Ask, and the ease must never read as that. */
     window.setTimeout(() => {
       if (over) return;
       const seat = roam.home || cornerPoint();
@@ -1463,8 +1760,8 @@
         x: seat.x + (seat.x > window.innerWidth / 2 ? -40 : 40),
         y: seat.y - 168
       };
-      placeRoam(roam, calmPoint(roam, desired, { floor: window.innerHeight - 88 }),
-        false, { floor: window.innerHeight - 88 });
+      settleCalm(roam, desired, false, { floor: window.innerHeight - 88, easeMax: 120 });
+      reweigh(roam, { floor: window.innerHeight - 88, easeMax: 120 }, () => !over);
     }, 60);
   }
 

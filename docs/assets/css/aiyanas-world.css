@@ -508,3 +508,34 @@ body[data-mood="berry"] { background: linear-gradient(180deg, #f6e8ff, #ffe0f2 5
 .aiyana-top-picture[hidden],
 .aiyana-favourites[hidden],
 .aiyana-author[hidden] { display: none !important; }
+
+/* ---------- Her Spark's seat ----------
+   Infrastructure, not one of her blocks: the seat is hidden
+   in the page and only her Spark's arrival unhides it, so the
+   page she designed renders exactly as before until her Spark
+   stands. Its life mirrors her dashboard's seat — the figure
+   moves by its gait, and stands still for anyone who asks
+   their device for stillness. */
+.aiyana-spark {
+  margin-top: 1.6rem;
+  border-radius: 1.6rem;
+  padding: 1.6rem 1.4rem 1.7rem;
+  background: #fffaf0;
+  color: #33233d;
+  box-shadow: 0 14px 36px rgba(10, 4, 30, 0.35);
+  text-align: center;
+}
+.aiyana-spark[hidden] { display: none !important; }
+.aiyana-spark-stage { min-height: 7rem; display: flex; align-items: flex-end; justify-content: center; }
+.aiyana-spark-stage svg { width: 7.5rem; height: auto; overflow: visible; }
+.aiyana-spark-stage .spark-figure { animation: aiyana-spark-bob 3.2s ease-in-out infinite alternate; }
+.aiyana-spark-stage[data-gait="hop"] .spark-figure { animation: aiyana-spark-hop 1.6s ease-in-out infinite alternate; }
+.aiyana-spark-stage[data-gait="drift"] .spark-figure { animation: aiyana-spark-drift 5s ease-in-out infinite alternate; }
+@keyframes aiyana-spark-bob { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+@keyframes aiyana-spark-hop { from { transform: translateY(0); } to { transform: translateY(-16px); } }
+@keyframes aiyana-spark-drift { from { transform: translate(-6px, 0) rotate(-2deg); } to { transform: translate(6px, -9px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .aiyana-spark-stage .spark-figure { animation: none; }
+}
+.aiyana-spark-name { font-size: 1.7rem; font-weight: 800; color: #5b2a86; margin: 0.4rem 0 0.2rem; }
+.aiyana-spark-line { font-size: 1.25rem; line-height: 1.45; margin: 0.2rem auto 0; max-width: 34rem; }

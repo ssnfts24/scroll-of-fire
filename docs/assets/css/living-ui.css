@@ -287,7 +287,7 @@ body.living-ui main > section.lui-reveal-pending {
   .living-nav-inner {
     padding: 0 0.6rem;
     gap: 0.4rem;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
   }
 
   /* On a phone the brand rests as its mark alone (the name stays in
@@ -307,15 +307,57 @@ body.living-ui main > section.lui-reveal-pending {
     padding: 0.45rem 0.6rem;
     font-size: 0.9rem;
   }
+
+  /* The fit-whole re-set (Aaron, Nov 29, 2026): at 390px the
+   * nine labels totalled 712px (925px at font 1.3) inside a
+   * 208px scrolling window beside the Share button, whose edge
+   * cut "Companions" mid-word. Markup and anchors unchanged;
+   * at phone width the links wrap whole on their own rows in
+   * the same bar — brand + Share keep the top row, nothing cut,
+   * nothing scrolls sideways. The bar grows taller: the honest
+   * price of whole labels, paid identically on every page. */
+  /* (Specificity raised on purpose: social-bridge.css zeroes
+   * the in-bar bridge's margins at (0,2,0), later in the
+   * cascade — at phone width the re-set needs the auto margin
+   * to stand, so this rule speaks at (0,4,0).) */
+  .living-nav .living-nav-inner > .social-bridge.social-bridge-in-bar {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .living-nav-links {
+    order: 3;
+    flex: 1 1 100%;
+    margin-left: 0;
+    overflow-x: visible;
+    flex-wrap: wrap;
+  }
+
+  /* The wrapped bar is taller than the one-row 45px the legacy
+   * mobile panel subtracts; name the common case (two link
+   * rows). At the largest font scales the bar wraps a third
+   * row and the legacy panel ends a little early — cosmetic,
+   * and named here rather than hidden. */
+  :root {
+    --living-nav-h: 133px;
+  }
 }
 
-/* The one travel bar: a single slim row, sticky at the top, that
- * never wraps into a second row and never covers the page — content
- * flows beneath it in normal order, and the room links scroll
- * sideways inside the bar on a narrow screen. */
+/* The one travel bar: a slim sticky bar at the top that never
+ * covers the page — content flows beneath it in normal order.
+ * Above phone width it stands as a single row, the room links
+ * scrolling sideways inside it on a narrow screen; at phone
+ * width the fit-whole re-set above wraps the links whole
+ * instead (Nov 29, 2026). */
 .travel-bar .living-nav-inner {
   flex-wrap: nowrap;
   align-items: center;
+}
+
+@media (max-width: 620px) {
+  .travel-bar .living-nav-inner {
+    flex-wrap: wrap;
+  }
 }
 
 .travel-bar .living-nav-links {

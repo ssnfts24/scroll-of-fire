@@ -280,14 +280,32 @@
     left: auto;
     transform: none;
     width: 100%;
-    height: min(76svh, 600px);
+    height: auto;
     margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
   }
 
+  .home-hero .homepage-sphere-frame {
+    flex: 0 0 auto;
+    height: min(76svh, 600px);
+  }
+
+  /* The card docks BELOW the stage (Aaron, Nov 29, 2026: "You
+     can't even see it because of this box"). The caption used to
+     float over the stage's foot, covering two-fifths of the
+     Sphere at phone size — its title, day line, text and all
+     four buttons lying on the globe, with the Spark's seat
+     landing on them in turn. Now the caption stands in flow
+     under the frame, inside the card: the stage above it is
+     wholly the Sphere's, and nothing the caption holds is lost
+     — title, day, text and buttons all stand, one short scroll
+     below the instrument. The stage keeps its full standing
+     height; the card grows to hold both. */
   .home-hero .hero-image-caption {
-    right: 0.6rem;
-    left: 0.6rem;
-    bottom: 0.6rem;
+    position: static;
     width: auto;
+    margin-top: 0.6rem;
+    border-radius: 20px;
   }
 }

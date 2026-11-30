@@ -43,7 +43,7 @@
   <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
   <link rel="stylesheet" href="assets/css/codex.css">
   <link rel="stylesheet" href="assets/css/navigation.css">
-  <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b752&r=20260820-b758&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified&s=20261127-stagefit">
+  <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b752&r=20260820-b758&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified&h=20261129-uncovered&s=20261127-stagefit">
   <link rel="stylesheet" href="assets/css/living-time-sphere-app.css?v=20261118-b761-fixes">
   <link rel="stylesheet" href="assets/css/sphere-app-mode.css?v=20261123-gated">
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261118-3">
@@ -268,7 +268,7 @@
    <script defer src="assets/js/sphere/living-time-sphere-connections.js?v=20260815-6"></script>
    <script defer src="assets/js/sphere/living-time-sphere-sky.js?v=20261117-b761-rework"></script>
    <script defer src="assets/js/sphere/living-time-sphere-label-placement.js?v=20261118-r2"></script>
-   <script defer src="assets/js/sphere/living-time-sphere-quality-governor.js?v=20261118-r2"></script>
+   <script defer src="assets/js/sphere/living-time-sphere-quality-governor.js?v=20261118-r2&p4=20261129-cadence"></script>
    <script defer src="assets/js/sphere/living-time-sphere-options.js?v=20261118-r2"></script>
    <script defer src="assets/js/sphere/living-time-sphere-renderer-svg.js?v=20261117-b761-rework"></script>
    <script defer src="assets/js/sphere/living-time-sphere-renderer-canvas.js"></script>
@@ -295,16 +295,30 @@
    <script defer src="assets/js/sphere/living-time-sphere-today.js"></script>
    <script defer src="assets/js/sphere/living-time-sphere-ui.js?v=20260819-b752&r=20260820-b757&a=20260820-b7585v3-auto"></script>
    <script defer src="assets/js/sphere/living-time-sphere-app-shell.js?v=20261118-b761-fixes"></script>
-   <script defer src="assets/js/sphere-app-mode.js?v=20261123-gated"></script>
+   <script defer src="assets/js/sphere-app-mode.js?v=20261129-stagecolumn"></script>
    <!-- Sphere deepening (overlay only): the Spark companion's
         presence and its Sphere layer. The Sphere engine is
         untouched; the Spark travels as its own layer over the page
         and drives only the page's public controls. (Pronoun sweep
         completed in the Sphere page rebuild, Nov 20, 2026: Sparks
-        are named, never "she/her".) -->
-   <script defer src="assets/js/spark-companion.js?v=20261118-3"></script>
-   <script src="assets/js/spark-3d.js?v=20261119-1"></script>
-   <script defer src="assets/js/spark-presence.js?v=20261118-3"></script>
+        are named, never "she/her".)
+        Online Sphere performance pass (Nov 29, 2026): the Spark
+        family — companion core, the 3D figure, presence, the
+        Sphere Spark and the app bridge — joins the late set, in
+        this same order, so the Sphere's first frame no longer
+        waits behind ≈448 KB of overlay. Nothing is removed: the
+        late loader at the end of the body loads them, in document
+        order, once the first frame has landed, and each module
+        is late-safe (readyState-guarded or a pure API). Two
+        things stay at boot on purpose: sphere-companion-layer,
+        which must evaluate before the instrument mounts to set
+        the page's midnight day-boundary reading (Nov 26, 2026),
+        and spark-schedule-core, the schedule plane's core.
+        spark-3d also stops being the page's only parser-blocking
+        script by this move. -->
+   <script data-sphere-late data-src="assets/js/spark-companion.js?v=20261118-3"></script>
+   <script data-sphere-late data-src="assets/js/spark-3d.js?v=20261119-1"></script>
+   <script data-sphere-late data-src="assets/js/spark-presence.js?v=20261118-3"></script>
    <script defer src="assets/js/sphere-companion-layer.js?v=20261127-2"></script>
    <!-- Sphere R3 Wave 1 — the Day World: an overlay layer beside the
         instrument (links and tags only; no protected file is touched).
@@ -351,8 +365,14 @@
    <script data-sphere-late data-src="assets/js/sphere-rebuild.js?v=20261120-1"></script>
    <script data-sphere-late data-src="assets/js/sphere-armillary.js?v=20261120-2"></script>
    <script defer src="assets/js/spark-schedule-core.js?v=20261124-2"></script>
-   <script defer src="assets/js/sphere-spark.js?v=20261127-1"></script>
-   <script defer src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
+   <!-- Online Sphere performance pass (Nov 29, 2026): the Sphere
+        Spark and the app bridge join the late set with the rest
+        of the Spark family (see the companion block above). The
+        bridge's question is a post-arrival question by design,
+        and the Sphere Spark boots on readyState, so both stand
+        up the moment the late loader reaches them. -->
+   <script data-sphere-late data-src="assets/js/sphere-spark.js?v=20261127-1"></script>
+   <script data-sphere-late data-src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
    <script data-sphere-late data-src="assets/js/pattern-quests.js?v=20261123-1"></script>
   <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261127-1"></script>
    <script defer>

@@ -13,24 +13,49 @@
 /* account page. The values are the roam's values, so a keeper        */
 /* meets one voice in one dress on every surface. Words are never     */
 /* changed by this file — styling only.                               */
+/*                                                                    */
+/* Strengthened the same evening (Aaron, Nov 29, 2026, over his       */
+/* phone photographs of the roam's words lying across the rooms'      */
+/* own text): the pool and type here step up WITH the roam's —        */
+/* denser pool, a touch larger and heavier type — and the standing    */
+/* speech gains the pool it never had, so no surface keeps the        */
+/* weaker dress. Still no box, no border: only shadow.                */
 /* ------------------------------------------------------------------ */
 
 .spark-says-who {
   margin: 0 0 2px;
   color: #f3c97a;
   font-weight: 700;
-  font-size: 1.07rem;
+  font-size: 1.13rem;
 }
 
 .spark-says {
+  position: relative;
+  z-index: 0;
   margin: 0;
   color: #f4f1e8;
-  font-size: 1.04rem;
-  font-weight: 500;
+  font-size: 1.1rem;
+  font-weight: 600;
   font-style: normal;
-  line-height: 1.58;
+  line-height: 1.64;
   text-shadow:
-    0 1px 8px rgba(5, 8, 16, 0.95),
-    0 0 3px rgba(5, 8, 16, 0.95),
-    0 2px 22px rgba(5, 8, 16, 0.85);
+    0 1px 8px rgba(5, 8, 16, 0.97),
+    0 0 4px rgba(5, 8, 16, 0.97),
+    0 0 14px rgba(5, 8, 16, 0.9),
+    0 2px 26px rgba(5, 8, 16, 0.88);
+}
+
+/* The pool under the standing words: the roam's pool,
+ * sized to a standing line — soft-edged, borderless, its
+ * fade completing beyond the words. */
+.spark-says::before {
+  content: "";
+  position: absolute;
+  inset: -16px -24px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 63% 60% at 50% 52%,
+    rgba(3, 5, 10, 0.94) 0%, rgba(3, 5, 10, 0.9) 46%,
+    rgba(3, 5, 10, 0.62) 70%, rgba(3, 5, 10, 0) 88%);
+  pointer-events: none;
 }

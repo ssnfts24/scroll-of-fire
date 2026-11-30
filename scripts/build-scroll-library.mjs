@@ -235,7 +235,7 @@ const homepage = `<!doctype html>
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="assets/library.css">
   <link rel="stylesheet" href="../assets/css/codex.css">
-  <link rel="stylesheet" href="../assets/css/living-ui.css?v=20261117-1">
+  <link rel="stylesheet" href="../assets/css/living-ui.css?v=20261129-navfit">
   <script defer src="../assets/js/site.js"></script>
   <script defer src="assets/library.js"></script>
   <script defer src="assets/shelf-loader.js"></script>
@@ -381,7 +381,7 @@ const reader = `<!doctype html>
   <link rel="apple-touch-icon" href="../assets/img/shared/branding/favicon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="assets/library.css">
-  <link rel="stylesheet" href="../assets/css/living-ui.css?v=20261117-1">
+  <link rel="stylesheet" href="../assets/css/living-ui.css?v=20261129-navfit">
   <script defer src="../assets/js/site.js"></script>
   <script defer src="assets/search-normalize.js"></script>
   <script defer src="assets/reader.js"></script>
@@ -460,7 +460,7 @@ function toolPage({ file, title, description, bodyClass, current, intro, body, s
   <link rel="apple-touch-icon" href="../assets/img/shared/branding/favicon.png">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="stylesheet" href="assets/library.css">
-  <link rel="stylesheet" href="../assets/css/living-ui.css?v=20261117-1">
+  <link rel="stylesheet" href="../assets/css/living-ui.css?v=20261129-navfit">
   <script defer src="../assets/js/site.js"></script>
   <script defer src="assets/search-normalize.js"></script>
   <script defer src="assets/scroll-common.js"></script>

@@ -46,8 +46,8 @@ test("the mechanics: a tap on the Spark goes on, the count is spoken, the page s
   assert.match(INTRO, /Tap me to go on · \$\{i \+ 1\} of \$\{stops\.length\}/, "one clear step at a time, counted");
   assert.match(INTRO, /target\.scrollIntoView\(\{ behavior: smooth \? "smooth" : "auto", block: "center" \}\)/,
     "the page travels to what the Spark shows");
-  assert.match(INTRO, /roam\.textEl\.textContent = stop\.text;[\s\S]{0,3600}placeRoam/,
-    "the words are set before the stand is measured, so the stand fits the words");
+  assert.match(INTRO, /roam\.textEl\.textContent = stop\.text;[\s\S]{0,3600}settleCalm/,
+    "the words are set before the stand is measured and settled, so the stand fits the words (settleCalm since the readability pass, Nov 29, 2026)");
 });
 
 test("what the Spark can do is plain, and only promised where it exists", () => {

@@ -33,7 +33,7 @@
  */
 
 import {
-  NOT_CONNECTED_WORDS, SHOP_ENV, createShopCheckout,
+  NOT_CONNECTED_WORDS, PREVIEW_WORDS, SHOP_ENV, createShopCheckout,
   orderFromCheckoutCompleted, shopConfig, verifyWebhook,
 } from "./lib/shop-core.mjs";
 import {
@@ -66,7 +66,11 @@ export default async function handler(req) {
       ok: true, charging: config.charging,
       stripe: { connected: config.connected, webhook: config.webhook },
       items: config.items,
-      ...(config.charging ? {} : { words: NOT_CONNECTED_WORDS }),
+      context: config.context,
+      preview: config.preview,
+      ...(config.charging ? {} : {
+        words: config.preview ? PREVIEW_WORDS : NOT_CONNECTED_WORDS,
+      }),
     });
   }
   if (req.method !== "POST") return json({ ok: false }, 405);

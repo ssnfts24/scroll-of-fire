@@ -963,7 +963,10 @@ test("install UI never captures the browser prompt — guidance points at the br
   assert.equal(harness.nodes.installApp.disabled, false);
   assert.match(harness.nodes.installStateNote.textContent, /never pops an install offer/);
   assert.equal(harness.nodes.installedStatus.textContent, "Install from Chrome's menu");
-  assert.equal(harness.nodes.beforeInstallPromptStatus.textContent, "Never captured — by design");
+  /* Wording updated Nov 29, 2026 (online perf pass, item G): the
+   * event is now declined site-wide by site.js, so the diagnostic
+   * says exactly that instead of "never captured". */
+  assert.equal(harness.nodes.beforeInstallPromptStatus.textContent, "Declined site-wide — by design");
   assert.equal(harness.nodes.serviceWorkerRegistrations.textContent, "1");
   harness.nodes.installApp.click();
   await harness.flush();

@@ -162,24 +162,41 @@ test("r2 governor: tiers shed in order — clouds, pixel ratio, labels/effects",
   assert.ok(tiers[1].semanticScale === 1 && tiers[2].semanticScale === 1);
 });
 
+/*
+ * Reconciled Nov 29, 2026 (online Sphere performance pass,
+ * item (c)): the governor now judges each frame's EXCESS over
+ * the stream's own adopted cadence, ported from the app-carried
+ * copy proven in the Living Day redo. A uniform slow stream is
+ * an intentional cap (the loop caps at 50 / 33.3 / 16.7 ms by
+ * preset), not overload — the three tests below were rewritten
+ * to that contract: caps hold their tier, genuine overload
+ * (jitter sustained above cadence) sheds stepwise, recovery
+ * still needs consecutive good windows. The cadence contract
+ * itself is pinned in tests/sphere-governor-cadence.test.js.
+ */
+let govSeed = 42;
+const govRnd = () => (govSeed = (govSeed * 1103515245 + 12345)
+  % 2147483648) / 2147483648;
+const govJitter = (mean, cv, n) => Array.from(
+  { length: n }, () => Math.max(4, mean * (1 + (govRnd() * 2 - 1) * cv)));
+const govSteady = (ms, n) => Array.from({ length: n }, () => ms);
+
 test("r2 governor: sustained slow frames shed tiers stepwise", () => {
+  // A metronomic 30 ms stream is the 30 fps cap: adopted as the
+  // cadence, it sheds nothing (the defect this pass fixed).
+  const capped = governorModule.createGovernor();
+  for (const ms of govSteady(33.3, 300)) capped.sampleFrame(ms);
+  assert.equal(capped.tier(), 0);
+  // Genuine overload — jitter sustained above the 60 Hz cadence —
+  // sheds stepwise to the floor and never past it.
   const gov = governorModule.createGovernor();
-  const feed = (ms, frames) => {
-    let last = null;
-    for (let i = 0; i < frames; i += 1) last = gov.sampleFrame(ms);
-    return last;
-  };
-  // One evaluation window = 1500ms of accumulated frame time:
-  // 50 frames at 30ms. Feed 55 to close each window with margin.
-  assert.equal(gov.tier(), 0);
-  feed(30, 55);
-  assert.equal(gov.tier(), 1);
-  feed(30, 55);
-  assert.equal(gov.tier(), 2);
-  feed(30, 55);
-  assert.equal(gov.tier(), 3);
-  feed(30, 110);
-  assert.equal(gov.tier(), 3); // never sheds past the floor
+  const seen = new Set([0]);
+  for (const ms of govJitter(40, 0.35, 1600)) {
+    const s = gov.sampleFrame(ms);
+    if (s.changed) seen.add(gov.tier());
+  }
+  assert.equal(gov.tier(), 3); // reaches the floor under overload
+  assert.ok(seen.has(1) && seen.has(2), "sheds stepwise, not in one jump");
 });
 
 test("r2 governor: windows close on frame time, not frame count", () => {
@@ -192,23 +209,26 @@ test("r2 governor: windows close on frame time, not frame count", () => {
 
 test("r2 governor: recovery needs consecutive good windows (hysteresis)", () => {
   const gov = governorModule.createGovernor();
-  for (let i = 0; i < 160; i += 1) gov.sampleFrame(30);
-  assert.equal(gov.tier(), 3);
-  // At 10ms per frame a window needs 150 frames.
-  for (let i = 0; i < 155; i += 1) gov.sampleFrame(10);
-  assert.equal(gov.tier(), 3); // one good window is not enough
-  for (let i = 0; i < 155; i += 1) gov.sampleFrame(10);
-  assert.equal(gov.tier(), 2); // two in a row restore one tier
+  for (const ms of govJitter(40, 0.35, 750)) gov.sampleFrame(ms);
+  assert.ok(gov.tier() >= 2);
+  const shedTier = gov.tier();
+  // A short run of perfect frames does not restore anything:
+  // restore takes consecutive good windows, one tier at a time.
+  for (const ms of govSteady(16.7, 100)) gov.sampleFrame(ms);
+  assert.equal(gov.tier(), shedTier);
+  // A sustained recovery earns every tier back.
+  for (const ms of govSteady(16.7, 1800)) gov.sampleFrame(ms);
+  assert.equal(gov.tier(), 0);
 });
 
 test("r2 governor: changed flag fires only on the transition sample", () => {
   const gov = governorModule.createGovernor();
   let changes = 0;
-  for (let i = 0; i < 50; i += 1) {
-    if (gov.sampleFrame(30).changed) changes += 1;
+  for (const ms of govJitter(40, 0.35, 750)) {
+    if (gov.sampleFrame(ms).changed) changes += 1;
   }
-  assert.equal(changes, 1);
-  assert.equal(gov.tier(), 1);
+  assert.ok(gov.tier() >= 2);
+  assert.equal(changes, gov.tier()); // one flag per tier step, no repeats
 });
 
 test("r2 governor: disabled singleton reports full quality", () => {

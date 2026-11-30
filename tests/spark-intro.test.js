@@ -324,6 +324,10 @@ test("the Spark rises from its own seat, and its words stand in a pool of shadow
   assert.match(intro, /function busyRects/, "the page's own words are weighed");
   assert.match(intro, /function calmPoint/, "the Spark settles on the calmest ground nearby");
   assert.match(intro, /function calmScore/, "a stand is scored by the words it would cover");
+  assert.match(intro, /BUSY_CTRL_SEL = "button, a, input, select, textarea/, "controls are weighed as ground the speech must not cover (Nov 29, 2026)");
+  assert.match(intro, /BUSY_MEDIA_SEL = "img, video, figure, canvas"/, "pictures are weighed too — the chapter tour once printed across the episode's image");
+  assert.match(intro, /function settleCalm/, "the settle is enforced: ring search, page ease, clear band, wide travel — never straight over text");
+  assert.match(intro, /function reweigh/, "the stand is weighed again once the page has finished moving");
   assert.match(intro, /function figureOffset/, "the figure is landed by measurement, not by a reckoning that sinks as its words arrive");
   assert.match(intro, /roam\.home = cornerPoint\(\)/, "the seat it left is remembered — home is where the keeper saw it leave from");
   assert.match(introCss, /\.spark-roam-speech::before \{[^}]*radial-gradient/,

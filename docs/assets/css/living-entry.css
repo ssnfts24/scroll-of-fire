@@ -534,6 +534,15 @@ body.le-lock {
   transform: translateY(26px);
 }
 
+/* Snapped whole by living-entry.js's sweep when the
+ * reader reaches a section still mid-fade: the fade is
+ * for sections arriving gently, never a veil over the
+ * one being read (Nov 29, 2026). */
+#main > section.le-reveal-instant,
+#main > .le-path-lead.le-reveal-instant {
+  transition: none;
+}
+
 /* ------------------------------------------------------------------ */
 /* 7. The witness line — the hero keeps moving, calmly                 */
 /*                                                                     */

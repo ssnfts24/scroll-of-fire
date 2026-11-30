@@ -82,6 +82,38 @@ export const NOT_CONNECTED_WORDS =
   "himself, in his own name, when he chooses — until then no " +
   "payment can be taken and no tier is sold.";
 
+/** THE CONTEXT LAW (Nov 29, 2026 — Aaron's A16, on the
+ *  PR #418 deploy preview: the till read "purchases
+ *  unavailable" on a copy of the site that could never
+ *  sell, in words claiming Stripe was not connected
+ *  while production stood lit). Netlify names the
+ *  context a function runs in — "production",
+ *  "deploy-preview", "branch-deploy", "dev" — in
+ *  CONTEXT. Only production may ever charge: a preview
+ *  is a copy for looking, and it must never be able to
+ *  take a real payment, whatever keys its environment
+ *  happens to share with production (the preview's
+ *  probe read the production secret key standing in
+ *  its context; only the webhook secrets' Production
+ *  scoping stood between it and a live till). An absent
+ *  CONTEXT is the local/test shape and reads as
+ *  production, as it always has. */
+export function deployContext(env) {
+  return typeof env.CONTEXT === "string" && env.CONTEXT.length > 0
+    ? env.CONTEXT
+    : "production";
+}
+export function isProductionContext(env) {
+  return deployContext(env) === "production";
+}
+
+/** Said plainly wherever a charging path is asked for
+ *  on a copy of the site that is not the live one. */
+export const PREVIEW_WORDS =
+  "This is a preview copy of the site, not the live one. " +
+  "Buying only ever happens on the live site — " +
+  "codexofreality.org — so no payment can be taken here.";
+
 /** The one grant shape, field-for-field with the app's
  *  TierLedger.GRANT_FIELDS. */
 export const GRANT_FIELDS = [
@@ -122,13 +154,19 @@ export function stripeConfig(env, webhookSecretName = STRIPE_ENV.webhookSecret) 
     connected: present(STRIPE_ENV.priceConnected),
     "agent-hosted": present(STRIPE_ENV.priceAgentHosted),
   };
-  const charging = connected && webhook
+  const context = deployContext(env);
+  const preview = context !== "production";
+  /* The context law stands over the whole-road rule: off
+   * production the till is dark even when every piece of
+   * the road stands in the copy's environment. */
+  const charging = !preview && connected && webhook
     && prices.connected && prices["agent-hosted"];
   const darkReason = charging ? null
+    : preview ? "preview-context"
     : !connected ? "stripe-not-connected"
     : !webhook ? "stripe-webhook-not-set"
     : "stripe-price-not-set";
-  return { connected, webhook, prices, charging, darkReason };
+  return { connected, webhook, prices, charging, darkReason, context, preview };
 }
 
 function refuse(reason) {
@@ -149,6 +187,9 @@ export async function createCheckoutSession({
   env, transport, keeper, tier, capMicroUsd, successUrl, cancelUrl,
 }) {
   const config = stripeConfig(env);
+  if (config.preview) {
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
   if (!config.connected) return refuse("stripe-not-connected");
   if (!(tier in CHARGEABLE_TIERS)) {
     return { ok: false, reason: "tier-never-sold",
