@@ -695,7 +695,7 @@
     },
     {
       "path": "docs/assets/data/codex-updates.json",
-      "sha256": "13d71c2cc4b78219156d34570834ebbd1400ca73f9afd0c411658db6d3797a5a",
+      "sha256": "8f28f854484a18318855189d383c3c33429c58671bf773505be66fd7a30e6a12",
       "publicUrl": "https://codexofreality.org/assets/data/codex-updates.json",
       "status": "operational"
     },
@@ -755,7 +755,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "a1b57dc8a4851efa28227c7278c4df13d85d06a648d2416bcb4380522acd6e0b",
+      "sha256": "19c39030bba2285ff7c0bce541529c9ad6cabcdcb53a50a571da29763c12b8e4",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -4637,13 +4637,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "92aac0d14cfdafce19118c65029c3a72b5c5416b2ff29362821780fca69df968",
+      "sha256": "0f656547d4ac43f9a2ffffcbabd13c30c0a21354e2c1a1f38b9927103060575b",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "d2d6cc15d8fa1d3480955876ea747376d2aba6e5e89f0150c18a81a96f5e00d1",
+      "sha256": "ab20071dbb05458c66891cd0c65189b7c8d28b64c0d55a2ecc456d4725b414db",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -4835,7 +4835,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "5fd0968597c6cfb26cd8ab3681dcf5f3e57b15ee9586406dd3c7709cb810f685",
+      "sha256": "a2d24903dbe50460ec29374dcaa36625325c0b194798b7503ef6d9850eaa0494",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -11639,7 +11639,7 @@
     },
     {
       "path": "docs/witness.html",
-      "sha256": "1d1d1c162b251edc5ea75d04aa2065fd272a452fb70ca88c3d61799d76ddc326",
+      "sha256": "fa34760c27b95aa5247afcf4c83e26ee174b17b9d9a128979e1b7f281d35bffe",
       "publicUrl": "https://codexofreality.org/witness.html",
       "status": "operational"
     },
