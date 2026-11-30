@@ -1903,6 +1903,7 @@
      * returns, the remembered stand is restored. */
     const vv = window.visualViewport || null;
     let pinRaf = 0;
+    let pinTimers = [];
     function visibleBox() {
       if (vv) {
         return {
@@ -1914,7 +1915,10 @@
       return { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight, height: window.innerHeight };
     }
     function currentTranslate() {
-      const m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(roam.el.style.transform || "");
+      const s = roam.el.style.transform || "";
+      let m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(s);
+      if (m) return { x: parseFloat(m[1]), y: parseFloat(m[2]) };
+      m = /matrix\([^,]+,[^,]+,[^,]+,[^,]+,\s*(-?[\d.]+),\s*(-?[\d.]+)\)/.exec(s);
       return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 0, y: 0 };
     }
     function pinToView() {
@@ -1929,6 +1933,7 @@
          * give the words their full measure again. */
         try { window.sessionStorage.removeItem("sof.spark.kbstand"); } catch { /* rests */ }
         roam.textEl.style.maxHeight = "";
+        if (roam.choicesEl) roam.choicesEl.style.maxHeight = "";
         if (kbStand) roam.el.style.transform = kbStand;
         return;
       }
@@ -1937,13 +1942,39 @@
       if (shrunk && !kbStand) {
         try { window.sessionStorage.setItem("sof.spark.kbstand", roam.el.style.transform || ""); } catch { /* rests */ }
       }
+      /* A weighed stand glides for a second after it is
+       * set, and a pin measured mid-glide corrects the
+       * stand the Spark is passing through — then the
+       * glide carries it on to the weighed stand, out of
+       * the visible screen again. Freeze the glide where
+       * the cluster truly stands (its computed transform)
+       * before measuring, so one pin lands exact and the
+       * weighed stand cannot sail past it. */
+      const cs = window.getComputedStyle(roam.el).transform;
+      if (cs && cs !== "none") {
+        roam.el.classList.add("no-glide");
+        roam.el.style.transform = cs;
+        void roam.el.offsetWidth;
+        roam.el.classList.remove("no-glide");
+        r = roam.el.getBoundingClientRect();
+      }
       const avail = vis.height - 20;
       if (r.height > avail) {
         const textRoom = Math.max(64, avail - (r.height - roam.textEl.offsetHeight));
         roam.textEl.style.maxHeight = textRoom + "px";
         r = roam.el.getBoundingClientRect();
+        if (r.height > avail && roam.choicesEl && !roam.choicesEl.hidden && roam.choicesEl.offsetHeight) {
+          /* Still too tall: the questions' measure gives
+           * next — they scroll inside themselves, like
+           * the answer's words do — before the figure or
+           * the typing line ever leaves the screen. */
+          const choiceRoom = Math.max(72, avail - (r.height - roam.choicesEl.offsetHeight));
+          roam.choicesEl.style.maxHeight = choiceRoom + "px";
+          r = roam.el.getBoundingClientRect();
+        }
       } else if (!shrunk) {
         roam.textEl.style.maxHeight = "";
+        if (roam.choicesEl) roam.choicesEl.style.maxHeight = "";
       }
       let dx = 0;
       let dy = 0;
@@ -1962,6 +1993,21 @@
     function onVvChange() {
       if (pinRaf || over) return;
       pinRaf = window.requestAnimationFrame(() => { pinRaf = 0; pinToView(); });
+      pinWatch();
+    }
+    /* The pin keeps the last word. The Ask's own weighs
+     * land after a pin — its re-weigh breathes at 1100
+     * and 900ms, and a weighed stand glides for a second
+     * after that — and they weigh the page's ground, not
+     * the keyboard's. So every stir of the viewport arms
+     * a short watch of re-pins that outlasts them: while
+     * the Ask stands, the final say on where the cluster
+     * stands is always the visible screen's. */
+    function pinWatch() {
+      for (const t of pinTimers) window.clearTimeout(t);
+      if (over) return;
+      pinTimers = [450, 1250, 2150, 3050].map((ms) =>
+        window.setTimeout(() => { if (!over) pinToView(); }, ms));
     }
     if (vv) {
       vv.addEventListener("resize", onVvChange);
@@ -1991,8 +2037,10 @@
       }
       window.removeEventListener("resize", onVvChange);
       if (pinRaf) window.cancelAnimationFrame(pinRaf);
+      for (const t of pinTimers) window.clearTimeout(t);
       try { window.sessionStorage.removeItem("sof.spark.kbstand"); } catch { /* rests */ }
       roam.textEl.style.maxHeight = "";
+      if (roam.choicesEl) roam.choicesEl.style.maxHeight = "";
       sendHome(roam);
     }
 
@@ -2291,6 +2339,7 @@
         settleCalm(roam, { x: r.left + fig.dx, y: r.top + fig.dy }, false,
           { floor: window.innerHeight - 88, easeMax: 120 });
         pinToView();
+        pinWatch();
       });
       speak(companion, a.text);
     }
@@ -2331,6 +2380,7 @@
       settleCalm(roam, desired, false, { floor: window.innerHeight - 88, easeMax: 120 });
       reweigh(roam, { floor: window.innerHeight - 88, easeMax: 120 }, () => !over);
       pinToView();
+      pinWatch();
     }, 60);
   }
 
