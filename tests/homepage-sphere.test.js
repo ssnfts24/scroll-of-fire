@@ -1060,6 +1060,34 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesBetterment = changed.has(
     "tests/sphere-betterment-2026-11-30.test.js"
   );
+  /*
+   * Equinox Made Better declaration (Nov 30, 2026 — Aaron's
+   * delegation of Nov 30, 2026, 09:19 PST: "Do what's best with
+   * the equinox. You can make the way better."). The equinox stops
+   * living on a copied table: a sibling module computes all four
+   * crossings of the year — both equinoxes and both solstices —
+   * astronomically, for any year, and the layered years module
+   * threads each crossing's true Pattern coordinate through the
+   * standing shells and names a crossing day in plain words in the
+   * day room. This change set declares itself by carrying its
+   * signature file (the crossings module, which lives outside the
+   * protected directories and reaches the scene only through the
+   * layered years extension — never forking geometry, rendering,
+   * camera, motion, selection, label, or calendar code), and its
+   * declared set names exactly one protected path: the Sphere
+   * page, changed by exactly two insertions — one defer script tag
+   * beside the layered years tag (whose cache stamp moves with the
+   * follow-on), and one hidden line in the Selected day room under
+   * the Day Desk grid. The 14 table records stay in place as the
+   * validation set. Every other protected path still fails this
+   * test loudly.
+   */
+  const equinoxBetterDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesEquinoxBetter = changed.has(
+    "docs/assets/js/sphere-crossings.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1086,7 +1114,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)) ||
         (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)) ||
         (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)) ||
-        (carriesBetterment && bettermentDeclaredProtected.has(file)),
+        (carriesBetterment && bettermentDeclaredProtected.has(file)) ||
+        (carriesEquinoxBetter && equinoxBetterDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
