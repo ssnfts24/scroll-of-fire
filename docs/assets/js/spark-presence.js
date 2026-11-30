@@ -2844,6 +2844,23 @@
           if (out.length >= 600) return out;
         }
       }
+      /* The Spark's own doors are ground the name must
+       * never cover either: a name standing across the
+       * Ask or Tour word swallows the keeper's tap and
+       * leaves them no way in (found on the Garden, where
+       * the resting stand's name lay exactly over the Ask
+       * launcher). A covered door is worse than shaded
+       * words — the pool carries shaded reading, but no
+       * pool makes a covered button tappable — so the
+       * doors are weighed fourfold, like ground off the
+       * screen, in nameCover. */
+      for (const el of document.querySelectorAll(".spark-ask-launcher, .spark-tour-launcher")) {
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) continue;
+        if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
+        out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, control: true });
+        if (out.length >= 600) return out;
+      }
       return out;
     }
     function nameCover(rect, lines) {
@@ -2851,7 +2868,7 @@
       for (const r of lines) {
         const ox = Math.min(rect.right, r.right) - Math.max(rect.left, r.left);
         const oy = Math.min(rect.bottom, r.bottom) - Math.max(rect.top, r.top);
-        if (ox > 0 && oy > 0) score += ox * oy;
+        if (ox > 0 && oy > 0) score += ox * oy * (r.control ? 4 : 1);
       }
       /* Ground off the screen is no ground at all. */
       const offX = Math.max(0, -rect.left) + Math.max(0, rect.right - window.innerWidth);

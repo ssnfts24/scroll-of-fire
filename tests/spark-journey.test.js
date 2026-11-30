@@ -16,7 +16,7 @@ const presence = read("docs/assets/js/spark-presence.js");
 
 test("the Ask loads the wayfinding lazily and consults it for typed questions", () => {
   assert.match(intro, /spark-knowledge\.js\?v=20261130-1/);
-  assert.match(intro, /spark-wayfinding\.js\?v=20261130-1/);
+  assert.match(intro, /spark-wayfinding\.js\?v=20261130-2/, "the v2 wayfinding carries its own stamp (moved from -1 when the core grew follow-ups and offers)");
   assert.match(intro, /window\.SparkWayfinding\.answer\(question, window\.SparkKnowledge/);
   assert.match(intro, /here: pageKey\(\)/, "the wayfinding is told where the keeper stands");
   assert.match(intro, /today: world\.today/, "and what today is, from the canonical cursor");

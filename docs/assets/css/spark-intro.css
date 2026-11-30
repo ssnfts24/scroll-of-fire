@@ -362,6 +362,19 @@ body.spark-launchers-on {
   padding-bottom: 4.5rem;
 }
 
+/* The seat keeps the same clearance: off the greeting
+ * pages the Spark stands at its corner — this corner —
+ * and left at the corner's own height it stands across
+ * the doors themselves, its name over the Ask word, and
+ * the keeper's tap lands on the Spark instead of the
+ * door (found on the Garden, Nov 30, 2026). While the
+ * dock stands, the seated Spark stands above it by the
+ * tray's own measure. The roam is untouched: it takes
+ * the walker's placement inline when it starts. */
+body.spark-launchers-on .spark-walker {
+  bottom: calc(4.5rem + max(12px, env(safe-area-inset-bottom)));
+}
+
 /* ---- the Tour button: the standing way back in ---- */
 .spark-tour-launcher {
   min-height: 44px;
