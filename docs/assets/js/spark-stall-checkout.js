@@ -368,6 +368,23 @@
   fetch("/.netlify/functions/stall", { headers: { accept: "application/json" } })
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (status) {
+      if (status && status.ok && status.preview) {
+        /* A preview copy must say so plainly (Nov 29,
+         * 2026): the printed standing ("the till is not
+         * open, nothing can be bought yet") reads as a
+         * broken shop on a preview, and the function's
+         * old dark words claimed Stripe was not connected
+         * while the live till stood open. On a preview
+         * the truth is the copy, not the connection. */
+        if (tillPrinted) {
+          tillPrinted.innerHTML = "<strong>This is a preview of " +
+            "the site.</strong> The till is open on the live " +
+            "site — codexofreality.org — and buying lives " +
+            "there. On this preview copy nothing can be " +
+            "bought, and no payment can be taken.";
+        }
+        return;
+      }
       if (!status || !status.ok || !status.charging) return;
       if (tillPrinted) {
         tillPrinted.innerHTML = "<strong>The till is open.</strong> " +

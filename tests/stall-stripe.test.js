@@ -694,3 +694,48 @@ test("a store that fails mid-record heals its index on redelivery", async () => 
   assert.equal(retry.already, true);
   assert.deepEqual(await inner.get("index"), ["cs_test_heal"]);
 });
+
+test("the context law: a preview never charges, even on a full road", async () => {
+  /* Nov 29, 2026 — Aaron's A16 on the PR #418 deploy
+   * preview: the probe there read the production secret
+   * key standing in the preview context (connected)
+   * with no webhook secret, and the till's dark words
+   * claimed Stripe was not connected. The law now: off
+   * production the till is dark BY CONTEXT, however
+   * complete the copy's environment stands, and no
+   * checkout or fulfilment-ask ever reaches Stripe. */
+  const fullRoad = {
+    STRIPE_SECRET_KEY: SECRET, STRIPE_WEBHOOK_SECRET: WHSEC,
+  };
+  for (const context of ["deploy-preview", "branch-deploy", "dev"]) {
+    const config = stallConfig({ ...fullRoad, CONTEXT: context }, catalogue);
+    assert.equal(config.connected, true, context);
+    assert.equal(config.webhook, true, context);
+    assert.equal(config.charging, false, context);
+    assert.equal(config.preview, true, context);
+    assert.equal(config.context, context, context);
+    const out = await createStallCheckout({
+      env: { ...fullRoad, CONTEXT: context },
+      transport: noTransport, catalogue,
+      item: "the-wayfarers-lantern", ...OK_URLS,
+    });
+    assert.equal(out.ok, false, context);
+    assert.equal(out.reason, "preview-context", context);
+    assert.match(out.words, /preview copy of the site/);
+    const fulfil = await fulfilStallOrder({
+      env: { ...fullRoad, CONTEXT: context },
+      transport: noTransport, store: new MemoryOrderStore(),
+      catalogue, sessionId: "cs_test_preview", atIso: "2026-11-29T00:00:00.000Z",
+    });
+    assert.equal(fulfil.ok, false, context);
+    assert.equal(fulfil.reason, "preview-context", context);
+  }
+  /* Production by name, and by absence (the local/test
+   * shape), still lights exactly as before. */
+  const named = stallConfig({ ...fullRoad, CONTEXT: "production" }, catalogue);
+  assert.equal(named.charging, true);
+  assert.equal(named.preview, false);
+  const absent = stallConfig(fullRoad, catalogue);
+  assert.equal(absent.charging, true);
+  assert.equal(absent.context, "production");
+});

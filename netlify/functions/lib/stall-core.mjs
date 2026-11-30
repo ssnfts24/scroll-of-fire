@@ -47,10 +47,11 @@
  */
 
 import {
-  NOT_CONNECTED_WORDS, STRIPE_ENV, verifyWebhook,
+  NOT_CONNECTED_WORDS, PREVIEW_WORDS, STRIPE_ENV, deployContext,
+  verifyWebhook,
 } from "./stripe-core.mjs";
 
-export { NOT_CONNECTED_WORDS, verifyWebhook };
+export { NOT_CONNECTED_WORDS, PREVIEW_WORDS, verifyWebhook };
 
 const present = (env, name) =>
   typeof env[name] === "string" && env[name].length > 0;
@@ -72,12 +73,18 @@ export function stallConfig(env, catalogue) {
   for (const item of items) if (refusalFor(item) === null) sellable++;
   const connected = present(env, STRIPE_ENV.secretKey);
   const webhook = present(env, STRIPE_ENV.webhookSecret);
+  const context = deployContext(env);
+  const preview = context !== "production";
   return {
     connected,
     webhook,
-    charging: connected && webhook,
+    /* The context law (stripe-core) stands over the
+     * whole-road rule: off production, never charging. */
+    charging: connected && webhook && !preview,
     sellable,
     catalogueSize: items.length,
+    context,
+    preview,
   };
 }
 
@@ -254,6 +261,9 @@ export async function createStallCheckout({
   successUrl, cancelUrl, siteOrigin,
 }) {
   const config = stallConfig(env, catalogue);
+  if (config.preview) {
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
   if (!config.connected) return refuse("stripe-not-connected");
   const built = buildSessionForm({
     catalogue, item, items, passport, successUrl, cancelUrl,
@@ -446,6 +456,11 @@ export async function fulfilStallOrder({
   const stored = await readOrder(store, sessionId);
   if (stored) return { ok: true, order: stored, source: "record" };
   const config = stallConfig(env, catalogue);
+  if (config.preview) {
+    /* A preview never asks Stripe about a session and
+     * never writes an order (context law, stripe-core). */
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
   if (!config.connected) return refuse("stripe-not-connected");
   let res = null;
   try {

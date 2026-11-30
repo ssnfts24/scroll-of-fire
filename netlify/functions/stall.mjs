@@ -50,7 +50,7 @@ import {
   orderFromStallCheckoutCompleted, recordOrder, stallConfig,
   verifyWebhook,
 } from "./lib/stall-core.mjs";
-import { NOT_CONNECTED_WORDS } from "./lib/stripe-core.mjs";
+import { NOT_CONNECTED_WORDS, PREVIEW_WORDS } from "./lib/stripe-core.mjs";
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -110,7 +110,11 @@ export default async function handler(req) {
       stripe: { connected: config.connected, webhook: config.webhook },
       sellable: config.sellable,
       catalogueSize: config.catalogueSize,
-      ...(config.charging ? {} : { words: NOT_CONNECTED_WORDS }),
+      context: config.context,
+      preview: config.preview,
+      ...(config.charging ? {} : {
+        words: config.preview ? PREVIEW_WORDS : NOT_CONNECTED_WORDS,
+      }),
     });
   }
   if (req.method !== "POST") return json({ ok: false }, 405);
