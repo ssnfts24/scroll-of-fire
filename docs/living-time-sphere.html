@@ -211,6 +211,45 @@
       }
     }
 
+    // Feel pass (Sphere betterment batch, Nov 30, 2026): the
+    // fetches warm ahead of the execution queue. The phases
+    // execute exactly as they did — serially, in order, each
+    // behind its quiet window — but a script's fetch no longer
+    // waits for the script before it to finish executing: at
+    // schedule time every phase's files are asked for at
+    // prefetch priority, so on a real network the queue drains
+    // at execution speed, not at fetch-plus-execution speed.
+    // Prefetch changes no order and runs nothing.
+    const warmed = new Set();
+    function warmFetches(list) {
+      for (const src of list) {
+        if (warmed.has(src)) continue;
+        warmed.add(src);
+        if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) continue;
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.as = "script";
+        link.href = src;
+        document.head.appendChild(link);
+      }
+    }
+
+    // Feel pass (same batch): a settle wait in place of the
+    // two fixed sleeps between phases. The sleeps gave the
+    // heavy phases a quiet window; on an idle page they were
+    // pure dead time in front of the Calendar's machinery
+    // (900ms + 1100ms, measured standing in the road to
+    // `sof:sphere-deferred-tools-ready`). A settle wait keeps
+    // a short floor so the frame that opened the gate lands,
+    // then waits only while the page is actually busy, capped
+    // at the old sleep's own duration — a busy page waits
+    // exactly as long as it did, an idle page no longer waits
+    // at all beyond the floor.
+    async function waitForSettle(cap) {
+      await new Promise(resolve => setTimeout(resolve, 150));
+      await waitForQuiet(Math.max(0, cap - 150));
+    }
+
     async function loadScripts(list) {
       for (const src of list) {
         if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) continue;
@@ -239,9 +278,9 @@
         new Promise(resolve => setTimeout(resolve, 45000))
       ]);
       // Give the calendar another quiet window before heavy import/runtime code.
-      await new Promise(resolve => setTimeout(resolve, 900));
+      await waitForSettle(900);
       await loadScripts(phaseTwo);
-      await new Promise(resolve => setTimeout(resolve, 1100));
+      await waitForSettle(1100);
       await loadScripts(phaseThree);
       // Scripts loaded after DOMContentLoaded cannot rely on their original
       // one-shot DOMContentLoaded hooks, so explicitly complete their mounts.
@@ -255,6 +294,7 @@
     function scheduleDeferredTools() {
       if (scheduled) return;
       scheduled = true;
+      warmFetches([...phaseOne, ...phaseTwo, ...phaseThree]);
       const start = () => void loadDeferredSphereTools();
       if (typeof requestIdleCallback === "function") {
         requestIdleCallback(start, { timeout: 2600 });
