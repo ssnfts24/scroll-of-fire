@@ -14,7 +14,6 @@
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
       "not-linked-directly-from-homepage": 12,
-      "not-in-sitemap": 1,
       "reachable-only-through-atlas": 1
     }
   },
@@ -20540,7 +20539,7 @@
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "your-circle.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -20549,7 +20548,6 @@
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation",
         "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
