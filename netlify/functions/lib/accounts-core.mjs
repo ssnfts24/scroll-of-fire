@@ -53,7 +53,10 @@
  * The device record is not here and is untouched.
  */
 
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+
+const scryptAsync = promisify(scrypt);
 
 /* ================= canonical form (the bundle's own) ================= */
 
@@ -431,6 +434,156 @@ export function readSession(session, secret, nowMs) {
   return payload;
 }
 
+/* ================= accounts: the password road ================= */
+
+/* Aaron's direction, Nov 30, 2026: "the standard password
+ * protected account is fine. I don't understand how to
+ * sign in or get my account. The passport should still
+ * be an option." So the door gains the familiar road —
+ * an email and a password — beside the link road, and
+ * neither road moves the other.
+ *
+ * The password guards the DOOR only. It is not the
+ * Spark's passport, it never replaces it, and it is
+ * never the Spark's identity (which stays seed-derived
+ * and device-held, §2.2). What is stored is a salted
+ * scrypt hash in a record of its own, keyed by the
+ * account id — the account record itself stays exactly
+ * {id, email, createdAt}, and no hash material is ever
+ * returned by any road.
+ *
+ * The identity law holds untouched: the account id is
+ * the same pure function of the email on every road
+ * (see verifyMagicLink), so a keeper who arrives by
+ * password and a keeper who arrives by link at the same
+ * email are the same account, and the sealed lines'
+ * key — salted from that id with the Spark's seed —
+ * comes out identical either way.
+ *
+ * The link road is the recovery road: a keeper signed
+ * in by link can set a password (setPassword below), so
+ * a forgotten password never strands an account. */
+
+export const PASSWORD_MIN_LENGTH = 8;
+export const SIGNIN_BRAKE_THRESHOLD = 5;
+export const SIGNIN_BRAKE_MS = 15 * 60 * 1000;
+const SCRYPT_KEYLEN = 64;
+
+async function hashPassword(password) {
+  const salt = randomBytes(16).toString("hex");
+  const derived = await scryptAsync(password, salt, SCRYPT_KEYLEN);
+  return { salt, hash: derived.toString("hex") };
+}
+
+async function passwordMatches(password, auth) {
+  const derived = await scryptAsync(password, auth.salt, SCRYPT_KEYLEN);
+  const held = Buffer.from(auth.hash, "hex");
+  return held.length === derived.length && timingSafeEqual(held, derived);
+}
+
+/* Creates an account with a password — the familiar
+ * "Create my account". Refuses plainly: no adult
+ * confirmation (accounts stay adults-only), a malformed
+ * email, a password under the minimum, or an email that
+ * already has an account (that keeper signs in, or
+ * emails themselves a link). On success the keeper is
+ * signed in, with the same session shape the link road
+ * returns. */
+export async function registerWithPassword(store, { email, password, adultConfirmed }, nowMs, sessionSecret) {
+  if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
+  if (adultConfirmed !== true) return { ok: false, reason: "adults-only" };
+  if (typeof email !== "string" || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    return { ok: false, reason: "email-shape" };
+  }
+  if (typeof password !== "string" || password.length < PASSWORD_MIN_LENGTH) {
+    return { ok: false, reason: "password-short" };
+  }
+  const normalized = email.toLowerCase();
+  if (await store.getAccountByEmail(normalized)) {
+    return { ok: false, reason: "account-exists" };
+  }
+  const account = {
+    id: `acct-${sha256Hex(normalized).slice(0, 24)}`,
+    email: normalized,
+    createdAt: new Date(nowMs).toISOString(),
+  };
+  await store.putAccount(account);
+  const { salt, hash } = await hashPassword(password);
+  await store.putPasswordAuth({ accountId: account.id, salt, hash, updatedAt: nowMs });
+  const session = signSession(
+    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
+    sessionSecret);
+  return { ok: true, account, session };
+}
+
+/* One failed sign-in, counted. At the threshold the
+ * email cools for SIGNIN_BRAKE_MS; attempts inside the
+ * window are refused without the password being checked
+ * and without the window growing. The count is held in
+ * the store, per email, whether or not an account
+ * stands at that email — the brake guards the door,
+ * not the account. */
+async function noteSigninFailure(store, email, nowMs) {
+  const guard = (await store.getSigninGuard(email))
+    || { email, fails: 0, lockedUntil: null };
+  const fails = (guard.fails || 0) + 1;
+  if (fails >= SIGNIN_BRAKE_THRESHOLD) {
+    await store.putSigninGuard({ email, fails: 0, lockedUntil: nowMs + SIGNIN_BRAKE_MS });
+  } else {
+    await store.putSigninGuard({ email, fails, lockedUntil: null });
+  }
+}
+
+/* Signs in with email + password. Every failure answers
+ * one plain refusal that does not say which half was
+ * wrong — and the same scrypt work is spent when there
+ * is no account to match, so the door's timing does not
+ * say it either. Success clears the brake count and
+ * returns the same session shape verify returns. */
+export async function signInWithPassword(store, { email, password }, nowMs, sessionSecret) {
+  if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
+  if (typeof email !== "string" || typeof password !== "string") {
+    return { ok: false, reason: "sign-in-failed" };
+  }
+  const normalized = email.toLowerCase();
+  const guard = await store.getSigninGuard(normalized);
+  if (guard && typeof guard.lockedUntil === "number" && nowMs < guard.lockedUntil) {
+    return { ok: false, reason: "sign-in-wait", retryAfterMs: guard.lockedUntil - nowMs };
+  }
+  const account = await store.getAccountByEmail(normalized);
+  const auth = account ? await store.getPasswordAuth(account.id) : null;
+  let matched = false;
+  if (auth) {
+    matched = await passwordMatches(password, auth);
+  } else {
+    await scryptAsync(password, "no-account-at-this-email", SCRYPT_KEYLEN);
+  }
+  if (!account || !auth || !matched) {
+    await noteSigninFailure(store, normalized, nowMs);
+    return { ok: false, reason: "sign-in-failed" };
+  }
+  await store.putSigninGuard({ email: normalized, fails: 0, lockedUntil: null });
+  const session = signSession(
+    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
+    sessionSecret);
+  return { ok: true, account, session };
+}
+
+/* Sets (or replaces) the password for a signed-in
+ * keeper — the recovery road's far end: arrive by link,
+ * set a password, sign in with it afterwards. A keeper
+ * who has just proven the account is theirs starts the
+ * sign-in brake clean. */
+export async function setPassword(store, account, { password }, nowMs) {
+  if (typeof password !== "string" || password.length < PASSWORD_MIN_LENGTH) {
+    return { ok: false, reason: "password-short" };
+  }
+  const { salt, hash } = await hashPassword(password);
+  await store.putPasswordAuth({ accountId: account.id, salt, hash, updatedAt: nowMs });
+  await store.putSigninGuard({ email: account.email, fails: 0, lockedUntil: null });
+  return { ok: true };
+}
+
 /* ================= the carrier: push / pull / end ================= */
 
 /* Append-only push: lines the store does not hold by id
@@ -479,7 +632,8 @@ export async function pullLines(store, accountId) {
 }
 
 /* Account end: TRUE deletion of the door's copy — the
- * account, its magic tokens, and every carried line.
+ * account, its magic tokens, its password hash and
+ * sign-in guard, and every carried line.
  * Sessions are stateless signatures over the account id;
  * with the account gone, readSession's account check in
  * the function refuses them. The device record is not
