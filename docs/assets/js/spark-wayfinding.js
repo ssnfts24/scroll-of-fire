@@ -241,11 +241,10 @@
     if (NEW_WORDS.test(normText) && !findPlace(normText, knowledge)) {
       const newest = knowledge.newest || [];
       if (newest.length) {
-        const head = newest[0];
         return {
           kind: "topic",
-          text: `The newest work, from the growth record: “${head.title}” — ${head.date}. The record holds ${knowledge.growthCount || newest.length} entries and grows as the work lands.`,
-          more: newest.slice(1, 4).map((u) => `“${u.title}” — ${u.date}`).join(" · "),
+          text: `The newest work, from the growth record: ${newest.slice(0, 3).map((u) => `“${u.title}” — ${u.date}`).join(" · ")}. The record holds ${knowledge.growthCount || newest.length} entries and grows as the work lands.`,
+          more: newest.slice(3, 5).map((u) => `“${u.title}” — ${u.date}`).join(" · "),
           href: "index.html",
           label: "See the front door"
         };

@@ -57,6 +57,19 @@ test("the journey's opening stands after the greeting gate, and stays silent", (
   assert.ok(!/chirp|tapSound|speak\(/.test(block), "no tone and no voice on appearing — the word was spoken at departure");
 });
 
+test("the Ask reads the Whole Record but never writes it (the Update Gate stands)", () => {
+  assert.match(intro, /spark-whole-record\.js\?v=20261127-1/);
+  assert.match(intro, /spark-observations\.js\?v=20261130-1/);
+  assert.match(intro, /WR\.readStored\(window\.localStorage\)/);
+  assert.ok(!/writeStored|applyIncoming|mergedWith|\.compose\(/.test(intro), "no record-writing call stands in the Ask");
+});
+
+test("the Hearth window's figure wears what its seat wears (Stage 5)", () => {
+  const hearth = read("docs/assets/js/hearth-window.js");
+  assert.match(hearth, /revealed: Core\.revealsFor\(\{ record, companion \}\)\.revealed/);
+  assert.match(hearth, /wrap: Core\.wrapFor\(record\)/);
+});
+
 test("Aiyana's page keeps her fence: no second Spark is stamped there", () => {
   const page = read("docs/aiyanas-world.html");
   assert.ok(!page.includes("spark-presence.js"), "the roaming presence never stands in her world");

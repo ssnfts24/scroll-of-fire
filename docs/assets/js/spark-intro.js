@@ -1545,6 +1545,111 @@
     return wayfindingLoad;
   }
 
+  /* The observations (Stages 4–5 of the same update): the
+   * Spark reading the keeper's own local record back to
+   * them — signs, patterns, what they carry, the crew, and
+   * its own making. The Whole Record module is loaded for
+   * its READER only (parse, carriesLines, readStored): the
+   * Ask never writes, merges, or applies a record — the
+   * Update Gate stands untouched. Both load lazily, and
+   * rest quietly if absent. */
+  let observationsLoad = null;
+  function ensureObservations() {
+    if (window.SparkObservations) return Promise.resolve(true);
+    if (!observationsLoad) {
+      observationsLoad = (async () => {
+        try {
+          if (!window.SparkWholeRecord) await loadScript(scriptBase() + "spark-whole-record.js?v=20261127-1");
+          if (!window.SparkObservations) await loadScript(scriptBase() + "spark-observations.js?v=20261130-1");
+          return !!window.SparkObservations;
+        } catch {
+          return false;
+        }
+      })();
+    }
+    return observationsLoad;
+  }
+
+  /* The lens the observations read through: the keeper's
+   * own local record, digested read-only — their signs from
+   * the device's sign mirror (the same read road the
+   * Sphere's sign markers take), what they carry and their
+   * crew from the Whole Record's own lines, and the Spark's
+   * self from its seed and stage. Nothing is written. */
+  /* The starter crew, grown the stall's own way (the same
+   * fixed sample seeds sphere-hearth-centre.js grows its
+   * cast from — one per kind, in memory only, never the
+   * keeper's Spark): Kalo, Nan, Seor, Siram, Galiri, Raan. */
+  function sampleCrewNames() {
+    const names = [];
+    try {
+      for (let k = 0; k < 6; k++) {
+        const seed = Core.makeSeed({ moon: 1, patternDay: 1, kindIndex: k, nonce: "sample" + k });
+        const cast = Core.generate(seed);
+        if (cast && cast.name) names.push(cast.name);
+      }
+    } catch { /* the cast sits this answer out */ }
+    return names;
+  }
+
+  function buildLens(record, companion, world) {
+    let signs = [];
+    try {
+      const rawSigns = JSON.parse(window.localStorage.getItem("sof.signs.v1") || "[]");
+      if (Array.isArray(rawSigns)) {
+        signs = rawSigns.filter((s) => s && typeof s.words === "string" && typeof s.patternDay === "number");
+      }
+    } catch { /* no mirror, no signs — answered honestly */ }
+    let carries = null;
+    let crewLines = [];
+    try {
+      const WR = window.SparkWholeRecord;
+      if (WR) {
+        const text = WR.readStored(window.localStorage);
+        if (text) {
+          const rec = WR.parse(text, Core);
+          const lines = WR.carriesLines(rec, Core) || [];
+          const section = (header) => {
+            const at = lines.indexOf(header);
+            if (at < 0) return [];
+            const out = [];
+            for (let i = at + 1; i < lines.length; i++) {
+              if (/^[A-Z][A-Z ,]+$/.test(lines[i])) break;
+              out.push(lines[i]);
+            }
+            return out;
+          };
+          const goods = section("THINGS CARRIED");
+          if (goods.length) carries = { lines: goods };
+          crewLines = section("THE CREW");
+        }
+      }
+    } catch { /* the record rests unread; the answers say so */ }
+    let metText = null;
+    try {
+      const seed = Core.parseSeed(record.seed);
+      if (seed) {
+        const moons = (window.SparkKnowledge && window.SparkKnowledge.moons) || [];
+        const moonName = (moons.find((m) => m.n === seed.moon) || {}).name;
+        metText = `in ${moonName || `Moon ${seed.moon}`} — Moon ${seed.moon}, Pattern Day ${seed.patternDay}`;
+      }
+    } catch { /* the meeting stands in the record either way */ }
+    const stage = Core.stageOf(record, companion);
+    return {
+      today: world.today,
+      sealedDays: world.sealedDays,
+      signs,
+      carries,
+      crew: { lines: crewLines, samples: sampleCrewNames() },
+      self: {
+        name: Core.displayName(record, companion),
+        kindName: companion && companion.kindName ? companion.kindName : null,
+        stageName: stage ? stage.name : null,
+        metText
+      }
+    };
+  }
+
   /* The arrival note: when the Spark leads a journey across
    * pages, it leaves one word in the session for its seat on
    * the far side — the place's name and its one-line telling
@@ -1807,20 +1912,30 @@
       if (over) return;
       let a = null;
       const typed = typeof question === "string" && !Answers.QUESTIONS.some((q) => q.id === question);
+      let wf = null;
       if (typed && (await ensureWayfinding())) {
         if (over) return;
-        const wf = window.SparkWayfinding.answer(question, window.SparkKnowledge, {
+        wf = window.SparkWayfinding.answer(question, window.SparkKnowledge, {
           here: pageKey(),
           today: world.today
         });
-        if (wf && wf.kind !== "unknown-place") a = wf;
-        else {
-          const r = Answers.answer(question, world, leanState);
-          a = r.id === "unknown" && wf ? wf : { text: r.text, href: r.href, label: r.label };
-        }
-      } else {
+      }
+      /* The observations stand first among the typed
+       * answers: their territories are the keeper's own
+       * record (signs, patterns, carrying, the crew, the
+       * Spark itself, today's witnessing), claimed narrowly
+       * and record-shaped, so a general question still
+       * falls through to the wayfinding and the record
+       * core exactly as before. */
+      if (typed && (await ensureObservations())) {
+        if (over) return;
+        const ob = window.SparkObservations.answer(question, buildLens(record, companion, world));
+        if (ob) a = ob;
+      }
+      if (!a && wf && wf.kind !== "unknown-place") a = wf;
+      if (!a) {
         const r = Answers.answer(question, world, leanState);
-        a = { text: r.text, href: r.href, label: r.label };
+        a = r.id === "unknown" && wf ? wf : { text: r.text, href: r.href, label: r.label };
       }
       roam.textEl.textContent = a.text;
       roam.hintEl.textContent = "Ask me another — or tap me, and I'll go home.";

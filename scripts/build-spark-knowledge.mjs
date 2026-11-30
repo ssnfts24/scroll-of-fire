@@ -329,7 +329,7 @@ const TOPICS = [
     id: "signs",
     keys: ["sign", "signs", "synchronicity", "coincidence"],
     line: "A sign is a coincidence you choose to keep — a number that keeps meeting you, a moment that lines up. Signs are logged through the calendar, beside the day they fell on.",
-    more: "When a sign repeats, I can name the count and the days it fell on — an observation, never a verdict. The first sign in the log is 444, on Pattern Day 227.",
+    more: "When one of your signs repeats, I can name the count and the days it fell on — an observation, never a verdict.",
     href: "living-time-sphere.html",
     label: "See the Sphere"
   },
@@ -340,6 +340,30 @@ const TOPICS = [
     more: "Consciousness is the exponent, not a factor — that is the settled form, in Aaron's own word (Nov 28, 2026). The shorter form on the site's face is its public rendering of the same root.",
     href: "theory.html",
     label: "Read the Theory"
+  },
+  {
+    id: "settle",
+    keys: ["evening settle", "settle", "settle the day", "close the day", "morning round"],
+    line: "The evening settle is the day's closing kept with your Spark: what the day held, gathered and witnessed. Its full home is Spark. Living Day, where your day is kept whole.",
+    more: "Here on the site, a day is witnessed by a touch — open it, add to it, or close it with your Spark — and I can tell you whether today stands witnessed yet. The settle's full shape, with the morning round, comes with the app.",
+    href: null,
+    label: null
+  },
+  {
+    id: "carryword",
+    keys: ["carry word", "asks and nudges", "nudge", "nudges", "spark messages", "message my", "tell my circle"],
+    line: "A Spark carries; it does not converse. Inside a Circle, a Spark can carry an ask or a nudge to another keeper's Spark — a word carried faithfully, never a chat.",
+    more: "What your Circle already holds for you — its shared day, its asks and nudges — stands in your Circle itself. I can take you there; the carrying is done there, keeper to keeper, under the Circle's own fences.",
+    href: "your-circle.html",
+    label: "Open Your Circle"
+  },
+  {
+    id: "manifest",
+    keys: ["manifest", "manifestation", "visual exercise", "remnant visual exercise", "the practice", "manifest practice"],
+    line: "The Manifest practice — the Remnant Visual Exercise — is a sitting with a visual field, a carrier tone, and breath. Your Spark leads the sitting there.",
+    more: "On the practice page your Spark opens the sitting and speaks your intention back, is the moving light you follow, plays the Echo Duet with you, and witnesses the seal when the session is kept in your Life Atlas — on this device only.",
+    href: "teach.html",
+    label: "Open the practice"
   }
 ];
 

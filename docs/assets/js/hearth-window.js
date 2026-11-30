@@ -129,11 +129,20 @@
       }
     } catch { practiceToday = false; }
 
-    // The Spark's figure, from the core's own drawing.
+    // The Spark's figure, from the core's own drawing —
+    // with the same truth its seat wears (the massive
+    // update, Stage 5): its growth stage, the detail its
+    // record has revealed, and its flame wrap. The keeper's
+    // Spark stands in this room visibly itself, not plainer
+    // here than anywhere else.
     let sparkImg = null;
     if (companion) {
       try {
-        const svg = Core.renderSVG(companion, { stage });
+        const svg = Core.renderSVG(companion, {
+          stage,
+          revealed: Core.revealsFor({ record, companion }).revealed,
+          wrap: Core.wrapFor(record)
+        });
         const img = new root.Image();
         img.onload = () => { sparkImg = img; };
         img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);

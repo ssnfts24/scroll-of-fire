@@ -116,11 +116,27 @@ test("a named Moon is answered, with where it lives", () => {
   assert.equal(a.href, "moons.html");
 });
 
-test("what's new comes from the growth record's own head", () => {
+test("what's new comes from the growth record's own head, with dates", () => {
   const a = ask("what's new");
   assert.equal(a.kind, "topic");
   assert.ok(a.text.includes(Knowledge.newest[0].title), "the newest entry is named");
+  assert.ok(a.text.includes(Knowledge.newest[0].date), "with its date");
+  assert.ok(a.text.includes(Knowledge.newest[2].title), "the head three stand in the answer");
   assert.ok(a.text.includes(String(Knowledge.growthCount)), "the count is the record's own");
+  assert.ok(a.more.includes(Knowledge.newest[3].title), "the next entries wait behind Tell me more");
+});
+
+test("stage 4 topics: the settle names the app, carrying keeps its law, the practice is Spark-led", () => {
+  const settle = ask("what is the evening settle");
+  assert.equal(settle.kind, "topic");
+  assert.match(settle.text, /Its full home is Spark\. Living Day/);
+  assert.equal(settle.href, null, "no road is offered to a place that is not a page");
+  const carry = ask("what is carry word");
+  assert.match(carry.text, /A Spark carries; it does not converse/);
+  assert.equal(carry.href, "your-circle.html");
+  const practice = ask("tell me about the manifest practice");
+  assert.match(practice.text, /Your Spark leads the sitting there/);
+  assert.equal(practice.href, "teach.html");
 });
 
 test("an unknown place is answered as not known, with the nearest doors offered", () => {
