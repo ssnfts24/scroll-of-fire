@@ -402,7 +402,13 @@
           const r = await road({ action: "pull", circleId });
           if (!r.data || !r.data.ok) return { ok: false, reason: (r.data && r.data.reason) || "pull" };
           const { record, unopened } = await recordFromLines(r.data.lines, await key(), circleId);
-          return { ok: true, record, unopened, roster: r.data.roster };
+          return {
+            ok: true, record, unopened, roster: r.data.roster,
+            /* The door's held line ids, so a surface can say
+             * honestly which of its own entries have not yet
+             * travelled (paper §11.5: unsent shown as unsent). */
+            lineIds: (r.data.lines || []).map((l) => l && l.lineId),
+          };
         },
       };
     }
