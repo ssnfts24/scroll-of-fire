@@ -553,3 +553,143 @@ test("zoom: a camera that was never armed cannot trip the entry", async () => {
   api.extension.render(host, Date.now());
   assert.equal(api.diagnostics().centreActive, true, "armed by standing back, the zoom-in enters");
 });
+
+/* ── The sample cast at work (Aaron's rulings, Nov 29, 2026,
+ * 17:42 + 17:45 PST) ─────────────────────────────────────────
+ * "My Spark plus the sample cast at work" — and the sample
+ * crew is the STARTER crew: the game crew replaces it post by
+ * post, or is added alongside, as you play. The cast is the
+ * standing six of PR #413, grown by the stall's own road; the
+ * rule is: record crew holds its stations, the cast fills the
+ * posts that remain. */
+
+const CAST_FIXTURE = [
+  { name: "Kalo", kind: "fire" },
+  { name: "Nan", kind: "water" },
+  { name: "Seor", kind: "shadow" },
+  { name: "Siram", kind: "air" },
+  { name: "Galiri", kind: "earth" },
+  { name: "Raan", kind: "light" },
+];
+
+function loadCompanionCore() {
+  const context = {
+    console,
+    performance: { now: () => Date.now() },
+    navigator: {},
+    location: { href: "https://codexofreality.org/living-time-sphere.html" },
+    setTimeout,
+    clearTimeout,
+  };
+  context.globalThis = context;
+  context.window = context;
+  vm.createContext(context);
+  vm.runInContext(
+    read("docs/assets/js/spark-companion.js"),
+    context,
+    { filename: "spark-companion.js" }
+  );
+  return context.SparkCompanion;
+}
+
+test("cast: the room's cast is the stall's cast — the six fixed seeds, grown the same road", () => {
+  const Core = loadCompanionCore();
+  assert.ok(Core && Core.generate && Core.makeSeed, "companion core loads");
+  const cast = centre.sampleCastFor(Core);
+  assert.deepEqual(
+    cast.map((m) => [m.name, m.kind]),
+    [
+      ["Kalo", "fire"],
+      ["Nan", "water"],
+      ["Seor", "shadow"],
+      ["Siram", "air"],
+      ["Galiri", "earth"],
+      ["Raan", "light"],
+    ],
+    "six samples, one per kind, the same names the stall grows from the same seeds"
+  );
+  assert.deepEqual([...centre.sampleCastFor(null)], [], "no core, no cast — never invented");
+  assert.deepEqual([...centre.sampleCastFor({})], [], "a core without generate grows no cast");
+});
+
+test("cast: an empty record — the full cast at work alone, no borrowed Spark", () => {
+  const room = centre.roomContentsFor({
+    sparkRecord: null, wholeRecord: null, cast: CAST_FIXTURE,
+  });
+  assert.equal(room.hasSpark, false, "no record, no keeper's Spark — the cast never borrows the seat");
+  assert.deepEqual([...room.crew], [], "no record crew stands");
+  assert.equal(room.cast.length, 6, "the full cast at work");
+  assert.deepEqual(
+    room.cast.map((c) => c.post),
+    ["fire", "lectern", "years", "planters", "practice", "porthole"],
+    "the posts fill in their order"
+  );
+  assert.equal(room.cast.find((c) => c.post === "fire").name, "Kalo",
+    "the Fire sample tends the fire while no Ember stands");
+  assert.equal(room.cast.find((c) => c.post === "planters").name, "Galiri",
+    "the Earth sample tends the planters");
+});
+
+test("cast: the replacement rule — the game crew takes its posts back, post by post", () => {
+  const seed = "spark1-8-217-1-iuebk69z";
+  const withEmber = centre.roomContentsFor({
+    sparkRecord: { seed, daysSeen: [] },
+    wholeRecord: { cards: {}, goods: {}, honours: [] },
+    team: [{ role: "ember", world: 25 }],
+    seed,
+    cast: CAST_FIXTURE,
+  });
+  const ember = withEmber.crew.find((c) => c.role === "ember");
+  assert.equal(ember.station, "fire", "the Ember holds the fire");
+  assert.ok(!withEmber.cast.some((c) => c.post === "fire"),
+    "NO sample stands at the fire while the Ember holds it");
+  assert.equal(withEmber.cast.length, 6,
+    "the stepped-back hand takes the room's last empty post — the day desk gains its keeper");
+  assert.equal(withEmber.cast.find((c) => c.post === "day-desk").name, "Raan",
+    "the Light sample keeps the day desk once the fire is the Ember's");
+
+  const fullCrew = centre.roomContentsFor({
+    sparkRecord: { seed, daysSeen: [] },
+    wholeRecord: { cards: {}, goods: {}, honours: [] },
+    team: [
+      { role: "ember", world: 25 },
+      { role: "keeper", world: 42 },
+      { role: "ferrier", world: 17 },
+    ],
+    seed,
+    cast: CAST_FIXTURE,
+  });
+  assert.deepEqual(
+    fullCrew.cast.map((c) => c.post),
+    ["planters", "practice", "porthole", "day-desk"],
+    "the crew's three stations are theirs; the cast holds only the room's remaining work"
+  );
+  assert.ok(fullCrew.cast.length < withEmber.cast.length,
+    "the cast at work shrinks as the record crew grows — replaced as you play");
+});
+
+test("cast: framing — samples are named as samples, never as crew, never as the keeper's Spark", () => {
+  const room = centre.roomContentsFor({
+    sparkRecord: null, wholeRecord: null, cast: CAST_FIXTURE,
+  });
+  for (const member of room.cast) {
+    assert.match(member.line, /— a sample Spark of \w+, of the sample cast, at work at /,
+      "every cast line frames its member plainly as a sample at work");
+    assert.ok(!/earned by waking/.test(member.line),
+      "a sample never borrows the crew's earned framing");
+  }
+  for (const post of ["fire", "lectern", "years"]) {
+    assert.match(room.cast.find((c) => c.post === post).line, /standing in until the keeper's own crew takes the post/,
+      "at a crew post, the line says the sample is standing in");
+  }
+  const crewNames = new Set(room.crew.map((c) => c.role));
+  for (const member of room.cast) {
+    assert.ok(!crewNames.has(member.name), "a cast member never stands among the record crew");
+  }
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(/g\.name = "hearth-room-cast"/.test(src),
+    "cast figures stand under their own name in the scene");
+  assert.ok(/function buildSpark[\s\S]{0,200}state\.companion/.test(src),
+    "the keeper's Spark's figure is built from the record's companion alone");
+  assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing — the cast is never recorded");
+});

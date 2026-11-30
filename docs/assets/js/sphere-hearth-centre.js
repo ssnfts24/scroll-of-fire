@@ -52,7 +52,11 @@
  * the day desk (today's packet), the years' line, and the
  * Exit door. The keeper's Spark works a round of the
  * stations; the crew from the record's roster (#T:) take
- * theirs. Entry is by button, doorway, window, address —
+ * theirs; and the sample cast — the starter crew of Aaron's
+ * rulings (Nov 29, 2026, 17:42 + 17:45 PST) — works the
+ * posts the record crew does not hold, stepping back post
+ * by post as the keeper's own crew comes aboard. Entry is
+ * by button, doorway, window, address —
  * and by zoom: Aaron ruled the zoom question on Nov 29,
  * 2026 (decided under his delegation 17:01 PST, confirmed
  * in his own word 17:41 PST: "Take zoom-to-day out — tap
@@ -380,11 +384,121 @@
     return "years";
   }
 
+  /* ── The sample cast: the starter crew ─────────────────────
+   * Aaron's rulings (Nov 29, 2026, 17:42 + 17:45 PST): aboard
+   * the ship it is "My Spark plus the sample cast at work" —
+   * and the sample crew is the STARTER crew: as the keeper
+   * plays and wins game teammates, the game crew replaces the
+   * sample crew post by post, or is added alongside, as you
+   * play. The cast is the standing six of PR #413, grown by
+   * the stall's own road — six fixed sample seeds, one per
+   * kind, through the same SparkCompanion.generate — so the
+   * room's cast is the stall's cast, the same for every
+   * visitor. A sample is an example, framed plainly as one in
+   * every line that names it; it is never the keeper's Spark,
+   * never stands in the keeper's Spark's seat, and is never
+   * written to any record — the cast lives in memory only. */
+
+  const SAMPLE_KIND_IDS = Object.freeze(["fire", "water", "shadow", "air", "earth", "light"]);
+  const SAMPLE_KIND_NAMES = Object.freeze({
+    fire: "Fire", water: "Water", shadow: "Shadow",
+    air: "Air", earth: "Earth", light: "Light",
+  });
+
+  /* The stall's seed road, letter for letter (spark-goods.js's
+   * samples()): the same makeSeed call, the same fallback. */
+  function sampleSeedFor(core, kindIndex) {
+    if (core && typeof core.makeSeed === "function") {
+      try {
+        return core.makeSeed({ moon: 1, patternDay: 1, kindIndex, nonce: "sample" + kindIndex });
+      } catch { /* the fallback string is the stall's own */ }
+    }
+    return "spark1-1-1-" + kindIndex + "-sample" + kindIndex;
+  }
+
+  /* The cast as plain data — name and kind per member, grown
+   * from the fixed seeds. The companions themselves are kept
+   * by the caller for drawing; this is what the contents and
+   * the tests hold. */
+  function sampleCastFor(core) {
+    if (!core || typeof core.generate !== "function") return Object.freeze([]);
+    const out = [];
+    for (let k = 0; k < SAMPLE_KIND_IDS.length; k++) {
+      try {
+        const companion = core.generate(sampleSeedFor(core, k));
+        if (companion && companion.name) {
+          out.push(Object.freeze({
+            name: String(companion.name),
+            kind: String(companion.kind || SAMPLE_KIND_IDS[k]),
+          }));
+        }
+      } catch { /* that kind sits this showing out — the stall's own manner */ }
+    }
+    return Object.freeze(out);
+  }
+
+  /* The room's fillable work posts, in filling order. A post
+   * with a `covers` names the record crew's station it stands
+   * in for: while a friend holds that station, no sample
+   * stands there — the replacement rule is this table plus
+   * the held-stations check, not a list of special cases.
+   * Posts with no `covers` are the room's standing work that
+   * no roster role takes; the cast holds them outright. */
+  const CAST_POSTS = Object.freeze([
+    Object.freeze({ post: "fire", covers: "fire", preferKind: "fire", work: "the fire" }),
+    Object.freeze({ post: "lectern", covers: "keeper-round", preferKind: null, work: "the lectern round" }),
+    Object.freeze({ post: "years", covers: "years", preferKind: null, work: "the years' line" }),
+    Object.freeze({ post: "planters", covers: null, preferKind: "earth", work: "the planters" }),
+    Object.freeze({ post: "practice", covers: null, preferKind: null, work: "the practice stone" }),
+    Object.freeze({ post: "porthole", covers: null, preferKind: "water", work: "the porthole" }),
+    Object.freeze({ post: "day-desk", covers: null, preferKind: "light", work: "the day desk" }),
+  ]);
+
+  /* One cast line, framed plainly: a sample, of the sample
+   * cast, at work — and, at a covered post, standing in. */
+  function castLine(member, postDef) {
+    const kindName = SAMPLE_KIND_NAMES[member.kind] || member.kind;
+    const base = `${member.name} — a sample Spark of ${kindName}, of the sample cast, at work at ${postDef.work}`;
+    return postDef.covers
+      ? `${base}, standing in until the keeper's own crew takes the post.`
+      : `${base}.`;
+  }
+
+  /* The starter crew at work, by the rule: the record crew
+   * holds its stations; the cast fills the posts that remain,
+   * in post order, a post's natural kind preferred where one
+   * stands free. A sample never stands in a held post: the
+   * hand that is replaced steps back to the next empty post
+   * while one stands, and once every post is held or filled,
+   * each further arrival takes a sample out of the room's
+   * work one for one — replaced post by post, as Aaron ruled. */
+  function castAtWorkFor({ crew, cast } = {}) {
+    const held = new Set((Array.isArray(crew) ? crew : []).map((c) => c.station));
+    const free = (Array.isArray(cast) ? cast : []).slice();
+    const out = [];
+    for (const postDef of CAST_POSTS) {
+      if (postDef.covers && held.has(postDef.covers)) continue;
+      if (!free.length) break;
+      let idx = postDef.preferKind
+        ? free.findIndex((m) => m.kind === postDef.preferKind)
+        : -1;
+      if (idx < 0) idx = 0;
+      const [member] = free.splice(idx, 1);
+      out.push(Object.freeze({
+        name: member.name,
+        kind: member.kind,
+        post: postDef.post,
+        line: castLine(member, postDef),
+      }));
+    }
+    return Object.freeze(out);
+  }
+
   /* Everything the room holds, as plain data — the record's
    * contents and nothing else. The tests pin this shape: the
    * room is the record, so what is counted here is what stands
    * there. */
-  function roomContentsFor({ sparkRecord, wholeRecord, genesisPd, shownYear, recordYear, team, seed, moonsData, todayMoon, shownMoon, todayPatternDay } = {}) {
+  function roomContentsFor({ sparkRecord, wholeRecord, genesisPd, shownYear, recordYear, team, seed, moonsData, todayMoon, shownMoon, todayPatternDay, cast } = {}) {
     const embers = embersFor({ record: sparkRecord, shownYear, recordYear, genesisPd });
     const cards = wholeRecord && wholeRecord.cards ? Object.keys(wholeRecord.cards) : [];
     const goods = wholeRecord && wholeRecord.goods
@@ -439,6 +553,12 @@
       goods: Object.freeze(goods.map((g) => Object.freeze(g))),
       wardrobe: Object.freeze(wardrobe.slice()),
       crew: Object.freeze(crew),
+      // The starter crew: the sample cast at the posts the
+      // record crew does not hold (Aaron's rulings, Nov 29,
+      // 2026). A separate company from the crew by design —
+      // samples are never record, never crew, never the
+      // keeper's Spark.
+      cast: castAtWorkFor({ crew, cast }),
       roadWorlds: Object.freeze(crew.map((c) => c.world).sort((a, b) => a - b)),
       practiceToday: sparkRecord && Number.isInteger(todayPatternDay)
         ? practiced.includes(todayPatternDay)
@@ -536,6 +656,8 @@
     seenCrew: new Set(),
     crewGroup: null,
     crewParts: [],
+    cast: [],
+    castCompanions: new Map(),
     arrivalsPending: [],
     settleTimer: null,
   };
@@ -673,6 +795,20 @@
     }
     state.sparkRecord = sparkRecord;
     state.companion = sparkRecord && Core ? Core.generate(sparkRecord.seed) : null;
+    // The sample cast, grown by the stall's road from the
+    // fixed seeds — in memory only, never written anywhere.
+    // The plain entries feed the contents; the companions are
+    // kept by name for the drawing.
+    state.cast = sampleCastFor(Core);
+    state.castCompanions = new Map();
+    if (Core && state.cast.length) {
+      for (let k = 0; k < state.cast.length; k++) {
+        try {
+          const companion = Core.generate(sampleSeedFor(Core, k));
+          if (companion) state.castCompanions.set(state.cast[k].name, companion);
+        } catch { /* that member is named in words, not drawn */ }
+      }
+    }
     if (sparkRecord && Core && state.companion) {
       const stage = Core.stageOf(sparkRecord, state.companion);
       state.stageIndex = stage && Number.isInteger(stage.index) ? stage.index : 0;
@@ -748,6 +884,7 @@
       recordYear: shown.todayYear,
       team: state.team,
       seed,
+      cast: state.cast || [],
       moonsData: root.PatternCalendarData?.moons || null,
       todayMoon: shown.todayMoon,
       shownMoon: shown.moon,
@@ -761,6 +898,7 @@
       contents.honours.join(","),
       contents.goods.map((g) => `${g.id}=${g.origin}`).join(","),
       contents.crew.map((c) => `${c.role}@${c.world}`).join(","),
+      contents.cast.map((c) => `${c.name}@${c.post}`).join(","),
       contents.practiceToday === null ? "?" : contents.practiceToday ? "1" : "0",
       contents.todayMoon ? contents.todayMoon.n : 0,
       shown.selectedYear || 0,
@@ -1498,15 +1636,24 @@
       if (pickData.kind === "stations") {
         const crew = state.contents && Array.isArray(state.contents.crew)
           ? state.contents.crew : [];
+        const cast = state.contents && Array.isArray(state.contents.cast)
+          ? state.contents.cast : [];
+        let summary = STATIONS.map((s) => s.label).join(" ");
+        if (crew.length) {
+          summary += ` Aboard: ${crew.map((m) => m.line).join("; ")}.`;
+        }
+        if (cast.length) {
+          summary += ` The sample cast stands in at the posts the crew has not taken: ${cast.map((m) => m.line).join("; ")}.`;
+        }
+        summary += (crew.length || cast.length)
+          ? " Step inside the Hearth and you will find them at their work."
+          : " The posts stand ready; the crew themselves come aboard as they are won in the game, by the record.";
         return {
           handled: true,
           type: "hearth-centre-stations",
           label: "The crew's stations",
           title: "Stations of the ship",
-          summary: STATIONS.map((s) => s.label).join(" ")
-            + (crew.length
-              ? ` Aboard: ${crew.map((m) => m.line).join("; ")}. Step inside the Hearth and you will find them at their work.`
-              : " The posts stand ready; the crew themselves come aboard as they are won in the game, by the record."),
+          summary,
           position: null,
         };
       }
@@ -2408,6 +2555,131 @@
     return { group: g, glowSprite: glow };
   }
 
+  /* A sample's figure: its own companion, drawn the same
+   * road as the keeper's Spark (its form, its palette, its
+   * glow) but at crew scale and standing plain — no flame
+   * wrap, no stage growth: a sample stands at stage 0, the
+   * way the stall draws it. It is never the keeper's Spark's
+   * figure: that one is built from the record's companion
+   * alone, carries its wrap, and comes to the keeper. */
+  function buildCastFigure(THREE, root, companion) {
+    if (!companion) return null;
+    const pal = companion.palette || { body: "#e8a34c", glow: "#ffd98f", accent: "#d86a3c" };
+    const g = new THREE.Group();
+    g.name = "hearth-room-cast";
+    const bodyHex = colorHexFor(pal.body, 0xe8a34c);
+    const bodyColor = new THREE.Color(bodyHex);
+    let bodyGeo;
+    switch (companion.form) {
+      case "shard": bodyGeo = new THREE.OctahedronGeometry(0.42); break;
+      default: bodyGeo = new THREE.SphereGeometry(0.4, 14, 12);
+    }
+    const body = new THREE.Mesh(bodyGeo, lam(THREE, bodyHex, {
+      emissive: bodyColor.clone().multiplyScalar(0.38).getHex(),
+    }));
+    if (companion.form === "comet") body.scale.set(1, 0.85, 1.35);
+    if (companion.form === "wave") body.scale.set(1.15, 0.72, 1);
+    if (companion.form === "shard") body.scale.set(0.8, 1.25, 0.8);
+    body.position.y = 0.55;
+    g.add(body);
+    if (companion.form === "sprout") {
+      const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.34, 5), lam(THREE, 0x5f9c46));
+      leaf.position.set(0.08, 1.05, 0);
+      leaf.rotation.z = -0.4;
+      g.add(leaf);
+    }
+    if (companion.form === "moth") {
+      const wingMat = lam(THREE, colorHexFor(pal.accent, 0xd86a3c), {
+        transparent: true, opacity: 0.75, side: THREE.DoubleSide,
+      });
+      for (const s of [-1, 1]) {
+        const wing = new THREE.Mesh(new THREE.CircleGeometry(0.3, 10), wingMat);
+        wing.position.set(s * 0.36, 0.66, -0.05);
+        wing.rotation.y = s * 0.7;
+        g.add(wing);
+      }
+    }
+    if (companion.form === "comet") {
+      const tail = new THREE.Mesh(
+        new THREE.ConeGeometry(0.2, 0.7, 8),
+        new THREE.MeshBasicMaterial({ color: colorHexFor(pal.glow, 0xffd98f), transparent: true, opacity: 0.55 })
+      );
+      tail.position.set(0, 0.55, -0.65);
+      tail.rotation.x = Math.PI / 2 + 0.35;
+      g.add(tail);
+    }
+    const crest = new THREE.Mesh(
+      new THREE.ConeGeometry(0.13, 0.34, 6),
+      new THREE.MeshBasicMaterial({ color: colorHexFor(pal.accent, 0xd86a3c) })
+    );
+    crest.position.y = 1.02;
+    g.add(crest);
+    const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.145, 10, 8),
+      new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    eyeW.position.set(0, 0.62, 0.33);
+    g.add(eyeW);
+    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0x1a1410 }));
+    pupil.position.set(0, 0.62, 0.45);
+    g.add(pupil);
+    let sprite = null;
+    try {
+      const cnv = root.document.createElement("canvas");
+      cnv.width = cnv.height = 128;
+      const ctx = cnv.getContext("2d");
+      const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 62);
+      grad.addColorStop(0, String(pal.glow));
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 128, 128);
+      sprite = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: new THREE.CanvasTexture(cnv), transparent: true, opacity: 0.5, depthWrite: false,
+      }));
+      sprite.scale.set(2.4, 2.4, 1);
+      sprite.position.y = 0.55;
+      g.add(sprite);
+    } catch { sprite = null; }
+    g.scale.setScalar(0.075);
+    return { group: g, glowSprite: sprite };
+  }
+
+  /* A sample's working stops, from its post — a small round
+   * of the post's own ground, in the crew's manner. */
+  function castStopsFor(post) {
+    if (post === "fire") return crewStopsFor("fire");
+    if (post === "years") return crewStopsFor("years");
+    if (post === "lectern") {
+      return [
+        { angle: 2.25, radius: ROOM_SPARK_R, dwellMs: 3000, face: "out" },
+        { angle: 2.95, radius: ROOM_SPARK_R, dwellMs: 2800, face: "out" },
+        { angle: 1.55, radius: ROOM_SPARK_R, dwellMs: 3000, face: "out" },
+      ];
+    }
+    if (post === "planters") {
+      return [
+        { angle: 3.85, radius: ROOM_SPARK_R, dwellMs: 3400, face: "out" },
+        { angle: 4.15, radius: ROOM_SPARK_R, dwellMs: 2600, face: "out" },
+      ];
+    }
+    if (post === "practice") {
+      return [
+        { angle: 0.55, radius: ROOM_SPARK_R, dwellMs: 3200, face: "out" },
+        { angle: 0.30, radius: ROOM_SPARK_R, dwellMs: 2400, face: "out" },
+      ];
+    }
+    if (post === "porthole") {
+      return [
+        { angle: -0.35, radius: ROOM_SPARK_R, dwellMs: 3400, face: "out" },
+        { angle: -0.62, radius: ROOM_SPARK_R, dwellMs: 2600, face: "out" },
+      ];
+    }
+    // day-desk, and anything unnamed: the day desk's ground.
+    return [
+      { angle: -1.15, radius: ROOM_SPARK_R, dwellMs: 3200, face: "out" },
+      { angle: -0.88, radius: ROOM_SPARK_R, dwellMs: 2400, face: "out" },
+    ];
+  }
+
   /* A friend's working stops, from its station. */
   function crewStopsFor(station) {
     if (station === "fire") {
@@ -2474,6 +2746,39 @@
         legMs: arriving ? 2600 : 0,
         dwellUntil: arriving ? 0 : nowMs + stops[0].dwellMs,
         arriving,
+      });
+    }
+    // The starter crew: the sample cast at the posts the
+    // record crew does not hold (the contents already applied
+    // the rule). Samples are standing crew — they are already
+    // aboard, so there is no arrival and no seen-state; they
+    // simply stand at their posts and work their rounds, and
+    // they step back post by post as the record crew grows
+    // (a rebuild on changed contents is what moves them).
+    const cast = state.contents && Array.isArray(state.contents.cast)
+      ? state.contents.cast : [];
+    for (const member of cast) {
+      const companion = state.castCompanions
+        ? state.castCompanions.get(member.name) : null;
+      if (!companion) continue; // named in words, not drawn
+      const built = buildCastFigure(THREE, root, companion);
+      if (!built) continue;
+      const stops = castStopsFor(member.post);
+      const startPos = stopPosition(THREE, stops[0]);
+      built.group.position.copy(startPos);
+      state.crewGroup.add(built.group);
+      state.crewParts.push({
+        entry: Object.freeze({ cast: true, name: member.name, kind: member.kind, post: member.post }),
+        group: built.group,
+        glowSprite: built.glowSprite,
+        stops,
+        idx: 0,
+        from: startPos.clone(),
+        to: startPos.clone(),
+        startedAt: nowMs,
+        legMs: 0,
+        dwellUntil: nowMs + stops[0].dwellMs,
+        arriving: false,
       });
     }
   }
@@ -2833,6 +3138,9 @@
     mateTitle,
     matePlace,
     stationForRole,
+    sampleCastFor,
+    castAtWorkFor,
+    CAST_POSTS,
     extension,
     enterCentreView,
     leaveCentreView,
@@ -2846,6 +3154,8 @@
         cards: state.contents?.cards.length || 0,
         honours: state.contents?.honours.length || 0,
         goods: state.contents?.goods.length || 0,
+        crew: state.contents?.crew.length || 0,
+        cast: state.contents?.cast.length || 0,
       });
     },
   });
