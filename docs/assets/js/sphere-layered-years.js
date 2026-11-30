@@ -1,0 +1,965 @@
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  root.LivingTimeSphereLayeredYears = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
+  "use strict";
+
+  /*
+   * Layered Years — Stage 1 prototype (Nov 30, 2026).
+   *
+   * Design: ~/workspace/your_files/sphere-layered-years-design-2026-11-29.md
+   * Aaron's direction (Nov 29, 2026, 15:25 PST): at whole-year view the
+   * years stand as full designs on concentric shells — scroll left moves
+   * the year up, scroll right moves it down, pinch adds and removes
+   * layers, and the lines that already connect things (the same-day
+   * corridor, the equinox thread) run visibly through the layers.
+   * Aaron's gate word for this stage (Nov 30, 2026, 07:58 PST):
+   * "Do all of that."
+   *
+   * This module lives BESIDE the instrument, on the extension road the
+   * temporal-strata module already walks. It never reaches into the
+   * Sphere's engine, geometry, camera, motion, picking, or labels:
+   *   - shells are built by CALLING the one design's geometry
+   *     (LivingTimeSphereCalendarGeometry) per year, never by forking it;
+   *   - placement reuses the strata module's radius law over a literal
+   *     three-year window (the focused year at the reference radius,
+   *     one even step per year);
+   *   - the focused year itself is drawn by the Sphere, as always —
+   *     this module draws only the standing neighbour shells;
+   *   - focus travel asks the page's own year navigator to move
+   *     (the keeper's own buttons), exactly as a tap there does.
+   *     Mounting, and adding or removing layers, never moves the year.
+   *
+   * Threads are drawn only from computed or recorded paths (the
+   * design's law of threads): the equinox point of a year comes from
+   * the same AlignmentLedgerData record the strata evidence markers
+   * read. The bundled equinox records span civil 2014–2027; outside
+   * them no point is drawn and no thread is faked. Solstice threads
+   * stay out — no source of equinox standing is bundled (design §5.3).
+   *
+   * Witnessed light is read from the keeper's own record the way the
+   * Hearth reads it: the record's daysSeen is the keeping of the
+   * current Pattern year only, so only that year's shell carries
+   * witnessed light; every other shell stands honest and unlit.
+   */
+
+  const VERSION = "layered-years/0.1.0-stage1-prototype";
+  const REFERENCE_RADIUS = 1.24; // the strata law's reference radius, kept
+  const FUTURE_STEP = 0.82; // the strata law's future-side step factor, kept
+  const DEFAULT_DEPTH = 0.22;
+  const EPOCH_CIVIL_YEAR = 2026; // Pattern year 1 begins Apr 17, 2026
+  const FALLBACK_SUPPORTED = Object.freeze([2014, 2027]); // study-range edges
+
+  // Shell palette — the strata membrane family, so the graft and the
+  // onion read as one instrument.
+  const COLOUR_PAST = 0x7191aa;
+  const COLOUR_FUTURE = 0x58b9ac;
+  const COLOUR_WITNESSED = 0xffdf8a;
+  const COLOUR_TODAY = 0xffd477;
+  const COLOUR_EQUINOX = 0xe8b759;
+  const COLOUR_EQUINOX_POINT = 0xffd477;
+  const COLOUR_CORRIDOR = 0xf3cf72;
+
+  const NEIGHBOUR_STRENGTH = 0.62; // one step dimmer than the focused year (§2.1)
+
+  const state = {
+    enabled: true,
+    standing: 3 // 1 = the focused year alone; 3 = focus ± 1 standing full
+  };
+
+  /* ── Pure helpers (pinned by tests/sphere-layered-years.test.js) ── */
+
+  function clampDepth(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return DEFAULT_DEPTH;
+    return Math.max(0.12, Math.min(0.36, n));
+  }
+
+  function supportedYears() {
+    try {
+      const years = root.AlignmentLedgerData?.listSupportedYears?.();
+      if (Array.isArray(years) && years.length) {
+        return years.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+      }
+    } catch (_) { /* fall through to the study-range edges */ }
+    const [lo, hi] = FALLBACK_SUPPORTED;
+    return Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
+  }
+
+  function clampFocus(year, supported) {
+    const y = Math.trunc(Number(year) || EPOCH_CIVIL_YEAR);
+    if (supported.includes(y)) return y;
+    if (y < supported[0]) return supported[0];
+    if (y > supported[supported.length - 1]) return supported[supported.length - 1];
+    // Inside the span but not listed (the supported list is consecutive
+    // in the record as shipped; if it ever is not, take the nearest).
+    let best = supported[0];
+    for (const s of supported) if (Math.abs(s - y) < Math.abs(best - y)) best = s;
+    return best;
+  }
+
+  // The standing window: the focus and its immediate neighbours that
+  // exist in the supported years. At the record's edge fewer stand —
+  // the stack is focus-anchored and never re-centres itself.
+  function layerWindow(focusYear, supported) {
+    const focus = clampFocus(focusYear, supported);
+    const years = [focus - 1, focus, focus + 1].filter((y) => supported.includes(y));
+    return Object.freeze({
+      focus,
+      years: Object.freeze(years),
+      neighbours: Object.freeze(years.filter((y) => y !== focus)),
+      start: years[0],
+      end: years[years.length - 1],
+      count: years.length
+    });
+  }
+
+  // The strata radius law over the layered window: the focused year at
+  // the reference radius; past years step inward, future years
+  // outward, one even step per year. Identical formula to
+  // LivingTimeSphereTemporalStrata.radiusForYear with the literal
+  // three-year window — the tests pin the two together.
+  function layerRadius(year, window, depth = DEFAULT_DEPTH) {
+    const d = clampDepth(depth);
+    const y = Number(year);
+    const ref = window.focus;
+    if (y === ref) return REFERENCE_RADIUS;
+    if (y < ref) {
+      const pastCount = Math.max(1, ref - window.start);
+      const t = (ref - y) / pastCount;
+      return REFERENCE_RADIUS - d * t;
+    }
+    const futureCount = Math.max(1, window.end - ref);
+    const t = (y - ref) / futureCount;
+    return REFERENCE_RADIUS + d * FUTURE_STEP * t;
+  }
+
+  function patternAngleRadians(dayOfPatternYear) {
+    const day = Math.max(1, Math.min(364, Number(dayOfPatternYear) || 1));
+    return ((day - 0.5) / 364) * Math.PI * 2;
+  }
+
+  function pointAtAngle(angle, radius, y = 0) {
+    return { x: Math.sin(angle) * radius, y, z: -Math.cos(angle) * radius };
+  }
+
+  // The shell's day band derives from the one design's own lanes:
+  // calendarCell radial factors run 1.298 (week 1) to 1.388 (week 4);
+  // mapped onto a quiet band around the shell radius so a shell is a
+  // placement of the design, not a rebuild of it.
+  function laneFactor(dayOfPatternYear, geometry) {
+    if (!geometry?.calendarCell) return 1;
+    const cell = geometry.calendarCell(dayOfPatternYear);
+    const first = geometry.calendarCell(1); // week 1 of Moon 1
+    const last = geometry.calendarCell(22); // week 4 of Moon 1
+    const lo = Number(first?.radialFactor);
+    const hi = Number(last?.radialFactor);
+    const rf = Number(cell?.radialFactor);
+    if (![lo, hi, rf].every(Number.isFinite) || hi <= lo) return 1;
+    const f = Math.max(0, Math.min(1, (rf - lo) / (hi - lo)));
+    return 0.972 + f * 0.056;
+  }
+
+  function dayPoint(dayOfPatternYear, baseRadius, geometry) {
+    const angle = patternAngleRadians(dayOfPatternYear);
+    return pointAtAngle(angle, baseRadius * laneFactor(dayOfPatternYear, geometry), 0.012);
+  }
+
+  // Low-tier shed (design §8, Stage 1 form): Moon plates shed first,
+  // then neighbour day cells thin to the week anchors. The focused
+  // year and the threads are never shed by this module.
+  function shedForTier(tier) {
+    return tier === "low"
+      ? Object.freeze({ arcs: false, anchorDays: true })
+      : Object.freeze({ arcs: true, anchorDays: false });
+  }
+
+  function isAnchorDay(dayOfPatternYear) {
+    return (Math.max(1, Math.min(364, Math.round(Number(dayOfPatternYear) || 1))) - 1) % 7 === 0;
+  }
+
+  function validDays(list) {
+    if (!Array.isArray(list)) return [];
+    const seen = new Set();
+    for (const d of list) {
+      if (Number.isInteger(d) && d >= 1 && d <= 364) seen.add(d);
+    }
+    return Array.from(seen).sort((a, b) => a - b);
+  }
+
+  // The equinox's Pattern day for a year, from the ledger record —
+  // the same fields the strata module's evidence points read.
+  function equinoxDayForRecord(record) {
+    const day = Number(record?.patternPosition?.dayOfPatternYear || record?.equinox?.patternPosition?.dayOfPatternYear);
+    return Number.isFinite(day) && day >= 1 && day <= 364 ? day : null;
+  }
+
+  function equinoxPoint(year, window, depth, getRecord) {
+    let record = null;
+    try { record = getRecord ? getRecord(year) : null; } catch (_) { record = null; }
+    const day = equinoxDayForRecord(record);
+    if (day == null) return null;
+    const r = layerRadius(year, window, depth) + 0.012;
+    const p = pointAtAngle(patternAngleRadians(day), r, 0);
+    return Object.freeze({ year, day, ...p });
+  }
+
+  // Pattern year count from the epoch (civil 2026 = Pattern year 1).
+  function patternYearCount(civilYear) {
+    return Math.trunc(Number(civilYear) || EPOCH_CIVIL_YEAR) - (EPOCH_CIVIL_YEAR - 1);
+  }
+
+  function patternYearWording(civilYear) {
+    const count = patternYearCount(civilYear);
+    if (count >= 1) return `Pattern year ${count}`;
+    const before = 1 - count;
+    return `${before} year${before === 1 ? "" : "s"} before Pattern year 1`;
+  }
+
+  function plateDetail(window) {
+    const span = window.count > 1 ? ` · ${window.start}–${window.end}` : "";
+    const standing = window.count > 1 ? `${window.count} years standing` : "the focused year alone";
+    return `${patternYearWording(window.focus)} · ${standing}${span}`;
+  }
+
+  // Gesture decisions (pure; the bindings below only feed them).
+  // Scroll left (deltaX < 0) moves the year up (+1); scroll right
+  // moves it down (−1) — Aaron's reading, design §3.
+  function wheelStepDirection(accumulatedDeltaX) {
+    const d = Number(accumulatedDeltaX) || 0;
+    if (d <= -40) return 1;
+    if (d >= 40) return -1;
+    return 0;
+  }
+
+  function pinchDecision(startDistance, distance, standing) {
+    const start = Number(startDistance);
+    const now = Number(distance);
+    if (!Number.isFinite(start) || !Number.isFinite(now) || start <= 0) return null;
+    const ratio = now / start;
+    if (ratio >= 1.18 && standing < 3) return "open";
+    if (ratio <= 0.85 && standing > 1) return "close";
+    return null;
+  }
+
+  // The designed still mode for the layer motion: when the keeper or
+  // the system asks for stillness, re-spacing snaps — full strength,
+  // no glide, no fade.
+  function stillMode(context) {
+    if (context?.reducedMotion === true) return true;
+    if (context?.motionMode === "still") return true;
+    try {
+      return typeof root.matchMedia === "function"
+        && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (_) { return false; }
+  }
+
+  /* ── Record reading (the keeper's own record, read honestly) ── */
+
+  function readRecordDays() {
+    try {
+      const store = root.localStorage;
+      if (!store) return [];
+      const key = root.SparkCompanion?.STORAGE_KEY || "sof.spark.v1";
+      const raw = store.getItem(key);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return validDays(parsed?.daysSeen);
+    } catch (_) { return []; }
+  }
+
+  function ledgerRecord(year) {
+    try { return root.AlignmentLedgerData?.getRecord?.({ year }) || null; }
+    catch (_) { return null; }
+  }
+
+  // The civil year whose Year Gate opened the Pattern year now
+  // running — the year the record's daysSeen belongs to. Read from
+  // the Sphere's own today position first (the live instrument's
+  // civil-alignment vocabulary, as the Hearth reads it), then from
+  // PatternCalendar, then from the civil date and the Apr 17 gate.
+  function recordYearFor(context) {
+    const fromModel = Number(context?.model?.todayPatternPosition?.patternYear);
+    if (Number.isFinite(fromModel) && fromModel >= 1900) return Math.trunc(fromModel);
+    try {
+      const pc = root.PatternCalendar?.fromCivilDate?.({ date: new Date() });
+      const count = Number(pc?.patternYear);
+      if (Number.isFinite(count)) return count + (EPOCH_CIVIL_YEAR - 1);
+    } catch (_) { /* fall through */ }
+    const now = new Date();
+    const y = now.getFullYear();
+    const pastGate = now.getMonth() > 3 || (now.getMonth() === 3 && now.getDate() >= 17);
+    return pastGate ? y : y - 1;
+  }
+
+  function todayFor(context) {
+    const tp = context?.model?.todayPatternPosition;
+    const day = Number(tp?.dayOfPatternYear);
+    const year = Number(tp?.patternYear);
+    if (Number.isFinite(day) && day >= 1 && day <= 364 && Number.isFinite(year) && year >= 1900) {
+      return { day: Math.round(day), year: Math.trunc(year) };
+    }
+    try {
+      const pc = root.PatternCalendar?.fromCivilDate?.({ date: new Date() });
+      if (pc && Number.isFinite(Number(pc.dayOfPatternYear))) {
+        return {
+          day: Math.round(Number(pc.dayOfPatternYear)),
+          year: Number(pc.patternYear) + (EPOCH_CIVIL_YEAR - 1)
+        };
+      }
+    } catch (_) { /* fall through */ }
+    return null;
+  }
+
+  function selectedDayFor(context) {
+    const raw = Number(
+      context?.model?.selectedPatternPosition?.dayOfPatternYear
+      ?? context?.model?.todayPatternPosition?.dayOfPatternYear
+      ?? 1
+    );
+    return Math.max(1, Math.min(364, Number.isFinite(raw) ? Math.round(raw) : 1));
+  }
+
+  function currentDepth() {
+    try {
+      const d = root.LivingTimeSphereTemporalStrata?.state?.depth;
+      if (Number.isFinite(Number(d))) return clampDepth(d);
+    } catch (_) { /* fall through */ }
+    return DEFAULT_DEPTH;
+  }
+
+  /* ── Scene state ── */
+
+  let rootGroup = null;
+  let sceneHost = null;
+  const shells = new Map(); // year -> shell entry
+  let equinoxLine = null;
+  let equinoxPoints = null;
+  let corridorLine = null;
+  let lastKey = "";
+  let lastContext = null;
+  let lastRenderMs = 0;
+  let uiBound = false;
+  let gesturesBound = false;
+
+  function disposeObject(obj) {
+    if (!obj) return;
+    obj.geometry?.dispose?.();
+    if (Array.isArray(obj.material)) obj.material.forEach((m) => m?.dispose?.());
+    else obj.material?.dispose?.();
+  }
+
+  function disposeShell(entry) {
+    if (!entry) return;
+    entry.group?.parent?.remove(entry.group);
+    entry.objects.forEach(disposeObject);
+  }
+
+  function disposeAll() {
+    for (const entry of shells.values()) disposeShell(entry);
+    shells.clear();
+    disposeObject(equinoxLine);
+    disposeObject(equinoxPoints);
+    disposeObject(corridorLine);
+    equinoxLine = equinoxPoints = corridorLine = null;
+    if (rootGroup?.parent) rootGroup.parent.remove(rootGroup);
+    rootGroup = null;
+    sceneHost = null;
+    lastKey = "";
+  }
+
+  function makePoints(THREE, positions, color, size, opacity, name) {
+    if (!positions.length) return null;
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    const material = new THREE.PointsMaterial({
+      color,
+      size,
+      sizeAttenuation: true,
+      transparent: true,
+      opacity,
+      depthWrite: false
+    });
+    const points = new THREE.Points(geometry, material);
+    points.name = name;
+    points.renderOrder = 6;
+    return points;
+  }
+
+  function buildShell(THREE, plan) {
+    const geometry = root.LivingTimeSphereCalendarGeometry || null;
+    const group = new THREE.Group();
+    group.name = `layered-years-shell-${plan.year}`;
+    group.userData = { semanticRole: "layered-year-shell", year: plan.year, fullDesign: true };
+    const objects = [];
+    const mats = [];
+    const colour = plan.year < plan.focus ? COLOUR_PAST : COLOUR_FUTURE;
+    const strength = NEIGHBOUR_STRENGTH;
+
+    // All 364 Pattern days at their canonical angles, in the design's
+    // own week lanes — or, at the low tier, the week anchors only.
+    const dayPositions = [];
+    for (let day = 1; day <= 364; day += 1) {
+      if (plan.shed.anchorDays && !isAnchorDay(day)) continue;
+      const p = dayPoint(day, REFERENCE_RADIUS, geometry);
+      dayPositions.push(p.x, p.y, p.z);
+    }
+    const days = makePoints(THREE, dayPositions, colour, plan.tier === "low" ? 0.011 : 0.0135, 0.8 * strength, `layered-years-days-${plan.year}`);
+    if (days) { group.add(days); objects.push(days); mats.push({ mat: days.material, base: 0.8 * strength }); }
+
+    // Witnessed light — only the record's own year carries it.
+    if (plan.witnessed.length) {
+      const positions = [];
+      for (const day of plan.witnessed) {
+        const p = dayPoint(day, REFERENCE_RADIUS, geometry);
+        positions.push(p.x, p.y, p.z);
+      }
+      const lit = makePoints(THREE, positions, COLOUR_WITNESSED, 0.02, 0.95, `layered-years-witnessed-${plan.year}`);
+      if (lit) { group.add(lit); objects.push(lit); mats.push({ mat: lit.material, base: 0.95 }); }
+    }
+
+    // Today stands only on today's own shell.
+    if (plan.todayDay != null) {
+      const p = dayPoint(plan.todayDay, REFERENCE_RADIUS, geometry);
+      const today = makePoints(THREE, [p.x, p.y, p.z], COLOUR_TODAY, 0.024, 1, `layered-years-today-${plan.year}`);
+      if (today) { group.add(today); objects.push(today); mats.push({ mat: today.material, base: 1 }); }
+    }
+
+    // The selected day's mark on this shell — the corridor's point of
+    // light here (design §5.1). Its witnessed lighting across years
+    // (§5.5) is Stage 2; Stage 1 draws the corridor's marks evenly.
+    {
+      const p = dayPoint(plan.selectedDay, REFERENCE_RADIUS, geometry);
+      const mark = makePoints(THREE, [p.x, p.y, p.z], COLOUR_CORRIDOR, 0.02, 0.95, `layered-years-corridor-point-${plan.year}`);
+      if (mark) { group.add(mark); objects.push(mark); mats.push({ mat: mark.material, base: 0.95 }); }
+    }
+
+    // The thirteen Moon plates: a sector arc and its opening spoke,
+    // at the shell's radius, from the one design's Moon addresses.
+    if (plan.shed.arcs) {
+      const positions = [];
+      for (let moon = 1; moon <= 13; moon += 1) {
+        const addr = geometry?.moonAddress?.(moon);
+        const startDeg = Number(addr?.sectorStart ?? (moon - 1) * (360 / 13));
+        const endDeg = Number(addr?.sectorEnd ?? moon * (360 / 13));
+        const a0 = (startDeg * Math.PI) / 180;
+        const a1 = (endDeg * Math.PI) / 180;
+        const steps = 8;
+        let prev = pointAtAngle(a0, REFERENCE_RADIUS, 0.006);
+        for (let i = 1; i <= steps; i += 1) {
+          const p = pointAtAngle(a0 + ((a1 - a0) * i) / steps, REFERENCE_RADIUS, 0.006);
+          positions.push(prev.x, prev.y, prev.z, p.x, p.y, p.z);
+          prev = p;
+        }
+        const inner = pointAtAngle(a0, REFERENCE_RADIUS * 0.962, 0.006);
+        const outer = pointAtAngle(a0, REFERENCE_RADIUS * 1.038, 0.006);
+        positions.push(inner.x, inner.y, inner.z, outer.x, outer.y, outer.z);
+      }
+      if (positions.length) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+        const mat = new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.30 * strength, depthWrite: false });
+        const plates = new THREE.LineSegments(geo, mat);
+        plates.name = `layered-years-moon-plates-${plan.year}`;
+        plates.renderOrder = 5;
+        group.add(plates);
+        objects.push(plates);
+        mats.push({ mat, base: 0.30 * strength });
+      }
+    }
+
+    return { group, objects, mats };
+  }
+
+  function makeDynamicLine(THREE, color, opacity, name, order) {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(6 * 3), 3));
+    const material = new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false });
+    const line = new THREE.Line(geometry, material);
+    line.name = name;
+    line.renderOrder = order;
+    line.frustumCulled = false;
+    return line;
+  }
+
+  function setLinePoints(line, points) {
+    if (!line) return;
+    const attr = line.geometry.getAttribute("position");
+    const n = Math.min(points.length, attr.count);
+    for (let i = 0; i < n; i += 1) {
+      attr.setXYZ(i, points[i].x, points[i].y, points[i].z);
+    }
+    line.geometry.setDrawRange(0, n);
+    attr.needsUpdate = true;
+    line.visible = n >= 2;
+  }
+
+  function reconcile(context) {
+    const THREE = context.THREE;
+    const supported = supportedYears();
+    const focus = clampFocus(context.selectedYear, supported);
+    const win = layerWindow(focus, supported);
+    const depth = currentDepth();
+    const tier = context.tier || context.quality?.tier || "high";
+    const shed = shedForTier(tier);
+    const selectedDay = selectedDayFor(context);
+    const recordYear = recordYearFor(context);
+    const recordDays = readRecordDays();
+    const today = todayFor(context);
+    const active = state.enabled && state.standing >= 3 && win.neighbours.length > 0;
+
+    const key = [
+      active, focus, win.neighbours.join(","), tier, selectedDay,
+      recordYear, recordDays.join(","), today ? `${today.year}:${today.day}` : "none",
+      depth
+    ].join("|");
+    lastContext = { context, focus, win, depth, tier, selectedDay, today, active };
+    if (key === lastKey && rootGroup) { syncUi(); return; }
+    lastKey = key;
+
+    if (!rootGroup) {
+      rootGroup = new THREE.Group();
+      rootGroup.name = "layered-years-shells";
+      rootGroup.renderOrder = -6;
+      rootGroup.userData = { version: VERSION, semanticRole: "layered-years" };
+    }
+    if (sceneHost !== context.scene) {
+      if (rootGroup.parent) rootGroup.parent.remove(rootGroup);
+      context.scene.add(rootGroup);
+      sceneHost = context.scene;
+    }
+    rootGroup.visible = active;
+
+    const still = stillMode(context);
+    const wanted = new Set(active ? win.neighbours : []);
+    for (const [year, entry] of Array.from(shells.entries())) {
+      if (!wanted.has(year)) {
+        entry.leaving = true;
+        entry.targetFade = 0;
+        if (still || entry.fade <= 0.02) { disposeShell(entry); shells.delete(year); }
+      }
+    }
+    if (active) {
+      for (const year of win.neighbours) {
+        const contentKey = [year, tier, selectedDay, year === recordYear ? recordDays.join(",") : "", today && today.year === year ? today.day : ""].join("|");
+        const targetScale = layerRadius(year, win, depth) / REFERENCE_RADIUS;
+        let entry = shells.get(year);
+        if (entry && entry.contentKey !== contentKey) {
+          disposeShell(entry);
+          shells.delete(year);
+          entry = null;
+        }
+        if (!entry) {
+          const built = buildShell(THREE, {
+            year,
+            focus,
+            tier,
+            shed,
+            selectedDay,
+            witnessed: year === recordYear ? recordDays : [],
+            todayDay: today && today.year === year && year !== focus ? today.day : null
+          });
+          entry = {
+            ...built,
+            contentKey,
+            scale: still ? targetScale : targetScale * 0.985,
+            fade: still ? 1 : 0,
+            targetScale,
+            targetFade: 1,
+            leaving: false
+          };
+          entry.group.scale.setScalar(entry.scale);
+          shells.set(year, entry);
+          rootGroup.add(entry.group);
+        } else {
+          entry.targetScale = targetScale;
+          entry.targetFade = 1;
+          entry.leaving = false;
+          if (still) { entry.scale = targetScale; entry.fade = 1; }
+        }
+        entry.group.visible = entry.fade > 0.02;
+        for (const m of entry.mats) m.mat.opacity = m.base * entry.fade;
+        entry.group.scale.setScalar(entry.scale);
+      }
+    }
+
+    // The equinox thread and the same-day corridor are drawn through
+    // the standing shells — positions follow the shells' live radii
+    // in render(); here we only ensure the objects exist.
+    if (active) {
+      if (!equinoxLine) {
+        equinoxLine = makeDynamicLine(THREE, COLOUR_EQUINOX, 0.85, "layered-years-equinox-thread", 7);
+        rootGroup.add(equinoxLine);
+      }
+      if (!equinoxPoints) {
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(3 * 3), 3));
+        const mat = new THREE.PointsMaterial({
+          color: COLOUR_EQUINOX_POINT,
+          size: 0.016,
+          sizeAttenuation: true,
+          transparent: true,
+          opacity: 0.94,
+          depthWrite: false
+        });
+        equinoxPoints = new THREE.Points(geo, mat);
+        equinoxPoints.name = "layered-years-equinox-points";
+        equinoxPoints.renderOrder = 7;
+        equinoxPoints.frustumCulled = false;
+        rootGroup.add(equinoxPoints);
+      }
+      if (!corridorLine) {
+        corridorLine = makeDynamicLine(THREE, COLOUR_CORRIDOR, 0.9, "layered-years-selected-day-corridor", 7);
+        rootGroup.add(corridorLine);
+      }
+    } else {
+      if (equinoxLine) equinoxLine.visible = false;
+      if (equinoxPoints) equinoxPoints.visible = false;
+      if (corridorLine) corridorLine.visible = false;
+    }
+    syncUi();
+  }
+
+  function currentRadius(year) {
+    const entry = shells.get(year);
+    if (entry) return REFERENCE_RADIUS * entry.scale;
+    return REFERENCE_RADIUS; // the focused year stands at the reference radius
+  }
+
+  function updateThreads() {
+    const lc = lastContext;
+    if (!lc?.active) return;
+    const { win, depth, selectedDay } = lc;
+    const points = [];
+    for (const year of win.years) {
+      const ep = equinoxPoint(year, win, depth, ledgerRecord);
+      if (!ep) continue;
+      const r = currentRadius(year) + 0.012;
+      points.push(pointAtAngle(patternAngleRadians(ep.day), r, 0));
+    }
+    if (equinoxLine) setLinePoints(equinoxLine, points);
+    if (equinoxPoints) {
+      const attr = equinoxPoints.geometry.getAttribute("position");
+      const n = Math.min(points.length, attr.count);
+      for (let i = 0; i < n; i += 1) attr.setXYZ(i, points[i].x, points[i].y, points[i].z);
+      equinoxPoints.geometry.setDrawRange(0, n);
+      attr.needsUpdate = true;
+      equinoxPoints.visible = n > 0;
+    }
+    if (corridorLine) {
+      const radii = win.years.map((y) => currentRadius(y));
+      const inner = Math.min(...radii) - 0.025;
+      const outer = Math.max(...radii) + 0.035;
+      const angle = patternAngleRadians(selectedDay);
+      setLinePoints(corridorLine, [
+        pointAtAngle(angle, inner, 0.008),
+        pointAtAngle(angle, outer, 0.008)
+      ]);
+    }
+  }
+
+  function render(context, nowMs) {
+    if (!rootGroup || !lastContext) return;
+    const now = Number(nowMs) || 0;
+    const dt = lastRenderMs ? Math.min(100, Math.max(0, now - lastRenderMs)) : 16;
+    lastRenderMs = now;
+    const still = stillMode(context);
+    const k = still ? 1 : 1 - Math.exp(-dt / 150);
+    let animating = false;
+    for (const [year, entry] of Array.from(shells.entries())) {
+      entry.scale += (entry.targetScale - entry.scale) * k;
+      entry.fade += (entry.targetFade - entry.fade) * k;
+      if (Math.abs(entry.targetScale - entry.scale) > 0.0005 || Math.abs(entry.targetFade - entry.fade) > 0.005) animating = true;
+      if (entry.leaving && entry.fade <= 0.02) {
+        disposeShell(entry);
+        shells.delete(year);
+        continue;
+      }
+      entry.group.visible = entry.fade > 0.02;
+      entry.group.scale.setScalar(entry.scale);
+      for (const m of entry.mats) m.mat.opacity = m.base * entry.fade;
+    }
+    updateThreads();
+    if (animating) context.requestRender?.();
+  }
+
+  /* ── Panel UI (the DOM is the declarative default, as strata) ── */
+
+  function syncUi() {
+    if (typeof document === "undefined") return;
+    const status = document.getElementById("sphere-layered-status");
+    if (!status) return;
+    const lc = lastContext;
+    if (!state.enabled) {
+      status.textContent = "Layered years are off. The Sphere stands as it stands today.";
+      return;
+    }
+    if (state.standing < 3) {
+      status.textContent = "One year standing — the Sphere as it stands today. Stand three years to see the neighbours whole.";
+      return;
+    }
+    if (!lc) {
+      status.textContent = "Three years standing around the focused year.";
+      return;
+    }
+    const { win, depth } = lc;
+    const threadYears = win.years.filter((y) => equinoxPoint(y, win, depth, ledgerRecord));
+    const threadText = threadYears.length >= 2
+      ? `the equinox thread runs through ${threadYears.join(", ")}`
+      : "the equinox thread needs two recorded years — it is not drawn here";
+    const neighbours = win.neighbours.length
+      ? `${win.neighbours.join(" and ")} stand${win.neighbours.length === 1 ? "s" : ""} full around it`
+      : "no neighbour year stands in the records";
+    status.textContent = `${win.focus} stands at the centre · ${neighbours} · ${threadText}.`;
+  }
+
+  function bindUi() {
+    if (uiBound || typeof document === "undefined") return;
+    uiBound = true;
+    const enabled = document.getElementById("sphere-layered-enabled");
+    const standing = document.getElementById("sphere-layered-standing");
+    const prev = document.getElementById("sphere-layered-prev");
+    const next = document.getElementById("sphere-layered-next");
+    if (enabled) state.enabled = !!enabled.checked;
+    if (standing) state.standing = Number(standing.value) >= 3 ? 3 : 1;
+    const changed = () => {
+      if (enabled) state.enabled = !!enabled.checked;
+      if (standing) state.standing = Number(standing.value) >= 3 ? 3 : 1;
+      lastKey = "";
+      root.LivingTimeSphereAnimation?.markDirty?.();
+      try { root.dispatchEvent?.(new CustomEvent("living-time:layered-years-change", { detail: { ...state } })); } catch (_) { /* optional */ }
+      syncUi();
+    };
+    enabled?.addEventListener("change", changed);
+    standing?.addEventListener("change", changed);
+    prev?.addEventListener("click", () => stepYear(-1));
+    next?.addEventListener("click", () => stepYear(1));
+  }
+
+  /* ── Focus travel: the page's own year navigator ── */
+
+  function stepYear(delta) {
+    if (typeof document === "undefined") return false;
+    const btn = document.getElementById(delta > 0 ? "sphere-year-next" : "sphere-year-prev");
+    if (btn) { btn.click(); return true; }
+    const sel = document.getElementById("sphere-year-nav-select") || document.getElementById("sphere-year-select");
+    if (sel) {
+      const options = Array.from(sel.options || []).map((o) => Number(o.value)).filter(Number.isFinite).sort((a, b) => a - b);
+      const current = Number(sel.value);
+      const idx = options.indexOf(current);
+      const nextIdx = Math.max(0, Math.min(options.length - 1, (idx < 0 ? 0 : idx) + delta));
+      if (options.length && options[nextIdx] !== current) {
+        sel.value = String(options[nextIdx]);
+        sel.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /* ── Gestures: horizontal scroll turns the years; pinch at the
+   *    whole-year view adds and removes the pair. Both live only in
+   *    the far band; inside it, pinch remains the road to the centre
+   *    and drag remains the turn, exactly as shipped. ── */
+
+  const gesture = {
+    wheelAcc: 0,
+    wheelQuietAt: 0,
+    wheelCooldownUntil: 0,
+    pointers: new Map(),
+    capturing: false,
+    pinchStart: 0,
+    pinchFired: false
+  };
+
+  function currentBand(container) {
+    try {
+      const cam = root.LivingTimeSphereCamera?.getState?.();
+      const dist = Number(cam?.dist);
+      if (Number.isFinite(dist) && root.LivingTimeSphereSemanticZoom?.resolveBand) {
+        return root.LivingTimeSphereSemanticZoom.resolveBand({
+          distance: dist,
+          screenWidth: container?.clientWidth || root.innerWidth || 1024
+        });
+      }
+    } catch (_) { /* fall through */ }
+    return lastContext?.context?.semanticZoomState?.band || "medium";
+  }
+
+  function onStage(event, container) {
+    const target = event?.target;
+    if (!target?.closest) return true;
+    return !!target.closest(".sphere-canvas-wrap, .living-time-sphere-canvas, .living-time-sphere-svg, canvas");
+  }
+
+  function bindGestures(container) {
+    if (gesturesBound || !container?.addEventListener) return;
+    gesturesBound = true;
+
+    container.addEventListener("wheel", (e) => {
+      if (!state.enabled || state.standing < 1) return;
+      if (!onStage(e, container)) return;
+      if (currentBand(container) !== "far") return;
+      const dx = Number(e.deltaX) || 0;
+      const dy = Number(e.deltaY) || 0;
+      if (Math.abs(dx) <= Math.abs(dy) || Math.abs(dx) < 4) return;
+      e.preventDefault();
+      const now = performance.now();
+      if (now - gesture.wheelQuietAt > 250) gesture.wheelAcc = 0;
+      gesture.wheelQuietAt = now;
+      gesture.wheelAcc += dx;
+      if (now < gesture.wheelCooldownUntil) return;
+      const dir = wheelStepDirection(gesture.wheelAcc);
+      if (dir !== 0) {
+        gesture.wheelAcc = 0;
+        gesture.wheelCooldownUntil = now + 300;
+        stepYear(dir);
+      }
+    }, { passive: false });
+
+    container.addEventListener("pointerdown", (e) => {
+      gesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (gesture.pointers.size === 2 && state.enabled && currentBand(container) === "far" && onStage(e, container)) {
+        const [a, b] = Array.from(gesture.pointers.values());
+        gesture.pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
+        gesture.pinchFired = false;
+        gesture.capturing = gesture.pinchStart > 0;
+        if (gesture.capturing) e.stopPropagation();
+      }
+    }, true);
+
+    container.addEventListener("pointermove", (e) => {
+      if (!gesture.pointers.has(e.pointerId)) return;
+      gesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (!gesture.capturing) return;
+      e.stopPropagation();
+      if (gesture.pinchFired || gesture.pointers.size !== 2) return;
+      const [a, b] = Array.from(gesture.pointers.values());
+      const dist = Math.hypot(a.x - b.x, a.y - b.y);
+      const decision = pinchDecision(gesture.pinchStart, dist, state.standing);
+      if (decision) {
+        gesture.pinchFired = true;
+        setStanding(decision === "open" ? 3 : 1);
+      }
+    }, true);
+
+    const endPointer = (e) => {
+      gesture.pointers.delete(e.pointerId);
+      if (gesture.pointers.size < 2) gesture.capturing = false;
+    };
+    container.addEventListener("pointerup", endPointer, true);
+    container.addEventListener("pointercancel", endPointer, true);
+  }
+
+  function setStanding(value) {
+    state.standing = value >= 3 ? 3 : 1;
+    if (typeof document !== "undefined") {
+      const sel = document.getElementById("sphere-layered-standing");
+      if (sel) sel.value = String(state.standing);
+    }
+    lastKey = "";
+    root.LivingTimeSphereAnimation?.markDirty?.();
+    syncUi();
+  }
+
+  /* ── Extension contract ── */
+
+  const extension = {
+    id: "layered-years",
+    metadata: {
+      version: VERSION,
+      purpose: "full year-spheres standing on concentric shells around the focused year, with the same-day corridor and the equinox thread drawn through them (Stage 1 prototype)"
+    },
+    mount(context) {
+      bindUi();
+      bindGestures(context.container);
+      lastKey = "";
+      reconcile(context);
+    },
+    update(context) {
+      bindUi();
+      bindGestures(context.container);
+      reconcile(context);
+    },
+    render(context, nowMs) {
+      render(context, nowMs);
+    },
+    semanticTargets(context) {
+      if (!state.enabled || state.standing < 3) return [];
+      const supported = supportedYears();
+      const win = layerWindow(clampFocus(context.selectedYear, supported), supported);
+      if (win.count < 2) return [];
+      const p = pointAtAngle(patternAngleRadians(1), REFERENCE_RADIUS + 0.03, 0.06);
+      return [{
+        id: "layered-years-focus",
+        label: String(win.focus),
+        detail: plateDetail(win),
+        kind: "temporal-year",
+        worldX: p.x,
+        worldY: p.y,
+        worldZ: p.z,
+        priority: 90,
+        showDistance: 2.8,
+        resetDistance: 3.25,
+        pinned: true,
+        selected: true
+      }];
+    },
+    dispose() {
+      disposeAll();
+    }
+  };
+
+  function register() {
+    return root.LivingTimeSphereExtensionHost?.register?.(extension) ?? false;
+  }
+
+  if (root.LivingTimeSphereExtensionHost) register();
+
+  function diagnostics() {
+    return {
+      version: VERSION,
+      enabled: state.enabled,
+      standing: state.standing,
+      focus: lastContext?.focus ?? null,
+      years: lastContext?.win?.years ?? [],
+      shells: Array.from(shells.entries()).map(([year, entry]) => ({
+        year,
+        radius: Number((REFERENCE_RADIUS * entry.scale).toFixed(4)),
+        targetRadius: Number((REFERENCE_RADIUS * entry.targetScale).toFixed(4)),
+        fade: Number(entry.fade.toFixed(3))
+      }))
+    };
+  }
+
+  return Object.freeze({
+    VERSION,
+    REFERENCE_RADIUS,
+    state,
+    clampDepth,
+    supportedYears,
+    clampFocus,
+    layerWindow,
+    layerRadius,
+    patternAngleRadians,
+    pointAtAngle,
+    laneFactor,
+    dayPoint,
+    shedForTier,
+    isAnchorDay,
+    validDays,
+    equinoxDayForRecord,
+    equinoxPoint,
+    patternYearCount,
+    patternYearWording,
+    plateDetail,
+    wheelStepDirection,
+    pinchDecision,
+    stillMode,
+    setStanding,
+    stepYear,
+    diagnostics,
+    register
+  });
+});
