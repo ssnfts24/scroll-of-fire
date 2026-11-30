@@ -73,7 +73,7 @@
        stylesheet — links and tags only, in the neighbourhood the
        R3 waves opened. It loads last so the rebuilt arrangement
        has the final say over the page's own presentation. -->
-  <link rel="stylesheet" href="assets/css/sphere-rebuild.css?v=20261130-1-webbatch">
+  <link rel="stylesheet" href="assets/css/sphere-rebuild.css?v=20261130-1-webbatch&sb=20261130-betterment">
   <link rel="stylesheet" href="assets/css/sphere-armillary.css?v=20261127-6-fitfix">
   <!-- The Sphere's portrait is the first thing the stage shows;
        start its fetch before the parser reaches the stage. -->
@@ -211,6 +211,45 @@
       }
     }
 
+    // Feel pass (Sphere betterment batch, Nov 30, 2026): the
+    // fetches warm ahead of the execution queue. The phases
+    // execute exactly as they did — serially, in order, each
+    // behind its quiet window — but a script's fetch no longer
+    // waits for the script before it to finish executing: at
+    // schedule time every phase's files are asked for at
+    // prefetch priority, so on a real network the queue drains
+    // at execution speed, not at fetch-plus-execution speed.
+    // Prefetch changes no order and runs nothing.
+    const warmed = new Set();
+    function warmFetches(list) {
+      for (const src of list) {
+        if (warmed.has(src)) continue;
+        warmed.add(src);
+        if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) continue;
+        const link = document.createElement("link");
+        link.rel = "prefetch";
+        link.as = "script";
+        link.href = src;
+        document.head.appendChild(link);
+      }
+    }
+
+    // Feel pass (same batch): a settle wait in place of the
+    // two fixed sleeps between phases. The sleeps gave the
+    // heavy phases a quiet window; on an idle page they were
+    // pure dead time in front of the Calendar's machinery
+    // (900ms + 1100ms, measured standing in the road to
+    // `sof:sphere-deferred-tools-ready`). A settle wait keeps
+    // a short floor so the frame that opened the gate lands,
+    // then waits only while the page is actually busy, capped
+    // at the old sleep's own duration — a busy page waits
+    // exactly as long as it did, an idle page no longer waits
+    // at all beyond the floor.
+    async function waitForSettle(cap) {
+      await new Promise(resolve => setTimeout(resolve, 150));
+      await waitForQuiet(Math.max(0, cap - 150));
+    }
+
     async function loadScripts(list) {
       for (const src of list) {
         if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) continue;
@@ -239,9 +278,9 @@
         new Promise(resolve => setTimeout(resolve, 45000))
       ]);
       // Give the calendar another quiet window before heavy import/runtime code.
-      await new Promise(resolve => setTimeout(resolve, 900));
+      await waitForSettle(900);
       await loadScripts(phaseTwo);
-      await new Promise(resolve => setTimeout(resolve, 1100));
+      await waitForSettle(1100);
       await loadScripts(phaseThree);
       // Scripts loaded after DOMContentLoaded cannot rely on their original
       // one-shot DOMContentLoaded hooks, so explicitly complete their mounts.
@@ -255,6 +294,7 @@
     function scheduleDeferredTools() {
       if (scheduled) return;
       scheduled = true;
+      warmFetches([...phaseOne, ...phaseTwo, ...phaseThree]);
       const start = () => void loadDeferredSphereTools();
       if (typeof requestIdleCallback === "function") {
         requestIdleCallback(start, { timeout: 2600 });
@@ -329,7 +369,7 @@
    <script defer src="assets/js/sphere/living-time-sphere-mount.js?v=20260815-6"></script>
    <script defer src="assets/js/sphere/living-time-sphere-today.js"></script>
    <script defer src="assets/js/sphere/living-time-sphere-ui.js?v=20260819-b752&r=20260820-b757&a=20260820-b7585v3-auto"></script>
-   <script defer src="assets/js/sphere/living-time-sphere-app-shell.js?v=20261118-b761-fixes"></script>
+   <script defer src="assets/js/sphere/living-time-sphere-app-shell.js?v=20261118-b761-fixes&sb=20261130-betterment"></script>
    <script defer src="assets/js/sphere-app-mode.js?v=20261129-stagecolumn"></script>
    <!-- Sphere deepening (overlay only): the Spark companion's
         presence and its Sphere layer. The Sphere engine is
@@ -397,8 +437,8 @@
         farm, and gives the Spark its conversation on this page.
         It drives the instrument only through the page's own public
         controls and reads only the canonical modules. -->
-   <script data-sphere-late data-src="assets/js/sphere-rebuild.js?v=20261130-1-webbatch"></script>
-   <script data-sphere-late data-src="assets/js/sphere-armillary.js?v=20261120-2&wb=20261130-webbatch"></script>
+   <script data-sphere-late data-src="assets/js/sphere-rebuild.js?v=20261130-1-webbatch&sb=20261130-betterment"></script>
+   <script data-sphere-late data-src="assets/js/sphere-armillary.js?v=20261120-2&wb=20261130-webbatch&sb=20261130-betterment"></script>
    <script defer src="assets/js/spark-schedule-core.js?v=20261124-2"></script>
    <!-- Online Sphere performance pass (Nov 29, 2026): the Sphere
         Spark and the app bridge join the late set with the rest

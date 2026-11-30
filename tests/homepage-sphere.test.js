@@ -1023,6 +1023,43 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLayeredYears = changed.has(
     "docs/assets/js/sphere-layered-years.js"
   );
+  /*
+   * Sphere betterment batch declaration (Nov 30, 2026 —
+   * Aaron, 07:58 PST: "Do all of that", adopting the six-item
+   * Sphere betterment list Witness put to him; this batch
+   * carries four of the six — the feel pass, signs on their
+   * days, the two docks seated, one sound family — under the
+   * Nov 25, 2026 R1.7 improvement release, every change named
+   * and measured before/after). This change set declares
+   * itself by carrying its signature suite
+   * (tests/sphere-betterment-2026-11-30.test.js, outside the
+   * protected directories), and its declared set names
+   * exactly the two protected paths it touches:
+   *   - the Sphere page (Item 1: the phased deferred-tools
+   *     loader only — fetch-warming at schedule time, and the
+   *     two fixed inter-phase sleeps become settle waits
+   *     capped at the old durations; execution order, phase
+   *     lists and the first-frame gate untouched. Item 3:
+   *     four cache-version attributes carrying the batch
+   *     mark. No instrument module stands in the page's
+   *     edit);
+   *   - the app shell (Item 3, the joint change PR #429's
+   *     stop named and this batch's brief directs: the
+   *     shell's quick-nav relocation is removed — the piece's
+   *     seat is the stage dock now — and on entering the app
+   *     the shell adopts the whole stage dock into the Day
+   *     sheet's tools box, restoring it verbatim on exit.
+   *     No sizing, camera, geometry, selection, or label
+   *     behaviour changes).
+   * Every other protected path still fails this test loudly.
+   */
+  const bettermentDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-app-shell.js"
+  ]);
+  const carriesBetterment = changed.has(
+    "tests/sphere-betterment-2026-11-30.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1048,7 +1085,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesHearthCentre && hearthCentreDeclaredProtected.has(file)) ||
         (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)) ||
         (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)) ||
-        (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)),
+        (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)) ||
+        (carriesBetterment && bettermentDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
