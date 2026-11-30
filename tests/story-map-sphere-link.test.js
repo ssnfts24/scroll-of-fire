@@ -32,6 +32,20 @@ const vm = require("node:vm");
  *     itself is untouched (the doors ride the companion layer's
  *     loader, like the farm and the Day World before them); the
  *     parked game is never named in anything this build touched.
+ *
+ * Re-pinned Nov 29, 2026 — Aaron's ruling (21:45 PST, over a
+ * screenshot of the live page): the story panel "needs to go
+ * away... It's getting in the way of the sphere and also the
+ * intro." Step (d)'s panel is removed: the module and its
+ * stylesheet are deleted, the companion layer no longer loads
+ * them, and the story spine is no longer fetched on the Sphere
+ * page. The three step-(d) tests that pinned the panel module
+ * retire with it; what stands instead — one quiet door line in
+ * the Selected day room, derived from the canonical cursor
+ * alone — is pinned in their place below. The spine data and
+ * the step-(c) placements above are untouched: the Library and
+ * the Map still read the one spine, and the planned episodes
+ * stand on the Library's planned shelf.
  */
 
 const repoRoot = path.resolve(__dirname, "..");
@@ -284,69 +298,38 @@ test("the Living Circuit's five stand on their pages as planned only, through th
 
 /* --------------------- step (d): the Sphere --------------------- */
 
-test("the Sphere doors parse the state strip's own grammar", () => {
-  const Doors = require("../docs/assets/js/sphere-story-doors.js");
-  assert.deepEqual(Doors.parseReadout("Moon 8 · Day 25 · Day 221/364"),
-    { moon: 8, day: 25, patternDay: 221 });
-  assert.deepEqual(Doors.parseReadout("Moon 3 · Day 4"), { moon: 3, day: 4, patternDay: null });
-  assert.equal(Doors.parseReadout("the Sphere aligning…"), null);
-  assert.equal(Doors.parseReadout(""), null);
-});
-
-test("the Sphere doors: every chapter is offered exactly once, at Moon granularity", () => {
-  const Doors = require("../docs/assets/js/sphere-story-doors.js");
-  const names = moonNames();
-  assert.equal(names.length, 13, "the calendar names thirteen Moons");
-  for (const chapter of story.chapters) {
-    assert.ok(names.includes(chapter.mark.moonName),
-      `${chapter.id}: its Moon mark is spelled as the calendar spells it — the calendar governs names`);
-  }
-  const offered = [];
-  for (const name of names) {
-    for (const offer of Doors.offersForMoon(story, name)) offered.push(offer.id);
-  }
-  assert.equal(offered.length, 17, "the thirteen Moons between them offer the whole road");
-  assert.deepEqual([...offered].sort(), story.chapters.map(c => c.id).sort(),
-    "each chapter is offered under its own Moon, once");
-  assert.deepEqual(Doors.offersForMoon(story, "Deep Mirror"), [],
-    "Moon 8's movement is not yet written — the offer is honestly empty");
-  assert.deepEqual(Doors.offersForMoon(story, "Completion Seal"), [],
-    "Moon 13's movement is not yet written — the offer is honestly empty");
-  const dayDoor = Doors.offersForMoon(story, "Breath Gate");
-  assert.deepEqual(dayDoor.map(o => o.id), ["through-the-day-door"],
-    "the Day Door stands under Breath Gate, the Moon of its own chapter");
-  for (const name of names) {
-    for (const offer of Doors.offersForMoon(story, name)) {
-      assert.equal(offer.libraryHref, `episodes.html#ep-${offer.id}`,
-        `${offer.id}: the door leads to the Library at its anchor`);
-      assert.equal(offer.filmed, true, `${offer.id}: offered as filmed`);
-      assert.ok(!("film" in offer) && !("n" in offer),
-        `${offer.id}: an offer carries marks and doors only — no film path, no number`);
-    }
-  }
-});
-
-test("the Sphere doors carry the Ladder of Scales as planned, and ride the companion layer only", () => {
-  const Doors = require("../docs/assets/js/sphere-story-doors.js");
-  const planned = Doors.plannedForSphere(story);
-  const expected = story.planned.filter(p => p.page === "living-time-sphere.html");
-  assert.equal(planned.length, expected.length,
-    "every planned episode whose home is the Sphere page is carried — the Day World's four and the Ladder of Scales");
-  const ladder = planned.find(p => p.id === "lc-the-ladder-of-scales");
-  assert.ok(ladder, "the Living Circuit's Ladder of Scales stands among them");
-  assert.equal(ladder.seriesName, "The Living Circuit");
-  assert.equal(ladder.libraryHref, "episodes.html#planned-lc-the-ladder-of-scales");
-
+test("the Sphere story panel is gone: no module, no stylesheet, no loader (Nov 29, 2026)", () => {
+  assert.ok(!fs.existsSync(path.join(repoRoot, "docs/assets/js/sphere-story-doors.js")),
+    "the panel module is deleted — Aaron removed the panel");
+  assert.ok(!fs.existsSync(path.join(repoRoot, "docs/assets/css/sphere-story-doors.css")),
+    "the panel stylesheet is deleted with it");
   const companion = read("docs/assets/js/sphere-companion-layer.js");
-  assert.ok(companion.includes("sphere-story-doors.js"), "the companion layer loads the doors module");
-  assert.ok(companion.includes("data-sphere-story-doors"), "the loader is guarded, in the house pattern");
+  assert.ok(!companion.includes("sphere-story-doors"),
+    "the companion layer no longer loads the panel — the story spine is not fetched on the Sphere page");
+  const appMode = read("docs/assets/js/sphere-app-mode.js");
+  assert.ok(!appMode.includes(".sphere-story-doors"),
+    "the app mode no longer knows the panel as furniture");
+});
+
+test("the Moon's story stands as one quiet door in the Selected day room (Nov 29, 2026)", () => {
+  const companion = read("docs/assets/js/sphere-companion-layer.js");
+  assert.ok(companion.includes("sphere-story-door.js"), "the companion layer loads the door module");
+  assert.ok(companion.includes("data-sphere-story-door"), "the loader is guarded, in the house pattern");
   const spherePage = read("docs/living-time-sphere.html");
-  assert.ok(!spherePage.includes("sphere-story-doors"),
+  assert.ok(!spherePage.includes("sphere-story-door"),
     "the protected Sphere page itself is untouched — the loader is the route");
-  const doors = read("docs/assets/js/sphere-story-doors.js");
-  assert.ok(doors.includes("sphere-state-strip"), "the doors read the page's public state strip");
-  assert.ok(!doors.includes("recordFind") && !doors.includes("localStorage"),
-    "the doors write nothing and keep no store of their own");
+  const door = read("docs/assets/js/sphere-story-door.js");
+  assert.ok(door.includes("The story on this Moon"), "the line is the one door, in Aaron's words for it");
+  assert.ok(door.includes("episodes.html#watch"),
+    "the door leads to the Episode Library's road shelf, where the Moon's episodes stand in walking order");
+  assert.ok(door.includes("SOFTemporalCursor"),
+    "the door derives from the canonical cursor alone — the same coordinate the Day Desk heading reads");
+  assert.ok(door.includes("sphere-day-desk-heading"),
+    "the door seats itself in the Selected day room, at the Day Desk");
+  assert.ok(!door.includes("codex-story") && !door.includes("fetch("),
+    "the door fetches nothing — no spine, no list, no panel");
+  assert.ok(!door.includes("recordFind") && !door.includes("localStorage"),
+    "the door writes nothing and keeps no store of its own");
 });
 
 /* ------------------------- fences ------------------------- */
@@ -405,13 +388,14 @@ test("the growth record carries this build at index 107, under the closer-look e
 });
 
 test("the parked game is never named in anything this build touched", () => {
+  /* The two story-doors files left this list on Nov 29, 2026:
+   * Aaron removed the panel and both files are deleted. The
+   * check continues over everything that still stands. */
   const touched = [
     "docs/assets/js/travellers-map.js",
     "docs/assets/js/story-layer.js",
-    "docs/assets/js/sphere-story-doors.js",
     "docs/assets/js/sphere-companion-layer.js",
     "docs/assets/css/story-layer.css",
-    "docs/assets/css/sphere-story-doors.css",
     "docs/map.html",
     "docs/lab.html",
     "docs/systems/t-7.html",

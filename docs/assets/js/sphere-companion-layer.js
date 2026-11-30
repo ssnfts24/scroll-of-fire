@@ -800,28 +800,27 @@
     document.head.appendChild(s);
   })();
 
-  // ── The Story on the Sphere (Unified Story Expansion step d) ──
-  // Day→story doors ride this layer's loader, the same way the
-  // farm and the Day World do: a stylesheet and a script set on
-  // the page, and nothing else in this layer changes. The module
-  // reads the page's own state strip and the one story spine,
-  // and offers the episodes of the Moon on show, with doors to
-  // the Episode Library and to each episode's own page. It keeps
-  // no calendar, writes no state, and touches no protected file:
-  // the instrument stays the instrument, the story stands beside
-  // it. It also carries the planned episodes whose home is this
-  // page (the Ladder of Scales among them), as planned only.
+  // ── The story on this Moon: the one door (Nov 29, 2026) ────
+  // Aaron removed the story panel from this page ("getting in
+  // the way of the sphere and also the intro"); what rides
+  // this loader in its place is a single line seated inside
+  // the Selected day room, under the Day Desk — a door into
+  // the Episode Library, derived from the canonical cursor
+  // alone. No story spine is fetched on this page, no panel
+  // mounts, and nothing stands in the stage column or in the
+  // intro's road. The module presents; the instrument stays
+  // the instrument.
   (() => {
-    if (document.querySelector("script[data-sphere-story-doors]")) return;
+    if (document.querySelector("script[data-sphere-story-door]")) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "assets/css/sphere-story-doors.css?v=20261123-1";
-    css.setAttribute("data-sphere-story-doors", "");
+    css.href = "assets/css/sphere-story-door.css?v=20261129-1";
+    css.setAttribute("data-sphere-story-door", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-story-doors.js?v=20261123-1";
+    s.src = "assets/js/sphere-story-door.js?v=20261129-1";
     s.async = false;
-    s.setAttribute("data-sphere-story-doors", "");
+    s.setAttribute("data-sphere-story-door", "");
     document.head.appendChild(s);
   })();
 

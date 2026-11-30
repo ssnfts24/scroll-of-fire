@@ -49,11 +49,17 @@ test("arrival: the app-mode module seats the standing panels in the sheet at pho
     "the sky dome is one of the panels that ride");
   assert.ok(APP_MODE.includes("[data-sphere-test-layers]"),
     "the test layers are another");
-  assert.ok(APP_MODE.includes(".sphere-story-doors"),
-    "and the story doors — they seat themselves in the stage column's flow, " +
-    "which inside the fixed frame is the stage's own room");
+  /* Re-pinned Nov 29, 2026: Aaron removed the story doors
+   * panel from the Sphere page (21:45 PST — "getting in the
+   * way of the sphere and also the intro"), so the app mode
+   * no longer knows its name; the Moon's story stands as one
+   * quiet door inside the Selected day room instead, which
+   * travels with the room and needs no seat here. */
+  assert.ok(!APP_MODE.includes(".sphere-story-doors"),
+    "the story doors are gone from the panel set — Aaron removed the panel");
   assert.ok(APP_MODE.includes("observer.observe(wrapper, { childList: true })"),
-    "the doors' seat is watched as well as the caption");
+    "the stage column's flow is watched as well as the caption — " +
+    "panels can seat themselves there too");
   assert.ok(APP_MODE.includes('document.querySelector(".sphere-sidebar")'),
     "the panels move into the guide sheet");
   assert.ok(APP_MODE.includes('classList.add("sphere-sheet-room")'),
