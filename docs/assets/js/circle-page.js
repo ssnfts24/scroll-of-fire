@@ -1013,13 +1013,13 @@
       var adult = $("circle-adult").checked;
       var note = $("circle-request-note");
       if (!email) { note.textContent = "Your email first."; return; }
-      if (!adult) { note.textContent = "Circles are a grown-ups' surface — tick the box to say that's you."; return; }
+      if (!adult) { note.textContent = "Circles are for grown-ups — tick the box to say that is you."; return; }
       var r = await Account.requestLink(email, true);
       note.textContent = r.data && r.data.ok
         ? (r.data.delivery === "sent"
           ? "Your sign-in link is on its way. Open it, then come back to this page."
-          : "The link was made, but the mailer didn't carry it. Try again in a moment.")
-        : "The door refused that. Check the email and try again.";
+          : "Your link was made, but it could not be sent. Try again in a little while.")
+        : "That did not go through. Check the email and try again.";
     });
     $("circle-create").addEventListener("click", createCircle);
     $("circle-join-look").addEventListener("click", function () {

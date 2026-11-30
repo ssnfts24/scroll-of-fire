@@ -64,6 +64,12 @@
  * shown; later visits the Spark is simply present, and the
  * Tour door in the launcher dock stays the standing way
  * back to the walk.
+ *
+ * And Nov 30, 2026 — the Spark's manners: the per-room offer
+ * itself now stands only where a greeting belongs, the
+ * Sphere room and Companions. Everywhere else the Spark does
+ * not rise to offer at all; the walk stays one tap away in
+ * the launcher, the keeper's own act.
  */
 (function () {
   if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -1373,6 +1379,15 @@
   function offerPageTour(record) {
     const page = pageKey();
     if (page === "index.html") return;
+    /* The Spark's manners (Aaron, Nov 30, 2026): a room's
+     * introduction is offered only where a greeting belongs —
+     * the Sphere room, and Companions, the Spark's home
+     * ground. In every other room the Spark is simply present,
+     * and the Tour door in the launcher stays the standing way
+     * to the walk — one tap of the keeper's own. The room is
+     * not marked offered: its introduction is unspent, not
+     * spent, should the greeting pages ever widen. */
+    if (page !== "living-time-sphere.html" && page !== "companions.html") return;
     const marks = tourMarks()[page] || {};
     if (marks.seen) return;
     if (marks.offered) return;

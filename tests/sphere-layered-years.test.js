@@ -25,8 +25,8 @@ const strata = require(path.join(root, "docs/assets/js/sphere/living-time-sphere
 require(path.join(root, "docs/assets/js/sphere/living-time-sphere-calendar-geometry.js"));
 const geometry = globalThis.LivingTimeSphereCalendarGeometry;
 
-test("layered years module exposes its Stage 1 identity", () => {
-  assert.match(api.VERSION, /^layered-years\/0\.1\.0-stage1/);
+test("layered years module exposes its identity", () => {
+  assert.match(api.VERSION, /^layered-years\/0\.2\.0-equinox-made-better/);
   assert.equal(api.REFERENCE_RADIUS, strata.REFERENCE_RADIUS);
   assert.equal(api.state.enabled, true);
   assert.equal(api.state.standing, 3);
@@ -176,7 +176,7 @@ test("the still mode honours the keeper's and the system's ask", () => {
 test("the page carries the module beside the strata and its panel in the strata panel", () => {
   const html = fs.readFileSync(path.join(root, "docs/living-time-sphere.html"), "utf8");
   const strataTag = html.indexOf("living-time-sphere-temporal-strata.js");
-  const layeredTag = html.indexOf("assets/js/sphere-layered-years.js?v=20261130-stage1");
+  const layeredTag = html.indexOf("assets/js/sphere-layered-years.js?v=20261130-equinox1");
   assert.ok(strataTag > -1 && layeredTag > strataTag, "the layered module loads after the strata module");
   for (const id of ["sphere-layered-enabled", "sphere-layered-standing", "sphere-layered-prev", "sphere-layered-next", "sphere-layered-status"]) {
     assert.ok(html.includes(`id="${id}"`), `panel control #${id} stands in the page`);

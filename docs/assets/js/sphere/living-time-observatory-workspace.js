@@ -332,6 +332,10 @@
   }
 
   function renderRecords() {
+    // The count stands in the day room now (Nov 30, 2026): set it
+    // before the list's early return, so it stays true with no
+    // record list standing.
+    setText("obs-record-count", records.length);
     const list = byId("obs-record-list");
     if (!list) return;
     list.replaceChildren();
@@ -365,7 +369,6 @@
       card.append(header, meta, observation, tags, actions);
       list.appendChild(card);
     });
-    setText("obs-record-count", records.length);
     renderTopTags();
   }
 
@@ -1086,7 +1089,11 @@
   }
 
   function init() {
-    if (initialized || !document.getElementById("observatory-console")) return;
+    // Nov 30, 2026 — the Observatory verdict: the Archive console
+    // section is off the Sphere page; the module wakes on the day
+    // room's archive block instead. The store, the Day Desk
+    // readings and the archive tools stand as they were.
+    if (initialized || !document.getElementById("sphere-day-archive")) return;
     initialized = true;
     loadState();
     const end = byId("obs-century-end");

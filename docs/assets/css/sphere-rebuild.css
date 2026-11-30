@@ -326,12 +326,96 @@ html.sphere-frozen .sphere-instrument-shell * {
   text-overflow: ellipsis;
 }
 
-/* The mode dock and the "Go to" dock keep their present
- * seats in this build — the measured reason is written in
- * sphere-rebuild.js at the seat rule: their seats are
- * load-bearing for the app shell, and an in-flow dock tall
- * enough to hold them takes its height out of the stage's
- * own share of this column. */
+/* The stage dock: the mode dock and the "Go to" dock in one
+ * slim dock directly under the stage (Sphere betterment
+ * batch, Nov 30, 2026 — the shell seat rule, completed as the
+ * joint change with the app shell). The pieces stand in dock
+ * dress here, not their sheet dress: the mode group rides one
+ * row with its summary as a quiet tail; the quick-nav sheds
+ * its panel (border, ground, padding) and its time-scale
+ * stands in one slim row. The dock counts in the stage-share
+ * column like the rebuild dock below it. In the app shell the
+ * dock rests with the rest of the rebuild column — except
+ * inside a sheet, where the app shell adopts it into the Day
+ * sheet's tools box and it stands in this same dress. */
+.sphere-stage-dock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0.7rem 0.75rem 0;
+}
+.sphere-stage-dock-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 0.75rem;
+}
+.sphere-stage-dock-mode .sphere-mode-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+}
+.sphere-stage-dock-mode .sphere-mode-btn {
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.9rem;
+}
+.sphere-stage-dock-mode .sphere-mode-summary {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--rebuild-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sphere-stage-dock .sphere-quick-nav {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  gap: 0.4rem;
+}
+.sphere-stage-dock .sphere-quick-nav-search {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.sphere-stage-dock .sphere-quick-nav-search label {
+  grid-column: auto;
+}
+.sphere-stage-dock .sphere-quick-jump-status {
+  min-height: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sphere-stage-dock .sphere-time-scale {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.sphere-stage-dock .sphere-time-scale button {
+  flex: 1 1 3.2rem;
+  min-height: 34px;
+}
+body.sphere-app .sphere-stage-dock {
+  display: none;
+}
+body.sphere-app .sphere-sheet .sphere-stage-dock {
+  display: flex;
+  max-width: none;
+  margin: 0.5rem 0;
+  padding: 0;
+}
 body.sphere-app .sphere-title-band {
   display: none;
 }

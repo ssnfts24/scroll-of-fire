@@ -769,6 +769,14 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
         // it keeps the stage column's company, like the
         // dw-door-row and the dock itself above.
         el.classList.contains("sphere-title-band") ||
+        // The stage dock (Sphere betterment batch, Nov 30,
+        // 2026 — the shell seat rule, completed): the rebuild
+        // shell seats the mode dock and the "Go to" dock in one
+        // slim dock directly under the stage, in this same
+        // column. Swept into the sheet it would be buried like
+        // any room; it keeps the stage column's company, on
+        // the title band's own precedent directly above.
+        el.classList.contains("sphere-stage-dock") ||
         el.id === "living-planner-modal" ||
         el.id === "living-command-window" ||
         el.tagName === "SCRIPT" || el.tagName === "TEMPLATE";

@@ -819,7 +819,7 @@
           "./living-time-sphere.html",
           {
             hash:
-              "observatory-console"
+              "sphere-day-archive"
           }
         );
     }
@@ -835,7 +835,7 @@
           "./living-time-sphere.html",
           {
             hash:
-              "observatory-console"
+              "sphere-day-archive"
           }
         );
     }
@@ -915,7 +915,7 @@
           "./living-time-sphere.html",
           {
             hash:
-              "observatory-console"
+              "sphere-day-archive"
           }
         );
     }

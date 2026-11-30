@@ -32,11 +32,28 @@
    *     Mounting, and adding or removing layers, never moves the year.
    *
    * Threads are drawn only from computed or recorded paths (the
-   * design's law of threads): the equinox point of a year comes from
-   * the same AlignmentLedgerData record the strata evidence markers
-   * read. The bundled equinox records span civil 2014–2027; outside
-   * them no point is drawn and no thread is faked. Solstice threads
-   * stay out — no source of equinox standing is bundled (design §5.3).
+   * design's law of threads). Stage 1 read the equinox point of a
+   * year from the same AlignmentLedgerData record the strata
+   * evidence markers read — a copied table of 14 March equinoxes,
+   * civil 2014–2027, and nothing beyond it.
+   *
+   * EQUINOX MADE BETTER (Nov 30, 2026, follow-on; Aaron's delegation:
+   * "Do what's best with the equinox. You can make the way better."):
+   * the threads' source is no longer the copied table alone. The
+   * sibling LivingTimeSphereCrossings module COMPUTES all four
+   * crossings of the year — both equinoxes and both solstices — for
+   * any year, and each thread point is the crossing's true Pattern
+   * coordinate down the same canonical road the table records used,
+   * so the table's 2027 edge is gone: a thread exists for any year
+   * the Sphere can stand a shell for. When the crossings module is
+   * absent, the March thread falls back to the Stage 1 ledger source
+   * and the other crossings simply do not draw — no point is faked.
+   * The day room names a crossing day in plain words (the fact, its
+   * Moon and Day, and its evidence — "checked against the table"
+   * inside 2014–2027, "computed" beyond) through the seat the page
+   * keeps for it (#sphere-layered-crossing-line). Threads honour the
+   * same still mode and tier shed as Stage 1: they follow the
+   * shells' live radii and are never shed.
    *
    * Witnessed light is read from the keeper's own record the way the
    * Hearth reads it: the record's daysSeen is the keeping of the
@@ -44,7 +61,7 @@
    * witnessed light; every other shell stands honest and unlit.
    */
 
-  const VERSION = "layered-years/0.1.0-stage1-prototype";
+  const VERSION = "layered-years/0.2.0-equinox-made-better";
   const REFERENCE_RADIUS = 1.24; // the strata law's reference radius, kept
   const FUTURE_STEP = 0.82; // the strata law's future-side step factor, kept
   const DEFAULT_DEPTH = 0.22;
@@ -59,6 +76,16 @@
   const COLOUR_TODAY = 0xffd477;
   const COLOUR_EQUINOX = 0xe8b759;
   const COLOUR_EQUINOX_POINT = 0xffd477;
+  // The four crossings (Equinox Made Better): the March thread keeps
+  // the Stage 1 colour; each other crossing carries its own, drawn
+  // the same quiet way — June pale gold, September amber, December
+  // pale blue.
+  const CROSSING_KINDS = Object.freeze([
+    Object.freeze({ id: "march-equinox", colour: COLOUR_EQUINOX, pointColour: COLOUR_EQUINOX_POINT }),
+    Object.freeze({ id: "june-solstice", colour: 0xffe9a8, pointColour: 0xfff3c4 }),
+    Object.freeze({ id: "september-equinox", colour: 0xd9905f, pointColour: 0xeab98a }),
+    Object.freeze({ id: "december-solstice", colour: 0x9fc3e8, pointColour: 0xcfe4f7 })
+  ]);
   const COLOUR_CORRIDOR = 0xf3cf72;
 
   const NEIGHBOUR_STRENGTH = 0.62; // one step dimmer than the focused year (§2.1)
@@ -205,6 +232,46 @@
     return Object.freeze({ year, day, ...p });
   }
 
+  // The crossings module, when it stands (Equinox Made Better): the
+  // four crossings of a year, computed, with each crossing's Pattern
+  // coordinate taken down the canonical road.
+  function crossingsModule() {
+    const mod = root?.LivingTimeSphereCrossings;
+    return mod && typeof mod.crossingDay === "function" ? mod : null;
+  }
+
+  /*
+   * A crossing's Pattern day for a year. The computed road first —
+   * it answers for any year; the March crossing falls back to the
+   * Stage 1 ledger record when the crossings module is absent, so
+   * the thread Stage 1 drew never regresses.
+   */
+  function dayForCrossing(year, crossingId) {
+    const mod = crossingsModule();
+    if (mod) {
+      try {
+        const day = mod.crossingDay(year, crossingId);
+        if (day != null) return day;
+      } catch (_) { /* fall through to the ledger source */ }
+    }
+    if (crossingId === "march-equinox") {
+      return equinoxDayForRecord(ledgerRecord(year));
+    }
+    return null;
+  }
+
+  // A thread point for any crossing, from a day source — the shape
+  // equinoxPoint established, generalised (Equinox Made Better).
+  function crossingPoint(year, window, depth, getDay) {
+    let day = null;
+    try { day = getDay ? getDay(year) : null; } catch (_) { day = null; }
+    day = Number(day);
+    if (!Number.isFinite(day) || day < 1 || day > 364) return null;
+    const r = layerRadius(year, window, depth) + 0.012;
+    const p = pointAtAngle(patternAngleRadians(day), r, 0);
+    return Object.freeze({ year, day, ...p });
+  }
+
   // Pattern year count from the epoch (civil 2026 = Pattern year 1).
   function patternYearCount(civilYear) {
     return Math.trunc(Number(civilYear) || EPOCH_CIVIL_YEAR) - (EPOCH_CIVIL_YEAR - 1);
@@ -344,10 +411,12 @@
   let rootGroup = null;
   let sceneHost = null;
   const shells = new Map(); // year -> shell entry
-  let equinoxLine = null;
-  let equinoxPoints = null;
+  // One { line, points } pair per crossing kind, keyed by crossing id
+  // (Equinox Made Better — Stage 1 kept a single equinox pair).
+  const threadObjects = new Map();
   let corridorLine = null;
   let lastKey = "";
+  let lastCrossingKey = "";
   let appliedEnabled = null;
   let appliedStanding = null;
   let lastContext = null;
@@ -368,17 +437,25 @@
     entry.objects.forEach(disposeObject);
   }
 
+  function disposeThreads() {
+    for (const entry of threadObjects.values()) {
+      disposeObject(entry.line);
+      disposeObject(entry.points);
+    }
+    threadObjects.clear();
+  }
+
   function disposeAll() {
     for (const entry of shells.values()) disposeShell(entry);
     shells.clear();
-    disposeObject(equinoxLine);
-    disposeObject(equinoxPoints);
+    disposeThreads();
     disposeObject(corridorLine);
-    equinoxLine = equinoxPoints = corridorLine = null;
+    corridorLine = null;
     if (rootGroup?.parent) rootGroup.parent.remove(rootGroup);
     rootGroup = null;
     sceneHost = null;
     lastKey = "";
+    lastCrossingKey = "";
     appliedEnabled = null;
     appliedStanding = null;
   }
@@ -600,38 +677,52 @@
       }
     }
 
-    // The equinox thread and the same-day corridor are drawn through
+    // The crossing threads and the same-day corridor are drawn through
     // the standing shells — positions follow the shells' live radii
-    // in render(); here we only ensure the objects exist.
+    // in render(); here we only ensure the objects exist. One line +
+    // points pair per crossing kind (Equinox Made Better; the March
+    // pair keeps the Stage 1 object names).
     if (active) {
-      if (!equinoxLine) {
-        equinoxLine = makeDynamicLine(THREE, COLOUR_EQUINOX, 0.85, "layered-years-equinox-thread", 7);
-        rootGroup.add(equinoxLine);
-      }
-      if (!equinoxPoints) {
+      for (const kind of CROSSING_KINDS) {
+        if (threadObjects.has(kind.id)) continue;
+        const line = makeDynamicLine(
+          THREE,
+          kind.colour,
+          0.85,
+          kind.id === "march-equinox"
+            ? "layered-years-equinox-thread"
+            : `layered-years-${kind.id}-thread`,
+          7
+        );
+        rootGroup.add(line);
         const geo = new THREE.BufferGeometry();
         geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(3 * 3), 3));
         const mat = new THREE.PointsMaterial({
-          color: COLOUR_EQUINOX_POINT,
+          color: kind.pointColour,
           size: 0.016,
           sizeAttenuation: true,
           transparent: true,
           opacity: 0.94,
           depthWrite: false
         });
-        equinoxPoints = new THREE.Points(geo, mat);
-        equinoxPoints.name = "layered-years-equinox-points";
-        equinoxPoints.renderOrder = 7;
-        equinoxPoints.frustumCulled = false;
-        rootGroup.add(equinoxPoints);
+        const points = new THREE.Points(geo, mat);
+        points.name = kind.id === "march-equinox"
+          ? "layered-years-equinox-points"
+          : `layered-years-${kind.id}-points`;
+        points.renderOrder = 7;
+        points.frustumCulled = false;
+        rootGroup.add(points);
+        threadObjects.set(kind.id, { line, points });
       }
       if (!corridorLine) {
         corridorLine = makeDynamicLine(THREE, COLOUR_CORRIDOR, 0.9, "layered-years-selected-day-corridor", 7);
         rootGroup.add(corridorLine);
       }
     } else {
-      if (equinoxLine) equinoxLine.visible = false;
-      if (equinoxPoints) equinoxPoints.visible = false;
+      for (const entry of threadObjects.values()) {
+        if (entry.line) entry.line.visible = false;
+        if (entry.points) entry.points.visible = false;
+      }
       if (corridorLine) corridorLine.visible = false;
     }
     syncUi();
@@ -647,21 +738,28 @@
     const lc = lastContext;
     if (!lc?.active) return;
     const { win, depth, selectedDay } = lc;
-    const points = [];
-    for (const year of win.years) {
-      const ep = equinoxPoint(year, win, depth, ledgerRecord);
-      if (!ep) continue;
-      const r = currentRadius(year) + 0.012;
-      points.push(pointAtAngle(patternAngleRadians(ep.day), r, 0));
-    }
-    if (equinoxLine) setLinePoints(equinoxLine, points);
-    if (equinoxPoints) {
-      const attr = equinoxPoints.geometry.getAttribute("position");
-      const n = Math.min(points.length, attr.count);
-      for (let i = 0; i < n; i += 1) attr.setXYZ(i, points[i].x, points[i].y, points[i].z);
-      equinoxPoints.geometry.setDrawRange(0, n);
-      attr.needsUpdate = true;
-      equinoxPoints.visible = n > 0;
+    // Each crossing kind threads its own day through the standing
+    // shells, the way the corridor family draws (Equinox Made
+    // Better — Stage 1 threaded the March equinox alone).
+    for (const kind of CROSSING_KINDS) {
+      const entry = threadObjects.get(kind.id);
+      if (!entry) continue;
+      const points = [];
+      for (const year of win.years) {
+        const cp = crossingPoint(year, win, depth, (y) => dayForCrossing(y, kind.id));
+        if (!cp) continue;
+        const r = currentRadius(year) + 0.012;
+        points.push(pointAtAngle(patternAngleRadians(cp.day), r, 0));
+      }
+      if (entry.line) setLinePoints(entry.line, points);
+      if (entry.points) {
+        const attr = entry.points.geometry.getAttribute("position");
+        const n = Math.min(points.length, attr.count);
+        for (let i = 0; i < n; i += 1) attr.setXYZ(i, points[i].x, points[i].y, points[i].z);
+        entry.points.geometry.setDrawRange(0, n);
+        attr.needsUpdate = true;
+        entry.points.visible = n > 0;
+      }
     }
     if (corridorLine) {
       const radii = win.years.map((y) => currentRadius(y));
@@ -709,8 +807,41 @@
 
   /* ── Panel UI (the DOM is the declarative default, as strata) ── */
 
+  /*
+   * The day room's crossing line (Equinox Made Better): when the
+   * selected day in the focused year is one of the year's four
+   * crossing days, the seat in the Selected day room names it in
+   * plain words — the fact, its Moon and Day, and its evidence.
+   * Otherwise the seat stays hidden and empty. The line belongs to
+   * this module's surfaces: with layered years off, it clears.
+   */
+  function syncCrossingLine() {
+    if (typeof document === "undefined") return;
+    const el = document.getElementById("sphere-layered-crossing-line");
+    if (!el) return;
+    const lc = lastContext;
+    const focus = Number(lc?.focus);
+    const day = Number(lc?.selectedDay);
+    const key = `${state.enabled ? 1 : 0}:${focus}:${day}`;
+    if (key === lastCrossingKey) return;
+    lastCrossingKey = key;
+    let line = null;
+    const mod = crossingsModule();
+    if (state.enabled && mod && Number.isFinite(focus) && Number.isFinite(day)) {
+      try { line = mod.crossingLine(focus, day); } catch (_) { line = null; }
+    }
+    if (line) {
+      el.textContent = line.text;
+      el.hidden = false;
+    } else {
+      el.textContent = "";
+      el.hidden = true;
+    }
+  }
+
   function syncUi() {
     if (typeof document === "undefined") return;
+    syncCrossingLine();
     const status = document.getElementById("sphere-layered-status");
     if (!status) return;
     const lc = lastContext;
@@ -727,10 +858,10 @@
       return;
     }
     const { win, depth } = lc;
-    const threadYears = win.years.filter((y) => equinoxPoint(y, win, depth, ledgerRecord));
+    const threadYears = win.years.filter((y) => dayForCrossing(y, "march-equinox") != null);
     const threadText = threadYears.length >= 2
-      ? `the equinox thread runs through ${threadYears.join(", ")}`
-      : "the equinox thread needs two recorded years — it is not drawn here";
+      ? `the equinox and solstice threads run through ${threadYears.join(", ")}`
+      : "the crossing threads need two standing years — they are not drawn here";
     const neighbours = win.neighbours.length
       ? `${win.neighbours.join(" and ")} stand${win.neighbours.length === 1 ? "s" : ""} full around it`
       : "no neighbour year stands in the records";
@@ -892,7 +1023,7 @@
     id: "layered-years",
     metadata: {
       version: VERSION,
-      purpose: "full year-spheres standing on concentric shells around the focused year, with the same-day corridor and the equinox thread drawn through them (Stage 1 prototype)"
+      purpose: "full year-spheres standing on concentric shells around the focused year, with the same-day corridor and the four crossing threads — both equinoxes and both solstices, computed — drawn through them"
     },
     mount(context) {
       bindUi();
@@ -974,6 +1105,9 @@
     validDays,
     equinoxDayForRecord,
     equinoxPoint,
+    CROSSING_KINDS,
+    crossingPoint,
+    dayForCrossing,
     patternYearCount,
     patternYearWording,
     plateDetail,

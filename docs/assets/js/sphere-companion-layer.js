@@ -871,7 +871,7 @@
     css.setAttribute("data-sphere-spark-inhabitant", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-spark-inhabitant.js?v=20261126-8";
+    s.src = "assets/js/sphere-spark-inhabitant.js?v=20261126-8&sb=20261130-betterment";
     s.async = false;
     s.setAttribute("data-sphere-spark-inhabitant", "");
     document.head.appendChild(s);
@@ -920,6 +920,32 @@
     s.src = "assets/js/sphere-schedule-markers.js?v=20261127-1";
     s.async = false;
     s.setAttribute("data-sphere-schedule-markers", "");
+    document.head.appendChild(s);
+  })();
+
+  // The signs on their days (Sphere betterment batch, Nov 30,
+  // 2026; Aaron's signs direction of Nov 29, 2026): a small true
+  // marker stands on the Sphere's face for every day that
+  // carries a sign in the keeper's log, and the Selected day
+  // room shows the opened day's signs verbatim. Read-only from
+  // the same record the Calendar reads (the Life Atlas
+  // repository) and the log's plain local mirror, in the
+  // SignsLog shape the design names. Loaded the same way as
+  // the grid markers — a stylesheet and a script, nothing else
+  // in this layer changes. The module writes no state, keeps
+  // no store, and touches no protected file; a day with no
+  // sign in the record shows nothing.
+  (() => {
+    if (document.querySelector("script[data-sphere-sign-markers]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-sign-markers.css?v=20261130-1";
+    css.setAttribute("data-sphere-sign-markers", "");
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-sign-markers.js?v=20261130-1";
+    s.async = false;
+    s.setAttribute("data-sphere-sign-markers", "");
     document.head.appendChild(s);
   })();
 

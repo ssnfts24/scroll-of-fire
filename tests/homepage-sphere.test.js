@@ -1023,6 +1023,105 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLayeredYears = changed.has(
     "docs/assets/js/sphere-layered-years.js"
   );
+  /*
+   * Sphere betterment batch declaration (Nov 30, 2026 —
+   * Aaron, 07:58 PST: "Do all of that", adopting the six-item
+   * Sphere betterment list Witness put to him; this batch
+   * carries four of the six — the feel pass, signs on their
+   * days, the two docks seated, one sound family — under the
+   * Nov 25, 2026 R1.7 improvement release, every change named
+   * and measured before/after). This change set declares
+   * itself by carrying its signature suite
+   * (tests/sphere-betterment-2026-11-30.test.js, outside the
+   * protected directories), and its declared set names
+   * exactly the two protected paths it touches:
+   *   - the Sphere page (Item 1: the phased deferred-tools
+   *     loader only — fetch-warming at schedule time, and the
+   *     two fixed inter-phase sleeps become settle waits
+   *     capped at the old durations; execution order, phase
+   *     lists and the first-frame gate untouched. Item 3:
+   *     four cache-version attributes carrying the batch
+   *     mark. No instrument module stands in the page's
+   *     edit);
+   *   - the app shell (Item 3, the joint change PR #429's
+   *     stop named and this batch's brief directs: the
+   *     shell's quick-nav relocation is removed — the piece's
+   *     seat is the stage dock now — and on entering the app
+   *     the shell adopts the whole stage dock into the Day
+   *     sheet's tools box, restoring it verbatim on exit.
+   *     No sizing, camera, geometry, selection, or label
+   *     behaviour changes).
+   * Every other protected path still fails this test loudly.
+   */
+  const bettermentDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-app-shell.js"
+  ]);
+  const carriesBetterment = changed.has(
+    "tests/sphere-betterment-2026-11-30.test.js"
+  );
+  /*
+   * Equinox Made Better declaration (Nov 30, 2026 — Aaron's
+   * delegation of Nov 30, 2026, 09:19 PST: "Do what's best with
+   * the equinox. You can make the way better."). The equinox stops
+   * living on a copied table: a sibling module computes all four
+   * crossings of the year — both equinoxes and both solstices —
+   * astronomically, for any year, and the layered years module
+   * threads each crossing's true Pattern coordinate through the
+   * standing shells and names a crossing day in plain words in the
+   * day room. This change set declares itself by carrying its
+   * signature file (the crossings module, which lives outside the
+   * protected directories and reaches the scene only through the
+   * layered years extension — never forking geometry, rendering,
+   * camera, motion, selection, label, or calendar code), and its
+   * declared set names exactly one protected path: the Sphere
+   * page, changed by exactly two insertions — one defer script tag
+   * beside the layered years tag (whose cache stamp moves with the
+   * follow-on), and one hidden line in the Selected day room under
+   * the Day Desk grid. The 14 table records stay in place as the
+   * validation set. Every other protected path still fails this
+   * test loudly.
+   */
+  const equinoxBetterDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesEquinoxBetter = changed.has(
+    "docs/assets/js/sphere-crossings.js"
+  );
+  /*
+   * Observatory verdict declaration (Nov 30, 2026 — Aaron, over
+   * his screenshot of the section: "This needs to be changed.
+   * Rethought or redone entirely. Or just taken out if proven
+   * not useful."). The evidence: the Archive console duplicated
+   * the day room's work on the Sphere page, while its one
+   * irreplaceable kernel is the visitor's own saved records and
+   * the road out of them. The console section comes off the
+   * page; the Local Archive's tools (count, Export, Import —
+   * their existing ids) fold into the Selected day room, small,
+   * under the desk's archive door. This change set declares
+   * itself by carrying its signature suite
+   * (tests/sphere-observatory-verdict-2026-11-30.test.js,
+   * outside the protected directories), and its declared set
+   * names exactly the two protected paths it touches:
+   *   - the Sphere page (the console section removed; the
+   *     day-room archive block added; the desk door's scroll
+   *     target repointed to it; three small style rules);
+   *   - the observatory workspace module (two small changes:
+   *     init wakes on the day-room block instead of the
+   *     console, and the record count is set before the record
+   *     list's early return so it stays true with no list
+   *     standing. The store keys, the records engine and the
+   *     Day Desk readings are untouched; nothing a visitor
+   *     saved is deleted or moved).
+   * Every other protected path still fails this test loudly.
+   */
+  const observatoryVerdictDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-observatory-workspace.js"
+  ]);
+  const carriesObservatoryVerdict = changed.has(
+    "tests/sphere-observatory-verdict-2026-11-30.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1048,7 +1147,10 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesHearthCentre && hearthCentreDeclaredProtected.has(file)) ||
         (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)) ||
         (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)) ||
-        (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)),
+        (carriesLayeredYears && layeredYearsDeclaredProtected.has(file)) ||
+        (carriesBetterment && bettermentDeclaredProtected.has(file)) ||
+        (carriesEquinoxBetter && equinoxBetterDeclaredProtected.has(file)) ||
+        (carriesObservatoryVerdict && observatoryVerdictDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

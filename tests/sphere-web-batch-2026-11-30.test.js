@@ -39,6 +39,13 @@
  *      column the armillary frame leaves standing; the
  *      armillary sweep spares the two new column seats by
  *      class, on the dw-door-row precedent (Nov 27, 2026).
+ *      In THIS change set the band and the desk landed and the
+ *      two docks' move stopped on measured evidence (see the
+ *      item-3 tests as they stood); the Sphere betterment
+ *      batch (Nov 30, 2026, Aaron's "Do all of that") completed
+ *      the rule as the joint change with the app shell the
+ *      stop named, and the item-3 tests below now pin the
+ *      completed seats, with the reason recorded there.
  */
 
 const test = require("node:test");
@@ -111,25 +118,31 @@ test("batch item 3: the rebuild shell seats the title band above the stage", () 
   assert.match(rebuild, /if \(heroTitle\) titleBand\.appendChild\(heroTitle\);/);
 });
 
-test("batch item 3: the mode dock and the Go to dock keep their seats in this build", () => {
-  // The measured stop, pinned so it cannot drift silently: no
-  // stage dock is built, and the rebuild shell collects
-  // neither the mode group nor the quick-nav. Their seats are
-  // load-bearing for the app shell (Settings sheet, tools
-  // relocation) and an in-flow dock takes its height out of
-  // the stage's flex share — the evidence is in the PR's
-  // deliverable.
-  assert.ok(!rebuild.includes("sphere-stage-dock"), "no stage dock is built");
-  assert.ok(!rebuildCss.includes(".sphere-stage-dock"), "no stage dock dress");
-  const seatBlock = rebuild.slice(rebuild.indexOf("The shell seat rule"), rebuild.indexOf("The dock: every action"));
-  assert.ok(!seatBlock.includes("appendChild(el)"), "the seat rule collects nothing into a dock");
+test("batch item 3: the mode dock and the Go to dock stand in the stage dock (betterment completion)", () => {
+  // The measured stop stood here first (PR #429): a collected
+  // dock in sheet dress measured 765px and the stage fell to
+  // zero, and the seats were load-bearing for the app shell.
+  // The Sphere betterment batch (Nov 30, 2026) completed the
+  // move as the joint change the stop named — the two pieces
+  // in dock dress in one slim stage dock under the stage, the
+  // app shell adopting the seat (no quick-nav relocation; the
+  // whole dock adopted into the Day sheet in app mode) — so
+  // this pin now holds the NEW seats, and the stop's reason
+  // stands recorded in sphere-rebuild.js at the seat rule.
+  assert.match(rebuild, /stageDock\.className = "sphere-stage-dock";/);
+  assert.match(rebuild, /if \(modeControls\) modeSeat\.appendChild\(modeControls\);/);
+  assert.match(rebuild, /if \(modeSummary\) modeSeat\.appendChild\(modeSummary\);/);
+  assert.match(rebuild, /if \(quickNav\) stageDock\.appendChild\(quickNav\);/);
+  assert.match(rebuild, /if \(stageDock\.children\.length\) caption\.before\(stageDock\);/);
+  assert.match(rebuildCss, /\.sphere-stage-dock \{/);
 });
 
-test("batch item 3: the nav room's collection stands as it was", () => {
+test("batch item 3: the nav room's collection stands, minus the quick-nav's new seat", () => {
   const navRoomBlock = rebuild.slice(rebuild.indexOf("sphere-rebuild-nav-room"), rebuild.indexOf("takeCoordinateRoot"));
-  for (const sel of [".sphere-year-navigator", ".sphere-location-season-strip", ".sphere-quick-nav", ".sphere-view-tools", ".sphere-everyday-toolbar", ".sphere-schedule-navigator", ".sphere-data-safety", ".sphere-environment-bridge", ".sphere-camera-controls"]) {
+  for (const sel of [".sphere-year-navigator", ".sphere-location-season-strip", ".sphere-view-tools", ".sphere-everyday-toolbar", ".sphere-schedule-navigator", ".sphere-data-safety", ".sphere-environment-bridge", ".sphere-camera-controls"]) {
     assert.ok(navRoomBlock.includes(`"${sel}"`), `nav room still collects ${sel}`);
   }
+  assert.ok(!navRoomBlock.includes(`".sphere-quick-nav"`), "the quick-nav stands in the stage dock now, not the nav room");
 });
 
 test("batch item 3: the Day Desk's room takes the first seat in the sidebar", () => {
@@ -137,9 +150,9 @@ test("batch item 3: the Day Desk's room takes the first seat in the sidebar", ()
   assert.match(rebuild, /sidebar\.insertBefore\(deskRoom, sidebar\.firstChild\);/);
 });
 
-test("batch item 3: the armillary sweep spares the title band's seat", () => {
+test("batch item 3: the armillary sweep spares the title band's seat and the stage dock's", () => {
   assert.ok(armillary.includes('el.classList.contains("sphere-title-band")'), "the band is spared");
-  assert.ok(!armillary.includes("sphere-stage-dock"), "no stage dock seat to spare");
+  assert.ok(armillary.includes('el.classList.contains("sphere-stage-dock")'), "the stage dock is spared (betterment completion)");
 });
 
 test("batch item 3: the band is dressed in the rebuild sheet, and rests in the app shell", () => {
