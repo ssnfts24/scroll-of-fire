@@ -945,6 +945,34 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesOnlinePerf = changed.has(
     "tests/sphere-online-perf.test.js"
   );
+  /*
+   * Zoom ruling declaration (Nov 29, 2026 — Aaron's zoom ruling,
+   * confirmed in his own word at 17:41 PST: zoom-to-day comes out
+   * of the web Sphere; drag turns, pinch travels, tap opens the
+   * day; zoom-in's only destination is the centre. The behaviour
+   * self-starts inside the day-zoom module and has no page-level
+   * switch, so the ruling's one minimal edit stands inside that
+   * module: the watcher and the data-zoom-stage signal stay (the
+   * label manager reads them), the in-stage day card is no longer
+   * created, and the immersive door-press is removed. Taken under
+   * the Nov 25, 2026 R1.7 improvement release. The edit stood as
+   * this branch's one named red until Aaron accepted it by name
+   * and ordered the landing in his own words on Nov 29, 2026,
+   * 20:10 PST: "Land #423 as it stands" — this declaration is
+   * that landing's receipt, added at landing, not during the
+   * build). This change set declares itself by carrying its
+   * signature file (the browser harness whose scenario J pins
+   * the new zoom behaviour, outside the protected directories),
+   * and its declared set names exactly one protected path: the
+   * day-zoom module. Every other protected path still fails
+   * this test loudly.
+   */
+  const zoomRulingDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-day-zoom.js"
+  ]);
+  const carriesZoomRuling = changed.has(
+    "tests/browser/sphere-focus-interactions.mjs"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -968,7 +996,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesImprovementRelease && improvementReleaseDeclaredProtected.has(file)) ||
         (carriesLagPass && lagPassDeclaredProtected.has(file)) ||
         (carriesHearthCentre && hearthCentreDeclaredProtected.has(file)) ||
-        (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)),
+        (carriesOnlinePerf && onlinePerfDeclaredProtected.has(file)) ||
+        (carriesZoomRuling && zoomRulingDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
