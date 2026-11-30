@@ -1180,6 +1180,44 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLabeling = changed.has(
     "tests/sphere-labeling-2026-11-30.test.js"
   );
+  /*
+   * Pair-hide settle declaration (Nov 30, 2026 — the named
+   * follow-up from the PR #434 fold-in record). The fold-in
+   * of the labeling pass left one red census cell: at
+   * 390×844 in the rotated state, Moon 8's marker stood
+   * 240px² under Moon 9's pill at rest, reproduced 3/3 on
+   * the combined tree, while the labeling branch alone read
+   * zero with byte-identical label code. The diagnosis: the
+   * Nov 22, 2026 "Moon pills stand clear of the plates" pass
+   * runs after the Moon tracking registrations, and when it
+   * shifts a pill it left the registered track entry's
+   * anchor offsets (cox/coy) at the pre-shift rect — so the
+   * in-motion guard and its pair-hide judged the pill from
+   * its phantom seat, and on settle frames the pair read as
+   * clear (oy −0.9) while the pill truly stood on the
+   * marker. This change set declares itself by carrying its
+   * signature suite
+   * (tests/sphere-pairhide-settle-2026-11-30.test.js,
+   * outside the protected directories), and its declared
+   * set names exactly the one protected path it touches:
+   *   - the label manager (the pill-protection pass now
+   *     refreshes the moved pill's track entry offsets from
+   *     the moved rect, so the settle frame's full guard and
+   *     pair-hide judge every pair where the labels actually
+   *     stand. No new pass; no geometry, rendering, camera,
+   *     motion, selection, or calendar code changes; no
+   *     record code is touched).
+   * The protected stylesheet (docs/assets/css/
+   * living-time-sphere.css) is byte-unchanged — the
+   * signature suite pins its hash. Every other protected
+   * path still fails this test loudly.
+   */
+  const pairHideSettleDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-label-manager.js"
+  ]);
+  const carriesPairHideSettle = changed.has(
+    "tests/sphere-pairhide-settle-2026-11-30.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1209,7 +1247,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesBetterment && bettermentDeclaredProtected.has(file)) ||
         (carriesEquinoxBetter && equinoxBetterDeclaredProtected.has(file)) ||
         (carriesObservatoryVerdict && observatoryVerdictDeclaredProtected.has(file)) ||
-        (carriesLabeling && labelingDeclaredProtected.has(file)),
+        (carriesLabeling && labelingDeclaredProtected.has(file)) ||
+        (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
