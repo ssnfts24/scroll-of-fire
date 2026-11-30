@@ -761,6 +761,17 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
         // its centre taking the pill's taps. It keeps the
         // dock's company, like the dock itself above.
         el.classList.contains("dw-door-row") ||
+        // The stage column's own furniture (batched web Sphere
+        // PR, Nov 30, 2026 — the shell seat rule): the rebuild
+        // shell seats the title band above the stage and the
+        // stage dock (mode group, everyday toolbar, year
+        // navigator, quick-nav) directly under it, in the
+        // column this frame leaves standing. Swept into the
+        // sheet they would be buried at its end like any room;
+        // they keep the stage column's company, like the
+        // dw-door-row and the dock itself above.
+        el.classList.contains("sphere-title-band") ||
+        el.classList.contains("sphere-stage-dock") ||
         el.id === "living-planner-modal" ||
         el.id === "living-command-window" ||
         el.tagName === "SCRIPT" || el.tagName === "TEMPLATE";

@@ -303,6 +303,57 @@ html.sphere-frozen .sphere-instrument-shell * {
 }
 .sphere-play-still .sphere-play-games { opacity: 0.55; }
 
+/* ── The stage column seats (the shell seat rule, Nov 30, 2026) ── */
+
+/* The title band: one line above the stage, the page's own
+ * title, nothing else. It counts in the stage-share column
+ * exactly as the design paper's formula names it. */
+.sphere-title-band {
+  max-width: 60rem;
+  margin: 0.55rem auto 0;
+  padding: 0 1rem;
+  text-align: center;
+}
+.sphere-title-band .sphere-hero-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--rebuild-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The stage dock: the mode group with its summary, the
+ * everyday toolbar, the year navigator and the quick-nav
+ * ("Go to" + time scale), seated directly under the stage in
+ * the column — the dock's own dress, one step quieter. */
+.sphere-stage-dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+  justify-content: center;
+  max-width: 60rem;
+  margin: 0.7rem auto 0;
+  padding: 0 0.75rem;
+}
+.sphere-stage-dock .sphere-mode-controls,
+.sphere-stage-dock .sphere-quick-nav,
+.sphere-stage-dock .sphere-view-tools,
+.sphere-stage-dock .sphere-everyday-toolbar,
+.sphere-stage-dock .sphere-year-navigator {
+  position: relative;
+  inset: auto;
+  margin: 0;
+}
+body.sphere-app .sphere-title-band,
+body.sphere-app .sphere-stage-dock {
+  display: none;
+}
+
 /* ── Reduced motion: everything the shell moves, rests ───────── */
 
 @media (prefers-reduced-motion: reduce) {

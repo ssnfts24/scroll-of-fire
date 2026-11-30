@@ -304,6 +304,54 @@
     caption.className = "sphere-rebuild-caption";
     wrapper.after(caption);
 
+    // The shell seat rule (batched web Sphere PR, Nov 30,
+    // 2026 — the seat decision for the items the Sphere page
+    // reorganization stopped on, PR #423): the rebuild shell
+    // owns the seats in the stage column. The armillary frame
+    // covers the canvas wrap's flow at every screen size, so
+    // page furniture placed there is never seen or tapped;
+    // the column the frame leaves standing is the one this
+    // shell already seats its caption and dock in — main's
+    // own flow, beside the stage. One collection rule seats
+    // all four stopped pieces there:
+    //   - the title band: a one-line band directly above the
+    //     stage, carrying the page's own title (the hero's
+    //     heading moves here; the hero keeps its words and
+    //     its seat as the About room below);
+    //   - the mode dock and the "Go to" dock: one stage dock
+    //     directly under the stage collecting the mode group
+    //     with its summary, the everyday toolbar, the year
+    //     navigator, and the quick-nav ("Go to" + the time
+    //     scale) — the pieces the "Navigate the year" room
+    //     below no longer collects;
+    //   - the desk-first room order: the Selected day room
+    //     (the Day Desk stands at its head) takes the first
+    //     seat in the sidebar, so it stands as the first room
+    //     of the rooms sheet, below only the sheet's own bar.
+    // Every control keeps its own wiring wherever it stands,
+    // as with every collection this shell makes. The
+    // armillary sweep spares the two column seats by class
+    // (the dw-door-row precedent, Nov 27, 2026).
+    const titleBand = document.createElement("div");
+    titleBand.className = "sphere-title-band";
+    main.insertBefore(titleBand, wrapper);
+    const heroTitle = $("#sphereHeroTitle");
+    if (heroTitle) titleBand.appendChild(heroTitle);
+    const stageDock = document.createElement("div");
+    stageDock.className = "sphere-stage-dock";
+    stageDock.setAttribute("aria-label", "Sphere stage controls");
+    wrapper.after(stageDock);
+    for (const sel of [
+      ".sphere-mode-controls",
+      "#sphere-mode-summary",
+      ".sphere-everyday-toolbar",
+      ".sphere-year-navigator",
+      ".sphere-quick-nav",
+    ]) {
+      const el = $(sel, canvasWrap) || $(sel);
+      if (el) stageDock.appendChild(el);
+    }
+
     // The dock: every action, one plain name each.
     const dock = document.createElement("nav");
     dock.className = "sphere-rebuild-dock";
@@ -359,11 +407,8 @@
     navRoom.innerHTML = `<h2 class="sphere-sidebar-heading">Navigate the year</h2>`;
     if (sidebar) sidebar.insertBefore(navRoom, sidebar.firstChild);
     for (const sel of [
-      ".sphere-year-navigator",
       ".sphere-location-season-strip",
-      ".sphere-quick-nav",
       ".sphere-view-tools",
-      ".sphere-everyday-toolbar",
       ".sphere-schedule-navigator",
       ".sphere-data-safety",
       ".sphere-environment-bridge",
@@ -372,6 +417,15 @@
       const el = $(sel, canvasWrap) || $(sel);
       if (el) navRoom.appendChild(el);
     }
+
+    // Desk-first (the seat rule above): the Selected day room
+    // — the Day Desk stands at its head — takes the first seat
+    // in the sidebar, ahead of the "Navigate the year" room, so
+    // on the phone it is the first room below the stage.
+    const deskRoom = sidebar
+      ? $("#sphere-day-desk-heading", sidebar)?.closest(".sphere-sidebar-section")
+      : null;
+    if (sidebar && deskRoom) sidebar.insertBefore(deskRoom, sidebar.firstChild);
 
     // The temporal coordinate panel builds itself a few seconds
     // after the instrument and sets its root at the head of main —
