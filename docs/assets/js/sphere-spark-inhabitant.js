@@ -2904,12 +2904,33 @@
 
     /* The Spark's voice, sounding a learned hum's own motif —
      * the episode's measured notes, in the house's sound
-     * discipline (a sine tone, a soft attack, a falling decay;
-     * the keeper's sound setting honoured, read the way the
-     * presence reads it). Sound is a grace: any failure is
-     * silence, never an error. Notes are bounded — a motif is
-     * a handful of tones, never a concert. */
+     * discipline (a soft attack, a falling decay; the keeper's
+     * sound setting honoured, read the way the presence reads
+     * it). Sound is a grace: any failure is silence, never an
+     * error. Notes are bounded — a motif is a handful of tones,
+     * never a concert.
+     *
+     * One sound family (Sphere betterment batch, Nov 30,
+     * 2026): the motif is rendered in the Spark's own seed
+     * sound family — the same SparkCompanion.soundFor the
+     * Sphere Spark's living voice renders by (sphere-spark.js's
+     * playPlan): a pluck Spark's motif taps on a triangle wave,
+     * every note rings for the family's own decay, a hum or
+     * bell Spark carries the soft triangle partial, and a held
+     * note wavers with the family's vibrato. Before this pass
+     * the motif stood alone on a fixed recipe — plain sine,
+     * a fixed half-second, no family in it. When no Spark
+     * record stands there is no seed to grow from, and the
+     * motif keeps the house recipe exactly as it was. */
     let humAudioCtx = null;
+    function humSound() {
+      try {
+        if (!root.SparkCompanion?.soundFor) return null;
+        if (typeof readRecord !== "function" || typeof sparkCompanionOf !== "function") return null;
+        const companion = sparkCompanionOf(readRecord());
+        return companion ? root.SparkCompanion.soundFor(companion) : null;
+      } catch { return null; }
+    }
     function soundMotifHz(motifHz) {
       try {
         if (root.localStorage?.getItem("sof.spark.sound") === "off") return;
@@ -2920,16 +2941,35 @@
         humAudioCtx = humAudioCtx || new AC();
         if (humAudioCtx.state === "suspended") humAudioCtx.resume();
         const ctx = humAudioCtx;
+        const Sound = humSound();
+        const decay = Sound?.decay || 1;
         notes.forEach((hz, i) => {
           const t = ctx.currentTime + 0.03 + i * 0.42;
-          const dur = 0.5;
+          const dur = 0.5 * decay;
           const osc = ctx.createOscillator();
-          osc.type = "sine";
+          osc.type = Sound?.family === "pluck" ? "triangle" : "sine";
           osc.frequency.value = hz;
           const gain = ctx.createGain();
           gain.gain.setValueAtTime(0, t);
           gain.gain.linearRampToValueAtTime(0.12, t + 0.03);
           gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          if (Sound?.family === "hum" || Sound?.family === "bell") {
+            const soft = ctx.createOscillator();
+            soft.type = "triangle";
+            soft.frequency.value = hz;
+            const softGain = ctx.createGain();
+            softGain.gain.value = 0.25;
+            soft.connect(softGain); softGain.connect(gain);
+            soft.start(t); soft.stop(t + dur + 0.05);
+          }
+          if (Sound?.vibratoDepth && dur > 0.25) {
+            const lfo = ctx.createOscillator();
+            lfo.frequency.value = Sound.vibratoRate || 5;
+            const lfoGain = ctx.createGain();
+            lfoGain.gain.value = hz * Sound.vibratoDepth;
+            lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
+            lfo.start(t); lfo.stop(t + dur + 0.05);
+          }
           osc.connect(gain); gain.connect(ctx.destination);
           osc.start(t); osc.stop(t + dur + 0.05);
         });

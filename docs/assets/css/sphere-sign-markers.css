@@ -1,0 +1,78 @@
+/*
+ * sphere-sign-markers.css — the signs on their days.
+ *
+ * The marker layer stands inside the canvas wrap, above the
+ * day plates' corner, and never takes a tap (the plate keeps
+ * its own). The diamond is small and gold — a noted sign, not
+ * an alarm. The day-room block speaks in the room's own dress:
+ * the keeper's words verbatim, the coordinate underneath in
+ * the quieter line.
+ */
+
+.sphere-sign-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  overflow: visible;
+}
+
+.sphere-sign-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: flex-start;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.sphere-sign-mark-glyph {
+  color: #e8c268;
+  font-size: 0.55rem;
+  line-height: 1;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.65), 0 0 2px rgba(0, 0, 0, 0.8);
+  transform: translate(-50%, -50%);
+}
+
+.sphere-sign-mark-count {
+  color: #f3e7d3;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-left: 0.1rem;
+  text-shadow: 0 0 4px rgba(0, 0, 0, 0.65), 0 0 2px rgba(0, 0, 0, 0.8);
+  transform: translateY(-50%);
+}
+
+.sphere-sign-room {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(243, 231, 211, 0.16);
+}
+
+.sphere-sign-room-heading {
+  margin: 0 0 0.45rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sphere-sign-room-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sphere-sign-room-words {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.sphere-sign-room-coordinate {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85em;
+  opacity: 0.75;
+}
