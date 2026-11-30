@@ -2,6 +2,62 @@
  {
   "date": "2026-11-29",
   "type": "Site",
+  "title": "The Spark stands on every page",
+  "summary": "Whosever Spark a keeper carries, it now stands on every page of the site. An audit of all 214 pages found five standing partial — the card album, the install page, the Genesis 5 timeline, Spark Echo, and the Witness Method — and completed each with the same presence the rest already held; redirect stubs, the Guide's pages, and Aiyana's two pages were left as they stand, each for its own reason, and the account page is served by its Spark-first walk. The stamp tool's own constants had gone stale enough that a routine run would have downgraded the Spark on most of the site; they were corrected, and its exclusions are now named in the tool itself.",
+  "url": "./card-album.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
+  "title": "The Sphere online, lightened and uncovered",
+  "summary": "The Sphere's page was measured before it was touched: 155 requests and five megabytes landed before its first frame, nine-tenths of everything the page ever fetches. The Spark's household now arrives after the frame instead of before it, no script blocks the page's parsing, and the weight before the first frame fell by a fifth. By the keeper's new law, nothing covers the Sphere except lightly and where it makes sense — on the homepage its caption's cover went from two-fifths of the stage to none. The navigation fits whole at phone width, Your Account stands where it can be seen without scrolling, the walkthrough's Spark stays beside its own words with a plain Skip on every step, and no install prompt is ever raised uninvited.",
+  "url": "./living-time-sphere.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
+  "title": "Previews tell the truth, and the homepage no longer blinks",
+  "summary": "Two defects the keeper photographed on a preview copy are fixed at the root. A preview now says plainly that it is a preview and that buying happens only on the live site, and by a law in the code no preview can take a real payment, whatever its settings hold — while the live site answers exactly as its till reports, charging lit. And the homepage's sections, which two different reveal systems once gated at the same time so that whole stretches stood blank until both let go, now answer to one gate: measured on a throttled phone-class probe, the blank stops went from five in twenty — the worst a fully blank screen — to none, at both text sizes. No content was added, removed, or reworded.",
+  "url": "./index.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
+  "title": "The Stall becomes a real store",
+  "summary": "The Stall learned the shape of an actual store. A keeper can gather several goods into a basket — in dollars or in Embers, the choice flippable in the basket — and buy them in one checkout, where the old road offered one grey button for one good at a time. Trying a good on is untouched and is not buying; what is already yours is never offered for sale again, and what is earned is never sold at all. If a bought good cannot be written into the Spark's record, the failure is named and the good stays in the basket rather than vanishing. Prices stand exactly as they were, the basket lives on the device and never in the record, and the Spark itself is never in a basket.",
+  "url": "./companions.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
+  "title": "Aiyana's Spark stands on her page",
+  "summary": "Aiyana's Spark — the one she met once, whose record rests behind her three-word gate — now stands on her public page beside her sign, drawn by the same road and the same calls her own dashboard uses, so the figure a visitor sees is byte-for-byte the Spark she sees. Only counts travel: the record itself never leaves its store, and her Spark's name passes the language guard on its way out. If she has not met her Spark yet, the seat does not stand at all — no placeholder and no sample in its place. Her fourteen changeable blocks and all her words stand untouched.",
+  "url": "./aiyanas-world.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
+  "title": "The crew travels in the Whole Record",
+  "summary": "The friends a keeper wins along the game's road — the Ember in the Remnant country, the Hearth-Keeper in the Carrying — now ride in the Whole Record itself, in a section of their own. Each teammate's entry is earned by the winning and can never be purchased, gifted, or imitated; their names, kinds, and voices are re-grown identically on every surface from the keeper's seed and the world where they joined, so the entries stay small and the crew is the same crew everywhere. Merges only ever add, no surface and no reset can remove a rostered friend, and What my Spark carries now speaks their names in plain words.",
+  "url": "./companions.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
+  "title": "The front rooms, remade around the Spark",
+  "summary": "Companions was remade as six rooms — Watch, Your Spark, The Stall, The Hearth, Carrying, and About — one open at a time, with the whole long page still standing behind it when scripts do not run. The homepage was decluttered and given the one governing menu every room stands behind, and Your Account stands clear at the top of both the homepage and Companions. A visitor who carries no Spark yet sees the stall's goods on a varied cast of sample Sparks, framed plainly as samples and never named as their own; the Spark offers to walk a newcomer through setting up an account, consent first, never filling the form. The Spark's spoken words took one styling across the whole site, Their Home took its new name — The Hearth — and the site's own install pop-up came out entirely.",
+  "url": "./companions.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
   "title": "The account can carry the Spark's things, sealed",
   "summary": "An account now carries a keeper's Spark's carried things between the site and the app — sealed on the device itself, with a key drawn from the Spark's own seed and the account, so the door holds only ciphertext it cannot read and hands it to the keeper's other device at sign-in. The carrying is a choice, made in plain words — let my account carry my Spark's things — and a purchase at the stall offers its sealed push on the same road. The passport code remains the only recovery: what the door holds, it cannot open.",
   "url": "./account.html",

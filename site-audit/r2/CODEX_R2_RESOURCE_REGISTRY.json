@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2624,
-    "bytes": 1303355869,
+    "bytes": 1303361796,
     "byGroup": {
       "tooling": 397,
       "manuscript": 17,
@@ -8396,8 +8396,8 @@
       "path": "docs/assets/data/codex-updates.json",
       "title": "codex-updates.json",
       "format": "json",
-      "bytes": 226718,
-      "sha256": "597b2c3844d63637abff6a246b19a9c1382ddf1620b01f29605603d48e857746",
+      "bytes": 232645,
+      "sha256": "22397e7c97b826756641dfd2e7a1cc2cc0a6640cae42c9b22c7f0ba0c7d11de7",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
