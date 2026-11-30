@@ -274,6 +274,20 @@
     catch (_) { return null; }
   }
 
+  // The house today read (the day-align law, as everywhere on this
+  // page): the device's own zone, the midnight boundary — never a
+  // bare call. Used only as the fallback behind the model's own
+  // today position.
+  function houseToday() {
+    try {
+      return root.PatternCalendar?.fromCivilDate?.({
+        date: new Date(),
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        boundaryMode: "midnight"
+      }) || null;
+    } catch (_) { return null; }
+  }
+
   // The civil year whose Year Gate opened the Pattern year now
   // running — the year the record's daysSeen belongs to. Read from
   // the Sphere's own today position first (the live instrument's
@@ -282,11 +296,9 @@
   function recordYearFor(context) {
     const fromModel = Number(context?.model?.todayPatternPosition?.patternYear);
     if (Number.isFinite(fromModel) && fromModel >= 1900) return Math.trunc(fromModel);
-    try {
-      const pc = root.PatternCalendar?.fromCivilDate?.({ date: new Date() });
-      const count = Number(pc?.patternYear);
-      if (Number.isFinite(count)) return count + (EPOCH_CIVIL_YEAR - 1);
-    } catch (_) { /* fall through */ }
+    const pc = houseToday();
+    const count = Number(pc?.patternYear);
+    if (Number.isFinite(count)) return count + (EPOCH_CIVIL_YEAR - 1);
     const now = new Date();
     const y = now.getFullYear();
     const pastGate = now.getMonth() > 3 || (now.getMonth() === 3 && now.getDate() >= 17);
@@ -300,15 +312,13 @@
     if (Number.isFinite(day) && day >= 1 && day <= 364 && Number.isFinite(year) && year >= 1900) {
       return { day: Math.round(day), year: Math.trunc(year) };
     }
-    try {
-      const pc = root.PatternCalendar?.fromCivilDate?.({ date: new Date() });
-      if (pc && Number.isFinite(Number(pc.dayOfPatternYear))) {
-        return {
-          day: Math.round(Number(pc.dayOfPatternYear)),
-          year: Number(pc.patternYear) + (EPOCH_CIVIL_YEAR - 1)
-        };
-      }
-    } catch (_) { /* fall through */ }
+    const pc = houseToday();
+    if (pc && Number.isFinite(Number(pc.dayOfPatternYear))) {
+      return {
+        day: Math.round(Number(pc.dayOfPatternYear)),
+        year: Number(pc.patternYear) + (EPOCH_CIVIL_YEAR - 1)
+      };
+    }
     return null;
   }
 
