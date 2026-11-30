@@ -132,40 +132,50 @@ body:has(.evo-opening) .spark-ask-launcher {
   color: #f4f1e8;
   pointer-events: auto;
   text-shadow:
-    0 1px 8px rgba(5, 8, 16, 0.95),
-    0 0 3px rgba(5, 8, 16, 0.95),
-    0 2px 22px rgba(5, 8, 16, 0.85);
+    0 1px 8px rgba(5, 8, 16, 0.97),
+    0 0 4px rgba(5, 8, 16, 0.97),
+    0 0 14px rgba(5, 8, 16, 0.9),
+    0 2px 26px rgba(5, 8, 16, 0.88);
 }
+/* The pool, strengthened (Aaron, Nov 29, 2026, over his
+ * phone photographs: the words lay across the rooms' own
+ * text and the page ghosted through them — "more stylized
+ * and easier to read just a little bit"). The pool is
+ * denser at its heart and bleeds further, so the page
+ * beneath falls fully quiet where the words stand; the
+ * type stands a touch larger and heavier over it. Still
+ * no box, no border — only shadow, soft-edged as ever. */
 .spark-roam-speech::before {
   content: "";
   position: absolute;
-  inset: -30px;
+  inset: -44px;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(ellipse 63% 60% at 50% 52%,
-    rgba(3, 5, 10, 0.9) 0%, rgba(3, 5, 10, 0.8) 44%,
-    rgba(3, 5, 10, 0.42) 68%, rgba(3, 5, 10, 0) 84%);
+    rgba(3, 5, 10, 0.94) 0%, rgba(3, 5, 10, 0.9) 46%,
+    rgba(3, 5, 10, 0.62) 70%, rgba(3, 5, 10, 0) 88%);
   pointer-events: none;
 }
 .spark-roam-who {
   margin: 0 0 2px;
   color: #f3c97a;
   font-weight: 700;
-  font-size: 1.07rem;
+  font-size: 1.13rem;
 }
 .spark-roam-text {
   margin: 0;
-  font-size: 1.04rem;
-  font-weight: 500;
-  line-height: 1.58;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.64;
   max-height: 44dvh;
   overflow-y: auto;
 }
 .spark-roam-hint {
   margin: 6px 0 0;
-  font-size: 0.86rem;
+  font-size: 0.92rem;
+  font-weight: 500;
   font-style: italic;
-  color: #e2e8f2;
+  color: #edf1f7;
 }
 
 /* Its choices, when it offers: words in its speech, not
@@ -181,7 +191,7 @@ body:has(.evo-opening) .spark-ask-launcher {
 }
 .spark-roam-choice {
   font: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
   min-height: 44px;
   padding: 8px 2px;
   background: none;
@@ -213,12 +223,12 @@ body:has(.evo-opening) .spark-ask-launcher {
 .spark-roam-visual::before {
   content: "";
   position: absolute;
-  inset: -16px -22px;
+  inset: -22px -30px;
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(ellipse 64% 62% at 50% 50%,
-    rgba(3, 5, 10, 0.86) 0%, rgba(3, 5, 10, 0.55) 55%,
-    rgba(3, 5, 10, 0) 84%);
+    rgba(3, 5, 10, 0.93) 0%, rgba(3, 5, 10, 0.68) 55%,
+    rgba(3, 5, 10, 0) 88%);
   pointer-events: none;
 }
 .spark-roam-visual.is-sphere { width: 164px; }
@@ -237,8 +247,9 @@ body:has(.evo-opening) .spark-ask-launcher {
   gap: 1px;
   text-align: center;
   text-shadow:
-    0 1px 8px rgba(5, 8, 16, 0.95),
-    0 0 3px rgba(5, 8, 16, 0.95);
+    0 1px 8px rgba(5, 8, 16, 0.97),
+    0 0 4px rgba(5, 8, 16, 0.97),
+    0 0 14px rgba(5, 8, 16, 0.9);
 }
 .tour-day-disc strong { color: #f3c97a; font-size: 1.14rem; }
 .tour-day-disc em { color: #b9c2cf; font-style: normal; font-size: 0.82rem; }

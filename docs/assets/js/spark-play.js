@@ -560,6 +560,7 @@
     mount.innerHTML =
       `<div id="spark-play-harvest"></div>` +
       `<h3 style="margin:14px 0 4px">Play together</h3>` +
+      `<div class="spark-play-clear" aria-hidden="true"></div>` +
       `<p class="spark-note" id="spark-play-character"></p>` +
       `<p class="spark-note" id="spark-play-noticing" role="status" aria-live="polite"></p>` +
       `<div class="spark-play-tricks" id="spark-play-tricks" role="group" aria-label="Tricks to perform and practise"></div>` +
