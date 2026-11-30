@@ -237,8 +237,8 @@ test("existing homepage hooks survive the restructure", () => {
      * Witness's named judgment call); the activity panel below
      * carries the four newest, and the record itself stands
      * whole. The pin follows the newest date in the record
-     * (2026-11-29). */
-    '<time datetime="2026-11-29">',
+     * (2026-11-30). */
+    '<time datetime="2026-11-30">',
     'id="home-sphere-observatory"',
     'id="home-title"',
     'id="participation"',
