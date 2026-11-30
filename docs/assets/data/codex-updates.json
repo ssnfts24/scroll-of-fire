@@ -2,6 +2,14 @@
  {
   "date": "2026-11-29",
   "type": "Site",
+  "title": "The Hearth at the centre of the Sphere",
+  "summary": "The Sphere's centre is now a place of its own: zoom in toward the heart, or take the Hearth door, and you stand inside the instrument looking out — a fire burning on the days you have witnessed, your Spark at work on its round among the stations, and the sample crew standing in at the posts your own crew has not yet taken. From the Companions page, a window looks into the same room.",
+  "url": "./living-time-sphere.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
   "title": "The Spark's words, easier to read",
   "summary": "The Spark's spoken words are restyled a touch — a stronger pool of shadow beneath them, slightly larger and weightier type — and the Spark now settles its speech on calm ground, weighed at the level of the letters themselves: never across the page's words, its controls, or its pictures. Where a room had no calm ground at all, the room now keeps some: the Play together room holds a clear standing ground at its head, and the Spark's offer to walk the rooms stands on it, clean at any font size.",
   "url": "./companions.html",
