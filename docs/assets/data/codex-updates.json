@@ -2,6 +2,14 @@
  {
   "date": "2026-11-29",
   "type": "Site",
+  "title": "The Spark's words, easier to read",
+  "summary": "The Spark's spoken words are restyled a touch — a stronger pool of shadow beneath them, slightly larger and weightier type — and the Spark now settles its speech on calm ground, weighed at the level of the letters themselves: never across the page's words, its controls, or its pictures. Where a room had no calm ground at all, the room now keeps some: the Play together room holds a clear standing ground at its head, and the Spark's offer to walk the rooms stands on it, clean at any font size.",
+  "url": "./companions.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-29",
+  "type": "Site",
   "title": "The Spark stands on every page",
   "summary": "Whosever Spark a keeper carries, it now stands on every page of the site. An audit of all 214 pages found five standing partial — the card album, the install page, the Genesis 5 timeline, Spark Echo, and the Witness Method — and completed each with the same presence the rest already held; redirect stubs, the Guide's pages, and Aiyana's two pages were left as they stand, each for its own reason, and the account page is served by its Spark-first walk. The stamp tool's own constants had gone stale enough that a routine run would have downgraded the Spark on most of the site; they were corrected, and its exclusions are now named in the tool itself.",
   "url": "./card-album.html",
