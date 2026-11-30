@@ -64,13 +64,37 @@ const EXCLUDED_FILES = new Set([
    * stand in the Guide's house (the Guide-seat fence test in
    * tests/spark-agent.test.js guards the Guide's files). */
   "guide.html",
-  "codex-guide.html"
+  "codex-guide.html",
+  /* Aiyana's surface: her page carries HER Spark under its own
+   * build and its own guard (the Story Door build) — the site's
+   * stamp never stands a second Spark in her world. */
+  "aiyanas-world.html",
+  "aiyana-dashboard.html",
+  /* A fragment, not a page: the downloads archive is fetched and
+   * inlined into downloads.html by the catalog builder (the page
+   * registry classifies it "fragment"). The Spark stands on
+   * downloads.html itself. */
+  "assets/data/downloads-archive.html",
+  /* The account page: the Spark stands there through the account
+   * walk (spark-account-walk.js) — Spark-first machinery that
+   * names the standing Spark and speaks beside the form. The
+   * roaming presence would stand a second figure beside the
+   * walk, and its first-arrival meeting would compete with the
+   * walk's consent-first offer. Named exception, Nov 29, 2026
+   * (site-wide Spark pass) — see
+   * your_files/site-wide-spark-2026-11-29.md. */
+  "account.html"
 ]);
 const EXCLUDED_DIRS = new Set(["scroll", "scripture"]);
 
-const STAMP = "20261119-1";
+/* The stamps move with the Spark's code as the site carries it:
+ * JS and CSS carry separate stamps (Nov 29, 2026 — the constants
+ * had fallen behind the pages, and a run would have downgraded
+ * the site's Spark instead of refreshing it). */
+const STAMP = "20261126-8";
+const CSS_STAMP = "20261126-5";
 const CSS_TAG =
-  `<link rel="stylesheet" href="assets/css/spark-companion.css?v=${STAMP}">`;
+  `<link rel="stylesheet" href="assets/css/spark-companion.css?v=${CSS_STAMP}">`;
 /* The relations extract (Q-05) rides between the core and the
  * presence: data shipped in the bundle, loaded by tag, never
  * fetched. Its stamp is its own — the extract changes when the
@@ -128,7 +152,7 @@ for (const rel of walk(docsDir).sort()) {
    * on an existing tag is brought up to the current one, so a
    * returning visitor's browser does not keep yesterday's Spark. */
   html = html
-    .replace(/spark-companion\.css\?v=[0-9A-Za-z-]+/g, `spark-companion.css?v=${STAMP}`)
+    .replace(/spark-companion\.css\?v=[0-9A-Za-z-]+/g, `spark-companion.css?v=${CSS_STAMP}`)
     .replace(/spark-companion\.js\?v=[0-9A-Za-z-]+/g, `spark-companion.js?v=${STAMP}`)
     .replace(/spark-presence\.js\?v=[0-9A-Za-z-]+/g, `spark-presence.js?v=${STAMP}`)
     .replace(/spark-relations\.js\?v=[0-9A-Za-z-]+/g, `spark-relations.js?v=${RELATIONS_STAMP}`)
@@ -144,7 +168,16 @@ for (const rel of walk(docsDir).sort()) {
     html = html.replace("</head>", `  ${cssTag}\n</head>`);
   }
   if (!html.includes("spark-presence.js")) {
-    html = html.replace("</head>", `  ${scriptTags}\n</head>`);
+    /* A page may already carry the core on its own line (the
+     * card album loads it ahead of its own glue): then only the
+     * relations extract and the presence join it — the core is
+     * never stamped twice. */
+    const presenceTag =
+      `<script defer src="${prefix}assets/js/spark-presence.js?v=${STAMP}"></script>`;
+    const tags = html.includes("spark-companion.js")
+      ? `${relationsTag}\n  ${presenceTag}`
+      : scriptTags;
+    html = html.replace("</head>", `  ${tags}\n</head>`);
   } else if (!html.includes("spark-relations.js")) {
     /* The presence already stands here: the extract takes its
      * place in the same line, immediately before it. */
