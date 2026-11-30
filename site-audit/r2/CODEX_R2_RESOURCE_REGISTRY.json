@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2645,
-    "bytes": 1303891963,
+    "bytes": 1303891935,
     "byGroup": {
       "tooling": 408,
       "manuscript": 17,
@@ -8708,8 +8708,8 @@
       "path": "docs/assets/data/page-registry.json",
       "title": "page-registry.json",
       "format": "json",
-      "bytes": 472938,
-      "sha256": "a361c13a4a2bee4299fa8415b0bce90b32bd04c7340f8875cb6291a7061ccdb7",
+      "bytes": 472910,
+      "sha256": "61d9a2d472a95ae14262620c99f81342daa7903272db491ca251c4ed7582dd4b",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
