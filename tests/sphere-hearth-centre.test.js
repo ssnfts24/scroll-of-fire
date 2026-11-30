@@ -1,0 +1,695 @@
+"use strict";
+
+/**
+ * The Hearth at the Centre of the Sphere (Nov 29, 2026).
+ *
+ * Two laws under test:
+ *
+ * 1. P1 (Aaron's approval, Nov 29, 2026): the protected camera
+ *    gains a centre mode for the Hearth visit. OUTSIDE centre
+ *    mode the camera behaves exactly as shipped — the resize
+ *    fit stand-back and the drift fit-floor ease both stand.
+ *    INSIDE centre mode (entered only by the keeper's act) those
+ *    two behaviours are suspended so a keeper can dwell at the
+ *    heart; leaving restores the prior camera state whole.
+ *
+ * 2. The record-truth law for the centre extension: what stands
+ *    at the centre is exactly what the keeper's records hold —
+ *    the Spark (or none), the witnessed days of the shown year
+ *    as embers (gilded where the record marks them strongly),
+ *    the cards in Whole Record order with the First Card first,
+ *    the honours, the goods — and the extension writes nothing.
+ */
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+
+const root = path.resolve(__dirname, "..");
+const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+
+/* ── Camera harness ─────────────────────────────────────────── */
+
+function loadCamera() {
+  const context = {
+    console,
+    performance: { now: () => Date.now() },
+    navigator: {},
+    location: { href: "https://codexofreality.org/living-time-sphere.html" },
+  };
+  context.globalThis = context;
+  context.window = context;
+  vm.createContext(context);
+  vm.runInContext(
+    read("docs/assets/js/sphere/living-time-sphere-camera.js"),
+    context,
+    { filename: "living-time-sphere-camera.js" }
+  );
+  const cam = context.LivingTimeSphereCamera;
+  assert.ok(cam, "camera module loads");
+
+  const lookAts = [];
+  class FakePerspectiveCamera {
+    constructor(fov, aspect, near, far) {
+      this.fov = fov; this.aspect = aspect; this.near = near; this.far = far;
+      this.position = { set(x, y, z) { this.x = x; this.y = y; this.z = z; } };
+      this.matrix = { elements: new Array(16).fill(0) };
+    }
+    lookAt(x, y, z) { lookAts.push([x, y, z]); }
+    updateProjectionMatrix() {}
+  }
+  // Portrait stage (a phone): aspect 0.8, fit distance ≈ 3.07.
+  cam.create({ PerspectiveCamera: FakePerspectiveCamera }, 800, 1000);
+  return { cam, lookAts };
+}
+
+test("P1: outside centre mode, a resize still stands the camera back to the fit", () => {
+  const { cam } = loadCamera();
+  cam.setState({ dist: 0.8, phi: 0.42, theta: 1.0 });
+  cam.resize(800, 1000);
+  const s = cam.getState();
+  assert.ok(s.dist > 3.0, `shipped stand-back raises dist to the fit (got ${s.dist})`);
+});
+
+test("P1: outside centre mode, idle drift still eases the camera out to the fit", () => {
+  const { cam } = loadCamera();
+  cam.setState({ dist: 0.8, phi: 0.42, theta: 1.0 });
+  const t0 = Date.now();
+  cam.startDrift(t0);
+  for (let i = 1; i <= 40; i++) cam.tick(t0 + i * 100);
+  const s = cam.getState();
+  assert.ok(s.dist > 0.9, `shipped drift fit-floor eases dist outward (got ${s.dist})`);
+});
+
+test("P1: enterCentre flies inside the shipped clamps, target at the origin", () => {
+  const { cam, lookAts } = loadCamera();
+  cam.setState({ dist: 2.8, phi: 0.7, theta: 1.0 });
+  const entered = cam.enterCentre(Date.now(), false);
+  assert.equal(entered, true);
+  assert.equal(cam.isCentreActive(), true);
+  const s = cam.getState();
+  assert.ok(s.dist >= cam.MIN_ZOOM, "centre distance respects MIN_ZOOM");
+  assert.equal(s.dist, 0.8);
+  assert.deepEqual(lookAts[lookAts.length - 1], [0, 0, 0], "the eye rests on the origin — the heart");
+  assert.equal(s.driftEnabled, false, "drift is stopped at the centre");
+  assert.equal(cam.enterCentre(Date.now(), false), false, "a second entry is refused");
+});
+
+test("P1: at the centre, neither a resize nor drift stands the keeper back", () => {
+  const { cam } = loadCamera();
+  cam.setState({ dist: 2.8, phi: 0.7, theta: 1.0 });
+  cam.enterCentre(Date.now(), false);
+  cam.resize(800, 1000);
+  assert.equal(cam.getState().dist, 0.8, "resize does not stand a dwelling keeper back");
+  const t0 = Date.now();
+  cam.startDrift(t0); // the page's idle system may resume drift; the floor stays suspended
+  for (let i = 1; i <= 40; i++) cam.tick(t0 + i * 100);
+  assert.equal(cam.getState().dist, 0.8, "drift does not ease a dwelling keeper out");
+});
+
+test("P1: exitCentre restores the prior camera state whole", () => {
+  const { cam } = loadCamera();
+  const t0 = Date.now();
+  // The prior state stands beyond the fit distance, so the
+  // shipped drift floor (which would lawfully ease a closer
+  // camera back out) does not move it during the proof.
+  cam.setState({ dist: 3.5, phi: 0.9, theta: 1.1 });
+  cam.startDrift(t0);
+  cam.enterCentre(t0, false);
+  assert.equal(cam.exitCentre(t0 + 10), true);
+  // Fly the restore transition to its end in small steps.
+  for (let i = 1; i <= 80; i++) cam.tick(t0 + 10 + i * 16);
+  const s = cam.getState();
+  assert.ok(Math.abs(s.dist - 3.5) < 0.01, `dist restored (got ${s.dist})`);
+  assert.ok(Math.abs(s.phi - 0.9) < 0.01, `phi restored (got ${s.phi})`);
+  assert.ok(Math.abs(s.theta - 1.1) < 0.05, `theta restored (got ${s.theta})`);
+  assert.equal(s.driftEnabled, true, "drift restored as it stood");
+  assert.equal(cam.isCentreActive(), false);
+  assert.equal(cam.exitCentre(Date.now()), false, "a second exit is refused");
+});
+
+test("P1: choosing another view (setMode) ends centre mode and restores shipped behaviour", () => {
+  const { cam } = loadCamera();
+  cam.setState({ dist: 2.8, phi: 0.7, theta: 1.0 });
+  cam.enterCentre(Date.now(), false);
+  cam.setMode("today", Date.now(), false);
+  assert.equal(cam.isCentreActive(), false, "a deliberate new view ends centre");
+  cam.setState({ dist: 0.8, phi: 0.42, theta: 1.0 });
+  cam.resize(800, 1000);
+  assert.ok(cam.getState().dist > 3.0, "the shipped stand-back stands again");
+});
+
+/* ── The centre extension: record truth ────────────────────── */
+
+const centre = require("../docs/assets/js/sphere-hearth-centre.js");
+
+test("centre: colour parsing keeps the companion palette true (the #413 lesson)", () => {
+  assert.equal(centre.colorHexFor("hsl(206 78% 62%)"), 0x53a8ea);
+  assert.equal(centre.colorHexFor("#e8a34c"), 0xe8a34c);
+  assert.equal(centre.colorHexFor("nonsense", 0x123456), 0x123456);
+});
+
+test("centre: no record — the room holds no Spark and the ember bed is bare", () => {
+  const room = centre.roomContentsFor({ sparkRecord: null, wholeRecord: null });
+  assert.equal(room.hasSpark, false);
+  assert.equal(room.embers.count, 0);
+  assert.equal(room.embers.bare, true);
+  assert.equal(room.embers.reason, "no-record");
+  assert.equal(room.firstCardId, null);
+  assert.deepEqual([...room.cards], []);
+  assert.deepEqual([...room.honours], []);
+  assert.deepEqual([...room.goods], []);
+});
+
+test("centre: embers are the shown year's witnessed days; another year stands bare", () => {
+  const record = { seed: "x", daysSeen: [300, 5, 5, 92, 999, -1, 92], practiceDays: [92] };
+  const room = centre.roomContentsFor({
+    sparkRecord: record, wholeRecord: null, genesisPd: 5, shownYear: 2, recordYear: 2,
+  });
+  assert.deepEqual([...room.embers.days], [5, 92, 300], "valid, de-duplicated, in day order");
+  assert.deepEqual([...room.embers.gilded], [5, 92], "practice days and the birth day burn gold");
+  const other = centre.roomContentsFor({
+    sparkRecord: record, wholeRecord: null, genesisPd: 5, shownYear: 1, recordYear: 2,
+  });
+  assert.equal(other.embers.count, 0);
+  assert.equal(other.embers.reason, "other-year");
+});
+
+test("centre: the room is the Whole Record — First Card first, origins kept", () => {
+  const whole = {
+    cards: { "first-card": "earned", "moon-card": "earned" },
+    goods: { "the-wayfarers-lantern": "purchased", "ember-stone": "earned" },
+    honours: ["ember-cap", "hearth-glow"],
+    wardrobe: { "dawn-wrap": "gifted" },
+  };
+  const room = centre.roomContentsFor({ sparkRecord: { seed: "x", daysSeen: [] }, wholeRecord: whole });
+  assert.equal(room.firstCardId, "first-card", "Whole Record order: the First Card first");
+  assert.deepEqual([...room.cards], ["first-card", "moon-card"]);
+  assert.deepEqual(room.goods.map((g) => `${g.id}:${g.origin}`),
+    ["the-wayfarers-lantern:purchased", "ember-stone:earned"]);
+  assert.deepEqual([...room.honours], ["ember-cap", "hearth-glow"]);
+  assert.deepEqual([...room.wardrobe], ["dawn-wrap"]);
+});
+
+test("centre: the Moon tint follows the shown Moon's element", () => {
+  const moons = [{ element: "Fire" }, { element: "Water" }];
+  assert.equal(centre.moonElementFor(2, moons), "Water");
+  assert.notEqual(centre.moonTintHex(1, moons), centre.moonTintHex(2, moons));
+  assert.equal(centre.moonTintHex(9, moons), centre.COLORS.centerGlow, "unknown Moon — the held light stands");
+});
+
+test("centre: source pins — the extension writes nothing and the shell carries it once", () => {
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(!/\.setItem\s*\(/.test(src), "no storage writes");
+  assert.ok(!/recordVisit|writeStored|writeHome/.test(src), "no record writers are called");
+  assert.ok(!/PointLight/.test(src), "zero added dynamic lights");
+  assert.ok(/new THREE\.Points\(/.test(src), "embers are one point draw");
+  const shell = fs.readFileSync(path.join(root, "docs/living-time-sphere.html"), "utf8");
+  assert.equal(shell.split("sphere-hearth-centre.js").length - 1, 1,
+    "P3: exactly one added shell line loads the centre module");
+  assert.ok(/hearth-centre-active \[data-inhabitant-driven="1"\]/.test(
+    fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8")),
+    "the page-layer Spark yields while the keeper stands at the centre");
+});
+
+test("centre: the ship's log speaks the record in plain words, and only the record", () => {
+  const empty = centre.shipsLogFor({ sparkRecord: null, wholeRecord: null });
+  assert.equal(empty.length, 1);
+  assert.match(empty[0], /waiting for its keeper/);
+  const lines = centre.shipsLogFor({
+    sparkRecord: { seed: "x", daysSeen: [1, 2, 3], practiceDays: [2], bornCivil: "2026-11-25" },
+    wholeRecord: { cards: { "first-card": "earned", "moon-card": "earned" }, honours: ["ember-cap"], goods: { a: "earned" } },
+    sparkName: "Luor",
+  });
+  assert.match(lines[0], /Luor stands aboard/);
+  assert.match(lines[1], /3 days witnessed — 3 embers banked/);
+  assert.ok(lines.some((l) => /First Card first/.test(l)));
+  assert.ok(lines.some((l) => /ember-cap/i.test(l) || /Ember Cap/.test(l)));
+});
+
+test("centre: a SEALED Whole Record (PR #414's #S:) reads whole at the centre", () => {
+  const Whole = require("../docs/assets/js/spark-whole-record.js");
+  const Core = require("../docs/assets/js/spark-companion.js");
+  const rich = {
+    wardrobe: { hat: "moon-circlet" },
+    goods: { "the-wayfarers-lantern": "purchased", "the-astrolabe-charm": "earned" },
+    dress: {},
+    cards: { "first-card": "earned", "word-or": "earned" },
+    honours: ["ember-cap", "star-crown"],
+    voice: null,
+    preserved: [],
+  };
+  const sealedText = Whole.compose(Whole.withSeal(rich, Core), Core);
+  assert.ok(sealedText.includes("#S:"), "the write door seals the record");
+  const parsed = Whole.parse(sealedText, Core);
+  assert.equal(parsed.sealState, "verified");
+  const room = centre.roomContentsFor({
+    sparkRecord: { seed: "x", daysSeen: [92] }, wholeRecord: parsed,
+  });
+  assert.equal(room.firstCardId, "first-card");
+  assert.deepEqual([...room.honours], ["ember-cap", "star-crown"]);
+  assert.deepEqual(room.goods.map((g) => `${g.id}:${g.origin}`),
+    ["the-wayfarers-lantern:purchased", "the-astrolabe-charm:earned"]);
+  // A damaged sealed record is refused by the record module
+  // itself; the centre never sees a partial room from it —
+  // parse marks it damaged and the record's doors refuse it.
+  const damaged = Whole.parse(sealedText.replace("first-card", "first-carb"), Core);
+  assert.equal(damaged.sealState, "damaged");
+});
+
+/* ── The room (Aaron's correction, Nov 29, 2026, 15:13 PST) ──
+ * The centre is a real 3D room: stations around a floor, every
+ * Spark at work, the crew from the record's roster (#T:)
+ * re-grown by cradles pinned to the roster build's shared
+ * fixtures. Entry by button, doorway, window, and address —
+ * and, since Aaron ruled the zoom question (Nov 29, 2026,
+ * 17:41 PST: zoom-to-day out, tap opens the day), by zoom:
+ * zoom-in's only destination is the centre, armed behind
+ * its named switch. The panel of door-cards is gone. */
+
+test("room: the cradle port re-grows the roster build's shared fixtures, draw for draw", () => {
+  const voice = (v) => `v1.${v.ratePct}.${v.pacePct}.${v.warmth}.${v.callSteps.join(".")}`;
+  const ember = centre.deriveMate("spark1-8-217-1-iuebk69z", { role: "ember", world: 25 });
+  assert.equal(ember.name, "Coris");
+  assert.equal(ember.form, "teardrop");
+  assert.deepEqual(ember.bodyHsl, [42, 80, 56]);
+  assert.deepEqual(ember.glowHsl, [42, 88, 70]);
+  assert.deepEqual(ember.accentHsl, [68, 74, 68]);
+  assert.equal(ember.temperament, "patient");
+  assert.equal(voice(ember.voice), "v1.114.107.32.5.5.8.8");
+  assert.equal(ember.touchRadius, 30);
+  assert.equal(ember.trailScale, 1.19);
+  const keeper = centre.deriveMate("spark1-8-217-1-iuebk69z", { role: "keeper", world: 42 });
+  assert.equal(keeper.name, "Rudoek");
+  assert.equal(keeper.form, "cairn");
+  assert.deepEqual(keeper.bodyHsl, [24, 38, 44]);
+  assert.deepEqual(keeper.glowHsl, [40, 85, 64]);
+  assert.deepEqual(keeper.accentHsl, [89, 49, 48]);
+  assert.equal(keeper.temperament, "sure");
+  assert.equal(voice(keeper.voice), "v1.85.98.66.5.8.10.12");
+  assert.equal(keeper.touchRadius, 30);
+  assert.equal(keeper.trailScale, 1.16);
+  const ember2 = centre.deriveMate("spark1-1-1-0-00000000", { role: "ember", world: 25 });
+  assert.equal(ember2.name, "Emel");
+  assert.equal(ember2.form, "shard");
+  assert.equal(ember2.temperament, "bright");
+  assert.equal(voice(ember2.voice), "v1.90.105.41.5.6.7.6");
+  assert.equal(ember2.touchRadius, 30);
+  assert.equal(ember2.trailScale, 0.9);
+  const keeper2 = centre.deriveMate("spark1-1-1-0-00000000", { role: "keeper", world: 42 });
+  assert.equal(keeper2.name, "Almaorn");
+  assert.equal(keeper2.form, "boulder");
+  assert.equal(keeper2.temperament, "vast");
+  assert.equal(voice(keeper2.voice), "v1.84.99.12.7.9.11.9");
+  assert.equal(keeper2.touchRadius, 38);
+  assert.equal(keeper2.trailScale, 1.05);
+  // No seed, no cradle, no figure — derivation refuses plainly.
+  assert.equal(centre.deriveMate(null, { role: "ember", world: 25 }), null);
+  assert.equal(centre.deriveMate("spark1-8-217-1-iuebk69z", { role: "scout", world: 9 }), null);
+});
+
+test("room: the roster is read from the record text, leniently, first standing kept", () => {
+  const text = "SPK1-8-217-1-IUEBK69Z-SELOR-8I#W:dawn-wrap#T:ember@25,keeper@42#V:v1.90.90.50.2.4.4.4#R:2";
+  assert.equal(centre.teamSectionText(text), "ember@25,keeper@42");
+  assert.equal(centre.teamSectionText("SPK1-X#W:a#R:2"), "");
+  assert.equal(centre.teamSectionText(null), "");
+  assert.deepEqual(centre.parseTeam("ember@25,keeper@42"),
+    [{ role: "ember", world: 25 }, { role: "keeper", world: 42 }]);
+  assert.deepEqual(centre.parseTeam("ember@25,ember@26,bad,scout@x,@9,keeper@0"),
+    [{ role: "ember", world: 25 }], "malformed drops; a repeated role keeps its first standing");
+  assert.deepEqual(centre.parseTeam(""), []);
+});
+
+test("room: crew lines and stations are assigned from the role, in plain words", () => {
+  assert.equal(centre.mateTitle("ember"), "the Ember");
+  assert.equal(centre.mateTitle("keeper"), "the Hearth-Keeper");
+  assert.equal(centre.matePlace("ember", 25), "The Ember Kept");
+  assert.equal(centre.matePlace("keeper", 42), "The Shoulder");
+  assert.equal(centre.matePlace("ember", 30), null);
+  assert.equal(centre.stationForRole("ember"), "fire");
+  assert.equal(centre.stationForRole("keeper"), "keeper-round");
+  assert.equal(centre.stationForRole("ferrier"), "years");
+  assert.match(centre.crewLine({ role: "ember", world: 25 }, "spark1-8-217-1-iuebk69z"),
+    /Coris — the Ember · won at The Ember Kept \(world 25\), earned by waking/);
+  assert.match(centre.crewLine({ role: "ferrier", world: 17 }, "spark1-8-217-1-iuebk69z"),
+    /A friend of the road · ferrier, won at world 17, earned by waking/);
+});
+
+test("room: contents carry the crew, the road, today's practice, and the Moons", () => {
+  const moons = [
+    { name: "Seed Flame", element: "Fire", practice: "Start clean." },
+    { name: "Root Waters", element: "Water", practice: "Cleanse memory." },
+  ];
+  const room = centre.roomContentsFor({
+    sparkRecord: { seed: "spark1-8-217-1-iuebk69z", daysSeen: [227], practiceDays: [227] },
+    wholeRecord: { cards: { "first-card": "earned" }, goods: {}, honours: [] },
+    team: [{ role: "keeper", world: 42 }, { role: "ember", world: 25 }, { role: "ferrier", world: 17 }],
+    seed: "spark1-8-217-1-iuebk69z",
+    moonsData: moons,
+    todayMoon: 2, shownMoon: 1, todayPatternDay: 227,
+  });
+  assert.equal(room.crew.length, 3);
+  const ember = room.crew.find((c) => c.role === "ember");
+  assert.equal(ember.mate.name, "Coris");
+  assert.equal(ember.station, "fire");
+  const keeper = room.crew.find((c) => c.role === "keeper");
+  assert.equal(keeper.mate.name, "Rudoek");
+  assert.equal(keeper.station, "keeper-round");
+  const ferrier = room.crew.find((c) => c.role === "ferrier");
+  assert.equal(ferrier.mate, null, "a role with no cradle is carried whole and never drawn");
+  assert.equal(ferrier.station, "years");
+  assert.deepEqual([...room.roadWorlds], [17, 25, 42], "the road the record knows, in order");
+  assert.equal(room.practiceToday, true);
+  assert.equal(room.todayMoon.name, "Root Waters");
+  assert.equal(room.shownMoon.element, "Fire");
+  const notStood = centre.roomContentsFor({
+    sparkRecord: { seed: "s", daysSeen: [], practiceDays: [] },
+    wholeRecord: null, todayPatternDay: 227,
+  });
+  assert.equal(notStood.practiceToday, false);
+  const noRecord = centre.roomContentsFor({ sparkRecord: null, wholeRecord: null, todayPatternDay: 227 });
+  assert.equal(noRecord.practiceToday, null);
+  assert.deepEqual([...noRecord.crew], []);
+});
+
+test("room: source pins — the panel is gone, zoom entry is armed, the room stands in the scene", () => {
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(!/hearth-centre-place|buildPlace|refreshPlaceTruth/.test(src),
+    "the docked panel of door-cards does not ship as the Hearth's face");
+  assert.ok(/const ZOOM_ENTRY_ENABLED = true;/.test(src),
+    "zoom-to-centre entry is armed behind its named switch (Aaron's ruling, Nov 29 2026, 17:41 PST)");
+  assert.ok(/if \(ZOOM_ENTRY_ENABLED\) \{[\s\S]{0,400}enterCentreView/.test(src),
+    "the zoom arming stands behind the switch and enters the centre view");
+  assert.ok(/camDist > 1\.5\) state\.zoomArmed = true/.test(src),
+    "the visit arms only after the keeper has stood at a normal distance");
+  assert.ok(/state\.zoomArmed && camDist <= 0\.95/.test(src),
+    "the entry fires only inside the centre distance — a deliberate zoom-in to the heart");
+  assert.ok(/hearth-centre-room/.test(src), "the room stands in the scene");
+  assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing");
+  const css = fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8");
+  assert.ok(!/hearth-centre-place|hearth-centre-doors/.test(css), "the panel's styles are gone with it");
+});
+
+/* ── Zoom entry, armed (Aaron's ruling, Nov 29, 2026, 17:41 PST) ──
+ * Zoom-to-day is out; zoom-in's only destination is the centre.
+ * These proofs drive the extension's REAL render path (in a vm,
+ * against the REAL camera module) with a permissive stub THREE:
+ * the scene's shapes are not under test here — the arming rule
+ * and the entry/exit are. The rule, as built: the visit arms
+ * once the keeper has stood at a normal distance (dist > 1.5)
+ * and fires only when they fly inside the centre distance
+ * (dist <= 0.95). A drag never moves dist; pinch travel that
+ * stops short of the heart never reaches the threshold; a
+ * camera that starts close and was never armed cannot trip it. */
+
+function makeStub() {
+  // A permissive stand-in for THREE objects. Scene-graph
+  // behaviour is REAL where the module's loops depend on it:
+  // children is a true array and add/remove truly move members
+  // (the module drains groups with while (children.length)).
+  // Everything else absorbs any call or property.
+  const target = function () {};
+  target.children = [];
+  target.add = (...kids) => { target.children.push(...kids); };
+  target.remove = (...kids) => {
+    for (const kid of kids) {
+      const i = target.children.indexOf(kid);
+      if (i >= 0) target.children.splice(i, 1);
+    }
+  };
+  const stub = new Proxy(target, {
+    get(t, k) {
+      if (k === Symbol.toPrimitive) return () => 0;
+      if (k === Symbol.iterator) return function* () {};
+      if (k in t) return t[k];
+      return stub;
+    },
+    set(t, k, v) { try { t[k] = v; } catch { /* fn read-only props (name, length) */ } return true; },
+    apply() { return makeStub(); },
+    construct() { return makeStub(); },
+  });
+  return stub;
+}
+
+function loadCentreRoom() {
+  const stub = makeStub();
+  const context = {
+    console,
+    performance: { now: () => Date.now() },
+    navigator: {},
+    location: { href: "https://codexofreality.org/living-time-sphere.html" },
+    URL,
+    history: { replaceState() {} },
+    setTimeout: () => 1, // the standing-eye settle is not under test
+    clearTimeout: () => {},
+    fetch: async () => ({ ok: false }),
+    document: {
+      createElement: (tag) => (tag === "canvas"
+        ? { width: 300, height: 150, getContext: () => stub, toDataURL: () => "" }
+        : stub),
+      querySelector: () => ({}), // loadScript's "already aboard" answer
+      getElementById: () => null,
+      documentElement: { classList: { toggle() {} } },
+      head: { appendChild() {} },
+      body: { appendChild() {} },
+    },
+  };
+  context.globalThis = context;
+  context.window = context;
+  context.module = { exports: {} };
+  vm.createContext(context);
+  vm.runInContext(
+    read("docs/assets/js/sphere/living-time-sphere-camera.js"),
+    context,
+    { filename: "living-time-sphere-camera.js" }
+  );
+  const cam = context.LivingTimeSphereCamera;
+  assert.ok(cam, "camera module loads");
+  class FakePerspectiveCamera {
+    constructor(fov, aspect, near, far) {
+      this.fov = fov; this.aspect = aspect; this.near = near; this.far = far;
+      this.position = { set(x, y, z) { this.x = x; this.y = y; this.z = z; } };
+      this.matrix = { elements: new Array(16).fill(0) };
+    }
+    lookAt() {}
+    updateProjectionMatrix() {}
+  }
+  cam.create({ PerspectiveCamera: FakePerspectiveCamera }, 800, 1000);
+  vm.runInContext(
+    read("docs/assets/js/sphere-hearth-centre.js"),
+    context,
+    { filename: "sphere-hearth-centre.js" }
+  );
+  const api = context.module.exports;
+  assert.ok(api && api.extension, "centre module loads with its extension");
+  const host = {
+    THREE: stub,
+    scene: stub,
+    cameraState: { dist: 3.5 },
+    reducedMotion: false,
+    motionMode: "full",
+    quality: { breathing: true },
+    requestRender() {},
+  };
+  return { api, cam, host, context };
+}
+
+test("zoom: entry fires on a deliberate zoom-in, and Exit restores the outside camera whole", async () => {
+  const { api, cam, host, context } = loadCentreRoom();
+  cam.setState({ dist: 3.5, phi: 0.9, theta: 1.1 });
+  await api.extension.mount(host);
+  const render = (dist) => {
+    host.cameraState = { dist };
+    api.extension.render(host, Date.now());
+  };
+  render(3.5); // standing at a normal distance — the visit arms
+  assert.equal(api.diagnostics().centreActive, false, "standing back does not enter");
+  render(3.5); // a drag: theta/phi move, dist never does — nothing fires
+  assert.equal(api.diagnostics().centreActive, false, "a drag cannot fire the entry");
+  render(1.2); // pinch travel, stopping short of the heart
+  assert.equal(api.diagnostics().centreActive, false, "travel short of the centre does not enter");
+  // The deliberate zoom-in: the keeper flies inside the centre
+  // distance. The camera's own state is what the host reports.
+  cam.setState({ dist: 0.9, phi: 0.9, theta: 1.1 });
+  render(0.9);
+  assert.equal(api.diagnostics().centreActive, true, "zoom entry fires inside the centre distance");
+  assert.equal(cam.isCentreActive(), true, "the camera stands in centre mode");
+  const t0 = Date.now();
+  for (let i = 1; i <= 80; i++) cam.tick(t0 + i * 16);
+  assert.equal(cam.getState().dist, 0.8, "the entry flight lands at the centre distance");
+  // Exit — the same leave the corner control calls.
+  api.leaveCentreView(context);
+  assert.equal(api.diagnostics().centreActive, false);
+  assert.equal(cam.isCentreActive(), false);
+  const t1 = Date.now();
+  for (let i = 1; i <= 80; i++) cam.tick(t1 + i * 16);
+  const s = cam.getState();
+  assert.ok(Math.abs(s.dist - 0.9) < 0.01, `dist restored whole (got ${s.dist})`);
+  assert.ok(Math.abs(s.phi - 0.9) < 0.01, `phi restored whole (got ${s.phi})`);
+  assert.ok(Math.abs(s.theta - 1.1) < 0.05, `theta restored whole (got ${s.theta})`);
+});
+
+test("zoom: a camera that was never armed cannot trip the entry", async () => {
+  const { api, cam, host } = loadCentreRoom();
+  cam.setState({ dist: 0.9, phi: 0.9, theta: 1.1 });
+  await api.extension.mount(host);
+  // The page stands already close (never beyond the arming
+  // distance on this visit): rendering inside the centre
+  // distance must NOT enter — the arm comes first, by design.
+  host.cameraState = { dist: 0.9 };
+  api.extension.render(host, Date.now());
+  assert.equal(api.diagnostics().centreActive, false, "unarmed proximity does not enter");
+  host.cameraState = { dist: 1.2 };
+  api.extension.render(host, Date.now());
+  host.cameraState = { dist: 0.9 };
+  api.extension.render(host, Date.now());
+  assert.equal(api.diagnostics().centreActive, false, "travel that never stood back never arms");
+  // Stand back once, and the same zoom-in now enters.
+  host.cameraState = { dist: 3.5 };
+  api.extension.render(host, Date.now());
+  host.cameraState = { dist: 0.9 };
+  api.extension.render(host, Date.now());
+  assert.equal(api.diagnostics().centreActive, true, "armed by standing back, the zoom-in enters");
+});
+
+/* ── The sample cast at work (Aaron's rulings, Nov 29, 2026,
+ * 17:42 + 17:45 PST) ─────────────────────────────────────────
+ * "My Spark plus the sample cast at work" — and the sample
+ * crew is the STARTER crew: the game crew replaces it post by
+ * post, or is added alongside, as you play. The cast is the
+ * standing six of PR #413, grown by the stall's own road; the
+ * rule is: record crew holds its stations, the cast fills the
+ * posts that remain. */
+
+const CAST_FIXTURE = [
+  { name: "Kalo", kind: "fire" },
+  { name: "Nan", kind: "water" },
+  { name: "Seor", kind: "shadow" },
+  { name: "Siram", kind: "air" },
+  { name: "Galiri", kind: "earth" },
+  { name: "Raan", kind: "light" },
+];
+
+function loadCompanionCore() {
+  const context = {
+    console,
+    performance: { now: () => Date.now() },
+    navigator: {},
+    location: { href: "https://codexofreality.org/living-time-sphere.html" },
+    setTimeout,
+    clearTimeout,
+  };
+  context.globalThis = context;
+  context.window = context;
+  vm.createContext(context);
+  vm.runInContext(
+    read("docs/assets/js/spark-companion.js"),
+    context,
+    { filename: "spark-companion.js" }
+  );
+  return context.SparkCompanion;
+}
+
+test("cast: the room's cast is the stall's cast — the six fixed seeds, grown the same road", () => {
+  const Core = loadCompanionCore();
+  assert.ok(Core && Core.generate && Core.makeSeed, "companion core loads");
+  const cast = centre.sampleCastFor(Core);
+  assert.deepEqual(
+    cast.map((m) => [m.name, m.kind]),
+    [
+      ["Kalo", "fire"],
+      ["Nan", "water"],
+      ["Seor", "shadow"],
+      ["Siram", "air"],
+      ["Galiri", "earth"],
+      ["Raan", "light"],
+    ],
+    "six samples, one per kind, the same names the stall grows from the same seeds"
+  );
+  assert.deepEqual([...centre.sampleCastFor(null)], [], "no core, no cast — never invented");
+  assert.deepEqual([...centre.sampleCastFor({})], [], "a core without generate grows no cast");
+});
+
+test("cast: an empty record — the full cast at work alone, no borrowed Spark", () => {
+  const room = centre.roomContentsFor({
+    sparkRecord: null, wholeRecord: null, cast: CAST_FIXTURE,
+  });
+  assert.equal(room.hasSpark, false, "no record, no keeper's Spark — the cast never borrows the seat");
+  assert.deepEqual([...room.crew], [], "no record crew stands");
+  assert.equal(room.cast.length, 6, "the full cast at work");
+  assert.deepEqual(
+    room.cast.map((c) => c.post),
+    ["fire", "lectern", "years", "planters", "practice", "porthole"],
+    "the posts fill in their order"
+  );
+  assert.equal(room.cast.find((c) => c.post === "fire").name, "Kalo",
+    "the Fire sample tends the fire while no Ember stands");
+  assert.equal(room.cast.find((c) => c.post === "planters").name, "Galiri",
+    "the Earth sample tends the planters");
+});
+
+test("cast: the replacement rule — the game crew takes its posts back, post by post", () => {
+  const seed = "spark1-8-217-1-iuebk69z";
+  const withEmber = centre.roomContentsFor({
+    sparkRecord: { seed, daysSeen: [] },
+    wholeRecord: { cards: {}, goods: {}, honours: [] },
+    team: [{ role: "ember", world: 25 }],
+    seed,
+    cast: CAST_FIXTURE,
+  });
+  const ember = withEmber.crew.find((c) => c.role === "ember");
+  assert.equal(ember.station, "fire", "the Ember holds the fire");
+  assert.ok(!withEmber.cast.some((c) => c.post === "fire"),
+    "NO sample stands at the fire while the Ember holds it");
+  assert.equal(withEmber.cast.length, 6,
+    "the stepped-back hand takes the room's last empty post — the day desk gains its keeper");
+  assert.equal(withEmber.cast.find((c) => c.post === "day-desk").name, "Raan",
+    "the Light sample keeps the day desk once the fire is the Ember's");
+
+  const fullCrew = centre.roomContentsFor({
+    sparkRecord: { seed, daysSeen: [] },
+    wholeRecord: { cards: {}, goods: {}, honours: [] },
+    team: [
+      { role: "ember", world: 25 },
+      { role: "keeper", world: 42 },
+      { role: "ferrier", world: 17 },
+    ],
+    seed,
+    cast: CAST_FIXTURE,
+  });
+  assert.deepEqual(
+    fullCrew.cast.map((c) => c.post),
+    ["planters", "practice", "porthole", "day-desk"],
+    "the crew's three stations are theirs; the cast holds only the room's remaining work"
+  );
+  assert.ok(fullCrew.cast.length < withEmber.cast.length,
+    "the cast at work shrinks as the record crew grows — replaced as you play");
+});
+
+test("cast: framing — samples are named as samples, never as crew, never as the keeper's Spark", () => {
+  const room = centre.roomContentsFor({
+    sparkRecord: null, wholeRecord: null, cast: CAST_FIXTURE,
+  });
+  for (const member of room.cast) {
+    assert.match(member.line, /— a sample Spark of \w+, of the sample cast, at work at /,
+      "every cast line frames its member plainly as a sample at work");
+    assert.ok(!/earned by waking/.test(member.line),
+      "a sample never borrows the crew's earned framing");
+  }
+  for (const post of ["fire", "lectern", "years"]) {
+    assert.match(room.cast.find((c) => c.post === post).line, /standing in until the keeper's own crew takes the post/,
+      "at a crew post, the line says the sample is standing in");
+  }
+  const crewNames = new Set(room.crew.map((c) => c.role));
+  for (const member of room.cast) {
+    assert.ok(!crewNames.has(member.name), "a cast member never stands among the record crew");
+  }
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(/g\.name = "hearth-room-cast"/.test(src),
+    "cast figures stand under their own name in the scene");
+  assert.ok(/function buildSpark[\s\S]{0,200}state\.companion/.test(src),
+    "the keeper's Spark's figure is built from the record's companion alone");
+  assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing — the cast is never recorded");
+});

@@ -1,0 +1,46 @@
+/* The Window onto the Hearth — Companions (Nov 29, 2026).
+   The window fits its frame at every screen: the canvas is
+   the frame's width and nothing in the room can push past it. */
+
+.hearth-window {
+  margin: 0.8rem 0 1rem;
+  max-width: 100%;
+}
+
+.hearth-window canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  background: #0a0806;
+  touch-action: none;
+  cursor: grab;
+}
+
+.hearth-window canvas:active {
+  cursor: grabbing;
+}
+
+.hearth-window-caption {
+  margin: 0.5rem 0 0.6rem;
+  line-height: 1.45;
+}
+
+.hearth-window-enter {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid rgba(255, 202, 122, 0.7);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #4a3410, #2e2118);
+  color: #ffe9c4;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.hearth-window-enter:hover,
+.hearth-window-enter:focus-visible {
+  background: linear-gradient(180deg, #5d4216, #3a2a12);
+  outline: 2px solid rgba(255, 215, 0, 0.65);
+  outline-offset: 2px;
+}
