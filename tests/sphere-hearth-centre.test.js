@@ -693,3 +693,98 @@ test("cast: framing — samples are named as samples, never as crew, never as th
     "the keeper's Spark's figure is built from the record's companion alone");
   assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing — the cast is never recorded");
 });
+
+/* ── The heart always there (Aaron's direction, Nov 30, 2026) ──
+ * "Make the hearth always there. And add in some animations.
+ * The the hearth is running the sphere." The heart burns
+ * partly in the keeper's Spark's own colours; today's gold
+ * thread stands on the plate in the year being lived; a lit
+ * rim rides the rim in every state; embers rise slowly above
+ * the flame, seed-grown; and under the shed and in the still
+ * mode the heart sheds its animation first — never its
+ * presence. */
+
+test("heart: with no Spark the tint is the centre's standing mix, unchanged", () => {
+  const moon = 0x3f8fd2; // Water
+  const t = centre.heartTintFor({ moonTint: moon, sparkGlow: null, sparkBody: null });
+  assert.equal(t.flame, centre.mixHex(moon, centre.COLORS.centerGlow, 0.3),
+    "flame: the standing Moon mix stands");
+  assert.equal(t.bed, centre.mixHex(moon, centre.COLORS.centerGlow, 0.45),
+    "bed: the standing Moon mix stands");
+  const bare = centre.heartTintFor({});
+  assert.equal(bare.flame, centre.COLORS.centerGlow, "no Moon known — the held light stands");
+  assert.equal(bare.bed, centre.COLORS.centerGlow);
+});
+
+test("heart: the Spark's own colours reach the flame and the bed", () => {
+  const moon = centre.COLORS.centerGlow; // neutral Moon: any shift is the Spark's alone
+  const glow = 0x53a8ea;
+  const body = 0xe8762c;
+  const plain = centre.heartTintFor({ moonTint: moon, sparkGlow: null, sparkBody: null });
+  const lit = centre.heartTintFor({ moonTint: moon, sparkGlow: glow, sparkBody: body });
+  assert.equal(lit.flame, centre.mixHex(plain.flame, glow, 0.35),
+    "the flame takes the palette's glow at the named share");
+  assert.equal(lit.bed, centre.mixHex(plain.bed, body, 0.25),
+    "the bed takes the palette's body at the named share");
+  assert.notEqual(lit.flame, plain.flame, "the flame is not the neutral flame");
+  assert.notEqual(lit.bed, plain.bed, "the bed is not the neutral bed");
+  // Partly, never wholly: the heart's colours stay between
+  // the held light and the Spark's colours.
+  const mid = centre.heartTintFor({ moonTint: moon, sparkGlow: glow, sparkBody: null });
+  assert.equal(mid.bed, plain.bed, "glow alone never touches the bed");
+});
+
+test("heart: today's gold thread stands in the year being lived, at today's angle", () => {
+  const t = centre.goldThreadFor({ shownYear: 2, todayYear: 2, todayPatternDay: 92 });
+  assert.ok(t, "the thread stands");
+  assert.equal(t.patternDay, 92);
+  assert.equal(t.angle, (92 / 364) * Math.PI * 2,
+    "today's angle is the banked embers' own convention");
+  const other = centre.goldThreadFor({ shownYear: 1, todayYear: 2, todayPatternDay: 92 });
+  assert.equal(other, null, "another year: no thread — today is not in that year");
+  assert.equal(centre.goldThreadFor({ shownYear: 2, todayYear: 2, todayPatternDay: 0 }), null);
+  assert.equal(centre.goldThreadFor({ shownYear: 2, todayYear: 2, todayPatternDay: 365 }), null);
+  assert.equal(centre.goldThreadFor({ shownYear: 2, todayYear: 2, todayPatternDay: null }), null);
+  const unknown = centre.goldThreadFor({ shownYear: null, todayYear: null, todayPatternDay: 227 });
+  assert.ok(unknown, "years unknown — the thread stands on the day alone");
+});
+
+test("heart: the rising embers are seed-grown — same seed, same embers", () => {
+  const a = centre.risingEmbersFor("SPK1-test-seed");
+  const b = centre.risingEmbersFor("SPK1-test-seed");
+  assert.deepEqual(a, b, "the same seed grows the same embers on every load");
+  assert.equal(a.length, centre.RISING_EMBER_COUNT);
+  assert.equal(a.length, 18);
+  const c = centre.risingEmbersFor("SPK1-another-seed");
+  assert.notDeepEqual(a, c, "another keeper's seed grows another sky");
+  const visitor = centre.risingEmbersFor(null);
+  assert.equal(visitor.length, 18, "no record — the hearth's own embers still rise");
+  for (const m of a) {
+    assert.ok(m.angle >= 0 && m.angle < Math.PI * 2, "angle in range");
+    assert.ok(m.radius >= 0.008 && m.radius <= 0.038, "radius above the flame");
+    assert.ok(m.phase >= 0 && m.phase < 1, "phase in range");
+    assert.ok(m.speed >= 0.05 && m.speed <= 0.1, "a slow climb");
+  }
+  assert.ok(a.some((m) => m.gold) && a.some((m) => !m.gold), "some burn gold, most burn ember");
+});
+
+test("heart: source pins — the rim, the thread, and the presence law", () => {
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(/hearth-centre-lit-rim/.test(src), "the lit rim stands under its own name");
+  assert.ok(/hearth-centre-gold-thread/.test(src), "the gold thread stands under its own name");
+  assert.ok(!/litRim\.visible\s*=/.test(src), "nothing ever turns the lit rim off");
+  assert.ok(!/goldThread\.visible\s*=\s*false/.test(src),
+    "the thread is never hidden outright — it yields only to the room standing");
+  assert.ok(!/parts\.embers\.material\.opacity = shed/.test(src),
+    "the shed no longer dims the heart's embers");
+  assert.ok(!/flame\.material\.opacity = shed/.test(src),
+    "the shed no longer dims the heart's flame");
+  assert.ok(/const heartStill = reduced \|\| shed;/.test(src),
+    "still mode and shed together hold the heart's animation");
+  assert.ok(/shownYear: shown\.patternYear \|\| shown\.selectedYear/.test(src),
+    "the record-facing year is the shown Pattern year, not the civil year");
+  assert.equal((src.match(/new THREE\.Points\(/g) || []).length, 1,
+    "still one point draw — the rising embers fold into the banked embers' draw");
+  assert.ok(!/\.setItem\s*\(/.test(src), "the heart still writes nothing");
+  assert.ok(!/PointLight/.test(src), "still zero added dynamic lights");
+});

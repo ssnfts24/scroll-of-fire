@@ -973,7 +973,13 @@
       sparkRecord: state.sparkRecord,
       wholeRecord: state.wholeRecord,
       genesisPd: state.genesisPd,
-      shownYear: shown.selectedYear,
+      // The record's years are Pattern years. The renderer's
+      // selectedYear is the civil year (2026 while the Pattern
+      // year is 1 — proven in a real browser, Nov 30, 2026);
+      // read against the record it never matched, and the
+      // banked embers stood bare. The shown position's own
+      // Pattern year is the record-facing year.
+      shownYear: shown.patternYear || shown.selectedYear,
       recordYear: shown.todayYear,
       team: state.team,
       seed,
@@ -2170,7 +2176,7 @@
     disposeObject(parts.goldThread);
     parts.goldThread = null;
     const thread = goldThreadFor({
-      shownYear: state.shown?.selectedYear,
+      shownYear: state.shown?.patternYear || state.shown?.selectedYear,
       todayYear: state.shown?.todayYear,
       todayPatternDay: state.shown?.todayPatternDay,
     });
