@@ -613,7 +613,8 @@
         "timeline.html",
         "witness-method.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -624,7 +625,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:210d63990982",
+      "content_version": "sha256:e0e06e6a4f95",
       "maintenance_status": "active"
     },
     {
@@ -12882,9 +12883,19 @@
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/your-circle.html",
       "parent": "index.html",
-      "related_pages": [],
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
       "search_keywords": "unsourced",
-      "navigation_visibility": "unlisted",
+      "navigation_visibility": "linked",
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
       "temporal_context": "pattern-calendar",
@@ -12892,7 +12903,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b37e4b82e1c4",
+      "content_version": "sha256:46f7d6060a96",
       "maintenance_status": "active"
     }
   ]
