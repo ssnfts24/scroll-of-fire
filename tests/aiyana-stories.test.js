@@ -481,6 +481,56 @@ test("her Spark is met exactly once, whatever seed knocks later", async () => {
   assert.equal(got.record.name, "Veor");
 });
 
+/* ---------- Her Spark's public face (her page) ---------- */
+
+test("her page sees no Spark until she has met one — and no stand-in is offered", async () => {
+  const place = freshPlace();
+  assert.equal(await place.sparkPublic(), null);
+});
+
+test("her Spark's public face carries the drawing's needs — and nothing else", async () => {
+  const place = freshPlace();
+  const token = await gateIn(place);
+  const record = {
+    version: 1, wrap: 1, seed: "spark1-8-224-2-42", name: "Veor",
+    bornCivil: "2026-11-26", daysSeen: [224, 225], pagesSeen: ["aiyana-dashboard.html", "aiyanas-world.html"],
+    practiceDays: [225], lastDay: 225, lastPage: "aiyana-dashboard.html",
+    prevPage: "", stageSeen: 0, care: { bond: 4 }, play: {}, revealsSeen: []
+  };
+  await place.sparkMeet(token, { seed: record.seed, record });
+  const face = await place.sparkPublic();
+  assert.deepEqual(face, {
+    seed: "spark1-8-224-2-42", name: "Veor", wrap: 1,
+    days: 2, practice: 1, pages: 2, bond: 4
+  });
+  /* The record itself never travels: no lists, no page paths,
+     no care detail stand in the face. */
+  for (const key of ["daysSeen", "practiceDays", "pagesSeen", "care", "play", "bornCivil", "lastPage"]) {
+    assert.ok(!(key in face), "the public face carries no " + key);
+  }
+  /* Reading the face is a look, not a touch: her record goes
+     in and comes out identical (the Spark Update Gate). */
+  const before = (await place.sparkGet(token)).record;
+  await place.sparkPublic();
+  await place.sparkPublic();
+  assert.deepEqual((await place.sparkGet(token)).record, before);
+});
+
+test("a name that trips the guard never reaches her page — the seed-born name speaks instead", async () => {
+  const place = freshPlace();
+  const token = await gateIn(place);
+  const record = {
+    version: 1, wrap: 1, seed: "spark1-8-224-2-42", name: "damn",
+    bornCivil: "2026-11-26", daysSeen: [224], pagesSeen: [],
+    practiceDays: [], lastDay: 224, lastPage: "", prevPage: "",
+    stageSeen: 0, care: {}, play: {}, revealsSeen: []
+  };
+  await place.sparkMeet(token, { seed: record.seed, record });
+  const face = await place.sparkPublic();
+  assert.equal(face.name, "");
+  assert.equal(face.seed, "spark1-8-224-2-42");
+});
+
 test("her Spark's growth saves only under her own seed", async () => {
   const place = freshPlace();
   const token = await gateIn(place);

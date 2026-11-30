@@ -18,6 +18,14 @@
  *                     colour, her featured story), screened on
  *                     the way out; until she changes them, the
  *                     defaults — her page as it stands today.
+ *   GET ?list=spark
+ *                  -> { ok, spark } — her Spark's public face:
+ *                     the shaped, guard-screened projection her
+ *                     page draws her Spark from (seed, name,
+ *                     wrap, growth counts — never the record).
+ *                     Null until she has met her Spark; then her
+ *                     page shows no figure at all, never a
+ *                     borrowed or invented one.
  *   POST {action:"submit", penName, title, story}
  *                  -> a new story, held as pending. Public: any
  *                     visitor may send ONE thing to the waiting
@@ -109,6 +117,10 @@ export default async function handler(request) {
     if (url.searchParams.get("list") === "drawing") {
       const dataUrl = await place.drawingPublic();
       return json({ ok: true, dataUrl });
+    }
+    if (url.searchParams.get("list") === "spark") {
+      const spark = await place.sparkPublic();
+      return json({ ok: true, spark });
     }
     return json({ ok: true, gateReady: place.gateReady });
   }
