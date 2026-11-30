@@ -410,12 +410,12 @@
     detailEl.className = "stall-detail";
     detailEl.hidden = true;
     /* The buy row's seat stands in the card from birth (the
-     * checkout fills it — spark-stall-checkout.js). It used to
-     * be inserted later by that script's decorator, after its
-     * status fetch landed; a detail opened before the till lit
-     * then held no way to add at all (Aaron's "did not add",
+     * stall's till script fills it). It used to be inserted
+     * later by that script's decorator, after its status
+     * fetch landed; a detail opened before the till lit then
+     * held no way to add at all (Aaron's "did not add",
      * Nov 29, 2026). The seat is the detail's own now; the
-     * fill still belongs to the checkout, on the till's terms. */
+     * fill still belongs to the till script, on its terms. */
     detailEl.innerHTML =
       '<div class="stall-detail-card" role="dialog" aria-modal="true" aria-labelledby="stall-detail-name">' +
       '<button type="button" class="stall-detail-close" data-close>Close</button>' +
