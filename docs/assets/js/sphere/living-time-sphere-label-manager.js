@@ -1287,6 +1287,10 @@
     let _guardPillCursor = 0;
     let _guardPairCursor = 0;
     let _guardCycleDone = true;
+    // The motion-frame counter the correction cadence reads
+    // (see _trackFrame; the label cadence, landed with the
+    // hiding fix in the batched web Sphere PR, Nov 30, 2026).
+    let _motionGuardTick = 0;
     // Selected-day growth state (overnight pass, Nov 22, 2026):
     // eased per frame toward the zoom stage's target, so the day
     // grows smoothly as the keeper approaches and never snaps.
@@ -1411,15 +1415,38 @@
     const _scratchPlateGeom = [];
     const _scratchPlateGeomSlots = [];
 
+    // Hiding must carry the important priority (Phase 3.3,
+    // Nov 29, 2026 — carried first by the Living Day app copy;
+    // landed on the site Nov 30, 2026 in the batched web
+    // Sphere PR). The calendar-face stylesheet rule
+    // (living-time-sphere.css, the B7.15 rule for the
+    // 13 x 4 x 7 polar calendar matrix) sets
+    // display:grid !important on every day plate, which
+    // silently defeated every plain inline display:none in
+    // this module: "hidden" plates (behind the camera, out
+    // of the composition, guard-hidden) kept rendering at
+    // their last written transform, frozen where an older
+    // composition had left them — the sticking, piling days.
+    // Every hide/show write in this module routes through
+    // these two helpers; the reads (el.style.display ===
+    // "none") are unaffected, because the inline value is
+    // still "none". The stylesheet rule itself is unchanged.
+    function _hideEl(el) {
+      if (el) el.style.setProperty("display", "none", "important");
+    }
+    function _showEl(el) {
+      if (el) el.style.removeProperty("display");
+    }
+
     function _hideLabel(el) {
       if (!el) return;
-      el.style.display = "none";
+      _hideEl(el);
       el.classList.remove("is-selected", "is-front", "is-quiet");
     }
 
     function _hideConnector() {
       if (!_connectorEl) return;
-      _connectorEl.style.display = "none";
+      _hideEl(_connectorEl);
       _connectorEl.style.opacity = "0";
     }
 
@@ -1531,13 +1558,13 @@
             // wholesale, this governs only the in-between frames.
             if (entry.el && entry.el.style.display !== "none") {
               entry.trackHidden = true;
-              entry.el.style.display = "none";
+              _hideEl(entry.el);
             }
             continue;
           }
           if (entry.trackHidden && entry.el) {
             entry.trackHidden = false;
-            entry.el.style.display = "";
+            _showEl(entry.el);
           }
           const sx = offsetX + (((vec.x + 1) / 2) * stageW);
           const sy = offsetY + (((-vec.y + 1) / 2) * stageH);
@@ -1546,6 +1573,30 @@
           entry.dx = sx - entry.baseX;
           entry.dy = sy - entry.baseY;
         }
+        /*
+         * Label cadence (Phase 3.1, Nov 29, 2026 — carried
+         * first by the Living Day app copy; landed on the
+         * site Nov 30, 2026 in the batched web Sphere PR;
+         * the profile and the verdict that shaped it stand
+         * in the Living Day redo record, Phase 3.1, Fix B).
+         * While the camera is moving, the correction passes
+         * below — the plates' nearest-neighbour shrink, the
+         * pill guard, and the natural-width measurements the
+         * guard makes — run every third frame instead of
+         * every frame. Projections and transform writes
+         * still run every frame, so every entry still
+         * follows the globe; the corrections simply hold
+         * their last computed values between passes, the
+         * same way the guard's own cursor already holds an
+         * unserved pill's shift. Every settle frame runs
+         * the full unbudgeted guard exactly as before, so
+         * what the Sphere shows at rest is unchanged. The
+         * named trade: the sticky-days repair serves an
+         * intruded pill the very frame it is touched;
+         * under this cadence that service can wait up to
+         * two frames — Aaron's A16 feel is the judge.
+         */
+        const guardRuns = fullGuard || (_motionGuardTick++ % 3 === 0);
         /*
          * Size tracking: positions ride the anchors every frame,
          * but a plate's pitch cap is measured at layout time —
@@ -1564,6 +1615,7 @@
             plateEntries.push(entry);
           }
         }
+        if (guardRuns) {
         for (const entry of plateEntries) {
           // Nearest neighbour by squared distance (sphere lag
           // pass 3, Nov 27, 2026): this double loop runs every
@@ -1619,6 +1671,7 @@
             if (unit > 0) entry.shrink = Math.min(entry.shrink, renderedBound / unit);
           }
         }
+        }
         /*
          * In-motion pill guard (overnight pass, Nov 22, 2026):
          * the §8 geometric protection re-runs at layout-pass
@@ -1644,7 +1697,7 @@
             pillEntries.push(entry);
           }
         }
-        if (pillEntries.length && plateEntries.length) {
+        if (guardRuns && pillEntries.length && plateEntries.length) {
           const plateGeom = _scratchPlateGeom;
           plateGeom.length = 0;
           for (const entry of plateEntries) {
@@ -1977,7 +2030,7 @@
                     else victim = (a.priority || 0) < (b.priority || 0) ? a : b;
                     if (victim && !victim.selected) {
                       victim.guardHidden = true;
-                      victim.el.style.display = "none";
+                      _hideEl(victim.el);
                     }
                   }
                 }
@@ -1993,7 +2046,7 @@
             && (fullGuard || pairTotal <= GUARD_PAIRS_PER_FRAME)) {
             _guardCycleDone = true;
           }
-        } else {
+        } else if (guardRuns) {
           // No guard can run (no pills or no plates standing):
           // fades release exactly as the old unconditional reset
           // released them, and the cycle is complete.
@@ -2004,6 +2057,19 @@
             }
           }
           _guardCycleDone = true;
+        } else {
+          // Cadence hold (the label cadence, Phase 3.1): the
+          // guard does not run this motion frame — every pill
+          // keeps its held shift against this frame's fresh
+          // projection, exactly as the guard itself applies a
+          // held shift on a frame it runs, so nothing flickers
+          // back to its anchor while the corrections wait
+          // their turn. The cycle stays open; a later frame
+          // (and every settle frame) runs the full guard.
+          for (const pill of pillEntries) {
+            pill.dx = (pill.dx || 0) + (pill.guardShiftX || 0);
+            pill.dy = (pill.dy || 0) + (pill.guardShiftY || 0);
+          }
         }
         for (const entry of _tracked) {
           if (!entry.el || entry.el.style.display === "none" || entry.sx == null) continue;
@@ -2053,7 +2119,7 @@
             // Either end's anchor is behind the camera: no line
             // to draw (the projection loop has already hidden
             // the pill itself where it applies).
-            entry.el.style.display = "none";
+            _hideEl(entry.el);
             continue;
           }
           const sx = entry.baseSx + (entry.dx || 0);
@@ -2064,10 +2130,10 @@
           const ddy = ey - sy;
           const len = Math.hypot(ddx, ddy);
           if (len <= 10) {
-            entry.el.style.display = "none";
+            _hideEl(entry.el);
             continue;
           }
-          entry.el.style.display = "";
+          _showEl(entry.el);
           entry.el.style.left = `${sx}px`;
           entry.el.style.top = `${sy}px`;
           entry.el.style.width = `${len}px`;
@@ -2087,7 +2153,7 @@
 
     function _hideSemanticLeader(id) {
       const path = _semanticLeaderEls.get(id);
-      if (path) path.style.display = "none";
+      if (path) _hideEl(path);
     }
 
     function _updateSemanticLeader(target, candidate, chosen) {
@@ -2120,7 +2186,7 @@
       const edgeY = cy - uy * Math.min(chosen.box.h * 0.34, 16);
       path.setAttribute("d", `M ${ax.toFixed(1)} ${ay.toFixed(1)} L ${ex.toFixed(1)} ${ey.toFixed(1)} L ${edgeX.toFixed(1)} ${edgeY.toFixed(1)}`);
       path.dataset.semanticKind = target.kind;
-      path.style.display = "";
+      _showEl(path);
     }
 
     function update({
@@ -2415,7 +2481,7 @@
       const moonPlacements = [];
       for (const candidate of candidates) {
         const { el, targetX, targetY, selected, quiet, frontness } = candidate;
-        el.style.display = "";
+        _showEl(el);
         const { w, h } = _measuredLabelSize(el, 62, 22);
         const attempts = [
           { x: targetX, y: targetY },
@@ -3787,7 +3853,7 @@
             event.preventDefault();
             event.stopPropagation();
             _proximityState.dismiss(target.id);
-            el.style.display = "none";
+            _hideEl(el);
             _dirty = true;
           });
           body.addEventListener("click", event => {
@@ -3892,13 +3958,13 @@
           const nextStatus = `${target.symbol ? `${target.symbol} ` : ""}${statusText}`.trim();
           if (statusEl.textContent !== nextStatus) statusEl.textContent = nextStatus;
           const nextStatusDisplay = statusText || target.symbol ? "" : "none";
-          if (statusEl.style.display !== nextStatusDisplay) statusEl.style.display = nextStatusDisplay;
+          if (statusEl.style.display !== nextStatusDisplay) { if (nextStatusDisplay === "none") _hideEl(statusEl); else _showEl(statusEl); }
         }
         if (titleEl && titleEl.textContent !== target.label) titleEl.textContent = target.label;
         if (detailEl) {
           if (detailEl.textContent !== target.detail) detailEl.textContent = target.detail;
           const nextDetailDisplay = target.detail && (target.pinned || candidate.distance <= target.detailDistance) ? "" : "none";
-          if (detailEl.style.display !== nextDetailDisplay) detailEl.style.display = nextDetailDisplay;
+          if (detailEl.style.display !== nextDetailDisplay) { if (nextDetailDisplay === "none") _hideEl(detailEl); else _showEl(detailEl); }
         }
         const closeEl = parts ? parts.closeEl : el.querySelector?.(".sphere-semantic-label-close");
         if (closeEl) {
@@ -3940,7 +4006,7 @@
         // the words as they now stand, exactly as it was
         // before the memo existed.
         _invalidateLabelDigest(el);
-        el.style.display = "";
+        _showEl(el);
         // Plate pitch cap application (the cap pass above, over
         // composedSemanticCandidates): bound this day plate's box
         // by its measured cap, the numeral scaling with the plate.
@@ -4482,7 +4548,7 @@
           if (!collides) { chosen = { left, top, box }; break; }
         }
         if (!chosen && !(target.pinned || target.selected)) {
-          el.style.display = "none";
+          _hideEl(el);
           activeSemanticIds.delete(target.id);
           continue;
         }
@@ -4516,7 +4582,7 @@
       }
       for (const [id, el] of _semanticEls.entries()) {
         if (!activeSemanticIds.has(id)) {
-          el.style.display = "none";
+          _hideEl(el);
           _hideSemanticLeader(id);
         }
       }
@@ -4624,7 +4690,7 @@
         const dy = ey - sy;
         const len = Math.hypot(dx, dy);
         if (len > 10) {
-          _connectorEl.style.display = "";
+          _showEl(_connectorEl);
           _connectorEl.style.left = `${sx}px`;
           _connectorEl.style.top = `${sy}px`;
           _connectorEl.style.width = `${len}px`;

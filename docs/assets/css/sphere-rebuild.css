@@ -303,6 +303,39 @@ html.sphere-frozen .sphere-instrument-shell * {
 }
 .sphere-play-still .sphere-play-games { opacity: 0.55; }
 
+/* ── The stage column seats (the shell seat rule, Nov 30, 2026) ── */
+
+/* The title band: one line above the stage, the page's own
+ * title, nothing else. It counts in the stage-share column
+ * exactly as the design paper's formula names it. */
+.sphere-title-band {
+  max-width: 60rem;
+  margin: 0.55rem auto 0;
+  padding: 0 1rem;
+  text-align: center;
+}
+.sphere-title-band .sphere-hero-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--rebuild-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The mode dock and the "Go to" dock keep their present
+ * seats in this build — the measured reason is written in
+ * sphere-rebuild.js at the seat rule: their seats are
+ * load-bearing for the app shell, and an in-flow dock tall
+ * enough to hold them takes its height out of the stage's
+ * own share of this column. */
+body.sphere-app .sphere-title-band {
+  display: none;
+}
+
 /* ── Reduced motion: everything the shell moves, rests ───────── */
 
 @media (prefers-reduced-motion: reduce) {
