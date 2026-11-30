@@ -57,11 +57,60 @@ test("the dashboard mints her Spark through the canonical core, once", async () 
   assert.ok(src.includes("Core.newRecord({ seed: spark.pendingSeed, name: \"\", civilDate: civilToday() })"));
   assert.ok(src.includes('call({ action: "spark-meet", token: token, seed: spark.pendingSeed, record: record })'));
   assert.ok(src.includes('call({ action: "spark-get", token: token })'));
-  /* Her Spark is met on her dashboard only — it never stands
-     on her public page. */
+  /* Her Spark is MET on her dashboard only — the meeting, the
+     minting, and every save stay behind her gate, and her
+     public page holds no road to any of them.
+     RE-PINNED Nov 29, 2026: the #391 fence also kept her Spark
+     off her public page entirely ("it never stands on her
+     public page"). Aaron's word that day — "Spark needs to
+     appear on Aiyanas page too" — supersedes that half of the
+     fence: her Spark now STANDS on her page, drawn by the same
+     canonical core from the store's shaped, guard-screened
+     public face (?list=spark). The guide brain stays on her
+     dashboard; the page composes its greeting from public
+     facts only. */
   const page = await readFile(new URL("../docs/aiyanas-world.html", import.meta.url), "utf8");
-  assert.ok(!page.includes("spark-companion"));
+  assert.ok(page.includes("spark-companion"));
   assert.ok(!page.includes("aiyana-guide"));
+  const world = await readFile(new URL("../docs/assets/js/aiyanas-world.js", import.meta.url), "utf8");
+  assert.ok(world.includes('fetch(STORIES_API + "?list=spark")'));
+  for (const road of ["spark-meet", "spark-save", "makeSeed", "randomNonce", "newRecord"]) {
+    assert.ok(!world.includes(road), "her page holds no " + road + " road");
+  }
+});
+
+test("the public face draws the very Spark her dashboard draws", () => {
+  /* The face the store serves for the worked seed — two days
+     seen, one practice day, one page seen, bond 3 — and the
+     stand-in record her page builds from those counts alone. */
+  const face = { seed: SEED, name: "", wrap: 1, days: 2, practice: 1, pages: 1, bond: 3 };
+  const standIn = {
+    seed: face.seed,
+    name: face.name,
+    wrap: face.wrap,
+    daysSeen: new Array(face.days),
+    practiceDays: new Array(face.practice),
+    pagesSeen: new Array(face.pages),
+    care: { bond: face.bond }
+  };
+  const companion = SparkCompanion.generate(face.seed);
+  const fromFace = SparkCompanion.renderSVG(companion, {
+    stage: SparkCompanion.stageOf(standIn, companion).index,
+    wrap: SparkCompanion.wrapFor(standIn)
+  });
+  /* Her dashboard's road: the full record, with the same counts
+     in it, drawn the same way. Byte for byte, the same Spark. */
+  const full = SparkCompanion.newRecord({ seed: SEED, name: "", civilDate: "2026-11-26" });
+  full.daysSeen = [224, 225];
+  full.practiceDays = [225];
+  full.pagesSeen = ["aiyana-dashboard.html"];
+  full.care = { ...full.care, bond: 3 };
+  const fromRecord = SparkCompanion.renderSVG(companion, {
+    stage: SparkCompanion.stageOf(full, companion).index,
+    wrap: SparkCompanion.wrapFor(full)
+  });
+  assert.equal(fromFace, fromRecord);
+  assert.equal(SparkCompanion.displayName(standIn, companion), "Veor");
 });
 
 test("growth counts only her real acts", () => {

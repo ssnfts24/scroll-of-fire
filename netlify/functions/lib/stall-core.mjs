@@ -47,10 +47,11 @@
  */
 
 import {
-  NOT_CONNECTED_WORDS, STRIPE_ENV, verifyWebhook,
+  NOT_CONNECTED_WORDS, PREVIEW_WORDS, STRIPE_ENV, deployContext,
+  verifyWebhook,
 } from "./stripe-core.mjs";
 
-export { NOT_CONNECTED_WORDS, verifyWebhook };
+export { NOT_CONNECTED_WORDS, PREVIEW_WORDS, verifyWebhook };
 
 const present = (env, name) =>
   typeof env[name] === "string" && env[name].length > 0;
@@ -72,12 +73,18 @@ export function stallConfig(env, catalogue) {
   for (const item of items) if (refusalFor(item) === null) sellable++;
   const connected = present(env, STRIPE_ENV.secretKey);
   const webhook = present(env, STRIPE_ENV.webhookSecret);
+  const context = deployContext(env);
+  const preview = context !== "production";
   return {
     connected,
     webhook,
-    charging: connected && webhook,
+    /* The context law (stripe-core) stands over the
+     * whole-road rule: off production, never charging. */
+    charging: connected && webhook && !preview,
     sellable,
     catalogueSize: items.length,
+    context,
+    preview,
   };
 }
 
@@ -124,8 +131,65 @@ function refuseItem(reason) {
 }
 
 /**
+ * The basket's id list, from either road in: `items`
+ * (the basket road, Nov 29, 2026) or the single `item`
+ * the till has always taken. Duplicates are folded —
+ * a good stands in a basket once — and anything that
+ * is not a plain id string is dropped; an empty list
+ * is refused by the caller as an unknown good.
+ */
+function resolveItemIds({ item, items }) {
+  const raw = Array.isArray(items) && items.length
+    ? items : (item != null ? [item] : []);
+  const seen = new Set();
+  const out = [];
+  for (const id of raw) {
+    if (typeof id !== "string" || !id || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}
+
+/* Stripe metadata values cap at 500 characters. A
+ * basket's whole id list rarely fits one value, so
+ * the list rides chunked — metadata[items],
+ * metadata[items2], … — each chunk whole ids only,
+ * joined by commas, never an id split across chunks.
+ * The reader below is the same law read backwards. */
+const METADATA_CHUNK = 480;
+
+function chunkItemIds(ids) {
+  const chunks = [];
+  let cur = "";
+  for (const id of ids) {
+    const next = cur ? cur + "," + id : id;
+    if (next.length > METADATA_CHUNK && cur) {
+      chunks.push(cur);
+      cur = id;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
+
+function itemIdsFromMetadata(md) {
+  const chunks = [];
+  if (typeof md.items === "string" && md.items) chunks.push(md.items);
+  for (let i = 2; typeof md["items" + i] === "string" && md["items" + i]; i++) {
+    chunks.push(md["items" + i]);
+  }
+  if (chunks.length) {
+    return chunks.join(",").split(",").filter(Boolean);
+  }
+  return typeof md.item === "string" && md.item ? [md.item] : [];
+}
+
+/**
  * The exact form a stall Checkout Session is created
- * with — a pure function of the catalogue row, so a
+ * with — a pure function of the catalogue rows, so a
  * proof can build it for every good in the book and
  * check every amount against the catalogue itself.
  * Inline price_data: the catalogue's dollar amount,
@@ -136,25 +200,47 @@ function refuseItem(reason) {
  * and the Spark's passport code when the keeper's
  * page offered one (a short code, validated in shape
  * here — it is never trusted beyond being carried).
+ *
+ * THE BASKET (Nov 29, 2026, Aaron's word: "Make it
+ * like a actual store"): `items` names the whole
+ * basket — one line item per good, in basket order,
+ * one session, one payment. A single good builds the
+ * exact form it always did. For several, metadata
+ * still carries metadata[item] as the first good (so
+ * any single-good reader keeps working) and the full
+ * list chunked beside it, as above.
  */
 export function buildSessionForm({
-  catalogue, item, passport, successUrl, cancelUrl,
+  catalogue, item, items, passport, successUrl, cancelUrl,
 }) {
-  const row = catalogueItem(catalogue, item);
-  const refusal = refusalFor(row);
-  if (refusal) return refuseItem(refusal);
+  const ids = resolveItemIds({ item, items });
+  if (!ids.length) return refuseItem("item-unknown");
+  const rows = [];
+  for (const id of ids) {
+    const row = catalogueItem(catalogue, id);
+    const refusal = refusalFor(row);
+    if (refusal) return refuseItem(refusal);
+    rows.push(row);
+  }
   const form = new URLSearchParams();
   form.set("mode", "payment");
   form.set("payment_method_types[0]", "card");
   form.set("payment_method_types[1]", "cashapp");
-  form.set("line_items[0][price_data][currency]", "usd");
-  form.set("line_items[0][price_data][product_data][name]", row.name);
-  form.set("line_items[0][price_data][unit_amount]",
-    String(Math.round(row.price * 100)));
-  form.set("line_items[0][quantity]", "1");
+  rows.forEach((row, i) => {
+    form.set(`line_items[${i}][price_data][currency]`, "usd");
+    form.set(`line_items[${i}][price_data][product_data][name]`, row.name);
+    form.set(`line_items[${i}][price_data][unit_amount]`,
+      String(Math.round(row.price * 100)));
+    form.set(`line_items[${i}][quantity]`, "1");
+  });
   form.set("success_url", successUrl);
   form.set("cancel_url", cancelUrl);
-  form.set("metadata[item]", row.id);
+  form.set("metadata[item]", rows[0].id);
+  if (rows.length > 1) {
+    chunkItemIds(rows.map((row) => row.id)).forEach((chunk, i) => {
+      form.set(i === 0 ? "metadata[items]" : `metadata[items${i + 1}]`, chunk);
+    });
+  }
   if (typeof passport === "string" && /^SPK1-[A-Z0-9-]{4,64}$/.test(passport)) {
     form.set("metadata[passport]", passport);
   }
@@ -163,20 +249,24 @@ export function buildSessionForm({
 
 /**
  * Creates a Stripe Checkout session for one catalogue
- * good — through the injected transport (the function's
- * real transport is fetch; proofs use a double).
- * Refuses, in order: not connected; a good the
- * catalogue will not sell; a return address that is
- * not the site's own.
+ * good — or, given `items`, for a whole basket in one
+ * session — through the injected transport (the
+ * function's real transport is fetch; proofs use a
+ * double). Refuses, in order: not connected; a good
+ * the catalogue will not sell; a return address that
+ * is not the site's own.
  */
 export async function createStallCheckout({
-  env, transport, catalogue, item, passport,
+  env, transport, catalogue, item, items, passport,
   successUrl, cancelUrl, siteOrigin,
 }) {
   const config = stallConfig(env, catalogue);
+  if (config.preview) {
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
   if (!config.connected) return refuse("stripe-not-connected");
   const built = buildSessionForm({
-    catalogue, item, passport, successUrl, cancelUrl,
+    catalogue, item, items, passport, successUrl, cancelUrl,
   });
   if (!built.ok) return built;
   const origin = siteOrigin || "https://codexofreality.org";
@@ -221,13 +311,17 @@ export async function createStallCheckout({
 /**
  * Order-on-payment: a verified checkout.session.completed
  * event with payment standing paid resolves to a stall
- * order record — the good, whose Spark it dresses, how
- * it arrived, the rail, and what Stripe itself reports
+ * order record — the goods, whose Spark they dress, how
+ * they arrived, the rail, and what Stripe itself reports
  * was paid. The amount is CHECKED against the
  * catalogue: a paid session whose total is not the
- * catalogue's price for that good, in USD, records
- * nothing and is refused by name. Any other event, or
- * an unpaid session, records nothing.
+ * catalogue's price for the good — or, for a basket,
+ * the sum of the catalogue's prices for every good in
+ * it — in USD, records nothing and is refused by name.
+ * Any other event, or an unpaid session, records
+ * nothing. The order names every good in `items`, and
+ * keeps `item` / `name` as the first good, as it
+ * always has.
  */
 export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
   if (!event || event.type !== "checkout.session.completed") {
@@ -238,11 +332,17 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
     return { ok: false, reason: "checkout-not-paid" };
   }
   const md = session.metadata || {};
-  const row = catalogueItem(catalogue, md.item);
-  const refusal = refusalFor(row);
-  if (refusal) return { ok: false, reason: "order-shape-incomplete" };
-  if (session.currency !== "usd"
-      || session.amount_total !== Math.round(row.price * 100)) {
+  const ids = itemIdsFromMetadata(md);
+  if (!ids.length) return { ok: false, reason: "order-shape-incomplete" };
+  const rows = [];
+  for (const id of ids) {
+    const row = catalogueItem(catalogue, id);
+    if (refusalFor(row)) return { ok: false, reason: "order-shape-incomplete" };
+    rows.push(row);
+  }
+  const totalCents = rows.reduce(
+    (sum, row) => sum + Math.round(row.price * 100), 0);
+  if (session.currency !== "usd" || session.amount_total !== totalCents) {
     return { ok: false, reason: "order-amount-mismatch" };
   }
   const methods = session.payment_method_types || [];
@@ -251,8 +351,9 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
   return {
     ok: true,
     order: {
-      item: row.id,
-      name: row.name,
+      item: rows[0].id,
+      name: rows[0].name,
+      items: rows.map((row) => ({ id: row.id, name: row.name })),
       passport: typeof md.passport === "string" ? md.passport : "",
       how: "stripe-checkout",
       rail,
@@ -355,6 +456,11 @@ export async function fulfilStallOrder({
   const stored = await readOrder(store, sessionId);
   if (stored) return { ok: true, order: stored, source: "record" };
   const config = stallConfig(env, catalogue);
+  if (config.preview) {
+    /* A preview never asks Stripe about a session and
+     * never writes an order (context law, stripe-core). */
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
   if (!config.connected) return refuse("stripe-not-connected");
   let res = null;
   try {

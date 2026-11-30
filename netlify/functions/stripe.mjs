@@ -19,8 +19,9 @@
  */
 
 import {
-  DOOR_WEBHOOK_SECRET_ENV, NOT_CONNECTED_WORDS, createCheckoutSession,
-  grantFromCheckoutCompleted, stripeConfig, verifyWebhook,
+  DOOR_WEBHOOK_SECRET_ENV, NOT_CONNECTED_WORDS, PREVIEW_WORDS,
+  createCheckoutSession, grantFromCheckoutCompleted, stripeConfig,
+  verifyWebhook,
 } from "./lib/stripe-core.mjs";
 
 function json(body, status = 200) {
@@ -52,8 +53,11 @@ export default async function handler(req) {
       stripe: config.connected ? "connected" : "not-connected",
       webhook: config.webhook,
       prices: config.prices,
+      context: config.context,
+      preview: config.preview,
       ...(config.charging ? {} : {
-        reason: config.darkReason, words: NOT_CONNECTED_WORDS,
+        reason: config.darkReason,
+        words: config.preview ? PREVIEW_WORDS : NOT_CONNECTED_WORDS,
       }),
     });
   }

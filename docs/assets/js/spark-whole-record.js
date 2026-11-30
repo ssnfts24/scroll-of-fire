@@ -24,6 +24,16 @@
  *   "#C:" the CARDS held, "id=origin" comma-joined in the
  *         record's own order — the First Card first;
  *   "#H:" the HONOURS, comma-joined in canonical order;
+ *   "#T:" the TEAM roster (the roster build, Nov 29,
+ *         2026 — Aaron's ruling: the crew travels):
+ *         "role@world" comma-joined in join order —
+ *         the friends won in the game (the Ember at The
+ *         Ember Kept, world 25; the Hearth-Keeper at
+ *         The Shoulder, world 42), each re-grown from
+ *         the keeper's seed by the cradle ports below,
+ *         so the entry carries no identity of its own.
+ *         No origin word stands here, ever: a friend's
+ *         origin is earned by definition;
  *   "#V:" the VOICE profile, born of the Spark's seed;
  *   "#R:" the record's version mark ("2" for this shape);
  *   "#S:" the SEAL — a whole-record checksum (the checksum
@@ -346,7 +356,7 @@
 
     /* --------------------- the sections --------------------- */
 
-    const MARKS = ["#W:", "#G:", "#D:", "#C:", "#H:", "#V:", "#R:", "#S:"];
+    const MARKS = ["#W:", "#G:", "#D:", "#C:", "#H:", "#V:", "#R:", "#S:", "#T:"];
 
     function parseWardrobe(text) {
       const out = {};
@@ -476,6 +486,166 @@
       return HONOURS.filter((h) => honours.includes(h)).join(",");
     }
 
+    /* ------------------------- the team --------------------
+     * The roster: one entry per friend won in the game —
+     * its cradle role and the world where it was won.
+     * Read leniently, in the record's manner: malformed
+     * entries drop, a repeated role keeps its first
+     * standing (a friend joins once). Shape is checked,
+     * never membership: a role this build has no cradle
+     * for is still carried whole. No origin word is read
+     * here, ever — the grammar admits none, because a
+     * friend's origin is earned by definition. */
+    function parseTeam(s) {
+      const out = [];
+      if (!s) return out;
+      for (const part of String(s).split(",")) {
+        const at = part.indexOf("@");
+        if (at <= 0) continue;
+        const role = part.slice(0, at).trim();
+        const world = Number(part.slice(at + 1).trim());
+        if (!isCardId(role)) continue;
+        if (!Number.isInteger(world) || world < 1 || world > 9999) continue;
+        if (out.some((m) => m.role === role)) continue;
+        out.push({ role, world });
+      }
+      return out;
+    }
+
+    function encodeTeam(list) {
+      const roles = [];
+      const parts = [];
+      for (const m of list || []) {
+        if (!m || !isCardId(m.role)) continue;
+        if (!Number.isInteger(m.world) || m.world < 1 || m.world > 9999) continue;
+        if (roles.includes(m.role)) continue;
+        roles.push(m.role);
+        parts.push(m.role + "@" + m.world);
+      }
+      return parts.join(",");
+    }
+
+    /* The roster union, the merge's and the game's write
+     * door's one shape: what stands keeps its order;
+     * what the other side brings and this side lacks is
+     * appended. A roster built this way never shrinks. */
+    function unionTeam(standing, incoming) {
+      const out = [];
+      for (const m of [...(standing || []), ...(incoming || [])]) {
+        if (m && !out.some((x) => x.role === m.role)) {
+          out.push({ role: m.role, world: m.world });
+        }
+      }
+      return out;
+    }
+
+    /* ----------------------- the cradles -------------------
+     * Draw-for-draw ports of the game's CompanionGen —
+     * the ONLY cradles, here as everywhere: a friend is
+     * born of the keeper's seed and the place they met,
+     * by a private stream that can never collide with
+     * the Spark's own or a sibling's. The roster entry
+     * carries no identity; every surface re-grows the
+     * same friend through these draws. The fixtures in
+     * the suites pin the ports against the Java cradle
+     * itself. */
+    const TEAM_MIDDLES = ["a", "e", "i", "o"];
+    const EMBER_OPENERS = ["Kes", "Ash", "Em", "Tal", "Rin", "Vel", "Cor", "Sef", "Ond", "Mir"];
+    const EMBER_CLOSERS = ["a", "ek", "or", "ith", "an", "el", "is", "um"];
+    const EMBER_FORMS = ["coal", "teardrop", "shard", "orb"];
+    const EMBER_TEMPERAMENTS = ["bold", "gentle", "patient", "bright", "steady", "quick"];
+    const KEEPER_OPENERS = ["Tor", "Bran", "Ost", "Karg", "Rud", "Fen", "Grom", "Hal", "Sed", "Alm"];
+    const KEEPER_CLOSERS = ["ak", "orn", "ek", "ath", "um", "or", "is", "an"];
+    const KEEPER_FORMS = ["boulder", "pillar", "arch", "cairn"];
+    const KEEPER_TEMPERAMENTS = ["steady", "patient", "slow", "sure", "gentle", "vast"];
+    const TEAM_RADII = [30, 34, 38];
+    const EMBER_WORLD = 24;   /* 0-based: world 25, The Ember Kept */
+    const KEEPER_WORLD = 41;  /* 0-based: world 42, The Shoulder */
+
+    function cradleName(rand, openers, closers) {
+      let name = openers[Math.floor(rand() * openers.length)];
+      if (rand() < 0.45) name += TEAM_MIDDLES[Math.floor(rand() * TEAM_MIDDLES.length)];
+      return name + closers[Math.floor(rand() * closers.length)];
+    }
+
+    function cradleVoice(rand, rateBase, rateSpan, paceBase, paceSpan) {
+      const ratePct = rateBase + Math.floor(rand() * rateSpan);
+      const pacePct = paceBase + Math.floor(rand() * paceSpan);
+      const warmth = Math.floor(rand() * 101);
+      const steps = [2 + Math.floor(rand() * 6)];
+      for (let i = 1; i < 4; i++) {
+        const move = Math.floor(rand() * 6) - 2;
+        steps.push(Math.max(0, Math.min(LADDER_STEPS - 1, steps[i - 1] + move)));
+      }
+      return { ratePct, pacePct, warmth, callSteps: steps };
+    }
+
+    function deriveMate(seed, entry) {
+      if (seed == null || !entry) return null;
+      const worldIndex = entry.world - 1;
+      if (entry.role === "ember") {
+        const rand = mulberry32(hashString("ember-companion:" + seed + ":" + worldIndex));
+        const name = cradleName(rand, EMBER_OPENERS, EMBER_CLOSERS);
+        const form = EMBER_FORMS[Math.floor(rand() * EMBER_FORMS.length)];
+        const hue = 16 + rand() * 34;
+        const accentHue = hue + 24 + rand() * 30;
+        const bodyHsl = [Math.round(hue), Math.round(68 + rand() * 16), Math.round(50 + rand() * 12)];
+        const glowHsl = [Math.round(hue), 88, Math.round(66 + rand() * 10)];
+        const accentHsl = [Math.round(accentHue), 74, Math.round(60 + rand() * 10)];
+        const temperament = EMBER_TEMPERAMENTS[Math.floor(rand() * EMBER_TEMPERAMENTS.length)];
+        const voice = cradleVoice(rand, 88, 27, 85, 36);
+        const touchRadius = TEAM_RADII[Math.floor(rand() * TEAM_RADII.length)];
+        const trailScale = Math.round((0.8 + rand() * 0.4) * 100) / 100;
+        return { name, form, bodyHsl, glowHsl, accentHsl, temperament, voice, touchRadius, trailScale };
+      }
+      if (entry.role === "keeper") {
+        const rand = mulberry32(hashString("keeper-companion:" + seed + ":" + worldIndex));
+        const name = cradleName(rand, KEEPER_OPENERS, KEEPER_CLOSERS);
+        const form = KEEPER_FORMS[Math.floor(rand() * KEEPER_FORMS.length)];
+        const hue = 20 + rand() * 20;
+        const accentHue = 80 + rand() * 40;
+        const bodyHsl = [Math.round(hue), Math.round(24 + rand() * 16), Math.round(36 + rand() * 14)];
+        const glowHsl = [Math.round(36 + rand() * 12), 85, Math.round(60 + rand() * 10)];
+        const accentHsl = [Math.round(accentHue), Math.round(34 + rand() * 20), Math.round(44 + rand() * 12)];
+        const temperament = KEEPER_TEMPERAMENTS[Math.floor(rand() * KEEPER_TEMPERAMENTS.length)];
+        const voice = cradleVoice(rand, 76, 16, 78, 22);
+        const touchRadius = TEAM_RADII[Math.floor(rand() * TEAM_RADII.length)];
+        const trailScale = Math.round((0.8 + rand() * 0.4) * 100) / 100;
+        return { name, form, bodyHsl, glowHsl, accentHsl, temperament, voice, touchRadius, trailScale };
+      }
+      return null;
+    }
+
+    /* A friend's standing title and joining place, for
+     * plain words — the same tables the game speaks. */
+    function mateTitle(role) {
+      if (role === "ember") return "the Ember";
+      if (role === "keeper") return "the Hearth-Keeper";
+      return role;
+    }
+
+    function matePlace(role, world) {
+      if (role === "ember" && world === EMBER_WORLD + 1) return "The Ember Kept";
+      if (role === "keeper" && world === KEEPER_WORLD + 1) return "The Shoulder";
+      return null;
+    }
+
+    /* One crew line, in plain words: the friend's
+     * re-grown name where the seed speaks it, its title,
+     * and where it was won — earned by waking, as every
+     * friend is. The same line on every surface. */
+    function crewLine(entry, seed) {
+      const c = deriveMate(seed, entry);
+      const place = matePlace(entry.role, entry.world);
+      const won = place != null
+        ? "won at " + place + " (world " + entry.world + ")"
+        : "won at world " + entry.world;
+      if (c != null) {
+        return c.name + " — " + mateTitle(entry.role) + " · " + won + ", earned by waking";
+      }
+      return "A friend of the road · " + entry.role + ", " + won + ", earned by waking";
+    }
+
     /* ------------------- parse and compose ------------------ */
 
     /* Cut the sections this build does not know out of the
@@ -549,6 +719,7 @@
         dress: parseDress(sec[2] || ""),
         cards: parseCards(sec[3] || ""),
         honours: parseHonours(sec[4] || ""),
+        team: parseTeam(sec[8] || ""),
         voice: voiceProfile ? voiceEncode(voiceProfile) : null,
         voiceProfile,
         versionMark: sec[6] == null || !sec[6].trim() ? null : sec[6].trim(),
@@ -584,15 +755,17 @@
       const dr = encodeDress(rec.dress);
       const cd = encodeCards(rec.cards);
       const hn = encodeHonours(rec.honours);
+      const tm = encodeTeam(rec.team);
       const vp = rec.voice ? voiceParse(rec.voice) : null;
       const vc = vp ? voiceEncode(vp) : "";
-      const v2 = Boolean(cd || hn || vc || rec.versionMark);
+      const v2 = Boolean(cd || hn || tm || vc || rec.versionMark);
       let body = "";
       if (w) body += "#W:" + w;
       if (g) body += "#G:" + g;
       if (dr) body += "#D:" + dr;
       if (cd) body += "#C:" + cd;
       if (hn) body += "#H:" + hn;
+      if (tm) body += "#T:" + tm;
       if (vc) body += "#V:" + vc;
       if (v2) body += "#R:" + (rec.versionMark || RECORD_VERSION);
       const tail = Array.isArray(rec.preserved) ? rec.preserved.join("") : "";
@@ -664,6 +837,10 @@
       }
       const honours = HONOURS.filter(
         (h) => (standing.honours || []).includes(h) || (incoming.honours || []).includes(h));
+      /* The crew unions like the rest — additions only:
+       * a friend standing on either side stands in the
+       * result, and a roster never shrinks in a merge. */
+      const team = unionTeam(standing.team, incoming.team);
       const preserved = [...(standing.preserved || [])];
       for (const p of incoming.preserved || []) {
         if (!preserved.includes(p)) preserved.push(p);
@@ -672,7 +849,7 @@
        * its result, whatever either side carried before. */
       return withSeal({
         passportCode: incoming.passportCode || standing.passportCode,
-        wardrobe, goods, dress, cards, honours,
+        wardrobe, goods, dress, cards, honours, team,
         voice: incoming.voice || standing.voice,
         voiceProfile: (incoming.voice ? voiceParse(incoming.voice) : null) ||
           standing.voiceProfile || null,
@@ -701,6 +878,9 @@
       if (goodCount) parts.push(goodCount === 1 ? "1 thing carried" : `${goodCount} things carried`);
       if ((rec.honours || []).length) {
         parts.push(rec.honours.length === 1 ? "1 honour" : `${rec.honours.length} honours`);
+      }
+      if ((rec.team || []).length) {
+        parts.push(rec.team.length === 1 ? "1 friend aboard" : `${rec.team.length} friends aboard`);
       }
       if (Object.keys(rec.wardrobe || {}).length) parts.push("its wardrobe");
       if (rec.voice) parts.push("its own voice");
@@ -747,6 +927,10 @@
       if ((rec.honours || []).length) {
         out.push("HONOURS");
         for (const h of rec.honours) out.push(`${WARDROBE_NAME.get(h) || h} — earned by waking`);
+      }
+      if ((rec.team || []).length) {
+        out.push("THE CREW");
+        for (const m of rec.team) out.push(crewLine(m, parsed ? parsed.seed : null));
       }
       const slots = SLOTS.filter((s) => rec.wardrobe && rec.wardrobe[s]);
       if (slots.length) {
@@ -832,6 +1016,7 @@
         dress: {},
         cards: cardsFromAlbum(albumData, sparkRecord.seed),
         honours: [],
+        team: [],
         voice: profile ? voiceEncode(profile) : null,
         voiceProfile: profile,
         versionMark: RECORD_VERSION,
@@ -923,7 +1108,8 @@
       }
       const readable = incoming.passportCode ||
         Object.keys(incoming.goods).length || Object.keys(incoming.cards).length ||
-        incoming.honours.length || Object.keys(incoming.wardrobe).length ||
+        incoming.honours.length || (incoming.team || []).length ||
+        Object.keys(incoming.wardrobe).length ||
         incoming.voice || incoming.preserved.length;
       let summary = linkSummary(incoming, core);
       /* A legacy record is never refused — and is named
@@ -1032,6 +1218,13 @@
       mergedWith,
       linkSummary,
       carriesLines,
+      parseTeam,
+      encodeTeam,
+      unionTeam,
+      deriveMate,
+      crewLine,
+      mateTitle,
+      matePlace,
       goodsFromShelf,
       cardsFromAlbum,
       assembleSiteRecord,
