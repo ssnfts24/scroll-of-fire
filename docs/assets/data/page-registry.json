@@ -223,7 +223,7 @@
       "id": "account",
       "path": "account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "One account links Spark. Living Day and this site. Your account holds your email and a sealed copy of your Spark's carried things — sealed means this server cannot read them. Your Spark itself lives on your devices, as it always has.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries — sealed means it cannot read it.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -247,7 +247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1fedee8c90d9",
+      "content_version": "sha256:f4c0ce6da0e8",
       "maintenance_status": "active"
     },
     {
@@ -732,7 +732,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e08ade00b892",
+      "content_version": "sha256:5b2edf832f6f",
       "maintenance_status": "active"
     },
     {
@@ -1359,7 +1359,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6f22301a78ce",
+      "content_version": "sha256:83c429f7947f",
       "maintenance_status": "active"
     },
     {
@@ -1557,7 +1557,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fb4e9e1cdb01",
+      "content_version": "sha256:5f9adc3b2c18",
       "maintenance_status": "r17-protected-terms"
     },
     {
@@ -12903,7 +12903,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dfecb287c994",
+      "content_version": "sha256:4adcee434aa1",
       "maintenance_status": "active"
     }
   ]
