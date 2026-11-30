@@ -52,13 +52,16 @@
  * the day desk (today's packet), the years' line, and the
  * Exit door. The keeper's Spark works a round of the
  * stations; the crew from the record's roster (#T:) take
- * theirs. Entry is by button, doorway, window, and address —
- * zoom-to-centre is HELD OFF by Aaron's own flag (Nov 29,
- * 2026, 15:16 PST: two zoom targets on one gesture, his
- * ruling to come) behind the ZOOM_ENTRY_ENABLED switch
- * below; the protected day-zoom is untouched. The docked
- * panel of door-cards from the first presentation is gone —
- * the doors are walked, in the room.
+ * theirs. Entry is by button, doorway, window, address —
+ * and by zoom: Aaron ruled the zoom question on Nov 29,
+ * 2026 (decided under his delegation 17:01 PST, confirmed
+ * in his own word 17:41 PST: "Take zoom-to-day out — tap
+ * opens the day"), so zoom-in's only destination is the
+ * centre, armed behind the ZOOM_ENTRY_ENABLED switch
+ * below. The protected day-zoom is untouched (its removal
+ * is a separate build). The docked panel of door-cards
+ * from the first presentation is gone — the doors are
+ * walked, in the room.
  *
  * The extension WRITES NOTHING. It reads the Spark record and
  * the Whole Record through the same doors the home module
@@ -549,14 +552,20 @@
    * the floor's edge at 0.545; the keeper's Spark walks its
    * round just inside the stations, at 0.40. The eye settles
    * to standing height (phi 1.08) once the centre flight
-   * lands. Zoom-to-centre entry is HELD OFF — Aaron's own
-   * flag (Nov 29, 2026, 15:16 PST): zoom-to-day and
-   * zoom-to-centre are two targets on one gesture and he is
-   * deciding. The switch keeps the arming code intact but
-   * inert, so the entry can be switched on or left out
-   * without rework; this build's entries are the button, the
-   * Companions doorway and window, and the address. */
-  const ZOOM_ENTRY_ENABLED = false;
+   * lands. Zoom-to-centre entry is ARMED — Aaron ruled the
+   * zoom question on Nov 29, 2026 (17:41 PST, confirming
+   * the delegated call of 17:01 PST): zoom-to-day comes
+   * out, tap opens the day, and zoom-in's only destination
+   * is the centre. The arming below arms once the keeper
+   * has stood at a normal distance (dist > 1.5) and opens
+   * when they fly inside the centre distance (dist <=
+   * 0.95): a drag never moves dist at all, and pinch travel
+   * that stops at a normal viewing distance never reaches
+   * the threshold. The switch stays as the one named place
+   * the entry can be stood down from. Entries: the zoom,
+   * the button, the Companions doorway and window, and the
+   * address. */
+  const ZOOM_ENTRY_ENABLED = true;
   const STANDING_PHI = 1.08;
   const ROOM_FLOOR_Y = 0.0012;
   const ROOM_FLOOR_R = 0.58;
@@ -1308,16 +1317,16 @@
     render(context, nowMs) {
       const parts = state.parts;
       if (!parts.hearth || state.disposed) return;
-      // Zoom-to-centre entry is HELD OFF (Aaron's own flag,
-      // Nov 29, 2026, 15:16 PST): zooming into a day and
-      // zooming into the centre are two zoom targets on one
-      // gesture, and he is deciding whether zoom-to-day comes
-      // out entirely. The arming below stays intact but inert
-      // behind ZOOM_ENTRY_ENABLED, so the entry can be
-      // switched on or left out without rework; this build's
-      // entries are the button, the Companions doorway and
-      // window, and the address. The protected day-zoom is
-      // untouched either way.
+      // Zoom-to-centre entry, ARMED (Aaron's ruling,
+      // Nov 29, 2026, 17:41 PST): zoom-to-day is out and
+      // zoom-in's only destination is the centre. The visit
+      // arms once the keeper has stood at a normal distance
+      // (dist > 1.5), then opens when they fly inside the
+      // centre distance (dist <= 0.95) — a deliberate
+      // zoom-in to the heart. A drag changes theta/phi and
+      // never dist, so it cannot fire this; pinch travel
+      // that stops short of the heart never reaches the
+      // threshold. The protected day-zoom is untouched.
       if (ZOOM_ENTRY_ENABLED) {
         const camDist = Number(context.cameraState?.dist);
         if (!state.centreActive && Number.isFinite(camDist)) {

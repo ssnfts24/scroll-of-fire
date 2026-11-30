@@ -264,8 +264,10 @@ test("centre: a SEALED Whole Record (PR #414's #S:) reads whole at the centre", 
  * Spark at work, the crew from the record's roster (#T:)
  * re-grown by cradles pinned to the roster build's shared
  * fixtures. Entry by button, doorway, window, and address —
- * zoom-to-centre is held off by Aaron's own flag (15:16 PST)
- * behind a named switch, and the panel of door-cards is gone. */
+ * and, since Aaron ruled the zoom question (Nov 29, 2026,
+ * 17:41 PST: zoom-to-day out, tap opens the day), by zoom:
+ * zoom-in's only destination is the centre, armed behind
+ * its named switch. The panel of door-cards is gone. */
 
 test("room: the cradle port re-grows the roster build's shared fixtures, draw for draw", () => {
   const voice = (v) => `v1.${v.ratePct}.${v.pacePct}.${v.warmth}.${v.callSteps.join(".")}`;
@@ -372,16 +374,182 @@ test("room: contents carry the crew, the road, today's practice, and the Moons",
   assert.deepEqual([...noRecord.crew], []);
 });
 
-test("room: source pins — the panel is gone, zoom entry is held off, the room stands in the scene", () => {
+test("room: source pins — the panel is gone, zoom entry is armed, the room stands in the scene", () => {
   const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
   assert.ok(!/hearth-centre-place|buildPlace|refreshPlaceTruth/.test(src),
     "the docked panel of door-cards does not ship as the Hearth's face");
-  assert.ok(/const ZOOM_ENTRY_ENABLED = false;/.test(src),
-    "zoom-to-centre entry is held off behind its named switch (Aaron, Nov 29 2026, 15:16 PST)");
+  assert.ok(/const ZOOM_ENTRY_ENABLED = true;/.test(src),
+    "zoom-to-centre entry is armed behind its named switch (Aaron's ruling, Nov 29 2026, 17:41 PST)");
   assert.ok(/if \(ZOOM_ENTRY_ENABLED\) \{[\s\S]{0,400}enterCentreView/.test(src),
-    "the zoom arming stands inert behind the switch, kept for Aaron's ruling");
+    "the zoom arming stands behind the switch and enters the centre view");
+  assert.ok(/camDist > 1\.5\) state\.zoomArmed = true/.test(src),
+    "the visit arms only after the keeper has stood at a normal distance");
+  assert.ok(/state\.zoomArmed && camDist <= 0\.95/.test(src),
+    "the entry fires only inside the centre distance — a deliberate zoom-in to the heart");
   assert.ok(/hearth-centre-room/.test(src), "the room stands in the scene");
   assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing");
   const css = fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8");
   assert.ok(!/hearth-centre-place|hearth-centre-doors/.test(css), "the panel's styles are gone with it");
+});
+
+/* ── Zoom entry, armed (Aaron's ruling, Nov 29, 2026, 17:41 PST) ──
+ * Zoom-to-day is out; zoom-in's only destination is the centre.
+ * These proofs drive the extension's REAL render path (in a vm,
+ * against the REAL camera module) with a permissive stub THREE:
+ * the scene's shapes are not under test here — the arming rule
+ * and the entry/exit are. The rule, as built: the visit arms
+ * once the keeper has stood at a normal distance (dist > 1.5)
+ * and fires only when they fly inside the centre distance
+ * (dist <= 0.95). A drag never moves dist; pinch travel that
+ * stops short of the heart never reaches the threshold; a
+ * camera that starts close and was never armed cannot trip it. */
+
+function makeStub() {
+  // A permissive stand-in for THREE objects. Scene-graph
+  // behaviour is REAL where the module's loops depend on it:
+  // children is a true array and add/remove truly move members
+  // (the module drains groups with while (children.length)).
+  // Everything else absorbs any call or property.
+  const target = function () {};
+  target.children = [];
+  target.add = (...kids) => { target.children.push(...kids); };
+  target.remove = (...kids) => {
+    for (const kid of kids) {
+      const i = target.children.indexOf(kid);
+      if (i >= 0) target.children.splice(i, 1);
+    }
+  };
+  const stub = new Proxy(target, {
+    get(t, k) {
+      if (k === Symbol.toPrimitive) return () => 0;
+      if (k === Symbol.iterator) return function* () {};
+      if (k in t) return t[k];
+      return stub;
+    },
+    set(t, k, v) { try { t[k] = v; } catch { /* fn read-only props (name, length) */ } return true; },
+    apply() { return makeStub(); },
+    construct() { return makeStub(); },
+  });
+  return stub;
+}
+
+function loadCentreRoom() {
+  const stub = makeStub();
+  const context = {
+    console,
+    performance: { now: () => Date.now() },
+    navigator: {},
+    location: { href: "https://codexofreality.org/living-time-sphere.html" },
+    URL,
+    history: { replaceState() {} },
+    setTimeout: () => 1, // the standing-eye settle is not under test
+    clearTimeout: () => {},
+    fetch: async () => ({ ok: false }),
+    document: {
+      createElement: (tag) => (tag === "canvas"
+        ? { width: 300, height: 150, getContext: () => stub, toDataURL: () => "" }
+        : stub),
+      querySelector: () => ({}), // loadScript's "already aboard" answer
+      getElementById: () => null,
+      documentElement: { classList: { toggle() {} } },
+      head: { appendChild() {} },
+      body: { appendChild() {} },
+    },
+  };
+  context.globalThis = context;
+  context.window = context;
+  context.module = { exports: {} };
+  vm.createContext(context);
+  vm.runInContext(
+    read("docs/assets/js/sphere/living-time-sphere-camera.js"),
+    context,
+    { filename: "living-time-sphere-camera.js" }
+  );
+  const cam = context.LivingTimeSphereCamera;
+  assert.ok(cam, "camera module loads");
+  class FakePerspectiveCamera {
+    constructor(fov, aspect, near, far) {
+      this.fov = fov; this.aspect = aspect; this.near = near; this.far = far;
+      this.position = { set(x, y, z) { this.x = x; this.y = y; this.z = z; } };
+      this.matrix = { elements: new Array(16).fill(0) };
+    }
+    lookAt() {}
+    updateProjectionMatrix() {}
+  }
+  cam.create({ PerspectiveCamera: FakePerspectiveCamera }, 800, 1000);
+  vm.runInContext(
+    read("docs/assets/js/sphere-hearth-centre.js"),
+    context,
+    { filename: "sphere-hearth-centre.js" }
+  );
+  const api = context.module.exports;
+  assert.ok(api && api.extension, "centre module loads with its extension");
+  const host = {
+    THREE: stub,
+    scene: stub,
+    cameraState: { dist: 3.5 },
+    reducedMotion: false,
+    motionMode: "full",
+    quality: { breathing: true },
+    requestRender() {},
+  };
+  return { api, cam, host, context };
+}
+
+test("zoom: entry fires on a deliberate zoom-in, and Exit restores the outside camera whole", async () => {
+  const { api, cam, host, context } = loadCentreRoom();
+  cam.setState({ dist: 3.5, phi: 0.9, theta: 1.1 });
+  await api.extension.mount(host);
+  const render = (dist) => {
+    host.cameraState = { dist };
+    api.extension.render(host, Date.now());
+  };
+  render(3.5); // standing at a normal distance — the visit arms
+  assert.equal(api.diagnostics().centreActive, false, "standing back does not enter");
+  render(3.5); // a drag: theta/phi move, dist never does — nothing fires
+  assert.equal(api.diagnostics().centreActive, false, "a drag cannot fire the entry");
+  render(1.2); // pinch travel, stopping short of the heart
+  assert.equal(api.diagnostics().centreActive, false, "travel short of the centre does not enter");
+  // The deliberate zoom-in: the keeper flies inside the centre
+  // distance. The camera's own state is what the host reports.
+  cam.setState({ dist: 0.9, phi: 0.9, theta: 1.1 });
+  render(0.9);
+  assert.equal(api.diagnostics().centreActive, true, "zoom entry fires inside the centre distance");
+  assert.equal(cam.isCentreActive(), true, "the camera stands in centre mode");
+  const t0 = Date.now();
+  for (let i = 1; i <= 80; i++) cam.tick(t0 + i * 16);
+  assert.equal(cam.getState().dist, 0.8, "the entry flight lands at the centre distance");
+  // Exit — the same leave the corner control calls.
+  api.leaveCentreView(context);
+  assert.equal(api.diagnostics().centreActive, false);
+  assert.equal(cam.isCentreActive(), false);
+  const t1 = Date.now();
+  for (let i = 1; i <= 80; i++) cam.tick(t1 + i * 16);
+  const s = cam.getState();
+  assert.ok(Math.abs(s.dist - 0.9) < 0.01, `dist restored whole (got ${s.dist})`);
+  assert.ok(Math.abs(s.phi - 0.9) < 0.01, `phi restored whole (got ${s.phi})`);
+  assert.ok(Math.abs(s.theta - 1.1) < 0.05, `theta restored whole (got ${s.theta})`);
+});
+
+test("zoom: a camera that was never armed cannot trip the entry", async () => {
+  const { api, cam, host } = loadCentreRoom();
+  cam.setState({ dist: 0.9, phi: 0.9, theta: 1.1 });
+  await api.extension.mount(host);
+  // The page stands already close (never beyond the arming
+  // distance on this visit): rendering inside the centre
+  // distance must NOT enter — the arm comes first, by design.
+  host.cameraState = { dist: 0.9 };
+  api.extension.render(host, Date.now());
+  assert.equal(api.diagnostics().centreActive, false, "unarmed proximity does not enter");
+  host.cameraState = { dist: 1.2 };
+  api.extension.render(host, Date.now());
+  host.cameraState = { dist: 0.9 };
+  api.extension.render(host, Date.now());
+  assert.equal(api.diagnostics().centreActive, false, "travel that never stood back never arms");
+  // Stand back once, and the same zoom-in now enters.
+  host.cameraState = { dist: 3.5 };
+  api.extension.render(host, Date.now());
+  host.cameraState = { dist: 0.9 };
+  api.extension.render(host, Date.now());
+  assert.equal(api.diagnostics().centreActive, true, "armed by standing back, the zoom-in enters");
 });
