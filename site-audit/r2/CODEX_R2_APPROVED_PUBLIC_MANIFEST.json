@@ -737,7 +737,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "f7e2943ed16030cb1d4163d64236f9bfd0a920880a121314296b8acb40e6e255",
+      "sha256": "f757f1fbce2999d4187b8444cd7dd98cc9f8a32cd79c40217c3b211e612a9fb9",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -4637,7 +4637,7 @@
     },
     {
       "path": "docs/card-album.html",
-      "sha256": "ae0820804d606f25c81817ff02b21ce897953dff1785e2a60895112d9af8bbf3",
+      "sha256": "0e20af955c3d0ffbaaac79340c9833f481e71261069ee2d4b45d759e7d7f8d1a",
       "publicUrl": "https://codexofreality.org/card-album.html",
       "status": "operational"
     },
@@ -4745,7 +4745,7 @@
     },
     {
       "path": "docs/genesis-5-timeline.html",
-      "sha256": "f7f7b0460ac88e95cb48fa90a3fef5c4df7cfd94c6cfbf8f806f97107c8c75f5",
+      "sha256": "5828174d0b03d0694c9a1e594dd17ec985ab8a8d5796e40dee1b28779ca562b2",
       "publicUrl": "https://codexofreality.org/genesis-5-timeline.html",
       "status": "operational"
     },
@@ -4793,7 +4793,7 @@
     },
     {
       "path": "docs/install.html",
-      "sha256": "0629cd628d2db284d7d2fcb57e0ecfd0cc152d1f7f839acc56ee7a9989a5cd89",
+      "sha256": "34f7a40addf5282a38081290b764a85314b9928fb6aa2a408edb0250c2203142",
       "publicUrl": "https://codexofreality.org/install.html",
       "status": "operational"
     },
@@ -11309,7 +11309,7 @@
     },
     {
       "path": "docs/spark-echo.html",
-      "sha256": "f99992fc1a43e161b315361630e974f2c7c0d25652b953bd2e430fdbc2e4803c",
+      "sha256": "c148e06b2fddd5917d433ecff8c2fe8b31d6f743af7096a6c835735ad5b2e129",
       "publicUrl": "https://codexofreality.org/spark-echo.html",
       "status": "operational"
     },
@@ -11579,7 +11579,7 @@
     },
     {
       "path": "docs/witness-method.html",
-      "sha256": "3051244947bce45a6d8087c21d91bc42c36428581bc719215f91cc3c49c25ef5",
+      "sha256": "d8b6db99259b5f90ab25a2f567bd064f053dd8a1209f985f328370b9e1c6e551",
       "publicUrl": "https://codexofreality.org/witness-method.html",
       "status": "operational"
     },

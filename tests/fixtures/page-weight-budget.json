@@ -23,7 +23,7 @@
     "equinox-passage.html": 931840,
     "ethics.html": 706560,
     "garden.html": 822272,
-    "genesis-5-timeline.html": 581632,
+    "genesis-5-timeline.html": 589824,
     "genesis-oracle.html": 883712,
     "glossary.html": 843776,
     "glyphs.html": 614400,
@@ -50,7 +50,7 @@
     "search.html": 640000,
     "sending-test.html": 712704,
     "shop.html": 768000,
-    "spark-echo.html": 600064,
+    "spark-echo.html": 608256,
     "start.html": 712704,
     "systems/archive.html": 632832,
     "systems/frequencies.html": 901497,
@@ -95,7 +95,7 @@
     "theory/unified-field.html": 712704,
     "theory/witness.html": 696320,
     "timeline.html": 607232,
-    "witness-method.html": 576512,
+    "witness-method.html": 583680,
     "witness-world.html": 598016,
     "witness.html": 783697
   }
