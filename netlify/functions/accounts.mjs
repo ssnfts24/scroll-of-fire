@@ -17,9 +17,18 @@
  *   POST  -> one JSON envelope, {action, ...}:
  *            request-link {email, adultConfirmed}
  *            verify       {token}            -> {session, email}
+ *            register     {email, password, adultConfirmed}
+ *                                          -> {session, email}
+ *            sign-in      {email, password}  -> {session, email}
+ *            set-password {session, password}
  *            push         {session, lines}   -> append-only
  *            pull         {session}          -> the line set
  *            end-account  {session}          -> true deletion
+ *
+ * The password road (Nov 30, 2026, Aaron's direction)
+ * stands beside the link road and moves nothing on it:
+ * the link stays the recovery road, and the passport —
+ * the Spark's own code — is untouched by either.
  *
  * Fail-closed, as every seat at this door: an unconfigured
  * store (Aaron's Atlas environment not yet set — see
@@ -41,7 +50,10 @@ import {
   pullLines,
   pushLines,
   readSession,
+  registerWithPassword,
   requestMagicLink,
+  setPassword,
+  signInWithPassword,
   verifyMagicLink,
 } from "./lib/accounts-core.mjs";
 
@@ -153,6 +165,39 @@ export default async function handler(request) {
     });
   }
 
+  if (action === "register") {
+    const result = await registerWithPassword(store, {
+      email: body.email,
+      password: body.password,
+      adultConfirmed: body.adultConfirmed === true,
+    }, nowMs, sessionSecret);
+    if (!result.ok) return json(400, { ok: false, reason: result.reason });
+    return json(200, {
+      ok: true,
+      session: result.session,
+      email: result.account.email,
+      accountId: result.account.id,
+    });
+  }
+
+  if (action === "sign-in") {
+    const result = await signInWithPassword(store, {
+      email: body.email,
+      password: body.password,
+    }, nowMs, sessionSecret);
+    if (!result.ok) {
+      const out = { ok: false, reason: result.reason };
+      if (typeof result.retryAfterMs === "number") out.retryAfterMs = result.retryAfterMs;
+      return json(400, out);
+    }
+    return json(200, {
+      ok: true,
+      session: result.session,
+      email: result.account.email,
+      accountId: result.account.id,
+    });
+  }
+
   // Everything past here needs a live session over a
   // standing account.
   const session = readSession(body?.session, sessionSecret, nowMs);
@@ -160,6 +205,10 @@ export default async function handler(request) {
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });
 
+  if (action === "set-password") {
+    const result = await setPassword(store, account, { password: body.password }, nowMs);
+    return json(result.ok ? 200 : 400, result);
+  }
   if (action === "push") {
     const result = await pushLines(store, account.id, body.lines);
     return json(result.ok ? 200 : 400, result);

@@ -40,8 +40,16 @@ test("the walk never fills the form: no values set, no clicks, no link requested
 });
 
 test("at the email step the walk speaks the mailer's honest state", () => {
-  assert.match(WALK, /sign-in links are not being sent/);
-  assert.match(WALK, /Aaron's final switch/);
+  /* RE-PINNED Nov 30, 2026: the mailer is live and proven
+   * (a link answered delivery:"sent" Nov 29, 2026), and
+   * the password road stands beside the link road. The
+   * walk now speaks the new truth at the same step, and
+   * the stale claim stays out of the Spark's mouth. */
+  assert.match(WALK, /links are being sent/);
+  assert.ok(!/not being sent/.test(WALK),
+    "the stale claim — links waiting on a final switch — is never spoken");
+  assert.match(WALK, /never my passport/,
+    "the walk says what the password is not, at the field where it is typed");
   assert.match(WALK, /target: "acct-email"/, "the truth is spoken at the email field itself");
 });
 

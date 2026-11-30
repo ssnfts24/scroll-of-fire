@@ -30,6 +30,15 @@
  *   agent_trail  {_id: lineId, accountId, line} — one line
  *                 per agent act or refusal (§4.3), append-
  *                 only like the sync lines.
+ *   password_auth {_id: accountId, salt, hash, updatedAt}
+ *                 — the password road (Nov 30, 2026): a
+ *                 salted scrypt hash in a record of its
+ *                 own, never on the account row, never
+ *                 returned by any road.
+ *   signin_guards {_id: email, fails, lockedUntil} — the
+ *                 failed-sign-in brake's count, held per
+ *                 email whether or not an account stands
+ *                 there.
  */
 
 let clientPromise = null;
@@ -61,6 +70,8 @@ export async function createAtlasStore() {
   const lines = db.collection("sync_lines");
   const agentGrants = db.collection("agent_grants");
   const agentTrail = db.collection("agent_trail");
+  const passwordAuth = db.collection("password_auth");
+  const signinGuards = db.collection("signin_guards");
 
   return {
     kind: "atlas",
@@ -95,6 +106,31 @@ export async function createAtlasStore() {
     },
     async markMagicTokenUsed(hash, atMs) {
       await magic.updateOne({ _id: hash }, { $set: { usedAt: atMs } });
+    },
+    /* ---- the password road (Nov 30, 2026) ---- */
+    async getPasswordAuth(accountId) {
+      const doc = await passwordAuth.findOne({ _id: accountId });
+      return doc
+        ? { accountId: doc._id, salt: doc.salt, hash: doc.hash, updatedAt: doc.updatedAt }
+        : null;
+    },
+    async putPasswordAuth(record) {
+      await passwordAuth.updateOne(
+        { _id: record.accountId },
+        { $set: { salt: record.salt, hash: record.hash, updatedAt: record.updatedAt } },
+        { upsert: true });
+    },
+    async getSigninGuard(email) {
+      const doc = await signinGuards.findOne({ _id: email });
+      return doc
+        ? { email: doc._id, fails: doc.fails, lockedUntil: doc.lockedUntil }
+        : null;
+    },
+    async putSigninGuard(record) {
+      await signinGuards.updateOne(
+        { _id: record.email },
+        { $set: { fails: record.fails, lockedUntil: record.lockedUntil } },
+        { upsert: true });
     },
     async hasLine(accountId, lineId) {
       const doc = await lines.findOne(
@@ -155,6 +191,8 @@ export async function createAtlasStore() {
       const a = await accounts.deleteOne({ _id: accountId });
       const m = await magic.deleteMany({ email });
       const l = await lines.deleteMany({ accountId });
+      await passwordAuth.deleteOne({ _id: accountId });
+      await signinGuards.deleteOne({ _id: email });
       await agentGrants.deleteMany({ accountId });
       await agentTrail.deleteMany({ accountId });
       return {

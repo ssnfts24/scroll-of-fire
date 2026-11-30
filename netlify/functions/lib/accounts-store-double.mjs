@@ -22,6 +22,8 @@ export function createDoubleStore() {
   const accounts = new Map(); // id -> account
   const byEmail = new Map(); // email -> account
   const magic = new Map(); // hash -> token record
+  const passwordAuth = new Map(); // accountId -> {salt, hash, updatedAt}
+  const signinGuards = new Map(); // email -> {fails, lockedUntil}
   const lines = new Map(); // accountId -> Map(lineId -> line)
   const agentGrants = new Map(); // tokenId -> grant
   const agentTrail = new Map(); // accountId -> [line]
@@ -49,6 +51,21 @@ export function createDoubleStore() {
       const record = magic.get(hash);
       if (record) record.usedAt = atMs;
     },
+    /* ---- the password road (Nov 30, 2026) ---- */
+    async getPasswordAuth(accountId) {
+      const auth = passwordAuth.get(accountId);
+      return auth ? { ...auth } : null;
+    },
+    async putPasswordAuth(record) {
+      passwordAuth.set(record.accountId, { ...record });
+    },
+    async getSigninGuard(email) {
+      const guard = signinGuards.get(email);
+      return guard ? { ...guard } : null;
+    },
+    async putSigninGuard(record) {
+      signinGuards.set(record.email, { ...record });
+    },
     async hasLine(accountId, lineId) {
       return lines.get(accountId)?.has(lineId) || false;
     },
@@ -72,6 +89,8 @@ export function createDoubleStore() {
       }
       const lineCount = lines.get(accountId)?.size || 0;
       lines.delete(accountId);
+      passwordAuth.delete(accountId);
+      signinGuards.delete(email);
       for (const [tokenId, grant] of agentGrants) {
         if (grant.accountId === accountId) agentGrants.delete(tokenId);
       }

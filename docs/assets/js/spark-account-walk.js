@@ -10,9 +10,12 @@
  *   - It NEVER fills the form: this module sets no input's
  *     value, ticks no box, and presses no button. The keeper's
  *     taps stay the keeper's.
- *   - It says plainly, at the email step, that sign-in links
- *     are not being sent yet — the sending account (Aaron's
- *     final switch) is not set.
+ *   - It speaks the mailer's honest state at the email step:
+ *     links ARE being sent (the sending account was set and
+ *     proven Nov 29, 2026; this fence's first form held the
+ *     walk to saying they were not, until that was true no
+ *     longer — re-pinned Nov 30, 2026, the night the
+ *     password road landed beside the link road).
  *   - Spark-first: a Spark that already stands on this device
  *     is named, and the walk's first step says it travels in
  *     whole — nobody starts over. Where no Spark stands, the
@@ -137,12 +140,12 @@
           target: "acct-email",
           says:
             "This field is the whole of what the account holds: your " +
-            "email. Type it yourself — I only point. And one plain " +
-            "truth before you do: sign-in links are not being sent " +
-            "yet, because the sending account — Aaron's final switch " +
-            "— is not set. The door, its store, and the carrying all " +
-            "stand ready; only that last step waits. This walk still " +
-            "shows you the whole road."
+            "email. Type it yourself — I only point. Your email and " +
+            "a password you choose are the usual way in; the password " +
+            "guards the door only, and it is never my passport. If " +
+            "you would rather not use one, this same email is where " +
+            "your sign-in link arrives — links are being sent, and a " +
+            "link works once, for fifteen minutes."
         },
         {
           target: "acct-adult",
@@ -154,9 +157,10 @@
         {
           target: "acct-request",
           says:
-            "This button asks the door for your sign-in link. When " +
-            "the sending account is set, the link comes to your " +
-            "email, and it works once, for fifteen minutes. I point — " +
+            "This button asks the door to email you a sign-in link " +
+            "instead. The link comes to your email, and it works " +
+            "once, for fifteen minutes — and if you ever forget a " +
+            "password, this link is the way back in. I point — " +
             "you press."
         },
         {
