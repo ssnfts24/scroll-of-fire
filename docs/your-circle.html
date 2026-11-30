@@ -1,14 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <base href="./">
+  <script>
+    if (location.hostname === "ssnfts24.github.io") {
+      const base = document.querySelector("base");
+      if (base) base.setAttribute("href", "/scroll-of-fire/");
+    }
+  </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Your Circle — Codex of Reality</title>
 <meta name="description" content="A Circle is a small group with one shared day on Living Time: a shared day, a way to talk through your Sparks, and one list. Simple enough for anyone, deep enough to run a farm.">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="assets/css/codex.css">
 <link rel="stylesheet" href="assets/css/navigation.css">
 <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
 <link rel="stylesheet" href="assets/css/account-door.css?v=20261129-2">
+<link rel="stylesheet" href="assets/css/social-bridge.css">
 <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
 <link rel="stylesheet" href="assets/css/spark-speech.css?v=20261129-1">
 <link rel="stylesheet" href="assets/css/circle.css?v=20261129-1">
@@ -27,7 +36,7 @@
 <script defer src="assets/js/circle-door.js?v=20261129-1"></script>
 <script defer src="assets/js/circle-page.js?v=20261129-1"></script>
 </head>
-<body>
+<body class="living-ui">
   <div class="living-nav travel-bar" data-living-nav data-travel-bar>
     <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
       <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
@@ -313,5 +322,9 @@
   <footer class="site-footer">
     <p><a href="index.html">Home</a> · <a href="living-time-sphere.html">Sphere</a> · <a href="companions.html">Companions</a> · <a href="account.html">Your Account</a> · <a href="moons.html">13 Moons</a></p>
   </footer>
+  <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+  <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
+  <script src="assets/js/living-trail.js?v=20261120-1"></script>
+  <script src="assets/js/story-layer.js?v=20261120-1"></script>
 </body>
 </html>

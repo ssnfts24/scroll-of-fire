@@ -199,25 +199,26 @@
     try {
       if (!S.spark) return;
       var Core = window.SparkCompanion;
-      var call = Core && typeof Core.chirpFor === "function"
-        ? Core.chirpFor(S.spark.companion) : null;
-      if (!call || !call.notes || !call.notes.length) return;
+      var sounds = Core && typeof Core.soundsFor === "function"
+        ? Core.soundsFor(S.spark.companion) : null;
+      var notes = sounds && sounds.greeting;
+      if (!notes || !notes.length) return;
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === "suspended") audioCtx.resume();
       var t = audioCtx.currentTime + 0.03;
-      call.notes.forEach(function (note) {
+      notes.forEach(function (hz) {
         var osc = audioCtx.createOscillator();
         var gain = audioCtx.createGain();
         osc.type = "sine";
-        osc.frequency.value = note.hz;
+        osc.frequency.value = hz;
         gain.gain.setValueAtTime(0.0001, t);
         gain.gain.exponentialRampToValueAtTime(0.14, t + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + note.dur);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
         osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(t); osc.stop(t + note.dur + 0.05);
-        t += note.dur + (note.gap || 0.05);
+        osc.start(t); osc.stop(t + 0.27);
+        t += 0.26;
       });
     } catch (e) { /* the tone is a courtesy, never a claim */ }
   }

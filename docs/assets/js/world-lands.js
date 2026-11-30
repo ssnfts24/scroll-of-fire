@@ -49,6 +49,11 @@
           "id": "spark-echo",
           "title": "Spark Echo — the Memory Game",
           "path": "spark-echo.html"
+        },
+        {
+          "id": "your-circle",
+          "title": "Your Circle",
+          "path": "your-circle.html"
         }
       ]
     },

@@ -3,17 +3,19 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 519,
-    "publicHtmlPages": 214,
-    "catalogEntries": 80,
+    "resources": 520,
+    "publicHtmlPages": 215,
+    "catalogEntries": 81,
     "issueCounts": {
-      "no-global-navigation": 81,
+      "no-global-navigation": 82,
       "deployed-but-unlinked": 65,
       "unreachable-from-homepage": 2,
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
-      "not-linked-directly-from-homepage": 11
+      "not-linked-directly-from-homepage": 12,
+      "not-in-sitemap": 1,
+      "reachable-only-through-atlas": 1
     }
   },
   "resources": [
@@ -499,7 +501,8 @@
         "timeline.html",
         "witness-method.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/codex-atlas.html",
       "privacyEligibility": "approved-public",
@@ -644,7 +647,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 192,
+        "inboundPages": 193,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -734,7 +737,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (105 files)",
+      "title": "docs/assets/css (106 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -819,7 +822,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (268 files)",
+      "title": "docs/assets/js (271 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1294,7 +1297,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2231,7 +2234,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13011,7 +13014,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 193,
+        "inboundPages": 194,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13066,7 +13069,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13918,7 +13921,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14163,7 +14166,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14710,7 +14713,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (29 files)",
+      "title": "netlify/ (33 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -14812,7 +14815,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (300 files)",
+      "title": "tests/ (303 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19335,7 +19338,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 193,
+        "inboundPages": 194,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20412,7 +20415,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20506,6 +20509,50 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "your-circle",
+      "title": "Your Circle — Codex of Reality",
+      "description": "A Circle is a small group with one shared day on Living Time: a shared day, a way to talk through your Sparks, and one list. Simple enough for anyone, deep enough to run a farm.",
+      "category": "Companion",
+      "area": "living-time",
+      "relatedProjects": [
+        "companions",
+        "living-time-sphere"
+      ],
+      "sourcePath": "docs/your-circle.html",
+      "publicUrl": "https://codexofreality.org/your-circle.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "your-circle.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     }
   ]

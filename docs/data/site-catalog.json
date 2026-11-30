@@ -1073,6 +1073,23 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "your-circle",
+      "title": "Your Circle",
+      "description": "A Circle is a small group with one shared day on Living Time: the shared day, talk carried by each keeper's Spark, and one list on its face, with the animals, the garden, the projects, the people, the money, the equipment, and maintenance in their places. Held by the keeper's account; its record travels sealed.",
+      "area": "living-time",
+      "category": "Companion",
+      "resourceType": "page",
+      "status": "live",
+      "path": "your-circle.html",
+      "url": "https://codexofreality.org/your-circle.html",
+      "related": [
+        "companions",
+        "living-time-sphere"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "card-album",
       "title": "The Card Album",
       "description": "The Codex card album: cards found around the site through real acts — witnessing a day, hearing a word, meeting a Spark — kept on this device, each with its collection face and its game face.",
