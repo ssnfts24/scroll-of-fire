@@ -695,7 +695,7 @@
     },
     {
       "path": "docs/assets/data/codex-updates.json",
-      "sha256": "ed2dbe940fbe2535fe5370b254fdbe46b729a21612f8ff8e40ee4ab32414a0ed",
+      "sha256": "19907d5bb898e74cc7675928fd9e462e91b0689f391e4ab958d944a22d9fc808",
       "publicUrl": "https://codexofreality.org/assets/data/codex-updates.json",
       "status": "operational"
     },
@@ -755,7 +755,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "61d9a2d472a95ae14262620c99f81342daa7903272db491ca251c4ed7582dd4b",
+      "sha256": "e6c98211abec7b5cd804cac8be4fa2cb6a309b2411359e26c25c71a8b25e1745",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3137,7 +3137,7 @@
     },
     {
       "path": "docs/assets/js/sphere-hearth-centre.js",
-      "sha256": "4797467416f03c0e2847ed94231ea604266b1b07ded1736c4ce2c4273e43834b",
+      "sha256": "872639a32272b4bf93cfad8e88e3f7b5b1deb45365a787ea064232c7823e19ce",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-hearth-centre.js",
       "status": "operational"
     },
@@ -4643,13 +4643,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "d0fd82e97e392b869a4324e8213bf50cd2d84f5d07fb1f6a29401f877b8c13f2",
+      "sha256": "de9652ca8d86db70a4dcdbc3e36fda562a92edf593384341bb47f4270629ba50",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "6415668f29e549ee618547e8460882eb3607f0be2356dfaf20aad0a54e6ba316",
+      "sha256": "59cdfdfee694eb41d7a6c4467e24199db9ccab1a2b6294041a99d33f84745eae",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -4841,7 +4841,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "e59720809d60ef57c0c2c10415c2810a4e67a8113ac8dfcd106a22d1976549f2",
+      "sha256": "6f22301a78ce2dcee1ebf67f4d6bbbcd17f8d675151850618aea9ffc98b33358",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -4871,7 +4871,7 @@
     },
     {
       "path": "docs/living-time-sphere.html",
-      "sha256": "8367f902c0ec6e84f171d117dff23a43a05aed4294851b9a3fe33dbf731703ea",
+      "sha256": "fb4e9e1cdb0168c024d50341de26a9651fdb696e8458fbeb502281238edc5816",
       "publicUrl": "https://codexofreality.org/living-time-sphere.html",
       "status": "operational"
     },
