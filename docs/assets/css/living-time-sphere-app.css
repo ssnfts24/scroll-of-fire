@@ -54,7 +54,17 @@ body.sphere-app {
   overflow: hidden;
 }
 
-body.sphere-app .sphere-wrapper {
+/* Stage-collapse repair (Nov 30, 2026): this selector carries the
+ * page class on purpose. sphere-armillary.css loads after this sheet
+ * and sets the same wrapper to position: relative at equal
+ * specificity (0,2,1), which silently undid the fixed stage below —
+ * in flow the wrapper's height is its content, the canvas wrap's
+ * percentage-capped floor resolves to ~0 against it, and the stage
+ * stood as a sliver until the late scripts re-framed the page (on
+ * Aaron's phone: indefinitely). At (0,3,1) the app shell's own
+ * design — a fixed, full-viewport stage sized by CSS alone, from
+ * the first paint — stands as written. */
+html.living-time-sphere-page body.sphere-app .sphere-wrapper {
   position: fixed;
   inset: 0;
   z-index: 80;
@@ -74,7 +84,17 @@ body.sphere-app #living-command-trigger {
   display: none;
 }
 
-body.sphere-app .sphere-canvas-wrap {
+/* The raised specificity is the same repair as the stage rule
+ * above: the protected sheet floors this wrap at min(80dvh, 100%)
+ * under html.sof-mobile-mode (0,3,1) — a floor written for the
+ * framed document column. Inside the fixed app stage the flex
+ * column already gives the wrap the whole remaining screen, and
+ * the 80dvh floor double-counts it, pushing the day bar and dock
+ * past the bottom edge (measured: 41px of overflow at 360×800).
+ * At (0,3,2) the app's own min-height: 0 stands inside the app;
+ * the floor still governs the full-page column it was written
+ * for, untouched. */
+html.living-time-sphere-page body.sphere-app .sphere-canvas-wrap {
   order: 2;
   flex: 1 1 auto;
   min-height: 0;
