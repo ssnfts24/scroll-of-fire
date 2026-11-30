@@ -125,12 +125,13 @@
   /* ── The standing panels ride in the sheet at phone width ──
    * See the header: the sky dome and the test layers are the
    * caption's two standing panels, and the caption's slot in
-   * the frame takes whatever height they give it. A third
-   * panel, the story doors, seats itself in the stage column
-   * in the flow below the canvas — inside the fixed frame
-   * that flow is the stage's own room, and the doors filled
-   * it, so the Sphere still did not stand on arrival. While
-   * the app mode stands at phone width all three belong in
+   * the frame takes whatever height they give it. (A third
+   * panel, the story doors, once seated itself in the stage
+   * column below the canvas and filled the stage's own room;
+   * Aaron removed it on Nov 29, 2026 — the Moon's story now
+   * stands as one quiet door in the Selected day room, and
+   * this module no longer knows the panel's name.) While
+   * the app mode stands at phone width both belong in
    * the guide sheet with the other rooms — lowered on
    * arrival, raised only by the keeper's tap. The panels' own
    * modules keep their references across the move; nothing
@@ -144,7 +145,7 @@
    * the sync on every seating, so whenever a line lands in
    * the caption while the riders should ride, it is carried
    * into the sheet, and the settled page keeps it there. */
-  var PANEL_SELECTORS = ["[data-sphere-sky-dome]", "[data-sphere-test-layers]", ".sphere-story-doors", ".sphere-season-line", ".sphere-ambient-line"];
+  var PANEL_SELECTORS = ["[data-sphere-sky-dome]", "[data-sphere-test-layers]", ".sphere-season-line", ".sphere-ambient-line"];
   var panelMq = window.matchMedia ? window.matchMedia(SMALL_SCREEN) : null;
   var movedPanels = [];
 
@@ -184,19 +185,10 @@
     // passing through its seat (the test layers seat
     // themselves after the dome, wherever the dome stands).
     // Bring any straggler home too, in panel order — the
-    // story doors to their seat below the canvas, the
     // caption's panels to the caption.
     PANEL_SELECTORS.forEach(function (sel) {
       var el = document.querySelector(sel);
       if (!el || el.parentElement === caption) return;
-      if (el.classList.contains("sphere-story-doors")) {
-        var wrap = document.querySelector(".sphere-canvas-wrap");
-        if (wrap && wrap.parentElement) {
-          el.classList.remove("sphere-sheet-room");
-          wrap.after(el);
-        }
-        return;
-      }
       if (el.closest(".sphere-sidebar")) {
         el.classList.remove("sphere-sheet-room");
         caption.appendChild(el);
@@ -222,8 +214,8 @@
     if (!caption) return false;
     var observer = new MutationObserver(syncPanels);
     observer.observe(caption, { childList: true });
-    // The story doors land in the stage column, not the
-    // caption — watch their seat too.
+    // Panels can also seat themselves in the stage column's
+    // flow, not the caption — watch the wrapper too.
     var wrapper = document.querySelector(".sphere-wrapper");
     if (wrapper) observer.observe(wrapper, { childList: true });
     syncPanels();
