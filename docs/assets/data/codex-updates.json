@@ -2,6 +2,14 @@
  {
   "date": "2026-11-30",
   "type": "Site",
+  "title": "Accounts gain the familiar road — email and a password",
+  "summary": "The door now opens the way people expect: make an account with your email and a password, and sign in with them after. The password is kept only as a salted hash — nobody can read it back, not even the server — and five wrong tries in a row rest that email for a quarter of an hour. The email link stands as the second road and the way back in if the password is ever forgotten. One account by either road: the account's identity comes from the email alone, so nothing carried can strand. And the passport stands untouched beside it — the password guards the door; it never replaces your Spark's code.",
+  "url": "./account.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-30",
+  "type": "Site",
   "title": "Your Circle: a shared day for a household",
   "summary": "A Circle is a small, named company — a household first — keeping one shared day on Living Time. Its page stands on three plain faces: Today, Talk, and the List, with its places one step in — animals, garden, projects, people, money, equipment, maintenance, days — each honestly empty until the household fills it. The keeper's own Spark stands at the door with the rethought greeting: at most three spoken offers fitted to where you stand, or ask it for anything. Nothing the Circle holds ever enters anyone's own record uninvited; a day is shared only by the keeper's own choice.",
   "url": "./your-circle.html",
