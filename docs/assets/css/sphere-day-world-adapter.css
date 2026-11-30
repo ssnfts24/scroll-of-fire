@@ -1,23 +1,36 @@
 /*
  * Living Time Sphere — Day World Adapter (Phase B vertical slice).
  *
- * The adapter's own sheet: the orientation chip that rides the
- * stage's top-left margin from Day Approach down, and the compact
- * inspector (phone bottom sheet, desktop right rail). Loaded by the
- * companion layer alongside the adapter module — the sphere page's
- * protected stylesheet is not touched.
+ * The adapter's own sheet: the day card (the orientation chip,
+ * remade small Nov 30, 2026 — Aaron, over his screenshot of the
+ * old panel: "Should be something small that pops up somewhere
+ * else. Not blocking the sphere."): a slim card seated at the
+ * stage's bottom edge, just above the dock, so the Sphere's
+ * face and centre stay clear. At rest it is the day's name, the
+ * steppers, and back to the year; one tap opens the fuller
+ * text (the whole crumb, the standing line, the folded year
+ * line, the day room's door). The compact inspector rides
+ * along (phone bottom sheet, desktop right rail). Loaded by
+ * the companion layer alongside the adapter module — the
+ * sphere page's protected stylesheet is not touched.
  */
 
 .dw-chip {
   position: absolute;
-  top: max(0.6rem, env(safe-area-inset-top));
+  /* The seat (Nov 30, 2026): the stage's bottom edge. The chip's
+     offset parent is the instrument shell, whose box is the
+     stage's box, so this bottom edge is the stage's own — in
+     the full page and in the app view alike. The old top-left
+     seat, and its reserved lane under the Play pill, are gone:
+     the top strip is the pill's alone now. */
+  bottom: max(0.6rem, env(safe-area-inset-bottom));
   left: 0.6rem;
   z-index: 40;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  max-width: min(26rem, calc(100% - 1.2rem));
+  max-width: min(30rem, calc(100% - 1.2rem));
   padding: 0.45rem 0.6rem;
   border: 1px solid rgba(218, 164, 91, 0.38);
   border-radius: 12px;
@@ -36,6 +49,63 @@
   flex-direction: column;
   gap: 0.1rem;
   min-width: 0;
+  /* The card's face is the tap that opens the fuller text. */
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* At rest the main face is one line: the current depth word
+   beside the day's name. The whole crumb, the standing line,
+   and the day room's door stand only in the expand. */
+.dw-chip:not([data-dw-expanded="true"]) .dw-chip-main {
+  flex-direction: row;
+  align-items: baseline;
+  column-gap: 0.5rem;
+}
+
+.dw-chip:not([data-dw-expanded="true"]) .dw-chip-crumb-step:not(.dw-chip-crumb-now) {
+  display: none;
+}
+
+.dw-chip:not([data-dw-expanded="true"]) .dw-chip-line {
+  display: none;
+}
+
+.dw-chip-door-row {
+  display: none;
+}
+
+.dw-chip[data-dw-expanded="true"] .dw-chip-door-row {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+/* The expand stands as a column over the resting seat, capped
+   so it can never reach the stage's centre; a long standing
+   line (the years readout) scrolls inside the card. */
+.dw-chip[data-dw-expanded="true"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.dw-chip[data-dw-expanded="true"] .dw-chip-main {
+  max-height: 10rem;
+  overflow-y: auto;
+}
+
+.dw-chip[data-dw-expanded="true"] .dw-chip-line {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.dw-chip[data-dw-expanded="true"] .dw-chip-nav {
+  align-self: flex-end;
+}
+
+.dw-chip-door {
+  font-size: 0.74rem;
+  white-space: nowrap;
 }
 
 .dw-chip-title {
@@ -49,7 +119,12 @@
 }
 
 /* The folded year line (Nov 25, 2026): the strata card's one
-   fact, stated inside the chip while the card folds away. */
+   fact, stated inside the chip while the card folds away.
+   Since the card was made small (Nov 30, 2026) the line is
+   the one passenger that cannot seat in the slim resting
+   card within its size budget, so it lives in the expand —
+   stated once, one tap away, its dismiss control riding
+   along exactly as before (named in the pass paper). */
 .dw-chip-year {
   display: flex;
   align-items: center;
@@ -57,6 +132,10 @@
   font-size: 0.72rem;
   color: rgba(159, 231, 245, 0.92);
   white-space: nowrap;
+}
+
+.dw-chip:not([data-dw-expanded="true"]) .dw-chip-year {
+  display: none;
 }
 
 .dw-chip-year[hidden] {
@@ -256,19 +335,13 @@
   }
 }
 
-/* On stages up to 900px the page's centred Play pill reaches into
- * the chip's left margin at the stage's top edge and paints over
- * the chip's title — measured on a 390px stage: the pill (top
- * 0.5rem, 40px tall, centred) covered the middle of the title
- * line. In that band the chip drops beneath the pill — the bar's
- * offset, the pill's height, and a breathing gap — so the header
- * always stands fully readable. Wider stages keep the top
- * margin: there the pill's centre sits clear of the chip's reach. */
-@media (max-width: 900px) {
-  .dw-chip {
-    top: calc(0.5rem + 40px + 0.75rem);
-  }
-}
+/* The chip's old top seat needed a reserved lane under the
+ * page's centred Play pill at stages up to 900px (the pill
+ * painted over the chip's title there). The lane is retired
+ * with the seat itself (Nov 30, 2026): the card stands at the
+ * stage's bottom edge now, and the top strip is the pill's
+ * alone. The pin that held this rule (sphere visual sweep,
+ * Phase B) is superseded by name in its suite. */
 
 /* ── Depth crumb (Temporal Worlds) ─────────────────────────── */
 
@@ -533,13 +606,25 @@ body.sphere-app .dw-door-row {
  * inspector's cap drops to 26dvh with a lighter ground; it
  * scrolls inside itself, so everything it holds stays
  * reachable. Measured before/after in the pass report
- * (sphere-online-perf, item H). */
+ * (sphere-online-perf, item H).
+ * Nov 30, 2026: the card was remade small on Aaron's word (see
+ * the seat note at the head of this sheet). What stands at
+ * phone width now is the resting row — the day's name, the
+ * steppers, back to the year — with the depth word folded
+ * into the expand so the day's name is never clipped; the
+ * width also reserves the Hearth button's ground at the
+ * stage's bottom-right corner, which the bottom seat now
+ * shares a band with. */
 @media (max-width: 560px) {
   .dw-chip {
-    max-width: 15.5rem;
-    padding: 0.35rem 0.5rem;
-    gap: 0.4rem;
+    max-width: min(15.5rem, calc(100% - 7.5rem));
+    padding: 0.3rem 0.5rem;
+    gap: 0.3rem;
     background: rgba(12, 8, 5, 0.62);
+  }
+
+  .dw-chip:not([data-dw-expanded="true"]) .dw-chip-crumb {
+    display: none;
   }
 
   .dw-chip-crumb {
@@ -548,7 +633,7 @@ body.sphere-app .dw-door-row {
   }
 
   .dw-chip-title {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
   }
 
   .dw-chip-line {
@@ -557,7 +642,7 @@ body.sphere-app .dw-door-row {
 
   .dw-chip-btn {
     min-width: 2rem;
-    min-height: 2rem;
+    min-height: 1.75rem;
   }
 
   .dw-inspector {
