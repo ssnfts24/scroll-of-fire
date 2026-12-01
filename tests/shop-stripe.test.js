@@ -119,8 +119,13 @@ test("a tier checkout asks one session for card and Cash App Pay", async () => {
   });
   assert.equal(out.ok, true);
   const form = new URLSearchParams(capture.options.body);
-  assert.equal(form.get("payment_method_types[0]"), "card");
-  assert.equal(form.get("payment_method_types[1]"), "cashapp");
+  assert.equal(form.get("allowed_payment_method_types[0]"), "card");
+  assert.equal(form.get("allowed_payment_method_types[1]"), "cashapp");
+  /* Regression pin (Nov 30, 2026): Stripe's current API refuses any
+   * session create carrying the removed payment_method_types
+   * parameter — the request must not carry it at all. */
+  assert.equal(form.get("payment_method_types[0]"), null);
+  assert.equal(form.get("payment_method_types[1]"), null);
   assert.equal(form.get("line_items[0][price]"), "price_connected_double");
   assert.equal(form.get("metadata[keeper]"), "keeper-1");
   assert.equal(form.get("metadata[tier]"), "connected");
@@ -202,8 +207,12 @@ test("a shop checkout: payment mode, both rails, price from the shelf's record o
   assert.equal(out.ok, true);
   const form = new URLSearchParams(capture.options.body);
   assert.equal(form.get("mode"), "payment");
-  assert.equal(form.get("payment_method_types[0]"), "card");
-  assert.equal(form.get("payment_method_types[1]"), "cashapp");
+  assert.equal(form.get("allowed_payment_method_types[0]"), "card");
+  assert.equal(form.get("allowed_payment_method_types[1]"), "cashapp");
+  /* Regression pin (Nov 30, 2026): no removed payment_method_types
+   * parameter may ride the create request — Stripe refuses it. */
+  assert.equal(form.get("payment_method_types[0]"), null);
+  assert.equal(form.get("payment_method_types[1]"), null);
   /* Inline price_data from the record — no dashboard
    * price ID anywhere in the form. */
   assert.equal(form.get("line_items[0][price]"), null);
