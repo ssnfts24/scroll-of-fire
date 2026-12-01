@@ -150,6 +150,7 @@ export function buildShopSessionForm({ item, successUrl, cancelUrl }) {
   form.set("mode", "payment");
   form.set("allowed_payment_method_types[0]", "card");
   form.set("allowed_payment_method_types[1]", "cashapp");
+  form.set("managed_payments[enabled]", "false");
   form.set("line_items[0][price_data][currency]", "usd");
   form.set("line_items[0][price_data][product_data][name]", row.shelf);
   form.set("line_items[0][price_data][unit_amount]", String(row.priceCents));
