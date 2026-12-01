@@ -134,8 +134,8 @@ test("the stage can dress the Spark: many goods are stageable", () => {
    the shop is wearable by the keeper's Spark, or custom to it —
    carried, held, or been — and every item carries detail worth
    its price, with the design thought written down. */
-test("every good is Spark-bound: all 65 stand on the Spark", () => {
-  assert.strictEqual(items.length, 65, "the catalogue is 65 goods");
+test("every good is Spark-bound: all 67 stand on the Spark", () => {
+  assert.strictEqual(items.length, 67, "the catalogue is 67 goods");
   for (const it of items) assert.ok(it.stage, "no stage drawing: " + it.name);
 });
 
@@ -197,19 +197,19 @@ test("every good carries its story, its uses, its game presence, and its worth",
   }
 });
 
-test("the game split is honest: 43 goods have a game form, 22 say plainly they have none", () => {
+test("the game split is honest: 45 goods have a game form, 22 say plainly they have none", () => {
   const withGame = items.filter((i) => i.use && i.use.game);
   const without = items.filter((i) => !(i.use && i.use.game));
-  assert.strictEqual(withGame.length, 43, "goods with a game form");
+  assert.strictEqual(withGame.length, 45, "goods with a game form");
   assert.strictEqual(without.length, 22, "goods with no game form");
   for (const it of withGame)
     assert.ok(!it.gamePresence.startsWith(NO_COUNTRY), "game form but no-country text: " + it.name);
   for (const it of without)
     assert.ok(it.gamePresence.startsWith(NO_COUNTRY), "no game form, but the card must say so: " + it.name);
   assert.deepStrictEqual(new Set(data.unified.noGameForm), new Set(without.map((i) => i.id)));
-  assert.strictEqual(data.unified.counts.gamePresent, 43);
+  assert.strictEqual(data.unified.counts.gamePresent, 45);
   assert.strictEqual(data.unified.counts.noGameForm, 22);
-  assert.strictEqual(data.unified.counts.goods, 65);
+  assert.strictEqual(data.unified.counts.goods, 67);
 });
 
 test("no power promises anywhere in the new fields", () => {
@@ -248,10 +248,10 @@ test("the unified id space: the wardrobe mapping in the data matches the game an
   assert.match(fences, /Nothing is sold to children/);
 });
 
-test("prices stand exactly as set: $2 x24, $7 x27, $19 x12, two earned at no price", () => {
+test("prices stand exactly as set: $2 x24, $7 x28, $19 x13, two earned at no price", () => {
   const counts = { "2": 0, "7": 0, "19": 0, "null": 0 };
   for (const it of items) counts[String(it.price)] += 1;
-  assert.deepStrictEqual(counts, { "2": 24, "7": 27, "19": 12, "null": 2 });
+  assert.deepStrictEqual(counts, { "2": 24, "7": 28, "19": 13, "null": 2 });
 });
 
 test("the detail card renders the unified sections and reads the story from the record", () => {

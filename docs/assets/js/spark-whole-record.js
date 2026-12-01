@@ -126,7 +126,8 @@
       ["moons-and-days-stickers", "stickers"], ["the-road-stickers", "stickers"],
       ["sparklight-emoji", "stickers"],
       ["observatory-night", "theme"], ["garden-morning", "theme"],
-      ["hearth-evening", "theme"], ["moon-of-the-return-path", "theme"],
+      ["hearth-evening", "theme"], ["first-light", "theme"],
+      ["moon-of-the-return-path", "theme"],
       ["the-keepers-bench", "home"], ["the-reading-stone", "home"],
       ["the-resting-hammock", "home"], ["the-clearing-lamp", "home"],
       ["the-path-lanterns-set-of-three", "home"], ["the-hearth-ring", "home"],
@@ -140,7 +141,8 @@
       ["game-expressions---spark!", "face"], ["floating-isles-theme---spark!", "theme"],
       ["victory-brightening---spark!", "face"],
       ["chime-set---the-moon-tones", "sound"], ["chime-set---hearth-and-copper", "sound"],
-      ["the-arrival-bell", "sound"], ["episode-hums---the-first-shelf", "sound"],
+      ["the-arrival-bell", "sound"], ["the-whistle-call", "sound"],
+      ["episode-hums---the-first-shelf", "sound"],
       ["the-moon-hum-repertoire", "sound"]
     ];
     const GOOD_CHANNEL = new Map(GOODS);
@@ -164,7 +166,8 @@
       ["the-startle-set", "The Startle Set"], ["the-celebration-set", "The Celebration Set"],
       ["quiet-manners", "Quiet Manners"],
       ["observatory-night", "Observatory Night"], ["garden-morning", "Garden Morning"],
-      ["hearth-evening", "Hearth Evening"], ["moon-of-the-return-path", "Moon of the Return Path"],
+      ["hearth-evening", "Hearth Evening"], ["first-light", "First Light"],
+      ["moon-of-the-return-path", "Moon of the Return Path"],
       ["comet-trail---spark!", "Comet Trail — SPARK!"], ["the-wake-wrap---spark!", "The Wake Wrap — SPARK!"],
       ["game-expressions---spark!", "Game Expressions — SPARK!"],
       ["floating-isles-theme---spark!", "Floating Isles Theme — SPARK!"],
@@ -172,6 +175,7 @@
       ["chime-set---the-moon-tones", "Chime Set — The Moon Tones"],
       ["chime-set---hearth-and-copper", "Chime Set — Hearth & Copper"],
       ["the-arrival-bell", "The Arrival Bell"],
+      ["the-whistle-call", "The Whistle Call"],
       ["episode-hums---the-first-shelf", "Episode Hums — The First Shelf"],
       ["the-moon-hum-repertoire", "The Moon Hum Repertoire"]
     ]);

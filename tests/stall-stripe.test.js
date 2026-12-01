@@ -8,7 +8,7 @@
  *
  * the till is DARK and refuses plainly while Aaron
  * has not connected Stripe; the probe reports the
- * catalogue's own shape (65 goods, 63 the road may
+ * catalogue's own shape (67 goods, 65 the road may
  * sell); a session payload is built for EVERY priced
  * good in the book and every amount matches the
  * catalogue's own price, in cents, with the good's
@@ -104,11 +104,11 @@ function completedEvent(item, amountCents, extra = {}) {
   };
 }
 
-test("the catalogue stands as the price book: 65 goods, 63 sellable, 2 earned", () => {
-  assert.equal(catalogue.items.length, 65);
+test("the catalogue stands as the price book: 67 goods, 65 sellable, 2 earned", () => {
+  assert.equal(catalogue.items.length, 67);
   const config = stallConfig({}, catalogue);
-  assert.equal(config.catalogueSize, 65);
-  assert.equal(config.sellable, 63);
+  assert.equal(config.catalogueSize, 67);
+  assert.equal(config.sellable, 65);
   const earned = catalogue.items.filter(
     (it) => it.rarity && it.rarity.type === "earned-only");
   assert.equal(earned.length, 2);
@@ -198,7 +198,7 @@ test("a session payload is built for every priced good, amounts exact", () => {
     assert.equal(form.get("metadata[passport]"), "SPK1-8-217-1-IUEBK69Z-SELOR-8I");
     built++;
   }
-  assert.equal(built, 63);
+  assert.equal(built, 65);
 });
 
 test("the earned goods and unknown goods are refused by name at checkout", async () => {
