@@ -58,12 +58,12 @@ import {
 import mailerHandler from "../netlify/functions/accounts-mailer.mjs";
 import downloadHandler from "../netlify/functions/calendar-download.mjs";
 
-/* The verified product: Edition 2 (listing pack §8) —
- * 29 pages, 53,802 bytes, this hash. The sold bytes
+/* The verified product: Edition 3 (listing pack §9) —
+ * 30 pages, 203,047 bytes, this hash. The sold bytes
  * must be THESE bytes. */
 const SOLD_PDF_SHA256 =
-  "e96db6d3f8de13c39e2087c89f13c89fc48ced00f4b7675c1d00840530fd82f8";
-const SOLD_PDF_BYTES = 53802;
+  "4bf4e2fee21f41fa7d5d370f4ee575cd92121cff1376b460f19a0cd35d8a412e";
+const SOLD_PDF_BYTES = 203047;
 
 const LISTING_TITLE =
   "The Pattern Calendar 2027–2028 — A Printable Year of Thirteen Moons (PDF)";
