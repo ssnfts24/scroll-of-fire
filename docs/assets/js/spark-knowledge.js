@@ -933,6 +933,10 @@ window.SparkKnowledge = {
  "newest": [
   {
    "date": "2026-12-01",
+   "title": "Everything, through one door"
+  },
+  {
+   "date": "2026-12-01",
    "title": "The Pattern Calendar's third edition"
   },
   {
@@ -946,11 +950,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "The Pattern Calendar stands for sale — the first fruit of the open till"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "The till's second lock is opened, and checkout steps clear"
   }
  ],
- "growthCount": 360
+ "growthCount": 361
 };
