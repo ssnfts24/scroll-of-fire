@@ -407,7 +407,7 @@
     },
     {
       "path": "docs/assets/css/shop.css",
-      "sha256": "2e517709ed52d2fee4f8351a802350a4ce91b2e02a13abaea0a6c1cfbc47fc94",
+      "sha256": "cf556c168bf75334992460d9fdf1ab98fea2e12c29d296ed3f739aabc42bf862",
       "publicUrl": "https://codexofreality.org/assets/css/shop.css",
       "status": "operational"
     },
@@ -767,7 +767,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "7c1d35ec9cf35b407db8515d3e9ba661e12083facd288ceeffd03ffa39435e1c",
+      "sha256": "ac16c963586245538e9d8419b0b370c5be9c417d488a091ea92a638fe36a372c",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -5207,13 +5207,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "223da845e9b4e0ed78fc1bdf3d79c2e03eba900c1a9766c4917354bb83f713db",
+      "sha256": "e372be1bac1cf63774225611a89bc47462717b9baec205a2ac670997e9ee88a5",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "ea655899fd8fe7dd1144a2b18506aac093cf77f99d7bc5892c24ee8fbc7f4ee7",
+      "sha256": "1e1adae47c700b330e0aaf8a60c17c27542e2cc454c24b699b4bbf6a739a032d",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -5357,7 +5357,7 @@
     },
     {
       "path": "docs/everything.html",
-      "sha256": "4583bc03d28a9df98bcc783f64d4148af5290be8ea7d6599e914111924cd5662",
+      "sha256": "c12194dad36bf06311073e53a225176798fd0cca8a5298190c1df438b364bd63",
       "publicUrl": "https://codexofreality.org/everything.html",
       "status": "operational"
     },
@@ -11927,7 +11927,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "69f4984dbd42358544527c6659ddeb883cc61c75a601d6b62eecd7d942d1834d",
+      "sha256": "cd0d24bf69139e4826ee07625be9c18d228b9084f842bd1ccd30fb32a119d559",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
