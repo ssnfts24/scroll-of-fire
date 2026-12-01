@@ -704,3 +704,71 @@
   border-radius:12px;
   background:rgba(243,201,122,.05);
 }
+
+/* Shop redesign — Nov 30, 2026: today's shelf, the rest of
+   the catalogue, and the merch cards. */
+.todays-shelf{
+  margin-top:clamp(1.4rem,3vw,2.2rem);
+  padding:1rem 1.1rem;
+  border:1px solid rgba(243,201,122,.28);
+  border-radius:12px;
+  background:rgba(243,201,122,.05);
+}
+
+.todays-shelf .eyebrow{
+  margin:0 0 .4rem;
+}
+
+.todays-shelf-line{
+  margin:0;
+  max-width:720px;
+}
+
+.catalogue-family{
+  margin:1.4rem 0 .5rem;
+  font-size:.98rem;
+  letter-spacing:.02em;
+}
+
+.catalogue-list{
+  list-style:none;
+  margin:0 0 .6rem;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+  gap:.45rem 1rem;
+}
+
+.catalogue-list li{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:.8rem;
+  padding:.35rem 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.catalogue-list .good-band{
+  flex:none;
+}
+
+.merch-card{
+  display:grid;
+  gap:.5rem;
+  align-content:start;
+  padding:1rem;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  background:rgba(255,255,255,.02);
+}
+
+.merch-card h4{
+  margin:0;
+  font-size:1rem;
+}
+
+.merch-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:.92rem;
+}
