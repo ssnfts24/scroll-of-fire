@@ -1143,8 +1143,7 @@
   .shop-hero-card img{ max-height:210px; }
 }
 
-/* Compact catalogue, round 2 — the type scale and the
-   remaining mass (Dec 1, 2026). */
+/* Compact round 2 — type scale (Dec 1, 2026). */
 #shop-title{ font-size:clamp(1.65rem,6.5vw,2.3rem); line-height:1.12; margin:.4rem 0; }
 .section-heading h2{ font-size:1.3rem; margin:.2rem 0; }
 .section-heading .eyebrow{ font-size:.78rem; margin:0; }
@@ -1206,8 +1205,7 @@ main h3{ font-size:1.02rem; }
   font-size:.84rem; line-height:1.4;
 }
 
-/* chip focus: under a single shelf, the hero steps back
-   to a masthead — title and chips only. */
+/* Chip focus: hero steps back to a masthead. */
 body[data-chip-active]:not([data-chip-active="all"]) .shop-hero-card,
 body[data-chip-active]:not([data-chip-active="all"]) .todays-shelf,
 body[data-chip-active]:not([data-chip-active="all"]) .shop-spark-seat,
@@ -1224,9 +1222,7 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ padding-top:.6r
   .process-grid,.order-steps{ grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
 }
 
-/* Compact round 3 — action rows wrap two-up on phones
-   (later in the file than the <=760px full-width rule,
-   equal specificity, so this stands for the catalogue). */
+/* Compact round 3 — action rows wrap two-up on phones. */
 .artifact-actions{ display:flex; flex-wrap:wrap; }
 .artifact-actions .btn{ flex:1 1 42%; }
 .shop-spark-caption{
@@ -1234,8 +1230,7 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ padding-top:.6r
 }
 [data-story-slot] .story-episode video{ max-height:150px; width:100%; object-fit:cover; }
 
-/* Compact round 4 — catalogue rows stack name over band
-   (the pill no longer starves the name column). */
+/* Compact round 4 — catalogue rows stack name over band. */
 .catalogue-list{
   grid-template-columns:repeat(auto-fill,minmax(112px,1fr));
 }
@@ -1261,7 +1256,7 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ padding-top:.6r
   font-size:.88rem;
 }
 
-/* Compact round 5 — margins, notes, and the last tall rows. */
+/* Compact round 5 — margins and notes. */
 .tensor-copy > *{ margin-top:.45rem; margin-bottom:.45rem; }
 #tensor-bands .price-grid{ grid-template-columns:1fr 1fr; }
 #tensor-bands .series-note{
@@ -1297,6 +1292,5 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ padding-top:.6r
 }
 body[data-chip-active]:not([data-chip-active="all"]) .hero-actions{ display:none; }
 
-/* Compact round 6 — under a single shelf the masthead
-   steps away entirely; the chips bar names the shelf. */
+/* Compact round 6 — masthead steps away under a chip. */
 body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
