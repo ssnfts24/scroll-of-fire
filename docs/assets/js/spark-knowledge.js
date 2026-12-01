@@ -926,6 +926,10 @@ window.SparkKnowledge = {
  ],
  "newest": [
   {
+   "date": "2026-12-01",
+   "title": "The Pattern Calendar's third edition"
+  },
+  {
    "date": "2026-11-30",
    "title": "The Spark gains its hands"
   },
@@ -940,11 +944,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "The till's second lock is opened, and checkout steps clear"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "The till speaks Stripe's new language, and checkout opens again"
   }
  ],
- "growthCount": 359
+ "growthCount": 360
 };

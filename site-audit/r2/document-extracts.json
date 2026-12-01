@@ -667,9 +667,9 @@
       "words": 75
     },
     "docs/assets/media/pattern-calendar-moon-9-sample.pdf": {
-      "bytes": 3691,
+      "bytes": 73363,
       "format": "pdf",
-      "sha256": "3240934e21958516d2050871fa85954220c7da0503c82dbcb7dbdbb4d161c83d",
+      "sha256": "f4a71de8fad6b567c5f63ca7ebb1f8d06ff077a0ffd8ab5b52cddde442f556fe",
       "status": "parser-unavailable"
     },
     "docs/assets/vendor/three/LICENSE.txt": {
@@ -729,9 +729,9 @@
       "words": 95599
     },
     "netlify/functions/lib/assets/pattern-calendar-2027-2028.pdf": {
-      "bytes": 53802,
+      "bytes": 203047,
       "format": "pdf",
-      "sha256": "e96db6d3f8de13c39e2087c89f13c89fc48ced00f4b7675c1d00840530fd82f8",
+      "sha256": "4bf4e2fee21f41fa7d5d370f4ee575cd92121cff1376b460f19a0cd35d8a412e",
       "status": "parser-unavailable"
     },
     "project-files/image-plans/codex-home-image-pathways.zip": {

@@ -701,7 +701,7 @@
     },
     {
       "path": "docs/assets/data/codex-updates.json",
-      "sha256": "f129e2a36935ac540b7c8b460cf6133fcbcf5202b2074d173213289516e49cb7",
+      "sha256": "02c69abff02ba7047dce46edfac6d36bed0cd3e412cf1586ca65e929f57608ba",
       "publicUrl": "https://codexofreality.org/assets/data/codex-updates.json",
       "status": "operational"
     },
@@ -767,7 +767,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "433814e30a318c9d0278a480909c5e5e7dcfcdc5bef9a33de1033f0b0a646f13",
+      "sha256": "d5c78463119dc1d223ccffc7c575bca886531452799727613bcb4e03daf60e10",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -1906,21 +1906,27 @@
       "status": "operational"
     },
     {
-      "path": "docs/assets/img/shop/calendar-preview/closing-days.png",
-      "sha256": "2980f532c55aefc41eddae6a7beda4186757522fd6977d4e5bb91a30118c24ca",
-      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/closing-days.png",
-      "status": "operational"
-    },
-    {
       "path": "docs/assets/img/shop/calendar-preview/cover.png",
-      "sha256": "f44109690200c5ce577e1557c8c814ca5eeb540fce9e19c0f1eeb42a282d79b8",
+      "sha256": "19d0f8a6be6c9db052f38aa349f32182472263fdff965f5772697d095d3b0eb4",
       "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/cover.png",
       "status": "operational"
     },
     {
-      "path": "docs/assets/img/shop/calendar-preview/moon-page.png",
-      "sha256": "e693a051e4b2d8a01b59b11e0d4832960bf839d5a011c17a02130145e9243059",
-      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-page.png",
+      "path": "docs/assets/img/shop/calendar-preview/moon-spread-a.png",
+      "sha256": "b984804b09530e7ec409d4cec79f0fc2b54fdf6367dd4012dc14bb3dbdc5bdae",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-spread-a.png",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/calendar-preview/moon-spread-b.png",
+      "sha256": "8a25ce2e4165c23b030be174e1f84ac223490f68d8057dac2e3b3086833725b8",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-spread-b.png",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/calendar-preview/year-at-a-glance.png",
+      "sha256": "e5578f4ffe3b9b812c7e8158d42f074cf00ff97544eba159f189fe58e5313e38",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/year-at-a-glance.png",
       "status": "operational"
     },
     {
@@ -3059,7 +3065,7 @@
     },
     {
       "path": "docs/assets/js/spark-knowledge.js",
-      "sha256": "224e3c82308a35e0a260b4004b6d2cc5c1a41258ca458dad3a54ed31e87584a4",
+      "sha256": "122eba95976a88b34df5e0a68511455cfb3a9146743e4aeb5684a5752af3126d",
       "publicUrl": "https://codexofreality.org/assets/js/spark-knowledge.js",
       "status": "operational"
     },
@@ -4187,7 +4193,7 @@
     },
     {
       "path": "docs/assets/media/pattern-calendar-moon-9-sample.pdf",
-      "sha256": "3240934e21958516d2050871fa85954220c7da0503c82dbcb7dbdbb4d161c83d",
+      "sha256": "f4a71de8fad6b567c5f63ca7ebb1f8d06ff077a0ffd8ab5b52cddde442f556fe",
       "publicUrl": "https://codexofreality.org/assets/media/pattern-calendar-moon-9-sample.pdf",
       "status": "operational"
     },
@@ -4751,13 +4757,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "82925386d01e1804f2b17e91ec10f0c8f98eca5d6c5dac23b869d68e46f974d3",
+      "sha256": "4bbd780ddc9c3cc6cf7300af65ec5554bfefa923d870637af5ed6224d307d51d",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "47a284d93be91cc405420d0179d42686d67afdf8c7bd355c96b661a59f30672a",
+      "sha256": "4bb454774fb07a6ffc3ae51211e887c8c9b103e94787a4f3fd61cfaf198e7151",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -4949,7 +4955,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "d1162450467993c0597202997dbe57a91683cf6e57aaa544333b9ce9b25a5e25",
+      "sha256": "2a2ff6ec703491187788345c746518e737281d8c994b2a83d7abc45b38055fa6",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -11465,7 +11471,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "9aff8ff8e32e24fa323518f00dd2f773ef848970a034b1116e6f66f14908b315",
+      "sha256": "359df27589f642955ffa6f6a9ee61d65b71b0b52c5f460d86e81980e4956a569",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
