@@ -287,7 +287,7 @@ test("the stall shows the keeper's actual Spark — samples framed as samples, n
    The case sets are extracted from the real source —
    not copied — so the test fails the day a good ships
    whose stage key has no drawing behind it. */
-test("stage F: every one of the 65 goods resolves to a real drawing, by figureSVG's own routing", () => {
+test("stage F: every one of the 67 goods resolves to a real drawing, by figureSVG's own routing", () => {
   const js = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
   const sliceBetween = (a, b) => {
     const i = js.indexOf(a);
@@ -309,7 +309,7 @@ test("stage F: every one of the 65 goods resolves to a real drawing, by figureSV
   // fails loudly here instead of silently proving nothing.
   assert.ok(overlayKeys.size >= 50, "overlay cases extracted: " + overlayKeys.size);
   assert.deepStrictEqual([...groundKeys].sort(), [
-    "ground-garden", "ground-hearth", "ground-isles",
+    "ground-firstlight", "ground-garden", "ground-hearth", "ground-isles",
     "ground-observatory", "ground-returnpath",
   ]);
   assert.deepStrictEqual([...wrapKeys].sort(), [
@@ -331,7 +331,7 @@ test("stage F: every one of the 65 goods resolves to a real drawing, by figureSV
       return groundKeys.has(key) ? "ground" : null;
     return overlayKeys.has(key) ? "overlay" : null;
   };
-  assert.strictEqual(items.length, 65, "the catalogue is 65 goods");
+  assert.strictEqual(items.length, 67, "the catalogue is 67 goods");
   const routes = { wrap: 0, ground: 0, overlay: 0 };
   for (const it of items) {
     const route = drawingFor(it);
