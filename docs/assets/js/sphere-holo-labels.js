@@ -1,28 +1,21 @@
 /*
- * Sphere polish (Nov 30, 2026) — the Moon labels' holographic light.
+ * Sphere polish (Nov 30, 2026) — the Moon labels' holographic
+ * light. Aaron's word: the Sphere vividly showing its details,
+ * "even holographic like displays" for the Moon labels.
  *
- * Aaron's word: the Sphere should vividly and visually show all
- * its details, "even holographic like displays. Let's do that
- * for the moon labels. Polish up the sphere and everything that
- * relates to it."
- *
- * The label manager owns each Moon label's place, form, and
- * words; this module owns only the light. For every standing
- * Moon label it sets one custom property, --holo-shift, from
- * where the label stands around the stage's centre, so the
- * spectral sheen dressed into sphere-armillary.css sits at a
- * different seat on every plate and travels as the Sphere
- * turns — the light is a function of the label's bearing, not
- * an animation. It also marks today's Moon's label
- * (data-holo-today) from the canonical coordinate the page
- * already carries (SOFCurrentTemporalCoordinate.remnant13Moons),
- * so today reads apart from the selected Moon at a glance.
- *
- * Presentation only: no label is moved, resized, renamed, or
- * hidden here; no record is read or written; the day still
- * comes from the one canonical line. The work runs only when
- * the labels' layer changes — a MutationObserver schedules a
- * single rAF pass — and at rest it costs nothing.
+ * The label manager owns each label's place, form, and words;
+ * this module owns only the light. It sets one custom
+ * property, --holo-shift, from where each label stands around
+ * the stage's centre, so the spectral sheen dressed into
+ * sphere-armillary.css sits at a different seat on every plate
+ * and travels as the Sphere turns — a function of the label's
+ * bearing, not an animation. It also marks today's Moon
+ * (data-holo-today) from the canonical coordinate
+ * (SOFCurrentTemporalCoordinate.remnant13Moons). Presentation
+ * only: nothing is moved, resized, renamed, or hidden; no
+ * record is read or written. A MutationObserver schedules a
+ * single rAF pass when the labels' layer changes; at rest it
+ * costs nothing.
  */
 (function () {
   "use strict";

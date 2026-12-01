@@ -1675,38 +1675,29 @@ html.living-time-sphere-page .sphere-day-world-empty {
 }
 
 /* ── Sphere polish: the holographic light (Nov 30, 2026) ─────
- * Aaron's word: the Sphere should vividly and visually show
- * all its details, "even holographic like displays. Let's do
- * that for the moon labels. Polish up the sphere and
- * everything that relates to it."
+ * Aaron's word: the Sphere vividly showing all its details,
+ * "even holographic like displays" for the Moon labels.
  *
- * One light language across the instrument: ice-cyan is the
- * projected light (glass edges, sheens, day faces); warm gold
- * stays the colour of meaning (the selected Moon, today,
- * witnessed light, the Hearth). The Moon name pills become
- * holographic plates: deep glass (kept near-opaque — the
- * standing readability law: no nearby text competes through
- * them), a spectral sheen whose seat is set per label from
- * where the label stands around the Sphere (--holo-shift, set
- * by sphere-holo-labels.js — the light travels because the
- * Sphere turns, never because it animates), a luminous edge
- * and a bright top rim, the plate's projected edge. Number
- * markers become light-points: a bright core inside a thin
- * holographic ring, the sheen riding over both. Dots become
- * pure light-points. Today's Moon (data-holo-today, marked
- * from the canonical coordinate) carries a gold under-edge —
- * and a gold ring in marker form — so today reads apart from
- * the selected Moon at a glance; when today is also selected,
- * the gold plate stands with the under-edge lit.
+ * One light language: ice-cyan is the projected light (glass
+ * edges, sheens, day faces); warm gold stays the colour of
+ * meaning (the selected Moon, today, witnessed light, the
+ * Hearth). The name pills become holographic plates — deep
+ * glass kept near-opaque (the readability law), a spectral
+ * sheen seated per label by its bearing around the Sphere
+ * (--holo-shift, set by sphere-holo-labels.js; the light
+ * travels because the Sphere turns, never because it
+ * animates), a luminous edge, a bright top rim. Markers
+ * become light-points in a holographic ring; dots pure
+ * light-points. Today's Moon (data-holo-today, from the
+ * canonical coordinate) carries a gold under-edge, and a
+ * gold ring in marker form.
  *
- * No size changes anywhere in this section: backgrounds,
- * borders, shadows and colours only — the labeling census
- * measures boxes, and light must not move them. The
- * !important flags meet the protected sheet's own late
- * !important pins for these same properties; this sheet is
- * the labels' established dressing room and loads after it,
- * at higher specificity. The protected stylesheet itself is
- * byte-unchanged. */
+ * No size changes: backgrounds, borders, shadows, colours
+ * only — the census measures boxes, and light must not move
+ * them. The !important flags meet the protected sheet's own
+ * late pins at higher specificity from this sheet, the
+ * labels' established dressing room; the protected sheet
+ * itself is byte-unchanged. */
 html.living-time-sphere-page .sphere-moon-label {
   --holo-shift: 50%;
   background:
