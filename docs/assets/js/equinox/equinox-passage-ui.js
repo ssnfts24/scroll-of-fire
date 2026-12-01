@@ -47,7 +47,9 @@
 
   function defaultYear() {
     const years = supportedYears();
-    return Math.min(Math.max(new Date().getUTCFullYear(), years[0]), years[years.length - 1]);
+    // The current year is the visitor's LOCAL year (local-midnight
+    // law, F3 sweep, Dec 1, 2026) — by UTC it flips hours early.
+    return Math.min(Math.max(new Date().getFullYear(), years[0]), years[years.length - 1]);
   }
 
   function currentShareState() {
