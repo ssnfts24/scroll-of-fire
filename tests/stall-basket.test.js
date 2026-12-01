@@ -53,6 +53,11 @@ const catalogue = JSON.parse(fs.readFileSync(
   new URL("../docs/assets/data/spark-goods.json", import.meta.url), "utf8"));
 const pageSource = fs.readFileSync(
   new URL("../docs/assets/js/spark-stall-checkout.js", import.meta.url), "utf8");
+/* The shared goods-shelf core stands on the page before
+ * the checkout script (companions.html's own order since
+ * Stage C) — the harness loads it the same way. */
+const coreSource = fs.readFileSync(
+  new URL("../docs/assets/js/spark-goods-shelf-core.js", import.meta.url), "utf8");
 
 const SECRET = "sk_test_double";
 const WHSEC = "whsec_test_double";
@@ -373,6 +378,8 @@ async function runStall(opts) {
     window.SparkAccount = { session: () => opts.accountSession };
   }
   const sandbox = { console, URLSearchParams, fetch, document, window };
+  vm.runInNewContext(coreSource, sandbox);
+  window.SparkGoodsShelfCore = sandbox.SparkGoodsShelfCore;
   vm.runInNewContext(pageSource, sandbox);
   for (let i = 0; i < 30; i++) await new Promise((r) => setTimeout(r, 0));
 

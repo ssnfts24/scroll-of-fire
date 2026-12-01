@@ -33,7 +33,8 @@
   <link rel="stylesheet" href="assets/css/spark-speech.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/spark-goods.css?v=20261129-2">
   <script defer src="assets/js/spark-goods.js?v=20261129-2"></script>
-  <script defer src="assets/js/spark-stall-checkout.js?v=20261129-2"></script>
+  <script defer src="assets/js/spark-goods-shelf-core.js?v=20261201-1"></script>
+  <script defer src="assets/js/spark-stall-checkout.js?v=20261201-1"></script>
   <link rel="stylesheet" href="assets/css/spark-home-world.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/spark-play.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/cartoon-scenes.css?v=20261120-1">
@@ -66,6 +67,7 @@
   <script defer src="assets/js/spark-whole-record-link.js?v=20261127-1"></script>
   <script defer src="assets/js/spark-account.js?v=20261128-1"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
+  <script defer src="assets/js/companions-owned-shelf.js?v=20261201-1"></script>
   <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
 <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
@@ -464,6 +466,17 @@
         </div>
         <h3 style="margin:16px 0 4px">What my Spark carries</h3>
         <div id="spark-whole-carries" class="spark-whole-carries"></div>
+        <!-- What you have: the pictured shelf of the keeper's
+             goods — the goods on this device merged with the
+             goods their account's orders name. Drawn by
+             companions-owned-shelf.js through the shared
+             goods-shelf core; when it stands, the plain
+             THINGS CARRIED lines above yield to its pictured
+             cards (one component, nothing read before lost:
+             each card names the good and how it came). When
+             it cannot stand, this space stays empty and the
+             text list stands whole, exactly as before. -->
+        <div id="what-you-have" class="spark-owned-shelf-wrap"></div>
       </div>
       <h3 id="spark-whole-bring-title" style="margin:12px 0 4px">Bring my Spark</h3>
       <p class="spark-note">

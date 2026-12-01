@@ -79,3 +79,16 @@
 #spark-stall .stall-buy-row .stall-mini-btn { align-self: flex-start; }
 #spark-stall .stall-buy-note { margin: 8px 0 0; line-height: 1.45; }
 #spark-stall .stall-detail-card .stall-buy-row { margin-top: 14px; }
+/* "What you have" — the pictured owned-goods shelf in the
+ * Whole Record section (Stage C): one card per good, its
+ * picture, its name, how it came, and where it stands. */
+#what-you-have .spark-owned-shelf { display: grid; gap: 12px; margin: 10px 0;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+#what-you-have .owned-card { border: 1px solid #2a3342; border-radius: 10px;
+  padding: 10px; text-align: center; }
+#what-you-have .owned-card-art { width: 100%; height: auto; border-radius: 6px; }
+#what-you-have .owned-card-name { margin: 8px 0 2px; font-size: 0.95rem; }
+#what-you-have .owned-card-origin { margin: 2px 0; font-size: 0.78rem;
+  letter-spacing: 0.12em; color: #f3c97a; }
+#what-you-have .owned-card-state { margin: 6px 0 2px; font-weight: 600; }
+#what-you-have .owned-card-put { margin-top: 6px; }

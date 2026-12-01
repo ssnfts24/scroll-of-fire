@@ -87,7 +87,6 @@
   var listEl = document.getElementById("stall-list");
   var tillPrinted = section.querySelector(".stall-till");
 
-  var GOODS_SHELF_KEY = "sof.spark.goods.v1";
   var BASKET_KEY = "sof.spark.basket.v1";
   var EMBERS_KEY = "sof.spark.embers.v1";
   var params = new URLSearchParams(window.location.search);
@@ -113,55 +112,32 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
-  /* ---- the keeper's account session, when signed in ----
-   * The account session the companions/account pages
-   * already hold: SparkAccount.session() when that
-   * client stands on the page, else the same storage
-   * key it holds the session under. Nothing new is
-   * stored here — the stall only reads what the
-   * account pages already keep, and only to offer it
-   * with a checkout so the order can name its keeper. */
+  /* ---- the shared goods-shelf core ----
+   * The session and passport reads, the shelf reads, and
+   * the lineage write itself live in ONE place now —
+   * spark-goods-shelf-core.js, loaded before this script
+   * — shared with the Companions "What you have" shelf
+   * and the shop's Your Shelf, so the write that lands a
+   * bought good on a Spark is the same write everywhere.
+   * Resolved lazily, at the moment of use: if the core
+   * somehow does not stand, the reads answer empty and
+   * the write refuses (the good stays in the basket, to
+   * be written when the page is opened again) — the
+   * stall's own failure shape, never a second logic. */
+  function shelfCore() {
+    return window.SparkGoodsShelfCore || null;
+  }
   function keeperSession() {
-    try {
-      if (window.SparkAccount && typeof window.SparkAccount.session === "function") {
-        return window.SparkAccount.session() || "";
-      }
-      return window.localStorage.getItem("sof.account.session.v1") || "";
-    } catch (e) { return ""; }
+    var core = shelfCore();
+    return core ? core.keeperSession(window) : "";
   }
-
-  /* ---- the keeper's passport, when a record offers one ---- */
   function keeperPassport() {
-    try {
-      var Core = window.SparkCompanion;
-      if (!Core || !Core.passportCodeFor) return "";
-      var raw = window.localStorage.getItem(Core.STORAGE_KEY || "sof.spark.v1");
-      if (!raw) return "";
-      return Core.passportCodeFor(JSON.parse(raw)) || "";
-    } catch (e) { return ""; }
-  }
-
-  /* ---- the provenance shelf: the catalogue's lineage shape ---- */
-  function checksum(text) {
-    var h = 0x811c9dc5;
-    for (var i = 0; i < text.length; i++) {
-      h ^= text.charCodeAt(i);
-      h = (h * 0x01000193) >>> 0;
-    }
-    return ("0000000" + h.toString(36)).slice(-7);
+    var core = shelfCore();
+    return core ? core.keeperPassport(window) : "";
   }
   function readShelf() {
-    try {
-      var raw = window.localStorage.getItem(GOODS_SHELF_KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed : [];
-    } catch (e) { return []; }
-  }
-  function writeShelf(shelf) {
-    try {
-      window.localStorage.setItem(GOODS_SHELF_KEY, JSON.stringify(shelf));
-      return true;
-    } catch (e) { return false; }
+    var core = shelfCore();
+    return core ? core.readShelf(window.localStorage) : [];
   }
   function todayPattern() {
     try {
@@ -173,40 +149,19 @@
     } catch (e) { /* the date is a stamp, never a gate */ }
     return { moon: null, patternDay: null };
   }
-  /* Write one good's provenance onto the shelf. Returns
-   * the entry standing for it, or null when the write
-   * itself failed — the caller names the failure, and
-   * the good stays in the basket to be written later.
-   * A good already standing as purchased (an earlier
-   * partial fulfilment, a redelivered return) counts
-   * as written: fulfilment never duplicates it. */
+  /* Write one good's provenance onto the shelf — the
+   * shared core's lineage write (spark-goods-shelf-core.js),
+   * stamped with today in Living Time as this page reads
+   * it. Returns the entry standing for it, or null when
+   * the write itself failed — the caller names the
+   * failure, and the good stays in the basket to be
+   * written later. A good already standing as purchased
+   * (an earlier partial fulfilment, a redelivered return)
+   * counts as written: fulfilment never duplicates it. */
   function writeProvenance(itemId, row, opts) {
-    opts = opts || {};
-    var shelf = readShelf();
-    for (var j = 0; j < shelf.length; j++) {
-      var standing = shelf[j];
-      if (standing && (standing.itemId || standing.id) === itemId
-          && standing.obtained === "purchased") return standing;
-    }
-    var when = todayPattern();
-    var rarity = (row && row.rarity) || {};
-    var prev = shelf.length ? String(shelf[shelf.length - 1].chainHash || "") : "";
-    var hash = checksum(prev + "|" + itemId + "|" +
-      (opts.sessionId || "") + "|" + (when.patternDay || "") + "|" +
-      (opts.paidWith || "card"));
-    var entry = {
-      itemId: itemId,
-      edition: rarity.edition || "",
-      issuedMoon: typeof rarity.issuedMoon === "number" ? rarity.issuedMoon : null,
-      issuedPatternDay: typeof rarity.issuedPatternDay === "number" ? rarity.issuedPatternDay : null,
-      obtained: "purchased",
-      obtainedPatternDay: when.patternDay,
-      fromWhom: opts.fromWhom || "The Spark Stall — Stripe checkout",
-      chainHash: hash,
-    };
-    if (opts.paidWith) entry.paidWith = opts.paidWith;
-    shelf.push(entry);
-    return writeShelf(shelf) ? entry : null;
+    var core = shelfCore();
+    if (!core) return null;
+    return core.attachGood(window.localStorage, itemId, row, opts, todayPattern());
   }
   function ownedIds() {
     var out = {};

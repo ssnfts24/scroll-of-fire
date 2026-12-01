@@ -94,7 +94,26 @@
     const carries = $("spark-whole-carries");
     if (carries) {
       carries.innerHTML = "";
+      /* When the pictured "What you have" shelf stands
+       * (companions-owned-shelf.js, Stage C), the goods
+       * are shown there as pictured cards — the same
+       * component, not a rival list — so the plain
+       * THINGS CARRIED lines yield to it. Every other
+       * line stands exactly as before; and when the
+       * shelf does not stand, the goods lines stand
+       * here whole, as they always have. */
+      const shelfHost = $("what-you-have");
+      const shelfStands = !!shelfHost &&
+        shelfHost.getAttribute("data-rendered") === "1";
+      let skippingGoods = false;
       for (const line of Whole.carriesLines(rec, Core)) {
+        const isHead = /^(CARDS|THINGS CARRIED|HONOURS|THE CREW|WARDROBE, WORN|VOICE)$/.test(line);
+        if (line === "THINGS CARRIED" && shelfStands) {
+          skippingGoods = true;
+          continue;
+        }
+        if (skippingGoods && !isHead) continue;
+        skippingGoods = false;
         const p = document.createElement("p");
         p.textContent = line;
         if (/^(CARDS|THINGS CARRIED|HONOURS|WARDROBE, WORN|VOICE)$/.test(line)) {
@@ -251,6 +270,11 @@
     const no = $("spark-whole-no");
     if (no) no.addEventListener("click", notNow);
   }
+
+  /* The pictured goods shelf redraws this view after it
+   * stands a bought good on the Spark, so the code and
+   * the carries list answer the same shelf at once. */
+  window.SparkWholeLink = { redraw: drawWhole };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", start);
