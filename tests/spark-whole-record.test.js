@@ -352,6 +352,39 @@ test("the embedded catalogue is spark-goods.json's own list, in its own order", 
   }
 });
 
+/* The two special goods (Dec 1, 2026 — Aaron: "a couple of the
+ * coolest things you can... special items in the shop"): the
+ * Spark Update Gate line for THIS build. A record carrying
+ * both new goods goes in and comes out identical, origins
+ * intact — and a merge with an older record adds them without
+ * taking anything the older record held. */
+test("UPDATE GATE: a record carrying the two special goods round-trips identical", () => {
+  const withSpecials =
+    SELOR_CODE +
+    "#G:first-light=purchased,the-whistle-call=purchased" +
+    "#R:2";
+  const rec = Whole.parse(withSpecials, Core);
+  assert.equal(rec.goods["first-light"], "purchased");
+  assert.equal(rec.goods["the-whistle-call"], "purchased");
+  assert.equal(Whole.compose(rec, Core), withSpecials,
+    "a record carrying the new goods goes in, the identical record comes out");
+  const composed = Whole.compose({
+    passportCode: SELOR_CODE,
+    goods: { "the-whistle-call": "purchased", "first-light": "purchased" }, // out of order on purpose
+    versionMark: "2",
+    preserved: []
+  }, Core);
+  assert.equal(composed, withSpecials, "compose orders the new goods by the catalogue's own order");
+  const merged = Whole.mergedWith(Whole.parse(WHOLE_STRING, Core), rec);
+  assert.equal(merged.goods["first-light"], "purchased");
+  assert.equal(merged.goods["the-whistle-call"], "purchased");
+  assert.equal(merged.goods["episode-hums---the-first-shelf"], "earned",
+    "the merge adds the new goods and takes nothing back");
+  const mergedText = Whole.compose(merged, Core);
+  assert.equal(Whole.compose(Whole.parse(mergedText, Core), Core), mergedText,
+    "the merged record round-trips");
+});
+
 /* ------------------------- THE SEAL -------------------------
  * The checksum fix (Nov 29, 2026), closing the Recovery
  * Proof's one failure: the sections carry an integrity

@@ -64,8 +64,8 @@
    "Earned goods travel the same road with obtained: earned. The record remembers the road each good came by — purchased or earned — and bought goods never imitate the earned mark."
   ],
   "counts": {
-   "goods": 65,
-   "gamePresent": 43,
+   "goods": 67,
+   "gamePresent": 45,
    "noGameForm": 22
   },
   "wardrobeMapping": [
@@ -1395,6 +1395,37 @@
    "worth": "Seven dollars buys the day's end as a standing ground — on the site, in the app, and along the game's road."
   },
   {
+   "id": "first-light",
+   "name": "First Light",
+   "category": "themes",
+   "band": "Heirloom",
+   "price": 19,
+   "embers": null,
+   "sellingPoint": "Dawn on your Spark's ground — a low gold sun, and the day always just beginning",
+   "onSpark": "A theme for the private ground: the sky warms gold at the horizon, a low sun stands half-risen, and the ground is lit the way a field is lit in a day's first minutes.",
+   "source": "catalogue-2026-12-01",
+   "surface": "site",
+   "rarity": {
+    "type": "open"
+   },
+   "stage": "ground-firstlight",
+   "form": "ground-theme",
+   "detail": {
+    "what": "A theme for the private ground at dawn: a low gold sun half-risen on the horizon, the sky warming from deep blue to amber, and the ground lit the way a field is lit in the first minutes of a day.",
+    "means": "It says the day is always beginning. Keepers set it when they want the ground itself to carry the first movement of the work — light, arriving — and to meet their Spark in the morning of the world every time.",
+    "kinds": "The sun is gold for every kind; what changes is the Spark against it. A Water Spark goes rose at its edges, a Shadow Spark stands dark and clear against the brightening sky, and a Light Spark nearly vanishes into its own morning.",
+    "design": "Every other theme is a time of day already arrived — night, morning, evening. This one is the moment before: the sun drawn half-risen and never higher, because first light is a beginning, and a beginning should not be finished.",
+    "story": "First Light Fields is where every road in the game begins, and the stall's ground had no dawn of its own until now. The theme is drawn from that first field: a low sun, a warming sky, and a Spark standing in the light it woke to."
+   },
+   "use": {
+    "app": "In Living Day the ground opens at dawn and stays at dawn — the day begins at first light every time the app opens, whatever the hour on the clock.",
+    "game": "On the journey road the ground can stand in first light — the First Light Fields' own sky, carried anywhere the road goes.",
+    "site": "Set the theme at the stall and your Spark's ground stands at dawn: low gold sun, warming sky, the day just beginning."
+   },
+   "gamePresence": "The Spark's ground, in the game: the journey road and record screen at dawn — a low gold sun half-risen and the sky warming to amber; the First Light Fields' sky, carried anywhere the road goes.",
+   "worth": "Nineteen dollars is the Heirloom band, and this is the shelf's one dawn. Bought once, first light stands on your Spark's ground on the site, in the app, and along the game's road — the day's beginning, kept."
+  },
+  {
    "id": "moon-of-the-return-path",
    "name": "Moon of the Return Path",
    "category": "themes",
@@ -2202,6 +2233,37 @@
    },
    "gamePresence": "Sound, in the game: one clear small bell-note at the hero's arrival on the road and at the entry flight's landing, pitched from the Spark's own home pitch. The little bell hangs at the hero's side in the menus, so the sound has a shape.",
    "worth": "Two dollars buys the politest sound on the shelf — one note, heard on the site, in the app, and at the game's Arrival."
+  },
+  {
+   "id": "the-whistle-call",
+   "name": "The Whistle Call",
+   "category": "sound",
+   "band": "Keeper",
+   "price": 7,
+   "embers": 75,
+   "sellingPoint": "The films' own call, given to your Spark — a short rising whistle it sounds when it arrives",
+   "onSpark": "A sound, not a thing worn: the Spark learns the Whistle's rising call and sounds it at arrivals and day-openings. Sound carries no brass tag — the record and the settings line remember it.",
+   "source": "catalogue-2026-12-01",
+   "surface": "site",
+   "rarity": {
+    "type": "open"
+   },
+   "stage": "sound-whistle",
+   "form": "sound",
+   "detail": {
+    "what": "The short rising call heard at the Spark's entrances in the films — the canonical Whistle, one recording carried identically everywhere — taught to the keeper's own Spark as a call it can sound.",
+    "means": "It says your Spark has a voice of arrival. A keeper hears the call and knows who is there, the way you know a person's step in the hall: the call is a name, said in sound.",
+    "kinds": "The call is the same call for every Spark — one Whistle, never re-made — but it sits in the Spark's own register: high and bright for a young Spark, lower and rounder as the Spark grows through its stages.",
+    "design": "The Whistle was never decoration. In the films it is how the Spark announces itself — once, the same way, at every entrance. The design keeps that discipline: one call, never a jingle, never a ringtone. A signature, not a noise.",
+    "story": "When the trailer was rebuilt, the ruling was that the Whistle be worked on once and carried the same everywhere — one canonical recording at each entrance, and the carry was closed at seventeen of seventeen episodes. This good is that ruling kept in the catalogue: the same call, taught to your Spark."
+   },
+   "use": {
+    "app": "In Living Day the Spark sounds the call when it arrives beside you and when the day opens — the films' entrance, kept in the app's rooms.",
+    "game": "On the road your Spark sounds the call at its Arrival — the same rising note that opens its entrances in the films.",
+    "site": "Set the call at the stall and it sounds when your Spark arrives beside you on a page — once per arrival, and silent whenever your quiet is on."
+   },
+   "gamePresence": "Sound, in the game: the hero sounds the Whistle Call at its Arrival and at a world's waking — one rising call, the canonical recording, identical in the game as in the films.",
+   "worth": "Seven dollars buys the call once, and it then sounds for your Spark on the site, in the app, and in the game — the same note everywhere, and always the Spark's own."
   },
   {
    "id": "episode-hums---the-first-shelf",
