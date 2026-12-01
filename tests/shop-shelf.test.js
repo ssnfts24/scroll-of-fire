@@ -11,8 +11,8 @@
  * word and not sold anywhere — and since the redesign it
  * carries no price on this page, held meaning held; the
  * Spark goods shelf shows the whole standing catalogue —
- * all 65 goods at the set band prices, the First Shelf's
- * 21 in full and the rest by name and band — with no buy
+ * all 67 goods at the set band prices, the First Shelf's
+ * 22 in full and the rest by name and band — with no buy
  * control anywhere on the shelf itself (the basket stands
  * at the Stall, beside the keeper's Spark) and no buy
  * control anywhere on the page but the standard shelf
@@ -45,14 +45,14 @@ test("the book stands held, not for sale — and carries no price here", () => {
   assert.ok(!/data-shop-item/.test(card), "no buy control in the Scribe card");
 });
 
-test("the goods shelf shows the whole catalogue: 21 in full, the rest by name and band", () => {
+test("the goods shelf shows the whole catalogue: 22 in full, the rest by name and band", () => {
   // The shelf slice runs from the shelf to the clothing
   // section that follows it in the redesigned programme.
   const shelf = shop.slice(shop.indexOf('id="spark-goods-shelf"'), shop.indexOf('id="clothing-merch"'));
   const cards = shelf.match(/class="good-card"/g) || [];
-  assert.equal(cards.length, 21);
+  assert.equal(cards.length, 22);
   const rows = shelf.match(/<li>\s*<span>/g) || [];
-  assert.equal(rows.length, 44);
+  assert.equal(rows.length, 45);
   for (const item of goodsData.items) {
     const shown = item.name.replace(/&/g, "&amp;");
     assert.ok(shelf.includes(shown), `good shown on the shelf: ${item.name}`);
