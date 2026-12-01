@@ -2,6 +2,14 @@
  {
   "date": "2026-11-30",
   "type": "Site",
+  "title": "The till's second lock is opened, and checkout steps clear",
+  "summary": "The till had a second lock, and it showed itself only when the first was opened. Once the checkout spoke the accepted word for the ways a keeper may pay, Stripe answered with a plainer refusal: those ways may not be named on a checkout while the account's managed payments stand over it, and managed payments stand on by default. This site was not built on managed payments — it keeps its own till, its own record, and its own word for what a sale is. So the three roads that open a checkout — the Stall's basket, the shop's single goods, and the door's tiers — now say one more true thing of every checkout they open: managed payments are off for this session, and the keeper's two ways to pay stand exactly as they always have, card and Cash App Pay. Nothing on the account was changed to earn this: no Dashboard setting was touched, no price moved, no key turned. A second guard stands in the tests beside the first — a checkout that names its ways to pay without stepping clear of managed payments now fails the suite before the site can. The proof that remains is the plainest one, and it is a keeper's to watch: a real checkout, opened and paid, on the live site.",
+  "url": "./shop.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-30",
+  "type": "Site",
   "title": "The till speaks Stripe's new language, and checkout opens again",
   "summary": "The till is open again. It had not failed for anything a keeper did, or for anything the account lacked — the account stood live and whole, with card and Cash App Pay both on. Stripe had retired a word: the name the checkout used, to say which ways a keeper may pay, is no longer accepted by Stripe's current road, and every checkout the site tried to open was refused at that first word, before any price or card was ever reached. The three roads that open a checkout — the Stall's basket, the shop's single goods, and the door's tiers — speak the accepted word now, and they still ask for exactly the same two ways to pay and nothing else: card, and Cash App Pay. No price changed, no key changed, and nothing on the account itself was touched. A guard stands in the tests from today: if the retired word ever rides a checkout request again, the suite fails before the site can.",
   "url": "./shop.html",
