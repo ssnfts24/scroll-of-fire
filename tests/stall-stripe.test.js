@@ -181,6 +181,10 @@ test("a session payload is built for every priced good, amounts exact", () => {
     assert.equal(form.get("mode"), "payment");
     assert.equal(form.get("allowed_payment_method_types[0]"), "card");
     assert.equal(form.get("allowed_payment_method_types[1]"), "cashapp");
+    /* Second lock (Nov 30, 2026): Managed Payments stands on by
+     * default on the account and refuses allowed_payment_method_types
+     * — every session opts out of it per-request. */
+    assert.equal(form.get("managed_payments[enabled]"), "false");
     /* Regression pin (Nov 30, 2026): no removed payment_method_types
      * parameter may ride the create request — Stripe refuses it. */
     assert.equal(form.get("payment_method_types[0]"), null);
