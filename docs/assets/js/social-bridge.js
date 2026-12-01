@@ -37,12 +37,19 @@
   const VERSION = "social-bridge/1.0.0";
 
   /* Aaron's own public profiles, exactly as linked from the Follow
-   * section of docs/about-aaron.html (checked Nov 19, 2026). */
+   * section of docs/about-aaron.html. Corrected Dec 1, 2026
+   * (Everything, One Door round): YouTube points at the Scroll of
+   * Fire channel — @The-Codex-Of-Reality, Aaron's settled channel
+   * (his ruling, Nov 30, 2026) — not the small second channel;
+   * TikTok, Threads, and the Pattern Keepers group are doors now. */
   const FOLLOW = Object.freeze([
     { label: "Instagram", href: "https://www.instagram.com/theremnentrising" },
     { label: "Facebook", href: "https://www.facebook.com/share/1GAyMTSX2g/" },
+    { label: "Pattern Keepers", href: "https://www.facebook.com/groups/2704442666569712" },
     { label: "X", href: "https://x.com/SS_NFTs" },
-    { label: "YouTube", href: "https://www.youtube.com/@aaronlaird1036" },
+    { label: "YouTube", href: "https://www.youtube.com/@The-Codex-Of-Reality" },
+    { label: "TikTok", href: "https://www.tiktok.com/@aaron.laird3" },
+    { label: "Threads", href: "https://www.threads.net/@theremnentrising" },
     { label: "All links", href: "https://linktr.ee/AaronPaulLairdScrollOfFire" }
   ]);
 

@@ -23,7 +23,7 @@ Read the Scroll, search its text, study Hebrew roots and follow Genesis 1–50.
 - **Exodus Restored** — Source only; Root-level restored Exodus text, published through the Downloads catalog.
 - **Walking the Long Line — Genesis 5** — Live; Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.
 
-### Living Time and Observatory (14 catalog entries)
+### Living Time and Observatory (15 catalog entries)
 
 The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 
@@ -41,6 +41,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **Read Your Own Day** — Live; Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it — with your own hands, in a few minutes.
 - **The Episode Library** — Live; Every film of the Traveller's Road gathered in one room and playable where it stands: the vision trailer as its opening feature, the episodes in walking order or by land and series, a keeper's place kept on their own device by the same watch record the story's pages keep, and the planned and scripted episodes shown honestly apart.
 - **Aiyana's World** — Live; Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad — all kept only on the visitor's own device — and a story corner where additions wait for her yes before they can appear.
+- **Everything — One Door** — Live; Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.
 
 ### Systems and Living Technology (18 catalog entries)
 
@@ -117,9 +118,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **215**.
-- Total master-inventory records: **520**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **81**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **216**.
+- Total master-inventory records: **521**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **82**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -135,7 +136,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 66
-- HTML pages: 215
+- HTML pages: 216
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 10

@@ -23,7 +23,7 @@
     },
     {
       "path": "docs/about-aaron.html",
-      "sha256": "af379cb5185ed9d36b2b5cb826f8965c3a85d8ba888b32adc5949347c4f2070f",
+      "sha256": "23fc23439a181fdeda928c2eeb9873fd5c11d4f80ec428d54d4cba81a004e201",
       "publicUrl": "https://codexofreality.org/about-aaron.html",
       "status": "operational"
     },
@@ -407,7 +407,7 @@
     },
     {
       "path": "docs/assets/css/shop.css",
-      "sha256": "a8758f7ed82406916189afba88e58a1b9281ed0217811a4fa99a4c11a65f88e2",
+      "sha256": "cf556c168bf75334992460d9fdf1ab98fea2e12c29d296ed3f739aabc42bf862",
       "publicUrl": "https://codexofreality.org/assets/css/shop.css",
       "status": "operational"
     },
@@ -695,7 +695,7 @@
     },
     {
       "path": "docs/assets/data/codex-story.json",
-      "sha256": "391d0eb4452811448ee1873c1afcea9b8f769e798e37e3adad7ef068a29cf313",
+      "sha256": "ccccfdd19a3370478a12ca9cf46bf4d6c0b298312e181fce380014bb5b4ae731",
       "publicUrl": "https://codexofreality.org/assets/data/codex-story.json",
       "status": "operational"
     },
@@ -719,7 +719,7 @@
     },
     {
       "path": "docs/assets/data/downloads-archive.html",
-      "sha256": "ba83ae32318d8dd4fb2b0596efdca9b3eda392d81a8b9593f7eb004c926e360e",
+      "sha256": "1ba274ebd5caec34076b66f235e6bd8746ba6f71ecbbc8ada4aa89082579dd56",
       "publicUrl": "https://codexofreality.org/assets/data/downloads-archive.html",
       "status": "operational"
     },
@@ -743,7 +743,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "a1111713a74687e70cd129851825dd933bfead2239623a4e5d2f8f6d2667160d",
+      "sha256": "2bbd282bacf31d8183d53a960dae4925c448c8b3b6524d32e13989dd262653c9",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -767,7 +767,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "d5c78463119dc1d223ccffc7c575bca886531452799727613bcb4e03daf60e10",
+      "sha256": "ac16c963586245538e9d8419b0b370c5be9c417d488a091ea92a638fe36a372c",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -1930,6 +1930,450 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/img/shop/goods/brightenings---the-first-set.svg",
+      "sha256": "0f0285ce3dab209e3d6534ad84f618d9a4b514ab67096d548fd6fdcbe3be4fb4",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/brightenings---the-first-set.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/chime-set---hearth-and-copper.svg",
+      "sha256": "82cc8eeaeb7a6b1429185ec6fefed89d7258c63693d5b6f84b42d74453920755",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/chime-set---hearth-and-copper.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/chime-set---the-moon-tones.svg",
+      "sha256": "3a22683b00c032bc3bd068b705bce62ceac9ab21158231355d90f8a49d7bb963",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/chime-set---the-moon-tones.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/codex-glyph-stickers.svg",
+      "sha256": "6fb4e94c8c959982124312da9ff3d80bd4c5e5c08e1cda2cee866ffd853a2163",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/codex-glyph-stickers.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/comet-tail.svg",
+      "sha256": "deeeaeb5b966c8500a75bf9b34f7c56ee05cf64673b7d00581057796037b8ebb",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/comet-tail.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/comet-trail---spark!.svg",
+      "sha256": "fdf868b0a0aded2d6860bf6c7239ca8809daae6cc71291d987744170c478c0f9",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/comet-trail---spark!.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/ember-motes.svg",
+      "sha256": "05a5c31a86db6f1b1c33fa900d6dba305ac3dec36e253056a811069c2400a936",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/ember-motes.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/episode-hums---the-first-shelf.svg",
+      "sha256": "4b8f7c236f1984bbee2ea5b52506cb932af07068c847f43051a6a8a46154187b",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/episode-hums---the-first-shelf.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/firefly-scatter.svg",
+      "sha256": "547f2eb45bdd11f83510eff1cb297ce821661766144c6a3a8a446e150dfefa29",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/firefly-scatter.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/floating-isles-theme---spark!.svg",
+      "sha256": "85ad1a67050c689c57321857ded9f815c453efe168e97a2222bf55bcc908e76b",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/floating-isles-theme---spark!.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/game-expressions---spark!.svg",
+      "sha256": "413a3f0d86b05a4cd8fc0fdef2d656d7376a42ac1ead1d30a0b880cc5a1ef6fe",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/game-expressions---spark!.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/garden-morning.svg",
+      "sha256": "40713af9ae9b7959de03da398d21f5a85c3b6bd08007a97aec282d9217fdf0a7",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/garden-morning.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/hearth-evening.svg",
+      "sha256": "7ac82cba6e12dcba4769977e88e57b14c5ddaed17768afda7c9913adff9bf18a",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/hearth-evening.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/moon-of-the-return-path.svg",
+      "sha256": "300e6f005a4af7b80fd5768c523b32b52eb89f34c9ae812370a131115f8abdf4",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/moon-of-the-return-path.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/moonlit-wake.svg",
+      "sha256": "f00e9fbaec78f92e799d97a11719082da11c400c5f7ac4c8109faffb00e366ec",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/moonlit-wake.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/moons-and-days-stickers.svg",
+      "sha256": "d8e1873578f3b64f83b36d2b3fda0315fd58d9b5b3f88a89ed13a70ab686fd28",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/moons-and-days-stickers.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/observatory-night.svg",
+      "sha256": "1474146e074fe1fed3e72fe7b7aa6b871013f1c0ece1888c41498fe09d8b56e2",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/observatory-night.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/path-stones-set-of-seven.svg",
+      "sha256": "3ea5c67a2150c4128687aa6cefd9c0d5211b04975ee86aadd4bbe2bb9d8e31af",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/path-stones-set-of-seven.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/petal-drift.svg",
+      "sha256": "3b54b29b4eb968471f7d5c0874018e01bb28a098025b75deca0394f6edb28ff4",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/petal-drift.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/quiet-manners.svg",
+      "sha256": "30d7fe82ca7d77eb1880e74b77ce428d44f21ee889a32fa2e69870607ceab6e8",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/quiet-manners.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/ripple-step.svg",
+      "sha256": "ac20946dcd64689638ba7baf919f05c0bc00dc734f04e16d40d83f5a95836513",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/ripple-step.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/season-motes.svg",
+      "sha256": "6bd3a267829289d462f65f3f62c563dbe49e36396d26377119d9d716d083112e",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/season-motes.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/sparklight-emoji.svg",
+      "sha256": "afffdf468246bba53f4b8113a5e0dc18352762e2eacb4787d56ce95544781a6c",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/sparklight-emoji.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-arrival-bell.svg",
+      "sha256": "9a36bbb2d299d1c1c0b69ec6225038413a1485391df34909a67bd1c025b8ca9f",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-arrival-bell.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-astrolabe-charm.svg",
+      "sha256": "8289385dd89438090f2501ca399d1ae649217bfce6efd14d44c9b64eef076ee3",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-astrolabe-charm.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-celebration-set.svg",
+      "sha256": "3e793bd592966fe410102de2bff9d0aa680dd0f99d25953c9e761220c10d7dfa",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-celebration-set.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-chronicle-shelf.svg",
+      "sha256": "05176da3a0d537a1203aabafa453f9f60c41adbb74607cac27077eb60d8c6a40",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-chronicle-shelf.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-clearing-lamp.svg",
+      "sha256": "e37ffbac64a4206ad034ca7b8ec6674df660cd14957dec1eaa38ea3e6aac19e5",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-clearing-lamp.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-cloak-clasp-of-the-road.svg",
+      "sha256": "9f6f3410d253868ba63f14a663de93f3a74e8202d6361ca447ddd19505af2310",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-cloak-clasp-of-the-road.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-ember-circlet.svg",
+      "sha256": "cf92a75a998fa5cf3d0ee21616adc877f1ed82863871d6231aaf79a1d346f53f",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-ember-circlet.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-garden-gate.svg",
+      "sha256": "6403bd4a4043cccdd92a63ab7eb7c5072672b2b671bf4c906967f0add6a5ed30",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-garden-gate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-hearth-ring.svg",
+      "sha256": "f26a11edc0970113f2a735195c2ec1a3df75ae89a4817e3198500e35365d8b9f",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-hearth-ring.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-hearth-wrap.svg",
+      "sha256": "2bb4cd8fe11caca1e686a9cfc778b8d040e1f67256419a6fa68a1e7d3db737ea",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-hearth-wrap.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-hum-rail.svg",
+      "sha256": "dc120542f815816922a2afda764250606741e9ecae8e7862de04155deb86feb8",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-hum-rail.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-keepers-bench.svg",
+      "sha256": "59772f39193bc7e2fddb79f3ac91444dc9fe78dd4454c587a560d7931b77ebd1",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-keepers-bench.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-key-of-the-thirteenth-door.svg",
+      "sha256": "e63e3014304e84a8998c26f2e556c891426220a87e4d6013d788e685d7a4c919",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-key-of-the-thirteenth-door.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-kind-scarf.svg",
+      "sha256": "f8b2ad4cd5d1e6a5675f59eaee4e2f4dea287dff00a1ae361eb19105515e30df",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-kind-scarf.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-long-ribbon.svg",
+      "sha256": "b11e1dd40fd9489e99e5dced2177b506935d04487fe81f34890ea6d98bfbd7a7",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-long-ribbon.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-moon-hum-repertoire.svg",
+      "sha256": "f61916ecb6cf30101ac324a8dc0f6fbec11a22f997cfebbad1b16c8f088b078f",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-moon-hum-repertoire.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-moon-phase-band.svg",
+      "sha256": "6ef321397f3dcc1a1dbfad17a1c451e82d4ebfca6d0d7c8bd8e573d4c05ca7bc",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-moon-phase-band.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-north-bead.svg",
+      "sha256": "b54f5c02899b9c2a132ee91657ba35545c6f496d0e1d1222cc73257bafb9aa96",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-north-bead.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-path-lanterns-set-of-three.svg",
+      "sha256": "1f3653cee77b929c34a158becb924a3b08e4a10d1296a37534bf5774d70b3e81",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-path-lanterns-set-of-three.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-petal-wrap.svg",
+      "sha256": "b270917740a252d7dfda2a87735ff43d50e5328d54de63fc22f2d489e9a9c72d",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-petal-wrap.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-rain-barrel-and-dipper.svg",
+      "sha256": "590fcb67f96698936094c0292fd184dc37a9a6c3e43084041c5391281574ecd4",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-rain-barrel-and-dipper.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-reading-stone.svg",
+      "sha256": "4415c792fb0747559f3c2934191c6e5d2d09aff7e9b75bfd36a791a9951db2b7",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-reading-stone.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-resting-hammock.svg",
+      "sha256": "8d1fe620935cee59a83b7217f975ff171efa9de75333f5b69c936ee86db7d9db",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-resting-hammock.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-return-path-wrap.svg",
+      "sha256": "16df5a5266a007eb2224c467fbc5a770c59f939ded96ff08286ffad65be69019",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-return-path-wrap.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-ribbon-of-the-day-out-of-time.svg",
+      "sha256": "b2ae18a4d29d963b10b747c4240767ec681a5cb934c40d88b6f3137327bff7f3",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-ribbon-of-the-day-out-of-time.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-road-stickers.svg",
+      "sha256": "c5c2b481132a989683c26701e9d4e7f46861f951d671dac143877e24dd1e36f1",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-road-stickers.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-round-fountain.svg",
+      "sha256": "46f4ae6ad59b5e6d65370127d3fd0db8ea9819dfc620a549847faf87106a890c",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-round-fountain.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-scroll-case.svg",
+      "sha256": "743181cbab0db990106d68b513a43cad67b31f74e7e7b82c2818a00de8a507aa",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-scroll-case.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-seed-pouch.svg",
+      "sha256": "e95d98c520d3ec26c2a78b835e35ea016e6300b8d34f9d0ebc3122c5c9e30070",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-seed-pouch.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-startle-set.svg",
+      "sha256": "750f507b42a3787a06fe644ed70f0d2eecc5cbab7c558cf3f2be0296e4a1d042",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-startle-set.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-stepping-bridge.svg",
+      "sha256": "2c8fadff3c9a6ed079abfbd0fdf073d707b40904fd32afd14fd5b166219cee69",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-stepping-bridge.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-storm-wrap.svg",
+      "sha256": "e638d5854fd71745d912128c25afed77c586c06b2f9453d0bc6d976c5f318df9",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-storm-wrap.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-threshold-stone.svg",
+      "sha256": "4d2fdc1210aec9445d6f29614bc782cacc23e25eabf46202050d4bf44e0a3e81",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-threshold-stone.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-token-shelf.svg",
+      "sha256": "d16c3d846e13828621f65bae240ee58bdf6b89fba4204c05872647d98256fb31",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-token-shelf.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-travellers-satchel.svg",
+      "sha256": "07e4e621fc57158843f8841a667703b80c516672a55033fdc642b19b37e7ccf1",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-travellers-satchel.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-veil-of-quiet-hours.svg",
+      "sha256": "a5893f4ce9432cb521c789f0aad3e2d6d9a90451ab83d114f941b51b2cd36f1e",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-veil-of-quiet-hours.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-vine-pergola.svg",
+      "sha256": "a244a8ce1807d677b78d11395a23c70414342f7cb9c9dd8e81bc625ae8f5fa58",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-vine-pergola.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-wake-wrap---spark!.svg",
+      "sha256": "fb653c5842c6c878a95bbf8abeb7840323cd4c16fda893f613b9b63607b0bb3d",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-wake-wrap---spark!.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-wayfarers-lantern.svg",
+      "sha256": "8936c4e4dc95307171b43a2de14c96f27ecf97ed5573f6607a6555a8802e3857",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-wayfarers-lantern.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/the-young-orchard-tree.svg",
+      "sha256": "ede399a68388b63a686dd1c00b178cc05147a7daa55697ddff80e47f264bc9b5",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/the-young-orchard-tree.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/victory-brightening---spark!.svg",
+      "sha256": "9395f067ba55acee192d0e2903ae078ab3d3b4859ed218ba0a6d411714d5932d",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/victory-brightening---spark!.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/your-spark-in-stickers.svg",
+      "sha256": "b35bd152c8a391814fc704da89e74db54a8bdecd5d39553bec868dddbe3e72a6",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/your-spark-in-stickers.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/merch-hoodie-five-steps.jpg",
+      "sha256": "b527fb3bbd35e77efaa459d95f6b3d1daa13e60fb85eefad7260eba7194f1fd8",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/merch-hoodie-five-steps.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/merch-mug-resonance.jpg",
+      "sha256": "2758ec9d1fe99022e3d749bbcecd362fe6d27355258859def4771cec94753600",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/merch-mug-resonance.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/merch-poster-pattern-year.jpg",
+      "sha256": "2a9239ae9a2f49ef788c4f64afee8c89e3f200f693c90ddd76a662bc98500a03",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/merch-poster-pattern-year.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/tee-01-living-equation.jpg",
+      "sha256": "94b0379290870f233f0513fda0bab2caec34cae4e34e07fd01484fc4aadf4025",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/tee-01-living-equation.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/tee-02-resonance.jpg",
+      "sha256": "660552d09a5e75116daee6088d0813e290a9607c879013602e20c180234abe53",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/tee-02-resonance.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/tee-03-sphere-wheel.jpg",
+      "sha256": "1bffe81aa709776f9a3e50a8867a4f977141a9a6c32e74c1b30acd1d577d426e",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/tee-03-sphere-wheel.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/tee-04-scroll-of-fire.jpg",
+      "sha256": "85336ff1490f527dfb41a3f050cfd6b6d8fad806a2fa450f07ad895808fbcbd9",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/tee-04-scroll-of-fire.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/tee-05-scribe-of-circuits.jpg",
+      "sha256": "f60729fdaae30406365ca61486a03cff835db8566f97649fca7a6b288f9a4dfa",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/tee-05-scribe-of-circuits.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/tee-06-pattern-day.jpg",
+      "sha256": "af7d5230203ced7c7d5837e7e45bf0915c6cf387b1dab2ea973a3028b58df494",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/tee-06-pattern-day.jpg",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/img/sphere/sphere-portrait.webp",
       "sha256": "9bce7a0401809959a7918494f474032e584eb07a299cab939b303d0b4c8a0979",
       "publicUrl": "https://codexofreality.org/assets/img/sphere/sphere-portrait.webp",
@@ -2902,6 +3346,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/shop-chips.js",
+      "sha256": "edeec50c8276fb14bbe501204d6a11ea0621d5cf0f95d5681e39a0eb665f152d",
+      "publicUrl": "https://codexofreality.org/assets/js/shop-chips.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/shop-runs.js",
       "sha256": "f95a9186d953361e2aba22666eca48da64e9f1c4f1b3f310ab589b2cb3e004a5",
       "publicUrl": "https://codexofreality.org/assets/js/shop-runs.js",
@@ -2945,7 +3395,7 @@
     },
     {
       "path": "docs/assets/js/social-bridge.js",
-      "sha256": "cd8dddc6634b3ca7c4fd73ba82bb0ee1527a9212f2f4b2ee9d4c0d87f26fdf01",
+      "sha256": "f8686c7c74d82ec7ca5a21f28f6393a45665b68d369ad0f7a9164c12155f0536",
       "publicUrl": "https://codexofreality.org/assets/js/social-bridge.js",
       "status": "operational"
     },
@@ -3065,7 +3515,7 @@
     },
     {
       "path": "docs/assets/js/spark-knowledge.js",
-      "sha256": "122eba95976a88b34df5e0a68511455cfb3a9146743e4aeb5684a5752af3126d",
+      "sha256": "11ffa3c2cb9507750ab74809cf008f88eace9f948203b69ace19226ad99c433d",
       "publicUrl": "https://codexofreality.org/assets/js/spark-knowledge.js",
       "status": "operational"
     },
@@ -3107,7 +3557,7 @@
     },
     {
       "path": "docs/assets/js/spark-relations.js",
-      "sha256": "0017020e43f85c9a0143cd72b34436cd3dc87619d09341e36c4df7a0a818b40a",
+      "sha256": "e818282907315109ee8b0b95f9481118f85a1cb4cfd8d6f2d27f68a7e5588262",
       "publicUrl": "https://codexofreality.org/assets/js/spark-relations.js",
       "status": "operational"
     },
@@ -3629,7 +4079,7 @@
     },
     {
       "path": "docs/assets/js/world-lands.js",
-      "sha256": "f5b7326dd7f1d23058fbe0e42b6c91164e6e4c1100417d683c628eed22a188a4",
+      "sha256": "528e8e2886d65c7232b79bc9a84b083513354560815da80d5489207722964337",
       "publicUrl": "https://codexofreality.org/assets/js/world-lands.js",
       "status": "operational"
     },
@@ -4739,7 +5189,7 @@
     },
     {
       "path": "docs/assets/search/atlas.json",
-      "sha256": "2661a283cd8eed0de9b253c61dd7840ce8b49e56edd3aa5627d17ad75acd5bc4",
+      "sha256": "c19f961d2a6638c4ca319dd0674fe56775bb26d2d3fd9931360dcab5cfcd6294",
       "publicUrl": "https://codexofreality.org/assets/search/atlas.json",
       "status": "operational"
     },
@@ -4757,13 +5207,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "4bbd780ddc9c3cc6cf7300af65ec5554bfefa923d870637af5ed6224d307d51d",
+      "sha256": "e372be1bac1cf63774225611a89bc47462717b9baec205a2ac670997e9ee88a5",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "4bb454774fb07a6ffc3ae51211e887c8c9b103e94787a4f3fd61cfaf198e7151",
+      "sha256": "1e1adae47c700b330e0aaf8a60c17c27542e2cc454c24b699b4bbf6a739a032d",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -4823,7 +5273,7 @@
     },
     {
       "path": "docs/codex-atlas.html",
-      "sha256": "e0e06e6a4f958127568ba846ae2e8876661dbfa96a45de4c604c2a587781f148",
+      "sha256": "61dd7a727a46e4ce1cf823dc67af4a3ebaebfeb0ac0c34d5834997316df26804",
       "publicUrl": "https://codexofreality.org/codex-atlas.html",
       "status": "operational"
     },
@@ -4877,19 +5327,19 @@
     },
     {
       "path": "docs/data/site-catalog.json",
-      "sha256": "1c6565e4ee49afb4780c696d2f11e4ff089e96bf26bfb2f8c844a8e85dd2f0c3",
+      "sha256": "51f6851df5d5b137ed40a49af505ff49665004664b6f02ee53cf5a0d7def136a",
       "publicUrl": "https://codexofreality.org/data/site-catalog.json",
       "status": "operational"
     },
     {
       "path": "docs/downloads.html",
-      "sha256": "cd5887eb17f9e1caec1dea921682214bd409e4ff388d104f471d886180478be9",
+      "sha256": "66af9b60e73aa1072db5e814e4862610e479bf1cd5c5abfd302e817d0a71b078",
       "publicUrl": "https://codexofreality.org/downloads.html",
       "status": "operational"
     },
     {
       "path": "docs/episodes.html",
-      "sha256": "cb2086df6a893453a54a397c19da83c002a26b42523dcf6e5f5ff1d2e3256dcd",
+      "sha256": "e0586ec5b6a352701011be67e7f8203ae2ac2ace850503c7c36abfd78313005b",
       "publicUrl": "https://codexofreality.org/episodes.html",
       "status": "operational"
     },
@@ -4903,6 +5353,12 @@
       "path": "docs/ethics.html",
       "sha256": "2e270b64adf415911f81b352b79d63e985597faaeac6d9375dd973732b7a036b",
       "publicUrl": "https://codexofreality.org/ethics.html",
+      "status": "operational"
+    },
+    {
+      "path": "docs/everything.html",
+      "sha256": "c12194dad36bf06311073e53a225176798fd0cca8a5298190c1df438b364bd63",
+      "publicUrl": "https://codexofreality.org/everything.html",
       "status": "operational"
     },
     {
@@ -4955,13 +5411,13 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "2a2ff6ec703491187788345c746518e737281d8c994b2a83d7abc45b38055fa6",
+      "sha256": "73d73316e9572c23939d0bd213a6d71853a2687a1b213e43f13fc3416b604f51",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
     {
       "path": "docs/install.html",
-      "sha256": "34f7a40addf5282a38081290b764a85314b9928fb6aa2a408edb0250c2203142",
+      "sha256": "5bba06a33f6f174e6920c91422dc9660c9b16afd402d6b7d1b26fc5eae25b9c2",
       "publicUrl": "https://codexofreality.org/install.html",
       "status": "operational"
     },
@@ -11471,7 +11927,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "359df27589f642955ffa6f6a9ee61d65b71b0b52c5f460d86e81980e4956a569",
+      "sha256": "cd0d24bf69139e4826ee07625be9c18d228b9084f842bd1ccd30fb32a119d559",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },

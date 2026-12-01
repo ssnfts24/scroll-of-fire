@@ -58,7 +58,16 @@ test("mind-renewal is a check-off now, saved on the device", () => {
 test("install.html keeps its two doors clearly separate", () => {
   const html = read("install.html");
   assert.ok(html.includes('id="app-door-h"'), "door one stands: the Android app");
-  assert.ok(html.includes("Living-Phone-App.apk?raw=1"), "door one carries the real download");
+  /* RE-PINNED Dec 1, 2026 (Everything, One Door round): door one
+   * no longer carries the archived v1.0.1 download. That file was
+   * a superseded build still presented as current — install.html
+   * even named it v1.0.5 while the file is v1.0.1. The app's true
+   * state now stands on the door: rebuilt, in the maker's hands,
+   * small circle first, no public download until its release
+   * gate. The archived build's seal record stands in the Library;
+   * the home-screen road (door two) is the public road today. */
+  assert.ok(!html.includes("Living-Phone-App.apk?raw=1"), "door one offers no archived build as the app");
+  assert.ok(html.includes("in the maker's hands today"), "door one states the app's true state");
   assert.ok(html.includes("Show the Android steps") && html.includes("Show the iPhone and iPad steps"), "the per-platform steps are folded");
   assert.ok(!html.includes("The fuller instrument:"), "the app is no longer a footnote");
 });
