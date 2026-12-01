@@ -137,7 +137,7 @@ test("the Sunday Letter signup stands with its function", () => {
 });
 
 test("the calendar shows a preview row — plain links, no pop-ups", () => {
-  for (const name of ["cover.png", "moon-page.png", "closing-days.png"]) {
+  for (const name of ["cover.png", "moon-spread-a.png", "moon-spread-b.png", "year-at-a-glance.png"]) {
     const path = `assets/img/shop/calendar-preview/${name}`;
     assert.ok(shop.includes(`href="${path}"`), `preview links full size: ${name}`);
     assert.ok(shop.includes(`src="${path}"`), `preview thumbnail stands: ${name}`);
