@@ -195,6 +195,12 @@ window.SparkKnowledge = {
    "domain": "Research"
   },
   {
+   "path": "everything.html",
+   "name": "Everything — One Door",
+   "about": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading — and the things still in the…",
+   "domain": "Observatory"
+  },
+  {
    "path": "garden.html",
    "name": "the Garden",
    "about": "Thirteen beds, one for each Moon, kept with the farm record.",

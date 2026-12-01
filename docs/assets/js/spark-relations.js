@@ -275,8 +275,8 @@
           "label": "the Codex Atlas"
         },
         {
-          "href": "companions.html",
-          "label": "Companions"
+          "href": "everything.html",
+          "label": "Everything — One Door"
         }
       ],
       "start.html": [

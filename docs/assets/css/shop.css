@@ -553,13 +553,13 @@
   /* Fix mobile artifact image sizing and override artifact-mobile.css hard caps */
   .artifact-grid,
   [data-artifact-grid]{
-    grid-template-columns:1fr !important;
-    gap:.9rem !important;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr)) !important; /* Dec 1, 2026 compact catalogue: was 1fr single column */
+    gap:.55rem !important;
   }
 
   .artifact-card .artifact-media,
   [data-artifact-card] .artifact-media{
-    aspect-ratio:4 / 5;
+    aspect-ratio:4 / 3; /* Dec 1, 2026 compact catalogue: was 4 / 5 */
   }
 
   .artifact-card .artifact-media img,
@@ -580,7 +580,7 @@
   /* Restore portrait fill for the feature image and hero card —
      higher specificity (0,2,1) overrides artifact-mobile.css (0,1,1) */
   .tensor-media{
-    aspect-ratio:4 / 5;
+    aspect-ratio:3 / 2; /* Dec 1, 2026 compact catalogue: was 4 / 5 portrait fill (Nov 30) — the compact round trades the tall portrait for a shorter frame so the shelf reads at a glance */
   }
 
   .tensor-media img[data-artifact-image]{
@@ -600,7 +600,7 @@
     height:auto !important;
     max-height:none !important;
     min-height:0 !important;
-    aspect-ratio:4 / 5 !important;
+    aspect-ratio:3 / 2 !important; /* Dec 1, 2026 compact catalogue: was 4 / 5 portrait fill */
     object-fit:cover !important;
     object-position:center !important;
     padding:0 !important;
@@ -938,3 +938,365 @@
 .shop-more > p{
   margin:.5rem 0;
 }
+
+/* COMPACT CATALOGUE — Dec 1, 2026 (Aaron's direction: everything
+   displayed, everything pictured, kill the scroll). Tight cards
+   under a sticky chips bar; prose keeps its folds; states are badges. */
+
+/* the chips bar */
+.shop-chips{
+  position:sticky;
+  top:0;
+  z-index:40;
+  padding:.55rem .2rem .45rem;
+  background:rgba(5,7,13,.92);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid rgba(243,201,122,.22);
+}
+.shop-chips-row{
+  display:flex;
+  gap:.4rem;
+  overflow-x:auto;
+  padding-bottom:.3rem;
+  scrollbar-width:none;
+}
+.shop-chips-row::-webkit-scrollbar{ display:none; }
+.shop-chip{
+  flex:none;
+  padding:.42rem .8rem;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:999px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  font:inherit;
+  font-size:.86rem;
+  font-weight:700;
+  cursor:pointer;
+}
+.shop-chip[aria-pressed="true"]{
+  background:var(--gold,#f3c97a);
+  border-color:var(--gold,#f3c97a);
+  color:#131313;
+}
+.shop-chips-links{
+  margin:.15rem 0 0;
+  font-size:.82rem;
+  color:var(--muted);
+}
+[data-chip][hidden]{ display:none !important; }
+
+/* state badges — small, gold-edged, never a section */
+.state-badge{
+  display:inline-block;
+  margin:.15rem 0 .35rem;
+  padding:.16rem .55rem;
+  border:1px solid rgba(243,201,122,.55);
+  border-radius:999px;
+  color:var(--gold,#f3c97a);
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.02em;
+}
+
+/* tighter air everywhere on this page */
+.section-shell{ padding-top:1.1rem; padding-bottom:1.1rem; }
+.section-heading{ margin-bottom:.7rem; }
+.section-heading p{ margin:.35rem 0; }
+.shop-buy-today{ padding:.7rem .2rem; }
+.shop-buy-today p{ margin:.3rem 0; font-size:.94rem; }
+
+/* hero, compressed */
+.shop-hero-grid{ gap:1rem; }
+.hero-line{ font-size:1.02rem; margin:.5rem 0; }
+.hero-actions{ gap:.45rem; margin:.6rem 0; }
+.hero-actions .btn{ padding:.5rem .8rem; font-size:.9rem; }
+.shop-proof-row{ gap:.5rem; font-size:.85rem; }
+.shop-hero-card img{ max-height:170px; width:100%; object-fit:cover; }
+.todays-shelf{ margin-top:.9rem; padding:.65rem .8rem; }
+.shop-spark-seat{ margin-top:.7rem; padding:.6rem .8rem; gap:.8rem; }
+.shop-spark-art{ width:64px; }
+.shop-spark-caption{ font-size:.88rem; margin:0; }
+.hero-more{ margin:.4rem 0; }
+
+/* the offer cards: calendar + bands */
+.calendar-preview{ display:grid; grid-template-columns:repeat(3,1fr); gap:.5rem; }
+.calendar-preview figure{ margin:0; }
+.calendar-preview figcaption{ font-size:.76rem; margin-top:.2rem; }
+.price-grid{ gap:.6rem; }
+.price-grid > div{ padding:.6rem .7rem; }
+.artifact-actions{ gap:.45rem; margin-top:.6rem; }
+.artifact-actions .btn{ padding:.5rem .8rem; font-size:.9rem; }
+.tensor-media img{ max-height:300px; width:100%; object-fit:cover; }
+.customer-reflection{ padding:.7rem .9rem; margin-top:.8rem; }
+.numbered-runs{ margin-top:.8rem; }
+
+/* goods: dense pictured tiles */
+.goods-family{ margin:.9rem 0 .45rem; font-size:.95rem; }
+.goods-grid{
+  grid-template-columns:repeat(auto-fill,minmax(106px,1fr));
+  gap:.45rem;
+}
+.good-card{ padding:.45rem; gap:.3rem; border-radius:10px; }
+.good-thumb{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:7px;
+  background:#05070d;
+}
+.good-card h4{ font-size:.78rem; line-height:1.2; }
+.good-card p{
+  font-size:.72rem;
+  line-height:1.35;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.good-card .good-band{ font-size:.68rem; padding:.12rem .45rem; }
+.your-shelf{ margin:.6rem 0; }
+.your-shelf-list li{ font-size:.85rem; }
+
+/* the rest of the shelf: mini rows with thumbs */
+.catalogue-family{ margin:.8rem 0 .35rem; font-size:.9rem; }
+.catalogue-list{
+  grid-template-columns:repeat(auto-fill,minmax(158px,1fr));
+  gap:.3rem .7rem;
+  margin-bottom:.4rem;
+}
+.catalogue-list li{
+  display:grid;
+  grid-template-columns:30px 1fr auto;
+  align-items:center;
+  gap:.45rem;
+  padding:.22rem 0;
+  font-size:.8rem;
+}
+.catalogue-list .row-thumb{
+  width:30px;
+  height:24px;
+  object-fit:cover;
+  border-radius:5px;
+  background:#05070d;
+  order:-1;
+}
+.catalogue-list .good-band{ font-size:.66rem; padding:.1rem .4rem; }
+
+/* clothing & merch: compact pictured cards */
+.merch-card{ padding:.5rem; gap:.32rem; border-radius:10px; }
+.merch-thumb{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  border-radius:7px;
+  background:#0d1420;
+}
+.merch-card h4{ font-size:.85rem; line-height:1.2; }
+.merch-card p{
+  font-size:.74rem;
+  line-height:1.35;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.merch-card .good-band{ font-size:.7rem; padding:.12rem .45rem; }
+.merch-card .btn{ padding:.42rem .7rem; font-size:.82rem; justify-self:start; }
+
+/* the gathered articles + tiers */
+#support-and-shop article{ margin:.8rem 0; }
+.article-mark{
+  display:block;
+  width:100%;
+  max-height:110px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:.5rem;
+}
+.tier-cell{ display:grid; gap:.35rem; align-content:start; }
+.tier-mark{
+  width:44px;
+  height:44px;
+  object-fit:cover;
+  border-radius:9px;
+  background:#0d1420;
+}
+
+/* forge, process, shipping, archive — reference, kept tight */
+.process-grid{ gap:.5rem; }
+.process-grid article{ padding:.55rem .65rem; }
+.process-grid article span{ font-size:.8rem; line-height:1.4; }
+.order-steps{ gap:.5rem; }
+.order-steps article{ padding:.55rem .65rem; }
+.archive-grid{ gap:.5rem; }
+.archive-grid article img{ max-height:120px; width:100%; object-fit:cover; }
+.registry-table{ font-size:.82rem; }
+.registry-table th,.registry-table td{ padding:.32rem .5rem; }
+.shop-note{ padding:.6rem .8rem; font-size:.88rem; margin-top:.7rem; }
+
+/* desktop: denser still */
+@media (min-width:900px){
+  .goods-grid{ grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); }
+  .catalogue-list{ grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+  .shop-hero-card img{ max-height:210px; }
+}
+
+/* Compact catalogue, round 2 — the type scale and the
+   remaining mass (Dec 1, 2026). */
+#shop-title{ font-size:clamp(1.65rem,6.5vw,2.3rem); line-height:1.12; margin:.4rem 0; }
+.section-heading h2{ font-size:1.3rem; margin:.2rem 0; }
+.section-heading .eyebrow{ font-size:.78rem; margin:0; }
+main h3{ font-size:1.02rem; }
+.shop-day-line{ font-size:.86rem; margin-bottom:.4rem; }
+.launch-ribbon{ font-size:.8rem; }
+.living-sigil{ font-size:1.3rem; }
+.shop-hero-card{ padding:.6rem; gap:.6rem; }
+.shop-hero-card img{ max-height:120px; }
+.todays-shelf-line{ font-size:.9rem; }
+[data-story-slot]{ font-size:.9rem; }
+[data-story-slot] h2,[data-story-slot] h3{ font-size:1.05rem; margin:.3rem 0; }
+[data-story-slot] .section-shell{ padding-top:.6rem; padding-bottom:.6rem; }
+.shop-buy-today p{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.feature-release .section-heading p{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+
+/* goods tiles, phone-dense: four across at 390px */
+.goods-grid{ grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); }
+.good-card p{ -webkit-line-clamp:1; }
+.good-card h4{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.catalogue-list li{ font-size:.78rem; padding:.18rem 0; }
+
+/* clothing cards ride the same dense grid */
+.merch-thumb{ aspect-ratio:4/3; }
+
+/* one-of-one + archive cards: pictured, not billboarded */
+.artifact-grid{ grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:.55rem; }
+.artifact-media img{ max-height:130px; width:100%; object-fit:cover; }
+.artifact-grid article p{
+  font-size:.8rem; line-height:1.4;
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.archive-grid{ grid-template-columns:repeat(auto-fill,minmax(106px,1fr)); }
+.archive-grid article p{
+  font-size:.74rem; line-height:1.35;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.archive-grid article h3{ font-size:.82rem; }
+.archive-grid article span{ font-size:.7rem; }
+
+/* reference grids: two across, lines clamped */
+.process-grid{ grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
+.process-grid article span{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.order-steps{ grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); }
+#support-and-shop article p{
+  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
+}
+#support-and-shop .till-standing{ display:block; -webkit-line-clamp:none; }
+.tier-cell > span{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  font-size:.84rem; line-height:1.4;
+}
+
+/* chip focus: under a single shelf, the hero steps back
+   to a masthead — title and chips only. */
+body[data-chip-active]:not([data-chip-active="all"]) .shop-hero-card,
+body[data-chip-active]:not([data-chip-active="all"]) .todays-shelf,
+body[data-chip-active]:not([data-chip-active="all"]) .shop-spark-seat,
+body[data-chip-active]:not([data-chip-active="all"]) .shop-proof-row,
+body[data-chip-active]:not([data-chip-active="all"]) .hero-more,
+body[data-chip-active]:not([data-chip-active="all"]) [data-story-slot]{
+  display:none;
+}
+body[data-chip-active]:not([data-chip-active="all"]) #shop-title{ font-size:1.35rem; }
+body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ padding-top:.6rem; padding-bottom:.6rem; }
+
+@media (min-width:900px){
+  .goods-grid{ grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+  .process-grid,.order-steps{ grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+}
+
+/* Compact round 3 — action rows wrap two-up on phones
+   (later in the file than the <=760px full-width rule,
+   equal specificity, so this stands for the catalogue). */
+.artifact-actions{ display:flex; flex-wrap:wrap; }
+.artifact-actions .btn{ flex:1 1 42%; }
+.shop-spark-caption{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+[data-story-slot] .story-episode video{ max-height:150px; width:100%; object-fit:cover; }
+
+/* Compact round 4 — catalogue rows stack name over band
+   (the pill no longer starves the name column). */
+.catalogue-list{
+  grid-template-columns:repeat(auto-fill,minmax(112px,1fr));
+}
+.catalogue-list li{
+  grid-template-columns:30px 1fr;
+  grid-template-areas:"thumb name" "thumb band";
+  row-gap:.1rem;
+  align-items:start;
+}
+.catalogue-list .row-thumb{ grid-area:thumb; }
+.catalogue-list li > span:first-of-type{
+  grid-area:name;
+  line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.catalogue-list .good-band{ grid-area:band; justify-self:start; }
+.your-shelf p{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+#spark-goods-shelf .section-heading + *{ margin-top:0; }
+.goods-family + p{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  font-size:.88rem;
+}
+
+/* Compact round 5 — margins, notes, and the last tall rows. */
+.tensor-copy > *{ margin-top:.45rem; margin-bottom:.45rem; }
+#tensor-bands .price-grid{ grid-template-columns:1fr 1fr; }
+#tensor-bands .series-note{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+#tensor-bands .till-standing{
+  display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden;
+}
+.customer-reflection p{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+.numbered-runs p{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.order-steps article span{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+  font-size:.84rem; line-height:1.4;
+}
+.merch-card p{ -webkit-line-clamp:1; }
+.merch-card p:has(> .btn){ -webkit-line-clamp:none; display:block; }
+.merch-thumb{ aspect-ratio:16/10; }
+.merch-card .btn{ padding:.3rem .6rem; }
+#support-and-shop .section-heading p{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+#support-the-work .hero-actions .btn{ flex:1 1 42%; }
+#support-the-work .hero-actions{ display:flex; flex-wrap:wrap; }
+.hero-line{
+  display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
+}
+.calendar-gift label{
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
+}
+body[data-chip-active]:not([data-chip-active="all"]) .hero-actions{ display:none; }
+
+/* Compact round 6 — under a single shelf the masthead
+   steps away entirely; the chips bar names the shelf. */
+body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }

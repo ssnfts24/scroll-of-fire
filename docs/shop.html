@@ -64,7 +64,7 @@
   <link rel="stylesheet" href="assets/css/codex.css?v=20260713-2">
   <link rel="stylesheet" href="assets/css/navigation.css?v=20260713-2">
   <link rel="stylesheet" href="assets/css/components.css?v=20260713-2">
-  <link rel="stylesheet" href="assets/css/shop.css?v=20261130-1">
+  <link rel="stylesheet" href="assets/css/shop.css?v=20261201-1">
   <link rel="stylesheet" href="assets/css/artifact-mobile.css?v=20260713-3">
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
   <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
@@ -194,13 +194,11 @@
   </div>
 
   <main id="main">
-    <!-- =====================================================
-         SHOP HERO — THE ONE PROMISE (redesign, Nov 30, 2026)
-         ===================================================== -->
+    <!-- SHOP HERO — THE ONE PROMISE (redesign, Nov 30, 2026) -->
 
     <section
       class="section-shell shop-hero"
-      aria-labelledby="shop-title">
+      aria-labelledby="shop-title" data-chip="head">
 
       <div class="shop-hero-grid">
         <div>
@@ -233,13 +231,13 @@
             did not choose.
           </p>
 
-          <p class="hero-copy">
+          <details class="shop-more hero-more"><summary>More about this shop</summary><p class="hero-copy">
             The printable Pattern Calendar, Tensor Bands forged
             by hand, the whole shelf of goods for your Spark, and
             the Codex's clothing — gathered on this one page, so
             nobody has to hunt. Each shelf stands in its own
             state, and says which.
-          </p>
+          </p></details>
 
           <div class="hero-actions">
             <a class="btn primary" href="./shop.html#pattern-calendar">
@@ -334,14 +332,25 @@
       </div>
     </section>
     <div data-story-slot data-story-chapter="the-registry-stall"></div>
-    <!-- =====================================================
-         THE PATTERN CALENDAR — FIRST FRUIT OF THE OPEN TILL
-         ===================================================== -->
+    <nav class="shop-chips" aria-label="The shelves — show one at a time, or all">
+      <div class="shop-chips-row" role="group" aria-label="Show one shelf at a time">
+        <button type="button" class="shop-chip" data-chip-show="all" aria-pressed="true">All</button>
+        <button type="button" class="shop-chip" data-chip-show="calendar" aria-pressed="false">Calendar</button>
+        <button type="button" class="shop-chip" data-chip-show="bands" aria-pressed="false">Bands</button>
+        <button type="button" class="shop-chip" data-chip-show="goods" aria-pressed="false">Goods</button>
+        <button type="button" class="shop-chip" data-chip-show="clothing" aria-pressed="false">Clothing</button>
+        <button type="button" class="shop-chip" data-chip-show="forge" aria-pressed="false">Forge &amp; One-of-One</button>
+        <button type="button" class="shop-chip" data-chip-show="tiers" aria-pressed="false">Book &amp; Tiers</button>
+        <button type="button" class="shop-chip" data-chip-show="more" aria-pressed="false">More</button>
+      </div>
+      <p class="shop-chips-links"><a href="how-buying-works.html">How Buying Works</a> · <a href="episodes.html">The Films</a> · <a href="living-time-sphere.html">The Sphere</a> · <a href="everything.html">Everything — one door</a></p>
+    </nav>
+    <!-- THE PATTERN CALENDAR — FIRST FRUIT OF THE OPEN TILL -->
 
 <section
       id="pattern-calendar"
       class="section-shell feature-release"
-      aria-labelledby="pattern-calendar-title">
+      aria-labelledby="pattern-calendar-title" data-chip="calendar">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -408,6 +417,7 @@
           </div>
         </div>
 
+<details class="shop-more"><summary>Delivery, and the free first taste</summary>
         <p class="series-note">
           Delivery is by email: when your payment lands, the
           shop sends your download link to the email you
@@ -422,6 +432,8 @@
           stands in the book, with a sample slip in front of
           it. No email asked, nothing owed.
         </p>
+
+        </details>
 
         <div class="calendar-preview">
           <figure>
@@ -494,14 +506,14 @@
         </div>
       </article>
     </section>
-<section class="shop-buy-today" aria-labelledby="buy-today-title">
+<section class="shop-buy-today" aria-labelledby="buy-today-title" data-chip="head">
 <h2 id="buy-today-title">Buy today</h2>
-<p>Two roads stand open today, and each shelf names its own: the Pattern Calendar, bought by card or Cash App Pay and delivered to your email the moment you pay; and the Tensor Bands, made to order on the confirm-first road — you write, sizing and finish are confirmed in writing, and only then do you pay. Everything else on this page is a shelf in another state — each one says which, in plain words.</p>
+<p>Four roads stand open today, and each shelf names its own: the Pattern Calendar, bought by card or Cash App Pay and delivered to your email the moment you pay; the Tensor Bands, made to order on the confirm-first road — you write, sizing and finish are confirmed in writing, and only then do you pay; the Spark goods at the Stall, bought by card and written into your Spark's record; and the clothing, printed and shipped by Fourthwall. Everything else on this page is a shelf in another state — each one says which, in plain words.</p>
 </section>
 <section
       id="tensor-bands"
       class="section-shell feature-release"
-      aria-labelledby="tensor-title">
+      aria-labelledby="tensor-title" data-chip="bands">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -577,6 +589,7 @@
             </div>
           </div>
 
+<details class="shop-more"><summary>Why a pair, and how hand variation works</summary>
           <div class="pair-notice">
             <strong>
               Ordering a pair is recommended when you want both wrists.
@@ -589,6 +602,7 @@
             Ordering both bands in the same order allows the pair to
             be sized, oriented, and visually coordinated together.
           </div>
+        </details>
 
           <p class="series-note">
             Variation is part of the series. The design remains
@@ -597,12 +611,13 @@
           </p>
 
           <p class="till-standing" id="shop-till-standing" role="status">
-            Checkout by card and Cash App Pay opens here the moment
-            Stripe is connected. Until then, ordering runs the
-            shop's standing road — email to confirm, Cash App to
-            pay — exactly as below.
+            Checkout by card and Cash App Pay stands open on this
+            page. The confirm-first email road also stands —
+            exactly as below — for anyone who wants sizing and
+            finish settled in writing before paying.
           </p>
 
+<details class="shop-more"><summary>Paying on the email road — how it works</summary>
           <p class="paying-today">
             <strong>Paying today:</strong> after Aaron confirms
             your order by email — sizing, finish, price, shipping,
@@ -613,6 +628,7 @@
             that is the human-confirmed pattern of this shop,
             named as itself.
           </p>
+          </details>
 
           <div class="artifact-actions">
             <button
@@ -675,6 +691,7 @@
       </div>
       <div class="numbered-runs" id="numbered-runs">
         <h3>Numbered Runs</h3>
+        <span class="state-badge">No run standing today</span>
 
         <p id="numbered-runs-lead">
           Now and then a run is bent by hand in small numbers
@@ -687,11 +704,664 @@
         <ul class="numbered-runs-list" id="numbered-runs-list"></ul>
       </div>
     </section>
+<!-- SPARK GOODS — THE WHOLE SHELF, SHOWN IN FULL
+         (all 65 goods: the First Shelf's 21 in full, the rest
+         of the catalogue after them. Presence only. Bought
+         goods carry the brass tag and the record word
+         "purchased"; earned keepsakes are never sold. The
+         basket stands at the Stall — this page shows the
+         whole shelf and gives the road.) -->
+
+    <section
+      class="section-shell"
+      id="spark-goods-shelf"
+      aria-labelledby="goods-title" data-chip="goods">
+
+      <div class="section-heading">
+        <p class="eyebrow">
+          Spark Goods · The Whole Shelf
+        </p>
+
+        <h2 id="goods-title">
+          The Whole Shelf, Shown in Full
+        </h2>
+
+<details class="shop-more"><summary>How this shelf works — presence only, never power, never progress</summary>
+        <p>
+          Things a Spark can carry, wear, trail, and sound —
+          a look, and for the sound family a sound, and nothing
+          more: <strong>worn by your Spark everywhere it
+          travels; never power, never progress.</strong> A good
+          never touches the record, the Spark's mind, or any
+          function: a Spark wearing every good on this shelf can
+          do exactly as much as a Spark wearing none. Every
+          bought good carries a small brass tag and the record
+          word <em>purchased</em>, so a bought thing reads as
+          bought at a glance — earned keepsakes never
+          carry the tag, and no good decorates the Hearth, which
+          is dressed only by what was earned or lived.
+        </details> Prices
+          are flat, the same for everyone, in three bands —
+          Pocket $2 · Keeper $7 · Heirloom $19 — and the goods
+          are bought at
+          <a href="companions.html#spark-stall">the Stall</a>,
+          beside your Spark: the basket stands there, and card
+          or Embers pay at the same tap. Below stands the whole
+          catalogue: the First Shelf in full, and the rest of
+          the shelf after it.
+        </p>
+      </div>
+
+      <div class="your-shelf" id="your-shelf">
+        <h3 class="goods-family">Your Shelf</h3>
+
+        <p id="your-shelf-lead">
+          When your Spark carries goods, they stand here —
+          read from your record on this device only, and
+          shown the way they stand there: a look, and
+          nothing more.
+        </p>
+
+        <ul class="your-shelf-list" id="your-shelf-list"></ul>
+      </div>
+
+      <h3 class="goods-family">Carried</h3>
+
+      <div class="goods-grid">
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-wayfarers-lantern.svg" alt="" loading="lazy">
+          <h4>The Wayfarer's Lantern</h4>
+          <p>A brass-and-glass lantern with a warm candle-glow, carried on a short cord; its glass takes a tint of your Spark's kind.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-seed-pouch.svg" alt="" loading="lazy">
+          <h4>The Seed Pouch</h4>
+          <p>A stitched leather pouch with a drawstring, a few seeds visible at its open top, dyed toward the kind.</p>
+          <span class="good-band">Pocket · $2</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-scroll-case.svg" alt="" loading="lazy">
+          <h4>The Scroll-Case</h4>
+          <p>A slim wooden case with brass end caps, for the writings a Spark carries; its grain is washed in the kind's colour.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-travellers-satchel.svg" alt="" loading="lazy">
+          <h4>The Traveller's Satchel</h4>
+          <p>A soft square satchel with a flap and a single button, woven in kind colours, sized for the road.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-astrolabe-charm.svg" alt="" loading="lazy">
+          <h4>The Astrolabe Charm</h4>
+          <p>A tiny brass astrolabe — rings within rings — on a fine cord. An ornament shaped like an instrument; it measures nothing, and says so.</p>
+          <span class="good-band">Heirloom · $19</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-north-bead.svg" alt="" loading="lazy">
+          <h4>The North Bead</h4>
+          <p>A single smooth stone bead on a plain cord, marbled through with the kind's colour. It points nowhere and promises nothing.</p>
+          <span class="good-band">Pocket · $2</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-key-of-the-thirteenth-door.svg" alt="" loading="lazy">
+          <h4>The Key of the Thirteenth Door</h4>
+          <p>A small ornamental key in the kind's metal mood. It opens no door in the record and unlocks nothing, ever — worn for the love of the road's last door.</p>
+          <span class="good-band">Heirloom · $19</span>
+        </article>
+      </div>
+
+      <h3 class="goods-family">Worn</h3>
+
+      <div class="goods-grid">
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-kind-scarf.svg" alt="" loading="lazy">
+          <h4>The Kind Scarf</h4>
+          <p>A soft woven scarf looped around the lower core, woven in the kind's own colours — the good that follows the kind most fully.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-moon-phase-band.svg" alt="" loading="lazy">
+          <h4>The Moon-Phase Band</h4>
+          <p>A slim dark band set with small silver moon phases, lit from inside by the kind's colour. A picture of phases only — it never pretends to tell the day's real moon.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-cloak-clasp-of-the-road.svg" alt="" loading="lazy">
+          <h4>The Cloak-Clasp of the Road</h4>
+          <p>A plain round brooch in kind-toned metal with the road's spiral pressed into it — the promise of a cloak, worn high.</p>
+          <span class="good-band">Pocket · $2</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-ember-circlet.svg" alt="" loading="lazy">
+          <h4>The Ember Circlet</h4>
+          <p>A thin ring worn above the core, resting among the flame licks like a crown that is only a circle.</p>
+          <span class="good-band">Heirloom · $19</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-ribbon-of-the-day-out-of-time.svg" alt="" loading="lazy">
+          <h4>The Ribbon of the Day Out of Time</h4>
+          <p>A single undyed off-white ribbon in a loose bow — the one good with no kind colour, for the day that belongs to no moon.</p>
+          <span class="good-band">Pocket · $2</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-veil-of-quiet-hours.svg" alt="" loading="lazy">
+          <h4>The Veil of Quiet Hours</h4>
+          <p>A soft translucent veil over the flame's outer edge — a look only. It does not quiet the Spark; the quiet switch stays the keeper's, untouched.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+      </div>
+
+      <h3 class="goods-family">Aura &amp; Trail</h3>
+
+      <div class="goods-grid">
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/petal-drift.svg" alt="" loading="lazy">
+          <h4>Petal Drift</h4>
+          <p>A slow spiral of small pale petals and motes circling the Spark as it travels, tinted the kind's palest shade.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/ember-motes.svg" alt="" loading="lazy">
+          <h4>Ember Motes</h4>
+          <p>A trail of tiny warm sparks shed gently behind the Spark as it moves, burning in the kind's colour at ember size.</p>
+          <span class="good-band">Pocket · $2</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/ripple-step.svg" alt="" loading="lazy">
+          <h4>Ripple-Step</h4>
+          <p>Each movement leaves one soft expanding ring, like a stone's ring on still water. A step ornament only — it marks no record.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/season-motes.svg" alt="" loading="lazy">
+          <h4>Season Motes</h4>
+          <p>A mote set that dresses the Spark's orbit for a season — snow, seed-down, fireflies, leaf-specks — sold by the season at the same flat price, and back next year.</p>
+          <span class="good-band">Pocket · $2</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-long-ribbon.svg" alt="" loading="lazy">
+          <h4>The Long Ribbon</h4>
+          <p>The flame-lick trail lengthened into a woven ribbon of light streaming well behind the Spark — the grandest trail on the shelf, and still only a trail.</p>
+          <span class="good-band">Heirloom · $19</span>
+        </article>
+      </div>
+
+      <h3 class="goods-family">Voice &amp; Sound</h3>
+
+      <div class="goods-grid">
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/chime-set---the-moon-tones.svg" alt="" loading="lazy">
+          <h4>Chime Set — The Moon Tones</h4>
+          <p>The Spark's tip-chime and small sounds, tuned in the moons' tones. Sound only — never what the Spark says, or when, or whether it speaks at all.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/chime-set---hearth-and-copper.svg" alt="" loading="lazy">
+          <h4>Chime Set — Hearth &amp; Copper</h4>
+          <p>The same small sounds struck on copper bowls and hearth tones — the score's other voice, warmed down. Copper for every kind, because a hearth is a hearth.</p>
+          <span class="good-band">Keeper · $7</span>
+        </article>
+
+        <article class="good-card">
+          <img class="good-thumb" src="assets/img/shop/goods/the-arrival-bell.svg" alt="" loading="lazy">
+          <h4>The Arrival Bell</h4>
+          <p>One tiny clear bell-note when the Spark arrives beside you — at arrivals only, never twice for one arrival, and silent whenever your quiet is on.</p>
+          <span class="good-band">Pocket · $2</span>
+        </article>
+      </div>
+
+            <h3 class="goods-family">The Rest of the Shelf</h3>
+
+      <p>
+        Every remaining good in the catalogue, by family —
+        name and band. The Stall carries each one's full
+        description beside your Spark. The two hum
+        repertoires at the end are earned by living, and
+        are never sold.
+      </p>
+
+      <h4 class="catalogue-family">Light Trails</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>Comet Tail</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/comet-tail.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Firefly Scatter</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/firefly-scatter.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Moonlit Wake</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/moonlit-wake.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <h4 class="catalogue-family">Flame Wraps</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>The Hearth Wrap</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-hearth-wrap.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Storm Wrap</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-storm-wrap.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Petal Wrap</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-petal-wrap.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Return-Path Wrap</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-return-path-wrap.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <h4 class="catalogue-family">Expressions & Manners</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>Brightenings — The First Set</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/brightenings---the-first-set.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Startle Set</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-startle-set.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Celebration Set</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-celebration-set.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Quiet Manners</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/quiet-manners.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <h4 class="catalogue-family">Stickers & Emoji</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>Your Spark, In Stickers</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/your-spark-in-stickers.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Codex Glyph Stickers</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/codex-glyph-stickers.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Moons &amp; Days Stickers</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/moons-and-days-stickers.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Road Stickers</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-road-stickers.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Sparklight Emoji</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/sparklight-emoji.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <h4 class="catalogue-family">World Themes</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>Observatory Night</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/observatory-night.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Garden Morning</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/garden-morning.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Hearth Evening</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/hearth-evening.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Moon of the Return Path</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/moon-of-the-return-path.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <h4 class="catalogue-family">Home Goods & Keepsake Shelves</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>The Keeper's Bench</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-keepers-bench.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Reading Stone</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-reading-stone.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Resting Hammock</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-resting-hammock.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Clearing Lamp</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-clearing-lamp.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Path Lanterns (set of three)</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-path-lanterns-set-of-three.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Hearth Ring</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-hearth-ring.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Path Stones (set of seven)</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/path-stones-set-of-seven.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Garden Gate</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-garden-gate.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Stepping Bridge</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-stepping-bridge.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Round Fountain</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-round-fountain.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Rain Barrel &amp; Dipper</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-rain-barrel-and-dipper.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Young Orchard Tree</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-young-orchard-tree.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Vine Pergola</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-vine-pergola.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Threshold Stone</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-threshold-stone.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Token Shelf</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-token-shelf.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Hum Rail</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-hum-rail.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Chronicle Shelf</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-chronicle-shelf.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <h4 class="catalogue-family">SPARK! Game Cosmetics</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>Comet Trail — SPARK!</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/comet-trail---spark!.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Wake Wrap — SPARK!</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-wake-wrap---spark!.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Game Expressions — SPARK!</span>
+          <span class="good-band">Pocket · $2</span>
+          <img class="row-thumb" src="assets/img/shop/goods/game-expressions---spark!.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Floating Isles Theme — SPARK!</span>
+          <span class="good-band">Heirloom · $19</span>
+          <img class="row-thumb" src="assets/img/shop/goods/floating-isles-theme---spark!.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>Victory Brightening — SPARK!</span>
+          <span class="good-band">Keeper · $7</span>
+          <img class="row-thumb" src="assets/img/shop/goods/victory-brightening---spark!.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <h4 class="catalogue-family">Sound & Hums</h4>
+
+      <ul class="catalogue-list">
+        <li>
+          <span>Episode Hums — The First Shelf</span>
+          <span class="good-band">Earned · never sold</span>
+          <img class="row-thumb" src="assets/img/shop/goods/episode-hums---the-first-shelf.svg" alt="" loading="lazy">
+        </li>
+        <li>
+          <span>The Moon Hum Repertoire</span>
+          <span class="good-band">Earned · never sold</span>
+          <img class="row-thumb" src="assets/img/shop/goods/the-moon-hum-repertoire.svg" alt="" loading="lazy">
+        </li>
+      </ul>
+
+      <details class="shop-more shop-note">
+        <summary>More about what this shelf deliberately does not hold</summary>
+
+        <p>
+        Nothing for the Hearth, nothing that speaks, thinks,
+        remembers, or opens, and nothing sold as scarce — no
+        "limited," no countdowns, no mystery anything. A bought
+        good, once bought, is the keeper's for good. Goods are
+        bought by adult keepers from their own accounts; a child
+        never meets a price. The shelf stands on the website
+        shop only — the app promises no in-app purchases, and
+        that promise stands.
+        </p>
+      </details>
+    </section>
+    <!-- CLOTHING & MERCHANDISE — THE FOURTHWALL STORE -->
+
+    <section
+      class="section-shell"
+      id="clothing-merch"
+      aria-labelledby="clothing-title" data-chip="clothing">
+
+      <div class="section-heading">
+        <p class="eyebrow">
+          Clothing &amp; Merchandise · Printed &amp; Shipped by Fourthwall
+        </p>
+
+        <h2 id="clothing-title">
+          Shirts from the Store
+        </h2>
+
+        <details class="shop-more">
+          <summary>More about how the clothing is made and shipped</summary>
+
+        <p>
+          Six designs in gold on dark cloth, drawn from the work
+          itself — the equation, the wheel, the scroll, the
+          year's own count. They stand in the Codex of Reality
+          store on Fourthwall, a separate storefront: Fourthwall
+          prints each piece when you order it, ships it, and
+          handles its delivery, and the store's own pages carry
+          the sizes, colours, and shipping terms.
+        </p>
+
+        </details>
+      </div>
+
+      <div class="goods-grid">
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/tee-01-living-equation.jpg" alt="The Living Equation — the design on a dark shirt" loading="lazy" decoding="async">
+          <h4>The Living Equation</h4>
+          <p>The Living Equation in gold — Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness, the root form, set word for word.</p>
+          <span class="good-band">$28 · at Fourthwall</span>
+          <p>
+            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/the-living-equation" target="_blank" rel="noopener noreferrer">
+              View at Fourthwall
+            </a>
+          </p>
+        </article>
+
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/tee-02-resonance.jpg" alt="Let There Be Resonance — the design on a dark shirt" loading="lazy" decoding="async">
+          <h4>Let There Be Resonance</h4>
+          <p>The Codex's first words, set large and plain: let there be resonance.</p>
+          <span class="good-band">$28 · at Fourthwall</span>
+          <p>
+            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/let-there-be-resonance" target="_blank" rel="noopener noreferrer">
+              View at Fourthwall
+            </a>
+          </p>
+        </article>
+
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/tee-03-sphere-wheel.jpg" alt="The Sphere Wheel — the design on a dark shirt" loading="lazy" decoding="async">
+          <h4>The Sphere Wheel</h4>
+          <p>The Living Sphere's wheel — thirteen Moons around the Hearth at the centre — printed near full width.</p>
+          <span class="good-band">$28 · at Fourthwall</span>
+          <p>
+            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/the-sphere-wheel" target="_blank" rel="noopener noreferrer">
+              View at Fourthwall
+            </a>
+          </p>
+        </article>
+
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/tee-04-scroll-of-fire.jpg" alt="Scroll of Fire — the design on a dark shirt" loading="lazy" decoding="async">
+          <h4>Scroll of Fire</h4>
+          <p>The scroll and its three flames, for the work's first name.</p>
+          <span class="good-band">$28 · at Fourthwall</span>
+          <p>
+            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/scroll-of-fire" target="_blank" rel="noopener noreferrer">
+              View at Fourthwall
+            </a>
+          </p>
+        </article>
+
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/tee-05-scribe-of-circuits.jpg" alt="Scribe of Circuits — the design on a dark shirt" loading="lazy" decoding="async">
+          <h4>Scribe of Circuits</h4>
+          <p>Aaron's signing name as a small mark, worn over the heart.</p>
+          <span class="good-band">$28 · at Fourthwall</span>
+          <p>
+            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/scribe-of-circuits" target="_blank" rel="noopener noreferrer">
+              View at Fourthwall
+            </a>
+          </p>
+        </article>
+
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/tee-06-pattern-day.jpg" alt="Pattern Day — the design on a dark shirt" loading="lazy" decoding="async">
+          <h4>Pattern Day</h4>
+          <p>13 Moons · 364 Days · 1 Day Out of Time — the whole year in one bright line.</p>
+          <span class="good-band">$28 · at Fourthwall</span>
+          <p>
+            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/pattern-day" target="_blank" rel="noopener noreferrer">
+              View at Fourthwall
+            </a>
+          </p>
+        </article>
+        <!-- The merch line's next three pieces (Dec 1, 2026):
+             pictured and priced from the standing merch line,
+             standing as cards in their true state — in the
+             workshop, their Fourthwall roads not yet open.
+             When a product URL lands, its card gains the same
+             "View at Fourthwall" button the tees carry; until
+             then no card here pretends to sell. -->
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/merch-hoodie-five-steps.jpg" alt="The Five Steps design on a hoodie" loading="lazy" decoding="async">
+          <h4>Five Steps — Hoodie</h4>
+          <p>Witness · Encode · Resonate · Integrate · Illuminate — how the Codex grows, worn warm.</p>
+          <span class="good-band">$48 · at Fourthwall</span>
+          <span class="state-badge">In the workshop — not yet in the store</span>
+        </article>
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/merch-poster-pattern-year.jpg" alt="The Pattern Year poster — the whole year in one frame" loading="lazy" decoding="async">
+          <h4>The Pattern Year — Poster</h4>
+          <p>The whole Pattern year in one frame — thirteen Moons, the crossings, and the days outside the count.</p>
+          <span class="good-band">$24 · at Fourthwall</span>
+          <span class="state-badge">In the workshop — not yet in the store</span>
+        </article>
+        <article class="merch-card">
+          <img class="merch-thumb" src="assets/img/shop/merch/merch-mug-resonance.jpg" alt="The Resonance mug" loading="lazy" decoding="async">
+          <h4>Resonance — Mug</h4>
+          <p>The resonance wrap, fired onto a mug — the morning cup, carrying the work's first word.</p>
+          <span class="good-band">$18 · at Fourthwall</span>
+          <span class="state-badge">In the workshop — not yet in the store</span>
+        </article>
+      </div>
+
+      <div class="artifact-actions">
+        <a
+          class="btn primary"
+          href="https://codex-of-reality-shop.fourthwall.com"
+          target="_blank"
+          rel="noopener noreferrer">
+          Visit the Store
+        </a>
+      </div>
+    </section>
 <!-- =====================================================
          ORDERING PROCESS
          ===================================================== -->
 
-        <section class="section-shell" id="shop-explainer">
+        <section class="section-shell" id="shop-explainer" data-chip="forge">
       <div class="section-heading">
         <p class="eyebrow">Watch · The Explainer</p>
         <h2>Hand-forged work, and how to order it.</h2>
@@ -700,6 +1370,7 @@
         </p>
       </div>
 
+      <details class="shop-more"><summary>Watch the explainer</summary>
       <video controls preload="none" width="1280" height="720"
         style="width:100%;height:auto;display:block"
         src="assets/media/shop-explainer.mp4" poster="assets/media/shop-explainer-poster.webp"
@@ -707,10 +1378,11 @@
         Your browser does not support the video element. The same tour is
         written out across this page.
       </video>
+      </details>
     </section>
 <section
       class="section-shell shop-intro"
-      aria-labelledby="order-title">
+      aria-labelledby="order-title" data-chip="forge">
 
       <div class="section-heading">
         <p class="eyebrow">How Ordering Works</p>
@@ -719,7 +1391,8 @@
           Direct, Simple, and Confirmed Before the Forge
         </h2>
 
-        <p>
+        <details class="shop-more"><summary>How ordering works — the confirm-first road</summary>
+<p>
           Ordering is handled directly, by Aaron's hand — this
           shop's standing pattern, named plainly: you write first,
           and sizing, orientation, finish, availability, price,
@@ -729,6 +1402,7 @@
           charged before that confirmation — not today, and not
           when card checkout opens beside this road.
         </p>
+      </details>
       </div>
 
       <div class="order-steps">
@@ -783,7 +1457,7 @@
 <section
       id="available-work"
       class="section-shell"
-      aria-labelledby="available-title">
+      aria-labelledby="available-title" data-chip="forge">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -909,7 +1583,7 @@
 <section
       class="section-shell"
       id="support-and-shop"
-      aria-labelledby="gathered-title">
+      aria-labelledby="gathered-title" data-chip="tiers">
 
       <div class="section-heading">
         <p class="eyebrow">Support &amp; Shop</p>
@@ -959,13 +1633,14 @@
         </div>
 
         <p>
-          Both Patreons and the socials live on the Linktree,
-          one tap from here.
+          The socials live on the Linktree, one tap from here.
         </p>
       </article>
 
             <article id="aarons-laws">
+        <img class="article-mark" src="assets/img/home/gates/home-gate-witness-ledger.webp" alt="The Witness Ledger gate — the written record" loading="lazy" decoding="async">
         <h3>From the Scribe — Aaron's Laws, the book</h3>
+        <span class="state-badge">Held — not for sale</span>
 
         <p>
           The 49 laws, in order, illustrated — the one finished,
@@ -984,22 +1659,26 @@
 
       <article id="spark-connected">
         <h3>The Spark, connected</h3>
+        <span class="state-badge">Not yet open</span>
 
         <div class="price-grid">
-          <div>
+          <div class="tier-cell">
+            <img class="tier-mark" src="assets/img/shared/branding/icon-1024.png" alt="The Codex mark" loading="lazy" decoding="async">
             <span>Connected — your Spark with you everywhere:
               one account, your record travelling between phone
               and site, the deep mind through the door</span>
             <strong>$5 / month · $50 / year</strong>
           </div>
 
-          <div>
+          <div class="tier-cell">
+            <img class="tier-mark" src="assets/img/sphere/sphere-portrait.webp" alt="The Living Sphere" loading="lazy" decoding="async">
             <span>Bring your own agent — your Spark runs on your
               own AI account; unlimited is honest only here</span>
             <strong>$0 — free forever</strong>
           </div>
 
-          <div>
+          <div class="tier-cell">
+            <img class="tier-mark" src="assets/img/shared/branding/codex-sigil-banner.png" alt="The Codex sigil" loading="lazy" decoding="async">
             <span>Agent, hosted — the deep mind without bringing
               an account, your meter always shown</span>
             <strong>$10 / month · $100 / year</strong>
@@ -1013,13 +1692,19 @@
           these prices buy the roads it travels, never the Spark.
         </p>
 
+<details class="shop-more"><summary>Why joining is not open yet</summary>
         <p class="till-standing" id="tiers-standing" role="status">
-          Joining opens when the door stands fully live — Stripe
-          connected and the accounts standing behind it. The
-          socket stands built and dark until Aaron connects it.
+          The door stands live today — Stripe connected, and the
+          accounts standing behind it. Joining is still not
+          offered, and the reason is plain: the door as built
+          reads one price for each tier, so the yearly road
+          cannot be sold whole beside the monthly one. Aaron's
+          ruling on the shape is owed before either road opens;
+          nothing is offered until it can be offered whole.
           Until then, everything here is free, exactly as it
           stands.
         </p>
+        </details>
       </article>
 
       <article id="spark-goods">
@@ -1030,7 +1715,7 @@
           advantage, ever.
           <strong>Pocket $2 · Keeper $7 · Heirloom $19.</strong>
           The full shelf stands
-          <a href="#spark-goods-shelf">below</a>, shown in full,
+          <a href="#spark-goods-shelf">above</a>, shown in full,
           and the goods are bought at
           <a href="companions.html#spark-stall">the Stall</a> —
           the basket stands beside your Spark, and card or
@@ -1041,571 +1726,12 @@
       </article>
     </section>
 <!-- =====================================================
-         SPARK GOODS — THE WHOLE SHELF, SHOWN IN FULL
-         (the First Shelf's 21 in full, and the rest of the
-         catalogue after them — all 65 goods of the standing
-         catalogue. Presence only: a good is a look, and for
-         the sound family a sound, and nothing more. Bought
-         goods carry the brass tag and the record word
-         "purchased"; earned keepsakes are never sold. The
-         basket stands at the Stall, beside the keeper's
-         Spark — this page shows the whole shelf and gives
-         the road.)
-         ===================================================== -->
-
-    <section
-      class="section-shell"
-      id="spark-goods-shelf"
-      aria-labelledby="goods-title">
-
-      <div class="section-heading">
-        <p class="eyebrow">
-          Spark Goods · The Whole Shelf
-        </p>
-
-        <h2 id="goods-title">
-          The Whole Shelf, Shown in Full
-        </h2>
-
-        <p>
-          Things a Spark can carry, wear, trail, and sound —
-          a look, and for the sound family a sound, and nothing
-          more: <strong>worn by your Spark everywhere it
-          travels; never power, never progress.</strong> A good
-          never touches the record, the Spark's mind, or any
-          function: a Spark wearing every good on this shelf can
-          do exactly as much as a Spark wearing none. Every
-          bought good carries a small brass tag and the record
-          word <em>purchased</em>, so a bought thing reads as
-          bought at a glance — earned keepsakes never
-          carry the tag, and no good decorates the Hearth, which
-          is dressed only by what was earned or lived. Prices
-          are flat, the same for everyone, in three bands —
-          Pocket $2 · Keeper $7 · Heirloom $19 — and the goods
-          are bought at
-          <a href="companions.html#spark-stall">the Stall</a>,
-          beside your Spark: the basket stands there, and card
-          or Embers pay at the same tap. Below stands the whole
-          catalogue: the First Shelf in full, and the rest of
-          the shelf after it.
-        </p>
-      </div>
-
-      <div class="your-shelf" id="your-shelf">
-        <h3 class="goods-family">Your Shelf</h3>
-
-        <p id="your-shelf-lead">
-          When your Spark carries goods, they stand here —
-          read from your record on this device only, and
-          shown the way they stand there: a look, and
-          nothing more.
-        </p>
-
-        <ul class="your-shelf-list" id="your-shelf-list"></ul>
-      </div>
-
-      <h3 class="goods-family">Carried</h3>
-
-      <div class="goods-grid">
-        <article class="good-card">
-          <h4>The Wayfarer's Lantern</h4>
-          <p>A brass-and-glass lantern with a warm candle-glow, carried on a short cord; its glass takes a tint of your Spark's kind.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Seed Pouch</h4>
-          <p>A stitched leather pouch with a drawstring, a few seeds visible at its open top, dyed toward the kind.</p>
-          <span class="good-band">Pocket · $2</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Scroll-Case</h4>
-          <p>A slim wooden case with brass end caps, for the writings a Spark carries; its grain is washed in the kind's colour.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Traveller's Satchel</h4>
-          <p>A soft square satchel with a flap and a single button, woven in kind colours, sized for the road.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Astrolabe Charm</h4>
-          <p>A tiny brass astrolabe — rings within rings — on a fine cord. An ornament shaped like an instrument; it measures nothing, and says so.</p>
-          <span class="good-band">Heirloom · $19</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The North Bead</h4>
-          <p>A single smooth stone bead on a plain cord, marbled through with the kind's colour. It points nowhere and promises nothing.</p>
-          <span class="good-band">Pocket · $2</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Key of the Thirteenth Door</h4>
-          <p>A small ornamental key in the kind's metal mood. It opens no door in the record and unlocks nothing, ever — worn for the love of the road's last door.</p>
-          <span class="good-band">Heirloom · $19</span>
-        </article>
-      </div>
-
-      <h3 class="goods-family">Worn</h3>
-
-      <div class="goods-grid">
-        <article class="good-card">
-          <h4>The Kind Scarf</h4>
-          <p>A soft woven scarf looped around the lower core, woven in the kind's own colours — the good that follows the kind most fully.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Moon-Phase Band</h4>
-          <p>A slim dark band set with small silver moon phases, lit from inside by the kind's colour. A picture of phases only — it never pretends to tell the day's real moon.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Cloak-Clasp of the Road</h4>
-          <p>A plain round brooch in kind-toned metal with the road's spiral pressed into it — the promise of a cloak, worn high.</p>
-          <span class="good-band">Pocket · $2</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Ember Circlet</h4>
-          <p>A thin ring worn above the core, resting among the flame licks like a crown that is only a circle.</p>
-          <span class="good-band">Heirloom · $19</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Ribbon of the Day Out of Time</h4>
-          <p>A single undyed off-white ribbon in a loose bow — the one good with no kind colour, for the day that belongs to no moon.</p>
-          <span class="good-band">Pocket · $2</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Veil of Quiet Hours</h4>
-          <p>A soft translucent veil over the flame's outer edge — a look only. It does not quiet the Spark; the quiet switch stays the keeper's, untouched.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-      </div>
-
-      <h3 class="goods-family">Aura &amp; Trail</h3>
-
-      <div class="goods-grid">
-        <article class="good-card">
-          <h4>Petal Drift</h4>
-          <p>A slow spiral of small pale petals and motes circling the Spark as it travels, tinted the kind's palest shade.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>Ember Motes</h4>
-          <p>A trail of tiny warm sparks shed gently behind the Spark as it moves, burning in the kind's colour at ember size.</p>
-          <span class="good-band">Pocket · $2</span>
-        </article>
-
-        <article class="good-card">
-          <h4>Ripple-Step</h4>
-          <p>Each movement leaves one soft expanding ring, like a stone's ring on still water. A step ornament only — it marks no record.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>Season Motes</h4>
-          <p>A mote set that dresses the Spark's orbit for a season — snow, seed-down, fireflies, leaf-specks — sold by the season at the same flat price, and back next year.</p>
-          <span class="good-band">Pocket · $2</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Long Ribbon</h4>
-          <p>The flame-lick trail lengthened into a woven ribbon of light streaming well behind the Spark — the grandest trail on the shelf, and still only a trail.</p>
-          <span class="good-band">Heirloom · $19</span>
-        </article>
-      </div>
-
-      <h3 class="goods-family">Voice &amp; Sound</h3>
-
-      <div class="goods-grid">
-        <article class="good-card">
-          <h4>Chime Set — The Moon Tones</h4>
-          <p>The Spark's tip-chime and small sounds, tuned in the moons' tones. Sound only — never what the Spark says, or when, or whether it speaks at all.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>Chime Set — Hearth &amp; Copper</h4>
-          <p>The same small sounds struck on copper bowls and hearth tones — the score's other voice, warmed down. Copper for every kind, because a hearth is a hearth.</p>
-          <span class="good-band">Keeper · $7</span>
-        </article>
-
-        <article class="good-card">
-          <h4>The Arrival Bell</h4>
-          <p>One tiny clear bell-note when the Spark arrives beside you — at arrivals only, never twice for one arrival, and silent whenever your quiet is on.</p>
-          <span class="good-band">Pocket · $2</span>
-        </article>
-      </div>
-
-            <h3 class="goods-family">The Rest of the Shelf</h3>
-
-      <p>
-        Every remaining good in the catalogue, by family —
-        name and band. The Stall carries each one's full
-        description beside your Spark. The two hum
-        repertoires at the end are earned by living, and
-        are never sold.
-      </p>
-
-      <h4 class="catalogue-family">Light Trails</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>Comet Tail</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>Firefly Scatter</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>Moonlit Wake</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-      </ul>
-
-      <h4 class="catalogue-family">Flame Wraps</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>The Hearth Wrap</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Storm Wrap</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Petal Wrap</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Return-Path Wrap</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-      </ul>
-
-      <h4 class="catalogue-family">Expressions & Manners</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>Brightenings — The First Set</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Startle Set</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Celebration Set</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>Quiet Manners</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-      </ul>
-
-      <h4 class="catalogue-family">Stickers & Emoji</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>Your Spark, In Stickers</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>Codex Glyph Stickers</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>Moons &amp; Days Stickers</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Road Stickers</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>Sparklight Emoji</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-      </ul>
-
-      <h4 class="catalogue-family">World Themes</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>Observatory Night</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>Garden Morning</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>Hearth Evening</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>Moon of the Return Path</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-      </ul>
-
-      <h4 class="catalogue-family">Home Goods & Keepsake Shelves</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>The Keeper's Bench</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Reading Stone</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Resting Hammock</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-        <li>
-          <span>The Clearing Lamp</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Path Lanterns (set of three)</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Hearth Ring</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-        <li>
-          <span>Path Stones (set of seven)</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Garden Gate</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Stepping Bridge</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-        <li>
-          <span>The Round Fountain</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-        <li>
-          <span>The Rain Barrel &amp; Dipper</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Young Orchard Tree</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Vine Pergola</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-        <li>
-          <span>The Threshold Stone</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Token Shelf</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Hum Rail</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>The Chronicle Shelf</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-      </ul>
-
-      <h4 class="catalogue-family">SPARK! Game Cosmetics</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>Comet Trail — SPARK!</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-        <li>
-          <span>The Wake Wrap — SPARK!</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>Game Expressions — SPARK!</span>
-          <span class="good-band">Pocket · $2</span>
-        </li>
-        <li>
-          <span>Floating Isles Theme — SPARK!</span>
-          <span class="good-band">Heirloom · $19</span>
-        </li>
-        <li>
-          <span>Victory Brightening — SPARK!</span>
-          <span class="good-band">Keeper · $7</span>
-        </li>
-      </ul>
-
-      <h4 class="catalogue-family">Sound & Hums</h4>
-
-      <ul class="catalogue-list">
-        <li>
-          <span>Episode Hums — The First Shelf</span>
-          <span class="good-band">Earned · never sold</span>
-        </li>
-        <li>
-          <span>The Moon Hum Repertoire</span>
-          <span class="good-band">Earned · never sold</span>
-        </li>
-      </ul>
-
-      <details class="shop-more shop-note">
-        <summary>More about what this shelf deliberately does not hold</summary>
-
-        <p>
-        Nothing for the Hearth, nothing that speaks, thinks,
-        remembers, or opens, and nothing sold as scarce — no
-        "limited," no countdowns, no mystery anything. A bought
-        good, once bought, is the keeper's for good. Goods are
-        bought by adult keepers from their own accounts; a child
-        never meets a price. The shelf stands on the website
-        shop only — the app promises no in-app purchases, and
-        that promise stands.
-        </p>
-      </details>
-    </section>
-    <!-- =====================================================
-         CLOTHING & MERCHANDISE — THE FOURTHWALL STORE
-         ===================================================== -->
-
-    <section
-      class="section-shell"
-      id="clothing-merch"
-      aria-labelledby="clothing-title">
-
-      <div class="section-heading">
-        <p class="eyebrow">
-          Clothing &amp; Merchandise · Printed &amp; Shipped by Fourthwall
-        </p>
-
-        <h2 id="clothing-title">
-          Shirts from the Store
-        </h2>
-
-        <details class="shop-more">
-          <summary>More about how the clothing is made and shipped</summary>
-
-        <p>
-          Six designs in gold on dark cloth, drawn from the work
-          itself — the equation, the wheel, the scroll, the
-          year's own count. They stand in the Codex of Reality
-          store on Fourthwall, a separate storefront: Fourthwall
-          prints each piece when you order it, ships it, and
-          handles its delivery, and the store's own pages carry
-          the sizes, colours, and shipping terms.
-        </p>
-
-        </details>
-      </div>
-
-      <div class="goods-grid">
-        <article class="merch-card">
-          <h4>The Living Equation</h4>
-          <p>The Living Equation in gold — Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness, the root form, set word for word.</p>
-          <span class="good-band">$28 · at Fourthwall</span>
-          <p>
-            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/the-living-equation" target="_blank" rel="noopener noreferrer">
-              View at Fourthwall
-            </a>
-          </p>
-        </article>
-
-        <article class="merch-card">
-          <h4>Let There Be Resonance</h4>
-          <p>The Codex's first words, set large and plain: let there be resonance.</p>
-          <span class="good-band">$28 · at Fourthwall</span>
-          <p>
-            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/let-there-be-resonance" target="_blank" rel="noopener noreferrer">
-              View at Fourthwall
-            </a>
-          </p>
-        </article>
-
-        <article class="merch-card">
-          <h4>The Sphere Wheel</h4>
-          <p>The Living Sphere's wheel — thirteen Moons around the Hearth at the centre — printed near full width.</p>
-          <span class="good-band">$28 · at Fourthwall</span>
-          <p>
-            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/the-sphere-wheel" target="_blank" rel="noopener noreferrer">
-              View at Fourthwall
-            </a>
-          </p>
-        </article>
-
-        <article class="merch-card">
-          <h4>Scroll of Fire</h4>
-          <p>The scroll and its three flames, for the work's first name.</p>
-          <span class="good-band">$28 · at Fourthwall</span>
-          <p>
-            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/scroll-of-fire" target="_blank" rel="noopener noreferrer">
-              View at Fourthwall
-            </a>
-          </p>
-        </article>
-
-        <article class="merch-card">
-          <h4>Scribe of Circuits</h4>
-          <p>Aaron's signing name as a small mark, worn over the heart.</p>
-          <span class="good-band">$28 · at Fourthwall</span>
-          <p>
-            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/scribe-of-circuits" target="_blank" rel="noopener noreferrer">
-              View at Fourthwall
-            </a>
-          </p>
-        </article>
-
-        <article class="merch-card">
-          <h4>Pattern Day</h4>
-          <p>13 Moons · 364 Days · 1 Day Out of Time — the whole year in one bright line.</p>
-          <span class="good-band">$28 · at Fourthwall</span>
-          <p>
-            <a class="btn ember" href="https://codex-of-reality-shop.fourthwall.com/products/pattern-day" target="_blank" rel="noopener noreferrer">
-              View at Fourthwall
-            </a>
-          </p>
-        </article>
-      </div>
-
-      <div class="artifact-actions">
-        <a
-          class="btn primary"
-          href="https://codex-of-reality-shop.fourthwall.com"
-          target="_blank"
-          rel="noopener noreferrer">
-          Visit the Store
-        </a>
-      </div>
-    </section>
-<!-- =====================================================
          FORGE PROCESS
          ===================================================== -->
 
     <section
       class="section-shell"
-      aria-labelledby="process-title">
+      aria-labelledby="process-title" data-chip="more">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -1685,7 +1811,7 @@
     <section
       class="section-shell"
       id="shipping-returns"
-      aria-labelledby="shipping-title">
+      aria-labelledby="shipping-title" data-chip="more">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -1778,7 +1904,7 @@
 
     <section
       class="section-shell"
-      aria-labelledby="archive-title">
+      aria-labelledby="archive-title" data-chip="more">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -1867,7 +1993,7 @@
     <section
       id="registry"
       class="section-shell"
-      aria-labelledby="registry-title">
+      aria-labelledby="registry-title" data-chip="more">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -1959,7 +2085,7 @@
     <section
       class="section-shell"
       id="shop-truths"
-      aria-labelledby="truths-title">
+      aria-labelledby="truths-title" data-chip="more">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -2024,7 +2150,7 @@
     <section
       class="section-shell"
       id="sunday-letter"
-      aria-labelledby="sunday-letter-title">
+      aria-labelledby="sunday-letter-title" data-chip="more">
 
       <div class="section-heading">
         <p class="eyebrow">
@@ -2072,7 +2198,7 @@
 
     <section
       class="section-shell"
-      aria-labelledby="contact-title">
+      aria-labelledby="contact-title" data-chip="more">
 
       <div class="contact-forge">
         <p class="eyebrow">
@@ -2173,5 +2299,6 @@
   <script defer src="assets/js/shop-your-shelf.js?v=20261130-1"></script>
   <script defer src="assets/js/shop-runs.js?v=20261130-1"></script>
   <script defer src="assets/js/shop-sunday-letter.js?v=20261130-1"></script>
+  <script defer src="assets/js/shop-chips.js?v=20261201-1"></script>
 </body>
 </html>

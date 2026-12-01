@@ -3,18 +3,17 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 520,
-    "publicHtmlPages": 215,
-    "catalogEntries": 81,
+    "resources": 521,
+    "publicHtmlPages": 216,
+    "catalogEntries": 82,
     "issueCounts": {
-      "no-global-navigation": 82,
+      "no-global-navigation": 83,
       "deployed-but-unlinked": 65,
       "unreachable-from-homepage": 2,
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
-      "not-linked-directly-from-homepage": 12,
-      "reachable-only-through-atlas": 1
+      "not-linked-directly-from-homepage": 11
     }
   },
   "resources": [
@@ -111,7 +110,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -182,7 +181,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -259,7 +258,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -307,7 +306,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -442,6 +441,7 @@
         "episodes.html",
         "equinox-passage.html",
         "ethics.html",
+        "everything.html",
         "garden.html",
         "genesis-5-timeline.html",
         "genesis-oracle.html",
@@ -602,7 +602,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -646,7 +646,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 193,
+        "inboundPages": 194,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -1296,7 +1296,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2180,6 +2180,7 @@
         "episodes.html",
         "equinox-passage.html",
         "ethics.html",
+        "everything.html",
         "garden.html",
         "genesis-5-timeline.html",
         "genesis-oracle.html",
@@ -2222,7 +2223,8 @@
         "timeline.html",
         "witness-method.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/",
       "privacyEligibility": "utility",
@@ -2233,7 +2235,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13013,7 +13015,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13068,7 +13070,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13118,7 +13120,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13207,6 +13209,64 @@
         "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 38,
         "pagesWithNavLinkToIt": 2
+      },
+      "issues": [
+        "no-global-navigation"
+      ]
+    },
+    {
+      "id": "everything",
+      "title": "Everything — One Door | Codex of Reality",
+      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading — and the things still in the maker's hands, each in its true state.",
+      "category": "Hub",
+      "area": "living-time",
+      "relatedProjects": [
+        "living-time-sphere",
+        "shop",
+        "companions"
+      ],
+      "sourcePath": "docs/everything.html",
+      "publicUrl": "https://codexofreality.org/everything.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "about-aaron.html",
+        "account.html",
+        "aiyanas-world.html",
+        "card-album.html",
+        "circle.html",
+        "codex-white-paper.html",
+        "companions.html",
+        "downloads.html",
+        "episodes.html",
+        "garden.html",
+        "how-buying-works.html",
+        "index.html",
+        "install.html",
+        "ledger.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "practices.html",
+        "read-your-own-day.html",
+        "scripture/index.html",
+        "scroll/index.html",
+        "shop.html",
+        "theory.html",
+        "witness-world.html",
+        "witness.html",
+        "your-circle.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/everything.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "everything.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
+        "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation"
@@ -13389,7 +13449,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13657,7 +13717,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13872,7 +13932,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 61,
+        "inboundPages": 62,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13920,7 +13980,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14165,7 +14225,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14267,7 +14327,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14372,7 +14432,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14473,7 +14533,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -19013,7 +19073,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 105,
+        "inboundPages": 106,
         "pagesWithNavLinkToIt": 102
       },
       "issues": []
@@ -19157,7 +19217,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 120,
+        "inboundPages": 121,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -19314,8 +19374,11 @@
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
+        "everything.html",
         "genesis-oracle.html",
+        "how-buying-works.html",
         "hub.html",
         "index.html",
         "ledger.html",
@@ -19337,7 +19400,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19910,7 +19973,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 75,
+        "inboundPages": 76,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -20414,7 +20477,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20541,16 +20604,14 @@
         "path": "your-circle.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     }
   ]

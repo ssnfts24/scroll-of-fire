@@ -28,9 +28,9 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 215,
+    "pages": 216,
     "byDomain": {
-      "Observatory": 7,
+      "Observatory": 8,
       "Knowledge": 120,
       "Research": 49,
       "Living": 10,
@@ -216,7 +216,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:af379cb5185e",
+      "content_version": "sha256:23fc23439a18",
       "maintenance_status": "active"
     },
     {
@@ -388,7 +388,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ba83ae32318d",
+      "content_version": "sha256:1ba274ebd5ca",
       "maintenance_status": "active"
     },
     {
@@ -555,6 +555,7 @@
         "episodes.html",
         "equinox-passage.html",
         "ethics.html",
+        "everything.html",
         "garden.html",
         "genesis-5-timeline.html",
         "genesis-oracle.html",
@@ -625,7 +626,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e0e06e6a4f95",
+      "content_version": "sha256:61dd7a727a46",
       "maintenance_status": "active"
     },
     {
@@ -817,7 +818,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cd5887eb17f9",
+      "content_version": "sha256:66af9b60e73a",
       "maintenance_status": "active"
     },
     {
@@ -857,7 +858,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cb2086df6a89",
+      "content_version": "sha256:e0586ec5b6a3",
       "maintenance_status": "active"
     },
     {
@@ -934,6 +935,54 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:2e270b64adf4",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "everything",
+      "path": "everything.html",
+      "title": "Everything — One Door | Codex of Reality",
+      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading — and the things still in the maker's hands, each in its true state.",
+      "primary_domain": "Observatory",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/everything.html",
+      "parent": "index.html",
+      "related_pages": [
+        "about-aaron.html",
+        "account.html",
+        "aiyanas-world.html",
+        "card-album.html",
+        "circle.html",
+        "codex-white-paper.html",
+        "companions.html",
+        "downloads.html",
+        "episodes.html",
+        "garden.html",
+        "how-buying-works.html",
+        "index.html",
+        "install.html",
+        "ledger.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "practices.html",
+        "read-your-own-day.html",
+        "scripture/index.html",
+        "scroll/index.html",
+        "shop.html",
+        "theory.html",
+        "witness-world.html",
+        "witness.html",
+        "your-circle.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:4583bc03d28a",
       "maintenance_status": "active"
     },
     {
@@ -1306,6 +1355,7 @@
         "episodes.html",
         "equinox-passage.html",
         "ethics.html",
+        "everything.html",
         "garden.html",
         "genesis-5-timeline.html",
         "genesis-oracle.html",
@@ -1348,7 +1398,8 @@
         "timeline.html",
         "witness-method.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -1359,7 +1410,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d11624504679",
+      "content_version": "sha256:d746b10d0d80",
       "maintenance_status": "active"
     },
     {
@@ -1390,7 +1441,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:34f7a40addf5",
+      "content_version": "sha256:5bba06a33f6f",
       "maintenance_status": "active"
     },
     {
@@ -10842,8 +10893,11 @@
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
+        "everything.html",
         "genesis-oracle.html",
+        "how-buying-works.html",
         "hub.html",
         "index.html",
         "ledger.html",
@@ -10865,7 +10919,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9aff8ff8e32e",
+      "content_version": "sha256:e2d618baffe5",
       "maintenance_status": "active"
     },
     {

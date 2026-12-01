@@ -1426,6 +1426,24 @@
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "everything",
+      "title": "Everything — One Door",
+      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.",
+      "area": "living-time",
+      "category": "Hub",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "everything.html",
+      "url": "https://codexofreality.org/everything.html",
+      "related": [
+        "living-time-sphere",
+        "shop",
+        "companions"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
     }
   ]
 }
