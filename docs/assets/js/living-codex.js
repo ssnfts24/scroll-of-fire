@@ -975,6 +975,40 @@
     });
   }
 
+  /* The week's shape, in gentle words (Site-Living Round, Nov 30, 2026).
+     Grown from the 7-day path's counted summary under Aaron's Nov 18,
+     2026 law: invitations and welcome only — the words name what the
+     week held, never what it lacked. Computed from the visitor's own
+     local record; nothing leaves the device. */
+  function sevenDayWords(summary) {
+    const count = (key) => summary.filter(function (d) { return d[key]; }).length;
+    const dayWord = (n) => (n === 1 ? "day" : "days");
+    const witnessed = count("hasWitness");
+    const intentions = count("hasIntention");
+    const practices = count("hasPractice");
+    const frequencies = count("hasFrequency");
+    const together = summary.filter(function (d) { return d.hasWitness && d.hasIntention; }).length;
+
+    const parts = [];
+    if (witnessed) parts.push("you witnessed " + witnessed + " " + dayWord(witnessed));
+    if (intentions) parts.push("set an intention on " + intentions + " " + dayWord(intentions));
+    if (practices) parts.push("kept a practice on " + practices + " " + dayWord(practices));
+    if (frequencies) parts.push("sat with a frequency on " + frequencies + " " + dayWord(frequencies));
+    if (!parts.length) {
+      return "Days from this week stand in your record, ready when you are.";
+    }
+
+    let sentence = "This week " + parts.join(", ").replace(/, ([^,]*)$/, " and $1") + ".";
+    if (together >= 2) {
+      sentence += " On " + together + " days, seeing and intention stood together.";
+    }
+    const today = summary[summary.length - 1];
+    if (today && (today.hasWitness || today.hasIntention || today.hasPractice || today.hasFrequency || today.hasActivity)) {
+      sentence += " Today is already part of it.";
+    }
+    return sentence;
+  }
+
   function renderPhase2SevenDay(container) {
     if (!window.CodexMemory) return;
     const wrapper = container && container.querySelector("[data-codex-seven-day]");
@@ -1024,8 +1058,7 @@
     }).join("");
 
     if (altEl) {
-      altEl.textContent = activeDays + " of the last 7 days " +
-        (activeDays === 1 ? "contains" : "contain") + " saved activity.";
+      altEl.textContent = sevenDayWords(summary);
     }
   }
 

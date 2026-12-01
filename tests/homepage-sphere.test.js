@@ -1266,6 +1266,41 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSpherePolish = changed.has(
     "tests/sphere-polish-2026-11-30.test.js"
   );
+  /*
+   * Site-Living Round declaration (Nov 30, 2026 — Aaron,
+   * 20:07 PST: "Do whatever is best for this site to always
+   * stay living… the whole site needs to be want to be
+   * used"). The round builds the checked paper's owed list.
+   * Its Sphere piece is a fold, not a mechanism: inside the
+   * renderer fallback warning, the closed "Technical
+   * Details" fold is renamed and consolidated as one closed
+   * fold named "Workbench", holding the technical detail
+   * list, Clear Sphere Cache, Verify Render Surface, and
+   * the verify output — the diagnostics' one named home.
+   * Retry 3D and Continue with SVG do not move: the warning
+   * that holds them is hidden unless 3D has failed, and the
+   * pair are that moment's recovery (Retry hides the
+   * warning and re-attempts 3D; Continue minimizes it and
+   * switches to SVG), not standing controls. This change
+   * set declares itself by carrying its signature suite
+   * (tests/site-living-round-2026-11-30.test.js, outside
+   * the protected directories), and its declared set names
+   * exactly the one protected path it touches:
+   *   - the Sphere page (the fallback warning's fold:
+   *     its summary words and its class/id naming only).
+   * The protected stylesheet (docs/assets/css/
+   * living-time-sphere.css) is byte-unchanged — the
+   * signature suite pins its hash. No geometry, rendering,
+   * camera, motion, selection, label, or calendar code
+   * changes; no record code is touched. Every other
+   * protected path still fails this test loudly.
+   */
+  const siteLivingDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSiteLiving = changed.has(
+    "tests/site-living-round-2026-11-30.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1297,7 +1332,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesObservatoryVerdict && observatoryVerdictDeclaredProtected.has(file)) ||
         (carriesLabeling && labelingDeclaredProtected.has(file)) ||
         (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)) ||
-        (carriesSpherePolish && spherePolishDeclaredProtected.has(file)),
+        (carriesSpherePolish && spherePolishDeclaredProtected.has(file)) ||
+        (carriesSiteLiving && siteLivingDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
