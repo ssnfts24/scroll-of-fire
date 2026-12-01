@@ -101,7 +101,7 @@ test("the Spark seat presents the shelf — keeper's own or a plainly-framed sam
 
 test("the calendar gives a free first taste and a gift road", () => {
   const links = shop.match(/pattern-calendar-moon-9-sample\.pdf/g) || [];
-  assert.equal(links.length, 2, "the sample is linked at both calendar stands");
+  assert.equal(links.length, 1, "the sample is linked at the calendar stand");
   assert.ok(shop.includes('id="calendar-gift-email"'), "the gift field stands");
   const checkout = readFileSync(new URL("../docs/assets/js/shop-checkout.js", import.meta.url), "utf8");
   assert.match(checkout, /calendar-gift-email/);
