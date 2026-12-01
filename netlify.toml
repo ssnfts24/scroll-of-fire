@@ -22,7 +22,8 @@
     "docs/assets/js/codex-guide.js",
     "docs/assets/js/calendar/**",
     "netlify/functions/lib/codex-guide-rulebook.md",
-    "docs/assets/data/spark-goods.json"
+    "docs/assets/data/spark-goods.json",
+    "netlify/functions/lib/assets/pattern-calendar-2027-2028.pdf"
   ]
 
 [[headers]]

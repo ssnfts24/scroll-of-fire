@@ -23,6 +23,16 @@
  * once named — orders answered in the reply and
  * persisted nowhere — is closed.
  *
+ * A CALENDAR ORDER DELIVERS ITSELF (Nov 30, 2026):
+ * when the order just recorded is the Pattern
+ * Calendar — and only then, and only on the first
+ * standing of that order — this face emails the
+ * buyer their token-gated download link through the
+ * door's mailer (lib/shop-core.mjs, CALENDAR
+ * DELIVERY). The order stands recorded whatever the
+ * mailer's answer; an owed delivery is named in the
+ * reply, never hidden, and never charged twice.
+ *
  * POST { action: "checkout", item, successUrl,
  * cancelUrl } creates a session for one standard
  * piece and answers its hosted URL. Return addresses
@@ -34,7 +44,8 @@
 
 import {
   NOT_CONNECTED_WORDS, PREVIEW_WORDS, SHOP_ENV, createShopCheckout,
-  orderFromCheckoutCompleted, shopConfig, verifyWebhook,
+  deliverCalendarForOrder, orderFromCheckoutCompleted, shopConfig,
+  verifyWebhook,
 } from "./lib/shop-core.mjs";
 import {
   createProductionOrderStore, recordOrder,
@@ -55,6 +66,13 @@ async function fetchTransport(url, init) {
   let body = null;
   try { body = await res.json(); } catch { body = null; }
   return { status: res.status, json: body };
+}
+
+/* The mailer's transport: the delivery core reads
+ * only the status — sent, or refused by name. */
+async function mailerTransport(url, init) {
+  const res = await fetch(url, init);
+  return { status: res.status };
 }
 
 export default async function handler(req) {
@@ -95,9 +113,21 @@ export default async function handler(req) {
     }
     const store = await createProductionOrderStore(SHOP_ORDER_STORE);
     const recorded = await recordOrder(store, resolved.order);
-    return json(recorded.ok
-      ? { ok: true, recorded: true, already: !!recorded.already }
-      : { ok: false, reason: recorded.reason }, recorded.ok ? 200 : 400);
+    if (!recorded.ok) {
+      return json({ ok: false, reason: recorded.reason }, 400);
+    }
+    /* The order stands. A calendar order now delivers
+     * itself — exactly once, on its first standing. */
+    const delivery = await deliverCalendarForOrder({
+      env, transport: mailerTransport, event: stripeEvent,
+      order: resolved.order, already: !!recorded.already,
+      siteOrigin: env.SITE_URL || "https://codexofreality.org",
+    });
+    return json({
+      ok: true, recorded: true, already: !!recorded.already,
+      delivery: delivery.delivery,
+      ...(delivery.ok ? {} : { deliveryReason: delivery.reason }),
+    });
   }
 
   let body = null;

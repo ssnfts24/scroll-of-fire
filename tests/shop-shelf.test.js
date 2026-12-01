@@ -8,8 +8,11 @@
  * confirms receipt by hand); the book is HELD by Aaron's
  * word and not sold anywhere; the Spark goods shelf shows
  * the catalogue's 21 goods at the set band prices, display
- * only, with no buy control anywhere but the two standard
- * Tensor Band pieces; and the buyer's practical page
+ * only, with no buy control anywhere but the standard
+ * shelf pieces (the two Tensor Bands, and — since
+ * Nov 30, 2026 — the Pattern Calendar, whose own road
+ * is proven in shop-calendar.test.js); and the buyer's
+ * practical page
  * (shipping, timing, returns) stands on the page.
  */
 
@@ -49,9 +52,9 @@ test("the goods shelf shows all 21 goods at the set band prices, display only", 
   assert.ok(!/data-shop-item/.test(shelf), "no buy control on the goods shelf");
 });
 
-test("only the two standard Tensor Band pieces carry buy buttons", () => {
+test("only the standard shelf pieces carry buy buttons", () => {
   const items = [...shop.matchAll(/data-shop-item="([^"]+)"/g)].map((m) => m[1]).sort();
-  assert.deepEqual(items, ["tensor-band", "tensor-band-pair"]);
+  assert.deepEqual(items, ["pattern-calendar-2027-2028", "tensor-band", "tensor-band-pair"]);
 });
 
 test("the buyer's practical page stands: shipping, timing, returns", () => {
