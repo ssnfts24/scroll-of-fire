@@ -34,7 +34,13 @@
  * WHAT MAY EVER BE A CHECKOUT ITEM: the standard,
  * repeatable shelf pieces whose prices already stand
  * in the open on the shop shelf — today, the Tensor
- * Band and the Pair Forged Together. One-of-one
+ * Band and the Pair Forged Together, and (since
+ * Nov 30, 2026) the Pattern Calendar 2027–2028, a
+ * printable PDF sold from this same shelf and
+ * DELIVERED BY EMAIL: a paid calendar order resolves
+ * like any other, and the shop then sends the buyer
+ * a token-gated download link through the door's
+ * mailer (see CALENDAR DELIVERY, below). One-of-one
  * pieces and custom work are NEVER checkout items:
  * they are ordered through the forge conversation
  * (email), where sizing, finish, and the piece itself
@@ -51,6 +57,8 @@
  * he set them ($44.44 / $88.88) and this sweep moved
  * none of them.
  */
+
+import { createHmac, timingSafeEqual } from "node:crypto";
 
 import {
   NOT_CONNECTED_WORDS, PREVIEW_WORDS, STRIPE_ENV, deployContext,
@@ -88,7 +96,24 @@ export const SHOP_ITEMS = {
     shelfPriceWords: "$88.88 USD",
     priceCents: 8888,
   },
+  /* The calendar: the shelf's first delivered piece.
+   * Its shelf name is the listing title, verbatim
+   * (the selling pack, §2) — the name Stripe shows
+   * is the name the buyer read. Its price is SET:
+   * $9.99 (the selling pack, §4). Delivery is by
+   * email, never by forge: `delivery` names the road
+   * the webhook takes once the order stands. */
+  "pattern-calendar-2027-2028": {
+    shelf: "The Pattern Calendar 2027–2028 — A Printable Year of Thirteen Moons (PDF)",
+    shelfPriceWords: "$9.99 USD",
+    priceCents: 999,
+    delivery: "email-download",
+  },
 };
+
+/** The one delivered item's id, named once here and
+ *  read by the function face and the download seat. */
+export const CALENDAR_ITEM_ID = "pattern-calendar-2027-2028";
 
 const present = (env, name) =>
   typeof env[name] === "string" && env[name].length > 0;
@@ -106,6 +131,7 @@ export function shopConfig(env) {
       shelfPriceWords: item.shelfPriceWords,
       priceCents: item.priceCents,
       sellable: true,
+      ...(item.delivery ? { delivery: item.delivery } : {}),
     };
   }
   const connected = present(env, STRIPE_ENV.secretKey);
@@ -265,4 +291,208 @@ export function orderFromCheckoutCompleted(event, atIso) {
       currency: session.currency,
     },
   };
+}
+
+/* ============================================================
+ * CALENDAR DELIVERY — the sold PDF's road home
+ * (Nov 30, 2026, the calendar listing).
+ *
+ * The calendar is delivered, not shipped: when a paid
+ * calendar order stands recorded, the shop emails the
+ * buyer a download link through the door's own mailer
+ * (the accounts mailer's named-purpose pattern — the
+ * purpose is the mailer core's CALENDAR_PURPOSE,
+ * "codex-calendar-delivery"; callers here use the
+ * literal, as the accounts seat uses its own).
+ *
+ * THE LINK IS A KEY, NOT AN ADDRESS. It carries an
+ * HMAC-signed token (below) naming the item, the
+ * buyer's email, and the paid session that earned it,
+ * signed under the shop's own webhook secret — a
+ * secret already standing in the environment for the
+ * till's whole road, so delivery needs NO new
+ * variable. The PDF itself stands nowhere public:
+ * it rides inside the function bundle from a
+ * non-public path, and the download seat
+ * (../calendar-download.mjs) serves its bytes only
+ * to a token that verifies. A non-buyer without the
+ * token gets nothing.
+ *
+ * THE TOKEN DOES NOT EXPIRE. The listing's own copy
+ * promises the buyer "print it once, print it again
+ * — it's yours", so the token carries no expiry: it
+ * is bound to one buyer and one paid session, and it
+ * opens that buyer's file for as long as the shop
+ * stands. What ends a token is the secret turning,
+ * never a clock.
+ * ============================================================ */
+
+/* The mailer's environment NAMES — the same two the
+ * accounts seat reads (Netlify environment is
+ * site-wide): the endpoint Aaron pointed at the
+ * door's own mailer function, and the shared secret
+ * the door proves itself with. Delivery reads them,
+ * it does not add to them. */
+const MAILER_ENV = {
+  webhook: "ACCOUNTS_EMAIL_WEBHOOK",
+  webhookSecret: "ACCOUNTS_EMAIL_WEBHOOK_SECRET",
+};
+
+const EMAIL_SHAPE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+/** The buyer's email, read from the completed
+ *  session Stripe itself reports — customer_details
+ *  first (the checkout's own record), customer_email
+ *  behind it. Anything else is no email at all. */
+export function buyerEmailFromCheckoutCompleted(event) {
+  const session = event && event.data && event.data.object;
+  if (!session) return null;
+  const details = session.customer_details || {};
+  const raw = typeof details.email === "string" && details.email
+    ? details.email
+    : (typeof session.customer_email === "string"
+      ? session.customer_email : "");
+  const email = raw.trim().toLowerCase();
+  return EMAIL_SHAPE.test(email) ? email : null;
+}
+
+const TOKEN_PREFIX = "cal1";
+
+function tokenSignature(secret, body) {
+  return createHmac("sha256", secret)
+    .update(`${TOKEN_PREFIX}.${body}`).digest("base64url");
+}
+
+/** Mints the download token for one paid calendar
+ *  order. Fails closed: with the shop's secret unset
+ *  there is nothing honest to sign with, and no
+ *  token is made. */
+export function createCalendarDownloadToken(env, { email, sessionId }) {
+  const secret = env[SHOP_ENV.webhookSecret];
+  if (typeof secret !== "string" || secret.length === 0) {
+    return { ok: false, reason: "download-signing-not-set" };
+  }
+  const payload = {
+    v: 1, item: CALENDAR_ITEM_ID,
+    email: String(email || "").trim().toLowerCase(),
+    sid: String(sessionId || ""),
+  };
+  if (!EMAIL_SHAPE.test(payload.email) || !payload.sid) {
+    return { ok: false, reason: "token-shape" };
+  }
+  const body = Buffer.from(JSON.stringify(payload), "utf8")
+    .toString("base64url");
+  return { ok: true, token: `${TOKEN_PREFIX}.${body}.${tokenSignature(secret, body)}` };
+}
+
+/** Reads a download token back. Every failure — bad
+ *  shape, a turned secret, one altered character —
+ *  is the same plain refusal; the seat learns nothing
+ *  about which part failed. */
+export function verifyCalendarDownloadToken(env, token) {
+  const secret = env[SHOP_ENV.webhookSecret];
+  if (typeof secret !== "string" || secret.length === 0) {
+    return { ok: false, reason: "download-signing-not-set" };
+  }
+  if (typeof token !== "string") return { ok: false, reason: "token-refused" };
+  const parts = token.split(".");
+  if (parts.length !== 3 || parts[0] !== TOKEN_PREFIX) {
+    return { ok: false, reason: "token-refused" };
+  }
+  const expected = Buffer.from(tokenSignature(secret, parts[1]));
+  const given = Buffer.from(parts[2]);
+  if (given.length !== expected.length || !timingSafeEqual(given, expected)) {
+    return { ok: false, reason: "token-refused" };
+  }
+  let payload = null;
+  try {
+    payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+  } catch { payload = null; }
+  if (!payload || payload.v !== 1 || payload.item !== CALENDAR_ITEM_ID
+      || typeof payload.email !== "string" || !EMAIL_SHAPE.test(payload.email)
+      || typeof payload.sid !== "string" || payload.sid.length === 0) {
+    return { ok: false, reason: "token-refused" };
+  }
+  return {
+    ok: true, item: payload.item,
+    email: payload.email, sessionId: payload.sid,
+  };
+}
+
+/** The link the buyer's email carries: the download
+ *  seat's own address on the site's origin, the
+ *  token its only key. */
+export function buildCalendarDownloadLink({ siteOrigin, token }) {
+  const origin = siteOrigin || "https://codexofreality.org";
+  return `${origin}/.netlify/functions/calendar-download`
+    + `?token=${encodeURIComponent(token)}`;
+}
+
+/**
+ * Hands one calendar delivery to the door's mailer,
+ * through the injected transport (the function's real
+ * transport is fetch; proofs use a double). Mirrors
+ * the accounts seat's own delivery: the shared secret
+ * rides in its header when set, and every failure is
+ * a named result — the order stands recorded either
+ * way; delivery owed is reported, never hidden.
+ */
+export async function deliverCalendarDownload({ env, transport, email, link }) {
+  const webhook = env[MAILER_ENV.webhook];
+  if (typeof webhook !== "string" || webhook.length === 0) {
+    return { ok: false, delivery: "owed", reason: "no-mailer" };
+  }
+  const headers = { "content-type": "application/json" };
+  const webhookSecret = env[MAILER_ENV.webhookSecret];
+  if (typeof webhookSecret === "string" && webhookSecret.length > 0) {
+    headers["x-codex-mailer-secret"] = webhookSecret;
+  }
+  let res = null;
+  try {
+    res = await transport(webhook, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        email, link, purpose: "codex-calendar-delivery",
+      }),
+    });
+  } catch {
+    return { ok: false, delivery: "owed", reason: "mailer-unreachable" };
+  }
+  if (!res || res.status !== 200) {
+    return { ok: false, delivery: "owed", reason: "mailer-refused" };
+  }
+  return { ok: true, delivery: "sent" };
+}
+
+/**
+ * The webhook's delivery decision, whole: a delivery
+ * is owed exactly when a calendar order has JUST
+ * been recorded (`already` false — a re-delivered
+ * event for a standing order sends nothing twice),
+ * the paid session names a buyer email, and a token
+ * can be signed. Any other order — a Band, a Pair —
+ * is owed nothing here; their road is the forge's.
+ */
+export async function deliverCalendarForOrder({
+  env, transport, event, order, already, siteOrigin,
+}) {
+  if (!order || order.item !== CALENDAR_ITEM_ID) {
+    return { ok: true, delivery: "not-owed" };
+  }
+  if (already) return { ok: true, delivery: "already-standing" };
+  const email = buyerEmailFromCheckoutCompleted(event);
+  if (!email) {
+    return { ok: false, delivery: "owed", reason: "buyer-email-missing" };
+  }
+  const minted = createCalendarDownloadToken(env, {
+    email, sessionId: order.sessionId,
+  });
+  if (!minted.ok) {
+    return { ok: false, delivery: "owed", reason: minted.reason };
+  }
+  const link = buildCalendarDownloadLink({
+    siteOrigin, token: minted.token,
+  });
+  return deliverCalendarDownload({ env, transport, email, link });
 }

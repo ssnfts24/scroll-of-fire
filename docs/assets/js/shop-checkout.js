@@ -36,6 +36,13 @@
   function say(words) { if (standing) standing.textContent = words; }
 
   var params = new URLSearchParams(window.location.search);
+  if (params.get("order") === "calendar-placed") {
+    say("Payment received — thank you. Your Pattern Calendar " +
+      "download link is on its way to the email you checked " +
+      "out with. It does not expire, and the file is yours " +
+      "to print again whenever you like.");
+    return;
+  }
   if (params.get("order") === "placed") {
     say("Payment received — thank you. Watch your email: sizing " +
       "and finish are confirmed with you before the forge, and " +
@@ -91,13 +98,18 @@
           button.addEventListener("click", function () {
             button.disabled = true;
             say("Opening secure checkout…");
+            /* The calendar returns to its own words: its
+             * buyer is waiting on an email, not a forge. */
+            var placed = button.getAttribute("data-shop-item")
+              === "pattern-calendar-2027-2028"
+              ? "calendar-placed" : "placed";
             fetch("/.netlify/functions/shop", {
               method: "POST",
               headers: { "content-type": "application/json" },
               body: JSON.stringify({
                 action: "checkout",
                 item: button.getAttribute("data-shop-item"),
-                successUrl: window.location.origin + "/shop.html?order=placed",
+                successUrl: window.location.origin + "/shop.html?order=" + placed,
                 cancelUrl: window.location.origin + "/shop.html?order=cancelled",
               }),
             }).then(function (res) { return res.json(); })

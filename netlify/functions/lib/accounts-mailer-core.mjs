@@ -17,15 +17,20 @@
  * THE FENCES THIS FILE CARRIES
  * - NAMED PURPOSES ONLY. The mailer sends the door's
  *   account mail and nothing else. It accepts exactly
- *   the purposes the accounts seat sends — the sign-in
+ *   the purposes its callers send — the sign-in
  *   link, and (since Nov 30, 2026) the password reset
- *   code — and anything else is refused by name. It is
+ *   code from the accounts seat, and the Pattern
+ *   Calendar's download link from the shop — and
+ *   anything else is refused by name. It is
  *   not a general mail relay, and it cannot be borrowed
  *   for any other sending.
  * - THE LINK IS FENCED. A sign-in delivery is accepted
  *   only when its link is an https URL on the site's own
  *   origin, on the account page, carrying a sign-in
- *   token. An endpoint that mails arbitrary links
+ *   token. A calendar delivery is fenced the same way
+ *   to its own seat: the download function's address on
+ *   the site's origin, carrying a download token. An
+ *   endpoint that mails arbitrary links
  *   under the keeper's own mail account would be a
  *   phishing machine; this one cannot be made to
  *   carry a stranger's link.
@@ -58,10 +63,16 @@
 import { timingSafeEqual } from "node:crypto";
 
 /* The purposes the door sends (accounts.mjs,
- * deliverMagicLink / deliverResetCode). Anything else
- * is refused. */
+ * deliverMagicLink / deliverResetCode) and the one
+ * the shop sends (shop-core's calendar delivery).
+ * Anything else is refused. */
 export const SIGNIN_PURPOSE = "spark-living-day-signin";
 export const RESET_PURPOSE = "codex-password-reset";
+export const CALENDAR_PURPOSE = "codex-calendar-delivery";
+
+/* The download seat's path — the one address a
+ * calendar delivery's link may name. */
+export const CALENDAR_DOWNLOAD_PATH = "/.netlify/functions/calendar-download";
 
 /* The header the accounts seat uses to prove a delivery
  * came from the door itself, when the shared secret is
@@ -93,6 +104,37 @@ export function validateDelivery(payload, { siteUrl } = {}) {
       ok: true,
       email: payload.email.toLowerCase(),
       code: payload.code,
+      purpose: payload.purpose,
+    };
+  }
+  if (payload.purpose === CALENDAR_PURPOSE) {
+    // The calendar delivery: an email and a download
+    // link fenced to the download seat on the site's
+    // own origin, carrying its token — the same fence
+    // discipline as the sign-in link, at its own door.
+    if (typeof payload.email !== "string" || !EMAIL_SHAPE.test(payload.email)) {
+      return { ok: false, reason: "email-shape" };
+    }
+    if (typeof payload.link !== "string" || payload.link.length === 0) {
+      return { ok: false, reason: "link-shape" };
+    }
+    let link;
+    let base;
+    try {
+      link = new URL(payload.link);
+      base = new URL(siteUrl || "https://codexofreality.org");
+    } catch {
+      return { ok: false, reason: "link-shape" };
+    }
+    if (link.protocol !== "https:" || link.origin !== base.origin
+        || link.pathname !== CALENDAR_DOWNLOAD_PATH
+        || !link.searchParams.get("token")) {
+      return { ok: false, reason: "link-refused" };
+    }
+    return {
+      ok: true,
+      email: payload.email.toLowerCase(),
+      link: payload.link,
       purpose: payload.purpose,
     };
   }
@@ -168,6 +210,36 @@ export function composeResetMessage(delivery, { from }) {
       "",
       "If you did not ask for this code, do nothing: your",
       "password does not change unless the code is used.",
+    ].join("\n"),
+  };
+}
+
+/* The calendar message itself: plain words, the link,
+ * and the listing's own promise — the file is the
+ * buyer's, to print once or again. The link carries
+ * no expiry because the token behind it carries none;
+ * the message says so plainly, and says what to do if
+ * the mail was not earned. */
+export function composeCalendarMessage(delivery, { from }) {
+  return {
+    from,
+    to: delivery.email,
+    subject: "Your Pattern Calendar 2027–2028 — its download link",
+    text: [
+      "Thank you — your Pattern Calendar 2027–2028 is yours.",
+      "",
+      "Download the PDF here:",
+      "",
+      delivery.link,
+      "",
+      "Print it once, print it again for the shop or the",
+      "kitchen — it's yours. The link does not expire; keep",
+      "it somewhere safe, the way you would a key, and it",
+      "will open your calendar whenever you ask it to.",
+      "",
+      "If you did not buy the calendar, do nothing: the link",
+      "opens only for the buyer it was made for, and no one",
+      "is charged twice by a letter.",
     ].join("\n"),
   };
 }

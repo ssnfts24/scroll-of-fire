@@ -14,8 +14,11 @@
  *   GET   -> public state: whether the mailer is
  *            configured, and which transport stands.
  *   POST  -> the webhook contract, {email, link,
- *            purpose} for a sign-in link, or {email,
- *            code, purpose} for a password reset code:
+ *            purpose} for a sign-in link, {email,
+ *            code, purpose} for a password reset code,
+ *            or {email, link, purpose} for the Pattern
+ *            Calendar's download link (the shop's
+ *            delivery, Nov 30, 2026):
  *            validated against the fences in
  *            lib/accounts-mailer-core.mjs (named purposes
  *            only, the link fenced to the site's own
@@ -39,8 +42,10 @@
  */
 
 import {
+  CALENDAR_PURPOSE,
   MAILER_SECRET_HEADER,
   RESET_PURPOSE,
+  composeCalendarMessage,
   composeResetMessage,
   composeSigninMessage,
   deliverMail,
@@ -77,8 +82,9 @@ export default async function handler(request) {
       ok: true,
       mailer: configured,
       transport: configured ? transport.kind : "unconfigured",
-      note: "This endpoint carries sign-in mail for the accounts "
-        + "side of the door, and nothing else.",
+      note: "This endpoint carries the door's named-purpose mail — "
+        + "sign-in links, password reset codes, and the Pattern "
+        + "Calendar's download links — and nothing else.",
     });
   }
   if (request.method !== "POST") return json(405, { ok: false, reason: "method" });
@@ -99,13 +105,14 @@ export default async function handler(request) {
   });
   if (!delivery.ok) return json(400, delivery);
 
-  const message = delivery.purpose === RESET_PURPOSE
-    ? composeResetMessage(delivery, {
-      from: transport.from || "the Codex door (test double)",
-    })
-    : composeSigninMessage(delivery, {
-      from: transport.from || "the Codex door (test double)",
-    });
+  const compose = delivery.purpose === RESET_PURPOSE
+    ? composeResetMessage
+    : delivery.purpose === CALENDAR_PURPOSE
+      ? composeCalendarMessage
+      : composeSigninMessage;
+  const message = compose(delivery, {
+    from: transport.from || "the Codex door (test double)",
+  });
   const result = await deliverMail(transport, message);
   return json(result.ok ? 200 : 502, result);
 }
