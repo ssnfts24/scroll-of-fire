@@ -128,7 +128,7 @@
     },
     {
      "path": "shop.html",
-     "title": "Artifact Registry & Shop",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     },
     {
@@ -218,7 +218,7 @@
     },
     {
      "path": "shop.html",
-     "title": "Artifact Registry & Shop",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     },
     {
@@ -857,6 +857,11 @@
      "area": "living-time"
     },
     {
+     "path": "shop.html",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
      "path": "map.html",
      "title": "The Traveller's Map",
      "area": "systems"
@@ -873,7 +878,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 8
+   "inTotal": 9
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -886,7 +891,7 @@
     },
     {
      "path": "shop.html",
-     "title": "Artifact Registry & Shop",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     },
     {
@@ -1430,7 +1435,7 @@
     },
     {
      "path": "shop.html",
-     "title": "Artifact Registry & Shop",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
@@ -1560,7 +1565,7 @@
     },
     {
      "path": "shop.html",
-     "title": "Artifact Registry & Shop",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
@@ -1666,11 +1671,6 @@
      "area": "systems"
     },
     {
-     "path": "shop.html",
-     "title": "Artifact Registry & Shop",
-     "area": "artifacts"
-    },
-    {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
@@ -1703,6 +1703,11 @@
     {
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
+     "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     },
     {
@@ -1755,7 +1760,7 @@
     },
     {
      "path": "shop.html",
-     "title": "Artifact Registry & Shop",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     },
     {
@@ -2021,11 +2026,6 @@
      "area": "artifacts"
     },
     {
-     "path": "shop.html",
-     "title": "Artifact Registry & Shop",
-     "area": "artifacts"
-    },
-    {
      "path": "circle.html",
      "title": "Circle Sync",
      "area": "artifacts"
@@ -2078,6 +2078,11 @@
     {
      "path": "lab.html",
      "title": "Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "hub.html",
+     "title": "Systems Hub",
      "area": "systems"
     }
    ],
@@ -17675,9 +17680,14 @@
    "inTotal": 3
   },
   "shop.html": {
-   "title": "Artifact Registry & Shop",
+   "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
    "area": "artifacts",
    "out": [
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    },
     {
      "path": "hub.html",
      "title": "Systems Hub",
@@ -17736,7 +17746,7 @@
      "area": "evidence"
     }
    ],
-   "outTotal": 2,
+   "outTotal": 3,
    "inTotal": 9
   },
   "spark-echo.html": {
@@ -18061,7 +18071,7 @@
     },
     {
      "path": "shop.html",
-     "title": "Artifact Registry & Shop",
+     "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     },
     {

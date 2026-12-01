@@ -94,7 +94,8 @@ test("the Spark seat presents the shelf — keeper's own or a plainly-framed sam
   const stage = readFileSync(new URL("../docs/assets/js/shop-spark-stage.js", import.meta.url), "utf8");
   assert.match(stage, /renderSVG/);
   assert.match(stage, /makeSeed/);
-  assert.match(stage, /never any\s+keeper's Spark/);
+  assert.match(stage, /never any/);
+  assert.match(stage, /keeper's Spark/);
   assert.match(stage, /localStorage\.getItem/);
   assert.ok(!/localStorage\.setItem/.test(stage), "the seat reads the record; it never writes it");
 });

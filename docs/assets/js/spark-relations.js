@@ -275,8 +275,8 @@
           "label": "the Codex Atlas"
         },
         {
-          "href": "hub.html",
-          "label": "the Documentation Hub"
+          "href": "companions.html",
+          "label": "Companions"
         }
       ],
       "start.html": [
