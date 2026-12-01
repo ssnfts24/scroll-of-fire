@@ -2,6 +2,14 @@
  {
   "date": "2026-11-30",
   "type": "Site",
+  "title": "The till speaks Stripe's new language, and checkout opens again",
+  "summary": "The till is open again. It had not failed for anything a keeper did, or for anything the account lacked — the account stood live and whole, with card and Cash App Pay both on. Stripe had retired a word: the name the checkout used, to say which ways a keeper may pay, is no longer accepted by Stripe's current road, and every checkout the site tried to open was refused at that first word, before any price or card was ever reached. The three roads that open a checkout — the Stall's basket, the shop's single goods, and the door's tiers — speak the accepted word now, and they still ask for exactly the same two ways to pay and nothing else: card, and Cash App Pay. No price changed, no key changed, and nothing on the account itself was touched. A guard stands in the tests from today: if the retired word ever rides a checkout request again, the suite fails before the site can.",
+  "url": "./shop.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-30",
+  "type": "Site",
   "title": "The day gains its door, the Ledger opens at its tool, and the week speaks gently",
   "summary": "The homepage now offers the day before it offers the archive. Under Today stands one door — Open your day — and behind it the day's whole loop in four plain steps: see today on the Sphere, choose one intention, write one true line, and see the shape of your week. Nothing was taken away to make the room; the archive follows the door, as it followed Today before. The Witness Ledger opens at its tool now: the note field stands as the first working card on the page, inside the first screen, where it had waited two full screens down behind its own explanation — the explainer and its film follow after, for anyone who wants them. The seven-day path no longer counts at the visitor: its summary speaks of what the week held — the days witnessed, the intentions set, the practices kept, the days where seeing and intention stood together — and says nothing of anything else, for a week is never spoken of by what it lacks. On the Sphere, the technical diagnostics rest in one closed fold named Workbench, out of the open; the two recovery actions stay at the failure warning's own hand, where they belong, and on a healthy visit none of it stands in the way. And the last line on the site that spoke of accounts as a thing still to come is gone: accounts are open at the door for anyone who wants one, and never a requirement — and the downloads page now says so, plainly.",
   "url": "./index.html",
