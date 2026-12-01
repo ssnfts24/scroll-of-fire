@@ -2320,9 +2320,21 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/img/shop/merch/merch-hoodie-day-out-of-time.jpg",
+      "sha256": "d78bf6402d2fabee783b4d45bc81242dd588e2aaa06b2d1ea4a5e6e7ce5a41da",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/merch-hoodie-day-out-of-time.jpg",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/img/shop/merch/merch-hoodie-five-steps.jpg",
       "sha256": "b527fb3bbd35e77efaa459d95f6b3d1daa13e60fb85eefad7260eba7194f1fd8",
       "publicUrl": "https://codexofreality.org/assets/img/shop/merch/merch-hoodie-five-steps.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/merch-hoodie-hearth-mark.jpg",
+      "sha256": "e281d15dd3fbc09508092f8bee8ce3b2a9b6e09fbd469ca447596e16080cd9af",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/merch-hoodie-hearth-mark.jpg",
       "status": "operational"
     },
     {
@@ -2789,7 +2801,7 @@
     },
     {
       "path": "docs/assets/js/equinox/equinox-passage-ui.js",
-      "sha256": "0f3dd309b14a3959f64dc257613a3aee0cb4549e546aa6dfb84510e7864f8f58",
+      "sha256": "83c1365667d1d8ea34deb36d23531ec5bed3e8d7fbf9020377532ac9dea05f34",
       "publicUrl": "https://codexofreality.org/assets/js/equinox/equinox-passage-ui.js",
       "status": "operational"
     },
@@ -2933,7 +2945,7 @@
     },
     {
       "path": "docs/assets/js/life-atlas/life-atlas-planner.js",
-      "sha256": "9e2cf4c2210b1a7403bb8dc5d95137a7a6e3ccd7a56fefe09b76037e6411ff89",
+      "sha256": "3c437cd5869a985ba03b565eb33839edfb9f4b66ed888cf7cabedc9c13081a91",
       "publicUrl": "https://codexofreality.org/assets/js/life-atlas/life-atlas-planner.js",
       "status": "operational"
     },
@@ -5329,6 +5341,12 @@
       "path": "docs/data/site-catalog.json",
       "sha256": "51f6851df5d5b137ed40a49af505ff49665004664b6f02ee53cf5a0d7def136a",
       "publicUrl": "https://codexofreality.org/data/site-catalog.json",
+      "status": "operational"
+    },
+    {
+      "path": "docs/data/sunday-letter-current.json",
+      "sha256": "8d5d71b54215a6904d4594b854f71cd2acda7f339bf313a31b92fc38a1b12fe2",
+      "publicUrl": "https://codexofreality.org/data/sunday-letter-current.json",
       "status": "operational"
     },
     {
