@@ -14,6 +14,7 @@
 
 export function createSundayLetterDoubleStore() {
   const subscribers = new Map(); // email -> record
+  const runs = new Map(); // weekKey -> run record
 
   return {
     kind: "double",
@@ -24,6 +25,20 @@ export function createSundayLetterDoubleStore() {
     },
     async put(record) {
       subscribers.set(record.email, { ...record });
+    },
+    async list() {
+      return [...subscribers.values()].map((r) => ({ ...r }));
+    },
+    async patch(email, fields) {
+      const held = subscribers.get(email);
+      if (held) subscribers.set(email, { ...held, ...fields });
+    },
+    async getRun(weekKey) {
+      const held = runs.get(weekKey);
+      return held ? { ...held } : null;
+    },
+    async putRun(record) {
+      runs.set(record.weekKey, { ...record });
     },
   };
 }
