@@ -185,8 +185,8 @@
           "label": "Companions"
         },
         {
-          "href": "moons.html",
-          "label": "the 13 Moons page"
+          "href": "ledger.html",
+          "label": "Witness Ledger"
         }
       ],
       "lab.html": [

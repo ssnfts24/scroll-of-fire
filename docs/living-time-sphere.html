@@ -696,8 +696,14 @@
             <button id="sphere-retry-3d" class="sphere-btn sphere-btn-sm" type="button">Retry 3D</button>
             <button id="sphere-switch-svg" class="sphere-btn sphere-btn-sm" type="button">Continue with SVG</button>
           </div>
-          <details class="sphere-fallback-details">
-            <summary>Technical Details</summary>
+          <!-- The Workbench (Site-Living Round, Nov 30, 2026): the
+               diagnostics' one closed fold — the technical detail list,
+               Clear Sphere Cache, Verify Render Surface and its output.
+               Retry 3D / Continue with SVG stay in the warning's action
+               row above: they are the recovery for the moment this
+               warning exists, not standing controls. -->
+          <details class="sphere-fallback-details sphere-workbench" id="sphere-workbench">
+            <summary>Workbench</summary>
             <dl class="sphere-fallback-detail-list">
               <dt>WebGL</dt><dd id="sphere-diag-webgl-warn">—</dd>
               <dt>WebGL2</dt><dd id="sphere-diag-webgl2-warn">—</dd>
