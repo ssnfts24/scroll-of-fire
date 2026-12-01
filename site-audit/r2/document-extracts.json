@@ -722,6 +722,12 @@
       "status": "text-extracted",
       "words": 95599
     },
+    "netlify/functions/lib/assets/pattern-calendar-2027-2028.pdf": {
+      "bytes": 24979,
+      "format": "pdf",
+      "sha256": "e896683a59a3948b0b85561c46debbe187d828f01f82e3731c9666e48d652a2f",
+      "status": "parser-unavailable"
+    },
     "project-files/image-plans/codex-home-image-pathways.zip": {
       "bytes": 11387,
       "firstMembers": [

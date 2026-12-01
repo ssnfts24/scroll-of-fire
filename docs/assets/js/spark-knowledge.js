@@ -927,6 +927,10 @@ window.SparkKnowledge = {
  "newest": [
   {
    "date": "2026-11-30",
+   "title": "The Pattern Calendar stands for sale — the first fruit of the open till"
+  },
+  {
+   "date": "2026-11-30",
    "title": "The till's second lock is opened, and checkout steps clear"
   },
   {
@@ -940,11 +944,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "The Sphere shines in holographic light, and a forgotten password finds its way back"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "The Spark knows the way, and the Sphere's face stands clear"
   }
  ],
- "growthCount": 356
+ "growthCount": 357
 };

@@ -2,6 +2,14 @@
  {
   "date": "2026-11-30",
   "type": "Site",
+  "title": "The Pattern Calendar stands for sale — the first fruit of the open till",
+  "summary": "The Pattern Calendar stands for sale. It is Pattern Year 2 — April 17, 2027 to April 16, 2028 — the whole year as the Codex of Reality counts it: thirteen Moons of twenty-eight days, every day carrying its Pattern Day number beside its civil date, the year's four crossings marked on their days from the sun's own path, and the close of the year kept honestly, the Day Out of Time and, this year, the Deep Time Day standing outside the count before the Year Gate. Sixteen pages, US Letter, black type on white — made to print clean on a home printer — and it sells from the shop shelf for $9.99, the first thing the opened till has ever sold. The road is plain: pay by card or Cash App Pay, and the moment the payment lands the shop emails the buyer their download link. That link is a key cut for one buyer and one purchase, and it does not expire, because the file is theirs — to print once, or to print again for the shop or the kitchen. The file itself stands nowhere on the open site: it rides inside the shop's own walls, no public address names it, and a link that is not a buyer's opens nothing. Beside it the Bands stand as they stood; nothing about their road changed to make this one's.",
+  "url": "./shop.html",
+  "symbol": "✦"
+ },
+ {
+  "date": "2026-11-30",
+  "type": "Site",
   "title": "The till's second lock is opened, and checkout steps clear",
   "summary": "The till had a second lock, and it showed itself only when the first was opened. Once the checkout spoke the accepted word for the ways a keeper may pay, Stripe answered with a plainer refusal: those ways may not be named on a checkout while the account's managed payments stand over it, and managed payments stand on by default. This site was not built on managed payments — it keeps its own till, its own record, and its own word for what a sale is. So the three roads that open a checkout — the Stall's basket, the shop's single goods, and the door's tiers — now say one more true thing of every checkout they open: managed payments are off for this session, and the keeper's two ways to pay stand exactly as they always have, card and Cash App Pay. Nothing on the account was changed to earn this: no Dashboard setting was touched, no price moved, no key turned. A second guard stands in the tests beside the first — a checkout that names its ways to pay without stepping clear of managed payments now fails the suite before the site can. The proof that remains is the plainest one, and it is a keeper's to watch: a real checkout, opened and paid, on the live site.",
   "url": "./shop.html",
