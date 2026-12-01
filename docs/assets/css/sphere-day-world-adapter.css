@@ -662,3 +662,24 @@ body.sphere-app .dw-door-row {
     animation: dw-membrane-fade 0.6s ease-in-out;
   }
 }
+
+/* ── Sphere polish: the day card's light (Nov 30, 2026) ──────
+ * The small day card joins the one light language: a warm
+ * gradient wash and a lit top rim over its standing
+ * translucent bases (the desktop 0.82 and the phone-width
+ * 0.62 both stand untouched beneath the wash — the card stays
+ * translucent, per the Uncovered Sphere law), a brighter gold
+ * edge, and a soft shadow to lift it off the stage's foot.
+ * Same seat, same box: colours and light only. */
+.dw-chip {
+  background-image: linear-gradient(168deg, rgba(255, 214, 130, 0.10), rgba(255, 170, 60, 0.03) 55%, rgba(0, 0, 0, 0.10));
+  border-color: rgba(232, 183, 89, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.28),
+    0 0 14px rgba(255, 190, 80, 0.10),
+    0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.dw-chip-btn {
+  border-color: rgba(232, 183, 89, 0.5);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, 0.22);
+}

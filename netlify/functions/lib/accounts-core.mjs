@@ -53,7 +53,7 @@
  * The device record is not here and is untouched.
  */
 
-import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomInt, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 
 const scryptAsync = promisify(scrypt);
@@ -584,6 +584,134 @@ export async function setPassword(store, account, { password }, nowMs) {
   return { ok: true };
 }
 
+/* ================= the password reset (Nov 30, 2026) ================= */
+
+/* Aaron, over his own screenshot of the account screen
+ * failing him: "There should be a way to get your
+ * password etc. Or to reset your password." He was
+ * right — the password road shipped with no reset at
+ * all. This is the reset, in the shape every other site
+ * uses: ask for a code, the code comes by email, the
+ * code sets a new password.
+ *
+ * The shape, held to exactly:
+ *   requestPasswordReset {email}
+ *     — the function's answer is ALWAYS success-shaped,
+ *       whether or not an account stands at the email
+ *       (no account enumeration). A code is issued only
+ *       when an account does stand there, and only under
+ *       the rate limit below; the raw code leaves with
+ *       the caller (the function mails it through the
+ *       existing mailer) and only its hash is stored.
+ *   setPasswordWithCode {email, code, newPassword}
+ *     — one refusal ("reset-refused") covers a wrong,
+ *       expired, used, or unissued code and an unknown
+ *       email alike, so the answer never says which.
+ *       On success the code is burned, the password is
+ *       set by the same hashing the whole road uses, and
+ *       the answer is the same success shape a password
+ *       sign-in returns: the keeper is signed in.
+ *
+ * The code: six digits, fifteen minutes, one use. Five
+ * wrong tries burn it (a fresh one can be asked for,
+ * under the same rate limit). Rate limit on asking:
+ * at most RESET_LIMIT codes per email per
+ * RESET_WINDOW_MS — past the limit the request still
+ * answers success-shaped and simply issues nothing, so
+ * the limit itself cannot be used to enumerate either.
+ * A new code replaces the old one whole: asking again
+ * kills the code before it.
+ *
+ * The identity law is untouched — the account is found
+ * by the same email, the id is the same pure function —
+ * and the link road, the passport, and the carrying
+ * dealer are byte-compatible with before. */
+
+export const RESET_TTL_MS = 15 * 60 * 1000;
+export const RESET_WINDOW_MS = 60 * 60 * 1000;
+export const RESET_LIMIT = 3;
+export const RESET_ATTEMPT_LIMIT = 5;
+
+function resetCodeHash(email, code) {
+  return sha256Hex(`reset:${email}:${code}`);
+}
+
+/* Asks for a reset code. Total over string emails: the
+ * answer is {ok:true} whether or not a code was issued;
+ * `issued` and `code` are for the function (mailing, and
+ * Aaron's test deployments) and never reach the HTTP
+ * answer in production. */
+export async function requestPasswordReset(store, { email }, nowMs) {
+  if (typeof email !== "string"
+      || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    return { ok: true, issued: false };
+  }
+  const normalized = email.toLowerCase();
+  const account = await store.getAccountByEmail(normalized);
+  if (!account) return { ok: true, issued: false };
+
+  const guard = (await store.getResetGuard(normalized))
+    || { email: normalized, count: 0, windowStart: nowMs };
+  const inWindow = nowMs - guard.windowStart < RESET_WINDOW_MS;
+  const count = inWindow ? (guard.count || 0) : 0;
+  const windowStart = inWindow ? guard.windowStart : nowMs;
+  if (count >= RESET_LIMIT) return { ok: true, issued: false };
+
+  const code = String(randomInt(0, 1000000)).padStart(6, "0");
+  await store.putResetCode({
+    email: normalized,
+    hash: resetCodeHash(normalized, code),
+    expiresAt: nowMs + RESET_TTL_MS,
+    usedAt: null,
+    attempts: 0,
+  });
+  await store.putResetGuard({ email: normalized, count: count + 1, windowStart });
+  return { ok: true, issued: true, code };
+}
+
+/* Sets a new password with a reset code, and signs the
+ * keeper in — the same success shape signInWithPassword
+ * returns. The password is set by exactly the road
+ * setPassword uses: same hashing, same store record,
+ * same clean start for the sign-in brake. */
+export async function setPasswordWithCode(store, { email, code, newPassword }, nowMs, sessionSecret) {
+  if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
+  if (typeof newPassword !== "string" || newPassword.length < PASSWORD_MIN_LENGTH) {
+    return { ok: false, reason: "password-short" };
+  }
+  const refused = { ok: false, reason: "reset-refused" };
+  if (typeof email !== "string" || typeof code !== "string" || !/^\d{6}$/.test(code)) {
+    return refused;
+  }
+  const normalized = email.toLowerCase();
+  const account = await store.getAccountByEmail(normalized);
+  if (!account) return refused;
+  const record = await store.getResetCode(normalized);
+  if (!record) return refused;
+  if (record.usedAt !== null && record.usedAt !== undefined) return refused;
+  if (nowMs > record.expiresAt) return refused;
+  if (resetCodeHash(normalized, code) !== record.hash) {
+    // A wrong code against a live record counts; enough
+    // wrong tries burn the code, so a code cannot be
+    // ground through inside its fifteen minutes.
+    const attempts = (record.attempts || 0) + 1;
+    if (attempts >= RESET_ATTEMPT_LIMIT) {
+      await store.markResetCodeUsed(normalized, nowMs);
+    } else {
+      await store.putResetCode({ ...record, attempts });
+    }
+    return refused;
+  }
+  await store.markResetCodeUsed(normalized, nowMs);
+  const { salt, hash } = await hashPassword(newPassword);
+  await store.putPasswordAuth({ accountId: account.id, salt, hash, updatedAt: nowMs });
+  await store.putSigninGuard({ email: account.email, fails: 0, lockedUntil: null });
+  const session = signSession(
+    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
+    sessionSecret);
+  return { ok: true, account, session };
+}
+
 /* ================= the carrier: push / pull / end ================= */
 
 /* Append-only push: lines the store does not hold by id
@@ -632,8 +760,9 @@ export async function pullLines(store, accountId) {
 }
 
 /* Account end: TRUE deletion of the door's copy — the
- * account, its magic tokens, its password hash and
- * sign-in guard, and every carried line.
+ * account, its magic tokens, its password hash, its
+ * reset codes and guards, and its sign-in guard, and
+ * every carried line.
  * Sessions are stateless signatures over the account id;
  * with the account gone, readSession's account check in
  * the function refuses them. The device record is not

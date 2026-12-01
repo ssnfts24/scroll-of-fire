@@ -39,6 +39,13 @@
  *                 failed-sign-in brake's count, held per
  *                 email whether or not an account stands
  *                 there.
+ *   reset_codes  {_id: email, hash, expiresAt, usedAt,
+ *                 attempts} — the password reset (Nov 30,
+ *                 2026): only the code's hash, one live
+ *                 record per email; a new code replaces
+ *                 the old whole.
+ *   reset_guards {_id: email, count, windowStart} — the
+ *                 reset rate limit's count, per email.
  */
 
 let clientPromise = null;
@@ -72,6 +79,8 @@ export async function createAtlasStore() {
   const agentTrail = db.collection("agent_trail");
   const passwordAuth = db.collection("password_auth");
   const signinGuards = db.collection("signin_guards");
+  const resetCodes = db.collection("reset_codes");
+  const resetGuards = db.collection("reset_guards");
 
   return {
     kind: "atlas",
@@ -130,6 +139,40 @@ export async function createAtlasStore() {
       await signinGuards.updateOne(
         { _id: record.email },
         { $set: { fails: record.fails, lockedUntil: record.lockedUntil } },
+        { upsert: true });
+    },
+    /* ---- the password reset (Nov 30, 2026) ---- */
+    async putResetCode(record) {
+      await resetCodes.updateOne(
+        { _id: record.email },
+        { $set: {
+          hash: record.hash,
+          expiresAt: record.expiresAt,
+          usedAt: record.usedAt,
+          attempts: record.attempts,
+        } },
+        { upsert: true });
+    },
+    async getResetCode(email) {
+      const doc = await resetCodes.findOne({ _id: email });
+      return doc
+        ? { email: doc._id, hash: doc.hash, expiresAt: doc.expiresAt,
+            usedAt: doc.usedAt, attempts: doc.attempts }
+        : null;
+    },
+    async markResetCodeUsed(email, atMs) {
+      await resetCodes.updateOne({ _id: email }, { $set: { usedAt: atMs } });
+    },
+    async getResetGuard(email) {
+      const doc = await resetGuards.findOne({ _id: email });
+      return doc
+        ? { email: doc._id, count: doc.count, windowStart: doc.windowStart }
+        : null;
+    },
+    async putResetGuard(record) {
+      await resetGuards.updateOne(
+        { _id: record.email },
+        { $set: { count: record.count, windowStart: record.windowStart } },
         { upsert: true });
     },
     async hasLine(accountId, lineId) {
@@ -193,6 +236,8 @@ export async function createAtlasStore() {
       const l = await lines.deleteMany({ accountId });
       await passwordAuth.deleteOne({ _id: accountId });
       await signinGuards.deleteOne({ _id: email });
+      await resetCodes.deleteOne({ _id: email });
+      await resetGuards.deleteOne({ _id: email });
       await agentGrants.deleteMany({ accountId });
       await agentTrail.deleteMany({ accountId });
       return {

@@ -15,18 +15,24 @@
  *     https://codexofreality.org/.netlify/functions/accounts-mailer
  *
  * THE FENCES THIS FILE CARRIES
- * - ONE PURPOSE. The mailer sends sign-in mail and
- *   nothing else. The only purpose it accepts is the
- *   one the accounts seat sends; anything else is
- *   refused by name. It is not a general mail relay,
- *   and it cannot be borrowed for any other sending.
- * - THE LINK IS FENCED. A delivery is accepted only
- *   when its link is an https URL on the site's own
+ * - NAMED PURPOSES ONLY. The mailer sends the door's
+ *   account mail and nothing else. It accepts exactly
+ *   the purposes the accounts seat sends — the sign-in
+ *   link, and (since Nov 30, 2026) the password reset
+ *   code — and anything else is refused by name. It is
+ *   not a general mail relay, and it cannot be borrowed
+ *   for any other sending.
+ * - THE LINK IS FENCED. A sign-in delivery is accepted
+ *   only when its link is an https URL on the site's own
  *   origin, on the account page, carrying a sign-in
  *   token. An endpoint that mails arbitrary links
  *   under the keeper's own mail account would be a
  *   phishing machine; this one cannot be made to
  *   carry a stranger's link.
+ * - THE CODE IS BARE. A reset delivery carries exactly
+ *   a six-digit code and the account's email — no link,
+ *   no text of the caller's choosing, nothing else a
+ *   stranger could ride on.
  * - ADULTS ONLY, UPSTREAM AND HERE. Accounts exist
  *   only for keepers who confirmed they are adults
  *   (accounts-core refuses otherwise before a token
@@ -51,9 +57,11 @@
 
 import { timingSafeEqual } from "node:crypto";
 
-/* The one purpose the door sends (accounts.mjs,
- * deliverMagicLink). Anything else is refused. */
+/* The purposes the door sends (accounts.mjs,
+ * deliverMagicLink / deliverResetCode). Anything else
+ * is refused. */
 export const SIGNIN_PURPOSE = "spark-living-day-signin";
+export const RESET_PURPOSE = "codex-password-reset";
 
 /* The header the accounts seat uses to prove a delivery
  * came from the door itself, when the shared secret is
@@ -70,6 +78,23 @@ const EMAIL_SHAPE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 export function validateDelivery(payload, { siteUrl } = {}) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return { ok: false, reason: "payload-shape" };
+  }
+  if (payload.purpose === RESET_PURPOSE) {
+    // The reset delivery: an email and a bare six-digit
+    // code, nothing else. No link is accepted on this
+    // purpose — a code cannot be ridden anywhere.
+    if (typeof payload.email !== "string" || !EMAIL_SHAPE.test(payload.email)) {
+      return { ok: false, reason: "email-shape" };
+    }
+    if (typeof payload.code !== "string" || !/^\d{6}$/.test(payload.code)) {
+      return { ok: false, reason: "code-shape" };
+    }
+    return {
+      ok: true,
+      email: payload.email.toLowerCase(),
+      code: payload.code,
+      purpose: payload.purpose,
+    };
   }
   if (payload.purpose !== SIGNIN_PURPOSE) {
     return { ok: false, reason: "purpose-refused" };
@@ -121,6 +146,28 @@ export function composeSigninMessage(delivery, { from }) {
       "",
       "If you did not ask for this link, do nothing: without the",
       "link, nothing can be signed in, and it expires on its own.",
+    ].join("\n"),
+  };
+}
+
+/* The reset message itself: plain words, the code, how
+ * long it lives, and what to do if it was not you. The
+ * code changes nothing by being mailed — the password
+ * changes only when the code is used. */
+export function composeResetMessage(delivery, { from }) {
+  return {
+    from,
+    to: delivery.email,
+    subject: "Your password reset code for the Codex of Reality",
+    text: [
+      `Your Codex of Reality password reset code is ${delivery.code}.`,
+      "",
+      "Type the code on the account page — or in Spark. Living",
+      "Day — together with your new password. It works once,",
+      "and it stops working after 15 minutes.",
+      "",
+      "If you did not ask for this code, do nothing: your",
+      "password does not change unless the code is used.",
     ].join("\n"),
   };
 }

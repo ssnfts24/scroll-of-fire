@@ -1218,6 +1218,54 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesPairHideSettle = changed.has(
     "tests/sphere-pairhide-settle-2026-11-30.test.js"
   );
+  /*
+   * Sphere polish declaration (Nov 30, 2026 — Aaron, 18:24 PST:
+   * "Making the sphere look somehow it should to vividly and
+   * visually show all the details. Even holographic like
+   * displays. Let's do that for the moon labels. Polish up the
+   * sphere and everything that relates to it."). One light
+   * language across the instrument: the Moon labels become
+   * holographic plates (deep glass, a spectral sheen seated
+   * per label by its bearing around the Sphere, a luminous
+   * edge), the number markers light-points in a holographic
+   * ring, the dots pure light-points, today's Moon marked
+   * from the canonical coordinate with a gold under-edge; the
+   * day faces, the layered-year shells and threads, the
+   * Hearth's held light, the small day card, the play bar and
+   * the app dock polished in the same language. This change
+   * set declares itself by carrying its signature suite
+   * (tests/sphere-polish-2026-11-30.test.js, outside the
+   * protected directories), and its declared set names exactly
+   * the one protected path it touches:
+   *   - the Sphere page (one defer script tag for the holo
+   *     labels module, which lives outside the protected
+   *     directories, and cache-stamp attributes on four asset
+   *     tags — the armillary sheet, the app sheet, the layered
+   *     years module, the Hearth centre module; the labeling
+   *     stamps stand untouched).
+   * Everything else lives outside the protected directories:
+   * the dressing in sphere-armillary.css,
+   * sphere-day-world-adapter.css, sphere-hearth-centre.css
+   * and living-time-sphere-app.css; the light's behaviour in
+   * sphere-holo-labels.js; the shells' strength in
+   * sphere-layered-years.js; the Hearth's halo and breath
+   * floors in sphere-hearth-centre.js; the adapter sheet's
+   * cache stamp in sphere-companion-layer.js. The label
+   * manager is untouched — the labeling law stands as landed,
+   * and the census reads zero in all 12 cells on this tree.
+   * The protected stylesheet (docs/assets/css/
+   * living-time-sphere.css) is byte-unchanged — the signature
+   * suite pins its hash. No geometry, rendering, camera,
+   * motion, selection, label placement, or calendar code
+   * changes; no record code is touched. Every other protected
+   * path still fails this test loudly.
+   */
+  const spherePolishDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSpherePolish = changed.has(
+    "tests/sphere-polish-2026-11-30.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1248,7 +1296,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesEquinoxBetter && equinoxBetterDeclaredProtected.has(file)) ||
         (carriesObservatoryVerdict && observatoryVerdictDeclaredProtected.has(file)) ||
         (carriesLabeling && labelingDeclaredProtected.has(file)) ||
-        (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)),
+        (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)) ||
+        (carriesSpherePolish && spherePolishDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
