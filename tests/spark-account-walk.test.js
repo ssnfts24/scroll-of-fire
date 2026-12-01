@@ -61,12 +61,18 @@ test("Spark-first: a standing Spark is named, and the walk says it travels in wh
 });
 
 test("the walk points at the real controls, in the form's own order", () => {
+  /* RE-PINNED Nov 30, 2026 (the account redesign): the
+   * adult checkbox is gone — creating the account is the
+   * saying — so the walk's second stop is the plain adult
+   * line; the reset line and the link road's line follow,
+   * in the order the redesigned form presents them. */
   const email = WALK.indexOf('target: "acct-email"');
-  const adult = WALK.indexOf('target: "acct-adult"');
-  const request = WALK.indexOf('target: "acct-request"');
-  assert.ok(email > -1 && adult > email && request > adult,
-    "email, then the adult box, then the button — the road as the form walks it");
-  for (const id of ["acct-email", "acct-adult", "acct-request", "acct-carry"]) {
+  const adult = WALK.indexOf('target: "acct-adult-line"');
+  const forgot = WALK.indexOf('target: "acct-forgot"');
+  const link = WALK.indexOf('target: "acct-link-line"');
+  assert.ok(email > -1 && adult > email && forgot > adult && link > forgot,
+    "email, then the adult line, then the way back in, then the link road — the road as the form walks it");
+  for (const id of ["acct-email", "acct-adult-line", "acct-forgot", "acct-link-line", "acct-carry"]) {
     assert.ok(ACCOUNT.includes(`id="${id}"`), `the pointed-at control exists: ${id}`);
   }
 });

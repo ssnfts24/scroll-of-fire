@@ -20,6 +20,9 @@
  *            register     {email, password, adultConfirmed}
  *                                          -> {session, email}
  *            sign-in      {email, password}  -> {session, email}
+ *            request-password-reset {email}  -> always {ok:true}
+ *            set-password-with-code {email, code, newPassword}
+ *                                          -> {session, email}
  *            set-password {session, password}
  *            push         {session, lines}   -> append-only
  *            pull         {session}          -> the line set
@@ -27,8 +30,14 @@
  *
  * The password road (Nov 30, 2026, Aaron's direction)
  * stands beside the link road and moves nothing on it:
- * the link stays the recovery road, and the passport —
- * the Spark's own code — is untouched by either.
+ * the link stays a road in, and the passport — the
+ * Spark's own code — is untouched by either. The
+ * password reset (later the same night, Aaron's word
+ * over his own screenshot) stands beside both: a
+ * six-digit code by email sets a new password, in the
+ * shape fixed with the app side, and the request for a
+ * code always answers the same success shape so it can
+ * never be used to ask whether an account exists.
  *
  * Fail-closed, as every seat at this door: an unconfigured
  * store (Aaron's Atlas environment not yet set — see
@@ -52,7 +61,9 @@ import {
   readSession,
   registerWithPassword,
   requestMagicLink,
+  requestPasswordReset,
   setPassword,
+  setPasswordWithCode,
   signInWithPassword,
   verifyMagicLink,
 } from "./lib/accounts-core.mjs";
@@ -96,6 +107,26 @@ async function deliverMagicLink(email, token) {
       method: "POST",
       headers,
       body: JSON.stringify({ email, link, purpose: "spark-living-day-signin" }),
+    });
+    return res.ok ? "sent" : "mailer-refused";
+  } catch {
+    return "mailer-unreachable";
+  }
+}
+
+async function deliverResetCode(email, code) {
+  const webhook = process.env.ACCOUNTS_EMAIL_WEBHOOK;
+  if (!webhook) return "no-mailer";
+  const headers = { "Content-Type": "application/json" };
+  // The same proof deliverMagicLink makes: the door
+  // proves itself to its mailer with the shared secret.
+  const webhookSecret = process.env.ACCOUNTS_EMAIL_WEBHOOK_SECRET;
+  if (webhookSecret) headers["x-codex-mailer-secret"] = webhookSecret;
+  try {
+    const res = await fetch(webhook, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ email, code, purpose: "codex-password-reset" }),
     });
     return res.ok ? "sent" : "mailer-refused";
   } catch {
@@ -190,6 +221,45 @@ export default async function handler(request) {
       if (typeof result.retryAfterMs === "number") out.retryAfterMs = result.retryAfterMs;
       return json(400, out);
     }
+    return json(200, {
+      ok: true,
+      session: result.session,
+      email: result.account.email,
+      accountId: result.account.id,
+    });
+  }
+
+  if (action === "request-password-reset") {
+    // ALWAYS success-shaped: the answer is {ok:true}
+    // whether or not an account stands at the email, so
+    // this road can never be used to ask whether one
+    // does. A code is issued and mailed only when an
+    // account stands there, under the core's rate limit;
+    // the delivery outcome is not part of the answer.
+    if (typeof body.email !== "string") {
+      return json(400, { ok: false, reason: "json-shape" });
+    }
+    const result = await requestPasswordReset(store, { email: body.email }, nowMs);
+    if (result.ok && result.issued) {
+      await deliverResetCode(body.email, result.code);
+    }
+    const out = { ok: true };
+    // Aaron's own test deployments only — forbidden in
+    // production by the deployment checklist, exactly as
+    // the link token's exposure above.
+    if (process.env.ACCOUNTS_DEV_EXPOSE_TOKEN === "1" && result.code) {
+      out.resetCode = result.code;
+    }
+    return json(200, out);
+  }
+
+  if (action === "set-password-with-code") {
+    const result = await setPasswordWithCode(store, {
+      email: body.email,
+      code: body.code,
+      newPassword: body.newPassword,
+    }, nowMs, sessionSecret);
+    if (!result.ok) return json(400, { ok: false, reason: result.reason });
     return json(200, {
       ok: true,
       session: result.session,

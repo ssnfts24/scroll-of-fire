@@ -149,20 +149,28 @@
             "and a link works once, for fifteen minutes."
         },
         {
-          target: "acct-adult",
+          target: "acct-adult-line",
           says:
-            "This box says this account is a grown-up's own. " +
-            "Accounts are for adults — a child's record never " +
-            "syncs, and is never signed in. If it is true, the " +
-            "tick is yours to make."
+            "This line says accounts are a grown-up's own — " +
+            "creating the account is the saying, and there is " +
+            "no box to tick. A child's record never syncs, and " +
+            "is never signed in."
         },
         {
-          target: "acct-request",
+          target: "acct-forgot",
           says:
-            "This button asks the door to email you a sign-in link " +
-            "instead. The link comes to your email, and it works " +
-            "once, for fifteen minutes — and if you ever forget a " +
-            "password, this link is the way back in. I point — " +
+            "Forgot your password? This line is the way back " +
+            "in: it sends a 6-digit code to your email, and " +
+            "the code sets a new password, right here on this " +
+            "page. The code works once, for fifteen minutes. " +
+            "I point — you press."
+        },
+        {
+          target: "acct-link-line",
+          says:
+            "And this line opens the other road in: a sign-in " +
+            "link by email, instead of a password. The link " +
+            "works once, for fifteen minutes. I point — " +
             "you press."
         },
         {
