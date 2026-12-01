@@ -1741,7 +1741,7 @@ html.living-time-sphere-page .sphere-moon-label.is-marker {
   background-position: var(--holo-shift) 0, 0 0;
   background-size: 230% 100%, 100% 100%;
   border-color: rgba(160, 232, 255, 0.62) !important;
-  color: #f2fdff;
+  color: #f2fdff !important;
   text-shadow: 0 0 7px rgba(140, 225, 255, 0.6), 0 1px 3px rgba(0, 0, 0, 0.9);
   box-shadow:
     inset 0 1px 0 rgba(215, 248, 255, 0.5),
