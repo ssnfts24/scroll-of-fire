@@ -28,13 +28,32 @@
  * carries view is this shelf (spark-whole-record-link.js
  * skips its THINGS CARRIED lines once this shelf stands).
  *
+ * THE ACCOUNT HOLDS THE SPARK (Dec 1, 2026, later the
+ * same day — Aaron's ruling after this shelf's first
+ * phone proof failed): the shelf now stands in the
+ * "Your Spark" room, right under the Spark, not in the
+ * Carrying room where a keeper never found it. Before
+ * its first drawing it waits for the account-record
+ * sync (SparkAccountRecord.ready): signing in restores
+ * the account's stored record onto this device first,
+ * so the shelf draws the whole truth — and after a
+ * "Put on my Spark" lands, the updated record is saved
+ * to the account (SparkAccountRecord.saveCurrent), so
+ * the wearing stands server-side: sign out, sign in,
+ * the item is still on the Spark.
+ *
  * Fail-closed, like its neighbours: signed out, the
  * device goods stand alone, with one plain line saying
  * signing in brings purchases made anywhere home. When
  * the keeper IS signed in but the stall cannot answer,
- * or the catalogue cannot be read, this script draws
- * nothing at all — the page stands exactly as it stands
- * without it, the text carries list whole.
+ * this script draws nothing at all — UNLESS the
+ * account's stored record was applied on this load or
+ * the device shelf already stands with goods: then the
+ * shelf draws from this device, which the sync has
+ * already made account-true. When the catalogue cannot
+ * be read, this script draws nothing at all — the page
+ * stands exactly as it stands without it, the text
+ * carries list whole.
  */
 (function () {
   "use strict";
@@ -134,10 +153,22 @@
     note(card.name + " now stands on your Spark.");
     var link = window.SparkWholeLink;
     if (link && typeof link.redraw === "function") link.redraw();
+    /* The account holds the Spark: the updated record is
+     * saved to the account, so the wearing stands
+     * server-side — sign out, sign in, it is still on. */
+    var dealer = window.SparkAccountRecord;
+    if (dealer && typeof dealer.saveCurrent === "function") {
+      dealer.saveCurrent().then(function (saved) {
+        if (saved && saved.ok) {
+          note(card.name + " now stands on your Spark, and your " +
+            "account holds it — sign in anywhere and it is there.");
+        }
+      }).catch(function () {});
+    }
     var carrier = window.SparkWholeRecordAccount;
     if (carrier && typeof carrier.pushAfterPurchase === "function") {
       carrier.pushAfterPurchase().then(function (carried) {
-        if (carried) {
+        if (carried && !dealer) {
           note(card.name + " now stands on your Spark, and your " +
             "account is carrying it to your other devices.");
         }
@@ -145,24 +176,48 @@
     }
   });
 
-  var signedIn = !!Core.keeperSession(window);
-  var shelf = Core.readShelf(window.localStorage);
-  var ordersPromise = signedIn
-    ? Core.loadMyOrders(window) : Promise.resolve(null);
-  fetch("assets/data/spark-goods.json",
-    { headers: { accept: "application/json" } })
-    .then(function (res) { return res.ok ? res.json() : null; })
-    .then(function (data) {
-      if (!data || !Array.isArray(data.items)) return;
-      data.items.forEach(function (it) { catalogueById[it.id] = it; });
-      return ordersPromise.then(function (orders) {
-        /* Signed in but the stall gave no answer: stand
-         * exactly as the page stands today — draw nothing. */
-        if (signedIn && orders === null) return;
-        render(Core.mergeOwned({
-          shelf: shelf, orders: orders || [], catalogue: data.items,
-        }), signedIn);
-      });
-    })
-    .catch(function () { /* the page stands as it stands */ });
+  /* The first drawing waits for the account-record
+   * sync: a sign-in may restore the account's stored
+   * record onto this device (goods included) before
+   * the shelf reads what stands here. The wait is the
+   * dealer's own promise; without the dealer on the
+   * page, the shelf proceeds exactly as it always has. */
+  var dealerReady = (window.SparkAccountRecord
+      && window.SparkAccountRecord.ready)
+    || Promise.resolve(null);
+  dealerReady.then(function () {
+    var signedIn = !!Core.keeperSession(window);
+    var shelf = Core.readShelf(window.localStorage);
+    var ordersPromise = signedIn
+      ? Core.loadMyOrders(window) : Promise.resolve(null);
+    fetch("assets/data/spark-goods.json",
+      { headers: { accept: "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.items)) return;
+        data.items.forEach(function (it) { catalogueById[it.id] = it; });
+        return ordersPromise.then(function (orders) {
+          /* Signed in but the stall gave no answer: stand
+           * exactly as the page stands today — draw
+           * nothing — unless the account's stored record
+           * was applied on this load or the device shelf
+           * already stands with goods; then this device
+           * speaks account-truth and the shelf draws it. */
+          if (signedIn && orders === null) {
+            var applied = false;
+            try {
+              applied = !!(window.SparkAccountRecord
+                && window.SparkAccountRecord.state
+                && window.SparkAccountRecord.state().appliedStored);
+            } catch (e) { applied = false; }
+            if (!applied && !shelf.length) return;
+            orders = [];
+          }
+          render(Core.mergeOwned({
+            shelf: shelf, orders: orders || [], catalogue: data.items,
+          }), signedIn);
+        });
+      })
+      .catch(function () { /* the page stands as it stands */ });
+  });
 })();

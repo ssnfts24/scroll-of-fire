@@ -26,6 +26,13 @@
  *            set-password {session, password}
  *            push         {session, lines}   -> append-only
  *            pull         {session}          -> the line set
+ *            spark-save   {session, record}  -> the account
+ *                                          holds the keeper's
+ *                                          Whole Record (Dec 1,
+ *                                          2026: the account
+ *                                          holds the Spark)
+ *            spark-get    {session}          -> that record,
+ *                                          the keeper's own only
  *            end-account  {session}          -> true deletion
  *
  * The password road (Nov 30, 2026, Aaron's direction)
@@ -59,14 +66,38 @@ import {
   pullLines,
   pushLines,
   readSession,
+  readSparkRecord,
   registerWithPassword,
   requestMagicLink,
   requestPasswordReset,
+  saveSparkRecord,
   setPassword,
   setPasswordWithCode,
   signInWithPassword,
   verifyMagicLink,
 } from "./lib/accounts-core.mjs";
+import {
+  loadSparkEngine, validateSparkRecordText,
+} from "./lib/spark-record-core.mjs";
+
+/* The record engine behind spark-save's validation —
+ * the site's own Whole Record module, loaded lazily.
+ * When it cannot be read, spark-save fails closed with
+ * "spark-record-unavailable" and nothing is stored;
+ * spark-get needs no engine (the seat is verbatim). */
+let sparkEngineAdapter = null;
+function getSparkEngineAdapter() {
+  if (sparkEngineAdapter) return sparkEngineAdapter;
+  try {
+    const engine = loadSparkEngine();
+    sparkEngineAdapter = {
+      validate: (text) => validateSparkRecordText(engine, text),
+    };
+  } catch {
+    sparkEngineAdapter = null;
+  }
+  return sparkEngineAdapter;
+}
 
 let storePromise = null;
 
@@ -147,9 +178,9 @@ export default async function handler(request) {
       accounts: storeKind !== "unconfigured",
       store: storeKind,
       signIn: "email-magic-link",
-      note: "One account links the website and the app. The account "
-        + "never holds your Spark's identity — that stays with your "
-        + "Spark, on your device.",
+      note: "One account links the website and the app. Signed in, "
+        + "your account holds your Spark's record, so your Spark is "
+        + "there when you sign in — and signing out never deletes it.",
     });
   }
   if (request.method !== "POST") return json(405, { ok: false, reason: "method" });
@@ -285,6 +316,20 @@ export default async function handler(request) {
   }
   if (action === "pull") {
     const result = await pullLines(store, account.id);
+    return json(200, result);
+  }
+  if (action === "spark-save") {
+    /* The account holds the Spark (Dec 1, 2026): the
+     * keeper's Whole Record, stored verbatim against
+     * THIS session's account — the account id comes
+     * from the verified session above, never from the
+     * body (Safety §1). */
+    const result = await saveSparkRecord(
+      store, account.id, body.record, getSparkEngineAdapter(), nowMs);
+    return json(result.ok ? 200 : 400, result);
+  }
+  if (action === "spark-get") {
+    const result = await readSparkRecord(store, account.id);
     return json(200, result);
   }
   if (action === "end-account") {

@@ -81,6 +81,7 @@ export async function createAtlasStore() {
   const signinGuards = db.collection("signin_guards");
   const resetCodes = db.collection("reset_codes");
   const resetGuards = db.collection("reset_guards");
+  const sparkRecords = db.collection("spark_records");
 
   return {
     kind: "atlas",
@@ -198,6 +199,28 @@ export async function createAtlasStore() {
       const docs = await lines.find({ accountId }).toArray();
       return docs.map((d) => d.line);
     },
+    /* ---- the account holds the Spark (Dec 1, 2026) ----
+     * The keeper's Whole Record, stored verbatim against
+     * their account id: one seat per account, written and
+     * read only through the session-gated accounts core. */
+    async getSparkRecord(accountId) {
+      const doc = await sparkRecords.findOne({ _id: accountId });
+      return doc
+        ? { accountId: doc._id, passport: doc.passport, text: doc.text, updatedAt: doc.updatedAt }
+        : null;
+    },
+    async putSparkRecord(record) {
+      await sparkRecords.updateOne(
+        { _id: record.accountId },
+        { $set: { passport: record.passport, text: record.text, updatedAt: record.updatedAt } },
+        { upsert: true });
+    },
+    async getSparkRecordByPassport(passport) {
+      const doc = await sparkRecords.findOne({ passport });
+      return doc
+        ? { accountId: doc._id, passport: doc.passport, text: doc.text, updatedAt: doc.updatedAt }
+        : null;
+    },
     /* ---- the agent door (Gate G, Phase 4) ---- */
     async putAgentGrant(grant) {
       await agentGrants.updateOne(
@@ -240,6 +263,7 @@ export async function createAtlasStore() {
       await resetGuards.deleteOne({ _id: email });
       await agentGrants.deleteMany({ accountId });
       await agentTrail.deleteMany({ accountId });
+      await sparkRecords.deleteOne({ _id: accountId });
       return {
         accounts: a.deletedCount,
         magicTokens: m.deletedCount,

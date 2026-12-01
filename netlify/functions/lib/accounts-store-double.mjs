@@ -27,6 +27,7 @@ export function createDoubleStore() {
   const resetCodes = new Map(); // email -> {hash, expiresAt, usedAt, attempts}
   const resetGuards = new Map(); // email -> {count, windowStart}
   const lines = new Map(); // accountId -> Map(lineId -> line)
+  const sparkRecords = new Map(); // accountId -> {accountId, passport, text, updatedAt}
   const agentGrants = new Map(); // tokenId -> grant
   const agentTrail = new Map(); // accountId -> [line]
 
@@ -98,6 +99,23 @@ export function createDoubleStore() {
       const held = lines.get(accountId);
       return held ? [...held.values()] : [];
     },
+    /* ---- the account holds the Spark (Dec 1, 2026) ----
+     * The keeper's Whole Record, stored verbatim against
+     * their account id: one seat per account, written and
+     * read only through the session-gated accounts core. */
+    async getSparkRecord(accountId) {
+      const held = sparkRecords.get(accountId);
+      return held ? { ...held } : null;
+    },
+    async putSparkRecord(record) {
+      sparkRecords.set(record.accountId, { ...record });
+    },
+    async getSparkRecordByPassport(passport) {
+      for (const held of sparkRecords.values()) {
+        if (held.passport === passport) return { ...held };
+      }
+      return null;
+    },
     /* True deletion: every row this account ever made. */
     async deleteAccountData(accountId, email) {
       const account = accounts.get(accountId);
@@ -110,6 +128,7 @@ export function createDoubleStore() {
       }
       const lineCount = lines.get(accountId)?.size || 0;
       lines.delete(accountId);
+      sparkRecords.delete(accountId);
       passwordAuth.delete(accountId);
       signinGuards.delete(email);
       resetCodes.delete(email);

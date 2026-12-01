@@ -233,6 +233,20 @@
 
   /* ---- the account carry, after any settled purchase ---- */
   function carryPush() {
+    /* The account holds the Spark (Dec 1, 2026): a
+     * settled purchase is saved into the account's
+     * stored record in this same flow — not opt-in,
+     * because the account holding the Spark is the
+     * standing law now. Signed out, nothing changes. */
+    var dealer = window.SparkAccountRecord;
+    if (dealer && typeof dealer.saveCurrent === "function") {
+      dealer.saveCurrent().then(function (saved) {
+        if (saved && saved.ok) {
+          bar.innerHTML +=
+            " Your account holds them now, too — sign in anywhere and they are there.";
+        }
+      }).catch(function () {});
+    }
     var carrier = window.SparkWholeRecordAccount;
     if (carrier && typeof carrier.pushAfterPurchase === "function") {
       carrier.pushAfterPurchase().then(function (carried) {

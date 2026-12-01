@@ -759,10 +759,61 @@ export async function pullLines(store, accountId) {
   return { ok: true, lines };
 }
 
+/* ------------------------------------------------------------------ */
+/* The account holds the Spark (Dec 1, 2026 — Aaron's ruling after    */
+/* the record-362 phone proof failed: "The account needs to be        */
+/* updated with the spark you already have. Or update when you get    */
+/* a new spark with your passport. Or update automatically when       */
+/* items are bought etc.")                                            */
+/*                                                                    */
+/* The signed-in account stores the keeper's Whole Record text        */
+/* server-side, VERBATIM, in one seat keyed by the account id. The    */
+/* two actions below are the only roads to that seat, and both take   */
+/* the account id from the function's verified session — never from   */
+/* anything the client supplies (Safety §1). The record engine is     */
+/* injected (lib/spark-record-core.mjs loads the site's own Whole     */
+/* Record module), so the validation law is the record's own law:     */
+/* a record must parse and carry a verified passport, and a sealed    */
+/* record whose seal does not check out is refused whole (§3).        */
+/*                                                                    */
+/* One keeper, one Spark: a save whose passport differs from the      */
+/* passport already standing in the seat is refused by name — an      */
+/* account never silently trades one Spark for another. Switching     */
+/* Sparks stays the passport door's deliberate act, after which the   */
+/* account's seat is ended or the keeper's own hand clears it;        */
+/* nothing here overwrites in silence.                                */
+/* ------------------------------------------------------------------ */
+
+export async function saveSparkRecord(store, accountId, text, engine, nowMs) {
+  if (!engine || typeof engine.validate !== "function") {
+    return { ok: false, reason: "spark-record-unavailable" };
+  }
+  const verdict = engine.validate(text);
+  if (!verdict.ok) return { ok: false, reason: verdict.reason };
+  const standing = await store.getSparkRecord(accountId);
+  if (standing && standing.passport !== verdict.passport) {
+    return { ok: false, reason: "spark-record-other-spark" };
+  }
+  await store.putSparkRecord({
+    accountId,
+    passport: verdict.passport,
+    text,
+    updatedAt: typeof nowMs === "number" ? nowMs : Date.now(),
+  });
+  return { ok: true, passport: verdict.passport };
+}
+
+export async function readSparkRecord(store, accountId) {
+  const held = await store.getSparkRecord(accountId);
+  return { ok: true, record: held ? held.text : null };
+}
+
 /* Account end: TRUE deletion of the door's copy — the
  * account, its magic tokens, its password hash, its
- * reset codes and guards, and its sign-in guard, and
- * every carried line.
+ * reset codes and guards, and its sign-in guard, every
+ * carried line, and the Spark record the account holds.
+ * The account page names that Spark consequence in
+ * plain words before the act (Dec 1, 2026, Safety §5).
  * Sessions are stateless signatures over the account id;
  * with the account gone, readSession's account check in
  * the function refuses them. The device record is not

@@ -65,6 +65,66 @@ import {
 } from "./lib/stall-core.mjs";
 import { NOT_CONNECTED_WORDS, PREVIEW_WORDS } from "./lib/stripe-core.mjs";
 import { readSession } from "./lib/accounts-core.mjs";
+import {
+  loadSparkEngine, mergePurchaseIntoStoredRecord,
+} from "./lib/spark-record-core.mjs";
+
+/* The accounts store, for the purchase merge and the
+ * my-orders recovery road (Dec 1, 2026, the account
+ * holds the Spark). Selected exactly as the accounts
+ * function selects it, and FAIL-SOFT throughout: when
+ * the accounts side is unconfigured or unreachable,
+ * every road here answers null and the stall stands
+ * exactly as it stood — orders record, checkouts open,
+ * and the merge simply waits for a road that can make
+ * it (the keeper's own sign-in sync carries the record
+ * the rest of the way). */
+let accountsStorePromise = null;
+async function getAccountsStore() {
+  if (!accountsStorePromise) {
+    accountsStorePromise = (async () => {
+      try {
+        if (process.env.ACCOUNTS_STORE === "double") {
+          const { createDoubleStore } = await import("./lib/accounts-store-double.mjs");
+          return createDoubleStore();
+        }
+        const { createAtlasStore } = await import("./lib/accounts-store-atlas.mjs");
+        return createAtlasStore();
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return accountsStorePromise;
+}
+
+/* A completed order's goods join the buyer's stored
+ * Spark record at purchase time. Best-effort by law:
+ * any failure — no accounts store, no engine, a
+ * damaged stored record refused whole — leaves the
+ * order standing and the stored record untouched. */
+async function mergePurchaseIntoAccount(order) {
+  try {
+    const accountsStore = await getAccountsStore();
+    if (!accountsStore) return;
+    const engine = loadSparkEngine();
+    await mergePurchaseIntoStoredRecord(engine, accountsStore, order);
+  } catch { /* the order stands; the merge is a kindness, never a gate */ }
+}
+
+/* The passport of the Spark record the account holds,
+ * for the my-orders recovery road — resolved from the
+ * verified session's account id, never from the body. */
+async function storedPassportFor(accountId) {
+  try {
+    const accountsStore = await getAccountsStore();
+    if (!accountsStore) return "";
+    const held = await accountsStore.getSparkRecord(accountId);
+    return held && typeof held.passport === "string" ? held.passport : "";
+  } catch {
+    return "";
+  }
+}
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -150,6 +210,12 @@ export default async function handler(req) {
     if (!resolved.ok) return json({ ok: true, recorded: false, reason: resolved.reason });
     const store = await createProductionOrderStore();
     const recorded = await recordOrder(store, resolved.order);
+    if (recorded.ok) {
+      /* The account holds the Spark: the bought goods
+       * merge into the buyer's stored record now, at
+       * purchase time — not when they next open a page. */
+      await mergePurchaseIntoAccount(recorded.order);
+    }
     return json(recorded.ok
       ? { ok: true, recorded: true, already: !!recorded.already }
       : { ok: false, reason: recorded.reason }, recorded.ok ? 200 : 400);
@@ -174,8 +240,10 @@ export default async function handler(req) {
       body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
     if (!accountSession) return json({ ok: false, reason: "session" }, 401);
     const store = await createProductionOrderStore();
+    const storedPassport = await storedPassportFor(accountSession.accountId);
     const mine = await readMyOrders(store, {
       accountId: accountSession.accountId, passport: body.passport,
+      storedPassport,
     });
     return json(mine, mine.ok ? 200 : 401);
   }
@@ -211,5 +279,14 @@ export default async function handler(req) {
     env, transport: fetchTransport, store, catalogue,
     sessionId: body.sessionId, atIso: new Date().toISOString(),
   });
+  if (fulfilled.ok && fulfilled.order) {
+    /* The fulfilment road heals the webhook race by
+     * recording the order itself; the purchase merge
+     * rides the same healing, so the account's stored
+     * record gains the good even if the webhook never
+     * lands. Idempotent — the merge is additions-only
+     * and a good already standing is already standing. */
+    await mergePurchaseIntoAccount(fulfilled.order);
+  }
   return json(fulfilled, fulfilled.ok ? 200 : 400);
 }

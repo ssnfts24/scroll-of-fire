@@ -17,10 +17,14 @@
  *
  * What this client holds: the session, in this origin's
  * local storage beside the keeper's other site state —
- * device state on this surface, never the record, and
- * never the Spark's identity (seed-derived, held by the
- * Spark's own store; signing out here drops the session
- * and nothing else, §2.2).
+ * device state on this surface, never the record itself.
+ * The Spark's Whole Record is held by the account
+ * server-side since Dec 1, 2026 (Aaron's ruling), and
+ * spark-account-record.js is the dealer that keeps the
+ * account's copy and this device's copy one; signing
+ * out here drops the session and nothing else, §2.2 —
+ * never the account's stored record, never the copy on
+ * this device.
  *
  * Children: this client is an adult keeper's door. The
  * sign-in request carries the keeper's adult
@@ -103,7 +107,14 @@
 
   /* Holds a session the door just granted — the one
    * way every road's answer is kept, so verify, register
-   * and signIn can never drift apart in what they hold. */
+   * and signIn can never drift apart in what they hold.
+   * A newly held session also kicks the account-record
+   * sync (spark-account-record.js, Dec 1, 2026): the
+   * account holds the keeper's Spark, and signing in is
+   * the moment the stored record comes home. The kick
+   * is a courtesy — that module also syncs itself on
+   * load wherever it stands — and it can never fail
+   * the sign-in that carries it. */
   function holdSession(data) {
     if (data && data.ok && data.session) {
       var s = storage();
@@ -112,6 +123,12 @@
         s.setItem(EMAIL_KEY, data.email || "");
         if (data.accountId) s.setItem(ID_KEY, data.accountId);
       }
+      try {
+        var dealer = global.SparkAccountRecord;
+        if (dealer && typeof dealer.syncNow === "function") {
+          dealer.syncNow();
+        }
+      } catch (e) { /* the sync retries on the next page */ }
     }
   }
 

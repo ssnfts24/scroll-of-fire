@@ -460,6 +460,15 @@ export async function readOrder(store, sessionId) {
 /* matching neither stays invisible: this read never leaks another    */
 /* keeper's order.                                                     */
 /*                                                                     */
+/* THE RECOVERY ROAD (Dec 1, 2026, the account holds the Spark):       */
+/* `storedPassport` is the passport of the Whole Record the            */
+/* keeper's ACCOUNT holds server-side, resolved by the function        */
+/* from the verified session — never supplied by the client. An        */
+/* order stamped under that passport (as every order was before        */
+/* account-stamping existed, Aaron's Dec 1 purchase among them)        */
+/* belongs to the account that holds that Spark, so it reads back      */
+/* even on a device whose own record is gone.                          */
+/*                                                                     */
 /* The session itself is verified by the function, the accounts        */
 /* way (readSession over ACCOUNTS_SESSION_SECRET); this core refuses   */
 /* with the same {ok:false, reason:"session"} shape when it is         */
@@ -474,13 +483,16 @@ export async function readOrder(store, sessionId) {
 const PASSPORT_SHAPE = /^SPK1-[A-Z0-9-]{4,64}$/;
 export const MY_ORDERS_LIMIT = 50;
 
-export async function readMyOrders(store, { accountId, passport } = {}) {
+export async function readMyOrders(store, { accountId, passport, storedPassport } = {}) {
   if (!store || typeof accountId !== "string" || !accountId) {
     return { ok: false, reason: "session" };
   }
   const wantedPassport =
     typeof passport === "string" && PASSPORT_SHAPE.test(passport)
       ? passport : "";
+  const heldPassport =
+    typeof storedPassport === "string" && PASSPORT_SHAPE.test(storedPassport)
+      ? storedPassport : "";
   const index = await store.get(INDEX_KEY);
   const ids = Array.isArray(index) ? index : [];
   const recent = ids.slice(-MY_ORDERS_LIMIT);
@@ -490,7 +502,8 @@ export async function readMyOrders(store, { accountId, passport } = {}) {
     if (!order) continue;
     const byAccount = order.accountId === accountId;
     const byPassport = !!wantedPassport && order.passport === wantedPassport;
-    if (!byAccount && !byPassport) continue;
+    const byHeldPassport = !!heldPassport && order.passport === heldPassport;
+    if (!byAccount && !byPassport && !byHeldPassport) continue;
     const items = Array.isArray(order.items) && order.items.length
       ? order.items
         .filter((it) => it && typeof it.id === "string")

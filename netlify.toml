@@ -23,6 +23,8 @@
     "docs/assets/js/calendar/**",
     "netlify/functions/lib/codex-guide-rulebook.md",
     "docs/assets/data/spark-goods.json",
+    "docs/assets/js/spark-companion.js",
+    "docs/assets/js/spark-whole-record.js",
     "netlify/functions/lib/assets/pattern-calendar-2027-2028.pdf",
     "docs/data/sunday-letter-current.json"
   ]

@@ -39,6 +39,7 @@
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
   <script defer src="assets/js/spark-whole-record.js?v=20261127-1"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
+  <script defer src="assets/js/spark-account-record.js?v=20261201-2"></script>
   <script defer src="assets/js/spark-account-walk.js?v=20261129-2"></script>
 </head>
 <body class="living-ui">
@@ -64,11 +65,16 @@
     <h1>Your account</h1>
     <div class="status" role="status">
       <p><strong>Accounts are open.</strong></p>
-      <p>Your account holds your email, and a sealed copy of the
-        things your Spark carries. Sealed means this server cannot read them.
-        It can only hand them to your other devices when you sign
-        in. Your Spark itself lives on your devices, as it always
-        has.</p>
+      <p>Your account holds your email — and, since Dec 1, 2026,
+        your Spark's whole record too. Sign in on any device and
+        your Spark is there: itself, and everything it carries.
+        Only your own signed-in account can read that record or
+        write it; no other account, and no signed-out visitor, is
+        ever shown it. Signing out never deletes it. When you ask
+        it to, the account also carries a sealed copy of the
+        things your Spark carries between your devices — sealed
+        means this server cannot read them; it can only hand
+        them to your other devices when you sign in.</p>
       <p>Two roads in, and both stand. The usual one: your email and
         a password you choose. The password guards the door only —
         it is not your Spark's passport, and never replaces it.
@@ -79,17 +85,20 @@
         and a link works once, for fifteen minutes.</p>
     </div>
     <p>One account serves this site and Spark. Living Day. Sign in
-      on either one, and what your Spark carries can follow you.
-      The account never holds who your Spark is. That comes from
-      its seed, and it stays on your device. Signing out — or
-      ending the account — never touches it, or the record on
-      your device.</p>
-    <p>What travels is a sealed copy of the things your Spark
-      carries — never the record itself. The record stays home, on
-      your devices. Carried things are only ever added together.
-      Nothing you have can be lost by syncing. Ending the account
-      deletes the door's copy, whole, and leaves the record on
-      your devices exactly as it was. Accounts are for adults —
+      on either one, and your Spark and what it carries are there.
+      Who your Spark is comes from its seed, as it always has —
+      and now the account keeps a copy of its whole record, so a
+      device that loses its own copy is handed the Spark back at
+      sign-in. Signing out — on any device — never touches that
+      copy, or the record on your device.</p>
+    <p>What the account holds is the record itself — the same
+      whole code you can copy by hand on the Companions page.
+      Carried things are only ever added together, and a copy
+      that arrives damaged is refused whole, never partly used.
+      Nothing you have can be lost by syncing. Ending the
+      account deletes the door's copy, whole — the record it
+      holds included — and leaves the record on your devices
+      exactly as it was. Accounts are for adults —
       a child's record never syncs, and is never signed in.</p>
 
     <h2>The door</h2>
@@ -255,15 +264,20 @@
         </div>
         <p class="fine" id="acct-setpass-note" role="status"></p>
       </div>
+      <p class="fine" id="spark-account-record-note" role="status"></p>
       <div class="row">
         <button type="button" id="acct-signout">Sign out</button>
         <button type="button" id="acct-end">End the account</button>
       </div>
       <p class="fine">Signing out ends the session, and nothing
         else. Ending the account deletes everything the door
-        holds — the account, the password, every carried line —
-        and touches nothing on any device. The record on your
-        device is exactly the same before and after.</p>
+        holds — the account, the password, every carried line,
+        and the copy of your Spark's record your account holds —
+        and touches nothing on any device. The Spark on your
+        device is exactly the same before and after; if you end
+        the account, keep your Spark's code somewhere safe
+        first, because the account's copy is the one that
+        could have handed it back.</p>
       <p class="fine" id="acct-end-note" role="status"></p>
     </div>
 

@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/css/spark-goods.css?v=20261129-2">
   <script defer src="assets/js/spark-goods.js?v=20261129-2"></script>
   <script defer src="assets/js/spark-goods-shelf-core.js?v=20261201-1"></script>
-  <script defer src="assets/js/spark-stall-checkout.js?v=20261201-1"></script>
+  <script defer src="assets/js/spark-stall-checkout.js?v=20261201-2"></script>
   <link rel="stylesheet" href="assets/css/spark-home-world.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/spark-play.css?v=20261129-1">
   <link rel="stylesheet" href="assets/css/cartoon-scenes.css?v=20261120-1">
@@ -65,9 +65,10 @@
   <script defer src="assets/js/spark-passport.js?v=20261122-1"></script>
   <script defer src="assets/js/spark-whole-record.js?v=20261127-1"></script>
   <script defer src="assets/js/spark-whole-record-link.js?v=20261127-1"></script>
-  <script defer src="assets/js/spark-account.js?v=20261128-1"></script>
+  <script defer src="assets/js/spark-account.js?v=20261201-2"></script>
+  <script defer src="assets/js/spark-account-record.js?v=20261201-2"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
-  <script defer src="assets/js/companions-owned-shelf.js?v=20261201-1"></script>
+  <script defer src="assets/js/companions-owned-shelf.js?v=20261201-2"></script>
   <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
 <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
@@ -250,6 +251,24 @@
         </div>
       </div>
     </section>
+
+    <!-- What you have: the pictured shelf of the keeper's
+         goods — the goods on this device merged with the
+         goods their account's orders name, and (Dec 1,
+         2026) the goods the account's stored Spark record
+         carries, restored at sign-in. It stands HERE, in
+         the default room right under the Spark, because
+         Aaron's phone proof could not find it in the
+         Carrying room. Drawn by companions-owned-shelf.js
+         through the shared goods-shelf core; when it
+         stands, the Whole Record's plain THINGS CARRIED
+         lines in the Carrying room yield to its pictured
+         cards (one component, nothing read before lost:
+         each card names the good and how it came). When
+         it cannot stand, this space stays empty and the
+         text list in the Carrying room stands whole,
+         exactly as before. -->
+    <div id="what-you-have" class="spark-owned-shelf-wrap"></div>
 
     <!-- The Stall: the full goods catalogue, and the site's only
          till. Goods dress the Spark itself; every bought good carries
@@ -466,17 +485,17 @@
         </div>
         <h3 style="margin:16px 0 4px">What my Spark carries</h3>
         <div id="spark-whole-carries" class="spark-whole-carries"></div>
-        <!-- What you have: the pictured shelf of the keeper's
-             goods — the goods on this device merged with the
-             goods their account's orders name. Drawn by
-             companions-owned-shelf.js through the shared
-             goods-shelf core; when it stands, the plain
-             THINGS CARRIED lines above yield to its pictured
-             cards (one component, nothing read before lost:
-             each card names the good and how it came). When
-             it cannot stand, this space stays empty and the
-             text list stands whole, exactly as before. -->
-        <div id="what-you-have" class="spark-owned-shelf-wrap"></div>
+        <!-- What you have — the pictured shelf — stood here
+             until Dec 1, 2026, when Aaron's phone proof
+             found it unfindable in this room. It now stands
+             in the Your Spark room, right under the Spark
+             (companions-owned-shelf.js draws it there; the
+             plain THINGS CARRIED lines above still yield
+             to its pictured cards when it stands). -->
+        <p class="spark-note">What you have — the pictured shelf
+          of everything your Spark carries, with its
+          &ldquo;Put on my Spark&rdquo; buttons — stands in the
+          Your Spark room, right under your Spark.</p>
       </div>
       <h3 id="spark-whole-bring-title" style="margin:12px 0 4px">Bring my Spark</h3>
       <p class="spark-note">

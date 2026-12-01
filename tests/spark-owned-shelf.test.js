@@ -270,7 +270,7 @@ test("UPDATE GATE (Stage C): record in, attach runs, record out identical except
 
 /* ----------------------------- wiring ----------------------------- */
 
-test("wiring: companions loads the core before the stall, and the shelf stands in the Whole Record", () => {
+test("wiring: companions loads the core before the stall, and the shelf stands under the Spark", () => {
   const html = read("docs/companions.html");
   const coreAt = html.indexOf("spark-goods-shelf-core.js");
   const stallAt = html.indexOf("spark-stall-checkout.js");
@@ -278,10 +278,24 @@ test("wiring: companions loads the core before the stall, and the shelf stands i
   assert.ok(coreAt > -1 && stallAt > coreAt, "the core stands before the stall checkout");
   assert.ok(shelfAt > stallAt, "the shelf script stands after them");
   assert.ok(html.includes('id="what-you-have"'),
-    "the shelf's host stands in the Whole Record section — the Stage D door's anchor");
-  const wholeAt = html.indexOf('id="spark-whole"');
-  assert.ok(html.indexOf('id="what-you-have"') > wholeAt,
-    "the shelf is tied to the Whole Record, not a rival list elsewhere");
+    "the shelf's host stands on the page");
+  /* RE-SEATED Dec 1, 2026 (the account holds the Spark):
+   * the shelf stood in the Carrying room's Whole Record
+   * section when this pin was written, and Aaron's phone
+   * proof of record 362 failed on exactly that — "I
+   * didn't see anyway to put it on." The shelf now
+   * stands in the Your Spark room, right under the
+   * Spark, and the pin holds it there; the Carrying
+   * room's carries view still yields its THINGS CARRIED
+   * lines to the pictured shelf when it stands (the
+   * link asserts below), so the tie to the Whole Record
+   * is unbroken — only the seat moved, to where a
+   * keeper actually looks. */
+  const sparkPanelAt = html.indexOf('data-room-panel="spark"');
+  const stallPanelAt = html.indexOf('data-room-panel="stall"');
+  const shelfSeat = html.indexOf('id="what-you-have"');
+  assert.ok(shelfSeat > sparkPanelAt && shelfSeat < stallPanelAt,
+    "the shelf stands in the Your Spark room, under the Spark");
 });
 
 test("wiring: one lineage write — the stall and the shelf both call the core's attach", () => {
