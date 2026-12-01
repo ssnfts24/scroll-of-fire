@@ -407,7 +407,7 @@
     },
     {
       "path": "docs/assets/css/shop.css",
-      "sha256": "e77beae91857e98507867bf040f25005fca1cc664c21bf39cf2235e3d8e6c140",
+      "sha256": "a8758f7ed82406916189afba88e58a1b9281ed0217811a4fa99a4c11a65f88e2",
       "publicUrl": "https://codexofreality.org/assets/css/shop.css",
       "status": "operational"
     },
@@ -701,8 +701,14 @@
     },
     {
       "path": "docs/assets/data/codex-updates.json",
-      "sha256": "5275323e69fb2f1595a5cf3d9cb2dee82d2f36e6a194a26974c0bd7b25bcf3be",
+      "sha256": "614977c24879192c97131475b8058dcf5f489dc50a051cacdd3059cb9b9e5370",
       "publicUrl": "https://codexofreality.org/assets/data/codex-updates.json",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/data/copper-runs.json",
+      "sha256": "330f9bcecb106817bd92feec838966736fcdfb6a98bc77694fcc21867f4b2e81",
+      "publicUrl": "https://codexofreality.org/assets/data/copper-runs.json",
       "status": "operational"
     },
     {
@@ -737,7 +743,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "14ca2b78d68160006dda087ec6f0caaa4294e4fed8840c1363d04e6530b3b85d",
+      "sha256": "a1111713a74687e70cd129851825dd933bfead2239623a4e5d2f8f6d2667160d",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -761,7 +767,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "15d37bdc2d87113ca07cd2f3a50be1dfb8551cf937461eaeb380da2523d17c9a",
+      "sha256": "ab72b988b13ab546b9562e21cd44e562c738796d2a1a85fa0d60a3d824bd2888",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -1900,6 +1906,24 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/img/shop/calendar-preview/closing-days.png",
+      "sha256": "2980f532c55aefc41eddae6a7beda4186757522fd6977d4e5bb91a30118c24ca",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/closing-days.png",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/calendar-preview/cover.png",
+      "sha256": "f44109690200c5ce577e1557c8c814ca5eeb540fce9e19c0f1eeb42a282d79b8",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/cover.png",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/calendar-preview/moon-page.png",
+      "sha256": "e693a051e4b2d8a01b59b11e0d4832960bf839d5a011c17a02130145e9243059",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-page.png",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/img/sphere/sphere-portrait.webp",
       "sha256": "9bce7a0401809959a7918494f474032e584eb07a299cab939b303d0b4c8a0979",
       "publicUrl": "https://codexofreality.org/assets/img/sphere/sphere-portrait.webp",
@@ -2867,8 +2891,38 @@
     },
     {
       "path": "docs/assets/js/shop-checkout.js",
-      "sha256": "b2b359510cc08e7651b9c73b671f71484f36fb7d8c0e68cfba2b7a64f6ff89c9",
+      "sha256": "41174ce4be7eb63af58674bebd69c78b270d5020c0c2cf9794d6056deb76ac74",
       "publicUrl": "https://codexofreality.org/assets/js/shop-checkout.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/shop-runs.js",
+      "sha256": "f95a9186d953361e2aba22666eca48da64e9f1c4f1b3f310ab589b2cb3e004a5",
+      "publicUrl": "https://codexofreality.org/assets/js/shop-runs.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/shop-spark-stage.js",
+      "sha256": "cd757500cb7db6a16006289a7354729b2bae44ff3868acfa9d01cb39bf6905fd",
+      "publicUrl": "https://codexofreality.org/assets/js/shop-spark-stage.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/shop-sunday-letter.js",
+      "sha256": "0c51852f0b5533090fe2ff571ddc0a474a8d783bec7f46d607da748a42f8100d",
+      "publicUrl": "https://codexofreality.org/assets/js/shop-sunday-letter.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/shop-todays-shelf.js",
+      "sha256": "cd2eee3da9ff79a50fc7fb466c2b1b38fcf63edfef12a6137c22b86245dfe65e",
+      "publicUrl": "https://codexofreality.org/assets/js/shop-todays-shelf.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/shop-your-shelf.js",
+      "sha256": "8193cff5cdaae018edac4117e9336283773447fa76f9a61275e0650dea91a0b5",
+      "publicUrl": "https://codexofreality.org/assets/js/shop-your-shelf.js",
       "status": "operational"
     },
     {
@@ -2999,7 +3053,7 @@
     },
     {
       "path": "docs/assets/js/spark-knowledge.js",
-      "sha256": "d2b932f8653867630be01e88929e4f54701ce1c552619ea81b07fb381f41d3e0",
+      "sha256": "303e03bd0ea91634a5a3db07f1efca8c6cc1dc50d032dfbf9ef29c4834ef69c0",
       "publicUrl": "https://codexofreality.org/assets/js/spark-knowledge.js",
       "status": "operational"
     },
@@ -3041,7 +3095,7 @@
     },
     {
       "path": "docs/assets/js/spark-relations.js",
-      "sha256": "40f73e95ead91a6d5a73a5793de68f3012b99b337e043ba2de1205140476384b",
+      "sha256": "0017020e43f85c9a0143cd72b34436cd3dc87619d09341e36c4df7a0a818b40a",
       "publicUrl": "https://codexofreality.org/assets/js/spark-relations.js",
       "status": "operational"
     },
@@ -4126,6 +4180,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/media/pattern-calendar-moon-9-sample.pdf",
+      "sha256": "3240934e21958516d2050871fa85954220c7da0503c82dbcb7dbdbb4d161c83d",
+      "publicUrl": "https://codexofreality.org/assets/media/pattern-calendar-moon-9-sample.pdf",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/media/recoder-explainer-poster.webp",
       "sha256": "05068556d89fa9ad1e3a3b4bc6331cd99690b587d096984192a2291f4657ec25",
       "publicUrl": "https://codexofreality.org/assets/media/recoder-explainer-poster.webp",
@@ -4685,13 +4745,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "54e60979a4e4c83cc98f5a41b0d3cbc3650e1e02c6e2649d75aac1de9a11e8aa",
+      "sha256": "caefba3435582b94a68b49f2377a9a9b4c88068070ae5ba91a1efd6a137d39eb",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "b6dec45c1eb3cce727701d855368dfbe8facd49c246bfe5123724ed4c9dba6a4",
+      "sha256": "e5b68bf9a5cb7c1e8b7522ed3b5b49758f1ef1df123b25e35ce9638d64e6378c",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -4883,7 +4943,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "ec84de53dcab3064dfb5e14b03cf92a5a87572455fbfdd08d781595c20a27b26",
+      "sha256": "f39f7f47ca2de660ccc637fe16987781a29f8b04d02e1b6bb51a5774cc921e55",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -11399,7 +11459,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "aae25e993198a50bec217d9dacff08ecc45a3f4b6b05c3796db69df9428708b8",
+      "sha256": "9aff8ff8e32e24fa323518f00dd2f773ef848970a034b1116e6f66f14908b315",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },

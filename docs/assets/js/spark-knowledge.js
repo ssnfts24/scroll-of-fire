@@ -927,6 +927,10 @@ window.SparkKnowledge = {
  "newest": [
   {
    "date": "2026-11-30",
+   "title": "The shop becomes one storefront — and learns the day"
+  },
+  {
+   "date": "2026-11-30",
    "title": "The Pattern Calendar stands for sale — the first fruit of the open till"
   },
   {
@@ -940,11 +944,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "The day gains its door, the Ledger opens at its tool, and the week speaks gently"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "The Sphere shines in holographic light, and a forgotten password finds its way back"
   }
  ],
- "growthCount": 357
+ "growthCount": 358
 };
