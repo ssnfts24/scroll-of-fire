@@ -69,6 +69,7 @@ import { timingSafeEqual } from "node:crypto";
 export const SIGNIN_PURPOSE = "spark-living-day-signin";
 export const RESET_PURPOSE = "codex-password-reset";
 export const CALENDAR_PURPOSE = "codex-calendar-delivery";
+export const SUNDAY_PURPOSE = "codex-sunday-letter-confirmation";
 
 /* The download seat's path — the one address a
  * calendar delivery's link may name. */
@@ -131,10 +132,35 @@ export function validateDelivery(payload, { siteUrl } = {}) {
         || !link.searchParams.get("token")) {
       return { ok: false, reason: "link-refused" };
     }
+    /* A gift delivery names its sender, so the letter
+     * can say "sent to you by" plainly. The name is an
+     * email address or it is refused — no free text
+     * rides this field. */
+    if (payload.giftFrom !== undefined
+        && (typeof payload.giftFrom !== "string"
+          || !EMAIL_SHAPE.test(payload.giftFrom))) {
+      return { ok: false, reason: "email-shape" };
+    }
     return {
       ok: true,
       email: payload.email.toLowerCase(),
       link: payload.link,
+      purpose: payload.purpose,
+      ...(payload.giftFrom
+        ? { giftFrom: payload.giftFrom.toLowerCase() } : {}),
+    };
+  }
+  if (payload.purpose === SUNDAY_PURPOSE) {
+    // The Sunday Letter's confirmation: an email and
+    // nothing else — no link, no code. The letter says
+    // the address stands on the list; it carries no key
+    // and opens nothing.
+    if (typeof payload.email !== "string" || !EMAIL_SHAPE.test(payload.email)) {
+      return { ok: false, reason: "email-shape" };
+    }
+    return {
+      ok: true,
+      email: payload.email.toLowerCase(),
       purpose: payload.purpose,
     };
   }
@@ -221,6 +247,32 @@ export function composeResetMessage(delivery, { from }) {
  * the message says so plainly, and says what to do if
  * the mail was not earned. */
 export function composeCalendarMessage(delivery, { from }) {
+  if (delivery.giftFrom) {
+    return {
+      from,
+      to: delivery.email,
+      subject: "A Pattern Calendar 2027–2028 — sent to you as a gift",
+      text: [
+        "A gift for you — the Pattern Calendar 2027–2028.",
+        "",
+        "It was sent to you by " + delivery.giftFrom + ",",
+        "bought at the Codex of Reality shop.",
+        "",
+        "Download the PDF here:",
+        "",
+        delivery.link,
+        "",
+        "Print it once, print it again for the shop or the",
+        "kitchen — it's yours. The link does not expire; keep",
+        "it somewhere safe, the way you would a key, and it",
+        "will open your calendar whenever you ask it to.",
+        "",
+        "If this letter was not meant for you, do nothing:",
+        "the link opens only for the person it was made for,",
+        "and no one is charged twice by a letter.",
+      ].join("\n"),
+    };
+  }
   return {
     from,
     to: delivery.email,
@@ -240,6 +292,31 @@ export function composeCalendarMessage(delivery, { from }) {
       "If you did not buy the calendar, do nothing: the link",
       "opens only for the buyer it was made for, and no one",
       "is charged twice by a letter.",
+    ].join("\n"),
+  };
+}
+
+/* The Sunday Letter's confirmation: the address stands
+ * on the list, the weekly send is being readied, and
+ * the way off the list is a plain letter back. */
+export function composeSundayLetterMessage(delivery, { from }) {
+  return {
+    from,
+    to: delivery.email,
+    subject: "You are on the list — the Sunday Letter",
+    text: [
+      "Thank you — this address now stands on the Sunday",
+      "Letter's list.",
+      "",
+      "One true line a week: the week's days, and what's new",
+      "on the shelf. The weekly send is being readied — every",
+      "line of it passes Aaron's eye before it travels, like",
+      "any post — so the first letter comes when it is ready,",
+      "and not before.",
+      "",
+      "If this was not you, or you change your mind, write to",
+      "codexofrealityshop@gmail.com and the address comes off",
+      "the list. No hard feelings, and no further letters.",
     ].join("\n"),
   };
 }

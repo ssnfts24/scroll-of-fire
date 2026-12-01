@@ -1,19 +1,25 @@
 /*
- * The shop shelf's selling-point truths — Nov 24, 2026.
+ * The shop shelf's selling-point truths — Nov 24, 2026;
+ * the whole-shelf and Scribe truths updated Nov 30, 2026
+ * for the one-page storefront redesign.
  *
  * Pins the claims a buyer relies on, so they cannot drift
  * stale the way the homepage's app section did: the buy
  * road that works TODAY is the human-confirmed Cash App
  * door (confirm in writing first, pay second, Aaron
  * confirms receipt by hand); the book is HELD by Aaron's
- * word and not sold anywhere; the Spark goods shelf shows
- * the catalogue's 21 goods at the set band prices, display
- * only, with no buy control anywhere but the standard
- * shelf pieces (the two Tensor Bands, and — since
- * Nov 30, 2026 — the Pattern Calendar, whose own road
- * is proven in shop-calendar.test.js); and the buyer's
- * practical page
- * (shipping, timing, returns) stands on the page.
+ * word and not sold anywhere — and since the redesign it
+ * carries no price on this page, held meaning held; the
+ * Spark goods shelf shows the whole standing catalogue —
+ * all 65 goods at the set band prices, the First Shelf's
+ * 21 in full and the rest by name and band — with no buy
+ * control anywhere on the shelf itself (the basket stands
+ * at the Stall, beside the keeper's Spark) and no buy
+ * control anywhere on the page but the standard shelf
+ * pieces (the two Tensor Bands, and — since Nov 30,
+ * 2026 — the Pattern Calendar, whose own road is proven
+ * in shop-calendar.test.js); and the buyer's practical
+ * page (shipping, timing, returns) stands on the page.
  */
 
 import { test } from "node:test";
@@ -21,6 +27,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const shop = readFileSync(new URL("../docs/shop.html", import.meta.url), "utf8");
+const goodsData = JSON.parse(readFileSync(new URL("../docs/assets/data/spark-goods.json", import.meta.url), "utf8"));
 
 test("the ordering road names the Cash App door, confirm before pay", () => {
   assert.match(shop, /Cash App/);
@@ -30,25 +37,32 @@ test("the ordering road names the Cash App door, confirm before pay", () => {
   assert.match(shop, /No payment before confirmation, ever/);
 });
 
-test("the book stands held, not for sale", () => {
+test("the book stands held, not for sale — and carries no price here", () => {
   const card = shop.slice(shop.indexOf('id="aarons-laws"'), shop.indexOf('id="spark-connected"'));
   assert.match(card, /not publishing it\s+yet/);
   assert.match(card, /not for sale anywhere/);
-  assert.match(card, /Kindle \$4\.99 · Print \$14\.99/);
+  assert.ok(!/\$\d/.test(card), "held means held: no price stands in the Scribe card");
+  assert.ok(!/data-shop-item/.test(card), "no buy control in the Scribe card");
 });
 
-test("the goods shelf shows all 21 goods at the set band prices, display only", () => {
-  // The goods shelf stands inside the First Shelf section, which now
-  // follows the Buy today sections (page programme, Nov 24, 2026), so the
-  // slice runs to the archive heading that closes that section's ground.
-  const shelf = shop.slice(shop.indexOf('id="spark-goods-shelf"'), shop.indexOf('Living Technology Archive'));
+test("the goods shelf shows the whole catalogue: 21 in full, the rest by name and band", () => {
+  // The shelf slice runs from the shelf to the clothing
+  // section that follows it in the redesigned programme.
+  const shelf = shop.slice(shop.indexOf('id="spark-goods-shelf"'), shop.indexOf('id="clothing-merch"'));
   const cards = shelf.match(/class="good-card"/g) || [];
   assert.equal(cards.length, 21);
+  const rows = shelf.match(/<li>\s*<span>/g) || [];
+  assert.equal(rows.length, 44);
+  for (const item of goodsData.items) {
+    const shown = item.name.replace(/&/g, "&amp;");
+    assert.ok(shelf.includes(shown), `good shown on the shelf: ${item.name}`);
+  }
   for (const band of ["Pocket · $2", "Keeper · $7", "Heirloom · $19"]) {
     assert.ok(shelf.includes(band), `band shown: ${band}`);
   }
-  assert.match(shelf, /Display Only/);
+  assert.match(shelf, /never power, never progress/);
   assert.match(shelf, /never\s+carry the tag/);
+  assert.ok(shelf.includes('href="companions.html#spark-stall"'), "the shelf names the Stall road");
   assert.ok(!/data-shop-item/.test(shelf), "no buy control on the goods shelf");
 });
 

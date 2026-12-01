@@ -36,6 +36,13 @@
   function say(words) { if (standing) standing.textContent = words; }
 
   var params = new URLSearchParams(window.location.search);
+  if (params.get("order") === "calendar-gift-placed") {
+    say("Payment received — thank you. The calendar's download " +
+      "link is on its way to the person you named, with a line " +
+      "saying it was sent by you. It does not expire, and your " +
+      "own receipt stands with Stripe as always.");
+    return;
+  }
   if (params.get("order") === "calendar-placed") {
     say("Payment received — thank you. Your Pattern Calendar " +
       "download link is on its way to the email you checked " +
@@ -99,16 +106,28 @@
             button.disabled = true;
             say("Opening secure checkout…");
             /* The calendar returns to its own words: its
-             * buyer is waiting on an email, not a forge. */
-            var placed = button.getAttribute("data-shop-item")
-              === "pattern-calendar-2027-2028"
-              ? "calendar-placed" : "placed";
+             * buyer is waiting on an email, not a forge.
+             * The gift road (Nov 30, 2026): if the gift
+             * field names a recipient, the address rides
+             * with the checkout and the return words are
+             * the gift's own — the link goes to them. */
+            var isCalendar = button.getAttribute("data-shop-item")
+              === "pattern-calendar-2027-2028";
+            var giftField = isCalendar
+              ? document.getElementById("calendar-gift-email")
+              : null;
+            var giftRecipient = giftField
+              ? (giftField.value || "").trim() : "";
+            var placed = !isCalendar ? "placed"
+              : giftRecipient ? "calendar-gift-placed"
+              : "calendar-placed";
             fetch("/.netlify/functions/shop", {
               method: "POST",
               headers: { "content-type": "application/json" },
               body: JSON.stringify({
                 action: "checkout",
                 item: button.getAttribute("data-shop-item"),
+                ...(giftRecipient ? { giftRecipient: giftRecipient } : {}),
                 successUrl: window.location.origin + "/shop.html?order=" + placed,
                 cancelUrl: window.location.origin + "/shop.html?order=cancelled",
               }),

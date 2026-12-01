@@ -214,6 +214,13 @@
             Scroll of Fire · Codex of Reality
           </p>
 
+          <p class="shop-day-line" id="shop-day-line">
+            The shop keeps Living Time: today's Pattern Day is
+            read at your local midnight, the same day the rest
+            of the site keeps — and it stands here when the
+            calendar speaks.
+          </p>
+
           <h1 id="shop-title">
             Everything the Codex Sells, in One Place
           </h1>
@@ -314,6 +321,17 @@
           lands first.
         </p>
       </div>
+
+      <div class="shop-spark-seat" id="shop-spark-seat">
+        <div class="shop-spark-art" id="shop-spark-art" aria-hidden="true"></div>
+
+        <p class="shop-spark-caption" id="shop-spark-caption">
+          A Spark stands on this page and presents today's
+          shelf — your own Spark, on a device where your
+          record lives; a plainly-framed sample Spark for a
+          visitor, never a stand-in for yours.
+        </p>
+      </div>
     </section>
     <div data-story-slot data-story-chapter="the-registry-stall"></div>
     <!-- =====================================================
@@ -392,6 +410,15 @@
           expire.
         </p>
 
+        <p class="series-note">
+          A free first taste:
+          <a href="assets/media/pattern-calendar-moon-9-sample.pdf" download>download
+          Moon 9 of the printed year (PDF)</a> — the whole
+          Moon page, exactly as it stands in the book, with a
+          sample slip in front of it. No email asked, nothing
+          owed.
+        </p>
+
         <div class="artifact-actions">
           <button
             type="button"
@@ -406,6 +433,20 @@
             href="mailto:codexofrealityshop@gmail.com?subject=Pattern%20Calendar%202027%E2%80%932028%20Order&amp;body=I%20am%20interested%20in%20the%20Pattern%20Calendar%202027%E2%80%932028%20printable%20PDF.">
             Order by Email
           </a>
+        </div>
+
+        <div class="calendar-gift">
+          <label for="calendar-gift-email">
+            Send it to someone? Put their email here, and the
+            calendar goes to them instead — with a plain line
+            saying it was sent by you.
+          </label>
+
+          <input
+            type="email"
+            id="calendar-gift-email"
+            autocomplete="email"
+            placeholder="their@email.example">
         </div>
       </article>
     </section>
@@ -583,6 +624,19 @@
           </p>
         </div>
       </div>
+      <div class="numbered-runs" id="numbered-runs">
+        <h3>Numbered Runs</h3>
+
+        <p id="numbered-runs-lead">
+          Now and then a run is bent by hand in small numbers
+          and numbered, one by one — the one scarcity that is
+          simply true. No run stands at the forge today: runs
+          are bent by hand in small numbers, and the next run
+          will stand here, with its count, when it is made.
+        </p>
+
+        <ul class="numbered-runs-list" id="numbered-runs-list"></ul>
+      </div>
     </section>
 <!-- =====================================================
          ORDERING PROCESS
@@ -747,6 +801,13 @@
           shop sends your download link to the email you
           checked out with. The link is yours and does not
           expire.
+        </p>
+
+        <p class="series-note">
+          A free first taste:
+          <a href="assets/media/pattern-calendar-moon-9-sample.pdf" download>download
+          Moon 9 of the printed year (PDF)</a> — no email
+          asked, nothing owed.
         </p>
 
         <div class="artifact-actions">
@@ -1075,6 +1136,19 @@
           catalogue: the First Shelf in full, and the rest of
           the shelf after it.
         </p>
+      </div>
+
+      <div class="your-shelf" id="your-shelf">
+        <h3 class="goods-family">Your Shelf</h3>
+
+        <p id="your-shelf-lead">
+          When your Spark carries goods, they stand here —
+          read from your record on this device only, and
+          shown the way they stand there: a look, and
+          nothing more.
+        </p>
+
+        <ul class="your-shelf-list" id="your-shelf-list"></ul>
       </div>
 
       <h3 class="goods-family">Carried</h3>
@@ -1983,6 +2057,55 @@
       </div>
     </section>
 <!-- =====================================================
+         THE SUNDAY LETTER
+         ===================================================== -->
+
+    <section
+      class="section-shell"
+      id="sunday-letter"
+      aria-labelledby="sunday-letter-title">
+
+      <div class="section-heading">
+        <p class="eyebrow">
+          One True Line a Week
+        </p>
+
+        <h2 id="sunday-letter-title">
+          The Sunday Letter
+        </h2>
+
+        <p>
+          One true line a week — the week's days, and what's
+          new on the shelf. Leave your email and the letter
+          will find you; a confirmation letter comes first,
+          so you know the road works. The weekly send itself
+          is being readied — every line of it passes Aaron's
+          eye before it ever travels, like any post.
+        </p>
+      </div>
+
+      <form class="sunday-letter-form" id="sunday-letter-form">
+        <label for="sunday-letter-email">
+          Your email
+        </label>
+
+        <div class="sunday-letter-row">
+          <input
+            type="email"
+            id="sunday-letter-email"
+            autocomplete="email"
+            placeholder="you@email.example"
+            required>
+
+          <button type="submit" class="btn primary" id="sunday-letter-button">
+            Join the Letter
+          </button>
+        </div>
+
+        <p class="sunday-letter-status" id="sunday-letter-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+<!-- =====================================================
          CONTACT
          ===================================================== -->
 
@@ -2083,7 +2206,11 @@
   <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
   <script src="assets/js/living-trail.js?v=20261120-1"></script>
   <script src="assets/js/story-layer.js?v=20261120-1"></script>
-  <script defer src="assets/js/shop-checkout.js?v=20261127-1"></script>
+  <script defer src="assets/js/shop-checkout.js?v=20261130-2"></script>
   <script defer src="assets/js/shop-todays-shelf.js?v=20261130-1"></script>
+  <script defer src="assets/js/shop-spark-stage.js?v=20261130-1"></script>
+  <script defer src="assets/js/shop-your-shelf.js?v=20261130-1"></script>
+  <script defer src="assets/js/shop-runs.js?v=20261130-1"></script>
+  <script defer src="assets/js/shop-sunday-letter.js?v=20261130-1"></script>
 </body>
 </html>

@@ -772,3 +772,124 @@
   color:var(--muted);
   font-size:.92rem;
 }
+
+/* Shop amendments — Nov 30, 2026: the day greeting, the
+   Spark seat, the gift field, numbered runs, Your Shelf,
+   and the Sunday Letter. */
+.shop-day-line{
+  margin:0 0 .9rem;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.shop-spark-seat{
+  display:flex;
+  gap:1.1rem;
+  align-items:center;
+  margin-top:1.2rem;
+  padding:1rem 1.1rem;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  background:rgba(255,255,255,.02);
+}
+
+.shop-spark-art{
+  flex:none;
+  width:120px;
+}
+
+.shop-spark-art svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.shop-spark-caption{
+  margin:0;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.calendar-gift{
+  display:grid;
+  gap:.5rem;
+  margin-top:1rem;
+}
+
+.calendar-gift label{
+  color:var(--muted);
+  font-size:.92rem;
+}
+
+.calendar-gift input,
+.sunday-letter-row input{
+  padding:.65rem .8rem;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  font:inherit;
+}
+
+.numbered-runs{
+  margin-top:2rem;
+  padding:1rem 1.1rem;
+  border:1px solid rgba(243,201,122,.28);
+  border-radius:12px;
+  background:rgba(243,201,122,.05);
+}
+
+.numbered-runs h3{
+  margin:0 0 .5rem;
+}
+
+.numbered-runs p{
+  margin:0;
+  color:var(--muted);
+}
+
+.numbered-runs-list,
+.your-shelf-list{
+  margin:.6rem 0 0;
+  padding-left:1.2rem;
+  color:var(--muted);
+}
+
+.your-shelf{
+  margin-top:1.6rem;
+}
+
+.your-shelf p{
+  margin:0;
+  color:var(--muted);
+  max-width:720px;
+}
+
+.sunday-letter-form{
+  display:grid;
+  gap:.6rem;
+  max-width:560px;
+}
+
+.sunday-letter-row{
+  display:flex;
+  gap:.6rem;
+  flex-wrap:wrap;
+}
+
+.sunday-letter-row input{
+  flex:1 1 240px;
+}
+
+.sunday-letter-status{
+  margin:0;
+  color:var(--muted);
+  min-height:1.2em;
+}
+
+@media (max-width:560px){
+  .shop-spark-seat{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
