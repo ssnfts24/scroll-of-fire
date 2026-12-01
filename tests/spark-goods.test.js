@@ -277,6 +277,76 @@ test("the stall shows the keeper's actual Spark — samples framed as samples, n
     "no copy claims the visitor's own Spark stands on the stage when none does");
 });
 
+/* Dec 1, 2026 — Stage F of "Purchases reach the Spark":
+   the usefulness proof. Every good in the catalogue is
+   asserted, through the SAME classification figureSVG
+   uses, to resolve to a real drawing in spark-goods.js:
+   a stage starting "wrap-" routes to WRAP_LOOK (or the
+   wrap-spiral path); a ground-theme routes to
+   groundBackdrop; everything else routes to overlay.
+   The case sets are extracted from the real source —
+   not copied — so the test fails the day a good ships
+   whose stage key has no drawing behind it. */
+test("stage F: every one of the 65 goods resolves to a real drawing, by figureSVG's own routing", () => {
+  const js = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
+  const sliceBetween = (a, b) => {
+    const i = js.indexOf(a);
+    assert.ok(i >= 0, "drawing source stands: " + a);
+    const j = js.indexOf(b, i);
+    assert.ok(j > i, "drawing source is bounded: " + b);
+    return js.slice(i, j);
+  };
+  const casesOf = (slice) =>
+    new Set([...slice.matchAll(/case "([^"]+)":/g)].map((m) => m[1]));
+  const overlayKeys = casesOf(sliceBetween(
+    "function overlay(key)", "function groundBackdrop(key)"));
+  const groundKeys = casesOf(sliceBetween(
+    "function groundBackdrop(key)", "var PETALS"));
+  const wrapSlice = sliceBetween("var WRAP_LOOK = {", "};");
+  const wrapKeys = new Set(
+    [...wrapSlice.matchAll(/"([^"]+)":/g)].map((m) => m[1]));
+  // The extraction itself is pinned, so a source reshuffle
+  // fails loudly here instead of silently proving nothing.
+  assert.ok(overlayKeys.size >= 50, "overlay cases extracted: " + overlayKeys.size);
+  assert.deepStrictEqual([...groundKeys].sort(), [
+    "ground-garden", "ground-hearth", "ground-isles",
+    "ground-observatory", "ground-returnpath",
+  ]);
+  assert.deepStrictEqual([...wrapKeys].sort(), [
+    "wrap-hearth", "wrap-petal", "wrap-spiral", "wrap-storm",
+  ]);
+  // figureSVG's routing, mirrored line for line: wrap
+  // first (a wrap stage is claimed before its form is
+  // read), then the ground-theme form, then overlay —
+  // where body, field, ground-piece and every other
+  // form are drawn. groundBackdrop's default is a plain
+  // backdrop, not the good's own drawing, so a theme
+  // counts only when its key stands among the cases.
+  const drawingFor = (it) => {
+    const key = it.stage;
+    if (!key) return null;
+    if (key.indexOf("wrap-") === 0)
+      return wrapKeys.has(key) || key === "wrap-spiral" ? "wrap" : null;
+    if (it.form === "ground-theme")
+      return groundKeys.has(key) ? "ground" : null;
+    return overlayKeys.has(key) ? "overlay" : null;
+  };
+  assert.strictEqual(items.length, 65, "the catalogue is 65 goods");
+  const routes = { wrap: 0, ground: 0, overlay: 0 };
+  for (const it of items) {
+    const route = drawingFor(it);
+    assert.ok(route,
+      "no drawing resolves for " + it.name + " (" + it.id + ")" +
+      " — stage " + JSON.stringify(it.stage) + ", form " +
+      JSON.stringify(it.form));
+    routes[route] += 1;
+  }
+  // Every route is really walked by the catalogue, so
+  // no branch of the proof stands untested.
+  assert.ok(routes.wrap > 0 && routes.ground > 0 && routes.overlay > 0,
+    "all three drawing routes are exercised: " + JSON.stringify(routes));
+});
+
 test("the sample cast: six kinds from fixed sample seeds, grown in memory only (Aaron, Nov 28, 2026, 22:26)", () => {
   const glue = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
   assert.ok(glue.includes('nonce: "sample" + k'),
