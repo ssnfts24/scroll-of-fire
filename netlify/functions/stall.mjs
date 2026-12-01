@@ -30,6 +30,19 @@
  * that session, so the page can write the good's
  * provenance onto the keeper's own device.
  *
+ * POST { action: "checkout", session } — when the
+ * page holds the keeper's account session, it rides
+ * along and is verified the accounts way (Stage A);
+ * a verified account id is stamped on the Stripe
+ * session and recorded on the order. A bad session
+ * never blocks checkout.
+ *
+ * POST { action: "my-orders", session, passport }
+ * answers a signed-in keeper's own recorded orders
+ * (Stage B): those stamped with their account id, or
+ * carrying the passport they present. Lean rows only,
+ * the latest 50, and never another keeper's order.
+ *
  * The catalogue reaches this function as a file the
  * build carries (netlify.toml's included_files, the
  * Guide's own road): docs/assets/data/spark-goods.json,
@@ -47,7 +60,7 @@ import { fileURLToPath } from "node:url";
 
 import {
   createProductionOrderStore, createStallCheckout, fulfilStallOrder,
-  orderFromStallCheckoutCompleted, recordOrder, stallConfig,
+  orderFromStallCheckoutCompleted, readMyOrders, recordOrder, stallConfig,
   verifyWebhook,
 } from "./lib/stall-core.mjs";
 import { NOT_CONNECTED_WORDS, PREVIEW_WORDS } from "./lib/stripe-core.mjs";
@@ -144,8 +157,27 @@ export default async function handler(req) {
 
   let body = null;
   try { body = JSON.parse(raw); } catch { body = null; }
-  if (!body || (body.action !== "checkout" && body.action !== "fulfilment")) {
+  if (!body || (body.action !== "checkout" && body.action !== "fulfilment"
+      && body.action !== "my-orders")) {
     return json({ ok: false, reason: "action-unknown" }, 400);
+  }
+  if (body.action === "my-orders") {
+    /* Stage B (purchases-reach-the-spark): the keeper's
+     * own orders, read back. The session is verified
+     * exactly the accounts way — the same readSession,
+     * the same secret — and an invalid session is
+     * refused in the accounts shape, 401
+     * {ok:false, reason:"session"}. Unlike checkout,
+     * this road serves no guest: there is nothing to
+     * answer without knowing whose orders are asked. */
+    const accountSession = readSession(
+      body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
+    if (!accountSession) return json({ ok: false, reason: "session" }, 401);
+    const store = await createProductionOrderStore();
+    const mine = await readMyOrders(store, {
+      accountId: accountSession.accountId, passport: body.passport,
+    });
+    return json(mine, mine.ok ? 200 : 401);
   }
   const origin = env.SITE_URL || "https://codexofreality.org";
   if (body.action === "checkout") {

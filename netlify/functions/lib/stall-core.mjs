@@ -448,6 +448,68 @@ export async function readOrder(store, sessionId) {
   return order && typeof order === "object" ? order : null;
 }
 
+/* ------------------------------------------------------------------ */
+/* My orders — Stage B (purchases-reach-the-spark, Dec 1, 2026).       */
+/*                                                                     */
+/* A signed-in keeper can read back the stall orders that are          */
+/* theirs: an order belongs to them when its recorded accountId        */
+/* is their account's id, OR when its recorded passport is the         */
+/* passport they present here. The passport is shape-checked             */
+/* exactly as at checkout (/^SPK1-[A-Z0-9-]{4,64}$/); a malformed      */
+/* passport is ignored — never an error, never a match. An order       */
+/* matching neither stays invisible: this read never leaks another    */
+/* keeper's order.                                                     */
+/*                                                                     */
+/* The session itself is verified by the function, the accounts        */
+/* way (readSession over ACCOUNTS_SESSION_SECRET); this core refuses   */
+/* with the same {ok:false, reason:"session"} shape when it is         */
+/* handed no account id, so no road can call it unauthenticated.       */
+/*                                                                     */
+/* Rows are lean — the goods (id + name), when the order was           */
+/* received, what was paid, and the session id — nothing else of       */
+/* the stored order leaves. The read walks the store index and is      */
+/* bounded to the latest 50 entries.                                   */
+/* ------------------------------------------------------------------ */
+
+const PASSPORT_SHAPE = /^SPK1-[A-Z0-9-]{4,64}$/;
+export const MY_ORDERS_LIMIT = 50;
+
+export async function readMyOrders(store, { accountId, passport } = {}) {
+  if (!store || typeof accountId !== "string" || !accountId) {
+    return { ok: false, reason: "session" };
+  }
+  const wantedPassport =
+    typeof passport === "string" && PASSPORT_SHAPE.test(passport)
+      ? passport : "";
+  const index = await store.get(INDEX_KEY);
+  const ids = Array.isArray(index) ? index : [];
+  const recent = ids.slice(-MY_ORDERS_LIMIT);
+  const orders = [];
+  for (const sessionId of recent) {
+    const order = await readOrder(store, sessionId);
+    if (!order) continue;
+    const byAccount = order.accountId === accountId;
+    const byPassport = !!wantedPassport && order.passport === wantedPassport;
+    if (!byAccount && !byPassport) continue;
+    const items = Array.isArray(order.items) && order.items.length
+      ? order.items
+        .filter((it) => it && typeof it.id === "string")
+        .map((it) => ({ id: it.id, name: typeof it.name === "string" ? it.name : "" }))
+      : (typeof order.item === "string" && order.item
+        ? [{ id: order.item, name: typeof order.name === "string" ? order.name : "" }]
+        : []);
+    orders.push({
+      items,
+      receivedAt: typeof order.receivedAt === "string" ? order.receivedAt : "",
+      amountTotalCents: typeof order.amountTotalCents === "number"
+        ? order.amountTotalCents : null,
+      currency: typeof order.currency === "string" ? order.currency : "",
+      sessionId: order.sessionId,
+    });
+  }
+  return { ok: true, orders };
+}
+
 /**
  * Fulfilment, read by the keeper's own returning page:
  * the stored order if the webhook already wrote it;

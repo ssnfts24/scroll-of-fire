@@ -53,7 +53,7 @@ import vm from "node:vm";
 
 import {
   MemoryOrderStore, buildSessionForm, createStallCheckout,
-  fulfilStallOrder, orderFromStallCheckoutCompleted, readOrder,
+  fulfilStallOrder, orderFromStallCheckoutCompleted, readMyOrders, readOrder,
   recordOrder, stallConfig, verifyWebhook,
 } from "../netlify/functions/lib/stall-core.mjs";
 import { readSession, signSession } from "../netlify/functions/lib/accounts-core.mjs";
@@ -777,6 +777,147 @@ test("stage A: checkout with invalid or absent session still succeeds and record
     catalogue, "2026-12-01T00:00:00.000Z");
   assert.equal(resolved.ok, true);
   assert.equal(resolved.order.accountId, "");
+});
+
+/* ------------------------------------------------------------------ */
+/* Stage B — my-orders read (purchases-reach-the-spark).               */
+/* The function verifies the session the accounts way and refuses      */
+/* 401 {ok:false, reason:"session"} without one; the core read it      */
+/* answers through refuses the same shape with no account id, and      */
+/* these proofs cover matching, leaning, bounding and never leaking.   */
+/* ------------------------------------------------------------------ */
+
+const OTHER_ACCT_ID = "acct-fedcba9876543210fedcba98";
+const THIRD_ACCT_ID = "acct-00112233445566778899aabb";
+const MY_PASSPORT = "SPK1-8-217-1-IUEBK69Z-SELOR-8I";
+const OTHER_PASSPORT = "SPK1-9-100-2-ABCDEFGH-OTHER-9Z";
+
+function storedOrder(over) {
+  return {
+    item: "the-wayfarers-lantern",
+    name: "The Wayfarer's Lantern",
+    items: [{ id: "the-wayfarers-lantern", name: "The Wayfarer's Lantern" }],
+    passport: "",
+    accountId: "",
+    how: "stripe-checkout",
+    rail: "stripe-card",
+    receivedAt: "2026-12-01T00:00:00.000Z",
+    sessionId: "cs_test_myorders",
+    amountTotalCents: 700,
+    currency: "usd",
+    ...over,
+  };
+}
+
+async function seedMyOrdersStore() {
+  const store = new MemoryOrderStore();
+  await recordOrder(store, storedOrder({
+    sessionId: "cs_test_mine_acct", accountId: ACCT_ID,
+  }));
+  await recordOrder(store, storedOrder({
+    sessionId: "cs_test_mine_pass", passport: MY_PASSPORT,
+    receivedAt: "2026-12-01T01:00:00.000Z",
+  }));
+  await recordOrder(store, storedOrder({
+    sessionId: "cs_test_mine_both", accountId: ACCT_ID, passport: MY_PASSPORT,
+    receivedAt: "2026-12-01T02:00:00.000Z",
+  }));
+  await recordOrder(store, storedOrder({
+    sessionId: "cs_test_third", accountId: THIRD_ACCT_ID,
+    passport: OTHER_PASSPORT, receivedAt: "2026-12-01T03:00:00.000Z",
+  }));
+  await recordOrder(store, storedOrder({
+    sessionId: "cs_test_guest", receivedAt: "2026-12-01T04:00:00.000Z",
+  }));
+  return store;
+}
+
+test("stage B: my-orders refuses without a valid session (no account id)", async () => {
+  const store = await seedMyOrdersStore();
+  for (const accountId of [undefined, "", null]) {
+    const out = await readMyOrders(store, { accountId, passport: MY_PASSPORT });
+    assert.equal(out.ok, false, String(accountId));
+    assert.equal(out.reason, "session", String(accountId));
+    assert.equal(out.orders, undefined);
+  }
+  // the session gate the function applies, in the accounts shape:
+  // an invalid or expired session verifies to nothing and is refused
+  assert.equal(readSession("bogus", ACCT_SECRET, ACCT_NOW_MS), null);
+  const expired = accountSessionFor(ACCT_ID, ACCT_NOW_MS - 1);
+  assert.equal(readSession(expired, ACCT_SECRET, ACCT_NOW_MS), null);
+});
+
+test("stage B: my-orders matches by account, lean rows only", async () => {
+  const store = await seedMyOrdersStore();
+  const out = await readMyOrders(store, { accountId: ACCT_ID });
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.orders.map((o) => o.sessionId),
+    ["cs_test_mine_acct", "cs_test_mine_both"]);
+  const row = out.orders[0];
+  assert.deepEqual(Object.keys(row).sort(),
+    ["amountTotalCents", "currency", "items", "receivedAt", "sessionId"]);
+  assert.deepEqual(row.items,
+    [{ id: "the-wayfarers-lantern", name: "The Wayfarer's Lantern" }]);
+  assert.equal(row.amountTotalCents, 700);
+  assert.equal(row.currency, "usd");
+  assert.equal(row.receivedAt, "2026-12-01T00:00:00.000Z");
+});
+
+test("stage B: my-orders matches by passport, and never returns a third keeper's order", async () => {
+  const store = await seedMyOrdersStore();
+  // a keeper whose account stamped nothing still finds the
+  // orders their Spark's passport carried
+  const byPassport = await readMyOrders(store, {
+    accountId: OTHER_ACCT_ID, passport: MY_PASSPORT,
+  });
+  assert.equal(byPassport.ok, true);
+  assert.deepEqual(byPassport.orders.map((o) => o.sessionId),
+    ["cs_test_mine_pass", "cs_test_mine_both"]);
+  // the third keeper's order and the guest order stay invisible
+  // to every keeper but their own
+  for (const out of [byPassport, await readMyOrders(store, { accountId: ACCT_ID, passport: MY_PASSPORT })]) {
+    const ids = out.orders.map((o) => o.sessionId);
+    assert.ok(!ids.includes("cs_test_third"), "never a third keeper's order");
+    assert.ok(!ids.includes("cs_test_guest"), "a guest order matches nobody");
+  }
+  // and the third keeper sees exactly their own
+  const third = await readMyOrders(store, {
+    accountId: THIRD_ACCT_ID, passport: OTHER_PASSPORT,
+  });
+  assert.deepEqual(third.orders.map((o) => o.sessionId), ["cs_test_third"]);
+});
+
+test("stage B: a malformed passport is ignored — never an error, never a match", async () => {
+  const store = await seedMyOrdersStore();
+  for (const bad of ["not a passport", "SPK1-", "spk1-8-217-1-iuebk69z-selor-8i", "", 42, null]) {
+    const out = await readMyOrders(store, {
+      accountId: OTHER_ACCT_ID, passport: bad,
+    });
+    assert.equal(out.ok, true, String(bad));
+    assert.deepEqual(out.orders, [], String(bad));
+  }
+  // a malformed passport does not disturb an account match either
+  const out = await readMyOrders(store, {
+    accountId: ACCT_ID, passport: "garbage!!",
+  });
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.orders.map((o) => o.sessionId),
+    ["cs_test_mine_acct", "cs_test_mine_both"]);
+});
+
+test("stage B: my-orders is bounded to the latest 50 index entries", async () => {
+  const store = new MemoryOrderStore();
+  for (let i = 0; i < 55; i++) {
+    await recordOrder(store, storedOrder({
+      sessionId: `cs_test_bound_${String(i).padStart(3, "0")}`,
+      accountId: ACCT_ID,
+    }));
+  }
+  const out = await readMyOrders(store, { accountId: ACCT_ID });
+  assert.equal(out.ok, true);
+  assert.equal(out.orders.length, 50);
+  assert.equal(out.orders[0].sessionId, "cs_test_bound_005");
+  assert.equal(out.orders[49].sessionId, "cs_test_bound_054");
 });
 
 test("the context law: a preview never charges, even on a full road", async () => {
