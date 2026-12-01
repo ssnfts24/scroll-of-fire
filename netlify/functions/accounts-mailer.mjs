@@ -16,9 +16,12 @@
  *   POST  -> the webhook contract, {email, link,
  *            purpose} for a sign-in link, {email,
  *            code, purpose} for a password reset code,
- *            or {email, link, purpose} for the Pattern
+ *            {email, link, purpose} for the Pattern
  *            Calendar's download link (the shop's
- *            delivery, Nov 30, 2026):
+ *            delivery, Nov 30, 2026), or {email,
+ *            subject, text, unsubscribeLink, purpose}
+ *            for the Sunday Letter itself (the letter's
+ *            own scheduled send, Dec 1, 2026):
  *            validated against the fences in
  *            lib/accounts-mailer-core.mjs (named purposes
  *            only, the link fenced to the site's own
@@ -46,10 +49,12 @@ import {
   MAILER_SECRET_HEADER,
   RESET_PURPOSE,
   SUNDAY_PURPOSE,
+  SUNDAY_SEND_PURPOSE,
   composeCalendarMessage,
   composeResetMessage,
   composeSigninMessage,
   composeSundayLetterMessage,
+  composeSundaySendMessage,
   deliverMail,
   secretMatches,
   validateDelivery,
@@ -85,8 +90,9 @@ export default async function handler(request) {
       mailer: configured,
       transport: configured ? transport.kind : "unconfigured",
       note: "This endpoint carries the door's named-purpose mail — "
-        + "sign-in links, password reset codes, and the Pattern "
-        + "Calendar's download links — and nothing else.",
+        + "sign-in links, password reset codes, the Pattern "
+        + "Calendar's download links, and the Sunday Letter — "
+        + "and nothing else.",
     });
   }
   if (request.method !== "POST") return json(405, { ok: false, reason: "method" });
@@ -111,9 +117,11 @@ export default async function handler(request) {
     ? composeResetMessage
     : delivery.purpose === CALENDAR_PURPOSE
       ? composeCalendarMessage
-      : delivery.purpose === SUNDAY_PURPOSE
-        ? composeSundayLetterMessage
-        : composeSigninMessage;
+      : delivery.purpose === SUNDAY_SEND_PURPOSE
+        ? composeSundaySendMessage
+        : delivery.purpose === SUNDAY_PURPOSE
+          ? composeSundayLetterMessage
+          : composeSigninMessage;
   const message = compose(delivery, {
     from: transport.from || "the Codex door (test double)",
   });
