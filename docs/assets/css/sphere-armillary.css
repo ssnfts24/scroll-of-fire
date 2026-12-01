@@ -1673,3 +1673,156 @@ html.living-time-sphere-page .sphere-day-world-empty {
     transition: none;
   }
 }
+
+/* ── Sphere polish: the holographic light (Nov 30, 2026) ─────
+ * Aaron's word: the Sphere should vividly and visually show
+ * all its details, "even holographic like displays. Let's do
+ * that for the moon labels. Polish up the sphere and
+ * everything that relates to it."
+ *
+ * One light language across the instrument: ice-cyan is the
+ * projected light (glass edges, sheens, day faces); warm gold
+ * stays the colour of meaning (the selected Moon, today,
+ * witnessed light, the Hearth). The Moon name pills become
+ * holographic plates: deep glass (kept near-opaque — the
+ * standing readability law: no nearby text competes through
+ * them), a spectral sheen whose seat is set per label from
+ * where the label stands around the Sphere (--holo-shift, set
+ * by sphere-holo-labels.js — the light travels because the
+ * Sphere turns, never because it animates), a luminous edge
+ * and a bright top rim, the plate's projected edge. Number
+ * markers become light-points: a bright core inside a thin
+ * holographic ring, the sheen riding over both. Dots become
+ * pure light-points. Today's Moon (data-holo-today, marked
+ * from the canonical coordinate) carries a gold under-edge —
+ * and a gold ring in marker form — so today reads apart from
+ * the selected Moon at a glance; when today is also selected,
+ * the gold plate stands with the under-edge lit.
+ *
+ * No size changes anywhere in this section: backgrounds,
+ * borders, shadows and colours only — the labeling census
+ * measures boxes, and light must not move them. The
+ * !important flags meet the protected sheet's own late
+ * !important pins for these same properties; this sheet is
+ * the labels' established dressing room and loads after it,
+ * at higher specificity. The protected stylesheet itself is
+ * byte-unchanged. */
+html.living-time-sphere-page .sphere-moon-label {
+  --holo-shift: 50%;
+  background:
+    linear-gradient(100deg, rgba(140, 225, 255, 0) 24%, rgba(140, 225, 255, 0.13) 42%, rgba(255, 255, 255, 0.20) 50%, rgba(186, 164, 255, 0.11) 58%, rgba(140, 225, 255, 0) 76%) no-repeat,
+    linear-gradient(168deg, rgba(13, 32, 46, 0.965), rgba(3, 12, 16, 0.965)) !important;
+  background-position: var(--holo-shift) 0, 0 0;
+  background-size: 230% 100%, 100% 100%;
+  border-color: rgba(150, 228, 255, 0.55) !important;
+  color: #eafcff;
+  box-shadow:
+    inset 0 1px 0 rgba(205, 246, 255, 0.38),
+    inset 0 -10px 14px -10px rgba(110, 210, 255, 0.35),
+    0 0 14px rgba(110, 210, 255, 0.16),
+    0 2px 7px rgba(0, 0, 0, 0.48) !important;
+}
+html.living-time-sphere-page .sphere-moon-label.is-quiet {
+  background:
+    linear-gradient(100deg, rgba(140, 225, 255, 0) 24%, rgba(140, 225, 255, 0.07) 42%, rgba(255, 255, 255, 0.11) 50%, rgba(186, 164, 255, 0.06) 58%, rgba(140, 225, 255, 0) 76%) no-repeat,
+    linear-gradient(168deg, rgba(10, 24, 36, 0.955), rgba(3, 12, 16, 0.955)) !important;
+  background-position: var(--holo-shift) 0, 0 0;
+  background-size: 230% 100%, 100% 100%;
+  border-color: rgba(150, 228, 255, 0.34) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(205, 246, 255, 0.22),
+    0 0 8px rgba(110, 210, 255, 0.08),
+    0 2px 7px rgba(0, 0, 0, 0.48) !important;
+}
+html.living-time-sphere-page .sphere-moon-label.is-marker {
+  background:
+    linear-gradient(100deg, rgba(140, 225, 255, 0) 24%, rgba(140, 225, 255, 0.10) 42%, rgba(255, 255, 255, 0.16) 50%, rgba(186, 164, 255, 0.08) 58%, rgba(140, 225, 255, 0) 76%) no-repeat,
+    radial-gradient(circle at 50% 40%, rgba(235, 252, 255, 0.34), rgba(28, 64, 84, 0.55) 55%, rgba(4, 13, 20, 0.96) 78%) !important;
+  background-position: var(--holo-shift) 0, 0 0;
+  background-size: 230% 100%, 100% 100%;
+  border-color: rgba(160, 232, 255, 0.62) !important;
+  color: #f2fdff;
+  text-shadow: 0 0 7px rgba(140, 225, 255, 0.6), 0 1px 3px rgba(0, 0, 0, 0.9);
+  box-shadow:
+    inset 0 1px 0 rgba(215, 248, 255, 0.5),
+    0 0 0 1px rgba(150, 228, 255, 0.16),
+    0 0 11px rgba(110, 210, 255, 0.32),
+    0 2px 6px rgba(0, 0, 0, 0.45) !important;
+}
+html.living-time-sphere-page .sphere-moon-label.is-dot {
+  background: radial-gradient(circle, #ffffff 0%, rgba(190, 240, 255, 0.95) 32%, rgba(120, 215, 255, 0.55) 58%, rgba(120, 215, 255, 0) 75%) !important;
+  border-color: transparent !important;
+  box-shadow: 0 0 9px rgba(120, 215, 255, 0.5) !important;
+}
+html.living-time-sphere-page .sphere-moon-label[data-holo-today="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(205, 246, 255, 0.38),
+    inset 0 -3px 0 rgba(255, 205, 105, 0.9),
+    inset 0 -10px 14px -10px rgba(110, 210, 255, 0.35),
+    0 0 14px rgba(110, 210, 255, 0.16),
+    0 2px 7px rgba(0, 0, 0, 0.48) !important;
+}
+html.living-time-sphere-page .sphere-moon-label.is-marker[data-holo-today="true"] {
+  border-color: rgba(255, 205, 105, 0.9) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(215, 248, 255, 0.5),
+    0 0 0 1px rgba(255, 205, 105, 0.35),
+    0 0 12px rgba(255, 190, 80, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.45) !important;
+}
+html.living-time-sphere-page .sphere-moon-label.is-selected {
+  background:
+    linear-gradient(100deg, rgba(255, 214, 120, 0) 24%, rgba(255, 214, 120, 0.18) 42%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 176, 84, 0.14) 58%, rgba(255, 214, 120, 0) 76%) no-repeat,
+    linear-gradient(168deg, rgba(74, 52, 14, 0.982), rgba(25, 19, 6, 0.982)) !important;
+  background-position: var(--holo-shift) 0, 0 0;
+  background-size: 230% 100%, 100% 100%;
+  border-color: rgba(255, 206, 106, 0.85) !important;
+  color: #fff3c4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 205, 0.55),
+    inset 0 -10px 14px -10px rgba(255, 176, 84, 0.4),
+    0 0 18px rgba(255, 190, 80, 0.30),
+    0 2px 7px rgba(0, 0, 0, 0.48) !important;
+}
+html.living-time-sphere-page .sphere-moon-label.is-selected[data-holo-today="true"] {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 242, 205, 0.55),
+    inset 0 -3px 0 rgba(255, 225, 150, 0.95),
+    inset 0 -10px 14px -10px rgba(255, 176, 84, 0.4),
+    0 0 18px rgba(255, 190, 80, 0.30),
+    0 2px 7px rgba(0, 0, 0, 0.48) !important;
+}
+
+/* The day faces join the same light: a plain day number on the
+ * faced Moon gets the ice-glass edge and a lit rim. Meaning
+ * keeps its colours — the selected day's gold, a scheduled
+ * day's gold edge and count badge are untouched (this rule
+ * steps aside for all three). */
+html.living-time-sphere-page .sphere-semantic-label[data-semantic-kind="pattern-day-number"][data-calendar-face="true"]:not(.is-selected):not(.is-pinned):not([data-has-schedule="true"]) {
+  background: linear-gradient(168deg, rgba(14, 34, 48, 0.88), rgba(3, 10, 16, 0.88)) !important;
+  border-color: rgba(150, 228, 255, 0.42) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(205, 246, 255, 0.28),
+    0 0 7px rgba(110, 210, 255, 0.12),
+    0 1px 2px rgba(0, 0, 0, 0.38) !important;
+  color: rgba(234, 252, 255, 0.95);
+}
+
+/* The play bar joins the gold-glass language: same boxes,
+ * lit edges. */
+html.living-time-sphere-page .sphere-play-bar-toggle,
+html.living-time-sphere-page .sphere-play-bar-btn {
+  background: linear-gradient(168deg, rgba(52, 36, 14, 0.94), rgba(23, 16, 10, 0.94));
+  border-color: rgba(255, 202, 122, 0.68);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.35),
+    0 0 12px rgba(255, 190, 80, 0.14),
+    0 3px 10px rgba(0, 0, 0, 0.35);
+}
+html.living-time-sphere-page .sphere-play-bar-status {
+  background: linear-gradient(168deg, rgba(52, 36, 14, 0.94), rgba(23, 16, 10, 0.94));
+  border-color: rgba(255, 202, 122, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 205, 0.3),
+    0 3px 10px rgba(0, 0, 0, 0.35);
+}

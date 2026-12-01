@@ -1048,6 +1048,22 @@
     bed.rotation.x = -Math.PI / 2;
     bed.position.y = PLATE_Y + 0.0015;
     g.add(bed);
+    // Sphere polish (Nov 30, 2026): a soft pool of light under
+    // the bed — the heart's glow spilled on the plate, additive
+    // and faint, so the flame reads as the Sphere's lit heart
+    // from across the room. One still disc; the breath ranges
+    // below carry the motion.
+    const halo = new THREE.Mesh(
+      new THREE.CircleGeometry(0.062, 28),
+      new THREE.MeshBasicMaterial({
+        color: COLORS.centerGlow, transparent: true, opacity: 0.14,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      })
+    );
+    halo.name = "hearth-centre-halo";
+    halo.rotation.x = -Math.PI / 2;
+    halo.position.y = PLATE_Y + 0.0008;
+    g.add(halo);
     // The flame: one instanced draw of small cones, shaped by
     // the breath in the render hook.
     const flameCount = 9;
@@ -1728,13 +1744,16 @@
           flame.setMatrixAt(i, dummy.matrix);
         }
         flame.instanceMatrix.needsUpdate = true;
-        flame.material.opacity = 0.75 + 0.25 * heartBreath;
+        // Sphere polish (Nov 30, 2026): the breath's floors are
+        // raised — the heart's held light never dims as far, so
+        // it reads across the room; the peaks stand as they were.
+        flame.material.opacity = 0.82 + 0.18 * heartBreath;
       }
       if (parts.hearth.bed) {
-        parts.hearth.bed.material.opacity = 0.6 + 0.3 * heartBreath;
+        parts.hearth.bed.material.opacity = 0.7 + 0.28 * heartBreath;
       }
       if (parts.embers) {
-        parts.embers.material.opacity = 0.7 + 0.3 * heartBreath;
+        parts.embers.material.opacity = 0.76 + 0.24 * heartBreath;
         // The rising embers climb — or hold their still pose.
         placeMotes(parts.embers, nowMs, heartStill);
       }
@@ -3312,7 +3331,7 @@
     if (!doc.querySelector('link[data-hearth-centre="css"]')) {
       const css = doc.createElement("link");
       css.rel = "stylesheet";
-      css.href = "assets/css/sphere-hearth-centre.css?v=20261129-1";
+      css.href = "assets/css/sphere-hearth-centre.css?v=20261129-1&pl=20261130-polish";
       css.setAttribute("data-hearth-centre", "css");
       doc.head.appendChild(css);
     }

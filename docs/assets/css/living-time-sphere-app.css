@@ -593,3 +593,13 @@ body.sphere-app .living-planner-shell {
     transition: none;
   }
 }
+
+/* ── Sphere polish: the dock's light (Nov 30, 2026) ──────────
+ * The app dock joins the one light language: a lit gold top
+ * edge and a warm wash over the standing panel. Colours only —
+ * the dock's height, and so the stage's share, is untouched. */
+body.sphere-app .sphere-app-dock {
+  border-top-color: rgba(255, 202, 122, 0.35);
+  background-image: linear-gradient(180deg, rgba(255, 214, 130, 0.05), rgba(0, 0, 0, 0.12));
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.25);
+}

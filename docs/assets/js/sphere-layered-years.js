@@ -61,7 +61,7 @@
    * witnessed light; every other shell stands honest and unlit.
    */
 
-  const VERSION = "layered-years/0.2.0-equinox-made-better";
+  const VERSION = "layered-years/0.2.0-equinox-made-better+polish-2026-11-30";
   const REFERENCE_RADIUS = 1.24; // the strata law's reference radius, kept
   const FUTURE_STEP = 0.82; // the strata law's future-side step factor, kept
   const DEFAULT_DEPTH = 0.22;
@@ -88,7 +88,11 @@
   ]);
   const COLOUR_CORRIDOR = 0xf3cf72;
 
-  const NEIGHBOUR_STRENGTH = 0.62; // one step dimmer than the focused year (§2.1)
+  // Sphere polish (Nov 30, 2026): the neighbour shells stand one
+  // step closer to the focused year (0.62 → 0.72) so the layered
+  // years read vividly as one instrument of light; the focus
+  // still leads. Presentation only — no geometry moves.
+  const NEIGHBOUR_STRENGTH = 0.72; // one step dimmer than the focused year (§2.1)
 
   const state = {
     enabled: true,
@@ -496,7 +500,7 @@
       const p = dayPoint(day, REFERENCE_RADIUS, geometry);
       dayPositions.push(p.x, p.y, p.z);
     }
-    const days = makePoints(THREE, dayPositions, colour, plan.tier === "low" ? 0.011 : 0.0135, 0.8 * strength, `layered-years-days-${plan.year}`);
+    const days = makePoints(THREE, dayPositions, colour, plan.tier === "low" ? 0.0125 : 0.0155, 0.8 * strength, `layered-years-days-${plan.year}`);
     if (days) { group.add(days); objects.push(days); mats.push({ mat: days.material, base: 0.8 * strength }); }
 
     // Witnessed light — only the record's own year carries it.
@@ -550,13 +554,13 @@
       if (positions.length) {
         const geo = new THREE.BufferGeometry();
         geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-        const mat = new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.30 * strength, depthWrite: false });
+        const mat = new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.38 * strength, depthWrite: false });
         const plates = new THREE.LineSegments(geo, mat);
         plates.name = `layered-years-moon-plates-${plan.year}`;
         plates.renderOrder = 5;
         group.add(plates);
         objects.push(plates);
-        mats.push({ mat, base: 0.30 * strength });
+        mats.push({ mat, base: 0.38 * strength });
       }
     }
 
@@ -699,7 +703,7 @@
         geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(3 * 3), 3));
         const mat = new THREE.PointsMaterial({
           color: kind.pointColour,
-          size: 0.016,
+          size: 0.018,
           sizeAttenuation: true,
           transparent: true,
           opacity: 0.94,

@@ -790,7 +790,7 @@
     if (document.querySelector("script[data-sphere-day-world]")) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "assets/css/sphere-day-world-adapter.css?v=20261130-daycardsmall";
+    css.href = "assets/css/sphere-day-world-adapter.css?v=20261130-daycardsmall&pl=20261130-polish";
     css.setAttribute("data-sphere-day-world", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
