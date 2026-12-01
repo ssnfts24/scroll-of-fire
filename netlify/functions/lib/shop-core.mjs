@@ -148,8 +148,8 @@ export function buildShopSessionForm({ item, successUrl, cancelUrl }) {
   const row = SHOP_ITEMS[item];
   const form = new URLSearchParams();
   form.set("mode", "payment");
-  form.set("payment_method_types[0]", "card");
-  form.set("payment_method_types[1]", "cashapp");
+  form.set("allowed_payment_method_types[0]", "card");
+  form.set("allowed_payment_method_types[1]", "cashapp");
   form.set("line_items[0][price_data][currency]", "usd");
   form.set("line_items[0][price_data][product_data][name]", row.shelf);
   form.set("line_items[0][price_data][unit_amount]", String(row.priceCents));

@@ -224,8 +224,8 @@ export function buildSessionForm({
   }
   const form = new URLSearchParams();
   form.set("mode", "payment");
-  form.set("payment_method_types[0]", "card");
-  form.set("payment_method_types[1]", "cashapp");
+  form.set("allowed_payment_method_types[0]", "card");
+  form.set("allowed_payment_method_types[1]", "cashapp");
   rows.forEach((row, i) => {
     form.set(`line_items[${i}][price_data][currency]`, "usd");
     form.set(`line_items[${i}][price_data][product_data][name]`, row.name);
