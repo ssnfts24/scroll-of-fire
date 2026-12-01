@@ -92,7 +92,11 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
   assert.deepEqual(LandsData.sky.map(s => s.id), ["living-time-sphere"], "the Sphere is the sky — never shelved in a land");
   assert.deepEqual(LandsData.road.map(s => s.id), ["covenant-caravan"], "the Caravan is the road itself");
   const flatIds = LandsData.flat.map(f => f.id).sort();
-  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "get-the-app", "guide", "how-buying-works", "methods", "provenance", "repo-readme", "sending-test"]);
+  /* "everything" joined the flat set Dec 1, 2026 (Everything,
+   * One Door round): the one-door index is a directory of the
+   * whole house, not a country of it — flat by design, its
+   * reason stated in scripts/world-lands.json. */
+  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "how-buying-works", "methods", "provenance", "repo-readme", "sending-test"]);
   for (const f of LandsData.flat) assert.ok(f.reason && f.reason.length > 10, `${f.id}: flat by design, with its reason stated`);
   const landPages = LandsData.lands.flatMap(l => l.pages.map(p => p.id));
   for (const id of [...flatIds, "living-time-sphere", "covenant-caravan"]) {

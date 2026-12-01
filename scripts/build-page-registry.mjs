@@ -85,6 +85,7 @@ const DOMAIN_RULES = [
   [p => [
     "living-time-sphere.html", "moons.html", "equinox-passage.html",
     "alignment-ledger.html", "timeline.html", "index.html", "start.html",
+    "everything.html",
   ].includes(p), "Observatory"],
   [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html", "Spark"],
   [p => p === "witness-world.html" || p === "spark-echo.html", "Play"],

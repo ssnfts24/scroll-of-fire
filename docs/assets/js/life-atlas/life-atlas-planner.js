@@ -302,14 +302,56 @@
     };
   }
 
+  /* The wall-clock date (and time) of a stored instant, read in the
+     schedule's own timezone — never by UTC slice. A plan made for
+     7pm in Los Angeles is stored as 3am UTC the next day; slicing
+     the UTC string would move the plan a day late. The day reads by
+     local midnight for stored days exactly as for today (F3 sweep,
+     Dec 1, 2026). Returns null when the instant or the zone cannot
+     be read, so callers can fall back. */
+  function zonedDateTimeParts(instant, timeZone) {
+    if (!instant) return null;
+    const date = instant instanceof Date ? instant : new Date(instant);
+    if (Number.isNaN(date.getTime())) return null;
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: timeZone || undefined,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      }).formatToParts(date);
+      const get = type => (parts.find(part => part.type === type) || {}).value;
+      const year = get("year");
+      const month = get("month");
+      const day = get("day");
+      if (!year || !month || !day) return null;
+      const hour = get("hour") === "24" ? "00" : (get("hour") || "00");
+      return {
+        date: `${year}-${month}-${day}`,
+        time: `${hour}:${get("minute") || "00"}`
+      };
+    } catch {
+      return null;
+    }
+  }
+
   function civilDateForRecord(record) {
     const schedule =
       globalThis.CodexLifeAtlasScheduling
         ?.getSchedule?.(record);
 
+    const startDate =
+      schedule?.start
+        ? (zonedDateTimeParts(schedule.start, schedule.timezone || timezone())?.date
+          || schedule.start.slice?.(0, 10))
+        : null;
+
     return (
       schedule?.startDate
-      || schedule?.start?.slice?.(0, 10)
+      || startDate
       || record?.temporal?.civilDate
       || null
     );
@@ -652,6 +694,11 @@
       globalThis.CodexLifeAtlasScheduling
         ?.getSchedule?.(existing);
 
+    const oldZoned =
+      oldSchedule?.start
+        ? zonedDateTimeParts(oldSchedule.start, oldSchedule.timezone || timezone())
+        : null;
+
     const replacement =
       await createPlan({
         category:
@@ -673,9 +720,11 @@
         date:
           input.date ||
           oldSchedule?.startDate ||
+          oldZoned?.date ||
           oldSchedule?.start?.slice(0, 10),
         time:
           input.time ||
+          oldZoned?.time ||
           (oldSchedule?.start
             ? new Date(oldSchedule.start)
                 .toTimeString()

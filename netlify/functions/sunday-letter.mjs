@@ -1,4 +1,5 @@
-/* The Sunday Letter's function face (Nov 30, 2026).
+/* The Sunday Letter's function face (Nov 30, 2026;
+ * the unsubscribe road added Dec 1, 2026).
  *
  * POST { email } subscribes one address to the Sunday
  * Letter: stored at the door (the Atlas store in
@@ -9,16 +10,30 @@
  * plain words — never the list: no address is ever
  * read back through this face.
  *
- * Signup + storage + confirmation only. The weekly
- * send does not exist; when it is built, its copy
- * passes Aaron's exact-text approval like any post.
+ * GET ?u=<token> is the one-click way off the list —
+ * the link every letter carries. The token names one
+ * address and opens no other road (lib/sunday-letter-
+ * send-core.mjs); a token that does not verify is
+ * refused plainly and takes nothing off.
+ *
+ * The weekly SEND is its own scheduled face
+ * (sunday-letter-send.mjs); its copy reaches it only
+ * as Aaron's approved words, committed to the letter
+ * record — never composed by any function here.
  */
 
 import { subscribeSundayLetter } from "./lib/sunday-letter-core.mjs";
+import { unsubscribeSundayLetter } from "./lib/sunday-letter-send-core.mjs";
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
     status, headers: { "content-type": "application/json" },
+  });
+}
+
+function plain(status, words) {
+  return new Response(words, {
+    status, headers: { "content-type": "text/plain; charset=utf-8" },
   });
 }
 
@@ -42,6 +57,39 @@ async function createStore() {
 
 export default async function handler(req) {
   if (req.method === "GET") {
+    const token = new URL(req.url).searchParams.get("u");
+    if (token) {
+      let store = null;
+      try {
+        store = await createStore();
+      } catch {
+        store = null; /* the core answers store-unconfigured */
+      }
+      const result = await unsubscribeSundayLetter({
+        env: process.env, store, token,
+        atIso: new Date().toISOString(),
+      });
+      if (result.ok) {
+        return plain(200,
+          "You are off the list. This address will not receive "
+          + "the Sunday Letter again.\n\nIf this was a mistake, "
+          + "join again on the shop page at codexofreality.org "
+          + "— or write to codexofrealityshop@gmail.com — and "
+          + "the name stands on the list once more.\n");
+      }
+      if (result.reason === "not-on-list") {
+        return plain(200,
+          "This address does not stand on the Sunday Letter's "
+          + "list — there is nothing to take off, and nothing "
+          + "will be sent to it.\n");
+      }
+      return plain(403,
+        "This link does not open the way off the list. The "
+        + "whole link, exactly as it arrived in your letter, "
+        + "is the one that works — or write to "
+        + "codexofrealityshop@gmail.com and the address comes "
+        + "off by hand.\n");
+    }
     return json({
       ok: true,
       seat: "sunday-letter",

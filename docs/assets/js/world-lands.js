@@ -623,6 +623,12 @@
       "title": "How Buying Works",
       "path": "how-buying-works.html",
       "reason": "The buying guide — a plain how-to page that names what the Stall sells, where the one till stands, and how a good travels home with the Spark. A doorway, not a room of the world; flat by design."
+    },
+    {
+      "id": "everything",
+      "title": "Everything — One Door",
+      "path": "everything.html",
+      "reason": "The one-door index — a directory of the whole house, not a country of it. It points into every land and stands in none. Flat by design."
     }
   ]
 };
