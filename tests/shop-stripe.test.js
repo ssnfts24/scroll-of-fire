@@ -121,6 +121,10 @@ test("a tier checkout asks one session for card and Cash App Pay", async () => {
   const form = new URLSearchParams(capture.options.body);
   assert.equal(form.get("allowed_payment_method_types[0]"), "card");
   assert.equal(form.get("allowed_payment_method_types[1]"), "cashapp");
+  /* Second lock (Nov 30, 2026): Managed Payments stands on by
+   * default on the account and refuses allowed_payment_method_types
+   * — every session opts out of it per-request. */
+  assert.equal(form.get("managed_payments[enabled]"), "false");
   /* Regression pin (Nov 30, 2026): Stripe's current API refuses any
    * session create carrying the removed payment_method_types
    * parameter — the request must not carry it at all. */
@@ -209,6 +213,10 @@ test("a shop checkout: payment mode, both rails, price from the shelf's record o
   assert.equal(form.get("mode"), "payment");
   assert.equal(form.get("allowed_payment_method_types[0]"), "card");
   assert.equal(form.get("allowed_payment_method_types[1]"), "cashapp");
+  /* Second lock (Nov 30, 2026): Managed Payments stands on by
+   * default on the account and refuses allowed_payment_method_types
+   * — every session opts out of it per-request. */
+  assert.equal(form.get("managed_payments[enabled]"), "false");
   /* Regression pin (Nov 30, 2026): no removed payment_method_types
    * parameter may ride the create request — Stripe refuses it. */
   assert.equal(form.get("payment_method_types[0]"), null);

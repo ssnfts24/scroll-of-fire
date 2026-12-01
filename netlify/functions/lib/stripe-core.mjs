@@ -214,6 +214,7 @@ export async function createCheckoutSession({
   form.set("mode", "subscription");
   form.set("allowed_payment_method_types[0]", "card");
   form.set("allowed_payment_method_types[1]", "cashapp");
+  form.set("managed_payments[enabled]", "false");
   form.set("line_items[0][price]", env[CHARGEABLE_TIERS[tier]]);
   form.set("line_items[0][quantity]", "1");
   form.set("success_url", successUrl);
