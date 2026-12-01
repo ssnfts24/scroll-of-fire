@@ -20,7 +20,9 @@
  *   the purposes its callers send — the sign-in
  *   link, and (since Nov 30, 2026) the password reset
  *   code from the accounts seat, and the Pattern
- *   Calendar's download link from the shop — and
+ *   Calendar's download link from the shop, and
+ *   (since Dec 1, 2026) the Sunday Letter itself from
+ *   the letter's own scheduled send — and
  *   anything else is refused by name. It is
  *   not a general mail relay, and it cannot be borrowed
  *   for any other sending.
@@ -70,10 +72,15 @@ export const SIGNIN_PURPOSE = "spark-living-day-signin";
 export const RESET_PURPOSE = "codex-password-reset";
 export const CALENDAR_PURPOSE = "codex-calendar-delivery";
 export const SUNDAY_PURPOSE = "codex-sunday-letter-confirmation";
+export const SUNDAY_SEND_PURPOSE = "codex-sunday-letter";
 
 /* The download seat's path — the one address a
  * calendar delivery's link may name. */
 export const CALENDAR_DOWNLOAD_PATH = "/.netlify/functions/calendar-download";
+
+/* The Sunday Letter's own seat — the one address a
+ * letter delivery's unsubscribe link may name. */
+export const SUNDAY_LETTER_PATH = "/.netlify/functions/sunday-letter";
 
 /* The header the accounts seat uses to prove a delivery
  * came from the door itself, when the shared secret is
@@ -148,6 +155,62 @@ export function validateDelivery(payload, { siteUrl } = {}) {
       purpose: payload.purpose,
       ...(payload.giftFrom
         ? { giftFrom: payload.giftFrom.toLowerCase() } : {}),
+    };
+  }
+  if (payload.purpose === SUNDAY_SEND_PURPOSE) {
+    // The Sunday Letter itself: an email, the letter's
+    // subject and text, and its unsubscribe link. The
+    // text is the one thing this purpose exists to
+    // carry — and the fence stands at the repo door:
+    // the only caller is the letter's own scheduled
+    // send, which reads its words from the committed
+    // approved-letter record and nowhere else (letter
+    // text enters this repo only by Aaron's approved
+    // commit — see lib/sunday-letter-send-core.mjs).
+    // What the mailer itself fences here: the subject
+    // is one bounded line (no header can be ridden on
+    // it), the text is bounded, and the unsubscribe
+    // link is fenced exactly as the calendar's link
+    // is — the letter's own seat on the site's origin,
+    // carrying its token — so no letter can be sent
+    // without its way off the list, and no foreign
+    // link can ride in its place.
+    if (typeof payload.email !== "string" || !EMAIL_SHAPE.test(payload.email)) {
+      return { ok: false, reason: "email-shape" };
+    }
+    if (typeof payload.subject !== "string"
+        || payload.subject.length === 0 || payload.subject.length > 200
+        || /[\r\n]/.test(payload.subject)) {
+      return { ok: false, reason: "subject-shape" };
+    }
+    if (typeof payload.text !== "string"
+        || payload.text.length === 0 || payload.text.length > 20000) {
+      return { ok: false, reason: "text-shape" };
+    }
+    if (typeof payload.unsubscribeLink !== "string"
+        || payload.unsubscribeLink.length === 0) {
+      return { ok: false, reason: "link-shape" };
+    }
+    let link;
+    let base;
+    try {
+      link = new URL(payload.unsubscribeLink);
+      base = new URL(siteUrl || "https://codexofreality.org");
+    } catch {
+      return { ok: false, reason: "link-shape" };
+    }
+    if (link.protocol !== "https:" || link.origin !== base.origin
+        || link.pathname !== SUNDAY_LETTER_PATH
+        || !link.searchParams.get("u")) {
+      return { ok: false, reason: "link-refused" };
+    }
+    return {
+      ok: true,
+      email: payload.email.toLowerCase(),
+      subject: payload.subject,
+      text: payload.text,
+      unsubscribeLink: payload.unsubscribeLink,
+      purpose: payload.purpose,
     };
   }
   if (payload.purpose === SUNDAY_PURPOSE) {
@@ -317,6 +380,31 @@ export function composeSundayLetterMessage(delivery, { from }) {
       "If this was not you, or you change your mind, write to",
       "codexofrealityshop@gmail.com and the address comes off",
       "the list. No hard feelings, and no further letters.",
+    ].join("\n"),
+  };
+}
+
+/* The Sunday Letter itself, as sent: Aaron's approved
+ * words exactly as they stand in the letter record,
+ * then the mailer's own footer — why this address
+ * receives the letter, and the one-click way off the
+ * list. The footer is composed here, not by the
+ * caller, so every letter carries it by construction. */
+export function composeSundaySendMessage(delivery, { from }) {
+  return {
+    from,
+    to: delivery.email,
+    subject: delivery.subject,
+    text: [
+      delivery.text,
+      "",
+      "—",
+      "The Sunday Letter, from the Codex of Reality. This",
+      "address stands on the letter's list, written on it",
+      "at codexofreality.org.",
+      "",
+      "To come off the list, one click:",
+      delivery.unsubscribeLink,
     ].join("\n"),
   };
 }
