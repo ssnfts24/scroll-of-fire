@@ -14,10 +14,13 @@
  *   GET   -> public state: whether the mailer is
  *            configured, and which transport stands.
  *   POST  -> the webhook contract, {email, link,
- *            purpose}: validated against the fences in
- *            lib/accounts-mailer-core.mjs (one purpose,
- *            the link fenced to the site's own account
- *            page), then handed to the transport.
+ *            purpose} for a sign-in link, or {email,
+ *            code, purpose} for a password reset code:
+ *            validated against the fences in
+ *            lib/accounts-mailer-core.mjs (named purposes
+ *            only, the link fenced to the site's own
+ *            account page, the code a bare six digits),
+ *            then handed to the transport.
  *
  * Fail-closed, as every seat at this door: with no
  * transport configured (Aaron's email-service
@@ -37,6 +40,8 @@
 
 import {
   MAILER_SECRET_HEADER,
+  RESET_PURPOSE,
+  composeResetMessage,
   composeSigninMessage,
   deliverMail,
   secretMatches,
@@ -94,9 +99,13 @@ export default async function handler(request) {
   });
   if (!delivery.ok) return json(400, delivery);
 
-  const message = composeSigninMessage(delivery, {
-    from: transport.from || "the Codex door (test double)",
-  });
+  const message = delivery.purpose === RESET_PURPOSE
+    ? composeResetMessage(delivery, {
+      from: transport.from || "the Codex door (test double)",
+    })
+    : composeSigninMessage(delivery, {
+      from: transport.from || "the Codex door (test double)",
+    });
   const result = await deliverMail(transport, message);
   return json(result.ok ? 200 : 502, result);
 }

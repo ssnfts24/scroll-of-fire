@@ -24,6 +24,8 @@ export function createDoubleStore() {
   const magic = new Map(); // hash -> token record
   const passwordAuth = new Map(); // accountId -> {salt, hash, updatedAt}
   const signinGuards = new Map(); // email -> {fails, lockedUntil}
+  const resetCodes = new Map(); // email -> {hash, expiresAt, usedAt, attempts}
+  const resetGuards = new Map(); // email -> {count, windowStart}
   const lines = new Map(); // accountId -> Map(lineId -> line)
   const agentGrants = new Map(); // tokenId -> grant
   const agentTrail = new Map(); // accountId -> [line]
@@ -66,6 +68,25 @@ export function createDoubleStore() {
     async putSigninGuard(record) {
       signinGuards.set(record.email, { ...record });
     },
+    /* ---- the password reset (Nov 30, 2026) ---- */
+    async putResetCode(record) {
+      resetCodes.set(record.email, { ...record });
+    },
+    async getResetCode(email) {
+      const record = resetCodes.get(email);
+      return record ? { ...record } : null;
+    },
+    async markResetCodeUsed(email, atMs) {
+      const record = resetCodes.get(email);
+      if (record) record.usedAt = atMs;
+    },
+    async getResetGuard(email) {
+      const guard = resetGuards.get(email);
+      return guard ? { ...guard } : null;
+    },
+    async putResetGuard(record) {
+      resetGuards.set(record.email, { ...record });
+    },
     async hasLine(accountId, lineId) {
       return lines.get(accountId)?.has(lineId) || false;
     },
@@ -91,6 +112,8 @@ export function createDoubleStore() {
       lines.delete(accountId);
       passwordAuth.delete(accountId);
       signinGuards.delete(email);
+      resetCodes.delete(email);
+      resetGuards.delete(email);
       for (const [tokenId, grant] of agentGrants) {
         if (grant.accountId === accountId) agentGrants.delete(tokenId);
       }

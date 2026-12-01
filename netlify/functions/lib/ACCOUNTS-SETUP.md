@@ -37,7 +37,7 @@ Set in the Netlify site's environment settings, by Aaron:
 | `MONGODB_URI` | The step-5 connection string, with the step-3 user's password in it | Yes — the accounts side fails closed without it |
 | `MONGODB_DB` | The database name (the code's default is `codex-door` if unset) | No |
 | `ACCOUNTS_SESSION_SECRET` | A long random string Aaron generates (e.g. in his password manager); it signs sign-in sessions. Rotating it signs everyone out, nothing more | Yes |
-| `ACCOUNTS_EMAIL_WEBHOOK` | The HTTPS endpoint of the mailer, which receives `{email, link, purpose}` and sends the magic link. The mailer is now BUILT — it is the door's own function: set this to `https://codexofreality.org/.netlify/functions/accounts-mailer` | Yes, for real sign-in mail |
+| `ACCOUNTS_EMAIL_WEBHOOK` | The HTTPS endpoint of the mailer, which receives `{email, link, purpose}` and sends the magic link — and, since Nov 30, 2026, `{email, code, purpose}` to send a password reset code. The mailer is now BUILT — it is the door's own function: set this to `https://codexofreality.org/.netlify/functions/accounts-mailer` | Yes, for real sign-in mail |
 | `ACCOUNTS_EMAIL_WEBHOOK_SECRET` | A long random string Aaron generates (like the session secret). The accounts function proves itself to the mailer with it; the mailer's real transport refuses to stand without it. One name, read by both functions | Yes, for real sign-in mail |
 | `ACCOUNTS_MAILER_API_URL` | His email service's send endpoint (see "The mailer" below) | Yes, for real sign-in mail |
 | `ACCOUNTS_MAILER_API_KEY` | His email service's API key | Yes, for real sign-in mail |
