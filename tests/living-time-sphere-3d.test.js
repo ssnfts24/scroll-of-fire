@@ -670,7 +670,12 @@ test("Sphere page: fallback panel remains compact with collapsed technical detai
   const html = read("docs/living-time-sphere.html");
   assert.ok(html.includes('class="sphere-fallback-summary">3D view unavailable — using accessible 2D view<'), "compact fallback heading present");
   assert.ok(html.includes('class="sphere-fallback-reason"'), "fallback reason line present");
-  assert.ok(html.includes("Technical Details"), "technical details section present");
+  /* Re-pinned by the Site-Living Round (Nov 30, 2026): the collapsed
+     technical-details fold is now the one closed fold named Workbench
+     (id="sphere-workbench"), holding the same detail list, Clear Sphere
+     Cache, and Verify Render Surface. The pin follows the fold's name. */
+  assert.ok(html.includes('id="sphere-workbench"'), "the Workbench fold present");
+  assert.ok(html.includes("<summary>Workbench</summary>"), "the fold is named Workbench");
   assert.ok(html.includes('id="sphere-retry-3d"'), "Retry 3D action present");
   assert.ok(html.includes('id="sphere-switch-svg"'), "Continue with SVG action present");
 });
