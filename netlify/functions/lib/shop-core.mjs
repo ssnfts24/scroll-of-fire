@@ -164,12 +164,37 @@ function refuse(reason) {
  * name Stripe shows. Card AND Cash App Pay in one
  * session (rails paper, Rails 1–2).
  */
-export function buildShopSessionForm({ item, successUrl, cancelUrl }) {
+export function buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipient }) {
   if (!(item in SHOP_ITEMS)) {
     return { ok: false, reason: "item-never-sold",
       words: "That piece is not sold by checkout: one-of-one " +
         "and custom work is ordered through the forge " +
         "conversation, by email, and confirmed by hand." };
+  }
+  /* The gift road (Nov 30, 2026): a calendar buyer may
+   * name a recipient; the address rides in the session
+   * metadata, and delivery (below) goes to the recipient
+   * with a "sent to you by" line. Only the calendar can
+   * carry a gift — it is the shelf's delivered piece;
+   * the forge pieces are confirmed by conversation, and
+   * Spark goods move by record mechanics that do not
+   * exist yet, so no other piece accepts one. A gift
+   * address that does not read as an email refuses the
+   * session whole — nothing is charged on a bad address. */
+  const gift = typeof giftRecipient === "string"
+    ? giftRecipient.trim().toLowerCase() : "";
+  if (gift) {
+    if (item !== CALENDAR_ITEM_ID) {
+      return { ok: false, reason: "gift-only-for-the-calendar",
+        words: "A gift address can only ride with the Pattern " +
+          "Calendar — it is the shelf's delivered piece. " +
+          "Nothing was charged." };
+    }
+    if (!EMAIL_SHAPE.test(gift)) {
+      return { ok: false, reason: "gift-recipient-shape",
+        words: "The gift address does not read as an email " +
+          "address. Check it and try again — nothing was charged." };
+    }
   }
   const row = SHOP_ITEMS[item];
   const form = new URLSearchParams();
@@ -184,6 +209,7 @@ export function buildShopSessionForm({ item, successUrl, cancelUrl }) {
   form.set("success_url", successUrl);
   form.set("cancel_url", cancelUrl);
   form.set("metadata[item]", item);
+  if (gift) form.set("metadata[gift_recipient]", gift);
   return { ok: true, form };
 }
 
@@ -202,14 +228,14 @@ export function buildShopSessionForm({ item, successUrl, cancelUrl }) {
  * the shop's own standing steps, unchanged.
  */
 export async function createShopCheckout({
-  env, transport, item, successUrl, cancelUrl, siteOrigin,
+  env, transport, item, successUrl, cancelUrl, siteOrigin, giftRecipient,
 }) {
   const config = shopConfig(env);
   if (config.preview) {
     return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
   }
   if (!config.connected) return refuse("stripe-not-connected");
-  const built = buildShopSessionForm({ item, successUrl, cancelUrl });
+  const built = buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipient });
   if (!built.ok) return built;
   if (!config.webhook) {
     return { ok: false, reason: "stripe-webhook-not-set",
@@ -278,6 +304,12 @@ export function orderFromCheckoutCompleted(event, atIso) {
   const methods = session.payment_method_types || [];
   const rail = methods.includes("cashapp") && !methods.includes("card")
     ? "cash-app-pay" : "stripe-card";
+  /* The gift recipient the session's metadata carried,
+   * re-checked for shape here — the order record names
+   * who the delivery is owed to. */
+  const gift = typeof md.gift_recipient === "string"
+    && EMAIL_SHAPE.test(md.gift_recipient.trim().toLowerCase())
+    ? md.gift_recipient.trim().toLowerCase() : null;
   return {
     ok: true,
     order: {
@@ -289,6 +321,7 @@ export function orderFromCheckoutCompleted(event, atIso) {
       sessionId: session.id || "",
       amountTotalCents: session.amount_total,
       currency: session.currency,
+      ...(gift ? { giftRecipient: gift } : {}),
     },
   };
 }
@@ -437,7 +470,7 @@ export function buildCalendarDownloadLink({ siteOrigin, token }) {
  * a named result — the order stands recorded either
  * way; delivery owed is reported, never hidden.
  */
-export async function deliverCalendarDownload({ env, transport, email, link }) {
+export async function deliverCalendarDownload({ env, transport, email, link, giftFrom }) {
   const webhook = env[MAILER_ENV.webhook];
   if (typeof webhook !== "string" || webhook.length === 0) {
     return { ok: false, delivery: "owed", reason: "no-mailer" };
@@ -454,6 +487,7 @@ export async function deliverCalendarDownload({ env, transport, email, link }) {
       headers,
       body: JSON.stringify({
         email, link, purpose: "codex-calendar-delivery",
+        ...(giftFrom ? { giftFrom } : {}),
       }),
     });
   } catch {
@@ -481,10 +515,20 @@ export async function deliverCalendarForOrder({
     return { ok: true, delivery: "not-owed" };
   }
   if (already) return { ok: true, delivery: "already-standing" };
-  const email = buyerEmailFromCheckoutCompleted(event);
-  if (!email) {
+  const buyer = buyerEmailFromCheckoutCompleted(event);
+  if (!buyer) {
     return { ok: false, delivery: "owed", reason: "buyer-email-missing" };
   }
+  /* The gift road lands here: when the order names a
+   * recipient, the delivery — and the token, bound to
+   * the recipient's address — goes to the recipient,
+   * and the mailer is told who sent it, so the letter
+   * can say so plainly. The buyer's own proof is
+   * Stripe's receipt and the recorded order. */
+  const gift = typeof order.giftRecipient === "string"
+    && EMAIL_SHAPE.test(order.giftRecipient)
+    ? order.giftRecipient : null;
+  const email = gift || buyer;
   const minted = createCalendarDownloadToken(env, {
     email, sessionId: order.sessionId,
   });
@@ -494,5 +538,8 @@ export async function deliverCalendarForOrder({
   const link = buildCalendarDownloadLink({
     siteOrigin, token: minted.token,
   });
-  return deliverCalendarDownload({ env, transport, email, link });
+  return deliverCalendarDownload({
+    env, transport, email, link,
+    ...(gift ? { giftFrom: buyer } : {}),
+  });
 }

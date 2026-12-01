@@ -45,9 +45,11 @@ import {
   CALENDAR_PURPOSE,
   MAILER_SECRET_HEADER,
   RESET_PURPOSE,
+  SUNDAY_PURPOSE,
   composeCalendarMessage,
   composeResetMessage,
   composeSigninMessage,
+  composeSundayLetterMessage,
   deliverMail,
   secretMatches,
   validateDelivery,
@@ -109,7 +111,9 @@ export default async function handler(request) {
     ? composeResetMessage
     : delivery.purpose === CALENDAR_PURPOSE
       ? composeCalendarMessage
-      : composeSigninMessage;
+      : delivery.purpose === SUNDAY_PURPOSE
+        ? composeSundayLetterMessage
+        : composeSigninMessage;
   const message = compose(delivery, {
     from: transport.from || "the Codex door (test double)",
   });

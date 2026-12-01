@@ -753,7 +753,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (14 files)",
+      "title": "docs/assets/data (15 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -821,7 +821,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (278 files)",
+      "title": "docs/assets/js (283 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -838,7 +838,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (182 files)",
+      "title": "docs/assets/media (183 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -14712,7 +14712,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (35 files)",
+      "title": "netlify/ (39 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -14814,7 +14814,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (323 files)",
+      "title": "tests/ (326 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19299,8 +19299,8 @@
     },
     {
       "id": "shop",
-      "title": "Artifact Registry &amp; Shop — Scroll of Fire | Codex of Reality",
-      "description": "Hand-forged copper, stone, glass, and Living Technology artifacts by Aaron Paul Laird. Browse available work, made-to-order Tensor Bands, active builds, and archive pieces.",
+      "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods &amp; Clothing | Codex of Reality",
+      "description": "The Codex of Reality shop, all on one page: the printable Pattern Calendar 2027–2028 ($9.99, delivered by email), hand-forged Tensor Bands, the whole shelf of goods for your Spark, and Codex clothing — priced plainly, every shelf naming who fulfills your order.",
       "category": "Artifacts",
       "area": "artifacts",
       "relatedProjects": [

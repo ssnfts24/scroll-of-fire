@@ -10832,8 +10832,8 @@
     {
       "id": "shop",
       "path": "shop.html",
-      "title": "Artifact Registry &amp; Shop — Scroll of Fire | Codex of Reality",
-      "description": "Hand-forged copper, stone, glass, and Living Technology artifacts by Aaron Paul Laird. Browse available work, made-to-order Tensor Bands, active builds, and archive pieces.",
+      "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods &amp; Clothing | Codex of Reality",
+      "description": "The Codex of Reality shop, all on one page: the printable Pattern Calendar 2027–2028 ($9.99, delivered by email), hand-forged Tensor Bands, the whole shelf of goods for your Spark, and Codex clothing — priced plainly, every shelf naming who fulfills your order.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/shop.html",
@@ -10865,7 +10865,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:aae25e993198",
+      "content_version": "sha256:bf9af8af65e8",
       "maintenance_status": "active"
     },
     {

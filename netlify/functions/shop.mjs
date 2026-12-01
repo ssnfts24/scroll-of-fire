@@ -139,6 +139,7 @@ export default async function handler(req) {
     env, transport: fetchTransport, item: body.item,
     successUrl: body.successUrl, cancelUrl: body.cancelUrl,
     siteOrigin: env.SITE_URL || "https://codexofreality.org",
+    giftRecipient: body.giftRecipient,
   });
   return json(session, session.ok ? 200 : 400);
 }
