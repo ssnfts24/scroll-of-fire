@@ -34,6 +34,13 @@
  * and is never held, stored, or repeated by this
  * client — it guards the door only, and it is never
  * the Spark's passport.
+ *
+ * The password reset (later the same night): the door
+ * answers a reset request with one success shape
+ * whether or not an account stands at the email, and
+ * this client repeats it exactly. The code crosses
+ * once, like the password; a code that sets a password
+ * returns a session, held the one way every road's is.
  */
 (function (global) {
   "use strict";
@@ -159,6 +166,31 @@
     });
   }
 
+  /* Asks the door to mail a password reset code. The
+   * answer never says whether an account stands at the
+   * email — and neither does this client. */
+  function requestPasswordReset(emailAddress) {
+    return call({
+      action: "request-password-reset",
+      email: emailAddress,
+    });
+  }
+
+  /* Sets a new password with the emailed code. On
+   * success the door signs the keeper in, and the
+   * session is held the one way every road's is. */
+  function setPasswordWithCode(emailAddress, code, newPassword) {
+    return call({
+      action: "set-password-with-code",
+      email: emailAddress,
+      code: code,
+      newPassword: newPassword,
+    }).then(function (r) {
+      holdSession(r.data);
+      return r;
+    });
+  }
+
   function signOut() {
     var s = storage();
     if (s) {
@@ -210,6 +242,8 @@
     register: register,
     signIn: signIn,
     setPassword: setPassword,
+    requestPasswordReset: requestPasswordReset,
+    setPasswordWithCode: setPasswordWithCode,
     signOut: signOut,
     pull: pull,
     push: push,
