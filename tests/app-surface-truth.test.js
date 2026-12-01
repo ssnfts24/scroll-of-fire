@@ -63,6 +63,27 @@ test("the dead claims stay dead", () => {
   }
 });
 
+/* Added Dec 1, 2026 (Everything, One Door round): the section
+ * above still names the archived build's version and size — as
+ * an archived record, which is what the two tests above now
+ * hold. What must stay dead is the old build standing as the
+ * current app with a public download: the standing app is the
+ * rebuilt Living Day, in the maker's hands, small circle first,
+ * and its release gate — not this page — decides when a
+ * download stands here. */
+test("the homepage offers no archived build as the current app", () => {
+  const section = index.match(
+    /id="living-phone-app"[\s\S]{0,4000}/)[0];
+  assert.ok(!section.includes("Living-Phone-App.apk?raw=1"),
+    "no public download of the archived build stands on the front door");
+  assert.ok(!section.includes("the current build is here"),
+    "the archived build is not presented as the current build");
+  assert.ok(section.includes("In the maker's hands today"),
+    "the section states the app's true state");
+  assert.ok(section.includes("not offered as a download"),
+    "the archived build's state is stated plainly");
+});
+
 /*
  * The capability-claim guard, extended (full-page audit,
  * Nov 24, 2026, cross-cutting resolution 2: "the staleness
