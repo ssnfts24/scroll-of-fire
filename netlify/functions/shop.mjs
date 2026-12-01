@@ -38,18 +38,35 @@
  * piece and answers its hosted URL. Return addresses
  * must be the site's own.
  *
+ * POST { action: "checkout", session } — when the
+ * page holds the keeper's account session, it rides
+ * along and is verified the accounts way (Stage E,
+ * purchases-reach-the-spark — the stall's Stage A
+ * pattern on this road); a verified account id is
+ * stamped on the Stripe session and recorded on the
+ * order. A bad session never blocks checkout.
+ *
+ * POST { action: "my-orders", session, email }
+ * answers a signed-in keeper's own recorded shop
+ * orders (Stage E): those stamped with their account
+ * id, and no one else's. Lean rows only, the latest
+ * 50; a calendar row carries a freshly minted
+ * download link, bound to the email presented, for
+ * the order the verified session owns.
+ *
  * Like the socket beside it: built, dark, fail-closed.
  * Aaron's Stripe connection is the only missing step.
  */
 
 import {
   NOT_CONNECTED_WORDS, PREVIEW_WORDS, SHOP_ENV, createShopCheckout,
-  deliverCalendarForOrder, orderFromCheckoutCompleted, shopConfig,
-  verifyWebhook,
+  deliverCalendarForOrder, orderFromCheckoutCompleted, readMyShopOrders,
+  shopConfig, verifyWebhook,
 } from "./lib/shop-core.mjs";
 import {
   createProductionOrderStore, recordOrder,
 } from "./lib/stall-core.mjs";
+import { readSession } from "./lib/accounts-core.mjs";
 
 /** The shop's own order store name — its own shelf
  *  in Blobs, never the stall's. */
@@ -132,14 +149,48 @@ export default async function handler(req) {
 
   let body = null;
   try { body = JSON.parse(raw); } catch { body = null; }
-  if (!body || body.action !== "checkout") {
+  if (!body || (body.action !== "checkout" && body.action !== "my-orders")) {
     return json({ ok: false, reason: "action-unknown" }, 400);
   }
+  if (body.action === "my-orders") {
+    /* Stage E (purchases-reach-the-spark): the keeper's
+     * own shop orders, read back. The session is
+     * verified exactly the accounts way — the same
+     * readSession, the same secret — and an invalid
+     * session is refused in the accounts shape, 401
+     * {ok:false, reason:"session"}. This road serves
+     * no guest: there is nothing to answer without
+     * knowing whose orders are asked. */
+    const accountSession = readSession(
+      body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
+    if (!accountSession) return json({ ok: false, reason: "session" }, 401);
+    const store = await createProductionOrderStore(SHOP_ORDER_STORE);
+    const mine = await readMyShopOrders(store, {
+      accountId: accountSession.accountId, email: body.email,
+      env, siteOrigin: env.SITE_URL || "https://codexofreality.org",
+    });
+    return json(mine, mine.ok ? 200 : 401);
+  }
+  /* Stage E: when the page holds the keeper's account
+   * session, verify it the accounts way and stamp the
+   * account id on the Stripe session. A bad, absent or
+   * expired session never refuses or delays checkout:
+   * the order simply records no account, and guest
+   * checkout is unchanged. */
+  let accountId = "";
+  try {
+    const accountSession = readSession(
+      body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
+    if (accountSession && typeof accountSession.accountId === "string") {
+      accountId = accountSession.accountId;
+    }
+  } catch { accountId = ""; }
   const session = await createShopCheckout({
     env, transport: fetchTransport, item: body.item,
     successUrl: body.successUrl, cancelUrl: body.cancelUrl,
     siteOrigin: env.SITE_URL || "https://codexofreality.org",
     giftRecipient: body.giftRecipient,
+    account: accountId,
   });
   return json(session, session.ok ? 200 : 400);
 }

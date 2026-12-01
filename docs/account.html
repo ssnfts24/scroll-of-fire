@@ -35,6 +35,7 @@
   <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
   <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
   <script defer src="assets/js/spark-account.js"></script>
+  <script defer src="assets/js/spark-account-purchases.js?v=20261201-1"></script>
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
   <script defer src="assets/js/spark-whole-record.js?v=20261127-1"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
@@ -231,6 +232,18 @@
         </div>
         <p class="fine" id="acct-carry-note" role="status"></p>
       </div>
+      <!-- Your purchases (Stage E, purchases-reach-the-spark):
+           stands only for a signed-in keeper, and only when
+           one of the order books answers — the script folds
+           it away again by leaving it hidden when neither
+           can. Signed out it never stands: it lives inside
+           the signed-in block, like everything here. -->
+      <div id="acct-purchases" hidden>
+        <h3>Your purchases</h3>
+        <p class="fine">What you have bought, read back from
+          the shop's own order books.</p>
+        <ul id="acct-purchases-list"></ul>
+      </div>
       <div id="acct-setpass-block">
         <label for="acct-new-password">A password for this account</label>
         <input type="password" id="acct-new-password" autocomplete="new-password">
@@ -395,6 +408,12 @@
           inn.hidden = false;
           document.getElementById("acct-who").textContent = email;
           renderCarry();
+          /* Your purchases stands with the signed-in face:
+           * the purchases script reads both order books and
+           * folds its section away when neither answers. */
+          if (window.SparkAccountPurchases) {
+            window.SparkAccountPurchases.load();
+          }
           api.pull().then(function (r) {
             if (r.data && r.data.ok) {
               document.getElementById("acct-sync-note").textContent =

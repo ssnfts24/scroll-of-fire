@@ -64,6 +64,11 @@ import {
   NOT_CONNECTED_WORDS, PREVIEW_WORDS, STRIPE_ENV, deployContext,
   verifyWebhook,
 } from "./stripe-core.mjs";
+/* The shop's orders are written through the stall's
+ * store machinery (recordOrder, in the function face),
+ * so they are read back through the same machinery's
+ * reader — one store shape, never a second. */
+import { readOrder } from "./stall-core.mjs";
 
 export { NOT_CONNECTED_WORDS, PREVIEW_WORDS, verifyWebhook };
 
@@ -164,7 +169,7 @@ function refuse(reason) {
  * name Stripe shows. Card AND Cash App Pay in one
  * session (rails paper, Rails 1–2).
  */
-export function buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipient }) {
+export function buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipient, account }) {
   if (!(item in SHOP_ITEMS)) {
     return { ok: false, reason: "item-never-sold",
       words: "That piece is not sold by checkout: one-of-one " +
@@ -209,6 +214,17 @@ export function buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipien
   form.set("success_url", successUrl);
   form.set("cancel_url", cancelUrl);
   form.set("metadata[item]", item);
+  /* The keeper's account id, when the checkout page
+   * offered a verified account session (Stage E,
+   * purchases-reach-the-spark — the stall's Stage A
+   * pattern, carried to the shop road): the shop
+   * function verifies the session the accounts way
+   * and passes only the account id here — never the
+   * session itself. A value that is not an account id
+   * in the accounts core's own shape is never carried. */
+  if (typeof account === "string" && /^acct-[0-9a-f]{24}$/.test(account)) {
+    form.set("metadata[account]", account);
+  }
   if (gift) form.set("metadata[gift_recipient]", gift);
   return { ok: true, form };
 }
@@ -229,13 +245,16 @@ export function buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipien
  */
 export async function createShopCheckout({
   env, transport, item, successUrl, cancelUrl, siteOrigin, giftRecipient,
+  account,
 }) {
   const config = shopConfig(env);
   if (config.preview) {
     return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
   }
   if (!config.connected) return refuse("stripe-not-connected");
-  const built = buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipient });
+  const built = buildShopSessionForm({
+    item, successUrl, cancelUrl, giftRecipient, account,
+  });
   if (!built.ok) return built;
   if (!config.webhook) {
     return { ok: false, reason: "stripe-webhook-not-set",
@@ -321,6 +340,13 @@ export function orderFromCheckoutCompleted(event, atIso) {
       sessionId: session.id || "",
       amountTotalCents: session.amount_total,
       currency: session.currency,
+      /* The account the session was stamped with
+       * (Stage E), recorded exactly as the stall
+       * records it — "" when none rode along, so a
+       * guest order and a stamped order read apart
+       * at a glance. Additions-only: no standing
+       * field above changed. */
+      accountId: typeof md.account === "string" ? md.account : "",
       ...(gift ? { giftRecipient: gift } : {}),
     },
   };
@@ -542,4 +568,82 @@ export async function deliverCalendarForOrder({
     env, transport, email, link,
     ...(gift ? { giftFrom: buyer } : {}),
   });
+}
+
+/* ------------------------------------------------------------------ */
+/* My orders — Stage E (purchases-reach-the-spark, Dec 1, 2026).       */
+/*                                                                     */
+/* A signed-in keeper can read back the shop orders that are           */
+/* theirs. Shop orders carry no passport — the stall's road is         */
+/* the only one that ever carried one — so an order belongs to         */
+/* the keeper exactly when its recorded accountId is their             */
+/* account's id, and to no one else: a guest order and another         */
+/* keeper's order stay invisible here.                                 */
+/*                                                                     */
+/* The session itself is verified by the function, the accounts        */
+/* way (readSession over ACCOUNTS_SESSION_SECRET); this core           */
+/* refuses with the same {ok:false, reason:"session"} shape            */
+/* when it is handed no account id, so no road can call it             */
+/* unauthenticated.                                                    */
+/*                                                                     */
+/* Rows are lean — the piece, its shelf name, when the order           */
+/* was received, what was paid, and the session id — nothing else      */
+/* of the stored order leaves. The read walks the store index          */
+/* (the stall store machinery's key, shared because the shop's         */
+/* orders are written through recordOrder) and is bounded to           */
+/* the latest 50 entries, the stall read's own bound.                  */
+/*                                                                     */
+/* A CALENDAR ROW CARRIES ITS DOWNLOAD AGAIN: for an order the         */
+/* verified session owns, a fresh token is minted with the             */
+/* standing createCalendarDownloadToken and linked with                */
+/* buildCalendarDownloadLink. The email presented in the request       */
+/* only BINDS the token — it is never what decides whose order         */
+/* this is: the accountId match above already settled that before      */
+/* any minting, so naming an email can never mint a link for an        */
+/* order that is not the keeper's own. The download seat verifies      */
+/* the token's signature and payload shape, as it always has.          */
+/* If the shop's secret is unset the mint fails closed: the row        */
+/* stands, the URL is simply omitted.                                  */
+/* ------------------------------------------------------------------ */
+
+const SHOP_INDEX_KEY = "index";
+export const SHOP_MY_ORDERS_LIMIT = 50;
+
+export async function readMyShopOrders(store, {
+  accountId, email, env, siteOrigin,
+} = {}) {
+  if (!store || typeof accountId !== "string" || !accountId) {
+    return { ok: false, reason: "session" };
+  }
+  const index = await store.get(SHOP_INDEX_KEY);
+  const ids = Array.isArray(index) ? index : [];
+  const recent = ids.slice(-SHOP_MY_ORDERS_LIMIT);
+  const orders = [];
+  for (const sessionId of recent) {
+    const order = await readOrder(store, sessionId);
+    if (!order) continue;
+    if (order.accountId !== accountId) continue;
+    const row = {
+      item: typeof order.item === "string" ? order.item : "",
+      shelf: typeof order.shelf === "string" ? order.shelf : "",
+      receivedAt: typeof order.receivedAt === "string"
+        ? order.receivedAt : "",
+      amountTotalCents: typeof order.amountTotalCents === "number"
+        ? order.amountTotalCents : null,
+      currency: typeof order.currency === "string" ? order.currency : "",
+      sessionId: order.sessionId,
+    };
+    if (row.item === CALENDAR_ITEM_ID) {
+      const minted = createCalendarDownloadToken(env || {}, {
+        email, sessionId: order.sessionId,
+      });
+      if (minted.ok) {
+        row.downloadUrl = buildCalendarDownloadLink({
+          siteOrigin, token: minted.token,
+        });
+      }
+    }
+    orders.push(row);
+  }
+  return { ok: true, orders };
 }

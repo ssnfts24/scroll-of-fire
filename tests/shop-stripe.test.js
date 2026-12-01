@@ -41,9 +41,14 @@ import {
   stripeConfig, createCheckoutSession,
 } from "../netlify/functions/lib/stripe-core.mjs";
 import {
-  SHOP_ENV, SHOP_ITEMS, buildShopSessionForm, createShopCheckout,
-  orderFromCheckoutCompleted, shopConfig, verifyWebhook,
+  CALENDAR_ITEM_ID, SHOP_ENV, SHOP_ITEMS, buildShopSessionForm,
+  createShopCheckout, orderFromCheckoutCompleted, readMyShopOrders,
+  shopConfig, verifyCalendarDownloadToken, verifyWebhook,
 } from "../netlify/functions/lib/shop-core.mjs";
+import {
+  MemoryOrderStore, readOrder, recordOrder,
+} from "../netlify/functions/lib/stall-core.mjs";
+import { readSession, signSession } from "../netlify/functions/lib/accounts-core.mjs";
 
 const noTransport = async () => {
   throw new Error("transport must not be called");
@@ -477,4 +482,233 @@ test("the context law: previews never charge on any till", async () => {
   assert.equal(stripeConfig(doorEnv, DOOR_WEBHOOK_SECRET_ENV).charging, true);
   assert.equal(stripeConfig({ ...doorEnv, CONTEXT: "production" }, DOOR_WEBHOOK_SECRET_ENV).charging, true);
   assert.equal(shopConfig(doorEnv).charging, true);
+});
+
+/* ------------------------------------------------------------------ */
+/* Stage E — account-stamped shop orders + the shop my-orders read     */
+/* (purchases-reach-the-spark). The shop function verifies the         */
+/* keeper's account session with the accounts core's readSession       */
+/* over ACCOUNTS_SESSION_SECRET, exactly as the stall does (Stage A);  */
+/* these proofs cover the core's stamping and recording, the read's    */
+/* matching and leaning, and the calendar download-again mint.         */
+/* ------------------------------------------------------------------ */
+
+const SHOP_ACCT_SECRET = "acct-session-test-secret";
+const SHOP_ACCT_ID = "acct-0123456789abcdef01234567";
+const SHOP_OTHER_ACCT_ID = "acct-fedcba9876543210fedcba98";
+const SHOP_NOW_MS = 1_800_000_000_000;
+const SHOP_ENV_FULL = {
+  STRIPE_SECRET_KEY: "sk_test_double",
+  [SHOP_ENV.webhookSecret]: "whsec_shop_double",
+};
+const SHOP_URLS = {
+  successUrl: "https://codexofreality.org/shop.html?order=placed",
+  cancelUrl: "https://codexofreality.org/shop.html?order=cancelled",
+  siteOrigin: "https://codexofreality.org",
+};
+
+function shopCompletedEvent(item, cents, { id, account } = {}) {
+  return {
+    type: "checkout.session.completed",
+    data: { object: {
+      id: id || "cs_test_shop", payment_status: "paid",
+      payment_method_types: ["card"],
+      amount_total: cents, currency: "usd",
+      metadata: { item, ...(account ? { account } : {}) },
+    } },
+  };
+}
+
+function shopStoredOrder(over) {
+  return {
+    item: "tensor-band",
+    shelf: SHOP_ITEMS["tensor-band"].shelf,
+    how: "stripe-checkout",
+    rail: "stripe-card",
+    receivedAt: "2026-12-01T00:00:00.000Z",
+    sessionId: "cs_test_shop_orders",
+    amountTotalCents: 4444,
+    currency: "usd",
+    accountId: "",
+    ...over,
+  };
+}
+
+async function seedShopOrdersStore() {
+  const store = new MemoryOrderStore();
+  await recordOrder(store, shopStoredOrder({
+    sessionId: "cs_test_shop_mine", accountId: SHOP_ACCT_ID,
+  }));
+  await recordOrder(store, shopStoredOrder({
+    sessionId: "cs_test_shop_other", accountId: SHOP_OTHER_ACCT_ID,
+    receivedAt: "2026-12-01T01:00:00.000Z",
+  }));
+  await recordOrder(store, shopStoredOrder({
+    sessionId: "cs_test_shop_guest",
+    receivedAt: "2026-12-01T02:00:00.000Z",
+  }));
+  return store;
+}
+
+test("stage E: the session gate the shop function applies is the accounts one", () => {
+  const session = signSession(
+    { accountId: SHOP_ACCT_ID, email: "keeper@example.org", exp: SHOP_NOW_MS + 60_000 },
+    SHOP_ACCT_SECRET);
+  const read = readSession(session, SHOP_ACCT_SECRET, SHOP_NOW_MS);
+  assert.equal(read && read.accountId, SHOP_ACCT_ID);
+  assert.equal(readSession("bogus", SHOP_ACCT_SECRET, SHOP_NOW_MS), null);
+  const expired = signSession(
+    { accountId: SHOP_ACCT_ID, email: "keeper@example.org", exp: SHOP_NOW_MS - 1 },
+    SHOP_ACCT_SECRET);
+  assert.equal(readSession(expired, SHOP_ACCT_SECRET, SHOP_NOW_MS), null);
+});
+
+test("stage E: checkout with a verified account stamps metadata[account]; the shop order records accountId", async () => {
+  const capture = {};
+  const out = await createShopCheckout({
+    env: SHOP_ENV_FULL, transport: recordingTransport(capture),
+    item: "tensor-band", account: SHOP_ACCT_ID, ...SHOP_URLS,
+  });
+  assert.equal(out.ok, true);
+  const sent = new URLSearchParams(capture.options.body);
+  assert.equal(sent.get("metadata[account]"), SHOP_ACCT_ID);
+  assert.equal(sent.get("metadata[item]"), "tensor-band");
+  const resolved = orderFromCheckoutCompleted(
+    shopCompletedEvent("tensor-band", 4444, { id: "cs_test_shop_acct", account: SHOP_ACCT_ID }),
+    "2026-12-01T00:00:00.000Z");
+  assert.equal(resolved.ok, true);
+  assert.equal(resolved.order.accountId, SHOP_ACCT_ID);
+  const store = new MemoryOrderStore();
+  await recordOrder(store, resolved.order);
+  assert.equal((await readOrder(store, "cs_test_shop_acct")).accountId, SHOP_ACCT_ID);
+});
+
+test("stage E: unstamped shop checkout is unchanged — no metadata, no account on the order", async () => {
+  for (const account of [undefined, "", "not-an-account-id", null]) {
+    const capture = {};
+    const out = await createShopCheckout({
+      env: SHOP_ENV_FULL, transport: recordingTransport(capture),
+      item: "tensor-band", account, ...SHOP_URLS,
+    });
+    assert.equal(out.ok, true, String(account));
+    const sent = new URLSearchParams(capture.options.body);
+    assert.equal(sent.get("metadata[account]"), null, String(account));
+  }
+  const resolved = orderFromCheckoutCompleted(
+    shopCompletedEvent("tensor-band", 4444, { id: "cs_test_shop_guest" }),
+    "2026-12-01T00:00:00.000Z");
+  assert.equal(resolved.ok, true);
+  assert.equal(resolved.order.accountId, "");
+});
+
+test("stage E: shop my-orders refuses without an account id", async () => {
+  const store = await seedShopOrdersStore();
+  for (const accountId of [undefined, "", null]) {
+    const out = await readMyShopOrders(store, { accountId });
+    assert.equal(out.ok, false, String(accountId));
+    assert.equal(out.reason, "session", String(accountId));
+    assert.equal(out.orders, undefined);
+  }
+});
+
+test("stage E: shop my-orders matches only the owner's orders, lean rows only", async () => {
+  const store = await seedShopOrdersStore();
+  const out = await readMyShopOrders(store, {
+    accountId: SHOP_ACCT_ID, email: "keeper@example.org",
+    env: SHOP_ENV_FULL, siteOrigin: "https://codexofreality.org",
+  });
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.orders.map((o) => o.sessionId), ["cs_test_shop_mine"]);
+  const row = out.orders[0];
+  assert.deepEqual(Object.keys(row).sort(),
+    ["amountTotalCents", "currency", "item", "receivedAt", "sessionId", "shelf"]);
+  assert.equal(row.item, "tensor-band");
+  assert.equal(row.shelf, "Tensor Band — Single Band");
+  assert.equal(row.amountTotalCents, 4444);
+  assert.equal(row.currency, "usd");
+  /* The other keeper sees exactly their own; the guest
+   * order matches nobody. */
+  const other = await readMyShopOrders(store, {
+    accountId: SHOP_OTHER_ACCT_ID, email: "other@example.org",
+    env: SHOP_ENV_FULL, siteOrigin: "https://codexofreality.org",
+  });
+  assert.deepEqual(other.orders.map((o) => o.sessionId), ["cs_test_shop_other"]);
+});
+
+test("stage E: shop my-orders is bounded to the latest 50 index entries", async () => {
+  const store = new MemoryOrderStore();
+  for (let i = 0; i < 55; i++) {
+    await recordOrder(store, shopStoredOrder({
+      sessionId: `cs_test_shop_bound_${String(i).padStart(3, "0")}`,
+      accountId: SHOP_ACCT_ID,
+    }));
+  }
+  const out = await readMyShopOrders(store, { accountId: SHOP_ACCT_ID });
+  assert.equal(out.ok, true);
+  assert.equal(out.orders.length, 50);
+  assert.equal(out.orders[0].sessionId, "cs_test_shop_bound_005");
+  assert.equal(out.orders[49].sessionId, "cs_test_shop_bound_054");
+});
+
+test("stage E: a calendar row carries a minted download URL for the owner's stamped order — and the token verifies", async () => {
+  const store = new MemoryOrderStore();
+  await recordOrder(store, shopStoredOrder({
+    item: CALENDAR_ITEM_ID, shelf: SHOP_ITEMS[CALENDAR_ITEM_ID].shelf,
+    sessionId: "cs_test_cal_mine", accountId: SHOP_ACCT_ID,
+    amountTotalCents: 999,
+  }));
+  await recordOrder(store, shopStoredOrder({
+    item: CALENDAR_ITEM_ID, shelf: SHOP_ITEMS[CALENDAR_ITEM_ID].shelf,
+    sessionId: "cs_test_cal_other", accountId: SHOP_OTHER_ACCT_ID,
+    amountTotalCents: 999, receivedAt: "2026-12-01T01:00:00.000Z",
+  }));
+  const out = await readMyShopOrders(store, {
+    accountId: SHOP_ACCT_ID, email: "keeper@example.org",
+    env: SHOP_ENV_FULL, siteOrigin: "https://codexofreality.org",
+  });
+  assert.equal(out.ok, true);
+  /* Only the owner's order stands — the other keeper's
+   * calendar order is not listed, so no link for it can
+   * be minted by this read at all. */
+  assert.deepEqual(out.orders.map((o) => o.sessionId), ["cs_test_cal_mine"]);
+  const row = out.orders[0];
+  assert.equal(typeof row.downloadUrl, "string");
+  assert.ok(row.downloadUrl.startsWith(
+    "https://codexofreality.org/.netlify/functions/calendar-download?token="));
+  const token = new URL(row.downloadUrl).searchParams.get("token");
+  const verdict = verifyCalendarDownloadToken(SHOP_ENV_FULL, token);
+  assert.equal(verdict.ok, true);
+  assert.equal(verdict.email, "keeper@example.org");
+  assert.equal(verdict.sessionId, "cs_test_cal_mine");
+  /* The presented email only binds the token: presenting
+   * a different email still answers only the session
+   * owner's own orders — it pulls no one else's. */
+  const rebound = await readMyShopOrders(store, {
+    accountId: SHOP_ACCT_ID, email: "someone-else@example.org",
+    env: SHOP_ENV_FULL, siteOrigin: "https://codexofreality.org",
+  });
+  assert.deepEqual(rebound.orders.map((o) => o.sessionId), ["cs_test_cal_mine"]);
+  const reboundToken = new URL(rebound.orders[0].downloadUrl)
+    .searchParams.get("token");
+  assert.equal(
+    verifyCalendarDownloadToken(SHOP_ENV_FULL, reboundToken).email,
+    "someone-else@example.org");
+});
+
+test("stage E: with the shop secret unset, the calendar row stands and the URL is omitted", async () => {
+  const store = new MemoryOrderStore();
+  await recordOrder(store, shopStoredOrder({
+    item: CALENDAR_ITEM_ID, shelf: SHOP_ITEMS[CALENDAR_ITEM_ID].shelf,
+    sessionId: "cs_test_cal_dark", accountId: SHOP_ACCT_ID,
+    amountTotalCents: 999,
+  }));
+  const out = await readMyShopOrders(store, {
+    accountId: SHOP_ACCT_ID, email: "keeper@example.org",
+    env: {}, siteOrigin: "https://codexofreality.org",
+  });
+  assert.equal(out.ok, true);
+  assert.equal(out.orders.length, 1);
+  assert.equal(out.orders[0].item, CALENDAR_ITEM_ID);
+  assert.ok(!("downloadUrl" in out.orders[0]),
+    "the mint fails closed: no secret, no URL, the row still stands");
 });

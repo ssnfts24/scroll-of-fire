@@ -35,6 +35,17 @@
 
   function say(words) { if (standing) standing.textContent = words; }
 
+  /* The keeper's account session, when signed in
+   * (Stage E, purchases-reach-the-spark): read through
+   * the shared goods-shelf core — the one session read
+   * every surface uses — at buy-tap time, by which
+   * point the core (loaded on this page) stands.
+   * Nothing new is stored; signed out, this is "". */
+  function keeperSession() {
+    var core = window.SparkGoodsShelfCore || null;
+    return core ? core.keeperSession(window) : "";
+  }
+
   var params = new URLSearchParams(window.location.search);
   if (params.get("order") === "calendar-gift-placed") {
     say("Payment received — thank you. The calendar's download " +
@@ -127,6 +138,12 @@
               body: JSON.stringify({
                 action: "checkout",
                 item: button.getAttribute("data-shop-item"),
+                /* The keeper's session rides along so a
+                 * paid order can be stamped with their
+                 * account and read back on the account
+                 * page; the shop verifies it the accounts
+                 * way, and a bad one never blocks the buy. */
+                session: keeperSession(),
                 ...(giftRecipient ? { giftRecipient: giftRecipient } : {}),
                 successUrl: window.location.origin + "/shop.html?order=" + placed,
                 cancelUrl: window.location.origin + "/shop.html?order=cancelled",
