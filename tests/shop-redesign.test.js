@@ -136,6 +136,31 @@ test("the Sunday Letter signup stands with its function", () => {
   assert.match(fn, /subscribeSundayLetter/);
 });
 
+test("the calendar shows a preview row — plain links, no pop-ups", () => {
+  for (const name of ["cover.png", "moon-page.png", "closing-days.png"]) {
+    const path = `assets/img/shop/calendar-preview/${name}`;
+    assert.ok(shop.includes(`href="${path}"`), `preview links full size: ${name}`);
+    assert.ok(shop.includes(`src="${path}"`), `preview thumbnail stands: ${name}`);
+  }
+});
+
+test("long descriptions expand in place; prices and buy buttons never hide", () => {
+  for (const label of [
+    "More about this calendar",
+    "More about this band — the full spec",
+    "More about what this shelf deliberately does not hold",
+    "More about how the clothing is made and shipped",
+  ]) {
+    assert.ok(shop.includes(`<summary>${label}</summary>`), `expansion stands: ${label}`);
+  }
+  const blocks = shop.match(/<details[\s\S]*?<\/details>/g) || [];
+  assert.ok(blocks.length >= 4, "the expansions stand across the shelves");
+  for (const block of blocks) {
+    assert.ok(!/data-shop-item/.test(block), "no buy button inside an expansion");
+    assert.ok(!/\$\d/.test(block), "no price inside an expansion");
+  }
+});
+
 test("no sales theatre anywhere on the page", () => {
   const theatre = ["act now", "hurry", "only a few left", "limited time", "sale ends", "flash sale", "% off", "buy now or never", "don't miss out"];
   const lower = shop.toLowerCase();

@@ -893,3 +893,48 @@
     align-items:flex-start;
   }
 }
+
+/* Amendment 3 — Nov 30, 2026: the calendar preview row
+   and the expandable descriptions. */
+.calendar-preview{
+  display:flex;
+  gap:1rem;
+  flex-wrap:wrap;
+  margin:1.2rem 0 .4rem;
+}
+
+.calendar-preview figure{
+  margin:0;
+  flex:1 1 150px;
+  max-width:220px;
+}
+
+.calendar-preview img{
+  display:block;
+  width:100%;
+  height:auto;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+}
+
+.calendar-preview figcaption{
+  margin-top:.4rem;
+  color:var(--muted);
+  font-size:.88rem;
+  text-align:center;
+}
+
+.shop-more{
+  margin:.9rem 0;
+}
+
+.shop-more summary{
+  cursor:pointer;
+  font-weight:700;
+  padding:.35rem 0;
+}
+
+.shop-more > p{
+  margin:.5rem 0;
+}
