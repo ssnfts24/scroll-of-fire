@@ -933,6 +933,10 @@ window.SparkKnowledge = {
  "newest": [
   {
    "date": "2026-12-01",
+   "title": "The account holds the Spark"
+  },
+  {
+   "date": "2026-12-01",
    "title": "What you buy reaches your Spark"
   },
   {
@@ -946,11 +950,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "The Spark gains its hands"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "The shop becomes one storefront — and learns the day"
   }
  ],
- "growthCount": 362
+ "growthCount": 363
 };

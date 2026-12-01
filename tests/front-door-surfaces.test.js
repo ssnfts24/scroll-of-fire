@@ -124,9 +124,9 @@ test("the share never reaches the network — nothing uploads", () => {
 test("the growth record carries the surfaces, and the homepage mirrors it", () => {
   const updates = JSON.parse(read("docs/assets/data/codex-updates.json"));
   assert.equal(updates[0].date, "2026-12-01");
-  assert.equal(updates[0].title, "What you buy reaches your Spark");
-  assert.equal(updates[1].title, "Everything, through one door", "the one-door entry stands under the purchases entry");
-  assert.equal(updates[2].title, "The Pattern Calendar's third edition", "the calendar-edition entry stands under the one-door entry");
-  const mirror = HTML.match(/data-le-growth[\s\S]*?<li><time datetime="2026-11-30">2026-11-30<\/time> <a href="\.\/index\.html">The Spark gains its hands<\/a><\/li>/);
-  assert.ok(mirror, "the homepage activity panel mirrors the newest entries (the acting-Spark entry stands fourth in the mirror, as the storefront entry aged off at the purchases landing, as entries before it aged in their turn)");
+  assert.equal(updates[0].title, "The account holds the Spark");
+  assert.equal(updates[1].title, "What you buy reaches your Spark", "the purchases entry stands under the account entry");
+  assert.equal(updates[2].title, "Everything, through one door", "the one-door entry stands under the purchases entry");
+  const mirror = HTML.match(/data-le-growth[\s\S]*?<li><time datetime="2026-12-01">2026-12-01<\/time> <a href="\.\/shop\.html">The Pattern Calendar's third edition<\/a><\/li>/);
+  assert.ok(mirror, "the homepage activity panel mirrors the newest entries (the calendar-edition entry stands fourth in the mirror, as the acting-Spark entry aged off at the account landing, as entries before it aged in their turn)");
 });
