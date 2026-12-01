@@ -56,6 +56,7 @@ import {
   fulfilStallOrder, orderFromStallCheckoutCompleted, readOrder,
   recordOrder, stallConfig, verifyWebhook,
 } from "../netlify/functions/lib/stall-core.mjs";
+import { readSession, signSession } from "../netlify/functions/lib/accounts-core.mjs";
 
 const catalogue = JSON.parse(fs.readFileSync(
   new URL("../docs/assets/data/spark-goods.json", import.meta.url), "utf8"));
@@ -701,6 +702,81 @@ test("a store that fails mid-record heals its index on redelivery", async () => 
   assert.equal(retry.ok, true);
   assert.equal(retry.already, true);
   assert.deepEqual(await inner.get("index"), ["cs_test_heal"]);
+});
+
+/* ------------------------------------------------------------------ */
+/* Stage A — account-stamped orders (purchases-reach-the-spark).       */
+/* The stall function verifies the keeper's account session with the   */
+/* accounts core's readSession over ACCOUNTS_SESSION_SECRET and        */
+/* passes only the account id into the core; these proofs cover that   */
+/* verification shape and the core's stamping and recording.           */
+/* ------------------------------------------------------------------ */
+
+const ACCT_SECRET = "acct-session-test-secret";
+const ACCT_ID = "acct-0123456789abcdef01234567";
+const ACCT_NOW_MS = 1_800_000_000_000;
+
+function accountSessionFor(accountId, expMs) {
+  return signSession(
+    { accountId, email: "keeper@example.org", exp: expMs }, ACCT_SECRET);
+}
+
+test("stage A: a valid account session verifies the accounts way and yields its account id", () => {
+  const session = accountSessionFor(ACCT_ID, ACCT_NOW_MS + 60_000);
+  const read = readSession(session, ACCT_SECRET, ACCT_NOW_MS);
+  assert.equal(read && read.accountId, ACCT_ID);
+  // invalid, absent and expired sessions verify to nothing
+  assert.equal(readSession("not-a-session", ACCT_SECRET, ACCT_NOW_MS), null);
+  assert.equal(readSession(undefined, ACCT_SECRET, ACCT_NOW_MS), null);
+  assert.equal(readSession("", ACCT_SECRET, ACCT_NOW_MS), null);
+  const expired = accountSessionFor(ACCT_ID, ACCT_NOW_MS - 1);
+  assert.equal(readSession(expired, ACCT_SECRET, ACCT_NOW_MS), null);
+  const wrongSecret = accountSessionFor(ACCT_ID, ACCT_NOW_MS + 60_000);
+  assert.equal(readSession(wrongSecret, "another-secret", ACCT_NOW_MS), null);
+});
+
+test("stage A: checkout with a verified account stamps metadata[account]; the order records accountId", async () => {
+  const capture = {};
+  const out = await createStallCheckout({
+    env: { STRIPE_SECRET_KEY: SECRET, STRIPE_WEBHOOK_SECRET: WHSEC },
+    transport: recordingTransport(capture),
+    catalogue, item: "the-wayfarers-lantern",
+    passport: "SPK1-8-217-1-IUEBK69Z-SELOR-8I", account: ACCT_ID, ...OK_URLS,
+  });
+  assert.equal(out.ok, true);
+  const sent = new URLSearchParams(capture.options.body);
+  assert.equal(sent.get("metadata[account]"), ACCT_ID);
+  assert.equal(sent.get("metadata[passport]"), "SPK1-8-217-1-IUEBK69Z-SELOR-8I");
+  // the webhook order for that session records the account
+  const event = completedEvent("the-wayfarers-lantern", 700, { id: "cs_test_acct1" });
+  event.data.object.metadata.account = ACCT_ID;
+  const resolved = orderFromStallCheckoutCompleted(
+    event, catalogue, "2026-12-01T00:00:00.000Z");
+  assert.equal(resolved.ok, true);
+  assert.equal(resolved.order.accountId, ACCT_ID);
+  const store = new MemoryOrderStore();
+  await recordOrder(store, resolved.order);
+  assert.equal((await readOrder(store, "cs_test_acct1")).accountId, ACCT_ID);
+});
+
+test("stage A: checkout with invalid or absent session still succeeds and records no account", async () => {
+  for (const account of [undefined, "", "not-an-account-id", null]) {
+    const capture = {};
+    const out = await createStallCheckout({
+      env: { STRIPE_SECRET_KEY: SECRET, STRIPE_WEBHOOK_SECRET: WHSEC },
+      transport: recordingTransport(capture),
+      catalogue, item: "the-wayfarers-lantern", account, ...OK_URLS,
+    });
+    assert.equal(out.ok, true, String(account));
+    const sent = new URLSearchParams(capture.options.body);
+    assert.equal(sent.get("metadata[account]"), null, String(account));
+  }
+  // and an order whose session carried no account records none
+  const resolved = orderFromStallCheckoutCompleted(
+    completedEvent("the-wayfarers-lantern", 700, { id: "cs_test_guest1" }),
+    catalogue, "2026-12-01T00:00:00.000Z");
+  assert.equal(resolved.ok, true);
+  assert.equal(resolved.order.accountId, "");
 });
 
 test("the context law: a preview never charges, even on a full road", async () => {

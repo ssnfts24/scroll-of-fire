@@ -369,6 +369,9 @@ async function runStall(opts) {
       pushAfterPurchase: async () => { calls.pushes++; return true; },
     };
   }
+  if (opts.accountSession) {
+    window.SparkAccount = { session: () => opts.accountSession };
+  }
   const sandbox = { console, URLSearchParams, fetch, document, window };
   vm.runInNewContext(pageSource, sandbox);
   for (let i = 0; i < 30; i++) await new Promise((r) => setTimeout(r, 0));
@@ -518,6 +521,22 @@ test("page: one checkout carries every dollar good in the basket", async () => {
   assert.deepEqual(calls.checkout[0].items,
     [pocket.id, keeperBand.id, heirloom.id]);
   assert.deepEqual(calls.assigned, ["https://checkout.stripe.com/c/cs_test_page"]);
+});
+
+test("page: checkout carries the keeper's account session when the page holds one (stage A)", async () => {
+  const { click, calls } = await runStall({ accountSession: "body.sig-session" });
+  click({ "data-add": pocket.id, "data-cur": "usd" });
+  click({ "data-buy-basket": "" });
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls.checkout.length, 1);
+  assert.equal(calls.checkout[0].session, "body.sig-session");
+  // a signed-out page offers no session — guest checkout is unchanged
+  const guest = await runStall({});
+  guest.click({ "data-add": pocket.id, "data-cur": "usd" });
+  guest.click({ "data-buy-basket": "" });
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+  assert.equal(guest.calls.checkout.length, 1);
+  assert.equal(guest.calls.checkout[0].session, "");
 });
 
 test("page: fulfilment writes EVERY good of a placed order and empties the basket of them", async () => {

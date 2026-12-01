@@ -113,6 +113,23 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
+  /* ---- the keeper's account session, when signed in ----
+   * The account session the companions/account pages
+   * already hold: SparkAccount.session() when that
+   * client stands on the page, else the same storage
+   * key it holds the session under. Nothing new is
+   * stored here — the stall only reads what the
+   * account pages already keep, and only to offer it
+   * with a checkout so the order can name its keeper. */
+  function keeperSession() {
+    try {
+      if (window.SparkAccount && typeof window.SparkAccount.session === "function") {
+        return window.SparkAccount.session() || "";
+      }
+      return window.localStorage.getItem("sof.account.session.v1") || "";
+    } catch (e) { return ""; }
+  }
+
   /* ---- the keeper's passport, when a record offers one ---- */
   function keeperPassport() {
     try {
@@ -666,6 +683,7 @@
         action: "checkout",
         items: basket.map(function (e) { return e.id; }),
         passport: keeperPassport(),
+        session: keeperSession(),
         successUrl: window.location.origin +
           "/companions.html?order=placed&session_id={CHECKOUT_SESSION_ID}",
         cancelUrl: window.location.origin +

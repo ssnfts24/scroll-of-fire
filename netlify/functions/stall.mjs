@@ -51,6 +51,7 @@ import {
   verifyWebhook,
 } from "./lib/stall-core.mjs";
 import { NOT_CONNECTED_WORDS, PREVIEW_WORDS } from "./lib/stripe-core.mjs";
+import { readSession } from "./lib/accounts-core.mjs";
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -148,9 +149,26 @@ export default async function handler(req) {
   }
   const origin = env.SITE_URL || "https://codexofreality.org";
   if (body.action === "checkout") {
+    /* Stage A (purchases-reach-the-spark): when the
+     * page holds the keeper's account session, verify
+     * it the accounts way — the same readSession the
+     * accounts function uses, over the same secret —
+     * and stamp the account id on the Stripe session.
+     * A bad, absent or expired session never refuses
+     * or delays checkout: the order simply records
+     * no account, and guest checkout is unchanged. */
+    let accountId = "";
+    try {
+      const accountSession = readSession(
+        body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
+      if (accountSession && typeof accountSession.accountId === "string") {
+        accountId = accountSession.accountId;
+      }
+    } catch { accountId = ""; }
     const session = await createStallCheckout({
       env, transport: fetchTransport, catalogue,
       item: body.item, items: body.items, passport: body.passport,
+      account: accountId,
       successUrl: body.successUrl, cancelUrl: body.cancelUrl,
       siteOrigin: origin,
     });

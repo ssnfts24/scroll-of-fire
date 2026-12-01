@@ -211,7 +211,7 @@ function itemIdsFromMetadata(md) {
  * list chunked beside it, as above.
  */
 export function buildSessionForm({
-  catalogue, item, items, passport, successUrl, cancelUrl,
+  catalogue, item, items, passport, account, successUrl, cancelUrl,
 }) {
   const ids = resolveItemIds({ item, items });
   if (!ids.length) return refuseItem("item-unknown");
@@ -245,6 +245,16 @@ export function buildSessionForm({
   if (typeof passport === "string" && /^SPK1-[A-Z0-9-]{4,64}$/.test(passport)) {
     form.set("metadata[passport]", passport);
   }
+  /* The keeper's account id, when the checkout page
+   * offered a verified account session (Stage A,
+   * purchases-reach-the-spark): the stall function
+   * verifies the session the accounts way and passes
+   * only the account id here — never the session
+   * itself. A value that is not an account id in the
+   * accounts core's own shape is never carried. */
+  if (typeof account === "string" && /^acct-[0-9a-f]{24}$/.test(account)) {
+    form.set("metadata[account]", account);
+  }
   return { ok: true, form };
 }
 
@@ -258,7 +268,7 @@ export function buildSessionForm({
  * is not the site's own.
  */
 export async function createStallCheckout({
-  env, transport, catalogue, item, items, passport,
+  env, transport, catalogue, item, items, passport, account,
   successUrl, cancelUrl, siteOrigin,
 }) {
   const config = stallConfig(env, catalogue);
@@ -267,7 +277,7 @@ export async function createStallCheckout({
   }
   if (!config.connected) return refuse("stripe-not-connected");
   const built = buildSessionForm({
-    catalogue, item, items, passport, successUrl, cancelUrl,
+    catalogue, item, items, passport, account, successUrl, cancelUrl,
   });
   if (!built.ok) return built;
   const origin = siteOrigin || "https://codexofreality.org";
@@ -356,6 +366,7 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
       name: rows[0].name,
       items: rows.map((row) => ({ id: row.id, name: row.name })),
       passport: typeof md.passport === "string" ? md.passport : "",
+      accountId: typeof md.account === "string" ? md.account : "",
       how: "stripe-checkout",
       rail,
       receivedAt: atIso || "",
