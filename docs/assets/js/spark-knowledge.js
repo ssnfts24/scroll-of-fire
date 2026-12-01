@@ -927,6 +927,10 @@ window.SparkKnowledge = {
  "newest": [
   {
    "date": "2026-11-30",
+   "title": "The Spark gains its hands"
+  },
+  {
+   "date": "2026-11-30",
    "title": "The shop becomes one storefront — and learns the day"
   },
   {
@@ -940,11 +944,7 @@ window.SparkKnowledge = {
   {
    "date": "2026-11-30",
    "title": "The till speaks Stripe's new language, and checkout opens again"
-  },
-  {
-   "date": "2026-11-30",
-   "title": "The day gains its door, the Ledger opens at its tool, and the week speaks gently"
   }
  ],
- "growthCount": 358
+ "growthCount": 359
 };
