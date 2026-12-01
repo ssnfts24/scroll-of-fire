@@ -1570,6 +1570,91 @@
     return observationsLoad;
   }
 
+  /* The hands (Slice 1 of the acting Spark, Aaron, Nov 30,
+   * 2026, 23:10 PST): a keeper's plain sentence can now add
+   * to the record from any page — a sign into the sign log's
+   * mirror, a note onto today through the day-notes path —
+   * additions only, through the record's own standing write
+   * roads. The acting core (spark-acting.js) claims only
+   * plain imperatives to add, and plain imperatives to
+   * erase (refused in words); everything else falls through
+   * to the standing cores untouched. Its roads load lazily,
+   * in the pages' own order: the Atlas schema, repository
+   * and indexeddb, the record helpers, day-notes, then the
+   * core itself. They rest quietly if absent, and a failed
+   * road writes nothing and says so. */
+  let actingLoad = null;
+  function ensureActing() {
+    if (window.SparkActing) return Promise.resolve(true);
+    if (!actingLoad) {
+      actingLoad = (async () => {
+        try {
+          const base = scriptBase();
+          if (!window.CodexLifeAtlasSchema) await loadScript(base + "life-atlas/life-atlas-schema.js?v=20260817-1");
+          if (!window.CodexLifeAtlasRepository) await loadScript(base + "life-atlas/life-atlas-repository.js?v=20260819-b750");
+          if (!window.CodexLifeAtlasIndexedDb) await loadScript(base + "life-atlas/life-atlas-indexeddb.js?v=20260819-b750");
+          if (!window.CodexRecordHelpers) await loadScript(base + "life-atlas/record-helpers.js?v=20261119-1");
+          if (!window.CodexDayNotes) await loadScript(base + "day-notes.js?v=20261118-lw1");
+          if (!window.SparkActing) await loadScript(base + "spark-acting.js?v=20261130-1");
+          return !!window.SparkActing;
+        } catch {
+          return false;
+        }
+      })();
+    }
+    return actingLoad;
+  }
+
+  /* The note road, exactly the panel's own: the day-notes
+   * builder stamps the record, the shared resolver finds
+   * the repository (the page's Atlas runtime, or a direct
+   * persistent repository over the same store), and the
+   * change is announced so any open day view re-reads. */
+  let noteResolver = null;
+  async function saveNoteViaPanel(text) {
+    const DN = window.CodexDayNotes;
+    const H = window.CodexRecordHelpers;
+    if (!DN || !H) return false;
+    if (!noteResolver) noteResolver = H.createRepositoryResolver();
+    const repository = await noteResolver();
+    if (!repository) return false;
+    const conversion = todayCoordinate();
+    if (!conversion) return false;
+    const record = DN.buildNoteRecord({ text, conversion, instant: new Date() });
+    if (!record) return false;
+    const saved = await repository.put(record);
+    H.notifyRecordsChanged({ source: "spark-acting", recordId: saved && saved.id });
+    return true;
+  }
+
+  /* The acting core's ground: today's stamp from the one
+   * canonical coordinate (local midnight, as the page
+   * resolves it) through the standing temporal stamp; the
+   * device's own storage for the sign mirror; the panel's
+   * road for notes. runAsk stands only for a keeper with a
+   * record, so hasRecord is true here — the core still
+   * answers the no-record case plainly when it is invoked
+   * without one, and never pretends a keeping. */
+  function actingEnv() {
+    return {
+      hasRecord: true,
+      todayStamp: () => {
+        const raw = todayCoordinate();
+        const H = window.CodexRecordHelpers;
+        if (!raw || !H) return null;
+        const stamp = H.temporalFromConversion(raw);
+        if (!stamp) return null;
+        return {
+          stamp,
+          moonName: raw.moonName || null,
+          intercalary: !!(raw.isDayOutOfTime || raw.isDeepTimeDay)
+        };
+      },
+      storage: window.localStorage,
+      saveNote: (text) => saveNoteViaPanel(text)
+    };
+  }
+
   /* The lens the observations read through: the keeper's
    * own local record, digested read-only — their signs from
    * the device's sign mirror (the same read road the
@@ -2269,7 +2354,27 @@
       let a = null;
       const typed = typeof question === "string" && !(Answers && Answers.QUESTIONS.some((q) => q.id === question));
       let wf = null;
-      if (typed && (await ensureWayfinding())) {
+      /* The acting claim stands before every answering
+       * core: a plain sentence asking the Spark to add a
+       * sign or a note — or to erase, which it refuses in
+       * words — is carried out, not answered about. It
+       * claims nothing else; questions and all other
+       * sentences fall through exactly as before. After a
+       * sign lands, the mirror's own change notice is
+       * sounded, so a Sphere standing on this page wears
+       * the new mark without waiting for a reload. */
+      if (typed && (await ensureActing())) {
+        if (over) return;
+        try {
+          a = await window.SparkActing.act(question, actingEnv());
+        } catch { a = null; }
+        if (a && a.wrote === "sign") {
+          try {
+            window.dispatchEvent(new StorageEvent("storage", { key: window.SparkActing.MIRROR_KEY }));
+          } catch { /* the mark stands at the next read */ }
+        }
+      }
+      if (!a && typed && (await ensureWayfinding())) {
         if (over) return;
         wf = window.SparkWayfinding.answer(question, window.SparkKnowledge, {
           here: pageKey(),
@@ -2284,7 +2389,7 @@
        * and record-shaped, so a general question still
        * falls through to the wayfinding and the record
        * core exactly as before. */
-      if (typed && (await ensureObservations())) {
+      if (!a && typed && (await ensureObservations())) {
         if (over) return;
         const ob = window.SparkObservations.answer(question, buildLens(record, companion, world));
         if (ob) a = ob;
