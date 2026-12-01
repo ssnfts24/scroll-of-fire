@@ -11,18 +11,29 @@
  * its own named purpose (the mailer core's
  * SUNDAY_PURPOSE, "codex-sunday-letter-confirmation").
  *
- * THE WEEKLY SEND DOES NOT EXIST HERE. There is no
- * send road in this file and no list-reading road at
- * all: the letter's copy needs Aaron's approval like
- * any post, and when the send is built it will be its
- * own piece, with its own proof. What stands here is
- * signup + storage + confirmation, and nothing else.
+ * THE WEEKLY SEND DOES NOT LIVE HERE. There is no
+ * send road in this file: the send is its own piece
+ * (lib/sunday-letter-send-core.mjs, Dec 1, 2026),
+ * with its own proof, and it carries only words
+ * Aaron approved and saw committed to the letter
+ * record. What stands here is signup + storage +
+ * confirmation, and nothing else.
  *
  * An address already standing is answered plainly —
  * already on the list — and is NOT written twice and
  * NOT sent a second confirmation. A confirmation that
  * fails to send leaves the subscription standing and
  * says so: the list holds the name; the letter is owed.
+ *
+ * A RETURN is its own road (Dec 1, 2026, with the
+ * send): an address whose document carries
+ * unsubscribedAt — it left, by its own click — that
+ * signs up again is welcomed back plainly: the
+ * leaving is cleared, the day becomes the return's
+ * day, and a fresh confirmation goes out. Anything
+ * less would promise "the letter will find you"
+ * while the send silently skipped the address
+ * forever.
  */
 
 const EMAIL_SHAPE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -73,9 +84,9 @@ export async function sendSundayConfirmation({ env, transport, email }) {
 
 /**
  * Subscribes one address. The store is injected
- * ({ get(email), put(record) }); the transport is
- * injected; every outcome is a named result with the
- * words the page shows.
+ * ({ get(email), put(record), patch(email, fields) });
+ * the transport is injected; every outcome is a named
+ * result with the words the page shows.
  */
 export async function subscribeSundayLetter({
   env, store, transport, email, atIso, source,
@@ -93,6 +104,31 @@ export async function subscribeSundayLetter({
         + "be put on the list by hand." };
   }
   const standing = await store.get(address);
+  if (standing && standing.unsubscribedAt) {
+    /* The return: the leaving is cleared and the day
+     * becomes today's, then the road runs as a fresh
+     * standing's does — one confirmation, sent once. */
+    await store.patch(address, {
+      unsubscribedAt: null,
+      subscribedAt: atIso || "",
+      source: source || "shop-page",
+    });
+    const sentBack = await sendSundayConfirmation({
+      env, transport, email: address,
+    });
+    if (!sentBack.ok) {
+      return { ok: true, already: false, returned: true,
+        confirmation: "owed", reason: sentBack.reason,
+        words: "Welcome back — you stand on the list again. "
+          + "The confirmation letter did not go out just "
+          + "now — the list holds your name either way, "
+          + "and the letter is owed, not lost." };
+    }
+    return { ok: true, already: false, returned: true,
+      confirmation: "sent",
+      words: "Welcome back — you stand on the list again, "
+        + "and the confirmation letter is on its way." };
+  }
   if (standing) {
     return { ok: true, already: true, confirmation: "already-sent",
       words: "That address already stands on the list — the "
