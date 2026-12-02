@@ -1,0 +1,309 @@
+/* The Birthday Spark — the party's dress.
+ * Codex night and gold, worn lightly: this page is a party first.
+ * The party's own colours arrive as variables (--sky, --ground,
+ * --p0 to --p4) set by the script from the party seed, so every
+ * party dresses in its host's family. */
+
+.bday {
+  --ink: #e8e2d0;
+  --gold: #f3c97a;
+  --gold-deep: #c9a24b;
+  --sky: #04060f;
+  --ground: #0a1226;
+  --p0: #f3c97a;
+  --p1: #ffb45e;
+  --p2: #7fb3c8;
+  --p3: #a8d98a;
+  --p4: #e8b7c9;
+  margin: 0;
+  background: #05070d;
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+.bday a { color: var(--gold); }
+
+.bday-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid #2a2118;
+}
+.bday-brand { text-decoration: none; font-weight: 700; letter-spacing: 0.02em; }
+.bday-mark { color: var(--gold); margin-right: 0.35rem; }
+.bday-top-line { color: var(--gold); font-weight: 600; }
+
+.bday-main { max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
+.bday-foot {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1rem;
+  border-top: 1px solid #2a2118;
+  color: #b9c2cf;
+  font-size: 0.92rem;
+}
+
+/* ---- the stage: host, cake, and speech ---- */
+
+.bday-stage {
+  position: relative;
+  border: 1px solid #2a2118;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky) 62%, var(--ground) 100%);
+  padding: 1rem 1rem 0.6rem;
+  overflow: hidden;
+}
+.bday-stage-maker { text-align: center; }
+.bday-stage-maker .bday-host { position: relative; margin: 0.4rem auto 0; }
+
+.bday-host { width: 104px; pointer-events: none; }
+.bday-host svg { display: block; width: 100%; height: auto; animation: bday-bob 3.2s ease-in-out infinite; }
+.bday-host-roam {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 92px;
+  z-index: 3;
+  transition: transform 2.6s ease-in-out;
+}
+.bday-host.jump svg { animation: bday-jump 0.55s ease-in-out 6; }
+.bday-host.cheer svg { animation: bday-jump 0.55s ease-in-out 1; }
+.bday-choice.send-now { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+@keyframes bday-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes bday-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-26px) scale(1.06); }
+}
+
+.bday-cake { display: block; width: min(100%, 380px); margin: 0.4rem auto 0; }
+
+.bday-speech {
+  position: relative;
+  z-index: 2;
+  margin: 0.7rem auto 0.4rem;
+  max-width: 32rem;
+  background: #0d1420;
+  border: 1px solid var(--gold-deep);
+  border-radius: 14px;
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+}
+.bday-speech-name {
+  display: block;
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ---- candles ---- */
+
+.bday .candle { cursor: pointer; }
+.bday .candle.out { cursor: default; }
+.bday .candle .flame-wrap { transform-origin: center bottom; animation: bday-flicker 0.9s ease-in-out infinite; }
+.bday .candle.out .flame-wrap { display: none; }
+.bday .candle .smoke { opacity: 0; }
+.bday .candle.out .smoke { animation: bday-smoke 1.6s ease-out 1; }
+.bday .candle .taprect { fill: #ffffff; fill-opacity: 0; pointer-events: all; }
+.bday .candle > *:not(.taprect) { pointer-events: none; }
+.bday .candle:focus { outline: none; }
+.bday .candle:focus-visible .taprect { fill-opacity: 0.12; stroke: var(--gold); stroke-width: 1.5; }
+
+@keyframes bday-flicker {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  30% { transform: scale(1.06, 0.94) rotate(1.6deg); }
+  60% { transform: scale(0.94, 1.07) rotate(-1.6deg); }
+}
+@keyframes bday-smoke {
+  0% { opacity: 0.75; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-9px); }
+}
+
+/* ---- the maker ---- */
+
+.bday-steps { margin-top: 1rem; }
+.bday-choices { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.bday-choice,
+.bday-next,
+.bday-make,
+.bday-toggle,
+.bday-step-btn {
+  font: inherit;
+  font-weight: 700;
+  color: #05070d;
+  background: var(--gold);
+  border: 1px solid var(--gold-deep);
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  min-height: 48px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.bday-next { background: #0d1420; color: var(--gold); }
+.bday-make { font-size: 1.08rem; padding: 0.8rem 1.6rem; }
+.bday-toggle { background: #0d1420; color: var(--ink); border-color: #3a4a5c; }
+.bday-choice:active, .bday-next:active, .bday-make:active, .bday-step-btn:active { transform: scale(0.96); }
+
+.bday-label { display: block; font-weight: 700; margin-bottom: 0.5rem; text-align: center; }
+.bday-input {
+  font: inherit;
+  width: min(100%, 20rem);
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--gold-deep);
+  background: #0d1420;
+  color: var(--ink);
+  display: block;
+  margin: 0 auto 0.7rem;
+  text-align: center;
+}
+.bday-step { text-align: center; }
+.bday-step .bday-next { margin: 0 auto; }
+.bday-warn { color: #ffb45e; }
+.bday-stepper { display: flex; align-items: center; justify-content: center; gap: 1.1rem; margin-bottom: 0.9rem; }
+.bday-step-btn { width: 52px; padding: 0.4rem 0; font-size: 1.3rem; }
+.bday-age { font-size: 2rem; font-weight: 800; color: var(--gold); min-width: 3.2rem; }
+
+/* ---- the party ---- */
+
+.bday-bunting { height: 44px; }
+.bday-bunting svg { display: block; width: 100%; height: 44px; }
+.bday-headline {
+  text-align: center;
+  font-size: clamp(1.7rem, 6.5vw, 2.7rem);
+  line-height: 1.15;
+  margin: 0.4rem 0 0.2rem;
+  color: var(--gold);
+}
+.bday-headline.dance { animation: bday-dance 0.6s ease-in-out 8; }
+@keyframes bday-dance {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-1.6deg) scale(1.04); }
+  75% { transform: rotate(1.6deg) scale(1.04); }
+}
+.bday-sub { text-align: center; margin: 0 0 0.9rem; color: #b9c2cf; }
+.bday-age-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: #05070d;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0.12rem 0.7rem;
+  margin-right: 0.4rem;
+}
+.bday-counter { text-align: center; font-weight: 700; font-size: 1.1rem; min-height: 1.6em; }
+.bday-row { text-align: center; display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; align-items: center; }
+.bday-note { text-align: center; color: #b9c2cf; }
+
+/* ---- games ---- */
+
+.bday-games { display: grid; gap: 1rem; margin-top: 1.2rem; }
+.bday-game {
+  border: 1px solid #2a2118;
+  border-radius: 18px;
+  padding: 1rem;
+  background: #080b14;
+}
+.bday-game-title { margin: 0 0 0.2rem; color: var(--gold); font-size: 1.25rem; }
+.bday-game-line { margin: 0 0 0.7rem; color: #b9c2cf; }
+.bday-game-count { font-weight: 700; min-height: 1.5em; }
+.bday-field {
+  position: relative;
+  height: 300px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--sky) 0%, var(--ground) 100%);
+  touch-action: manipulation;
+}
+.bday-balloon {
+  position: absolute;
+  bottom: -70px;
+  width: 46px;
+  height: 58px;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.bday-balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 26px;
+  background: #b9c2cf;
+  transform: translateX(-50%);
+}
+.bday-star {
+  position: absolute;
+  top: -34px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  clip-path: polygon(50% 0%, 62% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 38% 35%);
+}
+.bday-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+.bday-pad {
+  height: 74px;
+  border-radius: 16px;
+  border: 2px solid #2a2118;
+  cursor: pointer;
+  opacity: 0.45;
+  padding: 0;
+}
+.bday-pad.lit { opacity: 1; box-shadow: 0 0 22px 4px currentColor; }
+
+/* ---- the wish, the send, the finale ---- */
+
+.bday-wish { text-align: center; margin-top: 1.2rem; }
+.bday-wish-line { font-size: 1.3rem; font-weight: 700; color: var(--gold); }
+.bday-wish-done { font-size: 1.15rem; font-weight: 700; }
+
+.bday-send {
+  margin-top: 1.6rem;
+  border-top: 1px solid #2a2118;
+  padding-top: 1rem;
+  text-align: center;
+}
+.bday-send-title { color: var(--gold); margin-bottom: 0.2rem; }
+.bday-link-line { overflow-wrap: anywhere; }
+.bday-link-text { color: #b9c2cf; font-size: 0.9rem; }
+.bday-text-link { font-weight: 700; }
+
+.bday-confetti, .bday-balloons-up {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+.bday-confetti-piece { position: absolute; top: -4vh; will-change: transform; }
+.bday-up-balloon {
+  position: absolute;
+  bottom: -80px;
+  width: 40px;
+  height: 52px;
+  border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bday-host svg, .bday .candle .flame-wrap, .bday-headline.dance, .bday-host.jump svg {
+    animation: none;
+  }
+  .bday-host-roam { transition: none; }
+}
