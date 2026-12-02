@@ -352,7 +352,15 @@
       "moon-10": "assets/img/cards/moon-10.jpg",
       "moon-11": "assets/img/cards/moon-11.jpg",
       "moon-12": "assets/img/cards/moon-12.jpg",
-      "moon-13": "assets/img/cards/moon-13.jpg"
+      "moon-13": "assets/img/cards/moon-13.jpg",
+      "word-or": "assets/img/cards/word-or.jpg",
+      "word-adam": "assets/img/cards/word-adam.jpg",
+      "word-adamah": "assets/img/cards/word-adamah.jpg",
+      "word-enosh": "assets/img/cards/word-enosh.jpg",
+      "word-ruach": "assets/img/cards/word-ruach.jpg",
+      "word-nephesh": "assets/img/cards/word-nephesh.jpg",
+      "word-shem": "assets/img/cards/word-shem.jpg",
+      "word-davar": "assets/img/cards/word-davar.jpg"
     };
     for (const c of cards) c.art.image = PAINTED_ART[c.id] || null;
 
