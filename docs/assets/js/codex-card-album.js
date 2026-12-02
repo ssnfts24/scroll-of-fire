@@ -117,6 +117,7 @@
     panel.appendChild(el("p", "codex-card__stamp",
       "Found on Pattern Day " + (L.found.patternDay != null ? L.found.patternDay : "—") +
       (L.found.act ? " · " + L.found.act : "") +
+      (seasonText(L.found.cycle) ? " · found in " + seasonText(L.found.cycle) : "") +
       " · held by " + L.keepers.length + " keeper" + (L.keepers.length === 1 ? "" : "s")));
     panel.appendChild(el("p", "codex-card__stamp",
       "Rings: " + L.keepers.length + " hand" + (L.keepers.length === 1 ? "" : "s") +
@@ -167,6 +168,12 @@
   function gameFace(card) {
     var wrap = el("div", "codex-card__game");
     var dl = document.createElement("dl");
+    var atTable = card.gameRole;
+    if (card.set === "lands") {
+      atTable = card.gameRole === "voice"
+        ? "a Voice — it sounds under its Moon, duets with it, and can sit in Moon " + card.voiceFor + "'s seat, closing that Moon's triad"
+        : "Ground — it sounds under its home Moon and duets with its Moon and its element's Kinds";
+    }
     var rows = [
       ["Element", card.element],
       ["Hum", humText(card)],
@@ -175,7 +182,7 @@
       ["Harmonizes with", card.harmonyKeys.length + " cards"],
       ["Re-tuned by", "a later card sharing " + card.retune.by.join(" or ")],
       ["Cost to play", card.playCost.light + " light"],
-      ["At the table", card.gameRole]
+      ["At the table", atTable]
     ];
     rows.forEach(function (row) {
       dl.append(el("dt", null, row[0]), el("dd", null, row[1]));
@@ -193,7 +200,7 @@
    * the same frame. Data, lineage and mechanics are untouched — this
    * is the card's dress, not its record. --- */
 
-  var SET_LABELS = { moons: "The Thirteen Moons", words: "The Words", kinds: "The Spark Kinds" };
+  var SET_LABELS = { moons: "The Thirteen Moons", words: "The Words", kinds: "The Spark Kinds", lands: "The Lands" };
 
   function rarityMark(card) {
     if (card.rarity === "moon-window") return { glyph: "◐", label: "Moon Window" };
@@ -239,10 +246,22 @@
     return stamps;
   }
 
+  // A copy's season, in words: the cycle key the find layer
+  // stamped (y<year> for a Moon-window card, y<year>m<moon> for a
+  // common one) read back plainly.
+  function seasonText(cycle) {
+    if (!cycle) return null;
+    var m = /^y(\d+)(?:m(\d+))?$/.exec(cycle);
+    if (!m) return null;
+    return "Year " + m[1] + (m[2] ? " · Moon " + m[2] : "");
+  }
+
   function foundStamp(copy) {
     var f = copy.lineage.found;
+    var season = seasonText(f.cycle);
     return (f.moon ? "Moon " + f.moon : "Moon —") +
-      " · PD " + (f.patternDay != null ? f.patternDay : "—");
+      " · PD " + (f.patternDay != null ? f.patternDay : "—") +
+      (season ? " · " + season : "");
   }
 
   function frontFace(card, copy, tint) {
@@ -337,6 +356,34 @@
           "Tap the card to hear it and turn it · hold it for its lineage"),
         panel);
       wireHold(tile, panel);
+      // Season copies (improved design §4): more than one copy of
+      // a design stands as a stack — the count on the tile, and a
+      // drawer naming each copy with its own season. Every copy
+      // past the first is trade stock in waiting: trading is
+      // designed, not built, and the drawer says so plainly.
+      var allCopies = store ? store.copiesFor(card.id) : [];
+      var heldCopies = allCopies.filter(function (c) { return c.state === "held"; });
+      if (heldCopies.length > 1) {
+        tile.classList.add("codex-card--stacked");
+        var drawer = el("div", "codex-card__copies");
+        drawer.hidden = true;
+        heldCopies.forEach(function (c, i) {
+          drawer.appendChild(el("p", "codex-card__stamp",
+            "Copy " + (i + 1) + " · " + c.instanceId +
+            " · found Pattern Day " + (c.lineage.found.patternDay != null ? c.lineage.found.patternDay : "—") +
+            (seasonText(c.lineage.found.cycle) ? " · " + seasonText(c.lineage.found.cycle) : "") +
+            (i === 0 ? " · the copy that stands in the album" : " · trade stock in waiting — trading is designed, not yet built")));
+        });
+        var stackBtn = el("button", "codex-card__flip", heldCopies.length + " copies — see them");
+        stackBtn.type = "button";
+        stackBtn.addEventListener("click", function () {
+          drawer.hidden = !drawer.hidden;
+          stackBtn.textContent = drawer.hidden
+            ? heldCopies.length + " copies — see them"
+            : "Hide the copies";
+        });
+        tile.append(stackBtn, drawer);
+      }
       renderedTiles.push({ card: card, tile: tile });
     } else if (copy && copy.state === "traded-away") {
       inner.appendChild(silhouetteFace(card,
@@ -346,7 +393,11 @@
         ? "Of Moon " + card.moonAffinity[0] + " — witness a day in this Moon, on the Moons page."
         : card.set === "words"
           ? "Hear the word sounded on its own study page."
-          : "The kinds are met on their own roads — adoption, play, and greetings; those roads are still being built.";
+          : card.set === "lands"
+            ? (card.id === "land-desk" || card.id === "land-proving-grounds")
+              ? "This Land's find is still being built — no keeper act on its door page exists to notice yet, and the card will not glint on a faked one."
+              : "Found on its own door — " + card.home.page + " — when the thing this land is gets done there."
+            : "The kinds are met on their own roads — adoption, play, and greetings; those roads are still being built.";
       inner.appendChild(silhouetteFace(card, hint));
     }
     return tile;
@@ -431,7 +482,7 @@
       firstSlot.appendChild(el("p", "card-set__note",
         "No Spark has been met on this device yet — the First Card is struck at the meeting, and this shelf will open on it."));
     }
-    var sets = { moons: "[data-card-set-moons]", words: "[data-card-set-words]", kinds: "[data-card-set-kinds]" };
+    var sets = { moons: "[data-card-set-moons]", words: "[data-card-set-words]", kinds: "[data-card-set-kinds]", lands: "[data-card-set-lands]" };
     Object.keys(sets).forEach(function (set) {
       var slot = document.querySelector(sets[set]);
       if (!slot) return;
@@ -457,7 +508,11 @@
     }
     var countSlot = document.querySelector("[data-card-count]");
     if (countSlot && store) {
-      countSlot.textContent = store.heldCopies().length + " of " + Cards.REGISTRY.length + " cards in the album";
+      // Designs held, not copies counted — a second season's copy
+      // deepens the album without inflating the shelf's count.
+      var heldDesignCount = {};
+      store.heldCopies().forEach(function (c) { heldDesignCount[c.designId] = true; });
+      countSlot.textContent = Object.keys(heldDesignCount).length + " of " + Cards.REGISTRY.length + " cards in the album";
     }
     var todaySlot = document.querySelector("[data-card-today]");
     if (todaySlot && TODAY.moon) {
@@ -472,7 +527,7 @@
       store.heldCopies().forEach(function (c) { heldIds[c.designId] = true; });
       var byDesign = {};
       renderedTiles.forEach(function (r) { if (r.card && !r.first) byDesign[r.card.id] = r.tile; });
-      ["moons", "words", "kinds"].forEach(function (set) {
+      ["moons", "words", "kinds", "lands"].forEach(function (set) {
         var designs = Cards.REGISTRY.filter(function (c) { return c.set === set; });
         if (designs.every(function (c) { return heldIds[c.id]; })) {
           designs.forEach(function (c) {
