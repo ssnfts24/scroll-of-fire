@@ -36,6 +36,18 @@ function escapeHtml(value) {
   })[character]);
 }
 
+/* BreadcrumbList structured data (metadata pass, Dec 1, 2026):
+ * every Library page names its place — Home, the Library, itself. */
+function breadcrumbLd(crumbs) {
+  const itemListElement = crumbs.map(([name, url], i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: { "@type": "WebPage", "@id": url, name }
+  }));
+  const json = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement }, null, 2);
+  return `  <script type="application/ld+json">\n${json.split("\n").map(line => "  " + line).join("\n")}\n  </script>\n`;
+}
+
 function classify(section) {
   const title = section.title.toLocaleLowerCase("en");
   if (section.type === "genesis-chapter" || /\b(genesis|exodus|scripture|psalm|bible|hebrew|covenant)\b/.test(title)) return "scripture";
@@ -267,7 +279,7 @@ const homepage = `<!doctype html>
        room's own layer, worn over the one token sheet (codex.css). -->
   <link rel="stylesheet" href="../assets/css/living-moon-theme.css?v=20261119-1">
   <link rel="stylesheet" href="assets/living-look-library.css">
-</head>
+${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Scroll of Fire — Unsealed Library", "https://codexofreality.org/scroll/index.html"]])}</head>
 <body class="library-home living-ui">
   <a class="skip-link" href="#main">Skip to library</a>
   ${livingNav("scroll")}
@@ -390,7 +402,7 @@ const reader = `<!doctype html>
   <script defer src="../assets/js/spark-relations.js?v=20261122-1"></script>
   <script defer src="../assets/js/spark-presence.js?v=20261126-8"></script>
   <link rel="stylesheet" href="../assets/css/site-mobile.css?v=20261124-1">
-</head>
+${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Unsealed Library", "https://codexofreality.org/scroll/index.html"], ["Reading the Scroll", "https://codexofreality.org/scroll/reader.html"]])}</head>
 <body class="reader-page living-ui">
   <a class="skip-link" href="#reading">Skip to passage</a>
   ${livingNav("scroll")}
@@ -470,7 +482,7 @@ ${scripts.map(script => `  <script defer src="assets/${script}"></script>`).join
   <script defer src="../assets/js/spark-relations.js?v=20261122-1"></script>
   <script defer src="../assets/js/spark-presence.js?v=20261126-8"></script>
   <link rel="stylesheet" href="../assets/css/site-mobile.css?v=20261124-1">
-</head>
+${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Unsealed Library", "https://codexofreality.org/scroll/index.html"], [title, `https://codexofreality.org/scroll/${file}`]])}</head>
 <body class="tool-body ${bodyClass} living-ui">
   <a class="skip-link" href="#main">Skip to content</a>
   ${livingNav(current === "lexicon" ? "lexicon" : "scroll")}

@@ -1360,3 +1360,19 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
   .catalogue-list li{ grid-template-columns:64px 1fr; }
   .catalogue-list .row-thumb{ width:64px; height:48px; }
 }
+
+/* Organization pass (Dec 1, 2026) — the widths between phone and
+   desktop were the worst served, and one desktop rule was dead:
+   the compact rounds' unconditional catalogue columns (112px)
+   silently overrode the standing desktop rule (180px, above) by
+   cascade order. These rules stand last on purpose: the tablet
+   gets a goods grid between the phone's dense four-across and
+   the desktop's, and the desktop catalogue rule lives again.
+   Phone and desktop goods density are the Dec 1 compact design
+   and are untouched. */
+@media (min-width:561px) and (max-width:899px){
+  .goods-grid{ grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); }
+}
+@media (min-width:900px){
+  .catalogue-list{ grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); }
+}

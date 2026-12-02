@@ -1,5 +1,6 @@
 """Static HTML for the R2-02 Scripture reader (generated; never hand-edited)."""
 import html
+import json
 import re
 
 E = html.escape
@@ -14,6 +15,30 @@ def word_text(w):
     for typ, txt in w.get("a", []):
         t += txt
     return t
+
+
+def breadcrumb_ld(title, canonical_path):
+    """BreadcrumbList JSON-LD (metadata pass, Dec 1, 2026): Home, the
+    Scripture shelf, the page itself — derived from the same title and
+    canonical path the head already carries, so every generated page
+    names its place without a second source of truth."""
+    name = re.split(r"\s+—\s+|\s+·\s+", title)[0]
+    home = {"@type": "ListItem", "position": 1,
+            "item": {"@type": "WebPage", "@id": "https://codexofreality.org/", "name": "Codex of Reality"}}
+    crumbs = [home]
+    if canonical_path == "scripture/index.html":
+        crumbs.append({"@type": "ListItem", "position": 2,
+                       "item": {"@type": "WebPage", "@id": "https://codexofreality.org/scripture/index.html", "name": name}})
+    else:
+        crumbs.append({"@type": "ListItem", "position": 2,
+                       "item": {"@type": "WebPage", "@id": "https://codexofreality.org/scripture/index.html", "name": "Scripture"}})
+        if canonical_path.startswith("scripture/word-studies/") and canonical_path != "scripture/word-studies/index.html":
+            crumbs.append({"@type": "ListItem", "position": 3,
+                           "item": {"@type": "WebPage", "@id": "https://codexofreality.org/scripture/word-studies/index.html", "name": "Hebrew Word Studies"}})
+        crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1,
+                       "item": {"@type": "WebPage", "@id": f"https://codexofreality.org/{canonical_path}", "name": name}})
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": crumbs}
+    return '<script type="application/ld+json">\n' + json.dumps(data, indent=2, ensure_ascii=False) + "\n</script>\n"
 
 
 def head(title, desc, base, canonical_path, extra=""):
@@ -47,7 +72,7 @@ def head(title, desc, base, canonical_path, extra=""):
 <script defer src="{base}../assets/js/spark-companion.js?v=20261126-8"></script>
 <script defer src="{base}../assets/js/spark-presence.js?v=20261126-8"></script>
 {extra}<link rel="stylesheet" href="{base}../assets/css/site-mobile.css?v=20261124-1">
-</head>
+{breadcrumb_ld(title, canonical_path)}</head>
 """
 
 
