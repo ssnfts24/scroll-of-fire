@@ -1348,9 +1348,20 @@
      * refused whole here too — no balance is read from it,
      * no mirror is refreshed from it, nothing is written. */
 
-    function writeEmberMirror(storage, balance) {
+    /* The mirror also carries the checkpoint (Sphere
+     * Evolution Programme, Stage 2, fail-proofing P1-8): the
+     * count of ledger lines the balance stands on, written
+     * here — by the ledger's own writer, at banking time —
+     * and nowhere else. A reader trusts the mirrored balance
+     * only when the ledger's line count still matches it;
+     * otherwise the reader counts from the start. The mirror
+     * is not part of the record text and never travels. */
+    function writeEmberMirror(storage, balance, lines) {
       try {
-        if (storage) storage.setItem(EMBERS_MIRROR_KEY, JSON.stringify({ balance }));
+        if (!storage) return;
+        const mirror = { balance };
+        if (Number.isInteger(lines) && lines >= 0) mirror.lines = lines;
+        storage.setItem(EMBERS_MIRROR_KEY, JSON.stringify(mirror));
       } catch { /* the record still carries the truth */ }
     }
 
@@ -1364,7 +1375,7 @@
       const rec = parse(text, core);
       if (rec.sealState === "damaged") return { refused: true };
       const balance = emberBalance(rec.embers);
-      writeEmberMirror(storage, balance);
+      writeEmberMirror(storage, balance, (rec.embers || []).length);
       return { balance, debt: balance < 0 };
     }
 
@@ -1395,7 +1406,7 @@
         writeStored(storage, compose(standing, core));
       }
       const balance = emberBalance(standing.embers);
-      writeEmberMirror(storage, balance);
+      writeEmberMirror(storage, balance, (standing.embers || []).length);
       return { balance, debt: balance < 0, added: merged.length - before };
     }
 
@@ -1429,7 +1440,7 @@
       const raw = `s${day}-${tag}:${n}`;
       const balance = emberBalance(rec.embers);
       if ((rec.embers || []).includes(raw)) {
-        writeEmberMirror(storage, balance);
+        writeEmberMirror(storage, balance, (rec.embers || []).length);
         return { ok: true, balance, already: true };
       }
       if (balance < 0) return { ok: false, reason: "debt", balance };
@@ -1438,7 +1449,7 @@
         { ...rec, embers: unionEmbers(rec.embers, [raw]) }, core);
       writeStored(storage, compose(standing, core));
       const next = emberBalance(standing.embers);
-      writeEmberMirror(storage, next);
+      writeEmberMirror(storage, next, (standing.embers || []).length);
       return { ok: true, balance: next };
     }
 

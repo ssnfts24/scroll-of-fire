@@ -986,6 +986,51 @@
     document.head.appendChild(s);
   })();
 
+  // Accretion (Sphere Evolution Programme, Stage 2, Dec 2,
+  // 2026): witnessed days glow on the ring and stay lit,
+  // embers bank at the Hearth, and each completed year leaves
+  // a thread — all READ through the projection road from the
+  // keeper's own record; the Sphere stores nothing new, so a
+  // surface reset can never take the glow away. Built to the
+  // fail-proofed design (P1-7 to P1-10) as amended by the
+  // Visibility Doctrine: glow and bank at presence strength by
+  // default, full strength only for a faced day and in the
+  // Hearth's opened place. The mouth is a pure core
+  // (sphere-accretion-core.js); the layer writes nothing, and
+  // its four askings are answered through the answering
+  // room's Ask seat above. The Whole Record's own module
+  // rides along first, guarded: the Sphere page does not
+  // carry it standing (the Hearth centre loads it only when
+  // a door opens), and the bank is read through that module
+  // or not at all. Loaded the same way as the sign markers —
+  // a stylesheet and scripts, nothing else in this layer
+  // changes.
+  (() => {
+    if (document.querySelector("script[data-sphere-accretion]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-accretion.css?v=20261202-1";
+    css.setAttribute("data-sphere-accretion", "");
+    document.head.appendChild(css);
+    if (!document.querySelector('script[src*="spark-whole-record.js"]')) {
+      const whole = document.createElement("script");
+      whole.src = "assets/js/spark-whole-record.js?v=20261202-1";
+      whole.async = false;
+      whole.setAttribute("data-sphere-accretion", "");
+      document.head.appendChild(whole);
+    }
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-accretion-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-accretion", "");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-accretion.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-accretion", "");
+    document.head.appendChild(s);
+  })();
+
   // The kept Oracle readings on their days (Dec 1, 2026;
   // Aaron: "The Spark should remember it, so the Sphere should
   // remember it too"): a small silver marker stands on the

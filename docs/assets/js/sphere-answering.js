@@ -394,6 +394,18 @@
     var intent = Core.parseAsking(text);
     var day = openedDay();
     if (!intent) {
+      /* Stage 2's askings — the bank, the witness, the thread
+       * — are answered by the accretion layer from the same
+       * summary its glow is drawn from: one door, one truth.
+       * The Spark is the interface; there is no second Ask
+       * seat. */
+      var accretion = global.SphereAccretion;
+      var accretionAnswer = accretion && typeof accretion.ask === "function"
+        ? accretion.ask(text) : null;
+      if (accretionAnswer && Array.isArray(accretionAnswer.lines) && accretionAnswer.lines.length) {
+        renderAnswer(accretionAnswer);
+        return Promise.resolve();
+      }
       renderLines(["I answer from this day's record. Ask me “what happened here?”, “has this happened before?”, or “what happened this Moon?”"]);
       return Promise.resolve();
     }

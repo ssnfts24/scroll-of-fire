@@ -1,0 +1,126 @@
+/*
+ * sphere-accretion.css — Accretion's dress.
+ *
+ * The Visibility Doctrine worn plainly: the witnessed days'
+ * glow and the year's thread stand at PRESENCE strength (a
+ * third of full drawing) while the Sphere is simply being
+ * looked at. The glow of the day that stands faced and opened
+ * stands at FULL strength. The bank's words stand quiet in
+ * the Day Desk's room, and stand at full strength only in the
+ * Hearth's own opened place (html.hearth-centre-active, the
+ * signal the Hearth centre itself publishes).
+ *
+ * The glow layer sits under the sign markers (their z-index
+ * is 9) and the Hearth centre (6): a soft wash behind the
+ * day's number, never a cover over the keeper's marks.
+ */
+
+.sphere-accretion-glow-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.sphere-accretion-glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  /* Presence strength: a third of the drawing. */
+  opacity: 0.34;
+  background: radial-gradient(circle,
+    rgba(232, 194, 104, 0.85) 0%,
+    rgba(232, 194, 104, 0.38) 42%,
+    rgba(232, 194, 104, 0) 72%);
+  animation: sphere-accretion-breath 7s ease-in-out infinite;
+}
+
+/* The faced day at full strength: the one bright witness. */
+.sphere-accretion-glow.is-open {
+  opacity: 1;
+  background: radial-gradient(circle,
+    rgba(246, 220, 150, 0.95) 0%,
+    rgba(232, 194, 104, 0.55) 45%,
+    rgba(232, 194, 104, 0) 75%);
+}
+
+@keyframes sphere-accretion-breath {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere-accretion-glow { animation: none; }
+}
+
+.sphere-accretion-thread {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.sphere-accretion-thread path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* The open year's thread: a lighter hand, still growing. */
+.sphere-accretion-thread-growing {
+  stroke: rgba(232, 194, 104, 0.42);
+  stroke-width: 1.4;
+  stroke-dasharray: 5 4;
+}
+
+/* A folded year's thread: the full hand, standing. */
+.sphere-accretion-thread-full {
+  stroke: rgba(232, 194, 104, 0.6);
+  stroke-width: 1.8;
+}
+
+/* ── the bank, in the Day Desk's room ──────────────────── */
+
+.sphere-accretion-bank {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(243, 231, 211, 0.16);
+}
+
+.sphere-accretion-bank-heading {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* Presence strength for words: the quieter line. */
+.sphere-accretion-bank-line {
+  margin: 0 0 0.3rem;
+  font-size: 0.9em;
+  opacity: 0.72;
+}
+
+.sphere-accretion-bank-line:last-child {
+  margin-bottom: 0;
+}
+
+.sphere-accretion-bank-line.is-balance {
+  font-size: 1em;
+  opacity: 0.88;
+}
+
+/* Full strength in the Hearth's own opened place. */
+html.hearth-centre-active .sphere-accretion-bank-line {
+  opacity: 1;
+}
+
+html.hearth-centre-active .sphere-accretion-bank-line.is-balance {
+  color: #e8c268;
+}
