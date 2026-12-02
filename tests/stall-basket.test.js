@@ -58,6 +58,13 @@ const pageSource = fs.readFileSync(
  * Stage C) — the harness loads it the same way. */
 const coreSource = fs.readFileSync(
   new URL("../docs/assets/js/spark-goods-shelf-core.js", import.meta.url), "utf8");
+/* The Whole Record port and the companion core — loaded by
+ * the Ember-ledger page proofs (opts.withLedger), the same
+ * modules companions.html itself loads. */
+const companionSource = fs.readFileSync(
+  new URL("../docs/assets/js/spark-companion.js", import.meta.url), "utf8");
+const wholeSource = fs.readFileSync(
+  new URL("../docs/assets/js/spark-whole-record.js", import.meta.url), "utf8");
 
 const SECRET = "sk_test_double";
 const WHSEC = "whsec_test_double";
@@ -380,6 +387,12 @@ async function runStall(opts) {
   const sandbox = { console, URLSearchParams, fetch, document, window };
   vm.runInNewContext(coreSource, sandbox);
   window.SparkGoodsShelfCore = sandbox.SparkGoodsShelfCore;
+  if (opts.withLedger) {
+    vm.runInNewContext(companionSource, sandbox);
+    window.SparkCompanion = sandbox.SparkCompanion;
+    vm.runInNewContext(wholeSource, sandbox);
+    window.SparkWholeRecord = sandbox.SparkWholeRecord;
+  }
   vm.runInNewContext(pageSource, sandbox);
   for (let i = 0; i < 30; i++) await new Promise((r) => setTimeout(r, 0));
 
@@ -411,7 +424,7 @@ test("page: every card stands in its buy state", async () => {
   ]));
   const { buyRow, words } = await runStall({ local });
   assert.match(words(buyRow(pocket.id)), /Add to basket — \$2/);
-  assert.match(words(buyRow(pocket.id)), /Add to basket — 20 Embers/,
+  assert.match(words(buyRow(pocket.id)), /Add to basket — 18 Embers/,
     "a good priced in Embers offers the Ember add too");
   assert.match(words(buyRow(keeperBand.id)), /Add to basket — \$7/);
   assert.match(buyRow(heirloom.id).innerHTML, /Yours — written in your Spark's record/);
@@ -444,13 +457,13 @@ test("page: basket totals across several goods, in both currencies", async () =>
     { id: keeperBand.id, currency: "usd" },
     { id: heirloom.id, currency: "usd" },
   ]);
-  assert.match(bar.innerHTML, /Basket<\/strong> — 3 goods · \$26 · 20 Embers/);
-  assert.match(bar.innerHTML, /Buy the basket — \$26 · 20 Embers/,
+  assert.match(bar.innerHTML, /Basket<\/strong> — 3 goods · \$26 · 18 Embers/);
+  assert.match(bar.innerHTML, /Buy the basket — \$26 · 18 Embers/,
     "the one buy button names both tallies");
   assert.match(buyRow(keeperBand.id).innerHTML, /In your basket — \$7/);
   /* remove one, and the totals answer */
   click({ "data-remove": keeperBand.id });
-  assert.match(bar.innerHTML, /2 goods · \$19 · 20 Embers/);
+  assert.match(bar.innerHTML, /2 goods · \$19 · 18 Embers/);
   assert.match(words(buyRow(keeperBand.id)), /Add to basket — \$7/);
 });
 
@@ -468,7 +481,7 @@ test("page: an Ember shortfall refuses the tap plainly and nothing moves", async
   click({ "data-add": pocket.id, "data-cur": "embers" });
   click({ "data-buy-basket": "" });
   assert.match(bar.innerHTML, /cannot be bought yet/);
-  assert.match(bar.innerHTML, /need 20 Embers, and your record holds 0/);
+  assert.match(bar.innerHTML, /need 18 Embers, and your record holds 0/);
   assert.equal(calls.checkout.length, 0, "no Stripe session was opened");
   assert.equal(local.getItem(SHELF_KEY), null, "nothing was written as owned");
   assert.deepEqual(readJson(local, BASKET_KEY),
@@ -490,8 +503,8 @@ test("page: Ember goods settle from the ledger at the tap — no Stripe", async 
     [pocket.id, "purchased", "Embers"],
     [keeperBand.id, "purchased", "Embers"],
   ]);
-  assert.equal(readJson(local, EMBERS_KEY).balance, 5,
-    "the ledger is debited by the tally, 20 + 75");
+  assert.equal(readJson(local, EMBERS_KEY).balance, 19,
+    "the ledger is debited by the tally, 18 + 63 (Aaron's ruled Ember prices, Dec 1, 2026)");
   assert.deepEqual(readJson(local, BASKET_KEY), []);
   assert.match(bar.innerHTML, /Paid in Embers — thank you/);
 });
@@ -507,7 +520,7 @@ test("page: a mixed basket settles its Embers and sends only the dollar goods to
   const shelf = readJson(local, SHELF_KEY);
   assert.deepEqual(shelf.map((e) => e.itemId), [pocket.id],
     "the Ember good is written at the tap");
-  assert.equal(readJson(local, EMBERS_KEY).balance, 30);
+  assert.equal(readJson(local, EMBERS_KEY).balance, 32);
   assert.equal(calls.checkout.length, 1, "one checkout for the dollar side");
   assert.deepEqual(calls.checkout[0].items, [heirloom.id],
     "the session carries the dollar goods only");
@@ -656,4 +669,77 @@ test("UPDATE GATE: the stall's writes land in the Whole Record as purchased, and
   assert.ok(text.includes("#S:"), "the written record carries its seal");
   assert.equal(parsed.sealState, "verified",
     "the sealed record the stall's writes fed verifies whole");
+});
+
+/* ================== the Ember ledger (Build 1) ==================
+ * The purse becomes real (Dec 1, 2026): the balance the stall
+ * settles against is computed from the Ember ledger inside
+ * the keeper's Whole Record; the sof.spark.embers.v1 key is
+ * its mirror. A settlement appends ONE spend event to the
+ * record and refreshes the mirror — and the basket's
+ * zero-balance words retire the moment a real credit stands. */
+
+const LEDGER_SEED = "spark1-8-217-1-iuebk69z";
+
+function ledgerStorage() {
+  const local = makeStorage();
+  const sparkRecord = Core.newRecord({
+    seed: LEDGER_SEED, name: "", civilDate: "2026-09-23",
+  });
+  local.setItem(Core.STORAGE_KEY, JSON.stringify(sparkRecord));
+  /* A real earned balance, the way the earning hooks write
+   * it: ten witnessed days = 30 Embers, sealed whole. */
+  const base = Whole.assembleSiteRecord({
+    core: Core, sparkRecord, shelfRaw: null, albumData: null,
+  });
+  const sealed = Whole.withSeal({
+    ...base,
+    embers: ["w1", "w2", "w3", "w4", "w5", "w6", "w7", "w8", "w9", "w10"],
+  }, Core);
+  local.setItem(Whole.RECORD_KEY, Whole.compose(sealed, Core));
+  return local;
+}
+
+test("page: the stall settles a real earned balance end-to-end — spend event in the record, mirror refreshed", async () => {
+  const local = ledgerStorage();
+  const { bar, click, calls } = await runStall({ local, withLedger: true });
+  /* the mirror did not stand before the stall read: the
+   * reconciler computed it from the record's ledger */
+  assert.equal(readJson(local, EMBERS_KEY).balance, 30,
+    "the mirror is refreshed from the record, not trusted");
+  click({ "data-add": pocket.id, "data-cur": "embers" });
+  click({ "data-basket-toggle": "" });
+  assert.match(bar.innerHTML, /Your record holds 30 Embers/,
+    "a real credit stands — the zero-balance words are gone");
+  click({ "data-buy-basket": "" });
+  assert.equal(calls.checkout.length, 0, "no Stripe for an Ember settlement");
+  const shelf = readJson(local, SHELF_KEY);
+  assert.deepEqual(shelf.map((e) => [e.itemId, e.obtained, e.paidWith]),
+    [[pocket.id, "purchased", "Embers"]]);
+  const rec = Whole.parse(local.getItem(Whole.RECORD_KEY), Core);
+  assert.equal(rec.sealState, "verified",
+    "the record stands sealed over the spend");
+  const spends = rec.embers.filter((e) => e.startsWith("s"));
+  assert.equal(spends.length, 1, "exactly one spend event was appended");
+  assert.match(spends[0], /^s\d{1,3}-[a-z0-9]{4,12}:18$/,
+    "the spend is the Pocket good's ruled Ember price, 18");
+  assert.equal(Whole.emberBalance(rec.embers), 12);
+  assert.equal(readJson(local, EMBERS_KEY).balance, 12,
+    "the mirror answers the computed balance after settlement");
+  assert.match(bar.innerHTML, /Paid in Embers — thank you/);
+});
+
+test("page: a damaged record refuses the settlement whole — nothing written, nothing spent", async () => {
+  const local = ledgerStorage();
+  const good = local.getItem(Whole.RECORD_KEY);
+  local.setItem(Whole.RECORD_KEY, good.replace("w10", "w11"));
+  const { bar, click, calls } = await runStall({ local, withLedger: true });
+  click({ "data-add": pocket.id, "data-cur": "embers" });
+  click({ "data-buy-basket": "" });
+  assert.equal(calls.checkout.length, 0);
+  assert.equal(local.getItem(SHELF_KEY), null,
+    "no good was written against a damaged record");
+  assert.equal(local.getItem(Whole.RECORD_KEY), good.replace("w10", "w11"),
+    "the damaged copy stands untouched");
+  assert.match(bar.innerHTML, /cannot be bought yet/);
 });

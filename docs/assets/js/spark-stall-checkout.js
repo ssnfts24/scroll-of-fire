@@ -66,15 +66,23 @@
  * never enters the Whole Record.
  *
  * THE EMBER LEDGER (sof.spark.embers.v1): Embers are
- * earned by living the days, never bought. No surface
- * yet pays Embers into a keeper's record, so this
- * script only ever READS the ledger and DEBITS it on
- * a settled Ember purchase — it never credits a
- * balance into being. A device whose record holds no
- * ledger holds no Embers, and the basket says so
- * plainly. When an earning surface is built, it
- * credits this same key and the stall settles against
- * it with no further change.
+ * earned by living the days, never bought. The truth
+ * of the purse is the Ember ledger inside the keeper's
+ * Whole Record (the "#E:" section — events, not a
+ * number; the Ember economy build, Dec 1, 2026, paper
+ * ember-economy-design-2026-11-29 §4). This key is
+ * kept as a MIRROR of that ledger's computed balance:
+ * the record module computes the balance and writes
+ * {balance} here, and this script refreshes the mirror
+ * from the record before it reads. A settled Ember
+ * purchase no longer debits the mirror directly — it
+ * appends a spend event to the record's ledger at
+ * settlement and refreshes the mirror from the new
+ * computed balance. The read path is unchanged. Where
+ * no Whole Record stands on this device yet, the
+ * mirror stands as it always did and settles as it
+ * always did. A device whose record holds no ledger
+ * holds no Embers, and the basket says so plainly.
  *
  * If the function cannot be reached at all (a mirror
  * of the site, a network failure), the page simply
@@ -197,8 +205,30 @@
     return null;
   }
 
-  /* ---- the Ember ledger: read and debit, never credit ---- */
+  /* ---- the Ember ledger: the record is the truth, this
+   * key its mirror. Reads refresh the mirror from the
+   * record first (the reconciler); a settlement appends a
+   * spend event to the record's ledger and refreshes the
+   * mirror — it never debits the mirror into being and
+   * never credits a balance into being. ---- */
+  function wholeRecord() {
+    return window.SparkWholeRecord || null;
+  }
+  function companionCore() {
+    return window.SparkCompanion || null;
+  }
+  function reconcileEmbers() {
+    var Whole = wholeRecord();
+    var Core = companionCore();
+    if (!Whole || !Core || typeof Whole.refreshEmberMirror !== "function") return;
+    try {
+      if (Whole.readStored(window.localStorage)) {
+        Whole.refreshEmberMirror(window.localStorage, Core);
+      }
+    } catch (e) { /* the mirror stands as it was */ }
+  }
   function emberBalance() {
+    reconcileEmbers();
     try {
       var raw = window.localStorage.getItem(EMBERS_KEY);
       var parsed = raw ? JSON.parse(raw) : null;
@@ -210,6 +240,26 @@
   }
   function debitEmbers(amount) {
     if (!(amount > 0)) return true;
+    /* Where the Whole Record stands, the debit is a spend
+     * EVENT appended to its ledger at settlement, and the
+     * mirror is refreshed from the computed balance. A
+     * damaged record, a purse in debt, or a shortfall
+     * refuses the debit whole — nothing is written. */
+    var Whole = wholeRecord();
+    var Core = companionCore();
+    if (Whole && Core && typeof Whole.appendEmberSpend === "function") {
+      try {
+        if (Whole.readStored(window.localStorage)) {
+          var tag = (Math.random().toString(36).slice(2, 8) +
+            Math.random().toString(36).slice(2, 6)).slice(0, 10);
+          var day = todayPattern().patternDay;
+          var spent = Whole.appendEmberSpend(window.localStorage, Core, amount, {
+            day: typeof day === "number" ? day : 0, tag: tag,
+          });
+          return !!(spent && spent.ok);
+        }
+      } catch (e) { return false; }
+    }
     var bal = emberBalance();
     if (amount > bal) return false;
     try {

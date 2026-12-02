@@ -34,6 +34,25 @@
  *         so the entry carries no identity of its own.
  *         No origin word stands here, ever: a friend's
  *         origin is earned by definition;
+ *   "#E:" the EMBER LEDGER (the Ember economy build,
+ *         Dec 1, 2026 — Aaron's adopted design, paper
+ *         ember-economy-design-2026-11-29 §4): a set of
+ *         earning and spending EVENTS, comma-joined in
+ *         canonical order (by day, then kind, then key).
+ *         The amount is implied by the kind: "w<day>" a
+ *         day witnessed +3; "c<day>" a day closed with
+ *         the Spark +2; "p<day>a/b" the day's paid
+ *         practices +3 each; "g<day>a/b/c" the day's paid
+ *         garden acts +1 each; "v<world>-<place>" a place
+ *         woken in the game +3, with a trailing "d" its
+ *         deep chain +1; "s<day>-<rand>:<n>" a settled
+ *         Ember spend of n; "y<year>:<sum>" a folded year
+ *         anchor. The balance is always the COMPUTED sum
+ *         of the events — never a stored number — and a
+ *         merge is set union on event identity, so the
+ *         same act can never be paid twice. Embers are
+ *         earned by living the days, never bought, and
+ *         never expire;
  *   "#V:" the VOICE profile, born of the Spark's seed;
  *   "#R:" the record's version mark ("2" for this shape);
  *   "#S:" the SEAL — a whole-record checksum (the checksum
@@ -360,7 +379,7 @@
 
     /* --------------------- the sections --------------------- */
 
-    const MARKS = ["#W:", "#G:", "#D:", "#C:", "#H:", "#V:", "#R:", "#S:", "#T:"];
+    const MARKS = ["#W:", "#G:", "#D:", "#C:", "#H:", "#V:", "#R:", "#S:", "#T:", "#E:"];
 
     function parseWardrobe(text) {
       const out = {};
@@ -541,6 +560,212 @@
         }
       }
       return out;
+    }
+
+    /* --------------------- the Ember ledger -----------------
+     * The purse, built the record's way: a set of facts that
+     * only ever grows (§4 of the design paper). An event's
+     * amount is implied by its kind, so events stay a few
+     * characters each. Earn events are deterministic — the
+     * same act on any surface mints the identical event —
+     * so a merge (set union on the event string itself) can
+     * never double-pay a day. Spend events carry a short
+     * device-minted random tag because two spends are never
+     * the same fact. The balance is the computed sum; debt
+     * is a computed, visible state, never a stored one. */
+    const EMBERS_MIRROR_KEY = "sof.spark.embers.v1";
+    const EMBER_DAY_MAX = 364;
+
+    function parseEmberEvent(raw) {
+      if (typeof raw !== "string") return null;
+      const s = raw.trim();
+      let m;
+      const dayOk = (d) => Number.isInteger(d) && d >= 1 && d <= EMBER_DAY_MAX;
+      if ((m = /^w(\d{1,3})$/.exec(s)) && dayOk(+m[1])) {
+        return { raw: s, kind: "w", day: +m[1], amount: 3 };
+      }
+      if ((m = /^c(\d{1,3})$/.exec(s)) && dayOk(+m[1])) {
+        return { raw: s, kind: "c", day: +m[1], amount: 2 };
+      }
+      if ((m = /^p(\d{1,3})([ab])$/.exec(s)) && dayOk(+m[1])) {
+        return { raw: s, kind: "p", day: +m[1], slot: m[2], amount: 3 };
+      }
+      if ((m = /^g(\d{1,3})([abc])$/.exec(s)) && dayOk(+m[1])) {
+        return { raw: s, kind: "g", day: +m[1], slot: m[2], amount: 1 };
+      }
+      if ((m = /^v(\d{1,4})-(\d{1,4})(d?)$/.exec(s))) {
+        const deep = m[3] === "d";
+        return { raw: s, kind: "v", world: +m[1], place: +m[2], deep, amount: deep ? 1 : 3 };
+      }
+      if ((m = /^s(\d{1,3})-([a-z0-9]{4,12}):(\d{1,6})$/.exec(s)) &&
+          +m[1] >= 0 && +m[1] <= EMBER_DAY_MAX && +m[3] >= 1) {
+        return { raw: s, kind: "s", day: +m[1], tag: m[2], amount: -(+m[3]) };
+      }
+      if ((m = /^y(\d{1,4}):(-?\d{1,9})$/.exec(s))) {
+        return { raw: s, kind: "y", year: +m[1], amount: +m[2] };
+      }
+      return null;
+    }
+
+    /* The canonical order (§4): by day, then kind, then key.
+     * Year anchors carry no day and stand first; game events
+     * carry no day either and stand after the day's events,
+     * by world then place; the raw string is the final key,
+     * so every port emits byte-identical text from the same
+     * set. */
+    function emberSortKey(ev) {
+      const dayKey = ev.kind === "y" ? -1
+        : ev.kind === "v" ? 10000 + ev.world * 10000 + ev.place
+        : ev.day;
+      return [dayKey, ev.kind, ev.raw];
+    }
+
+    function sortEmberEvents(events) {
+      return [...events].sort((a, b) => {
+        const ka = emberSortKey(a), kb = emberSortKey(b);
+        if (ka[0] !== kb[0]) return ka[0] - kb[0];
+        if (ka[1] !== kb[1]) return ka[1] < kb[1] ? -1 : 1;
+        return ka[2] < kb[2] ? -1 : ka[2] > kb[2] ? 1 : 0;
+      });
+    }
+
+    /* Read a ledger section: valid events only, deduped on
+     * identity, in canonical order. A malformed entry drops
+     * like any junk in the record — but the seal still covers
+     * the section as written, so tampering with a sealed
+     * record is refused whole at the seal, long before any
+     * balance is read from it here. */
+    function parseEmbers(text) {
+      const byRaw = new Map();
+      if (typeof text === "string") {
+        for (const part of text.split(",")) {
+          const ev = parseEmberEvent(part);
+          if (ev && !byRaw.has(ev.raw)) byRaw.set(ev.raw, ev);
+        }
+      }
+      return sortEmberEvents([...byRaw.values()]).map((ev) => ev.raw);
+    }
+
+    function encodeEmbers(events) {
+      return parseEmbers(Array.isArray(events) ? events.join(",") : "").join(",");
+    }
+
+    /* The computed balance. Year-fold (§4): when a year
+     * anchor stands, day-keyed events are superseded on
+     * read — still carried, never counted twice; the
+     * anchor holds the year's net, spends included. Game
+     * events are world-keyed, not day-keyed, and count
+     * alongside the anchors. */
+    function emberBalance(events) {
+      const parsed = (Array.isArray(events) ? events : [])
+        .map(parseEmberEvent).filter(Boolean);
+      const anchors = parsed.filter((ev) => ev.kind === "y");
+      let total = 0;
+      if (anchors.length) {
+        for (const ev of parsed) {
+          if (ev.kind === "y" || ev.kind === "v") total += ev.amount;
+        }
+        return total;
+      }
+      for (const ev of parsed) total += ev.amount;
+      return total;
+    }
+
+    function unionEmbers(standing, incoming) {
+      return parseEmbers([...(standing || []), ...(incoming || [])].join(","));
+    }
+
+    /* The earning derivation: the acts the record already
+     * keeps, turned into the events they pay. Pure over its
+     * inputs — the same kept acts derive the same events on
+     * every surface, which is what makes the payment
+     * once-only by construction. acts: {
+     *   daysSeen: [patternDay…]        → w, +3, once per day
+     *   closedDays: [patternDay…]      → c, +2, once per day
+     *   practiceByDay: {day: sessions} → p slots a/b, +3
+     *   gardenByDay: {day: acts}       → g slots a/b/c, +1
+     * } Days are Pattern days 1–364, the days the record
+     * itself counts: an intercalary day (Day Out of Time,
+     * Deep Time) carries no Pattern day number and the
+     * record keeps no witnessed day for it, so it mints no
+     * event — whatever the record counts as a witnessed
+     * day pays as one, and nothing else pays. */
+    function emberEventsFromActs(acts) {
+      const out = [];
+      const a = acts || {};
+      const seen = new Set();
+      for (const d of Array.isArray(a.daysSeen) ? a.daysSeen : []) {
+        if (Number.isInteger(d) && d >= 1 && d <= EMBER_DAY_MAX && !seen.has(d)) {
+          seen.add(d);
+          out.push(`w${d}`);
+        }
+      }
+      const closed = new Set();
+      for (const d of Array.isArray(a.closedDays) ? a.closedDays : []) {
+        if (Number.isInteger(d) && d >= 1 && d <= EMBER_DAY_MAX && !closed.has(d)) {
+          closed.add(d);
+          out.push(`c${d}`);
+        }
+      }
+      const slotsFor = (byDay, slots, prefix) => {
+        for (const [dayText, count] of Object.entries(byDay || {})) {
+          const day = Number(dayText);
+          if (!Number.isInteger(day) || day < 1 || day > EMBER_DAY_MAX) continue;
+          const n = Math.max(0, Math.min(slots.length, Math.floor(Number(count) || 0)));
+          for (let i = 0; i < n; i++) out.push(`${prefix}${day}${slots[i]}`);
+        }
+      };
+      slotsFor(a.practiceByDay, ["a", "b"], "p");
+      slotsFor(a.gardenByDay, ["a", "b", "c"], "g");
+      return parseEmbers(out.join(","));
+    }
+
+    /* The acts a Spark record itself keeps: the witnessed
+     * days (daysSeen) and the closed days (the inhabitant's
+     * care-act life lines, kind "close-day", ref
+     * "pattern-day:<N>"). */
+    function emberActsFromSparkRecord(record) {
+      const closedDays = [];
+      const lines = record && Array.isArray(record.lifeLines) ? record.lifeLines : [];
+      for (const l of lines) {
+        if (!l || l.line !== "care-act" || l.kind !== "close-day") continue;
+        const m = /^pattern-day:(\d{1,3})$/.exec(String(l.ref || ""));
+        if (m) closedDays.push(+m[1]);
+      }
+      return {
+        daysSeen: record && Array.isArray(record.daysSeen) ? record.daysSeen : [],
+        closedDays,
+        practiceByDay: {},
+        gardenByDay: {}
+      };
+    }
+
+    /* Gather every act the ledger pays on, from the Spark
+     * record and the Life Atlas: practice sessions (subtype
+     * "practice-session") and the garden's Witness acts
+     * (subtype "garden-witness" — the Pattern Garden's own
+     * record-kept tending act; its header: "Tending is
+     * witnessing"), counted per Pattern day. An Atlas record
+     * with no Pattern day cannot be keyed, so it cannot be
+     * paid — the ledger pays keyed acts only. */
+    async function gatherEmberActs(rootObj, sparkRecord) {
+      const acts = emberActsFromSparkRecord(sparkRecord);
+      try {
+        const repo = rootObj && rootObj.CodexLifeAtlasRepository;
+        if (!repo || typeof repo.query !== "function") return acts;
+        const count = async (subtype, target) => {
+          const rows = await repo.query({ subtype });
+          for (const s of Array.isArray(rows) ? rows : []) {
+            const day = s && s.temporal && s.temporal.patternDay;
+            if (Number.isInteger(day) && day >= 1 && day <= EMBER_DAY_MAX) {
+              target[day] = (target[day] || 0) + 1;
+            }
+          }
+        };
+        await count("practice-session", acts.practiceByDay);
+        await count("garden-witness", acts.gardenByDay);
+      } catch { /* the record's own acts still stand */ }
+      return acts;
     }
 
     /* ----------------------- the cradles -------------------
@@ -724,6 +949,7 @@
         cards: parseCards(sec[3] || ""),
         honours: parseHonours(sec[4] || ""),
         team: parseTeam(sec[8] || ""),
+        embers: parseEmbers(sec[9] || ""),
         voice: voiceProfile ? voiceEncode(voiceProfile) : null,
         voiceProfile,
         versionMark: sec[6] == null || !sec[6].trim() ? null : sec[6].trim(),
@@ -759,16 +985,18 @@
       const dr = encodeDress(rec.dress);
       const cd = encodeCards(rec.cards);
       const hn = encodeHonours(rec.honours);
+      const eb = encodeEmbers(rec.embers);
       const tm = encodeTeam(rec.team);
       const vp = rec.voice ? voiceParse(rec.voice) : null;
       const vc = vp ? voiceEncode(vp) : "";
-      const v2 = Boolean(cd || hn || tm || vc || rec.versionMark);
+      const v2 = Boolean(cd || hn || tm || vc || eb || rec.versionMark);
       let body = "";
       if (w) body += "#W:" + w;
       if (g) body += "#G:" + g;
       if (dr) body += "#D:" + dr;
       if (cd) body += "#C:" + cd;
       if (hn) body += "#H:" + hn;
+      if (eb) body += "#E:" + eb;
       if (tm) body += "#T:" + tm;
       if (vc) body += "#V:" + vc;
       if (v2) body += "#R:" + (rec.versionMark || RECORD_VERSION);
@@ -845,6 +1073,11 @@
        * a friend standing on either side stands in the
        * result, and a roster never shrinks in a merge. */
       const team = unionTeam(standing.team, incoming.team);
+      /* The purse unions on event identity — set union,
+       * additions only: the same act arriving from two
+       * surfaces is one event, paid once, and a spend
+       * standing on either side stands in the result. */
+      const embers = unionEmbers(standing.embers, incoming.embers);
       const preserved = [...(standing.preserved || [])];
       for (const p of incoming.preserved || []) {
         if (!preserved.includes(p)) preserved.push(p);
@@ -853,7 +1086,7 @@
        * its result, whatever either side carried before. */
       return withSeal({
         passportCode: incoming.passportCode || standing.passportCode,
-        wardrobe, goods, dress, cards, honours, team,
+        wardrobe, goods, dress, cards, honours, team, embers,
         voice: incoming.voice || standing.voice,
         voiceProfile: (incoming.voice ? voiceParse(incoming.voice) : null) ||
           standing.voiceProfile || null,
@@ -885,6 +1118,10 @@
       }
       if ((rec.team || []).length) {
         parts.push(rec.team.length === 1 ? "1 friend aboard" : `${rec.team.length} friends aboard`);
+      }
+      if ((rec.embers || []).length) {
+        const bal = emberBalance(rec.embers);
+        parts.push(bal < 0 ? "a purse in debt" : `${bal} Ember${bal === 1 ? "" : "s"} in its purse`);
       }
       if (Object.keys(rec.wardrobe || {}).length) parts.push("its wardrobe");
       if (rec.voice) parts.push("its own voice");
@@ -935,6 +1172,14 @@
       if ((rec.team || []).length) {
         out.push("THE CREW");
         for (const m of rec.team) out.push(crewLine(m, parsed ? parsed.seed : null));
+      }
+      if ((rec.embers || []).length) {
+        out.push("EMBERS");
+        const balance = emberBalance(rec.embers);
+        out.push(balance < 0
+          ? `The purse stands ${-balance} Ember${balance === -1 ? "" : "s"} in debt — ` +
+            "goods already delivered are never taken back; new Ember spends wait until earnings refill the purse"
+          : `${balance} Ember${balance === 1 ? "" : "s"} in the purse — earned by living the days, never bought`);
       }
       const slots = SLOTS.filter((s) => rec.wardrobe && rec.wardrobe[s]);
       if (slots.length) {
@@ -1021,6 +1266,7 @@
         cards: cardsFromAlbum(albumData, sparkRecord.seed),
         honours: [],
         team: [],
+        embers: [],
         voice: profile ? voiceEncode(profile) : null,
         voiceProfile: profile,
         versionMark: RECORD_VERSION,
@@ -1093,6 +1339,109 @@
       return sealed;
     }
 
+    /* ---------------- the Ember purse, storage side ---------
+     * The stall's key (sof.spark.embers.v1) is superseded as
+     * the truth and kept as a mirror (§4): the ledger in the
+     * Whole Record is the truth, and these doors compute the
+     * balance from it and mirror {balance} into the key the
+     * stall already reads. A damaged sealed record is
+     * refused whole here too — no balance is read from it,
+     * no mirror is refreshed from it, nothing is written. */
+
+    function writeEmberMirror(storage, balance) {
+      try {
+        if (storage) storage.setItem(EMBERS_MIRROR_KEY, JSON.stringify({ balance }));
+      } catch { /* the record still carries the truth */ }
+    }
+
+    /* Recompute the balance from the stored record's ledger
+     * and refresh the mirror. Returns { balance, debt } —
+     * or { refused: true } when the stored record's seal is
+     * damaged, or null when no record stands. */
+    function refreshEmberMirror(storage, core) {
+      const text = readStored(storage);
+      if (!text) return null;
+      const rec = parse(text, core);
+      if (rec.sealState === "damaged") return { refused: true };
+      const balance = emberBalance(rec.embers);
+      writeEmberMirror(storage, balance);
+      return { balance, debt: balance < 0 };
+    }
+
+    /* The earning hook, storage side: union the events the
+     * keeper's kept acts derive into the stored record's
+     * ledger, reseal, write, and refresh the mirror. A
+     * record that does not stand yet is first assembled
+     * from the site's own sources (refreshStored); a Spark
+     * with no record here earns nothing yet — the purse
+     * lives in the record, nowhere else. */
+    function syncEmberLedger(storage, core, acts) {
+      let text = readStored(storage);
+      let rec = text ? parse(text, core) : null;
+      if (rec && rec.sealState === "damaged") return { refused: true };
+      if (!rec) {
+        rec = refreshStored(storage, core);
+        if (!rec) return null;
+        text = readStored(storage);
+        rec = text ? parse(text, core) : rec;
+        if (rec && rec.sealState === "damaged") return { refused: true };
+      }
+      const derived = emberEventsFromActs(acts);
+      const before = (rec.embers || []).length;
+      const merged = unionEmbers(rec.embers, derived);
+      let standing = rec;
+      if (merged.length !== before) {
+        standing = withSeal({ ...rec, embers: merged }, core);
+        writeStored(storage, compose(standing, core));
+      }
+      const balance = emberBalance(standing.embers);
+      writeEmberMirror(storage, balance);
+      return { balance, debt: balance < 0, added: merged.length - before };
+    }
+
+    /* The stall's settlement door: append ONE spend event
+     * to the stored record's ledger and refresh the mirror.
+     * Refusals, all before any write: no record stands
+     * (no-record), the record's seal is damaged (damaged),
+     * the purse stands in debt (debt), or the balance
+     * cannot cover the spend (shortfall). Goods already
+     * delivered are never taken back — a refusal here only
+     * ever stops a NEW spend. The same day+tag+amount event
+     * already standing counts as appended (a redelivered
+     * settlement never spends twice). */
+    function appendEmberSpend(storage, core, amount, opts) {
+      const n = Math.floor(Number(amount) || 0);
+      if (!(n >= 1)) return { ok: false, reason: "amount" };
+      const o = opts || {};
+      const day = Number.isInteger(o.day) && o.day >= 0 && o.day <= EMBER_DAY_MAX ? o.day : 0;
+      const tag = typeof o.tag === "string" && /^[a-z0-9]{4,12}$/.test(o.tag) ? o.tag : null;
+      if (!tag) return { ok: false, reason: "tag" };
+      let text = readStored(storage);
+      let rec = text ? parse(text, core) : null;
+      if (rec && rec.sealState === "damaged") return { ok: false, reason: "damaged" };
+      if (!rec) {
+        rec = refreshStored(storage, core);
+        if (!rec) return { ok: false, reason: "no-record" };
+        text = readStored(storage);
+        rec = text ? parse(text, core) : rec;
+        if (rec && rec.sealState === "damaged") return { ok: false, reason: "damaged" };
+      }
+      const raw = `s${day}-${tag}:${n}`;
+      const balance = emberBalance(rec.embers);
+      if ((rec.embers || []).includes(raw)) {
+        writeEmberMirror(storage, balance);
+        return { ok: true, balance, already: true };
+      }
+      if (balance < 0) return { ok: false, reason: "debt", balance };
+      if (n > balance) return { ok: false, reason: "shortfall", balance };
+      const standing = withSeal(
+        { ...rec, embers: unionEmbers(rec.embers, [raw]) }, core);
+      writeStored(storage, compose(standing, core));
+      const next = emberBalance(standing.embers);
+      writeEmberMirror(storage, next);
+      return { ok: true, balance: next };
+    }
+
     /* The Link's receiving road, storage side: parse the
      * incoming code and say plainly what it carries. NOTHING
      * is written here — the keeper's "Yes, bring everything"
@@ -1113,6 +1462,7 @@
       const readable = incoming.passportCode ||
         Object.keys(incoming.goods).length || Object.keys(incoming.cards).length ||
         incoming.honours.length || (incoming.team || []).length ||
+        (incoming.embers || []).length ||
         Object.keys(incoming.wardrobe).length ||
         incoming.voice || incoming.preserved.length;
       let summary = linkSummary(incoming, core);
@@ -1225,6 +1575,18 @@
       parseTeam,
       encodeTeam,
       unionTeam,
+      EMBERS_MIRROR_KEY,
+      parseEmberEvent,
+      parseEmbers,
+      encodeEmbers,
+      emberBalance,
+      unionEmbers,
+      emberEventsFromActs,
+      emberActsFromSparkRecord,
+      gatherEmberActs,
+      refreshEmberMirror,
+      syncEmberLedger,
+      appendEmberSpend,
       deriveMate,
       crewLine,
       mateTitle,

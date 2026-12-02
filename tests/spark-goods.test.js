@@ -52,7 +52,11 @@ test("every item is a real catalogue entry", () => {
 
 test("band prices are the set bands; Heirloom carries no Embers price", () => {
   const price = { Pocket: 2, Keeper: 7, Heirloom: 19 };
-  const embers = { Pocket: 20, Keeper: 75, Heirloom: null };
+  /* Ember prices as Aaron ruled them Dec 1, 2026 (the Ember
+   * economy paper §3): parity 10 Embers to the dollar, Ember
+   * payment a tenth under — Pocket 18, Keeper 63. Dollar
+   * prices untouched; Heirloom carries no Embers price. */
+  const embers = { Pocket: 18, Keeper: 63, Heirloom: null };
   for (const it of items) {
     if (!it.band) continue; // earned-only
     assert.strictEqual(it.price, price[it.band], it.name);
