@@ -1907,25 +1907,25 @@
     },
     {
       "path": "docs/assets/img/shop/calendar-preview/cover.png",
-      "sha256": "19d0f8a6be6c9db052f38aa349f32182472263fdff965f5772697d095d3b0eb4",
+      "sha256": "c7e2e2ebe6c17007a2aba00fb50af1a8cbe1b966d31293b32c436d3eafa1790c",
       "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/cover.png",
       "status": "operational"
     },
     {
-      "path": "docs/assets/img/shop/calendar-preview/moon-spread-a.png",
-      "sha256": "b984804b09530e7ec409d4cec79f0fc2b54fdf6367dd4012dc14bb3dbdc5bdae",
-      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-spread-a.png",
+      "path": "docs/assets/img/shop/calendar-preview/moon-3-page.png",
+      "sha256": "d49a1617c3be0ee3d5c802a172758c8b838a56cff2f1faf5100d0e7003acdac9",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-3-page.png",
       "status": "operational"
     },
     {
-      "path": "docs/assets/img/shop/calendar-preview/moon-spread-b.png",
-      "sha256": "8a25ce2e4165c23b030be174e1f84ac223490f68d8057dac2e3b3086833725b8",
-      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-spread-b.png",
+      "path": "docs/assets/img/shop/calendar-preview/moon-9-page.png",
+      "sha256": "de9e61ee9cae195f4145b6204b5fa616fdaff57e362bfc07a257d2a01ad6805e",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/moon-9-page.png",
       "status": "operational"
     },
     {
       "path": "docs/assets/img/shop/calendar-preview/year-at-a-glance.png",
-      "sha256": "e5578f4ffe3b9b812c7e8158d42f074cf00ff97544eba159f189fe58e5313e38",
+      "sha256": "b2b26f0e6509d6f6127b24ed75387e8c94effe8304798cb2ecb1e728f7d7f845",
       "publicUrl": "https://codexofreality.org/assets/img/shop/calendar-preview/year-at-a-glance.png",
       "status": "operational"
     },
@@ -4709,7 +4709,7 @@
     },
     {
       "path": "docs/assets/media/pattern-calendar-moon-9-sample.pdf",
-      "sha256": "f4a71de8fad6b567c5f63ca7ebb1f8d06ff077a0ffd8ab5b52cddde442f556fe",
+      "sha256": "dc95f2366cf1756d9e8b98bb19e9221b64b39fc08e606e77868dcd0ad9d4945f",
       "publicUrl": "https://codexofreality.org/assets/media/pattern-calendar-moon-9-sample.pdf",
       "status": "operational"
     },
@@ -5273,13 +5273,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "0905c7a6a2d36dcc724e7322ff404cfced711c971657aa49214b111f65f21b15",
+      "sha256": "d2aa6c07aba7850f8229b0d9541ac98893922c1aad46e41eae5a2d7dc0752cde",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "210d3694f2d4cdc1c6108b00ba2fbabe39948c41023358d79df025a6511f5996",
+      "sha256": "79c9d4d94ae5b42c95c10e965dcdf7eb65ea5a466ebb5f87842b9c2c9f165160",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -11999,7 +11999,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "a3fa4a02770919966fe2b09d08f021e84e2cd78f2de01fe500fef0a92210b3ca",
+      "sha256": "2c155a9e0cbfa429d5f16c5ae6568474e43b6100d910a93a827cdfbb31414aee",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
