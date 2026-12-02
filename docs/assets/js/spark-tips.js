@@ -306,11 +306,28 @@
     }
 
     function speakTip(text) {
+      // A tip is the Spark speaking (Dec 1, 2026): the device
+      // voice shaped by the seed-born voice profile — rate
+      // from pacePct, pitch from ratePct, the Whole Record's
+      // own derivation — never the bare default voice.
       try {
         const synth = window.speechSynthesis;
         if (!synth) return;
         synth.cancel();
-        synth.speak(new SpeechSynthesisUtterance(text));
+        const utter = new SpeechSynthesisUtterance(text);
+        try {
+          const raw = window.localStorage.getItem("sof.spark.v1");
+          const rec = raw ? JSON.parse(raw) : null;
+          const Whole = window.SparkWholeRecord;
+          const profile = rec && rec.seed && Whole
+              && typeof Whole.voiceForSeed === "function"
+            ? Whole.voiceForSeed(rec.seed, window.SparkCompanion) : null;
+          if (profile) {
+            utter.rate = (profile.pacePct || 100) / 100;
+            utter.pitch = Math.max(0.5, Math.min(2, (profile.ratePct || 100) / 100));
+          }
+        } catch { /* unshaped is the last resort */ }
+        synth.speak(utter);
       } catch { /* speech is an offering, never a requirement */ }
     }
 
