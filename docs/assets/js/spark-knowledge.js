@@ -102,7 +102,7 @@ window.SparkKnowledge = {
   {
    "path": "claims-atlas.html",
    "name": "Documentation Hub",
-   "about": "Documentation Hub: documented claims and facts — government, corporations, the Epstein record, Nikola Tesla, orphan trains, the Old World, and the Co…",
+   "about": "Documentation Hub: documented claims and facts (government, corporations, the Epstein record, Nikola Tesla, orphan trains, the Old World, and the Cod…",
    "domain": "Research"
   },
   {
@@ -197,7 +197,7 @@ window.SparkKnowledge = {
   {
    "path": "everything.html",
    "name": "Everything — One Door",
-   "about": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading — and the things still in the…",
+   "about": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading, and the things still in the…",
    "domain": "Observatory"
   },
   {
