@@ -1057,6 +1057,39 @@
     document.head.appendChild(s);
   })();
 
+  // Family Days on the ring (Sphere Evolution Programme,
+  // Stage 6, Dec 2, 2026): family birthdays and anniversaries
+  // stand lit on the faced year's ring, in their own colour,
+  // named in the day's opened place, answered and kept
+  // through the answering room's Ask seat. Built to the
+  // fail-proofed design (Part II, P2-1 to P2-5): no unasked
+  // surfacing of any kind, the near-day line only inside an
+  // opened day, Feb 29 kept honestly, retired entries kept
+  // whole. The mouth is a pure core
+  // (sphere-family-days-core.js); the layer reads and writes
+  // Life Atlas records in the family-day subtype on the
+  // day-notes road, and never touches the Whole Record.
+  // Loaded the same way as the sign markers — a stylesheet
+  // and scripts, nothing else in this layer changes.
+  (() => {
+    if (document.querySelector("script[data-sphere-family-days]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-family-days.css?v=20261202-1";
+    css.setAttribute("data-sphere-family-days", "");
+    document.head.appendChild(css);
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-family-days-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-family-days", "");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-family-days.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-family-days", "");
+    document.head.appendChild(s);
+  })();
+
   // The kept Oracle readings on their days (Dec 1, 2026;
   // Aaron: "The Spark should remember it, so the Sphere should
   // remember it too"): a small silver marker stands on the

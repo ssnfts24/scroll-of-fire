@@ -31,6 +31,16 @@
  * Record field. A day change clears the standing answer: an
  * answer belongs to the day it was read from, and carrying it
  * to another day would make it a false claim.
+ *
+ * Stage 6 (Part II) routing, added with the family days:
+ * the day answer's closing lines are gathered from the
+ * Part II layers standing (their open items), and an asking
+ * this core does not claim is offered first to the Part II
+ * keeping acts — each act is carried out by the layer that
+ * keeps that kind, through its own record road — then to
+ * the standing read consults (accretion, sky, family).
+ * This layer still writes nothing itself; it is the one
+ * door the acts and answers are reached through.
  */
 (function (global) {
   "use strict";
@@ -334,7 +344,49 @@
     dayLineEl.textContent = day ? Core.dayLine(day) : "";
   }
 
+  /* The Part II keeping acts, offered in stage order.
+   * Each layer's act() claims only its own kind's keeping
+   * sentences and returns an answer, or null. The first
+   * claim renders and ends the chain. A layer that throws
+   * claims nothing. */
+  function partIIAct(text) {
+    var layers = [global.SphereFamilyDays];
+    var chain = Promise.resolve(false);
+    layers.forEach(function (layer) {
+      chain = chain.then(function (acted) {
+        if (acted) return true;
+        if (!layer || typeof layer.act !== "function") return false;
+        return Promise.resolve(layer.act(text)).then(function (res) {
+          if (res && Array.isArray(res.lines) && res.lines.length) {
+            renderAnswer(res);
+            return true;
+          }
+          return false;
+        }).catch(function () { return false; });
+      });
+    });
+    return chain;
+  }
+
   /* ── the askings, carried out ──────────────────────────── */
+
+  /* The standing-open lines the Part II layers name for
+   * the opened day, gathered for the day answer's close
+   * (the core renders open items last, in its P1-2 shape):
+   * Stage 6's family days (whose day stands here, and the
+   * near-day line that lives only inside an opened day).
+   * Later Part II stages append their layers here. */
+  function partIIOpenItems(day) {
+    var items = [];
+    var family = global.SphereFamilyDays;
+    if (family && typeof family.openItemsFor === "function") {
+      try {
+        var found = family.openItemsFor(day);
+        if (Array.isArray(found)) items = items.concat(found);
+      } catch { /* one layer's silence is not another's */ }
+    }
+    return items;
+  }
 
   function dayAnswerInput(day, notesResult, showAll) {
     return {
@@ -345,7 +397,7 @@
       reads: { signs: signsModel.read, notes: notesResult.read },
       signsOnDevice: signsModel.all.length,
       repeatIndex: repeatIndex,
-      openItems: [],
+      openItems: partIIOpenItems(day),
       showAll: showAll === true
     };
   }
@@ -394,29 +446,47 @@
     var intent = Core.parseAsking(text);
     var day = openedDay();
     if (!intent) {
-      /* Stage 2's askings — the bank, the witness, the thread
-       * — are answered by the accretion layer from the same
-       * summary its glow is drawn from: one door, one truth.
-       * The Spark is the interface; there is no second Ask
-       * seat. */
-      var accretion = global.SphereAccretion;
-      var accretionAnswer = accretion && typeof accretion.ask === "function"
-        ? accretion.ask(text) : null;
-      if (accretionAnswer && Array.isArray(accretionAnswer.lines) && accretionAnswer.lines.length) {
-        renderAnswer(accretionAnswer);
-        return Promise.resolve();
-      }
-      /* Stage 3's asking — the Moon's phase over the opened
-       * day — is answered by the sky layer from the same
-       * reading its disc is drawn from. */
-      var sky = global.SphereSkyPhase;
-      var skyAnswer = sky && typeof sky.ask === "function" ? sky.ask(text) : null;
-      if (skyAnswer && Array.isArray(skyAnswer.lines) && skyAnswer.lines.length) {
-        renderAnswer(skyAnswer);
-        return Promise.resolve();
-      }
-      renderLines(["I answer from this day's record. Ask me “what happened here?”, “has this happened before?”, or “what happened this Moon?”"]);
-      return Promise.resolve();
+      /* The Part II keeping acts (Stage 6's family days
+       * first) claim their sentences before the read
+       * consults: a keeping sentence is an act, not a
+       * question, and it is carried out by the layer that
+       * keeps that kind, through this one door. */
+      return partIIAct(text).then(function (acted) {
+        if (acted) return;
+        /* Stage 2's askings — the bank, the witness, the thread
+         * — are answered by the accretion layer from the same
+         * summary its glow is drawn from: one door, one truth.
+         * The Spark is the interface; there is no second Ask
+         * seat. */
+        var accretion = global.SphereAccretion;
+        var accretionAnswer = accretion && typeof accretion.ask === "function"
+          ? accretion.ask(text) : null;
+        if (accretionAnswer && Array.isArray(accretionAnswer.lines) && accretionAnswer.lines.length) {
+          renderAnswer(accretionAnswer);
+          return;
+        }
+        /* Stage 3's asking — the Moon's phase over the opened
+         * day — is answered by the sky layer from the same
+         * reading its disc is drawn from. */
+        var sky = global.SphereSkyPhase;
+        var skyAnswer = sky && typeof sky.ask === "function" ? sky.ask(text) : null;
+        if (skyAnswer && Array.isArray(skyAnswer.lines) && skyAnswer.lines.length) {
+          renderAnswer(skyAnswer);
+          return;
+        }
+        /* Stage 6's askings — whose family day stands here,
+         * this Moon's family days, the kept list, the
+         * readability check — are answered by the family
+         * layer from the same model its lights are drawn
+         * from. */
+        var family = global.SphereFamilyDays;
+        var familyAnswer = family && typeof family.ask === "function" ? family.ask(text) : null;
+        if (familyAnswer && Array.isArray(familyAnswer.lines) && familyAnswer.lines.length) {
+          renderAnswer(familyAnswer);
+          return;
+        }
+        renderLines(["I answer from this day's record. Ask me “what happened here?”, “has this happened before?”, or “what happened this Moon?”"]);
+      });
     }
     if (!day && intent.kind !== "show-all" && intent.kind !== "read-all") {
       renderLines(["The Sphere has not named the opened day yet, so there is no day to answer for."]);
