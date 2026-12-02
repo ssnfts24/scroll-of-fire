@@ -150,6 +150,25 @@ test("pinch opens and closes the standing pair, once per gesture", () => {
   assert.equal(api.pinchDecision(0, 100, 1), null);
 });
 
+test("pinch route hands the gesture to the camera once the years have had their say (Dec 1, 2026)", () => {
+  // The years still act first, at the same thresholds as ever.
+  assert.equal(api.pinchRoute(100, 118, 1), "open");
+  assert.equal(api.pinchRoute(100, 85, 3), "close");
+  // Where no act can come of the gesture, the route is the camera's —
+  // the nulls above, named: a spread at standing 3, a close at
+  // standing 1. Before this route existed the bindings swallowed
+  // those gestures whole and pinch-in from the far view went
+  // nowhere (Aaron's tablet: "I'm unable to zoom all the way in").
+  assert.equal(api.pinchRoute(100, 118, 3), "camera", "already open — the spread travels on to the centre");
+  assert.equal(api.pinchRoute(100, 85, 1), "camera", "already closed — the close travels on out");
+  assert.equal(api.pinchRoute(100, 240, 3), "camera", "a full spread from the far view reaches the camera");
+  // Undecided gestures stay the years' a little longer.
+  assert.equal(api.pinchRoute(100, 100, 1), null);
+  assert.equal(api.pinchRoute(100, 110, 3), null, "a small spread has decided nothing yet");
+  assert.equal(api.pinchRoute(100, 92, 1), null, "a small close has decided nothing yet");
+  assert.equal(api.pinchRoute(0, 100, 1), null);
+});
+
 test("the low tier sheds Moon plates first, then thins days to anchors", () => {
   assert.deepEqual({ ...api.shedForTier("low") }, { arcs: false, anchorDays: true });
   assert.deepEqual({ ...api.shedForTier("high") }, { arcs: true, anchorDays: false });
