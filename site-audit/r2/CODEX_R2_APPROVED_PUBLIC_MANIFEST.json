@@ -5,7 +5,7 @@
   "approved": [
     {
       "path": "docs/13-moon-whitepaper.html",
-      "sha256": "6b1b0201bbcb6e9c54893cb13867f3aefb46c7cad8e26482f5da7cadaf51aec9",
+      "sha256": "b7680943493f25a14d36a39154969f9bfbe3b64e1932b56fa080f90b781abe13",
       "publicUrl": "https://codexofreality.org/13-moon-whitepaper.html",
       "status": "operational"
     },
@@ -29,7 +29,7 @@
     },
     {
       "path": "docs/account.html",
-      "sha256": "7b454ca4b649d7dac35efe0b739c1cdc6a59928acf6214c3717b4b7bf7148340",
+      "sha256": "fb280f562d1f649c4bcd03bbde775ebc492e49390c658fdde2909c586fe9e6f4",
       "publicUrl": "https://codexofreality.org/account.html",
       "status": "operational"
     },
@@ -47,7 +47,7 @@
     },
     {
       "path": "docs/alignment-ledger.html",
-      "sha256": "22a3fdcba2d2f93550c5d80c29128d0fe1489136cc0782bc0f2b69c91c5cbfbb",
+      "sha256": "2568f78abf89eb8fd10827ed7951519533d79fec0a7ab2c8c467dbd001110ba2",
       "publicUrl": "https://codexofreality.org/alignment-ledger.html",
       "status": "operational"
     },
@@ -743,7 +743,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "2bbd282bacf31d8183d53a960dae4925c448c8b3b6524d32e13989dd262653c9",
+      "sha256": "21555fc2ad66f41df9f3c4a1743b8d237c8656eaf2764f29652d5aec7b6f9ffd",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -5261,13 +5261,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "f055956e73c36b8f13937119ddfba68f2fce9327c3026ee6a8084539bf61b7be",
+      "sha256": "b7bac7a80bdb794373f486b7de80fbdcf90fd64470b56d89eeeef78d6643880e",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "6e3e526b2c774b51654c41231780dec20f069b7ccda58e521e9298f470e97044",
+      "sha256": "38c44c4a34318727249051bc554a307914996a629f92e26221bfd7afacd8879d",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -5309,13 +5309,13 @@
     },
     {
       "path": "docs/card-album.html",
-      "sha256": "31c9867fe023ee79fd1492a7a368230cdeed260afe4c2bddd31f9214a234c3b1",
+      "sha256": "a5bf11b333e220406a323e87c892bd340c7974a714dd2117729bfe8f8a73139d",
       "publicUrl": "https://codexofreality.org/card-album.html",
       "status": "operational"
     },
     {
       "path": "docs/circle.html",
-      "sha256": "e00d68bc015f2816638c0ac3b3759268e9bf18e50ee2fb7ece51552ac9159fb3",
+      "sha256": "55ea50efda3a9085c6483c50ec6fdaf39950b3493fcea4d243ba14cb861bd212",
       "publicUrl": "https://codexofreality.org/circle.html",
       "status": "operational"
     },
@@ -5405,7 +5405,7 @@
     },
     {
       "path": "docs/equinox-passage.html",
-      "sha256": "7a7410b81ed4e80e77c5aa5728150c36cf87d1056d7f6e152046c94f6034a75c",
+      "sha256": "24894554257747b7da98c97bd6ad18dd2135ad7c3cdf0bc96a266d2bb6746513",
       "publicUrl": "https://codexofreality.org/equinox-passage.html",
       "status": "operational"
     },
@@ -5429,7 +5429,7 @@
     },
     {
       "path": "docs/genesis-5-timeline.html",
-      "sha256": "03e8c8685d47019bde4af6cfa3d88d97fd800c128681deb05c2bbcc233da48ae",
+      "sha256": "2dcf33e6aaf8774b7c05684188f03af81c2f8ba74677c01fd10b5e3b36cfffb7",
       "publicUrl": "https://codexofreality.org/genesis-5-timeline.html",
       "status": "operational"
     },
@@ -11993,7 +11993,7 @@
     },
     {
       "path": "docs/spark-echo.html",
-      "sha256": "b899e95551a87172f40dca29b7c5f7f10af1511f1eb09bc370dd723e0af1bfa0",
+      "sha256": "3e147cc98a71eba52d75ba330aa3ad3220766863da3011a6609772628ffbe61f",
       "publicUrl": "https://codexofreality.org/spark-echo.html",
       "status": "operational"
     },
@@ -12221,7 +12221,7 @@
     },
     {
       "path": "docs/theory/memory.html",
-      "sha256": "cf25b332837608451e8890241f70cd2c04d7ceef25d104a8f458abd87b66be74",
+      "sha256": "5db5e6464a52c0aff7e276b0e49eb4bafa374d073328614137cc0a4f4d1642fb",
       "publicUrl": "https://codexofreality.org/theory/memory.html",
       "status": "operational"
     },
@@ -12233,7 +12233,7 @@
     },
     {
       "path": "docs/theory/operators.html",
-      "sha256": "d92de16e78bf11fc0d1e9055ebc5437a2ba60e1d1442288cdbabed2308c1676b",
+      "sha256": "cfd966b8cc4ef36998cdeaeba766e07fea159ef5ee8ad867bd819ad7b9529e5a",
       "publicUrl": "https://codexofreality.org/theory/operators.html",
       "status": "operational"
     },
@@ -12263,7 +12263,7 @@
     },
     {
       "path": "docs/witness-method.html",
-      "sha256": "7864cbfe4d69cc37bdf5e6eac520bd66c14d42f4899eb6714b9620a0463852ba",
+      "sha256": "d3fb591dabf658e9595335711cb8018757fe7706e0573b37166bd28aa02461da",
       "publicUrl": "https://codexofreality.org/witness-method.html",
       "status": "operational"
     },
