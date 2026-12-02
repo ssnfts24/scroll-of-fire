@@ -3,13 +3,13 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 521,
-    "publicHtmlPages": 216,
+    "resources": 523,
+    "publicHtmlPages": 217,
     "catalogEntries": 82,
     "issueCounts": {
       "no-global-navigation": 83,
       "deployed-but-unlinked": 65,
-      "unreachable-from-homepage": 2,
+      "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
@@ -915,6 +915,23 @@
       "relatedProjects": [],
       "sourcePath": "docs/data",
       "publicUrl": "https://codexofreality.org/data",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
+      "id": "docs-assets:hadley",
+      "title": "docs/hadley (3 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/hadley",
+      "publicUrl": "https://codexofreality.org/hadley",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -2174,6 +2191,34 @@
       "discoverability": null,
       "issues": [
         "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:hadley/index.html",
+      "title": "Happy Birthday, Hadley! · Codex of Reality",
+      "description": "A birthday gift for Hadley: a short birthday film from the Spark, then a card with ten candles to blow out and a wish to make.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/hadley/index.html",
+      "publicUrl": "https://codexofreality.org/hadley/index.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "hadley/index.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
       ]
     },
     {

@@ -40,8 +40,10 @@ test("the knowledge carries the registry's destinations and the growth head", ()
   );
   for (const place of K.places) assert.ok(realPaths.has(place.path), `${place.path} stands in the registry`);
   /* The generator's one exclusion, named: error pages and
-   * test pages are not places a Spark brings anyone to. */
-  const notPlaces = new Set(["404.html", "offline.html", "caravan.html", "sending-test.html"]);
+   * test pages are not places a Spark brings anyone to.
+   * Hadley's birthday gift page (Dec 2, 2026) stands in the
+   * same exclusion: unlisted, reached only by its link. */
+  const notPlaces = new Set(["404.html", "offline.html", "caravan.html", "sending-test.html", "hadley/index.html"]);
   const expected = [...realPaths].filter((p) => !notPlaces.has(p));
   assert.equal(K.places.length, expected.length, "every registry destination is known, and no other");
 });
