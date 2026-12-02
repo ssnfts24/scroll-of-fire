@@ -430,6 +430,12 @@ h3 {
 
 /* ---- Card base visual + depth & hover lift ---- */
 .card {
+  /* All-screens pass, Dec 1, 2026: a card must be allowed to shrink
+     below its widest line (a long equation, an un-typeset formula) —
+     without this, a card in a grid or split row stretched the whole
+     page sideways on phone screens (guide.html measured +37px). The
+     wide content itself scrolls or wraps inside, per its own rules. */
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-md, 24px);
   padding: clamp(1.1rem, 3vw, 1.6rem);
@@ -473,6 +479,12 @@ h3 {
   gap: 1rem;
   grid-template-columns: 1fr 1fr;
   align-items: start;
+}
+
+/* All-screens pass, Dec 1, 2026: split children may shrink below
+   their widest line, so one wide card cannot widen the page. */
+.split > * {
+  min-width: 0;
 }
 
 @media (max-width: 760px) {

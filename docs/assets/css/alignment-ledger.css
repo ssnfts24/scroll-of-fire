@@ -136,6 +136,18 @@
   border-collapse: collapse;
   font-size: 0.875rem;
   margin: 0;
+  /* All-screens pass, Dec 1, 2026: the columns' longest entries set
+     a minimum width wider than a phone screen and pushed the whole
+     page sideways (+35px at 390px). Fixed layout keeps the table
+     at the width it is given; long entries wrap inside their cell. */
+  table-layout: fixed;
+}
+
+.al-recurrence-table th,
+.al-recurrence-table td,
+.al-historical-table th,
+.al-historical-table td {
+  overflow-wrap: break-word;
 }
 
 .al-recurrence-table caption,
