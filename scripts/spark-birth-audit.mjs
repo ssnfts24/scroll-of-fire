@@ -14,6 +14,7 @@ const require = createRequire(import.meta.url);
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const Core = require(path.join(root, "docs/assets/js/spark-companion.js"));
 const Whole = require(path.join(root, "docs/assets/js/spark-whole-record.js"));
+const Birth = require(path.join(root, "docs/assets/js/spark-birth.js"));
 
 const N = Number(process.argv[2] || 20000);
 
@@ -57,7 +58,7 @@ let jsonDup = 0;
 for (let i = 0; i < N; i++) {
   const seed = randomSeed();
   const c = Core.generate(seed);
-  const b = Core.birthFor(seed);
+  const b = Birth.birthFor(seed, Core);
   const j = JSON.stringify(c);
   if (jsonSet.has(j)) jsonDup++;
   else jsonSet.add(j);
