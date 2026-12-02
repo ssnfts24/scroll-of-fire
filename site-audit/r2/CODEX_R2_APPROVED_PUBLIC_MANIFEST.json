@@ -743,7 +743,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "21555fc2ad66f41df9f3c4a1743b8d237c8656eaf2764f29652d5aec7b6f9ffd",
+      "sha256": "387b0390da02f30fbc5e595d8cb07b6f77e777712d659b533a2630bcb4c7f233",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -5467,6 +5467,12 @@
       "path": "docs/guide.html",
       "sha256": "a37df7bedd21e235e620ee74e07b75b36fb5702c80b0cd378ec6ebc948343e35",
       "publicUrl": "https://codexofreality.org/guide.html",
+      "status": "operational"
+    },
+    {
+      "path": "docs/hadley/index.html",
+      "sha256": "6f175b79dc09df660e16a2e1c074f7c9d0709ceb68fe454dc1e211663c7f1411",
+      "publicUrl": "https://codexofreality.org/hadley/",
       "status": "operational"
     },
     {
@@ -12610,6 +12616,24 @@
       "publicUrl": "https://codexofreality.org/development/living-sphere-temporal-worlds-slice.md",
       "eligibility": "restricted-review",
       "reason": "Engineering report or specification under the publish tree"
+    },
+    {
+      "path": "docs/hadley/flame-mark.png",
+      "publicUrl": "https://codexofreality.org/hadley/flame-mark.png",
+      "eligibility": "public-unreviewed",
+      "reason": "Site page or support file"
+    },
+    {
+      "path": "docs/hadley/hadley-birthday-clip-poster.webp",
+      "publicUrl": "https://codexofreality.org/hadley/hadley-birthday-clip-poster.webp",
+      "eligibility": "public-unreviewed",
+      "reason": "Site page or support file"
+    },
+    {
+      "path": "docs/hadley/hadley-birthday-clip.mp4",
+      "publicUrl": "https://codexofreality.org/hadley/hadley-birthday-clip.mp4",
+      "eligibility": "public-unreviewed",
+      "reason": "Site page or support file"
     },
     {
       "path": "docs/manifest.webmanifest",
