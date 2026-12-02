@@ -1393,7 +1393,18 @@
 
     // The standing manner (the Gatherer's fallback, and every
     // manner's last resort): sound a harmonizing card when one is
-    // held, choosing by the day-seeded rotation.
+    // held, choosing by the day-seeded rotation. On a dead turn —
+    // nothing held harmonizes — the field plays its heart before
+    // it throws a card away: the First Card always sounds, and a
+    // field that spent its heart only on silence would be a straw
+    // opponent. (The strength harness's tuning pass found the
+    // dead turns: whole matches where the field landed nothing
+    // while its heart sat unplayed, and the always-call line
+    // farmed them.)
+    if (!sounding.length && state.hearts.b && !state.hearts.b.used
+      && state.affinity && state.affinity.b) {
+      return { by: "b", cardId: "first-card", expectedHash: hash };
+    }
     const pool = sounding.length ? sounding : hand;
     const pick = pool[hashString("field-answer:" + state.code + ":" + state.plays) % pool.length];
     return { by: "b", cardId: pick, expectedHash: hash };
