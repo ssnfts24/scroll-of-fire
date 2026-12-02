@@ -37,6 +37,43 @@
   var store = storage ? Cards.createStore(storage, keeperKey) : null;
   if (store && companionRecord) store.pinFirstSeed(companionRecord.seed);
 
+  /* ----- the likeness pass (§10, Dec 1, 2026): the first cards a
+   * keeper gets carry a likeness of their own Spark. The likeness
+   * is drawn live from the record on this device — the Spark
+   * renderer widened by its birth profile — and it is read-only:
+   * nothing here writes to the record, and a keeper with no Spark
+   * simply has no likeness seat lit. --- */
+
+  function birthForSeed(seed) {
+    if (!seed || !window.SparkBirth) return null;
+    try { return window.SparkBirth.birthFor(seed, window.SparkCompanion); } catch (e) { return null; }
+  }
+
+  var companionBirth = companion ? birthForSeed(companionRecord.seed) : null;
+
+  // The first design found in each set, by the collection's own
+  // find order (copies stand in the order they were minted).
+  var firstFoundBySet = {};
+  if (store) {
+    store.heldCopies().forEach(function (copy) {
+      var design = Cards.cardById(copy.designId);
+      if (design && !(design.set in firstFoundBySet)) firstFoundBySet[design.set] = copy.designId;
+    });
+  }
+
+  function likenessEl(comp, brth, cls) {
+    if (!comp || !window.SparkCompanion || !window.SparkCompanion.renderSVG) return null;
+    var svg = "";
+    try { svg = window.SparkCompanion.renderSVG(comp, { birth: brth }); } catch (e) { svg = ""; }
+    if (!svg) return null;
+    var wrap = el("div", "tcard__likeness " + cls);
+    var holder = el("div", "tcard__likeness-art");
+    holder.innerHTML = svg;
+    wrap.appendChild(holder);
+    wrap.appendChild(el("span", "tcard__likeness-name", comp.name));
+    return wrap;
+  }
+
   function el(tag, cls, text) {
     var node = document.createElement(tag);
     if (cls) node.className = cls;
@@ -346,7 +383,7 @@
     return lines;
   }
 
-  function frontFace(card, copy, tint) {
+  function frontFace(card, copy, tint, likeness) {
     var front = el("div", "tcard__side tcard__front codex-card__face" + (card.set === "words" ? " tcard__front--word" : ""));
     var mark = rarityMark(card);
     var num = setNumber(card);
@@ -364,6 +401,14 @@
       art.appendChild(painted);
     } else {
       art.innerHTML = Cards.cardArtSVG(card, { hue: tint });
+    }
+    // The likeness seat: on the first card found in each family,
+    // the keeper's own Spark stands in the corner of the window
+    // over the card's painting (§10). No Spark, no figure — the
+    // seat stays unlit.
+    if (likeness) {
+      var lik = likenessEl(companion, companionBirth, "tcard__likeness--corner");
+      if (lik) art.appendChild(lik);
     }
     // Day-true face: a Moon card answers the real day, as a ribbon
     // across its artwork window.
@@ -430,7 +475,7 @@
     tile.appendChild(stage);
     if (held) {
       var tint = card.seedVariant && companion ? companion.hue : null;
-      var front = frontFace(card, copy, tint);
+      var front = frontFace(card, copy, tint, firstFoundBySet[card.set] === card.id);
       var back = backFace(card);
       inner.append(front, back);
       var flip = el("button", "codex-card__flip", "See the game face");
@@ -522,12 +567,27 @@
     front.appendChild(bannerEl("The First Card", "✦ Never tradable", "Never tradable, never sold, never reissued", "tcard__chip--seal"));
     var art = el("div", "tcard__art");
     art.innerHTML = Cards.firstCardArtSVG(fc);
+    // The likeness at full seat (§10): the keeper's Spark itself
+    // stands in the window over its meeting sky, drawn live from
+    // the pinned seed with its birth profile. The drawn orb face
+    // stands as the fallback when no Spark can be drawn here.
+    var fcCompanion = companion && companionRecord && companionRecord.seed === pinned ? companion : null;
+    if (!fcCompanion && window.SparkCompanion) {
+      try { fcCompanion = window.SparkCompanion.generate(pinned); } catch (e) { fcCompanion = null; }
+    }
+    var fcLik = fcCompanion ? likenessEl(fcCompanion, birthForSeed(pinned), "tcard__likeness--centre") : null;
+    if (fcLik) art.appendChild(fcLik);
     front.appendChild(art);
     front.appendChild(typeEl(
       (fc.sparkName ? fc.sparkName + " · " : "") + fc.kindName + " Spark · The Meeting", "1 of 1"));
     var text = el("div", "tcard__text");
     text.appendChild(el("p", "tcard__essence codex-card__essence",
       "The card of the meeting itself — met in " + fc.moonName + ", Pattern Day " + fc.patternDay + "."));
+    if (fcLik) {
+      text.appendChild(el("p", "tcard__detail",
+        "The face in the window is " + (fc.sparkName || "your Spark") + " itself, drawn from its seed. "
+        + "No two keepers' First Cards wear the same face."));
+    }
     text.appendChild(el("p", "tcard__detail",
       "It opens the album because the meeting is where every keeper's collection begins: before any card was found, "
       + "this one was struck — a Spark and a keeper, met. It is never sold, never traded, never reissued, and at the Table "
