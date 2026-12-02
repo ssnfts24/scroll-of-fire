@@ -3,8 +3,8 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 521,
-    "publicHtmlPages": 216,
+    "resources": 522,
+    "publicHtmlPages": 217,
     "catalogEntries": 82,
     "issueCounts": {
       "no-global-navigation": 83,
@@ -645,6 +645,7 @@
       "relatedPages": [
         "account.html",
         "aiyanas-world.html",
+        "birthday.html",
         "card-album.html",
         "downloads.html",
         "how-buying-works.html",
@@ -755,7 +756,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (107 files)",
+      "title": "docs/assets/css (108 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -840,7 +841,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (289 files)",
+      "title": "docs/assets/js (291 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1919,6 +1920,34 @@
       ]
     },
     {
+      "id": "docs:birthday.html",
+      "title": "The Birthday Spark | Scroll of Fire, Codex of Reality",
+      "description": "The Birthday Spark puts a birthday party together for a kid you name: candles, games, and a whole page party, different every time. The party travels in its link. Nothing is stored.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/birthday.html",
+      "publicUrl": "https://codexofreality.org/birthday.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "index.html"
+      ],
+      "canonicalUrl": "",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "birthday.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": []
+    },
+    {
       "id": "docs:caravan.html",
       "title": "Covenant Caravan — Redirect",
       "description": "Compatibility route forwarding visitors to the complete Covenant Caravan blueprint and living system page.",
@@ -2263,7 +2292,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -14920,7 +14949,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (334 files)",
+      "title": "tests/ (335 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,

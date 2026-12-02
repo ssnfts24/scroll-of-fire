@@ -66,6 +66,11 @@ const EXCLUDED_FILES = new Set([
   // panel — a utility page, as offline.html; it carries its own
   // big-button floor for an 8-year-old instead of the site's.
   "aiyana-dashboard.html",
+  // The Birthday Spark (Dec 2, 2026): the party maker and party
+  // page — an unlisted utility page, as offline.html; it carries
+  // its own big-button floor for a birthday kid instead of the
+  // site's.
+  "birthday.html",
   // Batch E4 (Nov 25, 2026): a data fragment, not a page — the
   // downloads seal archive rides behind its door, fetched on open.
   "assets/data/downloads-archive.html"

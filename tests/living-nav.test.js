@@ -39,6 +39,11 @@ const EXCLUDED = new Set([
   // panel — a utility page, as offline.html. It carries no nav
   // on purpose; her door is gated server-side.
   "aiyana-dashboard.html",
+  // The Birthday Spark (Dec 2, 2026): the party maker and party
+  // page — an unlisted utility page, as offline.html. It carries
+  // no nav on purpose; its doors are the Companions seat and the
+  // party link itself.
+  "birthday.html",
   // Page Evolution Batch E3 (Nov 25, 2026): the account page
   // joined the one-nav system — the plan's named step, reversing
   // the Gate G utility exclusion. It is a content page here now.

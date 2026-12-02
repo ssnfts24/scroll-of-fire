@@ -623,7 +623,7 @@
     $("maker").hidden = true;
     $("badCode").hidden = true;
     $("party").hidden = false;
-    document.title = "Happy Birthday, " + party.name + " — The Birthday Spark";
+    document.title = "Happy Birthday, " + party.name + " | The Birthday Spark";
 
     var body = document.body;
     body.style.setProperty("--sky", spec.theme.sky);
