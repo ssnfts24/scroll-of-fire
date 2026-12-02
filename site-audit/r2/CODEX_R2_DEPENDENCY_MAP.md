@@ -124,7 +124,7 @@
 | --- | --- |
 | `docs/assets/js/spark-companion.js` | 197 |
 | `docs/assets/js/spark-presence.js` | 192 |
-| `docs/assets/js/site.js` | 170 |
+| `docs/assets/js/site.js` | 171 |
 | `docs/assets/js/living-ui.js` | 159 |
 | `docs/scripture/assets/scripture.js` | 102 |
 | `docs/assets/js/spark-relations.js` | 87 |

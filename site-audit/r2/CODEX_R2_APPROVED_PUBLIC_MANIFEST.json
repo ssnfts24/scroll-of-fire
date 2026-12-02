@@ -779,7 +779,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "c94a1f9853bb8e621bc0d73254599afeacca439ba9a77dcc4e25fd4c2fdd64a0",
+      "sha256": "75c7c350dc1ed7689aff814feec90f0f44a3d319ec7fd58c9cbe7d3b119cf6ae",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -5765,7 +5765,7 @@
     },
     {
       "path": "docs/hadley/index.html",
-      "sha256": "6f175b79dc09df660e16a2e1c074f7c9d0709ceb68fe454dc1e211663c7f1411",
+      "sha256": "088da6f2a82def75d6e6de743d2399e8f1f832ec82ada6ec9f3e74b7204fd01e",
       "publicUrl": "https://codexofreality.org/hadley/",
       "status": "operational"
     },
@@ -12926,6 +12926,18 @@
     {
       "path": "docs/hadley/hadley-birthday-clip.mp4",
       "publicUrl": "https://codexofreality.org/hadley/hadley-birthday-clip.mp4",
+      "eligibility": "public-unreviewed",
+      "reason": "Site page or support file"
+    },
+    {
+      "path": "docs/hadley/hadley-poster.pdf",
+      "publicUrl": "https://codexofreality.org/hadley/hadley-poster.pdf",
+      "eligibility": "public-unreviewed",
+      "reason": "Site page or support file"
+    },
+    {
+      "path": "docs/hadley/hadley-poster.png",
+      "publicUrl": "https://codexofreality.org/hadley/hadley-poster.png",
       "eligibility": "public-unreviewed",
       "reason": "Site page or support file"
     },

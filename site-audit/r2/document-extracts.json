@@ -700,6 +700,12 @@
       "status": "text-extracted",
       "words": 77
     },
+    "docs/hadley/hadley-poster.pdf": {
+      "bytes": 480039,
+      "format": "pdf",
+      "sha256": "0add574a759721530dc3b9e2451178f556be7274c13571b9d51f1c3f74b72e47",
+      "status": "parser-unavailable"
+    },
     "docs/robots.txt": {
       "bytes": 906,
       "characters": 896,

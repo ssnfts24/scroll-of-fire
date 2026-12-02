@@ -1305,7 +1305,7 @@
       "description": "A birthday gift for Hadley: a short birthday film from the Spark, then a card with ten candles to blow out and a wish to make.",
       "primary_domain": "Stories",
       "page_type": "index",
-      "canonical_url": "https://codexofreality.org/hadley/index.html",
+      "canonical_url": "https://codexofreality.org/hadley/",
       "parent": "index.html",
       "related_pages": [],
       "search_keywords": "unsourced",
@@ -1317,7 +1317,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6f175b79dc09",
+      "content_version": "sha256:088da6f2a82d",
       "maintenance_status": "unlisted-gift-page"
     },
     {

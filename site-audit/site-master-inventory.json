@@ -925,7 +925,7 @@
     },
     {
       "id": "docs-assets:hadley",
-      "title": "docs/hadley (3 files)",
+      "title": "docs/hadley (5 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2205,7 +2205,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/hadley/",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "hadley/index.html",
