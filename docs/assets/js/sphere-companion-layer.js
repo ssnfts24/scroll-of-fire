@@ -1116,6 +1116,26 @@
     document.head.appendChild(s);
   })();
 
+  // ── Farm Almanac (Sphere Evolution, Stage 7) ──
+  // The almanac's core, then its layer: homestead entries
+  // kept with the day, answered beside the signs and across
+  // years. It draws nothing (the almanac has no ring mark),
+  // so no stylesheet stands here — scripts only, loaded the
+  // same way, after the family days loader above.
+  (() => {
+    if (document.querySelector("script[data-sphere-almanac]")) return;
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-almanac-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-almanac", "core");
+    document.head.appendChild(core);
+    const layer = document.createElement("script");
+    layer.src = "assets/js/sphere-almanac.js?v=20261202-1";
+    layer.async = false;
+    layer.setAttribute("data-sphere-almanac", "layer");
+    document.head.appendChild(layer);
+  })();
+
   // ── The Spark's presence on this page was RESET (Nov 20, 2026) ──
   // Aaron's order: a full reset of the Spark layer, built fresh —
   // not patched. The orbit and bubble guide that stood here are

@@ -307,6 +307,9 @@
    *   day,                 — descriptor from the published Canonical Living State
    *   witnessed,           — "closed" | "witnessed" | "unmarked" | "unknown"
    *   signs, notes,        — this day's entries, normalized
+   *   almanac,             — this day's almanac lines, pre-rendered
+   *                          by the Stage 7 layer (additive; absent
+   *                          means the group does not stand)
    *   reads: { signs, notes },  — "ok" | "partial" | "failed" per kind
    *   signsOnDevice,       — how many signs this device holds in all
    *   repeatIndex,         — from buildRepeatIndex, or null
@@ -322,6 +325,7 @@
     const reads = input.reads || { signs: "ok", notes: "ok" };
     const signs = Array.isArray(input.signs) ? input.signs : [];
     const notes = Array.isArray(input.notes) ? input.notes : [];
+    const almanac = Array.isArray(input.almanac) ? input.almanac : [];
     const showAll = input.showAll === true;
 
     /* Unreadable whole: neither road could be read. P1-3's
@@ -361,6 +365,21 @@
       }
     }
 
+    /* Stage 7's group, beside the signs: the day's almanac
+     * lines, pre-rendered by its layer (the entry in its
+     * words, its written-on line when it was written later,
+     * a damaged entry named as unreadable — S3). Capped
+     * like every kind (P1-2). */
+    if (almanac.length) {
+      lines.push("Almanac on this day:");
+      const shownAlmanac = showAll ? almanac : almanac.slice(0, CAP_PER_KIND);
+      if (!showAll && almanac.length > CAP_PER_KIND) capped = true;
+      for (const line of shownAlmanac) lines.push(String(line));
+      if (!showAll && almanac.length > CAP_PER_KIND) {
+        lines.push("and " + (almanac.length - CAP_PER_KIND) + " more almanac entries on this day. Ask “show me all of them” to see the rest.");
+      }
+    }
+
     /* Signs honesty (P1-6): when this device holds no signs
      * at all, the absence is named as the device's fact. */
     if (reads.signs === "ok" && !signs.length && (input.signsOnDevice || 0) === 0) {
@@ -395,7 +414,7 @@
     }
 
     /* Nothing kept at all, read whole: P1-3's first truth. */
-    const nothingKept = !signs.length && !notes.length && !repeatLines.length && !openItems.length;
+    const nothingKept = !signs.length && !notes.length && !almanac.length && !repeatLines.length && !openItems.length;
     if (nothingKept && !partial) {
       lines.push("Nothing is kept for this day.");
       spoken.push("Nothing is kept for this day.");

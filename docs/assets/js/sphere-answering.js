@@ -41,6 +41,12 @@
  * the standing read consults (accretion, sky, family).
  * This layer still writes nothing itself; it is the one
  * door the acts and answers are reached through.
+ *
+ * Stage 7 (the Farm Almanac) rides the same roads: its
+ * noting acts join the Part II act chain, its cross-year
+ * askings join the consults after the family's, and the
+ * day answer carries its group ("Almanac on this day")
+ * from the almanac layer's own model.
  */
 (function (global) {
   "use strict";
@@ -350,7 +356,7 @@
    * claim renders and ends the chain. A layer that throws
    * claims nothing. */
   function partIIAct(text) {
-    var layers = [global.SphereFamilyDays];
+    var layers = [global.SphereFamilyDays, global.SphereAlmanac];
     var chain = Promise.resolve(false);
     layers.forEach(function (layer) {
       chain = chain.then(function (acted) {
@@ -388,12 +394,26 @@
     return items;
   }
 
+  /* Stage 7's group for the day answer: the day's almanac
+   * lines, read from the almanac layer's own model (its
+   * subtype read is that layer's; a layer that is absent
+   * or silent leaves the group unstood, never guessed). */
+  function almanacLinesForDay(day) {
+    var almanac = global.SphereAlmanac;
+    if (!almanac || typeof almanac.entriesForDay !== "function") return [];
+    try {
+      var found = almanac.entriesForDay(day);
+      return found && Array.isArray(found.lines) ? found.lines : [];
+    } catch { return []; }
+  }
+
   function dayAnswerInput(day, notesResult, showAll) {
     return {
       day: day,
       witnessed: witnessStateFor(day),
       signs: signsForDay(day),
       notes: notesResult.notes,
+      almanac: almanacLinesForDay(day),
       reads: { signs: signsModel.read, notes: notesResult.read },
       signsOnDevice: signsModel.all.length,
       repeatIndex: repeatIndex,
@@ -483,6 +503,16 @@
         var familyAnswer = family && typeof family.ask === "function" ? family.ask(text) : null;
         if (familyAnswer && Array.isArray(familyAnswer.lines) && familyAnswer.lines.length) {
           renderAnswer(familyAnswer);
+          return;
+        }
+        /* Stage 7's askings — the cross-year service and
+         * frost questions, this year's plantings, this
+         * Moon's almanac — are answered by the almanac layer
+         * from the same model its day lines are read from. */
+        var almanac = global.SphereAlmanac;
+        var almanacAnswer = almanac && typeof almanac.ask === "function" ? almanac.ask(text) : null;
+        if (almanacAnswer && Array.isArray(almanacAnswer.lines) && almanacAnswer.lines.length) {
+          renderAnswer(almanacAnswer);
           return;
         }
         renderLines(["I answer from this day's record. Ask me “what happened here?”, “has this happened before?”, or “what happened this Moon?”"]);
