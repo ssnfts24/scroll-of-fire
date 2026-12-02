@@ -44,22 +44,52 @@
  *
  * Fail-closed, like its neighbours: signed out, the
  * device goods stand alone, with one plain line saying
- * signing in brings purchases made anywhere home. When
- * the keeper IS signed in but the stall cannot answer,
- * this script draws nothing at all — UNLESS the
- * account's stored record was applied on this load or
- * the device shelf already stands with goods: then the
- * shelf draws from this device, which the sync has
- * already made account-true. When the catalogue cannot
- * be read, this script draws nothing at all — the page
- * stands exactly as it stands without it, the text
- * carries list whole.
+ * signing in brings purchases made anywhere home.
+ *
+ * MADE OBVIOUS (Dec 1, 2026, later still — record 364;
+ * Aaron, on his own device, found no inventory on this
+ * page): the section's heading and its plain line now
+ * stand in the HTML itself, and this script fills only
+ * the body beneath them (#what-you-have-body) — it never
+ * writes the heading, so the shelf has a name on the page
+ * even before any script runs. And no failure is
+ * invisible any more: when the shelf cannot be read —
+ * the catalogue unreadable, or the keeper signed in and
+ * the stall cannot answer with nothing account-true on
+ * this device to draw from — the body carries one plain
+ * line saying so, that the keeper's things are safe in
+ * the Spark's record, and that the Carrying room's text
+ * list stands whole. Never a blank space where a shelf
+ * should be. The signpost under the Spark ("What you
+ * have — your Spark's shelf ↓") is a plain anchor in the
+ * page, so it stands and jumps even if this script never
+ * runs; here it only gains the smooth ride.
  */
 (function () {
   "use strict";
-  var Core = window.SparkGoodsShelfCore;
   var host = document.getElementById("what-you-have");
-  if (!Core || !host) return;
+  if (!host) return;
+  var body = document.getElementById("what-you-have-body") || host;
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-shelf-signpost]"), function (a) {
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        host.scrollIntoView({ behavior: "smooth", block: "start" });
+        try {
+          window.history.replaceState(null, "", "#what-you-have");
+        } catch (e) { /* the hash is a courtesy */ }
+      });
+    });
+
+  function renderUnread() {
+    body.innerHTML = '<p class="spark-note">This shelf could not be ' +
+      "read just now. Your things are safe in your Spark's record — " +
+      "and the text list in the Carrying room stands whole.</p>";
+  }
+
+  var Core = window.SparkGoodsShelfCore;
+  if (!Core) { renderUnread(); return; }
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -97,7 +127,10 @@
   function render(cards, signedIn) {
     cardsById = {};
     cards.forEach(function (c) { cardsById[c.id] = c; });
-    var html = '<h3 style="margin:16px 0 4px">What you have</h3>';
+    /* The heading stands in the HTML itself (record 364);
+     * the render fills the body beneath it and never
+     * writes a heading of its own. */
+    var html = "";
     if (!signedIn) {
       html += '<p class="spark-note">These are the goods on this device. ' +
         "Sign in, and purchases you made anywhere come home to this " +
@@ -114,7 +147,7 @@
     }
     html += '<p class="spark-note" id="owned-shelf-note" role="status" ' +
       'aria-live="polite"></p>';
-    host.innerHTML = html;
+    body.innerHTML = html;
     host.setAttribute("data-rendered", "1");
     /* The Whole Record above reads the same shelf: redraw
      * it now this shelf stands, so its plain goods lines
@@ -194,15 +227,17 @@
       { headers: { accept: "application/json" } })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
-        if (!data || !Array.isArray(data.items)) return;
+        if (!data || !Array.isArray(data.items)) { renderUnread(); return; }
         data.items.forEach(function (it) { catalogueById[it.id] = it; });
         return ordersPromise.then(function (orders) {
-          /* Signed in but the stall gave no answer: stand
-           * exactly as the page stands today — draw
-           * nothing — unless the account's stored record
-           * was applied on this load or the device shelf
-           * already stands with goods; then this device
-           * speaks account-truth and the shelf draws it. */
+          /* Signed in but the stall gave no answer: draw
+           * from this device when the account's stored
+           * record was applied on this load or the device
+           * shelf already stands with goods — then this
+           * device speaks account-truth. Otherwise the
+           * shelf cannot be read: the body says so in
+           * plain words under the standing heading
+           * (record 364 — never a blank space). */
           if (signedIn && orders === null) {
             var applied = false;
             try {
@@ -210,7 +245,7 @@
                 && window.SparkAccountRecord.state
                 && window.SparkAccountRecord.state().appliedStored);
             } catch (e) { applied = false; }
-            if (!applied && !shelf.length) return;
+            if (!applied && !shelf.length) { renderUnread(); return; }
             orders = [];
           }
           render(Core.mergeOwned({
@@ -218,6 +253,6 @@
           }), signedIn);
         });
       })
-      .catch(function () { /* the page stands as it stands */ });
+      .catch(function () { renderUnread(); });
   });
 })();

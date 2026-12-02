@@ -313,3 +313,78 @@ test("wiring: one lineage write — the stall and the shelf both call the core's
     "the carries view yields its goods lines to the pictured shelf when it stands");
   assert.match(link, /SparkWholeLink = \{ redraw: drawWhole \}/);
 });
+
+/* ------------- record 364: the shelf made obvious -------------
+ * Aaron, on his own device, found no inventory on this
+ * page: the shelf was JS-drawn into an unnamed space at
+ * the bottom of the room, and a failed catalogue read
+ * left a blank. These pins hold the fix: the heading
+ * stands in the HTML itself, the script fills only the
+ * body beneath it, failure speaks in plain words, and
+ * two signposts point at the shelf. */
+
+test("obvious: the heading and the plain line stand in the HTML itself, above the body the script fills", () => {
+  const html = read("docs/companions.html");
+  const hostAt = html.indexOf('id="what-you-have"');
+  const bodyAt = html.indexOf('id="what-you-have-body"');
+  assert.ok(hostAt > -1 && bodyAt > hostAt,
+    "the shelf's body stands inside the shelf's section");
+  const head = html.slice(hostAt, bodyAt);
+  assert.ok(head.includes(">What you have</h3>"),
+    "the heading is static HTML, not drawn by a script");
+  assert.ok(head.includes("Everything your Spark carries"),
+    "one plain line says what the shelf is");
+  assert.ok(head.includes("Put on my Spark"),
+    "and how a card is worn");
+});
+
+test("obvious: the script fills the body and never writes a heading of its own", () => {
+  const shelf = read("docs/assets/js/companions-owned-shelf.js");
+  assert.ok(!shelf.includes("What you have</h3>"),
+    "no injected heading — a cached old script was the only thing that could erase the static one, and the page bumps its version");
+  assert.match(shelf, /getElementById\("what-you-have-body"\)/,
+    "the render targets the body under the standing heading");
+  assert.match(shelf, /body\.innerHTML = html/,
+    "cards and notes land in the body, the heading untouched");
+});
+
+test("obvious: no invisible failure — an unreadable shelf speaks in plain words", () => {
+  const shelf = read("docs/assets/js/companions-owned-shelf.js");
+  assert.match(shelf, /function renderUnread\(\)/,
+    "the failure drawing exists");
+  assert.ok(shelf.includes("This shelf could not be"),
+    "it says the shelf could not be read");
+  assert.ok(shelf.includes("safe in your Spark's record"),
+    "it says the keeper's things are safe in the Spark's record");
+  assert.ok(shelf.includes("the text list in the Carrying room stands whole"),
+    "and it points at the Carrying room's standing text list");
+  assert.match(shelf, /\.catch\(function \(\) \{ renderUnread\(\); \}\)/,
+    "a failed read lands on the plain line, not a blank");
+  assert.match(shelf, /!Array\.isArray\(data\.items\)\) \{ renderUnread\(\); return; \}/,
+    "an unreadable catalogue lands on the plain line too");
+  assert.match(shelf, /if \(!Core\) \{ renderUnread\(\); return; \}/,
+    "even a missing core leaves the line under the heading");
+});
+
+test("obvious: a signpost stands under the Spark, and the Stall points at the shelf", () => {
+  const html = read("docs/companions.html");
+  const sparkPanelAt = html.indexOf('data-room-panel="spark"');
+  const signpostAt = html.indexOf("data-shelf-signpost");
+  const shelfSeat = html.indexOf('id="what-you-have"');
+  assert.ok(signpostAt > sparkPanelAt && signpostAt < shelfSeat,
+    "the signpost stands in the Your Spark room, above the shelf");
+  assert.ok(html.includes('href="#what-you-have" data-shelf-signpost'),
+    "the signpost is a plain anchor to the shelf — it stands even if no script runs");
+  assert.ok(html.includes("your Spark&rsquo;s shelf"),
+    "and it names the shelf in plain words");
+  const shelf = read("docs/assets/js/companions-owned-shelf.js");
+  assert.match(shelf, /scrollIntoView\(\{ behavior: "smooth"/,
+    "the script only adds the smooth ride to the standing anchor");
+  const stallAt = html.indexOf('data-room-panel="stall"');
+  const homeAt = html.indexOf('data-room-panel="home"');
+  const stall = html.slice(stallAt, homeAt);
+  assert.ok(stall.includes('href="#what-you-have"'),
+    "the Stall's intro links to the shelf (the room switcher opens the Your Spark room for it)");
+  assert.ok(stall.includes("Where bought goods stand"),
+    "and says plainly where bought goods stand");
+});
