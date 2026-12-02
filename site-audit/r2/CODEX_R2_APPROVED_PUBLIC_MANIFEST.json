@@ -407,7 +407,7 @@
     },
     {
       "path": "docs/assets/css/shop.css",
-      "sha256": "cf556c168bf75334992460d9fdf1ab98fea2e12c29d296ed3f739aabc42bf862",
+      "sha256": "a01f2e26f97a4cdf59d134ec2556a78def75d4d440218d120284bbfece4d8fa5",
       "publicUrl": "https://codexofreality.org/assets/css/shop.css",
       "status": "operational"
     },
@@ -461,7 +461,7 @@
     },
     {
       "path": "docs/assets/css/spark-goods.css",
-      "sha256": "cecf10c811084bf2d76b934971270ad5e47c90b378232554ffca60c54e6401db",
+      "sha256": "d4aa545108bb5086601d049a16753d1f8c015f1ec326ecaef54c829e05e393f3",
       "publicUrl": "https://codexofreality.org/assets/css/spark-goods.css",
       "status": "operational"
     },
@@ -2329,6 +2329,12 @@
       "path": "docs/assets/img/shop/goods/your-spark-in-stickers.svg",
       "sha256": "b35bd152c8a391814fc704da89e74db54a8bdecd5d39553bec868dddbe3e72a6",
       "publicUrl": "https://codexofreality.org/assets/img/shop/goods/your-spark-in-stickers.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/merch-framed-day-out-of-time.jpg",
+      "sha256": "093dc0df5dca03a5722498628b1fd263f018f75677280fe6246778d66eabcdc9",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/merch-framed-day-out-of-time.jpg",
       "status": "operational"
     },
     {
@@ -5255,13 +5261,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "89b1291c8b7f577a0d6fbcf676c23be1f5b4f799236f855b8e711b760d0648d8",
+      "sha256": "f055956e73c36b8f13937119ddfba68f2fce9327c3026ee6a8084539bf61b7be",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "ceb039915685c79aba570013d9ceebdc7e8ea883245eb5ed8388e53a81f938ca",
+      "sha256": "6e3e526b2c774b51654c41231780dec20f069b7ccda58e521e9298f470e97044",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -5339,7 +5345,7 @@
     },
     {
       "path": "docs/companions.html",
-      "sha256": "308580ae3b4b243c79a5a34bd94db3c4d116a4035863fafe0820aab7f2f63dd9",
+      "sha256": "e2566c13037bc61c766b6722a6ba53644fdc70840cb9cfbf553c5685281dbc7e",
       "publicUrl": "https://codexofreality.org/companions.html",
       "status": "operational"
     },
@@ -11981,7 +11987,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "1bda614f6a62daf3930e667a6acfcb75c19e5c68f712b56235a577e52dcf0a85",
+      "sha256": "3afe86c9aca91a62c5d5df20495cdaa599f0b3b2cb14812b0057125eb4d876cd",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
