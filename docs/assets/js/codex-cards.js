@@ -366,7 +366,20 @@
       "kind-shadow": "assets/img/cards/kind-shadow.jpg",
       "kind-air": "assets/img/cards/kind-air.jpg",
       "kind-earth": "assets/img/cards/kind-earth.jpg",
-      "kind-light": "assets/img/cards/kind-light.jpg"
+      "kind-light": "assets/img/cards/kind-light.jpg",
+      "land-gate": "assets/img/cards/land-gate.jpg",
+      "land-desk": "assets/img/cards/land-desk.jpg",
+      "land-word-hoard": "assets/img/cards/land-word-hoard.jpg",
+      "land-registry": "assets/img/cards/land-registry.jpg",
+      "land-practice-yard": "assets/img/cards/land-practice-yard.jpg",
+      "land-proving-grounds": "assets/img/cards/land-proving-grounds.jpg",
+      "land-wheel": "assets/img/cards/land-wheel.jpg",
+      "land-sound-observatory": "assets/img/cards/land-sound-observatory.jpg",
+      "land-clearing": "assets/img/cards/land-clearing.jpg",
+      "land-roundhouse": "assets/img/cards/land-roundhouse.jpg",
+      "land-lore-halls": "assets/img/cards/land-lore-halls.jpg",
+      "land-garden": "assets/img/cards/land-garden.jpg",
+      "land-high-library": "assets/img/cards/land-high-library.jpg"
     };
     for (const c of cards) c.art.image = PAINTED_ART[c.id] || null;
 
