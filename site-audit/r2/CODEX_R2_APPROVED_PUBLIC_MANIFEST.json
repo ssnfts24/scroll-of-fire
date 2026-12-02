@@ -767,7 +767,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "b21d063cb1854ed8c07c73a9f7966b4aa74e69eef15f11941a90f5563e85480d",
+      "sha256": "c90932b760ce21b662d5a48552001ba45a41bdbcdb3785f607c5cc357043ee8a",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -5273,7 +5273,7 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "d2aa6c07aba7850f8229b0d9541ac98893922c1aad46e41eae5a2d7dc0752cde",
+      "sha256": "3efe6044349e91c768995d185e554d2476956176eba39501f809063be4ac911e",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
