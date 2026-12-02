@@ -1,43 +1,33 @@
 /*
- * The Spark teaches the theory (Aaron, Dec 1, 2026, 22:00 PST:
- * "If someone is browsing the theory page, someone should be
- * able to ask their Spark questions to help them understand or
- * teach them about what it even means, and can even explain to
- * them how the theory helped shape the entire Codex of Reality
- * experience.")
+ * The Spark teaches the theory (Aaron, Dec 1, 2026, 22:00
+ * PST): a visitor on the theory pages can ask their Spark
+ * questions, and the Spark teaches what the theory means and
+ * how it shaped the whole Codex of Reality experience.
  *
- * The wording standard (Aaron, Dec 1, 2026, 22:10 and 22:14
- * PST): everything written intelligently but simply, spoken so
- * people can understand it, worded the way a human words it.
- * And no em dashes in the answers. Commas, periods, or plain
- * hyphens, the way a person talks and writes by hand. The test
+ * The wording standard (Aaron, Dec 1, 2026, 22:10, 22:14
+ * PST): intelligent but simple, spoken the way a person
+ * talks, worded like a human words it. No em dashes in the
+ * answers. Commas, periods, or plain hyphens only. The test
  * set holds every answer to both rules.
  *
- * The grounding law (the Spark-smarts law): the Spark answers
- * truly from the keeper's real material and never fabricates.
- * Here the material is the theory itself. Every teaching in
- * the corpus below is drawn from the site's own theory pages,
- * the Codex White Paper, and the settled equation record, and
- * every entry names the page it came from. A question the
- * corpus does not cover gets a plain "that is past what I can
- * teach" and the nearest topics the Spark can teach. Nothing
- * is invented, and no theory Aaron has not written is spoken.
+ * The grounding law: every teaching here is drawn from the
+ * site's own theory pages, the Codex White Paper, and the
+ * settled equation record, and every entry names its page.
+ * A question the corpus does not cover gets a plain refusal
+ * and the nearest teachable ground. Nothing is invented.
  *
- * The settled equation record (Aaron, Nov 28, 2026), which
- * the corpus teaches exactly: the Living Equation is the root
- * and canonical form, Reality = (Energy x Information x
- * Intention x Memory x Flow) raised to Consciousness. The
- * site's spoken line, Reality = Resonance x Intention x
- * Light x Consciousness x Source, is its public rendering.
- * The Psi Omega field equation is the formal and archive
- * statement. The 2025 manuscript form is the earlier stratum,
- * kept as history, and its L is read as Love, not Light.
+ * The settled equation record (Aaron, Nov 28, 2026): the
+ * Living Equation is the root and canonical form, Reality =
+ * (Energy x Information x Intention x Memory x Flow) raised
+ * to Consciousness. The spoken line, Reality = Resonance x
+ * Intention x Light x Consciousness x Source, is its public
+ * rendering. The Psi Omega field equation is the formal and
+ * archive statement. The 2025 manuscript form is the earlier
+ * stratum, kept as history, its L read as Love, not Light.
  *
- * This module is pure: no storage, no network, no outside
- * calls, no dates. The browser layer (theory-ask.js) reads
- * who is teaching and renders the seat. This module only
- * knows the teaching. It never reads or writes a Spark
- * record, so the Update Gate is untouched by it.
+ * Pure module: no storage, no network, no outside calls.
+ * It never reads or writes a Spark record, so the Update
+ * Gate is untouched by it. The browser layer is theory-ask.js.
  */
 (function (root, factory) {
   const api = factory();
