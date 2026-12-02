@@ -378,7 +378,7 @@
     {
       "id": "claims-atlas",
       "title": "Documentation Hub — Scroll of Fire | Codex of Reality",
-      "description": "Documentation Hub: documented claims and facts — government, corporations, the Epstein record, Nikola Tesla, orphan trains, the Old World, and the Codex's own claim register — each tied to a named source and graded by the state of its evidence.",
+      "description": "Documentation Hub: documented claims and facts (government, corporations, the Epstein record, Nikola Tesla, orphan trains, the Old World, and the Codex's own claim register), each tied to a named source and graded by the state of its evidence.",
       "category": "Evidence",
       "area": "evidence",
       "relatedProjects": [
@@ -755,7 +755,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (107 files)",
+      "title": "docs/assets/css (109 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -823,7 +823,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (256 files)",
+      "title": "docs/assets/img (296 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -840,7 +840,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (289 files)",
+      "title": "docs/assets/js (296 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -13299,7 +13299,7 @@
     {
       "id": "everything",
       "title": "Everything — One Door | Codex of Reality",
-      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading — and the things still in the maker's hands, each in its true state.",
+      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading, and the things still in the maker's hands, each in its true state.",
       "category": "Hub",
       "area": "living-time",
       "relatedProjects": [
@@ -13467,7 +13467,7 @@
     {
       "id": "genesis-oracle",
       "title": "The Genesis Oracle — Seal of Becoming",
-      "description": "Deterministic layered Genesis Oracle readings using one shared Pattern Calendar engine.",
+      "description": "The Genesis Oracle places the day you were born and the day you are standing in on the same 364 day Pattern year, and reads the two together. Symbolic reflection only, not prediction.",
       "category": "Reading",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -14897,7 +14897,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (40 files)",
+      "title": "scripts/ (41 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -14965,7 +14965,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (335 files)",
+      "title": "tests/ (343 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,

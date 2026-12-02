@@ -100,6 +100,7 @@
 | `scripts/r2_02_verify.py` | `docs/scripture/data/manifest.json`, `docs/scroll/archive/Full_Scroll_Unsealed.txt`, `site-audit/r2-02/original-to-derived-comparison.json` |
 | `scripts/scroll-source-audit.mjs` | — |
 | `scripts/scroll_signal.py` | — |
+| `scripts/spark-birth-audit.mjs` | — |
 | `scripts/validate-codex-data.js` | `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json`, `docs/assets/data/field-notes.json`, `docs/assets/data/artifacts.json` |
 
 ## Most widely shared runtime assets across deployed pages
