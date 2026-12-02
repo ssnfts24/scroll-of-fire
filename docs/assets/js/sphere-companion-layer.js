@@ -132,6 +132,19 @@
     return clickId("sphere-mode-pattern") || clickId("sphere-cam-reset");
   }
 
+  /* The frozen seam (Sphere Evolution Programme, Part D — the
+   * tour fix, Dec 2, 2026): the Spark's walk drives the
+   * instrument exactly as this guide bar does, through the
+   * page's own public controls. The trips above stay private
+   * closures, unchanged; this export is the one road out, and
+   * it is frozen so no walk can reach past it into the layer. */
+  window.SphereGuideTrips = Object.freeze({
+    goToday,
+    goMoon,
+    openSelectedDay,
+    goWholeYear,
+  });
+
   // ── Full screen ──────────────────────────────────────────────────
   // Same contract as the app shell: requested on the document
   // element so the sheets (Settings, Atlas, Planner), which live
@@ -722,47 +735,38 @@
     }
   })();
 
-  // ── The Evolution Opening (Nov 23, 2026) ─────────────────────
-  // Aaron's design: the first time a visitor looks at the Sphere
-  // page, it shows the calendars — the 13 Moons — then the Sphere
-  // as it looked when it first started, then it evolves into the
-  // Sphere it is now; then the Spark came — as narration, with
-  // the keeper's own Spark attending through the presence layer
-  // (Aaron, Nov 27, 2026: the demo casts no Spark of its own).
-  // Amended the same day, on Aaron's word over the preview: the
-  // opening plays itself as a short film — a "Welcome to the
-  // Sphere" title beat, the stages on their own timing, a score
-  // synthesised in the module (sound only from a first touch) —
-  // automatically for a first-time visitor only.
-  // The opening lives in its own module; this loader is the only
-  // hook — it sets the module's stylesheet and script on the page,
-  // and nothing else in this layer changes. No protected file is
-  // touched: the opening presents, the kernel stays the kernel.
-  (() => {
-    if (document.querySelector("script[data-sphere-evolution-opening]")) return;
-    // Catch the URL the visitor ARRIVED with, now, while this
-    // layer first runs. The Sphere keeps its own state in the
-    // address bar as it works (its UI writes the year and the
-    // selected marker there), so a module that reads the address
-    // later cannot tell a shared view from the instrument's own
-    // bookkeeping. This layer runs before that first writing;
-    // the opening judges the visit by this caught URL alone.
-    try {
-      if (typeof window.__sofEvolutionOpeningArrival !== "string") {
-        window.__sofEvolutionOpeningArrival = window.location.search || "";
-      }
-    } catch { /* the catch stands unset; the module falls back */ }
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = "assets/css/sphere-evolution-opening.css?v=20261127-2&lf=20261201-landfit";
-    css.setAttribute("data-sphere-evolution-opening", "");
-    document.head.appendChild(css);
+  // ── How It Grew: the staged history (Part D, Dec 2, 2026) ────
+  // The Evolution Opening's autoplay is RETIRED (Aaron's named
+  // defect: a film that advances on timers and cannot be
+  // skipped). Its history lesson survives only as the walk's
+  // optional "How It Grew" segment, keeper-paced on the staged
+  // form — and it is loaded only when a keeper asks for that
+  // segment by name, through this lazy loader. Nothing here
+  // loads it on a visit, plants a door for it, or opens it.
+  window.__sofLoadSphereHistory = () => new Promise((resolve) => {
+    if (window.SphereEvolutionOpening) { resolve(true); return; }
+    if (!document.querySelector("link[data-sphere-evolution-opening]")) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "assets/css/sphere-evolution-opening.css?v=20261202-staged";
+      css.setAttribute("data-sphere-evolution-opening", "");
+      document.head.appendChild(css);
+    }
+    if (document.querySelector("script[data-sphere-evolution-opening]")) {
+      const wait = window.setInterval(() => {
+        if (window.SphereEvolutionOpening) { window.clearInterval(wait); resolve(true); }
+      }, 100);
+      window.setTimeout(() => { window.clearInterval(wait); resolve(Boolean(window.SphereEvolutionOpening)); }, 4000);
+      return;
+    }
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-evolution-opening.js?v=20261127-2";
+    s.src = "assets/js/sphere-evolution-opening.js?v=20261202-staged";
     s.async = false;
     s.setAttribute("data-sphere-evolution-opening", "");
+    s.onload = () => resolve(Boolean(window.SphereEvolutionOpening));
+    s.onerror = () => resolve(false);
     document.head.appendChild(s);
-  })();
+  });
 
   // ── Front Door §d (Nov 23, 2026): the keeper's one-tap share ──
   // The Observatory page itself is R1.7-protected, so the share

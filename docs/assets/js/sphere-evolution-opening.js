@@ -106,7 +106,7 @@
    * a first-time visitor of the opening.
    */
 
-  const VERSION = "sphere-evolution-opening/1.3.0";
+  const VERSION = "sphere-evolution-opening/2.0.0";
   const SEEN_KEY = "sof.sphere.evolutionOpening.v2";
   const SESSION_KEY = "sof.sphere.evolutionOpening.session";
 
@@ -320,32 +320,10 @@
   const SPARK_LINE_NONE =
     "The Spark rides this Sphere with its keeper, and answers from their record, on their device. When you meet your own Spark — the meeting stands under the Sphere — it will ride here with you.";
 
-  function shouldAutoOpen({ seen, sessionShown, sharedView } = {}) {
-    return !seen && !sessionShown && !sharedView;
-  }
-
-  /* ── The film ─────────────────────────────────────────────── */
-
-  // The film's beats and their holds. The welcome is a held
-  // title card (Aaron's words for it: "Welcome to the Sphere");
-  // each stage then holds by its weight, not a metronome. The
-  // whole film runs just under forty seconds; the crossfades
-  // ride inside the holds.
-  const FILM_STAGES = Object.freeze([
-    { id: "welcome", holdMs: 2600 },
-    { id: "calendars", holdMs: 10400 },
-    { id: "first-sphere", holdMs: 9500 },
-    { id: "sphere-now", holdMs: 8500 },
-    { id: "spark", holdMs: 8500 },
-  ]);
-  const FILM_TOTAL_MS = FILM_STAGES.reduce((n, s) => n + s.holdMs, 0);
-
-  // The film plays wherever motion is welcome. Reduced motion
-  // keeps the staged form — the still version — exactly as it
-  // stands above; the film is never forced on it.
-  function shouldPlayFilm({ reducedMotion } = {}) {
-    return !reducedMotion;
-  }
+  /* The film is RETIRED (Part D, Dec 2, 2026): no timers, no
+   * autoplay, no advance but the keeper's own step. The staged
+   * form below is the only form, and it is the walk's optional
+   * "How It Grew" segment content. */
 
   /* ── The one sound ────────────────────────────────────────── */
 
@@ -390,16 +368,12 @@
     STAGES,
     SPARK_LINE_OWN,
     SPARK_LINE_NONE,
-    FILM_STAGES,
-    FILM_TOTAL_MS,
     SWELL_ROOT_MIDI,
     buildCalendarGrid,
     buildFirstSphereSVG,
     patternAngleForDayOfYear,
     spiralAngleForYear,
     spiralRadiusForYear,
-    shouldAutoOpen,
-    shouldPlayFilm,
     freqFor,
     buildCinematicSwell,
   });
@@ -414,15 +388,15 @@
   const global = typeof globalThis !== "undefined" ? globalThis : window;
   global.SphereEvolutionOpening = Object.freeze({
     VERSION,
-    open: () => openOpening("door"),
-    // A read-only window onto the film, for the tests and for
-    // anyone checking the sound rule from the console: the mode
-    // (closed / still / film / kept), the stage standing, and
-    // whether a touch has armed the sound yet.
-    filmState: () => currentFilmState(),
-    reset: () => {
-      try { localStorage.removeItem(SEEN_KEY); } catch { /* private mode */ }
-    },
+    // The staged, keeper-paced form only. It opens solely from
+    // a keeper act — the walk's "How It Grew" segment asking
+    // for it by name — never from a visit, a timer, or a door
+    // standing in the guide bar.
+    open: () => openStaged(),
+    openStaged,
+    close: () => closeOpening(false),
+    stages: STAGES,
+    stagedState: () => currentStagedState(),
   });
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -547,33 +521,23 @@
   let stageIndex = 0;
   let lastFocus = null;
 
-  /* ── The film's state ─────────────────────────────────────── */
+  /* ── The staged form's state (Part D) ──────────────────────
+ * Keeper-paced only: a stage stands until the keeper steps.
+ * No timers advance anything in this module. */
 
-  let filmActive = false;
-  let filmTimers = [];
-  let filmStartedAt = 0;
   let soundArmed = false;
   let audioCtx = null;
   let audioMaster = null;
   let swellSources = [];
   let noiseBuffer = null;
 
-  function currentFilmState() {
+  function currentStagedState() {
     return {
-      mode: !overlay ? "closed" : reducedMotion ? "still" : filmActive ? "film" : "kept",
+      mode: !overlay ? "closed" : "staged",
       stage: overlay ? overlay.dataset.stage || "" : "",
       soundArmed,
       audioStarted: Boolean(audioCtx),
     };
-  }
-
-  function filmElapsed() {
-    return filmStartedAt ? (performance.now() - filmStartedAt) / 1000 : 0;
-  }
-
-  function showSoundCue() {
-    const cue = overlay?.querySelector('[data-evo="sound"]');
-    if (cue && filmActive && !soundArmed) cue.hidden = false;
   }
 
   function hideSoundCue() {
@@ -581,95 +545,12 @@
     if (cue) cue.hidden = true;
   }
 
-  function restartPush() {
-    const card = overlay?.querySelector(".evo-card");
-    if (!card || !filmActive) return;
-    card.classList.remove("is-pushing");
-    void card.offsetWidth; // restart the push-in on the new beat
-    card.classList.add("is-pushing");
-  }
-
-  function crossfadeTo(fn) {
-    if (!overlay) return;
-    overlay.classList.add("is-xfade");
-    window.setTimeout(() => {
-      if (!overlay) return;
-      fn();
-      overlay.classList.remove("is-xfade");
-      restartPush();
-    }, 560);
-  }
-
-  function renderWelcome() {
-    if (!overlay) return;
-    overlay.dataset.stage = "welcome";
-    overlay.classList.remove("is-reveal");
-    overlay.querySelector('[data-evo="kicker"]').textContent = "How it grew";
-    overlay.querySelector('[data-evo="title"]').textContent = "Welcome to the Sphere";
-    overlay.querySelector('[data-evo="visual"]').innerHTML = "";
-    overlay.querySelector('[data-evo="line"]').textContent =
-      "A short film — how this instrument grew, told once, before the day begins.";
-    overlay.querySelector('[data-evo="today"]').textContent = "";
-    overlay.querySelector('[data-evo="dots"]').innerHTML = STAGES.map(() =>
-      `<span class="evo-dot"></span>`).join("");
-    showSoundCue();
-  }
-
-  function startFilm() {
-    if (!overlay || reducedMotion) return;
-    filmActive = true;
-    filmStartedAt = performance.now();
-    overlay.classList.add("is-film");
-    renderWelcome();
-    restartPush();
-    let at = FILM_STAGES[0].holdMs;
-    FILM_STAGES.slice(1).forEach((stage, i) => {
-      const filmIdx = i + 1;
-      filmTimers.push(window.setTimeout(() => advanceFilm(filmIdx), at));
-      at += stage.holdMs;
-    });
-    filmTimers.push(window.setTimeout(endFilm, FILM_TOTAL_MS));
-  }
-
-  function advanceFilm(filmIdx) {
-    if (!overlay || !filmActive) return;
-    const target = FILM_STAGES[filmIdx];
-    crossfadeTo(() => {
-      if (!overlay || !filmActive) return;
-      if (target.id === "spark") { stageIndex = STAGES.length - 1; }
-      else stageIndex = filmIdx - 1;
-      renderStage();
-    });
-  }
-
-  // The film's last hold runs out: the Spark's beat is
-  // standing, and the keeper takes the walk from here,
-  // ending at "Take me to today".
-  function endFilm() {
-    if (!overlay) return;
-    filmActive = false;
-    filmTimers.forEach((t) => window.clearTimeout(t));
-    filmTimers = [];
-    overlay.classList.remove("is-film");
-    overlay.classList.remove("is-xfade");
-    hideSoundCue();
-  }
-
-  // The keeper touches the walk — a button, an arrow key — and
-  // the film hands over: timers stop, the sound fades, the
-  // staged controls stand again.
-  function stopFilm() {
-    if (!filmActive) return;
-    endFilm();
-    stopSound();
-  }
-
-  /* ── The one sound, synthesised ───────────────────────────── */
+/* ── The one sound, synthesised ───────────────────────────── */
 
   // THE SOUND RULE: this is the only door to sound in the
-  // module, and it is opened only by a gesture — the door tap
-  // that replays the film, or the first touch or keypress while
-  // the film is playing. No AudioContext exists before it.
+  // module, and it is opened only by a keeper's own step
+  // inside the staged form (a click on Next is a gesture).
+  // No AudioContext exists before it.
   function armSound() {
     if (soundArmed || reducedMotion || !overlay) return;
     soundArmed = true;
@@ -691,22 +572,13 @@
     } catch { audioCtx = null; }
   }
 
-  function onFirstGesture() {
-    if (overlay && filmActive) armSound();
-  }
-
-  // The swell's clock is the film's clock: a first touch at
-  // second twenty brings the sound in AT second twenty — the
-  // swell met at the depth it has already reached, its
-  // remaining shape played out from there. A touch after the
-  // swell has settled brings nothing: the moment has passed,
-  // and the film stands silent, as it was built to.
+  // The swell starts at its own beginning, from the keeper's
+  // first step inside the staged form — keeper-paced, so the
+  // sound is met whole, never mid-shape.
   function startSwell() {
     if (!audioCtx || !audioMaster) return;
     const swell = buildCinematicSwell();
-    const offset = filmElapsed();
-    if (offset >= swell.dur) return;
-    playSwell(swell, offset);
+    playSwell(swell, 0);
   }
 
   function swellLevelAt(swell, t) {
@@ -820,7 +692,7 @@
         <p class="evo-today" data-evo="today"></p>
         <p class="evo-sound" data-evo="sound" hidden>The opening carries a sound — touch anywhere to let it in.</p>
         <div class="evo-controls">
-          <button type="button" class="evo-btn evo-skip" data-evo="skip">Skip the story</button>
+          <button type="button" class="evo-btn evo-close" data-evo="skip">Close the story</button>
           <span class="evo-dots" data-evo="dots" aria-hidden="true"></span>
           <span class="evo-nav">
             <button type="button" class="evo-btn" data-evo="back">Back</button>
@@ -905,20 +777,16 @@
       overlay.querySelector(".evo-controls").prepend(cta);
       inviteSpark();
     }
-    showSoundCue();
-    // During the film the walk drives itself; focus stays
-    // where the keeper left it, not on a hidden button.
-    if (!filmActive) {
-      const focusTarget = overlay.querySelector('[data-evo="next"]');
-      if (focusTarget) { try { focusTarget.focus({ preventScroll: true }); } catch { /* focus stands */ } }
-    }
+    hideSoundCue();
+    const focusTarget = overlay.querySelector('[data-evo="next"]');
+    if (focusTarget) { try { focusTarget.focus({ preventScroll: true }); } catch { /* focus stands */ } }
   }
 
   function step(dir) {
     if (!overlay) return;
-    // A keeper's step during the film ends the film: the walk
-    // is theirs from this beat on.
-    stopFilm();
+    // A keeper's step is a gesture: the one swell may sound
+    // from here, under keeper pacing (the sound rule).
+    armSound();
     const nextIndex = stageIndex + dir;
     if (nextIndex < 0) return;
     if (nextIndex >= STAGES.length) { closeOpening(false); return; }
@@ -926,51 +794,22 @@
     renderStage();
   }
 
-  // The seen flag is earned here — at the moment a first
-  // beat actually paints. requestAnimationFrame waits for
-  // the visitor's eyes: an overlay built in a background tab,
-  // or a load that never reaches a paint, leaves the flag
-  // unset, and the visitor's first real look still meets the
-  // opening. The session flag is set at the same moment, so
-  // a botched load retries on the next visit while a shown
-  // opening never repeats within the session.
-  let openingRendered = false;
-
-  function markSeenOnceRendered() {
-    requestAnimationFrame(() => {
-      if (!overlay || openingRendered) return;
-      openingRendered = true;
-      storeSet(SEEN_KEY, "1");
-      sessionSet(SESSION_KEY, "1");
-    });
-  }
-
-  function openOpening(source) {
-    if (overlay) return;
+  // The staged form opens ONLY from a keeper act: the walk's
+  // "How It Grew" segment (or a direct call from the console
+  // of the keeper's own browser). No visit, timer, or door
+  // opens it, and its old seen flag is never written again —
+  // the walk keeps its own per-segment state.
+  function openStaged() {
+    if (overlay) return true;
     const wrap = $(".sphere-canvas-wrap");
-    if (!wrap) return;
+    if (!wrap) return false;
     lastFocus = document.activeElement;
     document.addEventListener("keydown", onDocumentKeydown);
     overlay = buildOverlay();
-    if (!overlay) return;
-    openingRendered = false;
+    if (!overlay) return false;
     stageIndex = 0;
-    if (shouldPlayFilm({ reducedMotion })) {
-      // The film: it starts moving silently, on its own
-      // timing. The first touch arms the sound (see armSound);
-      // a door replay is opened BY a touch, so its sound is
-      // armed here, inside that very tap, from the first beat.
-      document.addEventListener("pointerdown", onFirstGesture, true);
-      document.addEventListener("keydown", onFirstGesture, true);
-      startFilm();
-      if (source === "door") armSound();
-    } else {
-      renderStage();
-    }
-    markSeenOnceRendered();
-    if (source === "auto") {
-      try { wrap.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" }); } catch { /* scroll stands */ }
-    }
+    renderStage();
+    return true;
   }
 
   function onDocumentKeydown(event) {
@@ -983,15 +822,9 @@
   function closeOpening(goToday) {
     if (!overlay) return;
     document.removeEventListener("keydown", onDocumentKeydown);
-    document.removeEventListener("pointerdown", onFirstGesture, true);
-    document.removeEventListener("keydown", onFirstGesture, true);
-    // However the opening closes — played through, skipped,
-    // or stepped out of — the film stops and the sound fades
-    // with it. The seen flag is NOT set here: it was earned
-    // at the first painted beat (markSeenOnceRendered), and
-    // a close before any paint leaves the visitor unmarked,
-    // so a botched load never costs them the opening.
-    stopFilm();
+    // However the staged form closes, the sound fades with
+    // it. No seen flag is written here or anywhere: the flag
+    // retired with the film (Part D).
     stopSound();
     leaveSparkBeat();
     const el = overlay;
@@ -1015,70 +848,7 @@
     }
   }
 
-  // The replay door: "See how it grew", standing in the guide
-  // bar beside its own buttons once the bar exists.
-  function plantReplayDoor() {
-    const actions = $(".sphere-guide-bar .sgb-actions");
-    if (!actions) return false;
-    if (actions.querySelector("[data-evo-door]")) return true;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "sgb-btn";
-    btn.setAttribute("data-evo-door", "");
-    btn.textContent = "See how it grew";
-    btn.addEventListener("click", () => openOpening("door"));
-    actions.appendChild(btn);
-    return true;
-  }
-
-  function boot() {
-    const wrap = $(".sphere-canvas-wrap");
-    if (!wrap) return;
-
-    // The replay door, planted when the guide bar lands.
-    let doorTries = 0;
-    const doorTimer = window.setInterval(() => {
-      doorTries += 1;
-      if (plantReplayDoor() || doorTries > 40) window.clearInterval(doorTimer);
-    }, 250);
-
-    // First visit only: no seen flag, not already shown this
-    // session, and not a shared view (a marker or a year in the
-    // URL means the visitor came for a particular day — the
-    // story never stands in front of it, and the flag is left
-    // unset so a plain visit later can still meet the opening).
-    // The visit is judged by the URL the visitor ARRIVED with,
-    // caught by the companion layer's loader before the Sphere's
-    // own state-keeping wrote its year and marker into the
-    // address bar; the live address is only a fallback.
-    const arrivalSearch = typeof window.__sofEvolutionOpeningArrival === "string"
-      ? window.__sofEvolutionOpeningArrival
-      : window.location.search;
-    const params = new URLSearchParams(arrivalSearch);
-    const sharedView = params.has("marker") || params.has("year");
-    if (!shouldAutoOpen({
-      seen: Boolean(storeGet(SEEN_KEY)),
-      sessionShown: Boolean(sessionGet(SESSION_KEY)),
-      sharedView,
-    })) return;
-
-    // Wait for the instrument to be standing — a canvas or an
-    // SVG in the container, or the Spark's presence — but never
-    // longer than a patient count; the first two stages do not
-    // need it, and the reveal will find it standing.
-    let tries = 0;
-    const timer = window.setInterval(() => {
-      tries += 1;
-      const ready = document.querySelector(
-        "#sphere-container canvas, #sphere-container svg, .sphere-spark-presence"
-      );
-      if (ready || tries > 32) {
-        window.clearInterval(timer);
-        openOpening("auto");
-      }
-    }, 250);
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  /* No boot behaviour: this module does nothing on load.
+   * It stands ready until a keeper act opens the staged form
+   * through SphereEvolutionOpening.openStaged(). */
 })();
