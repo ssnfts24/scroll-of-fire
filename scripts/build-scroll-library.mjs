@@ -265,6 +265,8 @@ const homepage = `<!doctype html>
   <script defer src="../assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
   <script defer src="../assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
   <script defer src="../assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="../assets/js/codex-cards.js?v=20261201-cards2"></script>
+  <script defer src="../assets/js/codex-cards-layer.js?v=20261201-cards2"></script>
   <script defer src="../assets/js/life-atlas/life-atlas-schema.js?v=20260817-1"></script>
   <script defer src="../assets/js/life-atlas/life-atlas-repository.js?v=20260819-b750"></script>
   <script defer src="../assets/js/life-atlas/life-atlas-indexeddb.js?v=20260819-b750"></script>

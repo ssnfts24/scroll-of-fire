@@ -2218,7 +2218,7 @@
     return { ...record, wrap: on ? WRAP_VERSION : 0 };
   }
 
-  function renderSVG(companion, { stage = 0, revealed = null, wrap = null, flameState = null, flameTier = null } = {}) {
+  function renderSVG(companion, { stage = 0, revealed = null, wrap = null, flameState = null, flameTier = null, birth = null } = {}) {
     if (!companion) return "";
     const rand = mulberry32(hashString(companion.seed + ":marks"));
     /* Evolution, drawn: the same seed-body at every stage — the
@@ -2257,7 +2257,7 @@
       (companion.details.pattern === "bands" || companion.details.pattern === "belly");
     const stageCrown =
       stage >= 2
-        ? `<path d="M38 12 L44 4 L50 11 L56 4 L62 12 Z" fill="${companion.palette.accent}" opacity="0.95"/>`
+        ? `<path d="M38 12 L44 4 L50 11 L56 4 L62 12 Z" fill="${birth ? birth.harmony.accent2 : companion.palette.accent}" opacity="0.95"/>`
         : "";
     /* Their light, feathered: a radial glow in their own glow
      * colour that fades to nothing at its edge — light they
@@ -2294,13 +2294,26 @@
           trail: shown("trail")
         })
       : "";
+    /* The widened bearing, drawn — ONLY when a caller hands a
+     * birth profile in (spark-birth.js; a Spark born under the
+     * widened space, presented by a surface that knows it). With
+     * no profile handed in, every string below is the drawing
+     * exactly as it stood before the widening. */
+    const STANCE_TILT = { upright: 0, leaning: 4, low: 0, reaching: -4 };
+    const STANCE_DROP = { upright: 0, leaning: 0.6, low: 2.2, reaching: -1.2 };
+    const bodyTransform = birth
+      ? `translate(50 54) rotate(${STANCE_TILT[birth.bearing.stance] || 0}) translate(0 ${STANCE_DROP[birth.bearing.stance] || 0}) scale(${Math.round(bodyScale * birth.bearing.width * 1000) / 1000} ${Math.round(bodyScale * birth.bearing.height * 1000) / 1000}) translate(-50 -54)`
+      : `translate(50 54) scale(${bodyScale}) translate(-50 -54)`;
+    const birthAttrs = birth
+      ? ` data-spark-stance="${birth.bearing.stance}" data-spark-glowshape="${birth.harmony.glowShape}"`
+      : "";
     return (
-      `<svg viewBox="0 0 100 100" role="img" aria-label="A ${companion.kindName} Spark"${wrapOn ? ` data-spark-wrap="${WRAP_VERSION}"` : ""} data-spark-form="${companion.form}" data-spark-stage="${stage}" data-spark-size="${companion.shape ? companion.shape.size : 1}" data-spark-glow="${companion.shape ? companion.shape.glow : "soft"}" data-spark-gait="${companion.shape ? companion.shape.gait : "stroll"}" data-spark-shown="${(revealed || []).join(" ")}" data-spark-motes="${moteShape}">` +
+      `<svg viewBox="0 0 100 100" role="img" aria-label="A ${companion.kindName} Spark"${wrapOn ? ` data-spark-wrap="${WRAP_VERSION}"` : ""} data-spark-form="${companion.form}" data-spark-stage="${stage}" data-spark-size="${companion.shape ? companion.shape.size : 1}" data-spark-glow="${companion.shape ? companion.shape.glow : "soft"}" data-spark-gait="${companion.shape ? companion.shape.gait : "stroll"}" data-spark-shown="${(revealed || []).join(" ")}" data-spark-motes="${moteShape}"${birthAttrs}>` +
       `<defs>${glowDef}${needsClip ? `<clipPath id="${clipId}">${bodyShape(companion)}</clipPath>` : ""}</defs>` +
       `<circle class="spark-glowfield" cx="50" cy="52" r="47" fill="url(#${glowId})"/>` +
       flame +
       `<g class="spark-motes">${motes}</g>` +
-      `<g transform="translate(50 54) scale(${bodyScale}) translate(-50 -54)">` +
+      `<g transform="${bodyTransform}">` +
       (shown("trail") ? trailShape(companion) : "") +
       bodyShape(companion) +
       markingShapes(grown, rand) +
