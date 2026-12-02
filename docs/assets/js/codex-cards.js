@@ -947,7 +947,25 @@
     const by = play.by;
     if (by !== "a" && by !== "b") return { ok: false, reason: "unknown-side" };
     if (state.turn !== by) return { ok: false, reason: "not-your-turn" };
-    if (state.light[by] <= 0) return { ok: false, reason: "no-light" };
+    // A side to move that cannot move ends the match where it
+    // stands: no light to sound with (every play costs one), or
+    // no card in hand, nothing left to draw, and the heart spent.
+    // The sky is scored as it stands — never a coin toss, never a
+    // deadlock. (The Table's settleIfSpent spoke this law first,
+    // one layer up; the strength harness found the deadlock it
+    // was covering, and the engine owns the law now.)
+    const cannotMove = state.light[by] <= 0
+      || (state.hands[by].length === 0 && state.decks[by].length === 0 && state.hearts[by].used);
+    if (cannotMove) {
+      const ended = JSON.parse(JSON.stringify(state));
+      ended.complete = true;
+      ended.winner = ended.resonanceBy.a === ended.resonanceBy.b ? "draw"
+        : (ended.resonanceBy.a > ended.resonanceBy.b ? "a" : "b");
+      return {
+        ok: true, state: ended, event: "ended-spent", gained: 0, triadMoon: null,
+        detail: { base: null, affinity: false, callDoubled: false, callMoon: null, consonanceWith: null, duet: false, triadMoon: null }
+      };
+    }
 
     const next = JSON.parse(JSON.stringify(state));
     let gained = 0;
@@ -958,7 +976,7 @@
     // consonance partner (M4), the duet, the triad. Additive — the
     // standing return shape stands.
     const detail = {
-      base: null, affinity: false, callDoubled: false,
+      base: null, affinity: false, callDoubled: false, callMoon: null,
       consonanceWith: null, duet: false, triadMoon: null
     };
 
@@ -1052,12 +1070,18 @@
         detail.affinity = true;
       }
       // The Call: name the Moon whose note the field needs; play that
-      // note and its resonance doubles. A missed call costs nothing.
+      // note and its resonance doubles. A missed call costs nothing —
+      // but a landed Call leans the sky: the root steps one Moon
+      // toward the Moon called, for both sides. The double is never
+      // free; it is answered by a sky that has moved. (The strength
+      // harness proved the un-leaned Call a dominant line — always
+      // call, always double, no decision. The lean makes it one.)
       let called = false;
       if (play.callMoon && card.moonAffinity[0] === play.callMoon) {
         gained *= 2;
         called = true;
         detail.callDoubled = true;
+        detail.callMoon = play.callMoon;
       }
       // Field consonance (M4): the note answers a card already
       // standing in your field — +1, once per play, read against the
@@ -1071,6 +1095,12 @@
       next.fields[by].push(play.cardId);
       event = called ? "called-and-sounded" : "sounded";
       soundIntoSky(next, card);
+      if (called) {
+        // The sky leans in answer: one Moon toward the Moon called.
+        const lean = (play.callMoon - next.sky.rootMoon + 13) % 13;
+        if (lean >= 1 && lean <= 6) next.sky.rootMoon = (next.sky.rootMoon % 13) + 1;
+        else if (lean >= 7) next.sky.rootMoon = ((next.sky.rootMoon + 11) % 13) + 1;
+      }
       // A duet with a partner already sounding in your own field
       // returns 1 light.
       const partnerPresent = fieldBefore.some((id) => {

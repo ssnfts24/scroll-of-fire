@@ -501,10 +501,10 @@
     if (!document.querySelector("[data-card-match]")) return;
     var link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "assets/css/codex-card-match.css?v=20261126-1";
+    link.href = "assets/css/codex-card-match.css?v=20261201-2";
     document.head.appendChild(link);
     var script = document.createElement("script");
-    script.src = "assets/js/codex-card-match.js?v=20261126-1";
+    script.src = "assets/js/codex-card-match.js?v=20261201-2";
     script.defer = true;
     document.head.appendChild(script);
   })();

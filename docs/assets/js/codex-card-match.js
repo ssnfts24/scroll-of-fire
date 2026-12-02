@@ -30,6 +30,22 @@
  * instance; win or lose, collections leave unchanged. The
  * First Card sounds once as a wild harmony and is never
  * tradable. Nothing losable, no streaks, no guilt.
+ *
+ * The mechanics-best pass (Dec 1, 2026) stands on this table:
+ *   · the field plays in a MANNER — Gatherer, Caller, or Tuner,
+ *     dealt by the match code and named by the Spark at the
+ *     opening, so the keeper plays against a readable opponent;
+ *   · the sky's target steps with the Pattern Year (the engine's
+ *     band), and an evening table stands after the day's, a
+ *     higher sky over the same day;
+ *   · the keeper CHOOSES their deck from what they hold (the
+ *     choice is kept on this device; the day still lends to a
+ *     short album, marked as lent);
+ *   · every hand card shows what it would sound for before it
+ *     is played — the engine's own preview, consonance named;
+ *   · field cards stand as small faces, and a locked chord
+ *     wears the gold frame; the sky band counts its seven
+ *     steps toward the next root in pips.
  */
 (function () {
   "use strict";
@@ -118,6 +134,9 @@
   var lentIds = {};
   var recordedCode = null;
   var settled = null; // winner, when the light or the cards run out on the side to sound
+  var tableKind = "day"; // "day" | "evening" — the evening sky stands higher
+  var manner = null; // the field's manner for this match (Cards.MANNERS entry)
+  var DECK_KEY = "sof.cards.deck.v1." + keeperKey;
 
   function heldDesigns() {
     var data = store.load();
@@ -129,8 +148,56 @@
     return ids;
   }
 
-  function start() {
-    var mine = heldDesigns().slice(0, Cards.DECK_MAX);
+  // The keeper's chosen deck: their saved choice where every card
+  // is still held, else the album's first twenty in registry order.
+  function chosenDeck() {
+    var held = heldDesigns();
+    try {
+      var saved = JSON.parse(storage.getItem(DECK_KEY) || "null");
+      if (Array.isArray(saved) && saved.length) {
+        var ok = saved.every(function (id) { return held.indexOf(id) >= 0; });
+        if (ok) return saved.slice(0, Cards.DECK_MAX);
+      }
+    } catch (e) { /* the choice rests */ }
+    return Cards.REGISTRY.map(function (c) { return c.id; })
+      .filter(function (id) { return held.indexOf(id) >= 0; })
+      .slice(0, Cards.DECK_MAX);
+  }
+
+  function saveDeck(ids) {
+    try { storage.setItem(DECK_KEY, JSON.stringify(ids)); } catch (e) { /* the choice rests */ }
+  }
+
+  // The sky's target band steps with the Pattern Year (M5): the
+  // year opens gentle and deepens; the evening table stands one
+  // step higher over the same day.
+  function bandFor(kind) {
+    var dayOfYear = ((patternDay - 1) % 364) + 1;
+    var band = dayOfYear <= 121 ? [6, 8] : dayOfYear <= 243 ? [7, 9] : [8, 10];
+    if (kind === "evening") return [band[0] + 1, Math.min(band[1] + 1, 11)];
+    return band;
+  }
+
+  // The play's accounts, in plain words — the engine's detail,
+  // never re-derived here.
+  function breakdown(result) {
+    var d = result.detail;
+    if (!d || d.base == null) return "";
+    var parts = [String(d.base)];
+    if (d.affinity) parts.push("+1 your Spark's kind");
+    if (d.callDoubled) parts.push("doubled by the Call — the sky leans toward " + moonName(d.callMoon || 1));
+    if (d.consonanceWith) {
+      var partner = Cards.cardById(d.consonanceWith);
+      parts.push("+1 answering " + (partner ? partner.name : "the field"));
+    }
+    if (d.duet) parts.push("a duet — light returned");
+    if (d.triadMoon) parts.push("the triad of Moon " + d.triadMoon + " locks");
+    return " (" + parts.join(" · ") + ")";
+  }
+
+  function start(kind) {
+    tableKind = kind === "evening" ? "evening" : "day";
+    var mine = chosenDeck();
     lentIds = {};
     if (mine.length < 8) {
       var table = Cards.dailyTable(patternDay);
@@ -139,16 +206,26 @@
       }
     }
     var dayDeck = Cards.dailyTable(patternDay).slice(0, 12);
-    var code = Cards.makeMatchCode(Cards.hashString("solo:" + patternDay + ":" + keeperKey));
+    var seed = tableKind === "evening"
+      ? "solo-evening:" + patternDay + ":" + keeperKey
+      : "solo:" + patternDay + ":" + keeperKey;
+    var code = Cards.makeMatchCode(Cards.hashString(seed));
     state = Cards.deriveMatch(code, mine, dayDeck, {
       a: companion ? companion.kind : null,
       b: null
-    });
+    }, { band: bandFor(tableKind) });
+    manner = Cards.mannerFor ? Cards.mannerFor(code) : null;
     callMoon = null;
     gatherTarget = null;
     settled = null;
     pieceNotes = [];
-    logLines = ["The table is set under " + moonName(state.fieldMoon) + ". Your field is yours; the sky is shared."];
+    logLines = [
+      "The table is set under " + moonName(state.fieldMoon) + ". Your field is yours; the sky is shared.",
+      manner ? "Today the field plays as " + manner.name + ". " + manner.line : ""
+    ].filter(Boolean);
+    if (tableKind === "evening") {
+      logLines.push("The evening table: the same day, a higher sky — first to " + state.targetResonance + ".");
+    }
     render();
   }
 
@@ -166,7 +243,8 @@
     "dimmed": "hangs in the sky, gatherable",
     "fell-sky-full": "the sky is full; its note falls for this match — the card itself is untouched",
     "gathered": "gathered dissonance out of the sky — fuel banked",
-    "heart": "the First Card sounded — a wild harmony"
+    "heart": "the First Card sounded — a wild harmony",
+    "ended-spent": "the side to sound is spent — the sky is scored as it stands"
   };
 
   function playMine(play) {
@@ -185,7 +263,7 @@
       pieceNotes.push(cardHz(card));
       soundCard(card);
     }
-    var line = (card ? card.name : "The First Card") + " " + (EVENT_LINES[result.event] || "sounded") + ".";
+    var line = (card ? card.name : "The First Card") + " " + (EVENT_LINES[result.event] || "sounded") + "." + breakdown(result);
     if (result.event === "triad") line += " The sky answers.";
     log(line);
     if (result.event === "triad" && window.SparkLiving && window.SparkLiving.humNow) {
@@ -202,14 +280,20 @@
 
   function dayAnswers() {
     if (!state || state.complete || state.turn !== "b") return;
-    var play = Cards.fieldAnswer(state);
+    var play = Cards.fieldAnswer(state, manner ? manner.id : undefined);
     if (!play) { if (!settleIfSpent()) render(); return; }
     var result = Cards.applyPlay(state, play);
     if (!result.ok) { if (!settleIfSpent()) render(); return; }
     state = result.state;
     var card = Cards.cardById(play.cardId);
     if (card) { pieceNotes.push(cardHz(card)); soundCard(card); }
-    log("The day sounds " + (card ? card.name : play.cardId) + " — " + (EVENT_LINES[result.event] || "sounded") + ".");
+    if (play.gather) {
+      var skyCard = Cards.cardById(play.gather);
+      log("The day gathers " + (skyCard ? skyCard.name : play.gather) + " out of the sky with " + (card ? card.name : play.cardId) + " — fuel banked.");
+    } else {
+      if (play.callMoon) log("The day calls Moon " + play.callMoon + " — " + moonName(play.callMoon) + ".");
+      log("The day sounds " + (card ? card.name : play.cardId) + " — " + (EVENT_LINES[result.event] || "sounded") + "." + breakdown(result));
+    }
     if (result.event === "triad" && window.SparkLiving && window.SparkLiving.humNow) {
       window.SparkLiving.humNow("The day locks a triad — I heard that.");
     }
@@ -286,6 +370,46 @@
     render(true);
   }
 
+  /* ---------- the deck picker ---------- */
+  // The keeper's own twenty, chosen from what they hold. The
+  // choice is kept on this device and read back at every table.
+  function deckPicker() {
+    var held = heldDesigns();
+    var wrap = el("div", "match-deck");
+    wrap.appendChild(el("h4", null, "Your deck"));
+    if (!held.length) {
+      wrap.appendChild(el("p", "match-deck__note",
+        "No cards stand in your album yet — the day lends you a table deck. Find cards on their home pages and they will stand here, ready to choose."));
+      return wrap;
+    }
+    var chosen = chosenDeck().filter(function (id) { return !lentIds[id]; });
+    var count = el("p", "match-deck__note", "");
+    function refreshCount() {
+      count.textContent = chosen.length + " of " + Cards.DECK_MAX + " chosen"
+        + (chosen.length < 8 ? " — the day lends the rest, marked as lent" : "");
+    }
+    var chips = el("div", "match-deck__chips");
+    Cards.REGISTRY.forEach(function (card) {
+      if (held.indexOf(card.id) < 0) return;
+      var on = chosen.indexOf(card.id) >= 0;
+      var chip = el("button", "match-deck__chip" + (on ? " is-on" : ""), card.name);
+      chip.type = "button";
+      chip.addEventListener("click", function () {
+        var at = chosen.indexOf(card.id);
+        if (at >= 0) { chosen.splice(at, 1); chip.classList.remove("is-on"); }
+        else if (chosen.length < Cards.DECK_MAX) { chosen.push(card.id); chip.classList.add("is-on"); }
+        else { chip.title = "A deck holds twenty — lift one card out before another stands in."; return; }
+        saveDeck(chosen);
+        refreshCount();
+      });
+      chips.appendChild(chip);
+    });
+    refreshCount();
+    wrap.appendChild(count);
+    wrap.appendChild(chips);
+    return wrap;
+  }
+
   /* ---------- rendering ---------- */
   function skyBand(flash) {
     var band = el("div", "match-sky is-" + Cards.MOONS[Cards.effectiveMoon(state) - 1].element.toLowerCase());
@@ -299,6 +423,17 @@
       info.announced
         ? "The Moon turns after this round — affinities are about to rotate."
         : "The Moon turns in " + info.playsUntilTurn + " plays."));
+    if (manner) {
+      band.appendChild(el("p", "match-sky__manner",
+        "The field plays as " + manner.name + " at the " + tableKind + " table."));
+    }
+    var pips = el("p", "match-sky__pips");
+    var pipText = "";
+    for (var p = 0; p < 7; p++) pipText += p < state.sky.shift ? "●" : "○";
+    pips.appendChild(el("span", "match-sky__pipglyphs", pipText));
+    pips.appendChild(el("span", null,
+      " the sky's steps toward its next root — " + state.sky.shift + " of 7 sounded"));
+    band.appendChild(pips);
     var skyRow = el("div", "match-sky__slots");
     if (!state.sky.dissonance.length) {
       skyRow.appendChild(el("span", "match-sky__clear", "The sky is clear — no dissonance hangs."));
@@ -339,8 +474,20 @@
         return;
       }
       var card = Cards.cardById(id);
+      if (!card) return;
       var locked = state.locked[side].indexOf(id) >= 0;
-      cards.appendChild(el("span", "match-field__card" + (locked ? " is-locked" : ""), card ? card.name : id));
+      // A small face, not a name chip: the card's own art, its
+      // name, and its resonance as pips. A locked chord wears
+      // the gold frame.
+      var face = el("span", "match-field__card is-face" + (locked ? " is-locked" : ""));
+      var art = el("span", "match-field__art");
+      art.innerHTML = Cards.cardArtSVG(card);
+      face.appendChild(art);
+      face.appendChild(el("span", "match-field__name", card.name));
+      var pips = "";
+      for (var p = 0; p < 3; p++) pips += p < card.resonance ? "●" : "○";
+      face.appendChild(el("span", "match-field__pips", pips));
+      cards.appendChild(face);
     });
     if (state.lockedTriads[side].length) {
       cards.appendChild(el("span", "match-field__triads",
@@ -368,8 +515,24 @@
     art.innerHTML = Cards.cardArtSVG(card);
     btn.appendChild(art);
     btn.appendChild(el("span", "match-hand__name", card.name + (lentIds[id] ? " · lent by the day" : "")));
-    btn.appendChild(el("span", "match-hand__meta",
-      "resonance " + card.resonance + (ownDay ? " · its own day — it stands brighter" : "")));
+    // What this card would sound for, read from the engine before
+    // the play is committed — consonance and the standing Call
+    // included, duets and triads never promised.
+    var meta = "resonance " + card.resonance + (ownDay ? " · its own day — it stands brighter" : "");
+    if (!gatherTarget && Cards.soundingPreview) {
+      var preview = Cards.soundingPreview(state, "a", id, callMoon);
+      if (preview && preview.harmonizes) {
+        meta += " · sounds for " + preview.gained;
+        if (preview.consonanceWith) {
+          var partner = Cards.cardById(preview.consonanceWith);
+          meta += " — answers " + (partner ? partner.name : "the field") + " (+1)";
+        }
+        if (callMoon && card.moonAffinity[0] === callMoon) meta += " · the Call stands on its Moon — doubled";
+      } else if (preview) {
+        meta += " · does not answer this Moon — it would hang in the sky, gatherable";
+      }
+    }
+    btn.appendChild(el("span", "match-hand__meta", meta));
     btn.disabled = state.complete || !!settled || state.turn !== "a";
     btn.addEventListener("click", function () {
       if (gatherTarget) {
@@ -447,8 +610,13 @@
     } else {
       var again = el("button", "match-again", "Play the day's match again");
       again.type = "button";
-      again.addEventListener("click", start);
+      again.addEventListener("click", function () { start("day"); });
       mount.appendChild(again);
+      var evening = el("button", "match-again", "Take the evening table — a higher sky");
+      evening.type = "button";
+      evening.addEventListener("click", function () { start("evening"); });
+      mount.appendChild(evening);
+      mount.appendChild(deckPicker());
     }
 
     var logEl = el("div", "match-log");
@@ -485,10 +653,18 @@
     "A match against the day, dealt from the day itself — the same table for everyone who stands in Pattern Day " +
     patternDay + ". Sound cards into your own field; lock triads (a Moon, its Word, and a kindred Kind); " +
     "gather the dissonance that hangs in the shared sky and spend it on triads across two Moons. " +
+    "Each day the field plays in a manner — the Gatherer, the Caller, or the Tuner — and your Spark names it when the table opens, " +
+    "so you always know how the day will answer. The sky's target deepens as the Pattern Year turns, and an evening table " +
+    "stands after the day's under a higher sky. " +
     "Nothing is ever played into another's field, and a match never moves a card out of your album."));
   var begin = el("button", "match-begin", "Take your seat at the table");
   begin.type = "button";
-  begin.addEventListener("click", start);
+  begin.addEventListener("click", function () { start("day"); });
   intro.appendChild(begin);
+  var beginEvening = el("button", "match-begin", "Take the evening table — a higher sky");
+  beginEvening.type = "button";
+  beginEvening.addEventListener("click", function () { start("evening"); });
+  intro.appendChild(beginEvening);
+  intro.appendChild(deckPicker());
   mount.appendChild(intro);
 })();

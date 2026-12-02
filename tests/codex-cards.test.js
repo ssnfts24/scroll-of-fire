@@ -472,6 +472,29 @@ test("match v2: deck rules — at most 20 instances, short decks legal, inputs n
   assert.equal(JSON.stringify(collA), snapshot, "a match never mutates the keeper's collection");
 });
 
+test("match v2: a spent side to move ends the match, scored as it stands — never a deadlock", () => {
+  const code = Cards.makeMatchCode(5150);
+  const collA = ["moon-08", "kind-water", "word-enosh", "moon-02", "word-nephesh", "kind-fire"];
+  const collB = ["moon-01", "kind-fire", "word-or", "moon-05", "word-davar", "kind-light"];
+  const s = Cards.deriveMatch(code, collA, collB, { a: "water", b: "fire" });
+  // Side a to move, its light spent, resonance standing 0–0: the
+  // play it attempts ends the match as a draw instead of refusing
+  // forever (the strength harness found this deadlock, Dec 1, 2026).
+  const spent = JSON.parse(JSON.stringify(s));
+  spent.light.a = 0;
+  const r = Cards.applyPlay(spent, { by: "a", cardId: spent.hands.a[0], expectedHash: Cards.stateHash(spent) });
+  assert.equal(r.ok, true);
+  assert.equal(r.event, "ended-spent");
+  assert.equal(r.state.complete, true);
+  assert.equal(r.state.winner, "draw");
+  // And with resonance standing uneven, the leader takes the sky.
+  const uneven = JSON.parse(JSON.stringify(s));
+  uneven.light.a = 0;
+  uneven.resonanceBy.b = 5;
+  const r2 = Cards.applyPlay(uneven, { by: "a", cardId: uneven.hands.a[0], expectedHash: Cards.stateHash(uneven) });
+  assert.equal(r2.state.winner, "b");
+});
+
 test("match v2: the Moon turns every fourth round — rotation and announcement derive from plays alone", () => {
   const fresh = { plays: 0, sky: { rootMoon: 5 } };
   assert.equal(Cards.effectiveMoon(fresh), 5);
@@ -589,6 +612,26 @@ test("match v2: the Call doubles a sounded note's resonance; a missed call costs
   const missed = Cards.applyPlay(s0, { by: side, cardId: moonCardId, callMoon: (moonNow % 13) + 1, expectedHash: Cards.stateHash(s0) });
   assert.equal(missed.gained, plain.gained, "a missed call loses only the bonus");
   assert.equal(missed.state.light[side], plain.state.light[side], "a missed call costs no light");
+});
+
+test("match v2: a landed Call leans the sky one Moon toward the Moon called", () => {
+  const code = Cards.makeMatchCode(4243);
+  const collA = ["moon-08", "kind-water", "word-enosh", "moon-02", "word-nephesh", "kind-fire"];
+  const collB = ["moon-01", "kind-fire", "word-or", "moon-05", "word-davar", "kind-light"];
+  const s0 = JSON.parse(JSON.stringify(Cards.deriveMatch(code, collA, collB, { a: "water", b: "fire" })));
+  s0.turn = "a";
+  s0.sky.rootMoon = 6;   // the sky stands at Moon 6…
+  s0.plays = 16;         // …turned twice, so the table answers to Moon 8
+  s0.sky.shift = 0;
+  s0.hands.a = ["moon-08"];
+  assert.equal(Cards.effectiveMoon(s0), 8);
+  const plain = Cards.applyPlay(s0, { by: "a", cardId: "moon-08", expectedHash: Cards.stateHash(s0) });
+  assert.equal(plain.state.sky.rootMoon, 6, "an uncalled note leaves the root where it stood");
+  const called = Cards.applyPlay(s0, { by: "a", cardId: "moon-08", callMoon: 8, expectedHash: Cards.stateHash(s0) });
+  assert.equal(called.event, "called-and-sounded");
+  assert.equal(called.state.sky.rootMoon, 7, "the called note leans the sky one Moon toward Moon 8");
+  assert.equal(called.detail.callDoubled, true);
+  assert.equal(called.detail.callMoon, 8);
 });
 
 test("match v2: the First Card is the deck's heart — wild harmony once, never twice, only with a Spark", () => {
