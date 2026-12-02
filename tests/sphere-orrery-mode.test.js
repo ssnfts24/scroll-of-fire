@@ -1,31 +1,42 @@
 "use strict";
 
 /*
- * Orrery Mode for the Living Sphere (Dec 2, 2026).
+ * Orrery Mode for the Living Sphere (Dec 2, 2026; reworked
+ * the same day on Aaron's verdict).
  *
- * Aaron's word on the Orrery line's held list ("Go ahead and
- * touch any protected files") opened the full build. These
- * pins hold it to its shape:
+ * The first build was a second instrument: a flat canvas
+ * panel that hid the Sphere. Aaron ruled the mode must be
+ * the actual Sphere with its view changed. These pins hold
+ * the rework to that shape:
  *
- *   (a) it stands on the one canonical clock: Aaron's
- *       fixtures reproduce through the repo's own
- *       PatternCalendar engine, and the module itself
- *       resolves every Pattern position through
- *       SOFTemporalCursor.resolvePosition and commits picks
- *       through SOFTemporalCursor.setDate, carrying no
- *       conversion of its own;
- *   (b) it is a companion layer, not an engine change: two
- *       new files, and exactly two late-load lines in the
- *       Sphere page;
- *   (c) planet positions come from the protected companion
- *       layer that already computes them
- *       (LivingTimePlanetaryPositions), and the rings say
+ *   (a) the fixtures hold through the repo's own engine, and
+ *       the module resolves every Pattern position through
+ *       SOFTemporalCursor, carrying no conversion of its own
+ *       and committing no picks at all (picks are the
+ *       Sphere's own interaction now);
+ *   (b) the view is a named camera state: entering saves the
+ *       keeper's standing camera state whole and turns the
+ *       eye to the instrument's own straight-down limit,
+ *       exiting restores the saved state whole, and the
+ *       shipped roads (a deliberate setMode, a centre entry)
+ *       end the view from inside the camera;
+ *   (c) the field is a true sphere-torus: streamlines
+ *       confined to the envelope sphere, poles on the axis,
+ *       no twist at the equator so a planet stands at its
+ *       true longitude, the vortex twist peaking at the
+ *       poles;
+ *   (d) planet positions come from the protected positions
+ *       layer, called, never edited, and the framing says
  *       what the prototype says: cycles compared, not to
- *       scale;
- *   (d) the sound flourish stands off by default, and the
- *       module touches no record surface at all: no storage,
- *       no Whole Record, nothing carried is read or written;
- *   (e) visible copy holds the wording standard: no em
+ *       scale, a showing geometry and not a claim about
+ *       physical fields;
+ *   (e) the footprint stays a companion layer's: the same
+ *       two late-load lines in the page, a stylesheet that
+ *       never hides or reframes the instrument, and a module
+ *       that writes nothing anywhere (its one record touch
+ *       is the read-only Spark palette road the Hearth also
+ *       walks, fenced by the read-only pin in this suite);
+ *   (f) visible copy holds the wording standard: no em
  *       dashes, no en dashes.
  */
 
@@ -41,6 +52,7 @@ const read = (relative) => fs.readFileSync(path.join(root, relative), "utf8");
 const MODULE = "docs/assets/js/sphere-orrery-mode.js";
 const SHEET = "docs/assets/css/sphere-orrery-mode.css";
 const PAGE = "docs/living-time-sphere.html";
+const CAMERA = "docs/assets/js/sphere/living-time-sphere-camera.js";
 
 const engineScripts = [
   "docs/assets/js/calendar/pattern-calendar-version.js",
@@ -57,6 +69,8 @@ function loadEngine() {
   engineScripts.forEach((script) => vm.runInNewContext(read(script), context));
   return context.PatternCalendar;
 }
+
+const api = require(path.join(root, MODULE));
 
 test("orrery mode: Aaron's fixtures hold through the repo's own engine", () => {
   const PC = loadEngine();
@@ -87,25 +101,164 @@ test("orrery mode: Aaron's fixtures hold through the repo's own engine", () => {
   assert.equal(deep.isDeepTimeDay, true, "the Deep Time Day appears in the leap span");
 });
 
-test("orrery mode: the module walks the canonical road and no other", () => {
+test("orrery mode: the module walks the canonical road and writes nothing", () => {
   const src = read(MODULE);
   assert.ok(src.includes("SOFTemporalCursor"), "the cursor is the module's only clock");
   assert.ok(src.includes("resolvePosition"), "positions resolve through the cursor gateway");
-  assert.ok(src.includes("setDate"), "picks commit through the cursor");
-  assert.ok(src.includes("sof:temporal-cursor-change"), "the mode follows the page's selection");
-  assert.ok(src.includes("PatternCalendarData"), "Moon data is read live from the calendar data");
+  assert.ok(src.includes("addChangeListener"), "the mode follows the cursor's own change road");
+  assert.ok(!src.includes("setDate"), "the module commits no picks: picking is the Sphere's own interaction");
   assert.ok(!src.includes("fromCivilDate"), "the module never converts a date itself");
   assert.ok(!src.includes("convertEffectiveDate"), "the module carries no engine arithmetic");
+  assert.ok(!src.includes(".setItem("), "the module writes no storage");
+  assert.ok(!src.includes("sessionStorage"), "the module touches no session storage");
+  assert.ok(!src.includes("indexedDB"), "the module opens no record store");
+  assert.ok(!src.includes("document.cookie"), "the module sets no cookies");
+});
+
+test("orrery mode: the field is a true sphere-torus, confined and untwisted at the equator", () => {
+  const { loopPoint, loopArcPoints, streamlinePoints, ENVELOPE, TWIST } = api;
+  assert.equal(ENVELOPE, 1.8);
+  assert.ok(TWIST > 0 && TWIST < 1, "a gentle vortex twist, named in one place");
+
+  // Poles stand on the axis at the envelope's reach.
+  const top = loopPoint(1.4, 0, 0.7);
+  assert.ok(Math.abs(top.x) < 1e-9 && Math.abs(top.z) < 1e-9 && Math.abs(top.y - ENVELOPE) < 1e-9, "theta 0 is the top pole");
+  const bottom = loopPoint(1.4, Math.PI, 0.7);
+  assert.ok(Math.abs(bottom.x) < 1e-9 && Math.abs(bottom.z) < 1e-9 && Math.abs(bottom.y + ENVELOPE) < 1e-9, "theta PI is the bottom pole");
+
+  // No point of any loop leaves the envelope sphere.
+  for (const reach of [0.62, 1.24, 1.56, 1.75, ENVELOPE]) {
+    for (const p of loopArcPoints(reach, 1.234, 60)) {
+      const d = Math.sqrt(p.x * p.x + p.y * p.y + p.z * p.z);
+      assert.ok(d <= ENVELOPE + 1e-9, "loop point inside the envelope: " + d);
+    }
+  }
+
+  // At the equator the twist is zero: the point stands at
+  // the loop's own azimuth, at the loop's reach. This is
+  // what lets a planet stand at its true longitude.
+  const az = 2.1;
+  const eq = loopPoint(1.56, Math.PI / 2, az);
+  assert.ok(Math.abs(eq.y) < 1e-9, "the equator crossing stands in the plane");
+  assert.ok(Math.abs(eq.x - Math.sin(az) * 1.56) < 1e-9, "equator x at the pure azimuth");
+  assert.ok(Math.abs(eq.z + Math.cos(az) * 1.56) < 1e-9, "equator z at the pure azimuth");
+
+  // The twist peaks at the poles: a loop near the top pole
+  // has turned away from its meridian plane.
+  const nearPole = loopPoint(1.2, 0.35, 0);
+  const untwisted = { x: 1.2 * Math.sin(0.35) * Math.sin(0), z: -1.2 * Math.sin(0.35) * Math.cos(0) };
+  assert.ok(Math.abs(nearPole.x - untwisted.x) > 0.01, "the vortex swirl is real near the pole");
+
+  // A streamline is born at the Hearth, leaves by the top
+  // pole, and returns to the Hearth.
+  const pathPts = streamlinePoints(1.4, 0.9);
+  assert.deepEqual([pathPts[0].x, pathPts[0].y, pathPts[0].z], [0, 0, 0], "born at the centre");
+  assert.deepEqual([pathPts[pathPts.length - 1].x, pathPts[pathPts.length - 1].y, pathPts[pathPts.length - 1].z], [0, 0, 0], "returns to the centre");
+  const poleIdx = pathPts.findIndex((p) => Math.abs(p.y - ENVELOPE) < 1e-9);
+  assert.ok(poleIdx > 0, "the streamline passes through the top pole");
+});
+
+test("orrery mode: echo years stand at the golden angle along the flow", () => {
+  const { GOLDEN_ANGLE, echoAzimuth } = api;
+  assert.ok(Math.abs(GOLDEN_ANGLE - (137.5 * Math.PI) / 180) < 1e-12, "Aaron's stated golden angle: 137.5 degrees");
+  const dayAz = 1.1;
+  const azs = [1, 2, 3, 4].map((k) => echoAzimuth(dayAz, k));
+  for (let i = 1; i < azs.length; i++) {
+    assert.ok(Math.abs((azs[i] - azs[i - 1]) - GOLDEN_ANGLE) < 1e-12, "each echo year turns one golden angle from the year before it");
+  }
+  // No year ever sits directly behind another: no two echo
+  // azimuths agree around the circle, checked across the
+  // first forty steps of the spiral this placement seeds.
+  const seen = new Set();
+  for (let k = 1; k <= 40; k++) {
+    const turned = ((echoAzimuth(0, k) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const key = Math.round(turned * 1e6);
+    assert.ok(!seen.has(key), "step " + k + " repeats an earlier azimuth");
+    seen.add(key);
+  }
+  const src = read(MODULE);
+  assert.ok(src.includes("echoAzimuth"), "the placement law is one named road in the module");
+  assert.ok(src.includes("137.5"), "the golden angle is stated in the module, not buried in a formula");
+});
+
+test("orrery mode: the camera's Orrery view saves and restores the keeper's state whole", () => {
+  const camPath = require.resolve(path.join(root, CAMERA));
+  delete require.cache[camPath];
+  require(camPath);
+  const cam = globalThis.LivingTimeSphereCamera;
+  assert.equal(typeof cam.enterOrrery, "function");
+  assert.equal(typeof cam.exitOrrery, "function");
+  assert.equal(typeof cam.isOrreryActive, "function");
+
+  const lookAts = [];
+  const THREEStub = {
+    PerspectiveCamera: class {
+      constructor(fov, aspect) {
+        this.fov = fov;
+        this.aspect = aspect;
+        this.position = { set() {} };
+      }
+      lookAt(x, y, z) { lookAts.push([x, y, z]); }
+      updateProjectionMatrix() {}
+    },
+    Vector3: class {
+      constructor(x = 0, y = 0, z = 0) { this.x = x; this.y = y; this.z = z; }
+      set(x, y, z) { this.x = x; this.y = y; this.z = z; return this; }
+    }
+  };
+  cam.create(THREEStub, 1100, 1000);
+  cam.setState({ dist: 3.1, phi: 0.9, theta: 1.234, targetX: 0.1, targetY: 0.02, targetZ: -0.05 });
+  const before = cam.getState();
+
+  assert.equal(cam.enterOrrery(1000), true, "the view is entered by the keeper's act");
+  assert.equal(cam.isOrreryActive(), true);
+  assert.equal(cam.enterOrrery(1100), false, "entering twice is refused");
+  cam.tick(1000 + 1300);
+  const standing = cam.getState();
+  assert.ok(Math.abs(standing.phi - 1.5) < 1e-6, "the eye stands at the instrument's own straight-down limit");
+  assert.ok(Math.abs(standing.theta - before.theta) < 1e-9, "the keeper's turning is kept");
+  assert.ok(standing.dist >= before.dist && standing.dist <= 8, "the stance frames the field, inside the shipped zoom law");
+  assert.deepEqual(lookAts[lookAts.length - 1], [0, 0, 0], "the eye rests on the centre");
+
+  // A resize while the view stands never tightens the frame.
+  const distAtStance = standing.dist;
+  cam.resize(412, 892);
+  assert.ok(cam.getState().dist >= distAtStance, "a portrait resize stands back to the field's fit, never in");
+
+  assert.equal(cam.exitOrrery(5000), true);
+  cam.tick(5000 + 1300);
+  const restored = cam.getState();
+  assert.ok(Math.abs(restored.dist - before.dist) < 1e-6, "distance restored whole");
+  assert.ok(Math.abs(restored.phi - before.phi) < 1e-6, "phi restored whole");
+  assert.ok(Math.abs(restored.theta - before.theta) < 1e-6, "theta restored whole");
+  assert.deepEqual(lookAts[lookAts.length - 1], [0.1, 0.02, -0.05], "the target is restored whole");
+  assert.equal(cam.exitOrrery(7000), false, "leaving twice is refused");
+
+  // The shipped roads end the view from inside the camera.
+  assert.equal(cam.enterOrrery(9000), true);
+  cam.tick(9000 + 1300);
+  cam.setMode("today", 12000);
+  assert.equal(cam.isOrreryActive(), false, "a deliberate setMode ends the view");
+  assert.equal(cam.enterOrrery(14000), true);
+  cam.tick(14000 + 1300);
+  cam.enterCentre(17000, false);
+  assert.equal(cam.isOrreryActive(), false, "entering the centre ends the view");
+  assert.equal(cam.isCentreActive(), true);
+  cam.exitCentre(20000);
 });
 
 test("orrery mode: planet positions come from the protected positions layer", () => {
   const src = read(MODULE);
-  assert.ok(src.includes("LivingTimePlanetaryPositions"), "the existing positions layer is met first");
-  assert.ok(src.includes("calculatePlanet"), "planet angles come from that layer's own computation");
-  assert.ok(src.includes("Cycles compared, not to scale"), "the rings carry the poster's own wording");
+  assert.ok(src.includes("LivingTimePlanetaryPositions"), "the existing positions layer is called");
+  assert.ok(src.includes("setLayerStates"), "the shared planetary rail is stood down through the renderer's own road");
+  assert.ok(src.includes("cycles compared, not to scale"), "the bands carry the poster's own wording");
+  assert.ok(src.includes("not a claim about physical fields"), "the field is labelled a showing geometry, honestly");
+  // Earth by period motion is the only longitude the layer
+  // computes itself, and it says so.
+  assert.ok(src.includes("no geocentric"), "Earth's road is named in the module's own header");
 });
 
-test("orrery mode: a companion layer's footprint, two late lines in the page", () => {
+test("orrery mode: a companion layer's footprint, and the instrument is never hidden", () => {
   assert.ok(fs.existsSync(path.join(root, MODULE)), "the module exists");
   assert.ok(fs.existsSync(path.join(root, SHEET)), "the stylesheet exists");
   const page = read(PAGE);
@@ -118,20 +271,45 @@ test("orrery mode: a companion layer's footprint, two late lines in the page", (
     "the page late-loads the stylesheet with the other room sheets"
   );
   const sheet = read(SHEET);
+  assert.ok(!sheet.includes(".sphere-canvas-wrap"), "the rework never steps the instrument aside");
+  assert.ok(!sheet.includes(".sphere-stage"), "no stage rule reframes the Sphere");
+  assert.ok(!sheet.includes("display: none") || sheet.includes("[hidden]"), "nothing of the Sphere's is hidden by this sheet");
   const src = read(MODULE);
-  assert.ok(sheet.includes("html.sphere-orrery-on .sphere-canvas-wrap"), "mode on steps the instrument wrap aside");
-  assert.ok(sheet.includes("html.sphere-orrery-on .sphere-stage-dock"), "mode on steps the floating stage dock aside, so the ring takes its own taps");
-  assert.ok(src.includes("Back to the Sphere"), "the panel carries its own way home while the dock stands aside");
+  assert.ok(!src.includes("createElement(\"canvas\")") && !src.includes("createElement('canvas')"), "no second instrument is drawn");
+  assert.ok(!src.includes("sphere-orrery-panel"), "the flat panel is gone");
+  assert.ok(!src.includes("sphere-stage-wrap"), "the page layer anchors only on classes the page actually carries");
+  assert.ok(src.includes('querySelector(".sphere-canvas-wrap")'), "the caption seats above the real stage wrap");
+  const pageSrc = read(PAGE);
+  assert.ok(pageSrc.includes('class="sphere-canvas-wrap"') && pageSrc.includes('class="sphere-mode-controls"'), "both page anchors exist in the page itself");
+  assert.ok(src.includes("sphere-orrery-caption"), "the framing caption stands in its place");
+  assert.ok(src.includes("The day you are standing in, placed inside every cycle that holds it"), "the caption answers why a keeper would look");
 });
 
-test("orrery mode: sound stands off by default and no record surface is touched", () => {
+test("orrery mode: sound stands off by default; the one record touch is read-only", () => {
   const src = read(MODULE);
   assert.ok(src.includes("sound: false"), "sound starts off");
   assert.ok(src.includes("Sound: off"), "the toggle says so");
-  assert.ok(!src.includes("localStorage"), "the module writes no storage");
-  assert.ok(!src.includes("sessionStorage"), "the module writes no storage");
-  assert.ok(!src.includes("WholeRecord"), "the module reads and writes no Spark record");
-  assert.ok(!src.includes("indexedDB"), "the module opens no record store");
+  assert.ok(src.includes("readStored"), "the Spark tint reads through the Hearth's own public road");
+  assert.ok(!src.includes("saveStored") && !src.includes("serialize("), "the record is never written");
+  assert.ok(src.includes("SparkWholeRecord"), "the tint road is named, so the Gate test can fence it exactly");
+});
+
+test("orrery mode: the visibility budget is a ladder, and the boot watch has no short fuse", () => {
+  const src = read(MODULE);
+  // The ladder, pinned at the materials themselves: the
+  // same-day loop is the field's only full-strength element;
+  // the ambient field is its quietest line; the carriers
+  // stand between, at presence strength.
+  assert.ok(src.includes("color: GOLD, transparent: true, opacity: 1.0"), "the touched day's line stands at full strength");
+  assert.ok(src.includes("color: FIELD_BASE, transparent: true, opacity: 0.20"), "the ambient field stands quietest");
+  assert.ok(src.includes("color: band.color, transparent: true, opacity: 0.45"), "planet loops stand at presence strength");
+  assert.ok(src.includes("opacity: 0.22"), "echo loops stand faint, as context");
+  assert.ok(src.includes("VISIBILITY BUDGET"), "the budget is written where the field is built");
+  // The boot watch stands until the shell lands: no 20
+  // second cutoff may strand the mode without its toggle on
+  // a slow device.
+  assert.ok(!src.includes("}, 20000)"), "the boot observer carries no short fuse");
+  assert.ok(src.includes("noteMounted"), "the mount road itself enables the toggle");
 });
 
 test("orrery mode: visible copy holds the wording standard", () => {
@@ -140,5 +318,5 @@ test("orrery mode: visible copy holds the wording standard", () => {
   assert.ok(!src.includes("—") && !src.includes("–"), "no em or en dashes in the module");
   assert.ok(!sheet.includes("—") && !sheet.includes("–"), "no em or en dashes in the stylesheet");
   assert.ok(src.includes("Day Out of Time"), "the intercalary day is named in plain words");
-  assert.ok(src.includes("Tap any day to open it"), "the prototype's own invitation stands");
+  assert.ok(src.includes("Drag to turn it; tap a day to open it"), "the interactions named are the Sphere's own");
 });

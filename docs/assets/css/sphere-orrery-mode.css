@@ -1,195 +1,106 @@
-/*
- * Orrery Mode for the Living Sphere (Dec 2, 2026).
+/* Orrery Mode for the Living Sphere (Dec 2, 2026, reworked
+   the same day on Aaron's verdict).
  *
- * The companion stylesheet for sphere-orrery-mode.js. It
- * carries the prototype's own stage styling, scoped to the
- * panel, plus the one mode rule: while the root carries
- * sphere-orrery-on, the instrument wrap (and the legend and
- * alternate views that describe it, and the shell's stage
- * dock, which floats over the stage's lower face and holds
- * the mode group itself) steps aside and the orrery panel
- * stands where the instrument stood. The panel's own Back
- * to the Sphere button is the way home while the dock
- * stands aside. Nothing here reaches into the instrument's
- * own stylesheets; when the class comes off, the page is
- * exactly as it was.
- */
+ * The first build styled a second instrument: a flat canvas
+ * panel that replaced the Sphere on screen. Aaron ruled the
+ * mode must be the actual Sphere with its view changed, so
+ * the panel, its canvas and every rule that hid the
+ * instrument are gone. What stands here is only the mode's
+ * own page furniture:
+ *
+ *   - the Orrery toggle, seated in the Sphere's own mode
+ *     controls with its own class (the core wiring claims
+ *     every .sphere-mode-btn; this control is deliberately
+ *     not one of them);
+ *   - the framing caption, a slim bar above the stage shown
+ *     only while the view stands, saying in plain words what
+ *     the keeper is looking at.
+ *
+ * The Sphere itself is never hidden, dimmed or re-framed by
+ * this sheet: the view is the camera's, the field is drawn
+ * in the Sphere's own scene, and mode off is the standard
+ * Sphere exactly as shipped. */
 
-html.sphere-orrery-on .sphere-canvas-wrap,
-html.sphere-orrery-on .sphere-legend,
-html.sphere-orrery-on .sphere-alt-view,
-html.sphere-orrery-on .sphere-stage-dock {
-  display: none;
-}
-
-.sphere-orrery-toggle.on {
-  background: var(--gold, #f4c95d);
-  color: #231a05;
-  border-color: var(--gold, #f4c95d);
-}
-
-.sphere-orrery {
-  --orrery-panel: #141b31;
-  --orrery-panel2: #1a2340;
-  --orrery-ink: #f2ecd9;
-  --orrery-soft: #b9c0d8;
-  --orrery-gold: #f4c95d;
-  --orrery-line: #2c3a5f;
-  --orrery-good: #8fe3b0;
-  color: var(--orrery-ink);
-  font-family: Georgia, "Times New Roman", serif;
-  margin: 0 0 18px;
-}
-
-.sphere-orrery[hidden] {
-  display: none;
-}
-
-.sphere-orrery-title {
-  font-size: 26px;
-  margin: 6px 0 2px;
-  font-weight: normal;
-  letter-spacing: 0.5px;
-}
-
-.sphere-orrery-sub {
-  color: var(--orrery-soft);
-  font-size: 16px;
-  line-height: 1.45;
-  margin: 0 0 14px;
-}
-
-.sphere-orrery-stage {
-  background: radial-gradient(circle at 50% 46%, #182242 0%, #0d1328 62%, #090e1e 100%);
-  border: 1px solid var(--orrery-line);
-  border-radius: 18px;
-  padding: 8px;
-  position: relative;
-}
-
-.sphere-orrery-canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  touch-action: manipulation;
+.sphere-orrery-toggle {
+  appearance: none;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #f2e7c8;
+  background: rgba(244, 201, 93, 0.10);
+  border: 1px solid rgba(244, 201, 93, 0.45);
+  border-radius: 999px;
+  padding: 0.42rem 0.85rem;
   cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+.sphere-orrery-toggle:hover:not(:disabled),
+.sphere-orrery-toggle:focus-visible {
+  background: rgba(244, 201, 93, 0.2);
+  border-color: rgba(244, 201, 93, 0.75);
+}
+.sphere-orrery-toggle.is-active {
+  background: rgba(244, 201, 93, 0.3);
+  border-color: #f4c95d;
+  color: #fff6dd;
+}
+.sphere-orrery-toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
-.sphere-orrery-controls {
+.sphere-orrery-caption {
+  box-sizing: border-box;
+  width: min(880px, calc(100% - 1.5rem));
+  margin: 0.9rem auto 0;
+  padding: 0.85rem 1rem 0.95rem;
+  background: linear-gradient(180deg, rgba(20, 26, 48, 0.92), rgba(10, 14, 30, 0.94));
+  border: 1px solid rgba(244, 201, 93, 0.35);
+  border-radius: 14px;
+  color: #eef1ff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.sphere-orrery-caption[hidden] { display: none; }
+.sphere-orrery-caption-title {
+  margin: 0 0 0.35rem;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  color: #ffe9a8;
+}
+.sphere-orrery-caption p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #dfe6ff;
+}
+.sphere-orrery-caption-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  align-items: center;
-  margin: 14px 0 6px;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
 }
-
 .sphere-orrery-btn {
-  background: var(--orrery-panel2);
-  color: var(--orrery-ink);
-  border: 1px solid var(--orrery-line);
+  appearance: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f2e7c8;
+  background: rgba(244, 201, 93, 0.08);
+  border: 1px solid rgba(244, 201, 93, 0.4);
   border-radius: 999px;
-  padding: 10px 18px;
-  font-size: 16px;
-  font-family: inherit;
+  padding: 0.38rem 0.8rem;
   cursor: pointer;
 }
-
-.sphere-orrery-btn:hover {
-  border-color: var(--orrery-gold);
+.sphere-orrery-btn:hover,
+.sphere-orrery-btn:focus-visible {
+  background: rgba(244, 201, 93, 0.18);
 }
 
-.sphere-orrery-btn.on {
-  background: var(--orrery-gold);
-  color: #231a05;
-  border-color: var(--orrery-gold);
-}
-
-.sphere-orrery-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 10px 0 4px;
-}
-
-.sphere-orrery-slider-row label {
-  color: var(--orrery-soft);
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.sphere-orrery-slider-row input[type="range"] {
-  flex: 1;
-  accent-color: var(--orrery-gold);
-  height: 28px;
-}
-
-.sphere-orrery-card {
-  background: var(--orrery-panel);
-  border: 1px solid var(--orrery-line);
-  border-radius: 16px;
-  padding: 16px 18px;
-  margin-top: 14px;
-  line-height: 1.5;
-}
-
-.sphere-orrery-card h3 {
-  margin: 0 0 4px;
-  font-size: 22px;
-  font-weight: normal;
-  color: var(--orrery-gold);
-}
-
-.sphere-orrery-card .big {
-  font-size: 17px;
-}
-
-.sphere-orrery-card .small {
-  color: var(--orrery-soft);
-  font-size: 15px;
-}
-
-.sphere-orrery-card .years {
-  margin-top: 10px;
-  border-top: 1px solid var(--orrery-line);
-  padding-top: 10px;
-}
-
-.sphere-orrery-card .years div {
-  margin: 3px 0;
-  font-size: 15px;
-}
-
-.sphere-orrery-card .years b {
-  color: var(--orrery-gold);
-  font-weight: normal;
-}
-
-.sphere-orrery-note {
-  color: var(--orrery-soft);
-  font-size: 14px;
-  line-height: 1.5;
-  margin-top: 14px;
-}
-
-.sphere-orrery-test {
-  font-size: 13px;
-  color: var(--orrery-soft);
-  border-top: 1px solid var(--orrery-line);
-  margin-top: 18px;
-  padding-top: 10px;
-  line-height: 1.6;
-}
-
-.sphere-orrery-test .pass {
-  color: var(--orrery-good);
-}
-
-@media (max-width: 520px) {
-  .sphere-orrery-title {
-    font-size: 23px;
+@media (max-width: 640px) {
+  .sphere-orrery-caption {
+    width: calc(100% - 1rem);
+    padding: 0.75rem 0.85rem 0.85rem;
   }
-
-  .sphere-orrery-card h3 {
-    font-size: 20px;
-  }
+  .sphere-orrery-caption p { font-size: 0.88rem; }
 }

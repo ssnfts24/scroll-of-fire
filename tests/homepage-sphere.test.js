@@ -1304,25 +1304,34 @@ test("no R1.7 protected file is touched by this branch", () => {
   /*
    * Orrery Mode declaration (Dec 2, 2026 — Aaron's word on the
    * Orrery line's held list, 10:03 PST: "Go ahead and touch
-   * any protected files"). The full build of the proven
-   * Orrery Mode prototype — the Sphere seen from above, the
-   * Hearth at the centre, one year walking around it — as a
-   * companion layer in the R3 waves' pattern. This change
-   * set declares itself by carrying its signature file (the
-   * Orrery Mode module, which lives outside the protected
-   * directories), and its declared set names exactly one
-   * protected path: the Sphere page, changed by links and
-   * tags only — one late stylesheet link and one late script
-   * tag in the neighbourhood the R3 waves opened. No engine,
-   * geometry, camera, renderer, label, state, model, or
-   * temporal-authority file changes: the mode reads and
-   * writes time only through SOFTemporalCursor, and planet
-   * positions come from the protected positions layer it
-   * names, unedited. Every other protected path still fails
-   * this test loudly.
+   * any protected files"; reworked the same day on his
+   * verdict). The first build was a companion layer only and
+   * Aaron rejected its shape on his phone: "Can't it be the
+   * actual sphere but like how it's viewed changes?" The
+   * rework makes the mode a view of the one instrument — the
+   * camera turns to the from-above stance and a sphere-torus
+   * field is drawn in the Sphere's own scene — so its
+   * declared set names exactly two protected paths: the
+   * Sphere page, changed by links and tags only (one late
+   * stylesheet link and one late script tag in the
+   * neighbourhood the R3 waves opened), and the camera,
+   * which gains a named Orrery view on the P1 centre pattern
+   * (enterOrrery / exitOrrery save and restore the keeper's
+   * standing state whole; setMode and centre entry end it;
+   * the resize stand-back and the drift fit-floor read the
+   * field's fit while the view stands) — every other line of
+   * the camera byte-identical, and the manifest's regression
+   * fixtures re-proven on the reworked tree. No other
+   * engine, geometry, renderer, label, state, model, or
+   * temporal-authority file changes: the mode reads time
+   * only through SOFTemporalCursor, and planet positions
+   * come from the protected positions layer it names,
+   * unedited. Every other protected path still fails this
+   * test loudly.
    */
   const orreryModeDeclaredProtected = new Set([
-    "docs/living-time-sphere.html"
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-camera.js"
   ]);
   const carriesOrreryMode = changed.has(
     "docs/assets/js/sphere-orrery-mode.js"

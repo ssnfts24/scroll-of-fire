@@ -1,674 +1,1134 @@
-/*
- * Orrery Mode for the Living Sphere (Dec 2, 2026).
- *
- * Aaron's word (Dec 2, 2026, 10:03 PST), on the held Orrery
- * Mode item from the Orrery line: "Go ahead and touch any
- * protected files." The prototype this builds for real is
- * ~/workspace/your_files/orrery-line-2026-12-02/orrery-mode/
- * (index.html + RECORD.md): the Sphere seen from above, the
- * Hearth at the centre, one year walking around it.
- *
- * This module is a COMPANION LAYER, the house pattern (the
- * companion layer, layered years, deep time): an overlay
- * beside the instrument. It never reaches into the Sphere's
- * engine, geometry, camera, motion, picking, or labels, and
- * it carries no calendar arithmetic of its own. Time comes
- * only from the canonical pipeline:
- *
- *   SOFTemporalCursor -> PatternCalendar -> Canonical
- *   Living State -> LivingProjectionBus -> surfaces
- *
- *   - the selected day is read through SOFTemporalCursor
- *     (getDate) and every Pattern position is resolved
- *     through SOFTemporalCursor.resolvePosition, the
- *     contract's gateway, never by calling PatternCalendar
- *     directly for a conversion;
- *   - a keeper's pick commits through
- *     SOFTemporalCursor.setDate, the same road every other
- *     door on the page walks;
- *   - Moon names, essences, practices, frequencies and the
- *     day archetypes are read live from PatternCalendarData;
- *   - planet dots for Mercury, Venus and Mars take their
- *     angles from LivingTimePlanetaryPositions, the
- *     protected companion layer that already computes
- *     positions in this tree. Earth has no geocentric
- *     longitude in that layer, so its ring keeps the
- *     prototype's period motion. The rings are drawn close
- *     together so they can be compared: cycles compared,
- *     not to scale.
- *
- * What the mode is: a toggle in the page's Viewing mode
- * group and a panel that seats at the head of the stage
- * column (.sphere-wrapper). While the mode stands open the
- * root carries `sphere-orrery-on` and this layer's own
- * stylesheet steps the instrument wrap aside; the panel
- * stands where the instrument stood. The shell's stage
- * dock (which carries the mode group itself) steps aside
- * with it, since the dock floats over the stage's lower
- * face and would eat the ring's taps; the panel's own
- * "Back to the Sphere" button is the way home. Closing the
- * mode removes the class and the instrument is exactly as
- * it was: nothing in it was touched, moved, or re-read.
- *
- * Travel (the prototype's play) is mode-local: the marker
- * walks the ring and the card follows, but the shared
- * cursor is written only on a keeper's pick (a tap, the
- * slider released, Go to today, Day Out of Time) or when
- * travel pauses on a day. While the mode stands open and
- * is not travelling it follows sof:temporal-cursor-change,
- * so the orrery and the rest of the page never disagree
- * about the selected day. No zoom behaviour is added: a
- * tap picks a day, it does not zoom, and the Sphere's own
- * zoom ruling stands untouched.
- *
- * The quiet sound toggle is the prototype's flourish,
- * carried because the prototype carries it working: off by
- * default; a pick plays one soft tone at the picked Moon's
- * frequency from the calendar data; the Hearth hums very
- * quietly while the year travels with sound on. Plain
- * WebAudio, no files, no libraries.
- *
- * Under a reduced-motion reading the year starts paused;
- * the travel is one tap away. (The prototype, a standalone
- * sketch, had no accessibility context to answer to; the
- * real page does.)
- */
-(function () {
+(function (root, factory) {
+  const api = factory(root);
+  if (typeof module === "object" && module.exports) module.exports = api;
+  root.SOFSphereOrreryMode = api;
+})(typeof globalThis !== "undefined" ? globalThis : this, function (root) {
   "use strict";
 
-  var root = document.documentElement;
-  if (!root || root.hasAttribute("data-sphere-orrery-booted")) return;
-  root.setAttribute("data-sphere-orrery-booted", "");
+  /*
+   * Orrery Mode for the Living Sphere (Dec 2, 2026, reworked
+   * the same day on Aaron's verdict).
+   *
+   * THE VERDICT. The first build of this mode hid the actual
+   * Sphere and drew a separate flat poster of it, under copy
+   * that claimed "The Sphere seen from above". Aaron opened
+   * the preview on his phone and ruled: "This doesn't make
+   * sense to me. Can't it be the actual sphere but like how
+   * it's viewed changes? And what's the point of this. Why
+   * would I want to see this?" He is right: a drawing of the
+   * instrument is not the instrument, and the one-instrument
+   * law (Nov 23, 2026) says everything is viewed plainly on
+   * the Sphere in one place. So the poster, its canvas, its
+   * slider, its private picking and its private day card are
+   * gone. What stands here instead:
+   *
+   *   - A VIEW. The camera module (protected, Aaron's grant)
+   *     carries a named Orrery view on the P1 centre pattern:
+   *     enterOrrery / exitOrrery save and restore the
+   *     keeper's standing camera state whole, and turn the
+   *     eye to the instrument's own straight-down limit. The
+   *     Sphere on screen is the Sphere itself, turned to face
+   *     the keeper. Mode off is the standard Sphere,
+   *     behaviourally identical, because nothing about it was
+   *     ever changed: the field group is removed from the
+   *     scene, the camera state is restored whole, and the
+   *     one renderer layer the view stands down is restored
+   *     to the keeper's standing value.
+   *
+   *   - A FIELD. Aaron's direction (11:04 PST): "What if we
+   *     thought torus field outside the sphere... We could
+   *     use extra geometry to show things reasonable. The
+   *     spiral, the torus, the sphere. Kind of like how a
+   *     magnetic field would work." And his reference (11:06
+   *     PST, the classic Sphere Torus wireframes, viewed
+   *     before any drawing): two vortices meeting on the
+   *     axis, lines pouring through the poles and wrapping
+   *     the sphere, the axis column standing through the
+   *     centre: "the sphere being the single year view
+   *     inside this and this geometry is used to portray the
+   *     years. Where the days in those years fall etc."
+   *
+   *     So the field drawn here, in the Sphere's own scene
+   *     through the extension host (the sanctioned seam the
+   *     Hearth and the Layered Years walk), is a sphere-torus
+   *     field around the unchanged single-year instrument:
+   *     streamlines born on the axis at the Hearth, out the
+   *     top pole, around the outside, in through the bottom
+   *     pole, and back up the axis. Each loop lies in a
+   *     meridian plane, confined to the field's envelope
+   *     sphere, with a gentle twist that peaks at the poles
+   *     (the reference's vortex swirl) and vanishes at the
+   *     equator. From above, the loops read as spokes and
+   *     their equatorial crossings as rings; tilted by the
+   *     keeper's own drag, the double vortex stands around
+   *     the real instrument. The field is a SHOWING geometry,
+   *     drawn from the Sphere's axis to carry what crowds the
+   *     surface: and the page's framing copy says exactly
+   *     that, in plain words: not a claim about physical
+   *     fields.
+   *
+   *   - WHAT RIDES THE FIELD. The planet cycles ride its
+   *     bands: Mercury, Venus, Earth and Mars each own a
+   *     reach of the field; each planet's meridian loop is
+   *     drawn stronger in the plane of its longitude, and its
+   *     dot stands where that loop crosses the equator, at
+   *     its true longitude (Mercury, Venus and Mars from
+   *     LivingTimePlanetaryPositions, called, never edited;
+   *     Earth by period motion, having no geocentric
+   *     longitude in that layer). Cycles compared, not to
+   *     scale. The same-day line reaches onto the field: the
+   *     selected day's meridian loop stands gold, and the
+   *     same Pattern day in other years (last, next, 5 on,
+   *     10 on) stands as gold dots on faint loops of their
+   *     own, placed by the placement law of the torus
+   *     (Aaron's unified-geometry ruling, Dec 2, 2026, 11:25
+   *     PST): wherever echo days or years are placed on the
+   *     field, they are placed at the golden angle, 137.5
+   *     degrees, along the flow, so no year ever sits
+   *     directly behind another. The first reach of the
+   *     years onto the torus; the full years portrayal is the
+   *     programme's spiral stage, which inherits this
+   *     geometry and this placement. A small Moon ring turns around the hub on
+   *     the instrument's face, lit to the day-in-Moon. The
+   *     Day Out of Time stands as an unnumbered dot at the
+   *     Year Gate seam. Small pulses travel the loops in the
+   *     field's own direction, slowly; under a still or
+   *     reduced-motion reading they do not ride.
+   *
+   *   - ONE PLANET, ONE DRAWING. The renderer already draws
+   *     the planets on a shared ecliptic rail. While the view
+   *     stands, that layer is stood down through the
+   *     renderer's own setLayerStates (the page UI's own
+   *     road), and restored to the keeper's standing value on
+   *     exit, so no planet is ever drawn twice.
+   *
+   *   - THE VISIBILITY BUDGET (Aaron, Dec 2, 2026, 11:36
+   *     PST: "You have to think about how everything will be
+   *     visible"). The view carries the Sphere, the field,
+   *     the bands, the Moon ring and the same-day line at
+   *     phone size, so strength is rationed, brightest
+   *     first: the Hearth (the renderer's own, untouched by
+   *     this layer); then the touched day and its gold line
+   *     (the same-day loop at full strength, its echo dots
+   *     near it); then the carriers at presence strength
+   *     (planet loops and dots, the Moon ring's lit ticks,
+   *     the axis column); the ambient field quietest of all,
+   *     and the flow pulses small and soft. Nothing stands
+   *     at full strength except the day the keeper is
+   *     standing in, and nothing competes with the Hearth.
+   *     The phone screenshot is the proof: if a viewer
+   *     cannot say what they are looking at without the
+   *     caption, the state fails.
+   *
+   *   - THE SPARK'S TINT. When the keeper's own record stands
+   *     on the page, the field is tinted from their Spark's
+   *     seed-born palette, read through the same public road
+   *     the Hearth reads (SparkWholeRecord.readStored +
+   *     parse, then SparkCompanion.generate(seed).palette),
+   *     read-only, inside a try/catch. When no record stands,
+   *     the field keeps its quiet slate and gold and nothing
+   *     claims a tint. This layer writes NOTHING anywhere: no
+   *     storage write, no record write, no selection write.
+   *     Picks belong to the Sphere's own interaction now; the
+   *     layer only reads the canonical cursor to know what
+   *     the keeper is standing in.
+   *
+   * Time comes only from the canonical pipeline
+   * (SOFTemporalCursor -> PatternCalendar -> Canonical Living
+   * State -> LivingProjectionBus -> surfaces): the selected
+   * day is read through SOFTemporalCursor.getDate and every
+   * Pattern position resolved through
+   * SOFTemporalCursor.resolvePosition. The layer carries no
+   * calendar arithmetic of its own beyond reading a resolved
+   * position's own fields. Interactions stay the Sphere's
+   * own: drag turns, pinch travels, tap opens the day. The
+   * zoom ruling stands untouched.
+   *
+   * The quiet sound toggle is the prototype's flourish,
+   * carried because it carried working: off by default; while
+   * the view stands with sound on, a change of the selected
+   * day sounds one soft tone at the new Moon's frequency from
+   * the calendar data. Plain WebAudio, no files. (The first
+   * build's travel hum does not carry: a view has no travel.)
+   */
 
-  var DAYMS = 86400000;
-  var YEAR_OFFS = [-1, 1, 5, 10];
-  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var PLANETS = [
-    { id: "mercury", name: "Mercury", period: 88, r: 0.665, color: "#c9b8a3" },
-    { id: "venus", name: "Venus", period: 225, r: 0.745, color: "#e8cf8f" },
-    { id: "earth", name: "Earth", period: 365.25, r: 0.825, color: "#8fc7e8" },
-    { id: "mars", name: "Mars", period: 687, r: 0.905, color: "#e89a7a" }
-  ];
+  const VERSION = "orrery-mode/2.0.0-sphere-torus-view-2026-12-02";
 
-  /* ── The canonical road ─────────────────────────────── */
-  function cursor() { return window.SOFTemporalCursor || null; }
+  /* ── The field's measures (world units of the scene) ── */
+  const ENVELOPE = 1.80;         // the field envelope's pole reach; every loop is confined inside it
+  const TWIST = 0.38;            // radians of vortex twist at the poles; zero at the equator
+  const DAY_LOOP_REACH = 1.75;   // the same-day loop, the outermost hero loop
+  const PATTERN_RING_FALLBACK = 0.70;
+  const BANDS = Object.freeze([
+    Object.freeze({ id: "mercury", name: "Mercury", period: 88, reach: 1.24, color: 0xd8c3a5 }),
+    Object.freeze({ id: "venus", name: "Venus", period: 225, reach: 1.40, color: 0xe8cf8f }),
+    Object.freeze({ id: "earth", name: "Earth", period: 365.25, reach: 1.56, color: 0x8fc7e8 }),
+    Object.freeze({ id: "mars", name: "Mars", period: 687, reach: 1.72, color: 0xe89a7a })
+  ]);
+  const AMBIENT_REACHES = Object.freeze([0.62, 0.88, 1.12, 1.34, 1.55, 1.74]);
+  const AMBIENT_PLANES = 10;
+  const ECHO_OFFS = Object.freeze([-1, 1, 5, 10]);
+  const ECHO_THETA = Object.freeze([0.30, 0.45, 0.62, 0.79]); // fractions of PI down the outside arc
+  const GOLDEN_ANGLE = (137.5 * Math.PI) / 180; // the golden angle, Aaron's stated figure: 137.5 degrees
+  const GOLD = 0xf4c95d;
+  const FIELD_BASE = 0x8fb4d9;
+  const DAYMS = 86400000;
+  const PULSE_PERIOD_MS = 26000;
+
+  /* ── Pure geometry (pinned by tests) ──────────────────── */
+
+  // The one angle convention of the instrument (the
+  // renderer's angleToXZ, the Layered Years' pointAtAngle):
+  // angle 0 stands at the far side, growing clockwise seen
+  // from above.
+  function pointAtAngle(angleRad, radius, y) {
+    return { x: Math.sin(angleRad) * radius, y: y || 0, z: -Math.cos(angleRad) * radius };
+  }
+
+  function angleForDay(day) {
+    return ((Number(day) - 0.5) / 364) * Math.PI * 2;
+  }
+
+  function patternAngleRadians(day) {
+    const d = Math.max(1, Math.min(364, Number(day) || 1));
+    return angleForDay(d);
+  }
+
+  // One point of a sphere-torus streamline. theta: 0 at the
+  // top pole, PI at the bottom pole, along the outside arc.
+  // The arc's radius is reach * sin(theta) and its height is
+  // ENVELOPE * cos(theta), so the point never leaves the
+  // envelope sphere when reach <= ENVELOPE. The twist turns
+  // the meridian plane by up to TWIST radians at the poles
+  // and not at all at the equator, so a planet standing at
+  // the equator stands at its true longitude.
+  function loopPoint(reach, theta, azimuth) {
+    const r = reach * Math.sin(theta);
+    const y = ENVELOPE * Math.cos(theta);
+    const c = Math.cos(theta);
+    const az = azimuth + TWIST * c * c;
+    return { x: r * Math.sin(az), y, z: -r * Math.cos(az) };
+  }
+
+  function loopArcPoints(reach, azimuth, samples) {
+    const n = Math.max(8, samples || 40);
+    const pts = [];
+    for (let i = 0; i <= n; i++) pts.push(loopPoint(reach, (i / n) * Math.PI, azimuth));
+    return pts;
+  }
+
+  // The whole streamline a pulse rides: born at the Hearth,
+  // up the axis, out the top pole, around the outside, in at
+  // the bottom pole, and back up the axis to the Hearth.
+  function streamlinePoints(reach, azimuth) {
+    const pts = [{ x: 0, y: 0, z: 0 }, { x: 0, y: ENVELOPE * 0.55, z: 0 }];
+    const arc = loopArcPoints(reach, azimuth, 36);
+    for (const p of arc) pts.push(p);
+    pts.push({ x: 0, y: -ENVELOPE * 0.55, z: 0 }, { x: 0, y: 0, z: 0 });
+    return pts;
+  }
+
+  function samplePath(pts, s) {
+    if (!pts || !pts.length) return { x: 0, y: -999, z: 0 };
+    const f = Math.max(0, Math.min(1, s)) * (pts.length - 1);
+    const i = Math.floor(f);
+    const j = Math.min(pts.length - 1, i + 1);
+    const t = f - i;
+    return {
+      x: pts[i].x + (pts[j].x - pts[i].x) * t,
+      y: pts[i].y + (pts[j].y - pts[i].y) * t,
+      z: pts[i].z + (pts[j].z - pts[i].z) * t
+    };
+  }
+
+  function bandFor(id) {
+    for (const band of BANDS) if (band.id === id) return band;
+    return null;
+  }
+
+  // The placement law of the torus (Aaron's unified-geometry
+  // ruling, Dec 2, 2026, 11:25 PST): wherever echo days or
+  // years are placed on the field, including where the
+  // same-day line lands, they are placed at the golden angle
+  // (137.5 degrees) along the flow, so no year ever sits
+  // directly behind another. The selected day's own loop
+  // stands at the day's true azimuth (step 0); echo year k
+  // stands k golden angles along the flow from it.
+  function echoAzimuth(dayAzimuth, step) {
+    return dayAzimuth + step * GOLDEN_ANGLE;
+  }
+
+  /* ── The canonical road (read-only) ───────────────────── */
+
+  function cursor() { return root.SOFTemporalCursor || null; }
+
   function resolvePosition(date, options) {
-    var c = cursor();
-    if (!c || typeof c.resolvePosition !== "function") return null;
+    const c = cursor();
+    if (!c || typeof c.resolvePosition !== "function" || !date) return null;
     try { return c.resolvePosition(date, options || {}); } catch (e) { return null; }
   }
+
   function moonData(moon) {
-    var data = window.PatternCalendarData;
+    const data = root.PatternCalendarData;
     if (!data || !data.moons) return null;
     return data.moons[moon - 1] || null;
   }
-  function archetype(day) {
-    var data = window.PatternCalendarData;
-    if (!data || !data.dayArchetypes) return null;
-    return data.dayArchetypes[day - 1] || null;
-  }
+
   function moonFreq(moon) {
-    var m = moonData(moon);
+    const m = moonData(moon);
     if (!m || !m.freq) return 0;
-    var n = parseFloat(String(m.freq));
+    const n = parseFloat(String(m.freq));
     return isFinite(n) ? n : 0;
   }
-  /* The engine's own epoch for a Pattern year: April 17 of
-     civil year 2025 + patternYear, at UTC noon. Used only to
-     step civil dates for display and for picks; every
-     Pattern position is resolved through the cursor. */
-  function epochForPatternYear(patternYear) {
-    var pc = window.PatternCalendar;
-    if (pc && typeof pc.epochForYear === "function") return pc.epochForYear(2025 + patternYear);
-    return new Date(Date.UTC(2025 + patternYear, 3, 17, 12, 0, 0));
-  }
-  function civilForPD(patternYear, pd) {
-    /* pd 1..364 counted; 365 Day Out of Time; 366 Deep Time Day */
-    return new Date(epochForPatternYear(patternYear).getTime() + (pd - 1) * DAYMS);
-  }
-  function fmtCivilUTC(d) { return MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear(); }
-  function fmtCivilKey(key) {
-    var parts = String(key || "").split("-");
-    if (parts.length !== 3) return "";
-    var d = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0));
-    return isNaN(d.getTime()) ? "" : fmtCivilUTC(d);
+
+  // The selected day, read from the pipeline and nothing
+  // else. dayOfPatternYear is null on the intercalary days;
+  // moon and moonDay are the resolved position's own fields
+  // when it carries them, else read off the counted day by
+  // the geometry module's own address arithmetic.
+  function selectedInfo() {
+    const c = cursor();
+    if (!c || typeof c.getDate !== "function") return null;
+    const date = c.getDate();
+    if (!date) return null;
+    const pos = resolvePosition(date);
+    if (!pos) return null;
+    const pd = Number(pos.dayOfPatternYear) || null;
+    let moon = Number(pos.moon) || null;
+    let moonDay = Number(pos.moonDay || pos.dayOfMoon) || null;
+    if (pd && (!moon || !moonDay)) {
+      moon = Math.floor((pd - 1) / 28) + 1;
+      moonDay = ((pd - 1) % 28) + 1;
+    }
+    return {
+      civilDate: date,
+      patternYear: Number(pos.patternYear) || null,
+      dayOfPatternYear: pd,
+      isDayOutOfTime: !!pos.isDayOutOfTime,
+      isDeepTimeDay: !!pos.isDeepTimeDay,
+      moon,
+      moonDay
+    };
   }
 
-  /* ── State ──────────────────────────────────────────── */
-  var state = {
+  // Planet longitudes for a civil date. Mercury, Venus and
+  // Mars come from the protected positions layer, called,
+  // never edited. Earth has no geocentric longitude there,
+  // so its band keeps the prototype's period motion.
+  function earthLongitude(date) {
+    const t = (date.getTime() - Date.UTC(2026, 0, 1, 12)) / DAYMS;
+    return ((t / 365.25) * 360) % 360;
+  }
+
+  function planetsFor(date) {
+    const out = {};
+    if (!date) return out;
+    try {
+      const calc = root.LivingTimePlanetaryPositions && root.LivingTimePlanetaryPositions.calculate;
+      if (typeof calc === "function") {
+        const placements = calc(date) || [];
+        for (const p of placements) {
+          if (p && p.id && isFinite(Number(p.longitude))) {
+            out[p.id] = ((Number(p.longitude) % 360) + 360) % 360;
+          }
+        }
+      }
+    } catch (e) { /* the bands stand empty rather than wrong */ }
+    out.earth = ((earthLongitude(date) % 360) + 360) % 360;
+    return out;
+  }
+
+  function patternRingRadius() {
+    try {
+      const r = Number(root.LivingTimeSphereM && root.LivingTimeSphereM.SIZES && root.LivingTimeSphereM.SIZES.patternRing);
+      return isFinite(r) && r > 0 ? r : PATTERN_RING_FALLBACK;
+    } catch (e) { return PATTERN_RING_FALLBACK; }
+  }
+
+  /* ── The Spark's tint (read-only, presence-gated) ─────── */
+
+  // The keeper's Spark colours, through the same public road
+  // the Hearth reads. Returns { body, glow, accent } CSS hsl
+  // strings, or null when no record stands. Never writes.
+  function sparkPalette() {
+    try {
+      const whole = root.SparkWholeRecord;
+      const core = root.SparkCompanion;
+      if (!whole || !core) return null;
+      if (typeof whole.readStored !== "function" || typeof whole.parse !== "function") return null;
+      if (typeof core.generate !== "function") return null;
+      let store = null;
+      try { store = root.localStorage || null; } catch (e) { store = null; }
+      if (!store) return null;
+      const text = whole.readStored(store);
+      if (!text) return null;
+      const record = whole.parse(text, core);
+      const seed = record && record.seed;
+      if (!seed) return null;
+      const spec = core.generate(seed);
+      if (!spec || !spec.palette) return null;
+      return spec.palette;
+    } catch (e) { return null; }
+  }
+
+  /* ── State ────────────────────────────────────────────── */
+
+  const state = {
     on: false,
-    playing: false,
     sound: false,
-    patternYear: 1,
-    selected: 230,
-    floatDay: 230,
-    doot: false,
-    deep: false,
-    lastTs: null,
-    raf: 0,
-    committing: false,
-    planetAngles: null,
-    planetKey: ""
+    ctx: null,
+    parts: null,
+    sceneHost: null,
+    key: "",
+    targets: [],
+    pulsePaths: [],
+    dynPaths: [],
+    railSaved: null,
+    tint: null,
+    tintKey: "plain",
+    frame: 0,
+    els: {},
+    built: false,
+    lastToneDay: ""
   };
 
-  function todayPosition() { return resolvePosition(new Date()); }
+  function stillMode(context) {
+    if (context && context.reducedMotion === true) return true;
+    if (context && context.motionMode === "still") return true;
+    try {
+      return typeof root.matchMedia === "function"
+        && root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    } catch (e) { return false; }
+  }
 
-  function adoptFromCursor() {
-    var c = cursor();
-    if (!c || typeof c.getDate !== "function") return false;
-    var pos = resolvePosition(c.getDate());
-    if (!pos) return false;
-    state.patternYear = pos.patternYear;
-    if (pos.isDayOutOfTime || pos.isDeepTimeDay) {
-      state.doot = true;
-      state.deep = !!pos.isDeepTimeDay;
-      state.floatDay = 364;
-    } else if (pos.dayOfPatternYear) {
-      state.doot = false;
-      state.deep = false;
-      state.selected = pos.dayOfPatternYear;
-      state.floatDay = pos.dayOfPatternYear;
+  function requestRender() {
+    try { root.LivingTimeSphereAnimation && root.LivingTimeSphereAnimation.markDirty && root.LivingTimeSphereAnimation.markDirty(); } catch (e) {}
+    try { state.ctx && state.ctx.requestRender && state.ctx.requestRender(); } catch (e) {}
+  }
+
+  /* ── Entering and leaving the view ────────────────────── */
+
+  function extensionMounted() {
+    try {
+      const host = root.LivingTimeSphereExtensionHost;
+      return !!(host && typeof host.isMounted === "function" && host.isMounted("orrery-mode"));
+    } catch (e) { return false; }
+  }
+
+  function adoptOn(callCamera) {
+    if (state.on) return true;
+    if (!extensionMounted()) return false;
+    if (callCamera) {
+      const cam = root.LivingTimeSphereCamera;
+      if (!cam || typeof cam.enterOrrery !== "function") return false;
+      let entered = false;
+      try { entered = cam.enterOrrery(root.performance && root.performance.now ? root.performance.now() : Date.now(), true); } catch (e) { entered = false; }
+      if (!entered && !cam.isOrreryActive()) return false;
     }
-    state.planetKey = "";
+    state.on = true;
+    resolveTint();
+    railStandoff();
+    state.key = "";
+    syncUi();
+    requestRender();
     return true;
   }
 
-  function selectedCivil() {
-    if (state.doot) return civilForPD(state.patternYear, state.deep ? 366 : 365);
-    return civilForPD(state.patternYear, state.selected);
+  function adoptOff(callCamera) {
+    if (!state.on) return;
+    if (callCamera) {
+      const cam = root.LivingTimeSphereCamera;
+      try { cam && cam.exitOrrery && cam.exitOrrery(root.performance && root.performance.now ? root.performance.now() : Date.now()); } catch (e) {}
+    }
+    state.on = false;
+    railRestore();
+    state.key = "";
+    syncUi();
+    requestRender();
   }
-  function selectedPosition() { return resolvePosition(selectedCivil()); }
 
-  function commit() {
-    var c = cursor();
-    if (!c || typeof c.setDate !== "function") return;
-    state.committing = true;
-    try {
-      c.setDate(selectedCivil(), { source: "sphere-orrery-mode", reason: "orrery-pick" });
-    } catch (e) { /* the cursor keeps its own truth */ }
-    state.committing = false;
-    /* The pipeline is the authority: read back what it holds
-       (a locked cursor, for one, will not have moved). */
-    adoptFromCursor();
+  // The camera is the authority for the view (a deliberate
+  // setMode or a centre entry ends it from inside the
+  // camera); the layer follows what the camera holds.
+  function syncFromCamera() {
+    const cam = root.LivingTimeSphereCamera;
+    if (!cam || typeof cam.isOrreryActive !== "function") return;
+    const active = !!cam.isOrreryActive();
+    if (active === state.on) return;
+    if (active) adoptOn(false);
+    else adoptOff(false);
+  }
+
+  /* The renderer's shared planetary rail stands down while
+   * the view stands, through the renderer's own
+   * setLayerStates: the road the page UI itself walks:
+   * and is restored to the keeper's standing value on exit. */
+  function railStandoff() {
+    const r = root.LivingTimeSphereRenderer3d;
+    if (!r || typeof r.setLayerStates !== "function") return;
+    if (state.railSaved === null) {
+      const layers = state.ctx && state.ctx.visibleLayers;
+      state.railSaved = !layers || layers.planets !== false;
+    }
+    try { r.setLayerStates({ planets: false }); } catch (e) {}
+  }
+
+  function railRestore() {
+    if (state.railSaved === null) return;
+    const v = state.railSaved;
+    const r = root.LivingTimeSphereRenderer3d;
+    if (r && typeof r.setLayerStates === "function") {
+      try { r.setLayerStates({ planets: v }); } catch (e) {}
+    }
+    state.railSaved = null;
+  }
+
+  function resolveTint() {
+    const palette = sparkPalette();
+    if (!palette) { state.tint = null; state.tintKey = "plain"; return; }
+    state.tint = palette;
+    state.tintKey = "spark:" + String(palette.glow || palette.body || "");
   }
 
   /* ── Sound (the prototype's flourish, off by default) ── */
-  var AC = null, humOsc = null, humGain = null;
+
+  let AC = null;
   function ensureAudio() {
     if (AC) return;
-    try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; }
+    try { AC = new (root.AudioContext || root.webkitAudioContext)(); } catch (e) { AC = null; }
   }
   function playTone(freq) {
     if (!state.sound || !freq) return;
     ensureAudio();
     if (!AC) return;
-    if (AC.state === "suspended") AC.resume();
-    var o = AC.createOscillator(), g = AC.createGain();
-    o.type = "sine";
-    o.frequency.value = freq;
-    g.gain.setValueAtTime(0.0001, AC.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.12, AC.currentTime + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 1.4);
-    o.connect(g); g.connect(AC.destination);
-    o.start(); o.stop(AC.currentTime + 1.5);
+    try {
+      if (AC.state === "suspended") AC.resume();
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = "sine";
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.12, AC.currentTime + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 1.4);
+      o.connect(g); g.connect(AC.destination);
+      o.start(); o.stop(AC.currentTime + 1.5);
+    } catch (e) { /* sound is a flourish, never a failure */ }
   }
-  function setHum(on) {
-    if (!AC) return;
-    if (on && state.sound && state.playing) {
-      if (!humOsc) {
-        humOsc = AC.createOscillator(); humGain = AC.createGain();
-        humOsc.type = "triangle"; humOsc.frequency.value = 72;
-        humGain.gain.value = 0.0;
-        humOsc.connect(humGain); humGain.connect(AC.destination);
-        humOsc.start();
-      }
-      humGain.gain.linearRampToValueAtTime(0.015, AC.currentTime + 0.6);
-    } else if (humGain) {
-      humGain.gain.linearRampToValueAtTime(0.0, AC.currentTime + 0.3);
+
+  function onCursorChange() {
+    if (!state.on) return;
+    state.key = "";
+    requestRender();
+    if (!state.sound) return;
+    const info = selectedInfo();
+    if (!info) return;
+    const dayKey = info.patternYear + ":" + (info.isDeepTimeDay ? "deep" : info.isDayOutOfTime ? "doot" : info.dayOfPatternYear);
+    if (dayKey === state.lastToneDay) return;
+    state.lastToneDay = dayKey;
+    if (info.isDayOutOfTime || info.isDeepTimeDay) playTone(196);
+    else if (info.moon) playTone(moonFreq(info.moon));
+  }
+
+  /* ── The field, built in the Sphere's own scene ───────── */
+
+  function lineSegmentsFrom(THREE, pointPairs, material) {
+    const positions = [];
+    for (const pair of pointPairs) {
+      positions.push(pair[0].x, pair[0].y, pair[0].z, pair[1].x, pair[1].y, pair[1].z);
     }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    return new THREE.LineSegments(geo, material);
   }
 
-  /* ── Build ──────────────────────────────────────────── */
-  var els = {};
-  function build() {
-    var wrapper = document.querySelector(".sphere-wrapper");
-    var wrap = document.querySelector(".sphere-canvas-wrap");
-    var modeGroup = document.querySelector(".sphere-mode-controls");
-    if (!wrapper || !wrap || !modeGroup) return false;
-    if (document.querySelector("[data-sphere-orrery]")) return true;
+  function lineFrom(THREE, pts, material) {
+    const positions = [];
+    for (const p of pts) positions.push(p.x, p.y, p.z);
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    return new THREE.Line(geo, material);
+  }
 
-    var toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "sphere-orrery-toggle";
-    toggle.id = "sphere-mode-orrery";
-    toggle.setAttribute("aria-pressed", "false");
-    toggle.textContent = "Orrery";
-    modeGroup.appendChild(toggle);
+  function setLinePoints(line, pts) {
+    const attr = line.geometry.getAttribute("position");
+    const arr = attr.array;
+    for (let i = 0; i < pts.length; i++) {
+      arr[i * 3] = pts[i].x; arr[i * 3 + 1] = pts[i].y; arr[i * 3 + 2] = pts[i].z;
+    }
+    attr.needsUpdate = true;
+    line.geometry.setDrawRange(0, pts.length);
+  }
 
-    var panel = document.createElement("section");
-    panel.className = "sphere-orrery";
-    panel.setAttribute("data-sphere-orrery", "");
-    panel.setAttribute("aria-label", "Orrery Mode");
-    panel.hidden = true;
-    panel.innerHTML =
-      "<div class='sphere-orrery-head'>" +
-        "<h2 class='sphere-orrery-title'>Orrery Mode</h2>" +
-        "<p class='sphere-orrery-sub'>The Sphere seen from above. The Hearth sits at the centre. One year walks around it. Tap any day to open it.</p>" +
-      "</div>" +
-      "<div class='sphere-orrery-stage'><canvas class='sphere-orrery-canvas' width='900' height='900' aria-label='Orrery drawing of the Pattern year around the Hearth'></canvas></div>" +
-      "<div class='sphere-orrery-controls'>" +
-        "<button type='button' class='sphere-orrery-btn' data-orrery-play>Pause</button>" +
-        "<button type='button' class='sphere-orrery-btn' data-orrery-today>Go to today</button>" +
-        "<button type='button' class='sphere-orrery-btn' data-orrery-doot>Day Out of Time</button>" +
-        "<button type='button' class='sphere-orrery-btn' data-orrery-sound>Sound: off</button>" +
-        "<button type='button' class='sphere-orrery-btn' data-orrery-close>Back to the Sphere</button>" +
-      "</div>" +
-      "<div class='sphere-orrery-slider-row'>" +
-        "<label for='sphere-orrery-slider'>Travel the year</label>" +
-        "<input id='sphere-orrery-slider' type='range' min='1' max='364' step='1' value='230'>" +
-      "</div>" +
-      "<div class='sphere-orrery-card' data-orrery-card aria-live='polite'></div>" +
-      "<p class='sphere-orrery-note'>The rings outside the year are planet cycles, drawn close together so they can be compared. Cycles compared, not to scale. Mercury takes about 88 days to go round once. Venus takes about 225 days. Earth takes about 365 days. Mars takes about 687 days.</p>" +
-      "<p class='sphere-orrery-note'>The straight gold line is the same day line. It reaches from the day you picked to the same Pattern day in other years: last year, next year, five years on, and ten years on. The Day Out of Time stands outside the count and is never numbered. In a leap span one more day appears beside it, the Deep Time Day.</p>" +
-      "<div class='sphere-orrery-test' data-orrery-test>Checking the calendar fixtures...</div>";
-    wrapper.insertBefore(panel, wrap);
+  function fieldColor(THREE) {
+    const base = new THREE.Color(FIELD_BASE);
+    if (state.tint && state.tint.glow) {
+      try {
+        const tint = new THREE.Color(String(state.tint.glow));
+        base.lerp(tint, 0.5);
+      } catch (e) { /* the plain field stands */ }
+    }
+    return base;
+  }
 
-    els.toggle = toggle;
-    els.panel = panel;
-    els.canvas = panel.querySelector(".sphere-orrery-canvas");
-    els.ctx = els.canvas.getContext("2d");
-    els.card = panel.querySelector("[data-orrery-card]");
-    els.slider = panel.querySelector("#sphere-orrery-slider");
-    els.playBtn = panel.querySelector("[data-orrery-play]");
-    els.soundBtn = panel.querySelector("[data-orrery-sound]");
-    els.testOut = panel.querySelector("[data-orrery-test]");
+  function ensureGroup(context) {
+    const THREE = context && context.THREE;
+    const scene = context && context.scene;
+    if (!THREE || !scene) return false;
+    if (state.parts && state.sceneHost === scene) return true;
+    teardownGroup();
 
-    toggle.addEventListener("click", function () { setMode(!state.on); });
-    panel.querySelector("[data-orrery-close]").addEventListener("click", function () { setMode(false); });
-    els.playBtn.addEventListener("click", function () {
-      if (state.playing) { pauseTravel(true); }
-      else {
-        if (state.doot) { state.doot = false; state.deep = false; }
-        state.playing = true;
-        els.playBtn.textContent = "Pause";
-        setHum(true);
+    const group = new THREE.Group();
+    group.name = "orrery-torus-field";
+    group.renderOrder = -5;
+    group.visible = state.on;
+    group.userData = { version: VERSION, semanticRole: "orrery-torus-field" };
+
+    const parts = { group, planetLoops: {}, planetDots: {}, echoDots: [], echoLoops: [] };
+
+    /* The axis column: two nested cylinders on the Sphere's
+     * axis, pole to pole, through the Hearth at the centre. */
+    const axisMat = new THREE.MeshBasicMaterial({ color: 0xffe9b0, transparent: true, opacity: 0.7, depthWrite: false });
+    const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.0075, 0.0075, ENVELOPE * 2, 8, 1, true), axisMat);
+    axis.name = "orrery-axis-column";
+    group.add(axis);
+    const axisGlowMat = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.10, depthWrite: false });
+    const axisGlow = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, ENVELOPE * 2, 12, 1, true), axisGlowMat);
+    axisGlow.name = "orrery-axis-glow";
+    group.add(axisGlow);
+    parts.axisMat = axisMat;
+
+    /* The ambient sphere-torus: streamlines at six reaches
+     * across ten meridian planes, one LineSegments for the
+     * whole quiet field. */
+    const pairs = [];
+    const pulsePaths = [];
+    for (const reach of AMBIENT_REACHES) {
+      for (let p = 0; p < AMBIENT_PLANES; p++) {
+        const az = (p / AMBIENT_PLANES) * Math.PI * 2;
+        const arc = loopArcPoints(reach, az, 40);
+        for (let i = 0; i < arc.length - 1; i++) pairs.push([arc[i], arc[i + 1]]);
+        pulsePaths.push(streamlinePoints(reach, az));
       }
-    });
-    panel.querySelector("[data-orrery-today]").addEventListener("click", function () {
-      var pos = todayPosition();
-      if (!pos) return;
-      pauseTravel(false);
-      state.patternYear = pos.patternYear;
-      if (pos.isDayOutOfTime || pos.isDeepTimeDay) {
-        state.doot = true; state.deep = !!pos.isDeepTimeDay; state.floatDay = 364;
-      } else if (pos.dayOfPatternYear) {
-        select(pos.dayOfPatternYear, { chime: false });
-      }
-      commit();
-      renderCard(true);
-      draw(performance.now());
-    });
-    panel.querySelector("[data-orrery-doot]").addEventListener("click", function () {
-      pauseTravel(false);
-      selectDOOT();
-      commit();
-      draw(performance.now());
-    });
-    els.soundBtn.addEventListener("click", function () {
-      state.sound = !state.sound;
-      els.soundBtn.textContent = state.sound ? "Sound: on" : "Sound: off";
-      els.soundBtn.classList.toggle("on", state.sound);
-      if (state.sound) { ensureAudio(); renderCard(true); setHum(state.playing); }
-      else setHum(false);
-    });
-    els.slider.addEventListener("input", function () {
-      pauseTravel(false);
-      select(Number(els.slider.value), { chime: false });
-      draw(performance.now());
-    });
-    els.slider.addEventListener("change", function () {
-      commit();
-      renderCard(true);
-    });
-    els.canvas.addEventListener("click", onCanvasClick);
+    }
+    const ambientMat = new THREE.LineBasicMaterial({ color: FIELD_BASE, transparent: true, opacity: 0.20, depthWrite: false });
+    const ambient = lineSegmentsFrom(THREE, pairs, ambientMat);
+    ambient.name = "orrery-field-loops";
+    group.add(ambient);
+    parts.ambientMat = ambientMat;
+    state.pulsePaths = pulsePaths;
 
-    window.addEventListener("sof:temporal-cursor-change", function () {
-      if (!state.on || state.playing || state.committing) return;
-      if (adoptFromCursor()) {
-        els.slider.value = state.doot ? 364 : state.selected;
-        renderCard(false);
-        draw(performance.now());
-      }
-    });
-    /* The cursor lands on an idle phase, after this layer may
-       already stand built: when it announces itself, run the
-       fixture line that was waiting for it. */
-    window.addEventListener("sof:temporal-cursor-ready", runFixtureLine);
+    /* The planet bands: one stronger loop and one dot per
+     * planet, placed at rebuild from the day's longitudes. */
+    for (const band of BANDS) {
+      const mat = new THREE.LineBasicMaterial({ color: band.color, transparent: true, opacity: 0.45, depthWrite: false });
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(49 * 3), 3));
+      const loop = new THREE.Line(geo, mat);
+      loop.name = "orrery-band-" + band.id;
+      loop.frustumCulled = false;
+      group.add(loop);
+      parts.planetLoops[band.id] = loop;
 
-    runFixtureLine();
+      const dotGroup = new THREE.Group();
+      const dot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.028, 12, 12),
+        new THREE.MeshBasicMaterial({ color: band.color, transparent: true, opacity: 0.92, depthWrite: false })
+      );
+      dot.name = "orrery-planet-" + band.id;
+      const halo = new THREE.Mesh(
+        new THREE.TorusGeometry(0.045, 0.0025, 6, 24),
+        new THREE.MeshBasicMaterial({ color: band.color, transparent: true, opacity: 0.40, depthWrite: false })
+      );
+      halo.rotation.x = Math.PI / 2;
+      dotGroup.add(dot); dotGroup.add(halo);
+      group.add(dotGroup);
+      parts.planetDots[band.id] = dotGroup;
+    }
+
+    /* The same-day loop, and one faint loop and dot per echo
+     * year, placed at the golden angle along the flow. */
+    const dayMat = new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 1.0, depthWrite: false });
+    const dayGeo = new THREE.BufferGeometry();
+    dayGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(49 * 3), 3));
+    const dayLoop = new THREE.Line(dayGeo, dayMat);
+    dayLoop.name = "orrery-same-day-loop";
+    dayLoop.frustumCulled = false;
+    group.add(dayLoop);
+    parts.dayLoop = dayLoop;
+    for (let i = 0; i < ECHO_OFFS.length; i++) {
+      const dot = new THREE.Mesh(
+        new THREE.SphereGeometry(0.02, 10, 10),
+        new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.98, depthWrite: false })
+      );
+      dot.name = "orrery-echo-" + ECHO_OFFS[i];
+      group.add(dot);
+      parts.echoDots.push(dot);
+      const echoGeo = new THREE.BufferGeometry();
+      echoGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(49 * 3), 3));
+      const echoLoop = new THREE.Line(echoGeo, new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.22, depthWrite: false }));
+      echoLoop.name = "orrery-echo-loop-" + ECHO_OFFS[i];
+      echoLoop.frustumCulled = false;
+      group.add(echoLoop);
+      parts.echoLoops.push(echoLoop);
+    }
+
+    /* The Moon ring on the instrument's face: a faint circle
+     * and 28 ticks around the hub; the lit ticks and the day
+     * dot are rebuilt with the selection. */
+    const moonGroup = new THREE.Group();
+    moonGroup.name = "orrery-moon-ring";
+    const circlePts = [];
+    for (let i = 0; i <= 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      circlePts.push({ x: Math.sin(a) * 0.46, y: 0.014, z: -Math.cos(a) * 0.46 });
+    }
+    const circle = lineFrom(THREE, circlePts, new THREE.LineBasicMaterial({ color: FIELD_BASE, transparent: true, opacity: 0.32, depthWrite: false }));
+    moonGroup.add(circle);
+    const tickPairs = [];
+    for (let d = 1; d <= 28; d++) {
+      const a = ((d - 0.5) / 28) * Math.PI * 2;
+      tickPairs.push([
+        { x: Math.sin(a) * 0.432, y: 0.014, z: -Math.cos(a) * 0.432 },
+        { x: Math.sin(a) * 0.488, y: 0.014, z: -Math.cos(a) * 0.488 }
+      ]);
+    }
+    moonGroup.add(lineSegmentsFrom(THREE, tickPairs, new THREE.LineBasicMaterial({ color: FIELD_BASE, transparent: true, opacity: 0.35, depthWrite: false })));
+    const litGeo = new THREE.BufferGeometry();
+    litGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(28 * 2 * 3), 3));
+    const litTicks = new THREE.LineSegments(litGeo, new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.9, depthWrite: false }));
+    litTicks.frustumCulled = false;
+    moonGroup.add(litTicks);
+    parts.moonLit = litTicks;
+    const moonDot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.016, 10, 10),
+      new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.98, depthWrite: false })
+    );
+    moonDot.name = "orrery-moon-dot";
+    moonGroup.add(moonDot);
+    parts.moonDot = moonDot;
+    group.add(moonGroup);
+
+    /* The Day Out of Time: an unnumbered dot at the Year
+     * Gate seam of the Pattern ring itself. */
+    const doot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.017, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xd9c9a8, transparent: true, opacity: 0.9, depthWrite: false })
+    );
+    const dootPos = pointAtAngle(angleForDay(365), patternRingRadius(), 0.012);
+    doot.position.set(dootPos.x, dootPos.y, dootPos.z);
+    doot.name = "orrery-day-out-of-time";
+    group.add(doot);
+
+    /* The flow pulses: one Points cloud for the whole field,
+     * one point per streamline, parked below the scene until
+     * its path stands. */
+    const pulseCount = AMBIENT_REACHES.length * AMBIENT_PLANES + BANDS.length + 1;
+    const pulseGeo = new THREE.BufferGeometry();
+    const pulseArr = new Float32Array(pulseCount * 3);
+    for (let i = 0; i < pulseCount; i++) { pulseArr[i * 3 + 1] = -999; }
+    pulseGeo.setAttribute("position", new THREE.Float32BufferAttribute(pulseArr, 3));
+    const pulses = new THREE.Points(pulseGeo, new THREE.PointsMaterial({
+      color: 0xffe9b0, size: 0.03, sizeAttenuation: true, transparent: true, opacity: 0.5, depthWrite: false
+    }));
+    pulses.name = "orrery-flow-pulses";
+    pulses.frustumCulled = false;
+    group.add(pulses);
+    parts.pulses = pulses;
+
+    scene.add(group);
+    state.parts = parts;
+    state.sceneHost = scene;
+    state.key = "";
+    applyTintToMaterials();
     return true;
   }
 
-  /* ── Selection ──────────────────────────────────────── */
-  function select(pd, opts) {
-    opts = opts || {};
-    state.doot = false;
-    state.deep = false;
-    state.selected = Math.max(1, Math.min(364, Math.round(pd)));
-    state.floatDay = state.selected;
-    els.slider.value = state.selected;
-    state.planetKey = "";
-    renderCard(opts.chime !== false);
-  }
-  function selectDOOT() {
-    state.doot = true;
-    state.deep = false;
-    state.planetKey = "";
-    renderCard(false);
-    if (state.sound) playTone(196);
-  }
-  function pauseTravel(commitDay) {
-    if (!state.playing) return;
-    state.playing = false;
-    els.playBtn.textContent = "Play";
-    setHum(false);
-    if (commitDay) {
-      state.selected = Math.max(1, Math.min(364, Math.floor(state.floatDay) || 1));
-      state.doot = false;
-      state.deep = false;
-      els.slider.value = state.selected;
-      state.planetKey = "";
-      commit();
-      renderCard(false);
-    }
-  }
-
-  /* ── The day card ───────────────────────────────────── */
-  function renderCard(chime) {
-    var pos = selectedPosition();
-    var civil = selectedCivil();
-    if (!pos) { els.card.innerHTML = ""; return; }
-    if (state.doot) {
-      var leapNote = pos.countedYearLength === 366
-        ? " This span is a leap span, so the Deep Time Day stands beside it, also outside the count."
-        : "";
-      var title = state.deep ? "Deep Time Day" : "Day Out of Time";
-      els.card.innerHTML = "<h3>" + title + "</h3>" +
-        "<div class='big'>" + fmtCivilUTC(civil) + "</div>" +
-        "<div class='small'>This day stands outside the count. It has no Pattern number and no Moon. The year rests here before Moon 1 begins again." + leapNote + "</div>";
-      return;
-    }
-    var m = moonData(pos.moon);
-    var a = archetype(pos.day);
-    var years = "";
-    YEAR_OFFS.forEach(function (off) {
-      var y = state.patternYear + off;
-      if (y < 0) return;
-      var c = civilForPD(y, state.selected);
-      var label = off === -1 ? "Last year" : off === 1 ? "Next year" : off === 5 ? "Five years on" : "Ten years on";
-      years += "<div><b>" + label + ":</b> " + fmtCivilUTC(c) + " (Pattern Year " + y + ")</div>";
-    });
-    els.card.innerHTML = "<h3>Pattern Day " + pos.dayOfPatternYear + "</h3>" +
-      "<div class='big'>Moon " + pos.moon + (m ? ", " + m.name : "") + " · Day " + pos.day + " of the Moon</div>" +
-      "<div class='big'>" + (fmtCivilKey(pos.civilDate) || fmtCivilUTC(civil)) + "</div>" +
-      (a ? "<div class='small'>Day word: " + a[0] + ". " + a[1] + "</div>" : "") +
-      (m ? "<div class='small'>Moon heart: " + m.essence + ". Practice: " + m.practice + "</div>" : "") +
-      "<div class='years'><div><b>The same day in other years</b></div>" + years + "</div>";
-    if (chime && m) playTone(moonFreq(pos.moon));
-  }
-
-  /* ── Planet angles, from the protected positions layer ── */
-  function planetAngleFor(p, civil) {
-    if (p.id === "earth") {
-      var days = (civil.getTime() - epochForPatternYear(1).getTime()) / DAYMS;
-      return -Math.PI / 2 + (days / p.period) * Math.PI * 2;
-    }
-    var layer = window.LivingTimePlanetaryPositions;
-    if (layer && typeof layer.calculatePlanet === "function") {
-      var placed = layer.calculatePlanet(p.id, civil);
-      if (placed && isFinite(placed.longitude)) return -Math.PI / 2 + placed.longitude * Math.PI / 180;
-    }
-    var daysE = (civil.getTime() - epochForPatternYear(1).getTime()) / DAYMS;
-    return -Math.PI / 2 + (daysE / p.period) * Math.PI * 2;
-  }
-  function planetAngles(civil) {
-    var key = civil.getTime();
-    if (state.planetKey === key && state.planetAngles) return state.planetAngles;
-    var out = {};
-    PLANETS.forEach(function (p) { out[p.id] = planetAngleFor(p, civil); });
-    state.planetAngles = out;
-    state.planetKey = key;
-    return out;
-  }
-
-  /* ── Drawing (the prototype's, part for part) ───────── */
-  function angForPD(pd) { return -Math.PI / 2 + ((pd - 1) / 364) * Math.PI * 2; }
-
-  function draw(now) {
-    if (!els.ctx) return;
-    var cv = els.canvas, ctx = els.ctx;
-    var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, R = W / 2 - 14;
-    ctx.clearRect(0, 0, W, H);
-    var t = now / 1000;
-    var civil = selectedCivil();
-    var angles = planetAngles(civil);
-    var today = todayPosition();
-    var todayPD = today && !today.isDayOutOfTime && !today.isDeepTimeDay && today.patternYear === state.patternYear
-      ? today.dayOfPatternYear : null;
-
-    /* planet rings */
-    PLANETS.forEach(function (p) {
-      ctx.beginPath(); ctx.arc(cx, cy, R * p.r, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(120,140,190,0.28)"; ctx.lineWidth = 1.5; ctx.stroke();
-      var a = angles[p.id];
-      var x = cx + Math.cos(a) * R * p.r, y = cy + Math.sin(a) * R * p.r;
-      ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.fill();
-      ctx.fillStyle = "rgba(220,226,245,0.85)"; ctx.font = "19px Georgia";
-      var label = p.name + " · " + (p.period === 365.25 ? "365" : p.period) + " days";
-      if (x > W * 0.72) { ctx.textAlign = "right"; ctx.fillText(label, x - 12, y - 10); }
-      else { ctx.textAlign = "left"; ctx.fillText(label, x + 12, y - 10); }
-    });
-    /* same day echo rings */
-    var echoR = [0.415, 0.475, 0.535, 0.595];
-    echoR.forEach(function (rr) {
-      ctx.beginPath(); ctx.arc(cx, cy, R * rr, 0, Math.PI * 2);
-      ctx.strokeStyle = "rgba(244,201,93,0.13)"; ctx.lineWidth = 1; ctx.stroke();
-    });
-    /* year ring */
-    var yr = 0.345;
-    ctx.beginPath(); ctx.arc(cx, cy, R * yr, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(160,175,220,0.4)"; ctx.lineWidth = 2; ctx.stroke();
-    for (var moon = 0; moon < 13; moon++) {
-      var a0 = angForPD(moon * 28 + 1), a1 = angForPD(moon * 28 + 28) + (Math.PI * 2 / 364);
-      ctx.beginPath(); ctx.arc(cx, cy, R * yr, a0, a1);
-      ctx.strokeStyle = moon % 2 ? "rgba(244,201,93,0.20)" : "rgba(143,199,232,0.20)"; ctx.lineWidth = 13; ctx.stroke();
-      var am = (a0 + a1) / 2;
-      ctx.fillStyle = "rgba(230,234,248,0.9)"; ctx.font = "17px Georgia"; ctx.textAlign = "center";
-      ctx.fillText(String(moon + 1), cx + Math.cos(am) * R * (yr + 0.045), cy + Math.sin(am) * R * (yr + 0.045) + 6);
-    }
-    for (var pd = 1; pd <= 364; pd++) {
-      var a2 = angForPD(pd), x2 = cx + Math.cos(a2) * R * yr, y2 = cy + Math.sin(a2) * R * yr;
-      ctx.beginPath(); ctx.arc(x2, y2, pd % 28 === 1 ? 3.4 : 2, 0, Math.PI * 2);
-      ctx.fillStyle = pd === todayPD ? "#f4c95d" : "rgba(210,218,240,0.65)"; ctx.fill();
-    }
-    /* Day Out of Time dot, just past Pattern Day 364 */
-    var da = angForPD(364) + (Math.PI * 2 / 364) * 1.6;
-    var dx = cx + Math.cos(da) * R * yr, dy = cy + Math.sin(da) * R * yr;
-    ctx.beginPath(); ctx.arc(dx, dy, state.doot ? 9 : 6, 0, Math.PI * 2);
-    ctx.strokeStyle = "#f4c95d"; ctx.lineWidth = 2.4; ctx.stroke();
-    ctx.fillStyle = "rgba(244,201,93,0.9)"; ctx.font = "15px Georgia"; ctx.textAlign = "left";
-    ctx.fillText("Day Out of Time", dx + 12, dy + 5);
-    /* same day line and echoes */
-    var sa = state.doot ? da : angForPD(state.selected);
-    ctx.beginPath();
-    ctx.moveTo(cx + Math.cos(sa) * R * 0.10, cy + Math.sin(sa) * R * 0.10);
-    ctx.lineTo(cx + Math.cos(sa) * R * 0.615, cy + Math.sin(sa) * R * 0.615);
-    ctx.strokeStyle = "rgba(244,201,93,0.85)"; ctx.lineWidth = 2.4; ctx.stroke();
-    YEAR_OFFS.forEach(function (off, i) {
-      var y = state.patternYear + off;
-      if (y < 0) return;
-      var x = cx + Math.cos(sa) * R * echoR[i], yy = cy + Math.sin(sa) * R * echoR[i];
-      ctx.beginPath(); ctx.arc(x, yy, 6, 0, Math.PI * 2); ctx.fillStyle = "#f4c95d"; ctx.fill();
-      ctx.fillStyle = "rgba(242,236,217,0.95)"; ctx.font = "16px Georgia"; ctx.textAlign = "center";
-      ctx.fillText(String(2025 + y), x + Math.cos(sa + Math.PI / 2) * 20, yy + Math.sin(sa + Math.PI / 2) * 20 + 5);
-    });
-    /* Moon ring, 28 ticks */
-    var mr = 0.235;
-    ctx.beginPath(); ctx.arc(cx, cy, R * mr, 0, Math.PI * 2);
-    ctx.strokeStyle = "rgba(160,175,220,0.35)"; ctx.lineWidth = 1.5; ctx.stroke();
-    var curDay = state.doot ? null : ((state.selected - 1) % 28) + 1;
-    for (var d = 1; d <= 28; d++) {
-      var a3 = -Math.PI / 2 + ((d - 1) / 28) * Math.PI * 2;
-      var x3 = cx + Math.cos(a3) * R * mr, y3 = cy + Math.sin(a3) * R * mr;
-      var lit = !state.doot && curDay && d <= curDay;
-      ctx.beginPath(); ctx.arc(x3, y3, d === curDay ? 5 : 3, 0, Math.PI * 2);
-      ctx.fillStyle = lit ? "#8fc7e8" : "rgba(190,200,230,0.4)"; ctx.fill();
-    }
-    ctx.fillStyle = "rgba(220,226,245,0.8)"; ctx.font = "15px Georgia"; ctx.textAlign = "center";
-    ctx.fillText("Moon ring, 28 days", cx, cy + R * mr + 30);
-    /* travelling today marker */
-    var ta = angForPD(state.doot ? 364 : state.floatDay);
-    var tx = cx + Math.cos(ta) * R * yr, ty = cy + Math.sin(ta) * R * yr;
-    var pulse = 3 + Math.sin(t * 2.4) * 1.2;
-    ctx.beginPath(); ctx.arc(tx, ty, 10 + pulse, 0, Math.PI * 2); ctx.fillStyle = "rgba(244,201,93,0.25)"; ctx.fill();
-    ctx.beginPath(); ctx.arc(tx, ty, 7, 0, Math.PI * 2); ctx.fillStyle = "#f4c95d"; ctx.fill();
-    ctx.strokeStyle = "#fff3d0"; ctx.lineWidth = 2; ctx.stroke();
-    /* Hearth at the centre */
-    var flick = 1 + Math.sin(t * 3.1) * 0.05 + Math.sin(t * 7.3) * 0.02;
-    var grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, R * 0.13 * flick);
-    grad.addColorStop(0, "rgba(255,214,120,0.95)");
-    grad.addColorStop(0.45, "rgba(255,154,60,0.55)");
-    grad.addColorStop(1, "rgba(255,154,60,0)");
-    ctx.beginPath(); ctx.arc(cx, cy, R * 0.13 * flick, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
-    ctx.beginPath(); ctx.arc(cx, cy, R * 0.045, 0, Math.PI * 2); ctx.fillStyle = "#ffd873"; ctx.fill();
-    ctx.fillStyle = "#2a1c05"; ctx.font = "bold 15px Georgia"; ctx.textAlign = "center";
-    ctx.fillText("The Hearth", cx, cy + R * 0.085 + 14);
-    /* ring captions */
-    ctx.fillStyle = "rgba(220,226,245,0.75)"; ctx.font = "15px Georgia"; ctx.textAlign = "left";
-    ctx.fillText("Year ring, 364 days, 13 Moons", 16, 26);
-    ctx.fillText("Gold dots on the line: the same Pattern day in other years", 16, 48);
-  }
-
-  function frame(ts) {
-    if (!state.on) { state.raf = 0; return; }
-    if (state.lastTs === null) state.lastTs = ts;
-    var dt = (ts - state.lastTs) / 1000;
-    state.lastTs = ts;
-    if (state.playing && !state.doot) {
-      state.floatDay += dt * 1.4; /* gentle: about one Pattern day every 0.7 seconds */
-      if (state.floatDay > 364) state.floatDay -= 364;
-      var pd = Math.floor(state.floatDay);
-      if (pd !== state.selected && pd >= 1) {
-        state.selected = pd;
-        els.slider.value = pd;
-        state.planetKey = "";
-        renderCard(false);
-      }
-    }
-    draw(ts);
-    state.raf = requestAnimationFrame(frame);
-  }
-
-  function onCanvasClick(ev) {
-    var cv = els.canvas;
-    var rect = cv.getBoundingClientRect();
-    var x = (ev.clientX - rect.left) * (cv.width / rect.width);
-    var y = (ev.clientY - rect.top) * (cv.height / rect.height);
-    var cx = cv.width / 2, cy = cv.height / 2, R = cv.width / 2 - 14;
-    var best = null, bestDist = 1e9;
-    for (var pd = 1; pd <= 364; pd++) {
-      var a = angForPD(pd), px = cx + Math.cos(a) * R * 0.345, py = cy + Math.sin(a) * R * 0.345;
-      var dist = Math.hypot(x - px, y - py);
-      if (dist < bestDist) { bestDist = dist; best = pd; }
-    }
-    var da = angForPD(364) + (Math.PI * 2 / 364) * 1.6;
-    var ddx = cx + Math.cos(da) * R * 0.345, ddy = cy + Math.sin(da) * R * 0.345;
-    if (Math.hypot(x - ddx, y - ddy) < 26 && Math.hypot(x - ddx, y - ddy) <= bestDist + 8) {
-      pauseTravel(false);
-      selectDOOT();
-      commit();
-      draw(performance.now());
-      return;
-    }
-    if (bestDist < 34) {
-      pauseTravel(false);
-      select(best);
-      commit();
-      draw(performance.now());
-    }
-  }
-
-  /* ── The fixture line, checked through the cursor ───── */
-  function runFixtureLine() {
-    if (!els.testOut) return;
-    var c = cursor();
-    if (!c || typeof c.resolvePosition !== "function") return; /* stays on "Checking..." until the cursor lands */
-    var opts = { timeZone: "UTC", boundaryMode: "midnight" };
-    function chk(label, date, exp) {
-      var r = resolvePosition(date, opts);
-      if (!r) return null;
-      var ok = (exp.pd === undefined || r.dayOfPatternYear === exp.pd) &&
-        (exp.moon === undefined || r.moon === exp.moon) &&
-        (exp.day === undefined || r.day === exp.day) &&
-        (exp.doot === undefined || r.isDayOutOfTime === exp.doot) &&
-        (exp.deep === undefined || r.isDeepTimeDay === exp.deep);
-      return { label: label, ok: ok };
-    }
-    var tests = [
-      chk("Pattern Day 1 is April 17, 2026, Moon 1 Day 1", new Date(Date.UTC(2026, 3, 17, 12)), { pd: 1, moon: 1, day: 1 }),
-      chk("Pattern Day 92 is Moon 4 Day 8", new Date(Date.UTC(2026, 6, 17, 12)), { pd: 92, moon: 4, day: 8 }),
-      chk("Pattern Day 152 is Moon 6 Day 12", new Date(Date.UTC(2026, 8, 15, 12)), { pd: 152, moon: 6, day: 12 }),
-      chk("December 2, 2026 is Pattern Day 230, Moon 9 Day 6", new Date(Date.UTC(2026, 11, 2, 12)), { pd: 230, moon: 9, day: 6 }),
-      chk("Pattern Day 364 is Moon 13 Day 28", new Date(Date.UTC(2027, 3, 15, 12)), { pd: 364, moon: 13, day: 28 }),
-      chk("Day Out of Time, April 16, 2027, is unnumbered", new Date(Date.UTC(2027, 3, 16, 12)), { pd: null, doot: true }),
-      chk("Deep Time Day appears in the leap span ending April 2028", new Date(Date.UTC(2028, 3, 16, 12)), { deep: true }),
-      chk("No Deep Time Day in a plain span", new Date(Date.UTC(2027, 3, 16, 12)), { deep: false })
-    ];
-    if (tests.some(function (x) { return x === null; })) return; /* the cursor is still landing; the ready event re-runs this */
-    var pass = tests.filter(function (x) { return x.ok; }).length;
-    els.testOut.innerHTML = "Calendar fixtures, checked in this page through the Sphere's own cursor at the midnight reading: " +
-      tests.map(function (x) {
-        return "<span class='" + (x.ok ? "pass" : "") + "'>" + (x.ok ? "PASS" : "FAIL") + "</span> " + x.label;
-      }).join(" · ") + " · " + pass + " of " + tests.length + " passed.";
-  }
-
-  /* ── Mode on and off ────────────────────────────────── */
-  function setMode(on) {
-    if (!els.panel) return;
-    state.on = !!on;
-    els.toggle.setAttribute("aria-pressed", state.on ? "true" : "false");
-    els.toggle.classList.toggle("on", state.on);
-    root.classList.toggle("sphere-orrery-on", state.on);
-    els.panel.hidden = !state.on;
-    if (state.on) {
-      runFixtureLine();
-      adoptFromCursor();
-      els.slider.value = state.doot ? 364 : state.selected;
-      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      state.playing = !reduced;
-      els.playBtn.textContent = state.playing ? "Pause" : "Play";
-      renderCard(false);
-      state.lastTs = null;
-      if (!state.raf) state.raf = requestAnimationFrame(frame);
+  function applyTintToMaterials() {
+    const parts = state.parts;
+    const THREE = state.ctx && state.ctx.THREE;
+    if (!parts || !THREE) return;
+    parts.ambientMat.color.copy(fieldColor(THREE));
+    if (state.tint && state.tint.body) {
+      try { parts.axisMat.color.set(String(state.tint.body)).lerp(new THREE.Color(0xffe9b0), 0.45); } catch (e) {}
     } else {
-      if (state.playing) pauseTravel(true);
-      state.playing = false;
-      setHum(false);
-      if (state.raf) cancelAnimationFrame(state.raf);
-      state.raf = 0;
+      parts.axisMat.color.set(0xffe9b0);
     }
   }
 
-  window.SOFSphereOrreryMode = { name: "orrery-mode", version: "1", setMode: setMode };
-
-  /* ── Boot, late-safe like every companion layer ─────── */
-  if (!build()) {
-    var waiter = new MutationObserver(function () {
-      if (build()) waiter.disconnect();
-    });
-    if (document.body) waiter.observe(document.body, { childList: true, subtree: true });
-    document.addEventListener("DOMContentLoaded", function () {
-      if (build()) waiter.disconnect();
-    });
+  function teardownGroup() {
+    const parts = state.parts;
+    if (!parts) return;
+    try {
+      if (parts.group.parent) parts.group.parent.remove(parts.group);
+      parts.group.traverse(function (obj) {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) obj.material.dispose();
+      });
+    } catch (e) {}
+    state.parts = null;
+    state.sceneHost = null;
+    state.key = "";
+    state.targets = [];
+    state.dynPaths = [];
   }
-})();
+
+  /* Rebuild what the selection moves: the planet loops and
+   * dots, the same-day loop and its echoes, the Moon ring's
+   * lit ticks, the label targets, and the dynamic pulse
+   * paths. Keyed on the selection so a standing frame costs
+   * one string comparison. */
+  function reconcile() {
+    const parts = state.parts;
+    if (!parts) return;
+    const info = selectedInfo();
+    if (!info || !info.patternYear) { parts.group.visible = false; return; }
+    const key = [
+      state.on ? "on" : "off",
+      info.patternYear,
+      info.isDeepTimeDay ? "deep" : info.isDayOutOfTime ? "doot" : info.dayOfPatternYear,
+      info.civilDate ? info.civilDate.toISOString().slice(0, 10) : "",
+      state.tintKey
+    ].join("|");
+    if (key === state.key) { parts.group.visible = state.on; return; }
+    state.key = key;
+    parts.group.visible = state.on;
+    applyTintToMaterials();
+    if (!state.on) { state.targets = []; return; }
+
+    const longitudes = planetsFor(info.civilDate);
+    const targets = [];
+    const dynPaths = [];
+
+    for (const band of BANDS) {
+      const lon = longitudes[band.id];
+      const loop = parts.planetLoops[band.id];
+      const dotGroup = parts.planetDots[band.id];
+      if (lon == null || !isFinite(lon)) { loop.visible = false; dotGroup.visible = false; continue; }
+      const az = (lon * Math.PI) / 180;
+      setLinePoints(loop, loopArcPoints(band.reach, az, 48));
+      loop.visible = true;
+      const at = loopPoint(band.reach, Math.PI / 2, az);
+      dotGroup.position.set(at.x, at.y, at.z);
+      dotGroup.visible = true;
+      dynPaths.push(streamlinePoints(band.reach, az));
+      targets.push({
+        id: "orrery-planet-" + band.id,
+        label: band.name,
+        detail: Math.round(band.period) + " days",
+        kind: "orrery-planet",
+        worldX: at.x, worldY: at.y + 0.06, worldZ: at.z,
+        priority: 92, showDistance: 9.5, resetDistance: 10.5,
+        pinned: false, selected: false
+      });
+    }
+
+    /* The same-day line: the selected day's meridian loop,
+     * with the same Pattern day in other years standing on
+     * faint loops of their own, each turned one golden angle
+     * along the flow from the year before it, so no year
+     * sits directly behind another. On an intercalary day
+     * the loop stands at the seam, at the Day Out of Time's
+     * own angle, and carries no echoes: the day outside the
+     * count has no counted echoes to stand. */
+    const dayAz = info.dayOfPatternYear ? patternAngleRadians(info.dayOfPatternYear) : angleForDay(365);
+    setLinePoints(parts.dayLoop, loopArcPoints(DAY_LOOP_REACH, dayAz, 48));
+    dynPaths.push(streamlinePoints(DAY_LOOP_REACH, dayAz));
+    const echoes = [];
+    if (info.dayOfPatternYear) {
+      for (let i = 0; i < ECHO_OFFS.length; i++) {
+        const az = echoAzimuth(dayAz, i + 1);
+        const at = loopPoint(DAY_LOOP_REACH, ECHO_THETA[i] * Math.PI, az);
+        const dot = parts.echoDots[i];
+        dot.position.set(at.x, at.y, at.z);
+        dot.visible = true;
+        const echoLoop = parts.echoLoops[i];
+        setLinePoints(echoLoop, loopArcPoints(DAY_LOOP_REACH, az, 48));
+        echoLoop.visible = true;
+        echoes.push({ off: ECHO_OFFS[i], year: 2025 + info.patternYear + ECHO_OFFS[i], at });
+      }
+    } else {
+      for (const dot of parts.echoDots) dot.visible = false;
+      for (const echoLoop of parts.echoLoops) echoLoop.visible = false;
+    }
+    for (const e of echoes) {
+      targets.push({
+        id: "orrery-echo-" + e.year,
+        label: String(e.year),
+        detail: "the same Pattern day",
+        kind: "orrery-echo",
+        worldX: e.at.x, worldY: e.at.y, worldZ: e.at.z,
+        priority: 86, showDistance: 9.5, resetDistance: 10.5,
+        pinned: false, selected: false
+      });
+    }
+
+    /* The Moon ring's lit ticks: days 1..moonDay of the
+     * shown Moon, at the angles those days hold on the year
+     * ring itself, drawn small around the hub. */
+    const moon = info.moon || 1;
+    const moonDay = info.dayOfPatternYear ? (info.moonDay || 1) : 28;
+    const litAttr = parts.moonLit.geometry.getAttribute("position");
+    const litArr = litAttr.array;
+    let w = 0;
+    for (let d = 1; d <= moonDay && d <= 28; d++) {
+      const a = patternAngleRadians((moon - 1) * 28 + d);
+      litArr[w++] = Math.sin(a) * 0.432; litArr[w++] = 0.014; litArr[w++] = -Math.cos(a) * 0.432;
+      litArr[w++] = Math.sin(a) * 0.488; litArr[w++] = 0.014; litArr[w++] = -Math.cos(a) * 0.488;
+    }
+    parts.moonLit.geometry.setDrawRange(0, moonDay * 2);
+    litAttr.needsUpdate = true;
+    const dotA = patternAngleRadians((moon - 1) * 28 + moonDay);
+    parts.moonDot.position.set(Math.sin(dotA) * 0.46, 0.014, -Math.cos(dotA) * 0.46);
+
+    state.targets = targets;
+    state.dynPaths = dynPaths;
+  }
+
+  function stepPulses(nowMs) {
+    const parts = state.parts;
+    if (!parts || !parts.pulses) return;
+    const still = stillMode(state.ctx);
+    parts.pulses.visible = !still;
+    if (still) return;
+    const paths = state.pulsePaths.concat(state.dynPaths);
+    const attr = parts.pulses.geometry.getAttribute("position");
+    const arr = attr.array;
+    const t = (nowMs || 0) / PULSE_PERIOD_MS;
+    for (let i = 0; i < arr.length / 3; i++) {
+      const path = paths[i];
+      if (!path) { arr[i * 3 + 1] = -999; continue; }
+      const pt = samplePath(path, (t + i * 0.61803) % 1);
+      arr[i * 3] = pt.x; arr[i * 3 + 1] = pt.y; arr[i * 3 + 2] = pt.z;
+    }
+    attr.needsUpdate = true;
+  }
+
+  /* ── The extension contract ───────────────────────────── */
+
+  const extension = {
+    id: "orrery-mode",
+    metadata: {
+      version: VERSION,
+      purpose: "Orrery view of the one Living Sphere: a sphere-torus field drawn in the Sphere's own scene around the unchanged single-year instrument, carrying the planet cycle bands and the same-day line while the camera stands in its Orrery view"
+    },
+    mount(context) {
+      state.ctx = context;
+      ensureGroup(context);
+      reconcile();
+      noteMounted();
+    },
+    update(context) {
+      state.ctx = context;
+      ensureGroup(context);
+      reconcile();
+      noteMounted();
+    },
+    render(context, nowMs) {
+      state.ctx = context;
+      if (!state.parts) ensureGroup(context);
+      syncFromCamera();
+      if (state.parts) {
+        state.parts.group.visible = state.on;
+        if (state.on) {
+          reconcile();
+          stepPulses(nowMs);
+          /* If a full page re-render restored the shared
+           * planetary rail under the standing view, stand it
+           * down again: one planet, one drawing. The call is
+           * a no-op when the layer already stands as asked. */
+          state.frame++;
+          if (state.railSaved !== null && state.frame % 30 === 0) railStandoff();
+        }
+      }
+    },
+    semanticTargets() {
+      return state.on ? state.targets : [];
+    },
+    dispose() {
+      teardownGroup();
+    }
+  };
+
+  function register() {
+    try {
+      return root.LivingTimeSphereExtensionHost && root.LivingTimeSphereExtensionHost.register
+        ? root.LivingTimeSphereExtensionHost.register(extension)
+        : false;
+    } catch (e) { return false; }
+  }
+
+  /* ── The page layer ───────────────────────────────────── */
+
+  function syncUi() {
+    const doc = root.document;
+    if (!doc) return;
+    doc.documentElement.classList.toggle("sphere-orrery-on", state.on);
+    const toggle = state.els.toggle;
+    if (toggle) {
+      toggle.setAttribute("aria-pressed", state.on ? "true" : "false");
+      toggle.classList.toggle("is-active", state.on);
+    }
+    const caption = state.els.caption;
+    if (caption) caption.hidden = !state.on;
+    const soundBtn = state.els.soundBtn;
+    if (soundBtn) soundBtn.textContent = state.sound ? "Sound: on" : "Sound: off";
+  }
+
+  function build() {
+    if (state.built) return true;
+    const doc = root.document;
+    if (!doc) return false;
+    const controls = doc.querySelector(".sphere-mode-controls");
+    const wrap = doc.querySelector(".sphere-canvas-wrap");
+    if (!controls || !wrap) return false;
+
+    /* The mode toggle: seated beside the core mode buttons
+     * with its own class, never the core's class (the core
+     * wiring claims every .sphere-mode-btn). */
+    const toggle = doc.createElement("button");
+    toggle.type = "button";
+    toggle.id = "sphere-mode-orrery";
+    toggle.className = "sphere-orrery-toggle";
+    toggle.textContent = "Orrery";
+    toggle.setAttribute("aria-pressed", "false");
+    toggle.setAttribute("aria-controls", "sphere-orrery-caption");
+    toggle.disabled = true;
+    toggle.title = "The Orrery view needs the 3D Sphere standing";
+    toggle.addEventListener("click", function () {
+      if (state.on) adoptOff(true);
+      else adoptOn(true);
+    });
+    controls.appendChild(toggle);
+
+    /* The framing caption: shown only while the view stands.
+     * It answers, in plain words, what the keeper is looking
+     * at and why it is worth looking at. */
+    const caption = doc.createElement("section");
+    caption.id = "sphere-orrery-caption";
+    caption.className = "sphere-orrery-caption";
+    caption.setAttribute("aria-label", "About the Orrery view");
+    caption.hidden = true;
+    caption.innerHTML =
+      '<h2 class="sphere-orrery-caption-title">Orrery view</h2>' +
+      "<p>The day you are standing in, placed inside every cycle that holds it: the year, the Moon, and the planets' turnings around the same Hearth. " +
+      "This is the Sphere itself, seen from above. The lines around it are its field, drawn from its axis as a way of showing those cycles, not a claim about physical fields. " +
+      "The planet bands are cycles compared, not to scale. Drag to turn it; tap a day to open it.</p>" +
+      '<div class="sphere-orrery-caption-controls">' +
+      '<button type="button" class="sphere-orrery-btn" data-orrery-sound>Sound: off</button>' +
+      '<button type="button" class="sphere-orrery-btn" data-orrery-leave>Leave the Orrery view</button>' +
+      "</div>";
+    wrap.parentNode.insertBefore(caption, wrap);
+
+    const soundBtn = caption.querySelector("[data-orrery-sound]");
+    soundBtn.addEventListener("click", function () {
+      state.sound = !state.sound;
+      if (state.sound) { ensureAudio(); state.lastToneDay = ""; onCursorChange(); }
+      syncUi();
+    });
+    caption.querySelector("[data-orrery-leave]").addEventListener("click", function () { adoptOff(true); });
+
+    state.els = { toggle, caption, soundBtn };
+    state.built = true;
+    syncUi();
+
+    /* The toggle stands only when the extension stands: the
+     * view lives in the 3D scene, and under a fallback
+     * renderer there is no scene to carry the field. A
+     * bounded readiness poll, the armillary layer's own road. */
+    let tries = 0;
+    const ready = root.setInterval(function () {
+      tries++;
+      if (extensionMounted()) {
+        toggle.disabled = false;
+        toggle.title = "See the Sphere from above, inside its field";
+        root.clearInterval(ready);
+      } else if (tries > 120) {
+        root.clearInterval(ready);
+      }
+    }, 500);
+    return true;
+  }
+
+  /* The extension stands: enable the toggle directly from
+   * the mount road, so the keeper is never left with a
+   * standing view and a sleeping control. */
+  function noteMounted() {
+    const toggle = state.els.toggle;
+    if (toggle && toggle.disabled) {
+      toggle.disabled = false;
+      toggle.title = "See the Sphere from above, inside its field";
+    }
+  }
+
+  function boot() {
+    if (build()) return;
+    /* The rebuilt shell can land late on a slow device: the
+     * controls bar stays unpainted until it arrives, and the
+     * cursor itself arrives on an idle phase. A short-fused
+     * retry would strand the mode with no toggle at all, so
+     * the watch stands until the build lands, with a long
+     * leak-guard cap rather than a working deadline. */
+    let tries = 0;
+    const timer = root.setInterval(function () {
+      tries++;
+      if (build() || tries > 600) root.clearInterval(timer);
+    }, 1000);
+    const observer = new root.MutationObserver(function () {
+      if (build()) observer.disconnect();
+    });
+    observer.observe(root.documentElement, { childList: true, subtree: true });
+    root.setTimeout(function () { observer.disconnect(); }, 600000);
+  }
+
+  /* Browser boot only; under Node the module exports its
+   * pure geometry and nothing else runs. */
+  if (typeof root.document !== "undefined" && root.document && typeof root.addEventListener === "function") {
+    register();
+    const c = cursor();
+    if (c && typeof c.addChangeListener === "function") {
+      try { c.addChangeListener(onCursorChange); } catch (e) {}
+    }
+    if (root.document.readyState === "loading") {
+      root.document.addEventListener("DOMContentLoaded", boot);
+    } else {
+      boot();
+    }
+  }
+
+  return {
+    VERSION,
+    ENVELOPE,
+    TWIST,
+    DAY_LOOP_REACH,
+    BANDS,
+    AMBIENT_REACHES,
+    ECHO_OFFS,
+    ECHO_THETA,
+    GOLDEN_ANGLE,
+    echoAzimuth,
+    pointAtAngle,
+    angleForDay,
+    patternAngleRadians,
+    loopPoint,
+    loopArcPoints,
+    streamlinePoints,
+    samplePath,
+    bandFor,
+    planetsFor,
+    extension,
+    register,
+    enterView() { return adoptOn(true); },
+    leaveView() { adoptOff(true); },
+    isOn() { return state.on; },
+    diagnostics() {
+      return {
+        version: VERSION,
+        on: state.on,
+        sound: state.sound,
+        mounted: extensionMounted(),
+        tint: state.tintKey,
+        targets: state.targets.length,
+        key: state.key
+      };
+    }
+  };
+});

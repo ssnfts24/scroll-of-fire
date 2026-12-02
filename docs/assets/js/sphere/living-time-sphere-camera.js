@@ -151,7 +151,12 @@
     // instrument, stand back to the fit — never zoom in.
     // Centre mode (P1) is the one named exception: a keeper
     // dwelling at the heart is not stood back by a resize.
-    const fit = _fitDistance();
+    // Orrery view reads the field's fit instead of the bare
+    // instrument's: while the view stands, a resize stands
+    // the camera back to the FIELD's framing, never tighter.
+    const fit = _orreryActive
+      ? Math.max(_fitDistance() || 0, _fitDistanceFor(ORRERY_FIT_RADIUS) || 0)
+      : _fitDistance();
     if (fit && _dist < fit && !_dragging && !_centreActive) {
       _dist = Math.min(fit, MAX_ZOOM);
       _apply();
@@ -320,8 +325,14 @@
         // drift, and this branch never runs under their hand.
         // Centre mode (P1) suspends this ease for centre only:
         // a keeper dwelling at the heart stays there — the fit
-        // reads as no floor while centre mode stands.
-        const fit = _centreActive ? 0 : _fitDistance();
+        // reads as no floor while centre mode stands. Orrery
+        // view raises the floor to the field's fit instead:
+        // drift may turn the instrument from above, but it
+        // never eases in past the framing the view was
+        // entered at.
+        const fit = _centreActive ? 0 : _orreryActive
+          ? Math.max(_fitDistance() || 0, _fitDistanceFor(ORRERY_FIT_RADIUS) || 0)
+          : _fitDistance();
         if (fit && _dist < fit) {
           const goal = Math.min(fit, MAX_ZOOM);
           _dist += (goal - _dist) * 0.08;
@@ -488,11 +499,14 @@
   // ── Named positions ───────────────────────────────────────────────
 
   function setMode(mode, nowMs, animated, focus) {
-    // A deliberate new view ends centre mode (P1): the keeper
-    // has chosen another place to stand, so the stand-back
-    // behaviours are the shipped ones again from here.
+    // A deliberate new view ends centre mode (P1) and Orrery
+    // view alike: the keeper has chosen another place to
+    // stand, so the stand-back behaviours are the shipped
+    // ones again from here.
     _centreActive = false;
     _centreSaved = null;
+    _orreryActive = false;
+    _orrerySaved = null;
     _mode = mode || _mode;
     moveTo({ ..._resolveFocusTarget(_mode, focus), nowMs, animated });
   }
@@ -511,6 +525,10 @@
   // this. Returns false when already at the centre.
   function enterCentre(nowMs, animated = true) {
     if (_centreActive) return false;
+    // One named view at a time: entering the centre leaves
+    // Orrery view, as a deliberate setMode does.
+    _orreryActive = false;
+    _orrerySaved = null;
     _centreSaved = {
       dist: _dist,
       phi: _phi,
@@ -561,6 +579,112 @@
   }
 
   function isCentreActive() { return _centreActive; }
+
+  // ── Orrery view (Dec 2, 2026 — Aaron's verdict on the ──────
+  // first Orrery build, PR #448) ─────────────────────────────
+  // Orrery Mode is a VIEW of the one instrument, never a
+  // second instrument: the first build hid the Sphere behind
+  // a flat drawing of it, and Aaron's verdict was that the
+  // mode must be "the actual sphere but like how it's viewed
+  // changes". So the view is a named camera state on the P1
+  // centre pattern exactly: entered and left only by the
+  // keeper's own act (the page layer's Orrery control), the
+  // standing state saved whole and restored whole, and the
+  // torus field the mode exists for drawn in the Sphere's own
+  // scene by its companion layer, not in any overlay.
+  //
+  // Entering turns the eye to the instrument's own
+  // straight-down limit — phi 1.5 is the shipped drag clamp,
+  // as far above as the Sphere itself ever lets a keeper
+  // stand — at a distance framed for the field's reach, the
+  // keeper's theta kept, so the day they were looking at
+  // stays the day under their eye. The two stand-back
+  // behaviours read the field's fit while the view stands
+  // (the resize stand-back and the drift fit-floor, at their
+  // own places above), so nothing eases the camera inside
+  // the framing. Everything outside Orrery view is exactly
+  // as shipped: same clamps, same presets, same feel.
+  const ORRERY_PHI        = 1.5;    // the shipped phi clamp: straight down, in the instrument's own law
+  const ORRERY_FIT_RADIUS = 1.92;   // the field envelope (1.80) plus its labels' margin
+  let _orreryActive = false;
+  let _orrerySaved  = null;   // { dist, phi, theta, targetX/Y/Z, driftEnabled }
+
+  // _fitDistance's own formula at another radius, standing
+  // beside it rather than bending it: the distance at which
+  // a disc of the given radius fits BOTH fields of view at
+  // the current aspect.
+  function _fitDistanceFor(radius) {
+    if (!_aspect) return 0;
+    const halfFov = Math.tan((FOV * Math.PI) / 360);
+    const sinHalfVertical = halfFov / Math.sqrt(1 + halfFov * halfFov);
+    const sinHalfHorizontal = (halfFov * _aspect) / Math.sqrt(1 + halfFov * halfFov * _aspect * _aspect);
+    return radius / Math.min(sinHalfVertical, sinHalfHorizontal);
+  }
+
+  // Enter Orrery view: save the standing state whole, stop
+  // the drift, and fly to the from-above stance — at the
+  // field's fit or the keeper's own distance, whichever
+  // stands further back, inside MAX_ZOOM as shipped. Only
+  // the keeper's act (the page layer's Orrery control) calls
+  // this. Returns false when already standing in the view.
+  function enterOrrery(nowMs, animated = true) {
+    if (_orreryActive) return false;
+    // One named view at a time: entering the Orrery leaves
+    // the centre, as a deliberate setMode does.
+    _centreActive = false;
+    _centreSaved = null;
+    _orrerySaved = {
+      dist: _dist,
+      phi: _phi,
+      theta: _theta,
+      targetX: _target.x,
+      targetY: _target.y,
+      targetZ: _target.z,
+      driftEnabled: _driftEnabled,
+    };
+    _orreryActive = true;
+    stopDrift();
+    const fit = Math.max(_fitDistance() || 0, _fitDistanceFor(ORRERY_FIT_RADIUS) || 0);
+    moveTo({
+      dist: Math.min(MAX_ZOOM, Math.max(_dist, fit)),
+      phi: ORRERY_PHI,
+      targetX: 0,
+      targetY: 0,
+      targetZ: 0,
+      nowMs,
+      animated: animated && !_reducedMotion(),
+      durationMs: 1100,
+    });
+    return true;
+  }
+
+  // Leave Orrery view: restore the saved state whole — the
+  // same distance, angles and target the keeper left, and
+  // drift as it stood — and hand the camera back to the
+  // shipped behaviours.
+  function exitOrrery(nowMs) {
+    if (!_orreryActive) return false;
+    const saved = _orrerySaved;
+    _orreryActive = false;
+    _orrerySaved = null;
+    if (saved) {
+      moveTo({
+        dist: saved.dist,
+        phi: saved.phi,
+        theta: saved.theta,
+        targetX: saved.targetX,
+        targetY: saved.targetY,
+        targetZ: saved.targetZ,
+        nowMs,
+        animated: !_reducedMotion(),
+        durationMs: 1100,
+      });
+      if (saved.driftEnabled) startDrift(nowMs || performance.now());
+    }
+    return true;
+  }
+
+  function isOrreryActive() { return _orreryActive; }
 
   function moveTo({ dist, phi, theta, targetX, targetY, targetZ, nowMs, animated, durationMs } = {}) {
     _glide = null;      // a named flight owns the camera
@@ -652,6 +776,9 @@
     enterCentre,
     exitCentre,
     isCentreActive,
+    enterOrrery,
+    exitOrrery,
+    isOrreryActive,
     onChangeCallback,
     getState,
     setState,
