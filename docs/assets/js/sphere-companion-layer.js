@@ -754,7 +754,7 @@
     } catch { /* the catch stands unset; the module falls back */ }
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "assets/css/sphere-evolution-opening.css?v=20261127-2";
+    css.href = "assets/css/sphere-evolution-opening.css?v=20261127-2&lf=20261201-landfit";
     css.setAttribute("data-sphere-evolution-opening", "");
     document.head.appendChild(css);
     const s = document.createElement("script");

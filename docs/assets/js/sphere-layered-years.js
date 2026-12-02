@@ -304,13 +304,37 @@
     return 0;
   }
 
+  const PINCH_OPEN_RATIO = 1.18;
+  const PINCH_CLOSE_RATIO = 0.85;
+
   function pinchDecision(startDistance, distance, standing) {
     const start = Number(startDistance);
     const now = Number(distance);
     if (!Number.isFinite(start) || !Number.isFinite(now) || start <= 0) return null;
     const ratio = now / start;
-    if (ratio >= 1.18 && standing < 3) return "open";
-    if (ratio <= 0.85 && standing > 1) return "close";
+    if (ratio >= PINCH_OPEN_RATIO && standing < 3) return "open";
+    if (ratio <= PINCH_CLOSE_RATIO && standing > 1) return "close";
+    return null;
+  }
+
+  // The road onward (Dec 1, 2026 — Aaron's tablet: "I'm unable to
+  // zoom all the way in"). A far-band pinch belongs to the years
+  // only until its one act is decided — or until it is plain no
+  // act can come of it: a spread at standing 3, a close at
+  // standing 1, the very nulls pinchDecision returns, whose test
+  // has always named the road onward "the camera's". This route
+  // names that moment: "open" / "close" (the years act, then hand
+  // over), "camera" (hand over now), or null (still undecided —
+  // the years keep the hand a little longer).
+  function pinchRoute(startDistance, distance, standing) {
+    const decision = pinchDecision(startDistance, distance, standing);
+    if (decision) return decision;
+    const start = Number(startDistance);
+    const now = Number(distance);
+    if (!Number.isFinite(start) || !Number.isFinite(now) || start <= 0) return null;
+    const ratio = now / start;
+    if (ratio >= PINCH_OPEN_RATIO && standing >= 3) return "camera";
+    if (ratio <= PINCH_CLOSE_RATIO && standing <= 1) return "camera";
     return null;
   }
 
@@ -919,7 +943,11 @@
   /* ── Gestures: horizontal scroll turns the years; pinch at the
    *    whole-year view adds and removes the pair. Both live only in
    *    the far band; inside it, pinch remains the road to the centre
-   *    and drag remains the turn, exactly as shipped. ── */
+   *    and drag remains the turn, exactly as shipped. And since
+   *    Dec 1, 2026 the far-band pinch itself travels on: once the
+   *    years have acted — or plainly cannot — the same gesture is
+   *    handed to the camera mid-flight (pinchRoute above), so the
+   *    road to the centre starts from the far view too. ── */
 
   const gesture = {
     wheelAcc: 0,
@@ -928,7 +956,8 @@
     pointers: new Map(),
     capturing: false,
     pinchStart: 0,
-    pinchFired: false
+    pinchFired: false,
+    handedOff: false
   };
 
   function currentBand(container) {
@@ -982,6 +1011,7 @@
         const [a, b] = Array.from(gesture.pointers.values());
         gesture.pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
         gesture.pinchFired = false;
+        gesture.handedOff = false;
         gesture.capturing = gesture.pinchStart > 0;
         if (gesture.capturing) e.stopPropagation();
       }
@@ -992,19 +1022,40 @@
       gesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       if (!gesture.capturing) return;
       e.stopPropagation();
-      if (gesture.pinchFired || gesture.pointers.size !== 2) return;
+      if (gesture.pointers.size !== 2) return;
       const [a, b] = Array.from(gesture.pointers.values());
       const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      const decision = pinchDecision(gesture.pinchStart, dist, state.standing);
-      if (decision) {
-        gesture.pinchFired = true;
-        setStanding(decision === "open" ? 3 : 1);
+      if (gesture.handedOff) {
+        // The rest of this gesture is the camera's own pinch,
+        // driven through its pinch API (Dec 1, 2026): the hand
+        // that opened or closed the years — or plainly could
+        // not — travels on to the centre in the same motion.
+        // The capture shield stays up throughout, so the
+        // renderer's one-pointer state never misreads the
+        // handed-over hand as a drag.
+        root.LivingTimeSphereCamera?.onPinchMove?.(dist);
+        return;
       }
+      if (gesture.pinchFired) return;
+      const route = pinchRoute(gesture.pinchStart, dist, state.standing);
+      if (!route) return;
+      if (route === "open" || route === "close") {
+        gesture.pinchFired = true;
+        setStanding(route === "open" ? 3 : 1);
+      }
+      gesture.handedOff = true;
+      root.LivingTimeSphereCamera?.onPinchStart?.(dist);
     }, true);
 
     const endPointer = (e) => {
       gesture.pointers.delete(e.pointerId);
-      if (gesture.pointers.size < 2) gesture.capturing = false;
+      if (gesture.pointers.size < 2) {
+        if (gesture.handedOff) {
+          gesture.handedOff = false;
+          root.LivingTimeSphereCamera?.onPinchEnd?.();
+        }
+        gesture.capturing = false;
+      }
     };
     container.addEventListener("pointerup", endPointer, true);
     container.addEventListener("pointercancel", endPointer, true);
@@ -1117,6 +1168,7 @@
     plateDetail,
     wheelStepDirection,
     pinchDecision,
+    pinchRoute,
     stillMode,
     setStanding,
     stepYear,

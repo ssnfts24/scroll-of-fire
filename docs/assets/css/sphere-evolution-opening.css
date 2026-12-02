@@ -426,3 +426,37 @@
     width: min(300px, 82vw);
   }
 }
+
+/* ── Short landscape: the card scrolls as one piece ───────────
+ * (Dec 1, 2026 — Aaron's tablet, turned sideways.) The phone
+ * rule above is keyed to width; a landscape tablet is wide and
+ * short, so it never received that protection, and in a short
+ * stage the card's standing parts outgrow the card itself:
+ * measured at 1024×600 the stage left the card 128px while the
+ * controls row — Skip among them — was laid out at 385–428px,
+ * past the card's edge, clipped and unreachable. Keyed to
+ * height instead: in a short landscape the card is the one
+ * scroll region, exactly as on a phone, and the standing parts
+ * dress slimmer so the picture keeps a share of the stage.
+ * Portrait and tall screens are untouched. */
+@media (orientation: landscape) and (max-height: 880px) {
+  .evo-opening .evo-card {
+    overflow-y: auto;
+  }
+  .evo-opening .evo-visual {
+    flex: 0 1 auto;
+    overflow-y: visible;
+  }
+  .evo-opening .evo-title {
+    font-size: 1.22rem;
+  }
+  .evo-opening[data-stage="welcome"] .evo-card {
+    padding: 18px 20px 14px;
+  }
+  .evo-opening[data-stage="welcome"] .evo-title {
+    font-size: 1.55rem;
+  }
+  .evo-first-sphere-svg {
+    width: min(300px, 46vh);
+  }
+}

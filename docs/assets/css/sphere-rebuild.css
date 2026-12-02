@@ -426,3 +426,55 @@ body.sphere-app .sphere-title-band {
   .sphere-rebuild-light-turn { animation: none; }
   .sphere-play-pad { transition: none; }
 }
+
+/* ── Short landscape: the column hands its height to the stage ──
+ * (Dec 1, 2026 — Aaron's tablet, turned sideways: "it shrinks
+ * that screen so you can't see it.") The first-screen column
+ * carries its furniture at every height — the caption, the
+ * stage dock standing in a column, this dock — roughly 450px
+ * of it, and the stage flexes into whatever height is left.
+ * Measured on the settled page: the stage stands 829px tall in
+ * a 1280-tall portrait, ~350px at 800 tall, and ~150px at 600
+ * tall — under the renderer's own 180px floor, the Sphere
+ * crushed into a letterbox and the opening's card clipped
+ * with it. In a short landscape the furniture compacts: the
+ * caption slims to its line, the stage dock stands in ONE row
+ * (the row itself scrolls sideways; nothing is hidden and
+ * every control keeps its size), the rebuild dock tightens —
+ * and the stage takes the freed height. Portrait and tall
+ * screens keep the standing dress, untouched. Layout only:
+ * no word, control, or behaviour changes. */
+@media (orientation: landscape) and (max-height: 880px) {
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-rebuild-caption {
+    margin-top: 0.35rem;
+  }
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-rebuild-caption .sphere-ambient-line {
+    font-size: 0.94rem;
+    line-height: 1.3;
+  }
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-stage-dock {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-top: 0.4rem;
+    gap: 0.6rem;
+  }
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-stage-dock-mode {
+    flex-wrap: nowrap;
+  }
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-stage-dock .sphere-quick-nav {
+    flex-wrap: nowrap;
+  }
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-stage-dock .sphere-time-scale {
+    flex-wrap: nowrap;
+  }
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-rebuild-dock {
+    margin-top: 0.4rem;
+  }
+  html.sphere-rebuilt body:not(.sphere-app) .sphere-rebuild-dock-btn {
+    min-height: 42px;
+    padding: 0.4rem 0.85rem;
+  }
+}
