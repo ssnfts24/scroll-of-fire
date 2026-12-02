@@ -1,0 +1,190 @@
+/*
+ * Orrery Mode for the Living Sphere (Dec 2, 2026).
+ *
+ * The companion stylesheet for sphere-orrery-mode.js. It
+ * carries the prototype's own stage styling, scoped to the
+ * panel, plus the one mode rule: while the root carries
+ * sphere-orrery-on, the instrument wrap (and the legend and
+ * alternate views that describe it) steps aside and the
+ * orrery panel stands where the instrument stood. Nothing
+ * here reaches into the instrument's own stylesheets; when
+ * the class comes off, the page is exactly as it was.
+ */
+
+html.sphere-orrery-on .sphere-canvas-wrap,
+html.sphere-orrery-on .sphere-legend,
+html.sphere-orrery-on .sphere-alt-view {
+  display: none;
+}
+
+.sphere-orrery-toggle.on {
+  background: var(--gold, #f4c95d);
+  color: #231a05;
+  border-color: var(--gold, #f4c95d);
+}
+
+.sphere-orrery {
+  --orrery-panel: #141b31;
+  --orrery-panel2: #1a2340;
+  --orrery-ink: #f2ecd9;
+  --orrery-soft: #b9c0d8;
+  --orrery-gold: #f4c95d;
+  --orrery-line: #2c3a5f;
+  --orrery-good: #8fe3b0;
+  color: var(--orrery-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  margin: 0 0 18px;
+}
+
+.sphere-orrery[hidden] {
+  display: none;
+}
+
+.sphere-orrery-title {
+  font-size: 26px;
+  margin: 6px 0 2px;
+  font-weight: normal;
+  letter-spacing: 0.5px;
+}
+
+.sphere-orrery-sub {
+  color: var(--orrery-soft);
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0 0 14px;
+}
+
+.sphere-orrery-stage {
+  background: radial-gradient(circle at 50% 46%, #182242 0%, #0d1328 62%, #090e1e 100%);
+  border: 1px solid var(--orrery-line);
+  border-radius: 18px;
+  padding: 8px;
+  position: relative;
+}
+
+.sphere-orrery-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.sphere-orrery-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 14px 0 6px;
+}
+
+.sphere-orrery-btn {
+  background: var(--orrery-panel2);
+  color: var(--orrery-ink);
+  border: 1px solid var(--orrery-line);
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.sphere-orrery-btn:hover {
+  border-color: var(--orrery-gold);
+}
+
+.sphere-orrery-btn.on {
+  background: var(--orrery-gold);
+  color: #231a05;
+  border-color: var(--orrery-gold);
+}
+
+.sphere-orrery-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0 4px;
+}
+
+.sphere-orrery-slider-row label {
+  color: var(--orrery-soft);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.sphere-orrery-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--orrery-gold);
+  height: 28px;
+}
+
+.sphere-orrery-card {
+  background: var(--orrery-panel);
+  border: 1px solid var(--orrery-line);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+.sphere-orrery-card h3 {
+  margin: 0 0 4px;
+  font-size: 22px;
+  font-weight: normal;
+  color: var(--orrery-gold);
+}
+
+.sphere-orrery-card .big {
+  font-size: 17px;
+}
+
+.sphere-orrery-card .small {
+  color: var(--orrery-soft);
+  font-size: 15px;
+}
+
+.sphere-orrery-card .years {
+  margin-top: 10px;
+  border-top: 1px solid var(--orrery-line);
+  padding-top: 10px;
+}
+
+.sphere-orrery-card .years div {
+  margin: 3px 0;
+  font-size: 15px;
+}
+
+.sphere-orrery-card .years b {
+  color: var(--orrery-gold);
+  font-weight: normal;
+}
+
+.sphere-orrery-note {
+  color: var(--orrery-soft);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 14px;
+}
+
+.sphere-orrery-test {
+  font-size: 13px;
+  color: var(--orrery-soft);
+  border-top: 1px solid var(--orrery-line);
+  margin-top: 18px;
+  padding-top: 10px;
+  line-height: 1.6;
+}
+
+.sphere-orrery-test .pass {
+  color: var(--orrery-good);
+}
+
+@media (max-width: 520px) {
+  .sphere-orrery-title {
+    font-size: 23px;
+  }
+
+  .sphere-orrery-card h3 {
+    font-size: 20px;
+  }
+}
