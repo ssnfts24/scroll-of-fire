@@ -1301,6 +1301,39 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSiteLiving = changed.has(
     "tests/site-living-round-2026-11-30.test.js"
   );
+  /*
+   * Sphere Tour Fix declaration (Sphere Evolution Programme,
+   * Part D, Dec 2, 2026 — Aaron's fence go-ahead, Dec 2, 2026,
+   * 10:45 PST: "Give the fence go-ahead, start Stage 1"; the
+   * Part D design names these fences and crosses them as
+   * named). The Sphere page held three introductions; two
+   * retire, and the Spark's one walk teaches the room by
+   * moving the Sphere. This change set declares itself by
+   * carrying its signature suite (tests/sphere-walk.test.js,
+   * outside the protected directories), and its declared set
+   * names exactly the three protected paths it touches:
+   *   - the Sphere UI module (_wireIntro and INTRO_STEPS
+   *     removed with their call — the guided intro card
+   *     retires; no geometry, rendering, camera, motion,
+   *     selection, label, or calendar code changes);
+   *   - the animation module (the intro dismissal trio
+   *     removed, and the stale lts-intro-dismissed key
+   *     cleared once on load; no animation behaviour changes);
+   *   - the Sphere page (the aside#sphere-intro block and
+   *     the #sphere-intro-replay button removed; nothing
+   *     else on the page).
+   * The temporal pipeline, the day-zoom module, the Sphere
+   * stylesheet, and the camera module are byte-untouched.
+   * Every other protected path still fails this test loudly.
+   */
+  const sphereTourFixDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-animation.js"
+  ]);
+  const carriesSphereTourFix = changed.has(
+    "tests/sphere-walk.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1333,7 +1366,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLabeling && labelingDeclaredProtected.has(file)) ||
         (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)) ||
         (carriesSpherePolish && spherePolishDeclaredProtected.has(file)) ||
-        (carriesSiteLiving && siteLivingDeclaredProtected.has(file)),
+        (carriesSiteLiving && siteLivingDeclaredProtected.has(file)) ||
+        (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
