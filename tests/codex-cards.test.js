@@ -287,6 +287,20 @@ test("painted run: every registry design carries its painting through art.image"
     assert.equal(card.art.image, "assets/img/cards/" + card.id + ".jpg", card.id + " seats its own web copy");
     assert.ok(fs.existsSync(path.join(repoRoot, "docs", card.art.image)), card.id + "'s painting is on disk");
   }
+  // And every design has its print master on the print road: the
+  // masters are the print generator's seat for the same field, so
+  // a design can never be painted online and missing in print.
+  // (The masters live outside the repo, in the print-road files;
+  // where that bench is absent the pin rests.)
+  const mastersDir = path.join(repoRoot, "..", "your_files", "print-road-files", "cards-painted");
+  if (fs.existsSync(mastersDir)) {
+    const masters = fs.readdirSync(mastersDir).filter((f) => f.endsWith(".png") && !f.startsWith("media-generation"));
+    for (const card of Cards.REGISTRY) {
+      assert.ok(
+        masters.some((f) => f === card.id + ".png" || f.startsWith(card.id + "-")),
+        card.id + " has a print master");
+    }
+  }
 });
 
 test("harmony: keys are symmetric across the whole registry", () => {
