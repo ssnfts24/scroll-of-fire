@@ -82,6 +82,9 @@
 /* "What you have" — the pictured owned-goods shelf in the
  * Whole Record section (Stage C): one card per good, its
  * picture, its name, how it came, and where it stands. */
+/* Record 364: a jump or smooth scroll to the shelf lands
+ * its heading clear of the standing nav. */
+#what-you-have { scroll-margin-top: 90px; }
 #what-you-have .spark-owned-shelf { display: grid; gap: 12px; margin: 10px 0;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 #what-you-have .owned-card { border: 1px solid #2a3342; border-radius: 10px;

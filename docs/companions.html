@@ -29,9 +29,9 @@
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
   <link rel="stylesheet" href="assets/css/account-door.css?v=20261129-2">
   <link rel="stylesheet" href="assets/css/social-bridge.css">
-  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261201-1">
   <link rel="stylesheet" href="assets/css/spark-speech.css?v=20261129-1">
-  <link rel="stylesheet" href="assets/css/spark-goods.css?v=20261129-2">
+  <link rel="stylesheet" href="assets/css/spark-goods.css?v=20261201-1">
   <script defer src="assets/js/spark-goods.js?v=20261129-2"></script>
   <script defer src="assets/js/spark-goods-shelf-core.js?v=20261201-1"></script>
   <script defer src="assets/js/spark-stall-checkout.js?v=20261201-2"></script>
@@ -68,7 +68,7 @@
   <script defer src="assets/js/spark-account.js?v=20261201-2"></script>
   <script defer src="assets/js/spark-account-record.js?v=20261201-2"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
-  <script defer src="assets/js/companions-owned-shelf.js?v=20261201-2"></script>
+  <script defer src="assets/js/companions-owned-shelf.js?v=20261201-3"></script>
   <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
 <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
@@ -249,6 +249,9 @@
         <div class="spark-actions" style="justify-content:center">
           <button type="button" class="spark-button quiet" id="spark-leave">Let go</button>
         </div>
+        <div class="spark-actions" style="justify-content:center">
+          <a class="spark-button quiet" href="#what-you-have" data-shelf-signpost>What you have — your Spark&rsquo;s shelf &darr;</a>
+        </div>
       </div>
     </section>
 
@@ -264,11 +267,24 @@
          stands, the Whole Record's plain THINGS CARRIED
          lines in the Carrying room yield to its pictured
          cards (one component, nothing read before lost:
-         each card names the good and how it came). When
-         it cannot stand, this space stays empty and the
-         text list in the Carrying room stands whole,
-         exactly as before. -->
-    <div id="what-you-have" class="spark-owned-shelf-wrap"></div>
+         each card names the good and how it came).
+         MADE OBVIOUS (Dec 1, 2026, record 364 — Aaron, on
+         his own device, found no inventory on this page):
+         the heading and the plain line below stand in the
+         HTML itself, so the shelf has a name on the page
+         even before any script runs, and the script fills
+         only the body (#what-you-have-body) beneath them.
+         When the shelf cannot be read, the body carries
+         one plain line saying so — never a blank space —
+         and the text list in the Carrying room stands
+         whole, exactly as before. -->
+    <div id="what-you-have" class="spark-owned-shelf-wrap">
+      <h3 style="margin:16px 0 4px">What you have</h3>
+      <p class="spark-note">Everything your Spark carries, and everything
+        you buy, stands on this shelf. Tap &ldquo;Put on my Spark&rdquo;
+        on a card and your Spark wears it.</p>
+      <div id="what-you-have-body"></div>
+    </div>
 
     <!-- The Stall: the full goods catalogue, and the site's only
          till. Goods dress the Spark itself; every bought good carries
@@ -300,6 +316,12 @@
         your Spark into the app and the game by Bring my Spark. The
         whole road, in plain words:
         <a class="text-link" href="how-buying-works.html">How buying works →</a>
+      </p>
+      <p>
+        <strong>Where bought goods stand:</strong> on the
+        <a class="text-link" href="#what-you-have">What you have shelf</a>
+        in the Your Spark room, right under your Spark. Tap a card&rsquo;s
+        &ldquo;Put on my Spark&rdquo; there and your Spark wears it.
       </p>
       <p class="spark-note">
         Everything the stall holds, set out on its shelves: things your Spark can

@@ -1035,6 +1035,16 @@
   cursor: default;
 }
 
+/* An anchor wearing the button's clothes (record 364: the
+ * "What you have" signpost under the Spark) stands centred
+ * and un-underlined, like the buttons beside it. */
+a.spark-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
 /* The Mint Rule's letting-go road (Nov 25, 2026): a panel
    that states the cost plainly and a name the keeper must
    type before the final button wakes. */
