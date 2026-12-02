@@ -292,7 +292,11 @@ test("the archive and protected runtime files are unchanged by the search phase"
     "docs/service-worker.js",
     // Integration wave (Nov 19, 2026): PR #190's Sphere-page calm pass
     // edits the observatory workspace sheet under its own lab gates.
-    "docs/assets/css/observatory-workspace.css"
+    "docs/assets/css/observatory-workspace.css",
+    // Painted run (Dec 1, 2026): the Sound Observatory land's card
+    // painting — a card asset named for its land, not the observatory
+    // workspace; the card tests pin it under its own gates.
+    "docs/assets/img/cards/land-sound-observatory.jpg"
   ]);
   for (const file of changed) {
     if (declaredPhaseFiles.has(file)) continue;
