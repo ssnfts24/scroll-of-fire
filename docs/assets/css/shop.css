@@ -817,6 +817,7 @@
    phone it stacks, figure over words, at a modest size. */
 .shop-spark-preview{
   display:flex;
+  flex-wrap:wrap;
   gap:1.1rem;
   align-items:center;
   margin:0 0 1.1rem;
@@ -827,8 +828,13 @@
 }
 
 .shop-preview-art{
-  flex:none;
+  flex:0 1 200px;
   width:200px;
+}
+
+.shop-preview-words{
+  flex:1 1 230px;
+  min-width:0;
 }
 
 .shop-preview-art svg{
