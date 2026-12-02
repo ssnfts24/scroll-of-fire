@@ -7,7 +7,7 @@
   <meta charset="utf-8">
   <title>The Genesis Oracle — Seal of Becoming</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Deterministic layered Genesis Oracle readings using one shared Pattern Calendar engine.">
+  <meta name="description" content="The Genesis Oracle places the day you were born and the day you are standing in on the same 364 day Pattern year, and reads the two together. Symbolic reflection only, not prediction.">
   <link rel="canonical" href="https://codexofreality.org/genesis-oracle.html">
   <meta name="theme-color" content="#05070d">
   <meta property="og:type" content="website">
@@ -40,6 +40,8 @@
   <script defer src="assets/js/oracle/oracle-storage.js?v=20260722-3"></script>
   <script defer src="assets/js/oracle/oracle-profile-repository.js?v=20261123-1"></script>
   <script defer src="assets/js/oracle/oracle-engine.js?v=20260722-3"></script>
+  <script defer src="assets/js/oracle/oracle-readings.js?v=20261201-1"></script>
+  <script defer src="assets/js/oracle/oracle-fivefold.js?v=20261201-1"></script>
 
   <script defer src="assets/js/living-codex.js"></script>
   <script defer src="assets/js/codex-witness.js"></script>
@@ -89,11 +91,11 @@
 
   <main id="main" class="oracle-main">
     <section class="oracle-hero panel">
-      <p class="eyebrow">Seal of Becoming · Oracle 2.0</p>
+      <p class="eyebrow">The Genesis Oracle · Seal of Becoming</p>
       <h1>The Genesis Oracle</h1>
-      <p>One authoritative shared Pattern Calendar maps civil date to Pattern position. Oracle layers then derive deterministic symbolic reflections from declared inputs and versioned data.</p>
-      <p>Create your Genesis profile once and save it: your Seal of Becoming, your birth position, and your original reading stay saved in this browser and are here when you return — the Daily Mirror meets today from that standing signature, no re-running required.</p>
-      <p class="muted">Anchor reference: April 17, 2026 = Moon 1 · Day 1 · Day 1/364.</p>
+      <p><strong>What this is, in plain words:</strong> the Codex keeps a year of 13 Moons of 28 days each, 364 days in all, called the Pattern year. This page places two days on that year: the day you were born, and the day you are standing in now. Then it reads the two days together, where you started, where you stand, and what the meeting of the two suggests. It is symbolic reflection, a mirror to think with. It is not prediction, and it never claims to tell the future.</p>
+      <p>Save your birth profile once and it stays in this browser, here when you return. Readings you choose to keep are kept too: your Spark remembers them, and the Sphere shows them on their days.</p>
+      <p class="muted">The count starts here: April 17, 2026 is Moon 1, Day 1, Pattern Day 1 of 364. Every date on this page is placed by the same Pattern Calendar the Sphere and the 13 Moons pages use, so all of them agree.</p>
     </section>
 
         <section id="genesis-oracle-explainer" style="max-width:880px;margin:2rem auto;">
@@ -111,6 +113,7 @@
 
     <section class="panel sticky-modes" aria-label="Reading mode controls">
       <strong>Reading Modes</strong>
+      <p class="muted">Five ways to look at the same reading. Quick Seal is the short version, one paragraph and your seal picture. Full Reading is everything about your birth day. Daily Mirror sets your birth day beside today. Development Path is about growing with your reading over time. Technical View shows the working, every number and where it came from.</p>
       <div class="actions compact-actions">
         <button class="btn" type="button" data-mode="quick" aria-pressed="true">Quick Seal</button>
         <button class="btn" type="button" data-mode="full" aria-pressed="false">Full Reading</button>
@@ -148,6 +151,7 @@
     <section class="oracle-grid">
       <form id="oracleForm" class="panel" autocomplete="on">
         <h2>Birth Details</h2>
+        <p class="muted">Your name and the day you were born. The time is optional and only sharpens the reading. Nothing you type here leaves this browser.</p>
         <label for="inName"><span>Full Name</span><input id="inName" name="name" autocomplete="name" placeholder="Full name"></label>
         <div class="field-row">
           <label for="inDate"><span>Date of Birth</span><input id="inDate" name="date" type="date" required></label>
@@ -155,7 +159,7 @@
         </div>
         <label for="inTZ"><span>Time Zone</span><input id="inTZ" name="tz" value="America/Los_Angeles" placeholder="America/Los_Angeles"></label>
         <div class="field-row">
-          <label for="inBoundary"><span>Boundary Mode</span>
+          <label for="inBoundary"><span>Boundary Mode (when your day turns over)</span>
             <select id="inBoundary" name="boundary">
               <option value="midnight">Midnight</option>
               <option value="sunset">Sunset</option>
@@ -176,8 +180,10 @@
 
       <section class="panel" aria-label="Quick Seal" data-reading-mode="quick">
         <h2>Quick Seal</h2>
+        <p class="muted">Your whole birth reading in one short paragraph, with your seal, the picture drawn from your birth day and your name. Start here if you are new.</p>
         <div class="actions">
           <button class="btn" type="button" data-share-day-open data-share-source-id="oracle-quick-seal">Share Quick Seal</button>
+          <button class="btn" type="button" id="keepBirthReading">Keep this reading</button>
         </div>
         <pre id="quickSeal" class="mono">Run a reading.</pre>
       </section>
@@ -198,27 +204,31 @@
 
     <section class="panel" data-reading-mode="full">
       <h2>Core Genesis Signature</h2>
+      <p class="muted">The facts of your birth day on the Pattern year, in one place. A few words to know: a <strong>Tone</strong> is the day's job, what kind of work the day is for, and every day carries one of 13. A <strong>Carrier</strong> is the day's hum, a frequency the day carries. The rest is dates and counts, shown exactly as the calendar gives them.</p>
       <div id="coreSignature" class="kv-grid"></div>
     </section>
 
     <section class="panel" data-reading-mode="full">
       <h2>Moon–Day–Tone Reading</h2>
+      <p class="muted">Your birth day read in words: what it gives you, where it can snag, and one practical thing to do with it.</p>
       <div id="moonDayToneReading" class="kv-grid"></div>
     </section>
 
     <section class="panel" data-reading-mode="full">
       <h2>Name Signature</h2>
+      <p class="muted">Your name counted three ways, letter by letter, and set beside your birth day. The Hebrew count is only ever given for names written in Hebrew letters. For a name in ordinary letters it says so, plainly, instead of pretending.</p>
       <div id="nameSignature" class="kv-grid"></div>
     </section>
 
     <section class="panel" data-reading-mode="full">
       <h2>Living Law and Flame Path</h2>
+      <p class="muted">Two guides that come with your birth day. The <strong>Living Law</strong> is the day's rule, one line to steer by. The <strong>Flame Path</strong> is the road, where this day points you next. Each is shown at its best, in its shadow, and as a small daily practice.</p>
       <div id="lawFlame" class="kv-grid"></div>
     </section>
 
     <section class="panel" data-reading-mode="daily">
       <h2>Daily Mirror</h2>
-      <p class="muted">mirror-reading/2.0.0 · Symbolic reflection only — not prediction.</p>
+      <p>The mirror in plain words: your birth day on one side, today on the other, and the two read together. What they share, where they pull against each other, and one grounded thing to do today. Symbolic reflection only, not prediction.</p>
 
       <!-- Origin isolation notice: shown when not on the canonical production origin -->
       <div id="mirrorOriginNotice" class="origin-notice" hidden>
@@ -267,6 +277,27 @@
           </div>
         </div>
       </div>
+
+      <!-- ── The Fivefold Reading + keeping ─────────────────────── -->
+      <div class="mirror-section">
+        <h3 class="mirror-section-heading">The Fivefold Reading</h3>
+        <p class="muted mirror-section-desc">The same mirror, read deeper, in the five parts the Codex itself is built from: Energy, Information, Intention, Memory, and Flow. Each part is worked out from something real, your birth day, today, your own record, never made up to fill the space.</p>
+        <div id="fivefoldReading" class="kv-grid"></div>
+        <label for="oracleIntention"><span>Your intention for this reading (optional, kept in your own words)</span>
+          <input id="oracleIntention" type="text" maxlength="300" placeholder="One line you want this reading to carry">
+        </label>
+        <div class="actions compact-actions">
+          <button class="btn primary" type="button" id="keepMirrorReading">Keep this reading</button>
+        </div>
+        <p class="muted">Keeping a reading writes it into your record on this device. Your Spark remembers it, and the Sphere shows a small silver mark on its day and reads it back when you open that day. Kept readings are additions only: keeping never changes or removes anything that already stands.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Your kept readings">
+      <h2>Your Kept Readings</h2>
+      <p class="muted">Every reading you have kept, newest first. This is the Oracle's memory, and it is yours: it lives in this browser, beside your signs and your days.</p>
+      <div id="keptReadings"></div>
+      <p id="keptRecurrences" class="muted"></p>
     </section>
 
     <!-- ── Profile picker dialog ───────────────────────────────────────── -->
@@ -296,11 +327,13 @@
 
     <section class="panel" data-reading-mode="development">
       <h2>Development Path</h2>
+      <p class="muted">Your birth tone read as a path: what it does well, where it overreaches, the question it keeps asking, and the grounded habit that grows it.</p>
       <div id="developmentPath" class="kv-grid"></div>
     </section>
 
     <section class="panel" data-reading-mode="technical">
       <h2>Technical / Methods View</h2>
+      <p class="muted">The working, for anyone who wants it: every formula, every version, and a clear line between what is calculated, what is symbolically mapped, and what is reflective reading.</p>
       <pre id="methodsSummary" class="mono">Run a reading to view concise method summary.</pre>
       <details>
         <summary>Raw methods and derivations</summary>

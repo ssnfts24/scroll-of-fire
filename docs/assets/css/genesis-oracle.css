@@ -108,3 +108,12 @@ th{color:var(--gold)}
 @media (max-width:360px){
   .profile-picker-footer{flex-direction:column}
 }
+
+/* Kept readings (Dec 1, 2026 rework): the Oracle's memory,
+   listed plainly under the mirror. */
+.kept-readings-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.55rem;
+}
