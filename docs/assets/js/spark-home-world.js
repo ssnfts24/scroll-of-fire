@@ -586,6 +586,7 @@
   function crossingAt(input = {}) {
     const r = Number(input.radius);
     if (!Number.isFinite(r) || r <= 0 || !input.point) return false;
+    if (!input.prev || !input.now) return false;
     const dist = (p) => {
       if (!p) return Infinity;
       return Math.hypot(Number(p.x) - Number(input.point.x),

@@ -356,3 +356,89 @@ test("the sample cast: six kinds from fixed sample seeds, grown in memory only (
   assert.ok(!glue.includes("localStorage.setItem"),
     "the stall never writes storage — a sample is never written to any record");
 });
+
+/* ---------------- the worth pass (record 365, Dec 1, 2026) ----------------
+ * Every good now says plainly what it DOES, and its detail text
+ * is the deepened Stage 1 rewrite — the copy a keeper reads
+ * before the till. The four flagged Heirlooms' deepened text
+ * names behaviours the Hearth room now performs (pinned in
+ * spark-home-world.test.js); the comet-trail data flag stays
+ * open for Aaron's ruling, so its copy claims nothing about ids. */
+
+test("worth pass: every good carries a plain DOES line", () => {
+  assert.strictEqual(items.length, 67, "the catalogue still holds 67 goods");
+  for (const it of items) {
+    assert.ok(typeof it.does === "string" && it.does.length > 25,
+      it.id + " is missing its DOES line");
+    assert.ok(!it.does.includes("⚑"), it.id + ": flag meta-text leaked into the DOES line");
+  }
+});
+
+test("worth pass: every good carries the deepened detail text", () => {
+  for (const it of items) {
+    assert.ok(typeof it.deepDetail === "string" && it.deepDetail.length > 25,
+      it.id + " is missing its deepened detail");
+    assert.ok(!it.deepDetail.includes("⚑") && !/flagged/i.test(it.deepDetail),
+      it.id + ": review-process meta-text leaked into the deepened detail");
+  }
+});
+
+test("worth pass: the four Heirlooms say what they are, plainly", () => {
+  const byId = new Map(items.map((i) => [i.id, i]));
+  assert.strictEqual(byId.get("the-resting-hammock").does,
+    "A hammock on its own two posts sways gently on your Spark's ground.");
+  assert.strictEqual(byId.get("the-hearth-ring").does,
+    "A ring of stones stands on your Spark's ground with a small pictured flame at its centre.");
+  assert.strictEqual(byId.get("the-stepping-bridge").does,
+    "A small arched bridge, three paces long, stands over your Spark's ground's stream or hollow.");
+  assert.strictEqual(byId.get("the-vine-pergola").does,
+    "A pergola — posts with green vine woven over the top — makes a shaded place to sit on your Spark's ground.");
+});
+
+test("worth pass: the Heirlooms' deepened text names the behaviour that ships", () => {
+  const byId = new Map(items.map((i) => [i.id, i]));
+  assert.match(byId.get("the-resting-hammock").deepDetail, /rests in the hammock/);
+  assert.match(byId.get("the-hearth-ring").deepDetail, /brightens when the Spark comes near/);
+  assert.match(byId.get("the-stepping-bridge").deepDetail, /rings one soft note/);
+  assert.match(byId.get("the-vine-pergola").deepDetail, /blossom in the Spark's kind colour/);
+});
+
+test("worth pass: the comet-trail copy claims nothing about ids (Aaron's ruling still open)", () => {
+  const comet = items.find((i) => i.id === "comet-trail---spark!");
+  assert.ok(comet, "comet-trail---spark! is still its own catalogue entry — no id merge was made");
+  assert.ok(items.some((i) => i.id === "comet-tail"), "comet-tail still stands as its own entry too");
+  assert.ok(!/one id|single id|same id/i.test(comet.does + " " + comet.deepDetail),
+    "the copy must not claim one id while the data carries two");
+});
+
+test("worth pass: the DOES line renders on the stall tile, the detail card, and the shelf card", () => {
+  const stall = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
+  assert.ok(stall.includes("stall-tile-does"), "the stall tile renders the DOES line");
+  assert.ok(stall.includes('data-f="does"'), "the detail card carries a DOES section");
+  assert.ok(stall.includes('data-f="deep"'), "the detail card carries the deepened detail");
+  const shelfCore = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods-shelf-core.js"), "utf8");
+  assert.ok(/does:/.test(shelfCore), "the What-you-have shelf core carries the DOES line");
+  const shelf = fs.readFileSync(path.join(root, "docs/assets/js/companions-owned-shelf.js"), "utf8");
+  assert.ok(shelf.includes("owned-card-does"), "the What-you-have shelf card renders the DOES line");
+});
+
+test("UPDATE GATE (record 365): goods data changes reshape no Spark record — a fixture carrying the pass's own goods round-trips unchanged", () => {
+  const Core = require(path.join(root, "docs/assets/js/spark-companion.js"));
+  const Whole = require(path.join(root, "docs/assets/js/spark-whole-record.js"));
+  /* In the record's canonical (catalogue) order, as every
+   * pinned fixture in spark-whole-record.test.js is written. */
+  const carried = [
+    "the-wayfarers-lantern", "the-resting-hammock", "the-hearth-ring",
+    "the-stepping-bridge", "the-vine-pergola", "comet-trail---spark!"
+  ];
+  const ids = new Set(items.map((i) => i.id));
+  for (const id of carried) assert.ok(ids.has(id), "a carried good vanished from the catalogue: " + id);
+  const fixture =
+    "SPK1-8-217-1-IUEBK69Z-SELOR-8I" +
+    "#G:" + carried.map((id) => id + "=purchased").join(",") +
+    "#C:first-card=earned" +
+    "#V:v1.95.95.34.5.6.7.6" +
+    "#R:2";
+  assert.strictEqual(Whole.compose(Whole.parse(fixture, Core), Core), fixture,
+    "a Whole Record carrying the worth pass's goods must come out byte-identical");
+});

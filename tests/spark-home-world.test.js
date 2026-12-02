@@ -626,3 +626,83 @@ test("colour: the palette's space-separated hsl parses to the colour itself — 
   assert.ok(!/new THREE\.Color\(model\.spark\.palette/.test(src), "the goods' kind tint parses through colorHexFor too");
   assert.ok(!/new THREE\.Color\(bannerColor\)/.test(src), "the banner parses through colorHexFor too");
 });
+
+/* ---------------- the living home pieces (record 365) ----------------
+ * The goods worth pass deepened four Heirloom home pieces' copy
+ * into behaviours; the behaviours are built, and their decisions
+ * live in the pure half, pinned here: the Hearth Ring's flame,
+ * the Resting Hammock's quiet-hours rest, the Stepping Bridge's
+ * crossing, the Vine Pergola's shade and blossom. */
+
+test("living pieces: exactly the four flagged Heirlooms are living, and all four stand in the catalogue as home pieces", () => {
+  assert.deepEqual([...World.LIVING_HOME_IDS].sort(), [
+    "the-hearth-ring", "the-resting-hammock", "the-stepping-bridge", "the-vine-pergola"
+  ]);
+  for (const id of World.LIVING_HOME_IDS) assert.ok(World.isLivingHomeGood(id), id);
+  assert.ok(!World.isLivingHomeGood("the-keepers-bench"), "an ordinary furnishing is not a living piece");
+  assert.ok(!World.isLivingHomeGood(""), "no id, no behaviour");
+  const data = JSON.parse(fs.readFileSync(path.join(DOCS, "assets/data/spark-goods.json"), "utf8"));
+  for (const id of World.LIVING_HOME_IDS) {
+    const item = data.items.find((i) => i.id === id);
+    assert.ok(item, id + " is in the catalogue");
+    assert.equal(item.category, "home", id + " is a home piece");
+  }
+});
+
+test("living pieces: the Hearth Ring's flame brightens near, banks away, and rises at day-open", () => {
+  assert.equal(World.hearthRingFlame({ distance: 1, phase: "day" }).level, 1, "beside the Spark, fully risen");
+  const far = World.hearthRingFlame({ distance: 9, phase: "day" });
+  assert.ok(far.level < 0.35 && far.ember, "away from the Spark, banked to embers");
+  const dawn = World.hearthRingFlame({ distance: 9, phase: "dawn" });
+  assert.ok(dawn.level >= 0.85, "at day-open the flame rises whether the Spark stands near or not");
+  const mid = World.hearthRingFlame({ distance: 4.6, phase: "night" });
+  assert.ok(mid.level > far.level && mid.level < 1, "between, the level follows the distance");
+});
+
+test("living pieces: the hammock is rested in at the quiet hours only, and its sway slows as the Spark settles", () => {
+  assert.ok(World.hammockRestAt({ phase: "night", mode: "rest" }), "night + rest: the hammock is used");
+  assert.ok(!World.hammockRestAt({ phase: "day", mode: "rest" }), "by day the rest is taken on the rug");
+  assert.ok(!World.hammockRestAt({ phase: "night", mode: "roam" }), "a roaming Spark is not resting");
+  assert.equal(World.hammockSway({ settledSeconds: 0 }), 1, "freshly settled: full sway");
+  assert.ok(World.hammockSway({ settledSeconds: 7 }) < 0.6, "half-settled: the sway has eased");
+  assert.equal(World.hammockSway({ settledSeconds: 60 }), 0.12, "long settled: near-still, never frozen at zero");
+});
+
+test("living pieces: the pergola's shade tracks the light, and its blossom stands only in the keeper's own Moon", () => {
+  const day = World.pergolaState({ phase: "day", todayMoon: 3, birthMoon: 8 });
+  const night = World.pergolaState({ phase: "night", todayMoon: 3, birthMoon: 8 });
+  assert.ok(day.shade > night.shade, "the shade is strongest under the day's light");
+  assert.ok(World.pergolaState({ phase: "dusk", todayMoon: 3, birthMoon: 8 }).lean
+    > World.pergolaState({ phase: "dawn", todayMoon: 3, birthMoon: 8 }).lean,
+    "the shadow leans from dawn to dusk");
+  assert.ok(World.pergolaState({ phase: "day", todayMoon: 8, birthMoon: 8 }).blossom,
+    "today's Moon is the birth Moon: blossom");
+  assert.ok(!day.blossom, "another Moon: no blossom");
+  assert.ok(!World.pergolaState({ phase: "day", todayMoon: null, birthMoon: 8 }).blossom,
+    "an unknown Moon claims no blossom");
+});
+
+test("living pieces: a crossing is an edge — one ring per crossing, never a stream", () => {
+  const point = { x: 0, z: 0 };
+  assert.ok(World.crossingAt({ prev: { x: 3, z: 0 }, now: { x: 0.5, z: 0 }, point, radius: 0.95 }),
+    "stepping in is a crossing");
+  assert.ok(!World.crossingAt({ prev: { x: 0.5, z: 0 }, now: { x: 0.2, z: 0 }, point, radius: 0.95 }),
+    "moving about inside is not another crossing");
+  assert.ok(!World.crossingAt({ prev: { x: 0.5, z: 0 }, now: { x: 3, z: 0 }, point, radius: 0.95 }),
+    "stepping out is not a crossing");
+  assert.ok(!World.crossingAt({ prev: null, now: { x: 0.2, z: 0 }, point, radius: 0.95 }),
+    "no previous step, no crossing — a first frame never rings");
+});
+
+test("living pieces: the scene carries the behaviours — bespoke shapes, the bridge on the round, the bell, and the measuring hook", () => {
+  const src = fs.readFileSync(path.join(JS, "spark-home-world.js"), "utf8");
+  assert.ok(src.includes("buildLivingPiece"), "the four pieces get their own shapes");
+  assert.ok(src.includes("updateLivingPieces"), "the tick animates the pieces from the pure decisions");
+  assert.ok(src.includes("wanderSpec.cx + Math.cos(ba) * wanderSpec.rx"),
+    "the bridge stands on the Spark's wander ellipse, so its walks cross it");
+  assert.ok(src.includes("soundMotifHz([1318.5])"),
+    "a crossing rings one soft rail-bell note through the room's own sound discipline");
+  assert.ok(src.includes("livingState()"), "the scene reports the pieces' state for measuring");
+  assert.ok(src.includes('getObjectByName("ring-flame")'), "the ring's flame is a named, movable part");
+  assert.ok(src.includes('getObjectByName("pergola-blossom")'), "the pergola's blossom is a named, shown part");
+});
