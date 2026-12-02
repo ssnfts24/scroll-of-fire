@@ -18,8 +18,15 @@
  *    previews it on that Spark, under the stall's stage
  *    rules, and the reset returns the panel to what the
  *    Spark carries;
- *  - a visitor with no record meets a plainly framed
- *    sample Spark, never named as their own;
+ *  - a visitor with no record meets the sample cast framed
+ *    BY NAME (Kalo on the plain stage; the member a tapped
+ *    good brings forward is named too), never as their own;
+ *  - Aaron's pre-merge ruling (Dec 2, 2026): the shop page
+ *    loads the account road, and the window's first drawing
+ *    waits for the account record sync — a signed-in keeper
+ *    whose Spark the account seats on an empty device meets
+ *    THEIR OWN Spark in the window, drawn from the seated
+ *    record's seed, never a sample;
  *  - THE SPARK UPDATE GATE: a planted Whole Record, the
  *    companion record, and the goods shelf go in and come
  *    out byte-identical through every preview interaction,
@@ -153,7 +160,7 @@ function goodCard(id, row) {
   return el;
 }
 
-async function runShop(storage) {
+async function runShop(storage, opts) {
   const local = storage;
   const panel = new El("div");
   const art = new El("div");
@@ -204,9 +211,18 @@ async function runShop(storage) {
   vm.runInNewContext(stallSource, sandbox);
   /* spark-goods.js shares its road as window.SparkStallStage,
    * on the window itself — already standing for the preview. */
+  if (opts && opts.dealerReady) {
+    /* A fake account record dealer, standing where the real
+     * spark-account-record.js would: its ready promise is
+     * the sign-in sync the window waits for. The fake seats
+     * the keeper the way the real sync seats an empty device
+     * (the account's record lands on the device through the
+     * dealer's own writes), then resolves. */
+    window.SparkAccountRecord = { ready: opts.dealerReady(local) };
+  }
   vm.runInNewContext(previewSource, sandbox);
   for (let i = 0; i < 30; i++) await new Promise((r) => setTimeout(r, 0));
-  return { local, panel, art, title, line, reset, section, cards };
+  return { local, window, panel, art, title, line, reset, section, cards };
 }
 
 /* Plant a keeper: a real companion record, a real goods
@@ -231,6 +247,31 @@ function plantKeeper() {
   return { storage, sparkRecord, shelf, wholeText };
 }
 
+/* Plant an account-held keeper: the device starts EMPTY,
+ * and the fake dealer's sync seats the account's record on
+ * it — a companion record and its goods shelf, the shape
+ * the real restore leaves behind (spark-account-record.js
+ * seats the record from the stored Whole Record's passport
+ * and applies what it carries). The fixture is a test
+ * Spark, never Aaron's own. */
+function plantAccountKeeper(seedOpts) {
+  const seed = Core.makeSeed(seedOpts ||
+    { moon: 5, patternDay: 120, kindIndex: 3, nonce: "accountseated" });
+  const sparkRecord = Core.newRecord({ seed, name: "", civilDate: "2026-12-02" });
+  const companion = Core.generate(seed);
+  const shelf = [
+    { itemId: lantern.id, obtained: "purchased", chainHash: "fed4321" },
+  ];
+  const dealerReady = (storage) => new Promise((resolve) => {
+    setTimeout(() => {
+      storage.setItem(RECORD_KEY, JSON.stringify(sparkRecord));
+      storage.setItem(SHELF_KEY, JSON.stringify(shelf));
+      resolve({ ok: true, restored: true });
+    }, 0);
+  });
+  return { dealerReady, sparkRecord, companion, shelf, seed };
+}
+
 /* ---------------- the page and the road ---------------- */
 
 test("the shop page carries the panel and loads the one dressing road", () => {
@@ -241,6 +282,21 @@ test("the shop page carries the panel and loads the one dressing road", () => {
   assert.ok(shopHtml.indexOf('id="shop-spark-preview"') <
     shopHtml.indexOf('id="your-shelf"'),
     "the panel stands above the shelf's own goods");
+});
+
+test("the shop page loads the account road ahead of the preview, so the sync can seat the Spark", () => {
+  /* Aaron's pre-merge ruling: the sample stood in the
+   * window for a signed-in keeper because the account
+   * record sync never ran on the shop page. The page now
+   * carries the same account stack the Companions and
+   * account pages carry, ahead of the window's script. */
+  const at = (name) => shopHtml.indexOf(name);
+  for (const mod of ["spark-whole-record.js", "spark-account.js",
+    "spark-account-record.js"]) {
+    assert.ok(at(mod) > -1, mod + " is loaded on the shop page");
+    assert.ok(at(mod) < at("shop-spark-preview.js"),
+      mod + " loads ahead of the preview script");
+  }
 });
 
 test("the preview road writes nothing: no storage write stands in either script", () => {
@@ -296,6 +352,68 @@ test("every shelf good becomes tappable, full cards and compact rows alike", asy
   assert.equal(buttons.length, 4, "one preview button per good in the harness shelf");
 });
 
+/* ------------- the account-seated keeper ------------- */
+
+test("a signed-in keeper whose Spark the account seats meets their own Spark, not a sample", async () => {
+  const storage = makeStorage(); // the device starts empty
+  const { dealerReady, companion } = plantAccountKeeper();
+  const { art, title, line, section } = await runShop(storage, { dealerReady });
+  assert.equal(title.textContent, "Your Spark",
+    "the window waited for the sync and seated the keeper");
+  assert.ok(line.textContent.includes(companion.name),
+    "the line names the keeper's own Spark");
+  assert.ok(!/sample/i.test(title.textContent + " " + line.textContent),
+    "no sample is spoken of in the keeper state");
+  assert.ok(art.innerHTML.includes("<svg"), "the figure stands");
+  assert.ok(art.innerHTML.includes('x="228"'),
+    "what the seated record carries is drawn (the lantern)");
+  const buttons = section.querySelectorAll(".good-preview-btn");
+  assert.ok(buttons.length > 0);
+  assert.equal(buttons[0].textContent, "See it on your Spark",
+    "the buttons speak of the keeper's Spark in the keeper state");
+});
+
+test("the seated keeper's figure is derived from the seated record's seed", async () => {
+  const a = plantAccountKeeper(
+    { moon: 5, patternDay: 120, kindIndex: 3, nonce: "accountseated" });
+  const runA = await runShop(makeStorage(), { dealerReady: a.dealerReady });
+  const b = plantAccountKeeper(
+    { moon: 2, patternDay: 40, kindIndex: 0, nonce: "accountseated" });
+  const runB = await runShop(makeStorage(), { dealerReady: b.dealerReady });
+  assert.notEqual(a.companion.name, b.companion.name,
+    "the two fixture Sparks are different Sparks");
+  assert.ok(runA.line.textContent.includes(a.companion.name));
+  assert.ok(runB.line.textContent.includes(b.companion.name));
+  assert.notEqual(runA.art.innerHTML, runB.art.innerHTML,
+    "change the seed and the drawn Spark changes");
+  assert.ok(!/Kalo/.test(runA.title.textContent + runA.line.textContent),
+    "a sample's name never stands for a record holder");
+  assert.ok(!/Kalo/.test(runB.title.textContent + runB.line.textContent),
+    "a sample's name never stands for a record holder");
+});
+
+test("UPDATE GATE, account-seated state: previews add no write and the seated record stands byte-identical", async () => {
+  const storage = makeStorage();
+  const { dealerReady } = plantAccountKeeper();
+  const { reset, cards } = await runShop(storage, { dealerReady });
+  const seatedRecord = storage.map.get(RECORD_KEY);
+  const seatedShelf = storage.map.get(SHELF_KEY);
+  assert.ok(seatedRecord, "the sync seated the record before the window drew");
+  const writesAfterSeating = storage.writes.length;
+  assert.ok(writesAfterSeating > 0,
+    "the seating writes are the dealer's own (the account road's act)");
+  cards.wrap.click();
+  cards.cometRow.click();
+  cards.lantern.click();
+  reset.click();
+  assert.equal(storage.writes.length, writesAfterSeating,
+    "no further write of any kind through the preview interactions");
+  assert.equal(storage.map.get(RECORD_KEY), seatedRecord,
+    "the seated companion record is byte-identical");
+  assert.equal(storage.map.get(SHELF_KEY), seatedShelf,
+    "the seated goods shelf is byte-identical");
+});
+
 /* ---------------- the Update Gate ---------------- */
 
 test("SPARK UPDATE GATE: the planted Whole Record comes out byte-identical through every preview interaction", async () => {
@@ -328,14 +446,30 @@ test("SPARK UPDATE GATE: the planted Whole Record comes out byte-identical throu
 
 /* ---------------- the visitor with no record ---------------- */
 
-test("a visitor with no record meets a plainly framed sample Spark", async () => {
+test("a visitor with no record meets the sample cast, framed by name", async () => {
   const storage = makeStorage();
-  const { art, title, line, cards } = await runShop(storage);
-  assert.equal(title.textContent, "A Sample Spark");
-  assert.match(line.textContent, /sample Spark stands here, an example only/);
+  const { window, art, title, line, cards, section } = await runShop(storage);
+  /* The plain stage stands cast member 0, grown from the
+   * stall's own sample seeds: Kalo, named the way the site
+   * names the cast on the homepage and at the Hearth. */
+  assert.equal(title.textContent, "Kalo, a sample Spark");
+  assert.match(line.textContent,
+    /Kalo is a sample Spark, one of the sample cast, standing here as an example only/);
   assert.ok(art.innerHTML.includes("<svg"), "a sample figure stands");
+  const buttons = section.querySelectorAll(".good-preview-btn");
+  assert.ok(buttons.length > 0);
+  assert.equal(buttons[0].textContent, "See it on a sample Spark",
+    "a sample is never offered under the words 'your Spark'");
+  /* Tapping a good brings forward the cast member the
+   * stall's own hash chooses for that good — and the line
+   * names that member, so the figure never changes
+   * identity in silence. */
+  const lanternSample = window.SparkStallStage.sampleFor(lantern);
+  assert.ok(lanternSample && lanternSample.name, "the cast member has a name");
   cards.lantern.click();
-  assert.match(line.textContent, /on a sample Spark, an example only/);
+  assert.equal(title.textContent, lanternSample.name + ", a sample Spark");
+  assert.ok(line.textContent.includes(
+    "on " + lanternSample.name + ", a sample Spark, an example only"));
   assert.ok(art.innerHTML.includes('x="228"'), "the tapped good is drawn on the sample");
   assert.equal(storage.map.size, 0, "nothing is written for a visitor");
   assert.deepEqual(storage.writes, []);

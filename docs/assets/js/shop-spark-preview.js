@@ -13,6 +13,25 @@
  * with each good's stage drawing. No second renderer
  * stands here.
  *
+ * WHOSE SPARK STANDS HERE (Aaron's ruling, Dec 2, 2026,
+ * before this build merges: "that sample spark on the
+ * shop should be your actual spark"): the keeper's own
+ * Spark, never a stand-in dressed as theirs. The account
+ * holds the Spark (record 363): a keeper who signs in on
+ * a fresh device has no record on the device until the
+ * sign-in sync seats it, and the sync is the account
+ * record dealer's work (spark-account-record.js, which
+ * the shop page now loads like the Companions and
+ * account pages do). So the window's first drawing WAITS
+ * for the dealer's ready promise, the same wait the Your
+ * Spark room's shelf keeps before its first drawing: a
+ * sign-in may seat the Spark here first, and only then
+ * does the window read what stands on this device. With
+ * no dealer on the page, the window proceeds exactly as
+ * it always has. The seating, when it happens, is the
+ * account road's own act; this window's road stays read
+ * only, and looking still never wears anything.
+ *
  * READ ONLY, by construction: this file holds no storage
  * write of any kind. Looking never wears anything and
  * never changes a record; a good is worn for real only
@@ -30,9 +49,14 @@
  * what the Spark carries.
  *
  * A visitor with no Spark record meets the stall's own
- * sample cast, framed plainly as samples in the title,
- * the line, and the figure's label — never named as the
- * visitor's own Spark, held in page memory only.
+ * sample cast, framed the way the site frames it on the
+ * homepage and at the Hearth: BY NAME (Kalo, Nan, Seor,
+ * Siram, Galiri, Raan), in the title, the line, and the
+ * figure's label — a sample, an example only, never
+ * named as the visitor's own Spark, held in page memory
+ * only. When a tapped good brings a different member of
+ * the cast forward, the line names that member too: the
+ * figure never changes identity in silence.
  */
 (function () {
   "use strict";
@@ -48,9 +72,28 @@
     var Stage = window.SparkStallStage;
     if (!Stage || !Stage.figure || !Stage.readKeeper) return;
 
-    var keeper = null;
-    try { keeper = Stage.readKeeper(); } catch (e) { keeper = null; }
-    Stage.setKeeper(keeper);
+    /* The first drawing waits for the account record
+     * sync, the Your Spark room shelf's own pattern: a
+     * sign-in may restore the account's stored record
+     * onto this device (the Spark and what it carries)
+     * before the window reads what stands here. Without
+     * the dealer on the page, the window proceeds at
+     * once, exactly as it always has. */
+    var dealerReady = (window.SparkAccountRecord
+        && window.SparkAccountRecord.ready)
+      || Promise.resolve(null);
+    var begun = false;
+    function begin() {
+      if (begun) return;
+      begun = true;
+      var keeper = null;
+      try { keeper = Stage.readKeeper(); } catch (e) { keeper = null; }
+      Stage.setKeeper(keeper);
+      start(keeper);
+    }
+    dealerReady.then(begin, begin);
+
+    function start(keeper) {
 
     /* What the Spark already carries, from the device
      * goods shelf — the same entries Your Shelf reads.
@@ -94,6 +137,18 @@
       art.innerHTML = Stage.figure(items, label, items[items.length - 1]);
     }
 
+    /* The name of the sample standing for a good (or, with
+     * no good, the cast member the plain stage stands):
+     * the same member the figure builder will draw, read
+     * from the stall's own cast, so the words and the
+     * figure always name the same Spark. */
+    function sampleName(it) {
+      try {
+        var c = Stage.sampleFor(it || null);
+        return c && c.name ? c.name : null;
+      } catch (e) { return null; }
+    }
+
     fetch("assets/data/spark-goods.json",
       { headers: { accept: "application/json" } })
       .then(function (res) { return res.ok ? res.json() : null; })
@@ -115,9 +170,14 @@
               : "This is " + keeper.name + ", your own Spark. Tap an item on the shelf to see it on " + keeper.name + ".";
             draw(baseItems, keeper.name + ", your Spark, wearing what it carries");
           } else {
-            title.textContent = "A Sample Spark";
-            line.textContent = "A sample Spark stands here, an example only. Tap an item on the shelf to see it worn. Your own Spark would wear these its own way.";
-            draw([], "A sample Spark, an example only, never any keeper's own Spark");
+            var name = sampleName(null);
+            title.textContent = name ? name + ", a sample Spark" : "A Sample Spark";
+            line.textContent = name
+              ? name + " is a sample Spark, one of the sample cast, standing here as an example only. Tap an item on the shelf to see it worn. Your own Spark will stand here once it is yours."
+              : "A sample Spark stands here, an example only. Tap an item on the shelf to see it worn. Your own Spark would wear these its own way.";
+            draw([], name
+              ? name + ", a sample Spark, an example only, never any keeper's own Spark"
+              : "A sample Spark, an example only, never any keeper's own Spark");
           }
           if (reset) reset.hidden = true;
           section.querySelectorAll(".previewing").forEach(function (el) {
@@ -135,9 +195,14 @@
             line.textContent = "Seeing " + it.name + " on " + keeper.name + ".";
             draw(items, it.name + ", shown on " + keeper.name + ", your Spark");
           } else {
-            title.textContent = "A Sample Spark";
-            line.textContent = "Seeing " + it.name + " on a sample Spark, an example only.";
-            draw(items, it.name + ", shown on a sample Spark, an example only");
+            var name = sampleName(it);
+            title.textContent = name ? name + ", a sample Spark" : "A Sample Spark";
+            line.textContent = name
+              ? "Seeing " + it.name + " on " + name + ", a sample Spark, an example only."
+              : "Seeing " + it.name + " on a sample Spark, an example only.";
+            draw(items, name
+              ? it.name + ", shown on " + name + ", a sample Spark, an example only"
+              : it.name + ", shown on a sample Spark, an example only");
           }
           if (reset) {
             reset.textContent = keeper
@@ -154,7 +219,9 @@
         /* Every good on the shelf becomes tappable: the
          * full cards of the First Shelf and the compact
          * rows after them alike, each named by the picture
-         * file it carries, which is the catalogue id. */
+         * file it carries, which is the catalogue id. The
+         * button's printed words follow the state: a
+         * sample is never offered under "your Spark". */
         var tappables = [];
         section.querySelectorAll(".good-card, .catalogue-list li")
           .forEach(function (el) { tappables.push(el); });
@@ -168,7 +235,9 @@
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "good-preview-btn";
-          btn.textContent = "See it on your Spark";
+          btn.textContent = keeper
+            ? "See it on your Spark"
+            : "See it on a sample Spark";
           btn.setAttribute("aria-label",
             "See " + it.name + " on " + (keeper ? "your Spark" : "a sample Spark"));
           el.appendChild(btn);
@@ -179,6 +248,7 @@
         drawBase();
       })
       .catch(function () { /* the printed words stand; the page is whole */ });
+    }
   }
 
   if (document.readyState === "loading") {
