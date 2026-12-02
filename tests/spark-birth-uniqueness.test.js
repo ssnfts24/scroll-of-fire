@@ -7,8 +7,9 @@
  * full identity was already unique, but the newborn face lived
  * in 540 glance buckets and ~600 seed-names per kind.
  *
- * The widening (Core.birthFor) draws every new dimension from
- * its own new side streams, so generate() does not move — and
+ * The widening (Birth.birthFor, docs/assets/js/spark-birth.js)
+ * draws every new dimension from its own new side streams, so
+ * generate() does not move — and
  * the Spark Update Gate stands at the head of this file: the
  * corpus fixtures below were captured from the tree BEFORE the
  * widening (tests/fixtures/spark-birth-fixtures.json) and every
@@ -27,6 +28,7 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const Core = require(path.join(root, "docs/assets/js/spark-companion.js"));
 const Whole = require(path.join(root, "docs/assets/js/spark-whole-record.js"));
+const Birth = require(path.join(root, "docs/assets/js/spark-birth.js"));
 const FIXTURES = JSON.parse(
   fs.readFileSync(path.join(root, "tests/fixtures/spark-birth-fixtures.json"), "utf8")
 );
@@ -55,41 +57,53 @@ test("the widening adds no field to generate()'s return", () => {
   assert.deepEqual(Object.keys(now.details), Object.keys(before.details));
 });
 
+test("the birth module's mirrored arithmetic matches the core's own", () => {
+  for (const s of ["spark1-8-217-1-iuebk69z", "spark1-1-1-0-00000000", "anything at all"]) {
+    assert.equal(Birth.hashString(s), Core.hashString(s));
+    const a = Birth.mulberry32(Birth.hashString(s + ":bearing"));
+    const b = Core.mulberry32(Core.hashString(s + ":bearing"));
+    assert.deepEqual([a(), a(), a()], [b(), b(), b()]);
+  }
+  /* And with no core handed in, the module finds the core
+   * itself — the same profile either way. */
+  assert.deepEqual(Birth.birthFor(FIXTURES.selor.seed), Birth.birthFor(FIXTURES.selor.seed, Core));
+});
+
 /* ---- the birth profile itself ---- */
 
 test("birthFor is pure, and refuses a doubtful seed whole", () => {
   const seed = FIXTURES.selor.seed;
-  assert.deepEqual(Core.birthFor(seed), Core.birthFor(seed));
-  assert.deepEqual(Core.birthFor(Core.generate(seed)), Core.birthFor(seed), "a companion speaks its seed");
-  assert.equal(Core.birthFor("not-a-seed"), null);
-  assert.equal(Core.birthFor(null), null);
-  assert.equal(Core.birthFor({}), null);
+  assert.deepEqual(Birth.birthFor(seed, Core), Birth.birthFor(seed, Core));
+  assert.deepEqual(Birth.birthFor(Core.generate(seed)), Birth.birthFor(seed, Core), "a companion speaks its seed");
+  assert.equal(Birth.birthFor("not-a-seed", Core), null);
+  assert.equal(Birth.birthFor(null, Core), null);
+  assert.equal(Birth.birthFor({}, Core), null);
 });
 
 test("birthFor stays inside its stated ranges, for every corpus seed", () => {
   for (const fx of Object.values(FIXTURES)) {
-    const b = Core.birthFor(fx.seed);
+    const b = Birth.birthFor(fx.seed, Core);
     assert.ok(b.bearing.width >= 0.86 && b.bearing.width <= 1.14);
     assert.ok(b.bearing.height >= 0.86 && b.bearing.height <= 1.14);
     assert.ok(b.bearing.eyeSize >= 0.85 && b.bearing.eyeSize <= 1.2);
     assert.ok(b.bearing.eyeGap >= 0.9 && b.bearing.eyeGap <= 1.1);
-    assert.ok(Core.STANCES.includes(b.bearing.stance));
-    assert.ok(Core.HARMONIES.includes(b.harmony.rule));
+    assert.ok(Birth.STANCES.includes(b.bearing.stance));
+    assert.ok(Birth.HARMONIES.includes(b.harmony.rule));
     assert.ok(b.harmony.valueShift >= -8 && b.harmony.valueShift <= 8);
-    assert.ok(b.casting.voiceIndex >= 0 && b.casting.voiceIndex < Core.CAST_VOICES);
-    assert.ok(b.casting.voiceBlend >= 0 && b.casting.voiceBlend < Core.CAST_VOICES);
+    assert.ok(b.casting.voiceIndex >= 0 && b.casting.voiceIndex < Birth.CAST_VOICES);
+    assert.ok(b.casting.voiceBlend >= 0 && b.casting.voiceBlend < Birth.CAST_VOICES);
     assert.notEqual(b.casting.voiceBlend, b.casting.voiceIndex, "a blend with itself is no blend");
     assert.ok(b.casting.blendWeight >= 0.15 && b.casting.blendWeight <= 0.45);
     assert.ok(b.casting.voiceTrim >= 0.92 && b.casting.voiceTrim <= 1.08);
     assert.match(b.epithet, /^the .+ .+$/);
-    assert.ok(Core.birthLineFor(b).length > 0);
+    assert.ok(Birth.birthLineFor(b).length > 0);
   }
 });
 
 test("the second accent obeys its harmony's rule from the body hue", () => {
   for (const fx of Object.values(FIXTURES)) {
     const c = Core.generate(fx.seed);
-    const b = Core.birthFor(fx.seed);
+    const b = Birth.birthFor(fx.seed, Core);
     const d = (b.harmony.accent2Hue - c.hue + 360) % 360;
     if (b.harmony.rule === "analogous") assert.ok(d >= 62 && d <= 88, `analogous ${d}`);
     if (b.harmony.rule === "split") assert.ok(d >= 150 && d <= 180, `split ${d}`);
@@ -104,11 +118,11 @@ test("renderSVG draws the widened bearing only when the profile is handed in", (
   const c = Core.generate(FIXTURES.testa.seed);
   const plain = Core.renderSVG(c);
   assert.ok(!plain.includes("data-spark-stance"), "no birth, no bearing drawn");
-  const widened = Core.renderSVG(c, { birth: Core.birthFor(c.seed) });
+  const widened = Core.renderSVG(c, { birth: Birth.birthFor(c.seed, Core) });
   assert.notEqual(widened, plain);
-  assert.ok(widened.includes(`data-spark-stance="${Core.birthFor(c.seed).bearing.stance}"`));
-  const crowned = Core.renderSVG(c, { stage: 2, birth: Core.birthFor(c.seed) });
-  assert.ok(crowned.includes(Core.birthFor(c.seed).harmony.accent2), "the crown wears the second accent");
+  assert.ok(widened.includes(`data-spark-stance="${Birth.birthFor(c.seed, Core).bearing.stance}"`));
+  const crowned = Core.renderSVG(c, { stage: 2, birth: Birth.birthFor(c.seed, Core) });
+  assert.ok(crowned.includes(Birth.birthFor(c.seed, Core).harmony.accent2), "the crown wears the second accent");
 });
 
 /* ---- the measured proofs over a large seed sample ---- */
@@ -149,7 +163,7 @@ test("10,000 sampled births: no two share a born-visible face once the birth pro
   for (let i = 0; i < 10000; i++) {
     const seed = next();
     const c = Core.generate(seed);
-    const b = Core.birthFor(seed);
+    const b = Birth.birthFor(seed, Core);
     const born = [c.kind, c.form, c.markings.style, c.markings.count, c.eye, c.details.eyeVariant, c.shape.glow];
     bornOld.push(born.join("|"));
     bornNew.push([...born, b.bearing.stance, b.harmony.glowShape, b.harmony.rule, b.bearing.markingReach,
@@ -171,7 +185,7 @@ test("10,000 sampled births: no two share a born-visible face once the birth pro
 test("one changed character in the seed grows a visibly different Spark", () => {
   const dimsOf = (seed) => {
     const c = Core.generate(seed);
-    const b = Core.birthFor(seed);
+    const b = Birth.birthFor(seed, Core);
     return [c.kind, c.form, c.markings.style, c.markings.count, c.eye, c.crest, c.trait, c.hue,
       c.shape.glow, c.shape.gait, c.details.crestStyle, c.details.ears, c.details.trail, c.details.cheeks,
       c.details.pattern, c.details.eyeVariant, c.name,
@@ -195,7 +209,7 @@ test("one changed character in the seed grows a visibly different Spark", () => 
       let changed = 0;
       for (let i = 0; i < base.length; i++) if (String(base[i]) !== String(d[i])) changed++;
       assert.ok(changed >= 15, `${seed} pos ${pos}: only ${changed} dimensions changed`);
-      assert.notDeepEqual(Core.birthFor(flipped), Core.birthFor(seed));
+      assert.notDeepEqual(Birth.birthFor(flipped, Core), Birth.birthFor(seed, Core));
     }
   }
 });
