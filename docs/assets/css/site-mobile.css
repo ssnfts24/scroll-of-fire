@@ -6,7 +6,14 @@
  * the whole site should feel right on a phone. It is a floor, not
  * a redesign — every rule lives inside the small-screen media
  * query below, so the desktop site is byte-for-byte the site it
- * was, and no page's own design is overridden beyond these lines:
+ * was, and no page's own design is overridden beyond these lines.
+ * One named exception stands at the end of this file (Dec 1,
+ * 2026, all-screens pass): the video fit rules — a tablet turned
+ * sideways is wider than 700px yet shorter than a desktop, and
+ * its videos were sized by width alone until they outgrew the
+ * screen. Those rules are scoped to short landscape screens
+ * plus the standing object-fit discipline, and change nothing
+ * on a tall screen of any width:
  *
  *   - text the phone does not rescale on its own authority;
  *   - nothing wider than the screen (no sideways scroll);
