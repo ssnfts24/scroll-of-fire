@@ -475,6 +475,11 @@
      "area": "living-time"
     },
     {
+     "path": "your-circle.html",
+     "title": "Your Circle",
+     "area": "living-time"
+    },
+    {
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
@@ -502,7 +507,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 5,
+   "outTotal": 6,
    "inTotal": 4
   },
   "claims-atlas.html": {
@@ -19179,13 +19184,18 @@
    ],
    "in": [
     {
+     "path": "circle.html",
+     "title": "Circle Sync",
+     "area": "artifacts"
+    },
+    {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
     }
    ],
    "outTotal": 1,
-   "inTotal": 1
+   "inTotal": 2
   }
  }
 }

@@ -73,7 +73,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6b1b0201bbcb",
+      "content_version": "sha256:b7680943493f",
       "maintenance_status": "active"
     },
     {
@@ -247,7 +247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:12c2694266ec",
+      "content_version": "sha256:5b2f12a98bce",
       "maintenance_status": "active"
     },
     {
@@ -363,7 +363,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c9d5ddf9c4e5",
+      "content_version": "sha256:3173493a5f9e",
       "maintenance_status": "active"
     },
     {
@@ -443,7 +443,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0e20af955c3d",
+      "content_version": "sha256:46b8b22168ff",
       "maintenance_status": "active"
     },
     {
@@ -472,7 +472,8 @@
         "teach.html",
         "theory.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -483,7 +484,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:30f5934b9fc1",
+      "content_version": "sha256:7e1c0f1b515f",
       "maintenance_status": "active"
     },
     {
@@ -892,7 +893,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:461c2cf67a3e",
+      "content_version": "sha256:a86f26339398",
       "maintenance_status": "active"
     },
     {
@@ -1009,7 +1010,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5828174d0b03",
+      "content_version": "sha256:2a478d41c1f1",
       "maintenance_status": "active"
     },
     {
@@ -10898,7 +10899,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c148e06b2fdd",
+      "content_version": "sha256:6de685ead9c7",
       "maintenance_status": "active"
     },
     {
@@ -12539,7 +12540,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cf25b3328376",
+      "content_version": "sha256:5db5e6464a52",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12612,7 +12613,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d92de16e78bf",
+      "content_version": "sha256:cfd966b8cc4e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12810,7 +12811,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d8b6db99259b",
+      "content_version": "sha256:805c56663425",
       "maintenance_status": "active"
     },
     {

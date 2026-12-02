@@ -13,8 +13,7 @@
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
-      "not-linked-directly-from-homepage": 12,
-      "reachable-only-through-atlas": 1
+      "not-linked-directly-from-homepage": 12
     }
   },
   "resources": [
@@ -202,11 +201,20 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
+        "ethics.html",
+        "genesis-oracle.html",
+        "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "start.html",
+        "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -242,11 +250,20 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
+        "ethics.html",
+        "genesis-oracle.html",
+        "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "start.html",
+        "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -296,7 +313,8 @@
         "teach.html",
         "theory.html",
         "witness-world.html",
-        "witness.html"
+        "witness.html",
+        "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/circle.html",
       "privacyEligibility": "approved-public",
@@ -693,7 +711,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 31,
+        "inboundPages": 39,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -1279,11 +1297,20 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
+        "ethics.html",
+        "genesis-oracle.html",
+        "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "start.html",
+        "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -11923,7 +11950,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 44,
+        "inboundPages": 52,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13141,11 +13168,20 @@
       "relatedPages": [
         "alignment-ledger.html",
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
+        "ethics.html",
+        "genesis-oracle.html",
+        "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "start.html",
+        "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -13205,7 +13241,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 38,
+        "inboundPages": 46,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13263,7 +13299,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 40,
+        "inboundPages": 47,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13286,14 +13322,23 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
+        "ethics.html",
+        "genesis-oracle.html",
+        "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "scripture/genesis/05.html",
         "scripture/index.html",
         "scripture/word-studies/index.html",
         "shop.html",
+        "start.html",
+        "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -13349,7 +13394,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 34,
+        "inboundPages": 42,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13714,7 +13759,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 43,
+        "inboundPages": 50,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13872,7 +13917,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 61,
+        "inboundPages": 69,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13965,7 +14010,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 30,
+        "inboundPages": 38,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19407,13 +19452,21 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
+        "ethics.html",
+        "genesis-oracle.html",
+        "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "scripture/word-studies/index.html",
         "shop.html",
+        "start.html",
         "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -19910,7 +19963,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 75,
+        "inboundPages": 83,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -20349,13 +20402,22 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
         "equinox-passage.html",
+        "ethics.html",
+        "genesis-oracle.html",
+        "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "shop.html",
+        "start.html",
+        "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -20438,12 +20500,20 @@
       "relatedPages": [
         "claims-atlas.html",
         "companions.html",
+        "covenant-caravan.html",
         "downloads.html",
+        "ethics.html",
+        "genesis-oracle.html",
         "hub.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "start.html",
+        "systems/frequencies.html",
+        "teach.html",
+        "theory.html",
         "timeline.html",
         "witness-world.html",
         "witness.html"
@@ -20543,13 +20613,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     }
