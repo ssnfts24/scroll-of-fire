@@ -81,6 +81,12 @@ window.SparkKnowledge = {
    "domain": "Observatory"
   },
   {
+   "path": "birthday.html",
+   "name": "The Birthday Spark",
+   "about": "The Birthday Spark puts a birthday party together for a kid you name: candles, games, and a whole page party, different every time.",
+   "domain": "Spark"
+  },
+  {
    "path": "card-album.html",
    "name": "the Card Album",
    "about": "The cards found on the road, kept in order, the First Card at its head.",

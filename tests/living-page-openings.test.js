@@ -42,6 +42,10 @@ const EXCLUDED = [
   // Aiyana's Story Door (Nov 26, 2026): a child's private story
   // panel — a utility page, as offline.html; no living layer.
   "aiyana-dashboard.html",
+  // The Birthday Spark (Dec 2, 2026): the party maker and party
+  // page — an unlisted utility page, as offline.html; no living
+  // layer. Its opening is the Birthday Spark itself, arriving.
+  "birthday.html",
   // Hadley's birthday gift page (Dec 2, 2026): a child's gift
   // page — a utility page, as aiyana-dashboard.html; unlisted,
   // reached only by its link; no living layer.

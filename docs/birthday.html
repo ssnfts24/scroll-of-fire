@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>The Birthday Spark | Scroll of Fire, Codex of Reality</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The Birthday Spark puts a birthday party together for a kid you name: candles, games, and a whole page party, different every time. The party travels in its link. Nothing is stored.">
+  <meta name="author" content="Aaron Paul Laird">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
+  <link rel="stylesheet" href="assets/css/spark-birthday.css?v=20261202-1">
+  <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-birthday-core.js?v=20261202-1"></script>
+  <script defer src="assets/js/spark-birthday.js?v=20261202-1"></script>
+</head>
+<body class="bday">
+  <header class="bday-top">
+    <a class="bday-brand" href="index.html"><span class="bday-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+    <span class="bday-top-line">The Birthday Spark</span>
+  </header>
+
+  <main class="bday-main">
+    <noscript>
+      <p class="bday-note">This page needs its script to build the party. Turn scripts on, and the Birthday Spark will put the whole party together.</p>
+    </noscript>
+
+    <!-- The maker: the Birthday Spark asks, then builds. -->
+    <section id="maker" class="bday-maker" aria-label="Make a birthday party" hidden>
+      <div class="bday-stage bday-stage-maker">
+        <div id="makerHost" class="bday-host" role="img" aria-label="The Birthday Spark, wearing a party hat"></div>
+        <p class="bday-speech"><span class="bday-speech-name">The Birthday Spark</span><span id="makerSpeech" aria-live="polite"></span></p>
+      </div>
+
+      <div class="bday-steps">
+        <div class="bday-step" id="stepTravel">
+          <div class="bday-choices" role="group" aria-label="How will this party travel?">
+            <button type="button" class="bday-choice" data-travel="here">View here</button>
+            <button type="button" class="bday-choice" data-travel="email">Send by email</button>
+            <button type="button" class="bday-choice" data-travel="text">Send by text message</button>
+          </div>
+        </div>
+
+        <div class="bday-step" id="stepName" hidden>
+          <label class="bday-label" for="kidName">The birthday kid's first name</label>
+          <input class="bday-input" id="kidName" type="text" autocomplete="off" maxlength="24" placeholder="Their name">
+          <button type="button" class="bday-next" id="nameNext">Next</button>
+          <p class="bday-warn" id="nameWarn" hidden>Give me a name to put on the party.</p>
+        </div>
+
+        <div class="bday-step" id="stepAge" hidden>
+          <span class="bday-label" id="ageLabel">How old are they turning?</span>
+          <div class="bday-stepper" role="group" aria-labelledby="ageLabel">
+            <button type="button" class="bday-step-btn" id="ageDown" aria-label="One year younger">−</button>
+            <span class="bday-age" id="ageValue" aria-live="polite">7</span>
+            <button type="button" class="bday-step-btn" id="ageUp" aria-label="One year older">+</button>
+          </div>
+          <button type="button" class="bday-make" id="makeParty">Make the party</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The party: built whole from its code. -->
+    <section id="party" class="bday-party" aria-label="The birthday party" hidden>
+      <div id="bunting" class="bday-bunting" aria-hidden="true"></div>
+      <h1 class="bday-headline" id="headline">Happy Birthday, <span id="partyName"></span>!</h1>
+      <p class="bday-sub"><span class="bday-age-badge" id="ageBadge"></span> <span id="themeLine"></span></p>
+
+      <div class="bday-stage" id="partyStage">
+        <div id="partyHost" class="bday-host bday-host-roam" role="img" aria-label="The Birthday Spark, the party host, wearing a party hat"></div>
+        <svg id="cakeSvg" class="bday-cake" viewBox="0 0 360 250" role="group" aria-label="The birthday cake and its candles"></svg>
+        <p class="bday-speech"><span class="bday-speech-name">The Birthday Spark</span><span id="partySpeech" aria-live="polite"></span></p>
+      </div>
+
+      <p class="bday-counter" id="candleCounter" aria-live="polite"></p>
+      <p class="bday-row">
+        <button type="button" class="bday-toggle" id="soundToggle" aria-pressed="false">Sound: off</button>
+      </p>
+      <p class="bday-note">Tap each candle to blow it out. Get them all, then make a wish.</p>
+
+      <div id="games" class="bday-games"></div>
+
+      <div id="wishPanel" class="bday-wish" hidden>
+        <p class="bday-wish-line" id="wishLine"></p>
+        <button type="button" class="bday-make" id="wishButton">Make my wish</button>
+        <p class="bday-wish-done" id="wishDone" hidden></p>
+        <button type="button" class="bday-next" id="relightButton" hidden>Light the candles again</button>
+      </div>
+
+      <div class="bday-send">
+        <h2 class="bday-send-title">Send this party</h2>
+        <p class="bday-note">The link is the party. It carries the name and the age in the open, like a paper invitation, and nothing is stored anywhere.</p>
+        <p class="bday-link-line"><span id="partyLinkText" class="bday-link-text"></span></p>
+        <p class="bday-row">
+          <button type="button" class="bday-choice" id="copyLink">Copy the link</button>
+          <a class="bday-choice" id="mailLink" href="#">Send by email</a>
+          <a class="bday-choice" id="textLink" href="#">Send by text</a>
+        </p>
+        <p class="bday-row"><a class="bday-text-link" href="birthday.html">Make another party</a></p>
+      </div>
+    </section>
+
+    <!-- A damaged link gets a kind word and the maker. -->
+    <section id="badCode" class="bday-bad" aria-label="That link could not be read" hidden>
+      <h1 class="bday-headline">That party link could not be read</h1>
+      <p class="bday-note">Links get chewed in messages sometimes. Nothing was lost, because nothing is stored: the party lives in its link. Ask whoever sent it to send it once more, or make a fresh party here.</p>
+      <p class="bday-row"><a class="bday-choice" href="birthday.html">Make a birthday party</a></p>
+    </section>
+  </main>
+
+  <footer class="bday-foot">
+    <p>A party from the <a href="index.html">Codex of Reality</a>. The Birthday Spark is the host here, a Spark of its own, never anyone's own Spark.</p>
+  </footer>
+
+  <div class="bday-confetti" id="confettiBox" aria-hidden="true"></div>
+  <div class="bday-balloons-up" id="balloonsUpBox" aria-hidden="true"></div>
+</body>
+</html>
