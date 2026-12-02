@@ -181,11 +181,11 @@ test("the Library says plainly that captions are not yet available", () => {
 });
 
 test("the vision trailer headlines as a FEATURE — never an episode, never in the spine (F4)", () => {
-  assert.ok(page.includes("codex-vision-trailer-v2.mp4"), "the trailer film is placed");
-  assert.ok(page.includes('poster="assets/media/codex-vision-trailer-v2-poster.webp"'), "poster-first");
+  assert.ok(page.includes("codex-vision-trailer-v3.mp4"), "the trailer film is placed");
+  assert.ok(page.includes('poster="assets/media/codex-vision-trailer-v3-poster.webp"'), "poster-first");
   assert.ok(page.includes('preload="none"'), "lazy by the house pattern");
-  assert.ok(fs.existsSync(path.join(docsRoot, "assets/media/codex-vision-trailer-v2.mp4")), "the film file stands in the repo");
-  assert.ok(fs.existsSync(path.join(docsRoot, "assets/media/codex-vision-trailer-v2-poster.webp")), "the poster stands in the repo");
+  assert.ok(fs.existsSync(path.join(docsRoot, "assets/media/codex-vision-trailer-v3.mp4")), "the film file stands in the repo");
+  assert.ok(fs.existsSync(path.join(docsRoot, "assets/media/codex-vision-trailer-v3-poster.webp")), "the poster stands in the repo");
   assert.ok(!JSON.stringify(story).includes("codex-vision-trailer"), "the trailer is nowhere in the spine");
   const feature = page.slice(page.indexOf("library-feature"), page.indexOf('id="continue"'));
   assert.ok(!feature.includes("data-story-slot"), "the feature is never wired as an episode");
