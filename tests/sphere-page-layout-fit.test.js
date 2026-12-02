@@ -115,8 +115,10 @@ test("the changed files ride fresh stamps", () => {
   const layer = read("docs/assets/js/sphere-companion-layer.js");
   assert.ok(page.includes("sphere-companion-layer.js?v=20261127-2"), "the companion layer's stamp moved");
   assert.ok(page.includes("sphere-armillary.css?v=20261127-6-fitfix"), "the frame sheet's stamp moved");
-  assert.ok(layer.includes("sphere-evolution-opening.css?v=20261127-2"), "the opening sheet's stamp moved");
-  assert.ok(layer.includes("sphere-evolution-opening.js?v=20261127-2"), "the opening's stamp moved");
+  /* Part D: the opening no longer loads on a visit — its
+   * staged form rides the lazy history loader, freshly stamped */
+  assert.ok(layer.includes("sphere-evolution-opening.css?v=20261202-staged"), "the staged history sheet's stamp stands in the lazy loader");
+  assert.ok(layer.includes("sphere-evolution-opening.js?v=20261202-staged"), "the staged history's stamp stands in the lazy loader");
 });
 
 test("the caption folds slimmer at phone widths, words whole", () => {
