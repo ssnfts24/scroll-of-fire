@@ -1228,7 +1228,10 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ padding-top:.6r
 .shop-spark-caption{
   display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
 }
-[data-story-slot] .story-episode video{ max-height:150px; width:100%; object-fit:cover; }
+/* Dec 1, 2026: this film was forced into a 150px strip with
+   object-fit:cover — a 1285x150 slice (8.6:1) of a 16:9 film on a
+   tablet sideways. Now a true 16:9 player, never cropped. */
+[data-story-slot] .story-episode video{ width:100%; height:auto; object-fit:contain; }
 
 /* Compact round 4 — catalogue rows stack name over band. */
 .catalogue-list{

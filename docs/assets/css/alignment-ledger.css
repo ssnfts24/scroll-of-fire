@@ -136,6 +136,16 @@
   border-collapse: collapse;
   font-size: 0.875rem;
   margin: 0;
+  /* Dec 1, 2026: fixed layout — the columns' longest entries set a
+     minimum wider than a phone screen (+35px sideways scroll). */
+  table-layout: fixed;
+}
+
+.al-recurrence-table th,
+.al-recurrence-table td,
+.al-historical-table th,
+.al-historical-table td {
+  overflow-wrap: break-word;
 }
 
 .al-recurrence-table caption,

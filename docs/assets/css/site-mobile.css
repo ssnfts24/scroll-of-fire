@@ -6,7 +6,11 @@
  * the whole site should feel right on a phone. It is a floor, not
  * a redesign — every rule lives inside the small-screen media
  * query below, so the desktop site is byte-for-byte the site it
- * was, and no page's own design is overridden beyond these lines:
+ * was, and no page's own design is overridden beyond these lines.
+ * One named exception stands at the end of this file (Dec 1,
+ * 2026): the video fit rules, scoped to short landscape
+ * screens — a sideways tablet is wider than 700px yet shorter
+ * than a desktop, and its width-sized videos outgrew it:
  *
  *   - text the phone does not rescale on its own authority;
  *   - nothing wider than the screen (no sideways scroll);
@@ -103,5 +107,29 @@
     @view-transition {
       navigation: auto;
     }
+  }
+}
+
+/*
+ * Videos fit the sideways screen — Dec 1, 2026. Every film is
+ * 16:9 and was sized by width alone, so turned sideways the
+ * player outgrew the short screen (measured: 99 of 107 videos
+ * taller than a phone-landscape screen; the biggest tablet
+ * player took 93% of its height, controls below the fold).
+ * Two rules: the picture is never distorted (contain, never
+ * fill), and in a short landscape screen the player's height
+ * is capped so the whole player fits, travel bar included.
+ * Deliberately outside the small-screen query above: a tablet
+ * sideways is wider than 700px and needs this most. Tall
+ * screens are untouched.
+ */
+video {
+  object-fit: contain;
+}
+
+@media (orientation: landscape) and (max-height: 880px) {
+  video {
+    max-height: calc(100vh - 9rem);
+    max-height: calc(100dvh - 9rem);
   }
 }

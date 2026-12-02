@@ -430,6 +430,10 @@ h3 {
 
 /* ---- Card base visual + depth & hover lift ---- */
 .card {
+  /* Dec 1, 2026: a card may shrink below its widest line — without
+     this, one wide line stretched the whole page sideways on
+     phones (guide.html, +37px). Wide content wraps/scrolls inside. */
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: var(--radius-md, 24px);
   padding: clamp(1.1rem, 3vw, 1.6rem);
@@ -473,6 +477,11 @@ h3 {
   gap: 1rem;
   grid-template-columns: 1fr 1fr;
   align-items: start;
+}
+
+/* Dec 1, 2026: split children may shrink below their widest line. */
+.split > * {
+  min-width: 0;
 }
 
 @media (max-width: 760px) {

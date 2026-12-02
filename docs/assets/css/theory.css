@@ -624,6 +624,13 @@ body[data-reading-mode] ::selection {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+/* Dec 1, 2026: a symbol eyebrow can hold one unbreakable 420px
+   formula run before typesetting; it widened the page on phones
+   (notation.html, +57px). Let it break its longest run. */
+.theory-symbol-grid .eyebrow {
+  overflow-wrap: anywhere;
+}
+
 .card,
 .graph-card,
 .canon-card,
