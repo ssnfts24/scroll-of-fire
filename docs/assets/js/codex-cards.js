@@ -10,8 +10,9 @@
  * connection; trading by passport-style codes, keeper to keeper).
  *
  * This module is the data + rules core. It holds:
- *   - the card registry (the first 27 designs: 13 Moons, 8 Words,
- *     6 Kinds), every field derived from the record — Moon frequencies
+ *   - the card registry (40 designs: 13 Moons, 8 Words, 6 Kinds, and
+ *     the 13 Lands of the improved design, Nov 28, 2026), every field
+ *     derived from the record — Moon frequencies
  *     from PatternCalendarData, Word motifs from the studies, Kind
  *     frequencies by the paper's stated derivation — never invented;
  *   - the First Card class (a special instance derived deterministically
@@ -82,19 +83,19 @@
   // The Thirteen Moons, from PatternCalendarData (the calendar's own
   // record — tests pin this table against pattern-calendar-data.js).
   const MOONS = [
-    { idx: 1, name: "Seed Flame", element: "Fire", freq: 144, essence: "Beginning, ignition, first witness" },
-    { idx: 2, name: "Root Waters", element: "Water", freq: 432, essence: "Memory, cleansing, emotional ground" },
-    { idx: 3, name: "Breath Gate", element: "Air", freq: 369, essence: "Word, air, signal, exchange" },
-    { idx: 4, name: "Stone Witness", element: "Earth", freq: 174, essence: "Body, structure, faithful record" },
-    { idx: 5, name: "Living Word", element: "Aether", freq: 528, essence: "Speech, vow, creative command" },
-    { idx: 6, name: "Fire Trial", element: "Fire", freq: 417, essence: "Testing, courage, purification" },
-    { idx: 7, name: "Crown Balance", element: "Aether", freq: 963, essence: "Completion, justice, centered rule" },
-    { idx: 8, name: "Deep Mirror", element: "Water", freq: 396, essence: "Reflection, hidden pattern, inner waters" },
-    { idx: 9, name: "Return Path", element: "Earth", freq: 285, essence: "Restoration, repentance, spiral home" },
-    { idx: 10, name: "Builder’s Hand", element: "Earth", freq: 741, essence: "Craft, repair, stewardship" },
-    { idx: 11, name: "Star Remembrance", element: "Air", freq: 852, essence: "Inheritance, names, celestial memory" },
-    { idx: 12, name: "River of Signs", element: "Water", freq: 639, essence: "Movement, omens, living flow" },
-    { idx: 13, name: "Completion Seal", element: "Aether", freq: 111, essence: "Harvest, sealing, preparation for reset" }
+    { idx: 1, name: "Seed Flame", element: "Fire", freq: 144, essence: "Beginning, ignition, first witness", practice: "Start clean. Speak the first word. Mark the seed." },
+    { idx: 2, name: "Root Waters", element: "Water", freq: 432, essence: "Memory, cleansing, emotional ground", practice: "Cleanse memory. Listen to dreams. Watch emotional weather." },
+    { idx: 3, name: "Breath Gate", element: "Air", freq: 369, essence: "Word, air, signal, exchange", practice: "Guard speech. Track repeated words. Breathe before response." },
+    { idx: 4, name: "Stone Witness", element: "Earth", freq: 174, essence: "Body, structure, faithful record", practice: "Build structure. Repair the physical. Record what happened." },
+    { idx: 5, name: "Living Word", element: "Aether", freq: 528, essence: "Speech, vow, creative command", practice: "Speak with care. Create through ordered language." },
+    { idx: 6, name: "Fire Trial", element: "Fire", freq: 417, essence: "Testing, courage, purification", practice: "Let false things burn. Choose courage without rushing." },
+    { idx: 7, name: "Crown Balance", element: "Aether", freq: 963, essence: "Completion, justice, centered rule", practice: "Weigh the pattern. Balance mercy, truth, and consequence." },
+    { idx: 8, name: "Deep Mirror", element: "Water", freq: 396, essence: "Reflection, hidden pattern, inner waters", practice: "Look beneath the surface. Journal before judging." },
+    { idx: 9, name: "Return Path", element: "Earth", freq: 285, essence: "Restoration, repentance, spiral home", practice: "Correct course. Repair one broken loop." },
+    { idx: 10, name: "Builder’s Hand", element: "Earth", freq: 741, essence: "Craft, repair, stewardship", practice: "Build, fix, organize, and make the invisible useful." },
+    { idx: 11, name: "Star Remembrance", element: "Air", freq: 852, essence: "Inheritance, names, celestial memory", practice: "Remember names, lineage, signs, and the long story." },
+    { idx: 12, name: "River of Signs", element: "Water", freq: 639, essence: "Movement, omens, living flow", practice: "Track timing. Move with wisdom. Do not force the river." },
+    { idx: 13, name: "Completion Seal", element: "Aether", freq: 111, essence: "Harvest, sealing, preparation for reset", practice: "Close the loop. Harvest the lesson. Prepare the reset." }
   ];
 
   // The eight studied words, from their studies (Hebrew, transliteration,
@@ -190,6 +191,7 @@
         name: moon.name,
         sub: "Moon " + moon.idx + " of 13",
         essence: moon.essence,
+        practice: moon.practice,
         art: { palette: ELEMENT_PALETTES[moon.element], motif: "moon-" + moon.idx, hue: null },
         home: { page: "moons.html", act: "witness-day", moon: moon.idx },
         rarity: "moon-window",
@@ -259,18 +261,147 @@
       });
     }
 
+    // The thirteen Lands (improved design §2): the world's own lands,
+    // from world-lands.js — id, name, character, colour and door are
+    // that register's values, value for value (the grounding tests
+    // pin them). Derivations, as the paper prints them: home Moon
+    // from the land's character against the Moon's essence; element
+    // and hum from the home Moon; a Voice land carries its Moon's
+    // resonance whole, a Ground land its Moon's resonance minus one
+    // (floor 0); a Voice land — and only a Voice land — may sit in
+    // the Word's seat of its home Moon's triad, giving the five
+    // Word-less Moons (6, 7, 10, 12, 13) their missing voice.
+    const LANDS = [
+      { id: "land-gate", land: "gate", homeMoon: 1, role: "ground", act: "come-through-again" },
+      { id: "land-desk", land: "desk", homeMoon: 2, role: "ground", act: "bring-your-days" },
+      { id: "land-word-hoard", land: "word-hoard", homeMoon: 3, role: "ground", act: "fill-the-hoard" },
+      { id: "land-registry", land: "registry", homeMoon: 4, role: "ground", act: "read-the-book" },
+      { id: "land-practice-yard", land: "practice-yard", homeMoon: 5, role: "ground", act: "do-a-practice" },
+      { id: "land-proving-grounds", land: "proving-grounds", homeMoon: 6, role: "voice", act: "weigh-a-claim" },
+      { id: "land-wheel", land: "wheel", homeMoon: 7, role: "voice", act: "see-the-year-whole" },
+      { id: "land-sound-observatory", land: "sound-observatory", homeMoon: 8, role: "ground", act: "listen-at-the-observatory" },
+      { id: "land-clearing", land: "clearing", homeMoon: 9, role: "ground", act: "stand-at-home" },
+      { id: "land-roundhouse", land: "roundhouse", homeMoon: 10, role: "voice", act: "try-at-the-roundhouse" },
+      { id: "land-lore-halls", land: "lore-halls", homeMoon: 11, role: "ground", act: "walk-the-halls" },
+      { id: "land-garden", land: "garden", homeMoon: 12, role: "voice", act: "tend-the-garden" },
+      { id: "land-high-library", land: "high-library", homeMoon: 13, role: "voice", act: "climb-to-the-library" }
+    ];
+    // The register's own values for those lands (world-lands.js,
+    // generated from the site catalog; the tests pin equality).
+    const LAND_RECORD = {
+      "gate": { name: "The World Gate", color: "#d8cfc0", door: "index.html", character: "The gate where the road appears — the whole world as a raised relief on the Atlas Room's long table, under today's sky." },
+      "desk": { name: "The Desk at the Crossroads", color: "#c9a35f", door: "witness.html", character: "A crossroads where five roads meet: one desk, one lantern, two books — the tale and the account." },
+      "word-hoard": { name: "The Word-Hoard", color: "#9a86c8", door: "glossary.html", character: "A hoard-room of drawers and labelled shelves, where words are kept like seeds." },
+      "registry": { name: "The Registry & Storehouse", color: "#8f8578", door: "shop.html", character: "A registry stall and a storehouse: made things entered in the book before they are offered, sealed packages on shelves." },
+      "practice-yard": { name: "The Practice Yard", color: "#c8b45f", door: "practices.html", character: "An open yard for small things done daily, by hand — try first, then the reveal." },
+      "proving-grounds": { name: "The Proving Grounds", color: "#b87d5a", door: "claims-atlas.html", character: "An open ground where claims are brought and weighed, their grades hung where all can see." },
+      "wheel": { name: "The Wheel", color: "#b8c4ce", door: "moons.html", character: "A hill crowned with thirteen standing stones — the year seen whole. From the Wheel, look up: the Sphere turns above it." },
+      "sound-observatory": { name: "The Sound Observatory", color: "#5f9ea8", door: "systems/frequencies.html", character: "A small round listening room on its own rise — the world's smallest land." },
+      "clearing": { name: "The Clearing", color: "#7fae5c", door: "companions.html", character: "A wooded clearing at the road's beginning, where the Sparks live — and where your own Spark's home stands." },
+      "roundhouse": { name: "The Roundhouse", color: "#a85f5f", door: "hub.html", character: "A working roundhouse and workshop yard — nothing believed until it has been tried." },
+      "lore-halls": { name: "The Lore Halls", color: "#8a6f4d", door: "scroll/index.html", character: "Shelved halls that go deep — lamplight, bound pages, and the oldest rooms of the house. The halls are the doorway; the text inside stays a reading room." },
+      "garden": { name: "The Garden of Thirteen Beds", color: "#a8b45a", door: "garden.html", character: "Thirteen raised beds in a walled garden, one waking per moon, planted from the real farm record." },
+      "high-library": { name: "The High Library", color: "#7d94b8", door: "theory.html", character: "A high library on the far hill: the pattern under the road, kept on boards and in tall shelves." }
+    };
+
+    for (const land of LANDS) {
+      const rec = LAND_RECORD[land.land];
+      const moon = MOONS[land.homeMoon - 1];
+      const moonRes = resonanceForHz(moon.freq);
+      cards.push({
+        id: land.id,
+        set: "lands",
+        name: rec.name,
+        sub: "The Lands · under Moon " + land.homeMoon + " · " + moon.name,
+        essence: rec.character,
+        art: { palette: [ELEMENT_PALETTES[moon.element][0], rec.color], motif: "land-" + land.land, hue: null, landColor: rec.color },
+        home: { page: rec.door, act: land.act, moon: land.homeMoon },
+        rarity: "common",
+        edition: { ...EDITION },
+        element: moon.element,
+        hum: { hz: moon.freq, derivedFrom: "moon-" + String(moon.idx).padStart(2, "0") },
+        moonAffinity: [land.homeMoon],
+        resonance: land.role === "voice" ? moonRes : Math.max(moonRes - 1, 0),
+        retune: { by: ["element:" + moon.element, "moon:" + land.homeMoon] },
+        playCost: { light: 1 },
+        gameRole: land.role,
+        voiceFor: land.role === "voice" ? land.homeMoon : null,
+        tradable: true,
+        seedVariant: false,
+        land: { id: land.land, color: rec.color, door: rec.door }
+      });
+    }
+
+    // Painted art (the face upgrade, Dec 1, 2026): where a card
+    // carries a painted scene — generated from its own data in
+    // the tarot's black-and-gold family — the registry names the
+    // asset, and every renderer (the album face today, the print
+    // generator by the same field) seats the painting in the art
+    // window. Cards without a painting yet keep the drawn-by-rule
+    // art as their fallback — never as a pretence of the painting.
+    const PAINTED_ART = {
+      "moon-01": "assets/img/cards/moon-01.jpg",
+      "moon-02": "assets/img/cards/moon-02.jpg",
+      "moon-03": "assets/img/cards/moon-03.jpg",
+      "moon-04": "assets/img/cards/moon-04.jpg",
+      "moon-05": "assets/img/cards/moon-05.jpg",
+      "moon-06": "assets/img/cards/moon-06.jpg",
+      "moon-07": "assets/img/cards/moon-07.jpg",
+      "moon-08": "assets/img/cards/moon-08.jpg",
+      "moon-09": "assets/img/cards/moon-09.jpg",
+      "moon-10": "assets/img/cards/moon-10.jpg",
+      "moon-11": "assets/img/cards/moon-11.jpg",
+      "moon-12": "assets/img/cards/moon-12.jpg",
+      "moon-13": "assets/img/cards/moon-13.jpg",
+      "word-or": "assets/img/cards/word-or.jpg",
+      "word-adam": "assets/img/cards/word-adam.jpg",
+      "word-adamah": "assets/img/cards/word-adamah.jpg",
+      "word-enosh": "assets/img/cards/word-enosh.jpg",
+      "word-ruach": "assets/img/cards/word-ruach.jpg",
+      "word-nephesh": "assets/img/cards/word-nephesh.jpg",
+      "word-shem": "assets/img/cards/word-shem.jpg",
+      "word-davar": "assets/img/cards/word-davar.jpg",
+      "kind-fire": "assets/img/cards/kind-fire.jpg",
+      "kind-water": "assets/img/cards/kind-water.jpg",
+      "kind-shadow": "assets/img/cards/kind-shadow.jpg",
+      "kind-air": "assets/img/cards/kind-air.jpg",
+      "kind-earth": "assets/img/cards/kind-earth.jpg",
+      "kind-light": "assets/img/cards/kind-light.jpg",
+      "land-gate": "assets/img/cards/land-gate.jpg",
+      "land-desk": "assets/img/cards/land-desk.jpg",
+      "land-word-hoard": "assets/img/cards/land-word-hoard.jpg",
+      "land-registry": "assets/img/cards/land-registry.jpg",
+      "land-practice-yard": "assets/img/cards/land-practice-yard.jpg",
+      "land-proving-grounds": "assets/img/cards/land-proving-grounds.jpg",
+      "land-wheel": "assets/img/cards/land-wheel.jpg",
+      "land-sound-observatory": "assets/img/cards/land-sound-observatory.jpg",
+      "land-clearing": "assets/img/cards/land-clearing.jpg",
+      "land-roundhouse": "assets/img/cards/land-roundhouse.jpg",
+      "land-lore-halls": "assets/img/cards/land-lore-halls.jpg",
+      "land-garden": "assets/img/cards/land-garden.jpg",
+      "land-high-library": "assets/img/cards/land-high-library.jpg"
+    };
+    for (const c of cards) c.art.image = PAINTED_ART[c.id] || null;
+
     // Harmony keys, computed from the kindred + home-Moon tables (§5.2):
     // a Moon duets with its kindred Kinds and triads with its home Word;
     // a Word triads with its home Moon and that Moon's kindred Kinds;
     // a Kind duets with its kindred Moons and triads with their words.
     const byId = new Map(cards.map((c) => [c.id, c]));
     const homeWordByMoon = new Map(WORDS.map((w) => [w.homeMoon, "word-" + w.slug]));
+    const landsByMoon = new Map();
+    for (const c of cards) {
+      if (c.set !== "lands") continue;
+      if (!landsByMoon.has(c.moonAffinity[0])) landsByMoon.set(c.moonAffinity[0], []);
+      landsByMoon.get(c.moonAffinity[0]).push(c.id);
+    }
     for (const card of cards) {
       const keys = new Set();
       if (card.set === "moons") {
         const moon = MOONS[card.moonAffinity[0] - 1];
         for (const k of KINDRED[moon.element]) keys.add("kind-" + k);
         if (homeWordByMoon.has(moon.idx)) keys.add(homeWordByMoon.get(moon.idx));
+        for (const landId of landsByMoon.get(moon.idx) || []) keys.add(landId);
       } else if (card.set === "words") {
         const moonIdx = card.moonAffinity[0];
         keys.add("moon-" + String(moonIdx).padStart(2, "0"));
@@ -279,7 +410,13 @@
         for (const m of card.moonAffinity) {
           keys.add("moon-" + String(m).padStart(2, "0"));
           if (homeWordByMoon.has(m)) keys.add(homeWordByMoon.get(m));
+          for (const landId of landsByMoon.get(m) || []) keys.add(landId);
         }
+      } else if (card.set === "lands") {
+        // A Land duets with its home Moon and with its element's
+        // Kinds — the Moon rule and the Kind rule in one card.
+        keys.add("moon-" + String(card.moonAffinity[0]).padStart(2, "0"));
+        for (const k of KINDRED[card.element]) keys.add("kind-" + k);
       }
       card.harmonyKeys = [...keys].filter((id) => byId.has(id)).sort();
     }
@@ -298,10 +435,54 @@
   // one of its kindred Kinds — mechanically, each names the other two
   // among its harmony keys (design §5.2; the tests prove every triad
   // the table names actually closes).
+  // A triad closes when the three cards are a Moon, its seat, and
+  // one of its kindred Kinds — mechanically, each names the other two
+  // among its harmony keys (design §5.2; the tests prove every triad
+  // the table names actually closes). The seat is the Moon's home
+  // Word — or, for the five Moons that hold no Word, that Moon's
+  // Voice land, and only a Voice land (improved design §2).
+  function seatForMoon(moonIdx) {
+    const word = WORDS.find((w) => w.homeMoon === moonIdx);
+    if (word) return "word-" + word.slug;
+    const voice = REGISTRY.find((c) => c.set === "lands" && c.gameRole === "voice" && c.voiceFor === moonIdx);
+    return voice ? voice.id : null;
+  }
+
+  // The Asking's vocabulary (the physical deck's game, Dec 1,
+  // 2026): a Moon's Voice is its seat card — its Word, or, for the
+  // five Word-less Moons, its Voice Land — named the way a player
+  // asks for it ("Do you hold the Voice of Moon 8, enosh?"). A
+  // Moon's Sounds are the Kinds kindred to its element, and its
+  // own Ground Land when it has one. The game face names both in
+  // words, so the deck's map reads off the card itself; the print
+  // face is generated from this same function.
+  function voiceAndSoundsForMoon(moonIdx) {
+    const moon = MOONS[moonIdx - 1];
+    if (!moon) return null;
+    const voiceId = seatForMoon(moonIdx);
+    const voiceCard = voiceId ? cardById(voiceId) : null;
+    const voiceName = voiceCard
+      ? (voiceCard.set === "words" ? voiceCard.word.translit : voiceCard.name)
+      : null;
+    const soundIds = [];
+    const soundNames = [];
+    for (const k of KINDRED[moon.element] || []) {
+      const kind = KINDS.find((x) => x.id === k);
+      soundIds.push("kind-" + k);
+      if (kind) soundNames.push(kind.name);
+    }
+    const ground = REGISTRY.find((c) => c.set === "lands" && c.gameRole === "ground" && c.moonAffinity[0] === moonIdx);
+    if (ground) { soundIds.push(ground.id); soundNames.push(ground.name); }
+    return { voiceId, voiceName, soundIds, soundNames };
+  }
+
   function triadCloses(moonId, wordId, kindId) {
     const moon = cardById(moonId), word = cardById(wordId), kind = cardById(kindId);
     if (!moon || !word || !kind) return false;
-    if (moon.set !== "moons" || word.set !== "words" || kind.set !== "kinds") return false;
+    if (moon.set !== "moons" || kind.set !== "kinds") return false;
+    const seatOk = word.set === "words"
+      || (word.set === "lands" && word.gameRole === "voice" && word.voiceFor === moon.moonAffinity[0]);
+    if (!seatOk) return false;
     return moon.harmonyKeys.includes(wordId) && moon.harmonyKeys.includes(kindId)
       && word.harmonyKeys.includes(moonId) && word.harmonyKeys.includes(kindId)
       && kind.harmonyKeys.includes(moonId) && kind.harmonyKeys.includes(wordId);
@@ -313,6 +494,14 @@
       const moonId = "moon-" + String(word.homeMoon).padStart(2, "0");
       for (const k of KINDRED[MOONS[word.homeMoon - 1].element]) {
         out.push({ moon: moonId, word: "word-" + word.slug, kind: "kind-" + k });
+      }
+    }
+    // The Voice triads: the five Word-less Moons, seated by their lands.
+    for (const land of REGISTRY) {
+      if (land.set !== "lands" || land.gameRole !== "voice") continue;
+      const moonId = "moon-" + String(land.voiceFor).padStart(2, "0");
+      for (const k of KINDRED[MOONS[land.voiceFor - 1].element]) {
+        out.push({ moon: moonId, word: land.id, kind: "kind-" + k, voice: true });
       }
     }
     return out;
@@ -388,7 +577,7 @@
   }
 
   function emptyCollection() {
-    return { counter: 0, copies: {}, byDesign: {}, firstSeedPinned: null, firstCardAck: false, declined: {} };
+    return { counter: 0, copies: {}, byDesign: {}, copiesByDesign: {}, firstSeedPinned: null, firstCardAck: false, declined: {} };
   }
 
   // Storage is injected: anything with getItem/setItem (localStorage or
@@ -401,13 +590,55 @@
         if (!raw) return emptyCollection();
         const data = JSON.parse(raw);
         if (!data || typeof data !== "object" || !data.copies) return emptyCollection();
-        return Object.assign(emptyCollection(), data);
+        return reindex(Object.assign(emptyCollection(), data));
       } catch {
         return emptyCollection();
       }
     }
     function save(data) {
       try { storage.setItem(key, JSON.stringify(data)); } catch { /* the album rests */ }
+    }
+
+    // Copies, by design (improved design §4): a design may stand in
+    // more than one copy, separated by season. copiesByDesign lists
+    // a design's instances in find order; byDesign keeps pointing at
+    // the first HELD copy (or the first copy, when all have moved
+    // on) so every standing reader — the album tile, the match
+    // trail, the Whole Record — reads the same copy it always did.
+    // Rebuilt from the copies themselves on every load: a save from
+    // before seasons existed migrates losslessly, nothing renamed,
+    // nothing dropped.
+    function reindex(data) {
+      const grouped = {};
+      for (const copy of Object.values(data.copies)) {
+        if (!copy || !copy.designId) continue;
+        (grouped[copy.designId] = grouped[copy.designId] || []).push(copy.instanceId);
+      }
+      data.copiesByDesign = grouped;
+      for (const designId of Object.keys(grouped)) {
+        const ids = grouped[designId];
+        const held = ids.find((id) => data.copies[id] && data.copies[id].state === "held");
+        data.byDesign[designId] = held || ids[0];
+      }
+      return data;
+    }
+
+    // Would collect() mint a new copy? A design mints again only
+    // when the find's season differs from every existing copy's —
+    // you cannot farm copies faster than the year turns. Earned-only
+    // designs (the Kinds) never duplicate, by class. Where the
+    // calendar does not speak (no season key), the standing
+    // one-copy behaviour holds exactly.
+    function wouldMint(data, design, cycleKey) {
+      if (!design) return false;
+      const ids = (data.copiesByDesign || {})[design.id] || [];
+      if (!ids.length) return true;
+      if (design.rarity === "earned-only") return false;
+      if (!cycleKey) return false;
+      return !ids.some((id) => {
+        const copy = data.copies[id];
+        return copy && copy.lineage && copy.lineage.found && copy.lineage.found.cycle === cycleKey;
+      });
     }
 
     function lineageHead(instanceId, found, keepers) {
@@ -417,17 +648,28 @@
     return {
       keeperKey,
       load,
-      // Find a card: one copy per design (design §4). Collecting an
-      // already-held design returns the existing copy — never a
-      // duplicate. Traded-away copies stay as tombstones and are NOT
-      // silently re-minted by a repeat find of the same design in this
-      // slice (a design found again after parting is the trade
-      // protocol's chapter, not the find flow's).
+      // Find a card (improved design §4 — the season rule replaces
+      // the first slice's one-copy law): collecting a design whose
+      // season you already hold returns that copy; a find in a new
+      // season mints a new copy with its own lineage. Traded-away
+      // copies stay as tombstones and are NOT silently re-minted by
+      // a repeat find in the same season — a season's copy is of
+      // that season, and the next year turns.
       collect(designId, found) {
         const design = cardById(designId);
         if (!design) return null;
         const data = load();
-        if (data.byDesign[designId]) {
+        const cycleKey = found && typeof found.cycle === "string" && found.cycle ? found.cycle : null;
+        if (!wouldMint(data, design, cycleKey)) {
+          if (cycleKey) {
+            const ids = (data.copiesByDesign || {})[designId] || [];
+            const sameSeason = ids
+              .map((id) => data.copies[id])
+              .filter((c) => c && c.lineage && c.lineage.found && c.lineage.found.cycle === cycleKey);
+            const heldSame = sameSeason.find((c) => c.state === "held");
+            if (heldSame) return heldSame;
+            if (sameSeason.length) return sameSeason[0];
+          }
           return data.copies[data.byDesign[designId]] || null;
         }
         data.counter += 1;
@@ -435,7 +677,8 @@
         const foundRecord = {
           patternDay: found && Number.isInteger(found.patternDay) ? found.patternDay : null,
           moon: found && Number.isInteger(found.moon) ? found.moon : (design.home.moon || null),
-          via: found && found.via ? String(found.via) : design.home.act
+          via: found && found.via ? String(found.via) : design.home.act,
+          cycle: cycleKey
         };
         const copy = {
           designId,
@@ -450,9 +693,22 @@
           }
         };
         data.copies[instanceId] = copy;
-        data.byDesign[designId] = instanceId;
+        reindex(data);
         save(data);
         return copy;
+      },
+      // Every copy of a design, in find order (held and tombstoned).
+      copiesFor(designId) {
+        const data = load();
+        return ((data.copiesByDesign || {})[designId] || [])
+          .map((id) => data.copies[id])
+          .filter(Boolean);
+      },
+      // True when a find in this season would mint a new copy.
+      canCollect(designId, cycleKey) {
+        const design = cardById(designId);
+        if (!design) return false;
+        return wouldMint(load(), design, typeof cycleKey === "string" && cycleKey ? cycleKey : null);
       },
       // A recorded transfer event (the local model of the trade
       // protocol's outcome): the chain extends, the head-hash changes,
@@ -467,6 +723,7 @@
         copy.lineage.headHash = lineageHead(copy.instanceId, copy.lineage.found, copy.lineage.keepers);
         copy.state = "traded-away";
         copy.partedDay = null; // stamped by the layer with the real Pattern Day when known
+        reindex(data);
         save(data);
         return copy;
       },
@@ -576,10 +833,16 @@
     return 0;
   }
 
+  // M3 (improved design §3): the sky hears intervals. A frequency
+  // card's sky-step is its consonance class against the sky's
+  // current root — the registry's hums carry {hz}, never a `type`
+  // field, so the old test fell through to the printed resonance
+  // for every card and the sky turned at one deaf rate. Word cards
+  // keep their letter class.
   function intervalClass(card, moonIndex) {
     const root = MOONS[moonIndex - 1];
     if (!root) return 0;
-    if (card.hum && card.hum.type === "frequency") return consonanceClass(card.hum.hz, root.freq);
+    if (card.hum && typeof card.hum.hz === "number") return consonanceClass(card.hum.hz, root.freq);
     return card.resonance; // word motifs contribute their letter class
   }
 
@@ -606,6 +869,9 @@
     if (card.set === "moons") return card.moonAffinity[0] === moonIndex || card.element === moon.element;
     if (card.set === "kinds") return (KINDRED[moon.element] || []).includes(card.kind.id);
     if (card.set === "words") return card.moonAffinity[0] === moonIndex;
+    // A Land harmonizes under its home Moon or any Moon sharing its
+    // element — the Moon rule and the Kind rule in one card.
+    if (card.set === "lands") return card.moonAffinity[0] === moonIndex || card.element === moon.element;
     return false;
   }
 
@@ -626,13 +892,20 @@
   // the keeper's own instances by design id (deck rules, design §5.7):
   // at most DECK_MAX, one entry per instance held. affinity:
   // { a: kindId, b: kindId } — each keeper's Spark kind.
-  function deriveMatch(code, collA, collB, affinity) {
+  // opts.band (M5): an optional [low, high] target band — the solo
+  // table steps its band with the Pattern Year. Without it the
+  // standing 6–11 behaviour holds exactly (same seed draws, same
+  // order), so every standing pin stands.
+  function deriveMatch(code, collA, collB, affinity, opts) {
     const parsed = parseMatchCode(code);
     if (!parsed) return null;
     if (collA.length > DECK_MAX || collB.length > DECK_MAX) return null;
     const rand = mulberry32(hashString("match-state:" + code.toUpperCase()));
     const fieldMoon = 1 + Math.floor(rand() * 13);
-    const targetResonance = 6 + Math.floor(rand() * 6);
+    const band = opts && Array.isArray(opts.band) && opts.band.length === 2 ? opts.band : null;
+    const targetResonance = band
+      ? band[0] + Math.floor(rand() * (band[1] - band[0] + 1))
+      : 6 + Math.floor(rand() * 6);
     function deal(ids) {
       // A deck derives from the sorted set, so the order a keeper's
       // album happens to list copies in can never change the match.
@@ -687,6 +960,64 @@
     }
   }
 
+  // Field consonance (M4, improved design §3): two cards standing
+  // in one field are consonant when their hums answer each other —
+  // two frequency hums at consonance class ≥ 2 against each other,
+  // or a Word beside a card of its home Moon. The First Card stands
+  // in its Spark's kind.
+  function fieldCardFor(state, side, id) {
+    if (id === "first-card") {
+      const kindId = state.affinity && state.affinity[side];
+      return kindId ? cardById("kind-" + kindId) : null;
+    }
+    return cardById(id);
+  }
+
+  function consonantPair(a, b) {
+    if (!a || !b) return false;
+    if (a.hum && typeof a.hum.hz === "number" && b.hum && typeof b.hum.hz === "number") {
+      return consonanceClass(a.hum.hz, b.hum.hz) >= 2;
+    }
+    const word = a.set === "words" ? a : (b.set === "words" ? b : null);
+    if (word) {
+      const other = word === a ? b : a;
+      return other.set !== "words" && (other.moonAffinity || []).includes(word.moonAffinity[0]);
+    }
+    return false;
+  }
+
+  // The field partner a card would sound beside, if any — the M4
+  // lift, readable before the play is committed. The Table's
+  // preview and the Tuner's ear both read it here; nothing
+  // re-derives it downstream.
+  function fieldConsonance(state, side, cardId) {
+    const card = cardById(cardId);
+    if (!card || !state || !state.fields) return null;
+    for (const id of state.fields[side] || []) {
+      if (consonantPair(card, fieldCardFor(state, side, id))) return id;
+    }
+    return null;
+  }
+
+  // What a plain sound of this card would score right now — the
+  // note itself: printed resonance, the Spark-kind affinity, the
+  // Call's double, the field's consonance +1. Duets and triads
+  // answer on top of this and are not promised here.
+  function soundingPreview(state, side, cardId, callMoon) {
+    const card = cardById(cardId);
+    if (!card || !state) return null;
+    if (!harmonizesWith(card, effectiveMoon(state))) {
+      return { harmonizes: false, gained: 0, consonanceWith: null };
+    }
+    let gained = card.resonance;
+    if (card.set === "kinds" && state.affinity && state.affinity[side]
+      && card.kind.id === state.affinity[side]) gained += 1;
+    if (callMoon && card.moonAffinity[0] === callMoon) gained *= 2;
+    const partner = fieldConsonance(state, side, cardId);
+    if (partner) gained += 1;
+    return { harmonizes: true, gained, consonanceWith: partner };
+  }
+
   // Apply one play, §7.2 style: the acting side presents the hash of
   // the state it holds; if the hashes differ, the move is refused
   // whole — play stops honestly rather than drifting.
@@ -696,22 +1027,62 @@
     const by = play.by;
     if (by !== "a" && by !== "b") return { ok: false, reason: "unknown-side" };
     if (state.turn !== by) return { ok: false, reason: "not-your-turn" };
-    if (state.light[by] <= 0) return { ok: false, reason: "no-light" };
+    // A side to move that cannot move ends the match where it
+    // stands: no light to sound with (every play costs one), or
+    // no card in hand, nothing left to draw, and the heart spent.
+    // The sky is scored as it stands — never a coin toss, never a
+    // deadlock. (The Table's settleIfSpent spoke this law first,
+    // one layer up; the strength harness found the deadlock it
+    // was covering, and the engine owns the law now.)
+    const cannotMove = state.light[by] <= 0
+      || (state.hands[by].length === 0 && state.decks[by].length === 0 && state.hearts[by].used);
+    if (cannotMove) {
+      const ended = JSON.parse(JSON.stringify(state));
+      ended.complete = true;
+      ended.winner = ended.resonanceBy.a === ended.resonanceBy.b ? "draw"
+        : (ended.resonanceBy.a > ended.resonanceBy.b ? "a" : "b");
+      return {
+        ok: true, state: ended, event: "ended-spent", gained: 0, triadMoon: null,
+        detail: { base: null, affinity: false, callDoubled: false, callMoon: null, heldAtRim: false, consonanceWith: null, duet: false, triadMoon: null }
+      };
+    }
 
     const next = JSON.parse(JSON.stringify(state));
     let gained = 0;
     let event = "played";
     let triadMoon = null;
+    // The play's accounts, named for the Table's log line: base
+    // resonance, the affinity lift, the Call's double, the field
+    // consonance partner (M4), the duet, the triad. Additive — the
+    // standing return shape stands.
+    const detail = {
+      base: null, affinity: false, callDoubled: false, callMoon: null, heldAtRim: false,
+      consonanceWith: null, duet: false, triadMoon: null
+    };
 
     function finish() {
       next.resonanceBy[by] += gained;
+      // The Call is answered, not obeyed: a called note swells the
+      // sky but cannot fill it. A pure called sound that would
+      // cross the rim rests one under it — the sky fills on a
+      // keeper's own sound: a plain note, a duet, a triad, or the
+      // heart. (The strength harness proved the burst line —
+      // double everything, close in two plays — dominant until
+      // the swell lost the right to close.)
+      if (detail.callDoubled && !detail.duet && !triadMoon
+        && next.resonanceBy[by] >= next.targetResonance) {
+        next.resonanceBy[by] = next.targetResonance - 1;
+        detail.heldAtRim = true;
+      }
       if (next.resonanceBy[by] >= next.targetResonance) {
         next.complete = true;
         next.winner = by;
       }
       next.turn = by === "a" ? "b" : "a";
-      // The incoming side draws back up to a hand of 3 from their deck.
-      while (next.hands[next.turn].length < 3 && next.decks[next.turn].length) {
+      // The incoming side draws back up to a hand of 4 (M7): a
+      // fuller hand is a fuller choice — the strength harness
+      // measures the difference.
+      while (next.hands[next.turn].length < 4 && next.decks[next.turn].length) {
         next.hands[next.turn].push(next.decks[next.turn].shift());
       }
       if (!next.complete
@@ -722,7 +1093,8 @@
         next.winner = next.resonanceBy.a === next.resonanceBy.b ? "draw"
           : (next.resonanceBy.a > next.resonanceBy.b ? "a" : "b");
       }
-      return { ok: true, state: next, event, gained, triadMoon };
+      detail.triadMoon = triadMoon;
+      return { ok: true, state: next, event, gained, triadMoon, detail };
     }
 
     // --- the heart: the First Card, played from beside the deck ---
@@ -784,23 +1156,52 @@
 
     if (harmonizesWith(card, moonNow)) {
       gained += card.resonance;
-      if (card.set === "kinds" && next.affinity[by] && card.kind.id === next.affinity[by]) gained += 1;
+      detail.base = card.resonance;
+      if (card.set === "kinds" && next.affinity[by] && card.kind.id === next.affinity[by]) {
+        gained += 1;
+        detail.affinity = true;
+      }
       // The Call: name the Moon whose note the field needs; play that
-      // note and its resonance doubles. A missed call costs nothing.
+      // note and its resonance doubles. A missed call costs nothing —
+      // but a landed Call leans the sky: the root steps one Moon
+      // toward the Moon called, for both sides. The double is never
+      // free; it is answered by a sky that has moved. (The strength
+      // harness proved the un-leaned Call a dominant line — always
+      // call, always double, no decision. The lean makes it one.)
       let called = false;
-      if (play.callMoon && card.moonAffinity[0] === play.callMoon) { gained *= 2; called = true; }
+      if (play.callMoon && card.moonAffinity[0] === play.callMoon) {
+        gained *= 2;
+        called = true;
+        detail.callDoubled = true;
+        detail.callMoon = play.callMoon;
+      }
+      // Field consonance (M4): the note answers a card already
+      // standing in your field — +1, once per play, read against the
+      // field as it stood before this card landed. The Call does not
+      // double it; the heart never earns it.
+      const consonanceWith = fieldConsonance(next, by, play.cardId);
+      if (consonanceWith) {
+        gained += 1;
+        detail.consonanceWith = consonanceWith;
+      }
       next.fields[by].push(play.cardId);
       event = called ? "called-and-sounded" : "sounded";
       soundIntoSky(next, card);
+      if (called) {
+        // The sky leans in answer: one Moon toward the Moon called.
+        const lean = (play.callMoon - next.sky.rootMoon + 13) % 13;
+        if (lean >= 1 && lean <= 6) next.sky.rootMoon = (next.sky.rootMoon % 13) + 1;
+        else if (lean >= 7) next.sky.rootMoon = ((next.sky.rootMoon + 11) % 13) + 1;
+      }
       // A duet with a partner already sounding in your own field
       // returns 1 light.
       const partnerPresent = fieldBefore.some((id) => {
         const c = id === "first-card" ? null : cardById(id);
         return c && card.harmonyKeys.includes(id);
       });
-      if (partnerPresent) { next.light[by] += 1; event = "duet"; }
+      if (partnerPresent) { next.light[by] += 1; event = "duet"; detail.duet = true; }
       checkTriad(next, by, null);
-      if (triadMoon) event = "triad";
+      if (triadMoon) { event = "triad"; detail.triadMoon = triadMoon; }
     } else {
       // Dissonance is material: the card hangs in the shared sky,
       // gatherable by either keeper. If the sky is full, its note
@@ -822,8 +1223,10 @@
       for (let m = 1; m <= 13; m++) {
         if (st.lockedTriads[side].includes(m)) continue;
         const moonId = "moon-" + String(m).padStart(2, "0");
-        const word = WORDS.find((w) => w.homeMoon === m);
-        if (!word || !field.includes(moonId) || !field.includes("word-" + word.slug)) continue;
+        // The seat: the Moon's home Word — or its Voice land, for
+        // the five Moons that hold no Word (improved design §2).
+        const seatId = seatForMoon(m);
+        if (!seatId || !field.includes(moonId) || !field.includes(seatId)) continue;
         const moonElement = MOONS[m - 1].element;
         let kindId = field.find((id) => {
           const c = cardById(id);
@@ -840,7 +1243,7 @@
         st.gathered[side] -= cost;
         st.lockedTriads[side].push(m);
         let chord = 0;
-        for (const id of [moonId, "word-" + word.slug, kindId]) {
+        for (const id of [moonId, seatId, kindId]) {
           chord += id === "first-card" ? 2 : cardById(id).resonance;
           st.locked[side].push(id);
         }
@@ -853,18 +1256,158 @@
   }
 
   // Solo: the field answers. Side b is the day itself; its play is a
-  // pure function of the state (the Spark referees and voices it —
-  // the field's manner is visible: it sounds a harmonizing card when
-  // it holds one, choosing by the day-seeded rotation).
-  function fieldAnswer(state) {
+  // pure function of the state (the Spark referees and voices it).
+  // The field has a MANNER (M2, improved design §3), dealt by the
+  // match code and named by the Spark at the table's opening — three
+  // honest ways of playing, each beatable, none a pushover:
+  //   the Gatherer banks dissonance first, then sounds its best;
+  //   the Caller sounds its strongest card and Calls its home Moon;
+  //   the Tuner plays toward the triad — the completing card first,
+  //   then a duet partner, then its strongest sounding card.
+  // fieldAnswer(state) with no manner derives it from the code, so
+  // every standing caller keeps the same table.
+  const MANNERS = [
+    { id: "gatherer", name: "the Gatherer", line: "The field gathers first — it will bank the sky's dissonance before it sings." },
+    { id: "caller", name: "the Caller", line: "The field calls its Moon — expect doubled notes, answered loud." },
+    { id: "tuner", name: "the Tuner", line: "The field tunes toward the triad — it plays the card that completes the chord." }
+  ];
+
+  function mannerFor(code) {
+    const parsed = parseMatchCode(code);
+    if (!parsed) return MANNERS[0];
+    return MANNERS[parsed.seed % MANNERS.length];
+  }
+
+  // The field's ear: it ranks sounding cards by what they would
+  // actually gain — resonance, its affinity, and the consonance
+  // of the field it has built — never by the printed number
+  // alone. A field that ignored free consonance would be a
+  // straw opponent, and the strength proof would prove nothing.
+  function strongestSounding(state, side, ids, callMoon) {
+    let best = null;
+    let bestGain = -1;
+    for (const id of ids) {
+      const preview = soundingPreview(state, side, id, callMoon || null);
+      if (!preview || !preview.harmonizes) continue;
+      if (preview.gained > bestGain) { best = id; bestGain = preview.gained; }
+    }
+    return best;
+  }
+
+  // Would sounding this card now lock a triad for the side? Reads
+  // the field as it would stand after the play — the Tuner's ear.
+  function wouldLockTriad(state, side, cardId) {
+    const field = [...(state.fields[side] || []), cardId];
+    for (let m = 1; m <= 13; m++) {
+      if ((state.lockedTriads[side] || []).includes(m)) continue;
+      const moonId = "moon-" + String(m).padStart(2, "0");
+      const seatId = seatForMoon(m);
+      if (!seatId || !field.includes(moonId) || !field.includes(seatId)) continue;
+      const moonElement = MOONS[m - 1].element;
+      const hasKind = field.some((id) => {
+        const c = cardById(id);
+        return c && c.set === "kinds" && (KINDRED[moonElement] || []).includes(c.kind.id)
+          && !(state.locked[side] || []).includes(id);
+      });
+      if (!hasKind) continue;
+      const cost = m === effectiveMoon(state) ? 0 : CROSS_TRIAD_COST;
+      if ((state.gathered[side] || 0) < cost) continue;
+      return m;
+    }
+    return null;
+  }
+
+  function fieldAnswer(state, manner) {
     if (!state || state.complete || state.turn !== "b") return null;
     const hand = state.hands.b;
     if (!hand.length) return null;
+    const m = manner && MANNERS.some((x) => x.id === manner) ? manner : mannerFor(state.code).id;
     const moonNow = effectiveMoon(state);
+    const hash = stateHash(state);
     const sounding = hand.filter((id) => harmonizesWith(cardById(id), moonNow));
+
+    // Answering the near-miss: when the keeper stands one under
+    // the rim, the field stops playing its habits and plays to
+    // close or to answer — the completing card first, else its
+    // strongest plain sound (a called note cannot fill its sky
+    // either). Any real opponent answers a near-miss; a field
+    // that didn't would gift the race to whoever rushed first.
+    if (state.resonanceBy.a >= state.targetResonance - 1) {
+      const completing = sounding.find((id) => wouldLockTriad(state, "b", id));
+      if (completing) return { by: "b", cardId: completing, expectedHash: hash };
+      let best = null;
+      let bestGain = -1;
+      for (const id of sounding) {
+        const preview = soundingPreview(state, "b", id, null);
+        if (preview && preview.gained > bestGain) { best = id; bestGain = preview.gained; }
+      }
+      if (best) return { by: "b", cardId: best, expectedHash: hash };
+    }
+
+    if (m === "gatherer") {
+      // Bank first: any card in hand that re-tunes a sky card.
+      for (const skyId of state.sky.dissonance) {
+        const target = cardById(skyId);
+        if (!target) continue;
+        const retune = hand.find((id) => {
+          const c = cardById(id);
+          return c && (target.element === c.element
+            || target.moonAffinity.some((mm) => c.moonAffinity.includes(mm)));
+        });
+        if (retune && state.gathered.b < GATHER_CAP) {
+          return { by: "b", cardId: retune, gather: skyId, expectedHash: hash };
+        }
+      }
+      // Nothing to bank: sound the strongest card held.
+      const best = strongestSounding(state, "b", hand);
+      if (best) return { by: "b", cardId: best, expectedHash: hash };
+    }
+
+    if (m === "caller") {
+      // The Caller ranks by the called gain — it knows its own trick.
+      let best = null;
+      let bestGain = -1;
+      for (const id of hand) {
+        const card = cardById(id);
+        if (!card) continue;
+        const preview = soundingPreview(state, "b", id, card.moonAffinity[0]);
+        if (preview && preview.harmonizes && preview.gained > bestGain) { best = id; bestGain = preview.gained; }
+      }
+      if (best) {
+        return { by: "b", cardId: best, callMoon: cardById(best).moonAffinity[0], expectedHash: hash };
+      }
+    }
+
+    if (m === "tuner") {
+      const completing = sounding.find((id) => wouldLockTriad(state, "b", id));
+      if (completing) return { by: "b", cardId: completing, expectedHash: hash };
+      const duetPartner = sounding.find((id) =>
+        (state.fields.b || []).some((fid) => {
+          const c = fid === "first-card" ? null : cardById(fid);
+          return c && cardById(id).harmonyKeys.includes(fid);
+        }));
+      if (duetPartner) return { by: "b", cardId: duetPartner, expectedHash: hash };
+      const best = strongestSounding(state, "b", hand);
+      if (best) return { by: "b", cardId: best, expectedHash: hash };
+    }
+
+    // The standing manner (the Gatherer's fallback, and every
+    // manner's last resort): sound a harmonizing card when one is
+    // held, choosing by the day-seeded rotation. On a dead turn —
+    // nothing held harmonizes — the field plays its heart before
+    // it throws a card away: the First Card always sounds, and a
+    // field that spent its heart only on silence would be a straw
+    // opponent. (The strength harness's tuning pass found the
+    // dead turns: whole matches where the field landed nothing
+    // while its heart sat unplayed, and the always-call line
+    // farmed them.)
+    if (!sounding.length && state.hearts.b && !state.hearts.b.used
+      && state.affinity && state.affinity.b) {
+      return { by: "b", cardId: "first-card", expectedHash: hash };
+    }
     const pool = sounding.length ? sounding : hand;
     const pick = pool[hashString("field-answer:" + state.code + ":" + state.plays) % pool.length];
-    return { by: "b", cardId: pick, expectedHash: stateHash(state) };
+    return { by: "b", cardId: pick, expectedHash: hash };
   }
 
   /* ------------------------- the artwork window ------------------------- */
@@ -951,6 +1494,28 @@
     } else if (card.set === "kinds" && card.kind) {
       const hue = opts.hue != null ? opts.hue : Math.round((card.art.hueRange[0] + card.art.hueRange[1]) / 2);
       s += orbArt(100, 66, hue, colors, rand);
+    } else if (card.set === "lands") {
+      // The horizon scene (design treatment, option A): the land's
+      // own colour lying over its element's deep, one seeded
+      // standing mark, and the thirteen-dot ring with the home
+      // Moon's dot lit in ivory. A Voice land wears the open ring —
+      // it can speak for its Moon.
+      const landColor = (card.art && card.art.landColor) || colors.accent;
+      s += '<path d="M0 96 Q60 84 110 94 T200 90 L200 140 L0 140 Z" fill="' + landColor + '" opacity="' + (dim ? 0.2 : 0.5) + '"/>';
+      s += '<path d="M0 108 Q70 98 130 106 T200 104 L200 140 L0 140 Z" fill="' + colors.deep + '" opacity="0.8"/>';
+      const markX = 34 + Math.floor(rand() * 132);
+      s += '<rect x="' + (markX - 3) + '" y="66" width="6" height="30" fill="' + landColor + '" opacity="' + (dim ? 0.4 : 0.9) + '"/>';
+      s += '<circle cx="' + markX + '" cy="60" r="4" fill="' + colors.ivory + '" opacity="' + (dim ? 0.4 : 0.9) + '"/>';
+      for (let i = 0; i < 13; i++) {
+        const a = (i / 13) * Math.PI * 2 - Math.PI / 2;
+        const home = (i + 1) === card.moonAffinity[0];
+        s += '<circle cx="' + (168 + 22 * Math.cos(a)).toFixed(1) + '" cy="' + (30 + 22 * Math.sin(a)).toFixed(1)
+          + '" r="' + (home ? 3 : 1.6) + '" fill="' + (home ? colors.ivory : landColor)
+          + '" opacity="' + (home ? 1 : 0.55) + '"/>';
+      }
+      if (card.gameRole === "voice") {
+        s += '<circle cx="168" cy="30" r="26" fill="none" stroke="' + colors.ivory + '" stroke-width="1" opacity="0.7" stroke-dasharray="3 3"/>';
+      }
     }
     s += "</svg>";
     return s;
@@ -995,13 +1560,14 @@
   return {
     MOONS, WORDS, KINDS, KINDRED, KIND_ELEMENT, REGISTRY, FIRST_CARD,
     hashString, hash36, canonical, stateHash,
-    cardById, triadCloses, namedTriads,
+    cardById, triadCloses, namedTriads, seatForMoon, voiceAndSoundsForMoon,
     resonanceForHz, hebrewLetterCount, kindredMoonsForKind,
     parseSparkSeed, firstCardFor,
     STORE_PREFIX, keeperKeyForSeed, createStore,
     makeMatchCode, parseMatchCode, collectionHash, deriveMatch, applyPlay,
     consonanceClass, intervalClass, harmonizesWith,
     effectiveMoon, moonTurnOffset, moonTurnInfo, dailyTable, fieldAnswer,
+    MANNERS, mannerFor, fieldConsonance, soundingPreview, wouldLockTriad,
     DECK_MAX, GATHER_CAP, SKY_SLOTS, CROSS_TRIAD_COST, PLAYS_PER_MOON_TURN,
     isInWindow, cardArtSVG, firstCardArtSVG
   };

@@ -810,6 +810,100 @@
   font-size:.95rem;
 }
 
+/* The Spark preview window — Dec 2, 2026: the keeper's
+   Spark above the goods shelf, wearing what a tap on a
+   good chooses, preview only. In flow at the top of the
+   goods section, so it never covers the goods; on a
+   phone it stacks, figure over words, at a modest size. */
+.shop-spark-preview{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1.1rem;
+  align-items:center;
+  margin:0 0 1.1rem;
+  padding:1rem 1.1rem;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  background:rgba(255,255,255,.02);
+}
+
+.shop-preview-art{
+  flex:0 1 200px;
+  width:200px;
+}
+
+.shop-preview-words{
+  flex:1 1 230px;
+  min-width:0;
+}
+
+.shop-preview-art svg{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:10px;
+}
+
+.shop-preview-title{
+  margin:0 0 .35rem;
+  font-size:1.05rem;
+}
+
+.shop-preview-line{
+  margin:0;
+  font-size:.98rem;
+}
+
+.shop-preview-note{
+  margin:.45rem 0 0;
+  color:var(--muted);
+  font-size:.88rem;
+}
+
+.shop-preview-reset{
+  margin-top:.65rem;
+  padding:.45rem .8rem;
+  border:1px solid rgba(201,162,75,.55);
+  border-radius:10px;
+  background:rgba(201,162,75,.08);
+  color:var(--text);
+  font-size:.9rem;
+  cursor:pointer;
+}
+
+.good-preview-btn{
+  justify-self:start;
+  padding:.4rem .7rem;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:10px;
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  font-size:.88rem;
+  cursor:pointer;
+}
+
+.catalogue-list .good-preview-btn{
+  flex:none;
+  padding:.25rem .55rem;
+  font-size:.8rem;
+}
+
+.good-card.previewing,
+.catalogue-list li.previewing{
+  outline:2px solid rgba(201,162,75,.75);
+  outline-offset:2px;
+}
+
+@media (max-width:640px){
+  .shop-spark-preview{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:.7rem;
+    padding:.8rem .9rem;
+  }
+  .shop-preview-art{ width:150px; }
+}
+
 .calendar-gift{
   display:grid;
   gap:.5rem;

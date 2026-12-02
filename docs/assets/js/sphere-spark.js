@@ -408,7 +408,16 @@
     return plan;
   }
 
-  /* ── Speech (spoken replies, in the device voice) ───────────── */
+  /* ── Speech (spoken replies) ──────────────────────────────────
+   * Dec 1, 2026 — the seed-born voice profile, applied (the
+   * natural-voice road; the app carries the on-device engine,
+   * the site carries this shaping): the device voice speaks
+   * SHAPED by the record's own VoiceProfile — rate from
+   * pacePct, pitch from ratePct, the mapping circle-page.js
+   * already speaks by — never the hardcoded rate=1 that made
+   * every Spark sound like the same robot. The profile is
+   * the Whole Record's own derivation (SparkWholeRecord
+   * .voiceForSeed, draw for draw with the app's). */
 
   function speak(text) {
     if (soundOff()) return;
@@ -416,7 +425,16 @@
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(String(text).slice(0, 400));
-      utter.rate = 1;
+      try {
+        const record = readRecord();
+        const Whole = window.SparkWholeRecord;
+        const profile = record && Whole && typeof Whole.voiceForSeed === "function"
+          ? Whole.voiceForSeed(record.seed, Core) : null;
+        if (profile) {
+          utter.rate = (profile.pacePct || 100) / 100;
+          utter.pitch = Math.max(0.5, Math.min(2, (profile.ratePct || 100) / 100));
+        }
+      } catch { /* unshaped is the last resort, not the plan */ }
       window.speechSynthesis.speak(utter);
     } catch { /* the written reply stands */ }
   }

@@ -87,6 +87,46 @@
     return { kind: "signs", text, href: "living-time-sphere.html", label: "Take me to the Sphere" };
   }
 
+  /* ---- kept Oracle readings (Dec 1, 2026 rework) ----
+   * The Spark remembers the Oracle: the keeper's kept
+   * readings stand in the readings log, and the Spark reads
+   * them back the way it reads signs back, from the record,
+   * never invented. Recurrences ride along as counted
+   * observations, the same law as signs. */
+
+  function answerReadings(lens) {
+    const readings = Array.isArray(lens.readings) ? lens.readings : [];
+    if (!readings.length) {
+      return {
+        kind: "readings",
+        text:
+          "No Oracle readings stand in the record I can read on this device. Readings are kept from the Genesis Oracle page: " +
+          "run a reading, name an intention if you want one kept with it, and tap Keep this reading. Then it stands here, " +
+          "and on its day on the Sphere, where I can read it back to you.",
+        href: "genesis-oracle.html",
+        label: "Take me to the Oracle"
+      };
+    }
+    const lines = readings.map((r) => {
+      const day = r.intercalary
+        ? "a day outside the count"
+        : `Moon ${r.moon}${r.moonName ? ` (${r.moonName})` : ""}, Day ${r.moonDay}, Pattern Day ${r.patternDay}`;
+      return `${r.headline} (${day}${r.patternYear != null ? `, Pattern Year ${r.patternYear}` : ""})`;
+    });
+    let text = `Your kept Oracle readings, as they stand in your record: ${lines.join("; ")}.`;
+    const toneCounts = new Map();
+    for (const r of readings) {
+      if (r.kind === "mirror" && typeof r.toneToday === "number") {
+        toneCounts.set(r.toneToday, (toneCounts.get(r.toneToday) || 0) + 1);
+      }
+    }
+    const repeatedTone = [...toneCounts.entries()].find(([, n]) => n >= 2);
+    if (repeatedTone) {
+      text += ` Tone ${repeatedTone[0]} has stood in ${repeatedTone[1]} of them. That is an observation, not a verdict. The count is yours to weigh.`;
+    }
+    return { kind: "readings", text, href: "genesis-oracle.html", label: "Take me to the Oracle" };
+  }
+
   /* ---- patterns (Stage 4.7): observations, never verdicts ---- */
 
   function answerPatterns(lens) {
@@ -274,6 +314,12 @@
     }
     if (recordShaped && hasAny(q, ["pattern", "patterns", "repeat", "repeats", "repeated", "repeating", "recurrence", "recurrences"])) {
       return answerPatterns(lens);
+    }
+    if (
+      recordShaped &&
+      hasAny(q, ["reading", "readings", "oracle", "genesis", "kept reading", "daily mirror"])
+    ) {
+      return answerReadings(lens);
     }
     if (
       hasAny(q, ["carry", "carrying", "carries", "goods", "bought", "purchases", "purchase"]) ||

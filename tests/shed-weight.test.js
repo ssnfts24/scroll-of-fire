@@ -74,10 +74,12 @@ test("the fragments are marked as data, based at their host page, and deep links
 test("the homepage's script stack is deferred, in its own order", () => {
   const index = read("index.html");
   const tags = [...index.matchAll(/<script[^>]*src="[^"]+"[^>]*>/g)].map((m) => m[0]);
-  /* 53 since the Ember economy build (Dec 1, 2026): the Whole
-   * Record module joined the stack so the homepage's first
-   * touch can pay into the Spark's Ember ledger. */
-  assert.equal(tags.length, 53, "the stack is whole");
+  /* 55 on the combined tree (Dec 2, 2026): 53 with the Ember
+   * economy build (the Whole Record module joined the stack) plus
+   * the card find layer — codex-cards.js + codex-cards-layer.js —
+   * riding the homepage for the World Gate find. Counted on the
+   * merged tree during the entire-site fold. */
+  assert.equal(tags.length, 55, "the stack is whole");
   assert.ok(tags.every((t) => /\bdefer\b/.test(t)), "every script in the stack defers");
 });
 

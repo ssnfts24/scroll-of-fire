@@ -5,7 +5,8 @@
  * 2026; design: codex-card-system-design-2026-11-25.md).
  *
  * These tests pin the slice's promises:
- *   - the registry is complete (27 designs: 13 Moons, 8 Words, 6 Kinds)
+ *   - the registry is complete (40 designs: 13 Moons, 8 Words, 6 Kinds,
+ *     13 Lands — the Lands added by the mechanics-best pass, Dec 1, 2026)
  *     and every card carries the game's full field contract;
  *   - every value is grounded in the record — Moon frequencies and
  *     names from PatternCalendarData itself, Kind data from the
@@ -16,9 +17,10 @@
  *   - every triad the harmony table names actually closes, and
  *     harmony keys are symmetric;
  *   - Moon-window logic against the calendar's own fixtures;
- *   - the collection store: one copy per design, unique instance ids,
- *     lineage head-hash changing on a recorded transfer and on
- *     nothing else, tombstones, never-trade classes refused;
+ *   - the collection store: season copies (a design re-found in a new
+ *     season mints a new copy; the same season never duplicates),
+ *     unique instance ids, lineage head-hash changing on a recorded
+ *     transfer and on nothing else, tombstones, never-trade classes refused;
  *   - the First Card deriving deterministically from a Spark record
  *     fixture, carrying its never-trade class;
  *   - the match foundation: same code → same initial state; a
@@ -82,16 +84,16 @@ function shimStorage() {
 
 /* ------------------------- registry completeness ------------------------- */
 
-test("registry: 27 designs — 13 Moons, 8 Words, 6 Kinds, unique ids", () => {
-  assert.equal(Cards.REGISTRY.length, 27);
-  const bySet = { moons: 0, words: 0, kinds: 0 };
+test("registry: 40 designs — 13 Moons, 8 Words, 6 Kinds, 13 Lands, unique ids", () => {
+  assert.equal(Cards.REGISTRY.length, 40);
+  const bySet = { moons: 0, words: 0, kinds: 0, lands: 0 };
   const ids = new Set();
   for (const card of Cards.REGISTRY) {
     bySet[card.set] += 1;
     assert.ok(!ids.has(card.id), "duplicate id " + card.id);
     ids.add(card.id);
   }
-  assert.deepEqual(bySet, { moons: 13, words: 8, kinds: 6 });
+  assert.deepEqual(bySet, { moons: 13, words: 8, kinds: 6, lands: 13 });
 });
 
 test("registry: every card carries the full game field contract", () => {
@@ -121,6 +123,7 @@ test("grounding: Moon cards equal PatternCalendarData, value for value", () => {
     assert.equal(card.name, moon.name);
     assert.equal(card.element, moon.element);
     assert.equal(card.hum.hz, parseInt(moon.freq, 10), moon.name + " frequency");
+    assert.equal(card.practice, moon.practice, moon.name + " practice — the calendar's own line");
     assert.deepEqual([...card.moonAffinity], [moon.idx]);
   }
 });
@@ -134,6 +137,37 @@ test("grounding: Kind cards equal the companion core's KINDS", () => {
     assert.equal(card.kind.temperament, kind.temperament);
     assert.equal(card.kind.line, kind.line);
     assert.deepEqual([...card.art.hueRange], [...kind.hues]);
+  }
+});
+
+test("grounding: Land cards equal the world-lands register, value for value", () => {
+  const WorldLands = loadModule("docs/assets/js/world-lands.js");
+  const register = new Map(WorldLands.lands.map((l) => [l.id, l]));
+  assert.equal(register.size, 13);
+  // The paper's home-Moon table (improved design §2): each land's
+  // character read against its home Moon's essence.
+  const HOME_MOON = {
+    "gate": 1, "desk": 2, "word-hoard": 3, "registry": 4, "practice-yard": 5,
+    "proving-grounds": 6, "wheel": 7, "sound-observatory": 8, "clearing": 9,
+    "roundhouse": 10, "lore-halls": 11, "garden": 12, "high-library": 13
+  };
+  const VOICE = new Set(["proving-grounds", "wheel", "roundhouse", "garden", "high-library"]);
+  for (const card of Cards.REGISTRY.filter((c) => c.set === "lands")) {
+    const rec = register.get(card.land.id);
+    assert.ok(rec, card.id + " stands in the register");
+    assert.equal(card.name, rec.name, card.id + " name");
+    assert.equal(card.essence, rec.character, card.id + " character");
+    assert.equal(card.home.page, rec.door, card.id + " door");
+    assert.equal(card.land.color, rec.color, card.id + " colour");
+    assert.equal(card.moonAffinity[0], HOME_MOON[card.land.id], card.id + " home Moon");
+    const moon = Cards.cardById("moon-" + String(HOME_MOON[card.land.id]).padStart(2, "0"));
+    assert.equal(card.element, moon.element, card.id + " element is its Moon's");
+    assert.equal(card.hum.hz, moon.hum.hz, card.id + " hum is its Moon's");
+    assert.equal(card.hum.derivedFrom, moon.id, card.id + " hum derivation");
+    const expectRes = VOICE.has(card.land.id) ? moon.resonance : Math.max(moon.resonance - 1, 0);
+    assert.equal(card.resonance, expectRes, card.id + " resonance by the Voice/Ground rule");
+    assert.equal(card.gameRole, VOICE.has(card.land.id) ? "voice" : "ground", card.id + " role");
+    assert.equal(card.voiceFor, VOICE.has(card.land.id) ? HOME_MOON[card.land.id] : null, card.id + " voiceFor");
   }
 });
 
@@ -187,12 +221,86 @@ test("resonance: the paper's hand-computed pins hold", () => {
 
 test("harmony: every triad the table names actually closes; false triads do not", () => {
   const triads = Cards.namedTriads();
-  assert.equal(triads.length, 9); // 8 home Words; Davar's Aether Moon kindreds with two Kinds
+  // 9 Word triads (8 home Words; Davar's Aether Moon kindreds with
+  // two Kinds) + 7 Voice triads — the five Word-less Moons seated by
+  // their Voice lands (mechanics-best pass, Dec 1, 2026).
+  assert.equal(triads.length, 16);
   for (const t of triads) {
     assert.ok(Cards.triadCloses(t.moon, t.word, t.kind), JSON.stringify(t));
   }
   assert.equal(Cards.triadCloses("moon-01", "word-or", "kind-water"), false);
   assert.equal(Cards.triadCloses("moon-08", "word-enosh", "kind-fire"), false);
+  // A Ground land can never sit in the Word's seat; a Voice land
+  // speaks only for its own Moon.
+  assert.equal(Cards.triadCloses("moon-06", "land-clearing", "kind-fire"), false, "a Ground land is not a voice");
+  assert.equal(Cards.triadCloses("moon-07", "land-garden", "kind-light"), false, "the Garden's voice belongs to Moon 12");
+  assert.equal(Cards.seatForMoon(6), "land-proving-grounds");
+  assert.equal(Cards.seatForMoon(1), "word-or");
+});
+
+test("the Asking: every Moon's game face can name its Voice and its Sounds in words", () => {
+  // The physical deck's game (Dec 1, 2026) is played by asking for
+  // cards by their true names, so the derivation behind the Moon
+  // game faces must name, never only count: the Voice is the
+  // Moon's Word spoken by its transliteration, or its Voice Land
+  // for the five Word-less Moons; the Sounds are the kindred Kinds
+  // and the Moon's own Ground Land when it has one.
+  const voices = new Set();
+  const soundPool = new Set();
+  let groundMoons = 0;
+  for (let idx = 1; idx <= 13; idx++) {
+    const vs = Cards.voiceAndSoundsForMoon(idx);
+    assert.ok(vs, "Moon " + idx + " derives");
+    assert.equal(vs.voiceId, Cards.seatForMoon(idx), "the Voice is the seat, Moon " + idx);
+    assert.ok(vs.voiceName && vs.voiceName.length > 1, "the Voice is named, Moon " + idx);
+    assert.ok(vs.soundNames.length >= 1, "every Moon sounds at least one way, Moon " + idx);
+    if (vs.soundIds.some((id) => id.startsWith("land-"))) groundMoons += 1;
+    if ([6, 7, 10, 12, 13].includes(idx)) {
+      assert.ok(vs.soundIds.every((id) => id.startsWith("kind-")), "a Word-less Moon sounds only through Kinds, Moon " + idx);
+    }
+    assert.equal(vs.soundIds.length, vs.soundNames.length);
+    for (const id of [vs.voiceId, ...vs.soundIds]) assert.ok(Cards.cardById(id), id + " is a real card");
+    voices.add(vs.voiceId);
+    vs.soundIds.forEach((id) => soundPool.add(id));
+  }
+  assert.equal(voices.size, 13, "thirteen Moons, thirteen distinct Voices");
+  assert.equal(soundPool.size, 14, "the Sounds pool is 6 Kinds + 8 Ground Lands, as the paper counts");
+  assert.equal(groundMoons, 8, "eight Moons hold a Ground Land among their Sounds, as the paper counts");
+  // Spot pins in the Asking's own words.
+  const m8 = Cards.voiceAndSoundsForMoon(8);
+  assert.equal(m8.voiceName, "enosh", "\"Do you hold the Voice of Moon 8, enosh?\"");
+  assert.deepEqual([...m8.soundNames], ["Water", "The Sound Observatory"]);
+  const m7 = Cards.voiceAndSoundsForMoon(7);
+  assert.equal(m7.voiceName, "The Wheel", "a Word-less Moon's Voice is its Land");
+  assert.deepEqual([...m7.soundNames], ["Light", "Shadow"], "the Wheel is busy being the Voice, so Moon 7 sounds only through Kinds");
+  const m5 = Cards.voiceAndSoundsForMoon(5);
+  assert.equal(m5.voiceName, "davar");
+  assert.deepEqual([...m5.soundNames], ["Light", "Shadow", "The Practice Yard"]);
+  assert.equal(Cards.voiceAndSoundsForMoon(14), null);
+});
+
+test("painted run: every registry design carries its painting through art.image", () => {
+  // The painted run (§10, Dec 1, 2026): all 40 designs painted in
+  // the Moon 8 family, seated by the one field both faces read.
+  for (const card of Cards.REGISTRY) {
+    assert.ok(card.art && card.art.image, card.id + " carries a painting");
+    assert.equal(card.art.image, "assets/img/cards/" + card.id + ".jpg", card.id + " seats its own web copy");
+    assert.ok(fs.existsSync(path.join(repoRoot, "docs", card.art.image)), card.id + "'s painting is on disk");
+  }
+  // And every design has its print master on the print road: the
+  // masters are the print generator's seat for the same field, so
+  // a design can never be painted online and missing in print.
+  // (The masters live outside the repo, in the print-road files;
+  // where that bench is absent the pin rests.)
+  const mastersDir = path.join(repoRoot, "..", "your_files", "print-road-files", "cards-painted");
+  if (fs.existsSync(mastersDir)) {
+    const masters = fs.readdirSync(mastersDir).filter((f) => f.endsWith(".png") && !f.startsWith("media-generation"));
+    for (const card of Cards.REGISTRY) {
+      assert.ok(
+        masters.some((f) => f === card.id + ".png" || f.startsWith(card.id + "-")),
+        card.id + " has a print master");
+    }
+  }
 });
 
 test("harmony: keys are symmetric across the whole registry", () => {
@@ -224,7 +332,7 @@ test("windows: Moon-window logic against the calendar's own fixtures", () => {
 
 /* ------------------------- the collection store ------------------------- */
 
-test("store: one copy per design, unique instance ids, lineage at the find", () => {
+test("store: season copies — the same season never duplicates, a new season mints", () => {
   const store = Cards.createStore(shimStorage(), "testkeeper");
   const a = store.collect("moon-08", { patternDay: 217, moon: 8, via: "witness-day" });
   assert.ok(a && a.state === "held");
@@ -232,18 +340,48 @@ test("store: one copy per design, unique instance ids, lineage at the find", () 
   assert.equal(a.lineage.found.via, "witness-day");
   assert.deepEqual([...a.lineage.keepers], ["the-keeper"]);
   const again = store.collect("moon-08", { patternDay: 218, moon: 8, via: "witness-day" });
-  assert.equal(again.instanceId, a.instanceId, "a repeat find returns the same copy — never a duplicate");
+  assert.equal(again.instanceId, a.instanceId, "with no season spoken, a repeat find returns the same copy");
   assert.equal(store.heldCopies().length, 1);
+
+  // Seasons (improved design §4): a find stamped with a season the
+  // keeper does not hold mints a new copy; the same season returns
+  // the season's own copy.
+  const y1 = store.collect("moon-02", { patternDay: 30, moon: 2, via: "witness-day", cycle: "y1m2" });
+  const y1again = store.collect("moon-02", { patternDay: 31, moon: 2, via: "witness-day", cycle: "y1m2" });
+  assert.equal(y1again.instanceId, y1.instanceId, "the same season returns its own copy");
+  assert.equal(store.canCollect("moon-02", "y1m2"), false);
+  assert.equal(store.canCollect("moon-02", "y2m2"), true);
+  const y2 = store.collect("moon-02", { patternDay: 394, moon: 2, via: "witness-day", cycle: "y2m2" });
+  assert.notEqual(y2.instanceId, y1.instanceId, "a new season mints a new copy");
+  assert.equal(y2.lineage.found.cycle, "y2m2");
+  assert.equal(store.copiesFor("moon-02").length, 2);
+  assert.equal(store.heldCopies().filter((c) => c.designId === "moon-02").length, 2);
+
+  // Earned-only designs never duplicate, whatever the season.
+  const k1 = store.collect("kind-fire", { patternDay: 40, moon: 3, via: "earn", cycle: "y1" });
+  const k2 = store.collect("kind-fire", { patternDay: 404, moon: 3, via: "earn", cycle: "y2" });
+  assert.equal(k2.instanceId, k1.instanceId, "an earned-only Kind stands in one copy, ever");
+  assert.equal(store.canCollect("kind-fire", "y3"), false);
+
+  // A season's copy, once parted with, is not silently re-minted by
+  // a repeat find in that same season — the tombstone stands.
+  store.recordTransfer(y1.instanceId, "another-keeper");
+  const remint = store.collect("moon-02", { patternDay: 32, moon: 2, via: "witness-day", cycle: "y1m2" });
+  assert.equal(remint.instanceId, y1.instanceId, "the parted season copy is returned as its tombstone, not re-minted");
+  assert.equal(remint.state, "traded-away");
+  assert.equal(store.copiesFor("moon-02").length, 2, "no third copy appeared");
 
   const ids = new Set([a.instanceId]);
   for (const card of Cards.REGISTRY) {
     if (card.id === "moon-08") continue; // already held — the same copy comes back
     const copy = store.collect(card.id, { patternDay: 220, moon: 8, via: card.home.act });
-    assert.ok(!ids.has(copy.instanceId), "instance id unique: " + copy.instanceId);
+    assert.ok(copy, card.id + " collects");
+    if (ids.has(copy.instanceId)) continue; // moon-02 / kind-fire already held above
     ids.add(copy.instanceId);
   }
-  assert.equal(ids.size, 27);
-  assert.equal(store.heldCopies().length, 27);
+  assert.equal(ids.size, 40);
+  assert.equal(store.heldCopies().length, 40,
+    "every design held once over — moon-02's year-1 copy rests as a tombstone, its year-2 copy held");
 });
 
 test("store: a recorded transfer extends the chain, changes the head-hash, tombstones the copy", () => {
@@ -347,7 +485,7 @@ test("match: same code + same collections → identical state and hash on both s
 
 test("match: a scripted move sequence lands on the same hash on both sides; a mismatched hash refuses the move", () => {
   const collA = Cards.REGISTRY.slice(0, 14).map((c) => c.id);
-  const collB = Cards.REGISTRY.slice(13).map((c) => c.id);
+  const collB = Cards.REGISTRY.slice(13, 33).map((c) => c.id);
   const code = Cards.makeMatchCode(777);
   let a = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   let b = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
@@ -400,6 +538,29 @@ test("match v2: deck rules — at most 20 instances, short decks legal, inputs n
   assert.equal(JSON.stringify(collA), snapshot, "a match never mutates the keeper's collection");
 });
 
+test("match v2: a spent side to move ends the match, scored as it stands — never a deadlock", () => {
+  const code = Cards.makeMatchCode(5150);
+  const collA = ["moon-08", "kind-water", "word-enosh", "moon-02", "word-nephesh", "kind-fire"];
+  const collB = ["moon-01", "kind-fire", "word-or", "moon-05", "word-davar", "kind-light"];
+  const s = Cards.deriveMatch(code, collA, collB, { a: "water", b: "fire" });
+  // Side a to move, its light spent, resonance standing 0–0: the
+  // play it attempts ends the match as a draw instead of refusing
+  // forever (the strength harness found this deadlock, Dec 1, 2026).
+  const spent = JSON.parse(JSON.stringify(s));
+  spent.light.a = 0;
+  const r = Cards.applyPlay(spent, { by: "a", cardId: spent.hands.a[0], expectedHash: Cards.stateHash(spent) });
+  assert.equal(r.ok, true);
+  assert.equal(r.event, "ended-spent");
+  assert.equal(r.state.complete, true);
+  assert.equal(r.state.winner, "draw");
+  // And with resonance standing uneven, the leader takes the sky.
+  const uneven = JSON.parse(JSON.stringify(s));
+  uneven.light.a = 0;
+  uneven.resonanceBy.b = 5;
+  const r2 = Cards.applyPlay(uneven, { by: "a", cardId: uneven.hands.a[0], expectedHash: Cards.stateHash(uneven) });
+  assert.equal(r2.state.winner, "b");
+});
+
 test("match v2: the Moon turns every fourth round — rotation and announcement derive from plays alone", () => {
   const fresh = { plays: 0, sky: { rootMoon: 5 } };
   assert.equal(Cards.effectiveMoon(fresh), 5);
@@ -419,7 +580,7 @@ test("match v2: the Moon turns every fourth round — rotation and announcement 
 test("match v2: the shared sky shifts identically on both sides as cards sound into it", () => {
   const code = Cards.makeMatchCode(31337);
   const collA = Cards.REGISTRY.slice(0, 14).map((c) => c.id);
-  const collB = Cards.REGISTRY.slice(13).map((c) => c.id);
+  const collB = Cards.REGISTRY.slice(13, 33).map((c) => c.id);
   let a = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   let b = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   assert.deepEqual(a.skyStream, b.skyStream, "the sky's refill stream derives from the match seed");
@@ -444,7 +605,7 @@ test("match v2: the shared sky shifts identically on both sides as cards sound i
 test("match v2: dissonance hangs in the sky and is gathered by its re-tune — banked, capped, sky refilled", () => {
   const code = Cards.makeMatchCode(777);
   const collA = Cards.REGISTRY.slice(0, 14).map((c) => c.id);
-  const collB = Cards.REGISTRY.slice(13).map((c) => c.id);
+  const collB = Cards.REGISTRY.slice(13, 33).map((c) => c.id);
   let s = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   // Play honestly until some card dims into the sky (deterministic).
   let guard = 0;
@@ -517,6 +678,49 @@ test("match v2: the Call doubles a sounded note's resonance; a missed call costs
   const missed = Cards.applyPlay(s0, { by: side, cardId: moonCardId, callMoon: (moonNow % 13) + 1, expectedHash: Cards.stateHash(s0) });
   assert.equal(missed.gained, plain.gained, "a missed call loses only the bonus");
   assert.equal(missed.state.light[side], plain.state.light[side], "a missed call costs no light");
+});
+
+test("match v2: a landed Call leans the sky one Moon toward the Moon called", () => {
+  const code = Cards.makeMatchCode(4243);
+  const collA = ["moon-08", "kind-water", "word-enosh", "moon-02", "word-nephesh", "kind-fire"];
+  const collB = ["moon-01", "kind-fire", "word-or", "moon-05", "word-davar", "kind-light"];
+  const s0 = JSON.parse(JSON.stringify(Cards.deriveMatch(code, collA, collB, { a: "water", b: "fire" })));
+  s0.turn = "a";
+  s0.sky.rootMoon = 6;   // the sky stands at Moon 6…
+  s0.plays = 16;         // …turned twice, so the table answers to Moon 8
+  s0.sky.shift = 0;
+  s0.hands.a = ["moon-08"];
+  assert.equal(Cards.effectiveMoon(s0), 8);
+  const plain = Cards.applyPlay(s0, { by: "a", cardId: "moon-08", expectedHash: Cards.stateHash(s0) });
+  assert.equal(plain.state.sky.rootMoon, 6, "an uncalled note leaves the root where it stood");
+  const called = Cards.applyPlay(s0, { by: "a", cardId: "moon-08", callMoon: 8, expectedHash: Cards.stateHash(s0) });
+  assert.equal(called.event, "called-and-sounded");
+  assert.equal(called.state.sky.rootMoon, 7, "the called note leans the sky one Moon toward Moon 8");
+  assert.equal(called.detail.callDoubled, true);
+  assert.equal(called.detail.callMoon, 8);
+});
+
+test("match v2: a called note swells the sky but cannot fill it — the rim rule", () => {
+  const code = Cards.makeMatchCode(4244);
+  const collA = ["moon-02", "kind-water", "word-enosh", "moon-08", "word-nephesh", "kind-fire"];
+  const collB = ["moon-01", "kind-fire", "word-or", "moon-05", "word-davar", "kind-light"];
+  const s0 = JSON.parse(JSON.stringify(Cards.deriveMatch(code, collA, collB, { a: "water", b: "fire" })));
+  s0.turn = "a";
+  s0.sky.rootMoon = 2;
+  s0.plays = 0;
+  s0.hands.a = ["moon-02"];
+  s0.targetResonance = 5;
+  s0.resonanceBy.a = 3; // Moon 2 sounds at 3; called, it would swell to 3 + 6 = 9
+  const called = Cards.applyPlay(s0, { by: "a", cardId: "moon-02", callMoon: 2, expectedHash: Cards.stateHash(s0) });
+  assert.equal(called.event, "called-and-sounded");
+  assert.equal(called.state.resonanceBy.a, 4, "the swell rests one under the rim");
+  assert.equal(called.state.complete, false, "a called note cannot fill the sky");
+  assert.equal(called.detail.heldAtRim, true);
+  // The same card, sounded plainly from the same standing, fills it.
+  const plain = Cards.applyPlay(s0, { by: "a", cardId: "moon-02", expectedHash: Cards.stateHash(s0) });
+  assert.equal(plain.state.resonanceBy.a, 6);
+  assert.equal(plain.state.complete, true, "a keeper's own plain sound closes the sky");
+  assert.equal(plain.state.winner, "a");
 });
 
 test("match v2: the First Card is the deck's heart — wild harmony once, never twice, only with a Spark", () => {

@@ -949,6 +949,32 @@
     document.head.appendChild(s);
   })();
 
+  // The kept Oracle readings on their days (Dec 1, 2026;
+  // Aaron: "The Spark should remember it, so the Sphere should
+  // remember it too"): a small silver marker stands on the
+  // Sphere's face for every day that carries a kept Genesis
+  // Oracle reading, and the Selected day room shows the opened
+  // day's readings. Loaded exactly the way the sign markers are
+  // loaded, a stylesheet and a script, nothing else in this
+  // layer changes. The module is read-only from the same record
+  // the Calendar reads (the Life Atlas repository) and the
+  // readings log's plain local mirror. It writes no state,
+  // keeps no store, and touches no protected file; a day with
+  // no kept reading in the record shows nothing.
+  (() => {
+    if (document.querySelector("script[data-sphere-oracle-markers]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-oracle-markers.css?v=20261201-1";
+    css.setAttribute("data-sphere-oracle-markers", "");
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-oracle-markers.js?v=20261201-1";
+    s.async = false;
+    s.setAttribute("data-sphere-oracle-markers", "");
+    document.head.appendChild(s);
+  })();
+
   // ── The Spark's presence on this page was RESET (Nov 20, 2026) ──
   // Aaron's order: a full reset of the Spark layer, built fresh —
   // not patched. The orbit and bubble guide that stood here are

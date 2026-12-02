@@ -195,8 +195,34 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
     // alongside the Spark seat's seed-born voice). The exception
     // names that one change; the rulebook assertion below stands
     // as-is.
+    // Third named exception, the pins ruling, by Aaron's word
+    // (Dec 2, 2026: "Update the four pins to the dash-free
+    // wording"; the exception itself granted by Aaron, Dec 2,
+    // 2026: "Grant the fence exception for the pins ruling"):
+    // tests/codex-guide-talking.test.js may differ ONLY by that
+    // ruling's one pin in that file — the presence-label pin
+    // moving from the em-dash form "The Codex Guide — a program"
+    // to the dash-free form "The Codex Guide: a program" (the
+    // pins commit c006ed82 on PR #445, where the pin follows the
+    // copy Aaron settled). This is not a file exemption: the
+    // check below reads the file's actual diff and exempts it
+    // only when the one removed line and the one added line are
+    // exactly that pin, out and in. Any other change to the
+    // file — one more line, a different line — fails here again.
+    const PINS_FILE = "tests/codex-guide-talking.test.js";
+    const PINS_OUT = 'assert.ok(html.includes("The Codex Guide — a program"), "the presence is labeled on its face");';
+    const PINS_IN = 'assert.ok(html.includes("The Codex Guide: a program"), "the presence is labeled on its face");';
+    let pinsOnly = false;
+    if (changed.includes(PINS_FILE)) {
+      try {
+        const fileDiff = execFileSync("git", ["diff", "origin/main...HEAD", "--", PINS_FILE], { cwd: root, encoding: "utf8" });
+        const removed = fileDiff.split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---")).map((l) => l.slice(1).trim());
+        const added = fileDiff.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++")).map((l) => l.slice(1).trim());
+        pinsOnly = removed.length === 1 && added.length === 1 && removed[0] === PINS_OUT && added[0] === PINS_IN;
+      } catch { pinsOnly = false; }
+    }
     const guideFiles = changed
-      .filter((f) => /guide/.test(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html")
+      .filter((f) => /guide/.test(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE))
       .sort();
     assert.deepEqual(guideFiles, [], `unexpected Guide-side changes: ${guideFiles.join(", ")}`);
     assert.ok(!changed.some((f) => f.includes("codex-guide-rulebook")), "the rulebook file is untouched");

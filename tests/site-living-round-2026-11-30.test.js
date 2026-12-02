@@ -77,7 +77,7 @@ test("copy: the homepage privacy line is scoped to the local record it names", (
   const html = read("docs/index.html");
   assert.ok(!html.includes("All Codex data stays in this browser"), "the blanket reading is gone");
   assert.ok(
-    html.includes("This record — your witness entries, readings, and notes — stays in this browser"),
+    html.includes("This record, your witness entries, readings, and notes, stays in this browser"),
     "the scoped line stands in the Local Witness Record panel"
   );
 });
