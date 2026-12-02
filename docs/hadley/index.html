@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://codexofreality.org/hadley/" />
     <title>Happy Birthday, Hadley! · Codex of Reality</title>
     <meta name="description" content="A birthday gift for Hadley: a short birthday film from the Spark, then a card with ten candles to blow out and a wish to make." />
     <meta property="og:title" content="Happy Birthday, Hadley!" />
@@ -451,6 +452,41 @@
       }
       body.party .scene-glow { opacity: 0.85; }
 
+      /* ---------- act three: the poster she takes with her ---------- */
+      .poster-zone {
+        position: relative; z-index: 1;
+        max-width: 680px; margin: 22px auto 0; padding: 0 12px;
+        text-align: center;
+      }
+      .poster-card {
+        background: linear-gradient(180deg, #0c1424, #05070d);
+        border: 1px solid var(--cline-gold);
+        border-radius: 24px;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+        padding: 22px 16px 20px;
+      }
+      .poster-title {
+        margin: 0 0 14px;
+        font-family: "Cinzel", "Times New Roman", serif;
+        font-size: clamp(20px, 5.6vw, 28px); font-weight: 700;
+        color: var(--cgold); letter-spacing: 0.03em;
+      }
+      .poster-img {
+        display: block; width: 100%; height: auto;
+        border-radius: 12px; border: 1px solid rgba(243, 201, 122, 0.35);
+      }
+      .poster-btn {
+        display: inline-block; margin-top: 18px;
+        background: linear-gradient(180deg, #ffe9b8, var(--cgold) 60%, #d99545);
+        color: #3a2403; font-weight: 800; font-size: 19px;
+        padding: 14px 32px; border-radius: 999px; text-decoration: none;
+        box-shadow: 0 8px 24px rgba(217, 149, 69, 0.4);
+        transition: transform 0.12s ease;
+      }
+      .poster-btn:active { transform: scale(0.96); }
+      .poster-alt { margin: 12px 0 0; font-size: 14px; }
+      .poster-alt a { color: var(--cgold); }
+
       /* ---------- page footer ---------- */
       .codex-foot {
         position: relative; z-index: 1;
@@ -496,9 +532,12 @@
         }
         .edge-balloons { display: none; }
       }
+      .skip-link { position: absolute; left: 14px; top: -70px; z-index: 80; background: var(--gold); color: #241a05; font-weight: 700; padding: 10px 18px; border-radius: 999px; text-decoration: none; transition: top 0.2s ease; }
+      .skip-link:focus { top: 12px; }
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#top">Skip to the gift</a>
     <div class="page-glow" aria-hidden="true"></div>
 
     <header class="codex-head">
@@ -558,7 +597,7 @@
     </div>
 
     <div class="gift-shell" id="giftShell">
-      <main class="page">
+      <main class="page" id="top">
 <section class="card-zone" id="cardZone" hidden aria-label="Birthday card">
         <div class="scene-wrap" id="sceneWrap" data-cheer="0">
           <svg class="scene" id="scene" viewBox="0 0 340 500" role="img"
@@ -704,6 +743,15 @@
       </footer>
       </main>
     </div>
+
+    <section class="poster-zone" aria-label="Hadley's Same Day poster">
+      <div class="poster-card">
+        <h2 class="poster-title">Your Same Day poster</h2>
+        <img class="poster-img" src="hadley-poster.png" width="3308" height="2339" alt="Hadley's Same Day poster: her birthday, December 2, in every year from 2016 to 2036" loading="lazy" />
+        <a class="poster-btn" href="hadley-poster.pdf" download>Download your poster</a>
+        <p class="poster-alt"><a href="hadley-poster.png" download>Or get the picture file (PNG)</a></p>
+      </div>
+    </section>
 
     <footer class="codex-foot">
       <img src="flame-mark.png" alt="" width="30" height="30" />
@@ -1288,6 +1336,6 @@
         }).observe(counter, { childList: true, characterData: true, subtree: true });
       })();
     </script>
-
+    <script defer src="../assets/js/site.js"></script>
   </body>
 </html>

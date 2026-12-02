@@ -75,6 +75,15 @@ test("the card's proven hooks all stand in the page", () => {
     "the Spark's painted poses stand in the scene");
 });
 
+test("the Same Day poster stands beside the page, downloadable from it", () => {
+  assert.ok(fs.existsSync(path.join(DOCS, "hadley", "hadley-poster.png")), "the poster picture stands");
+  assert.ok(fs.existsSync(path.join(DOCS, "hadley", "hadley-poster.pdf")), "the print-ready poster stands");
+  assert.ok(html.includes('src="hadley-poster.png"'), "the page shows her the poster");
+  assert.ok(html.includes('href="hadley-poster.pdf" download'), "the button downloads the print-ready poster");
+  assert.ok(html.includes('href="hadley-poster.png" download'), "the picture file downloads too");
+  assert.ok(html.includes("Download your poster"), "the button speaks plainly, in Aaron's words");
+});
+
 test("Hadley's name is spelled Hadley, and the page carries no em dashes", () => {
   assert.ok(!html.includes("Harley"), "no misspelling of her name");
   assert.ok(html.includes("Hadley"), "her name stands on the page");
