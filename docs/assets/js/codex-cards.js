@@ -340,7 +340,19 @@
     // window. Cards without a painting yet keep the drawn-by-rule
     // art as their fallback — never as a pretence of the painting.
     const PAINTED_ART = {
-      "moon-08": "assets/img/cards/moon-08.jpg"
+      "moon-01": "assets/img/cards/moon-01.jpg",
+      "moon-02": "assets/img/cards/moon-02.jpg",
+      "moon-03": "assets/img/cards/moon-03.jpg",
+      "moon-04": "assets/img/cards/moon-04.jpg",
+      "moon-05": "assets/img/cards/moon-05.jpg",
+      "moon-06": "assets/img/cards/moon-06.jpg",
+      "moon-07": "assets/img/cards/moon-07.jpg",
+      "moon-08": "assets/img/cards/moon-08.jpg",
+      "moon-09": "assets/img/cards/moon-09.jpg",
+      "moon-10": "assets/img/cards/moon-10.jpg",
+      "moon-11": "assets/img/cards/moon-11.jpg",
+      "moon-12": "assets/img/cards/moon-12.jpg",
+      "moon-13": "assets/img/cards/moon-13.jpg"
     };
     for (const c of cards) c.art.image = PAINTED_ART[c.id] || null;
 
