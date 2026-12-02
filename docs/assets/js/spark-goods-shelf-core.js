@@ -177,6 +177,7 @@
       cards.push({
         id: id,
         name: (row && row.name) || name || id,
+        does: (row && row.does) || "",
         obtained: obtained || null,
         originWord: originWord(obtained),
         onSpark: !!onSpark,

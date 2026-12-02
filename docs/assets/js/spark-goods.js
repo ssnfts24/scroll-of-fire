@@ -9,6 +9,11 @@
    are the light the Spark stands in, and the home goods stand
    on its ground beside it. Each tile is a miniature of the
    keeper's own Spark with that good, and every tile carries a
+   plain DOES line — one sentence saying what you SEE when the
+   Spark wears or carries the good (the worth pass, Dec 1, 2026:
+   every good in the catalogue carries a `does` field, and the
+   deepened detail text stands in the detail view's "In depth").
+   Every tile carries a
    "Look closer" detail — what the good is, what it means, how
    it sits on other Sparks, why it is shaped the way it is, how
    the keeper will use it on each platform, what it does in the
@@ -431,6 +436,7 @@
       '<div class="stall-detail-art"></div>' +
       '<h3 id="stall-detail-name"></h3>' +
       '<p class="stall-detail-price"></p>' +
+      '<h4>What it does</h4><p data-f="does"></p>' +
       '<h4>What it is</h4><p data-f="what"></p>' +
       '<h4>On your Spark</h4><p data-f="on"></p>' +
       '<h4>For you and your Spark</h4><p data-f="means"></p>' +
@@ -439,6 +445,7 @@
       '<h4>How you\'ll use it</h4><div data-use></div>' +
       '<div data-game hidden><h4>In the game</h4><p data-f="game"></p></div>' +
       '<div data-story hidden><h4>Its story</h4><p data-f="story"></p></div>' +
+      '<div data-deep hidden><h4>In depth</h4><p data-f="deep"></p></div>' +
       '<div class="stall-buy-row" data-detail-buy></div>' +
       '<p class="stall-buy-note spark-note" data-detail-note hidden></p>' +
       '<button type="button" class="stall-detail-toggle"></button>' +
@@ -470,6 +477,7 @@
     detailEl.querySelector("#stall-detail-name").textContent = it.name;
     detailEl.querySelector(".stall-detail-price").textContent = priceLine(it) + (it.category === "game" ? " · a SPARK! game good" : "");
     var d = it.detail || {};
+    detailEl.querySelector('[data-f="does"]').textContent = it.does || it.onSpark || "";
     detailEl.querySelector('[data-f="what"]').textContent = d.what || it.sellingPoint;
     detailEl.querySelector('[data-f="on"]').textContent = it.onSpark;
     detailEl.querySelector('[data-f="means"]').textContent = d.means || "";
@@ -501,6 +509,13 @@
       detailEl.querySelector('[data-f="story"]').textContent = story;
     } else {
       storyWrap.hidden = true;
+    }
+    var deepWrap = detailEl.querySelector("[data-deep]");
+    if (it.deepDetail) {
+      deepWrap.hidden = false;
+      detailEl.querySelector('[data-f="deep"]').textContent = it.deepDetail;
+    } else {
+      deepWrap.hidden = true;
     }
     syncDetailToggle();
     detailEl.hidden = false;
@@ -541,6 +556,7 @@
           '<span class="stall-tile-art">' + figureSVG([it], keeper ? it.name + ", shown on " + keeper.name : it.name + ", shown on a sample Spark", it) + "</span>" +
           '<span class="stall-tile-name">' + it.name + "</span>" +
           '<span class="stall-tile-price">' + tilePrice(it) + "</span>" +
+          (it.does ? '<span class="stall-tile-does">' + it.does + "</span>" : "") +
           (stamp ? '<span class="stall-tile-stamp">' + stamp + "</span>" : "") +
           (it.category === "game" ? '<span class="stall-tile-game">SPARK!</span>' : "") +
           "</button>" +

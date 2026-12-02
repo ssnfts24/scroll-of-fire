@@ -14,7 +14,10 @@
  * Each card carries the good's picture (the same art the
  * shop's whole shelf shows, one picture per good), its
  * name, how it came in plain words (Bought / Earned /
- * Gifted), and its state: "On your Spark" when it stands
+ * Gifted), its plain DOES line from the catalogue (what
+ * you see when the Spark wears or carries it — the worth
+ * pass, Dec 1, 2026, carried through the shared core's
+ * mergeOwned), and its state: "On your Spark" when it stands
  * in the record on this device, or one button — "Put on
  * my Spark" — when an order names it but this device
  * does not hold it yet. The button writes through the
@@ -120,6 +123,8 @@
       '<h4 class="owned-card-name">' + esc(card.name) + "</h4>" +
       (card.originWord
         ? '<p class="owned-card-origin">' + esc(card.originWord) + "</p>" : "") +
+      (card.does
+        ? '<p class="owned-card-does">' + esc(card.does) + "</p>" : "") +
       state +
       "</article>";
   }

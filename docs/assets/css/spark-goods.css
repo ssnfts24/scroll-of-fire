@@ -22,6 +22,7 @@
 #spark-stall .stall-tile-name { font-weight: 600; font-size: 0.85rem; line-height: 1.25; margin-top: 6px; }
 #spark-stall .stall-tile-price { color: #f3c97a; font-size: 0.8rem; margin-top: 2px; }
 #spark-stall .stall-tile-stamp { color: #e8c97a; font-style: italic; font-size: 0.75rem; margin-top: 2px; }
+#spark-stall .stall-tile-does { color: #d8dee9; font-size: 0.78rem; line-height: 1.35; margin-top: 3px; }
 #spark-stall .stall-tile-game { color: #b9c2cf; font-size: 0.7rem; letter-spacing: 0.08em; margin-top: 2px; }
 #spark-stall .stall-beyond { margin: 22px 0; border: 1px solid #2a3342; border-radius: 12px; padding: 10px 12px; }
 #spark-stall .stall-beyond summary { cursor: pointer; font-weight: 600; padding: 4px 0; }
@@ -93,5 +94,7 @@
 #what-you-have .owned-card-name { margin: 8px 0 2px; font-size: 0.95rem; }
 #what-you-have .owned-card-origin { margin: 2px 0; font-size: 0.78rem;
   letter-spacing: 0.12em; color: #f3c97a; }
+#what-you-have .owned-card-does { margin: 4px 0 2px; font-size: 0.82rem;
+  line-height: 1.4; color: #d8dee9; }
 #what-you-have .owned-card-state { margin: 6px 0 2px; font-weight: 600; }
 #what-you-have .owned-card-put { margin-top: 6px; }
