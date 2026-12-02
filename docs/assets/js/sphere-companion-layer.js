@@ -1031,6 +1031,32 @@
     document.head.appendChild(s);
   })();
 
+  // The Sky over the farm (Sphere Evolution Programme,
+  // Stage 3, Dec 2, 2026), on the sky paper's Fork B: Orrery
+  // Mode's rework has not landed, so the stage stands as a
+  // proven prototype — the Moon's true phase rides the ring
+  // from the poster's own machinery (LunarAtEquinox, already
+  // loaded by the page), one sky line under the stage, and
+  // the opened day's sky block in the Day Desk's room. No
+  // planet work, no new astronomy engine, no storage, no
+  // writes; its asking is answered through the answering
+  // room's Ask seat. Loaded the same way as the sign
+  // markers — a stylesheet and a script, nothing else in
+  // this layer changes.
+  (() => {
+    if (document.querySelector("script[data-sphere-sky-phase]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-sky-phase.css?v=20261202-1";
+    css.setAttribute("data-sphere-sky-phase", "");
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-sky-phase.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-sky-phase", "");
+    document.head.appendChild(s);
+  })();
+
   // The kept Oracle readings on their days (Dec 1, 2026;
   // Aaron: "The Spark should remember it, so the Sphere should
   // remember it too"): a small silver marker stands on the

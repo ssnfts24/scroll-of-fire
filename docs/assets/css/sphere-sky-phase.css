@@ -1,0 +1,76 @@
+/*
+ * sphere-sky-phase.css — the Sky over the farm, dressed.
+ *
+ * The Moon disc stands inside the ring in the sky's own
+ * colours: the lit part in moonlight, the dark part a faint
+ * outline only, so a new moon reads as an empty ring, not a
+ * missing picture. It takes no colour from the keeper's
+ * Spark. The disc never takes a tap. Below the size where it
+ * stays legible it hides, and the sky line still carries the
+ * reading in words — words first, picture second, at every
+ * size (the sky paper, Section 2.1).
+ */
+
+.sphere-sky-phase-disc {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2rem;
+  height: 2rem;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+  will-change: transform;
+}
+
+.sphere-sky-phase-disc.is-small {
+  display: none;
+}
+
+.sphere-sky-phase-dark {
+  fill: rgba(10, 12, 20, 0.55);
+  stroke: rgba(243, 231, 211, 0.5);
+  stroke-width: 0.8;
+}
+
+.sphere-sky-phase-lit {
+  fill: rgba(238, 240, 232, 0.92);
+}
+
+/* The sky line: the face's caption, in the quieter line. */
+.sphere-sky-phase-line {
+  margin: 0.45rem 0 0;
+  text-align: center;
+  font-size: 0.92em;
+  opacity: 0.85;
+  letter-spacing: 0.01em;
+}
+
+/* ── the opened day's sky block, in the day's room ─────── */
+
+.sphere-sky-phase-block {
+  margin-top: 0.85rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(243, 231, 211, 0.16);
+}
+
+.sphere-sky-phase-block-heading {
+  margin: 0 0 0.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sphere-sky-phase-block-line {
+  margin: 0 0 0.3rem;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.sphere-sky-phase-block-line:first-child {
+  font-size: 1em;
+  opacity: 0.95;
+}
+
+.sphere-sky-phase-block-line:last-child {
+  margin-bottom: 0;
+}

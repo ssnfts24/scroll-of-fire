@@ -406,6 +406,15 @@
         renderAnswer(accretionAnswer);
         return Promise.resolve();
       }
+      /* Stage 3's asking — the Moon's phase over the opened
+       * day — is answered by the sky layer from the same
+       * reading its disc is drawn from. */
+      var sky = global.SphereSkyPhase;
+      var skyAnswer = sky && typeof sky.ask === "function" ? sky.ask(text) : null;
+      if (skyAnswer && Array.isArray(skyAnswer.lines) && skyAnswer.lines.length) {
+        renderAnswer(skyAnswer);
+        return Promise.resolve();
+      }
       renderLines(["I answer from this day's record. Ask me “what happened here?”, “has this happened before?”, or “what happened this Moon?”"]);
       return Promise.resolve();
     }
