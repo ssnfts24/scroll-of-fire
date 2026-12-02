@@ -67,7 +67,7 @@
     const GLIDE_MAX_TRAVEL_HZ = 36;
 
     const XI_CAPTION =
-      "Ξ is the console's coherence estimate — the console's own number, not a measurement of you.";
+      "Ξ is the console's coherence estimate, the console's own number, not a measurement of you.";
 
     const SPARK_STORAGE_KEY = "sof.spark.v1";
     const MEMORY_KEY = "sof.spark.memory.v1";
