@@ -74,7 +74,7 @@ test("the fragments are marked as data, based at their host page, and deep links
 test("the homepage's script stack is deferred, in its own order", () => {
   const index = read("index.html");
   const tags = [...index.matchAll(/<script[^>]*src="[^"]+"[^>]*>/g)].map((m) => m[0]);
-  assert.equal(tags.length, 52, "the stack is whole");
+  assert.equal(tags.length, 54, "the stack is whole (54 since Dec 1, 2026: the card find layer — codex-cards.js + codex-cards-layer.js — rides the homepage for the World Gate find, record 367's branch)");
   assert.ok(tags.every((t) => /\bdefer\b/.test(t)), "every script in the stack defers");
 });
 
