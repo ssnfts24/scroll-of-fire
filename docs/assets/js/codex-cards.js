@@ -1259,6 +1259,24 @@
     const hash = stateHash(state);
     const sounding = hand.filter((id) => harmonizesWith(cardById(id), moonNow));
 
+    // Answering the near-miss: when the keeper stands one under
+    // the rim, the field stops playing its habits and plays to
+    // close or to answer — the completing card first, else its
+    // strongest plain sound (a called note cannot fill its sky
+    // either). Any real opponent answers a near-miss; a field
+    // that didn't would gift the race to whoever rushed first.
+    if (state.resonanceBy.a >= state.targetResonance - 1) {
+      const completing = sounding.find((id) => wouldLockTriad(state, "b", id));
+      if (completing) return { by: "b", cardId: completing, expectedHash: hash };
+      let best = null;
+      let bestGain = -1;
+      for (const id of sounding) {
+        const preview = soundingPreview(state, "b", id, null);
+        if (preview && preview.gained > bestGain) { best = id; bestGain = preview.gained; }
+      }
+      if (best) return { by: "b", cardId: best, expectedHash: hash };
+    }
+
     if (m === "gatherer") {
       // Bank first: any card in hand that re-tunes a sky card.
       for (const skyId of state.sky.dissonance) {
