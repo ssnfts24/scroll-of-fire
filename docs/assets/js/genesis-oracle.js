@@ -645,6 +645,123 @@
     }));
     renderSeal(result);
     renderDayMarks();
+    renderFivefold(result);
+  }
+
+  /* ── The Fivefold Reading and the kept readings ─────────────
+   * The rework (Dec 1, 2026): the mirror laid out as the five
+   * factors of the Living Equation, and readings the keeper can
+   * keep, so the Spark remembers them and the Sphere remembers
+   * them too. The log is GenesisOracleReadings' plain local
+   * mirror, the same shape family as the signs log: additions
+   * only, no erase road anywhere in it. */
+
+  function readingsLog() {
+    return globalThis.GenesisOracleReadings || null;
+  }
+
+  function signsMirror() {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem("sof.signs.v1") || "[]");
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function todayTelling(result) {
+    try {
+      if (!globalThis.DayTelling?.tellForDate) return "";
+      const t = globalThis.DayTelling.tellForDate(new Date(), {
+        timeZone: result?.input?.timeZone || undefined
+      });
+      if (!t) return "";
+      return t.reading || t.headline || "";
+    } catch {
+      return "";
+    }
+  }
+
+  function renderFivefold(result) {
+    const host = document.getElementById("fivefoldReading");
+    if (!host || !globalThis.GenesisOracleFivefold) return;
+    const log = readingsLog();
+    const five = globalThis.GenesisOracleFivefold.compose({
+      result,
+      readings: log ? log.readLog(window.localStorage) : [],
+      signs: signsMirror(),
+      intention: $("#oracleIntention")?.value || "",
+      telling: todayTelling(result)
+    });
+    if (!five) return;
+    renderList("fivefoldReading", five.factors.map(f => ({
+      label: f.name,
+      value: f.depth ? `${f.line} ${f.depth}` : f.line
+    })));
+  }
+
+  function renderKeptReadings() {
+    const host = document.getElementById("keptReadings");
+    const recHost = document.getElementById("keptRecurrences");
+    if (!host) return;
+    const log = readingsLog();
+    const entries = log ? log.readLog(window.localStorage) : [];
+    host.textContent = "";
+    if (!entries.length) {
+      const p = document.createElement("p");
+      p.className = "muted";
+      p.textContent = "No readings kept yet. When you keep a reading, it stands here, and your Spark and the Sphere remember it too.";
+      host.appendChild(p);
+      if (recHost) recHost.textContent = "";
+      return;
+    }
+    const list = document.createElement("ul");
+    list.className = "kept-readings-list";
+    entries.slice().reverse().forEach(entry => {
+      const li = document.createElement("li");
+      const head = document.createElement("strong");
+      head.textContent = entry.headline;
+      li.appendChild(head);
+      const bits = [];
+      if (entry.civilDate) bits.push(entry.kind === "birth" ? `born ${entry.civilDate}` : entry.civilDate);
+      if (entry.patternYear != null) bits.push(`Pattern Year ${entry.patternYear}`);
+      if (entry.at) bits.push(`kept ${entry.at.slice(0, 10)}`);
+      const meta = document.createElement("span");
+      meta.className = "muted";
+      meta.textContent = ` (${bits.join(" · ")})`;
+      li.appendChild(meta);
+      if (entry.intention) {
+        const intent = document.createElement("div");
+        intent.textContent = `Intention: "${entry.intention}"`;
+        li.appendChild(intent);
+      }
+      list.appendChild(li);
+    });
+    host.appendChild(list);
+    if (recHost) {
+      const summary = log.summarize(entries);
+      recHost.textContent = summary.recurrences.length
+        ? `Patterns in your kept readings, counted plainly: ${summary.recurrences.map(r => r.text).join(" ")}`
+        : "";
+    }
+  }
+
+  function keepReading(kind) {
+    const log = readingsLog();
+    if (!log) { setStatus("The readings log could not be reached, so nothing was kept."); return; }
+    if (!lastResult) { setStatus("Run a reading first. Keeping holds the reading that stands on the page."); return; }
+    const entry = log.buildEntry({
+      result: lastResult,
+      kind,
+      intention: $("#oracleIntention")?.value || "",
+      now: new Date()
+    });
+    if (!entry) { setStatus("That reading could not be kept. Nothing was written."); return; }
+    const kept = log.appendReading(window.localStorage, entry);
+    if (!kept) { setStatus("The readings log could not be written, so nothing was kept."); return; }
+    setStatus("Kept. Your Spark remembers this reading, and the Sphere will show it on its day.");
+    renderKeptReadings();
+    renderFivefold(lastResult);
   }
 
   function runReadingFromForm() {
@@ -734,6 +851,11 @@
   }
 
   function bindEvents() {
+    $("#keepMirrorReading")?.addEventListener("click", () => keepReading("mirror"));
+    $("#keepBirthReading")?.addEventListener("click", () => keepReading("birth"));
+    $("#oracleIntention")?.addEventListener("input", () => {
+      if (lastResult) renderFivefold(lastResult);
+    });
     $("#oracleForm")?.addEventListener("submit", event => {
       event.preventDefault();
       try {
@@ -1184,6 +1306,7 @@
   function init() {
     initModes();
     bindEvents();
+    renderKeptReadings();
     checkOriginIsolation();
 
     const repo = globalThis.OracleProfileRepository;
