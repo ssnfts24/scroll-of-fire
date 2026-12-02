@@ -36,7 +36,11 @@
 (function () {
   "use strict";
   var section = document.getElementById("spark-stall");
-  if (!section) return;
+  /* No early return here: the figure road below is shared
+     with the shop's Spark preview window (Dec 2, 2026),
+     which loads this file on a page where no stall stands.
+     Only the stall's own boot, at the foot of this file,
+     waits for the section. */
   var stageEl = document.getElementById("stall-stage");
   var listEl = document.getElementById("stall-list");
   var noteEl = document.getElementById("stall-note");
@@ -585,7 +589,28 @@
     }
     drawStage();
   }
-  fetch("assets/data/spark-goods.json").then(function (r) { return r.json(); }).then(render).catch(function () {
-    noteEl.textContent = "The catalogue could not be read just now — the stall itself is unchanged, and the till is still closed.";
-  });
+  /* ---- the shared stage road ----
+   * The shop's Spark preview window (Dec 2, 2026) dresses
+   * its figure through this one door: the keeper read, the
+   * figure builder, and the sample cast, shared so that no
+   * second dressing road exists anywhere. The shop sets its
+   * keeper through setKeeper before it draws, the way
+   * render sets the stall's own. Everything here is read
+   * and draw only; nothing on this road writes a record. */
+  window.SparkStallStage = {
+    readKeeper: readKeeper,
+    setKeeper: function (k) { keeper = k || null; },
+    keeper: function () { return keeper; },
+    figure: figureSVG,
+    sampleFor: sampleFor,
+    samples: samples,
+    shelfOf: shelfOf
+  };
+
+  /* ---- the stall's own boot: only where the stall stands ---- */
+  if (section) {
+    fetch("assets/data/spark-goods.json").then(function (r) { return r.json(); }).then(render).catch(function () {
+      noteEl.textContent = "The catalogue could not be read just now — the stall itself is unchanged, and the till is still closed.";
+    });
+  }
 })();

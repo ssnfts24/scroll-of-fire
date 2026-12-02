@@ -134,7 +134,7 @@ test("the account page keeps its promise honest", () => {
     "the closed-door wording stays off the page now that the door stands open");
   assert.ok(account.includes("this server cannot read them"),
     "the §3.1 disclosure — what the server holds, in plain words — stands on the page");
-  assert.ok(account.includes("links are\n        being sent") || account.includes("links are being sent"),
+  assert.ok(account.includes("Links are being sent,"),
     "sign-in links are sent now — the page says so on its face");
   assert.ok(!account.includes("not being sent yet"),
     "the stale claim — links waiting on the sending account — stays off the page");

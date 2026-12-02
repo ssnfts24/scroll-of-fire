@@ -1685,6 +1685,17 @@
         signs = rawSigns.filter((s) => s && typeof s.words === "string" && typeof s.patternDay === "number");
       }
     } catch { /* no mirror, no signs — answered honestly */ }
+    /* The keeper's kept Oracle readings, from the readings
+     * log's own mirror (the Dec 1, 2026 rework: the Spark
+     * remembers the Oracle). Same road as the signs: read
+     * only, digested here, answered from honestly. */
+    let readings = [];
+    try {
+      const rawReadings = JSON.parse(window.localStorage.getItem("sof.oracle-readings.v1") || "[]");
+      if (Array.isArray(rawReadings)) {
+        readings = rawReadings.filter((r) => r && typeof r.headline === "string" && r.headline);
+      }
+    } catch { /* no log, no readings, answered honestly */ }
     let carries = null;
     let crewLines = [];
     try {
@@ -1724,6 +1735,7 @@
       today: world.today,
       sealedDays: world.sealedDays,
       signs,
+      readings,
       carries,
       crew: { lines: crewLines, samples: sampleCrewNames() },
       self: {

@@ -238,12 +238,18 @@
       sunsetTime,
       boundaryMode
     });
-    const nowUtc = new Date(now.toISOString());
-    const todayCore = globalThis.GenesisOracleSignature.coreSignature(todayPosition, {
-      year: nowUtc.getUTCFullYear(),
-      month: nowUtc.getUTCMonth() + 1,
-      day: nowUtc.getUTCDate()
-    });
+    /* The mirror's "today" is ONE day: the zoned civil date the
+     * canonical calendar resolved (local midnight law). The core
+     * signature is computed from that same date's parts, never
+     * from the UTC date, which can be a different civil day
+     * around midnight in the visitor's zone (review defect 7,
+     * repaired in the Dec 1, 2026 rework). */
+    const todayCivilParts = parseBirthDateParts(today.civilDate) || {
+      year: now.getFullYear(),
+      month: now.getMonth() + 1,
+      day: now.getDate()
+    };
+    const todayCore = globalThis.GenesisOracleSignature.coreSignature(todayPosition, todayCivilParts);
 
     const mirrorReading = buildMirrorReading({
       input,

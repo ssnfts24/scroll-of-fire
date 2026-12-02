@@ -39,21 +39,21 @@
   ],
   "counts": {
     "pages": 191,
-    "pagePassages": 1346,
+    "pagePassages": 1352,
     "scrollSections": 817,
     "scrollSegments": 1609,
     "scrolls": 2426,
     "atlas": 82,
     "lexicon": 911,
     "claims": 21,
-    "total": 4786
+    "total": 4792
   },
   "shards": {
     "pages": {
       "file": "pages.json",
-      "count": 1346,
-      "bytes": 1733463,
-      "sha256": "3c639ab08ec61a67f79ae467a31df6a717f568ded3679ad38a6c44eba582e829"
+      "count": 1352,
+      "bytes": 1738554,
+      "sha256": "6f49af3a6378317d917cd2e43a44f148d9c83f1585eba2c8e0e983a3239bde7e"
     },
     "scrolls": {
       "file": "scrolls.json",
@@ -96,7 +96,8 @@
       "start.html",
       "witness-world.html",
       "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-      "assets/data/downloads-archive.html"
+      "assets/data/downloads-archive.html",
+      "hadley/index.html"
     ]
   }
 }

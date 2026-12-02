@@ -232,6 +232,38 @@ test("the site assembles its Whole Record from its own sources — identity, she
   assert.equal(Whole.compose(Whole.parse(text, Core), Core), text, "the site's own record round-trips");
 });
 
+test("UPDATE GATE: an album holding all 40 designs + the First Card round-trips whole (record 367)", () => {
+  const Cards = require(path.join(root, "docs/assets/js/codex-cards.js"));
+  globalThis.CodexCards = Cards;
+  try {
+    const sparkRecord = Core.newRecord({ seed: SELOR_SEED, name: "", civilDate: "2026-11-27" });
+    const keeperKey = Cards.keeperKeyForSeed(SELOR_SEED);
+    const storage = fakeStorage(sparkRecord, [], null, keeperKey);
+    const store = Cards.createStore(storage, keeperKey);
+    store.pinFirstSeed(SELOR_SEED);
+    // Every design in the registry, found — including the thirteen
+    // Lands and a second-season copy of one Moon (the record
+    // carries designs, so the season copy changes nothing there).
+    for (const card of Cards.REGISTRY) {
+      store.collect(card.id, { patternDay: 100, moon: card.moonAffinity[0], via: card.home.act, cycle: "y1m" + card.moonAffinity[0] });
+    }
+    store.collect("moon-02", { patternDay: 394, moon: 2, via: "witness-day", cycle: "y2m2" });
+    const albumData = JSON.parse(storage.getItem("sof.cards.v1." + keeperKey));
+    const rec = Whole.assembleSiteRecord({ core: Core, sparkRecord, shelfRaw: "[]", albumData });
+    const cardIds = Object.keys(rec.cards);
+    assert.equal(cardIds[0], "first-card", "the First Card stands first in #C:");
+    assert.equal(cardIds.length, 41, "first card + all 40 designs carried");
+    for (const card of Cards.REGISTRY) {
+      assert.equal(rec.cards[card.id], "earned", card.id + " is carried as earned");
+    }
+    const text = Whole.compose(rec, Core);
+    assert.equal(Whole.compose(Whole.parse(text, Core), Core), text,
+      "a Whole Record goes in, the identical Whole Record comes out — Lands and all");
+  } finally {
+    delete globalThis.CodexCards;
+  }
+});
+
 test("refresh keeps what only a travelled record carries — a refresh never shrinks the record", () => {
   const Cards = require(path.join(root, "docs/assets/js/codex-cards.js"));
   globalThis.CodexCards = Cards;

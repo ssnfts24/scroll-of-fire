@@ -271,7 +271,7 @@ test("child mode follows the mirrored signal and silences the duet's audio", () 
 test("Ξ is captioned as the console's estimate, in copy and in the record", () => {
   assert.match(Spark.XI_CAPTION, /console's coherence estimate/);
   assert.match(Spark.XI_CAPTION, /not a measurement of you/);
-  assert.match(teachHtml, /Ξ is the console's coherence estimate — the console's own number, not a measurement of you\./);
+  assert.match(teachHtml, /Ξ is the console's coherence estimate, the console's own number, not a measurement of you\./);
   assert.match(Practice.XI_LABEL, /not a measured effect/);
 });
 

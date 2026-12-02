@@ -229,6 +229,17 @@ test("the panel leads with the day and the conversation; the standing explanatio
   assert.ok(privacyAt > formAt, "the explanation paragraph stands after the form, at the panel's foot — available, not first");
 });
 
+test("speech is shaped by the seed-born voice profile — never the bare default (Dec 1, 2026)", () => {
+  const src = read("docs/assets/js/sphere-spark.js");
+  assert.ok(!src.includes("utter.rate = 1;"), "the hardcoded rate=1 that made every Spark sound the same is gone");
+  assert.ok(src.includes("Whole.voiceForSeed(record.seed, Core)"), "the profile is the Whole Record's own derivation for the record's seed");
+  assert.ok(src.includes("utter.rate = (profile.pacePct || 100) / 100"), "rate comes from the profile's pace");
+  assert.ok(src.includes("utter.pitch = Math.max(0.5, Math.min(2, (profile.ratePct || 100) / 100))"), "pitch comes from the profile's rate, clamped as circle-page clamps it");
+  const tips = read("docs/assets/js/spark-tips.js");
+  assert.ok(tips.includes("Whole.voiceForSeed(rec.seed, window.SparkCompanion)"), "the tips speak in the same shaped voice");
+  assert.ok(tips.includes("utter.rate = (profile.pacePct || 100) / 100"), "the tips' rate comes from the profile's pace");
+});
+
 test("scheduling is written to the one planner record, on-device, and the greeting stands in the panel", () => {
   const src = read("docs/assets/js/sphere-spark.js");
   assert.ok(src.includes("CodexLivingPlanner"), "the Spark writes through the planner — the same record the planner room reads");

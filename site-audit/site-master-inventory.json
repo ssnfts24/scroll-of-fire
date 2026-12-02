@@ -3,13 +3,13 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 522,
-    "publicHtmlPages": 217,
+    "resources": 524,
+    "publicHtmlPages": 218,
     "catalogEntries": 82,
     "issueCounts": {
       "no-global-navigation": 83,
       "deployed-but-unlinked": 65,
-      "unreachable-from-homepage": 2,
+      "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21,
@@ -378,7 +378,7 @@
     {
       "id": "claims-atlas",
       "title": "Documentation Hub — Scroll of Fire | Codex of Reality",
-      "description": "Documentation Hub: documented claims and facts — government, corporations, the Epstein record, Nikola Tesla, orphan trains, the Old World, and the Codex's own claim register — each tied to a named source and graded by the state of its evidence.",
+      "description": "Documentation Hub: documented claims and facts (government, corporations, the Epstein record, Nikola Tesla, orphan trains, the Old World, and the Codex's own claim register), each tied to a named source and graded by the state of its evidence.",
       "category": "Evidence",
       "area": "evidence",
       "relatedProjects": [
@@ -756,7 +756,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (108 files)",
+      "title": "docs/assets/css (110 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -824,7 +824,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (256 files)",
+      "title": "docs/assets/img (296 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -841,7 +841,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (291 files)",
+      "title": "docs/assets/js (298 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -916,6 +916,23 @@
       "relatedProjects": [],
       "sourcePath": "docs/data",
       "publicUrl": "https://codexofreality.org/data",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
+      "id": "docs-assets:hadley",
+      "title": "docs/hadley (3 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/hadley",
+      "publicUrl": "https://codexofreality.org/hadley",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -2203,6 +2220,34 @@
       "discoverability": null,
       "issues": [
         "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:hadley/index.html",
+      "title": "Happy Birthday, Hadley! · Codex of Reality",
+      "description": "A birthday gift for Hadley: a short birthday film from the Spark, then a card with ten candles to blow out and a wish to make.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/hadley/index.html",
+      "publicUrl": "https://codexofreality.org/hadley/index.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "hadley/index.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
       ]
     },
     {
@@ -13283,7 +13328,7 @@
     {
       "id": "everything",
       "title": "Everything — One Door | Codex of Reality",
-      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading — and the things still in the maker's hands, each in its true state.",
+      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading, and the things still in the maker's hands, each in its true state.",
       "category": "Hub",
       "area": "living-time",
       "relatedProjects": [
@@ -13451,7 +13496,7 @@
     {
       "id": "genesis-oracle",
       "title": "The Genesis Oracle — Seal of Becoming",
-      "description": "Deterministic layered Genesis Oracle readings using one shared Pattern Calendar engine.",
+      "description": "The Genesis Oracle places the day you were born and the day you are standing in on the same 364 day Pattern year, and reads the two together. Symbolic reflection only, not prediction.",
       "category": "Reading",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -14881,7 +14926,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (40 files)",
+      "title": "scripts/ (41 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -14949,7 +14994,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (335 files)",
+      "title": "tests/ (344 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,

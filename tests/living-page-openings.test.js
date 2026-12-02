@@ -46,6 +46,10 @@ const EXCLUDED = [
   // page — an unlisted utility page, as offline.html; no living
   // layer. Its opening is the Birthday Spark itself, arriving.
   "birthday.html",
+  // Hadley's birthday gift page (Dec 2, 2026): a child's gift
+  // page — a utility page, as aiyana-dashboard.html; unlisted,
+  // reached only by its link; no living layer.
+  "hadley/index.html",
   // Page programme (Nov 24, 2026): the Remnant Whitepaper folded into
   // the Codex White Paper as Part II; this page is a redirect stub now.
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",

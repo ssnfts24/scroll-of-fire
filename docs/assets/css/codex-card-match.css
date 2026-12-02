@@ -48,6 +48,10 @@
 }
 .match-sky__chip.is-target { border: 1px solid #f3c97a; color: #f3c97a; }
 .match-sky__bank { margin: 6px 0 0; font-size: 0.88rem; color: #cfd6e4; }
+.match-sky__manner { margin: 0 0 4px; color: #f3c97a; font-size: 0.92rem; }
+.match-sky__tension { margin: 4px 0 0; color: #ffe9b0; font-weight: 600; font-size: 0.92rem; }
+.match-sky__pips { margin: 2px 0 6px; color: #8a93a8; font-size: 0.85rem; }
+.match-sky__pipglyphs { color: #f3c97a; letter-spacing: 3px; margin-right: 6px; }
 
 .match-table { display: flex; flex-direction: column; gap: 10px; }
 .match-witness { display: flex; align-items: center; gap: 10px; }
@@ -71,6 +75,21 @@
 }
 .match-field__card.is-locked { border-color: #d99545; color: #f3c97a; }
 .match-field__card.is-heart { border-color: #d99545; color: #ffe9b0; }
+.match-field__card.is-face {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 7px 5px;
+  max-width: 92px;
+}
+.match-field__card.is-face.is-locked {
+  border-color: #d99545;
+  box-shadow: 0 0 10px rgba(217, 149, 69, 0.45);
+}
+.match-field__art svg { width: 76px; height: auto; display: block; border-radius: 5px; }
+.match-field__name { font-size: 0.78rem; text-align: center; line-height: 1.25; }
+.match-field__pips { color: #f3c97a; font-size: 0.7rem; letter-spacing: 2px; }
 .match-field__empty { color: #8a93a8; font-size: 0.9rem; }
 .match-field__triads { color: #f3c97a; font-size: 0.88rem; }
 
@@ -139,11 +158,28 @@
 .match-heart:disabled { opacity: 0.45; cursor: default; }
 .match-turn { color: #b9c2cf; }
 
+.match-deck { margin: 14px 0; border-top: 1px solid #2a3342; padding-top: 10px; }
+.match-deck h4 { margin: 4px 0; }
+.match-deck__note { color: #b9c2cf; font-size: 0.9rem; margin: 2px 0 8px; }
+.match-deck__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.match-deck__chip {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 5px 12px;
+  border: 1px solid #2a3342;
+  background: rgba(244, 241, 232, 0.04);
+  color: #8a93a8;
+  font-size: 0.88rem;
+}
+.match-deck__chip.is-on { border-color: #f3c97a; color: #f3c97a; background: rgba(217, 149, 69, 0.12); }
+
 .match-log { margin: 12px 0; border-top: 1px solid #2a3342; padding-top: 8px; }
 .match-log p { margin: 3px 0; color: #cfd6e4; font-size: 0.92rem; }
 .match-log p:first-child { color: #f4f1e8; }
 
 .match-pieces { margin: 14px 0; }
+.match-pieces__standing { color: #f3c97a; font-size: 0.92rem; margin: 2px 0 8px; }
 .match-pieces__row {
   display: flex;
   justify-content: space-between;

@@ -19,6 +19,24 @@
  *     companion record (adoption), and the First Card is announced
  *     once: it is derived from the pinned first seed, never collected.
  *
+ * The Lands (mechanics-best pass, Dec 1, 2026): each Land's card
+ * glints on its own door page when the keeper does the thing the
+ * land is — the Practice Yard when a practice seals, the Garden
+ * when a tending stands, the Sound Observatory when its tone
+ * plays, the Registry at the Stall where it truly stands, the
+ * High Library when the explainer has played through, the
+ * Roundhouse when a tool is opened, the Word-Hoard when a word
+ * is looked up, the Lore Halls when a shelved text is entered,
+ * the Wheel and the Clearing by standing in them, the World
+ * Gate by coming through again on a later day. Two doors have
+ * no keeper act to notice yet — the Desk (witness.html) and the
+ * Proving Grounds (claims-atlas.html) — and their cards wait,
+ * named in the build paper, rather than glint on a faked act.
+ *
+ * Season copies (improved design §4): an offer stands only when
+ * collecting would mint — a design already held in this season
+ * does not glint again; a new season's copy glints as itself.
+ *
  * Nothing here fakes an act, mints a Spark, or touches a protected
  * file. Storage failures leave the pages exactly as they were.
  */
@@ -165,13 +183,17 @@
     take.textContent = entry.collectLabel || "Take it into the album";
     take.addEventListener("click", function () {
       var t = today();
-      var copy = store.collect(card.id, { patternDay: t.patternDay, moon: t.moon, via: card.home.act });
+      var copy = store.collect(card.id, {
+        patternDay: t.patternDay, moon: t.moon, via: card.home.act, cycle: cycleKeyFor(card)
+      });
       if (entry.onCollect) entry.onCollect(copy);
       banner.innerHTML = "";
       var keptFace = glintFace(Cards.cardArtSVG(card), card.name);
       var kept = document.createElement("p");
       kept.className = "codex-card-glint__text";
-      kept.textContent = "Kept in your album — " + card.sub + ". First Edition, stamped with the day it was found.";
+      kept.textContent = entry.seasonCopy
+        ? "Kept in your album — a new season's copy of " + card.name + " stands beside the first, stamped with its own season."
+        : "Kept in your album — " + card.sub + ". First Edition, stamped with the day it was found.";
       var albumLink = document.createElement("a");
       albumLink.className = "codex-card-glint__take";
       albumLink.href = rootBase + "card-album.html";
@@ -191,11 +213,33 @@
     document.body.appendChild(banner);
   }
 
+  // The season a find today would carry (improved design §4):
+  // Moon-window cards cycle by Pattern Year, common cards by
+  // Moon within the year, earned-only cards never cycle. Where
+  // the calendar does not speak, no season is claimed and the
+  // standing one-copy behaviour holds.
+  function cycleKeyFor(card) {
+    if (!card || card.rarity === "earned-only") return null;
+    var t = today();
+    if (!t.patternDay) return null;
+    var year = Math.floor((t.patternDay - 1) / 364) + 1;
+    if (card.rarity === "moon-window") return "y" + year;
+    return "y" + year + "m" + (t.moon || card.moonAffinity[0]);
+  }
+
   function offerCard(card, note) {
     if (!card) return;
-    if (store.copyFor(card.id)) return; // already in the album — held or tombstoned
+    // An offer stands only when collecting would mint: a design
+    // held in this season does not glint again, and a parted
+    // design's season does not silently return.
+    if (!store.canCollect(card.id, cycleKeyFor(card))) return;
     if (declinedThisVisit(card.id)) return;
-    offer({ card: card, note: note });
+    var held = store.copyFor(card.id);
+    offer({
+      card: card,
+      note: note,
+      seasonCopy: !!(held && held.state === "held")
+    });
   }
 
   /* ------------------------- moons: witnessing ------------------------- */
@@ -262,6 +306,135 @@
       var fc = Cards.firstCardFor({ seed: pinned || companionRecord.seed },
         companion ? companion.name : null);
       if (fc) offer({ firstCard: fc });
+    }
+  }
+
+  /* ------------------------- the Lands: their own doors ------------------------- */
+
+  var isIndex = /(^|\/)index\.html$/.test(path) || path === "/" || path.endsWith("/");
+  var isGlossary = /\/glossary\.html$/.test(path);
+  var isPractices = /\/practices\.html$/.test(path);
+  var isHub = /\/hub\.html$/.test(path);
+  var isGarden = /\/garden\.html$/.test(path);
+  var isTheory = /\/theory\.html$/.test(path);
+  var isFrequencies = /\/systems\/frequencies\.html$/.test(path);
+  var isScrollIndex = /\/scroll\/index\.html$/.test(path);
+
+  function landCard(landId) {
+    return Cards.REGISTRY.find(function (c) { return c.set === "lands" && c.land && c.land.id === landId; }) || null;
+  }
+  function offerLand(landId, note) {
+    var card = landCard(landId);
+    if (card) offerCard(card, note || ("Something is glinting here — you stand in " + card.name +
+      ", and its card answers to the standing."));
+  }
+
+  // The Wheel (moons.html): the page itself is the year seen whole.
+  if (isMoons) {
+    offerLand("wheel", "Something is glinting here — from the Wheel the year stands whole, thirteen stones on the hill, and its card answers to the seeing.");
+  }
+
+  // The Clearing (companions.html): standing at home, with your Spark.
+  if (isCompanions && companionRecord) {
+    offerLand("clearing", "Something is glinting here — you stand in the Clearing, where your Spark's home stands, and its card answers to the standing.");
+  }
+
+  // The Registry (companions.html): the stall is where the book is
+  // kept — a hand in the stall is the act the Registry notices.
+  if (isCompanions) {
+    document.addEventListener("click", function (event) {
+      var t = event.target;
+      if (t && t.closest && t.closest("#spark-stall")) {
+        offerLand("registry", "Something is glinting here — the Registry keeps its book at the Stall, and your hand in the stall is entered in it.");
+      }
+    });
+  }
+
+  // The World Gate (index.html): coming through again, on a later
+  // day than the last time the gate saw you.
+  if (isIndex) {
+    try {
+      var GATE_KEY = "sof.cards.gate-visit.v1";
+      var t0 = today();
+      var last = parseInt(storage.getItem(GATE_KEY) || "0", 10);
+      if (t0.patternDay && last && t0.patternDay > last) {
+        offerLand("gate", "Something is glinting here — you came through the World Gate again, on a new day, and its card answers to the returning.");
+      }
+      if (t0.patternDay) storage.setItem(GATE_KEY, String(t0.patternDay));
+    } catch (e) { /* the gate keeps no stamp — no claim */ }
+  }
+
+  // The Word-Hoard (glossary.html): a word looked up in the hoard.
+  if (isGlossary) {
+    var search = document.querySelector("#glossary-search");
+    if (search) {
+      search.addEventListener("input", function () {
+        if (search.value && search.value.trim().length >= 2) {
+          offerLand("word-hoard", "Something is glinting here — you looked a word up in the Word-Hoard, where words are kept like seeds, and its card answers to the looking.");
+        }
+      });
+    }
+  }
+
+  // The Practice Yard (practices.html): a practice seals a record,
+  // and the records-changed notice is its sound.
+  if (isPractices) {
+    var yardOffer = function () {
+      offerLand("practice-yard", "Something is glinting here — a practice was done by hand in the Practice Yard, and its card answers to the doing.");
+    };
+    window.addEventListener("sof:life-atlas-records-changed", yardOffer);
+    document.addEventListener("sof:life-atlas-records-changed", yardOffer);
+  }
+
+  // The Garden (garden.html): a tending stands in the garden's own
+  // record — the beds have been tended, and the Garden knows.
+  if (isGarden) {
+    try {
+      if (storage.getItem("sof.pattern-garden.tending.v1")) {
+        offerLand("garden", "Something is glinting here — the Garden of Thirteen Beds has been tended, bed by bed, and its card answers to the tending.");
+      }
+    } catch (e) { /* no record read — no claim */ }
+  }
+
+  // The Sound Observatory (systems/frequencies.html): its tone, played.
+  if (isFrequencies) {
+    document.addEventListener("click", function (event) {
+      var t = event.target;
+      if (t && t.closest && t.closest("#instPlay")) {
+        offerLand("sound-observatory", "Something is glinting here — a tone sounded in the Sound Observatory, the world's smallest land, and its card answers to the listening.");
+      }
+    });
+  }
+
+  // The Roundhouse (hub.html): a tool opened and tried.
+  if (isHub) {
+    document.addEventListener("click", function (event) {
+      var t = event.target;
+      if (t && t.closest && t.closest(".hub-card a")) {
+        offerLand("roundhouse", "Something is glinting here — a tool was taken up at the Roundhouse, where nothing is believed until it has been tried, and its card answers to the trying.");
+      }
+    });
+  }
+
+  // The Lore Halls (scroll/index.html): a shelved text, entered.
+  if (isScrollIndex) {
+    document.addEventListener("click", function (event) {
+      var t = event.target;
+      if (!t || !t.closest) return;
+      var a = t.closest("main a[href$='.html']");
+      if (a && !a.closest(".living-nav") && !a.closest(".masthead-links")) {
+        offerLand("lore-halls", "Something is glinting here — you walked into the Lore Halls and opened a shelved text, and its card answers to the walking.");
+      }
+    });
+  }
+
+  // The High Library (theory.html): the explainer, heard through.
+  if (isTheory) {
+    var explainer = document.querySelector("#theory-explainer video");
+    if (explainer) {
+      explainer.addEventListener("ended", function () {
+        offerLand("high-library", "Something is glinting here — the page explained itself to the end in the High Library, and its card answers to the hearing through.");
+      });
     }
   }
 })();

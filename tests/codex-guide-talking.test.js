@@ -439,7 +439,7 @@ test("the privacy notice stands in the page before the first question, and the p
   const pageText = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
   assert.ok(pageText.includes(config.PRIVACY_NOTICE), "the notice is the rulebook's, verbatim");
 
-  assert.ok(html.includes("The Codex Guide — a program"), "the presence is labeled on its face");
+  assert.ok(html.includes("The Codex Guide: a program"), "the presence is labeled on its face");
   assert.ok(/data-guide-talk hidden/.test(html),
     "the panel starts hidden, so where no function answers the page is the record-only Guide");
   assert.ok(html.includes("no open conversation"), "the children's surface is named on the page");

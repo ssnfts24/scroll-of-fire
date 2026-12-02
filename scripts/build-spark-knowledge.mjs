@@ -373,7 +373,11 @@ const NOT_PLACES = new Set([
   "404.html",
   "offline.html",
   "caravan.html",
-  "sending-test.html"
+  "sending-test.html",
+  // Hadley's birthday gift page (Dec 2, 2026): unlisted by
+  // design, reached only by its link — not a destination the
+  // Spark offers a visitor.
+  "hadley/index.html"
 ]);
 
 function build() {

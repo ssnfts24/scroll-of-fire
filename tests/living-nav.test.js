@@ -44,6 +44,10 @@ const EXCLUDED = new Set([
   // no nav on purpose; its doors are the Companions seat and the
   // party link itself.
   "birthday.html",
+  // Hadley's birthday gift page (Dec 2, 2026): a child's gift
+  // page — a utility page, as aiyana-dashboard.html. It carries
+  // no nav on purpose; it is unlisted and reached only by its link.
+  "hadley/index.html",
   // Page Evolution Batch E3 (Nov 25, 2026): the account page
   // joined the one-nav system — the plan's named step, reversing
   // the Gate G utility exclusion. It is a content page here now.

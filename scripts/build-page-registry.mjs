@@ -91,7 +91,7 @@ const DOMAIN_RULES = [
   [p => p === "witness-world.html" || p === "spark-echo.html", "Play"],
   [p => [
     "about-aaron.html", "aiyanas-world.html", "aiyana-dashboard.html", "caravan.html",
-    "covenant-caravan.html", "episodes.html", "map.html",
+    "covenant-caravan.html", "episodes.html", "map.html", "hadley/index.html",
   ].includes(p), "Stories"],
   [p => p === "witness.html", "Community"],
   [p => [
@@ -131,6 +131,7 @@ function pageType(p, html) {
 
 // ------------------------------------------------- maintenance state
 function maintenanceStatus(p) {
+  if (p === "hadley/index.html") return "unlisted-gift-page";
   if (p === "aiyanas-world.html") return "excluded-aiyanas-own-design";
   if (p === "theory.html" || p.startsWith("theory/")) return "deferred-by-aarons-word";
   if (p === "living-time-sphere.html") return "r17-protected-terms";

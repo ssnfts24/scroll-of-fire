@@ -71,6 +71,11 @@ const EXCLUDED_FILES = new Set([
   // its own big-button floor for a birthday kid instead of the
   // site's.
   "birthday.html",
+  // Hadley's birthday gift page (Dec 2, 2026): a child's gift
+  // page — a utility page, as aiyana-dashboard.html; unlisted,
+  // reached only by its link; it carries its own phone-first
+  // floor for a 10-year-old instead of the site's.
+  "hadley/index.html",
   // Batch E4 (Nov 25, 2026): a data fragment, not a page — the
   // downloads seal archive rides behind its door, fetched on open.
   "assets/data/downloads-archive.html"
