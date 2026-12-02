@@ -1,0 +1,176 @@
+/* Ask Your Spark — the theory teaching seat.
+   Styles for docs/assets/js/theory-ask.js, riding every Theory
+   library page the way theory-work.css rides them. The seat is
+   a section in the page, never a popup: the Spark stands at
+   the side, its name showing, and the teaching lands beside
+   it. Static layout; the only motion is the page's own scroll
+   to a fresh answer, and reduced-motion readers get the same
+   seat without it being required for use. */
+
+.theory-ask {
+  max-width: 1180px;
+  margin: 1.4rem auto 0;
+  padding: 0 1rem;
+}
+
+.theory-ask-card {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 0.6rem;
+  background: rgba(212, 175, 55, 0.06);
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.theory-ask-layout {
+  display: grid;
+  grid-template-columns: 132px 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.theory-ask-figure {
+  text-align: center;
+}
+
+.theory-ask-art svg {
+  width: 112px;
+  height: 112px;
+  max-width: 100%;
+}
+
+.theory-ask-name {
+  margin: 0.3rem 0 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.theory-ask-kind {
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.theory-ask-heading {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+}
+
+.theory-ask-intro {
+  margin: 0 0 0.8rem;
+  max-width: 65ch;
+}
+
+.theory-ask-starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 0.8rem;
+}
+
+.theory-ask-chip {
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.10);
+  color: inherit;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.95rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.theory-ask-chip:hover,
+.theory-ask-chip:focus-visible {
+  background: rgba(212, 175, 55, 0.22);
+}
+
+.theory-ask-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.theory-ask-input {
+  flex: 1 1 240px;
+  min-height: 44px;
+  padding: 0.5rem 0.7rem;
+  font-size: 1rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(0, 0, 0, 0.25);
+  color: inherit;
+}
+
+.theory-ask-button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  background: rgba(212, 175, 55, 0.25);
+  color: inherit;
+  cursor: pointer;
+}
+
+.theory-ask-button:hover,
+.theory-ask-button:focus-visible {
+  background: rgba(212, 175, 55, 0.4);
+}
+
+.theory-ask-answer {
+  margin-top: 0.9rem;
+  max-width: 68ch;
+}
+
+.theory-ask-answer:empty {
+  margin-top: 0;
+}
+
+.theory-ask-who {
+  margin: 0 0 0.3rem;
+  font-weight: 700;
+}
+
+.theory-ask-plain,
+.theory-ask-deep {
+  margin: 0 0 0.6rem;
+  line-height: 1.55;
+}
+
+.theory-ask-source {
+  margin: 0 0 0.6rem;
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.theory-ask-followup-line {
+  margin: 0.4rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.theory-ask-followups {
+  margin-bottom: 0;
+}
+
+/* Phone widths: the Spark stands above its words, still
+ * beside its name, and the teaching takes the full width. */
+@media (max-width: 560px) {
+  .theory-ask-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .theory-ask-figure {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-align: left;
+  }
+
+  .theory-ask-art svg {
+    width: 72px;
+    height: 72px;
+  }
+
+  .theory-ask-name {
+    margin-top: 0;
+  }
+}
