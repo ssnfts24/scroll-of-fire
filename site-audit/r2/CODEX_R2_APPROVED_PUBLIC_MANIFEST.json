@@ -3761,7 +3761,7 @@
     },
     {
       "path": "docs/assets/js/spark-agent-seat.js",
-      "sha256": "474bb23f0842754bcd71f6a945754f9aa676ab1ddb7bc8119e708db6780a7d58",
+      "sha256": "359b4700aacf1e6d615bd26ac7babe93430277cffa6649f1ad935cf72b60ce73",
       "publicUrl": "https://codexofreality.org/assets/js/spark-agent-seat.js",
       "status": "operational"
     },
@@ -4109,7 +4109,7 @@
     },
     {
       "path": "docs/assets/js/sphere-spark.js",
-      "sha256": "ec2655a0d2a8defaaea5e71251595b29d6480ec20571bac0f56488f7fa30faa9",
+      "sha256": "17403dc9a29353fbe9709025825e4f92926ce69312083e6ac493d4d48ba69c06",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-spark.js",
       "status": "operational"
     },

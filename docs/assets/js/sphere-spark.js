@@ -43,7 +43,20 @@
   "use strict";
 
   const VERSION = "sphere-spark/1.0.0";
-  const AGENT_URL = "/.netlify/functions/spark-agent";
+  /* The talking door lives on the site's own origin. On the site
+   * this page stands on that origin, so the relative address is
+   * the door. Inside Spark. Living Day the bundled pages are
+   * served from the appassets origin, where the relative address
+   * resolves inside the bundle and never reaches the door — so
+   * from any other origin the door is named by its absolute
+   * address. The app's request interceptor passes
+   * codexofreality.org to the network untouched, and the function
+   * answers the app origin under its CORS allowance. */
+  const DOOR_ORIGIN = "https://codexofreality.org";
+  const AGENT_URL =
+    (typeof globalThis !== "undefined" && globalThis.location && globalThis.location.origin === DOOR_ORIGIN
+      ? ""
+      : DOOR_ORIGIN) + "/.netlify/functions/spark-agent";
   const SOUND_KEY = "sof.spark.sound";
   const VOICE_REPLIES_KEY = "sof.sphere.talk.voice";
 

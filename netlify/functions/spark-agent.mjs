@@ -118,22 +118,56 @@ function visitorKeyFor(req, context) {
   return createHash("sha256").update(`${ip}|${agent}`).digest("hex").slice(0, 32);
 }
 
-function json(body, status = 200) {
+/*
+ * The one cross-origin guest. Spark. Living Day serves its
+ * bundled pages from the appassets origin, and the Spark seat in
+ * those pages knocks on this door by its absolute address. A
+ * WebView only hands a cross-origin answer to the page when the
+ * reply carries a CORS allowance for the page's origin, so the
+ * allowance is granted to that one origin, exactly named — the
+ * site's own pages are same-origin and never need it, and no
+ * other origin is let in. The preflight is answered before the
+ * agent is built: it spends nothing and reads no meter.
+ */
+const APP_ORIGIN = "https://appassets.androidplatform.net";
+
+function corsHeaders(req) {
+  if (!req || req.headers.get("origin") !== APP_ORIGIN) return {};
+  return {
+    "access-control-allow-origin": APP_ORIGIN,
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers":
+      req.headers.get("access-control-request-headers") || "content-type",
+    "access-control-max-age": "86400",
+    vary: "Origin"
+  };
+}
+
+function json(body, status = 200, req) {
   return new Response(JSON.stringify(body), {
     status,
     headers: {
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store"
+      "cache-control": "no-store",
+      ...corsHeaders(req)
     }
   });
 }
 
 export default async function handler(req, context) {
   try {
+    if (req.method === "OPTIONS") {
+      const headers = corsHeaders(req);
+      if (!headers["access-control-allow-origin"]) {
+        return json({ mode: "invalid", reply: "Method not allowed.", actions: [] }, 405, req);
+      }
+      return new Response(null, { status: 204, headers });
+    }
+
     const agent = await getAgent();
 
     if (req.method === "GET") {
-      return json(await agent.status());
+      return json(await agent.status(), 200, req);
     }
 
     if (req.method === "POST") {
@@ -141,13 +175,13 @@ export default async function handler(req, context) {
       try {
         payload = await req.json();
       } catch {
-        return json({ mode: "invalid", reply: "That message could not be read.", actions: [] }, 400);
+        return json({ mode: "invalid", reply: "That message could not be read.", actions: [] }, 400, req);
       }
       const result = await agent.ask({ payload, visitorKey: visitorKeyFor(req, context) });
-      return json(result, result.httpStatus || 200);
+      return json(result, result.httpStatus || 200, req);
     }
 
-    return json({ mode: "invalid", reply: "Method not allowed.", actions: [] }, 405);
+    return json({ mode: "invalid", reply: "Method not allowed.", actions: [] }, 405, req);
   } catch {
     return json(
       {
@@ -156,7 +190,8 @@ export default async function handler(req, context) {
           "My deeper voice isn't answering just now. I can still speak from your record here.",
         actions: []
       },
-      500
+      500,
+      req
     );
   }
 }
