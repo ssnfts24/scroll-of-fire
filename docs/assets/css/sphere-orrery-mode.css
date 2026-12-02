@@ -1,25 +1,38 @@
 /* Orrery Mode for the Living Sphere (Dec 2, 2026, reworked
-   the same day on Aaron's verdict).
+ * the same day on Aaron's verdict; fix round the same day on
+ * his phone test).
  *
  * The first build styled a second instrument: a flat canvas
  * panel that replaced the Sphere on screen. Aaron ruled the
  * mode must be the actual Sphere with its view changed, so
  * the panel, its canvas and every rule that hid the
- * instrument are gone. What stands here is only the mode's
- * own page furniture:
+ * instrument are gone.
  *
- *   - the Orrery toggle, seated in the Sphere's own mode
- *     controls with its own class (the core wiring claims
- *     every .sphere-mode-btn; this control is deliberately
- *     not one of them);
- *   - the framing caption, a slim bar above the stage shown
- *     only while the view stands, saying in plain words what
- *     the keeper is looking at.
+ * The rework styled a framing CARD above the stage. Aaron
+ * opened the preview on his phone, tapped Orrery, and the
+ * card filled his screen over a stack of button rows, the
+ * Sphere itself nowhere on it (Dec 2, 2026, 12:38 PST).
+ * The fix round, all his word:
  *
- * The Sphere itself is never hidden, dimmed or re-framed by
- * this sheet: the view is the camera's, the field is drawn
- * in the Sphere's own scene, and mode off is the standard
- * Sphere exactly as shipped. */
+ *   - the explanation is a LINE: two plain sentences seated
+ *     with the toggle in the mode group, under the stage,
+ *     shown only while the view stands, never covering the
+ *     instrument;
+ *   - the field always stands (that change is the module's;
+ *     this sheet carries no scene rules at all);
+ *   - the phone's stage dock is compacted at phone width
+ *     only, so the stage stands first and dominant and
+ *     every control lands on the first screen under it.
+ *     Desktop dress is untouched.
+ *
+ * What stands here is only the mode's own page furniture
+ * and that phone compaction: the Orrery toggle, seated in
+ * the Sphere's own mode controls with its own class (the
+ * core wiring claims every .sphere-mode-btn; this control
+ * is deliberately not one of them), and the framing line.
+ * The Sphere itself is never hidden, dimmed or re-framed
+ * by this sheet: the view is the camera's, the field is
+ * drawn in the Sphere's own scene. */
 
 .sphere-orrery-toggle {
   appearance: none;
@@ -50,57 +63,71 @@
   cursor: default;
 }
 
-.sphere-orrery-caption {
+/* The framing line: a full row of the mode group, under
+ * the buttons it belongs to. No card, no heading, no
+ * ground of its own; it reads as a caption to the view,
+ * in the dock's own dress. */
+.sphere-orrery-line {
+  flex: 0 0 100%;
+  width: 100%;
   box-sizing: border-box;
-  width: min(880px, calc(100% - 1.5rem));
-  margin: 0.9rem auto 0;
-  padding: 0.85rem 1rem 0.95rem;
-  background: linear-gradient(180deg, rgba(20, 26, 48, 0.92), rgba(10, 14, 30, 0.94));
-  border: 1px solid rgba(244, 201, 93, 0.35);
-  border-radius: 14px;
-  color: #eef1ff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #d7def5;
+  text-align: center;
 }
-.sphere-orrery-caption[hidden] { display: none; }
-.sphere-orrery-caption-title {
-  margin: 0 0 0.35rem;
-  font-size: 1rem;
-  letter-spacing: 0.02em;
-  color: #ffe9a8;
-}
-.sphere-orrery-caption p {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.5;
-  color: #dfe6ff;
-}
-.sphere-orrery-caption-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 0.7rem;
-}
+.sphere-orrery-line[hidden] { display: none; }
 .sphere-orrery-btn {
   appearance: none;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: #f2e7c8;
   background: rgba(244, 201, 93, 0.08);
   border: 1px solid rgba(244, 201, 93, 0.4);
   border-radius: 999px;
-  padding: 0.38rem 0.8rem;
+  padding: 0.42rem 0.8rem;
   cursor: pointer;
 }
+.sphere-orrery-soundbtn[hidden] { display: none; }
 .sphere-orrery-btn:hover,
 .sphere-orrery-btn:focus-visible {
   background: rgba(244, 201, 93, 0.18);
 }
 
 @media (max-width: 640px) {
-  .sphere-orrery-caption {
-    width: calc(100% - 1rem);
-    padding: 0.75rem 0.85rem 0.85rem;
+  .sphere-orrery-line { font-size: 0.8rem; }
+
+  /* The phone compaction (fix round): the stage dock under
+   * the stage, tightened so the whole control set lands on
+   * the first screen beneath the instrument. Same controls,
+   * same order, same sizes a thumb can hit; only the dress
+   * slims. Scoped to the rebuilt shell's column and to
+   * phone width; nothing here hides, moves or re-seats a
+   * control, and the desktop keeps its standing dress. */
+  html.sphere-rebuilt .sphere-stage-dock {
+    gap: 0.35rem;
+    padding: 0.55rem 0.5rem 0;
   }
-  .sphere-orrery-caption p { font-size: 0.88rem; }
+  html.sphere-rebuilt .sphere-stage-dock-mode {
+    gap: 0.3rem 0.5rem;
+  }
+  html.sphere-rebuilt .sphere-stage-dock-mode .sphere-mode-btn {
+    min-height: 36px;
+    padding: 0.35rem 0.6rem;
+    font-size: 0.86rem;
+  }
+  html.sphere-rebuilt .sphere-stage-dock-mode .sphere-orrery-toggle,
+  html.sphere-rebuilt .sphere-stage-dock-mode .sphere-orrery-soundbtn {
+    min-height: 36px;
+    padding: 0.35rem 0.7rem;
+    font-size: 0.86rem;
+  }
+  html.sphere-rebuilt .sphere-stage-dock .sphere-time-scale button {
+    min-height: 32px;
+  }
+  html.sphere-rebuilt .sphere-stage-dock .sphere-quick-jump-status {
+    font-size: 0.8rem;
+  }
 }

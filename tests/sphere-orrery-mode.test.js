@@ -38,6 +38,15 @@
  *       walks, fenced by the read-only pin in this suite);
  *   (f) visible copy holds the wording standard: no em
  *       dashes, no en dashes.
+ *
+ * The fix round (Dec 2, 2026, 12:38 PST, Aaron's phone
+ * test of the rework) adds its own pins inside (e) and
+ * the budget suite: the field stands in the standard
+ * view at presence strength with the carriers rested,
+ * and the framing card is cut to a line seated with the
+ * toggle. Both changes are Aaron's word superseding the
+ * rework's mode-off purity and its card; the pins record
+ * the new shape, not the old.
  */
 
 const assert = require("node:assert/strict");
@@ -272,17 +281,27 @@ test("orrery mode: a companion layer's footprint, and the instrument is never hi
   );
   const sheet = read(SHEET);
   assert.ok(!sheet.includes(".sphere-canvas-wrap"), "the rework never steps the instrument aside");
-  assert.ok(!sheet.includes(".sphere-stage"), "no stage rule reframes the Sphere");
   assert.ok(!sheet.includes("display: none") || sheet.includes("[hidden]"), "nothing of the Sphere's is hidden by this sheet");
+  // The fix round's phone compaction dresses the stage
+  // DOCK (the control row under the stage), never the
+  // stage itself, and it stands only inside the phone
+  // media query.
+  assert.ok(sheet.includes("@media (max-width: 640px)"), "the phone compaction is width-scoped");
+  assert.ok(sheet.indexOf(".sphere-stage-dock") > sheet.indexOf("@media (max-width: 640px)"), "the dock's dress is compacted only at phone width");
   const src = read(MODULE);
   assert.ok(!src.includes("createElement(\"canvas\")") && !src.includes("createElement('canvas')"), "no second instrument is drawn");
   assert.ok(!src.includes("sphere-orrery-panel"), "the flat panel is gone");
   assert.ok(!src.includes("sphere-stage-wrap"), "the page layer anchors only on classes the page actually carries");
-  assert.ok(src.includes('querySelector(".sphere-canvas-wrap")'), "the caption seats above the real stage wrap");
   const pageSrc = read(PAGE);
-  assert.ok(pageSrc.includes('class="sphere-canvas-wrap"') && pageSrc.includes('class="sphere-mode-controls"'), "both page anchors exist in the page itself");
-  assert.ok(src.includes("sphere-orrery-caption"), "the framing caption stands in its place");
-  assert.ok(src.includes("The day you are standing in, placed inside every cycle that holds it"), "the caption answers why a keeper would look");
+  assert.ok(pageSrc.includes('class="sphere-mode-controls"'), "the page anchor the layer reads exists in the page itself");
+  // The fix round (Aaron, Dec 2, 2026, 12:38 PST): the
+  // screen-filling explanation card is cut to a line that
+  // sits with the toggle in the mode group.
+  assert.ok(src.includes("sphere-orrery-line"), "the framing stands as a line, not a card");
+  assert.ok(!src.includes("sphere-orrery-caption-title"), "the card and its heading are gone");
+  assert.ok(!src.includes("data-orrery-leave"), "the card's second leave button is gone; the toggle is the one road out");
+  assert.ok(src.includes("controls.appendChild(caption)"), "the line seats in the mode group, with the toggle");
+  assert.ok(src.includes("The Sphere, seen from above inside its field"), "the line answers what the keeper is looking at");
 });
 
 test("orrery mode: sound stands off by default; the one record touch is read-only", () => {
@@ -305,6 +324,16 @@ test("orrery mode: the visibility budget is a ladder, and the boot watch has no 
   assert.ok(src.includes("color: band.color, transparent: true, opacity: 0.45"), "planet loops stand at presence strength");
   assert.ok(src.includes("opacity: 0.22"), "echo loops stand faint, as context");
   assert.ok(src.includes("VISIBILITY BUDGET"), "the budget is written where the field is built");
+  // The fix round's rung (Aaron, Dec 2, 2026, 12:38 PST:
+  // "Why can't the torus always be visible?"): the field
+  // stands in the standard view at the doctrine's presence
+  // fraction of its full strength, set by one walk of the
+  // strength registry; the carriers rest there, so the
+  // planets are never drawn twice.
+  assert.ok(src.includes("PRESENCE = 0.35"), "the standard view's rung is the doctrine's presence third");
+  assert.ok(src.includes("applyStrengths"), "one walk sets the rung for both states");
+  assert.ok(!src.includes("group.visible = state.on"), "the field no longer stands only while the view stands");
+  assert.ok(src.includes("parts.planetLoops[band.id].visible = false"), "in the standard view the bands stand down; the renderer's rail draws the planets");
   // The boot watch stands until the shell lands: no 20
   // second cutoff may strand the mode without its toggle on
   // a slow device.
@@ -318,5 +347,5 @@ test("orrery mode: visible copy holds the wording standard", () => {
   assert.ok(!src.includes("—") && !src.includes("–"), "no em or en dashes in the module");
   assert.ok(!sheet.includes("—") && !sheet.includes("–"), "no em or en dashes in the stylesheet");
   assert.ok(src.includes("Day Out of Time"), "the intercalary day is named in plain words");
-  assert.ok(src.includes("Drag to turn it; tap a day to open it"), "the interactions named are the Sphere's own");
+  assert.ok(src.includes("seen from above inside its field"), "the framing line names the view in plain words");
 });

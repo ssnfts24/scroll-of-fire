@@ -150,9 +150,56 @@
    * day sounds one soft tone at the new Moon's frequency from
    * the calendar data. Plain WebAudio, no files. (The first
    * build's travel hum does not carry: a view has no travel.)
+   *
+   * THE FIX ROUND (Dec 2, 2026, 12:38 PST). Aaron opened
+   * the rework's preview on his phone, tapped Orrery, and
+   * sent the screenshot back: the framing card filled the
+   * screen above a stack of button rows and the Sphere
+   * itself was nowhere on it. His words: "This is all I
+   * can do and can't see what else is going on. Why can't
+   * the trust [the torus] always be visible? Can we make
+   * this make more sense and also fix this mobile view?
+   * You see there are buttons I can't even see. Make this
+   * all make sense. Work on the geometry more." Three
+   * changes, all his:
+   *
+   *   1. THE FIELD ALWAYS STANDS. The sphere-torus field
+   *      joins the standard view at presence strength (the
+   *      Visibility Doctrine's presence rung, PRESENCE of
+   *      its full strength), so the Sphere always stands
+   *      inside its field. This supersedes the rework's
+   *      mode-off purity where the header above says the
+   *      field group is removed when the view leaves: on
+   *      Aaron's word the group now stands in both states.
+   *      What still restores whole on exit is everything
+   *      the keeper owns: the camera state, the planetary
+   *      rail, the strengths. In the standard view the
+   *      carriers rest: the planet bands and dots stand
+   *      down (the renderer's own rail draws the planets
+   *      there, one planet, one drawing), the echo loops
+   *      and the Moon ring rest (they are the view's to
+   *      summon), and what stands is the field itself: the
+   *      axis, the ambient loops, the flow, and the touched
+   *      day's gold loop at presence, so today stays tied
+   *      to the field it stands in.
+   *   2. THE EXPLANATION IS A LINE. The framing card is
+   *      cut to two plain sentences seated with the toggle
+   *      in the mode group, under the stage, never covering
+   *      the instrument. Anything longer is the Spark's to
+   *      say when asked.
+   *   3. THE PHONE VIEW IS SPHERE-FIRST. With the card gone
+   *      from above the stage, the stage stands first and
+   *      dominant on a phone, and the sheet compacts the
+   *      stage dock's dress at phone width so every control
+   *      lands on the first screen under the stage.
+   *
+   * The camera is untouched by this round: the standard
+   * view keeps its own eye, and the field, drawn at the
+   * field's own reaches, pours past the frame's edges the
+   * way field lines in Aaron's reference drawings do.
    */
 
-  const VERSION = "orrery-mode/2.0.0-sphere-torus-view-2026-12-02";
+  const VERSION = "orrery-mode/2.1.0-field-always-stands-2026-12-02";
 
   /* ── The field's measures (world units of the scene) ── */
   const ENVELOPE = 1.80;         // the field envelope's pole reach; every loop is confined inside it
@@ -174,6 +221,11 @@
   const FIELD_BASE = 0x8fb4d9;
   const DAYMS = 86400000;
   const PULSE_PERIOD_MS = 26000;
+  /* The Visibility Doctrine's presence rung: in the standard
+   * view the field stands at this fraction of its Orrery
+   * strength, present and quiet, never competing with the
+   * Hearth or the day. */
+  const PRESENCE = 0.35;
 
   /* ── Pure geometry (pinned by tests) ──────────────────── */
 
@@ -215,6 +267,32 @@
     const pts = [];
     for (let i = 0; i <= n; i++) pts.push(loopPoint(reach, (i / n) * Math.PI, azimuth));
     return pts;
+  }
+
+  /* The pole fade (graphics pass, Dec 2, 2026): every loop
+   * in the field converges on the axis at its poles, and
+   * sixty lines arriving at one point read as a knot, not
+   * a field, at phone size. So each loop's colour fades
+   * toward the poles and stands full at the equator, where
+   * the rings and spokes the keeper reads actually form.
+   * The profile depends only on the point's index along
+   * the arc (its theta), never on the loop's placement, so
+   * it is written once per geometry and the placements
+   * stay pure position writes. Greyscale, so the material
+   * colour (and the Spark tint that rides it) still rules
+   * the hue. */
+  function fadeAt(i, n) {
+    const s = Math.sin((i / Math.max(1, n)) * Math.PI);
+    return 0.22 + 0.78 * Math.pow(Math.max(0, s), 0.75);
+  }
+
+  function fadeProfile(count) {
+    const out = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const f = fadeAt(i, count - 1);
+      out[i * 3] = f; out[i * 3 + 1] = f; out[i * 3 + 2] = f;
+    }
+    return out;
   }
 
   // The whole streamline a pulse rides: born at the Hearth,
@@ -385,6 +463,7 @@
     dynPaths: [],
     railSaved: null,
     tint: null,
+    tintText: null,
     tintKey: "plain",
     frame: 0,
     els: {},
@@ -426,7 +505,7 @@
       if (!entered && !cam.isOrreryActive()) return false;
     }
     state.on = true;
-    resolveTint();
+    refreshTint();
     railStandoff();
     state.key = "";
     syncUi();
@@ -490,6 +569,30 @@
     state.tintKey = "spark:" + String(palette.glow || palette.body || "");
   }
 
+  /* The field now stands in the standard view too, so the
+   * tint is kept current outside the view as well: the
+   * stored record's text is re-read on a selection change
+   * (reconcile's keyed branch), and the palette is only
+   * re-derived when that text actually changed. Read-only,
+   * the same road as resolveTint. */
+  function storedRecordText() {
+    try {
+      const whole = root.SparkWholeRecord;
+      if (!whole || typeof whole.readStored !== "function") return null;
+      let store = null;
+      try { store = root.localStorage || null; } catch (e) { store = null; }
+      if (!store) return null;
+      return whole.readStored(store);
+    } catch (e) { return null; }
+  }
+
+  function refreshTint() {
+    const text = storedRecordText();
+    if (text === state.tintText) return;
+    state.tintText = text;
+    resolveTint();
+  }
+
   /* ── Sound (the prototype's flourish, off by default) ── */
 
   let AC = null;
@@ -530,13 +633,29 @@
 
   /* ── The field, built in the Sphere's own scene ───────── */
 
-  function lineSegmentsFrom(THREE, pointPairs, material) {
+  /* A dynamic loop's geometry: the position buffer the
+   * placements rewrite, plus the pole fade written once. */
+  function loopGeometry(THREE) {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(49 * 3), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(fadeProfile(49), 3));
+    return geo;
+  }
+
+  function lineSegmentsFrom(THREE, pointPairs, material, pairFades) {
     const positions = [];
-    for (const pair of pointPairs) {
+    const colors = pairFades ? [] : null;
+    for (let k = 0; k < pointPairs.length; k++) {
+      const pair = pointPairs[k];
       positions.push(pair[0].x, pair[0].y, pair[0].z, pair[1].x, pair[1].y, pair[1].z);
+      if (colors) {
+        const f = pairFades[k];
+        colors.push(f[0], f[0], f[0], f[1], f[1], f[1]);
+      }
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    if (colors) geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
     return new THREE.LineSegments(geo, material);
   }
 
@@ -579,7 +698,11 @@
     const group = new THREE.Group();
     group.name = "orrery-torus-field";
     group.renderOrder = -5;
-    group.visible = state.on;
+    /* The field stands in both states (fix round): reconcile
+     * governs the group's visibility from the selection, and
+     * applyStrengths sets the rung, full in the view,
+     * presence in the standard view. */
+    group.visible = true;
     group.userData = { version: VERSION, semanticRole: "orrery-torus-field" };
 
     const parts = { group, planetLoops: {}, planetDots: {}, echoDots: [], echoLoops: [] };
@@ -600,17 +723,21 @@
      * across ten meridian planes, one LineSegments for the
      * whole quiet field. */
     const pairs = [];
+    const pairFades = [];
     const pulsePaths = [];
     for (const reach of AMBIENT_REACHES) {
       for (let p = 0; p < AMBIENT_PLANES; p++) {
         const az = (p / AMBIENT_PLANES) * Math.PI * 2;
         const arc = loopArcPoints(reach, az, 40);
-        for (let i = 0; i < arc.length - 1; i++) pairs.push([arc[i], arc[i + 1]]);
+        for (let i = 0; i < arc.length - 1; i++) {
+          pairs.push([arc[i], arc[i + 1]]);
+          pairFades.push([fadeAt(i, 40), fadeAt(i + 1, 40)]);
+        }
         pulsePaths.push(streamlinePoints(reach, az));
       }
     }
-    const ambientMat = new THREE.LineBasicMaterial({ color: FIELD_BASE, transparent: true, opacity: 0.20, depthWrite: false });
-    const ambient = lineSegmentsFrom(THREE, pairs, ambientMat);
+    const ambientMat = new THREE.LineBasicMaterial({ color: FIELD_BASE, transparent: true, opacity: 0.20, depthWrite: false, vertexColors: true });
+    const ambient = lineSegmentsFrom(THREE, pairs, ambientMat, pairFades);
     ambient.name = "orrery-field-loops";
     group.add(ambient);
     parts.ambientMat = ambientMat;
@@ -619,10 +746,8 @@
     /* The planet bands: one stronger loop and one dot per
      * planet, placed at rebuild from the day's longitudes. */
     for (const band of BANDS) {
-      const mat = new THREE.LineBasicMaterial({ color: band.color, transparent: true, opacity: 0.45, depthWrite: false });
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(49 * 3), 3));
-      const loop = new THREE.Line(geo, mat);
+      const mat = new THREE.LineBasicMaterial({ color: band.color, transparent: true, opacity: 0.45, depthWrite: false, vertexColors: true });
+      const loop = new THREE.Line(loopGeometry(THREE), mat);
       loop.name = "orrery-band-" + band.id;
       loop.frustumCulled = false;
       group.add(loop);
@@ -646,25 +771,33 @@
 
     /* The same-day loop, and one faint loop and dot per echo
      * year, placed at the golden angle along the flow. */
-    const dayMat = new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 1.0, depthWrite: false });
-    const dayGeo = new THREE.BufferGeometry();
-    dayGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(49 * 3), 3));
-    const dayLoop = new THREE.Line(dayGeo, dayMat);
+    const dayMat = new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 1.0, depthWrite: false, vertexColors: true });
+    const dayLoop = new THREE.Line(loopGeometry(THREE), dayMat);
     dayLoop.name = "orrery-same-day-loop";
     dayLoop.frustumCulled = false;
     group.add(dayLoop);
     parts.dayLoop = dayLoop;
     for (let i = 0; i < ECHO_OFFS.length; i++) {
+      /* The echo marker wears the same halo as a planet
+       * marker, so a gold year reads as a marker at a
+       * glance, not as one more line crossing (graphics
+       * pass, Dec 2, 2026). Dot and halo ride one group;
+       * the reconcile places and hides the group as one. */
+      const marker = new THREE.Group();
       const dot = new THREE.Mesh(
         new THREE.SphereGeometry(0.02, 10, 10),
         new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.98, depthWrite: false })
       );
       dot.name = "orrery-echo-" + ECHO_OFFS[i];
-      group.add(dot);
-      parts.echoDots.push(dot);
-      const echoGeo = new THREE.BufferGeometry();
-      echoGeo.setAttribute("position", new THREE.Float32BufferAttribute(new Float32Array(49 * 3), 3));
-      const echoLoop = new THREE.Line(echoGeo, new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.22, depthWrite: false }));
+      const halo = new THREE.Mesh(
+        new THREE.TorusGeometry(0.034, 0.0045, 6, 24),
+        new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.45, depthWrite: false })
+      );
+      halo.rotation.x = Math.PI / 2;
+      marker.add(dot); marker.add(halo);
+      group.add(marker);
+      parts.echoDots.push(marker);
+      const echoLoop = new THREE.Line(loopGeometry(THREE), new THREE.LineBasicMaterial({ color: GOLD, transparent: true, opacity: 0.22, depthWrite: false, vertexColors: true }));
       echoLoop.name = "orrery-echo-loop-" + ECHO_OFFS[i];
       echoLoop.frustumCulled = false;
       group.add(echoLoop);
@@ -705,6 +838,7 @@
     moonDot.name = "orrery-moon-dot";
     moonGroup.add(moonDot);
     parts.moonDot = moonDot;
+    parts.moonGroup = moonGroup;
     group.add(moonGroup);
 
     /* The Day Out of Time: an unnumbered dot at the Year
@@ -716,6 +850,7 @@
     const dootPos = pointAtAngle(angleForDay(365), patternRingRadius(), 0.012);
     doot.position.set(dootPos.x, dootPos.y, dootPos.z);
     doot.name = "orrery-day-out-of-time";
+    parts.doot = doot;
     group.add(doot);
 
     /* The flow pulses: one Points cloud for the whole field,
@@ -734,12 +869,39 @@
     group.add(pulses);
     parts.pulses = pulses;
 
+    /* The strength registry: every material in the field,
+     * with the full (Orrery view) opacity it was built at.
+     * applyStrengths walks this list and nothing else, so
+     * the visibility ladder the budget pins at build time is
+     * the ladder both states are scaled from. */
+    const strengths = [];
+    const seenMats = new Set();
+    group.traverse(function (obj) {
+      if (obj.material && typeof obj.material.opacity === "number" && !seenMats.has(obj.material)) {
+        seenMats.add(obj.material);
+        strengths.push({ mat: obj.material, full: obj.material.opacity });
+      }
+    });
+    parts.strengths = strengths;
+
     scene.add(group);
     state.parts = parts;
     state.sceneHost = scene;
     state.key = "";
+    refreshTint();
     applyTintToMaterials();
     return true;
+  }
+
+  /* The rung the field stands at: full strength in the
+   * Orrery view, PRESENCE in the standard view. One walk of
+   * the registry, called whenever the view state or the
+   * selection changes the key. */
+  function applyStrengths() {
+    const parts = state.parts;
+    if (!parts || !parts.strengths) return;
+    const f = state.on ? 1 : PRESENCE;
+    for (const s of parts.strengths) s.mat.opacity = s.full * f;
   }
 
   function applyTintToMaterials() {
@@ -775,7 +937,11 @@
    * dots, the same-day loop and its echoes, the Moon ring's
    * lit ticks, the label targets, and the dynamic pulse
    * paths. Keyed on the selection so a standing frame costs
-   * one string comparison. */
+   * one string comparison. The field stands in both states
+   * (fix round): the keyed branch sets the strength rung,
+   * positions the same-day loop for either state, and then
+   * either rests the carriers (standard view) or raises
+   * them (the Orrery view). */
   function reconcile() {
     const parts = state.parts;
     if (!parts) return;
@@ -788,15 +954,50 @@
       info.civilDate ? info.civilDate.toISOString().slice(0, 10) : "",
       state.tintKey
     ].join("|");
-    if (key === state.key) { parts.group.visible = state.on; return; }
+    if (key === state.key) { parts.group.visible = true; return; }
     state.key = key;
-    parts.group.visible = state.on;
+    parts.group.visible = true;
+    refreshTint();
     applyTintToMaterials();
-    if (!state.on) { state.targets = []; return; }
+    applyStrengths();
+
+    /* The same-day line: the selected day's meridian loop,
+     * positioned for both states. In the view it stands at
+     * full strength, the field's hero; in the standard view
+     * at presence, the touched day's tie to the field the
+     * Sphere now always stands inside. On an intercalary
+     * day the loop stands at the seam, at the Day Out of
+     * Time's own angle. */
+    const dayAz = info.dayOfPatternYear ? patternAngleRadians(info.dayOfPatternYear) : angleForDay(365);
+    setLinePoints(parts.dayLoop, loopArcPoints(DAY_LOOP_REACH, dayAz, 48));
+    parts.dayLoop.visible = true;
+    const dynPaths = [streamlinePoints(DAY_LOOP_REACH, dayAz)];
+
+    if (!state.on) {
+      /* The standard view: the field itself stands, the
+       * carriers rest. The planet bands and dots stand
+       * down because the renderer's own rail draws the
+       * planets here (one planet, one drawing); the echo
+       * loops and dots and the Moon ring are the view's to
+       * summon; the Day Out of Time dot rests with them,
+       * the instrument marking the seam in its own way. */
+      for (const band of BANDS) {
+        parts.planetLoops[band.id].visible = false;
+        parts.planetDots[band.id].visible = false;
+      }
+      for (const dot of parts.echoDots) dot.visible = false;
+      for (const echoLoop of parts.echoLoops) echoLoop.visible = false;
+      if (parts.moonGroup) parts.moonGroup.visible = false;
+      if (parts.doot) parts.doot.visible = false;
+      state.targets = [];
+      state.dynPaths = dynPaths;
+      return;
+    }
+    if (parts.moonGroup) parts.moonGroup.visible = true;
+    if (parts.doot) parts.doot.visible = true;
 
     const longitudes = planetsFor(info.civilDate);
     const targets = [];
-    const dynPaths = [];
 
     for (const band of BANDS) {
       const lon = longitudes[band.id];
@@ -821,17 +1022,13 @@
       });
     }
 
-    /* The same-day line: the selected day's meridian loop,
-     * with the same Pattern day in other years standing on
-     * faint loops of their own, each turned one golden angle
-     * along the flow from the year before it, so no year
-     * sits directly behind another. On an intercalary day
-     * the loop stands at the seam, at the Day Out of Time's
-     * own angle, and carries no echoes: the day outside the
-     * count has no counted echoes to stand. */
-    const dayAz = info.dayOfPatternYear ? patternAngleRadians(info.dayOfPatternYear) : angleForDay(365);
-    setLinePoints(parts.dayLoop, loopArcPoints(DAY_LOOP_REACH, dayAz, 48));
-    dynPaths.push(streamlinePoints(DAY_LOOP_REACH, dayAz));
+    /* The same-day line's echoes (its loop already stands,
+     * positioned above for both states): the same Pattern
+     * day in other years, on faint loops of their own, each
+     * turned one golden angle along the flow from the year
+     * before it, so no year sits directly behind another.
+     * On an intercalary day there are no echoes: the day
+     * outside the count has no counted echoes to stand. */
     const echoes = [];
     if (info.dayOfPatternYear) {
       for (let i = 0; i < ECHO_OFFS.length; i++) {
@@ -855,7 +1052,7 @@
         label: String(e.year),
         detail: "the same Pattern day",
         kind: "orrery-echo",
-        worldX: e.at.x, worldY: e.at.y, worldZ: e.at.z,
+        worldX: e.at.x, worldY: e.at.y + 0.05, worldZ: e.at.z,
         priority: 86, showDistance: 9.5, resetDistance: 10.5,
         pinned: false, selected: false
       });
@@ -908,7 +1105,7 @@
     id: "orrery-mode",
     metadata: {
       version: VERSION,
-      purpose: "Orrery view of the one Living Sphere: a sphere-torus field drawn in the Sphere's own scene around the unchanged single-year instrument, carrying the planet cycle bands and the same-day line while the camera stands in its Orrery view"
+      purpose: "Orrery view of the one Living Sphere: a sphere-torus field drawn in the Sphere's own scene around the unchanged single-year instrument, standing at presence strength in the standard view and at full strength, carrying the planet cycle bands and the same-day line, while the camera stands in its Orrery view"
     },
     mount(context) {
       state.ctx = context;
@@ -927,10 +1124,13 @@
       if (!state.parts) ensureGroup(context);
       syncFromCamera();
       if (state.parts) {
-        state.parts.group.visible = state.on;
+        /* The field stands in both states (fix round):
+         * reconcile governs the group's visibility, the
+         * strength rung and what each state carries, and
+         * the pulses ride whenever the field stands. */
+        reconcile();
+        if (state.parts.group.visible) stepPulses(nowMs);
         if (state.on) {
-          reconcile();
-          stepPulses(nowMs);
           /* If a full page re-render restored the shared
            * planetary rail under the standing view, stand it
            * down again: one planet, one drawing. The call is
@@ -970,7 +1170,10 @@
     const caption = state.els.caption;
     if (caption) caption.hidden = !state.on;
     const soundBtn = state.els.soundBtn;
-    if (soundBtn) soundBtn.textContent = state.sound ? "Sound: on" : "Sound: off";
+    if (soundBtn) {
+      soundBtn.hidden = !state.on;
+      soundBtn.textContent = state.sound ? "Sound: on" : "Sound: off";
+    }
   }
 
   function build() {
@@ -978,8 +1181,7 @@
     const doc = root.document;
     if (!doc) return false;
     const controls = doc.querySelector(".sphere-mode-controls");
-    const wrap = doc.querySelector(".sphere-canvas-wrap");
-    if (!controls || !wrap) return false;
+    if (!controls) return false;
 
     /* The mode toggle: seated beside the core mode buttons
      * with its own class, never the core's class (the core
@@ -999,32 +1201,38 @@
     });
     controls.appendChild(toggle);
 
-    /* The framing caption: shown only while the view stands.
-     * It answers, in plain words, what the keeper is looking
-     * at and why it is worth looking at. */
-    const caption = doc.createElement("section");
+    /* The framing line (fix round): the card that filled
+     * Aaron's phone screen is cut to two plain sentences,
+     * seated with the toggle itself in the mode group, so
+     * it stands under the stage wherever the shell seats
+     * the group, and never covers the instrument. Shown
+     * only while the view stands. Anything longer is the
+     * Spark's to say when asked. The sound toggle stands
+     * as its own quiet pill beside the Orrery toggle; the
+     * card's Leave button is gone, leaving the view being
+     * the Orrery toggle's own act. */
+    const caption = doc.createElement("span");
     caption.id = "sphere-orrery-caption";
-    caption.className = "sphere-orrery-caption";
+    caption.className = "sphere-orrery-line";
     caption.setAttribute("aria-label", "About the Orrery view");
     caption.hidden = true;
     caption.innerHTML =
-      '<h2 class="sphere-orrery-caption-title">Orrery view</h2>' +
-      "<p>The day you are standing in, placed inside every cycle that holds it: the year, the Moon, and the planets' turnings around the same Hearth. " +
-      "This is the Sphere itself, seen from above. The lines around it are its field, drawn from its axis as a way of showing those cycles, not a claim about physical fields. " +
-      "The planet bands are cycles compared, not to scale. Drag to turn it; tap a day to open it.</p>" +
-      '<div class="sphere-orrery-caption-controls">' +
-      '<button type="button" class="sphere-orrery-btn" data-orrery-sound>Sound: off</button>' +
-      '<button type="button" class="sphere-orrery-btn" data-orrery-leave>Leave the Orrery view</button>' +
-      "</div>";
-    wrap.parentNode.insertBefore(caption, wrap);
+      '<span class="sphere-orrery-line-text">The Sphere, seen from above inside its field: the year, the Moon, and the planets\' turnings around the same Hearth. ' +
+      "A way of showing those cycles, not a claim about physical fields; the bands are cycles compared, not to scale.</span>";
+    controls.appendChild(caption);
 
-    const soundBtn = caption.querySelector("[data-orrery-sound]");
+    const soundBtn = doc.createElement("button");
+    soundBtn.type = "button";
+    soundBtn.className = "sphere-orrery-btn sphere-orrery-soundbtn";
+    soundBtn.setAttribute("data-orrery-sound", "");
+    soundBtn.textContent = "Sound: off";
+    soundBtn.hidden = true;
+    controls.insertBefore(soundBtn, caption);
     soundBtn.addEventListener("click", function () {
       state.sound = !state.sound;
       if (state.sound) { ensureAudio(); state.lastToneDay = ""; onCursorChange(); }
       syncUi();
     });
-    caption.querySelector("[data-orrery-leave]").addEventListener("click", function () { adoptOff(true); });
 
     state.els = { toggle, caption, soundBtn };
     state.built = true;
@@ -1098,6 +1306,7 @@
     VERSION,
     ENVELOPE,
     TWIST,
+    PRESENCE,
     DAY_LOOP_REACH,
     BANDS,
     AMBIENT_REACHES,
@@ -1125,6 +1334,7 @@
         on: state.on,
         sound: state.sound,
         mounted: extensionMounted(),
+        field: !state.parts ? "none" : state.on ? "full" : "presence",
         tint: state.tintKey,
         targets: state.targets.length,
         key: state.key
