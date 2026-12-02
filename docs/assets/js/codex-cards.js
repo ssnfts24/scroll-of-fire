@@ -360,7 +360,13 @@
       "word-ruach": "assets/img/cards/word-ruach.jpg",
       "word-nephesh": "assets/img/cards/word-nephesh.jpg",
       "word-shem": "assets/img/cards/word-shem.jpg",
-      "word-davar": "assets/img/cards/word-davar.jpg"
+      "word-davar": "assets/img/cards/word-davar.jpg",
+      "kind-fire": "assets/img/cards/kind-fire.jpg",
+      "kind-water": "assets/img/cards/kind-water.jpg",
+      "kind-shadow": "assets/img/cards/kind-shadow.jpg",
+      "kind-air": "assets/img/cards/kind-air.jpg",
+      "kind-earth": "assets/img/cards/kind-earth.jpg",
+      "kind-light": "assets/img/cards/kind-light.jpg"
     };
     for (const c of cards) c.art.image = PAINTED_ART[c.id] || null;
 
