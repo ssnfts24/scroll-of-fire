@@ -146,7 +146,12 @@
 .tcard__art {
   position: relative;
   flex: none;
-  aspect-ratio: 17 / 10;
+  /* The painted masters are 3:2 (1920x1280): the window wears
+   * their own ratio, so a painting seats whole, never cropped
+   * by the frame. The taller window is also half of the face's
+   * proportion fix (the painted run, Dec 1, 2026): the art
+   * carries more of the face and the text box less. */
+  aspect-ratio: 3 / 2;
   border: 1px solid rgba(243, 201, 122, 0.45);
   border-radius: 8px;
   overflow: hidden;
@@ -154,8 +159,8 @@
 }
 .tcard__art svg { width: 100%; height: 100%; display: block; }
 .tcard__painted { width: 100%; height: 100%; display: block; object-fit: cover; }
-.tcard__detail { color: #b9c2cf; font-size: 0.64rem; line-height: 1.3; margin: 3px 0 0; }
-.tcard__text--dense .tcard__detail { font-size: 0.6rem; line-height: 1.24; }
+.tcard__detail { color: #b9c2cf; font-size: 0.67rem; line-height: 1.36; margin: 3px 0 0; }
+.tcard__text--dense .tcard__detail { font-size: 0.63rem; line-height: 1.3; }
 .tcard__type {
   line-height: 1.25;
   display: flex;
@@ -173,11 +178,11 @@
   background: rgba(244, 241, 232, 0.05);
   border: 1px solid rgba(244, 241, 232, 0.12);
   border-radius: 8px;
-  padding: 5px 7px;
+  padding: 7px 8px;
   overflow: hidden;
 }
-.tcard__essence { color: #e8e2d2; font-size: 0.68rem; line-height: 1.28; margin: 0; }
-.tcard__text--dense .tcard__essence { font-size: 0.62rem; line-height: 1.25; }
+.tcard__essence { color: #e8e2d2; font-size: 0.72rem; line-height: 1.34; margin: 0; }
+.tcard__text--dense .tcard__essence { font-size: 0.66rem; line-height: 1.3; }
 .tcard__front--dim .codex-card__stamp { font-size: 0.7rem; line-height: 1.3; }
 .codex-card__today {
   position: absolute;
@@ -224,7 +229,14 @@
 }
 
 /* The game face lives on the card's back, in the same frame. */
-.tcard__back .codex-card__game { flex: 1; overflow: hidden; font-size: 0.66rem; line-height: 1.28; color: #e8e2d2; }
+/* Its proportion fix rides with the front's (the painted run,
+ * Dec 1, 2026): the values no longer sit at the top over open
+ * dark. The list stretches the full height of its seat and its
+ * rows spread evenly through it, a step larger, so the face
+ * reads balanced and stays readable at print size — the Asking
+ * is played off these words. Values and law unchanged. */
+.tcard__back .codex-card__game { flex: 1; overflow: hidden; font-size: 0.72rem; line-height: 1.4; color: #e8e2d2; display: flex; }
+.tcard__back .codex-card__game dl { flex: 1; align-content: space-evenly; row-gap: 4px; }
 .codex-card__game dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; margin: 0; }
 .codex-card__game dt { color: #b7ad8f; white-space: nowrap; }
 .codex-card__game dd { margin: 0; }

@@ -178,12 +178,28 @@
       ["Element", card.element],
       ["Hum", humText(card)],
       ["Resonance", "●".repeat(card.resonance) + "○".repeat(3 - card.resonance) + " (" + card.resonance + ")"],
-      ["Moon affinity", card.moonAffinity.map(function (m) { return "Moon " + m + " · " + moonName(m); }).join("; ")],
+      ["Moon affinity", card.moonAffinity.map(function (m) { return "Moon " + m + " · " + moonName(m); }).join("; ")]
+    ];
+    // The Asking (the physical deck's game, Dec 1, 2026): a Moon's
+    // game face names its Voice and its Sounds in words, not only
+    // in counts, because the game is played by asking for cards by
+    // their true names. The names come from the registry's own
+    // derivation, the same source the printed face is generated
+    // from, and they are sized with the rest of the game face so
+    // they stay readable at print size.
+    if (card.set === "moons" && Cards.voiceAndSoundsForMoon) {
+      var vs = Cards.voiceAndSoundsForMoon(card.moonAffinity[0]);
+      if (vs) {
+        if (vs.voiceName) rows.push(["Voice", vs.voiceName]);
+        if (vs.soundNames.length) rows.push(["Sounds", vs.soundNames.join(", ")]);
+      }
+    }
+    rows.push(
       ["Harmonizes with", card.harmonyKeys.length + " cards"],
       ["Re-tuned by", "a later card sharing " + card.retune.by.join(" or ")],
       ["Cost to play", card.playCost.light + " light"],
       ["At the table", atTable]
-    ];
+    );
     rows.forEach(function (row) {
       dl.append(el("dt", null, row[0]), el("dd", null, row[1]));
     });
@@ -271,6 +287,25 @@
   // study pages' word data, the companion core's kinds, the
   // lands register — never filler, and identical by construction
   // on the printed face, which is generated from the same fields.
+  function shortName(c) {
+    if (!c) return "";
+    return c.set === "words" && c.word ? c.word.translit : c.name;
+  }
+
+  function joinNames(names) {
+    if (names.length <= 1) return names.join("");
+    return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  }
+
+  // The partners a card harmonizes with, named — the same names a
+  // player asks for at the table (the Asking, Dec 1, 2026).
+  function partnerLine(card) {
+    var names = (card.harmonyKeys || []).map(function (id) { return shortName(Cards.cardById(id)); }).filter(Boolean);
+    if (!names.length) return null;
+    if (names.length > 4) return "It harmonizes with " + joinNames(names.slice(0, 3)) + " and " + (names.length - 3) + " more cards.";
+    return "It harmonizes with " + joinNames(names) + ".";
+  }
+
   function detailLines(card) {
     var lines = [];
     if (card.set === "moons") {
@@ -279,24 +314,34 @@
       lines.push("Its practice: " + card.practice);
       lines.push("Pattern Days " + ((n - 1) * 28 + 1) + "–" + (n * 28) + " of the year · "
         + card.element + " · " + card.hum.hz + " Hz · its window is its own season.");
+      var vs = Cards.voiceAndSoundsForMoon ? Cards.voiceAndSoundsForMoon(n) : null;
+      if (vs && vs.voiceName) {
+        lines.push("Its Voice is " + vs.voiceName + "; it sounds with " + joinNames(vs.soundNames) + ".");
+      }
     } else if (card.set === "words" && card.word) {
       lines.push(card.word.hebrew + " · " + card.word.translit + " · " + card.word.strongs
         + " — “" + card.word.gloss + ".”");
       lines.push(card.essence);
       lines.push("At the table it is the seat of Moon " + card.moonAffinity[0] + "'s triad — "
         + "sound it beside its Moon and a kindred Kind, and the chord locks.");
+      var wp = partnerLine(card);
+      if (wp) lines.push(wp);
     } else if (card.set === "kinds" && card.kind) {
       lines.push(card.kind.line);
       lines.push("A " + card.kind.temperament + " kind — its hum sounds "
         + Cards.cardById(card.hum.derivedFrom).name + " at " + card.hum.hz + " Hz.");
       lines.push("At the table it sounds under " + card.moonAffinity.length + " Moons ("
         + card.moonAffinity.map(moonName).join(", ") + "); a keeper whose Spark is this kind gains +1 when it sounds.");
+      var kp = partnerLine(card);
+      if (kp) lines.push(kp);
     } else if (card.set === "lands") {
       lines.push(card.essence);
       lines.push(card.gameRole === "voice"
         ? "A Voice of Moon " + card.voiceFor + " — at the table it sounds under its Moon, duets with it, and can sit in that Moon's seat to close its triad."
         : "Ground under Moon " + card.moonAffinity[0] + " — at the table it sounds under its home Moon or any Moon of its element, and duets wide.");
       lines.push("Found on its own door — " + card.home.page + " — by doing the thing this land is.");
+      var lp = partnerLine(card);
+      if (lp) lines.push(lp);
     }
     return lines;
   }

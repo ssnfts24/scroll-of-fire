@@ -238,6 +238,57 @@ test("harmony: every triad the table names actually closes; false triads do not"
   assert.equal(Cards.seatForMoon(1), "word-or");
 });
 
+test("the Asking: every Moon's game face can name its Voice and its Sounds in words", () => {
+  // The physical deck's game (Dec 1, 2026) is played by asking for
+  // cards by their true names, so the derivation behind the Moon
+  // game faces must name, never only count: the Voice is the
+  // Moon's Word spoken by its transliteration, or its Voice Land
+  // for the five Word-less Moons; the Sounds are the kindred Kinds
+  // and the Moon's own Ground Land when it has one.
+  const voices = new Set();
+  const soundPool = new Set();
+  let groundMoons = 0;
+  for (let idx = 1; idx <= 13; idx++) {
+    const vs = Cards.voiceAndSoundsForMoon(idx);
+    assert.ok(vs, "Moon " + idx + " derives");
+    assert.equal(vs.voiceId, Cards.seatForMoon(idx), "the Voice is the seat, Moon " + idx);
+    assert.ok(vs.voiceName && vs.voiceName.length > 1, "the Voice is named, Moon " + idx);
+    assert.ok(vs.soundNames.length >= 1, "every Moon sounds at least one way, Moon " + idx);
+    if (vs.soundIds.some((id) => id.startsWith("land-"))) groundMoons += 1;
+    if ([6, 7, 10, 12, 13].includes(idx)) {
+      assert.ok(vs.soundIds.every((id) => id.startsWith("kind-")), "a Word-less Moon sounds only through Kinds, Moon " + idx);
+    }
+    assert.equal(vs.soundIds.length, vs.soundNames.length);
+    for (const id of [vs.voiceId, ...vs.soundIds]) assert.ok(Cards.cardById(id), id + " is a real card");
+    voices.add(vs.voiceId);
+    vs.soundIds.forEach((id) => soundPool.add(id));
+  }
+  assert.equal(voices.size, 13, "thirteen Moons, thirteen distinct Voices");
+  assert.equal(soundPool.size, 14, "the Sounds pool is 6 Kinds + 8 Ground Lands, as the paper counts");
+  assert.equal(groundMoons, 8, "eight Moons hold a Ground Land among their Sounds, as the paper counts");
+  // Spot pins in the Asking's own words.
+  const m8 = Cards.voiceAndSoundsForMoon(8);
+  assert.equal(m8.voiceName, "enosh", "\"Do you hold the Voice of Moon 8, enosh?\"");
+  assert.deepEqual([...m8.soundNames], ["Water", "The Sound Observatory"]);
+  const m7 = Cards.voiceAndSoundsForMoon(7);
+  assert.equal(m7.voiceName, "The Wheel", "a Word-less Moon's Voice is its Land");
+  assert.deepEqual([...m7.soundNames], ["Light", "Shadow"], "the Wheel is busy being the Voice, so Moon 7 sounds only through Kinds");
+  const m5 = Cards.voiceAndSoundsForMoon(5);
+  assert.equal(m5.voiceName, "davar");
+  assert.deepEqual([...m5.soundNames], ["Light", "Shadow", "The Practice Yard"]);
+  assert.equal(Cards.voiceAndSoundsForMoon(14), null);
+});
+
+test("painted run: every registry design carries its painting through art.image", () => {
+  // The painted run (§10, Dec 1, 2026): all 40 designs painted in
+  // the Moon 8 family, seated by the one field both faces read.
+  for (const card of Cards.REGISTRY) {
+    assert.ok(card.art && card.art.image, card.id + " carries a painting");
+    assert.equal(card.art.image, "assets/img/cards/" + card.id + ".jpg", card.id + " seats its own web copy");
+    assert.ok(fs.existsSync(path.join(repoRoot, "docs", card.art.image)), card.id + "'s painting is on disk");
+  }
+});
+
 test("harmony: keys are symmetric across the whole registry", () => {
   for (const card of Cards.REGISTRY) {
     for (const key of card.harmonyKeys) {

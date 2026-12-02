@@ -448,6 +448,34 @@
     return voice ? voice.id : null;
   }
 
+  // The Asking's vocabulary (the physical deck's game, Dec 1,
+  // 2026): a Moon's Voice is its seat card — its Word, or, for the
+  // five Word-less Moons, its Voice Land — named the way a player
+  // asks for it ("Do you hold the Voice of Moon 8, enosh?"). A
+  // Moon's Sounds are the Kinds kindred to its element, and its
+  // own Ground Land when it has one. The game face names both in
+  // words, so the deck's map reads off the card itself; the print
+  // face is generated from this same function.
+  function voiceAndSoundsForMoon(moonIdx) {
+    const moon = MOONS[moonIdx - 1];
+    if (!moon) return null;
+    const voiceId = seatForMoon(moonIdx);
+    const voiceCard = voiceId ? cardById(voiceId) : null;
+    const voiceName = voiceCard
+      ? (voiceCard.set === "words" ? voiceCard.word.translit : voiceCard.name)
+      : null;
+    const soundIds = [];
+    const soundNames = [];
+    for (const k of KINDRED[moon.element] || []) {
+      const kind = KINDS.find((x) => x.id === k);
+      soundIds.push("kind-" + k);
+      if (kind) soundNames.push(kind.name);
+    }
+    const ground = REGISTRY.find((c) => c.set === "lands" && c.gameRole === "ground" && c.moonAffinity[0] === moonIdx);
+    if (ground) { soundIds.push(ground.id); soundNames.push(ground.name); }
+    return { voiceId, voiceName, soundIds, soundNames };
+  }
+
   function triadCloses(moonId, wordId, kindId) {
     const moon = cardById(moonId), word = cardById(wordId), kind = cardById(kindId);
     if (!moon || !word || !kind) return false;
@@ -1521,7 +1549,7 @@
   return {
     MOONS, WORDS, KINDS, KINDRED, KIND_ELEMENT, REGISTRY, FIRST_CARD,
     hashString, hash36, canonical, stateHash,
-    cardById, triadCloses, namedTriads, seatForMoon,
+    cardById, triadCloses, namedTriads, seatForMoon, voiceAndSoundsForMoon,
     resonanceForHz, hebrewLetterCount, kindredMoonsForKind,
     parseSparkSeed, firstCardFor,
     STORE_PREFIX, keeperKeyForSeed, createStore,
