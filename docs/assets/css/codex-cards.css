@@ -112,7 +112,9 @@
   border: 1px solid #6b5a33;
   border-radius: 14px;
   background: linear-gradient(165deg, #0d1122, #070a16);
-  box-shadow: inset 0 0 0 3px #05070d, inset 0 0 0 4px rgba(243, 201, 122, 0.22);
+  box-shadow: inset 0 0 0 3px #05070d, inset 0 0 0 4px rgba(243, 201, 122, 0.38),
+    inset 0 0 0 6px #05070d, inset 0 0 0 7px rgba(243, 201, 122, 0.16),
+    inset 0 0 26px rgba(0, 0, 0, 0.5);
   display: flex;
   flex-direction: column;
   padding: 8px;
@@ -151,6 +153,9 @@
   background: #05070d;
 }
 .tcard__art svg { width: 100%; height: 100%; display: block; }
+.tcard__painted { width: 100%; height: 100%; display: block; object-fit: cover; }
+.tcard__detail { color: #b9c2cf; font-size: 0.64rem; line-height: 1.3; margin: 3px 0 0; }
+.tcard__text--dense .tcard__detail { font-size: 0.6rem; line-height: 1.24; }
 .tcard__type {
   line-height: 1.25;
   display: flex;
@@ -209,6 +214,14 @@
   color: #b7ad8f;
 }
 .tcard__stamp { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tcard__regid {
+  margin: 2px 0 0;
+  text-align: right;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: #8a93a8;
+  font-family: ui-monospace, monospace;
+}
 
 /* The game face lives on the card's back, in the same frame. */
 .tcard__back .codex-card__game { flex: 1; overflow: hidden; font-size: 0.66rem; line-height: 1.28; color: #e8e2d2; }

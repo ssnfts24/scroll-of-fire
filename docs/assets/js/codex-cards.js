@@ -83,19 +83,19 @@
   // The Thirteen Moons, from PatternCalendarData (the calendar's own
   // record — tests pin this table against pattern-calendar-data.js).
   const MOONS = [
-    { idx: 1, name: "Seed Flame", element: "Fire", freq: 144, essence: "Beginning, ignition, first witness" },
-    { idx: 2, name: "Root Waters", element: "Water", freq: 432, essence: "Memory, cleansing, emotional ground" },
-    { idx: 3, name: "Breath Gate", element: "Air", freq: 369, essence: "Word, air, signal, exchange" },
-    { idx: 4, name: "Stone Witness", element: "Earth", freq: 174, essence: "Body, structure, faithful record" },
-    { idx: 5, name: "Living Word", element: "Aether", freq: 528, essence: "Speech, vow, creative command" },
-    { idx: 6, name: "Fire Trial", element: "Fire", freq: 417, essence: "Testing, courage, purification" },
-    { idx: 7, name: "Crown Balance", element: "Aether", freq: 963, essence: "Completion, justice, centered rule" },
-    { idx: 8, name: "Deep Mirror", element: "Water", freq: 396, essence: "Reflection, hidden pattern, inner waters" },
-    { idx: 9, name: "Return Path", element: "Earth", freq: 285, essence: "Restoration, repentance, spiral home" },
-    { idx: 10, name: "Builder’s Hand", element: "Earth", freq: 741, essence: "Craft, repair, stewardship" },
-    { idx: 11, name: "Star Remembrance", element: "Air", freq: 852, essence: "Inheritance, names, celestial memory" },
-    { idx: 12, name: "River of Signs", element: "Water", freq: 639, essence: "Movement, omens, living flow" },
-    { idx: 13, name: "Completion Seal", element: "Aether", freq: 111, essence: "Harvest, sealing, preparation for reset" }
+    { idx: 1, name: "Seed Flame", element: "Fire", freq: 144, essence: "Beginning, ignition, first witness", practice: "Start clean. Speak the first word. Mark the seed." },
+    { idx: 2, name: "Root Waters", element: "Water", freq: 432, essence: "Memory, cleansing, emotional ground", practice: "Cleanse memory. Listen to dreams. Watch emotional weather." },
+    { idx: 3, name: "Breath Gate", element: "Air", freq: 369, essence: "Word, air, signal, exchange", practice: "Guard speech. Track repeated words. Breathe before response." },
+    { idx: 4, name: "Stone Witness", element: "Earth", freq: 174, essence: "Body, structure, faithful record", practice: "Build structure. Repair the physical. Record what happened." },
+    { idx: 5, name: "Living Word", element: "Aether", freq: 528, essence: "Speech, vow, creative command", practice: "Speak with care. Create through ordered language." },
+    { idx: 6, name: "Fire Trial", element: "Fire", freq: 417, essence: "Testing, courage, purification", practice: "Let false things burn. Choose courage without rushing." },
+    { idx: 7, name: "Crown Balance", element: "Aether", freq: 963, essence: "Completion, justice, centered rule", practice: "Weigh the pattern. Balance mercy, truth, and consequence." },
+    { idx: 8, name: "Deep Mirror", element: "Water", freq: 396, essence: "Reflection, hidden pattern, inner waters", practice: "Look beneath the surface. Journal before judging." },
+    { idx: 9, name: "Return Path", element: "Earth", freq: 285, essence: "Restoration, repentance, spiral home", practice: "Correct course. Repair one broken loop." },
+    { idx: 10, name: "Builder’s Hand", element: "Earth", freq: 741, essence: "Craft, repair, stewardship", practice: "Build, fix, organize, and make the invisible useful." },
+    { idx: 11, name: "Star Remembrance", element: "Air", freq: 852, essence: "Inheritance, names, celestial memory", practice: "Remember names, lineage, signs, and the long story." },
+    { idx: 12, name: "River of Signs", element: "Water", freq: 639, essence: "Movement, omens, living flow", practice: "Track timing. Move with wisdom. Do not force the river." },
+    { idx: 13, name: "Completion Seal", element: "Aether", freq: 111, essence: "Harvest, sealing, preparation for reset", practice: "Close the loop. Harvest the lesson. Prepare the reset." }
   ];
 
   // The eight studied words, from their studies (Hebrew, transliteration,
@@ -191,6 +191,7 @@
         name: moon.name,
         sub: "Moon " + moon.idx + " of 13",
         essence: moon.essence,
+        practice: moon.practice,
         art: { palette: ELEMENT_PALETTES[moon.element], motif: "moon-" + moon.idx, hue: null },
         home: { page: "moons.html", act: "witness-day", moon: moon.idx },
         rarity: "moon-window",
@@ -330,6 +331,18 @@
         land: { id: land.land, color: rec.color, door: rec.door }
       });
     }
+
+    // Painted art (the face upgrade, Dec 1, 2026): where a card
+    // carries a painted scene — generated from its own data in
+    // the tarot's black-and-gold family — the registry names the
+    // asset, and every renderer (the album face today, the print
+    // generator by the same field) seats the painting in the art
+    // window. Cards without a painting yet keep the drawn-by-rule
+    // art as their fallback — never as a pretence of the painting.
+    const PAINTED_ART = {
+      "moon-08": "assets/img/cards/moon-08.jpg"
+    };
+    for (const c of cards) c.art.image = PAINTED_ART[c.id] || null;
 
     // Harmony keys, computed from the kindred + home-Moon tables (§5.2):
     // a Moon duets with its kindred Kinds and triads with its home Word;
@@ -963,7 +976,7 @@
         : (ended.resonanceBy.a > ended.resonanceBy.b ? "a" : "b");
       return {
         ok: true, state: ended, event: "ended-spent", gained: 0, triadMoon: null,
-        detail: { base: null, affinity: false, callDoubled: false, callMoon: null, consonanceWith: null, duet: false, triadMoon: null }
+        detail: { base: null, affinity: false, callDoubled: false, callMoon: null, heldAtRim: false, consonanceWith: null, duet: false, triadMoon: null }
       };
     }
 
@@ -976,12 +989,24 @@
     // consonance partner (M4), the duet, the triad. Additive — the
     // standing return shape stands.
     const detail = {
-      base: null, affinity: false, callDoubled: false, callMoon: null,
+      base: null, affinity: false, callDoubled: false, callMoon: null, heldAtRim: false,
       consonanceWith: null, duet: false, triadMoon: null
     };
 
     function finish() {
       next.resonanceBy[by] += gained;
+      // The Call is answered, not obeyed: a called note swells the
+      // sky but cannot fill it. A pure called sound that would
+      // cross the rim rests one under it — the sky fills on a
+      // keeper's own sound: a plain note, a duet, a triad, or the
+      // heart. (The strength harness proved the burst line —
+      // double everything, close in two plays — dominant until
+      // the swell lost the right to close.)
+      if (detail.callDoubled && !detail.duet && !triadMoon
+        && next.resonanceBy[by] >= next.targetResonance) {
+        next.resonanceBy[by] = next.targetResonance - 1;
+        detail.heldAtRim = true;
+      }
       if (next.resonanceBy[by] >= next.targetResonance) {
         next.complete = true;
         next.winner = by;
@@ -1186,13 +1211,18 @@
     return MANNERS[parsed.seed % MANNERS.length];
   }
 
-  function strongestSounding(state, side, ids) {
-    const moonNow = effectiveMoon(state);
+  // The field's ear: it ranks sounding cards by what they would
+  // actually gain — resonance, its affinity, and the consonance
+  // of the field it has built — never by the printed number
+  // alone. A field that ignored free consonance would be a
+  // straw opponent, and the strength proof would prove nothing.
+  function strongestSounding(state, side, ids, callMoon) {
     let best = null;
+    let bestGain = -1;
     for (const id of ids) {
-      const card = cardById(id);
-      if (!card || !harmonizesWith(card, moonNow)) continue;
-      if (!best || card.resonance > cardById(best).resonance) best = id;
+      const preview = soundingPreview(state, side, id, callMoon || null);
+      if (!preview || !preview.harmonizes) continue;
+      if (preview.gained > bestGain) { best = id; bestGain = preview.gained; }
     }
     return best;
   }
@@ -1249,7 +1279,15 @@
     }
 
     if (m === "caller") {
-      const best = strongestSounding(state, "b", hand);
+      // The Caller ranks by the called gain — it knows its own trick.
+      let best = null;
+      let bestGain = -1;
+      for (const id of hand) {
+        const card = cardById(id);
+        if (!card) continue;
+        const preview = soundingPreview(state, "b", id, card.moonAffinity[0]);
+        if (preview && preview.harmonizes && preview.gained > bestGain) { best = id; bestGain = preview.gained; }
+      }
       if (best) {
         return { by: "b", cardId: best, callMoon: cardById(best).moonAffinity[0], expectedHash: hash };
       }

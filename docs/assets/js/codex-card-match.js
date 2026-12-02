@@ -186,6 +186,7 @@
     var parts = [String(d.base)];
     if (d.affinity) parts.push("+1 your Spark's kind");
     if (d.callDoubled) parts.push("doubled by the Call — the sky leans toward " + moonName(d.callMoon || 1));
+    if (d.heldAtRim) parts.push("the swell rests one under the rim — a called note cannot fill the sky");
     if (d.consonanceWith) {
       var partner = Cards.cardById(d.consonanceWith);
       parts.push("+1 answering " + (partner ? partner.name : "the field"));
@@ -334,7 +335,7 @@
     var pieces = [];
     try { pieces = JSON.parse(storage.getItem(PIECES_KEY) || "[]"); } catch (e) { pieces = []; }
     if (!pieces.some(function (p) { return p.code === state.code && p.day === patternDay; })) {
-      pieces.push({ day: patternDay, code: state.code, winner: winner, notes: pieceNotes.slice() });
+      pieces.push({ day: patternDay, code: state.code, winner: winner, table: tableKind, notes: pieceNotes.slice() });
       try { storage.setItem(PIECES_KEY, JSON.stringify(pieces.slice(-50))); } catch (e) { /* the shelf rests */ }
     }
     /* the trail: each of the keeper's played copies carries this match */
@@ -459,6 +460,17 @@
       "Gathered dissonance banked: you " + state.gathered.a + " · the day " + state.gathered.b +
       " · resonance: you " + state.resonanceBy.a + " · the day " + state.resonanceBy.b +
       " · first to " + state.targetResonance + " fills the sky"));
+    // The near-miss, named while it is live: when either field
+    // stands one strong sound from filling the sky, the band
+    // says so — tension the keeper can play against, not a
+    // surprise at the end.
+    var lead = Math.max(state.resonanceBy.a, state.resonanceBy.b);
+    if (!state.complete && lead > 0 && state.targetResonance - lead <= 3) {
+      band.appendChild(el("p", "match-sky__tension",
+        state.resonanceBy.a >= state.resonanceBy.b
+          ? "One strong sound could fill the sky — and it is yours to play for."
+          : "The day stands one strong sound from filling the sky — answer it."));
+    }
     return band;
   }
 
@@ -512,7 +524,16 @@
       if (shares) btn.classList.add("is-retune");
     }
     var art = el("span", "match-hand__art");
-    art.innerHTML = Cards.cardArtSVG(card);
+    if (card.art && card.art.image) {
+      var painted = document.createElement("img");
+      painted.className = "tcard__painted";
+      painted.src = card.art.image;
+      painted.alt = "";
+      painted.loading = "lazy";
+      art.appendChild(painted);
+    } else {
+      art.innerHTML = Cards.cardArtSVG(card);
+    }
     btn.appendChild(art);
     btn.appendChild(el("span", "match-hand__name", card.name + (lentIds[id] ? " · lent by the day" : "")));
     // What this card would sound for, read from the engine before
@@ -631,6 +652,25 @@
     try { pieces = JSON.parse(storage.getItem(PIECES_KEY) || "[]"); } catch (e) { pieces = []; }
     if (!pieces.length) return;
     var shelf = el("section", "match-pieces");
+    // The chase, in plain standing: the day wears three manners,
+    // and the evening sky stands higher. What a skilled keeper
+    // hunts is written here from the matches actually played —
+    // every manner answered, and the evening sky filled.
+    if (Cards.mannerFor) {
+      var beaten = {};
+      var eveningFilled = 0;
+      pieces.forEach(function (p) {
+        if (p.winner !== "a") return;
+        if (p.table === "evening") eveningFilled += 1;
+        else beaten[Cards.mannerFor(p.code).id] = true;
+      });
+      var parts = Cards.MANNERS.map(function (m) {
+        return m.name.replace("the ", "") + (beaten[m.id] ? " answered" : " unanswered");
+      });
+      shelf.appendChild(el("p", "match-pieces__standing",
+        "Your standing against the day: " + parts.join(" · ") +
+        " · the evening sky " + (eveningFilled ? "filled " + eveningFilled + "×" : "not yet filled") + "."));
+    }
     shelf.appendChild(el("h4", null, "Music the matches left with you"));
     pieces.slice().reverse().forEach(function (piece) {
       var row = el("div", "match-pieces__row");

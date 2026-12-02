@@ -49,6 +49,7 @@
 .match-sky__chip.is-target { border: 1px solid #f3c97a; color: #f3c97a; }
 .match-sky__bank { margin: 6px 0 0; font-size: 0.88rem; color: #cfd6e4; }
 .match-sky__manner { margin: 0 0 4px; color: #f3c97a; font-size: 0.92rem; }
+.match-sky__tension { margin: 4px 0 0; color: #ffe9b0; font-weight: 600; font-size: 0.92rem; }
 .match-sky__pips { margin: 2px 0 6px; color: #8a93a8; font-size: 0.85rem; }
 .match-sky__pipglyphs { color: #f3c97a; letter-spacing: 3px; margin-right: 6px; }
 
@@ -178,6 +179,7 @@
 .match-log p:first-child { color: #f4f1e8; }
 
 .match-pieces { margin: 14px 0; }
+.match-pieces__standing { color: #f3c97a; font-size: 0.92rem; margin: 2px 0 8px; }
 .match-pieces__row {
   display: flex;
   justify-content: space-between;

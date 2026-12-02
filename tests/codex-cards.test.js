@@ -123,6 +123,7 @@ test("grounding: Moon cards equal PatternCalendarData, value for value", () => {
     assert.equal(card.name, moon.name);
     assert.equal(card.element, moon.element);
     assert.equal(card.hum.hz, parseInt(moon.freq, 10), moon.name + " frequency");
+    assert.equal(card.practice, moon.practice, moon.name + " practice — the calendar's own line");
     assert.deepEqual([...card.moonAffinity], [moon.idx]);
   }
 });
@@ -632,6 +633,29 @@ test("match v2: a landed Call leans the sky one Moon toward the Moon called", ()
   assert.equal(called.state.sky.rootMoon, 7, "the called note leans the sky one Moon toward Moon 8");
   assert.equal(called.detail.callDoubled, true);
   assert.equal(called.detail.callMoon, 8);
+});
+
+test("match v2: a called note swells the sky but cannot fill it — the rim rule", () => {
+  const code = Cards.makeMatchCode(4244);
+  const collA = ["moon-02", "kind-water", "word-enosh", "moon-08", "word-nephesh", "kind-fire"];
+  const collB = ["moon-01", "kind-fire", "word-or", "moon-05", "word-davar", "kind-light"];
+  const s0 = JSON.parse(JSON.stringify(Cards.deriveMatch(code, collA, collB, { a: "water", b: "fire" })));
+  s0.turn = "a";
+  s0.sky.rootMoon = 2;
+  s0.plays = 0;
+  s0.hands.a = ["moon-02"];
+  s0.targetResonance = 5;
+  s0.resonanceBy.a = 3; // Moon 2 sounds at 3; called, it would swell to 3 + 6 = 9
+  const called = Cards.applyPlay(s0, { by: "a", cardId: "moon-02", callMoon: 2, expectedHash: Cards.stateHash(s0) });
+  assert.equal(called.event, "called-and-sounded");
+  assert.equal(called.state.resonanceBy.a, 4, "the swell rests one under the rim");
+  assert.equal(called.state.complete, false, "a called note cannot fill the sky");
+  assert.equal(called.detail.heldAtRim, true);
+  // The same card, sounded plainly from the same standing, fills it.
+  const plain = Cards.applyPlay(s0, { by: "a", cardId: "moon-02", expectedHash: Cards.stateHash(s0) });
+  assert.equal(plain.state.resonanceBy.a, 6);
+  assert.equal(plain.state.complete, true, "a keeper's own plain sound closes the sky");
+  assert.equal(plain.state.winner, "a");
 });
 
 test("match v2: the First Card is the deck's heart — wild harmony once, never twice, only with a Spark", () => {

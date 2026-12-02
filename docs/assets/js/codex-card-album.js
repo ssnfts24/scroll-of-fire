@@ -264,13 +264,62 @@
       (season ? " · " + season : "");
   }
 
+  // The details section, filled with the card's own truth (the
+  // face upgrade, Dec 1, 2026 — Aaron: "the details section is
+  // pretty empty"). Every line is composed from the registry and
+  // the record behind it — the calendar's practice lines, the
+  // study pages' word data, the companion core's kinds, the
+  // lands register — never filler, and identical by construction
+  // on the printed face, which is generated from the same fields.
+  function detailLines(card) {
+    var lines = [];
+    if (card.set === "moons") {
+      var n = card.moonAffinity[0];
+      lines.push(card.essence + ".");
+      lines.push("Its practice: " + card.practice);
+      lines.push("Pattern Days " + ((n - 1) * 28 + 1) + "–" + (n * 28) + " of the year · "
+        + card.element + " · " + card.hum.hz + " Hz · its window is its own season.");
+    } else if (card.set === "words" && card.word) {
+      lines.push(card.word.hebrew + " · " + card.word.translit + " · " + card.word.strongs
+        + " — “" + card.word.gloss + ".”");
+      lines.push(card.essence);
+      lines.push("At the table it is the seat of Moon " + card.moonAffinity[0] + "'s triad — "
+        + "sound it beside its Moon and a kindred Kind, and the chord locks.");
+    } else if (card.set === "kinds" && card.kind) {
+      lines.push(card.kind.line);
+      lines.push("A " + card.kind.temperament + " kind — its hum sounds "
+        + Cards.cardById(card.hum.derivedFrom).name + " at " + card.hum.hz + " Hz.");
+      lines.push("At the table it sounds under " + card.moonAffinity.length + " Moons ("
+        + card.moonAffinity.map(moonName).join(", ") + "); a keeper whose Spark is this kind gains +1 when it sounds.");
+    } else if (card.set === "lands") {
+      lines.push(card.essence);
+      lines.push(card.gameRole === "voice"
+        ? "A Voice of Moon " + card.voiceFor + " — at the table it sounds under its Moon, duets with it, and can sit in that Moon's seat to close its triad."
+        : "Ground under Moon " + card.moonAffinity[0] + " — at the table it sounds under its home Moon or any Moon of its element, and duets wide.");
+      lines.push("Found on its own door — " + card.home.page + " — by doing the thing this land is.");
+    }
+    return lines;
+  }
+
   function frontFace(card, copy, tint) {
     var front = el("div", "tcard__side tcard__front codex-card__face" + (card.set === "words" ? " tcard__front--word" : ""));
     var mark = rarityMark(card);
     var num = setNumber(card);
     front.appendChild(bannerEl(card.name, mark.glyph, "Rarity: " + mark.label, "tcard__chip--rarity"));
     var art = el("div", "tcard__art" + (card.set === "kinds" ? " codex-card__face--kindred-motion" : ""));
-    art.innerHTML = Cards.cardArtSVG(card, { hue: tint });
+    // The art seat: a painted scene where the registry carries
+    // one; the drawn-by-rule art is the fallback, never the
+    // pretence of a painting.
+    if (card.art && card.art.image) {
+      var painted = document.createElement("img");
+      painted.className = "tcard__painted";
+      painted.src = card.art.image;
+      painted.alt = "";
+      painted.loading = "lazy";
+      art.appendChild(painted);
+    } else {
+      art.innerHTML = Cards.cardArtSVG(card, { hue: tint });
+    }
     // Day-true face: a Moon card answers the real day, as a ribbon
     // across its artwork window.
     if (card.set === "moons" && TODAY.moon) {
@@ -282,12 +331,20 @@
     front.appendChild(art);
     front.appendChild(typeEl(card.element + " · " + card.sub, num.text));
     var text = el("div", "tcard__text" + (card.set === "words" ? " tcard__text--dense" : ""));
-    text.appendChild(el("p", "tcard__essence codex-card__essence", card.essence));
+    detailLines(card).forEach(function (line, i) {
+      text.appendChild(el("p", i === 0 ? "tcard__essence codex-card__essence" : "tcard__detail", line));
+    });
     front.appendChild(text);
     var stats = el("div", "tcard__stats");
     stats.append(el("span", null, "Hum · " + humShort(card)), el("span", null, "Res " + pips(card.resonance)));
     front.appendChild(stats);
     front.appendChild(stampsEl(card.edition.name, foundStamp(copy)));
+    // The registry mark (dual-table layer, Dec 1, 2026): the
+    // card's registry id, small and plain, on the face itself —
+    // the same mark the printed face will carry, so a physical
+    // card and this card name themselves identically, and a
+    // future entry or scan needs no redesign.
+    front.appendChild(el("p", "tcard__regid", card.id));
     return front;
   }
 
@@ -426,6 +483,10 @@
     var text = el("div", "tcard__text");
     text.appendChild(el("p", "tcard__essence codex-card__essence",
       "The card of the meeting itself — met in " + fc.moonName + ", Pattern Day " + fc.patternDay + "."));
+    text.appendChild(el("p", "tcard__detail",
+      "It opens the album because the meeting is where every keeper's collection begins: before any card was found, "
+      + "this one was struck — a Spark and a keeper, met. It is never sold, never traded, never reissued, and at the Table "
+      + "it sounds once as the heart, a wild harmony in its Spark's kind."));
     front.appendChild(text);
     var stats = el("div", "tcard__stats");
     stats.append(el("span", null, "Hum · " + (kindCard ? humShort(kindCard) : "—")),
@@ -433,6 +494,7 @@
     front.appendChild(stats);
     front.appendChild(stampsEl(Cards.FIRST_CARD.edition.name,
       "Met · " + fc.moonName + " · PD " + fc.patternDay));
+    front.appendChild(el("p", "tcard__regid", "first-card"));
     inner.appendChild(front);
 
     var back = el("div", "tcard__side tcard__back");
