@@ -9,20 +9,23 @@
   <meta name="description" content="The Birthday Spark puts a birthday party together for a kid you name: candles, games, and a whole page party, different every time. The party travels in its link. Nothing is stored.">
   <meta name="author" content="Aaron Paul Laird">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://codexofreality.org/birthday.html">
   <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
   <link rel="stylesheet" href="assets/css/spark-birthday.css?v=20261202-1">
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
   <script defer src="assets/js/spark-birthday-core.js?v=20261202-1"></script>
   <script defer src="assets/js/spark-birthday.js?v=20261202-1"></script>
+  <script defer src="assets/js/site.js"></script>
 </head>
 <body class="bday">
+  <a class="skip-link" href="#top">Skip to the party</a>
   <header class="bday-top">
     <a class="bday-brand" href="index.html"><span class="bday-mark" aria-hidden="true">☲</span> Codex of Reality</a>
     <span class="bday-top-line">The Birthday Spark</span>
   </header>
 
-  <main class="bday-main">
+  <main class="bday-main" id="top">
     <noscript>
       <p class="bday-note">This page needs its script to build the party. Turn scripts on, and the Birthday Spark will put the whole party together.</p>
     </noscript>
@@ -104,7 +107,7 @@
 
     <!-- A damaged link gets a kind word and the maker. -->
     <section id="badCode" class="bday-bad" aria-label="That link could not be read" hidden>
-      <h1 class="bday-headline">That party link could not be read</h1>
+      <h2 class="bday-headline">That party link could not be read</h2>
       <p class="bday-note">Links get chewed in messages sometimes. Nothing was lost, because nothing is stored: the party lives in its link. Ask whoever sent it to send it once more, or make a fresh party here.</p>
       <p class="bday-row"><a class="bday-choice" href="birthday.html">Make a birthday party</a></p>
     </section>
