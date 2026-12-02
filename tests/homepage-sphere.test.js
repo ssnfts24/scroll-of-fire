@@ -1301,6 +1301,32 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSiteLiving = changed.has(
     "tests/site-living-round-2026-11-30.test.js"
   );
+  /*
+   * Orrery Mode declaration (Dec 2, 2026 — Aaron's word on the
+   * Orrery line's held list, 10:03 PST: "Go ahead and touch
+   * any protected files"). The full build of the proven
+   * Orrery Mode prototype — the Sphere seen from above, the
+   * Hearth at the centre, one year walking around it — as a
+   * companion layer in the R3 waves' pattern. This change
+   * set declares itself by carrying its signature file (the
+   * Orrery Mode module, which lives outside the protected
+   * directories), and its declared set names exactly one
+   * protected path: the Sphere page, changed by links and
+   * tags only — one late stylesheet link and one late script
+   * tag in the neighbourhood the R3 waves opened. No engine,
+   * geometry, camera, renderer, label, state, model, or
+   * temporal-authority file changes: the mode reads and
+   * writes time only through SOFTemporalCursor, and planet
+   * positions come from the protected positions layer it
+   * names, unedited. Every other protected path still fails
+   * this test loudly.
+   */
+  const orreryModeDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesOrreryMode = changed.has(
+    "docs/assets/js/sphere-orrery-mode.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1333,6 +1359,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLabeling && labelingDeclaredProtected.has(file)) ||
         (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)) ||
         (carriesSpherePolish && spherePolishDeclaredProtected.has(file)) ||
+        (carriesOrreryMode && orreryModeDeclaredProtected.has(file)) ||
         (carriesSiteLiving && siteLivingDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
