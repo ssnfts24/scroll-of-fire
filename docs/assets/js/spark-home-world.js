@@ -505,6 +505,95 @@
     return fallback;
   }
 
+  /* ------------------- the living home pieces -------------------
+   * Four Heirloom home pieces whose catalogue copy describes a
+   * behaviour, not just a shape (the goods worth pass, Dec 1,
+   * 2026 — the copy is true because the behaviour ships):
+   *   · the Resting Hammock — at the quiet hours (night) the
+   *     Spark itself rests in it, reclined, the sway slowing
+   *     as it settles;
+   *   · the Hearth Ring — its centre flame answers the Spark:
+   *     bright when the Spark comes near, banked to embers
+   *     when it is away, and risen at day-open;
+   *   · the Stepping Bridge — the Spark crosses it on its
+   *     walks across the ground, and each crossing rings one
+   *     soft note from the bridge's rail bell;
+   *   · the Vine Pergola — its shade tracks the day's light,
+   *     and in the keeper's own Moon the vine carries blossom
+   *     in the Spark's kind colour.
+   * The decisions live here, pure, where a test can pin them;
+   * the scene half only draws what these decide. */
+  const LIVING_HOME_IDS = [
+    "the-resting-hammock", "the-hearth-ring",
+    "the-stepping-bridge", "the-vine-pergola"
+  ];
+
+  function isLivingHomeGood(id) {
+    return LIVING_HOME_IDS.indexOf(String(id || "")) >= 0;
+  }
+
+  /* The ring's flame: 0 is banked embers, 1 is fully risen.
+   * Near the Spark it brightens; away, it banks; at day-open
+   * (the dawn phase) it rises whether the Spark stands near
+   * or not. */
+  function hearthRingFlame(input = {}) {
+    const d = Number(input.distance);
+    let level;
+    if (!Number.isFinite(d)) level = 0.3;
+    else if (d <= 2.2) level = 1;
+    else if (d >= 7) level = 0.16;
+    else level = 1 - ((d - 2.2) / 4.8) * 0.84;
+    if (input.phase === "dawn") level = Math.max(level, 0.85);
+    level = Math.min(1, Math.max(0, level));
+    return { level, ember: level < 0.35 };
+  }
+
+  /* The hammock is rested in at the quiet hours: the night
+   * phase, while the resident's round is at rest. */
+  function hammockRestAt(input = {}) {
+    return input.phase === "night" && input.mode === "rest";
+  }
+
+  /* The sway of a hammock whose Spark has settled into it:
+   * full sway at first, easing to a near-still 12% over about
+   * fourteen seconds of settled rest. */
+  function hammockSway(input = {}) {
+    const s = Number(input.settledSeconds);
+    if (!Number.isFinite(s) || s <= 0) return 1;
+    return Math.max(0.12, 1 - (s / 14) * 0.88);
+  }
+
+  /* The pergola: its shade's strength and sideways lean follow
+   * the phase — the shadow tracks the light — and its blossom
+   * stands only in the keeper's own Moon: today's Moon equal
+   * to the Moon the Spark was born in. */
+  function pergolaState(input = {}) {
+    const byPhase = {
+      dawn: { shade: 0.3, lean: -0.55 },
+      day: { shade: 0.55, lean: 0 },
+      dusk: { shade: 0.42, lean: 0.55 },
+      night: { shade: 0.12, lean: 0.2 }
+    };
+    const base = byPhase[input.phase] || byPhase.day;
+    const blossom = input.todayMoon != null && input.birthMoon != null
+      && Number(input.todayMoon) === Number(input.birthMoon);
+    return { shade: base.shade, lean: base.lean, blossom };
+  }
+
+  /* A crossing: the Spark stood outside the piece's radius at
+   * the last step and stands inside it now — an edge, so one
+   * crossing rings once, never a stream of notes. */
+  function crossingAt(input = {}) {
+    const r = Number(input.radius);
+    if (!Number.isFinite(r) || r <= 0 || !input.point) return false;
+    const dist = (p) => {
+      if (!p) return Infinity;
+      return Math.hypot(Number(p.x) - Number(input.point.x),
+        Number(p.z) - Number(input.point.z));
+    };
+    return dist(input.prev) >= r && dist(input.now) < r;
+  }
+
   /* ----------------------------- model ----------------------------- */
 
   function dayWord(n) {
@@ -779,6 +868,13 @@
     stoneDaysFromRecord,
     homeForStage,
     colorHexFor,
+    LIVING_HOME_IDS,
+    isLivingHomeGood,
+    hearthRingFlame,
+    hammockRestAt,
+    hammockSway,
+    pergolaState,
+    crossingAt,
     buildModel
   };
 });
@@ -2068,6 +2164,122 @@
       tag.position.set(0.2, 0.12, 0.14);
       parent.add(tag);
     }
+    /* The living home pieces (worth pass, Dec 1, 2026): the four
+     * Heirloom furnishings whose copy describes a behaviour get
+     * their own shapes here — a hammock with a cloth that sways,
+     * a stone ring with a flame of its own, an arched bridge with
+     * a rail bell, a pergola with a shade and a vine. The tick
+     * animates them from the pure half's decisions (SparkHomeWorld
+     * .hearthRingFlame / .hammockRestAt / .hammockSway /
+     * .pergolaState / .crossingAt); the shapes only carry the
+     * named parts those decisions move. */
+    function buildLivingPiece(g, good) {
+      g.userData.livingId = good.id;
+      if (good.id === "the-resting-hammock") {
+        for (const px of [-0.95, 0.95]) {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 1.1, 7), darkWood);
+          post.position.set(px, 0.55, 0);
+          g.add(post);
+        }
+        const cloth = new THREE.Group();
+        cloth.name = "hammock-cloth";
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.05, 0.62), lam(0x3f7d8c));
+        bed.position.y = 0.52;
+        cloth.add(bed);
+        for (const ex of [-0.82, 0.82]) {
+          const end = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.62), lam(0x3f7d8c));
+          end.position.set(ex, 0.6, 0);
+          end.rotation.z = ex < 0 ? 0.5 : -0.5;
+          cloth.add(end);
+        }
+        g.add(cloth);
+      } else if (good.id === "the-hearth-ring") {
+        for (let i = 0; i < 9; i++) {
+          const a = (i / 9) * Math.PI * 2;
+          const stone = new THREE.Mesh(new THREE.SphereGeometry(0.1, 7, 6), stoneMat);
+          stone.position.set(Math.cos(a) * 0.55, 0.06, Math.sin(a) * 0.55);
+          g.add(stone);
+        }
+        const flame = new THREE.Group();
+        flame.name = "ring-flame";
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.52, 8),
+          new THREE.MeshBasicMaterial({ color: 0xffb45e }));
+        cone.name = "ring-flame-cone";
+        cone.position.y = 0.3;
+        flame.add(cone);
+        const glow = new THREE.Mesh(new THREE.SphereGeometry(0.3, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0xffca7a, transparent: true, opacity: 0.25 }));
+        glow.name = "ring-flame-glow";
+        glow.position.y = 0.28;
+        flame.add(glow);
+        g.add(flame);
+      } else if (good.id === "the-stepping-bridge") {
+        for (let i = 0; i < 5; i++) {
+          const fx = -0.8 + i * 0.4;
+          const fy = 0.16 + Math.cos((i - 2) / 2 * Math.PI / 2) * 0.14;
+          const plank = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.7), wood);
+          plank.position.set(fx, fy, 0);
+          plank.rotation.z = Math.sin((i - 2) / 2 * Math.PI / 2) * -0.35;
+          g.add(plank);
+        }
+        for (const rz of [-0.36, 0.36]) {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.05, 0.05), darkWood);
+          rail.position.set(0, 0.62, rz);
+          g.add(rail);
+          for (const px of [-0.8, 0.8]) {
+            const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.5, 0.05), darkWood);
+            post.position.set(px, 0.38, rz);
+            g.add(post);
+          }
+        }
+        const bell = new THREE.Group();
+        bell.name = "bridge-bell";
+        const bellCone = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.15, 8),
+          new THREE.MeshBasicMaterial({ color: 0xc9a24b }));
+        bellCone.position.y = -0.08;
+        bell.add(bellCone);
+        bell.position.set(0, 0.62, 0.36);
+        g.add(bell);
+      } else if (good.id === "the-vine-pergola") {
+        for (const px of [-1.1, 1.1]) for (const pz of [-0.8, 0.8]) {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 2.0, 7), darkWood);
+          post.position.set(px, 1.0, pz);
+          g.add(post);
+        }
+        for (const pz of [-0.8, 0.8]) {
+          const beam = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.07, 0.09), wood);
+          beam.position.set(0, 2.0, pz);
+          g.add(beam);
+        }
+        for (const px of [-0.7, 0, 0.7]) {
+          const cross = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.05, 1.8), wood);
+          cross.position.set(px, 2.06, 0);
+          g.add(cross);
+        }
+        const vineMat = lam(0x3f7d3a);
+        for (let i = 0; i < 14; i++) {
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), vineMat);
+          leaf.position.set(-1.05 + (i % 7) * 0.35, 2.1, i < 7 ? -0.8 : 0.8);
+          g.add(leaf);
+        }
+        const shade = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.7),
+          new THREE.MeshBasicMaterial({ color: 0x060a06, transparent: true, opacity: 0.25, depthWrite: false }));
+        shade.name = "pergola-shade";
+        shade.rotation.x = -Math.PI / 2;
+        shade.position.y = 0.02;
+        g.add(shade);
+        const blossom = new THREE.Group();
+        blossom.name = "pergola-blossom";
+        const blossomMat = new THREE.MeshBasicMaterial({ color: kindColorHex });
+        for (let i = 0; i < 10; i++) {
+          const b = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), blossomMat);
+          b.position.set(-1.0 + (i % 5) * 0.5, 2.02, i < 5 ? -0.8 : 0.8);
+          blossom.add(b);
+        }
+        blossom.visible = false;
+        g.add(blossom);
+      }
+    }
     function makeGoodMesh(good) {
       const g = new THREE.Group();
       const mat = lam(kindColorHex);
@@ -2107,6 +2319,8 @@
           new THREE.MeshBasicMaterial({ color: 0x8a6a2f }));
         bellBall.position.y = 0.0;
         g.add(bellBall);
+      } else if (good.placement === "room" && World.isLivingHomeGood(good.id)) {
+        buildLivingPiece(g, good);
       } else if (good.placement === "room") {
         if (/lamp/i.test(good.name)) {
           const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.5, 8), darkWood);
@@ -2193,6 +2407,11 @@
     let roomSlot = 0;
     let soundSlot = 0;
     let shelfSlot = 0;
+    /* The living pieces among the owned goods, by id — the tick
+     * animates these from the pure half's decisions. Only owned
+     * pieces register: a preview shows the shape, and the Spark
+     * is never rested, rung for, or answered by a visitor. */
+    const livingPieces = {};
     for (const good of (model.goods && model.goods.owned) || []) {
       if (good.placement === "room-theme") { applyTheme(good.id); continue; }
       const mesh = makeGoodMesh(good);
@@ -2200,6 +2419,7 @@
         : good.placement === "sound-shelf" ? soundSlot++
         : good.placement === "shelf" ? shelfSlot++ : 0;
       placeGood(mesh, good, idx);
+      if (mesh.userData.livingId) livingPieces[good.id] = mesh;
     }
     /* Previews: one at a time, in place, and gone on a second
      * asking. A preview writes nothing and buys nothing. */
@@ -2250,6 +2470,19 @@
     const wanderSpec = WANDER_BY_TIER[model.fullness ? model.fullness.tier : "settled"] || WANDER_BY_TIER.settled;
     /* Where the Spark rests: on the rug, beside the hearth. */
     const REST_AT = new THREE.Vector3(-2.2, 0, -3.9);
+    /* The Stepping Bridge stands on the Spark's own round, so
+     * its walks cross it: set it on the wander ellipse, facing
+     * along the walk. (Placed here, not in placeGood, because
+     * the ellipse is only known once the temper is read.) */
+    const bridgeMesh = livingPieces["the-stepping-bridge"];
+    if (bridgeMesh) {
+      const ba = 2.2;
+      bridgeMesh.position.set(
+        wanderSpec.cx + Math.cos(ba) * wanderSpec.rx, 0,
+        wanderSpec.cz + Math.sin(ba) * wanderSpec.rz);
+      bridgeMesh.rotation.y = Math.atan2(
+        -(Math.cos(ba) * wanderSpec.rz), -(Math.sin(ba) * wanderSpec.rx));
+    }
     const PLAY_AT = new THREE.Vector3(2.1, 0, 1.1);
 
     /* ---- motes: pollen by day, fireflies by night ---- */
@@ -2518,12 +2751,114 @@
     let perfFrames = 0;
     let perfRenderMs = 0;
     let residentModeNow = "rest";
+    /* The living pieces' frame state: where the Spark stood a
+     * step ago (crossings are edges), how long it has settled
+     * in the hammock, when the rail bell last swung, and how
+     * many crossings have rung — the last is read by the
+     * scene's livingState() measuring hook. */
+    let prevSparkPos = null;
+    let hammockSettled = 0;
+    let bellSwungAt = -1;
+    let bridgeCrossings = 0;
+    const livingNow = { ringLevel: null, hammockResting: false, pergolaBlossom: false };
+    const ringEmberColor = new THREE.Color(0xb84a1e);
+    const ringBrightColor = new THREE.Color(0xffca7a);
+    const todayPosForPergola = todayCoordinate();
+    const todayMoonForPergola = todayPosForPergola && todayPosForPergola.moon != null
+      ? todayPosForPergola.moon : null;
+    function updateLivingPieces(t, dt) {
+      if (!sparkGroup) return;
+      const phase = model.sky.phase;
+      const sp = sparkGroup.position;
+      /* The Hearth Ring: its flame answers the Spark's nearness,
+       * banks away, and rises at day-open — the pure half's
+       * level, drawn as scale and colour. */
+      const ring = livingPieces["the-hearth-ring"];
+      if (ring) {
+        const flame = ring.getObjectByName("ring-flame");
+        const cone = ring.getObjectByName("ring-flame-cone");
+        if (flame && cone) {
+          const d = Math.hypot(sp.x - ring.position.x, sp.z - ring.position.z);
+          const f = World.hearthRingFlame({ distance: d, phase });
+          livingNow.ringLevel = f.level;
+          const flick = 1 + Math.sin(t * 9.1) * 0.05 * (0.4 + f.level);
+          const s = (0.3 + 0.95 * f.level) * flick;
+          flame.scale.set(s, (0.35 + 1.05 * f.level) * flick, s);
+          cone.material.color.lerpColors(ringEmberColor, ringBrightColor, f.level);
+        }
+      }
+      /* The hammock: sway while it stands empty; at the quiet
+       * hours, with the Spark settled in it, the sway slows and
+       * the Spark lies reclined. The recline eases back the
+       * moment the rest ends, whatever the Spark does next. */
+      const hammock = livingPieces["the-resting-hammock"];
+      let restingInHammock = false;
+      if (hammock) {
+        if (World.hammockRestAt({ phase, mode: residentModeNow }) && !fetchAnim && !doorAnim) {
+          const d = Math.hypot(sp.x - hammock.position.x, sp.z - hammock.position.z);
+          restingInHammock = d < 0.4;
+        }
+        if (restingInHammock) hammockSettled += dt; else hammockSettled = 0;
+        livingNow.hammockResting = restingInHammock;
+        const cloth = hammock.getObjectByName("hammock-cloth");
+        if (cloth) {
+          const sway = restingInHammock
+            ? World.hammockSway({ settledSeconds: hammockSettled }) : 1;
+          cloth.rotation.z = Math.sin(t * 1.25) * 0.055 * sway;
+        }
+      }
+      const tilt = restingInHammock ? -0.5 : 0;
+      sparkGroup.rotation.x += (tilt - sparkGroup.rotation.x) * Math.min(1, dt * 3);
+      /* The bridge: a crossing rings one soft note from the rail
+       * bell, and the bell swings. One note per crossing — the
+       * pure half's edge, never a stream. */
+      const bridge = livingPieces["the-stepping-bridge"];
+      if (bridge) {
+        const now = { x: sp.x, z: sp.z };
+        if (prevSparkPos && World.crossingAt({
+          prev: prevSparkPos, now,
+          point: { x: bridge.position.x, z: bridge.position.z }, radius: 0.95
+        })) {
+          bridgeCrossings += 1;
+          bellSwungAt = performance.now();
+          soundMotifHz([1318.5]);
+        }
+        const bell = bridge.getObjectByName("bridge-bell");
+        if (bell) {
+          const k = bellSwungAt > 0 ? (performance.now() - bellSwungAt) / 1200 : 1;
+          bell.rotation.x = k >= 1 ? 0 : Math.sin(k * Math.PI * 4) * 0.5 * (1 - k);
+        }
+      }
+      /* The pergola: the shade tracks the light, and the vine
+       * blossoms in the keeper's own Moon. */
+      const pergola = livingPieces["the-vine-pergola"];
+      if (pergola) {
+        const st = World.pergolaState({
+          phase, todayMoon: todayMoonForPergola,
+          birthMoon: model.spark ? model.spark.bornMoon : null
+        });
+        livingNow.pergolaBlossom = st.blossom;
+        const shade = pergola.getObjectByName("pergola-shade");
+        if (shade) {
+          shade.material.opacity = st.shade * 0.5;
+          shade.position.x = st.lean * 0.5;
+        }
+        const blossom = pergola.getObjectByName("pergola-blossom");
+        if (blossom) blossom.visible = st.blossom;
+      }
+      prevSparkPos = { x: sp.x, z: sp.z };
+    }
     function tick() {
       if (disposed) return;
       requestAnimationFrame(tick);
       if (!visible || document.hidden) return;
       const dt = Math.min(clock.getDelta(), 0.05);
       const t = clock.elapsedTime;
+      /* Reduced motion still gets the living pieces' settled
+       * states — the ring's level, the pergola's shade and
+       * blossom are states, not motion. (No bell can ring:
+       * there is no previous step to cross from.) */
+      if (reducedMotion) updateLivingPieces(t, dt);
       if (!reducedMotion) {
         if (performance.now() - lastTouch > 6000) cameraSway = Math.sin(t * 0.07) * 0.045;
         placeCamera();
@@ -2549,6 +2884,13 @@
             let wx, wz, ease = Math.min(1, dt * 1.6), bob = Math.sin(t * 1.7) * 0.09;
             if (residentModeNow === "rest") {
               wx = REST_AT.x; wz = REST_AT.z;
+              /* The hammock at the quiet hours: the rest is taken
+               * in the hammock itself when it stands in the room
+               * (the pure half decides the hours). */
+              const hammockMesh = livingPieces["the-resting-hammock"];
+              if (hammockMesh && World.hammockRestAt({ phase: model.sky.phase, mode: "rest" })) {
+                wx = hammockMesh.position.x; wz = hammockMesh.position.z;
+              }
               ease = Math.min(1, dt * 1.1);
               bob = Math.sin(t * 0.9) * 0.03;
             } else if (residentModeNow === "play") {
@@ -2591,6 +2933,7 @@
             bz + Math.cos(t * 0.19 + i) * 0.7);
         }
         posAttr.needsUpdate = true;
+        updateLivingPieces(t, dt);
       }
       if (pulse) {
         const k = (performance.now() - pulse.t0) / 450;
@@ -2668,6 +3011,19 @@
       carrying() { return carryingNow; },
       sparkPosition() {
         return sparkGroup ? { x: sparkGroup.position.x, z: sparkGroup.position.z } : null;
+      },
+      /* The living pieces, measured the same way: which stand
+       * in the room, the ring flame's current level, whether
+       * the Spark rests in the hammock, whether the pergola
+       * blossoms, and how many bridge crossings have rung. */
+      livingState() {
+        return {
+          pieces: Object.keys(livingPieces),
+          ringLevel: livingNow.ringLevel,
+          hammockResting: livingNow.hammockResting,
+          pergolaBlossom: livingNow.pergolaBlossom,
+          bridgeCrossings
+        };
       },
       pointFor(kind, id) {
         const obj = fetchTargets.get(`${kind}:${id}`);
