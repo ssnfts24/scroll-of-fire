@@ -8757,7 +8757,7 @@
       "title": "page-registry.json",
       "format": "json",
       "bytes": 476671,
-      "sha256": "7108f99536999ed4e0704003c5b9c17239c7460cb588bd1c8859c5da1941394a",
+      "sha256": "8244916b718e625dd4e06f7e55f549d83a1815eb37eed58b704916556e1df4db",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
