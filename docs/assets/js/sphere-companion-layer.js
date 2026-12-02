@@ -1136,6 +1136,31 @@
     document.head.appendChild(layer);
   })();
 
+  // ── Intention Thread (Sphere Evolution, Stage 8) ──
+  // The thread core, then its layer: intention threads
+  // drawn along the ring and kept (set, note, close)
+  // through the Ask seat. Loaded the same way, after the
+  // almanac loader above: a stylesheet, the core, the
+  // layer.
+  (() => {
+    if (document.querySelector("script[data-sphere-intention-thread]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-intention-thread.css?v=20261202-1";
+    css.setAttribute("data-sphere-intention-thread", "");
+    document.head.appendChild(css);
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-intention-thread-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-intention-thread", "core");
+    document.head.appendChild(core);
+    const layer = document.createElement("script");
+    layer.src = "assets/js/sphere-intention-thread.js?v=20261202-1";
+    layer.async = false;
+    layer.setAttribute("data-sphere-intention-thread", "layer");
+    document.head.appendChild(layer);
+  })();
+
   // ── The Spark's presence on this page was RESET (Nov 20, 2026) ──
   // Aaron's order: a full reset of the Spark layer, built fresh —
   // not patched. The orbit and bubble guide that stood here are

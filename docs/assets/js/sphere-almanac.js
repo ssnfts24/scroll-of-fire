@@ -36,17 +36,29 @@
 
   /* ── the day, only from the published state (P1-1) ───── */
 
+  /* The published coordinate carries its civil date at
+   * gregorian.isoDate (a top-level civilDate stands only
+   * on some shapes) — read it the way the family layer
+   * does, with the same fallbacks. (This layer's first
+   * build read the top level only and was saved by its
+   * civil-today fallback; the thread layer's build caught
+   * the same shape gating its acts shut, and both layers
+   * are corrected together.) */
   function openedDay() {
-    var c = global.SOFCurrentTemporalCoordinate;
-    if (!c || typeof c !== "object") return null;
-    var p = c.remnant13Moons && typeof c.remnant13Moons === "object" ? c.remnant13Moons : c;
+    var coord = global.SOFCurrentTemporalCoordinate || null;
+    if (!coord || typeof coord !== "object") return null;
+    var p = coord.remnant13Moons
+      || (coord.adapters && coord.adapters.remnant13Moons)
+      || coord;
+    var civil = coord.civilDate || (coord.gregorian && coord.gregorian.isoDate) || null;
+    var patternDay = p.patternDay != null ? p.patternDay : (p.dayOfPatternYear != null ? p.dayOfPatternYear : null);
     return {
-      civilDate: typeof c.civilDate === "string" ? c.civilDate : null,
-      patternYear: typeof p.patternYear === "number" ? p.patternYear : null,
-      patternDay: typeof p.patternDay === "number" ? p.patternDay : null,
-      moon: typeof p.moon === "number" ? p.moon : null,
-      moonDay: typeof p.moonDay === "number" ? p.moonDay : null,
-      isDayOutOfTime: p.isDayOutOfTime === true || c.isDayOutOfTime === true
+      civilDate: typeof civil === "string" ? civil : null,
+      patternYear: p.patternYear != null ? Number(p.patternYear) : null,
+      patternDay: patternDay != null ? Number(patternDay) : null,
+      moon: p.moon != null ? Number(p.moon) : null,
+      moonDay: p.moonDay != null ? Number(p.moonDay) : null,
+      isDayOutOfTime: p.isDayOutOfTime === true || coord.isDayOutOfTime === true
     };
   }
 

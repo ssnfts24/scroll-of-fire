@@ -356,7 +356,7 @@
    * claim renders and ends the chain. A layer that throws
    * claims nothing. */
   function partIIAct(text) {
-    var layers = [global.SphereFamilyDays, global.SphereAlmanac];
+    var layers = [global.SphereFamilyDays, global.SphereAlmanac, global.SphereThreads];
     var chain = Promise.resolve(false);
     layers.forEach(function (layer) {
       chain = chain.then(function (acted) {
@@ -389,6 +389,16 @@
       try {
         var found = family.openItemsFor(day);
         if (Array.isArray(found)) items = items.concat(found);
+      } catch { /* one layer's silence is not another's */ }
+    }
+    /* Stage 8's lines for the day: a thread started here,
+     * a thread closed here, a note given here, and the
+     * carried-open naming on Moon 1 Day 1. */
+    var threads = global.SphereThreads;
+    if (threads && typeof threads.openItemsFor === "function") {
+      try {
+        var threadItems = threads.openItemsFor(day);
+        if (Array.isArray(threadItems)) items = items.concat(threadItems);
       } catch { /* one layer's silence is not another's */ }
     }
     return items;
@@ -513,6 +523,16 @@
         var almanacAnswer = almanac && typeof almanac.ask === "function" ? almanac.ask(text) : null;
         if (almanacAnswer && Array.isArray(almanacAnswer.lines) && almanacAnswer.lines.length) {
           renderAnswer(almanacAnswer);
+          return;
+        }
+        /* Stage 8's askings — what intentions are open, and
+         * the story of one thread — are answered by the
+         * thread layer from the same model its lines are
+         * drawn from. */
+        var threads = global.SphereThreads;
+        var threadAnswer = threads && typeof threads.ask === "function" ? threads.ask(text) : null;
+        if (threadAnswer && Array.isArray(threadAnswer.lines) && threadAnswer.lines.length) {
+          renderAnswer(threadAnswer);
           return;
         }
         renderLines(["I answer from this day's record. Ask me “what happened here?”, “has this happened before?”, or “what happened this Moon?”"]);

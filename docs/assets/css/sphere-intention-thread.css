@@ -1,0 +1,45 @@
+/*
+ * The Intention Thread — the thread lines' dress (Sphere
+ * Evolution Programme, Stage 8).
+ *
+ * A calm indigo-violet line along the ring for each thread
+ * that stands on the standing year: presence strength by
+ * default under the Visibility Doctrine, the opened day's
+ * own threads at full strength. A thread set and closed on
+ * one day stands as a small dot. The lines do not breathe
+ * — a line, not a glow (named in the stage's build log).
+ * The layer's SVG rides inside the canvas wrap, over the
+ * scene and under the day labels' reading order, and never
+ * takes a tap.
+ */
+
+.sphere-thread-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sphere-thread-line {
+  fill: none;
+  stroke: #a79bde;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.5;
+}
+
+.sphere-thread-line.is-faced {
+  opacity: 1;
+}
+
+.sphere-thread-dot {
+  fill: #a79bde;
+  opacity: 0.5;
+}
+
+.sphere-thread-dot.is-faced {
+  opacity: 1;
+}
