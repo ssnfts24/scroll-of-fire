@@ -624,11 +624,9 @@ body[data-reading-mode] ::selection {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/* All-screens pass, Dec 1, 2026: a symbol card's eyebrow holds a
-   formula string (e.g. the I,L,C,S run) that is one unbreakable
-   420px line before typesetting — it painted past its card and
-   widened the whole page on phone screens (notation.html, +57px).
-   Let the eyebrow break its longest run instead. */
+/* Dec 1, 2026: a symbol eyebrow can hold one unbreakable 420px
+   formula run before typesetting; it widened the page on phones
+   (notation.html, +57px). Let it break its longest run. */
 .theory-symbol-grid .eyebrow {
   overflow-wrap: anywhere;
 }

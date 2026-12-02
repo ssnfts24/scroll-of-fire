@@ -1228,11 +1228,9 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ padding-top:.6r
 .shop-spark-caption{
   display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;
 }
-/* All-screens pass, Dec 1, 2026: this slot's film was forced into a
-   150px-tall strip at full width with object-fit:cover — on a tablet
-   sideways that is a 1285x150 slice (8.6:1) of a 16:9 film, the
-   single most squashed picture on the site. It now stands as a true
-   16:9 player like every other film: full picture, never cropped. */
+/* Dec 1, 2026: this film was forced into a 150px strip with
+   object-fit:cover — a 1285x150 slice (8.6:1) of a 16:9 film on a
+   tablet sideways. Now a true 16:9 player, never cropped. */
 [data-story-slot] .story-episode video{ width:100%; height:auto; object-fit:contain; }
 
 /* Compact round 4 — catalogue rows stack name over band. */

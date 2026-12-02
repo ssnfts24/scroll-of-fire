@@ -8,12 +8,9 @@
  * query below, so the desktop site is byte-for-byte the site it
  * was, and no page's own design is overridden beyond these lines.
  * One named exception stands at the end of this file (Dec 1,
- * 2026, all-screens pass): the video fit rules — a tablet turned
- * sideways is wider than 700px yet shorter than a desktop, and
- * its videos were sized by width alone until they outgrew the
- * screen. Those rules are scoped to short landscape screens
- * plus the standing object-fit discipline, and change nothing
- * on a tall screen of any width:
+ * 2026): the video fit rules, scoped to short landscape
+ * screens — a sideways tablet is wider than 700px yet shorter
+ * than a desktop, and its width-sized videos outgrew it:
  *
  *   - text the phone does not rescale on its own authority;
  *   - nothing wider than the screen (no sideways scroll);
@@ -114,26 +111,17 @@
 }
 
 /*
- * Videos fit the sideways screen — all-screens pass, Dec 1, 2026.
- *
- * Every film on the site is 16:9 and was sized by width alone
- * (width:100%, height:auto, no height bound anywhere). Turned
- * sideways the screen is short, so the player outgrew it:
- * measured across all 70 video pages, 99 of 107 videos stood
- * taller than a whole phone-landscape screen, and on tablet
- * landscape the biggest players took 93% of the screen height
- * before any heading or bar — the picture and its controls
- * could not fit the visible screen. Two standing rules fix it:
- *
- *   - the picture is never distorted: object-fit stays
- *     contain (letterbox), never fill;
- *   - in a short landscape screen the player's height is
- *     capped, so the whole player — controls included — fits
- *     the visible screen, with room for the travel bar.
- *
- * This block is deliberately NOT inside the small-screen query
- * above: a tablet sideways is wider than 700px and needs it
- * most. Tall screens (desktop included) are untouched.
+ * Videos fit the sideways screen — Dec 1, 2026. Every film is
+ * 16:9 and was sized by width alone, so turned sideways the
+ * player outgrew the short screen (measured: 99 of 107 videos
+ * taller than a phone-landscape screen; the biggest tablet
+ * player took 93% of its height, controls below the fold).
+ * Two rules: the picture is never distorted (contain, never
+ * fill), and in a short landscape screen the player's height
+ * is capped so the whole player fits, travel bar included.
+ * Deliberately outside the small-screen query above: a tablet
+ * sideways is wider than 700px and needs this most. Tall
+ * screens are untouched.
  */
 video {
   object-fit: contain;
