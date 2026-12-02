@@ -5,15 +5,20 @@
  * carries the prototype's own stage styling, scoped to the
  * panel, plus the one mode rule: while the root carries
  * sphere-orrery-on, the instrument wrap (and the legend and
- * alternate views that describe it) steps aside and the
- * orrery panel stands where the instrument stood. Nothing
- * here reaches into the instrument's own stylesheets; when
- * the class comes off, the page is exactly as it was.
+ * alternate views that describe it, and the shell's stage
+ * dock, which floats over the stage's lower face and holds
+ * the mode group itself) steps aside and the orrery panel
+ * stands where the instrument stood. The panel's own Back
+ * to the Sphere button is the way home while the dock
+ * stands aside. Nothing here reaches into the instrument's
+ * own stylesheets; when the class comes off, the page is
+ * exactly as it was.
  */
 
 html.sphere-orrery-on .sphere-canvas-wrap,
 html.sphere-orrery-on .sphere-legend,
-html.sphere-orrery-on .sphere-alt-view {
+html.sphere-orrery-on .sphere-alt-view,
+html.sphere-orrery-on .sphere-stage-dock {
   display: none;
 }
 

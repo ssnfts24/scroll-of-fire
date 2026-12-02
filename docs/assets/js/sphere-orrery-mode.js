@@ -42,9 +42,13 @@
  * column (.sphere-wrapper). While the mode stands open the
  * root carries `sphere-orrery-on` and this layer's own
  * stylesheet steps the instrument wrap aside; the panel
- * stands where the instrument stood. Closing the mode
- * removes the class and the instrument is exactly as it
- * was: nothing in it was touched, moved, or re-read.
+ * stands where the instrument stood. The shell's stage
+ * dock (which carries the mode group itself) steps aside
+ * with it, since the dock floats over the stage's lower
+ * face and would eat the ring's taps; the panel's own
+ * "Back to the Sphere" button is the way home. Closing the
+ * mode removes the class and the instrument is exactly as
+ * it was: nothing in it was touched, moved, or re-read.
  *
  * Travel (the prototype's play) is mode-local: the marker
  * walks the ring and the card follows, but the shared
@@ -257,6 +261,7 @@
         "<button type='button' class='sphere-orrery-btn' data-orrery-today>Go to today</button>" +
         "<button type='button' class='sphere-orrery-btn' data-orrery-doot>Day Out of Time</button>" +
         "<button type='button' class='sphere-orrery-btn' data-orrery-sound>Sound: off</button>" +
+        "<button type='button' class='sphere-orrery-btn' data-orrery-close>Back to the Sphere</button>" +
       "</div>" +
       "<div class='sphere-orrery-slider-row'>" +
         "<label for='sphere-orrery-slider'>Travel the year</label>" +
@@ -279,6 +284,7 @@
     els.testOut = panel.querySelector("[data-orrery-test]");
 
     toggle.addEventListener("click", function () { setMode(!state.on); });
+    panel.querySelector("[data-orrery-close]").addEventListener("click", function () { setMode(false); });
     els.playBtn.addEventListener("click", function () {
       if (state.playing) { pauseTravel(true); }
       else {
@@ -334,6 +340,10 @@
         draw(performance.now());
       }
     });
+    /* The cursor lands on an idle phase, after this layer may
+       already stand built: when it announces itself, run the
+       fixture line that was waiting for it. */
+    window.addEventListener("sof:temporal-cursor-ready", runFixtureLine);
 
     runFixtureLine();
     return true;
@@ -591,10 +601,12 @@
   /* ── The fixture line, checked through the cursor ───── */
   function runFixtureLine() {
     if (!els.testOut) return;
+    var c = cursor();
+    if (!c || typeof c.resolvePosition !== "function") return; /* stays on "Checking..." until the cursor lands */
     var opts = { timeZone: "UTC", boundaryMode: "midnight" };
     function chk(label, date, exp) {
       var r = resolvePosition(date, opts);
-      if (!r) return { label: label, ok: false };
+      if (!r) return null;
       var ok = (exp.pd === undefined || r.dayOfPatternYear === exp.pd) &&
         (exp.moon === undefined || r.moon === exp.moon) &&
         (exp.day === undefined || r.day === exp.day) &&
@@ -612,6 +624,7 @@
       chk("Deep Time Day appears in the leap span ending April 2028", new Date(Date.UTC(2028, 3, 16, 12)), { deep: true }),
       chk("No Deep Time Day in a plain span", new Date(Date.UTC(2027, 3, 16, 12)), { deep: false })
     ];
+    if (tests.some(function (x) { return x === null; })) return; /* the cursor is still landing; the ready event re-runs this */
     var pass = tests.filter(function (x) { return x.ok; }).length;
     els.testOut.innerHTML = "Calendar fixtures, checked in this page through the Sphere's own cursor at the midnight reading: " +
       tests.map(function (x) {
@@ -628,6 +641,7 @@
     root.classList.toggle("sphere-orrery-on", state.on);
     els.panel.hidden = !state.on;
     if (state.on) {
+      runFixtureLine();
       adoptFromCursor();
       els.slider.value = state.doot ? 364 : state.selected;
       var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

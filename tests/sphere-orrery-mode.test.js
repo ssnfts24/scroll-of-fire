@@ -118,7 +118,10 @@ test("orrery mode: a companion layer's footprint, two late lines in the page", (
     "the page late-loads the stylesheet with the other room sheets"
   );
   const sheet = read(SHEET);
+  const src = read(MODULE);
   assert.ok(sheet.includes("html.sphere-orrery-on .sphere-canvas-wrap"), "mode on steps the instrument wrap aside");
+  assert.ok(sheet.includes("html.sphere-orrery-on .sphere-stage-dock"), "mode on steps the floating stage dock aside, so the ring takes its own taps");
+  assert.ok(src.includes("Back to the Sphere"), "the panel carries its own way home while the dock stands aside");
 });
 
 test("orrery mode: sound stands off by default and no record surface is touched", () => {
