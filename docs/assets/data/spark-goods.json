@@ -266,6 +266,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A warm light to carry beside your Spark on the road",
+   "does": "A small brass lantern hangs at your Spark's side and glows in your Spark's own colour, everywhere your Spark stands.",
    "onSpark": "Carried at the Spark's side, its glow in the Spark's kind colour; the brass tag hangs from its handle.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -286,7 +287,8 @@
     "site": "Stand it on your Spark at the stall and it hangs at its side in every room the Spark stands in, glowing in its kind colour."
    },
    "gamePresence": "Carried slot, at the hero's side: it stands beside the Spark on the road and in the menus, flies in at its side in the Arrival, and rides small and warm through every flight, glowing in the Spark's kind colour.",
-   "worth": "Seven dollars buys the road's oldest light once, and it then hangs beside your Spark on the site, in the app, and in the game — everywhere your Spark goes, the lantern goes."
+   "worth": "Seven dollars buys the road's oldest light once, and it then hangs beside your Spark on the site, in the app, and in the game — everywhere your Spark goes, the lantern goes.",
+   "deepDetail": "A small lantern in a brass frame with a warm flame of its own, sized for a Spark's side. It hangs beside the Spark — never in front of its face — and its glow leans to the Spark's kind colour: amber for Fire, sea-blue for Water, violet for Shadow. It stands in every site room, rides in the app when the day opens, and flies at the hero's side in the game. $7 earns it: the road's oldest light, bought once, carried on all three surfaces for as long as the Spark travels."
   },
   {
    "id": "the-seed-pouch",
@@ -296,6 +298,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A small pouch of seeds, kept close for the road ahead",
+   "does": "A small cloth pouch on a short cord hangs low at your Spark's side and bobs gently as it moves.",
    "onSpark": "Worn low at the Spark's side on a short cord, tag tied to the cord.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -316,7 +319,8 @@
     "site": "Tie it on at the stall and it rides low at your Spark's side, the brass knot on its cord for a tag."
    },
    "gamePresence": "Carried slot, worn low: the pouch bobs at its cord's end in flight, rests against the hero on the road and in the menus, and rides in with the Arrival.",
-   "worth": "Two dollars for the smallest way to carry a garden — worn on the site, in the app, and in the game alike."
+   "worth": "Two dollars for the smallest way to carry a garden — worn on the site, in the app, and in the game alike.",
+   "deepDetail": "A soft cloth pouch holding seeds for ground the Spark has not reached yet — the smallest way to carry a garden, made soft, not boxed, because what is alive in it should breathe. It rides low on every form: bobbing at the cord's end in flight, resting against the stem on a sprout. $2 earns it: one true small thing, worn on the site, in the app, and in the game."
   },
   {
    "id": "the-scroll-case",
@@ -326,6 +330,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A place for the writings your Spark carries with it",
+   "does": "A stiff tube case on a strap rides behind your Spark's flame, angled like a carried staff.",
    "onSpark": "Slung behind the flame, never over the core's face; tag sewn to its strap.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -346,7 +351,8 @@
     "site": "Slung behind your Spark's flame at the stall, it marks the Spark as a carrier of the Codex in every room."
    },
    "gamePresence": "Carried slot, slung behind: it streams with the flight, rests across the hero's back in the menus and on the road, and marks the Spark in the scenes as the one who carries the words.",
-   "worth": "Seven dollars dresses your Spark as a carrier of the Codex once, and the case then rides on the site, in the app, and down the game's road."
+   "worth": "Seven dollars dresses your Spark as a carrier of the Codex once, and the case then rides on the site, in the app, and down the game's road.",
+   "deepDetail": "Scrolls crease folded and fade open, so the case is a tube: the writings — the record, the letter not yet sent — ride rolled, dark, and safe. It slings behind the flame on every kind, streams with the tail on a comet, rests between the wings on a moth, and marks the Spark as a carrier of the Codex, not just a light. $7 earns it: a whole identity — the Spark who carries the words — on the site, in the app, and down the game's road."
   },
   {
    "id": "the-travellers-satchel",
@@ -356,6 +362,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A soft bag sized for the road, riding at your Spark's side",
+   "does": "A soft bag with a flap and clasp hangs at your Spark's side and swings a little as it moves.",
    "onSpark": "Rides at the Spark's side, moving as it moves; tag on the flap clasp.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -376,7 +383,8 @@
     "site": "Hang it at your Spark's side at the stall and it swings a little as the Spark moves, tag on the flap clasp."
    },
    "gamePresence": "Carried slot, at the side: the satchel swings gently in flight, hangs at the hero's side in the menus and the Arrival, and keeps its shape on every form the hero takes.",
-   "worth": "Seven dollars for the general carrier, bought once and carried on the site, in the app, and in the game."
+   "worth": "Seven dollars for the general carrier, bought once and carried on the site, in the app, and in the game.",
+   "deepDetail": "The general carrier — where the day's small things go. A satchel, not a backpack: a Spark has no shoulders, so it hangs from the body's own balance and keeps its shape on round orbs and narrow shards alike, the brass tag on its flap clasp. $7 earns it: the one bag that is always on the Spark, on the site, in the app, and through every flight in the game."
   },
   {
    "id": "the-astrolabe-charm",
@@ -386,6 +394,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "Rings within rings in brass, worn for the love of looking up",
+   "does": "Brass rings within rings hang on a fine chain in front of your Spark's flame, turning slowly.",
    "onSpark": "Hung before the flame on a fine chain, rings turning slowly; tag on the chain.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -410,7 +419,8 @@
     "site": "Hang it before your Spark's flame at the stall and its rings turn slowly at the core's height in every room."
    },
    "gamePresence": "Carried slot, hung before the flame: the brass rings turn slowly in the menus, ride the Arrival in on the chain, and keep turning at the hero's core height through every flight, framing the Spark's light in a small turning sky.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition instrument, issued under Moon 8, that then hangs before your Spark on the site, in the app, and in the game — bought once, carried everywhere."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition instrument, issued under Moon 8, that then hangs before your Spark on the site, in the app, and in the game — bought once, carried everywhere.",
+   "deepDetail": "A pocket astrolabe — the old instrument for reading the stars — joining the two halves of the Codex, the instrument and the flame, in one small machine. The rings turn slowly at the core's height on every form, the chain lengthening or shortening so they always rest at the core. First Edition, issued Moon 8, Pattern Day 221; when the edition closes it stays closed. $19 earns it: a First Edition instrument, bought once, hanging before your Spark on the site, in the app, and in the game."
   },
   {
    "id": "the-north-bead",
@@ -420,6 +430,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "One smooth stone bead your Spark carries low and quiet",
+   "does": "One smooth grey-blue stone bead on a plain cord rides low and quiet at your Spark's side.",
    "onSpark": "One bead on a cord, low and quiet; tag is the cord's brass knot.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -440,7 +451,8 @@
     "site": "Put it on at the stall and one bead rides low and quiet on its cord, the cord's brass knot for a tag."
    },
    "gamePresence": "Carried slot, low and quiet: one grey-blue bead on its cord, at the hero's side in the menus and the Arrival, trailing calm through flight.",
-   "worth": "Two dollars for one kept direction — the smallest good on the shelf, and it still rides on the site, in the app, and in the game."
+   "worth": "Two dollars for one kept direction — the smallest good on the shelf, and it still rides on the site, in the app, and in the game.",
+   "deepDetail": "The smallest good on the carried shelf: one bead, one direction — travellers once carried a single bead for the pole star, and the design is the restraint. The stone's grey-blue sits calmly against every kind's colour, its tag the cord's brass knot. $2 earns it: one kept direction, carried on the site, in the app, and in the game."
   },
   {
    "id": "the-key-of-the-thirteenth-door",
@@ -450,6 +462,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "An old-fashioned key kept for the love of the road's last door",
+   "does": "An old brass key hangs at your Spark's side on its own ring, turning slowly and catching the light.",
    "onSpark": "Hung at the Spark's side, catching light as it turns; tag hung from the key's bow.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -474,7 +487,8 @@
     "site": "Hang it at your Spark's side at the stall and it turns slowly there, catching light, tag hung from its bow."
    },
    "gamePresence": "Carried slot, hung at the side: the old brass key turns slowly in the menus and the Arrival, and trails in the light through flight, resting flat against the hero between runs.",
-   "worth": "Nineteen dollars buys a First Edition promise with a shape — issued Moon 8, never reissued in this edition — and it then hangs at your Spark's side on the site, in the app, and in the game."
+   "worth": "Nineteen dollars buys a First Edition promise with a shape — issued Moon 8, never reissued in this edition — and it then hangs at your Spark's side on the site, in the app, and in the game.",
+   "deepDetail": "Twelve moons make the year; the thirteenth door is the one outside the count — the Day Out of Time's door. The key is kept for the love of that door, and the design is honest: it opens nothing in the catalogue and does not pretend otherwise. First Edition, issued Moon 8, Pattern Day 221, never reissued in this edition. $19 earns it: a promise with a shape, hanging at your Spark's side on the site, in the app, and in the game."
   },
   {
    "id": "the-kind-scarf",
@@ -484,6 +498,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A scarf in your Spark's own colours, looped soft around its core",
+   "does": "A soft scarf in your Spark's own colours loops once around its core and streams gently behind it when it moves.",
    "onSpark": "Looped soft around the core in the kind's colours, wave- or smoke-edged by kind; tag sewn to its hem.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -504,7 +519,8 @@
     "site": "Loop it around your Spark's core at the stall and it stays there in its kind colours, wave- or smoke-edged by kind."
    },
    "gamePresence": "Worn slot, looped around the core: the scarf rides the menus, the road, and the Arrival, and streams soft behind the hero in flight, woven from the Spark's own hues.",
-   "worth": "Seven dollars wraps your Spark once, in its own colours — and the scarf is then on it on the site, in the app, and in the game."
+   "worth": "Seven dollars wraps your Spark once, in its own colours — and the scarf is then on it on the site, in the app, and in the game.",
+   "deepDetail": "Warmth, given — the closest thing the stall has to a gift from the keeper's own hands. Each kind's scarf is woven from its own hues — Fire in embers, Water in sea tones with a wave edge, Shadow in violets with a smoke edge — and it loops soft and low, warming the core without ever covering the face. $7 earns it: your Spark wrapped in its own colours on the site, in the app, and in the game."
   },
   {
    "id": "the-moon-phase-band",
@@ -514,6 +530,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A row of small moons around your Spark, lit in its own colour",
+   "does": "A band of thirteen small moons circles your Spark's core, and the moon the year is in stands lit.",
    "onSpark": "A band of thirteen small moons around the core, today's moon lit; tag on the band's clasp.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -534,7 +551,8 @@
     "site": "Set it on your Spark at the stall and the thirteen moons ring its core, today's moon lit, in every room."
    },
    "gamePresence": "Worn slot, a ring of thirteen small moons around the hero: on the road and in the menus the moon of the real Pattern Day stands lit; in flight the ring rides the core, the lit moon travelling with it.",
-   "worth": "Seven dollars puts the whole calendar on your Spark's body once — and it keeps the count on the site, in the app, and on the game's road."
+   "worth": "Seven dollars puts the whole calendar on your Spark's body once — and it keeps the count on the site, in the app, and on the game's road.",
+   "deepDetail": "The calendar, worn. Thirteen moons because the year has thirteen; a circle because the year is one and comes back to its own beginning. Today's moon stands lit in the Spark's kind colour, so the band tells where the year stands at a glance — the Spark carries the count of days on its body. $7 earns it: the whole Pattern year, readable on your Spark on the site, in the app, and in the game."
   },
   {
    "id": "the-cloak-clasp-of-the-road",
@@ -544,6 +562,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A small round clasp with the road's spiral pressed into it",
+   "does": "A small round brass clasp pins at your Spark's shoulder, with the road's spiral pressed into its face.",
    "onSpark": "A small round clasp at the flame's shoulder, the road's spiral pressed in; the tag is the clasp's pin.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -564,7 +583,8 @@
     "site": "Pin it at your Spark's shoulder at the stall; the spiral catches the light in the kind's colour."
    },
    "gamePresence": "Worn slot, at the shoulder: a small round brass clasp with the road's spiral, on the hero in the menus, the Arrival, and through flight.",
-   "worth": "Two dollars for the whole map in one small clasp — worn on the site, in the app, and in the game."
+   "worth": "Two dollars for the whole map in one small clasp — worn on the site, in the app, and in the game.",
+   "deepDetail": "The spiral is the road's own mark — the path that turns back through the moons — so the smallest good on the worn shelf carries the whole map. It pins at the flame's shoulder on every form, and the spiral catches the light differently in each kind's colour, so no two clasps read quite alike. $2 earns it: the whole map in one small clasp, worn on the site, in the app, and in the game."
   },
   {
    "id": "the-ember-circlet",
@@ -574,6 +594,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A thin circle resting in the flame above your Spark's core",
+   "does": "A thin circle of pale gold floats in the flame just above your Spark's core, never touching it.",
    "onSpark": "A thin circle resting in the flame above the core; tag hung at its lowest point.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -598,7 +619,8 @@
     "site": "Rest it in the flame above your Spark's core at the stall — the stall's quiet crown, worn in every room."
    },
    "gamePresence": "Hat slot, resting in the flame above the core — at the stall in ember-gold. Its game kin, the Moon Circlet, wears the same circle in moon-silver over the hero in the menus, the Arrival, and flight.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition circlet that rests above your Spark on the site and in the app — and its circle is the one the game's Moon Circlet answers to."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition circlet that rests above your Spark on the site and in the app — and its circle is the one the game's Moon Circlet answers to.",
+   "deepDetail": "The stall's quiet crown — not rule, but regard: a plain circle, unclosed by any jewel, honouring the flame itself. It floats at the flame's crown on every form; in the game its slot-kin, the Moon Circlet, wears the same circle in moon-silver, earned by waking where this one is an edition. First Edition, issued Moon 8, Pattern Day 221. $19 earns it: a First Edition honour that rests above your Spark on the site and in the app, answered by its kin in the game."
   },
   {
    "id": "the-ribbon-of-the-day-out-of-time",
@@ -608,6 +630,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "The same pale ribbon on every Spark, for the day outside the moons",
+   "does": "One pale ribbon, the same pale colour on every Spark, is tied at the side of your Spark's flame.",
    "onSpark": "The same pale ribbon on every Spark, worn for the day outside the moons; tag tied in its knot.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -628,7 +651,8 @@
     "site": "Tie it at your Spark's flame at the stall when the year turns — and leave it on, as many keepers do."
    },
    "gamePresence": "Worn slot, tied at the flame's side: the one ribbon that refuses to vary, on the hero in the menus, the Arrival, and flight — the same on every keeper's Spark.",
-   "worth": "Two dollars for the day outside the count — the same ribbon on your Spark on the site, in the app, and in the game."
+   "worth": "Two dollars for the day outside the count — the same ribbon on your Spark on the site, in the app, and in the game.",
+   "deepDetail": "Every other good takes the Spark's colours; this one refuses to vary, because the day it marks — the Day Out of Time, outside the moons — belongs to everyone. One ribbon, one day, every keeper. Keepers tie it on when the year turns, and some never take it off. $2 earns it: the day outside the count, worn the same on the site, in the app, and in the game."
   },
   {
    "id": "the-veil-of-quiet-hours",
@@ -638,6 +662,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A soft veil over the flame's edge, gentler to look at",
+   "does": "A soft, sheer veil settles over the edge of your Spark's flame and gentles its light.",
    "onSpark": "A soft veil over the flame's edge, gentler to look at; tag sewn at its lower hem.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -658,7 +683,8 @@
     "site": "Settle it over your Spark's flame at the stall for the quiet hours — grief, rest, deep night, prayer."
    },
    "gamePresence": "Worn slot, over the flame's edge: the sheer veil softens the hero's light in the menus and the scenes, and drifts at the flame's crown through flight.",
-   "worth": "Seven dollars buys your Spark a gentler edge, once — and it veils it on the site, in the app, and in the game."
+   "worth": "Seven dollars buys your Spark a gentler edge, once — and it veils it on the site, in the app, and in the game.",
+   "deepDetail": "A veil does not hide the light; it softens the edge of it, the way dusk treats a lamp. For the quiet hours — grief, rest, deep night, prayer — it lets a Spark be present without being bright. It falls from the flame's crown on every form: drifting a little on Air, settling heavy and still on Earth. $7 earns it: a gentler edge for your Spark on the site, in the app, and in the game."
   },
   {
    "id": "petal-drift",
@@ -668,6 +694,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "Pale petals drifting in a slow circle around your Spark",
+   "does": "Pale petals drift in a slow circle around your Spark, and stream behind it when it flies.",
    "onSpark": "Pale petals drifting in a slow circle; the tag rides the trail-head as a single brass mote.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -688,7 +715,8 @@
     "site": "Set it going at the stall and pale petals circle your Spark slowly in every room, tinting as they pass through its light."
    },
    "gamePresence": "Trail slot: in flight, pale petals stream behind the hero and thin into a slow circling drift wherever it rests; on the road and in the menus the drift keeps its circle. The game's wardrobe calls this piece the Petal Trail — the same good.",
-   "worth": "Seven dollars buys the garden's own trail once — circling your Spark on the site, in the app, and streaming behind it in the game."
+   "worth": "Seven dollars buys the garden's own trail once — circling your Spark on the site, in the app, and streaming behind it in the game.",
+   "deepDetail": "Petals are what a garden sheds without loss. The drift is a circle, not a tail — it does not mark where the Spark has been, but what it is like to be near it — and the petals borrow the kind's light as they pass through it, tinting toward blue on Water, rose-gold on Fire. In the game the same good is the Petal Trail, streaming behind the flight and settling into its slow circle at rest. $7 earns it: the garden's own trail, circling your Spark on the site and in the app, streaming behind it in the game."
   },
   {
    "id": "ember-motes",
@@ -698,6 +726,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "Tiny warm sparks trailing gently behind your Spark as it moves",
+   "does": "Tiny warm sparks shed gently behind your Spark as it moves, and settle when it rests.",
    "onSpark": "Tiny warm sparks shed gently behind as it moves; the first mote in the trail is brass.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -718,7 +747,8 @@
     "site": "Set them shedding at the stall and your Spark's path through the room is written in warm dust."
    },
    "gamePresence": "Trail slot: tiny warm sparks shed behind the hero's flight and settle at rest; the first mote of the trail is brass, the tag riding the trail-head.",
-   "worth": "Two dollars for the first trail most keepers choose — shed on the site, in the app, and behind your Spark in the game."
+   "worth": "Two dollars for the first trail most keepers choose — shed on the site, in the app, and behind your Spark in the game.",
+   "deepDetail": "The first trail most keepers choose: the Spark's path written in warm dust, a small history of where it has been in the room. A real fire sheds sparks whether you watch or not; the motes are small and brief by design — a trail should charm, not litter. Each kind sheds its own count and colour: many and bright on Fire, few and deep violet on Shadow. $2 earns it: your Spark's path made visible on the site, in the app, and in the game."
   },
   {
    "id": "ripple-step",
@@ -728,6 +758,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A soft ring left by each step, like a stone's ring on water",
+   "does": "Each time your Spark steps or lands, a soft ring opens under it, widens, and fades away.",
    "onSpark": "A soft ring left by each step, widening and fading; the tag is the first ring's brass glint.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -748,7 +779,8 @@
     "site": "Walk your Spark across the stall's stage and each step opens a soft ring that widens and fades."
    },
    "gamePresence": "Trail slot, at the ground: a soft ring opens at each touchdown and at the perch, widening and fading like a stone's ring on water; widest and slowest on Water Sparks.",
-   "worth": "Seven dollars buys the gentlest way of moving — rung on the site, in the app, and at every landing in the game."
+   "worth": "Seven dollars buys the gentlest way of moving — rung on the site, in the app, and at every landing in the game.",
+   "deepDetail": "The ring is the shape of an effect that does not insist: it widens, thins, and is gone — a lesson in leaving no mark heavier than a touch. Water Sparks wear it widest and slowest; on Earth the rings are small and sure, on Air they break early into sparkle. In the game a ring opens at every touchdown and at the perch — the calmest landing on the road. $7 earns it: the gentlest way of moving, on the site, in the app, and at every landing in the game."
   },
   {
    "id": "season-motes",
@@ -758,6 +790,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "Motes that change with the season you choose for your Spark",
+   "does": "A small company of motes floats around your Spark in the colour and fall of the season you choose for it.",
    "onSpark": "Motes that take the colour and fall of the season the keeper chooses; first mote brass.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -778,7 +811,8 @@
     "site": "Choose a season at the stall and the motes take its colour and fall around your Spark."
    },
    "gamePresence": "Trail slot: a small company of motes in the keeper-chosen season's colour and fall, shed in flight and gathered at rest on the road.",
-   "worth": "Two dollars ties your Spark to the turning year — in your chosen season on the site, in the app, and in the game."
+   "worth": "Two dollars ties your Spark to the turning year — in your chosen season on the site, in the app, and in the game.",
+   "deepDetail": "Motes are the smallest possible weather. You pick the season — spring green, harvest gold, first-snow pale — and the Spark's kind picks the tint, so a Fire Spark in winter sheds amber through the pale. The season is your ground's, not the whole world's, because you set it, not the calendar. $2 earns it: your Spark keeping your season on the site, in the app, and in the game."
   },
   {
    "id": "the-long-ribbon",
@@ -788,6 +822,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A long ribbon of light streaming behind your Spark as it goes",
+   "does": "A long woven ribbon of light streams behind your Spark as it goes, and coils slowly when it rests.",
    "onSpark": "A lengthening of the flame-lick trail into a woven ribbon of light in a slow coil; tag at the ribbon's head.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -812,7 +847,8 @@
     "site": "Stream it at the stall and the woven ribbon of light follows your Spark across every room, coiling slowly at rest."
    },
    "gamePresence": "Trail slot, the Heirloom treatment: a long woven ribbon of light streams behind the hero in flight and coils slowly at rest; on a comet-form hero it braids into the tail. It changes how the Spark's light looks in flight more than any other trail.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition grand trail that then streams behind your Spark on the site, in the app, and through the game's longest flights."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition grand trail that then streams behind your Spark on the site, in the app, and through the game's longest flights.",
+   "deepDetail": "The grand trail of the shelf — a lengthening of the flame-lick trail every Spark is born with. A ribbon is a trail with a weaver: where Ember Motes happen to a Spark, the Long Ribbon is chosen by one, and that is why it stands in the Heirloom band. On a comet it braids into the tail; on a moth it streams from the wing-tips in two falls. First Edition, issued Moon 8, Pattern Day 221. $19 earns it: the trail that changes how your Spark's light looks in flight more than any other, on the site, in the app, and through the game's longest flights."
   },
   {
    "id": "comet-tail",
@@ -822,6 +858,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A bright head and a long tapering tail when your Spark moves fast",
+   "does": "When your Spark moves fast, a bright head of light and a long tapering tail stretch out behind it; at rest, the tail shortens.",
    "onSpark": "A comet's tail of light that lengthens with speed and shortens at rest; tag at the tail's head.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -842,7 +879,8 @@
     "site": "Send your Spark across the stall and the tail lengthens with its speed, honest about how fast it is actually going."
    },
    "gamePresence": "Trail slot: a bright head and a long tapering tail that grows with the hero's speed in flight and shortens at rest. The game's wardrobe Comet Trail and the catalogue's game-shelf Comet Trail are this same good in the game's look.",
-   "worth": "Seven dollars buys speed made visible, once — and the tail then streams on the site, in the app, and behind your Spark in the game."
+   "worth": "Seven dollars buys speed made visible, once — and the tail then streams on the site, in the app, and behind your Spark in the game.",
+   "deepDetail": "Speed, made visible and honest: the tail tells the truth about how fast the Spark is actually going. A comet is a promise that returns, and the tail is tapered because attention is — bright at the head, gentle at the end, gone without a scar. The head burns in the kind's colour on every form. $7 earns it: your Spark's speed made visible on the site, in the app, and in the game."
   },
   {
    "id": "firefly-scatter",
@@ -852,6 +890,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "Slow green-gold fireflies wandering around your Spark at rest",
+   "does": "A few slow green-gold fireflies wander around your Spark while it rests, and gather in close when it moves.",
    "onSpark": "Slow fireflies that wander near the Spark and gather when it moves; first firefly carries the brass glint.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -872,7 +911,8 @@
     "site": "Let them loose at the stall and a resting Spark feels attended rather than idle."
    },
    "gamePresence": "Trail slot, at rest: slow green-gold fireflies wander around the hero on the road and in the menus, gathering closer in flight — closest of all on Shadow Sparks, who love the dim.",
-   "worth": "Two dollars buys company for a resting Spark — wandering beside it on the site, in the app, and at the game's perch."
+   "worth": "Two dollars buys company for a resting Spark — wandering beside it on the site, in the app, and at the game's perch.",
+   "deepDetail": "Company. The fireflies make a resting Spark feel attended rather than idle — the good for a keeper who talks to their Spark in the evening. The first firefly carries the brass glint of the tag. $2 earns it: company for a resting Spark, wandering beside it on the site, in the app, and at the game's perch."
   },
   {
    "id": "moonlit-wake",
@@ -882,6 +922,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A pale silver wake, like moonlight on water, behind your Spark",
+   "does": "A pale silver wake spreads out behind your Spark as it moves and settles flat, like moonlight lying on water.",
    "onSpark": "A pale wake that spreads behind the Spark and settles like light on water; tag at the wake's head.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -902,7 +943,8 @@
     "site": "Spread it at the stall and a pale silver wake settles behind your Spark like moonlight on water."
    },
    "gamePresence": "Trail slot: a pale silver wake spreads behind the hero's flight and settles like light on water; widest on Water Sparks, brighter silver on Light.",
-   "worth": "Seven dollars buys the peaceful trail — spread on the site, in the app, and behind your Spark in the game."
+   "worth": "Seven dollars buys the peaceful trail — spread on the site, in the app, and behind your Spark in the game.",
+   "deepDetail": "For night travel and quiet rooms. Where the comet tail is speed, the wake is peace — the sign of a Spark that passed gently and left the water calm. $7 earns it: the peaceful trail, spread on the site, in the app, and behind your Spark in the game."
   },
   {
    "id": "the-hearth-wrap",
@@ -912,6 +954,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "The flame wrapped warm and low, like a hearth kept through the night",
+   "does": "Your Spark's flame pulls in close and low, wrapped warm like a hearth kept through the night.",
    "onSpark": "The flame petals wrap close and warm, in the kind's colour deepened; tag woven at the wrap's seam.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -932,7 +975,8 @@
     "site": "Wrap your Spark at the stall and the flame draws close and warm, its kind colour deepened, for the evening rooms."
    },
    "gamePresence": "Wrap slot: the flame's petals close warm and low around the hero in the menus and the Arrival, and hold close through flight. The game's own Wake Wrap entry is this wrap dressed for the game's sky.",
-   "worth": "Seven dollars wraps the flame for home once — and the same weave then wraps it on the site, in the app, and on the game's road."
+   "worth": "Seven dollars wraps the flame for home once — and the same weave then wraps it on the site, in the app, and on the game's road.",
+   "deepDetail": "Home, worn. The wrap draws the flame's petals close around the core in the kind's colour, deepened — the flame turned inward, tending rather than travelling. Keepers choose it for the evening and for Sparks who keep the house. $7 earns it: the hearth's own shape on your Spark, on the site, in the app, and on the game's road."
   },
   {
    "id": "the-storm-wrap",
@@ -942,6 +986,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "The flame wrapped tall and restless, for Sparks who like weather",
+   "does": "Your Spark's flame stands tall and restless inside the wrap — livelier, never louder.",
    "onSpark": "The flame stands tall and restless inside the wrap, never louder, only livelier; tag at the seam.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -962,7 +1007,8 @@
     "site": "Stand your Spark tall at the stall on bold days — launches, journeys, arguments with the sky."
    },
    "gamePresence": "Wrap slot: the flame stands tall and restless inside the wrap on the road and in the menus, and lifts through flight — Air Sparks tallest, Fire flaring at its edges. In the game this piece is the Storm Wrap, one id in both places.",
-   "worth": "Seven dollars buys the bold-days wrap once — and it then stands your Spark tall on the site, in the app, and in the game."
+   "worth": "Seven dollars buys the bold-days wrap once — and it then stands your Spark tall on the site, in the app, and in the game.",
+   "deepDetail": "The wrap of bold days — launches, journeys, arguments with the sky. All lift and weather: the flame stands tall inside the wrap on every form, its tag at the seam. $7 earns it: your Spark standing tall for the bold days, on the site, in the app, and in the game."
   },
   {
    "id": "the-petal-wrap",
@@ -972,6 +1018,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "The flame wrapped in soft petal shapes, gentle at the edges",
+   "does": "Your Spark's flame takes soft petal shapes, gentle at every edge.",
    "onSpark": "Petal-shaped flame edges, soft at rest; tag at the seam.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -992,7 +1039,8 @@
     "site": "Wrap a young or resting Spark at the stall and its flame edges go soft as petals."
    },
    "gamePresence": "Wrap slot: petal-shaped flame edges around the hero in the menus and the Arrival, soft at rest and streaming gently in flight, in the kind's palest tint.",
-   "worth": "Two dollars is the Pocket band's small tenderness — worn on the site, in the app, and in the game."
+   "worth": "Two dollars is the Pocket band's small tenderness — worn on the site, in the app, and in the game.",
+   "deepDetail": "The kind wrap — chosen for young Sparks, resting Sparks, and keepers who simply like their light soft. The Pocket band's small tenderness, its tag at the seam. $2 earns it: softness for your Spark's flame, worn on the site, in the app, and in the game."
   },
   {
    "id": "the-return-path-wrap",
@@ -1002,6 +1050,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A wrap woven with the road's spiral, issued for Moon 9 only",
+   "does": "Your Spark's flame is wrapped in a spiral weave that follows the road's turn home, its tag stamped with Moon 9.",
    "onSpark": "The flame wrapped in a spiral weave that follows the road's turn; tag at the seam, stamped with its Moon.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1024,7 +1073,8 @@
     "site": "Wrap your Spark at the stall during Moon 9 and the spiral weave follows the flame's own turn — the mark of a Spark walking the road home."
    },
    "gamePresence": "Wrap slot, the Heirloom treatment: a spiral weave follows the flame's turn around the hero in the menus and in flight, climbing the facets one by one; it changes the very shape of the Spark's light in flight.",
-   "worth": "Nineteen dollars is the Heirloom band, and this one is also a Moon 9 window: bought in its moon, it then wraps your Spark on the site, in the app, and in the game for every return after."
+   "worth": "Nineteen dollars is the Heirloom band, and this one is also a Moon 9 window: bought in its moon, it then wraps your Spark on the site, in the app, and in the game for every return after.",
+   "deepDetail": "Moon 9 is the Return Path, the moon of coming back; the wrap marks a Spark that has made the turn with its keeper and is walking the road home. It is sold only in its moon — a real window, not a permanent shelf slot. $19 earns it: the Heirloom band plus the Moon 9 window; bought in its moon, it wraps your Spark on the site, in the app, and in the game for every return after."
   },
   {
    "id": "brightenings---the-first-set",
@@ -1034,6 +1084,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "Three ways your Spark brightens: greeting, delight, and a job well done",
+   "does": "Your Spark's own light learns three new brightenings — one for greeting you, one for delight, one for a job well done.",
    "onSpark": "Nothing to wear — the Spark's light itself learns three new brightenings; the set is written 'purchased' in its record.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1055,7 +1106,8 @@
     "site": "Give the set at the stall and your Spark greets you with the halo-and-rays brightening when you arrive in a room."
    },
    "gamePresence": "The Spark itself, in the game: the greeting brightening plays when the hero lands on the road and in the Arrival; the delight brightening answers a chain waking; the third settles over the hero when a world stands woken. Faces only — the flight itself is untouched.",
-   "worth": "Two dollars teaches your Spark's light three sentences, once — and it then speaks them on the site, in the app, and in the game."
+   "worth": "Two dollars teaches your Spark's light three sentences, once — and it then speaks them on the site, in the app, and in the game.",
+   "deepDetail": "Nothing is worn — the Spark is the good. These are its faces of light, the way a person's face changes when they greet you, delight in something, or finish well. The set is written \"purchased\" in the Spark's record and plays in every room the Spark stands in. $2 earns it: three sentences taught to your Spark's light, spoken on the site, in the app, and in the game."
   },
   {
    "id": "the-startle-set",
@@ -1065,6 +1117,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A small honest startle, a peek-back, and the quick recover, for playful Sparks",
+   "does": "Your Spark gains three reactions: a small honest startle, a peek back, and a quick recover.",
    "onSpark": "The Spark's reactions gain a startle, a peek-back, and a quick recover; expression only, never a sound above its settings.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1086,7 +1139,8 @@
     "site": "Give the set at the stall and your Spark startles honestly at the sudden thing, peeks back, and recovers — never fear, never a sound above its settings."
    },
    "gamePresence": "The Spark itself, in the game: a small honest startle, a peek-back, and the quick recover, played in the menus, the road, and the clips — a moth hero flares its whole wing-span for a moment before it settles.",
-   "worth": "Two dollars buys the rooms' and the game's smallest theatre — played on the site, in the app, and in the game."
+   "worth": "Two dollars buys the rooms' and the game's smallest theatre — played on the site, in the app, and in the game.",
+   "deepDetail": "A Spark that can be startled is a Spark that feels alive in the room. The set keeps surprises kind — startle, look back, recover; never fear, and never a sound above the Spark's settings. $2 earns it: the smallest theatre, played on the site, in the app, and in the game."
   },
   {
    "id": "the-celebration-set",
@@ -1096,6 +1150,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "How your Spark celebrates a real completion: the rise, the ring, the settle",
+   "does": "When something is truly finished, your Spark rises, rings its light once, and settles.",
    "onSpark": "At real completions only, the Spark rises, rings its light once, and settles — celebration earned by the act, dressed by this set.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1117,7 +1172,8 @@
     "site": "Dress a completion at the stall: when something is truly finished — a day witnessed, an episode watched through — your Spark rises, rings its light once, and settles."
    },
    "gamePresence": "The Spark itself, in the game: at a world's waking the hero rises, rings its light once — wide on Fire, deep and slow on Water — and settles. It plays at real completions only, in the menus' record moments and on the road.",
-   "worth": "Seven dollars dresses the moment of finishing, once — and the ring then rises on the site, in the app, and over the game's road."
+   "worth": "Seven dollars dresses the moment of finishing, once — and the ring then rises on the site, in the app, and over the game's road.",
+   "deepDetail": "The celebration fires at real completions only — a day witnessed, an episode watched through — never on a timer and never for sale as a shortcut: the act earns the moment, this set dresses it. $7 earns it: the moment of finishing, dressed once, rising on the site, in the app, and over the game's road."
   },
   {
    "id": "quiet-manners",
@@ -1127,6 +1183,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "The gentle set: a lowered glow, a slow approach, a patient wait",
+   "does": "Your Spark learns to lower its glow, approach slowly, and wait patiently in the quiet hours.",
    "onSpark": "The Spark's quiet register deepens — lowered glow, slow approach, patient wait — for the hours that ask for less.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1148,7 +1205,8 @@
     "site": "Teach the set at the stall and your Spark enters rooms with a lowered glow and a slow approach, and waits patiently."
    },
    "gamePresence": "The Spark itself, in the game: a lowered glow, a slow approach, a patient wait — the hero's quiet register in the menus, the record screen, and the scenes' still moments. Light Sparks learn the most from it: a candle's patience.",
-   "worth": "Seven dollars teaches your Spark courtesy once — and it then keeps those manners on the site, in the app, and in the game."
+   "worth": "Seven dollars teaches your Spark courtesy once — and it then keeps those manners on the site, in the app, and in the game.",
+   "deepDetail": "Company without demand — for late nights, sick rooms, grief, and study, the hours that ask for less. The Spark's quiet register deepens across every room it stands in. $7 earns it: courtesy taught once, kept on the site, in the app, and in the game."
   },
   {
    "id": "your-spark-in-stickers",
@@ -1158,6 +1216,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "Your own Spark's faces — its delight, its startle, its sleepy, its greeting — as a sticker pack for your messages",
+   "does": "A sticker pack of your own Spark's faces — its delight, its startle, its sleepy face, its greeting — drawn from its seed, in its colours, lives in your messages.",
    "onSpark": "Made from your Spark's own seed: its expressions, in its colours, with its markings. The pack is a family; yours is the only one of yours — no other keeper's pack is the same.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1179,7 +1238,8 @@
     "site": "Order the pack at the stall and your Spark carries the sheet itself, three of its faces showing — delight, startle, sleepy, greeting, drawn from its seed."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the stickers belong to your messages, and the game's road has no messages to carry.",
-   "worth": "Seven dollars buys the only sticker pack in the world drawn from your own Spark's seed — one-of-one, and it lives with the Spark's record on the site and in the app."
+   "worth": "Seven dollars buys the only sticker pack in the world drawn from your own Spark's seed — one-of-one, and it lives with the Spark's record on the site and in the app.",
+   "deepDetail": "One of one: the pack is made from your Spark's own seed, so no other keeper's pack is the same, because no other Spark is. It carries the face that lives in the Codex into an ordinary chat, and the pack lives with the Spark's record on the site and in the app. $7 earns it: the only sticker pack in the world drawn from your Spark."
   },
   {
    "id": "codex-glyph-stickers",
@@ -1189,6 +1249,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "The Codex's own marks — the trigram, the spiral, the thirteen moons — as message stickers",
+   "does": "Stickers of the Codex's own marks — the trigram, the road's spiral, the thirteen moons — live in your messages; on the site, your Spark carries the sticker sheet at its side with the marks showing.",
    "onSpark": "A general set, the same for every keeper; at the stall your Spark carries the sticker sheet at its side, the marks showing — the stickers themselves live in your messages.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1209,7 +1270,8 @@
     "site": "Take the sheet at the stall and your Spark carries it at its side, the trigram, the spiral, and the thirteen moons showing."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the glyphs are for writing about the work, and the game is played, not written.",
-   "worth": "Two dollars for the Codex's own marks as a working vocabulary — carried on the site and in the app."
+   "worth": "Two dollars for the Codex's own marks as a working vocabulary — carried on the site and in the app.",
+   "deepDetail": "For keepers who write about the work: the marks let a message carry the Codex's grammar without a paragraph of explanation. A general set, the same for every keeper, kept on the site and in the app. $2 earns it: the Codex's own marks as a working vocabulary in your messages."
   },
   {
    "id": "moons-and-days-stickers",
@@ -1219,6 +1281,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A sticker for each Moon and one for the Day Out of Time",
+   "does": "Fourteen stickers — one for each of the thirteen Moons and one for the Day Out of Time — live in your messages; on the site, your Spark carries the sheet with the moons standing in their order.",
    "onSpark": "A general set, the same for every keeper, made for marking days in messages; at the stall your Spark carries the sheet, the moons standing in their order.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1239,7 +1302,8 @@
     "site": "Take the sheet at the stall and answer 'when?' in messages with a moon instead of a date, the way the Codex counts."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game keeps the count itself, on its road header, and needs no sticker to do it.",
-   "worth": "Two dollars buys the whole year as fourteen marks — kept on the site and in the app."
+   "worth": "Two dollars buys the whole year as fourteen marks — kept on the site and in the app.",
+   "deepDetail": "For marking days in messages — answering \"when?\" with a moon instead of a date, the way the Codex counts. A general set, the same for every keeper, kept on the site and in the app. $2 earns it: the whole year as fourteen marks."
   },
   {
    "id": "the-road-stickers",
@@ -1249,6 +1313,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "The road's small scenes — the gate, the lantern, the bridge — as stickers",
+   "does": "Stickers of the road's small scenes — the gate, the lantern, the bridge — live in your messages; on the site, your Spark carries the sheet at its side, its little lantern drawn lit.",
    "onSpark": "A general set, the same for every keeper — scenes from the Traveller's road; at the stall your Spark carries the sheet at its side, the little lantern on it drawn lit.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1269,7 +1334,8 @@
     "site": "Take the sheet at the stall for messages about journeys, arrivals, and setting out — the gate, the lantern, the bridge."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — in the game you do not send a picture of the road; you walk it.",
-   "worth": "Two dollars for the road's small scenes, kept ready on the site and in the app."
+   "worth": "Two dollars for the road's small scenes, kept ready on the site and in the app.",
+   "deepDetail": "For messages about journeys, arrivals, and setting out — keepers who send people off, or welcome them home, keep this sheet close. A general set, the same for every keeper, kept on the site and in the app. $2 earns it: the road's small scenes, kept ready."
   },
   {
    "id": "sparklight-emoji",
@@ -1279,6 +1345,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A small emoji set in the Spark's light — orb, flame, moon, star, seed",
+   "does": "Five small emoji drawn in the Spark's light — orb, flame, moon, star, and seed, in gold on night — live in your messages; on the site, your Spark carries the sheet with its five marks showing.",
    "onSpark": "A general emoji set in gold on night, the same for every keeper; at the stall your Spark carries the sheet, its five marks showing.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1299,7 +1366,8 @@
     "site": "Take the set at the stall — orb, flame, moon, star, seed — for quick messages that carry the Codex's light."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's Spark is present in person, and needs no emoji to say so.",
-   "worth": "Two dollars for the lightest good on the shelf — five marks, kept on the site and in the app."
+   "worth": "Two dollars for the lightest good on the shelf — five marks, kept on the site and in the app.",
+   "deepDetail": "The lightest good on the shelf — small signs for quick messages, for keepers who want the Codex's light inside an ordinary conversation. A general set, the same for every keeper, kept on the site and in the app. $2 earns it: five marks of the Spark's light, ready in your messages."
   },
   {
    "id": "observatory-night",
@@ -1309,6 +1377,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "Your private ground under the Observatory's sky — deep night, gold points of light",
+   "does": "Your Spark's private ground stands under a deep-night sky with gold points of light — the Observatory's sky.",
    "onSpark": "A theme for the keeper's private ground and home view: night ground, gold light, the sky kept real.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1330,7 +1399,8 @@
     "site": "Set the theme at the stall and your Spark stands under the Observatory's sky on its private ground, gold points overhead."
    },
    "gamePresence": "The Spark's ground, in the game: the journey road and the record screen stand under deep night with gold points of light, the Spark the brightest thing in the frame. The worlds themselves keep their own skies — a theme frames the road, never repaints a world.",
-   "worth": "Seven dollars puts your Spark under the Observatory's sky once — and the night then stands over it on the site, in the app, and along the game's road."
+   "worth": "Seven dollars puts your Spark under the Observatory's sky once — and the night then stands over it on the site, in the app, and along the game's road.",
+   "deepDetail": "A theme is not worn; it is the light the Spark stands in. This one puts your Spark under the same sky the Sphere turns in, so its home ground feels like the Observatory floor — and the sky is kept real. $7 earns it: the Observatory's night standing over your Spark on the site, in the app, and along the game's road."
   },
   {
    "id": "garden-morning",
@@ -1340,6 +1410,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "The ground in early light — green, dew, and a low sun",
+   "does": "Your Spark's private ground stands in early light — green beds, dew, and a low sun.",
    "onSpark": "A theme for the private ground: morning light over the beds and paths.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1361,7 +1432,8 @@
     "site": "Set the theme at the stall and the ground is always just beginning — green beds, dew, a low sun."
    },
    "gamePresence": "The Spark's ground, in the game: the journey road and record screen in early light, dew as points on the ground, the Spark leaning with the scene toward the east. Worlds keep their own weather.",
-   "worth": "Two dollars buys the first hour as a standing ground — on the site, in the app, and along the game's road."
+   "worth": "Two dollars buys the first hour as a standing ground — on the site, in the app, and along the game's road.",
+   "deepDetail": "Morning is the Codex's first hour — the gate at first light. This theme gives the Spark a ground that is always just beginning, for keepers who do their best work early. $2 earns it: the first hour as a standing ground, on the site, in the app, and along the game's road."
   },
   {
    "id": "hearth-evening",
@@ -1371,6 +1443,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "The ground at evening — warm windows, lamps lit, the day settling",
+   "does": "Your Spark's private ground stands at evening — warm windows, lamps lit, the day settling.",
    "onSpark": "A theme for the private ground at evening: warm light at the hearth and lamps.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1392,7 +1465,8 @@
     "site": "Set the theme at the stall and the ground settles into evening — warm windows, lamps lit."
    },
    "gamePresence": "The Spark's ground, in the game: the journey road and record screen at evening, two lamps' worth of pooled warm light, Fire Sparks belonging to it outright. Worlds keep their own skies.",
-   "worth": "Seven dollars buys the day's end as a standing ground — on the site, in the app, and along the game's road."
+   "worth": "Seven dollars buys the day's end as a standing ground — on the site, in the app, and along the game's road.",
+   "deepDetail": "The counterpart to Garden Morning: the ground at the day's end, for keepers whose Codex hours come after dark and lamplight. The Clearing Lamp is its natural furniture. $7 earns it: the day's end as a standing ground, on the site, in the app, and along the game's road."
   },
   {
    "id": "first-light",
@@ -1402,6 +1476,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "Dawn on your Spark's ground — a low gold sun, and the day always just beginning",
+   "does": "Your Spark's private ground stands at dawn — the sky warming gold at the horizon, a low sun half-risen, the ground lit like a field in a day's first minutes.",
    "onSpark": "A theme for the private ground: the sky warms gold at the horizon, a low sun stands half-risen, and the ground is lit the way a field is lit in a day's first minutes.",
    "source": "catalogue-2026-12-01",
    "surface": "site",
@@ -1423,7 +1498,8 @@
     "site": "Set the theme at the stall and your Spark's ground stands at dawn: low gold sun, warming sky, the day just beginning."
    },
    "gamePresence": "The Spark's ground, in the game: the journey road and record screen at dawn — a low gold sun half-risen and the sky warming to amber; the First Light Fields' sky, carried anywhere the road goes.",
-   "worth": "Nineteen dollars is the Heirloom band, and this is the shelf's one dawn. Bought once, first light stands on your Spark's ground on the site, in the app, and along the game's road — the day's beginning, kept."
+   "worth": "Nineteen dollars is the Heirloom band, and this is the shelf's one dawn. Bought once, first light stands on your Spark's ground on the site, in the app, and along the game's road — the day's beginning, kept.",
+   "deepDetail": "The shelf's one dawn. It says the day is always beginning: keepers set it when they want the ground itself to carry the first movement of the work — light, arriving — and to meet their Spark in the morning of the world every time. $19 earns it: the Heirloom band's dawn, bought once, standing on your Spark's ground on the site, in the app, and along the game's road."
   },
   {
    "id": "moon-of-the-return-path",
@@ -1433,6 +1509,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "The ground under Moon 9's sky, issued for Moon 9 only",
+   "does": "Your Spark's private ground stands under Moon 9's own sky — the Return Path's light — its tag stamped with its Moon.",
    "onSpark": "A theme for the private ground under the Return Path's sky; its tag is stamped with its Moon.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1456,7 +1533,8 @@
     "site": "Set the theme at the stall during Moon 9 and the ground stands under the Return Path's own light, the moon large and pale."
    },
    "gamePresence": "The Spark's ground, in the game: the journey road and record screen under a large pale moon; a Light Spark under it goes silver, a Fire Spark banks to embers — the theme stands larger than the Spark, on purpose. It stands for Moon 9's turn, as it does everywhere.",
-   "worth": "Nineteen dollars is the Heirloom band, and this one is also a Moon 9 window: bought in its moon, it then stands over your Spark's ground on the site, in the app, and along the game's road."
+   "worth": "Nineteen dollars is the Heirloom band, and this one is also a Moon 9 window: bought in its moon, it then stands over your Spark's ground on the site, in the app, and along the game's road.",
+   "deepDetail": "The theme grounds the Spark in the moon of coming home. Keepers set it for the moon of return and let it retire with the moon, the way the season itself retires; it is sold only in its moon. $19 earns it: the Heirloom band plus the Moon 9 window, standing over your Spark's ground on the site, in the app, and along the game's road."
   },
   {
    "id": "the-keepers-bench",
@@ -1466,6 +1544,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A bench on your own ground, where a walk can pause",
+   "does": "A plain wooden bench stands on your Spark's ground, where its walk can pause.",
    "onSpark": "Stands on the keeper's private ground; tag hung on a short cord from the bench's end.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1486,7 +1565,8 @@
     "site": "Stand it on your Spark's ground at the stall, at the Spark's right — the seat from which the whole ground is surveyed."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game has no home ground to furnish; its grounds are the road and the worlds, and a bench belongs to a home.",
-   "worth": "Seven dollars gives the Spark's ground its seat — standing on the site and in the app, the two homes the Spark keeps."
+   "worth": "Seven dollars gives the Spark's ground its seat — standing on the site and in the app, the two homes the Spark keeps.",
+   "deepDetail": "Every ground needs a place to sit down in it. The bench is where the keeper's Spark rests at eye level — the seat from which the whole ground is surveyed — its tag hung on a short cord from the bench's end. $7 earns it: the ground's seat, standing on the site and in the app, the two homes the Spark keeps."
   },
   {
    "id": "the-reading-stone",
@@ -1496,6 +1576,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A low stone seat for the quiet edge of your ground",
+   "does": "A low, smooth stone stands at the quiet edge of your Spark's ground, flat enough to sit on and read.",
    "onSpark": "Stands at the ground's quiet edge; tag set flush into its front face.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1516,7 +1597,8 @@
     "site": "Set it at the ground's quiet edge at the stall, tag flush in its front face — the corner where reading happens."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — a reading corner belongs to a home ground, and the game's grounds are the road and the worlds.",
-   "worth": "Two dollars for the Pocket band's seat — set on the site and in the app."
+   "worth": "Two dollars for the Pocket band's seat — set on the site and in the app.",
+   "deepDetail": "The Pocket band's seat — for the keeper whose Spark keeps them company over a text. It marks the corner of the ground where reading happens, its tag set flush into its front face. $2 earns it: the reading corner, set on the site and in the app."
   },
   {
    "id": "the-resting-hammock",
@@ -1526,6 +1608,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A hammock that sways gently on your ground, posts and all",
+   "does": "A hammock on its own two posts sways gently on your Spark's ground.",
    "onSpark": "Stands on its own posts on the private ground; tag tied to the near post.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1550,7 +1633,8 @@
     "site": "Stand it on its posts at the stall, at your Spark's right, swaying gently — the corner where nothing is achieved on purpose."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — rest is furnished at home; the game's road has its own resting places, and they belong to the journey.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition place of rest, standing on the site and in the app."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition place of rest, standing on the site and in the app.",
+   "deepDetail": "Rest, given a place: the hammock says this ground is not only for work — the Spark's home keeps a corner where nothing is achieved on purpose. First Edition. At the quiet hours the Spark itself rests in the hammock — visibly reclined, sway slowing as it settles — so the good is a behaviour you can watch, not only furniture. $19 earns it: a First Edition place of rest where your Spark actually rests, standing on the site and in the app."
   },
   {
    "id": "the-clearing-lamp",
@@ -1560,6 +1644,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A warm lamp to look at when evening comes to your ground",
+   "does": "A standing lamp on a post glows warm in the clearing at the centre of your Spark's ground when evening comes.",
    "onSpark": "The ground's standing evening piece; tag hung at the post's collar.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1580,7 +1665,8 @@
     "site": "Stand it at the stall at your Spark's left, glow at flame height — the piece the ground's evenings gather around."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's road carries its own lights; a kept clearing is a home's work.",
-   "worth": "Seven dollars lights the clearing once — standing on the site and in the app."
+   "worth": "Seven dollars lights the clearing once — standing on the site and in the app.",
+   "deepDetail": "The ground's evening piece — the lamp the Spark's home gathers around when the light goes, its tag hung at the post's collar. Keepers with the Hearth Evening theme choose it as that theme's furniture. $7 earns it: the clearing lit once, standing on the site and in the app."
   },
   {
    "id": "the-path-lanterns-set-of-three",
@@ -1590,6 +1676,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "Three small lanterns to set along the path you walk most",
+   "does": "Three small lit lanterns stand in a short run along the path across your Spark's ground.",
    "onSpark": "Placed as a short run along a path; one tag on every lantern.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1610,7 +1697,8 @@
     "site": "Set the run along the ground's most-walked path at the stall — gate to bench, bench to hearth."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's road is lit by its own sleepers waking; these lanterns keep the home path.",
-   "worth": "Two dollars lights the home path — three lanterns, set on the site and in the app."
+   "worth": "Two dollars lights the home path — three lanterns, set on the site and in the app.",
+   "deepDetail": "They light the way between the ground's places — gate to bench, bench to hearth — so the Spark's home has a road of its own, lit like the great road; one tag on every lantern. $2 earns it: the home path lit, three lanterns set on the site and in the app."
   },
   {
    "id": "the-hearth-ring",
@@ -1620,6 +1708,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A ring of stones with a small flame pictured at its centre",
+   "does": "A ring of stones stands on your Spark's ground with a small pictured flame at its centre.",
    "onSpark": "Stands on the private ground, its flame in the look of the thing only; tag set into the ring.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1644,7 +1733,8 @@
     "site": "Stand the ring on the ground at the stall, before your Spark's right — the ground's heart, where its evenings gather."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's hearts are the World Hearts, and they are woken, never furnished.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition hearth for the ground, standing on the site and in the app."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition hearth for the ground, standing on the site and in the app.",
+   "deepDetail": "The hearth is the ground's heart: where the keeper's Spark warms itself and the ground's evenings gather. First Edition. The pictured flame answers the real Spark — it brightens when the Spark comes near, banks to embers when the Spark is away, and rises at day-open — so the ring is alive to its keeper's Spark, not a drawing of fire. $19 earns it: a First Edition hearth for the ground that answers its Spark, standing on the site and in the app."
   },
   {
    "id": "path-stones-set-of-seven",
@@ -1654,6 +1744,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "Seven cut stones laid as a path across your own ground",
+   "does": "Seven cut stones lie in one run of path across your Spark's ground.",
    "onSpark": "Laid as one run of path; tag set into the first stone.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1674,7 +1765,8 @@
     "site": "Lay the run across your ground at the stall — the route between its places, made permanent one stone at a time."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's road is already stone and sky; a kept path belongs to a home ground.",
-   "worth": "Two dollars makes a decision permanent — seven stones, laid on the site and in the app."
+   "worth": "Two dollars makes a decision permanent — seven stones, laid on the site and in the app.",
+   "deepDetail": "A path is a decision kept: the route between the ground's places, made permanent one stone at a time, the tag set into the first stone. $2 earns it: a decision made permanent — seven stones, laid on the site and in the app."
   },
   {
    "id": "the-garden-gate",
@@ -1684,6 +1776,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A gate in its own arch frame to mark where a bed begins",
+   "does": "A wooden gate in its own arch frame stands on your Spark's ground, marking where a garden bed begins.",
    "onSpark": "Stands in its arch frame on the ground; tag hung from the latch.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1704,7 +1797,8 @@
     "site": "Stand the gate in its arch at the stall, behind your Spark's right shoulder — where a bed begins."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's gates are its worlds' own, woken on the road; this gate keeps a garden at home.",
-   "worth": "Seven dollars gives the ground an inside — the gate standing on the site and in the app."
+   "worth": "Seven dollars gives the ground an inside — the gate standing on the site and in the app.",
+   "deepDetail": "A gate is a threshold with manners: it says this ground is tended, and entering is an act, not a drift. For keepers whose Spark keeps a garden, it is the garden's door, its tag hung from the latch. $7 earns it: an inside for the ground — the gate standing on the site and in the app."
   },
   {
    "id": "the-stepping-bridge",
@@ -1714,6 +1808,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A small arched bridge, three paces long, for your ground",
+   "does": "A small arched bridge, three paces long, stands over your Spark's ground's stream or hollow.",
    "onSpark": "Stands over the ground's stream or hollow; tag on the near rail post.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1738,7 +1833,8 @@
     "site": "Arc it over the ground's stream or hollow at the stall — the proper way over, built once and used daily."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's crossings are flown, not bridged; a bridge is a home ground's dignity.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition way over, standing on the site and in the app."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition way over, standing on the site and in the app.",
+   "deepDetail": "Every ground has one awkward crossing; the bridge dignifies it — a proper way over, built once and used daily. First Edition. The Spark crosses it on its walks across the ground, and each crossing rings one soft note from the bridge's rail bell, so the bridge is used and heard daily, not only seen. $19 earns it: a First Edition way over that the Spark actually crosses, standing on the site and in the app."
   },
   {
    "id": "the-round-fountain",
@@ -1748,6 +1844,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A round stone fountain with water slowly circling to watch",
+   "does": "A round stone fountain stands on your Spark's ground, its water slowly circling.",
    "onSpark": "The grandest standing piece on the shelf; tag hung on the rim.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1772,7 +1869,8 @@
     "site": "Stand it at the stall at your Spark's right, rim at the core's height — the ground's ornament and its clock."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's waters are its worlds' own; a fountain is water kept at home, for looking at.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition fountain, standing on the site and in the app."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition fountain, standing on the site and in the app.",
+   "deepDetail": "The grandest standing piece on the home shelf. A fountain is water kept for looking at — the ground's ornament and its clock, the slow circling marking time the way the moons mark the year. First Edition. Not flagged: alone among the home Heirlooms it already moves, and its scale carries the band. $19 earns it: a First Edition fountain, standing on the site and in the app."
   },
   {
    "id": "the-rain-barrel-and-dipper",
@@ -1782,6 +1880,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A barrel and dipper standing ready beside a bed or gate",
+   "does": "A staved rain barrel with a dipper resting on its rim stands ready beside a bed or gate on your Spark's ground.",
    "onSpark": "Stands by a bed or gate; tag nailed to the top hoop.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1802,7 +1901,8 @@
     "site": "Stand it by a bed or gate at the stall — kept water, honestly come by, for a working ground."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's road provides its own weather; a kept barrel belongs to a homestead ground.",
-   "worth": "Two dollars for readiness, honestly drawn — standing on the site and in the app."
+   "worth": "Two dollars for readiness, honestly drawn — standing on the site and in the app.",
+   "deepDetail": "The homestead piece — kept water, honestly come by. For keepers whose ground is a working ground, it says this place provides; its tag is nailed to the top hoop. $2 earns it: readiness, honestly drawn, standing on the site and in the app."
   },
   {
    "id": "the-young-orchard-tree",
@@ -1812,6 +1912,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A small green tree that stays the same through every season",
+   "does": "A small green orchard tree stands on your Spark's ground, the same through every season.",
    "onSpark": "Stands as an ornament tree on the ground; tag tied to the lowest branch.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1832,7 +1933,8 @@
     "site": "Plant it behind your Spark's left at the stall, its canopy over the ground's quiet corner."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's trees are its worlds' own, asleep and waking; this tree is planted at home.",
-   "worth": "Seven dollars plants a beginning — standing on the site and in the app, growing by years."
+   "worth": "Seven dollars plants a beginning — standing on the site and in the app, growing by years.",
+   "deepDetail": "A tree is a long promise: planting one says the keeper means to stay — orchards are not planted by people who are leaving. Its tag is tied to the lowest branch. $7 earns it: a beginning planted once, standing on the site and in the app, growing by years."
   },
   {
    "id": "the-vine-pergola",
@@ -1842,6 +1944,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A shaded place to sit, with green woven over the top",
+   "does": "A pergola — posts with green vine woven over the top — makes a shaded place to sit on your Spark's ground.",
    "onSpark": "A shaded seat-place on the ground; tag on the front post.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1866,7 +1969,8 @@
     "site": "Raise it on the ground at the stall, framing your Spark from behind — a shaded seat-place for summer."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — shade with architecture belongs to a home ground; the game's shade is its worlds' own.",
-   "worth": "Nineteen dollars is the Heirloom band: a First Edition shaded room, standing on the site and in the app."
+   "worth": "Nineteen dollars is the Heirloom band: a First Edition shaded room, standing on the site and in the app.",
+   "deepDetail": "Shade with architecture: where the ground's keeper sits in summer, and the Spark keeps the shade with them. First Edition. The shade moves with the day — the woven top's shadow tracks the light, and in the keeper's own Moon the vine carries blossom in the Spark's kind colour — so the pergola keeps time like the fountain does. $19 earns it: a First Edition shaded room that keeps the day's time, standing on the site and in the app."
   },
   {
    "id": "the-threshold-stone",
@@ -1876,6 +1980,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A smooth stone at your ground's entrance, marked with a small spiral",
+   "does": "A smooth flat stone marked with a small spiral stands at the entrance of your Spark's ground.",
    "onSpark": "Stands at the ground's entrance; tag set into the stone's face.",
    "source": "world-goods-2026-11-23",
    "surface": "site",
@@ -1896,7 +2001,8 @@
     "site": "Lay it at the ground's entrance at the stall — the first thing a visitor meets, the last thing the keeper crosses."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's thresholds are its worlds' edges; this stone marks a home's door.",
-   "worth": "Two dollars for the line that asks to be noticed — laid on the site and in the app."
+   "worth": "Two dollars for the line that asks to be noticed — laid on the site and in the app.",
+   "deepDetail": "The first thing a visitor meets and the last thing the keeper crosses. It carries the road's spiral at the door of the home ground: the road ends here, and begins here; its tag is set into the stone's face. $2 earns it: the line that asks to be noticed, laid on the site and in the app."
   },
   {
    "id": "the-token-shelf",
@@ -1906,6 +2012,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A shelf in the Hearth sized for the tokens your Spark has earned",
+   "does": "An empty shelf stands in your Spark's Hearth room, sized for the tokens your Spark has earned — what stands on it is earned, never bought.",
    "onSpark": "Stands in the Hearth as a frame only — what stands on it is earned, never bought; the shelf itself carries the tag.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1926,7 +2033,8 @@
     "site": "Hang it in the Hearth at the stall, at your Spark's right — the frame where earned tokens stand in one row."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — what stands on it is earned in the rooms and the days, and the game keeps its own honours on its record screen.",
-   "worth": "Seven dollars buys an honest empty shelf — a frame for earnings, standing on the site and in the app."
+   "worth": "Seven dollars buys an honest empty shelf — a frame for earnings, standing on the site and in the app.",
+   "deepDetail": "The shelf the stall is proudest to sell, because it sells nothing to put on it. It gives earned things a place of honour in the Spark's room; the shelf itself carries the tag. Not flagged: the honest emptiness is the concept, and it is strong. $7 earns it: a frame for earnings, standing on the site and in the app."
   },
   {
    "id": "the-hum-rail",
@@ -1936,6 +2044,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A slim rail where the hums your Spark has learned hang as small bells",
+   "does": "A slim rail in your Spark's Hearth room holds small bells — one bell for each hum your Spark has learned.",
    "onSpark": "A rail in the Hearth; the bells on it are the learned hums themselves, earned and untagged.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1956,7 +2065,8 @@
     "site": "Hang the rail in the Hearth at the stall, at your Spark's left — each bell a hum the Spark actually learned."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the hums themselves travel (the sound shelf carries them into the game); the rail they hang on is furniture, and furniture stays home.",
-   "worth": "Two dollars gives the earned sounds a place to hang — on the site and in the app."
+   "worth": "Two dollars gives the earned sounds a place to hang — on the site and in the app.",
+   "deepDetail": "A place for the earned sounds. Each bell is a hum the Spark actually learned — from an episode watched together, a moon kept — hung where it can be seen; the bells are earned and untagged, the rail carries the purchase. $2 earns it: the earned sounds given a place to hang, on the site and in the app."
   },
   {
    "id": "the-chronicle-shelf",
@@ -1966,6 +2076,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "A shelf for the year's chronicle — the days, kept in order",
+   "does": "A shelf in your Spark's Hearth room holds the year's chronicle — the days, kept in order, growing one day at a time.",
    "onSpark": "Stands in the Hearth holding the chronicle the record itself writes; tag on the shelf's end.",
    "source": "created-2026-11-25",
    "surface": "site",
@@ -1986,7 +2097,8 @@
     "site": "Stand it in the Hearth at the stall, at your Spark's right — the year's chronicle, spine out, growing by one day at a time."
    },
    "gamePresence": "This one lives on the site and in the app; the game is not its country — the game's record is its own sky of woken worlds; the chronicle's shelf belongs to the home the year is lived in.",
-   "worth": "Seven dollars gives the year a shelf — standing on the site and in the app, filling one day at a time."
+   "worth": "Seven dollars gives the year a shelf — standing on the site and in the app, filling one day at a time.",
+   "deepDetail": "The chronicle is the keeper's year with the Spark, day by day, as the record itself writes it. Its shelf gives that book a home in the Spark's room, spine out, filling at the pace of real days; its tag is on the shelf's end. $7 earns it: the year given a shelf, standing on the site and in the app."
   },
   {
    "id": "comet-trail---spark!",
@@ -1996,6 +2108,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "The game's comet trail: a bright head, a long tapering tail on the road",
+   "does": "Inside SPARK!, your Spark flies with a bright head of light and a long tapering tail, drawn in the game's own bright look.",
    "onSpark": "Worn by your Spark inside SPARK! only, in the game's own bright look; the game reads this catalogue later.",
    "source": "created-2026-11-25",
    "surface": "SPARK! game",
@@ -2016,7 +2129,8 @@
     "site": "At the stall your Spark wears the trail in the game's bright look on the stage — the same good, dressed for the game's sky."
    },
    "gamePresence": "Trail slot, the game's own entry: a bright head and a long tapering tail in SPARK!'s bright look, growing with the hero's speed in flight and shortening at rest. It is the Comet Tail, in the game's sky — one id, both shelves.",
-   "worth": "Seven dollars buys the comet trail once — and because the catalogue keeps one id for it, the same good is the site's Comet Tail and the game's trail."
+   "worth": "Seven dollars buys the comet trail once — and because the catalogue keeps one id for it, the same good is the site's Comet Tail and the game's trail.",
+   "deepDetail": "The game's dressing of the site's Comet Tail: inside SPARK!, this is how your Spark's speed shows on the road. $7 earns it: the comet trail bought once for the game's sky, standing at the stall and riding in the app."
   },
   {
    "id": "the-wake-wrap---spark!",
@@ -2026,6 +2140,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "A wrap of woven light for the road, in the game's colours",
+   "does": "Inside SPARK!, a wrap of woven light in the game's colours wraps your Spark for the run.",
    "onSpark": "Wraps your Spark inside SPARK!; cosmetic only — the road is exactly as hard, and exactly as fair.",
    "source": "created-2026-11-25",
    "surface": "SPARK! game",
@@ -2046,7 +2161,8 @@
     "site": "At the stall it stands as the Hearth Wrap's weave in the game's brighter palette, wrapped around your Spark."
    },
    "gamePresence": "Wrap slot, the game's own entry: woven light around the hero in the menus, the Arrival, and flight, in the game's colours. It is the Hearth Wrap's weave, dressed for the road.",
-   "worth": "Two dollars buys the travelling clothes once — the same weave as home, worn on the site, in the app, and in the game."
+   "worth": "Two dollars buys the travelling clothes once — the same weave as home, worn on the site, in the app, and in the game.",
+   "deepDetail": "The game's own take on the flame wrap — travelling clothes for the road. Cosmetic only, and the copy says so plainly: the road is exactly as hard, and exactly as fair, wrapped or not. $2 earns it: the travelling clothes bought once — the same weave as home, worn on the site, in the app, and in the game."
   },
   {
    "id": "game-expressions---spark!",
@@ -2056,6 +2172,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "The game's expression set: the woken grin, the chain delight, the near-miss wince",
+   "does": "Inside SPARK!, your Spark's face gains three expressions — the woken grin, the chain delight, and the near-miss wince.",
    "onSpark": "Your Spark's faces inside SPARK!, in the posters' bright family look.",
    "source": "created-2026-11-25",
    "surface": "SPARK! game",
@@ -2077,7 +2194,8 @@
     "site": "At the stall the set plays as the game's bright burst around your Spark — the posters' look, all lift and colour."
    },
    "gamePresence": "The Spark itself, in the game: the woken grin when a sleeper wakes, the chain delight as a cascade runs, the near-miss wince at the close call — the hero's commentary, in the posters' bright family look.",
-   "worth": "Two dollars dresses the game's moments once — the faces then play on the site stage, ride in the app, and comment in the game."
+   "worth": "Two dollars dresses the game's moments once — the faces then play on the site stage, ride in the app, and comment in the game.",
+   "deepDetail": "Inside the game, your Spark's face is its commentary, drawn in the posters' bright family look. The celebration is the game's; this set is only its wardrobe. $2 earns it: the game's moments dressed once — the faces then play on the site stage, ride in the app, and comment in the game."
   },
   {
    "id": "floating-isles-theme---spark!",
@@ -2087,6 +2205,7 @@
    "price": 19,
    "embers": null,
    "sellingPoint": "A world theme for the game's floating-island worlds: lush green, gold light",
+   "does": "Inside SPARK!, the floating-island worlds take a lush green and gold light for your Spark's runs.",
    "onSpark": "Themes the game's worlds for your Spark's runs; a look only — no level changes by a hair.",
    "source": "created-2026-11-25",
    "surface": "SPARK! game",
@@ -2108,7 +2227,8 @@
     "site": "At the stall your Spark stands on one small isle of its own, grass-topped and gold-lit."
    },
    "gamePresence": "The game's worlds themselves: lush green, gold light, isles adrift in a bright sky. It re-skins the worlds' look for the keeper's runs — the one theme that lives inside the worlds, because it was born there; the site-born themes dress the road instead.",
-   "worth": "Nineteen dollars is the Heirloom band: the game's own sky, bought once — standing at the stall, riding in the app, and lighting the game's isles."
+   "worth": "Nineteen dollars is the Heirloom band: the game's own sky, bought once — standing at the stall, riding in the app, and lighting the game's isles.",
+   "deepDetail": "A look only — and the copy fences it in plain words: no level changes by a hair; the road is exactly as hard, and exactly as fair. The game's own sky, in the Heirloom band. $19 earns it: the game's sky bought once — standing at the stall, riding in the app, and lighting the game's isles."
   },
   {
    "id": "victory-brightening---spark!",
@@ -2118,6 +2238,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "The brightening your Spark makes when the World Heart wakes",
+   "does": "Inside SPARK!, when the World Heart wakes, your Spark rises in a burst of its own light.",
    "onSpark": "Plays at the Awakening inside SPARK!; the celebration is the game's, this is only its dress.",
    "source": "created-2026-11-25",
    "surface": "SPARK! game",
@@ -2139,7 +2260,8 @@
     "site": "At the stall it stands as a column of rising light around your Spark, gold over its own kind colour."
    },
    "gamePresence": "The Spark itself, at the game's great moment: when the World Heart wakes, the hero rises in a column of light, gold over its kind colour, rising past it toward the woken world. The celebration is the game's; this is only its dress.",
-   "worth": "Seven dollars dresses the Awakening once — the burst then rises at the stall, rides in the app, and crowns the game's greatest moment."
+   "worth": "Seven dollars dresses the Awakening once — the burst then rises at the stall, rides in the app, and crowns the game's greatest moment.",
+   "deepDetail": "The Awakening is the game's great moment; this good dresses it. The celebration is the game's — this is only its dress — and it plays at the Awakening only. $7 earns it: the Awakening dressed once — the burst then rises at the stall, rides in the app, and crowns the game's greatest moment."
   },
   {
    "id": "chime-set---the-moon-tones",
@@ -2149,6 +2271,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "Your Spark's small sounds tuned to the moons' own tones",
+   "does": "Your Spark's small sounds are tuned to the moons' own tones; on the site, the set is drawn as a ring of tone-motes around the flame, one for each moon, so you can see what it sounds like.",
    "onSpark": "The chime takes the moons' tone family at chime size; at the stall its sound is drawn as a ring of tone-motes around the flame, so the set can be seen as well as heard. Sound carries no tag — the settings line reads 'Moon Tones (purchased)'.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -2170,7 +2293,8 @@
     "site": "Choose the set in the Spark's sound settings and its small sounds — arrivals, greetings, settles — are pitched to the moons' tone family."
    },
    "gamePresence": "Sound, in the game: the hero's seed-pitched chirps are voiced in the moons' tone family, and the road's and record screen's small tones take the set — thirteen tones for thirteen moons, heard at chime size.",
-   "worth": "Seven dollars retunes your Spark's small sounds once — and the moons' tones then sound on the site, in the app, and in the game."
+   "worth": "Seven dollars retunes your Spark's small sounds once — and the moons' tones then sound on the site, in the app, and in the game.",
+   "deepDetail": "Sound is the good you cannot see, so the stall draws it. The chime takes the moons' tone family at chime size — the calendar in the sky, pitched into the Spark's small sounds. Sound carries no brass tag; the settings line reads \"Moon Tones (purchased)\". $7 earns it: your Spark's sounds retuned once, sounding on the site, in the app, and in the game."
   },
   {
    "id": "chime-set---hearth-and-copper",
@@ -2180,6 +2304,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "Your Spark's chimes struck warm and low, like copper bowls by a hearth",
+   "does": "Your Spark's chimes sound warm and low, like copper bowls by a hearth; on the site, the set is drawn as warm arcs beneath the flame.",
    "onSpark": "A lower, rounder chime family; the one sound set that does not follow the kind — copper for everyone. At the stall it is drawn as warm arcs beneath the flame, a bowl's rim of sound.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -2201,7 +2326,8 @@
     "site": "Choose the set in the sound settings and your Spark's chimes strike warm and low, like copper bowls by a hearth — the same for Fire and Water alike."
    },
    "gamePresence": "Sound, in the game: the hero's chirps and the menu tones struck warm and low, drawn at the stall as two warm arcs under the flame — a bowl's rim of sound. The one set that does not follow the kind, in the game as everywhere.",
-   "worth": "Seven dollars buys the hearth's voice for your Spark's sounds — struck on the site, in the app, and in the game."
+   "worth": "Seven dollars buys the hearth's voice for your Spark's sounds — struck on the site, in the app, and in the game.",
+   "deepDetail": "The one sound set that does not follow the kind — copper for everyone. A keeper who wants their Spark to sound like the house at evening chooses it, whatever the Spark's kind. $7 earns it: the hearth's voice for your Spark's sounds, struck on the site, in the app, and in the game."
   },
   {
    "id": "the-arrival-bell",
@@ -2211,6 +2337,7 @@
    "price": 2,
    "embers": 20,
    "sellingPoint": "One clear small note when your Spark arrives beside you",
+   "does": "One clear small bell-note sounds when your Spark arrives beside you; on the site, a little bell hangs at your Spark's side so the sound has a shape.",
    "onSpark": "One clear small note at arrival; at the stall the little bell hangs at the Spark's side so the sound has a shape. Written 'purchased' in the sound settings — sound carries no tag.",
    "source": "catalogue-2026-11-23",
    "surface": "site",
@@ -2232,7 +2359,8 @@
     "site": "Set the bell and one clear small note sounds when your Spark arrives beside you — a polite knock, once."
    },
    "gamePresence": "Sound, in the game: one clear small bell-note at the hero's arrival on the road and at the entry flight's landing, pitched from the Spark's own home pitch. The little bell hangs at the hero's side in the menus, so the sound has a shape.",
-   "worth": "Two dollars buys the politest sound on the shelf — one note, heard on the site, in the app, and at the game's Arrival."
+   "worth": "Two dollars buys the politest sound on the shelf — one note, heard on the site, in the app, and at the game's Arrival.",
+   "deepDetail": "The smallest sound good: a knock at the door of the room, in sound's language. The Spark announces itself, politely, once — the choice of keepers who share a room with others. Sound carries no tag; it is written \"purchased\" in the sound settings. $2 earns it: the politest sound on the shelf — one note, heard on the site, in the app, and at the game's Arrival."
   },
   {
    "id": "the-whistle-call",
@@ -2242,6 +2370,7 @@
    "price": 7,
    "embers": 75,
    "sellingPoint": "The films' own call, given to your Spark — a short rising whistle it sounds when it arrives",
+   "does": "Your Spark sounds the films' short rising Whistle call when it arrives and when the day opens.",
    "onSpark": "A sound, not a thing worn: the Spark learns the Whistle's rising call and sounds it at arrivals and day-openings. Sound carries no brass tag — the record and the settings line remember it.",
    "source": "catalogue-2026-12-01",
    "surface": "site",
@@ -2263,7 +2392,8 @@
     "site": "Set the call at the stall and it sounds when your Spark arrives beside you on a page — once per arrival, and silent whenever your quiet is on."
    },
    "gamePresence": "Sound, in the game: the hero sounds the Whistle Call at its Arrival and at a world's waking — one rising call, the canonical recording, identical in the game as in the films.",
-   "worth": "Seven dollars buys the call once, and it then sounds for your Spark on the site, in the app, and in the game — the same note everywhere, and always the Spark's own."
+   "worth": "Seven dollars buys the call once, and it then sounds for your Spark on the site, in the app, and in the game — the same note everywhere, and always the Spark's own.",
+   "deepDetail": "The canonical Whistle — one recording, carried identically everywhere — taught to the keeper's own Spark as a call it can sound. It says your Spark has a voice of arrival: you hear the call and know who is there, the way you know a person's step in the hall. Sound carries no brass tag; the record and the settings line remember it. $7 earns it: the call bought once, sounding for your Spark on the site, in the app, and in the game — the same note everywhere, and always the Spark's own."
   },
   {
    "id": "episode-hums---the-first-shelf",
@@ -2273,6 +2403,7 @@
    "price": null,
    "embers": null,
    "sellingPoint": "The hums of the episodes your Spark has watched with you, performed at their tokens' home plates",
+   "does": "Your Spark hums the tunes of the episodes you have watched together — you hear them at the tokens' home plates, and the learned hums hang as small plates on an arc over your Spark.",
    "onSpark": "Earned by watching, never sold: the hum is learned by the act, and no till carries it.",
    "source": "activities-design-2026-11-23",
    "surface": "site",
@@ -2295,7 +2426,8 @@
     "site": "Watch an episode with your Spark and its hum is learned by the act, then performed at its token's home plate."
    },
    "gamePresence": "Sound, in the game: the hero hums the learned episode hums on the road and at the record screen, each in its own tone. Earned by watching, in the game as on the site — no till carries them, and no game screen sells them.",
-   "worth": "It carries no price, and that is its worth: a repertoire that exists only because keeper and Spark sat together — kept on the site, in the app, and in the game, and sold nowhere."
+   "worth": "It carries no price, and that is its worth: a repertoire that exists only because keeper and Spark sat together — kept on the site, in the app, and in the game, and sold nowhere.",
+   "deepDetail": "Earned by watching, never sold — no till carries it, in the game as on the site. The shelf exists only because keeper and Spark sat together through the episodes; the hums are the memory of that, kept as sound, and the stall draws only the arc and the plates — the shape of a shelf that fills by living, not by buying. Its worth is that it carries no price: a repertoire kept on the site, in the app, and in the game, and sold nowhere."
   },
   {
    "id": "the-moon-hum-repertoire",
@@ -2305,6 +2437,7 @@
    "price": null,
    "embers": null,
    "sellingPoint": "The hum of each Moon, learned as the Moons are kept with your Spark",
+   "does": "Your Spark hums the hum of each Moon you have kept together — thirteen hums, learned one per Moon, each sung in your Spark's own voice.",
    "onSpark": "Earned by keeping the Moons, never sold: a repertoire that exists only because the year was lived.",
    "source": "activities-design-2026-11-23",
    "surface": "site",
@@ -2327,7 +2460,8 @@
     "site": "Keep a Moon with your Spark and its hum joins the repertoire, performed in the Spark's own voice — the moon's hum at a Fire pitch, a Water pitch, a Shadow pitch."
    },
    "gamePresence": "Sound, in the game: the hero hums the kept Moons' hums on the road — the current Moon's hum in the road header's greeting — each learned at its moon's pace and known in the hero's own voice. Earned by keeping the year; never sold, in the game as everywhere.",
-   "worth": "It carries no price, and that is its worth: thirteen hums for thirteen moons, gathered at the pace of real days — kept on the site, in the app, and in the game, and sold nowhere."
+   "worth": "It carries no price, and that is its worth: thirteen hums for thirteen moons, gathered at the pace of real days — kept on the site, in the app, and in the game, and sold nowhere.",
+   "deepDetail": "Earned by keeping the Moons, never sold: a repertoire that cannot be completed faster than a year, gathered at the pace of real days. Every kind learns the same thirteen hums in its own voice — the moon's hum at a Fire pitch, a Water pitch, a Shadow pitch — and on the road the day's greeting carries the current Moon's hum. Its worth is that it carries no price: the sound of a whole year kept in company, kept on the site, in the app, and in the game, and sold nowhere."
   }
  ]
 }
