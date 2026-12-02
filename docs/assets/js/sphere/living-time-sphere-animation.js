@@ -312,26 +312,12 @@
   function currentFps() { return _lastFps; }
   function isRunning()  { return _running && !_paused; }
 
-  // ── Intro guide dismissal (local session) ─────────────────────────
-
-  const INTRO_KEY = "lts-intro-dismissed";
-  function _introStorage() {
-    try { if (globalThis.localStorage) return globalThis.localStorage; } catch { /* ignore */ }
-    try { if (globalThis.sessionStorage) return globalThis.sessionStorage; } catch { /* ignore */ }
-    return null;
-  }
-
-  function isIntroDismissed() {
-    try { return !!_introStorage()?.getItem(INTRO_KEY); } catch { return false; }
-  }
-
-  function dismissIntro() {
-    try { _introStorage()?.setItem(INTRO_KEY, "1"); } catch { /* ignore */ }
-  }
-
-  function resetIntroForSession() {
-    try { _introStorage()?.removeItem(INTRO_KEY); } catch { /* ignore */ }
-  }
+  // ── Intro guide dismissal — RETIRED (Part D, Dec 2, 2026) ──
+  // The guided intro card is gone; its dismissal trio goes with
+  // it, and the stale key is cleared once on load so no old
+  // dismissal can shadow the Spark walk's own marks (D-19).
+  try { globalThis.localStorage?.removeItem("lts-intro-dismissed"); } catch { /* ignore */ }
+  try { globalThis.sessionStorage?.removeItem("lts-intro-dismissed"); } catch { /* ignore */ }
 
   globalThis.LivingTimeSphereAnimation = Object.freeze({
     start,
@@ -355,8 +341,5 @@
     flowValue,
     currentFps,
     isRunning,
-    isIntroDismissed,
-    dismissIntro,
-    resetIntroForSession,
   });
 })();

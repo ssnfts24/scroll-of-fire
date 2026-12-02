@@ -342,6 +342,7 @@
          <p class="spark-roam-who"></p>
          <p class="spark-roam-text" aria-live="polite"></p>
          <div class="spark-roam-choices" hidden></div>
+         <button type="button" class="spark-roam-skip" hidden>Skip the walk</button>
          <p class="spark-roam-hint"></p>
        </div>`;
     document.body.appendChild(el);
@@ -354,6 +355,7 @@
       whoEl: el.querySelector(".spark-roam-who"),
       textEl: el.querySelector(".spark-roam-text"),
       choicesEl: el.querySelector(".spark-roam-choices"),
+      skipBtn: el.querySelector(".spark-roam-skip"),
       hintEl: el.querySelector(".spark-roam-hint"),
       flipped: false,
       gone: false
@@ -830,7 +832,7 @@
    * tap a link, touch the page elsewhere — or let it rest,
    * and the walk is over and the Spark goes home. */
 
-  function runWalk({ record, companion, stops, onEnd }) {
+  function runWalk({ record, companion, stops, onEnd, sphereWalk }) {
     const name = Core.displayName(record, companion);
     const roam = createRoamer(record, companion, keeperFigure(record, companion));
     roam.el.classList.add("is-tour");
@@ -847,20 +849,87 @@
       if (spotted) { spotted.classList.remove("spark-tour-spot"); spotted = null; }
     }
 
-    function armRest() {
-      window.clearTimeout(restTimer);
-      restTimer = window.setTimeout(end, ROAM_REST_MS);
+    /* The Sphere walk's closing discipline (Part D): every
+     * exit — the skip button, Escape, an outside tap, a scroll
+     * away, the rest — lands in the SAME closing state, with
+     * the same line naming what was not seen. */
+    let closingShown = false;
+    let closingTimer = null;
+    let restStage = 0;
+    let lastSpoke = false;
+
+    function runIds() { return sphereWalk ? sphereWalk.ids : []; }
+    function allRunSeen() {
+      return runIds().every((id) => sphereWalkState().segments[id] === "seen");
     }
 
-    function end() {
+    function presentClosing(short) {
+      closingShown = true;
+      window.clearTimeout(restTimer);
+      const unseen = sphereSegmentUnseen(runIds());
+      for (const seg of unseen) markSphereSegment(seg.id, "skipped");
+      const state = sphereWalkState();
+      roam.textEl.textContent = short ? SPHERE_REST_LINE : sphereSkipLine(unseen, state);
+      if (!state.overviewSuggested) writeSphereWalkState({ overviewSuggested: true });
+      roam.hintEl.textContent = "Tap me, and I'll go home.";
+      roam.choicesEl.hidden = true;
+      roam.choicesEl.innerHTML = "";
+      if (roam.skipBtn) roam.skipBtn.hidden = true;
+      if (lastSpoke) speak(companion, roam.textEl.textContent);
+      closingTimer = window.setTimeout(() => end(), 25000);
+    }
+
+    function armRest() {
+      window.clearTimeout(restTimer);
+      if (!sphereWalk) {
+        restTimer = window.setTimeout(end, ROAM_REST_MS);
+        return;
+      }
+      /* Two-step rest (design §12): at 45 seconds the Spark
+       * asks; 45 more of silence, and it rests in words. */
+      restStage = 0;
+      restTimer = window.setTimeout(() => {
+        if (over || closingShown) return;
+        restStage = 1;
+        roam.hintEl.textContent = "Shall I wait here, or rest?";
+        roam.choicesEl.hidden = false;
+        roam.choicesEl.innerHTML = "";
+        const mk = (label, fn) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "spark-roam-choice";
+          b.textContent = label;
+          b.addEventListener("click", fn);
+          roam.choicesEl.appendChild(b);
+        };
+        mk("Wait here", () => {
+          roam.choicesEl.hidden = true;
+          roam.choicesEl.innerHTML = "";
+          armRest();
+        });
+        mk("Rest", () => end("rest"));
+        window.clearTimeout(restTimer);
+        restTimer = window.setTimeout(() => end("rest"), WALK_REST_SECOND_MS);
+      }, WALK_REST_FIRST_MS);
+    }
+
+    function end(reason) {
       if (over) return;
+      if (sphereWalk && !closingShown &&
+          (reason === "skip" || reason === "rest" || !allRunSeen())) {
+        presentClosing(reason === "rest");
+        return;
+      }
       over = true;
       walkToken += 1;
       window.clearTimeout(restTimer);
+      window.clearTimeout(closingTimer);
       document.removeEventListener("pointerdown", onOutside, true);
       window.removeEventListener("scroll", onScroll, true);
       document.removeEventListener("keydown", onKey, true);
       clearSpot();
+      const stop = stops[at];
+      if (stop && stop.cleanup) { try { stop.cleanup(); } catch { /* the page stands */ } }
       if (onEnd) onEnd();
       sendHome(roam);
     }
@@ -894,6 +963,25 @@
         stop.final ? `You are listening to ${name}. Tap the Spark to finish.` : `You are listening to ${name}. Tap the Spark to go on.`);
       roam.whoEl.textContent = name;
       roam.textEl.textContent = stop.text;
+      if (roam.skipBtn) roam.skipBtn.hidden = !sphereWalk || !!stop.closing;
+      roam.choicesEl.hidden = true;
+      roam.choicesEl.innerHTML = "";
+      if (stop.choices) {
+        roam.choicesEl.hidden = false;
+        for (const choice of stop.choices) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "spark-roam-choice";
+          b.textContent = choice.label;
+          b.addEventListener("click", () => choice.go({ advance, showIndex: (i) => show(i) }));
+          roam.choicesEl.appendChild(b);
+        }
+      }
+      if (stop.segmentId) markSphereSegment(stop.segmentId, "seen");
+      if (stop.closing && sphereWalk && !sphereWalkState().overviewSuggested) {
+        writeSphereWalkState({ overviewSuggested: true });
+      }
+      lastSpoke = !!stop.speak;
       roam.hintEl.textContent = stop.final
         ? "Tap me, and I'll go home."
         : i === 0
@@ -977,16 +1065,26 @@
       if (stop.anim === "hum" || stop.visual === "card") tone(432, 1.6);
       if (stop.speak) speak(companion, stop.text);
       else stopSpeaking();
+      if (stop.act) {
+        try { stop.act({ advance, showIndex: (i) => show(i) }); } catch { /* the segment stands */ }
+      }
     }
 
     function advance() {
       if (over) return;
-      if (stops[at] && stops[at].final) { end(); return; }
+      if (closingShown) { end(); return; }
+      const stop = stops[at];
+      if (stop && stop.cleanup) { try { stop.cleanup(); } catch { /* the page stands */ } }
+      if (stop && stop.actOnAdvance) { try { stop.actOnAdvance(); } catch { /* the page stands */ } }
+      if (stop && stop.final) { end(); return; }
       if (at + 1 < stops.length) show(at + 1);
       else end();
     }
 
     roam.figureBtn.addEventListener("click", advance);
+    if (sphereWalk && roam.skipBtn) {
+      roam.skipBtn.addEventListener("click", () => end("skip"));
+    }
     show(0);
     return { end };
   }
@@ -1083,6 +1181,334 @@
     });
   }
 
+  /* ============ THE SPHERE WALK (Part D, Dec 2, 2026) ============
+   * One walk on the runWalk engine, replacing the Sphere page's
+   * old four-stop tour, the retired Evolution film, and the
+   * retired guided intro card. The Spark moves the Sphere as it
+   * teaches — through the companion layer's frozen public trips
+   * (window.SphereGuideTrips) and the camera's public faces
+   * only. Segments are a versioned registry: each carries an
+   * id, its ask-names, the programme stage it landed in, and
+   * its run. The skip, rest, resume, and closing laws are
+   * stated over the registry, so a later stage adds a segment
+   * by registering it and nothing else changes.
+   * State is per segment, in the walk's own namespace —
+   * surface progress only, NEVER in the Whole Record. */
+
+  const SPHERE_WALK_KEY = "sof.spark.sphereWalk.v1";
+  const SPHERE_WALK_VERSION = 1;
+  const WALK_REST_FIRST_MS = 45000;  // then the Spark asks
+  const WALK_REST_SECOND_MS = 45000; // then it rests, in words
+  const OVERVIEW_SENTENCE =
+    "Ask me 'what can I do here' and I will bring up everything you can do with the Sphere and with me.";
+
+  function sphereWalkState() {
+    try {
+      const raw = JSON.parse(window.localStorage.getItem(SPHERE_WALK_KEY) || "null");
+      if (raw && raw.segments) {
+        return {
+          version: raw.version || SPHERE_WALK_VERSION,
+          segments: raw.segments || {},
+          overviewSuggested: !!raw.overviewSuggested,
+          updatedAt: raw.updatedAt || 0
+        };
+      }
+    } catch { /* the state rests */ }
+    return { version: SPHERE_WALK_VERSION, segments: {}, overviewSuggested: false, updatedAt: 0 };
+  }
+
+  function writeSphereWalkState(patch) {
+    try {
+      const state = { ...sphereWalkState(), ...patch, version: SPHERE_WALK_VERSION, updatedAt: Date.now() };
+      window.localStorage.setItem(SPHERE_WALK_KEY, JSON.stringify(state));
+      return state;
+    } catch { return sphereWalkState(); }
+  }
+
+  function markSphereSegment(id, status) {
+    if (!id) return;
+    const state = sphereWalkState();
+    const segments = { ...state.segments, [id]: status };
+    writeSphereWalkState({ segments });
+  }
+
+  function normalizeSegmentText(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[’‘]/g, "'")
+      .replace(/[^a-z0-9 ]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function sphereTrips() {
+    try { return window.SphereGuideTrips || null; } catch { return null; }
+  }
+  function sphereCamera() {
+    try { return window.LivingTimeSphereCamera || null; } catch { return null; }
+  }
+  function sphereRenderer() {
+    try { return window.LivingTimeSphereRenderer3d || null; } catch { return null; }
+  }
+
+  const SPHERE_SEGMENTS = [
+    {
+      id: "ring", name: "The Ring", aliases: ["the ring", "the year", "ring"], since: "part-d", core: true,
+      build(ctx) {
+        return {
+          anim: "travel", speak: true, segmentId: "ring", visual: "sphere", today: ctx.today,
+          text: `This is the Sphere — the whole Pattern Year standing in one ring: 13 Moons, 28 days each, and today lit among them. Watch — I will turn it once, slowly, and bring today back to face you.`,
+          act() {
+            try { if (sphereRenderer() && sphereRenderer().resetView) sphereRenderer().resetView(); } catch { /* the ring stands */ }
+            try { if (sphereCamera() && sphereCamera().setMode) sphereCamera().setMode("today", performance.now(), true); } catch { /* the ring stands */ }
+          }
+        };
+      }
+    },
+    {
+      id: "today", name: "Today", aliases: ["today", "where we are"], since: "part-d", core: true,
+      build(ctx) {
+        const t = ctx.today;
+        const line = t && t.moon != null
+          ? `Today stands in Moon ${t.moon} · Day ${t.day} — Pattern Day ${t.dayOfPatternYear}, read at local midnight.`
+          : `I read today at local midnight, the same here as everywhere in the house.`;
+        return {
+          anim: "point", speak: true, segmentId: "today", visual: "day", today: ctx.today,
+          text: `${line} And you can always come back to it: the guide bar's Today brings the Sphere home to this day. I will press it now, the way you would.`,
+          act() {
+            try { if (sphereTrips()) sphereTrips().goToday(); } catch { /* today stands */ }
+          }
+        };
+      }
+    },
+    {
+      id: "turning", name: "Turning It Yourself", aliases: ["turning", "moving it", "turning it yourself"], since: "part-d", core: true,
+      build(ctx) {
+        return {
+          anim: "point", segmentId: "turning",
+          text: `Now your hand: drag turns the Sphere, a pinch travels — to the centre, and nowhere else — and a tap opens a day. Try one drag now, and I will wait. Or tap me, and I will turn it once for you.`,
+          act(api) {
+            const el = document.querySelector("#sphere-container, .sphere-canvas-wrap");
+            if (!el || !api) return;
+            let down = null;
+            const pd = (e) => { down = { x: e.clientX, y: e.clientY }; };
+            const pm = (e) => {
+              if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 24) {
+                cleanup();
+                api.advance();
+              }
+            };
+            const cleanup = () => {
+              el.removeEventListener("pointerdown", pd, true);
+              el.removeEventListener("pointermove", pm, true);
+            };
+            el.addEventListener("pointerdown", pd, true);
+            el.addEventListener("pointermove", pm, true);
+            this._dragCleanup = cleanup;
+          },
+          cleanup() { if (this._dragCleanup) { this._dragCleanup(); this._dragCleanup = null; } },
+          actOnAdvance() {
+            try { if (sphereRenderer() && sphereRenderer().resetView) sphereRenderer().resetView(); } catch { /* the turn stands */ }
+          }
+        };
+      }
+    },
+    {
+      id: "centre", name: "The Centre and the Hearth", aliases: ["the centre", "the hearth", "centre", "center", "the center"], since: "part-d", core: true,
+      build(ctx) {
+        const cam = sphereCamera();
+        const canTravel = !!(cam && typeof cam.enterCentre === "function");
+        return {
+          anim: "travel", speak: true, segmentId: "centre",
+          visual: canTravel ? null : "sphere", today: ctx.today,
+          text: canTravel
+            ? `At the centre stands the Hearth — and the Hearth runs the Sphere. Pinch travel goes there, and nowhere else. Come with me: we travel to the centre now, and then back to the ring.`
+            : `At the centre stands the Hearth — and the Hearth runs the Sphere. The live instrument is resting just now, so I show you from what I hold: the Hearth at the middle, today's day lit on the ring.`,
+          act() {
+            if (!canTravel) return;
+            try { cam.enterCentre(performance.now(), true); this._atCentre = true; } catch { this._atCentre = false; }
+          },
+          cleanup() {
+            if (this._atCentre) {
+              try { if (sphereCamera() && sphereCamera().exitCentre) sphereCamera().exitCentre(performance.now(), true); } catch { /* the ring stands */ }
+              this._atCentre = false;
+            }
+          }
+        };
+      }
+    },
+    {
+      id: "day", name: "Opening a Day", aliases: ["opening a day", "the day", "open a day", "asking the day"], since: "part-d + stage-1", core: true,
+      build(ctx) {
+        return {
+          anim: "kindle", speak: true, segmentId: "day",
+          text: `A tap opens a day as its own place — its telling, its notes, its signs. I will open today now, the way you would. And the opened day can be asked: say "what happened here", and I answer only from what you have kept — your signs, your notes, your witnessed days. Nothing kept, and I will say so plainly.`,
+          act() {
+            try {
+              const trips = sphereTrips();
+              if (trips) { trips.goToday(); trips.openSelectedDay(); }
+            } catch { /* the day stands */ }
+          },
+          cleanup() {
+            try { if (sphereTrips()) sphereTrips().goToday(); } catch { /* the ring stands */ }
+          }
+        };
+      }
+    },
+    {
+      id: "years", name: "The Years and the Same Day", aliases: ["the years", "the same day", "years"], since: "part-d", core: true,
+      build(ctx) {
+        return {
+          anim: "travel", segmentId: "years",
+          text: `The years stand around the one centre — and a line joins a day to the same day in other years, so you can stand in this day and see it across time. I will set the Years way of looking, and then bring us back to today.`,
+          act() {
+            try { if (sphereTrips()) sphereTrips().goWholeYear(); } catch { /* the years stand */ }
+            try { if (sphereCamera() && sphereCamera().setMode) sphereCamera().setMode("years", performance.now(), true); } catch { /* the years stand */ }
+          },
+          cleanup() {
+            try { if (sphereCamera() && sphereCamera().setMode) sphereCamera().setMode("today", performance.now(), true); } catch { /* today stands */ }
+            try { if (sphereTrips()) sphereTrips().goToday(); } catch { /* today stands */ }
+          }
+        };
+      }
+    },
+    {
+      id: "doors", name: "The Doors and the Ask", aliases: ["the doors", "asking", "help", "the ask"], since: "part-d", core: true,
+      build(ctx) {
+        return {
+          anim: "point", segmentId: "doors", target: ".sphere-guide-bar",
+          text: `Around the Sphere stand its doors: the Calendar Atlas, the Living Planner, and the guide bar we have been using. And one door matters most: ask me, in plain words, for anything — including any part of this walk, by its name.`
+        };
+      }
+    },
+    {
+      /* The history, as a segment — never in the first-visit
+       * path, reached only by asking for it by name. Its content
+       * is the retired opening's staged form, keeper-paced. */
+      id: "history", name: "How It Grew", aliases: ["how it grew", "the story", "how the sphere grew", "the history"], since: "part-d", core: false,
+      build(ctx) {
+        return {
+          anim: "breathe", segmentId: "history",
+          text: `How it grew: first the year lay flat — thirteen Moons of twenty-eight days — then it stood up in a ring, and then the Spark came. I will stand the telling beside us, at your pace: step through it with its own Next, and close it when you are done.`,
+          act() {
+            const open = () => {
+              try { if (window.SphereEvolutionOpening) window.SphereEvolutionOpening.openStaged(); } catch { /* the telling rests */ }
+            };
+            if (window.SphereEvolutionOpening) open();
+            else if (typeof window.__sofLoadSphereHistory === "function") window.__sofLoadSphereHistory().then(open);
+          },
+          cleanup() {
+            try { if (window.SphereEvolutionOpening) window.SphereEvolutionOpening.close(); } catch { /* the telling rests */ }
+          }
+        };
+      }
+    }
+  ];
+
+  const SPHERE_SEGMENT_BY_ID = Object.fromEntries(SPHERE_SEGMENTS.map((s) => [s.id, s]));
+
+  function matchSphereSegment(text) {
+    const t = " " + normalizeSegmentText(text) + " ";
+    for (const seg of SPHERE_SEGMENTS) {
+      for (const alias of [seg.name, ...seg.aliases]) {
+        const a = " " + normalizeSegmentText(alias) + " ";
+        if (t.includes(a)) return seg;
+      }
+    }
+    return null;
+  }
+
+  function sphereSegmentUnseen(ids) {
+    const state = sphereWalkState();
+    return ids.filter((id) => state.segments[id] !== "seen")
+      .map((id) => SPHERE_SEGMENT_BY_ID[id])
+      .filter(Boolean);
+  }
+
+  /* The skip line, exact form (design §11): it names the
+   * unseen segments by their ask-names, names the way back,
+   * and carries the overview sentence ONCE — the state marks
+   * it suggested as the line is shown, here and at the
+   * closing beat alike, and it is never repeated. */
+  function sphereSkipLine(unseenSegs, state) {
+    const st = state || sphereWalkState();
+    const overview = st.overviewSuggested ? "" : " " + OVERVIEW_SENTENCE;
+    if (!unseenSegs.length) {
+      return `We will stop there — and every part of the walk has been seen.${overview}`;
+    }
+    const names = unseenSegs.map((s) => s.name).join(", and ");
+    return `We will stop there. Still to see, whenever you like: ${names}. Ask me by name — say "show me ${unseenSegs[0].name}" — and I will walk just that part with you.${overview}`;
+  }
+
+  const SPHERE_REST_LINE =
+    "I will rest. What is left stands whenever you ask for it by name.";
+
+  function sphereClosingLine(state) {
+    const st = state || sphereWalkState();
+    const overview = st.overviewSuggested
+      ? ""
+      : ` And if you ever want the full picture, ask me "what can I do here" and I will bring up everything you can do with the Sphere and with me, and put it away again when you ask.`;
+    return `That is the whole walk. Any part of it comes back when you ask for it by name.${overview}`;
+  }
+
+  function sphereWalkStops(ctx, ids) {
+    const wanted = ids || SPHERE_SEGMENTS.filter((s) => s.core).map((s) => s.id);
+    return wanted.map((id) => SPHERE_SEGMENT_BY_ID[id].build(ctx));
+  }
+
+  /* A keeper-started walk on the Sphere page. A partial walk
+   * opens with the resume prompt, in words, inside the walk
+   * itself — never raised unasked on a visit. */
+  async function runSphereWalk(record, segmentIds) {
+    await ensureCalendar();
+    await ensureVoice();
+    const companion = Core.generate(record.seed);
+    if (!companion) return;
+    const today = todayCoordinate();
+    const ctx = { today };
+    const single = Array.isArray(segmentIds) && segmentIds.length === 1;
+    const ids = segmentIds || SPHERE_SEGMENTS.filter((s) => s.core).map((s) => s.id);
+    const stops = sphereWalkStops(ctx, ids);
+    if (!single) {
+      stops.push({
+        anim: "breathe", final: true, closing: true,
+        text: sphereClosingLine()
+      });
+      const state = sphereWalkState();
+      const started = ids.some((id) => state.segments[id]);
+      const unseen = sphereSegmentUnseen(ids);
+      if (started && unseen.length && unseen.length < ids.length) {
+        stops.unshift({
+          anim: "point", resumePrompt: true,
+          text: `We left the walk with parts unseen: ${unseen.map((s) => s.name).join(", and ")}. Start there, or from the top?`,
+          choices: [
+            { label: "Start there", go: (api) => api.showIndex(1 + ids.indexOf(unseen[0].id)) },
+            { label: "From the top", go: (api) => api.showIndex(1) }
+          ]
+        });
+      }
+    } else {
+      stops.push({
+        anim: "breathe", final: true, closing: true,
+        text: "That is that part. The rest stands whenever you ask."
+      });
+    }
+    runWalk({
+      record, companion, stops,
+      sphereWalk: { ids },
+      onEnd: () => writeTourMark("living-time-sphere.html", { seen: Date.now() })
+    });
+  }
+
+  /* One segment alone, by name — the Ask's road into the walk. */
+  async function startSphereSegment(id) {
+    if (document.querySelector(".spark-roam.is-tour")) return;
+    const record = readRecord();
+    if (!record) { bringMeeting(); return; }
+    if (!(await yieldToMeeting())) return;
+    await runSphereWalk(record, [id]);
+  }
+
   /* ============ THE PAGE TOURS ============
    * One short tour per room, written for that room: what the
    * Spark does THERE. A stop may name a target on the page —
@@ -1108,16 +1534,6 @@
         text: `And I grow — stage by stage along a long path grown from my seed, shaped by how you and I spend our days. What I wear, I wear everywhere.` },
       { anim: "speak", final: true,
         text: `That is my home. The Tour button, down in the corner, walks it with you again whenever you like.` }
-    ],
-    "living-time-sphere.html": (ctx) => [
-      { anim: "travel", speak: true, target: "#sphereHeroTitle",
-        text: `This is the Sphere — the whole Pattern Year standing in one ring, every day in its place. I stand in this room with you.` },
-      { anim: "point", target: "#sphere-mode-today",
-        text: `These are its ways of looking: Today, the Passage, the Years, the Pattern. Turn it, open a day — the Sphere answers.` },
-      { anim: "kindle",
-        text: dayLine(ctx.today) + ` The day we are standing in is the lit one.` },
-      { anim: "breathe", final: true,
-        text: `This is the centre of the house. Everything else I do is counted from the days standing here.` }
     ],
     "garden.html": (ctx) => [
       { anim: "breathe", speak: true, target: "#garden-beds-title",
@@ -1244,6 +1660,7 @@
   }
 
   function stopsFor(page, ctx) {
+    if (page === "living-time-sphere.html") return sphereWalkStops(ctx);
     if (PAGE_TOURS[page]) return PAGE_TOURS[page](ctx);
     return fallbackStops(ctx);
   }
@@ -1268,6 +1685,7 @@
   }
 
   async function runPageTour(record, page) {
+    if (page === "living-time-sphere.html") { await runSphereWalk(record); return; }
     await ensureCalendar();
     await ensureVoice();
     const companion = Core.generate(record.seed);
@@ -2268,6 +2686,17 @@
       };
       const tour = readTour();
       if (tour) addTourChoices(add, tour);
+      /* The walk's roads: a named segment runs alone, and the
+       * picker names the unseen parts as tappable words. */
+      if (extra && extra.walkSegment) {
+        const segId = extra.walkSegment;
+        add("Walk that part with me", () => { end(); startSphereSegment(segId); }, true);
+      }
+      if (extra && extra.walkPicker) {
+        for (const seg of SPHERE_SEGMENTS) {
+          add(seg.name, () => { end(); startSphereSegment(seg.id); });
+        }
+      }
       /* The road back: while the keeper stands on a page a
        * journey brought them to, the way home stands as one
        * gold tap. A walking journey speaks for itself, so
@@ -2364,6 +2793,36 @@
       const { world, leanState } = await collectWorld(record, companion);
       if (over) return;
       let a = null;
+      /* The Sphere walk, by name (Part D): asking for a part
+       * of the walk runs that segment alone; asking for the
+       * walk or what was missed names the unseen parts as
+       * tappable words; a walk-shaped name that matches
+       * nothing gets the honest answer, with the segment
+       * names offered as the nearest roads. Only on the
+       * Sphere page, where the walk lives. */
+      if (typed && !a && pageKey() === "living-time-sphere.html") {
+        const norm = normalizeSegmentText(question);
+        const coreIds = SPHERE_SEGMENTS.filter((x) => x.core).map((x) => x.id);
+        if (/^(what did i miss|show me the walk|show me the tour|the walk|the tour|walk me through)/.test(norm) ||
+            norm === "what did i miss") {
+          const unseen = sphereSegmentUnseen(coreIds);
+          a = unseen.length
+            ? { text: `${unseen.length === coreIds.length ? "The whole walk stands unseen" : "Parts of the walk stand unseen"}: ${unseen.map((x) => x.name).join(", and ")}. Tap one, or name any part, and I will walk it with you.`, walkPicker: true }
+            : { text: "You have seen the whole walk. Name any part — " + SPHERE_SEGMENTS.filter((x) => x.core).map((x) => x.name).join(", ") + " — and I will walk it with you again.", walkPicker: true };
+        } else {
+          const seg = matchSphereSegment(question);
+          const showVerb = /\b(show|walk|take|open|see|again|part|segment|tour)\b/.test(norm) ||
+            SPHERE_SEGMENTS.some((x) => [x.name, ...x.aliases].some((al) => norm === normalizeSegmentText(al)));
+          if (seg && showVerb) {
+            a = { text: `${seg.name} — I will walk just that part with you.`, walkSegment: seg.id };
+          } else if (/^(show me|walk me|take me|the part about)/.test(norm)) {
+            a = {
+              text: `I don't know a part of the walk by that name. The parts are: ${SPHERE_SEGMENTS.map((x) => x.name).join(", ")}. Name one, and I will walk it with you.`,
+              unknown: true, walkPicker: true
+            };
+          }
+        }
+      }
       const typed = typeof question === "string" && !(Answers && Answers.QUESTIONS.some((q) => q.id === question));
       let wf = null;
       /* The acting claim stands before every answering
@@ -2639,6 +3098,20 @@
   }
 
   window.SparkIntro = { start: startQuickTour, startPageTour, offerIntroTour, ask: startAsk, attend, dismissAttend };
+  window.SparkSphereWalk = Object.freeze({
+    KEY: SPHERE_WALK_KEY,
+    VERSION: SPHERE_WALK_VERSION,
+    SEGMENTS: SPHERE_SEGMENTS.map((s) => Object.freeze({
+      id: s.id, name: s.name, aliases: Object.freeze([...s.aliases]), since: s.since, core: s.core
+    })),
+    matchSegment: matchSphereSegment,
+    state: sphereWalkState,
+    skipLine: sphereSkipLine,
+    closingLine: sphereClosingLine,
+    startSegment: startSphereSegment,
+    OVERVIEW_SENTENCE,
+    REST_LINE: SPHERE_REST_LINE
+  });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", boot);
