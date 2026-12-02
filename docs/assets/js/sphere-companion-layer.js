@@ -949,6 +949,39 @@
     document.head.appendChild(s);
   })();
 
+  // The Answering Sphere (Sphere Evolution Programme, Stage 1,
+  // Dec 2, 2026; Aaron: "Work on all of this", and the fence
+  // go-ahead in his own words the same day): touch a day, ask
+  // what happened here, and the Sphere answers from the
+  // keeper's real record only — signs, day notes, the day's
+  // witness mark, and repeats as counts and dates, never
+  // verdicts, never a fabricated memory. The mouth is a pure
+  // core (sphere-answering-core.js) built to the fail-proofed
+  // design, P1-1 to P1-6: it converts no date and knows no
+  // boundary mode; the layer reads the opened day only from
+  // the Canonical Living State the Sphere itself is showing.
+  // Loaded the same way as the sign markers — a stylesheet
+  // and scripts, nothing else in this layer changes. The
+  // module writes no record and no storage.
+  (() => {
+    if (document.querySelector("script[data-sphere-answering]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-answering.css?v=20261202-1";
+    css.setAttribute("data-sphere-answering", "");
+    document.head.appendChild(css);
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-answering-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-answering", "");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-answering.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-answering", "");
+    document.head.appendChild(s);
+  })();
+
   // The kept Oracle readings on their days (Dec 1, 2026;
   // Aaron: "The Spark should remember it, so the Sphere should
   // remember it too"): a small silver marker stands on the
