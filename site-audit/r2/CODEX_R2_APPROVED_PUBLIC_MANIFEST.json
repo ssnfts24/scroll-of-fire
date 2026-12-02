@@ -4240,6 +4240,18 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/media/codex-vision-trailer-v3-poster.webp",
+      "sha256": "c6fc37f82f8616a5d94510bb827102f29b669bc53d5ef3d25d9e8158839305ef",
+      "publicUrl": "https://codexofreality.org/assets/media/codex-vision-trailer-v3-poster.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/media/codex-vision-trailer-v3.mp4",
+      "sha256": "a73422bde45027e0d95324aa9b7b4d4135f92cd216030e02aa539ca27ffcf2e9",
+      "publicUrl": "https://codexofreality.org/assets/media/codex-vision-trailer-v3.mp4",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/media/covenant-caravan-explainer-poster.webp",
       "sha256": "3bbf04757286433dde9747787476ff62fd28726136bfec1f700847beaeb2f3e1",
       "publicUrl": "https://codexofreality.org/assets/media/covenant-caravan-explainer-poster.webp",
@@ -5261,13 +5273,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "b7bac7a80bdb794373f486b7de80fbdcf90fd64470b56d89eeeef78d6643880e",
+      "sha256": "0905c7a6a2d36dcc724e7322ff404cfced711c971657aa49214b111f65f21b15",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "38c44c4a34318727249051bc554a307914996a629f92e26221bfd7afacd8879d",
+      "sha256": "210d3694f2d4cdc1c6108b00ba2fbabe39948c41023358d79df025a6511f5996",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -5339,7 +5351,7 @@
     },
     {
       "path": "docs/codex-white-paper.html",
-      "sha256": "4e57be17a4a4146a07c599c63c46741031c2982793ec5048e0fe28c76e43300d",
+      "sha256": "c548c5865dd3537c6cd1b8ed262469f59659f23914c1fff45a72206e14f6b447",
       "publicUrl": "https://codexofreality.org/codex-white-paper.html",
       "status": "operational"
     },
@@ -5399,7 +5411,7 @@
     },
     {
       "path": "docs/episodes.html",
-      "sha256": "6ee989b7a72569a6871c159115230a19a21fe97abef12e713244e84f991c919b",
+      "sha256": "1357315efc6b0406f7f9e06a826ca4229f70b76409e4c68add91ede0a086d399",
       "publicUrl": "https://codexofreality.org/episodes.html",
       "status": "operational"
     },
