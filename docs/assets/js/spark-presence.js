@@ -3595,6 +3595,22 @@
     const growth = Core.growthEventFor({ record, companion });
     record = Core.markStageSeen(record, growth.stage.index);
     writeRecord(record);
+    /* The Ember purse (Build 1, Dec 1, 2026): the visit just
+     * written is the day's first touch when it is new, and the
+     * record's other kept acts — closed days, sealed practices,
+     * garden Witness acts — pay the same way. The ledger sync
+     * derives the events from the kept acts themselves, so the
+     * same act can never be paid twice, here or anywhere. The
+     * purse never blocks the visit: any failure leaves the day
+     * exactly as it stood. */
+    try {
+      const Whole = window.SparkWholeRecord;
+      if (Whole && typeof Whole.syncEmberLedger === "function" &&
+          typeof Whole.gatherEmberActs === "function") {
+        const acts = await Whole.gatherEmberActs(window, record);
+        Whole.syncEmberLedger(window.localStorage, Core, acts);
+      }
+    } catch { /* the purse rests; the visit stands */ }
     if (growth.grew) growthChimeWaiting = true;
     /* On its own home page the Spark is already centre stage. */
     if (pageKey() !== "companions.html") {

@@ -454,6 +454,19 @@
     });
     record = await sensePractice(record);
     writeRecord(record);
+    /* The Ember purse (Build 1, Dec 1, 2026): the visit just
+     * written, and the record's other kept acts, pay into the
+     * Whole Record's ledger — derived from the kept acts, so
+     * an act is paid once, ever. The purse never blocks the
+     * meeting: any failure leaves the day as it stood. */
+    try {
+      const Whole = window.SparkWholeRecord;
+      if (Whole && typeof Whole.syncEmberLedger === "function" &&
+          typeof Whole.gatherEmberActs === "function") {
+        const acts = await Whole.gatherEmberActs(window, record);
+        Whole.syncEmberLedger(window.localStorage, Core, acts);
+      }
+    } catch { /* the purse rests; the meeting stands */ }
 
     const companion = Core.generate(record.seed);
     const stage = Core.stageOf(record, companion);

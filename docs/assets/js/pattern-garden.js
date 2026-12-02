@@ -1752,6 +1752,27 @@
                 );
                 if (ok) {
                   notifyRecordsChanged({ source: "pattern-garden", kind: "witness" });
+                  /* The Ember purse (Build 1, Dec 1, 2026): this
+                   * Witness act is the garden's record-kept
+                   * tending act, and it pays +1 (first 3 paid per
+                   * Pattern day) into the Whole Record's ledger —
+                   * derived from the garden-witness records
+                   * themselves, so it is paid once, ever, and
+                   * never for a page view. */
+                  try {
+                    const Whole = globalThis.SparkWholeRecord;
+                    const Core = globalThis.SparkCompanion;
+                    if (Whole && Core && typeof Whole.syncEmberLedger === "function" &&
+                        typeof Whole.gatherEmberActs === "function") {
+                      let sparkRecord = null;
+                      try {
+                        const raw = globalThis.localStorage.getItem(Core.STORAGE_KEY);
+                        sparkRecord = raw ? JSON.parse(raw) : null;
+                      } catch { sparkRecord = null; }
+                      const acts = await Whole.gatherEmberActs(globalThis, sparkRecord);
+                      Whole.syncEmberLedger(globalThis.localStorage, Core, acts);
+                    }
+                  } catch { /* the purse rests; the witness stands */ }
                   await loadRecords();
                   render();
                   setStatus("Today is kept. What grows here grows on kept days.");
