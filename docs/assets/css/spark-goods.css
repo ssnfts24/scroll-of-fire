@@ -98,3 +98,13 @@
   line-height: 1.4; color: #d8dee9; }
 #what-you-have .owned-card-state { margin: 6px 0 2px; font-weight: 600; }
 #what-you-have .owned-card-put { margin-top: 6px; }
+
+/* Shop pictures + styling pass — Dec 1, 2026: the What-you-have
+   shelf's pictures take the shop's one frame (gold edge, deep
+   ground), matching shop.css so the shelf and the shop read as
+   one family. Display only; the record and its rendering of what
+   a keeper owns are untouched. */
+#what-you-have .owned-card-art{
+  border:1px solid rgba(243,201,122,.45);
+  background:radial-gradient(120% 120% at 50% 30%, #0d1420 0%, #05070d 78%);
+}
