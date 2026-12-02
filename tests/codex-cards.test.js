@@ -5,7 +5,8 @@
  * 2026; design: codex-card-system-design-2026-11-25.md).
  *
  * These tests pin the slice's promises:
- *   - the registry is complete (27 designs: 13 Moons, 8 Words, 6 Kinds)
+ *   - the registry is complete (40 designs: 13 Moons, 8 Words, 6 Kinds,
+ *     13 Lands — the Lands added by the mechanics-best pass, Dec 1, 2026)
  *     and every card carries the game's full field contract;
  *   - every value is grounded in the record — Moon frequencies and
  *     names from PatternCalendarData itself, Kind data from the
@@ -16,9 +17,10 @@
  *   - every triad the harmony table names actually closes, and
  *     harmony keys are symmetric;
  *   - Moon-window logic against the calendar's own fixtures;
- *   - the collection store: one copy per design, unique instance ids,
- *     lineage head-hash changing on a recorded transfer and on
- *     nothing else, tombstones, never-trade classes refused;
+ *   - the collection store: season copies (a design re-found in a new
+ *     season mints a new copy; the same season never duplicates),
+ *     unique instance ids, lineage head-hash changing on a recorded
+ *     transfer and on nothing else, tombstones, never-trade classes refused;
  *   - the First Card deriving deterministically from a Spark record
  *     fixture, carrying its never-trade class;
  *   - the match foundation: same code → same initial state; a
@@ -82,16 +84,16 @@ function shimStorage() {
 
 /* ------------------------- registry completeness ------------------------- */
 
-test("registry: 27 designs — 13 Moons, 8 Words, 6 Kinds, unique ids", () => {
-  assert.equal(Cards.REGISTRY.length, 27);
-  const bySet = { moons: 0, words: 0, kinds: 0 };
+test("registry: 40 designs — 13 Moons, 8 Words, 6 Kinds, 13 Lands, unique ids", () => {
+  assert.equal(Cards.REGISTRY.length, 40);
+  const bySet = { moons: 0, words: 0, kinds: 0, lands: 0 };
   const ids = new Set();
   for (const card of Cards.REGISTRY) {
     bySet[card.set] += 1;
     assert.ok(!ids.has(card.id), "duplicate id " + card.id);
     ids.add(card.id);
   }
-  assert.deepEqual(bySet, { moons: 13, words: 8, kinds: 6 });
+  assert.deepEqual(bySet, { moons: 13, words: 8, kinds: 6, lands: 13 });
 });
 
 test("registry: every card carries the full game field contract", () => {
@@ -134,6 +136,37 @@ test("grounding: Kind cards equal the companion core's KINDS", () => {
     assert.equal(card.kind.temperament, kind.temperament);
     assert.equal(card.kind.line, kind.line);
     assert.deepEqual([...card.art.hueRange], [...kind.hues]);
+  }
+});
+
+test("grounding: Land cards equal the world-lands register, value for value", () => {
+  const WorldLands = loadModule("docs/assets/js/world-lands.js");
+  const register = new Map(WorldLands.lands.map((l) => [l.id, l]));
+  assert.equal(register.size, 13);
+  // The paper's home-Moon table (improved design §2): each land's
+  // character read against its home Moon's essence.
+  const HOME_MOON = {
+    "gate": 1, "desk": 2, "word-hoard": 3, "registry": 4, "practice-yard": 5,
+    "proving-grounds": 6, "wheel": 7, "sound-observatory": 8, "clearing": 9,
+    "roundhouse": 10, "lore-halls": 11, "garden": 12, "high-library": 13
+  };
+  const VOICE = new Set(["proving-grounds", "wheel", "roundhouse", "garden", "high-library"]);
+  for (const card of Cards.REGISTRY.filter((c) => c.set === "lands")) {
+    const rec = register.get(card.land.id);
+    assert.ok(rec, card.id + " stands in the register");
+    assert.equal(card.name, rec.name, card.id + " name");
+    assert.equal(card.essence, rec.character, card.id + " character");
+    assert.equal(card.home.page, rec.door, card.id + " door");
+    assert.equal(card.land.color, rec.color, card.id + " colour");
+    assert.equal(card.moonAffinity[0], HOME_MOON[card.land.id], card.id + " home Moon");
+    const moon = Cards.cardById("moon-" + String(HOME_MOON[card.land.id]).padStart(2, "0"));
+    assert.equal(card.element, moon.element, card.id + " element is its Moon's");
+    assert.equal(card.hum.hz, moon.hum.hz, card.id + " hum is its Moon's");
+    assert.equal(card.hum.derivedFrom, moon.id, card.id + " hum derivation");
+    const expectRes = VOICE.has(card.land.id) ? moon.resonance : Math.max(moon.resonance - 1, 0);
+    assert.equal(card.resonance, expectRes, card.id + " resonance by the Voice/Ground rule");
+    assert.equal(card.gameRole, VOICE.has(card.land.id) ? "voice" : "ground", card.id + " role");
+    assert.equal(card.voiceFor, VOICE.has(card.land.id) ? HOME_MOON[card.land.id] : null, card.id + " voiceFor");
   }
 });
 
@@ -187,12 +220,21 @@ test("resonance: the paper's hand-computed pins hold", () => {
 
 test("harmony: every triad the table names actually closes; false triads do not", () => {
   const triads = Cards.namedTriads();
-  assert.equal(triads.length, 9); // 8 home Words; Davar's Aether Moon kindreds with two Kinds
+  // 9 Word triads (8 home Words; Davar's Aether Moon kindreds with
+  // two Kinds) + 7 Voice triads — the five Word-less Moons seated by
+  // their Voice lands (mechanics-best pass, Dec 1, 2026).
+  assert.equal(triads.length, 16);
   for (const t of triads) {
     assert.ok(Cards.triadCloses(t.moon, t.word, t.kind), JSON.stringify(t));
   }
   assert.equal(Cards.triadCloses("moon-01", "word-or", "kind-water"), false);
   assert.equal(Cards.triadCloses("moon-08", "word-enosh", "kind-fire"), false);
+  // A Ground land can never sit in the Word's seat; a Voice land
+  // speaks only for its own Moon.
+  assert.equal(Cards.triadCloses("moon-06", "land-clearing", "kind-fire"), false, "a Ground land is not a voice");
+  assert.equal(Cards.triadCloses("moon-07", "land-garden", "kind-light"), false, "the Garden's voice belongs to Moon 12");
+  assert.equal(Cards.seatForMoon(6), "land-proving-grounds");
+  assert.equal(Cards.seatForMoon(1), "word-or");
 });
 
 test("harmony: keys are symmetric across the whole registry", () => {
@@ -224,7 +266,7 @@ test("windows: Moon-window logic against the calendar's own fixtures", () => {
 
 /* ------------------------- the collection store ------------------------- */
 
-test("store: one copy per design, unique instance ids, lineage at the find", () => {
+test("store: season copies — the same season never duplicates, a new season mints", () => {
   const store = Cards.createStore(shimStorage(), "testkeeper");
   const a = store.collect("moon-08", { patternDay: 217, moon: 8, via: "witness-day" });
   assert.ok(a && a.state === "held");
@@ -232,18 +274,48 @@ test("store: one copy per design, unique instance ids, lineage at the find", () 
   assert.equal(a.lineage.found.via, "witness-day");
   assert.deepEqual([...a.lineage.keepers], ["the-keeper"]);
   const again = store.collect("moon-08", { patternDay: 218, moon: 8, via: "witness-day" });
-  assert.equal(again.instanceId, a.instanceId, "a repeat find returns the same copy — never a duplicate");
+  assert.equal(again.instanceId, a.instanceId, "with no season spoken, a repeat find returns the same copy");
   assert.equal(store.heldCopies().length, 1);
+
+  // Seasons (improved design §4): a find stamped with a season the
+  // keeper does not hold mints a new copy; the same season returns
+  // the season's own copy.
+  const y1 = store.collect("moon-02", { patternDay: 30, moon: 2, via: "witness-day", cycle: "y1m2" });
+  const y1again = store.collect("moon-02", { patternDay: 31, moon: 2, via: "witness-day", cycle: "y1m2" });
+  assert.equal(y1again.instanceId, y1.instanceId, "the same season returns its own copy");
+  assert.equal(store.canCollect("moon-02", "y1m2"), false);
+  assert.equal(store.canCollect("moon-02", "y2m2"), true);
+  const y2 = store.collect("moon-02", { patternDay: 394, moon: 2, via: "witness-day", cycle: "y2m2" });
+  assert.notEqual(y2.instanceId, y1.instanceId, "a new season mints a new copy");
+  assert.equal(y2.lineage.found.cycle, "y2m2");
+  assert.equal(store.copiesFor("moon-02").length, 2);
+  assert.equal(store.heldCopies().filter((c) => c.designId === "moon-02").length, 2);
+
+  // Earned-only designs never duplicate, whatever the season.
+  const k1 = store.collect("kind-fire", { patternDay: 40, moon: 3, via: "earn", cycle: "y1" });
+  const k2 = store.collect("kind-fire", { patternDay: 404, moon: 3, via: "earn", cycle: "y2" });
+  assert.equal(k2.instanceId, k1.instanceId, "an earned-only Kind stands in one copy, ever");
+  assert.equal(store.canCollect("kind-fire", "y3"), false);
+
+  // A season's copy, once parted with, is not silently re-minted by
+  // a repeat find in that same season — the tombstone stands.
+  store.recordTransfer(y1.instanceId, "another-keeper");
+  const remint = store.collect("moon-02", { patternDay: 32, moon: 2, via: "witness-day", cycle: "y1m2" });
+  assert.equal(remint.instanceId, y1.instanceId, "the parted season copy is returned as its tombstone, not re-minted");
+  assert.equal(remint.state, "traded-away");
+  assert.equal(store.copiesFor("moon-02").length, 2, "no third copy appeared");
 
   const ids = new Set([a.instanceId]);
   for (const card of Cards.REGISTRY) {
     if (card.id === "moon-08") continue; // already held — the same copy comes back
     const copy = store.collect(card.id, { patternDay: 220, moon: 8, via: card.home.act });
-    assert.ok(!ids.has(copy.instanceId), "instance id unique: " + copy.instanceId);
+    assert.ok(copy, card.id + " collects");
+    if (ids.has(copy.instanceId)) continue; // moon-02 / kind-fire already held above
     ids.add(copy.instanceId);
   }
-  assert.equal(ids.size, 27);
-  assert.equal(store.heldCopies().length, 27);
+  assert.equal(ids.size, 40);
+  assert.equal(store.heldCopies().length, 40,
+    "every design held once over — moon-02's year-1 copy rests as a tombstone, its year-2 copy held");
 });
 
 test("store: a recorded transfer extends the chain, changes the head-hash, tombstones the copy", () => {
@@ -347,7 +419,7 @@ test("match: same code + same collections → identical state and hash on both s
 
 test("match: a scripted move sequence lands on the same hash on both sides; a mismatched hash refuses the move", () => {
   const collA = Cards.REGISTRY.slice(0, 14).map((c) => c.id);
-  const collB = Cards.REGISTRY.slice(13).map((c) => c.id);
+  const collB = Cards.REGISTRY.slice(13, 33).map((c) => c.id);
   const code = Cards.makeMatchCode(777);
   let a = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   let b = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
@@ -419,7 +491,7 @@ test("match v2: the Moon turns every fourth round — rotation and announcement 
 test("match v2: the shared sky shifts identically on both sides as cards sound into it", () => {
   const code = Cards.makeMatchCode(31337);
   const collA = Cards.REGISTRY.slice(0, 14).map((c) => c.id);
-  const collB = Cards.REGISTRY.slice(13).map((c) => c.id);
+  const collB = Cards.REGISTRY.slice(13, 33).map((c) => c.id);
   let a = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   let b = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   assert.deepEqual(a.skyStream, b.skyStream, "the sky's refill stream derives from the match seed");
@@ -444,7 +516,7 @@ test("match v2: the shared sky shifts identically on both sides as cards sound i
 test("match v2: dissonance hangs in the sky and is gathered by its re-tune — banked, capped, sky refilled", () => {
   const code = Cards.makeMatchCode(777);
   const collA = Cards.REGISTRY.slice(0, 14).map((c) => c.id);
-  const collB = Cards.REGISTRY.slice(13).map((c) => c.id);
+  const collB = Cards.REGISTRY.slice(13, 33).map((c) => c.id);
   let s = Cards.deriveMatch(code, collA, collB, { a: "water", b: "light" });
   // Play honestly until some card dims into the sky (deterministic).
   let guard = 0;
