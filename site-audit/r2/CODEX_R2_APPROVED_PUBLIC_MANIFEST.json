@@ -71,7 +71,7 @@
     },
     {
       "path": "docs/assets/css/alignment-ledger.css",
-      "sha256": "1f28727e42f0c958eebe5326ff4d24f28dfe6cfeb64046821b3976361c529079",
+      "sha256": "323734629d07d599665f7cf69b6f2054d119c42dd5844f8c9e8b85c412bc4117",
       "publicUrl": "https://codexofreality.org/assets/css/alignment-ledger.css",
       "status": "operational"
     },
@@ -137,7 +137,7 @@
     },
     {
       "path": "docs/assets/css/codex.css",
-      "sha256": "0ef618378c89ce632e2afba09b7904a1b7b98036e6a274355c4bde61dbcf5129",
+      "sha256": "7a7c4b17cf6d422017e044623b8603811812265fc2ef1f35e7a324534b240cf7",
       "publicUrl": "https://codexofreality.org/assets/css/codex.css",
       "status": "operational"
     },
@@ -407,7 +407,7 @@
     },
     {
       "path": "docs/assets/css/shop.css",
-      "sha256": "7f5a67259aedbeb69e48316dbb6afe7059148aa30700f7ed88c83f595d9f670f",
+      "sha256": "198d180f7a0fa710ad994c4c1b05ad9e0b552a9890b946999a2e6680506313f8",
       "publicUrl": "https://codexofreality.org/assets/css/shop.css",
       "status": "operational"
     },
@@ -425,7 +425,7 @@
     },
     {
       "path": "docs/assets/css/site-mobile.css",
-      "sha256": "e5d83cfb07892374bc928d9c8ef7b8c30447875de410ebb31f5c4b89e12d80f5",
+      "sha256": "82083d693792f0d98c9a39620ede888b0e0301ac6778513bf54b41c6e8ada2f5",
       "publicUrl": "https://codexofreality.org/assets/css/site-mobile.css",
       "status": "operational"
     },
@@ -653,7 +653,7 @@
     },
     {
       "path": "docs/assets/css/theory.css",
-      "sha256": "5e5c94ae7ab1cb01795d10751a288506e2cb564c137c89e97e11c5b25efb91af",
+      "sha256": "e45f7162f6cfe95b7871fc6ee725723ca05e1ff8275c36911b9ec1a92f569cb4",
       "publicUrl": "https://codexofreality.org/assets/css/theory.css",
       "status": "operational"
     },
@@ -5351,7 +5351,7 @@
     },
     {
       "path": "docs/codex-white-paper.html",
-      "sha256": "c548c5865dd3537c6cd1b8ed262469f59659f23914c1fff45a72206e14f6b447",
+      "sha256": "5c86e78697b88597ccf0679a0cdf964e961e755501069d6903f868099d467c93",
       "publicUrl": "https://codexofreality.org/codex-white-paper.html",
       "status": "operational"
     },
@@ -7007,7 +7007,7 @@
     },
     {
       "path": "docs/scroll/assets/library.css",
-      "sha256": "94716e5a9d1a0a5041e8c5b68ffd767b1a1683d07541c4f40c2a5de282eb3d1d",
+      "sha256": "00f806d894a37b117d3be4f662295fe572f563776854f0cb83a47fddce4216cc",
       "publicUrl": "https://codexofreality.org/scroll/assets/library.css",
       "status": "operational"
     },
