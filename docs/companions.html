@@ -55,6 +55,7 @@
   <script defer src="assets/js/spark-evolution-path.js?v=20261126-1"></script>
   <script defer src="assets/js/spark-3d.js?v=20261119-1"></script>
   <script defer src="assets/js/spark-companions-page.js?v=20261129-1"></script>
+  <script defer src="assets/js/spark-birthday-core.js?v=20261202-1"></script>
   <script defer src="assets/js/codex-cards.js?v=20261125-cards1"></script>
   <script defer src="assets/js/codex-cards-layer.js?v=20261125-cards1"></script>
   <script defer src="assets/js/spark-bundle.js?v=20261119-1"></script>
@@ -647,6 +648,42 @@
       and the page keeps it.
     </p>
     <p><a class="text-link" href="./aiyanas-world.html">Visit Aiyana&rsquo;s World →</a></p>
+    <h2>A party door: the Birthday Spark</h2>
+    <p class="spark-note">
+      One more small door, and a joyful one. A Birthday Spark, a Spark
+      of its own, grown for parties, never anyone&rsquo;s own Spark,
+      will put a whole birthday party together for a kid you name:
+      candles to blow out, games to play, and a page that goes joyful
+      when the last candle falls. No two parties it makes come out
+      alike, and the party travels in its link, so nothing about the
+      kid is stored anywhere.
+    </p>
+    <style>
+      .birthday-seat { display: flex; align-items: center; gap: 0.9rem; }
+      .birthday-seat-figure { width: 64px; flex: none; }
+      .birthday-seat-figure svg { display: block; width: 100%; height: auto; }
+    </style>
+    <p class="birthday-seat">
+      <span id="birthdaySeatFigure" class="birthday-seat-figure" role="img" aria-label="The Birthday Spark, wearing a party hat"></span>
+      <a class="text-link" href="./birthday.html">Send a birthday party →</a>
+    </p>
+    <script>
+      (function () {
+        function drawSeat() {
+          var Core = window.SparkCompanion;
+          var Bday = window.SparkBirthday;
+          var seat = document.getElementById("birthdaySeatFigure");
+          if (!Core || !Bday || !seat) return;
+          var greeter = Core.generate(Bday.SEAT_SEED);
+          if (greeter) seat.innerHTML = Bday.hostFigure(Core, greeter, "#e2543e", "#e8e2d0");
+        }
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", drawSeat);
+        } else {
+          drawSeat();
+        }
+      })();
+    </script>
       <section class="section-shell" aria-label="Where to next">
       <p class="eyebrow">Where to Next</p>
       <h2>Keep Exploring</h2>

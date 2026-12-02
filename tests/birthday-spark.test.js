@@ -168,3 +168,77 @@ test("names are trimmed, spaced, and capped", () => {
   assert.equal(Bday.clampAge(99), 18);
   assert.equal(Bday.clampAge(-2), 1);
 });
+
+/* ---- the seat: one small door on the Companions page ---- */
+
+const companionsHtml = fs.readFileSync(path.join(root, "docs/companions.html"), "utf8");
+const birthdayHtml = fs.readFileSync(path.join(root, "docs/birthday.html"), "utf8");
+const glue = fs.readFileSync(path.join(root, "docs/assets/js/spark-birthday.js"), "utf8");
+const coreSrc = fs.readFileSync(path.join(root, "docs/assets/js/spark-birthday-core.js"), "utf8");
+
+test("the seat stands in the About room, in the page's own door pattern", () => {
+  const about = companionsHtml.slice(companionsHtml.indexOf('data-room-panel="about"'));
+  assert.ok(about.includes("A party door: the Birthday Spark"), "the door's heading stands");
+  assert.ok(about.includes('id="birthdaySeatFigure"'), "the seat's figure stands");
+  assert.ok(about.includes('href="./birthday.html">Send a birthday party'), "the seat's link and its line stand");
+  const aiyana = about.indexOf("Aiyana");
+  const seat = about.indexOf("A party door: the Birthday Spark");
+  const explore = about.indexOf("Keep Exploring");
+  assert.ok(aiyana >= 0 && seat > aiyana && explore > seat,
+    "the seat stands after Aiyana's World door and before Keep Exploring — nothing else moved");
+});
+
+test("the seat is framed honestly: a Spark of its own, never anyone's own", () => {
+  const about = companionsHtml.slice(companionsHtml.indexOf('data-room-panel="about"'));
+  const seatBlock = about.slice(about.indexOf("A party door"), about.indexOf("Keep Exploring")).replace(/\s+/g, " ");
+  assert.ok(seatBlock.includes("never anyone"), "the framing stands in the seat's own copy");
+  assert.ok(seatBlock.includes("nothing about the kid is stored anywhere"), "the no-storage truth stands beside the door");
+  assert.ok(companionsHtml.includes("spark-birthday-core.js"), "the Companions page loads the one hat road");
+});
+
+/* ---- the page: the maker asks three things, the party stands ---- */
+
+test("the maker asks how it travels, the name, and the age — and nothing more", () => {
+  for (const travel of ["here", "email", "text"]) {
+    assert.ok(birthdayHtml.includes(`data-travel="${travel}"`), `the ${travel} road stands`);
+  }
+  assert.ok(birthdayHtml.includes('id="kidName"'), "the name field stands");
+  assert.ok(birthdayHtml.includes('id="ageValue"'), "the age stepper stands");
+  assert.ok(birthdayHtml.includes('id="makeParty"'), "the making button stands");
+});
+
+test("the party page carries the whole party: host, candles, games, wish, send", () => {
+  for (const id of ["partyHost", "cakeSvg", "candleCounter", "soundToggle", "games",
+    "wishPanel", "wishButton", "relightButton", "partyLinkText", "copyLink", "mailLink", "textLink"]) {
+    assert.ok(birthdayHtml.includes(`id="${id}"`), `#${id} stands`);
+  }
+  assert.ok(birthdayHtml.includes("Sound: off"), "sound stands off until touched");
+  assert.ok(birthdayHtml.includes('content="noindex, nofollow"'), "the page is unlisted");
+  assert.ok(glue.includes("sms:?&body="), "text sending opens the sender's own messages");
+  assert.ok(glue.includes("mailto:?subject="), "email sending opens the sender's own mail");
+});
+
+test("the name only ever lands as text, never as markup", () => {
+  assert.ok(glue.includes('$("partyName").textContent = party.name'), "the headline takes the name as text");
+  assert.ok(!glue.includes("partyName\").innerHTML"), "the name is never poured in as markup");
+  assert.ok(!glue.includes("document.write"), "nothing is written as markup anywhere");
+});
+
+/* ---- the Update Gate: no Spark record is read or written ---- */
+
+test("the Gate: the birthday scripts touch no storage and no Spark record", () => {
+  for (const [name, src] of [["glue", glue], ["core", coreSrc]]) {
+    for (const token of ["localStorage", "sessionStorage", "indexedDB", "document.cookie",
+      "sof.spark", "SparkWholeRecord", "SparkPassport", "recordFromPassport"]) {
+      assert.ok(!src.includes(token), `${name} never touches ${token}`);
+    }
+  }
+  assert.ok(!birthdayHtml.includes("sof.spark"), "the page itself names no record key");
+});
+
+test("no em dash stands in the new pages' public wording", () => {
+  assert.ok(!birthdayHtml.includes("—"), "birthday.html is dash-free");
+  const seatStart = companionsHtml.indexOf("A party door: the Birthday Spark");
+  const seatBlock = companionsHtml.slice(seatStart, companionsHtml.indexOf("Keep Exploring", seatStart));
+  assert.ok(!seatBlock.includes("—"), "the seat's copy is dash-free");
+});
