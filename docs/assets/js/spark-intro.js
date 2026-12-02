@@ -963,25 +963,6 @@
         stop.final ? `You are listening to ${name}. Tap the Spark to finish.` : `You are listening to ${name}. Tap the Spark to go on.`);
       roam.whoEl.textContent = name;
       roam.textEl.textContent = stop.text;
-      if (roam.skipBtn) roam.skipBtn.hidden = !sphereWalk || !!stop.closing;
-      roam.choicesEl.hidden = true;
-      roam.choicesEl.innerHTML = "";
-      if (stop.choices) {
-        roam.choicesEl.hidden = false;
-        for (const choice of stop.choices) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "spark-roam-choice";
-          b.textContent = choice.label;
-          b.addEventListener("click", () => choice.go({ advance, showIndex: (i) => show(i) }));
-          roam.choicesEl.appendChild(b);
-        }
-      }
-      if (stop.segmentId) markSphereSegment(stop.segmentId, "seen");
-      if (stop.closing && sphereWalk && !sphereWalkState().overviewSuggested) {
-        writeSphereWalkState({ overviewSuggested: true });
-      }
-      lastSpoke = !!stop.speak;
       roam.hintEl.textContent = stop.final
         ? "Tap me, and I'll go home."
         : i === 0
@@ -1058,6 +1039,25 @@
           return true;
         });
       }
+      if (roam.skipBtn) roam.skipBtn.hidden = !sphereWalk || !!stop.closing;
+      roam.choicesEl.hidden = true;
+      roam.choicesEl.innerHTML = "";
+      if (stop.choices) {
+        roam.choicesEl.hidden = false;
+        for (const choice of stop.choices) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "spark-roam-choice";
+          b.textContent = choice.label;
+          b.addEventListener("click", () => choice.go({ advance, showIndex: (i) => show(i) }));
+          roam.choicesEl.appendChild(b);
+        }
+      }
+      if (stop.segmentId) markSphereSegment(stop.segmentId, "seen");
+      if (stop.closing && sphereWalk && !sphereWalkState().overviewSuggested) {
+        writeSphereWalkState({ overviewSuggested: true });
+      }
+      lastSpoke = !!stop.speak;
       await sleep(smooth ? 500 : 40);
       if (token !== walkToken || over) return;
       stopY = window.scrollY;
