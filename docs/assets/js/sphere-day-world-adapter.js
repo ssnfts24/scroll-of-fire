@@ -935,6 +935,18 @@
     patternsDoor.setAttribute("aria-label", "Patterns — light the days that hold a kind");
     doorRow.appendChild(patternsDoor);
     const homeDoorRow = () => {
+      // The full-screen pass (Dec 3, 2026 — Aaron: "Those
+      // options should be like menu buttons… The sphere
+      // should almost be full screen") reseats this row
+      // behind the frame's Menu button, in the menu sheet.
+      // While that frame stands, the sheet IS the row's
+      // home: the watcher stands down on it, the same as on
+      // the dock seat. If the pass never stands, the dock
+      // seat below keeps the row as it always has.
+      if (document.documentElement.classList.contains("sphere-fullscreen") &&
+          doorRow.closest(".sphere-menu-sheet")) {
+        return true;
+      }
       const dockNow = document.querySelector(".sphere-rebuild-dock");
       if (dockNow?.parentElement) {
         if (doorRow.parentElement !== dockNow.parentElement || doorRow.nextSibling !== dockNow) {

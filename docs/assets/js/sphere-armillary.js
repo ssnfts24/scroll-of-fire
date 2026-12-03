@@ -777,6 +777,18 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
         // any room; it keeps the stage column's company, on
         // the title band's own precedent directly above.
         el.classList.contains("sphere-stage-dock") ||
+        // The full-screen pass's menu sheet and its backdrop
+        // (Dec 3, 2026 — Aaron: "Those options should be like
+        // menu buttons… The sphere should almost be full
+        // screen"): sphere-fullscreen.js seats the stage
+        // dock's options and the dock's doors in its own
+        // sheet over the stage, under this frame's bottom
+        // bar. Swept into the rooms sheet, the menu would be
+        // buried at its end and its backdrop would ride the
+        // sheet's transform like the rooms backdrop above;
+        // both keep the frame's company, on that precedent.
+        el.classList.contains("sphere-menu-sheet") ||
+        el.classList.contains("sphere-menu-backdrop") ||
         // The Spark's doorstep invitation, when the rebuild
         // seats it in this column at phone width (layout fix,
         // Dec 3, 2026 — Aaron, on the #449 preview: the

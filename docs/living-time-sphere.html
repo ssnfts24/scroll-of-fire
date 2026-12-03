@@ -79,6 +79,12 @@
        pass): the view is an extension-host geometry stage, off by
        default and summoned from its panel in the caption deck. -->
   <link rel="stylesheet" href="assets/css/sphere-equation-view.css?v=20261202-1">
+  <!-- The full-screen pass's dress (Dec 3, 2026 — Aaron: "The
+       sphere should almost be full screen"): the slim band, the
+       bottom bar, and the menu sheet. Every frame rule is gated
+       on the html class its script sets after the reseat, so
+       the standing layout is untouched until the pass stands. -->
+  <link rel="stylesheet" href="assets/css/sphere-fullscreen.css?v=20261203-1">
   <!-- The Sphere's portrait is the first thing the stage shows;
        start its fetch before the parser reaches the stage. -->
   <link rel="preload" as="image" href="assets/img/sphere/sphere-portrait.webp" fetchpriority="high">
@@ -454,6 +460,12 @@
         controls and reads only the canonical modules. -->
    <script data-sphere-late data-src="assets/js/sphere-rebuild.js?v=20261130-1-webbatch&sb=20261130-betterment"></script>
    <script data-sphere-late data-src="assets/js/sphere-armillary.js?v=20261120-2&wb=20261130-webbatch&sb=20261130-betterment&lb=20261130-labeling"></script>
+   <!-- The full-screen pass (Dec 3, 2026 — Aaron: "Those options
+        should be like menu buttons… The sphere should almost be
+        full screen"): reseats the stage dock's options and the
+        dock's doors behind a Menu button in the frame's bottom
+        bar, once the rebuild and the armillary shell stand. -->
+   <script data-sphere-late data-src="assets/js/sphere-fullscreen.js?v=20261203-1"></script>
    <script defer src="assets/js/spark-schedule-core.js?v=20261124-2"></script>
    <!-- Online Sphere performance pass (Nov 29, 2026): the Sphere
         Spark and the app bridge join the late set with the rest
