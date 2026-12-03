@@ -97,6 +97,15 @@ test("equation view: it draws through the extension host and registers once", ()
   assert.match(source, /group\.visible = state\.on/, "mode-off purity: hidden while it rests");
 });
 
+test("equation view: the panel rests compact at the caption's foot", () => {
+  // The factor list opens only while the view stands; the resting
+  // panel is a door, not a billboard (the Nov 27 fit law: the
+  // caption yields before the stage does).
+  assert.match(source, /data-equation-factors hidden/);
+  assert.match(source, /state\.factorList\.hidden = !state\.on/);
+  assert.match(source, /caption\.appendChild\(section\)/, "it stands at the caption's foot, below the standing lines");
+});
+
 test("equation view: one named defer script loads it, beside the Hearth centre's", () => {
   assert.ok(
     html.includes('<script defer src="assets/js/sphere-equation-view.js?v=20261202-1"></script>'),

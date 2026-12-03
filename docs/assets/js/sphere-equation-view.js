@@ -90,11 +90,12 @@
 
   /* ── Browser wiring ─────────────────────────────────────────── */
 
-  const state = { on: false, group: null, solids: [], core: null, ring: null, button: null };
+  const state = { on: false, group: null, solids: [], core: null, ring: null, button: null, factorList: null };
 
   function setOn(next) {
     state.on = !!next;
     if (state.group) state.group.visible = state.on;
+    if (state.factorList) state.factorList.hidden = !state.on;
     if (state.button) {
       state.button.setAttribute("aria-pressed", state.on ? "true" : "false");
       state.button.textContent = state.on ? "Hide the Equation" : "Show the Equation";
@@ -238,14 +239,17 @@
         <p class="sphere-equation-line">Reality = (Energy × Information × Intention × Memory × Flow)<sup>Consciousness</sup></p>
         <p class="sphere-equation-note">The five forms the year is made of, standing around the centre. Summon them onto the Sphere, or put them away; nothing else moves.</p>
       </div>
-      <ul class="sphere-equation-factors">${factorLines}</ul>
+      <ul class="sphere-equation-factors" data-equation-factors hidden>${factorLines}</ul>
       <div class="sphere-equation-switches" role="group" aria-label="Equation view switch">
         <button type="button" class="sphere-equation-btn" data-equation-btn aria-pressed="false">Show the Equation</button>
       </div>`;
-    const dome = caption.querySelector("[data-sphere-sky-dome]");
-    if (dome) dome.after(section);
-    else caption.appendChild(section);
+    // The panel stands at the caption's foot, below the standing
+    // lines, and rests compact: the factor list opens only while
+    // the view itself stands. A summoned layer's door never eats
+    // the stage (the Nov 27 fit law: the caption yields first).
+    caption.appendChild(section);
     state.button = section.querySelector("[data-equation-btn]");
+    state.factorList = section.querySelector("[data-equation-factors]");
     state.button.addEventListener("click", () => setOn(!state.on));
   }
 
