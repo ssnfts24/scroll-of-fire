@@ -23,12 +23,13 @@ Read the Scroll, search its text, study Hebrew roots and follow Genesis 1–50.
 - **Exodus Restored** — Source only; Root-level restored Exodus text, published through the Downloads catalog.
 - **Walking the Long Line — Genesis 5** — Live; Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.
 
-### Living Time and Observatory (15 catalog entries)
+### Living Time and Observatory (16 catalog entries)
 
 The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 
 - **Living Time Sphere** — Live; The Observatory: fixed Pattern Time at the centre, astronomical cycles in motion around it.
 - **13 Moons** — Live; The Remnant 13×28 living calendar.
+- **Pattern Breaker — the Daily Puzzle** — Live; Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain — about two minutes, kept on your device only.
 - **Alignment Ledger** — Live; Year-by-year record of moving astronomical gates against the fixed Pattern Calendar.
 - **Equinox Passage** — Live; Measures the moving March equinox against the fixed Pattern Calendar.
 - **The Codex of Reality and the Living Sphere — A White Paper** — Live; The whole work in one paper: the framework and its method, the 13 Moons, the Living Sphere and its layer programme, the Spark, and the Living Phone — as designed and as built, with the state of each part stated honestly.
@@ -118,9 +119,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **218**.
-- Total master-inventory records: **524**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **82**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **219**.
+- Total master-inventory records: **525**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **83**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -136,7 +137,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 66
-- HTML pages: 218
+- HTML pages: 219
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 10

@@ -741,7 +741,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 73,
+   "outTotal": 74,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -911,6 +911,11 @@
      "area": "artifacts"
     },
     {
+     "path": "pattern-breaker.html",
+     "title": "Pattern Breaker — the Daily Puzzle",
+     "area": "living-time"
+    },
+    {
      "path": "spark-echo.html",
      "title": "Spark Echo — the Memory Game",
      "area": "living-time"
@@ -937,7 +942,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 10
+   "inTotal": 11
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -2009,6 +2014,11 @@
      "area": "artifacts"
     },
     {
+     "path": "pattern-breaker.html",
+     "title": "Pattern Breaker — the Daily Puzzle",
+     "area": "living-time"
+    },
+    {
      "path": "spark-echo.html",
      "title": "Spark Echo — the Memory Game",
      "area": "living-time"
@@ -2035,7 +2045,7 @@
     }
    ],
    "outTotal": 58,
-   "inTotal": 7
+   "inTotal": 8
   },
   "install.html": {
    "title": "Get the App — Put the Codex on Your Home Screen · Codex of Reality",
@@ -2364,6 +2374,11 @@
      "area": "evidence"
     },
     {
+     "path": "pattern-breaker.html",
+     "title": "Pattern Breaker — the Daily Puzzle",
+     "area": "living-time"
+    },
+    {
      "path": "read-your-own-day.html",
      "title": "Read Your Own Day — the Spark teaches you your day",
      "area": "living-time"
@@ -2387,15 +2402,10 @@
      "path": "episodes.html",
      "title": "The Episode Library",
      "area": "living-time"
-    },
-    {
-     "path": "genesis-oracle.html",
-     "title": "The Genesis Oracle — Seal of Becoming",
-     "area": "scroll-scripture"
     }
    ],
    "outTotal": 5,
-   "inTotal": 19
+   "inTotal": 20
   },
   "map.html": {
    "title": "The Traveller's Map",
@@ -2639,18 +2649,18 @@
      "area": "systems"
     },
     {
-     "path": "read-your-own-day.html",
-     "title": "Read Your Own Day — the Spark teaches you your day",
+     "path": "pattern-breaker.html",
+     "title": "Pattern Breaker — the Daily Puzzle",
      "area": "living-time"
     },
     {
-     "path": "13-moon-whitepaper.html",
-     "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
+     "path": "read-your-own-day.html",
+     "title": "Read Your Own Day — the Spark teaches you your day",
      "area": "living-time"
     }
    ],
    "outTotal": 10,
-   "inTotal": 18
+   "inTotal": 19
   },
   "offline.html": {
    "title": "13 Moons — Offline",
@@ -2705,6 +2715,41 @@
    ],
    "outTotal": 3,
    "inTotal": 3
+  },
+  "pattern-breaker.html": {
+   "title": "Pattern Breaker — the Daily Puzzle",
+   "area": "living-time",
+   "out": [
+    {
+     "path": "moons.html",
+     "title": "Remnant 13 Moons — Living Calendar",
+     "area": "living-time"
+    },
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    },
+    {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere — The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 4,
+   "inTotal": 1
   },
   "practices.html": {
    "title": "Practices — the Exercises Wing · Remnant Lab",

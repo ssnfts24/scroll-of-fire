@@ -3,17 +3,19 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 524,
-    "publicHtmlPages": 218,
-    "catalogEntries": 82,
+    "resources": 525,
+    "publicHtmlPages": 219,
+    "catalogEntries": 83,
     "issueCounts": {
-      "no-global-navigation": 83,
+      "no-global-navigation": 84,
       "deployed-but-unlinked": 65,
       "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
+      "not-in-sitemap": 1,
+      "reachable-only-through-atlas": 1,
+      "not-linked-directly-from-homepage": 12,
       "not-published-in-catalog": 30,
-      "unnamed-image-needs-descriptive-title": 21,
-      "not-linked-directly-from-homepage": 11
+      "unnamed-image-needs-descriptive-title": 21
     }
   },
   "resources": [
@@ -480,6 +482,7 @@
         "micro.html",
         "moons.html",
         "one-word.html",
+        "pattern-breaker.html",
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
@@ -666,7 +669,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 194,
+        "inboundPages": 195,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -756,7 +759,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (118 files)",
+      "title": "docs/assets/css (120 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -841,7 +844,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (312 files)",
+      "title": "docs/assets/js (314 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2337,7 +2340,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 198,
+        "inboundPages": 199,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13117,7 +13120,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13172,7 +13175,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14100,7 +14103,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14345,7 +14348,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14402,6 +14405,49 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "pattern-breaker",
+      "title": "Pattern Breaker — the Daily Puzzle · Scroll of Fire",
+      "description": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain — about two minutes, kept on your device only.",
+      "category": "Practice",
+      "area": "living-time",
+      "relatedProjects": [
+        "living-time-sphere",
+        "moons"
+      ],
+      "sourcePath": "docs/pattern-breaker.html",
+      "publicUrl": "https://codexofreality.org/pattern-breaker.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/pattern-breaker.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "pattern-breaker.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14994,7 +15040,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (355 files)",
+      "title": "tests/ (357 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19520,7 +19566,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20614,7 +20660,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
