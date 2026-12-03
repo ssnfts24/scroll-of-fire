@@ -564,12 +564,14 @@
       }
     }, true);
 
-    // Reduced motion: the Spark stations itself at the stage's
-    // lower right and rests there, still and beautiful.
+    // Reduced motion: the Spark stations itself at its seat —
+    // the stage's lower left, Aaron's chosen seat (moved from
+    // the lower right, Dec 3, 2026) — and rests there, still
+    // and beautiful.
     if (reducedMotion) {
       const station = () => {
         const w = wrap.clientWidth, h = wrap.clientHeight;
-        if (w && h) holder.style.transform = `translate(${Math.max(0, w - 84)}px, ${Math.round(h * 0.58)}px)`;
+        if (w && h) holder.style.transform = `translate(12px, ${Math.round(h * 0.58)}px)`;
       };
       station();
       window.addEventListener("resize", station);
@@ -600,7 +602,9 @@
       else window.addEventListener("resize", measureWrap);
       let lastFront = null;
       // The resting station — the same spot the reduced-motion
-      // Spark keeps (lower right of the stage). The orbit's
+      // Spark keeps: its seat, the stage's lower left (Aaron's
+      // chosen seat; moved from the lower right, Dec 3, 2026).
+      // The orbit's
       // frozen gate below stations the Spark here deliberately:
       // the code always SAID "the Spark stations itself and
       // rests too", but it only returned early, leaving the
@@ -614,7 +618,7 @@
       let parked = false;
       const stationSpark = () => {
         const w = wrapW, h = wrapH;
-        if (w && h) holder.style.transform = `translate(${Math.max(0, w - 84)}px, ${Math.round(h * 0.58)}px)`;
+        if (w && h) holder.style.transform = `translate(12px, ${Math.round(h * 0.58)}px)`;
       };
       const orbit = (now) => {
         raf = requestAnimationFrame(orbit);
