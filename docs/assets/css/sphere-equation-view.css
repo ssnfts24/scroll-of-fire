@@ -78,3 +78,36 @@
   background: rgba(216, 169, 78, 0.85);
   color: #241708;
 }
+
+/* On a phone the panel rests as one slim door (Dec 2, 2026):
+ * the caption's standing lines move into the guide sheet at
+ * phone width, which would leave this panel alone at the head
+ * of the frame eating the stage. Title and switch only; the
+ * Equation's words stand in the panel's full dress on wider
+ * screens, and on the Sphere itself, in the factors' labels,
+ * whenever the view is summoned. The factor list stays folded
+ * on a phone even while the view stands; the forms' own labels
+ * carry their jobs there. */
+@media (max-width: 700px) {
+  .sphere-equation-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+    padding: 0.35rem 0.6rem;
+  }
+  .sphere-equation-line,
+  .sphere-equation-note,
+  .sphere-equation-factors {
+    display: none;
+  }
+  .sphere-equation-switches {
+    margin-top: 0;
+  }
+  .sphere-equation-btn {
+    min-height: 36px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.88rem;
+  }
+}
