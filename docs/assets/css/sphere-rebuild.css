@@ -316,7 +316,10 @@ html.sphere-frozen .sphere-instrument-shell * {
 }
 .sphere-title-band .sphere-hero-title {
   margin: 0;
-  font-size: 1.06rem;
+  /* A step up Dec 2, 2026 (Aaron, from the #449 preview: "words
+   * maybe a little bigger at top"). The band stays one line; the
+   * stage keeps its share. */
+  font-size: 1.22rem;
   font-weight: 650;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -341,7 +344,12 @@ html.sphere-frozen .sphere-instrument-shell * {
 .sphere-stage-dock {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  /* The bottom stands tighter (Dec 2, 2026 — Aaron, from the
+   * #449 preview: "this layout needs to be a bit different on
+   * the bottom"). The dock's rows close up so the column under
+   * the stage reads as one compact set; button sizes and the
+   * finger law are untouched. */
+  gap: 0.32rem;
   max-width: 60rem;
   margin: 0 auto;
   padding: 0.7rem 0.75rem 0;

@@ -125,7 +125,9 @@ html.living-time-sphere-page .sphere-rebuild-caption .sphere-ambient-line {
 }
 
 .sphere-skyline .sphere-live-environment-primary {
-  font-size: 0.85rem;
+  /* A step up Dec 2, 2026 (Aaron: "words maybe a little bigger
+   * at top" — the sky line is the first line he reads). */
+  font-size: 0.93rem;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.3;
@@ -134,7 +136,7 @@ html.living-time-sphere-page .sphere-rebuild-caption .sphere-ambient-line {
 
 .sphere-skyline .sphere-live-environment-secondary,
 .sphere-skyline .sphere-live-environment-selected {
-  font-size: 0.8rem;
+  font-size: 0.87rem;
   font-weight: 400;
   line-height: 1.3;
   color: #a68d64;
@@ -1232,7 +1234,9 @@ html.living-time-sphere-page .sphere-moon-label[data-label-form="pill"] {
  * caption beside the sky line — plain words, real dates only. */
 .sphere-season-line {
   margin: 0.15rem 0 0;
-  font-size: 0.86rem;
+  /* A step up Dec 2, 2026 (Aaron: "words maybe a little bigger
+   * at top"). */
+  font-size: 0.95rem;
   line-height: 1.35;
   color: #ffd98f;
 }
@@ -1308,13 +1312,21 @@ html.living-time-sphere-page .sphere-moon-label[data-label-form="pill"] {
     font-size: 0.85rem;
   }
 
+  /* The top words step up toward the desktop voice (Dec 2,
+   * 2026 — Aaron, from the #449 preview: the web view reads
+   * better than mobile, "match this", and "words maybe a little
+   * bigger at top"). This block used to shrink every caption
+   * line below its desktop size; the sizes now stand at or near
+   * the desktop voice. The fit law is untouched: the caption
+   * still caps at 44dvh and scrolls inside itself, every word
+   * whole — the stage keeps its share. */
   html.living-time-sphere-page .sphere-rebuild-caption .sphere-ambient-line {
-    font-size: 0.88rem;
+    font-size: 0.95rem;
     line-height: 1.3;
   }
 
   .sphere-season-line {
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     line-height: 1.3;
     margin-top: 0.1rem;
   }
@@ -1325,13 +1337,13 @@ html.living-time-sphere-page .sphere-moon-label[data-label-form="pill"] {
   }
 
   .sphere-skyline .sphere-live-environment-primary {
-    font-size: 0.8rem;
+    font-size: 0.88rem;
     line-height: 1.25;
   }
 
   .sphere-skyline .sphere-live-environment-secondary,
   .sphere-skyline .sphere-live-environment-selected {
-    font-size: 0.76rem;
+    font-size: 0.84rem;
     line-height: 1.25;
   }
 }

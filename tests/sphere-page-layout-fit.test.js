@@ -131,7 +131,11 @@ test("the caption folds slimmer at phone widths, words whole", () => {
   assert.match(block, /\.sphere-rebuild-caption \{[^}]*min-height: 0;/, "the caption's shrink is not floored");
   assert.match(block, /\.sphere-rebuild-caption \{[^}]*max-height: 44dvh;/, "the caption never takes more than 44% of the screen");
   assert.match(block, /\.sphere-rebuild-caption \{[^}]*overflow-y: auto;/, "what does not fit scrolls inside the caption, whole");
-  assert.match(block, /\.sphere-season-line \{\s*font-size: 0\.8rem;/);
+  // 0.9rem since Dec 2, 2026: Aaron's word from the #449 preview
+  // (mobile matches the web view; top words a little bigger) —
+  // the caption's fit law (44dvh cap, internal scroll, no clamp)
+  // is unchanged and still pinned by the assertions around this.
+  assert.match(block, /\.sphere-season-line \{\s*font-size: 0\.9rem;/);
   assert.doesNotMatch(block, /-webkit-line-clamp|line-clamp/, "no line clamp cuts a word");
   assert.doesNotMatch(block, /display: none/, "nothing in the caption is hidden away");
 });
