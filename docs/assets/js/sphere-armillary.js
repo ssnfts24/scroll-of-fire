@@ -777,6 +777,29 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
         // any room; it keeps the stage column's company, on
         // the title band's own precedent directly above.
         el.classList.contains("sphere-stage-dock") ||
+        // The full-screen pass's menu sheet and its backdrop
+        // (Dec 3, 2026 — Aaron: "Those options should be like
+        // menu buttons… The sphere should almost be full
+        // screen"): sphere-fullscreen.js seats the stage
+        // dock's options and the dock's doors in its own
+        // sheet over the stage, under this frame's bottom
+        // bar. Swept into the rooms sheet, the menu would be
+        // buried at its end and its backdrop would ride the
+        // sheet's transform like the rooms backdrop above;
+        // both keep the frame's company, on that precedent.
+        el.classList.contains("sphere-menu-sheet") ||
+        el.classList.contains("sphere-menu-backdrop") ||
+        // The Spark's doorstep invitation, when the rebuild
+        // seats it in this column at phone width (layout fix,
+        // Dec 3, 2026 — Aaron, on the #449 preview: the
+        // invitation stood fixed over the stage dock and the
+        // dock's words ghosted through it). Seated, it stands
+        // between the stage and the stage dock in its own row,
+        // taking its own height; swept into the sheet it would
+        // vanish from the arrival it was offered on. Unseated,
+        // it lives at the foot of the page as a child of the
+        // body and never meets this sweep at all.
+        (el.classList.contains("spark-doorstep") && el.classList.contains("is-seated")) ||
         el.id === "living-planner-modal" ||
         el.id === "living-command-window" ||
         el.tagName === "SCRIPT" || el.tagName === "TEMPLATE";
@@ -1305,8 +1328,19 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
   var gestureHeard = false;
   document.addEventListener("pointerdown", function () { gestureHeard = true; }, { once: true });
   var lastSoundedDay = 0;
+  var lastSoundedAt = 0;
   function soundForDay(pos) {
     if (!gestureHeard || !pos || pos.dayOfPatternYear === lastSoundedDay) return;
+    // Performance pass (Dec 2, 2026): a drag sweeps the selection
+    // across many days a second, and each crossing synthesized a
+    // note — real audio work riding every frame of the sweep.
+    // A tapped day still answers at once (a tap is a fresh
+    // gesture, well clear of the last note); a sweep now sounds
+    // at most one note per 150 ms, the days it passes still
+    // answering in turn, just not all in the same breath.
+    var nowMs = performance.now();
+    if (nowMs - lastSoundedAt < 150) return;
+    lastSoundedAt = nowMs;
     lastSoundedDay = pos.dayOfPatternYear;
     var Spark = window.SphereSpark;
     if (!Spark || !Spark.soundNote) return;

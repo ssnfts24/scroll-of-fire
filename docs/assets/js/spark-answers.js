@@ -94,7 +94,24 @@
   /* Plain-word matching for a typed question. The rules
    * are few and readable on purpose: a keeper can guess
    * how to ask, because the words are the obvious ones. */
+  /* The Sphere walk's segments, as askable data (Part D):
+   * the names and plain aliases a keeper can ask for, kept
+   * beside the walk registry in spark-intro.js. The walk
+   * itself is run by that layer; this core answers the
+   * intent with the names as roads. */
+  const SPHERE_WALK_SEGMENTS = [
+    { id: "ring", name: "The Ring", aliases: ["the ring", "the year"] },
+    { id: "today", name: "Today", aliases: ["today", "where we are"] },
+    { id: "turning", name: "Turning It Yourself", aliases: ["turning", "moving it"] },
+    { id: "centre", name: "The Centre and the Hearth", aliases: ["the centre", "the hearth"] },
+    { id: "day", name: "Opening a Day", aliases: ["opening a day", "the day", "asking the day"] },
+    { id: "years", name: "The Years and the Same Day", aliases: ["the years", "the same day"] },
+    { id: "doors", name: "The Doors and the Ask", aliases: ["the doors", "asking", "help"] },
+    { id: "history", name: "How It Grew", aliases: ["how it grew", "the story"] }
+  ];
+
   const MATCHERS = [
+    ["sphere-walk", /\b(sphere walk|the walk|show me the (ring|centre|center|hearth)|how it grew|what did i miss)\b/],
     ["room", /\b(this room|this page|where am i|what is this|what can i do here|do here|about this place)\b/],
     ["away", /\b(haven'?t|havent|not been|in a while|least|never been|missed|unvisited)\b/],
     ["next", /\b(next|should i|what now|waiting|to do|do now)\b/],
@@ -336,12 +353,18 @@
    * offer the road as a tappable word). A question that
    * matches nothing is answered as not known — plainly,
    * with the questions the Spark CAN ground named back. */
+  function answerSphereWalk(world) {
+    const names = SPHERE_WALK_SEGMENTS.map((s) => s.name).join(", ");
+    return `The Sphere walk has these parts: ${names}. Ask me for one by name — say "show me the Hearth" — and I will walk just that part with you.`;
+  }
+
   function answer(question, world, leanState) {
     const w = world || {};
     let id = null;
     if (typeof question === "string" && QUESTION_IDS.has(question)) id = question;
     else id = matchQuestion(question);
     switch (id) {
+      case "sphere-walk": return { id, text: answerSphereWalk(w) };
       case "day": return { id, text: answerDay(w) };
       case "witnessed": return { id, text: answerWitnessed(w) };
       case "cards": return { id, text: answerCards(w) };
@@ -363,6 +386,7 @@
   return {
     QUESTIONS,
     ROOM_LABELS,
+    SPHERE_WALK_SEGMENTS,
     REFUSAL_SLEEP_DAYS,
     OFFER_REST_DAYS,
     matchQuestion,

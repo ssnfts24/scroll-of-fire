@@ -260,15 +260,21 @@ test("LivingTimeSphereAnimation: low-power mode disables idle drift", () => {
   assert.equal(ctx.LivingTimeSphereCamera.isDrifting(), false);
 });
 
-test("LivingTimeSphereAnimation: intro dismissal persists in localStorage", () => {
+test("LivingTimeSphereAnimation: the intro dismissal trio is retired and its stale key cleared (Part D)", () => {
   const ctx = loadSphereContext();
-  assert.equal(ctx.LivingTimeSphereAnimation.isIntroDismissed(), false);
-  ctx.LivingTimeSphereAnimation.dismissIntro();
-  assert.equal(ctx.LivingTimeSphereAnimation.isIntroDismissed(), true);
-  assert.equal(ctx.localStorage.getItem("lts-intro-dismissed"), "1");
-  ctx.LivingTimeSphereAnimation.resetIntroForSession();
-  assert.equal(ctx.LivingTimeSphereAnimation.isIntroDismissed(), false);
-  assert.equal(ctx.localStorage.getItem("lts-intro-dismissed"), null);
+  /* the guided intro card retired in Part D; its dismissal
+   * trio goes with it, and loading the animation layer
+   * clears the stale key so it can shadow nothing */
+  assert.equal(ctx.LivingTimeSphereAnimation.isIntroDismissed, undefined);
+  assert.equal(ctx.LivingTimeSphereAnimation.dismissIntro, undefined);
+  assert.equal(ctx.LivingTimeSphereAnimation.resetIntroForSession, undefined);
+  ctx.localStorage.setItem("lts-intro-dismissed", "1");
+  const fresh = loadSphereContext();
+  assert.equal(fresh.localStorage.getItem("lts-intro-dismissed"), null,
+    "a fresh load clears the stale dismissal key");
+  const animSrc = read("docs/assets/js/sphere/living-time-sphere-animation.js");
+  assert.match(animSrc, /removeItem\("lts-intro-dismissed"\)/,
+    "the animation layer clears the stale key on load");
 });
 
 // ── Effects module ────────────────────────────────────────────────────
@@ -640,7 +646,7 @@ test("Sphere page: quality and renderer controls present", () => {
   assert.ok(html.includes("sphere-moon-label-distance"), "moon label distance selector present");
   assert.ok(html.includes("sphere-day-label-mode"), "day label mode selector present");
   assert.ok(html.includes("sphere-connection-mode"), "connection mode selector present");
-  assert.ok(html.includes("sphere-intro"),            "intro panel present");
+  assert.ok(!html.includes("sphere-intro"),           "intro panel retired (Part D — the Spark's walk teaches the room)");
   assert.ok(html.includes("sphere-cam-reset"),        "camera reset button present");
   assert.ok(html.includes("sphere-interact-btn"),     "mobile interact button present");
 });

@@ -3,33 +3,24 @@
 
   const DAY = 86400000;
 
+  // Formatter cache (Dec 2, 2026): Intl.DateTimeFormat
+  // construction is costly and this runs per boundary
+  // resolution; one immutable formatter per timezone.
+  const _fmtOpts = { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", weekday: "long", hour12: false };
+  const _fmts = new Map();
+  function _fmtFor(z) {
+    let f = _fmts.get(z);
+    if (!f) { f = new Intl.DateTimeFormat("en-US", { ..._fmtOpts, timeZone: z }); _fmts.set(z, f); }
+    return f;
+  }
+
   function datePartsInTimeZone(date, timeZone) {
     let parts;
 
     try {
-      parts = new Intl.DateTimeFormat("en-US", {
-        timeZone,
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        weekday: "long",
-        hour12: false
-      }).formatToParts(date);
+      parts = _fmtFor(timeZone).formatToParts(date);
     } catch {
-      parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "UTC",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        weekday: "long",
-        hour12: false
-      }).formatToParts(date);
+      parts = _fmtFor("UTC").formatToParts(date);
     }
 
     const result = {};

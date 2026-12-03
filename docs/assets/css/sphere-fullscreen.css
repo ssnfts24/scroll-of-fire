@@ -1,0 +1,321 @@
+/* sphere-fullscreen.css — the Sphere almost full screen
+ * (Dec 3, 2026 — Aaron: "This needs to pretty much be worked
+ * out to always be a fuller screen. Those options should be
+ * like menu buttons. Or something. Make this look better.
+ * The sphere should almost be full screen.")
+ *
+ * The dress for sphere-fullscreen.js's reseat. Every frame
+ * rule is gated on html.sphere-fullscreen — the class the
+ * script sets only after the reseat has happened — so a
+ * page whose script never stands keeps its standing layout
+ * whole. Layout only: no colour, font, or geometry of the
+ * Sphere's own changes; the chrome borrows the frame's own
+ * standing tones (the rooms sheet's ground, the dock's
+ * brass line, the sky line's quiet gold).
+ */
+
+/* ── The band slims ───────────────────────────────────────
+ * At phone width the sky line's band seat shows its primary
+ * line only. The secondary and selected lines are not cut:
+ * while the menu stands open the whole sky line stands in
+ * the sheet (sphere-fullscreen.js moves the one element),
+ * where this caption-scoped rule no longer reaches it. */
+@media (max-width: 700px) {
+  html.sphere-fullscreen .sphere-rebuild-caption {
+    padding-top: 0.4rem;
+    padding-bottom: 0.2rem;
+  }
+  html.sphere-fullscreen .sphere-rebuild-caption .sphere-skyline .sphere-live-environment-secondary,
+  html.sphere-fullscreen .sphere-rebuild-caption .sphere-skyline .sphere-live-environment-selected {
+    display: none;
+  }
+  html.sphere-fullscreen .sphere-title-band {
+    margin: 0.1rem 0 0.05rem;
+  }
+}
+
+/* ── The moon line rides the stage ────────────────────────
+ * The sky-phase line leaves the wrapper's flow (its ~49px
+ * return to the stage) and stands as a chip at the stage's
+ * top centre — same words, same size, in the stage
+ * furniture's own pill dress (the year card's and the Moon
+ * pill's language). While a stage card would meet it (the
+ * Today card, the selected-year card), the script steps it
+ * below the card (.is-shifted), the moon disc's own
+ * pattern. */
+html.sphere-fullscreen .sphere-wrapper .sphere-sky-phase-line {
+  position: absolute;
+  top: 0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  margin: 0;
+  padding: 0.22rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(10, 8, 5, 0.66);
+  white-space: nowrap;
+  max-width: calc(100% - 2rem);
+}
+html.sphere-fullscreen .sphere-wrapper .sphere-sky-phase-line.is-shifted {
+  top: 4.1rem;
+}
+
+/* ── The stage dock stands down ───────────────────────────
+ * Emptied by the reseat (its children live in the bar and
+ * the menu now) and hidden; the element keeps its seat in
+ * the column for the doorstep's seat rule and the app
+ * shell's adoption, which name the element itself. */
+html.sphere-fullscreen .sphere-stage-dock--emptied {
+  display: none;
+}
+
+/* ── The bottom bar ───────────────────────────────────────
+ * The rebuild dock in its new dress: the mode switch as one
+ * segmented control and the Menu button, in one row at
+ * every width. The dock's own ground and brass top line
+ * stand (sphere-armillary.css); only the arrangement
+ * changes. The mode buttons keep their standing colours —
+ * the pressed segment keeps its gold from the base sheet;
+ * this sheet touches geometry only. */
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-controls {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  gap: 0;
+  border: 1px solid rgba(243, 231, 211, 0.35);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(23, 16, 10, 0.92);
+}
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0.3rem 0.15rem;
+  border: 0;
+  border-radius: 0;
+  font-size: 0.92rem;
+}
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn:not([aria-pressed="true"]) {
+  background: transparent;
+}
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn + .sphere-mode-btn {
+  border-left: 1px solid rgba(243, 231, 211, 0.16);
+}
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn[aria-pressed="true"]:hover {
+  background: rgba(251, 191, 36, 0.22);
+}
+html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-menu-btn {
+  flex: 0 0 auto;
+  min-width: 5.4rem;
+  font-size: 0.95rem;
+}
+html.sphere-menu-open .sphere-menu-btn {
+  border-color: rgba(218, 164, 91, 0.55);
+  background: rgba(218, 164, 91, 0.14);
+  color: #fff4de;
+}
+
+/* ── The menu sheet ───────────────────────────────────────
+ * The rooms sheet's own language: the same ground, the same
+ * brass top line, rising from the foot of the screen — at
+ * desktop width it stands as a panel at the right instead.
+ * It rides under the rooms sheet (z 6000), whose doors are
+ * the way out of this menu and into a room. */
+.sphere-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5900;
+  background: rgba(5, 3, 2, 0.62);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease, visibility 0s linear 240ms;
+}
+html.sphere-menu-open .sphere-menu-backdrop {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 240ms ease;
+}
+.sphere-menu-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5901;
+  box-sizing: border-box;
+  max-height: min(84dvh, 60rem);
+  margin: 0;
+  padding: 0 0 calc(1rem + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #17100a;
+  color: #f3e7d3;
+  border-top: 1px solid rgba(218, 164, 91, 0.38);
+  border-radius: 1.1rem 1.1rem 0 0;
+  transform: translateY(calc(103% + env(safe-area-inset-bottom, 0px)));
+  transition: transform 380ms ease;
+}
+html.sphere-menu-open .sphere-menu-sheet {
+  transform: none;
+}
+@media (min-width: 701px) {
+  .sphere-menu-sheet {
+    left: auto;
+    top: 0;
+    width: min(26rem, 92vw);
+    max-height: none;
+    border-top: none;
+    border-left: 1px solid rgba(218, 164, 91, 0.38);
+    border-radius: 0;
+    transform: translateX(calc(103% + 1rem));
+  }
+  html.sphere-menu-open .sphere-menu-sheet {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sphere-menu-sheet,
+  .sphere-menu-backdrop {
+    transition: none;
+  }
+}
+
+.sphere-menu-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 1rem;
+  background: rgba(23, 16, 10, 0.97);
+  border-bottom: 1px solid rgba(218, 164, 91, 0.38);
+}
+.sphere-menu-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.sphere-menu-head .sphere-mode-summary {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--rebuild-muted, #c9b18c);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sphere-menu-close {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(218, 164, 91, 0.55);
+  background: rgba(218, 164, 91, 0.14);
+  color: #f3e7d3;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.sphere-menu-section {
+  padding: 0.95rem 1rem 0.25rem;
+}
+.sphere-menu-heading {
+  margin: 0 0 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #a68d64;
+}
+
+/* The quick-nav keeps its own card dress in the sheet; the
+ * scale's five stand in one row, and every target in the
+ * sheet meets the frame's 44px floor. */
+.sphere-menu-sheet .sphere-quick-nav {
+  margin: 0;
+}
+.sphere-menu-sheet .sphere-time-scale {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.sphere-menu-sheet .sphere-time-scale button,
+.sphere-menu-sheet .sphere-quick-nav-search button {
+  min-height: 44px;
+}
+.sphere-menu-sheet .sphere-quick-nav-search input {
+  min-height: 44px;
+}
+.sphere-menu-sheet .sphere-quick-jump-status {
+  white-space: normal;
+  overflow: visible;
+}
+
+/* The doors: the Patterns door full width, then the dock's
+ * five doors in a grid — every one keeps its own dress and
+ * wiring; only the seat is new. */
+.sphere-menu-sheet .dw-door-row {
+  display: flex;
+  margin: 0 0 0.5rem;
+}
+.sphere-menu-sheet .dw-door-row > * {
+  flex: 1 1 auto;
+}
+.sphere-menu-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.8rem, 1fr));
+  gap: 0.5rem;
+}
+
+/* The sky line in the sheet stands whole — primary,
+ * secondary and selected lines together, in its own quiet
+ * dress (sphere-armillary.css), as plain lines of the
+ * sheet. */
+.sphere-menu-sheet .sphere-skyline {
+  margin: 0;
+}
+
+/* ── The desktop band ─────────────────────────────────────
+ * Past phone width the caption deck stops stacking: the
+ * season line and the Equation panel stand as two columns
+ * (the panel's seat and dress in the deck untouched), and
+ * the sky line and the telling line take the full width
+ * under them. The deck's height becomes the taller column,
+ * not the sum of the stack. */
+@media (min-width: 701px) {
+  html.sphere-fullscreen .sphere-rebuild-caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 1.5rem;
+    row-gap: 0.4rem;
+  }
+  html.sphere-fullscreen .sphere-rebuild-caption .sphere-season-line {
+    flex: 1 1 30%;
+    min-width: 16rem;
+    order: 1;
+  }
+  html.sphere-fullscreen .sphere-rebuild-caption .sphere-equation-view {
+    flex: 1 1 55%;
+    min-width: 20rem;
+    order: 2;
+  }
+  html.sphere-fullscreen .sphere-rebuild-caption .sphere-skyline {
+    flex: 1 1 100%;
+    order: 3;
+  }
+  html.sphere-fullscreen .sphere-rebuild-caption .sphere-ambient-line {
+    flex: 1 1 100%;
+    order: 4;
+  }
+}

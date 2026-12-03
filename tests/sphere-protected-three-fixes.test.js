@@ -90,27 +90,34 @@ test("protected-three 1: picking round-trips over the widened lanes for all 364 
 });
 
 test("protected-three 2: the swell is a continuous distance ramp, neutral at range", () => {
-  assert.match(labels, /const SWELL_START_DISTANCE = 2\.35;/);
-  assert.match(labels, /const SWELL_KNEE_DISTANCE = 1\.62;/);
+  // Constants widened Dec 2, 2026 on Aaron's word from the #449
+  // preview ("The days need to get bigger as you get closer"):
+  // the Nov 23 ramp woke at 2.35, inside the standard working
+  // distance (~2.8), so the days never grew at working range.
+  // The ramp now starts at 3.05 and rises to 1.5 at entry; the
+  // composition under the pitch cap is unchanged.
+  assert.match(labels, /const SWELL_START_DISTANCE = 3\.05;/);
+  assert.match(labels, /const SWELL_KNEE_DISTANCE = 1\.95;/);
   assert.match(labels, /const SWELL_FULL_DISTANCE = 1\.05;/);
-  assert.match(labels, /const SWELL_KNEE_FACTOR = 1\.15;/);
-  assert.match(labels, /const SWELL_FULL_FACTOR = 1\.35;/);
+  assert.match(labels, /const SWELL_KNEE_FACTOR = 1\.22;/);
+  assert.match(labels, /const SWELL_FULL_FACTOR = 1\.5;/);
   assert.match(labels, /function swellForDistance\(distance\)/);
   // The ramp's shape, restated from the pinned constants: 1 at
   // range (the ordinary laws govern), rising through the knee,
   // full at Living Day entry, continuous and monotonic between.
   const ramp = (d) => {
-    if (!Number.isFinite(d) || d >= 2.35) return 1;
-    if (d <= 1.05) return 1.35;
-    if (d >= 1.62) return 1 + ((2.35 - d) / 0.73) * 0.15;
-    return 1.15 + ((1.62 - d) / 0.57) * 0.20;
+    if (!Number.isFinite(d) || d >= 3.05) return 1;
+    if (d <= 1.05) return 1.5;
+    if (d >= 1.95) return 1 + ((3.05 - d) / 1.1) * 0.22;
+    return 1.22 + ((1.95 - d) / 0.9) * 0.28;
   };
   assert.equal(ramp(4.24), 1);
-  assert.equal(ramp(2.35), 1);
-  assert.ok(Math.abs(ramp(1.62) - 1.15) < 1e-9);
-  assert.ok(Math.abs(ramp(1.05) - 1.35) < 1e-9);
+  assert.equal(ramp(3.05), 1);
+  assert.ok(Math.abs(ramp(2.8) - (1 + (0.25 / 1.1) * 0.22)) < 1e-9);
+  assert.ok(Math.abs(ramp(1.95) - 1.22) < 1e-9);
+  assert.ok(Math.abs(ramp(1.05) - 1.5) < 1e-9);
   let prev = 1;
-  for (let d = 2.35; d >= 1.05; d -= 0.01) {
+  for (let d = 3.05; d >= 1.05; d -= 0.01) {
     const v = ramp(d);
     assert.ok(v >= prev - 1e-9, `ramp not monotonic at ${d}`);
     prev = v;

@@ -132,6 +132,19 @@
     return clickId("sphere-mode-pattern") || clickId("sphere-cam-reset");
   }
 
+  /* The frozen seam (Sphere Evolution Programme, Part D — the
+   * tour fix, Dec 2, 2026): the Spark's walk drives the
+   * instrument exactly as this guide bar does, through the
+   * page's own public controls. The trips above stay private
+   * closures, unchanged; this export is the one road out, and
+   * it is frozen so no walk can reach past it into the layer. */
+  window.SphereGuideTrips = Object.freeze({
+    goToday,
+    goMoon,
+    openSelectedDay,
+    goWholeYear,
+  });
+
   // ── Full screen ──────────────────────────────────────────────────
   // Same contract as the app shell: requested on the document
   // element so the sheets (Settings, Atlas, Planner), which live
@@ -722,47 +735,38 @@
     }
   })();
 
-  // ── The Evolution Opening (Nov 23, 2026) ─────────────────────
-  // Aaron's design: the first time a visitor looks at the Sphere
-  // page, it shows the calendars — the 13 Moons — then the Sphere
-  // as it looked when it first started, then it evolves into the
-  // Sphere it is now; then the Spark came — as narration, with
-  // the keeper's own Spark attending through the presence layer
-  // (Aaron, Nov 27, 2026: the demo casts no Spark of its own).
-  // Amended the same day, on Aaron's word over the preview: the
-  // opening plays itself as a short film — a "Welcome to the
-  // Sphere" title beat, the stages on their own timing, a score
-  // synthesised in the module (sound only from a first touch) —
-  // automatically for a first-time visitor only.
-  // The opening lives in its own module; this loader is the only
-  // hook — it sets the module's stylesheet and script on the page,
-  // and nothing else in this layer changes. No protected file is
-  // touched: the opening presents, the kernel stays the kernel.
-  (() => {
-    if (document.querySelector("script[data-sphere-evolution-opening]")) return;
-    // Catch the URL the visitor ARRIVED with, now, while this
-    // layer first runs. The Sphere keeps its own state in the
-    // address bar as it works (its UI writes the year and the
-    // selected marker there), so a module that reads the address
-    // later cannot tell a shared view from the instrument's own
-    // bookkeeping. This layer runs before that first writing;
-    // the opening judges the visit by this caught URL alone.
-    try {
-      if (typeof window.__sofEvolutionOpeningArrival !== "string") {
-        window.__sofEvolutionOpeningArrival = window.location.search || "";
-      }
-    } catch { /* the catch stands unset; the module falls back */ }
-    const css = document.createElement("link");
-    css.rel = "stylesheet";
-    css.href = "assets/css/sphere-evolution-opening.css?v=20261127-2&lf=20261201-landfit";
-    css.setAttribute("data-sphere-evolution-opening", "");
-    document.head.appendChild(css);
+  // ── How It Grew: the staged history (Part D, Dec 2, 2026) ────
+  // The Evolution Opening's autoplay is RETIRED (Aaron's named
+  // defect: a film that advances on timers and cannot be
+  // skipped). Its history lesson survives only as the walk's
+  // optional "How It Grew" segment, keeper-paced on the staged
+  // form — and it is loaded only when a keeper asks for that
+  // segment by name, through this lazy loader. Nothing here
+  // loads it on a visit, plants a door for it, or opens it.
+  window.__sofLoadSphereHistory = () => new Promise((resolve) => {
+    if (window.SphereEvolutionOpening) { resolve(true); return; }
+    if (!document.querySelector("link[data-sphere-evolution-opening]")) {
+      const css = document.createElement("link");
+      css.rel = "stylesheet";
+      css.href = "assets/css/sphere-evolution-opening.css?v=20261202-staged";
+      css.setAttribute("data-sphere-evolution-opening", "");
+      document.head.appendChild(css);
+    }
+    if (document.querySelector("script[data-sphere-evolution-opening]")) {
+      const wait = window.setInterval(() => {
+        if (window.SphereEvolutionOpening) { window.clearInterval(wait); resolve(true); }
+      }, 100);
+      window.setTimeout(() => { window.clearInterval(wait); resolve(Boolean(window.SphereEvolutionOpening)); }, 4000);
+      return;
+    }
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-evolution-opening.js?v=20261127-2";
+    s.src = "assets/js/sphere-evolution-opening.js?v=20261202-staged";
     s.async = false;
     s.setAttribute("data-sphere-evolution-opening", "");
+    s.onload = () => resolve(Boolean(window.SphereEvolutionOpening));
+    s.onerror = () => resolve(false);
     document.head.appendChild(s);
-  })();
+  });
 
   // ── Front Door §d (Nov 23, 2026): the keeper's one-tap share ──
   // The Observatory page itself is R1.7-protected, so the share
@@ -949,6 +953,143 @@
     document.head.appendChild(s);
   })();
 
+  // The Answering Sphere (Sphere Evolution Programme, Stage 1,
+  // Dec 2, 2026; Aaron: "Work on all of this", and the fence
+  // go-ahead in his own words the same day): touch a day, ask
+  // what happened here, and the Sphere answers from the
+  // keeper's real record only — signs, day notes, the day's
+  // witness mark, and repeats as counts and dates, never
+  // verdicts, never a fabricated memory. The mouth is a pure
+  // core (sphere-answering-core.js) built to the fail-proofed
+  // design, P1-1 to P1-6: it converts no date and knows no
+  // boundary mode; the layer reads the opened day only from
+  // the Canonical Living State the Sphere itself is showing.
+  // Loaded the same way as the sign markers — a stylesheet
+  // and scripts, nothing else in this layer changes. The
+  // module writes no record and no storage.
+  (() => {
+    if (document.querySelector("script[data-sphere-answering]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-answering.css?v=20261202-1";
+    css.setAttribute("data-sphere-answering", "");
+    document.head.appendChild(css);
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-answering-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-answering", "");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-answering.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-answering", "");
+    document.head.appendChild(s);
+  })();
+
+  // Accretion (Sphere Evolution Programme, Stage 2, Dec 2,
+  // 2026): witnessed days glow on the ring and stay lit,
+  // embers bank at the Hearth, and each completed year leaves
+  // a thread — all READ through the projection road from the
+  // keeper's own record; the Sphere stores nothing new, so a
+  // surface reset can never take the glow away. Built to the
+  // fail-proofed design (P1-7 to P1-10) as amended by the
+  // Visibility Doctrine: glow and bank at presence strength by
+  // default, full strength only for a faced day and in the
+  // Hearth's opened place. The mouth is a pure core
+  // (sphere-accretion-core.js); the layer writes nothing, and
+  // its four askings are answered through the answering
+  // room's Ask seat above. The Whole Record's own module
+  // rides along first, guarded: the Sphere page does not
+  // carry it standing (the Hearth centre loads it only when
+  // a door opens), and the bank is read through that module
+  // or not at all. Loaded the same way as the sign markers —
+  // a stylesheet and scripts, nothing else in this layer
+  // changes.
+  (() => {
+    if (document.querySelector("script[data-sphere-accretion]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-accretion.css?v=20261202-1";
+    css.setAttribute("data-sphere-accretion", "");
+    document.head.appendChild(css);
+    if (!document.querySelector('script[src*="spark-whole-record.js"]')) {
+      const whole = document.createElement("script");
+      whole.src = "assets/js/spark-whole-record.js?v=20261202-1";
+      whole.async = false;
+      whole.setAttribute("data-sphere-accretion", "");
+      document.head.appendChild(whole);
+    }
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-accretion-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-accretion", "");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-accretion.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-accretion", "");
+    document.head.appendChild(s);
+  })();
+
+  // The Sky over the farm (Sphere Evolution Programme,
+  // Stage 3, Dec 2, 2026), on the sky paper's Fork B: Orrery
+  // Mode's rework has not landed, so the stage stands as a
+  // proven prototype — the Moon's true phase rides the ring
+  // from the poster's own machinery (LunarAtEquinox, already
+  // loaded by the page), one sky line under the stage, and
+  // the opened day's sky block in the Day Desk's room. No
+  // planet work, no new astronomy engine, no storage, no
+  // writes; its asking is answered through the answering
+  // room's Ask seat. Loaded the same way as the sign
+  // markers — a stylesheet and a script, nothing else in
+  // this layer changes.
+  (() => {
+    if (document.querySelector("script[data-sphere-sky-phase]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-sky-phase.css?v=20261202-1";
+    css.setAttribute("data-sphere-sky-phase", "");
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-sky-phase.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-sky-phase", "");
+    document.head.appendChild(s);
+  })();
+
+  // Family Days on the ring (Sphere Evolution Programme,
+  // Stage 6, Dec 2, 2026): family birthdays and anniversaries
+  // stand lit on the faced year's ring, in their own colour,
+  // named in the day's opened place, answered and kept
+  // through the answering room's Ask seat. Built to the
+  // fail-proofed design (Part II, P2-1 to P2-5): no unasked
+  // surfacing of any kind, the near-day line only inside an
+  // opened day, Feb 29 kept honestly, retired entries kept
+  // whole. The mouth is a pure core
+  // (sphere-family-days-core.js); the layer reads and writes
+  // Life Atlas records in the family-day subtype on the
+  // day-notes road, and never touches the Whole Record.
+  // Loaded the same way as the sign markers — a stylesheet
+  // and scripts, nothing else in this layer changes.
+  (() => {
+    if (document.querySelector("script[data-sphere-family-days]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-family-days.css?v=20261202-1";
+    css.setAttribute("data-sphere-family-days", "");
+    document.head.appendChild(css);
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-family-days-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-family-days", "");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-family-days.js?v=20261202-1";
+    s.async = false;
+    s.setAttribute("data-sphere-family-days", "");
+    document.head.appendChild(s);
+  })();
+
   // The kept Oracle readings on their days (Dec 1, 2026;
   // Aaron: "The Spark should remember it, so the Sphere should
   // remember it too"): a small silver marker stands on the
@@ -973,6 +1114,51 @@
     s.async = false;
     s.setAttribute("data-sphere-oracle-markers", "");
     document.head.appendChild(s);
+  })();
+
+  // ── Farm Almanac (Sphere Evolution, Stage 7) ──
+  // The almanac's core, then its layer: homestead entries
+  // kept with the day, answered beside the signs and across
+  // years. It draws nothing (the almanac has no ring mark),
+  // so no stylesheet stands here — scripts only, loaded the
+  // same way, after the family days loader above.
+  (() => {
+    if (document.querySelector("script[data-sphere-almanac]")) return;
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-almanac-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-almanac", "core");
+    document.head.appendChild(core);
+    const layer = document.createElement("script");
+    layer.src = "assets/js/sphere-almanac.js?v=20261202-1";
+    layer.async = false;
+    layer.setAttribute("data-sphere-almanac", "layer");
+    document.head.appendChild(layer);
+  })();
+
+  // ── Intention Thread (Sphere Evolution, Stage 8) ──
+  // The thread core, then its layer: intention threads
+  // drawn along the ring and kept (set, note, close)
+  // through the Ask seat. Loaded the same way, after the
+  // almanac loader above: a stylesheet, the core, the
+  // layer.
+  (() => {
+    if (document.querySelector("script[data-sphere-intention-thread]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-intention-thread.css?v=20261202-1";
+    css.setAttribute("data-sphere-intention-thread", "");
+    document.head.appendChild(css);
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-intention-thread-core.js?v=20261202-1";
+    core.async = false;
+    core.setAttribute("data-sphere-intention-thread", "core");
+    document.head.appendChild(core);
+    const layer = document.createElement("script");
+    layer.src = "assets/js/sphere-intention-thread.js?v=20261202-1";
+    layer.async = false;
+    layer.setAttribute("data-sphere-intention-thread", "layer");
+    document.head.appendChild(layer);
   })();
 
   // ── The Spark's presence on this page was RESET (Nov 20, 2026) ──

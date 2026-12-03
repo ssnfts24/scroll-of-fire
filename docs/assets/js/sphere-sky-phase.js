@@ -1,0 +1,473 @@
+/*
+ * sphere-sky-phase.js — the Sky over the farm, Stage 3 of the
+ * Sphere Evolution Programme (Aaron, Dec 2, 2026), built to
+ * the sky paper (sphere-evolution-sky-design-2026-12-02.md)
+ * on its Fork B: Orrery Mode's rework has not landed on main,
+ * so this stage stands as a proven prototype — the Moon piece
+ * only, no planet work, no conditional touch — and completes
+ * to Fork A shape in the same pull request when the rework
+ * lands.
+ *
+ * The Moon's true phase rides the ring: a small Moon disc
+ * stands just inside the ring at the picked day, drawn with
+ * the day's true lit share; one sky line under the stage
+ * carries the reading in plain words; the opened day's room
+ * carries the full reading. The phase comes from the same
+ * machinery that drives the Living Orrery poster —
+ * LunarAtEquinox.buildLayer, the calendar's own synodic
+ * count — called once per picked-day change, at the day's
+ * local midnight (the programme's standing law: the day
+ * reads local midnight everywhere). No new astronomy engine,
+ * no fetched data, no place, no permission, no storage: the
+ * layer reads the cursor and the Moon count and writes
+ * nothing. If the machinery is missing, the layer shows
+ * nothing and says nothing — the honest absence the sign
+ * markers keep.
+ *
+ * The pure helpers (the lit shape's geometry, the next
+ * turn's arithmetic, the reading's lines) stand on the
+ * frozen face, window.SphereSkyPhase, so the tests can pin
+ * them without a browser. The browser part below them is
+ * only hands and eyes.
+ *
+ * Two bench decisions, named in the build log: the sky line
+ * stands in the layer's own element directly beneath the
+ * canvas wrap (no standing caption element on this branch
+ * takes another layer's line; the seat is re-takable at
+ * Fork A), and the disc's position follows its day label
+ * under the sleeping-loop law the companion layers keep,
+ * while the phase itself is computed once per change,
+ * never per frame.
+ */
+(function (global) {
+  "use strict";
+  if (global.__sphereSkyPhase) return;
+  global.__sphereSkyPhase = true;
+
+  var SYNODIC = 29.530588853;
+  var SOURCE_LINE = "Worked out on this device from the calendar's own Moon count. Close, not exact: the count is approximate.";
+  var NORTHERN_LINE = "The lit side is drawn as it is seen from here, in the northern view: lit on the right while the Moon grows, on the left while it shrinks.";
+  var OUT_OF_TIME_LINE = "This day stands outside the count. The sky still turns over it.";
+
+  var buildCalls = 0;
+
+  /* ── the pure helpers ──────────────────────────────────── */
+
+  /* One buildLayer call, counted: the stage's cost proof is
+   * this number moving by exactly one per picked-day change. */
+  function phaseReading(instant) {
+    var Lunar = global.LunarAtEquinox || null;
+    if (!Lunar || typeof Lunar.buildLayer !== "function") return null;
+    buildCalls += 1;
+    var layer = Lunar.buildLayer(instant);
+    if (!layer) return null;
+    return {
+      phaseName: layer.phaseName,
+      illumination: layer.illumination,
+      illuminationPercent: layer.illuminationPercent,
+      ageDays: layer.ageDays,
+      cyclePosition: layer.cyclePosition,
+      waxing: layer.cyclePosition < 0.5
+    };
+  }
+
+  /* The next named turn, by plain arithmetic on the cycle:
+   * the distance from the Moon's age to the next quarter
+   * point, always spoken with "about" (the source itself is
+   * labelled approximate). */
+  function nextTurn(ageDays) {
+    var points = [
+      { age: 0, name: "New Moon" },
+      { age: SYNODIC / 4, name: "First Quarter" },
+      { age: SYNODIC / 2, name: "Full Moon" },
+      { age: (3 * SYNODIC) / 4, name: "Last Quarter" },
+      { age: SYNODIC, name: "New Moon" }
+    ];
+    var age = Number(ageDays) || 0;
+    for (var i = 0; i < points.length; i++) {
+      if (points[i].age > age + 1e-9) {
+        return { name: points[i].name, inDays: points[i].age - age };
+      }
+    }
+    return { name: "New Moon", inDays: SYNODIC - age };
+  }
+
+  function turnLine(ageDays) {
+    var turn = nextTurn(ageDays);
+    if (turn.inDays < 1) return turn.name + " is today.";
+    var days = Math.round(turn.inDays);
+    return turn.name + " in about " + days + (days === 1 ? " day." : " days.");
+  }
+
+  /* The lit shape, drawn: the outer semicircle on the lit
+   * side, the terminator a half-ellipse whose width is the
+   * day's own geometry (r · |1 − 2 · lit share|). Lit on the
+   * right while the Moon grows, on the left while it
+   * shrinks — the northern view. */
+  function litPathD(illumination, waxing, r) {
+    var illum = Math.min(1, Math.max(0, Number(illumination) || 0));
+    var radius = Number(r) || 13;
+    function n(v) { return Math.round(v * 100) / 100; }
+    if (illum <= 0.001) return "";
+    if (illum >= 0.999) {
+      return "M 0 " + n(-radius)
+        + " A " + n(radius) + " " + n(radius) + " 0 1 1 0 " + n(radius)
+        + " A " + n(radius) + " " + n(radius) + " 0 1 1 0 " + n(-radius) + " Z";
+    }
+    var outerSweep = waxing ? 1 : 0;
+    var termSweep = (waxing === (illum >= 0.5)) ? 1 : 0;
+    var rx = radius * Math.abs(1 - 2 * illum);
+    var terminator = rx < 0.01
+      ? " L 0 " + n(-radius)
+      : " A " + n(rx) + " " + n(radius) + " 0 0 " + termSweep + " 0 " + n(-radius);
+    return "M 0 " + n(-radius)
+      + " A " + n(radius) + " " + n(radius) + " 0 0 " + outerSweep + " 0 " + n(radius)
+      + terminator + " Z";
+  }
+
+  function skyLine(reading) {
+    if (!reading) return "";
+    return "Moon: " + reading.phaseName + ", "
+      + Math.round(reading.illuminationPercent) + "% lit.";
+  }
+
+  /* The opened day's full reading, in the paper's order. */
+  function readingLines(reading, opts) {
+    if (!reading) return [];
+    var lines = [
+      reading.phaseName + ".",
+      Math.round(reading.illuminationPercent) + "% of the Moon is lit.",
+      reading.waxing ? "The lit part is growing." : "The lit part is shrinking.",
+      "The Moon is " + Number(reading.ageDays).toFixed(1) + " days into its cycle.",
+      turnLine(reading.ageDays)
+    ];
+    if (opts && opts.isDayOutOfTime) lines.push(OUT_OF_TIME_LINE);
+    lines.push(SOURCE_LINE);
+    lines.push(NORTHERN_LINE);
+    return lines;
+  }
+
+  function normalizeAsking(text) {
+    return String(text == null ? "" : text)
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"')
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim()
+      .replace(/[?.!\s]+$/, "");
+  }
+
+  function parseSkyAsking(text) {
+    var t = normalizeAsking(text);
+    if (!t || !/\bmoon\b/.test(t)) return null;
+    if (/\bphase\b/.test(t) || /\bdoing\b/.test(t) || /\blit\b/.test(t)
+        || /\blook like\b/.test(t) || /\btonight\b/.test(t)) {
+      return { kind: "moon" };
+    }
+    return null;
+  }
+
+  /* ── the browser part: hands and eyes only ─────────────── */
+
+  var currentKey = "";
+  var currentReading = null;
+  var currentDayInfo = null;
+
+  function patternOf(coord) {
+    if (!coord) return null;
+    return coord.remnant13Moons
+      || (coord.adapters && coord.adapters.remnant13Moons)
+      || coord;
+  }
+
+  function pickedDay() {
+    var cursor = global.SOFTemporalCursor;
+    if (!cursor || typeof cursor.getDate !== "function") return null;
+    var date = null;
+    try { date = cursor.getDate(); } catch { /* the cursor stands when it stands */ }
+    if (!date || isNaN(date.getTime())) return null;
+    var p = patternOf(global.SOFCurrentTemporalCoordinate || null);
+    var patternDay = p
+      ? (p.patternDay != null ? p.patternDay : (p.dayOfPatternYear != null ? p.dayOfPatternYear : null))
+      : null;
+    return {
+      year: date.getFullYear(),
+      month: date.getMonth(),
+      day: date.getDate(),
+      civilISO: date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0")
+        + "-" + String(date.getDate()).padStart(2, "0"),
+      patternDay: patternDay != null ? Number(patternDay) : null,
+      isDayOutOfTime: Boolean(p && (p.isDayOutOfTime === true || p.intercalary === true) && patternDay == null)
+    };
+  }
+
+  function recompute() {
+    var picked = pickedDay();
+    if (!picked) return;
+    if (picked.civilISO === currentKey && currentReading) return;
+    var midnight = new Date(picked.year, picked.month, picked.day, 0, 0, 0);
+    var reading = phaseReading(midnight);
+    currentKey = picked.civilISO;
+    currentDayInfo = picked;
+    currentReading = reading;
+    renderLine();
+    renderBlock();
+    renderDiscShape();
+  }
+
+  function ask(text) {
+    var parsed = parseSkyAsking(text);
+    if (!parsed) return null;
+    recompute();
+    if (!currentReading) return null;
+    var lines = readingLines(currentReading, {
+      isDayOutOfTime: Boolean(currentDayInfo && currentDayInfo.isDayOutOfTime)
+    });
+    return { lines: lines, spoken: [skyLine(currentReading)] };
+  }
+
+  global.SphereSkyPhase = Object.freeze({
+    reading: function () { return currentReading; },
+    buildCalls: function () { return buildCalls; },
+    ask: ask,
+    phaseReading: phaseReading,
+    litPathD: litPathD,
+    nextTurn: nextTurn,
+    readingLines: readingLines,
+    skyLine: skyLine,
+    parseSkyAsking: parseSkyAsking
+  });
+
+  if (typeof document === "undefined") return;
+
+  var DISC_R = 13;
+  var wrap = null;
+  var discEl = null;
+  var litPathEl = null;
+  var lineEl = null;
+  var blockEl = null;
+  var blockBodyEl = null;
+  var blockKey = "";
+  var running = false;
+  var visible = true;
+  var pollCounter = 0;
+
+  function ensureDisc() {
+    wrap = document.querySelector(".sphere-canvas-wrap");
+    if (!wrap) return false;
+    if (!discEl || !discEl.isConnected) {
+      discEl = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      discEl.setAttribute("class", "sphere-sky-phase-disc");
+      discEl.setAttribute("viewBox", "-16 -16 32 32");
+      discEl.setAttribute("aria-hidden", "true");
+      var dark = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      dark.setAttribute("class", "sphere-sky-phase-dark");
+      dark.setAttribute("r", String(DISC_R));
+      discEl.appendChild(dark);
+      litPathEl = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      litPathEl.setAttribute("class", "sphere-sky-phase-lit");
+      discEl.appendChild(litPathEl);
+      wrap.appendChild(discEl);
+      renderDiscShape();
+    }
+    return true;
+  }
+
+  function renderDiscShape() {
+    if (!litPathEl) return;
+    if (!currentReading) {
+      litPathEl.setAttribute("d", "");
+      return;
+    }
+    litPathEl.setAttribute("d",
+      litPathD(currentReading.illumination, currentReading.waxing, DISC_R));
+  }
+
+  function ensureLine() {
+    var w = document.querySelector(".sphere-canvas-wrap");
+    if (!w || !w.parentElement) return null;
+    if (!lineEl || !lineEl.isConnected || lineEl.previousElementSibling !== w) {
+      lineEl = document.createElement("p");
+      lineEl.className = "sphere-sky-phase-line";
+      w.after(lineEl);
+    }
+    return lineEl;
+  }
+
+  function renderLine() {
+    if (!ensureLine() || !lineEl) return;
+    var text = currentReading ? skyLine(currentReading) : "";
+    if (lineEl.textContent !== text) lineEl.textContent = text;
+    lineEl.hidden = !text;
+  }
+
+  function ensureBlock() {
+    var heading = document.getElementById("sphere-day-desk-heading");
+    var section = heading ? heading.closest(".sphere-sidebar-section") : null;
+    if (!section) return null;
+    if (!blockEl || !blockEl.isConnected || blockEl.parentElement !== section) {
+      blockEl = document.createElement("div");
+      blockEl.className = "sphere-sky-phase-block";
+      var title = document.createElement("p");
+      title.className = "sphere-sky-phase-block-heading";
+      title.textContent = "The sky over this day";
+      blockEl.appendChild(title);
+      blockBodyEl = document.createElement("div");
+      blockBodyEl.className = "sphere-sky-phase-block-body";
+      blockEl.appendChild(blockBodyEl);
+      section.appendChild(blockEl);
+      blockKey = "";
+    }
+    return blockEl;
+  }
+
+  function renderBlock() {
+    if (!ensureBlock() || !blockBodyEl) return;
+    var lines = currentReading
+      ? readingLines(currentReading, {
+          isDayOutOfTime: Boolean(currentDayInfo && currentDayInfo.isDayOutOfTime)
+        })
+      : [];
+    var key = lines.join("\n");
+    if (key === blockKey) return;
+    blockKey = key;
+    blockBodyEl.textContent = "";
+    lines.forEach(function (line) {
+      var p = document.createElement("p");
+      p.className = "sphere-sky-phase-block-line";
+      p.textContent = line;
+      blockBodyEl.appendChild(p);
+    });
+    blockEl.hidden = !lines.length;
+  }
+
+  function positionDisc() {
+    if (!discEl || !wrap || !currentReading || !currentDayInfo) return;
+    var wrapRect = wrap.getBoundingClientRect();
+    if (wrapRect.width < 10 || wrapRect.height < 10) return;
+    discEl.classList.toggle("is-small", wrapRect.width < 300);
+    var day = currentDayInfo.patternDay;
+    if (day == null) {
+      discEl.style.transform = "translate(-200px,-200px)";
+      discEl.dataset.skyPos = "off";
+      return;
+    }
+    var label = document.querySelector('[data-semantic-id="pattern-day-number-' + day + '"]');
+    if (!label) {
+      discEl.style.transform = "translate(-200px,-200px)";
+      discEl.dataset.skyPos = "off";
+      return;
+    }
+    var rect = label.getBoundingClientRect();
+    var lx = rect.left - wrapRect.left + rect.width / 2;
+    var ly = rect.top - wrapRect.top + rect.height / 2;
+    var cx = wrapRect.width / 2;
+    var cy = wrapRect.height / 2;
+    var dx = cx - lx;
+    var dy = cy - ly;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var step = dist > 1 ? Math.min(32, dist * 0.45) : 0;
+    var x = dist > 1 ? lx + (dx / dist) * step : lx;
+    var y = dist > 1 ? ly + (dy / dist) * step : ly;
+    /* Layout fix (Dec 3, 2026 — Aaron, on the #449 preview):
+     * the disc's seat can land on the faced Moon's name pill or
+     * on the pinned year card, the crescent covering their
+     * words (his screenshot: the disc over "Moon 9 ·" and over
+     * the year card's first letter). While the disc's box would
+     * cover either, step it further along the same line toward
+     * the centre in small strides — the disc still stands
+     * inside the ring at the picked day's bearing, just clear
+     * of the words — and keep it inside the stage. */
+    if (dist > 1) {
+      var coversWord = function (px, py) {
+        var half = 17;
+        var words = wrap.querySelectorAll(
+          ".sphere-moon-label.is-selected, .sphere-semantic-label.is-pinned");
+        for (var i = 0; i < words.length; i++) {
+          var tr = words[i].getBoundingClientRect();
+          if (!tr.width || !tr.height) continue;
+          var tl = tr.left - wrapRect.left;
+          var tt = tr.top - wrapRect.top;
+          if (px - half < tl + tr.width && px + half > tl
+              && py - half < tt + tr.height && py + half > tt) return true;
+        }
+        return false;
+      };
+      var strides = 0;
+      while (coversWord(x, y) && strides < 8) {
+        x += (dx / dist) * 8;
+        y += (dy / dist) * 8;
+        strides += 1;
+      }
+      x = Math.max(18, Math.min(wrapRect.width - 18, x));
+      y = Math.max(18, Math.min(wrapRect.height - 18, y));
+    }
+    var key = Math.round(x * 2) + "," + Math.round(y * 2);
+    if (discEl.dataset.skyPos !== key) {
+      discEl.dataset.skyPos = key;
+      discEl.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) translate(-50%,-50%)";
+    }
+  }
+
+  function frame() {
+    if (!running) return;
+    if (!document.hidden && visible
+        && !document.documentElement.classList.contains("sphere-frozen")) {
+      positionDisc();
+      pollCounter += 1;
+      if (pollCounter >= 45) {
+        pollCounter = 0;
+        recompute();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function startLoop() {
+    if (running) return;
+    if (!ensureDisc()) return;
+    running = true;
+    requestAnimationFrame(frame);
+  }
+
+  function observeVisibility() {
+    if (!wrap || typeof IntersectionObserver !== "function") return;
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target === wrap) visible = entry.isIntersecting;
+      });
+    }, { threshold: 0.02 }).observe(wrap);
+  }
+
+  function boot() {
+    recompute();
+    renderLine();
+    renderBlock();
+    if (ensureDisc()) {
+      startLoop();
+      observeVisibility();
+    }
+    /* The standing heal, as the accretion layer keeps: this
+     * layer loads late and the cursor may stand after it; a
+     * slow pass re-checks the picked day, and recompute
+     * itself stands down when the day has not changed — the
+     * phase is still computed once per change, never on a
+     * timer. */
+    setInterval(function () {
+      recompute();
+      renderLine();
+      renderBlock();
+      if (!running && ensureDisc()) {
+        startLoop();
+        observeVisibility();
+      }
+    }, 1500);
+  }
+
+  global.addEventListener("sof:temporal-cursor-ready", recompute);
+  global.addEventListener("sof:temporal-cursor-change", recompute);
+  global.addEventListener("sof:selected-date-change", recompute);
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+  else boot();
+})(typeof window !== "undefined" ? window : globalThis);

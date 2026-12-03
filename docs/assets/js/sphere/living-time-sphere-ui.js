@@ -45,7 +45,6 @@
     semanticZoom: null,
     semanticBand: null,
     active3d:      false,    // true when 3D renderer is active
-    introShown:    false,
     _3dInitInProgress: false, // guard against concurrent 3D init calls
     _3dInitGeneration: 0,
     _pending3dPayload: null,
@@ -6599,8 +6598,10 @@
       });
     }
 
-    // Guided introduction.
-    _wireIntro(container);
+    // The guided introduction card is RETIRED (Sphere Evolution
+    // Programme, Part D, Dec 2, 2026 — named R1.7 change under
+    // Aaron's fence go-ahead, 10:45 PST): one walk, the Spark's,
+    // teaches this room now, and it moves the Sphere as it goes.
 
     // Camera preset buttons.
     ["reset", "focus", "pattern", "passage", "years"].forEach(cmd => {
@@ -6721,83 +6722,6 @@
     }
   }
 
-  // ── Guided introduction ───────────────────────────────────────────
-
-  const INTRO_STEPS = [
-    { title: "Pattern Time — fixed center",  body: "The 13 Moon Pattern structure remains fixed at the center. It does not move." },
-    { title: "The Equinox moves",            body: "The March Equinox occurs at a different Pattern position each year. Astronomical cycles travel around fixed Pattern Time." },
-    { title: "The Equinox Passage",          body: "The Passage arc connects the Equinox Gate to Moon 1 Day 1. Its length is the Equinox offset — measured in hours." },
-    { title: "The lunar orbit",              body: "The lunar cycle moves independently around the Pattern ring. At the Equinox moment, the Moon occupies a distinct phase." },
-    { title: "13 years of records",          body: "Annual markers from 2014–2026 form a 13-year spiral. Each year shares a different Passage length and lunar relationship." },
-    { title: "The Alignment Ledger",         body: "The Ledger measures recurrence — when years share pattern alignments — without claiming causation." },
-  ];
-
-  let _introStep = 0;
-
-  function _wireIntro(container) {
-    const introEl    = document.getElementById("sphere-intro");
-    if (!introEl) return;
-
-    const replayBtn  = document.getElementById("sphere-intro-replay");
-    const skipBtn    = document.getElementById("sphere-intro-skip");
-    const nextBtn    = document.getElementById("sphere-intro-next");
-    const titleEl    = document.getElementById("sphere-intro-title");
-    const bodyEl     = document.getElementById("sphere-intro-body");
-    const stepEl     = document.getElementById("sphere-intro-step");
-
-    // Show intro only if not dismissed this session and 3D is active
-    function maybeShowIntro() {
-      const dismissed = globalThis.LivingTimeSphereAnimation?.isIntroDismissed?.() ?? true;
-      if (!dismissed && _state.active3d && !_state.introShown) {
-        _state.introShown = true;
-        _introStep = 0;
-        _showIntroStep(titleEl, bodyEl, stepEl);
-        introEl.hidden = false;
-      }
-    }
-
-    function _showIntroStep(titleEl, bodyEl, stepEl) {
-      const step = INTRO_STEPS[_introStep];
-      if (!step) return;
-      if (titleEl) titleEl.textContent = step.title;
-      if (bodyEl)  bodyEl.textContent  = step.body;
-      if (stepEl)  stepEl.textContent  = `${_introStep + 1} / ${INTRO_STEPS.length}`;
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        _introStep++;
-        if (_introStep >= INTRO_STEPS.length) {
-          introEl.hidden = true;
-          globalThis.LivingTimeSphereAnimation?.dismissIntro?.();
-        } else {
-          _showIntroStep(titleEl, bodyEl, stepEl);
-          if (nextBtn && _introStep === INTRO_STEPS.length - 1) nextBtn.textContent = "Finish";
-        }
-      });
-    }
-
-    if (skipBtn) {
-      skipBtn.addEventListener("click", () => {
-        introEl.hidden = true;
-        globalThis.LivingTimeSphereAnimation?.dismissIntro?.();
-      });
-    }
-
-    if (replayBtn) {
-      replayBtn.addEventListener("click", () => {
-        _state.introShown = false;
-        globalThis.LivingTimeSphereAnimation?.resetIntroForSession?.();
-        _introStep = 0;
-        _showIntroStep(titleEl, bodyEl, stepEl);
-        if (nextBtn) nextBtn.textContent = "Next";
-        introEl.hidden = false;
-      });
-    }
-
-    // Show after 3D init (delayed slightly)
-    setTimeout(maybeShowIntro, 800);
-  }
 
   // ── Interaction wiring (SVG fallback) ─────────────────────────────
 

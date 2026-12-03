@@ -1,21 +1,14 @@
-"use strict";
-
 /*
- * The Evolution Opening, in a real browser.
+ * How It Grew, in a real browser (Part D, Dec 2, 2026).
  *
- * A first visit at phone width: the film stands over the
- * Sphere — the "Welcome to the Sphere" title beat first, then
- * the stages advancing on their own timing, silent until a
- * first touch arms the score — until a keeper's step takes the
- * walk over: Calendars → First Sphere → the live Sphere → the
- * Spark's beat, which is narration only (Aaron, Nov 27, 2026:
- * the demonstration casts no Spark of its own). It marks itself
- * seen, and never traps the
- * visitor: a second visit goes straight to the Sphere with no
- * film at all. The guide bar's "See how it grew" door replays
- * the film by choice, score armed by that very tap; Skip
- * stands throughout; reduced motion gets the still form, and
- * the still form never advances on its own.
+ * The film is retired, and this test proves the retirement
+ * on the real page: a first visit at phone width meets NO
+ * opening at all — no overlay, however long the page stands.
+ * The staged history appears only when a keeper act opens
+ * it (here, the test calls the same openStaged() door the
+ * walk's "How It Grew" segment uses), and then it is
+ * keeper-paced: the stage does not change on its own, Next
+ * steps it, and closing it writes no seen flag.
  */
 
 const test = require("node:test");
@@ -166,7 +159,8 @@ async function launch(t) {
   return { evaluate, call, sitePort };
 }
 
-test("Evolution Opening: first visit walks the four stages, then never traps", async (t) => {
+
+test("How It Grew: no opening on a visit; the staged form stands only when opened, at the keeper's pace", async (t) => {
   if (!chromium || typeof WebSocket !== "function") {
     t.skip("A local Chromium binary and Node WebSocket support are required");
     return;
@@ -174,258 +168,37 @@ test("Evolution Opening: first visit walks the four stages, then never traps", a
   const { evaluate, sitePort } = await launch(t);
   const url = `http://127.0.0.1:${sitePort}/docs/living-time-sphere.html`;
   await evaluate(`window.location.href = ${JSON.stringify(url)}`).catch(() => {});
-  await new Promise((r) => setTimeout(r, 500));
+  await delay(6000);
 
-  // First visit: the film stands over the Sphere, on its
-  // welcome beat — and silent: no touch yet, so no score.
+  // No autoplay: nothing stands over the Sphere, and the
+  // staged module has not even been loaded by the visit.
+  assert.equal(await evaluate(`!!document.querySelector("[data-evolution-opening]")`), false,
+    "no opening overlay appears on a first visit");
+  assert.equal(await evaluate(`typeof window.SphereEvolutionOpening`), "undefined",
+    "the history module is not loaded by a visit");
+
+  // A keeper act loads it lazily and opens the staged form.
+  await evaluate(`window.__sofLoadSphereHistory()`);
+  await waitFor(async () => evaluate(`typeof window.SphereEvolutionOpening === "object"`), 15000, "staged module load");
+  await evaluate(`window.SphereEvolutionOpening.openStaged()`);
   await waitFor(async () => evaluate(
-    `!!document.querySelector("[data-evolution-opening]")`
-  ), 120000, "the opening to stand on a first visit");
-  const welcome = await evaluate(`(() => {
-    const el = document.querySelector("[data-evolution-opening]");
-    return {
-      stage: el.dataset.stage,
-      title: el.querySelector('[data-evo="title"]').textContent,
-      film: window.SphereEvolutionOpening?.filmState(),
-      soundCue: !!el.querySelector('[data-evo="sound"]') && !el.querySelector('[data-evo="sound"]').hidden,
-    };
-  })()`);
-  assert.equal(welcome.stage, "welcome");
-  assert.match(welcome.title, /Welcome to the Sphere/);
-  assert.equal(welcome.film?.mode, "film", "a first visit meets the film, playing itself");
-  assert.equal(welcome.film?.soundArmed, false, "no touch yet — the score is not armed");
-  assert.equal(welcome.film?.audioStarted, false, "no AudioContext exists before a first touch");
-  assert.equal(welcome.soundCue, true, "the invitation to the sound stands in the scene");
+    `document.querySelector("[data-evolution-opening]")?.dataset.stage === "calendars"`), 15000, "calendars stage");
 
-  // The seen flag is earned by this first painted beat —
-  // before any close, before any step. A load that never
-  // paints would leave the visitor unmarked.
-  assert.equal(await evaluate(`localStorage.getItem("sof.sphere.evolutionOpening.v2")`), "1",
-    "the seen flag stands from the first painted beat, not from the close");
+  // Keeper-paced: time passes and the stage does not move.
+  await delay(3500);
+  assert.equal(await evaluate(
+    `document.querySelector("[data-evolution-opening]")?.dataset.stage`), "calendars",
+    "the staged form never advances on its own");
 
-  // The film advances on its own timing — no click — into the
-  // calendars.
-  await waitFor(async () => evaluate(
-    `document.querySelector("[data-evolution-opening]")?.dataset.stage === "calendars"`
-  ), 20000, "the film to advance from the welcome into the calendars on its own");
-  const stage1 = await evaluate(`(() => {
-    const el = document.querySelector("[data-evolution-opening]");
-    return {
-      stage: el.dataset.stage,
-      moons: el.querySelectorAll(".evo-cal-moon").length,
-      days: el.querySelectorAll(".evo-cal-day").length,
-      todayCells: el.querySelectorAll(".evo-cal-day.is-today").length,
-      demo: el.querySelector(".evo-demo")?.textContent || "",
-    };
-  })()`);
-  assert.equal(stage1.stage, "calendars");
-  assert.equal(stage1.moons, 13);
-  assert.equal(stage1.days, 364);
-  assert.equal(stage1.todayCells, 1, "today is marked exactly once");
-  assert.match(stage1.demo, /demonstration/i);
-
-  const clickNext = () => evaluate(
-    `document.querySelector('[data-evo="next"]').click()`
-  );
-
-  // A keeper's step ends the film: the walk is theirs now.
-  await clickNext();
-  const kept = await evaluate(`window.SphereEvolutionOpening?.filmState()`);
-  assert.equal(kept?.mode, "kept", "a step during the film hands the walk to the keeper");
-
-  // Stage 2: the first Sphere's portrait, thirteen numbered
-  // moons — the stage the keeper's takeover step landed on.
-  const stage2 = await evaluate(`(() => {
-    const el = document.querySelector("[data-evolution-opening]");
-    const svg = el.querySelector(".evo-first-sphere-svg");
-    return {
-      stage: el.dataset.stage,
-      hasSvg: !!svg,
-      moonTexts: svg ? svg.querySelectorAll("text").length : 0,
-      title: el.querySelector('[data-evo="title"]').textContent,
-    };
-  })()`);
-  assert.equal(stage2.stage, "first-sphere");
-  assert.equal(stage2.hasSvg, true);
-  assert.equal(stage2.moonTexts, 13);
-  assert.match(stage2.title, /stood up in a ring/);
-
-  // Stage 3: the reveal — the overlay steps aside for the real Sphere.
-  await clickNext();
-  const stage3 = await evaluate(`(() => {
-    const el = document.querySelector("[data-evolution-opening]");
-    return { stage: el.dataset.stage, reveal: el.classList.contains("is-reveal") };
-  })()`);
-  assert.equal(stage3.stage, "sphere-now");
-  assert.equal(stage3.reveal, true);
-
-  // Stage 4: the Spark's beat — narration only. No figure,
-  // no tour count, no name stands inside the demonstration:
-  // a demo must never present a stand-in as the keeper's
-  // Spark (Aaron, Nov 27, 2026). This visit holds no Spark
-  // record, so the beat is words alone, and the last beat
-  // still offers the door into today.
-  await clickNext();
-  const sparkBeat = await evaluate(`(() => {
-    const el = document.querySelector("[data-evolution-opening]");
-    return {
-      stage: el.dataset.stage,
-      title: el.querySelector('[data-evo="title"]').textContent,
-      count: el.querySelector(".evo-tour-count"),
-      hasFigure: !!el.querySelector(".evo-spark-figure"),
-      cta: !!el.querySelector('[data-evo="today-cta"]'),
-      line: el.querySelector('[data-evo="line"]').textContent,
-      next: el.querySelector('[data-evo="next"]').textContent,
-    };
-  })()`);
-  assert.equal(sparkBeat.stage, "spark");
-  assert.match(sparkBeat.title, /Spark came/);
-  assert.equal(sparkBeat.count, null, "no tour count stands in the demo");
-  assert.equal(sparkBeat.hasFigure, false, "no figure stands in the demo");
-  assert.equal(sparkBeat.cta, true, "the last beat offers the door into today");
-  assert.match(sparkBeat.line, /rides this Sphere with its keeper/);
-  assert.equal(sparkBeat.next, "Done");
-
-  // Done: the opening closes and marks itself seen.
+  // The keeper steps it.
   await evaluate(`document.querySelector('[data-evo="next"]').click()`);
   await waitFor(async () => evaluate(
-    `!document.querySelector("[data-evolution-opening]")`
-  ), 15000, "the opening to close");
-  const seen = await evaluate(`localStorage.getItem("sof.sphere.evolutionOpening.v2")`);
-  assert.equal(seen, "1");
+    `document.querySelector("[data-evolution-opening]")?.dataset.stage === "first-sphere"`), 10000, "first-sphere stage");
 
-  // Second visit: no auto-opening — and the replay door stands.
-  await evaluate(`window.location.reload()`);
-  await waitFor(async () => evaluate(
-    `!!document.querySelector("[data-evo-door]")`
-  ), 120000, "the replay door in the guide bar");
-  await new Promise((r) => setTimeout(r, 3000));
-  assert.equal(await evaluate(`!!document.querySelector("[data-evolution-opening]")`), false,
-    "a returning visitor is never trapped by the opening");
-
-  // The door replays the film by choice — and the tap that
-  // opens it is itself a touch, so the replay's score is armed
-  // from its first beat. Skip stands at the welcome, and
-  // skipping the replay leaves the seen flag standing.
-  await evaluate(`document.querySelector("[data-evo-door]").click()`);
-  await waitFor(async () => evaluate(
-    `document.querySelector("[data-evolution-opening]")?.dataset.stage === "welcome"`
-  ), 15000, "the replay to open on the welcome");
-  const replay = await evaluate(`window.SphereEvolutionOpening?.filmState()`);
-  assert.equal(replay?.mode, "film", "the replay plays the film");
-  assert.equal(replay?.soundArmed, true, "the door's own tap arms the replay's score");
+  // Closing writes no seen flag — that flag retired with the film.
   await evaluate(`document.querySelector('[data-evo="skip"]').click()`);
   await waitFor(async () => evaluate(
-    `!document.querySelector("[data-evolution-opening]")`
-  ), 15000, "skip to close the replay");
-  assert.equal(await evaluate(`localStorage.getItem("sof.sphere.evolutionOpening.v2")`), "1",
-    "the seen flag stands after a skipped replay");
-});
-
-test("Evolution Opening: with a Spark record standing, the keeper's own Spark attends the beat", async (t) => {
-  if (!chromium || typeof WebSocket !== "function") {
-    t.skip("A local Chromium binary and Node WebSocket support are required");
-    return;
-  }
-  const { evaluate, sitePort } = await launch(t);
-  const origin = `http://127.0.0.1:${sitePort}`;
-  /* Seed the keeper's record on this origin before the visit:
-   * the canonical core's own seed for Solra, a Fire Spark
-   * (pinned byte-for-byte in spark-figure-form.test.js). The
-   * page's own tour offer is marked seen so the attending is
-   * the only roam that stands. */
-  await evaluate(`window.location.href = ${JSON.stringify(`${origin}/docs/index.html`)}`).catch(() => {});
-  await new Promise((r) => setTimeout(r, 500));
-  await evaluate(`(() => {
-    localStorage.setItem("sof.spark.v1", JSON.stringify({ seed: "spark1-8-8-0-hgfw3870" }));
-    localStorage.setItem("sof.spark.tours.v1", JSON.stringify({ pages: { "living-time-sphere.html": { seen: true } } }));
-    return true;
-  })()`);
-  await evaluate(`window.location.href = ${JSON.stringify(`${origin}/docs/living-time-sphere.html`)}`).catch(() => {});
-  await waitFor(async () => evaluate(
-    `!!document.querySelector("[data-evolution-opening]")`
-  ), 120000, "the opening to stand for a keeper");
-  await waitFor(async () => evaluate(
-    `document.querySelector("[data-evolution-opening]")?.dataset.stage === "calendars"`
-  ), 20000, "the film to reach the calendars");
-  const clickNext = () => evaluate(
-    `document.querySelector('[data-evo="next"]').click()`
-  );
-  await clickNext();
-  await clickNext();
-  await clickNext();
-  const beat = await evaluate(`(() => {
-    const el = document.querySelector("[data-evolution-opening]");
-    return {
-      stage: el.dataset.stage,
-      hasFigure: !!el.querySelector(".evo-spark-figure"),
-      count: el.querySelector(".evo-tour-count"),
-      line: el.querySelector('[data-evo="line"]').textContent,
-    };
-  })()`);
-  assert.equal(beat.stage, "spark");
-  assert.equal(beat.hasFigure, false, "the demo still casts no figure of its own");
-  assert.equal(beat.count, null, "and no tour count");
-  assert.match(beat.line, /Your Spark rides this Sphere with you/);
-  /* The Spark that stands is the keeper's own, through the
-   * presence layer: a roam in the attending form, naming
-   * itself by the record's real name. */
-  await waitFor(async () => evaluate(
-    `!!document.querySelector(".spark-roam.is-attend")`
-  ), 20000, "the keeper's Spark to attend through the presence layer");
-  const attend = await evaluate(`(() => {
-    const roam = document.querySelector(".spark-roam.is-attend");
-    return {
-      who: roam.querySelector(".spark-roam-who")?.textContent || "",
-      text: roam.querySelector(".spark-roam-text")?.textContent || "",
-      hasArt: !!roam.querySelector(".spark-roam-art svg"),
-    };
-  })()`);
-  assert.equal(attend.who, "Solra", "the attending Spark is the record's own, by its real name");
-  assert.match(attend.text, /I'm Solra, your Fire Spark\./);
-  assert.equal(attend.hasArt, true, "its figure is the core's own rendering of the keeper's seed");
-  /* Closing the opening rests the attending Spark home. */
-  await evaluate(`document.querySelector('[data-evo="skip"]').click()`);
-  await waitFor(async () => evaluate(
-    `!document.querySelector("[data-evolution-opening]")`
-  ), 15000, "the opening to close");
-  await waitFor(async () => evaluate(
-    `!document.querySelector(".spark-roam.is-attend")`
-  ), 15000, "the attending Spark to rest home");
-});
-
-test("Evolution Opening: reduced motion gets the still form, same words", async (t) => {
-  if (!chromium || typeof WebSocket !== "function") {
-    t.skip("A local Chromium binary and Node WebSocket support are required");
-    return;
-  }
-  const { evaluate, call, sitePort } = await launch(t);
-  await call("Emulation.setEmulatedMedia", {
-    features: [{ name: "prefers-reduced-motion", value: "reduce" }],
-  });
-  const url = `http://127.0.0.1:${sitePort}/docs/living-time-sphere.html`;
-  await evaluate(`window.location.href = ${JSON.stringify(url)}`).catch(() => {});
-  await waitFor(async () => evaluate(
-    `!!document.querySelector("[data-evolution-opening]")`
-  ), 120000, "the still opening to stand");
-  const still = await evaluate(`(() => {
-    const el = document.querySelector("[data-evolution-opening]");
-    return {
-      still: el.classList.contains("is-still"),
-      stage: el.dataset.stage,
-      title: el.querySelector('[data-evo="title"]').textContent,
-      film: window.SphereEvolutionOpening?.filmState(),
-    };
-  })()`);
-  assert.equal(still.still, true);
-  assert.equal(still.stage, "calendars", "the still form opens on the calendars — no welcome, no film");
-  assert.match(still.title, /year lay flat/);
-  assert.equal(still.film?.mode, "still");
-  assert.equal(still.film?.audioStarted, false, "the still form carries no score");
-  // And it never advances on its own: the staged walk waits
-  // for the keeper, however long they take.
-  await new Promise((r) => setTimeout(r, 4000));
-  assert.equal(await evaluate(
-    `document.querySelector("[data-evolution-opening]")?.dataset.stage`
-  ), "calendars", "the still form stands where it was left");
+    `!document.querySelector("[data-evolution-opening]")`), 10000, "staged form closed");
+  assert.equal(await evaluate(`localStorage.getItem("sof.sphere.evolutionOpening.v2")`), null,
+    "no seen flag is written by the staged form");
 });

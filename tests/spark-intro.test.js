@@ -172,7 +172,7 @@ test("the Sphere's tour rides the overlay alone — no protected file carries or
   const loadIntroBody = presence.slice(presence.indexOf("function loadIntro"));
   assert.ok(!loadIntroBody.slice(0, 600).includes("spark-intro-show"),
     "the tour no longer waits for a Show me button to exist");
-  assert.ok(presence.includes("spark-intro.js?v=20261127-1"), "the presence loads the tour everywhere it walks");
+  assert.ok(presence.includes("spark-intro.js?v=20261202-walk"), "the presence loads the tour everywhere it walks (Part D version bump)");
   assert.ok(presence.includes("spark-intro.css?v=20261126-7"), "the tour styles ride with it");
   /* the album page, which carries no presence, loads its
    * tour the same lazy way from its own module */
@@ -394,4 +394,57 @@ test("the Spark's name is made to be read, and keeps calm ground", () => {
     "the below-stand is centred on its figure — the name never leaves its Spark");
   assert.match(presence, /if \(calmName\(state !== "enter"\) === "nudged"\) return;/,
     "where every side is busy the stand itself nudges, and the walk goes on");
+});
+
+/* ── Part D: the Sphere walk (Dec 2, 2026) ─────────────────── */
+
+test("the Sphere walk: a segment registry replaces the old four-stop tour", () => {
+  assert.match(intro, /const SPHERE_SEGMENTS = \[/);
+  for (const name of ["The Ring", "Today", "Turning It Yourself", "The Centre and the Hearth",
+    "Opening a Day", "The Years and the Same Day", "The Doors and the Ask", "How It Grew"]) {
+    assert.ok(intro.includes(`name: "${name}"`), `segment registered: ${name}`);
+  }
+  /* How It Grew is registered but NOT core — never in the
+   * first-visit path */
+  assert.match(intro, /id: "history", name: "How It Grew"[^}]*core: false/);
+  assert.match(intro, /SPHERE_SEGMENTS\.filter\(\(s\) => s\.core\)/);
+  /* segment 5 carries the Stage 1 answering beat */
+  assert.match(intro, /asking the day/);
+  assert.match(intro, /what happened here/);
+});
+
+test("the Sphere walk: one standing skip control, and the two-step rest", () => {
+  assert.match(intro, /class="spark-roam-skip" hidden>Skip the walk</);
+  assert.match(intro, /roam\.skipBtn\.addEventListener\("click", \(\) => end\("skip"\)\)/);
+  assert.match(introCss, /\.spark-roam-skip \{[^}]*min-height: 44px/);
+  assert.match(introCss, /\.spark-roam-skip \{[^}]*background: #f3c97a/);
+  assert.match(intro, /WALK_REST_FIRST_MS = 45000/);
+  assert.match(intro, /WALK_REST_SECOND_MS = 45000/);
+  assert.match(intro, /Shall I wait here, or rest\?/);
+  assert.match(intro, /I will rest\. What is left stands whenever you ask for it by name\./);
+});
+
+test("the Sphere walk: per-segment state in its own namespace, never the Whole Record", () => {
+  assert.match(intro, /sof\.spark\.sphereWalk\.v1/);
+  assert.match(intro, /function markSphereSegment/);
+  assert.match(intro, /overviewSuggested/);
+  assert.ok(!/setItem\(Core\.STORAGE_KEY/.test(intro), "the walk never writes the Spark record");
+});
+
+test("the Sphere walk: the closing beat suggests the overview once, in words only", () => {
+  assert.match(intro, /That is the whole walk\. Any part of it comes back when you ask for it by name\./);
+  assert.match(intro, /what can I do here/);
+  /* suggested once: the mark is written as the line is shown */
+  assert.match(intro, /writeSphereWalkState\(\{ overviewSuggested: true \}\)/);
+});
+
+test("the Sphere walk drives the Sphere only through the frozen public trips and camera faces", () => {
+  assert.match(intro, /window\.SphereGuideTrips/);
+  assert.match(intro, /sphereTrips\(\)\.goToday\(\)/);
+  assert.match(intro, /openSelectedDay\(\)/);
+  assert.match(intro, /goWholeYear\(\)/);
+  assert.match(intro, /LivingTimeSphereCamera/);
+  assert.match(intro, /LivingTimeSphereRenderer3d/);
+  const companion = read("docs/assets/js/sphere-companion-layer.js");
+  assert.match(companion, /window\.SphereGuideTrips = Object\.freeze\(\{/);
 });

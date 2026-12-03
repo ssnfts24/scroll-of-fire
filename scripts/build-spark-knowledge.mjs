@@ -358,6 +358,14 @@ const TOPICS = [
     label: "Open Your Circle"
   },
   {
+    id: "sphere-walk",
+    keys: ["sphere walk", "the walk", "show me the ring", "show me the hearth", "how it grew", "what did i miss", "the centre", "opening a day", "the years", "the same day"],
+    line: "The Sphere walk is the Spark's guided walk of the Sphere, in parts you can ask for by name: The Ring, Today, Turning It Yourself, The Centre and the Hearth, Opening a Day, The Years and the Same Day, The Doors and the Ask — and How It Grew, its history, by name only.",
+    more: "Every part stands on its own: ask the Spark for a part by name and it walks just that part, moving the Sphere as it teaches. Skipping is free, in one plain button, and what was skipped is named in words — asking by name brings any part back.",
+    href: "living-time-sphere.html",
+    label: "See the Sphere"
+  },
+  {
     id: "manifest",
     keys: ["manifest", "manifestation", "visual exercise", "remnant visual exercise", "the practice", "manifest practice"],
     line: "The Manifest practice — the Remnant Visual Exercise — is a sitting with a visual field, a carrier tone, and breath. Your Spark leads the sitting there.",
@@ -415,6 +423,19 @@ function build() {
     generatedFrom: "page-registry.json + codex-updates.json + moons.json",
     places,
     topics: TOPICS,
+    /* The Sphere walk's segment registry, as askable data
+     * (Part D): names plus plain aliases, mirroring the
+     * registry in spark-intro.js, which runs the segments. */
+    sphereWalk: [
+      { id: "ring", name: "The Ring", aliases: ["the ring", "the year"] },
+      { id: "today", name: "Today", aliases: ["today", "where we are"] },
+      { id: "turning", name: "Turning It Yourself", aliases: ["turning", "moving it"] },
+      { id: "centre", name: "The Centre and the Hearth", aliases: ["the centre", "the hearth"] },
+      { id: "day", name: "Opening a Day", aliases: ["opening a day", "the day", "asking the day"] },
+      { id: "years", name: "The Years and the Same Day", aliases: ["the years", "the same day"] },
+      { id: "doors", name: "The Doors and the Ask", aliases: ["the doors", "asking", "help"] },
+      { id: "history", name: "How It Grew", aliases: ["how it grew", "the story"] }
+    ],
     moons,
     newest,
     growthCount: updateList.length

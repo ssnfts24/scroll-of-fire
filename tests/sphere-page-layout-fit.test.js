@@ -115,8 +115,10 @@ test("the changed files ride fresh stamps", () => {
   const layer = read("docs/assets/js/sphere-companion-layer.js");
   assert.ok(page.includes("sphere-companion-layer.js?v=20261127-2"), "the companion layer's stamp moved");
   assert.ok(page.includes("sphere-armillary.css?v=20261127-6-fitfix"), "the frame sheet's stamp moved");
-  assert.ok(layer.includes("sphere-evolution-opening.css?v=20261127-2"), "the opening sheet's stamp moved");
-  assert.ok(layer.includes("sphere-evolution-opening.js?v=20261127-2"), "the opening's stamp moved");
+  /* Part D: the opening no longer loads on a visit — its
+   * staged form rides the lazy history loader, freshly stamped */
+  assert.ok(layer.includes("sphere-evolution-opening.css?v=20261202-staged"), "the staged history sheet's stamp stands in the lazy loader");
+  assert.ok(layer.includes("sphere-evolution-opening.js?v=20261202-staged"), "the staged history's stamp stands in the lazy loader");
 });
 
 test("the caption folds slimmer at phone widths, words whole", () => {
@@ -129,7 +131,11 @@ test("the caption folds slimmer at phone widths, words whole", () => {
   assert.match(block, /\.sphere-rebuild-caption \{[^}]*min-height: 0;/, "the caption's shrink is not floored");
   assert.match(block, /\.sphere-rebuild-caption \{[^}]*max-height: 44dvh;/, "the caption never takes more than 44% of the screen");
   assert.match(block, /\.sphere-rebuild-caption \{[^}]*overflow-y: auto;/, "what does not fit scrolls inside the caption, whole");
-  assert.match(block, /\.sphere-season-line \{\s*font-size: 0\.8rem;/);
+  // 0.9rem since Dec 2, 2026: Aaron's word from the #449 preview
+  // (mobile matches the web view; top words a little bigger) —
+  // the caption's fit law (44dvh cap, internal scroll, no clamp)
+  // is unchanged and still pinned by the assertions around this.
+  assert.match(block, /\.sphere-season-line \{\s*font-size: 0\.9rem;/);
   assert.doesNotMatch(block, /-webkit-line-clamp|line-clamp/, "no line clamp cuts a word");
   assert.doesNotMatch(block, /display: none/, "nothing in the caption is hidden away");
 });

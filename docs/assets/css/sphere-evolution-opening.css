@@ -51,60 +51,6 @@
   text-align: center;
   transition: opacity 0.55s ease;
 }
-
-/* ── The film: crossfades, the push-in, the held welcome ──── */
-
-/* Between beats the card breathes out and in — a crossfade,
-   not a cut. */
-.evo-opening.is-xfade .evo-card {
-  opacity: 0;
-}
-
-/* While the film plays, the staged walk's own buttons step
-   back (Skip stands, quiet, the whole time) and the reveal of
-   the real Sphere takes its time — the scrim's fade is the
-   longest breath in the film. */
-.evo-opening.is-film .evo-nav {
-  visibility: hidden;
-}
-
-.evo-opening.is-film .evo-scrim {
-  transition: opacity 2.4s ease;
-}
-
-/* The gentle push-in: each beat opens a breath closer than
-   the last frame of the one before. */
-.evo-opening.is-film .evo-card.is-pushing {
-  animation: evo-push 12s ease-out both;
-}
-
-@keyframes evo-push {
-  from { transform: scale(1); }
-  to { transform: scale(1.045); }
-}
-
-/* The welcome: the film's first frame. A held title over the
-   dim stage — no picture, no controls pressing, just the
-   greeting and the room to arrive in it. */
-.evo-opening[data-stage="welcome"] .evo-card {
-  padding: 30px 22px 20px;
-}
-
-.evo-opening[data-stage="welcome"] .evo-title {
-  font-size: 2.05rem;
-  letter-spacing: 0.01em;
-  margin: 6px 0 10px;
-}
-
-.evo-opening[data-stage="welcome"] .evo-visual,
-.evo-opening[data-stage="welcome"] .evo-dots {
-  display: none;
-}
-
-.evo-opening[data-stage="welcome"] .evo-line {
-  font-size: 1.02rem;
-}
-
 /* The Spark's beat: the card stands high in the stage, so
    the ground at the stage's foot stays free for the keeper's
    own Spark to attend through the presence layer — it rises
@@ -237,12 +183,8 @@
   font-weight: 600;
 }
 
-.evo-opening .evo-skip {
-  border-color: transparent;
-  background: transparent;
-  color: rgba(241, 233, 214, 0.66);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.evo-opening .evo-close {
+  min-height: 44px;
 }
 
 .evo-opening .evo-dots {
@@ -449,14 +391,7 @@
   }
   .evo-opening .evo-title {
     font-size: 1.22rem;
-  }
-  .evo-opening[data-stage="welcome"] .evo-card {
-    padding: 18px 20px 14px;
-  }
-  .evo-opening[data-stage="welcome"] .evo-title {
-    font-size: 1.55rem;
-  }
-  .evo-first-sphere-svg {
+  }  .evo-first-sphere-svg {
     width: min(280px, 36vh);
   }
 }

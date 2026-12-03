@@ -189,6 +189,29 @@ body:has(.evo-opening) .spark-ask-launcher {
   gap: 4px 18px;
   margin-top: 4px;
 }
+/* The walk's one skip control (Part D): a plain filled
+ * button standing beside the Spark at every segment — never
+ * faint, never underlined, never below a fold. It pairs the
+ * widget's accent with its on-accent foreground. */
+.spark-roam-skip {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+  min-width: 44px;
+  margin-top: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #f3c97a;
+  background: #f3c97a;
+  color: #221a08;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.spark-roam-skip:focus-visible {
+  outline: 2px solid #fdfaf0;
+  outline-offset: 2px;
+}
 .spark-roam-choice {
   font: inherit;
   font-size: 1rem;

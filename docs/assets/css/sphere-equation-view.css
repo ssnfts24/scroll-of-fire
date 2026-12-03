@@ -1,0 +1,113 @@
+/* The Equation view panel (Sphere Evolution Programme, Dec 2,
+ * 2026): the Living Equation's five forms, summoned onto the
+ * Sphere from the caption deck. The panel speaks in the caption's
+ * voice; the forms themselves are drawn by the extension in the
+ * scene. Default off; the panel is words and one switch. */
+
+.sphere-equation-view {
+  margin: 0.65rem 0 0;
+  padding: 0.6rem 0.75rem 0.7rem;
+  border: 1px solid rgba(216, 169, 78, 0.28);
+  border-radius: 14px;
+  background: rgba(23, 16, 10, 0.55);
+}
+
+.sphere-equation-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f3e7d3;
+}
+
+.sphere-equation-line {
+  margin: 0.3rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #ffd98f;
+}
+
+.sphere-equation-line sup {
+  font-size: 0.72em;
+  color: #fff3c4;
+}
+
+.sphere-equation-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #c9b18c;
+}
+
+.sphere-equation-factors {
+  margin: 0.45rem 0 0;
+  padding: 0 0 0 1.05rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e8dcc2;
+}
+
+.sphere-equation-factors strong {
+  color: #f3e7d3;
+}
+
+.sphere-equation-switches {
+  margin-top: 0.55rem;
+}
+
+.sphere-equation-btn {
+  min-height: 40px;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 169, 78, 0.55);
+  background: rgba(216, 169, 78, 0.12);
+  color: #ffd98f;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.sphere-equation-btn:hover,
+.sphere-equation-btn:focus-visible {
+  background: rgba(216, 169, 78, 0.25);
+  outline: none;
+}
+
+.sphere-equation-btn[aria-pressed="true"] {
+  background: rgba(216, 169, 78, 0.85);
+  color: #241708;
+}
+
+/* On a phone the panel rests as one slim door (Dec 2, 2026):
+ * the caption's standing lines move into the guide sheet at
+ * phone width, which would leave this panel alone at the head
+ * of the frame eating the stage. Title and switch only; the
+ * Equation's words stand in the panel's full dress on wider
+ * screens, and on the Sphere itself, in the factors' labels,
+ * whenever the view is summoned. The factor list stays folded
+ * on a phone even while the view stands; the forms' own labels
+ * carry their jobs there. */
+@media (max-width: 700px) {
+  .sphere-equation-view {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+    padding: 0.35rem 0.6rem;
+  }
+  .sphere-equation-line,
+  .sphere-equation-note,
+  .sphere-equation-factors {
+    display: none;
+  }
+  .sphere-equation-switches {
+    margin-top: 0;
+  }
+  .sphere-equation-btn {
+    min-height: 36px;
+    padding: 0.25rem 0.8rem;
+    font-size: 0.88rem;
+  }
+}

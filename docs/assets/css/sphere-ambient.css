@@ -70,7 +70,9 @@ body:not(.sphere-app) .sphere-canvas-wrap {
   padding: 0.55rem 0.9rem 0.35rem;
   text-align: center;
   color: var(--ambient-brass-pale);
-  font-size: 0.92rem;
+  /* A step up Dec 2, 2026 (Aaron: "words maybe a little bigger
+   * at top" — the name line is one of the top words). */
+  font-size: 1rem;
   letter-spacing: 0.01em;
 }
 

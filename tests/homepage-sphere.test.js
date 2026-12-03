@@ -1301,6 +1301,69 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSiteLiving = changed.has(
     "tests/site-living-round-2026-11-30.test.js"
   );
+  /*
+   * Sphere Tour Fix declaration (Sphere Evolution Programme,
+   * Part D, Dec 2, 2026 — Aaron's fence go-ahead, Dec 2, 2026,
+   * 10:45 PST: "Give the fence go-ahead, start Stage 1"; the
+   * Part D design names these fences and crosses them as
+   * named). The Sphere page held three introductions; two
+   * retire, and the Spark's one walk teaches the room by
+   * moving the Sphere. This change set declares itself by
+   * carrying its signature suite (tests/sphere-walk.test.js,
+   * outside the protected directories), and its declared set
+   * names exactly the three protected paths it touches:
+   *   - the Sphere UI module (_wireIntro and INTRO_STEPS
+   *     removed with their call — the guided intro card
+   *     retires; no geometry, rendering, camera, motion,
+   *     selection, label, or calendar code changes);
+   *   - the animation module (the intro dismissal trio
+   *     removed, and the stale lts-intro-dismissed key
+   *     cleared once on load; no animation behaviour changes);
+   *   - the Sphere page (the aside#sphere-intro block and
+   *     the #sphere-intro-replay button removed; nothing
+   *     else on the page).
+   * The temporal pipeline, the day-zoom module, the Sphere
+   * stylesheet, and the camera module are byte-untouched.
+   * Every other protected path still fails this test loudly.
+   */
+  const sphereTourFixDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-animation.js"
+  ]);
+  const carriesSphereTourFix = changed.has(
+    "tests/sphere-walk.test.js"
+  );
+  /*
+   * Sphere Mobile Pass declaration (Dec 2, 2026 — Aaron's build
+   * order from his review of the PR #449 preview on his phone,
+   * 20:14 PST: the Sphere "is a little slow when moving around;
+   * check to make sure there is nothing else that is dragging
+   * it down"). This change set declares itself by carrying its
+   * signature suite (tests/sphere-equation-view.test.js, outside
+   * the protected directories), and its declared set names
+   * exactly one protected path it touches:
+   *   - the calendar boundary module (an Intl.DateTimeFormat
+   *     cache: formatters are constructed once per timezone
+   *     instead of on every boundary resolution. Output is
+   *     identical — the same parts for the same instant and
+   *     zone, pinned by the calendar suites; no calendar math,
+   *     geometry, rendering, camera, motion, selection, or
+   *     label code changes).
+   * The pass's other protected touches (the Sphere page's one
+   * script line, the label manager's swell widening, the
+   * renderer's label job lines) are covered by declarations
+   * already standing above, as this test's own pass over those
+   * files shows; the protected stylesheet is byte-untouched —
+   * the pass's numeral floor stands in the armillary sheet.
+   * Every other protected path still fails this test loudly.
+   */
+  const mobilePassDeclaredProtected = new Set([
+    "docs/assets/js/calendar/pattern-calendar-boundary.js"
+  ]);
+  const carriesMobilePass = changed.has(
+    "tests/sphere-equation-view.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1333,7 +1396,9 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLabeling && labelingDeclaredProtected.has(file)) ||
         (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)) ||
         (carriesSpherePolish && spherePolishDeclaredProtected.has(file)) ||
-        (carriesSiteLiving && siteLivingDeclaredProtected.has(file)),
+        (carriesSiteLiving && siteLivingDeclaredProtected.has(file)) ||
+        (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)) ||
+        (carriesMobilePass && mobilePassDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

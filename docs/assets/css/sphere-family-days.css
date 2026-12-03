@@ -1,0 +1,63 @@
+/*
+ * sphere-family-days.css — the family light's dress.
+ *
+ * Sphere Evolution Programme, Stage 6. The Visibility
+ * Doctrine worn plainly: the family light stands at
+ * PRESENCE strength while the Sphere is simply being
+ * looked at; the opened day's family light stands at FULL
+ * strength. Its colour is a warm rose copper and its disc
+ * is smaller than the witness glow, so a family day reads
+ * apart from witnessed gold at a glance — the light alone
+ * is never the meaning; the day's opened place names it.
+ * Its breath runs at its own rate (9s), not the witness
+ * glow's (7s), so the eye separates the two where they
+ * share a day.
+ *
+ * The layer sits with the accretion glow (z-index 5),
+ * under the sign markers (9): a soft wash behind the day's
+ * number, never a cover over the keeper's marks.
+ */
+
+.sphere-family-days-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.sphere-family-days-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  /* Presence strength: a third of the drawing. */
+  opacity: 0.34;
+  background: radial-gradient(circle,
+    rgba(238, 164, 132, 0.9) 0%,
+    rgba(214, 116, 92, 0.42) 42%,
+    rgba(214, 116, 92, 0) 72%);
+  animation: sphere-family-days-breath 9s ease-in-out infinite;
+}
+
+/* The opened day's family light at full strength. */
+.sphere-family-days-light.is-open {
+  opacity: 1;
+  background: radial-gradient(circle,
+    rgba(250, 196, 164, 0.95) 0%,
+    rgba(232, 138, 108, 0.55) 45%,
+    rgba(232, 138, 108, 0) 75%);
+}
+
+@keyframes sphere-family-days-breath {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere-family-days-light { animation: none; }
+}
