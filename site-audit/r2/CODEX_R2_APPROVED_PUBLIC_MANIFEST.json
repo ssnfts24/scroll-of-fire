@@ -3935,7 +3935,7 @@
     },
     {
       "path": "docs/assets/js/spark-knowledge.js",
-      "sha256": "b750a8e234178e9f6d242cb664cff9f658b5acb8bf26d18b1b4ad0a249e8fbe0",
+      "sha256": "efe6fb1d02ddee7a1fb87f4989a0533a84561120e8c33edf5e920faf417ee5d0",
       "publicUrl": "https://codexofreality.org/assets/js/spark-knowledge.js",
       "status": "operational"
     },
@@ -3977,7 +3977,7 @@
     },
     {
       "path": "docs/assets/js/spark-relations.js",
-      "sha256": "e818282907315109ee8b0b95f9481118f85a1cb4cfd8d6f2d27f68a7e5588262",
+      "sha256": "3030baa81b8ee8b53a780348523224f0614a1cbcbc9f2eecee5822cadece09dd",
       "publicUrl": "https://codexofreality.org/assets/js/spark-relations.js",
       "status": "operational"
     },
@@ -4601,7 +4601,7 @@
     },
     {
       "path": "docs/assets/js/world-lands.js",
-      "sha256": "528e8e2886d65c7232b79bc9a84b083513354560815da80d5489207722964337",
+      "sha256": "aa9e6b9b619982591417fe9a1a5f37bb12ca823d3b1504c438ad3dbf870d762b",
       "publicUrl": "https://codexofreality.org/assets/js/world-lands.js",
       "status": "operational"
     },

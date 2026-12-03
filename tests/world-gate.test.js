@@ -96,7 +96,12 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
    * One Door round): the one-door index is a directory of the
    * whole house, not a country of it — flat by design, its
    * reason stated in scripts/world-lands.json. */
-  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "how-buying-works", "methods", "provenance", "repo-readme", "sending-test"]);
+  /* "pattern-breaker" joined the flat set Dec 3, 2026 (the
+   * four-PR landing): the daily puzzle is a self-contained
+   * room seeded by the Pattern Day, not a country of the
+   * map — flat by design, its reason stated in
+   * scripts/world-lands.json. */
+  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "how-buying-works", "methods", "pattern-breaker", "provenance", "repo-readme", "sending-test"]);
   for (const f of LandsData.flat) assert.ok(f.reason && f.reason.length > 10, `${f.id}: flat by design, with its reason stated`);
   const landPages = LandsData.lands.flatMap(l => l.pages.map(p => p.id));
   for (const id of [...flatIds, "living-time-sphere", "covenant-caravan"]) {

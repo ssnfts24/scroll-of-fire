@@ -629,6 +629,12 @@
       "title": "Everything — One Door",
       "path": "everything.html",
       "reason": "The one-door index — a directory of the whole house, not a country of it. It points into every land and stands in none. Flat by design."
+    },
+    {
+      "id": "pattern-breaker",
+      "title": "Pattern Breaker — the Daily Puzzle",
+      "path": "pattern-breaker.html",
+      "reason": "The daily puzzle — one pattern a day, seeded by the Pattern Day itself, the same for everyone. A self-contained room off the Gate; its country is the day, not the map. Flat by design."
     }
   ]
 };
