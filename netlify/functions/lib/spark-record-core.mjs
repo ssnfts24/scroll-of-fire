@@ -156,6 +156,47 @@ export function validateSparkRecordText(engine, text) {
 }
 
 /**
+ * The Whole Record union of two texts of the SAME
+ * Spark — the seating merge (Dec 3, 2026, Aaron's items
+ * clause: "Make sure items stay with the account if I
+ * resend though. Just incase my passport doesn't have
+ * the items"). Both texts must parse, must name the
+ * same passport, and neither may be damaged — a damaged
+ * text is refused whole, never partially applied
+ * (Safety §3). The merge itself is the engine's own
+ * mergedWith: additions-only, the honester origin
+ * standing (earned > gifted > purchased), the First
+ * Card first, the Ember ledger unioned on event
+ * identity (append-only in effect — a movement standing
+ * on either side stands in the result), unknown
+ * sections preserved verbatim from either side. The
+ * result is composed canonically and sealed by the
+ * engine's own write door.
+ */
+export function unionSparkRecordTexts(engine, standingText, incomingText) {
+  const { Core, Whole } = engine;
+  let standing = null;
+  let incoming = null;
+  try {
+    standing = Whole.parse(standingText, Core);
+    incoming = Whole.parse(incomingText, Core);
+  } catch {
+    return { ok: false, reason: "spark-record-shape" };
+  }
+  if (!standing || !incoming || !standing.passportCode || !incoming.passportCode) {
+    return { ok: false, reason: "spark-record-no-passport" };
+  }
+  if (standing.passportCode !== incoming.passportCode) {
+    return { ok: false, reason: "spark-record-other-spark" };
+  }
+  if (standing.sealState === "damaged" || incoming.sealState === "damaged") {
+    return { ok: false, reason: "spark-record-damaged" };
+  }
+  const merged = Whole.mergedWith(standing, incoming, Core);
+  return { ok: true, text: Whole.compose(merged, Core), passport: standing.passportCode };
+}
+
+/**
  * A completed purchase joins the record, additions-
  * only: the bought goods stand as "purchased" beside
  * everything the record already carries, and a good

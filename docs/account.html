@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/living-ui.css">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
   <link rel="stylesheet" href="assets/css/spark-speech.css?v=20261129-1">
+  <link rel="stylesheet" href="assets/css/account-home.css?v=20261203-1">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
@@ -40,6 +41,7 @@
   <script defer src="assets/js/spark-whole-record.js?v=20261201-1"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
   <script defer src="assets/js/spark-account-record.js?v=20261201-2"></script>
+  <script defer src="assets/js/spark-account-home.js?v=20261203-1"></script>
   <script defer src="assets/js/spark-account-walk.js?v=20261129-2"></script>
 </head>
 <body class="living-ui">
@@ -228,10 +230,64 @@
 
     <div id="signed-in" hidden>
       <p role="status">Signed in as <strong id="acct-who"></strong>.</p>
+
+      <!-- The account home (Dec 3, 2026, Aaron's word: the
+           web account must look like a real game account —
+           an obvious wallet, everything stylized, nothing
+           left as bare text). Four rooms stand here, their
+           headings and plain lines in the HTML itself;
+           spark-account-home.js paints the bodies from the
+           keeper's own standing record. Presentation only:
+           no record, endpoint, or law changes here. -->
+      <section class="acct-home" id="acct-home" aria-label="Your account home">
+        <section class="acct-home-room" id="acct-home-spark" aria-labelledby="acct-home-spark-title">
+          <h3 id="acct-home-spark-title">Your Spark</h3>
+          <div id="acct-home-spark-body">
+            <p class="fine">Your Spark, as it stands on this device.</p>
+          </div>
+        </section>
+
+        <section class="acct-home-room" id="acct-home-wallet" aria-labelledby="acct-home-wallet-title">
+          <h3 id="acct-home-wallet-title">Ember wallet</h3>
+          <p class="fine">Embers are earned by living the days —
+            witnessing, closing, practice, the garden, the game —
+            and spent on things for your Spark. They are never
+            bought, and never sold.</p>
+          <div class="acct-home-wallet-head">
+            <svg class="acct-wallet-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="acct-ember-glow" cx="50%" cy="65%" r="65%"><stop offset="0%" stop-color="#ffe9b0"/><stop offset="55%" stop-color="#f3c97a"/><stop offset="100%" stop-color="#b97f2c"/></radialGradient></defs><path d="M24 3 C27 12 36 17 36 29 a12 12 0 1 1 -24 0 C12 17 21 12 24 3 Z" fill="url(#acct-ember-glow)"/><circle cx="24" cy="31" r="5" fill="#fff3d6"/></svg>
+            <div>
+              <span class="acct-wallet-balance" id="acct-wallet-balance">0</span>
+              <span class="acct-wallet-unit">Embers</span>
+            </div>
+          </div>
+          <div id="acct-home-wallet-body"></div>
+        </section>
+
+        <section class="acct-home-room" id="acct-home-carries" aria-labelledby="acct-home-carries-title">
+          <h3 id="acct-home-carries-title">What your Spark carries</h3>
+          <div id="acct-home-carries-body">
+            <p class="fine">Everything your Spark carries stands here.</p>
+          </div>
+        </section>
+
+        <section class="acct-home-room" id="acct-home-passport" aria-labelledby="acct-home-passport-title">
+          <h3 id="acct-home-passport-title">Your Spark's passport</h3>
+          <p class="fine">This code is your Spark in writing. Whoever
+            holds it can bring your Spark to a new device — keep it
+            like a key, and share it only where you mean your Spark
+            to travel.</p>
+          <div class="acct-home-passport-plate"><span id="acct-home-passport-code"></span></div>
+          <p class="fine" id="acct-home-passport-summary"></p>
+          <p><a class="btn" href="./companions.html#spark-passport">The passport door — move or copy your Spark</a></p>
+        </section>
+      </section>
+
+      <section class="acct-home-room acct-settings" id="acct-home-settings" aria-labelledby="acct-home-settings-title">
+        <h3 id="acct-home-settings-title">Account settings</h3>
       <p class="fine" id="acct-sync-note">The door holds copies of
         what your Spark carries, never the record itself. The
         record stays home, on your devices.</p>
-      <div id="acct-carry-block">
+      <div class="acct-set-block" id="acct-carry-block">
         <label><input type="checkbox" id="acct-carry"> Let my account carry my Spark's things</label>
         <p class="fine" id="acct-carry-state">Carrying is off. While
           it is off, your account carries nothing, and nothing
@@ -253,7 +309,7 @@
           the shop's own order books.</p>
         <ul id="acct-purchases-list"></ul>
       </div>
-      <div id="acct-setpass-block">
+      <div class="acct-set-block" id="acct-setpass-block">
         <label for="acct-new-password">A password for this account</label>
         <input type="password" id="acct-new-password" autocomplete="new-password">
         <p class="fine">Came in by link? Set a password here, and
@@ -279,6 +335,7 @@
         first, because the account's copy is the one that
         could have handed it back.</p>
       <p class="fine" id="acct-end-note" role="status"></p>
+      </section>
     </div>
 
     <h2>Bring your Spark from the app</h2>

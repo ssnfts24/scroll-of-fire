@@ -779,9 +779,11 @@ export async function pullLines(store, accountId) {
 /* One keeper, one Spark: a save whose passport differs from the      */
 /* passport already standing in the seat is refused by name — an      */
 /* account never silently trades one Spark for another. Switching     */
-/* Sparks stays the passport door's deliberate act, after which the   */
-/* account's seat is ended or the keeper's own hand clears it;        */
-/* nothing here overwrites in silence.                                */
+/* Sparks is the passport door's deliberate act, and since Dec 3,     */
+/* 2026 (Aaron's ruling: the passport governs) that act has its own   */
+/* road — seatSparkRecord below: the seated Spark takes the seat,     */
+/* the displaced Spark's record rests whole, and nothing a keeper     */
+/* carries is lost in the trade. Nothing here overwrites in silence.  */
 /* ------------------------------------------------------------------ */
 
 export async function saveSparkRecord(store, accountId, text, engine, nowMs) {
@@ -794,10 +796,29 @@ export async function saveSparkRecord(store, accountId, text, engine, nowMs) {
   if (standing && standing.passport !== verdict.passport) {
     return { ok: false, reason: "spark-record-other-spark" };
   }
+  /* The sync ruling (Aaron, Dec 3, 2026): sync is a
+   * union in both directions, and the passport comes
+   * away whole. A same-Spark save therefore never
+   * overwrites the standing record with a thinner one:
+   * what is stored is the union of what the account
+   * held and what was presented — additions-only, the
+   * honester origin standing — so nothing the account
+   * holds can be lost by a sync from a device that
+   * carries less. (Where the standing copy will not
+   * read, the presented record stands alone: a damaged
+   * copy is refused whole, and the valid record is the
+   * heal, as it has always been.) A save into an empty
+   * seat is stored verbatim — the Update Gate's
+   * byte-identical road is untouched. */
+  let seatText = text;
+  if (standing && typeof engine.union === "function") {
+    const union = engine.union(standing.text, text);
+    if (union.ok) seatText = union.text;
+  }
   await store.putSparkRecord({
     accountId,
     passport: verdict.passport,
-    text,
+    text: seatText,
     updatedAt: typeof nowMs === "number" ? nowMs : Date.now(),
   });
   return { ok: true, passport: verdict.passport };
@@ -808,10 +829,129 @@ export async function readSparkRecord(store, accountId) {
   return { ok: true, record: held ? held.text : null };
 }
 
+/* The passport seating (Dec 3, 2026 — Aaron's ruling
+ * after meeting the resurrection himself: an account
+ * never holds two Sparks at a time; when a keeper
+ * brings a Spark in by passport, THAT Spark governs
+ * the entire account from then on, and sign-in returns
+ * it ever after. The game took this seat in v0.29.0;
+ * this is the same law on the site.)
+ *
+ * What a seating does, in order:
+ *  - the presented record is validated by the same law
+ *    as every save (parses, carries a verified passport,
+ *    a damaged seal refused whole);
+ *  - a DIFFERENT Spark standing in the seat is displaced
+ *    gently: its record is preserved WHOLE in the
+ *    resting seat under its own passport — never
+ *    deleted, never merged away — before the new
+ *    governing record is written;
+ *  - if the incoming Spark governed here before, its
+ *    resting record unions back into what is presented
+ *    (additions-only), so its carries come home with
+ *    it; a resting copy that will not read is refused
+ *    whole — left resting, unapplied — and the
+ *    presented record seats alone;
+ *  - the SAME Spark re-seated takes the union of the
+ *    standing record and the presented one, so a
+ *    thinner presentation (a passport carries identity
+ *    only — Aaron's items clause, Dec 3, 2026) can
+ *    never thin what the account holds: every good,
+ *    card, honour, Ember movement, worn item and team
+ *    member standing in the account still stands after
+ *    the re-seat.
+ * The account's other holdings — its carried lines, its
+ * purchases — are not this seat's business and are
+ * never touched here.
+ *
+ * Two doors reach this act, both behind the verified
+ * session: the spark-seat action (the record itself
+ * presents its passport, seal-checked) and the
+ * confirmed save (spark-save with reseat:true and the
+ * incoming passport presented outright — the road the
+ * app's governed round speaks). An ordinary save
+ * without the confirmation still meets the plain
+ * fence: refused by name, nothing changed. */
+export async function seatSparkRecord(store, accountId, text, engine, nowMs, presentedPassport) {
+  if (!engine || typeof engine.validate !== "function"
+      || typeof engine.union !== "function") {
+    return { ok: false, reason: "spark-record-unavailable" };
+  }
+  const verdict = engine.validate(text);
+  if (!verdict.ok) return { ok: false, reason: verdict.reason };
+  /* Where the road asks the keeper to present the
+   * incoming Spark's passport outright (the confirmed
+   * save road), the presented passport must be the
+   * record's own — a re-seat attempted without it, or
+   * with another Spark's, is refused and changes
+   * nothing. */
+  if (typeof presentedPassport === "string"
+      && presentedPassport !== verdict.passport) {
+    return { ok: false, reason: "spark-record-passport-mismatch" };
+  }
+  const at = typeof nowMs === "number" ? nowMs : Date.now();
+  const standing = await store.getSparkRecord(accountId);
+
+  if (standing && standing.passport !== verdict.passport) {
+    /* A seat change: work out the incoming Spark's full
+     * record BEFORE anything is written, so a refusal
+     * leaves every seat exactly as it stood. */
+    let seatText = text;
+    let restingRefused = false;
+    const resting = await store.getRestingSparkRecord(accountId, verdict.passport);
+    if (resting && resting.text) {
+      const union = engine.union(resting.text, text);
+      if (union.ok) seatText = union.text;
+      else restingRefused = true;
+    }
+    await store.putRestingSparkRecord({
+      accountId,
+      passport: standing.passport,
+      text: standing.text,
+      updatedAt: at,
+    });
+    await store.putSparkRecord({
+      accountId,
+      passport: verdict.passport,
+      text: seatText,
+      updatedAt: at,
+    });
+    return {
+      ok: true, passport: verdict.passport,
+      reseated: true, displaced: standing.passport, restingRefused,
+    };
+  }
+
+  if (standing) {
+    /* The same Spark, re-seated: the account keeps the
+     * union. If the standing copy will not read (a
+     * damaged copy is refused whole — nothing of it is
+     * applied), the presented record seats alone, which
+     * is the heal the plain save has always offered. */
+    const union = engine.union(standing.text, text);
+    await store.putSparkRecord({
+      accountId,
+      passport: verdict.passport,
+      text: union.ok ? union.text : text,
+      updatedAt: at,
+    });
+    return { ok: true, passport: verdict.passport, merged: union.ok };
+  }
+
+  await store.putSparkRecord({
+    accountId,
+    passport: verdict.passport,
+    text,
+    updatedAt: at,
+  });
+  return { ok: true, passport: verdict.passport, seated: true };
+}
+
 /* Account end: TRUE deletion of the door's copy — the
  * account, its magic tokens, its password hash, its
  * reset codes and guards, and its sign-in guard, every
- * carried line, and the Spark record the account holds.
+ * carried line, and every Spark record the account
+ * holds, the governing seat and the resting seats alike.
  * The account page names that Spark consequence in
  * plain words before the act (Dec 1, 2026, Safety §5).
  * Sessions are stateless signatures over the account id;

@@ -1,0 +1,214 @@
+/* The account home (Dec 3, 2026): the signed-in face of
+ * account.html, dressed as a game account — the Spark
+ * presented as itself, the Ember wallet obvious, the
+ * carried things shown as things, the passport shown as
+ * a passport, and the settings dressed as settings.
+ * Colours and shapes are the site's own: the deep ground,
+ * the gold of the headings, the cyan of the doors. */
+
+.acct-home {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.acct-home-room {
+  border: 1px solid rgba(243, 201, 122, .28);
+  border-radius: 20px;
+  padding: 1rem 1.1rem 1.1rem;
+  background: rgba(14, 18, 28, .94);
+}
+
+.acct-home-room > h3 {
+  margin: 0 0 .35rem;
+  color: #f3c97a;
+  font-size: 1.05rem;
+  letter-spacing: .02em;
+}
+
+.acct-home-room .fine { color: #bdc6d6; }
+
+/* ---- Your Spark ---- */
+
+.acct-home-figure {
+  width: 132px;
+  margin: .4rem auto .2rem;
+}
+
+.acct-home-figure svg { width: 132px; height: 132px; display: block; }
+
+.acct-home-name {
+  margin: .2rem 0 0;
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #f4f1e8;
+}
+
+.acct-home-kind {
+  margin: .1rem 0 .4rem;
+  text-align: center;
+  color: #7af3ff;
+}
+
+#acct-home-spark-body .fine { text-align: center; margin: .25rem 0; }
+
+/* ---- The Ember wallet ---- */
+
+.acct-home-wallet-head {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin: .3rem 0 .2rem;
+}
+
+.acct-wallet-mark {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  display: block;
+}
+
+.acct-wallet-balance {
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #f3c97a;
+}
+
+.acct-wallet-unit { color: #bdc6d6; font-size: .95rem; }
+
+.acct-wallet-debt { color: #ffb3a0; }
+
+.acct-wallet-list {
+  list-style: none;
+  margin: .7rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(243, 201, 122, .18);
+}
+
+.acct-wallet-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .45rem .1rem;
+  border-bottom: 1px solid rgba(243, 201, 122, .12);
+}
+
+.acct-wallet-what { color: #f4f1e8; }
+.acct-wallet-plus { color: #f3c97a; font-weight: 600; white-space: nowrap; }
+.acct-wallet-minus { color: #7af3ff; font-weight: 600; white-space: nowrap; }
+
+/* ---- What your Spark carries ---- */
+
+.acct-home-sub {
+  margin: .9rem 0 .45rem;
+  color: #f3c97a;
+  font-size: .98rem;
+}
+
+.acct-home-sub:first-child { margin-top: .2rem; }
+
+.acct-home-goods {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: .6rem;
+}
+
+.acct-home-good {
+  border: 1px solid rgba(122, 243, 255, .25);
+  border-radius: 14px;
+  padding: .6rem .7rem;
+  background: rgba(122, 243, 255, .04);
+}
+
+.acct-home-good-name { margin: 0 0 .25rem; font-weight: 600; color: #f4f1e8; }
+.acct-home-good-does { margin: 0 0 .4rem; font-size: .85rem; color: #bdc6d6; }
+
+.acct-home-chip {
+  display: inline-block;
+  margin: 0;
+  padding: .08rem .5rem;
+  border: 1px solid rgba(243, 201, 122, .5);
+  border-radius: 999px;
+  font-size: .75rem;
+  color: #f3c97a;
+}
+
+.acct-home-cards { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.acct-home-card {
+  width: 104px;
+  min-height: 148px;
+  border: 1px solid rgba(243, 201, 122, .45);
+  border-radius: 10px;
+  padding: .55rem .5rem;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(243, 201, 122, .13), transparent 65%),
+    rgba(10, 13, 22, .9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: .4rem;
+}
+
+.acct-home-card.is-first { border-color: #f3c97a; box-shadow: 0 0 0 1px rgba(243, 201, 122, .35); }
+.acct-home-card-name { margin: .2rem 0 0; font-weight: 600; color: #f4f1e8; font-size: .92rem; }
+
+.acct-home-honours { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.acct-home-honour {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .35rem .7rem .35rem .45rem;
+  border: 1px solid rgba(243, 201, 122, .4);
+  border-radius: 999px;
+  background: rgba(243, 201, 122, .06);
+  color: #f4f1e8;
+}
+
+.acct-home-honour-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 201, 122, .6);
+  color: #f3c97a;
+  font-size: .8rem;
+}
+
+/* ---- The passport ---- */
+
+.acct-home-passport-plate {
+  margin: .5rem 0;
+  padding: .9rem 1rem;
+  border: 1.5px dashed rgba(243, 201, 122, .55);
+  border-radius: 14px;
+  background: rgba(243, 201, 122, .05);
+  text-align: center;
+}
+
+#acct-home-passport-code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 1.02rem;
+  letter-spacing: .06em;
+  color: #f3c97a;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Settings ---- */
+
+.acct-settings > h3 { margin-bottom: .2rem; }
+.acct-settings .acct-set-block { margin-top: .8rem; }
+
+@media (max-width: 480px) {
+  .acct-home-figure { width: 112px; }
+  .acct-home-figure svg { width: 112px; height: 112px; }
+  .acct-wallet-balance { font-size: 2rem; }
+  .acct-home-card { width: 96px; min-height: 136px; }
+}

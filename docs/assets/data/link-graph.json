@@ -272,14 +272,14 @@
    "area": "codex",
    "out": [
     {
-     "path": "index.html",
-     "title": "Codex of Reality",
-     "area": "codex"
-    },
-    {
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     }
    ],
    "in": [
