@@ -11,7 +11,6 @@
       "deployed-but-unlinked": 65,
       "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
-      "not-in-sitemap": 1,
       "reachable-only-through-atlas": 1,
       "not-linked-directly-from-homepage": 12,
       "not-published-in-catalog": 30,
@@ -14435,7 +14434,7 @@
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "pattern-breaker.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -14444,7 +14443,6 @@
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation",
         "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
