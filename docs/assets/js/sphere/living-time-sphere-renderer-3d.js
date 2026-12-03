@@ -3244,8 +3244,12 @@
     // the placement arbitration.
     const simple = [
       _semanticTargetFromObject("live-today", "Today", _objects.todayMarker, { kind: "pattern-day", priority: 97, showDistance: 5.4, resetDistance: 5.85, detail: todayDetail }),
-      _semanticTargetFromObject("year-gate", "Year Gate", _objects.yearGate, { kind: "gate", priority: 86, showDistance: 5.4, resetDistance: 5.85, detail: "Moon 1 · Day 1 · fixed Pattern seam" }),
-      _semanticTargetFromObject("march-equinox", "March Equinox", _objects.equinoxGate, { kind: "astronomy", priority: 87, showDistance: 5.4, resetDistance: 5.85, detail: "Astronomical alignment marker" })
+      // Job lines added Dec 2, 2026 (clarity paper §6, Aaron's
+      // direction: every form labelled with its symbolic job) —
+      // the detail now says what the form is FOR before it says
+      // what it is made of.
+      _semanticTargetFromObject("year-gate", "Year Gate", _objects.yearGate, { kind: "gate", priority: 86, showDistance: 5.4, resetDistance: 5.85, detail: "where the year opens · Moon 1 · Day 1 · fixed Pattern seam" }),
+      _semanticTargetFromObject("march-equinox", "March Equinox", _objects.equinoxGate, { kind: "astronomy", priority: 87, showDistance: 5.4, resetDistance: 5.85, detail: "where the season turns · an astronomical alignment marker" })
     ].filter(Boolean);
     targets.push(...simple);
 
@@ -3429,7 +3433,7 @@
         const point = angleToXZ(angle, globalThis.LivingTimeSphereM.SIZES.patternRing * 1.04);
         targets.push({
           id: `week-gate-${selectedMoon}-${week}`, label: `Moon ${selectedMoon} · Week Gate ${week}`,
-          detail: `Pattern day ${dayOfYear}`, kind: "week-gate",
+          detail: `the day the week turns · Pattern day ${dayOfYear}`, kind: "week-gate",
           worldX: point.x, worldY: 0.004, worldZ: point.z, priority: 58, showDistance: 1.72, resetDistance: 2.08
         });
       }
@@ -3440,7 +3444,7 @@
       [0, 90, 180, 270].forEach((angle, index) => {
         const point = _positionOnSolarAxis(angle, globalThis.LivingTimeSphereM.SIZES.solarAxis);
         targets.push({
-          id: `solar-anchor-${angle}`, label: seasonLabels[index], detail: "Seasonal reference anchor", kind: "solar-anchor",
+          id: `solar-anchor-${angle}`, label: seasonLabels[index], detail: "where the season turns · a seasonal reference anchor", kind: "solar-anchor",
           worldX: point.x, worldY: point.y, worldZ: point.z, priority: 52, showDistance: 1.85, resetDistance: 2.22
         });
       });
