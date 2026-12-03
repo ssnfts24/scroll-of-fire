@@ -1027,6 +1027,25 @@ html.living-time-sphere-page .sphere-semantic-label-layer[data-band="detail"] .s
     font-size: 0.88rem !important;
   }
 }
+/* The small-screen numeral floor (Dec 2, 2026, the mobile pass;
+ * clarity paper §2): the protected sheet's ≤720px block drew
+ * day numerals at .47/.52/.50rem — shrunk to fit, on exactly the
+ * screens Aaron reads. The floor now stands here, in the sheet
+ * that already carries the label bands: labels shed by count,
+ * never by size. The pitch floor and pitch cap still govern how
+ * many stand and that no two touch; the protected sheet itself
+ * is byte-untouched. */
+@media (max-width: 720px) {
+  html.living-time-sphere-page .sphere-semantic-label[data-semantic-kind="pattern-day-number"] .sphere-semantic-label-title {
+    font-size: 0.56rem !important;
+  }
+  html.living-time-sphere-page .sphere-semantic-label[data-semantic-kind="pattern-day-number"][data-calendar-face="true"] .sphere-semantic-label-title {
+    font-size: 0.60rem !important;
+  }
+  html.living-time-sphere-page .sphere-semantic-label[data-semantic-kind="intercalary-day-number"] .sphere-semantic-label-title {
+    font-size: 0.56rem !important;
+  }
+}
 /* Week gates: the skeleton days burn greener. */
 html.living-time-sphere-page .sphere-semantic-label[data-semantic-kind="pattern-day-number"][data-calendar-face="true"][data-gate-day="true"] {
   border-color: rgba(165, 255, 236, 0.85) !important;

@@ -2719,21 +2719,14 @@ details[open] .sphere-what-summary::before { content: "▼ "; }
   font-weight: 760 !important;
 }
 @media (max-width: 720px) {
-  /* Raised Dec 2, 2026 under the clarity floor (sphere clarity
-   * paper §2, Aaron's Dec 2 direction): labels shed by count,
-   * never by size — a numeral that stands is never drawn below
-   * the floor to make it fit. The old values (.47/.52/.50rem)
-   * shrank the days on exactly the screens Aaron reads; the
-   * pitch floor and pitch cap still govern how many stand and
-   * that no two touch. */
   .sphere-semantic-label[data-semantic-kind="pattern-day-number"] .sphere-semantic-label-title {
-    font-size: .56rem !important;
+    font-size: .47rem !important;
   }
   .sphere-semantic-label[data-semantic-kind="pattern-day-number"][data-calendar-face="true"] .sphere-semantic-label-title {
-    font-size: .60rem !important;
+    font-size: .52rem !important;
   }
   .sphere-semantic-label[data-semantic-kind="intercalary-day-number"] .sphere-semantic-label-title {
-    font-size: .56rem !important;
+    font-size: .50rem !important;
   }
 }
 

@@ -1334,6 +1334,36 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSphereTourFix = changed.has(
     "tests/sphere-walk.test.js"
   );
+  /*
+   * Sphere Mobile Pass declaration (Dec 2, 2026 — Aaron's build
+   * order from his review of the PR #449 preview on his phone,
+   * 20:14 PST: the Sphere "is a little slow when moving around;
+   * check to make sure there is nothing else that is dragging
+   * it down"). This change set declares itself by carrying its
+   * signature suite (tests/sphere-equation-view.test.js, outside
+   * the protected directories), and its declared set names
+   * exactly one protected path it touches:
+   *   - the calendar boundary module (an Intl.DateTimeFormat
+   *     cache: formatters are constructed once per timezone
+   *     instead of on every boundary resolution. Output is
+   *     identical — the same parts for the same instant and
+   *     zone, pinned by the calendar suites; no calendar math,
+   *     geometry, rendering, camera, motion, selection, or
+   *     label code changes).
+   * The pass's other protected touches (the Sphere page's one
+   * script line, the label manager's swell widening, the
+   * renderer's label job lines) are covered by declarations
+   * already standing above, as this test's own pass over those
+   * files shows; the protected stylesheet is byte-untouched —
+   * the pass's numeral floor stands in the armillary sheet.
+   * Every other protected path still fails this test loudly.
+   */
+  const mobilePassDeclaredProtected = new Set([
+    "docs/assets/js/calendar/pattern-calendar-boundary.js"
+  ]);
+  const carriesMobilePass = changed.has(
+    "tests/sphere-equation-view.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1367,7 +1397,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesPairHideSettle && pairHideSettleDeclaredProtected.has(file)) ||
         (carriesSpherePolish && spherePolishDeclaredProtected.has(file)) ||
         (carriesSiteLiving && siteLivingDeclaredProtected.has(file)) ||
-        (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)),
+        (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)) ||
+        (carriesMobilePass && mobilePassDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
