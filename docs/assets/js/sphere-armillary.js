@@ -1305,8 +1305,19 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
   var gestureHeard = false;
   document.addEventListener("pointerdown", function () { gestureHeard = true; }, { once: true });
   var lastSoundedDay = 0;
+  var lastSoundedAt = 0;
   function soundForDay(pos) {
     if (!gestureHeard || !pos || pos.dayOfPatternYear === lastSoundedDay) return;
+    // Performance pass (Dec 2, 2026): a drag sweeps the selection
+    // across many days a second, and each crossing synthesized a
+    // note — real audio work riding every frame of the sweep.
+    // A tapped day still answers at once (a tap is a fresh
+    // gesture, well clear of the last note); a sweep now sounds
+    // at most one note per 150 ms, the days it passes still
+    // answering in turn, just not all in the same breath.
+    var nowMs = performance.now();
+    if (nowMs - lastSoundedAt < 150) return;
+    lastSoundedAt = nowMs;
     lastSoundedDay = pos.dayOfPatternYear;
     var Spark = window.SphereSpark;
     if (!Spark || !Spark.soundNote) return;

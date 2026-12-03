@@ -3,11 +3,18 @@
 
   const DAY = 86400000;
 
-  function datePartsInTimeZone(date, timeZone) {
-    let parts;
-
-    try {
-      parts = new Intl.DateTimeFormat("en-US", {
+  // Formatter cache (Dec 2, 2026, performance pass): constructing
+  // an Intl.DateTimeFormat is one of the most expensive calls in
+  // the canonical pipeline, and this function runs on every
+  // boundary resolution — including the repeated resolutions a
+  // Sphere drag drives as the selection sweeps. Formatters are
+  // immutable and reusable, so one per timezone is kept. Output
+  // is identical; only the construction cost is paid once.
+  const _formatters = new Map();
+  function _formatterFor(timeZone) {
+    let fmt = _formatters.get(timeZone);
+    if (!fmt) {
+      fmt = new Intl.DateTimeFormat("en-US", {
         timeZone,
         year: "numeric",
         month: "2-digit",
@@ -17,19 +24,19 @@
         second: "2-digit",
         weekday: "long",
         hour12: false
-      }).formatToParts(date);
+      });
+      _formatters.set(timeZone, fmt);
+    }
+    return fmt;
+  }
+
+  function datePartsInTimeZone(date, timeZone) {
+    let parts;
+
+    try {
+      parts = _formatterFor(timeZone).formatToParts(date);
     } catch {
-      parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "UTC",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        weekday: "long",
-        hour12: false
-      }).formatToParts(date);
+      parts = _formatterFor("UTC").formatToParts(date);
     }
 
     const result = {};
