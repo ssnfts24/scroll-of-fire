@@ -51,11 +51,22 @@
   // plates' bound by the eased swell in force), so the no-touching
   // law still governs every pair, and pulling away reverses it
   // automatically because the distance drives it.
+  // Widened Dec 2, 2026 (Aaron, reviewing the #449 preview on his
+  // phone: "The days need to get bigger as you get closer"). The
+  // Nov 23 ramp only woke inside distance 2.35, but the standard
+  // working distance is ~2.8, so at the range a keeper actually
+  // works the days never grew at all. The ramp now starts just
+  // outside the standard distance and rises further, so approach
+  // reads from the first pinch. It still composes UNDER the pitch
+  // cap exactly as before — the cap divides the faced plates'
+  // bound by the eased swell in force — so the no-touching law
+  // governs every pair at every factor, and pulling away reverses
+  // it automatically because the distance drives it.
   const SWELL_FULL_DISTANCE = 1.05;
-  const SWELL_KNEE_DISTANCE = 1.62;
-  const SWELL_START_DISTANCE = 2.35;
-  const SWELL_KNEE_FACTOR = 1.15;
-  const SWELL_FULL_FACTOR = 1.35;
+  const SWELL_KNEE_DISTANCE = 1.95;
+  const SWELL_START_DISTANCE = 3.05;
+  const SWELL_KNEE_FACTOR = 1.22;
+  const SWELL_FULL_FACTOR = 1.5;
   function swellForDistance(distance) {
     const d = Number(distance);
     if (!Number.isFinite(d) || d >= SWELL_START_DISTANCE) return 1;
