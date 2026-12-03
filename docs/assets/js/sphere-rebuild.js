@@ -885,6 +885,53 @@
     for (const delay of [1200, 3000, 6000, 10000, 15000]) window.setTimeout(defend, delay);
   }
 
+  /* ── Layout fix (Dec 3, 2026 — Aaron, on the #449 preview):
+   * the doorstep takes a seat in the column ───────────────────
+   * The Spark's doorstep invitation stands fixed at the foot
+   * of every page — on this page at phone width that seat
+   * floats over the stage dock, and the dock's words ghost
+   * through it (his screenshot: the invitation over "Today
+   * view" and the Year/Moon/Week/Day row). The frame seats the
+   * chip in the column instead, between the stage and the
+   * stage dock, where it takes its own height and what
+   * follows starts below it. Past phone width the chip
+   * returns to the foot of the page in its own fixed dress,
+   * as on every other page. The invitation itself — its
+   * words, its choices, its dismissal — is untouched; only
+   * its seat in this frame changes. */
+  const doorstepPhone = window.matchMedia("(max-width: 700px)");
+  function seatDoorstep() {
+    const chip = document.querySelector(".spark-doorstep");
+    if (!chip) return;
+    /* The seat is the column's own dock — the direct child of
+     * main — named exactly, so the chip can never be seated
+     * against any other dock the page may dress (the app shell
+     * adopts the stage dock into the Day sheet's tools box in
+     * its own view). */
+    const dock = document.querySelector("main.sphere-page > .sphere-stage-dock");
+    if (doorstepPhone.matches && dock && dock.parentElement) {
+      if (chip.nextElementSibling !== dock) {
+        chip.style.left = "";
+        chip.style.bottom = "";
+        chip.style.maxWidth = "";
+        dock.parentElement.insertBefore(chip, dock);
+      }
+      chip.classList.add("is-seated");
+    } else if (chip.classList.contains("is-seated")) {
+      chip.classList.remove("is-seated");
+      document.body.appendChild(chip);
+    }
+  }
+  function watchDoorstep() {
+    seatDoorstep();
+    new MutationObserver(seatDoorstep).observe(document.body, { childList: true });
+    if (typeof doorstepPhone.addEventListener === "function") {
+      doorstepPhone.addEventListener("change", seatDoorstep);
+    } else if (typeof doorstepPhone.addListener === "function") {
+      doorstepPhone.addListener(seatDoorstep);
+    }
+  }
+
   /* ── Boot ───────────────────────────────────────────────────── */
 
   function boot() {
@@ -904,6 +951,7 @@
     if (document.body.classList.contains("sphere-app")) return;
     if (!buildShell()) return;
     watchArming();
+    watchDoorstep();
     window.setTimeout(setLivingMotion, 400);
     startHeldLight();
     watchDelights();

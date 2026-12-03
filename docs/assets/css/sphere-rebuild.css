@@ -402,6 +402,13 @@ html.sphere-frozen .sphere-instrument-shell * {
 }
 .sphere-stage-dock .sphere-quick-jump-status {
   min-height: 0;
+  /* Layout fix (Dec 3, 2026): the status is a grid item in the
+   * quick-nav; without min-width: 0 its no-wrap text sized the
+   * grid column to its full sentence and ran past the dock's
+   * edge, cut mid-word (Aaron's screenshot). With it, the line
+   * takes the dock's width and its ellipsis engages. */
+  min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -426,6 +433,59 @@ body.sphere-app .sphere-sheet .sphere-stage-dock {
 }
 body.sphere-app .sphere-title-band {
   display: none;
+}
+
+/* ── Layout fix (Dec 3, 2026 — Aaron, on the #449 preview:
+ * "Lots of the sphere is cut off. I can't see everything
+ * available. Fix the layout."): at phone width the stage dock
+ * closes up so the stage keeps the dominant share. The mode
+ * group holds the one row its design names — the summary
+ * rides as the tabs' quiet tail (it already ellipsizes)
+ * instead of wrapping to a second row — and the dock's top
+ * padding slims a step. Button heights and the finger law
+ * are untouched; only the tabs' side padding closes up. */
+@media (max-width: 700px) {
+  .sphere-stage-dock {
+    padding-top: 0.4rem;
+  }
+}
+
+/* The one-row seating holds only where the row can hold it:
+ * below ~380px the tabs and the summary's shortest word
+ * together are wider than the dock, and a no-wrap row would
+ * push the whole dock past the screen's edge — there the
+ * summary wraps to its own line, as it stood before. */
+@media (min-width: 380px) and (max-width: 700px) {
+  .sphere-stage-dock-mode {
+    flex-wrap: nowrap;
+  }
+  .sphere-stage-dock-mode .sphere-mode-controls {
+    flex-wrap: nowrap;
+  }
+  .sphere-stage-dock-mode .sphere-mode-btn {
+    padding-left: 0.62rem;
+    padding-right: 0.62rem;
+  }
+}
+
+/* The seated doorstep (layout fix, Dec 3, 2026): the Spark's
+ * doorstep invitation stood fixed over the stage dock at
+ * phone width, the dock's words ghosting through it. The
+ * rebuild seats it in the frame's column instead (see
+ * sphere-rebuild.js) — in flow, in its own row, full column
+ * width, so what follows starts below it and nothing stands
+ * behind it. max-width carries !important deliberately: the
+ * invitation's own seat-keeping watch may set an inline
+ * max-width while it stands; the frame's seated dress is the
+ * frame's call while the chip stands in the column. */
+html.sphere-rebuilt .spark-doorstep.is-seated {
+  position: static;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  max-width: none !important;
+  margin: 0.55rem 0.75rem 0;
+  z-index: auto;
 }
 
 /* ── Reduced motion: everything the shell moves, rests ───────── */

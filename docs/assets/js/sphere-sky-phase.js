@@ -369,6 +369,39 @@
     var step = dist > 1 ? Math.min(32, dist * 0.45) : 0;
     var x = dist > 1 ? lx + (dx / dist) * step : lx;
     var y = dist > 1 ? ly + (dy / dist) * step : ly;
+    /* Layout fix (Dec 3, 2026 — Aaron, on the #449 preview):
+     * the disc's seat can land on the faced Moon's name pill or
+     * on the pinned year card, the crescent covering their
+     * words (his screenshot: the disc over "Moon 9 ·" and over
+     * the year card's first letter). While the disc's box would
+     * cover either, step it further along the same line toward
+     * the centre in small strides — the disc still stands
+     * inside the ring at the picked day's bearing, just clear
+     * of the words — and keep it inside the stage. */
+    if (dist > 1) {
+      var coversWord = function (px, py) {
+        var half = 17;
+        var words = wrap.querySelectorAll(
+          ".sphere-moon-label.is-selected, .sphere-semantic-label.is-pinned");
+        for (var i = 0; i < words.length; i++) {
+          var tr = words[i].getBoundingClientRect();
+          if (!tr.width || !tr.height) continue;
+          var tl = tr.left - wrapRect.left;
+          var tt = tr.top - wrapRect.top;
+          if (px - half < tl + tr.width && px + half > tl
+              && py - half < tt + tr.height && py + half > tt) return true;
+        }
+        return false;
+      };
+      var strides = 0;
+      while (coversWord(x, y) && strides < 8) {
+        x += (dx / dist) * 8;
+        y += (dy / dist) * 8;
+        strides += 1;
+      }
+      x = Math.max(18, Math.min(wrapRect.width - 18, x));
+      y = Math.max(18, Math.min(wrapRect.height - 18, y));
+    }
     var key = Math.round(x * 2) + "," + Math.round(y * 2);
     if (discEl.dataset.skyPos !== key) {
       discEl.dataset.skyPos = key;

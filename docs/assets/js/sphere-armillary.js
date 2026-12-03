@@ -777,6 +777,17 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
         // any room; it keeps the stage column's company, on
         // the title band's own precedent directly above.
         el.classList.contains("sphere-stage-dock") ||
+        // The Spark's doorstep invitation, when the rebuild
+        // seats it in this column at phone width (layout fix,
+        // Dec 3, 2026 — Aaron, on the #449 preview: the
+        // invitation stood fixed over the stage dock and the
+        // dock's words ghosted through it). Seated, it stands
+        // between the stage and the stage dock in its own row,
+        // taking its own height; swept into the sheet it would
+        // vanish from the arrival it was offered on. Unseated,
+        // it lives at the foot of the page as a child of the
+        // body and never meets this sweep at all.
+        (el.classList.contains("spark-doorstep") && el.classList.contains("is-seated")) ||
         el.id === "living-planner-modal" ||
         el.id === "living-command-window" ||
         el.tagName === "SCRIPT" || el.tagName === "TEMPLATE";

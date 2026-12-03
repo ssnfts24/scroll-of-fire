@@ -220,6 +220,30 @@ html.living-time-sphere-page .sphere-canvas-wrap {
   position: relative;
 }
 
+/* ── Layout fix (Dec 3, 2026 — Aaron, reviewing the #449 preview
+ * on his phone: "Lots of the sphere is cut off. I can't see
+ * everything available. Fix the layout."): the phone floor
+ * stands down inside the frame. The protected sheet floors the
+ * canvas wrap at min-height: min(80dvh, 100%) under the mobile
+ * mark (specificity 0,3,1) — a floor written for the framed
+ * document column, where the wrap stood alone in its wrapper.
+ * Inside this frame the wrap shares the wrapper with the
+ * sky-phase line (~49px with its margins at 412×892), and the
+ * floor's 100% cap is the wrapper's WHOLE height: the wrap
+ * stood taller than its share by the line's height, the
+ * wrapper's overflow clipped the difference, and the sphere —
+ * framed by the renderer for the taller, unseen box — lost its
+ * lower band, the year card clamped into the same hidden band.
+ * Measured before: wrapper 474 tall, wrap 474 tall starting 49px
+ * lower; the keeper saw the drawing only down to the wrapper's
+ * foot. The frame's own law above already sizes the wrap (flex
+ * 1 1 auto, min-height 0); this rule, scoped to the rebuilt
+ * frame under the mobile mark, lets that law stand. Outside the
+ * frame the released floor is untouched. */
+html.living-time-sphere-page.sphere-rebuilt.sof-mobile-mode .sphere-wrapper .sphere-canvas-wrap {
+  min-height: 0;
+}
+
 html.living-time-sphere-page .sphere-instrument-shell {
   position: absolute;
   inset: 0;
@@ -785,6 +809,25 @@ html.living-time-sphere-page .sphere-sidebar .sphere-guide-bar.sphere-sheet-room
   justify-content: center;
   gap: 0.4rem;
   pointer-events: auto;
+}
+
+/* Layout fix (Dec 3, 2026, the same phone review): at phone
+ * width the play bar leaves the stage's top centre — it stood
+ * across the rings' top arc, covering the sphere's geometry —
+ * and takes the stage's top-right corner instead, where the
+ * round drawing is sparsest. Its doors and status right-align
+ * under it. */
+@media (max-width: 700px) {
+  html.living-time-sphere-page .sphere-play-bar {
+    left: auto;
+    right: 0.5rem;
+    transform: none;
+    align-items: flex-end;
+  }
+
+  html.living-time-sphere-page .sphere-play-bar-doors {
+    justify-content: flex-end;
+  }
 }
 
 .sphere-play-bar-doors[hidden] {
