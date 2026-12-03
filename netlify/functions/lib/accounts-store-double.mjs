@@ -28,6 +28,7 @@ export function createDoubleStore() {
   const resetGuards = new Map(); // email -> {count, windowStart}
   const lines = new Map(); // accountId -> Map(lineId -> line)
   const sparkRecords = new Map(); // accountId -> {accountId, passport, text, updatedAt}
+  const restingSparkRecords = new Map(); // accountId\npassport -> {accountId, passport, text, updatedAt}
   const agentGrants = new Map(); // tokenId -> grant
   const agentTrail = new Map(); // accountId -> [line]
 
@@ -116,6 +117,18 @@ export function createDoubleStore() {
       }
       return null;
     },
+    /* ---- the resting seat (Dec 3, 2026 — passport
+     * governs): a Spark displaced by a passport seating
+     * rests here WHOLE, under its own passport, inside
+     * the same account. Nothing deletes a resting
+     * record but the account's own end. */
+    async getRestingSparkRecord(accountId, passport) {
+      const held = restingSparkRecords.get(accountId + "\n" + passport);
+      return held ? { ...held } : null;
+    },
+    async putRestingSparkRecord(record) {
+      restingSparkRecords.set(record.accountId + "\n" + record.passport, { ...record });
+    },
     /* True deletion: every row this account ever made. */
     async deleteAccountData(accountId, email) {
       const account = accounts.get(accountId);
@@ -129,6 +142,9 @@ export function createDoubleStore() {
       const lineCount = lines.get(accountId)?.size || 0;
       lines.delete(accountId);
       sparkRecords.delete(accountId);
+      for (const key of restingSparkRecords.keys()) {
+        if (key.startsWith(accountId + "\n")) restingSparkRecords.delete(key);
+      }
       passwordAuth.delete(accountId);
       signinGuards.delete(email);
       resetCodes.delete(email);

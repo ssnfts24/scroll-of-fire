@@ -71,13 +71,14 @@ import {
   requestMagicLink,
   requestPasswordReset,
   saveSparkRecord,
+  seatSparkRecord,
   setPassword,
   setPasswordWithCode,
   signInWithPassword,
   verifyMagicLink,
 } from "./lib/accounts-core.mjs";
 import {
-  loadSparkEngine, validateSparkRecordText,
+  loadSparkEngine, unionSparkRecordTexts, validateSparkRecordText,
 } from "./lib/spark-record-core.mjs";
 
 /* The record engine behind spark-save's validation —
@@ -92,6 +93,7 @@ function getSparkEngineAdapter() {
     const engine = loadSparkEngine();
     sparkEngineAdapter = {
       validate: (text) => validateSparkRecordText(engine, text),
+      union: (standing, incoming) => unionSparkRecordTexts(engine, standing, incoming),
     };
   } catch {
     sparkEngineAdapter = null;
@@ -323,7 +325,31 @@ export default async function handler(request) {
      * keeper's Whole Record, stored verbatim against
      * THIS session's account — the account id comes
      * from the verified session above, never from the
-     * body (Safety §1). */
+     * body (Safety §1).
+     *
+     * The keeper-confirmed re-seat also travels this
+     * road (Dec 3, 2026): a save that names another
+     * Spark than the seat holds is refused by the plain
+     * save's fence — UNLESS the keeper confirms the act
+     * outright, with reseat:true and the incoming
+     * Spark's passport presented in the body and
+     * matching the record's own. Then the one seating
+     * act (seatSparkRecord) runs: the incoming Spark
+     * governs, the displaced record rests whole, the
+     * union keeps every carried thing. This is the road
+     * the app's governed round speaks — it offers its
+     * governing record through the save it already
+     * knows, and reads "reseated" off the answer. */
+    if (body.reseat === true) {
+      const presented = typeof body.passport === "string" && body.passport
+        ? body.passport : "";
+      if (!presented) {
+        return json(400, { ok: false, reason: "spark-record-passport-mismatch" });
+      }
+      const result = await seatSparkRecord(
+        store, account.id, body.record, getSparkEngineAdapter(), nowMs, presented);
+      return json(result.ok ? 200 : 400, result);
+    }
     const result = await saveSparkRecord(
       store, account.id, body.record, getSparkEngineAdapter(), nowMs);
     return json(result.ok ? 200 : 400, result);
@@ -331,6 +357,18 @@ export default async function handler(request) {
   if (action === "spark-get") {
     const result = await readSparkRecord(store, account.id);
     return json(200, result);
+  }
+  if (action === "spark-seat") {
+    /* The passport seating (Dec 3, 2026): the keeper's
+     * deliberate act at the passport door, carried to
+     * the account. The seated Spark governs the account
+     * from here on; the displaced Spark's record rests
+     * whole; a thinner presentation never thins what
+     * the account holds. The account id is this
+     * session's, as on every road past this gate. */
+    const result = await seatSparkRecord(
+      store, account.id, body.record, getSparkEngineAdapter(), nowMs);
+    return json(result.ok ? 200 : 400, result);
   }
   if (action === "end-account") {
     const result = await endAccount(store, account);
