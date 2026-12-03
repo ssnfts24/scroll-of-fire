@@ -6,7 +6,7 @@
   // Does not import THREE directly; receives camera + renderer from renderer-3d.
 
   const MIN_ZOOM = 0.72;   // B7.37 deep-focus: allows controlled inspection inside the calendar membrane
-  const MAX_ZOOM = 8.0;   // furthest allowed
+  const MAX_ZOOM = 10.0;  // furthest allowed — widened Dec 3, 2026 (Aaron: "we can expand further out as needed"), so the whole instrument, shells and crown together, can be given air at the far stop
   const FOV      = 55;    // field-of-view degrees
 
   // Mode-specific camera targets: { distance, phi, theta, targetRadius }

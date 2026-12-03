@@ -62,6 +62,38 @@ test("dismissal persists in-zone and resets only after exit distance", () => {
   assert.equal(state.resolve(target, 2.0).visible, true);
 });
 
+test("a pinned card's dismissal is undone only by a keeper's act (Aaron, Dec 2, 2026)", () => {
+  const api = loadLabelManager();
+  const state = api._internals.createProximityState();
+  const card = {
+    id: "strata-year-2026",
+    label: "Selected year 2026",
+    detail: "Pattern day 231 · the same day in 2026",
+    kind: "temporal-year",
+    position: { x: 0, y: 0, z: 1 },
+    showDistance: 2.8,
+    resetDistance: 3.25,
+    pinned: true
+  };
+  assert.equal(state.resolve(card, 2.5).visible, true);
+  assert.equal(state.dismiss("strata-year-2026", card), true);
+  assert.equal(state.resolve(card, 2.5).visible, false);
+  // Camera drift far past the old reset distance does NOT
+  // resurrect a pinned card: the dismissal is the keeper's,
+  // and only a keeper's act undoes it.
+  const drifted = state.resolve(card, 4.5);
+  assert.equal(drifted.reset, false);
+  assert.equal(drifted.dismissed, true);
+  assert.equal(state.resolve(card, 2.5).visible, false);
+  // A keeper's act — the same year standing on a different day —
+  // changes the card's own words, and the dismissal clears.
+  const nextDay = { ...card, detail: "Pattern day 114 · the same day in 2026" };
+  const acted = state.resolve(nextDay, 4.5);
+  assert.equal(acted.reset, true);
+  assert.equal(acted.dismissed, false);
+  assert.equal(state.resolve(nextDay, 2.5).visible, true);
+});
+
 test("semantic label budgets are hard-capped for phone and desktop", () => {
   const api = loadLabelManager();
   assert.equal(api.constants.SEMANTIC_TARGET_CAP, 96);

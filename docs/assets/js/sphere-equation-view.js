@@ -19,17 +19,37 @@
  * Equation itself is the settled root form (Aaron, Nov 28, 2026).
  *
  * Laws it is built under:
- *   - Default OFF, summoned only (Visibility Doctrine): nothing
- *     is drawn, no target stands, and no per-frame work runs
- *     beyond a visibility check until a keeper asks for it.
- *   - One centre: the crown turns around the Sphere's own axis,
- *     above the Hearth, and the core is a light, never a second
- *     Hearth.
+ *   - Always standing (Aaron, Dec 3, 2026: "The equation and the
+ *     hearth should always be made visible. Not click able on and
+ *     off"). The view stands on the Sphere at all times, as the
+ *     Hearth does; there is no switch. This layer alone stands
+ *     outside the Visibility Doctrine's summoning rule, on
+ *     Aaron's word; the doctrine stands everywhere else.
+ *   - One centre, one system: the crown is drawn as one ring in
+ *     the Sphere's own ring language, one spoke joins each form
+ *     to the core, and a thread joins the core down the Sphere's
+ *     axis toward the Hearth plate, stopping above it. The core
+ *     is a light, never a second Hearth.
+ *   - A designed distance from the Hearth: the crown's seat
+ *     (radius 0.36, height 0.68) was chosen by measurement, not
+ *     by eye — at the standing stops no form's projection falls
+ *     on the plate's screen disc (the audit's before/after table
+ *     stands in the build checkpoint, Dec 3, 2026; a first
+ *     re-seat at height 0.55 still grazed, and the number was
+ *     raised until every stop cleared). The seat it replaces
+ *     (0.42 / 0.34) let the far forms hang over the plate in
+ *     projection.
  *   - Every form labelled with its job (clarity paper §5/§6):
- *     each factor's label names its solid and its plain job.
+ *     each form carries its own label plate, projected by this
+ *     module at the working distances, naming the form, its
+ *     solid, and its plain job; the panel under the stage
+ *     carries the same six lines in its full dress, and rests
+ *     slim on a phone (the fit law), where the plates are the
+ *     labels. The floating card budget is not this layer's
+ *     road: it is spent by the keeper's own cards first, and
+ *     six forms cannot ride it.
  *   - It draws through the renderer's extension host only: no
- *     calendar math, no protected file touched, and switching it
- *     off leaves the Sphere exactly as it stood.
+ *     calendar math, no protected file touched.
  */
 (function (root, factory) {
   "use strict";
@@ -47,7 +67,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "sphere-equation-view/1.0.0";
+  const VERSION = "sphere-equation-view/1.1.0";
   const EXTENSION_ID = "equation-view";
 
   // The five factors, in the Equation's written order, seated
@@ -71,9 +91,18 @@
 
   const EQUATION_TEXT = "Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness";
 
-  const CROWN_RADIUS = 0.42;
-  const CROWN_HEIGHT = 0.34;
+  // The crown's seat, re-designed by measurement (Dec 3, 2026 —
+  // see the header law): radius 0.42 → 0.36, height 0.34 → 0.68,
+  // so no form's projection lies across the hearth plate at the
+  // standing stops, and the ring reads as a crown above the fire
+  // rather than a belt around the disc's middle.
+  const CROWN_RADIUS = 0.36;
+  const CROWN_HEIGHT = 0.68;
   const SOLID_RADIUS = 0.085;
+  // The axis thread runs from the core down toward the plate and
+  // stops here, above the flame cluster (h ≈ 0.05): a thread to
+  // the Hearth, never into the fire.
+  const THREAD_FOOT = 0.10;
 
   // The scene's own angle law (the renderer's angleToXZ): degrees
   // clockwise from the top; 0 stands at the Year Gate.
@@ -90,16 +119,15 @@
 
   /* ── Browser wiring ─────────────────────────────────────────── */
 
-  const state = { on: false, group: null, solids: [], core: null, ring: null, button: null, factorList: null };
+  const state = {
+    on: true, group: null, solids: [], core: null, ring: null,
+    spokes: null, thread: null, plateLayer: null, plates: [],
+  };
 
   function setOn(next) {
     state.on = !!next;
     if (state.group) state.group.visible = state.on;
-    if (state.factorList) state.factorList.hidden = !state.on;
-    if (state.button) {
-      state.button.setAttribute("aria-pressed", state.on ? "true" : "false");
-      state.button.textContent = state.on ? "Hide the Equation" : "Show the Equation";
-    }
+    if (state.plateLayer) state.plateLayer.style.display = state.on ? "" : "none";
     try {
       window.dispatchEvent(new CustomEvent("sof:equation-view", { detail: { on: state.on } }));
     } catch { /* the event is a courtesy, never a dependency */ }
@@ -138,16 +166,24 @@
       group.add(holder);
       return holder;
     });
-    // The pentagon thread: the five are one product, drawn as one
-    // unbroken line through the seats.
-    const pts = FACTORS.map((_, index) => {
-      const seat = seatFor(index);
-      return new THREE.Vector3(seat.x, seat.y, seat.z);
-    });
-    const ringGeo = new THREE.BufferGeometry().setFromPoints(pts);
-    state.ring = new THREE.LineLoop(ringGeo, new THREE.LineBasicMaterial({
-      color: 0xd8a44f, transparent: true, opacity: 0.45,
-    }));
+    // The crown ring: one true circle through the five seats, in
+    // the Sphere's own ring language (its rings are circles), so
+    // the crown reads as part of the instrument. It replaces the
+    // pentagon thread of the first build: the circle passes
+    // through every seat, so the seat-to-seat bond stands, and
+    // the form is the instrument's own.
+    const ringPts = [];
+    for (let i = 0; i < 72; i += 1) {
+      const a = (i / 72) * Math.PI * 2;
+      ringPts.push(new THREE.Vector3(
+        CROWN_RADIUS * Math.cos(a), CROWN_HEIGHT, CROWN_RADIUS * Math.sin(a)
+      ));
+    }
+    state.ring = new THREE.LineLoop(
+      new THREE.BufferGeometry().setFromPoints(ringPts),
+      new THREE.LineBasicMaterial({ color: 0xd8a44f, transparent: true, opacity: 0.5 })
+    );
+    state.ring.name = "equation-crown-ring";
     group.add(state.ring);
     // The core: Consciousness, a small bright light at the centre
     // of the crown — the exponent, seated where the Hearth's axis
@@ -166,8 +202,225 @@
     core.add(coreHalo);
     group.add(core);
     state.core = core;
+    // The spokes: one line from each form to the core, in the
+    // form's own colour — the five are raised to the one power,
+    // and the drawing says so: every form visibly feeds the core.
+    const spokePts = [];
+    FACTORS.forEach((factor, index) => {
+      const seat = seatFor(index);
+      spokePts.push(
+        new THREE.Vector3(seat.x, seat.y, seat.z),
+        new THREE.Vector3(0, CROWN_HEIGHT, 0)
+      );
+    });
+    state.spokes = new THREE.LineSegments(
+      new THREE.BufferGeometry().setFromPoints(spokePts),
+      new THREE.LineBasicMaterial({ color: 0xe8cf9a, transparent: true, opacity: 0.42 })
+    );
+    state.spokes.name = "equation-spokes";
+    group.add(state.spokes);
+    // The axis thread: from the core straight down the Sphere's
+    // own axis toward the Hearth plate, stopping above the fire —
+    // the crown is tied to the Hearth below it, as the Sphere's
+    // axis already ties the ring to the centre.
+    state.thread = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, CROWN_HEIGHT, 0),
+        new THREE.Vector3(0, THREAD_FOOT, 0),
+      ]),
+      new THREE.LineBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.38 })
+    );
+    state.thread.name = "equation-axis-thread";
+    group.add(state.thread);
     group.visible = state.on;
     return group;
+  }
+
+  /* ── The label plates ─────────────────────────────────────────
+   * Each form's own plate, projected by this module from the
+   * render context's camera: name, solid, and job in one small
+   * card standing off its form, clamped inside the stage. The
+   * plates stand at the working distances (camera distance
+   * 2.0 and out, while the crown's projected ring is wide
+   * enough to carry them, radius 40px and up); closer in, and
+   * inside the Hearth visit, they step down — and the panel
+   * under the stage carries the same six lines in its full
+   * dress, so the jobs are always one glance below the stage. */
+
+  const PLATE_MIN_DIST = 2.0;
+  const PLATE_MIN_RING_PX = 40;
+
+  function plateText(factor) {
+    return { title: `${factor.name} · ${factor.solid}`, job: factor.job };
+  }
+
+  function buildPlates(container) {
+    if (state.plateLayer || !container || typeof document === "undefined") return;
+    const layer = document.createElement("div");
+    layer.className = "equation-plate-layer";
+    layer.setAttribute("data-equation-plates", "");
+    layer.setAttribute("aria-hidden", "true");
+    const mk = (title, job, colorCss) => {
+      const el = document.createElement("div");
+      el.className = "equation-plate";
+      el.innerHTML = `<span class="equation-plate-dot" style="background:${colorCss}"></span>`
+        + `<span class="equation-plate-words"><strong>${title}</strong><span>${job}</span></span>`;
+      el.style.display = "none";
+      layer.appendChild(el);
+      return { el, x: null, y: null, w: 0, h: 0 };
+    };
+    const css = (hex) => `#${hex.toString(16).padStart(6, "0")}`;
+    state.plates = FACTORS.map((factor) => {
+      const t = plateText(factor);
+      return { ...mk(t.title, t.job, css(factor.color)), factor };
+    });
+    state.plates.push({ ...mk(CORE.name, CORE.job, css(CORE.color)), factor: null });
+    container.appendChild(layer);
+    state.plateLayer = layer;
+  }
+
+  function layoutPlates(context) {
+    const layer = state.plateLayer;
+    if (!layer || !state.on) return;
+    const THREE = context?.THREE;
+    const camera = context?.camera;
+    const canvas = context?.canvas;
+    if (!THREE || !camera || !canvas) return;
+    const inVisit = typeof document !== "undefined"
+      && document.documentElement?.classList?.contains("hearth-centre-active");
+    const dist = camera.position ? camera.position.length() : 0;
+    const canvasRect = canvas.getBoundingClientRect();
+    const layerRect = layer.getBoundingClientRect();
+    if (!canvasRect.width || !layerRect.width || inVisit || dist < PLATE_MIN_DIST) {
+      for (const p of state.plates) if (p.el.style.display !== "none") p.el.style.display = "none";
+      return;
+    }
+    const offX = canvasRect.left - layerRect.left;
+    const offY = canvasRect.top - layerRect.top;
+    const v = new THREE.Vector3();
+    const project = (x, y, z) => {
+      v.set(x, y, z).project(camera);
+      if (v.z > 1 || v.z < -1) return null;
+      return {
+        x: offX + ((v.x + 1) / 2) * canvasRect.width,
+        y: offY + ((1 - v.y) / 2) * canvasRect.height,
+      };
+    };
+    const centre = project(0, CROWN_HEIGHT, 0);
+    if (!centre) return;
+    const seat0 = seatFor(0);
+    const seat0Px = project(seat0.x, seat0.y, seat0.z);
+    const ringPx = seat0Px ? Math.hypot(seat0Px.x - centre.x, seat0Px.y - centre.y) : 0;
+    if (ringPx < PLATE_MIN_RING_PX) {
+      for (const p of state.plates) if (p.el.style.display !== "none") p.el.style.display = "none";
+      return;
+    }
+    /*
+     * The yield (the labeling law, applied to this layer too):
+     * a plate never covers another label's words. The standing
+     * Moon pills, the keeper's semantic cards, and the sky-phase
+     * disc are read once per layout as obstacles, in layer
+     * space; a plate whose seat is taken steps further out along
+     * its own ray, then to either side, and if no ground is
+     * clear it steps down for that frame — a hidden plate beats
+     * a covered word, and the panel still carries its line.
+     */
+    const obstacles = [];
+    if (typeof document !== "undefined") {
+      const els = document.querySelectorAll(
+        ".sphere-moon-label, .sphere-semantic-label, .sphere-sky-phase-disc, .sphere-sky-phase-line, .sphere-play-bar"
+      );
+      for (const el of els) {
+        if (el.closest("[data-equation-plates]")) continue;
+        // The yield protects words: Moon names, the keeper's
+        // cards, the sky line, the disc. A bare day-numeral disc
+        // is a mark, not a word — a plate's corner may share its
+        // edge of ground, as the Sphere's own marks share ground
+        // everywhere; it may never cover a name or a sentence.
+        const kind = el.getAttribute("data-semantic-kind") || "";
+        if (kind === "pattern-day-number" || kind === "intercalary-day-number") continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) continue;
+        const cs = typeof getComputedStyle === "function" ? getComputedStyle(el) : null;
+        if (cs && (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity || 1) <= 0.05)) continue;
+        obstacles.push({
+          x: r.left - layerRect.left, y: r.top - layerRect.top, w: r.width, h: r.height,
+        });
+      }
+    }
+    const hits = (cx, cy, w, h) => {
+      const x = cx - w / 2;
+      const y = cy - h / 2;
+      return obstacles.some((o) => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y);
+    };
+    const place = (plate, anchor, dx, dy, dirX, dirY) => {
+      if (!anchor) { if (plate.el.style.display !== "none") plate.el.style.display = "none"; return; }
+      if (!plate.w) {
+        plate.el.style.display = "";
+        plate.w = plate.el.offsetWidth || 120;
+        plate.h = plate.el.offsetHeight || 34;
+      }
+      const pad = 6;
+      const minX = offX + pad + plate.w / 2;
+      const maxX = offX + canvasRect.width - pad - plate.w / 2;
+      const minY = offY + pad + plate.h / 2;
+      const maxY = offY + canvasRect.height - pad - plate.h / 2;
+      const clampC = (cx, cy) => ({
+        x: Math.min(Math.max(cx, minX), Math.max(minX, maxX)),
+        y: Math.min(Math.max(cy, minY), Math.max(minY, maxY)),
+      });
+      const base = clampC(anchor.x + dx, anchor.y + dy);
+      const tries = [base];
+      if (dirX || dirY) {
+        for (const step of [16, 32, 48]) {
+          tries.push(clampC(base.x + dirX * step, base.y + dirY * step));
+        }
+        const side = Math.max(plate.w, plate.h) * 0.75;
+        tries.push(clampC(base.x - dirY * side, base.y + dirX * side));
+        tries.push(clampC(base.x + dirY * side, base.y - dirX * side));
+      }
+      const chosen = tries.find((c) => !hits(c.x, c.y, plate.w, plate.h));
+      if (!chosen) {
+        if (plate.el.style.display !== "none") plate.el.style.display = "none";
+        plate.x = null; plate.y = null;
+        return;
+      }
+      // A placed plate becomes ground its siblings must clear:
+      // plates never cover each other either.
+      obstacles.push({
+        x: chosen.x - plate.w / 2, y: chosen.y - plate.h / 2, w: plate.w, h: plate.h,
+      });
+      const rx = Math.round(chosen.x - plate.w / 2);
+      const ry = Math.round(chosen.y - plate.h / 2);
+      if (plate.x !== rx || plate.y !== ry) {
+        plate.x = rx; plate.y = ry;
+        plate.el.style.transform = `translate(${rx}px, ${ry}px)`;
+      }
+      if (plate.el.style.display === "none") plate.el.style.display = "";
+    };
+    FACTORS.forEach((factor, index) => {
+      const plate = state.plates[index];
+      const seat = seatFor(index);
+      const sp = project(seat.x, seat.y, seat.z);
+      if (!sp) { place(plate, null, 0, 0, 0, 0); return; }
+      let dx = sp.x - centre.x;
+      let dy = sp.y - centre.y;
+      const len = Math.hypot(dx, dy) || 1;
+      dx /= len; dy /= len;
+      // Two staggered reaches, alternating by seat, the way a
+      // labelled diagram stands its names around a small centre:
+      // the crown's projected ring is narrower than six plates,
+      // so the even seats' plates stand at the near reach and
+      // the odd seats' at the far one, and the ring of names
+      // reads as two rings, each plate still on its own form's
+      // ray from the centre.
+      const reach = (Math.max(plate.w || 120, plate.h || 34) / 2) + 20
+        + (index % 2) * 54;
+      place(plate, sp, dx * reach, dy * reach, dx, dy);
+    });
+    // The core's plate stands above the core itself.
+    const corePlate = state.plates[state.plates.length - 1];
+    place(corePlate, centre, 0, -(((corePlate.h || 34) / 2) + 22), 0, -1);
   }
 
   const extension = {
@@ -179,6 +432,7 @@
       if (!state.group) state.group = buildGroup(THREE);
       if (!state.group.parent) context.scene.add(state.group);
       state.group.visible = state.on;
+      if (context.container) buildPlates(context.container);
     },
     render(context, nowMs) {
       if (!state.group) return;
@@ -192,6 +446,7 @@
           state.solids[i].rotation.y = (Number(nowMs) || 0) * 0.00021 + i * 1.3;
         }
       }
+      layoutPlates(context);
     },
     semanticTargets() {
       if (!state.on) return [];
@@ -224,6 +479,11 @@
       state.solids = [];
       state.core = null;
       state.ring = null;
+      state.spokes = null;
+      state.thread = null;
+      if (state.plateLayer?.parentNode) state.plateLayer.parentNode.removeChild(state.plateLayer);
+      state.plateLayer = null;
+      state.plates = [];
     },
   };
 
@@ -237,20 +497,16 @@
       <div class="sphere-equation-head">
         <p class="sphere-equation-title">The Equation</p>
         <p class="sphere-equation-line">Reality = (Energy × Information × Intention × Memory × Flow)<sup>Consciousness</sup></p>
-        <p class="sphere-equation-note">The five forms the year is made of, standing around the centre. Summon them onto the Sphere, or put them away; nothing else moves.</p>
+        <p class="sphere-equation-note">The five forms the year is made of, standing around the centre, each one joined to the core that raises it, and the core tied down the axis to the Hearth. They stand on the Sphere always, as the Hearth does.</p>
       </div>
-      <ul class="sphere-equation-factors" data-equation-factors hidden>${factorLines}</ul>
-      <div class="sphere-equation-switches" role="group" aria-label="Equation view switch">
-        <button type="button" class="sphere-equation-btn" data-equation-btn aria-pressed="false">Show the Equation</button>
-      </div>`;
+      <ul class="sphere-equation-factors" data-equation-factors>${factorLines}</ul>`;
     // The panel stands at the caption's foot, below the standing
-    // lines, and rests compact: the factor list opens only while
-    // the view itself stands. A summoned layer's door never eats
-    // the stage (the Nov 27 fit law: the caption yields first).
+    // lines, and carries the six label lines in its full dress:
+    // the on-Sphere plates step down at the closest and furthest
+    // stops, and these words are the labels that never leave.
+    // On a phone the panel rests slim (its stylesheet's fit
+    // law) and the plates carry the jobs on the Sphere itself.
     caption.appendChild(section);
-    state.button = section.querySelector("[data-equation-btn]");
-    state.factorList = section.querySelector("[data-equation-factors]");
-    state.button.addEventListener("click", () => setOn(!state.on));
   }
 
   function boot() {
@@ -275,7 +531,7 @@
 
   return Object.freeze({
     VERSION, EXTENSION_ID, FACTORS, CORE, EQUATION_TEXT,
-    CROWN_RADIUS, CROWN_HEIGHT, SOLID_RADIUS,
+    CROWN_RADIUS, CROWN_HEIGHT, SOLID_RADIUS, THREAD_FOOT,
     seatFor, isOn, setOn, extension, boot,
   });
 });

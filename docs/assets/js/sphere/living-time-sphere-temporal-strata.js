@@ -791,13 +791,33 @@
       const r = radiusForYear(year, window, state.depth);
       const target = year < window.reference ? pastPositions : futurePositions;
       target.push(...ringSegments(r, segments, 0, cutaway));
-      if (isMajorYear(year, window, tier)) {
+      /*
+       * Shell presence discipline (Dec 3, 2026 — Aaron, from his
+       * screenshots of the #449 preview): the two vertical-plane
+       * rings are what slash across the frame and tower over the
+       * Sphere when the disc turns edge-on. At the study window's
+       * span the major interval collapses to 1, so EVERY year
+       * carried them — thirteen years of vertical loops for one
+       * disc. The vertical rings now belong to the sparse majors
+       * alone: the window's boundary years and every fifth year
+       * from the reference. Every year keeps its in-plane ring,
+       * so every membrane still reads as a boundary around the
+       * disc, and picking stays mathematical (ray against radii),
+       * untouched by what is drawn. isMajorYear keeps its wider
+       * meaning for legibility and label priority; this sparser
+       * rule governs only the drawing of the vertical rings.
+       */
+      if (
+        year === window.start
+        || year === window.end
+        || Math.abs(year - window.reference) % 5 === 0
+      ) {
         majorPositions.push(...ringSegments(r, Math.max(16, Math.floor(segments * 0.78)), 1, cutaway));
         majorPositions.push(...ringSegments(r, Math.max(16, Math.floor(segments * 0.78)), 2, cutaway));
       }
     });
 
-    const minorOpacity = window.count >= 100 ? 0.075 : window.count >= 50 ? 0.10 : 0.14;
+    const minorOpacity = window.count >= 100 ? 0.075 : 0.10;
     pastShellLines = makeLineSegments(THREE, pastPositions, 0x7191aa, minorOpacity, "temporal-onion-past-shells", -7);
     if (pastShellLines) {
       pastShellLines.userData = { semanticRole: "past-record-strata", temporalState: "past" };

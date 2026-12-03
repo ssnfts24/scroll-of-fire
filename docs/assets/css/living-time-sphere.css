@@ -2156,7 +2156,13 @@ details[open] .sphere-what-summary::before { content: "▼ "; }
 }
 .sphere-moon-labels { contain:layout paint; }
 @media (max-width:620px){
-  .sphere-moon-label{font-size:.68rem!important;max-width:7.5rem;overflow:hidden;text-overflow:ellipsis;}
+  /* A Moon's name is never cut (Dec 3, 2026 — Aaron's screenshots:
+   * "Moon 9 · Return Pa…" under the old cap). The 7.5rem cap with
+   * its ellipsis came off: the pill takes its name's true width,
+   * and the label machinery — which measures the pill it places —
+   * now measures the truth, so its clamp, shift, and hide law
+   * governs real widths. The font size stays. */
+  .sphere-moon-label{font-size:.68rem!important;}
   .sphere-location-actions{grid-template-columns:1fr 1fr;}
   .sphere-location-coords{grid-template-columns:1fr;}
 }

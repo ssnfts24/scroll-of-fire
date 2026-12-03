@@ -242,17 +242,28 @@ test("B7.60.1 overhead window wraps around the Moon circle", () => {
   assert.equal(visible(dayCandidate(12, 1)), false); // distance 2 stays hidden
 });
 
-test("B7.60.1 tilted far: faced Moon discloses fully (Nov 22, 2026); skeleton, window and aperture still govern the rest", () => {
+test("B7.60.1 tilted far: faced Moon keeps the week skeleton (Dec 3, 2026 narrowing of the Nov 22 disclosure); skeleton, window and aperture still govern the rest", () => {
   // Aaron's deep-fix order (Nov 22, 2026, from his phone: Moon 13
-  // faced dead centre with none of its days showing) supersedes the
+  // faced dead centre with none of its days showing) superseded the
   // B7.59.2A far skeleton FOR THE FACED MOON ONLY: the disclosure-
-  // centre Moon now discloses its whole 4×7 face at Year View.
+  // centre Moon disclosed its whole 4×7 face at Year View.
+  // Aaron's screenshots of Dec 3, 2026 showed what that costs at
+  // the far stop — whole Moons of day chips arcing at once, the
+  // number soup standing over the Sphere itself — and his word
+  // that day ("determine everything that needs fixing up"),
+  // together with the doctrine the Living Day app build proved
+  // under his approval (at far stops, day chips condense into
+  // their Moon; the selected day and today excepted), narrows the
+  // Nov 22 disclosure AT THE FAR BAND ONLY: the faced Moon now
+  // keeps the same week skeleton (1/7/14/21/28) its neighbours
+  // keep, with selected, pinned, and scheduled days still
+  // standing through the gate's other returns. The full face
+  // stands unchanged at medium band and closer, pinned by the
+  // B7.60.1 medium test below (every in-window day shows).
   // Neighbours keep the sparse skeleton, the shared window still
-  // bounds every Moon, and the gate still requires aperture passage
-  // (the faced Moon's exemption lives inside the real
-  // railApertureOpacity, which returns 1 for the centre Moon — this
-  // harness injects the aperture, so gate-level discipline is what
-  // is proven here).
+  // bounds every Moon, and the gate still requires aperture
+  // passage (this harness injects the aperture, so gate-level
+  // discipline is what is proven here).
   const base = {
     cameraOverhead: false,
     semanticBand: "far",
@@ -260,9 +271,10 @@ test("B7.60.1 tilted far: faced Moon discloses fully (Nov 22, 2026); skeleton, w
     sharedMoonWindow: new Set([7, 8, 9])
   };
   const open = loadRailLabelVisible({ ...base, railApertureOpacity: () => 1 });
-  assert.equal(open(dayCandidate(8, 1)), true);
-  assert.equal(open(dayCandidate(8, 2)), true); // faced Moon: every day discloses
-  assert.equal(open(dayCandidate(8, 27)), true);
+  assert.equal(open(dayCandidate(8, 1)), true); // faced Moon anchor
+  assert.equal(open(dayCandidate(8, 2)), false); // faced Moon non-anchor: skeleton-quiet at far (Dec 3, 2026)
+  assert.equal(open(dayCandidate(8, 27)), false); // faced Moon non-anchor: skeleton-quiet at far (Dec 3, 2026)
+  assert.equal(open(dayCandidate(8, 28)), true); // faced Moon anchor
   assert.equal(open(dayCandidate(7, 14)), true); // neighbour anchor
   assert.equal(open(dayCandidate(7, 7)), false); // neighbour non-anchor stays skeleton-quiet
   assert.equal(open(dayCandidate(11, 1)), false); // outside the window
@@ -274,7 +286,7 @@ test("B7.60.1 tilted far: faced Moon discloses fully (Nov 22, 2026); skeleton, w
     sharedMoonWindow: new Set([8])
   });
   assert.equal(narrow(dayCandidate(7, 14)), false); // window still governs tilted
-  assert.equal(narrow(dayCandidate(8, 2)), true); // faced Moon inside a narrow window
+  assert.equal(narrow(dayCandidate(8, 28)), true); // faced Moon anchor inside a narrow window
 });
 
 test("B7.60.1 tilted full rail still answers to window and aperture", () => {

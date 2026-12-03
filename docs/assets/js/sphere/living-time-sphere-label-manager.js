@@ -726,11 +726,14 @@
   }
 
   function createProximityState() {
-    const dismissed = new Set();
-    function dismiss(id) {
+    const dismissed = new Map();
+    function fingerprintOf(normalized) {
+      return normalized ? `${normalized.label}|${normalized.detail}` : "";
+    }
+    function dismiss(id, target) {
       const key = String(id || "");
       if (!key) return false;
-      dismissed.add(key);
+      dismissed.set(key, target ? fingerprintOf(normalizeSemanticTarget(target)) : "");
       return true;
     }
     function resolve(target, distance) {
@@ -740,9 +743,30 @@
         return Object.freeze({ visible: false, dismissed: false, reset: false });
       }
       let reset = false;
-      if (d > normalized.resetDistance && dismissed.has(normalized.id)) {
-        dismissed.delete(normalized.id);
-        reset = true;
+      if (dismissed.has(normalized.id)) {
+        if (normalized.pinned) {
+          /*
+           * The keeper's-act rule (Aaron, Dec 2, 2026): a pinned
+           * card — the selected-year cards are the pinned kind —
+           * is not resurrected by camera distance. Its dismissal
+           * clears only when the card's own words have changed
+           * (the label/detail fingerprint recorded at dismissal):
+           * a different year chosen, or the same year standing
+           * on a different day. A keeper's act, never the
+           * camera's drift. A dismissal recorded without a
+           * fingerprint never auto-clears for a pinned card.
+           * Unpinned labels keep the proximity law below,
+           * exactly as they stood.
+           */
+          const was = dismissed.get(normalized.id);
+          if (was && was !== fingerprintOf(normalized)) {
+            dismissed.delete(normalized.id);
+            reset = true;
+          }
+        } else if (d > normalized.resetDistance) {
+          dismissed.delete(normalized.id);
+          reset = true;
+        }
       }
       const isDismissed = dismissed.has(normalized.id);
       return Object.freeze({
@@ -752,7 +776,7 @@
       });
     }
     function clear() { dismissed.clear(); }
-    function snapshot() { return Object.freeze(Array.from(dismissed)); }
+    function snapshot() { return Object.freeze(Array.from(dismissed.keys())); }
     return Object.freeze({ dismiss, resolve, clear, snapshot });
   }
 
@@ -2222,6 +2246,36 @@
             pill.dy = (pill.dy || 0) + (pill.guardShiftY || 0);
           }
         }
+        /*
+         * Stage-edge clamp for the ride (Dec 3, 2026 — Aaron's
+         * screenshot: a Moon pill standing half outside the
+         * frame's edge, its name cut by the frame itself). A
+         * pill's layout placement is clamped to the stage, but
+         * its anchor ride between passes was not: an anchor near
+         * the rim carried its pill out of the frame and left it
+         * standing there. The ride now clamps the same way the
+         * placement does — the pill slides along the rim instead
+         * of leaving — and the clamp is applied to entry.dx/dy
+         * themselves, so the selected Moon's connector, which
+         * rides the same numbers, stays joined to its pill.
+         */
+        for (const entry of _tracked) {
+          if (entry.kind !== "pill" || !entry.el || entry.el.style.display === "none") continue;
+          if (entry.sx == null || !(entry.rectW > 0) || !(entry.rectH > 0)) continue;
+          const scale = entry.pillScale || 1;
+          const hw = (entry.rectW * scale) / 2;
+          const hh = (entry.rectH * scale) / 2;
+          const cx = entry.baseX + (entry.cox || 0) + (entry.dx || 0);
+          const cy = entry.baseY + (entry.coy || 0) + (entry.dy || 0);
+          const minCx = offsetX + STAGE_PADDING + hw;
+          const maxCx = Math.max(minCx, offsetX + stageW - STAGE_PADDING - hw);
+          const minCy = offsetY + STAGE_PADDING + hh;
+          const maxCy = Math.max(minCy, offsetY + stageH - STAGE_PADDING - hh);
+          const ccx = Math.min(Math.max(cx, minCx), maxCx);
+          const ccy = Math.min(Math.max(cy, minCy), maxCy);
+          if (ccx !== cx) entry.dx = (entry.dx || 0) + (ccx - cx);
+          if (ccy !== cy) entry.dy = (entry.dy || 0) + (ccy - cy);
+        }
         for (const entry of _tracked) {
           if (!entry.el || entry.el.style.display === "none" || entry.sx == null) continue;
           const dx = entry.dx || 0;
@@ -2396,6 +2450,29 @@
         if (playRect) {
           const normalizedPlay = normalizeRect(playRect, containerRect);
           if (normalizedPlay) blockedRects.push(normalizedPlay);
+        }
+      } catch {
+        /* chrome lookup is best-effort */
+      }
+      /*
+       * The sky-phase Moon disc joins the blocked ground (Dec 3,
+       * 2026 — Aaron's screenshot: the disc standing over the
+       * year card's first letter). The disc's own layer steps it
+       * clear of the pinned cards and the selected Moon pill;
+       * this pass now steps the cards and pills clear of the
+       * disc in return, so the two yield to each other and
+       * neither's words are covered. The disc parks off-stage
+       * (a negative translate) when no day stands; a rect with
+       * no on-stage presence adds nothing here.
+       */
+      try {
+        const disc = stage?.closest?.(".sphere-canvas-wrap")?.querySelector?.(".sphere-sky-phase-disc");
+        const discLive = disc?.getBoundingClientRect?.();
+        if (discLive && discLive.width > 0 && discLive.height > 0
+          && discLive.right > stageRect.left && discLive.left < stageRect.left + stageRect.width
+          && discLive.bottom > stageRect.top && discLive.top < stageRect.top + stageRect.height) {
+          const normalizedDisc = normalizeRect(_plainRect(discLive), containerRect);
+          if (normalizedDisc) blockedRects.push(normalizedDisc);
         }
       } catch {
         /* chrome lookup is best-effort */
@@ -3480,23 +3557,31 @@
 
             /*
              * FACED MOON AT YEAR VIEW (Aaron, Nov 22, 2026 — Sphere
-             * deep-fix). The B7.59.2A skeleton thinned even the faced
-             * Moon to its five week anchors, so at the phone's resting
-             * (far-band) distance the Moon a keeper had turned to face
-             * showed five numbers and no more — and the game's "find
-             * this day" could name a day the face did not show. The
-             * faced Moon now discloses its whole 4×7 face at Year
-             * View too: structural is true for every one of its days.
-             * Neighbours keep the sparse skeleton exactly as before,
-             * and the overhead branch below is untouched (it keys to
-             * the SELECTED Moon, B7.60.3, not the disclosure centre).
+             * deep-fix) held that the faced Moon discloses its whole
+             * 4×7 face at Year View too. Aaron's screenshots of
+             * Dec 3, 2026 showed what that costs at the far stop:
+             * whole Moons of day chips arcing at once, the number
+             * soup standing over the Sphere itself. His word that
+             * day — determine everything that needs fixing — and
+             * the doctrine the Living Day app build proved under
+             * his approval (at far stops, day chips condense into
+             * their Moon; the selected day and today excepted)
+             * narrow the Nov 22 disclosure AT THE FAR BAND ONLY:
+             * the faced Moon keeps the same week skeleton
+             * (1/7/14/21/28) its neighbours keep, with selected,
+             * pinned, and scheduled days still standing through
+             * the returns above and below. The full face stands
+             * unchanged at medium band and closer (the path below
+             * this block), where a face is actually read, and the
+             * overhead branch below is untouched (it keys to the
+             * SELECTED Moon, B7.60.3, not the disclosure centre).
              */
             const structural =
               !centerMoon
                 ? farFrontAnchor
                 : (
                     moonDistance === 0
-                      ? true
+                      ? farFrontAnchor
                       : moonDistance === 1
                         ? farNeighborAnchor
                         : false
@@ -4108,11 +4193,13 @@
           close.type = "button";
           close.className = "sphere-semantic-label-close";
           close.textContent = "×";
-          close.setAttribute("aria-label", `Hide ${target.label} label until you move away`);
+          close.setAttribute("aria-label", target.pinned
+            ? `Hide ${target.label} label`
+            : `Hide ${target.label} label until you move away`);
           close.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();
-            _proximityState.dismiss(target.id);
+            _proximityState.dismiss(target.id, target);
             _hideEl(el);
             _dirty = true;
           });

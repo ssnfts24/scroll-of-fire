@@ -1364,6 +1364,60 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesMobilePass = changed.has(
     "tests/sphere-equation-view.test.js"
   );
+  /*
+   * Sphere Equation Always declaration (Dec 3, 2026 — Aaron, from
+   * his nine screenshots of the PR #449 preview: "The equation
+   * and the hearth should always be made visible. Not click able
+   * on and off… How can all of this geometry inter connect? We
+   * also can expand further out as needed… See the screenshots
+   * and determine everything that needs fixing up"). The audit
+   * (checkpoint: sphere-equation-always-checkpoint-2026-12-03)
+   * names twelve findings; the fixes cross the fence at exactly
+   * four protected paths, each measured before/after by the
+   * build's probe (412×892, the screenshots' own stops):
+   *   - the camera module (one constant: MAX_ZOOM 8.0 → 10.0,
+   *     Aaron's "expand further out"; no motion, selection, or
+   *     geometry code changes);
+   *   - the label manager (the far band only: the faced Moon
+   *     keeps the week skeleton its neighbours keep — the
+   *     Dec 3 narrowing of the Nov 22 disclosure, the full face
+   *     unchanged at medium band and closer; the sky-phase Moon
+   *     disc's live rect joins the blocked ground; a pinned
+   *     card's dismissal clears only when its own words change,
+   *     Aaron's Dec 2 keeper's-act rule; a stage-edge clamp on
+   *     the Moon pills' anchor ride. No calendar code changes);
+   *   - the temporal strata module (shell presence discipline:
+   *     the vertical-plane rings belong to the window's boundary
+   *     years and every fifth year from the reference; every
+   *     year keeps its in-plane ring; minor opacity 0.14 →
+   *     0.10. Picking is mathematical and untouched);
+   *   - the Sphere page (cache stamps for the touched modules
+   *     and the stylesheet's eq token; the Equation panel's
+   *     comment corrected — the view stands always. Nothing
+   *     else on the page).
+   * The protected stylesheet's one change (the ≤620px Moon-pill
+   * ellipsis cap removed, so a name is never cut) is declared
+   * here too and re-pinned by hash in the five suites that pin
+   * it, under this same declaration. The build's other files
+   * (the Equation view, the Hearth centre, the sky-phase disc,
+   * the companion layer, and the two room sheets) live outside
+   * the protected directories. The day-zoom module and the
+   * lunar reckonings are byte-untouched. This change set
+   * declares itself by carrying its signature suite
+   * (tests/sphere-equation-view.test.js, outside the protected
+   * directories). Every other protected path still fails this
+   * test loudly.
+   */
+  const equationAlwaysDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-camera.js",
+    "docs/assets/js/sphere/living-time-sphere-label-manager.js",
+    "docs/assets/js/sphere/living-time-sphere-temporal-strata.js",
+    "docs/assets/css/living-time-sphere.css",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesEquationAlways = changed.has(
+    "tests/sphere-equation-view.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1398,7 +1452,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSpherePolish && spherePolishDeclaredProtected.has(file)) ||
         (carriesSiteLiving && siteLivingDeclaredProtected.has(file)) ||
         (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)) ||
-        (carriesMobilePass && mobilePassDeclaredProtected.has(file)),
+        (carriesMobilePass && mobilePassDeclaredProtected.has(file)) ||
+        (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

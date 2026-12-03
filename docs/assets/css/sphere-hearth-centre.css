@@ -44,6 +44,49 @@ html.hearth-centre-active [data-inhabitant-driven="1"] {
   outline-offset: 1px;
 }
 
+/* The Hearth's edge marker (Dec 3, 2026): stands at the stage's
+ * edge in the centre's direction whenever the hearth itself has
+ * left the frame (the close day-zoom), so the Hearth is never
+ * lost; one tap flies home. Positioned by the module with a
+ * transform; left/top stay 0. In the controls' own voice. */
+.hearth-centre-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  appearance: none;
+  border: 1px solid rgba(255, 202, 122, 0.6);
+  background: rgba(14, 12, 24, 0.78);
+  color: #ffca7a;
+  border-radius: 999px;
+  padding: 0.36rem 0.75rem 0.36rem 0.55rem;
+  font: 600 0.8rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  will-change: transform;
+}
+
+.hearth-centre-marker[hidden] {
+  display: none;
+}
+
+.hearth-centre-marker:hover,
+.hearth-centre-marker:focus-visible {
+  background: rgba(46, 32, 12, 0.85);
+  outline: 2px solid rgba(255, 215, 0, 0.65);
+  outline-offset: 1px;
+}
+
+.hearth-centre-marker-flame {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+}
+
 @media (max-width: 480px) {
   .hearth-centre-controls {
     right: 0.45rem;
