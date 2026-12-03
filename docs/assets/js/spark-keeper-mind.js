@@ -660,7 +660,10 @@
         try {
           const cal = typeof PatternCalendar !== "undefined" ? PatternCalendar : null;
           if (!cal || !cal.fromCivilDate) return null;
-          const s = cal.fromCivilDate({ date: new Date() });
+          /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call reads the UTC day. */
+          let timeZone = "UTC";
+          try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+          const s = cal.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
           if (!s) return null;
           return (Number(s.patternYear) || 0) * 13 + (Number(s.moon) || 13);
         } catch { return null; }

@@ -230,7 +230,10 @@
         const conv = window.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "midnight" });
         if (conv?.civilDate) return conv.civilDate;
       } catch { /* fall through */ }
-      return new Date().toISOString().slice(0, 10);
+      /* No third clock: if the one clock cannot be read, the quest
+         frame is offered no date and offers nothing that day —
+         never the UTC slice (Aaron, Nov 26, 2026). */
+      return null;
     }
 
     function questMemory() {

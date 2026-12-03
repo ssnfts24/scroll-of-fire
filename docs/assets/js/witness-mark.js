@@ -98,7 +98,10 @@
       if (!H || !cal?.fromCivilDate) return null;
       try {
         const now = new Date();
-        return H.temporalFromConversion(cal.fromCivilDate({ date: now }), now);
+        /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call reads the UTC day. */
+        let timeZone = "UTC";
+        try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+        return H.temporalFromConversion(cal.fromCivilDate({ date: now, timeZone, boundaryMode: "midnight" }), now);
       } catch { return null; }
     }
 

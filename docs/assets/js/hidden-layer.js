@@ -574,7 +574,10 @@
 
     async function boot() {
       const conv = todayConversion();
-      const civilDate = conv ? conv.civilDate : new Date().toISOString().slice(0, 10);
+      /* The fallback too reads the house day: the device's own civil date, never the UTC slice (Aaron, Nov 26, 2026). */
+      const nowLocal = new Date();
+      const localCivil = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, "0")}-${String(nowLocal.getDate()).padStart(2, "0")}`;
+      const civilDate = conv ? conv.civilDate : localCivil;
       const record = readSparkRecord();
       const Core = window.SparkCompanion;
       const companion = record && Core ? Core.generate(record.seed) : null;

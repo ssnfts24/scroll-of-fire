@@ -191,7 +191,10 @@
       const cal = typeof PatternCalendar !== "undefined" ? PatternCalendar : null;
       if (!cal?.fromCivilDate) return null;
       try {
-        const s = cal.fromCivilDate({ date: new Date() });
+        /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call reads the UTC day. */
+        let timeZone = "UTC";
+        try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+        const s = cal.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
         return {
           moon: s.moon ?? null,
           moonDay: s.day ?? null,

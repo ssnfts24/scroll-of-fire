@@ -1159,7 +1159,10 @@
     const pc = global.PatternCalendar;
     let today = null;
     try {
-      today = pc?.fromCivilDate ? pc.fromCivilDate({ date: now }) : null;
+      /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call reads the UTC day. */
+      let timeZone = "UTC";
+      try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+      today = pc?.fromCivilDate ? pc.fromCivilDate({ date: now, timeZone, boundaryMode: "midnight" }) : null;
     } catch { today = null; }
     if (!today) return null;
     const alignmentYear = today.anchorDate instanceof Date

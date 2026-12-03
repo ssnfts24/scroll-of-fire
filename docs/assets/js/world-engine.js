@@ -193,13 +193,16 @@
   /* Today's canonical conversion, read-only, through the one
    * temporal authority — the same read Their Home makes. */
   function todayCoordinate() {
+    /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call reads the UTC day. */
+    let timeZone = "UTC";
+    try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
     if (window.SOFTemporalCursor && typeof window.SOFTemporalCursor.resolvePosition === "function") {
       try {
-        const pos = window.SOFTemporalCursor.resolvePosition(new Date());
+        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "midnight" });
         if (pos) return pos;
       } catch { /* fall through */ }
     }
-    if (window.PatternCalendar) return window.PatternCalendar.fromCivilDate({ date: new Date() });
+    if (window.PatternCalendar) return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
     return null;
   }
 

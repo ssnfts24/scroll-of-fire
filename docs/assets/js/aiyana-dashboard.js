@@ -125,7 +125,10 @@
   function todayCoordinate() {
     try {
       if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
-        var pos = window.PatternCalendar.fromCivilDate({ date: new Date() });
+        /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call reads the UTC day. */
+        var timeZone = "UTC";
+        try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (err) { /* UTC stands */ }
+        var pos = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: timeZone, boundaryMode: "midnight" });
         if (pos) return { moon: pos.moon != null ? pos.moon : null, patternDay: pos.dayOfPatternYear || 365 };
       }
     } catch (err) { /* the Day Out of Time shape still mints a true seed */ }

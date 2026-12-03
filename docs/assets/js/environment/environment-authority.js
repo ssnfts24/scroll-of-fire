@@ -153,7 +153,9 @@
 
     if (!day) return null;
 
-    const today = new Date().toISOString().slice(0, 10);
+    /* One day, midnight, everywhere (Aaron, Nov 26, 2026): today is the device's own civil day — the UTC slice names tomorrow every evening. */
+    const nowLocal = new Date();
+    const today = `${nowLocal.getFullYear()}-${String(nowLocal.getMonth() + 1).padStart(2, "0")}-${String(nowLocal.getDate()).padStart(2, "0")}`;
 
     if (day === today) {
       await refreshCurrent({ force });

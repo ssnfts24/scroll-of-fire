@@ -1714,7 +1714,10 @@ ${$("#journalNote")?.value || ""}`;
     const el = $("#instDay");
     if (!el) return;
     try {
-      const s = window.PatternCalendar?.fromCivilDate({ date: new Date() });
+      /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call reads the UTC day. */
+      let timeZone = "UTC";
+      try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+      const s = window.PatternCalendar?.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
       if (!s) return;
       el.textContent = s.isDayOutOfTime
         ? "Today is the Day Out of Time on the Pattern Calendar."

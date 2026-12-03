@@ -100,8 +100,11 @@
   }
   function todayPattern() {
     try {
+      /* One day, midnight, everywhere (Aaron, Nov 26, 2026): device zone, midnight boundary — a bare call stamps the UTC day. */
+      var timeZone = "UTC";
+      try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e) { /* UTC stands */ }
       var conv = window.PatternCalendar
-        && window.PatternCalendar.fromCivilDate(new Date());
+        && window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: timeZone, boundaryMode: "midnight" });
       if (conv && typeof conv.dayOfPatternYear === "number") {
         return { moon: conv.moon || null, patternDay: conv.dayOfPatternYear };
       }
