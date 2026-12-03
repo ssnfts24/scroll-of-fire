@@ -20,12 +20,18 @@
  *
  *   - the ring-fire around the globe's brass pin, breathing
  *     with the core's own breath value;
- *   - the keeper's own Spark — crew, not a statue — roaming
- *     its small round on the plate (the fire, the lectern, the
- *     rim), tending and witnessing on its own seed-born gait,
- *     and coming to the keeper when the keeper enters. Where
- *     there is no record there is no Spark: the heart stands
- *     lit and untended, and no stand-in ever stands in;
+ *   - the keeper's own Spark — crew, not a statue — standing
+ *     in the room while the keeper visits: it flies in through
+ *     the room's door to greet them, works its round of the
+ *     stations on its own seed-born gait, and flies out when
+ *     they leave. Outside the visit no figure stands at the
+ *     heart at all (Aaron's direction, Dec 3, 2026: his Spark
+ *     is in the Hearth only as itself, in motion — flying in
+ *     and out and around; it is never parked on the plate).
+ *     The fire burns in its colours from the record either
+ *     way. Where there is no record there is no Spark: the
+ *     heart stands lit and untended, and no stand-in ever
+ *     stands in;
  *   - the witness embers: one for each witnessed day of the
  *     shown year in the keeper's record, banked around the
  *     fire; gilded days burn gold;
@@ -121,7 +127,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "1.2.0";
+  const VERSION = "1.3.0";
   const EXTENSION_ID = "hearth-centre";
 
   /* The instrument's own table (living-time-sphere-materials.js),
@@ -153,6 +159,11 @@
    * plate, inside its rim. */
   const PLATE_RADIUS = 0.19;
   const PLATE_Y = 0.004;
+  /* The lectern's post on the plate — its own angle, kept
+   * from the plate round it once shared with the Spark's
+   * circuit (the circuit retired Dec 3, 2026; the lectern
+   * stands where it always stood). */
+  const LECTERN_ANGLE = 2.25;
 
   /* ── Colour ─────────────────────────────────────────────────
    * The home module's lesson, kept: the companion palette
@@ -746,6 +757,10 @@
     roomGroup: null,
     roomDyn: null,
     roomStanding: false,
+    // The Spark's flight out (Dec 3, 2026): on leaving, the
+    // figure walks one last leg to the room's door and is
+    // gone; this flag is that leg's mark, read in updateRoam.
+    sparkExit: false,
     seenCrew: new Set(),
     crewGroup: null,
     crewParts: [],
@@ -755,11 +770,19 @@
     settleTimer: null,
   };
 
-  const WAYPOINTS = [
-    { name: "fire", angle: -0.7, radius: 0.082, dwellMs: 5200 },
-    { name: "lectern", angle: 2.25, radius: 0.118, dwellMs: 3400 },
-    { name: "rim", angle: 0.9, radius: 0.163, dwellMs: 4200 },
-  ];
+  /* The plate round is retired (Aaron's direction, Dec 3,
+   * 2026). The keeper's Spark once roamed a small circuit of
+   * the hub plate in the outside view — fire, lectern, rim —
+   * and stood parked by the fire when motion was stilled.
+   * That standing was a second, parked rendering of the
+   * keeper's Spark living inside the Hearth, and it is gone:
+   * the Spark stands at the heart only in the room, in
+   * motion — in through the door, at work on the room's
+   * round, and out again when the keeper leaves. The room's
+   * door post (the crew's own arrival point, at the Exit
+   * door's angle) is where its flights begin and end. */
+  const ROOM_DOOR_WAYPOINT = Object.freeze(
+    { name: "door", angle: 0, radius: 0.52, dwellMs: 0, face: "centre" });
 
   /* ── The room's shape (Aaron's correction) ────────────────
    * The floor stops inside the wooden band's inner rail
@@ -1053,10 +1076,20 @@
     // and faint, so the flame reads as the Sphere's lit heart
     // from across the room. One still disc; the breath ranges
     // below carry the motion.
+    // Hearth presence (Dec 3, 2026): the pool is widened and
+    // strengthened to do the job it was built for. Measured on
+    // the standing page, the flame cluster (Ø ~0.06) stood
+    // 4–8 px wide at the resting and far stops of a phone —
+    // the fire was lost inside its own plate, and what read at
+    // the centre was the globe and the Spark's glow, not the
+    // fire. The pool now spans Ø 0.21 (inside the plate's rim
+    // at 0.19 radius, inside the ember ring at 0.158) and
+    // breathes with the heart in the render hook, so the fire
+    // reads as a lit heart at every view and zoom stop.
     const halo = new THREE.Mesh(
-      new THREE.CircleGeometry(0.062, 28),
+      new THREE.CircleGeometry(0.105, 28),
       new THREE.MeshBasicMaterial({
-        color: COLORS.centerGlow, transparent: true, opacity: 0.14,
+        color: COLORS.centerGlow, transparent: true, opacity: 0.26,
         blending: THREE.AdditiveBlending, depthWrite: false
       })
     );
@@ -1075,7 +1108,7 @@
     flame.name = "hearth-centre-flame";
     flame.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     g.add(flame);
-    return { group: g, bed, flame, flameCount };
+    return { group: g, bed, flame, flameCount, halo };
   }
 
   /* One mote's place on its climb: it leaves the flame,
@@ -1295,10 +1328,19 @@
       g.add(wrapMesh);
     }
     // The home module's own measure: size by the seed's shape,
-    // grown by stage — then the whole figure is scaled to stand
-    // on the hub plate beside the fire.
+    // grown by stage — re-based to stand in the room at the
+    // room's own family measure (Dec 3, 2026). The old constant
+    // (0.105) stood a grown Spark at 0.1355 on the plate and
+    // 0.257 in the room: body Ø 0.206, glow Ø 0.617 — 3.4× the
+    // scale of the sample cast drawn from this same geometry
+    // in this same room (a fixed 0.075; crew stand ~0.09
+    // tall). Aaron's word: "way too big." At the new constant
+    // a first-standing Spark (size 1, stage 0) stands in the
+    // room at 0.0775 — the cast's own measure — and full
+    // growth (size 1, stage 2) reaches 0.118: a being visiting
+    // the fire, senior to the cast, never a monument over it.
     const size = (companion.shape && companion.shape.size) || 1;
-    const scale = size * (0.85 + state.stageIndex * 0.22) * 0.105;
+    const scale = size * (0.85 + state.stageIndex * 0.22) * 0.048;
     g.scale.setScalar(scale);
     g.userData.hearthPick = { kind: "spark" };
     return { group: g, wrapMesh };
@@ -1415,9 +1457,8 @@
     face.rotation.x = -0.42;
     face.userData.hearthPick = { kind: "first-card" };
     g.add(face);
-    const wp = WAYPOINTS[1];
-    g.position.set(Math.sin(wp.angle) * 0.148, PLATE_Y, -Math.cos(wp.angle) * 0.148);
-    g.rotation.y = wp.angle + Math.PI;
+    g.position.set(Math.sin(LECTERN_ANGLE) * 0.148, PLATE_Y, -Math.cos(LECTERN_ANGLE) * 0.148);
+    g.rotation.y = LECTERN_ANGLE + Math.PI;
     g.userData.hearthPick = { kind: "lectern" };
     return g;
   }
@@ -1599,7 +1640,8 @@
   }
 
   function waypointPosition(wp, out) {
-    const y = ROOM_WAYPOINTS.includes(wp) ? ROOM_FLOOR_Y : PLATE_Y;
+    const y = ROOM_WAYPOINTS.includes(wp) || wp === ROOM_DOOR_WAYPOINT
+      ? ROOM_FLOOR_Y : PLATE_Y;
     out.set(Math.sin(wp.angle) * wp.radius, y, -Math.cos(wp.angle) * wp.radius);
     return out;
   }
@@ -1751,6 +1793,14 @@
       }
       if (parts.hearth.bed) {
         parts.hearth.bed.material.opacity = 0.7 + 0.28 * heartBreath;
+      }
+      // The light pool breathes with the heart on the same
+      // ranges: in the still mode and under the shed it holds
+      // at the neutral breath — presence first, as everywhere
+      // in this room (Dec 3, 2026: the pool is what carries
+      // the fire's reading to the resting distances).
+      if (parts.hearth.halo) {
+        parts.hearth.halo.material.opacity = 0.20 + 0.12 * heartBreath;
       }
       if (parts.embers) {
         parts.embers.material.opacity = 0.76 + 0.24 * heartBreath;
@@ -2178,6 +2228,11 @@
     });
     state.parts.hearth.bed.material.color.setHex(heart.bed);
     state.parts.hearth.flame.material.color.setHex(heart.flame);
+    // The light pool is the fire's own spill: it takes the
+    // heart's colour with the bed it lies under.
+    if (state.parts.hearth.halo) {
+      state.parts.hearth.halo.material.color.setHex(heart.bed);
+    }
   }
 
   function rebuildDynamic(root, context) {
@@ -2204,21 +2259,24 @@
       parts.goldThread.visible = !state.roomStanding;
       state.group.add(parts.goldThread);
     }
-    // The Spark.
+    // The Spark — raised only while the room stands (Dec 3,
+    // 2026). Outside the visit the heart holds no figure: the
+    // fire, the bed, the embers, the thread, and the rim are
+    // the Hearth's standing, and the keeper's Spark is at the
+    // centre only as itself in motion, in the room. A rebuild
+    // supersedes any flight out still walking.
     disposeObject(parts.sparkGroup);
     parts.sparkGroup = null;
     parts.wrapMesh = null;
-    if (state.contents.hasSpark) {
+    state.sparkExit = false;
+    if (state.contents.hasSpark && state.roomStanding) {
       const built = buildSpark(THREE, root);
       if (built) {
         parts.sparkGroup = built.group;
         parts.wrapMesh = built.wrapMesh;
         parts.sparkScale = built.group.scale.x;
-        if (state.roomStanding) {
-          parts.sparkGroup.scale.setScalar(parts.sparkScale * ROOM_SPARK_SCALE);
-        }
-        const start = waypointPosition(
-          state.roomStanding ? ROOM_WAYPOINTS[0] : WAYPOINTS[0], new THREE.Vector3());
+        parts.sparkGroup.scale.setScalar(parts.sparkScale * ROOM_SPARK_SCALE);
+        const start = waypointPosition(ROOM_WAYPOINTS[0], new THREE.Vector3());
         parts.sparkGroup.position.copy(start);
         state.roam = {
           leg: 0, from: start.clone(), to: start.clone(),
@@ -3109,20 +3167,31 @@
     }
   }
 
-  /* The Spark's round, on its own gait: fire → lectern → rim
-   * → fire, dwelling at each. Its pace is the companion's own
+  /* The Spark's round of the room's stations, on its own
+   * gait, dwelling at each. Its pace is the companion's own
    * (shape.pace from the seed). Under reduced motion or the
-   * still tier it stands by the fire — the designed still
-   * mode, not a degraded one. */
+   * still tier it stands by the room's fire — the designed
+   * still mode of the visit, not a degraded one. The figure
+   * exists only in the room (Dec 3, 2026), so this round is
+   * the one circuit; a flight out (state.sparkExit) walks
+   * its last leg here and is gone at the door. */
   function updateRoam(context, nowMs, reduced) {
     const spark = state.parts.sparkGroup;
     if (!spark) return;
     const THREE = context.THREE;
-    // Two circuits, one Spark: the plate's round outside the
-    // visit, the room's round of the stations inside it.
-    const circuit = state.roomStanding ? ROOM_WAYPOINTS : WAYPOINTS;
-    const floorY = state.roomStanding ? ROOM_FLOOR_Y : PLATE_Y;
+    const circuit = ROOM_WAYPOINTS;
+    const floorY = ROOM_FLOOR_Y;
     if (reduced) {
+      if (state.sparkExit) {
+        // In the still mode the leaving is instant, as the
+        // visit is: no leg is walked, the figure is gone.
+        state.sparkExit = false;
+        disposeObject(spark);
+        if (state.parts.sparkGroup === spark) state.parts.sparkGroup = null;
+        state.parts.wrapMesh = null;
+        state.context?.requestRender?.();
+        return;
+      }
       const fire = waypointPosition(circuit[0], new THREE.Vector3());
       spark.position.set(fire.x, fire.y, fire.z);
       spark.rotation.y = Math.atan2(-fire.x, -fire.z);
@@ -3149,6 +3218,17 @@
       }
       if (t >= 1) {
         roam.legMs = 0;
+        if (state.sparkExit) {
+          // The flight out is done: the figure leaves the
+          // scene at the door, and the heart stands untended
+          // until the keeper's next visit.
+          state.sparkExit = false;
+          disposeObject(spark);
+          if (state.parts.sparkGroup === spark) state.parts.sparkGroup = null;
+          state.parts.wrapMesh = null;
+          state.context?.requestRender?.();
+          return;
+        }
         const wp = roam.greeting ? null : circuit[roam.leg];
         roam.dwellUntil = nowMs + (roam.greeting ? 4200 : (wp ? wp.dwellMs : 3000));
         roam.greeting = false;
@@ -3192,8 +3272,13 @@
 
   /* The room stands while the keeper is inside it — and
    * while it stands, the plate's lectern, goods, and station
-   * posts yield to their room-scale stations, and the Spark
-   * grows to stand on the floor and works the room's round. */
+   * posts yield to their room-scale stations. The Spark's
+   * comings and goings are flights, never appearances
+   * (Dec 3, 2026): entering raises its figure at the room's
+   * door — the crew's own arrival post — and the greeting leg
+   * in enterCentreView carries it in to the keeper; leaving
+   * walks it back to the door and it is gone, so no figure
+   * ever stands at the heart outside the visit. */
   function setRoomStanding(root, standing) {
     state.roomStanding = standing;
     if (state.roomGroup) state.roomGroup.visible = standing;
@@ -3202,14 +3287,54 @@
     if (parts.goods) parts.goods.visible = !standing;
     if (parts.stations) parts.stations.visible = !standing;
     if (parts.goldThread) parts.goldThread.visible = !standing;
-    if (parts.sparkGroup && parts.sparkScale) {
-      parts.sparkGroup.scale.setScalar(
-        parts.sparkScale * (standing ? ROOM_SPARK_SCALE : 1));
-      // The round restarts on the circuit of the new standing.
-      state.roam.from = null;
-      state.roam.to = null;
-      state.roam.legMs = 0;
-      state.roam.leg = 0;
+    if (standing) {
+      // A re-entry mid-flight-out calls the Spark back: the
+      // exit is cancelled where it stands, and the greeting
+      // leg in enterCentreView owns its next motion.
+      state.sparkExit = false;
+      let raised = false;
+      if (!parts.sparkGroup && state.context) {
+        rebuildDynamic(root, state.context);
+        raised = Boolean(parts.sparkGroup);
+      }
+      if (parts.sparkGroup) {
+        const THREE = state.context?.THREE;
+        if (raised && THREE) {
+          // Newly raised: it comes in through the door, not
+          // from the fire — the greeting starts at the door.
+          const door = waypointPosition(ROOM_DOOR_WAYPOINT, new THREE.Vector3());
+          parts.sparkGroup.position.copy(door);
+          state.roam = {
+            leg: 0, from: door.clone(), to: door.clone(),
+            startedAt: 0, legMs: 0, dwellUntil: 0, greeting: false,
+          };
+        } else {
+          state.roam.legMs = 0;
+          state.roam.greeting = false;
+        }
+      }
+    } else if (parts.sparkGroup) {
+      const THREE = state.context?.THREE;
+      if (!THREE || prefersReducedMotion(root)) {
+        // Under reduced motion the leaving is instant, as
+        // the visit is.
+        disposeObject(parts.sparkGroup);
+        parts.sparkGroup = null;
+        parts.wrapMesh = null;
+        state.sparkExit = false;
+      } else {
+        // The flight out: one last leg to the door, walked
+        // by updateRoam, which removes the figure at the
+        // door. The greeting's own pace carries it.
+        const roam = state.roam;
+        roam.from = parts.sparkGroup.position.clone();
+        roam.to = waypointPosition(ROOM_DOOR_WAYPOINT, new THREE.Vector3());
+        const dist = roam.from.distanceTo(roam.to);
+        roam.legMs = Math.max(500, (dist / 0.06) * 1000);
+        roam.startedAt = root.performance?.now?.() || Date.now();
+        roam.greeting = false;
+        state.sparkExit = true;
+      }
     }
   }
 

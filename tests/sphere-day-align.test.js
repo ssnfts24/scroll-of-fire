@@ -208,6 +208,10 @@ test("no bare today call stands anywhere in the Sphere page family", () => {
 test("the changed files ride fresh loaders on the page", () => {
   const page = read("docs/living-time-sphere.html");
   assert.ok(page.includes("sphere-ambient.js?v=20261127-1"), "the ambient layer's stamp moved");
-  assert.ok(page.includes("sphere-spark.js?v=20261127-1"), "the Sphere Spark's stamp moved");
+  // Re-pinned Dec 3, 2026 (sphere-hearth-presence): the seat
+  // build changed sphere-spark.js (the resting station moved
+  // to Aaron's lower-left seat), so its loader stamp moved to
+  // v=20261203-1 and this pin follows the stamp it names.
+  assert.ok(page.includes("sphere-spark.js?v=20261203-1"), "the Sphere Spark's stamp moved");
   assert.ok(page.includes("sphere-play.js?v=20261127-1"), "the Play room's stamp moved");
 });
