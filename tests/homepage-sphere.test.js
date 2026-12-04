@@ -1418,6 +1418,36 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesEquationAlways = changed.has(
     "tests/sphere-equation-view.test.js"
   );
+  /*
+   * Sphere Working Geometry declaration (Dec 3, 2026 — Aaron:
+   * "I feel like there should be more geometry around the
+   * Sphere... But with real functions", and of the five forms
+   * proposed — the full armillary cage, the planets' paths as
+   * true tilted rings, the Moon's own tilted path, the three
+   * great planes, the stars at their real places: "As for your
+   * other ideas of additions. Add all of them."). The build is
+   * a companion module in the Equation view's shape
+   * (docs/assets/js/sphere-geometry.js + its stylesheet, both
+   * outside the protected directories): it draws through the
+   * extension host only, reads the numbers the Sphere already
+   * keeps (the hearth room's cage numbers, Schlyter's elements
+   * from the planetary positions module, the sky engine's Moon
+   * elements and bright star catalog, the renderer's own rail
+   * radius), and edits no protected module. Its one crossing of
+   * the fence is the Sphere page itself: two loader lines (the
+   * module's stylesheet and script, stamped ?v=20261203-1) and
+   * their comment. Nothing else on the page. This change set
+   * declares itself by carrying its signature suite
+   * (tests/sphere-geometry.test.js, outside the protected
+   * directories). Every other protected path still fails this
+   * test loudly.
+   */
+  const sphereGeometryDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSphereGeometry = changed.has(
+    "tests/sphere-geometry.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1453,7 +1483,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSiteLiving && siteLivingDeclaredProtected.has(file)) ||
         (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)) ||
         (carriesMobilePass && mobilePassDeclaredProtected.has(file)) ||
-        (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)),
+        (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)) ||
+        (carriesSphereGeometry && sphereGeometryDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
