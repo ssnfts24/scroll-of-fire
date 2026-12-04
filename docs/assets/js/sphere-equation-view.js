@@ -278,6 +278,14 @@
     state.plates.push({ ...mk(CORE.name, CORE.job, css(CORE.color)), factor: null });
     container.appendChild(layer);
     state.plateLayer = layer;
+    // Stage-fit pass: when the webfonts land, a cached plate
+    // size measured against the fallback font is stale — drop
+    // the caches so the next layout measures the true box.
+    if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        for (const p of state.plates || []) { p.w = 0; p.wFor = -1; }
+      }).catch(() => { /* the width-change re-measure still stands */ });
+    }
   }
 
   function layoutPlates(context) {
@@ -356,10 +364,20 @@
     };
     const place = (plate, anchor, dx, dy, dirX, dirY) => {
       if (!anchor) { if (plate.el.style.display !== "none") plate.el.style.display = "none"; return; }
-      if (!plate.w) {
+      /* Stage-fit pass (Dec 3, 2026): the size cache used to be
+       * measured once, at the first layout — before the page's
+       * fonts settled and at whatever width the stage then had —
+       * so the clamp below fenced a smaller box than the plate
+       * truly stands in, and a plate at the stage's edge was cut
+       * by the frame ("Intention · Octahedro—" in Aaron's
+       * screenshots and in this build's before render). The size
+       * is re-measured whenever the stage's width changes, and
+       * buildPlates drops the caches when the fonts arrive. */
+      if (!plate.w || plate.wFor !== canvasRect.width) {
         plate.el.style.display = "";
         plate.w = plate.el.offsetWidth || 120;
         plate.h = plate.el.offsetHeight || 34;
+        plate.wFor = canvasRect.width;
       }
       const pad = 6;
       const minX = offX + pad + plate.w / 2;

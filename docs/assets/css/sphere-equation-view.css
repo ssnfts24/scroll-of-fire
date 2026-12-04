@@ -72,7 +72,14 @@
   display: flex;
   align-items: flex-start;
   gap: 0.34rem;
-  max-width: 8.4rem;
+  /* Stage-fit (Dec 3, 2026): the cap was 8.4rem, narrower
+   * than the plates' own nowrap titles ("Intention ·
+   * Octahedron", "Memory · Dodecahedron") — the box fenced
+   * at the capped width while the words overflowed it past
+   * the stage's edge and were cut there. The cap now clears
+   * the widest title, so a plate's box is its words' true
+   * box and the module's stage clamp fences the real thing. */
+  max-width: 11.5rem;
   padding: 0.26rem 0.44rem 0.3rem 0.4rem;
   border: 1px solid rgba(216, 169, 78, 0.35);
   border-radius: 0.55rem;
@@ -125,7 +132,11 @@
     display: none;
   }
   .equation-plate {
-    max-width: 8rem;
+    /* Stage-fit (Dec 3, 2026): this phone cap was 8rem —
+     * the very cap that cut the plates' titles at the
+     * stage's edge in Aaron's screenshots. It clears the
+     * widest title now, as the base rule does. */
+    max-width: 11.5rem;
     padding: 0.22rem 0.4rem 0.26rem 0.36rem;
   }
 }

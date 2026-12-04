@@ -326,6 +326,35 @@ html.living-time-sphere-page .sphere-rebuild-dock .living-command-trigger {
   gap: 0.25rem;
 }
 
+/* The Spark's Tour/Ask tray, seated in the dock (Dec 3, 2026 —
+ * the page layer moves the tray into the bar; see
+ * adoptLaunchers in sphere-armillary.js). Aaron's tablet
+ * screenshots showed the fixed tray covering the Pattern tab.
+ * Seated, the tray is a standing row of the bar itself: in the
+ * grid dress it takes its own full row, right-aligned; its
+ * fixed corner dress (ground, borders, shadow) stands down —
+ * the bar's own ground carries it. The body's launcher
+ * clearance (spark-intro.css grows padding-bottom while the
+ * tray floats) also stands down on this page once the tray is
+ * seated: the frame is a fixed-height column and the padding
+ * only bought scroll room the frame does not use. */
+html.living-time-sphere-page.spark-launchers-seated .sphere-rebuild-dock .spark-launcher-dock {
+  position: static;
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+html.living-time-sphere-page.spark-launchers-seated body.spark-launchers-on {
+  padding-bottom: 0;
+}
+
 html.living-time-sphere-page .sphere-rebuild-dock-btn {
   min-height: 54px;
   min-width: 0;

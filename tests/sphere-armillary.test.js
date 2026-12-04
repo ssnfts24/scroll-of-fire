@@ -198,7 +198,7 @@ test("corrective: the markers carry their names at their places on the face", ()
 
 test("corrective: the sky line is real values or one honest line, never dashes", () => {
   assert.ok(handoff.includes("function adoptSkyline()"), "the page layer adopts the environment strip as the sky line");
-  assert.ok(handoff.includes("Live sky data isn't available right now"), "the one honest line is stated plainly");
+  assert.ok(handoff.includes("Live readings aren't reaching this page right now"), "the one honest line is stated plainly (stage-fit re-pin, Dec 3, 2026: the line now names exactly what is missing — the live readings — instead of reading as the whole sky being down; see tests/sphere-stage-phone-fit.test.js)");
   assert.ok(handoff.includes('s !== "NOW"'), "only segments carrying real numbers stand as data");
 });
 

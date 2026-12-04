@@ -2061,10 +2061,16 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
       }
       if (firstSeenAt && Date.now() - firstSeenAt > 12000) {
         // One plain honest sentence, and the right one: a
-        // refused location is not a failed provider.
+        // refused location is not a failed provider. And the
+        // failed-provider line names exactly what is missing
+        // (the live readings: temperature, Kp, air) — Aaron's
+        // Dec 3, 2026 screenshots showed the old words, "Live
+        // sky data isn't available", standing over a Sphere
+        // whose own Moon reckoning stood computed beside
+        // them, reading as if the whole sky were down.
         var honest = window.__sofSkyLocationRefused
           ? "Location is off, so the live sky line can't fill in."
-          : "Live sky data isn't available right now";
+          : "Live readings aren't reaching this page right now, so no temperature, Kp, or air numbers stand here. The Sphere's own sky is reckoned on the page and stands as shown.";
         if (primary.textContent !== honest) primary.textContent = honest;
         el.hidden = false;
       } else {
@@ -2101,6 +2107,50 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
         try { bodyWatcher.observe(document.body, { childList: true, subtree: true }); } catch (err) { /* already observing */ }
       }
     }, 3000);
+  }
+
+  /* ── 4b-iii. The Spark's doors sit in the dock (Dec 3, 2026 —
+   * Aaron's screenshots from his tablet: the Tour/Ask launcher
+   * tray, fixed at the screen's bottom-right, floats over the
+   * bottom bar and covers the Pattern tab). The Living command
+   * trigger already earned this cure (its note stands at the
+   * dock's CSS): a fixed pill lands on the bar's own doors, so
+   * the page layer moves it INTO the dock. The launcher tray
+   * gets the same seat: when the framed page stands (the
+   * armillary shell or the fullscreen frame) and the tray
+   * appears, it is appended into the rebuild dock as a standing
+   * row of the bar — same doors, same jobs, nothing floating
+   * over anything. The document gains the spark-launchers-seated
+   * mark so the sheet can stand the tray's fixed dress and the
+   * body's clearance down on this page only. On any other page,
+   * and if the dock never stands, the tray keeps its standing
+   * seat untouched. */
+
+  function adoptLaunchers() {
+    var seated = false;
+    function adopt() {
+      if (seated) return;
+      var framed = document.documentElement.classList.contains("armillary-app")
+        || document.documentElement.classList.contains("sphere-fullscreen");
+      if (!framed) return;
+      var tray = document.querySelector(".spark-launcher-dock");
+      var dock = document.querySelector(".sphere-rebuild-dock");
+      if (!tray || !dock || tray.parentElement === dock) return;
+      dock.appendChild(tray);
+      seated = true;
+      document.documentElement.classList.add("spark-launchers-seated");
+    }
+    adopt();
+    var tries = 0;
+    var wait = window.setInterval(function () {
+      tries += 1;
+      adopt();
+      /* The watch runs long (two minutes of ticks): on a
+       * slow boot the app frame's classes and the tray can
+       * both stand late, and a tray seated after the watch
+       * died would float again — the very fault this cures. */
+      if (seated || tries > 160) window.clearInterval(wait);
+    }, 750);
   }
 
   /* ── 4b-ii. The environment arrives on its own (Aaron, Nov 20):
@@ -2493,6 +2543,7 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
     startRingData();
     watchDayWorld();
     adoptSkyline();
+    adoptLaunchers();
     autoEnvironment();
     seasonLine();
     autoInteract();
