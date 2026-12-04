@@ -124,7 +124,7 @@ const DAY_FILES = [
   "docs/assets/js/spark-home-world.js"
 ];
 
-test("at 20:20 in Los Angeles the page's own answer is Pattern Day 224 — and the old roads answer 225", () => {
+test("at 20:20 in Los Angeles the page's own answer is Pattern Day 224 — the unpinned cursor now answers it too, and the bare UTC road still answers 225", () => {
   const world = buildWorld(EVENING);
   const page = vm.runInContext(
     "PatternCalendar.fromCivilDate({ date: new Date(), timeZone: 'America/Los_Angeles', boundaryMode: 'midnight' })",
@@ -135,8 +135,13 @@ test("at 20:20 in Los Angeles the page's own answer is Pattern Day 224 — and t
   assert.equal(page.day, 28);
   const utcRoad = vm.runInContext("PatternCalendar.fromCivilDate({ date: new Date() })", world);
   assert.equal(utcRoad.dayOfPatternYear, 225, "the bare calendar call defaults to UTC and rolls forward");
-  const sunsetRoad = vm.runInContext("SOFTemporalCursor.resolvePosition(new Date())", world);
-  assert.equal(sunsetRoad.dayOfPatternYear, 225, "the unpinned cursor defaults to the sunset boundary and rolls forward");
+  /* Midnight default re-pin (Dec 3, 2026, part (b) of the sunset-default
+   * fix): this assertion used to pin the unpinned cursor at 225 as the
+   * "before" witness — its getBoundary() fell back to the Observatory's
+   * sunset. That fallback is now 'midnight' under Aaron's Nov 26, 2026
+   * ruling, so the unpinned cursor answers the page's own day. */
+  const cursorRoad = vm.runInContext("SOFTemporalCursor.resolvePosition(new Date())", world);
+  assert.equal(cursorRoad.dayOfPatternYear, 224, "the unpinned cursor defaults to midnight and answers the page's day");
 });
 
 for (const file of DAY_FILES) {

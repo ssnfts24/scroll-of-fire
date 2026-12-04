@@ -50,7 +50,7 @@
 
       boundary:
         window.SOFObservatoryState?.boundary ||
-        'sunset'
+        'midnight'
     });
   }
 

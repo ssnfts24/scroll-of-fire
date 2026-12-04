@@ -319,7 +319,7 @@
     assertDependencies();
     const now = asOf ? new Date(asOf) : new Date();
     const tz   = timeZone     || "America/Los_Angeles";
-    const bm   = boundaryMode || "sunset";
+    const bm   = boundaryMode || "midnight";
     const ss   = manualSunset || "18:00";
 
     // Determine which Alignment year record provides the background geometry.

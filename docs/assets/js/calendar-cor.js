@@ -6,7 +6,7 @@
   const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14, 0);
 
   const DEFAULT_CONFIG = {
-    dayBoundary: "sunset",
+    dayBoundary: "midnight",
     fallbackSunset: "18:00"
   };
 
