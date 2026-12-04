@@ -1670,6 +1670,27 @@
         return;
       }
 
+      // The weather layer's askings (Dec 3, 2026; stage one of
+      // the Sphere Layers paper) are answered by the weather
+      // layer from the same reading its marks are drawn from —
+      // the National Weather Service's forecast and the nearest
+      // station's record, read through the site's own weather
+      // seat. Read-only world knowledge: it stands before the
+      // talking door, and it stands when the door is closed.
+      const weatherSeat = window.SphereWeather;
+      if (weatherSeat && typeof weatherSeat.ask === "function") {
+        const weatherAnswer = await weatherSeat.ask(clean);
+        if (weatherAnswer && Array.isArray(weatherAnswer.lines) && weatherAnswer.lines.length) {
+          const spoken = (Array.isArray(weatherAnswer.spoken) && weatherAnswer.spoken[0])
+            || weatherAnswer.lines[0];
+          soundContext("line", companion, record, clean);
+          addLine("spark", spoken, weatherAnswer.source || "From the weather layer, on this device");
+          if (voiceToggle.checked || viaMic) speak(spoken);
+          viaMic = false;
+          return;
+        }
+      }
+
       if (seatState === "unavailable") {
         addLine("spark", "That one needs the talking door, and the door is closed on this page. Ask me about your days, your practice, or today, and I can answer from your record.", "From your record, on this device");
         return;

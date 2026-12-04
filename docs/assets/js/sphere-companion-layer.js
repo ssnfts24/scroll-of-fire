@@ -975,6 +975,35 @@
     document.head.appendChild(s);
   })();
 
+  // The Weather on the Sphere (Dec 3, 2026; stage one of the
+  // Sphere Layers paper, adopted by Aaron that day): the
+  // National Weather Service's forecast standing on the days
+  // it honestly covers — rain, frost, and snow marks on the
+  // ring, the weather drawn on the ground around the faced
+  // day, the day's Weather block in the Day Desk's room, and
+  // past days carrying the nearest station's recorded
+  // weather, labelled with the station and its distance. The
+  // feed is read through the site's own weather seat (the
+  // weather-forecast function), never straight from the page.
+  // Loaded the same way as the sign markers — a stylesheet
+  // and a script, nothing else in this layer changes. The
+  // module writes nothing to any record; its one hold is the
+  // browser's cache of the last good answer, labelled a
+  // cache in its own code.
+  (() => {
+    if (document.querySelector("script[data-sphere-weather]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-weather.css?v=20261203-1";
+    css.setAttribute("data-sphere-weather", "");
+    document.head.appendChild(css);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-weather.js?v=20261203-1";
+    s.async = false;
+    s.setAttribute("data-sphere-weather", "");
+    document.head.appendChild(s);
+  })();
+
   // ── The Spark's presence on this page was RESET (Nov 20, 2026) ──
   // Aaron's order: a full reset of the Spark layer, built fresh —
   // not patched. The orbit and bubble guide that stood here are
