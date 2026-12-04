@@ -174,8 +174,17 @@ html.living-time-sphere-page #sphere-state-strip {
 
 /* One way to schedule on the surface: the dock and the day's
  * readout. The floating label card keeps its name and its close;
- * its own + Schedule button stands down in the frame. */
-html.living-time-sphere-page .sphere-semantic-label-schedule {
+ * its own + Schedule button stands down in the frame.
+ * Day-plus (Dec 3, 2026 — Aaron: "there's gotta be a little plus
+ * in the schedule on the label that pops up"): the stand-down
+ * lifts for the day's own cards — the selected day's card, and
+ * the live-today card, which is the selected day's card when the
+ * keeper stands on today. On those two the label manager's own
+ * rule decides (the button stands exactly when it is unhidden);
+ * every other card's button still stands down in the frame. */
+html.living-time-sphere-page
+.sphere-semantic-label:not([data-semantic-id="selected-day"]):not([data-semantic-id="live-today"])
+.sphere-semantic-label-schedule {
   display: none !important;
 }
 

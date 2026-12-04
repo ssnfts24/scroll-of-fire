@@ -1624,6 +1624,58 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesMidnightDefault = changed.has(
     "tests/midnight-default.test.js"
   );
+  /*
+   * Sphere Day-Plus declaration (Dec 3, 2026 — Aaron: "After you
+   * click on a day I notice that there's no real button to add
+   * for scheduling anymore. So there's gotta be a little plus in
+   * the schedule on the label that pops up"). The build's probe
+   * (412×892) measured the defect exactly: the B7.58 "+ Schedule"
+   * button stood hidden in every label, because its visibility
+   * rule names a target id ("selected-day") no producer emits —
+   * the renderer's own-targets list lost its selection cards in
+   * B7.29 — and the live-today card matched no term either. The
+   * fixes cross the fence at exactly three protected paths:
+   *   - the renderer (one target restored in the landmarks list:
+   *     the selected day's own card, from the selected-day
+   *     marker, the one card B7.58 was built for; the helper
+   *     returns null while that marker is hidden, which is
+   *     exactly when the selected day is today, so no duplicate
+   *     stands; and the live-today target gains
+   *     selected: selectedMatchesToday. No geometry, rendering,
+   *     camera, motion, or calendar code changes);
+   *   - the label manager (the B7.58 visibility rule and the
+   *     button's click guard gain one term — kind "pattern-day"
+   *     with selected — so today's card carries the button when
+   *     today is the selected day. The button, its text, its
+   *     cursor-authority date road, and its planner road are
+   *     untouched);
+   *   - the Sphere page (cache stamps for the touched modules
+   *     and the stylesheet: &dp=20261203-1. Nothing else).
+   * The protected stylesheet's change (the live-today card joins
+   * the B7.61 live-button exceptions, so its + Schedule is a real
+   * button) is declared here too and re-pinned by hash in the
+   * five suites that pin it, under this same declaration. The
+   * build's finishing probe found one more layer, on the
+   * unprotected armillary sheet: its frame rule stood every
+   * card's + Schedule down with display: none !important, so
+   * the unhidden button still never showed. That rule is now
+   * scoped — the stand-down holds for every card except the
+   * day's own two (selected-day, live-today) — and the page
+   * stamps that sheet with the build's stamp too. The
+   * day-zoom module is byte-untouched. This change set declares
+   * itself by carrying its signature suite
+   * (tests/sphere-day-plus.test.js, outside the protected
+   * directories). Every other protected path still fails this
+   * test loudly.
+   */
+  const dayPlusDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-renderer-3d.js",
+    "docs/assets/js/sphere/living-time-sphere-label-manager.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesDayPlus = changed.has(
+    "tests/sphere-day-plus.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1665,7 +1717,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSphereGeometry && sphereGeometryDeclaredProtected.has(file)) ||
         (carriesOneMoon && oneMoonDeclaredProtected.has(file)) ||
         (carriesTap && tapDeclaredProtected.has(file)) ||
-        (carriesMidnightDefault && midnightDefaultDeclaredProtected.has(file)),
+        (carriesMidnightDefault && midnightDefaultDeclaredProtected.has(file)) ||
+        (carriesDayPlus && dayPlusDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

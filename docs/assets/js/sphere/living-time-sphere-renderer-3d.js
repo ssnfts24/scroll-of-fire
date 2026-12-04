@@ -3140,6 +3140,13 @@
       Number(_selectedYear || _model?.sourceRecord?.year || _model?.year || 0),
       Number(_selectedYear || _model?.sourceRecord?.year || new Date().getUTCFullYear()),
       markerPrint(_objects.todayMarker),
+      // Day-plus (Dec 3, 2026): the selected day's card target is
+      // built from the selected marker, so the marker's position
+      // and visibility are inputs to the target list and belong
+      // in its fingerprint — without this line a build that ran
+      // before the marker refresh (marker still hidden from the
+      // today coincidence) would be memoized forever.
+      markerPrint(_objects.selectedDayMarker),
       markerPrint(_objects.yearGate),
       markerPrint(_objects.equinoxGate),
       _objects.seasonMarkers?.visible !== false ? 1 : 0,
@@ -3243,7 +3250,22 @@
     // showDistance), and their priorities keep them first in
     // the placement arbitration.
     const simple = [
-      _semanticTargetFromObject("live-today", "Today", _objects.todayMarker, { kind: "pattern-day", priority: 97, showDistance: 5.4, resetDistance: 5.85, detail: todayDetail }),
+      _semanticTargetFromObject("live-today", "Today", _objects.todayMarker, { kind: "pattern-day", priority: 97, showDistance: 5.4, resetDistance: 5.85, detail: todayDetail, selected: selectedMatchesToday }),
+      // Day-plus (Aaron, Dec 3, 2026: "After you click on a day I
+      // notice that there's no real button to add for scheduling
+      // anymore. So there's gotta be a little plus in the schedule
+      // on the label that pops up"). The selected day's own card
+      // stands again — the one card the B7.58 "+ Schedule" button
+      // was built for, restored as ONE card, not a swarm (B7.29's
+      // caution stands for everything else). The helper returns
+      // null while the selected marker is hidden, and the marker
+      // is hidden exactly when the selected day IS today (the
+      // pair never stacks, B7.60), so no duplicate card stands:
+      // on today, the live-today card above carries the button
+      // through its selected flag. The card's position and
+      // visibility are pure functions of the selected and today
+      // positions, both fingerprinted in _semanticTargetsKey.
+      _semanticTargetFromObject("selected-day", "Selected Day", _objects.selectedDayMarker, { kind: "selected-day", priority: 99, showDistance: 5.4, resetDistance: 5.85, detail: selectedDetail, pinned: true, selected: true, moon: selectedMoon || null }),
       // Job lines added Dec 2, 2026 (clarity paper §6, Aaron's
       // direction: every form labelled with its symbolic job) —
       // the detail now says what the form is FOR before it says

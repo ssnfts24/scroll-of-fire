@@ -4057,6 +4057,11 @@
                   current?.kind ===
                     "moon"
                   && current?.selected
+                )
+                || (
+                  current?.kind ===
+                    "pattern-day"
+                  && current?.selected
                 );
 
               if (!scheduleable) {
@@ -4330,12 +4335,22 @@
           );
 
         if (scheduleDayEl) {
+          // Day-plus (Dec 3, 2026): the live-today card joins the
+          // rule — when the keeper stands on today, today's card
+          // IS the selected day's card (the renderer flags it
+          // selected then, and the selected-day card itself
+          // stands only when the selected day is not today).
           const scheduleableSelectedDay =
             target.id ===
               "selected-day"
             || (
               target.kind ===
                 "moon"
+              && target.selected
+            )
+            || (
+              target.kind ===
+                "pattern-day"
               && target.selected
             );
 

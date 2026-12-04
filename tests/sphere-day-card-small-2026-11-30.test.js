@@ -142,6 +142,6 @@ test("the stamps: the companion layer carries the remake's cache stamps", () => 
 test("the protected stylesheet stands byte-unchanged", () => {
   const bytes = fs.readFileSync(path.join(root, "docs/assets/css/living-time-sphere.css"));
   const hash = crypto.createHash("sha256").update(bytes).digest("hex");
-  assert.equal(hash, "e9d3d7f0ddabffe902a471502a71fd31021442b90773cc014a4303a5c60eec78",
+  assert.equal(hash, "a4d2f19f96f4f9bf5b06f3ea874da1c90610eb7d7771aac11bdbf52a09343126",
     "living-time-sphere.css as it stands since the Equation build's named declaration (Dec 3, 2026: the ≤620px Moon-pill ellipsis cap removed, nothing else); any future change must update this hash under its own named declaration");
 });
