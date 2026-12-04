@@ -8,9 +8,14 @@
     if (!model) return "No sphere model loaded.";
 
     const pos   = model.sourceRecord?.equinox?.patternPosition || {};
-    const lunar = model.sourceRecord?.equinox?.lunarLayer       || {};
     const offs  = model.sourceRecord?.offsets                   || {};
-    const lunar_pct = lunar.illuminationPercent != null ? `${lunar.illuminationPercent}%` : "unknown";
+    // The marker's words come from the ONE lunar authority
+    // (Dec 3, 2026), reckoned at the record's own equinox
+    // instant — the layer's synodic words no longer speak.
+    const lunarWords = model.sourceRecord?.equinox?.utcInstant && globalThis.CodexLunarAuthority?.forInstant
+      ? globalThis.CodexLunarAuthority.forInstant(new Date(model.sourceRecord.equinox.utcInstant))
+      : null;
+    const lunar_pct = lunarWords ? `${lunarWords.illuminationPercent}%` : "unknown";
 
     const lines = [
       `Selected year ${model.year}.`,
@@ -18,7 +23,7 @@
         ? `Equinox entered at Moon ${pos.moon} (${pos.moonName}), Day ${pos.day}.`
         : `Equinox fell outside the 364-day count.`,
       `The Passage lasted ${Number(((offs.equinoxToYearGateDays || 0) * 24).toFixed(2))} hours (${Number((offs.equinoxToYearGateDays || 0).toFixed(4))} days) under the selected boundary.`,
-      `Lunar marker: ${lunar.phaseName || "unknown phase"} at approximately ${lunar_pct} illumination.`,
+      `Lunar marker: ${lunarWords ? lunarWords.name : "unknown phase"} at approximately ${lunar_pct} illumination.`,
       pos.weekGate ? `Week Gate: ${pos.weekGate}.` : "",
       pos.archetype ? `Archetype: ${pos.archetype}.` : ""
     ].filter(Boolean);
@@ -35,9 +40,23 @@
 
   function buildTodayDescription(model) {
     if (!model) return "No sphere model loaded.";
+    // Today's own Moon, from the ONE lunar authority
+    // (Dec 3, 2026) — the same reading every panel shows.
+    // Until today this text carried only the year's equinox
+    // marker, so the day in words read a different Moon from
+    // the rest of the page.
+    const tp = model.todayPatternPosition || {};
+    const dayKey = tp.effectiveDate || tp.civilDate || null;
+    const authority = globalThis.CodexLunarAuthority;
+    const reading = authority && typeof authority.forDay === "function" && dayKey
+      ? authority.forDay(dayKey, model.timeZone)
+      : null;
     return [
       `Living Time Sphere — Today view.`,
       buildYearDescription({ model }),
+      reading
+        ? `The Moon today: ${reading.name}, ${reading.illuminationPercent}% lit.`
+        : `The Moon today: unavailable.`,
       `Current Pattern angle: ${(model.currentPatternAngle || 0).toFixed(1)}°.`
     ].join("\n");
   }

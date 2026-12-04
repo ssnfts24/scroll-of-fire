@@ -326,6 +326,12 @@
   <script defer src="assets/js/astronomy/timezone-tools.js"></script>
   <script defer src="assets/js/astronomy/equinox-reference-data.js"></script>
   <script defer src="assets/js/astronomy/lunar-at-equinox.js"></script>
+  <!-- One lunar authority (Dec 3, 2026): the sky engine's computed
+       phase at the day's local midnight is the only Moon reckoning
+       this page's panels read. The engine and the authority load
+       with the page, not lazily, so every reader can ask. -->
+  <script defer src="assets/js/astronomy/sky-engine.js"></script>
+  <script defer src="assets/js/astronomy/lunar-authority.js"></script>
   <script defer src="assets/js/astronomy/equinox-engine.js"></script>
   <script defer src="assets/js/equinox/equinox-passage-format.js"></script>
   <script defer src="assets/js/equinox/equinox-passage-engine.js"></script>

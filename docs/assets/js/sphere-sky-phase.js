@@ -12,17 +12,19 @@
  * stands just inside the ring at the picked day, drawn with
  * the day's true lit share; one sky line under the stage
  * carries the reading in plain words; the opened day's room
- * carries the full reading. The phase comes from the same
- * machinery that drives the Living Orrery poster —
- * LunarAtEquinox.buildLayer, the calendar's own synodic
- * count — called once per picked-day change, at the day's
- * local midnight (the programme's standing law: the day
- * reads local midnight everywhere). No new astronomy engine,
- * no fetched data, no place, no permission, no storage: the
- * layer reads the cursor and the Moon count and writes
- * nothing. If the machinery is missing, the layer shows
- * nothing and says nothing — the honest absence the sign
- * markers keep.
+ * carries the full reading. The phase comes from the ONE
+ * lunar authority (Dec 3, 2026) — CodexLunarAuthority, the
+ * sky engine's computed phase — called once per picked-day
+ * change, at the day's local midnight (the programme's
+ * standing law: the day reads local midnight everywhere).
+ * The calendar's synodic count (LunarAtEquinox) spoke here
+ * until Dec 3, 2026 and disagreed with the sky line and Day
+ * Details on the same screen; it no longer speaks on this
+ * page. No fetched data, no place, no permission, no
+ * storage: the layer reads the cursor and the authority and
+ * writes nothing. If the authority is missing, the layer
+ * shows nothing and says nothing — the honest absence the
+ * sign markers keep.
  *
  * The pure helpers (the lit shape's geometry, the next
  * turn's arithmetic, the reading's lines) stand on the
@@ -45,7 +47,7 @@
   global.__sphereSkyPhase = true;
 
   var SYNODIC = 29.530588853;
-  var SOURCE_LINE = "Worked out on this device from the calendar's own Moon count. Close, not exact: the count is approximate.";
+  var SOURCE_LINE = "Worked out on this device from the computed sky: the Moon's true place against the Sun at the day's local midnight. The one reckoning every panel on this page reads.";
   var NORTHERN_LINE = "The lit side is drawn as it is seen from here, in the northern view: lit on the right while the Moon grows, on the left while it shrinks.";
   var OUT_OF_TIME_LINE = "This day stands outside the count. The sky still turns over it.";
 
@@ -53,21 +55,26 @@
 
   /* ── the pure helpers ──────────────────────────────────── */
 
-  /* One buildLayer call, counted: the stage's cost proof is
-   * this number moving by exactly one per picked-day change. */
+  /* One authority call, counted: the stage's cost proof is
+   * this number moving by exactly one per picked-day change.
+   * The reckoning is the ONE lunar authority (Dec 3, 2026):
+   * the sky engine's computed phase at the instant it is
+   * given — the caller passes the picked day's local midnight,
+   * the site's standing day law. The calendar's synodic count
+   * no longer speaks here. */
   function phaseReading(instant) {
-    var Lunar = global.LunarAtEquinox || null;
-    if (!Lunar || typeof Lunar.buildLayer !== "function") return null;
+    var Authority = global.CodexLunarAuthority || null;
+    if (!Authority || typeof Authority.forInstant !== "function") return null;
     buildCalls += 1;
-    var layer = Lunar.buildLayer(instant);
-    if (!layer) return null;
+    var reading = Authority.forInstant(instant);
+    if (!reading) return null;
     return {
-      phaseName: layer.phaseName,
-      illumination: layer.illumination,
-      illuminationPercent: layer.illuminationPercent,
-      ageDays: layer.ageDays,
-      cyclePosition: layer.cyclePosition,
-      waxing: layer.cyclePosition < 0.5
+      phaseName: reading.name,
+      illumination: reading.illumination,
+      illuminationPercent: reading.illuminationPercent,
+      ageDays: reading.ageDays,
+      cyclePosition: reading.cyclePosition,
+      waxing: reading.waxing
     };
   }
 

@@ -9,22 +9,22 @@
  *
  * These tests pin the paper's proofs:
  *
- *   Section 7.2 — the phase fixtures, worked out with the
- *   repo's own lunar-at-equinox.js at each day's local
- *   midnight (America/Los_Angeles): phase NAMES match
- *   exactly; percents and ages match the local-midnight
- *   computation to one decimal. A mismatch against the
- *   POSTER's percent does not fail anything — the poster
- *   record states no instant (paper Section 3.4), and the
- *   Apr 17 fixture pins exactly that: the name reads New
- *   Moon while the age is the local-midnight 0.1, not the
- *   poster's unstated-instant 0.3.
+ *   RE-PINNED Dec 3, 2026 under the ONE LUNAR AUTHORITY
+ *   ruling: the Sphere read the Moon three ways at once, and
+ *   Aaron ordered one reckoning. The fixtures below are now
+ *   worked out with the authority (the sky engine's computed
+ *   phase, via CodexLunarAuthority) at each day's local
+ *   midnight (America/Los_Angeles). They were the synodic
+ *   count's numbers (lunar-at-equinox.js) until today; the
+ *   count's names happened to agree on these days, its
+ *   percents and ages did not (Dec 2: the count said 47.1%
+ *   at age 22.4; the computed sky says 39.4% at 23.2).
  *   Section 7.3 — past and future honesty (the layer shows
- *   exactly what the machinery returns, for 1900 and 2100
+ *   exactly what the authority returns, for 1900 and 2100
  *   alike); the lit side drawn from the same numbers (waxing
  *   lit on the right, waning on the left, pinned in the
  *   path's sweep geometry); missing machinery shows nothing.
- *   Section 7.4 — the cost shape: one buildLayer call per
+ *   Section 7.4 — the cost shape: one authority call per
  *   reading, counted; the layer makes no storage writes and
  *   no cursor writes (source-guarded).
  *   The asking — the stage's capability is reachable by
@@ -45,8 +45,9 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.join(__dirname, "..");
-require(path.join(root, "docs/assets/js/astronomy/lunar-at-equinox.js"));
-const Lunar = globalThis.LunarAtEquinox;
+require(path.join(root, "docs/assets/js/astronomy/sky-engine.js"));
+require(path.join(root, "docs/assets/js/astronomy/lunar-authority.js"));
+const Authority = globalThis.CodexLunarAuthority;
 require(path.join(root, "docs/assets/js/sphere-sky-phase.js"));
 const Sky = globalThis.SphereSkyPhase;
 
@@ -60,22 +61,22 @@ const LA_MIDNIGHT = {
   doot: new Date(Date.UTC(2027, 3, 16, 7, 0))
 };
 
-test("fixtures: the three programme days at local midnight (paper 7.2)", () => {
+test("fixtures: the three programme days at local midnight (paper 7.2, authority re-pin)", () => {
   const jul = Sky.phaseReading(LA_MIDNIGHT.jul17);
   assert.equal(jul.phaseName, "Waxing Crescent");
-  assert.equal(jul.illuminationPercent, 6.9);
-  assert.equal(Number(jul.ageDays.toFixed(1)), 2.5);
+  assert.equal(jul.illuminationPercent, 11.7);
+  assert.equal(Number(jul.ageDays.toFixed(1)), 3.3);
   assert.equal(jul.waxing, true);
 
   const sep = Sky.phaseReading(LA_MIDNIGHT.sep15);
   assert.equal(sep.phaseName, "Waxing Crescent");
-  assert.equal(sep.illuminationPercent, 12.8);
-  assert.equal(Number(sep.ageDays.toFixed(1)), 3.4);
+  assert.equal(sep.illuminationPercent, 18.4);
+  assert.equal(Number(sep.ageDays.toFixed(1)), 4.2);
 
   const dec = Sky.phaseReading(LA_MIDNIGHT.dec02);
   assert.equal(dec.phaseName, "Last Quarter");
-  assert.equal(dec.illuminationPercent, 47.1);
-  assert.equal(Number(dec.ageDays.toFixed(1)), 22.4);
+  assert.equal(dec.illuminationPercent, 39.4);
+  assert.equal(Number(dec.ageDays.toFixed(1)), 23.2);
   assert.equal(dec.waxing, false);
 });
 
@@ -94,11 +95,11 @@ test("the Day Out of Time has a true phase for its civil date, and no number is 
   assert.ok(!lines.some((l) => /\b365\b/.test(l)), "the count 365 appears nowhere");
 });
 
-test("past and future honesty: the layer shows exactly what the machinery returns", () => {
+test("past and future honesty: the layer shows exactly what the authority returns", () => {
   for (const instant of [new Date(Date.UTC(1900, 0, 15, 8, 0)), new Date(Date.UTC(2100, 5, 30, 7, 0))]) {
     const viaLayer = Sky.phaseReading(instant);
-    const direct = Lunar.buildLayer(instant);
-    assert.equal(viaLayer.phaseName, direct.phaseName);
+    const direct = Authority.forInstant(instant);
+    assert.equal(viaLayer.phaseName, direct.name);
     assert.equal(viaLayer.illuminationPercent, direct.illuminationPercent);
     assert.equal(viaLayer.ageDays, direct.ageDays);
   }
@@ -106,20 +107,20 @@ test("past and future honesty: the layer shows exactly what the machinery return
 
 test("the reading's lines, in the paper's order, for Dec 2, 2026", () => {
   const dec = Sky.phaseReading(LA_MIDNIGHT.dec02);
-  assert.equal(Sky.skyLine(dec), "Moon: Last Quarter, 47% lit.");
+  assert.equal(Sky.skyLine(dec), "Moon: Last Quarter, 39% lit.");
   assert.deepEqual(Sky.readingLines(dec), [
     "Last Quarter.",
-    "47% of the Moon is lit.",
+    "39% of the Moon is lit.",
     "The lit part is shrinking.",
-    "The Moon is 22.4 days into its cycle.",
-    "New Moon in about 7 days.",
-    "Worked out on this device from the calendar's own Moon count. Close, not exact: the count is approximate.",
+    "The Moon is 23.2 days into its cycle.",
+    "New Moon in about 6 days.",
+    "Worked out on this device from the computed sky: the Moon's true place against the Sun at the day's local midnight. The one reckoning every panel on this page reads.",
     "The lit side is drawn as it is seen from here, in the northern view: lit on the right while the Moon grows, on the left while it shrinks."
   ]);
   const jul = Sky.phaseReading(LA_MIDNIGHT.jul17);
   const julLines = Sky.readingLines(jul);
   assert.equal(julLines[2], "The lit part is growing.");
-  assert.equal(julLines[4], "First Quarter in about 5 days.");
+  assert.equal(julLines[4], "First Quarter in about 4 days.");
 });
 
 test("the next turn's arithmetic, spoken with about", () => {
@@ -155,7 +156,7 @@ test("the lit shape: waxing lit on the right, waning on the left, in sweep geome
   assert.match(Sky.litPathD(0.5, true, 13), /L 0 -13/, "at the quarter the terminator is the straight diameter");
 });
 
-test("cost shape: exactly one buildLayer call per reading, counted", () => {
+test("cost shape: exactly one authority call per reading, counted", () => {
   const before = Sky.buildCalls();
   Sky.phaseReading(LA_MIDNIGHT.dec02);
   assert.equal(Sky.buildCalls(), before + 1);
@@ -184,9 +185,9 @@ test("the layer writes nothing, in source", () => {
   const source = fs.readFileSync(path.join(root, "docs/assets/js/sphere-sky-phase.js"), "utf8");
   assert.ok(!/\.setItem\s*\(/.test(source), "no storage writes");
   assert.ok(!/setDate\s*\(/.test(source.replace(/getDate/g, "")), "no cursor writes — the layer never moves the picked day");
-  assert.ok(source.includes("LunarAtEquinox"), "the phase comes from the poster's own machinery");
-  assert.ok(!/sky-engine|CodexSkyEngine/.test(source),
-    "the fuller sky engine is not used — one count, so the wall and the Sphere agree (paper 3.3)");
+  assert.ok(source.includes("CodexLunarAuthority"), "the phase comes from the ONE lunar authority");
+  assert.ok(!/LunarAtEquinox\.buildLayer|Lunar\.buildLayer/.test(source),
+    "the synodic count no longer speaks here — one reckoning, so every panel agrees (Dec 3, 2026 ruling)");
   assert.ok(!/fetch\s*\(|XMLHttpRequest/.test(source), "no network, ever");
   const loader = fs.readFileSync(path.join(root, "docs/assets/js/sphere-companion-layer.js"), "utf8");
   assert.ok(loader.includes("sphere-sky-phase.js"));
@@ -196,6 +197,8 @@ test("the layer writes nothing, in source", () => {
   assert.ok(answering.includes("SphereSkyPhase"),
     "the Ask seat consults the sky layer — the capability is reachable by asking");
   const page = fs.readFileSync(path.join(root, "docs/living-time-sphere.html"), "utf8");
-  assert.ok(page.includes("astronomy/lunar-at-equinox.js"),
-    "the page already loads the machinery — no page edit was needed (paper 3.1, re-verified)");
+  assert.ok(page.includes("astronomy/sky-engine.js"),
+    "the page loads the sky engine with the page (Dec 3, 2026)");
+  assert.ok(page.includes("astronomy/lunar-authority.js"),
+    "the page loads the ONE lunar authority with the page (Dec 3, 2026)");
 });

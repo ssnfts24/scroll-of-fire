@@ -726,7 +726,12 @@
     css.href = "assets/css/sphere-sky-dome.css?v=20261123-1";
     css.setAttribute("data-sphere-sky-layer", "");
     document.head.appendChild(css);
-    for (const src of ["assets/js/astronomy/bright-stars.js?v=20261123-1", "assets/js/astronomy/sky-engine.js?v=20261123-1", "assets/js/sphere-sky-layer.js?v=20261123-1"]) {
+    // The sky engine itself loads with the page since the ONE
+    // lunar authority (Dec 3, 2026); load it here only if the
+    // page has not already brought it.
+    const skySrcs = ["assets/js/astronomy/bright-stars.js?v=20261123-1", "assets/js/astronomy/sky-engine.js?v=20261123-1", "assets/js/sphere-sky-layer.js?v=20261123-1"]
+      .filter((src) => !(src.includes("sky-engine") && window.CodexSkyEngine));
+    for (const src of skySrcs) {
       const s = document.createElement("script");
       s.src = src;
       s.async = false;
@@ -1035,8 +1040,10 @@
   // Stage 3, Dec 2, 2026), on the sky paper's Fork B: Orrery
   // Mode's rework has not landed, so the stage stands as a
   // proven prototype — the Moon's true phase rides the ring
-  // from the poster's own machinery (LunarAtEquinox, already
-  // loaded by the page), one sky line under the stage, and
+  // from the ONE lunar authority (CodexLunarAuthority, the
+  // computed sky at the day's local midnight — it spoke from
+  // LunarAtEquinox's synodic count until Dec 3, 2026), one
+  // sky line under the stage, and
   // the opened day's sky block in the Day Desk's room. No
   // planet work, no new astronomy engine, no storage, no
   // writes; its asking is answered through the answering

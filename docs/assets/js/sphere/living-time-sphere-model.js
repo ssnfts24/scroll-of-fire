@@ -201,7 +201,13 @@
     assertDependencies();
     const record = globalThis.AlignmentLedgerData.getRecord({ year, timeZone, boundaryMode, manualSunset });
     const pos    = record.equinox?.patternPosition || {};
-    const lunar  = record.equinox?.lunarLayer       || {};
+    // The authority's reading at the equinox instant, for the
+    // marker's words (see lunarMarker below). The ledger
+    // layer's own fields still feed the geometry through the
+    // record's normalized values (lunarPos).
+    const lunarWords = record.equinox?.utcInstant && globalThis.CodexLunarAuthority?.forInstant
+      ? globalThis.CodexLunarAuthority.forInstant(new Date(record.equinox.utcInstant))
+      : null;
     const offs   = record.offsets                   || {};
     const norm   = record.normalized                || {};
 
@@ -244,10 +250,15 @@
           label:  `${year} Year Gate (Moon 1, Day 1)`,
           detail: record.yearGate?.instant || ""
         }),
+        // The marker's ANGLE is the ledger's own geometry and
+        // stands as recorded. Its WORDS come from the ONE
+        // lunar authority (Dec 3, 2026), reckoned at the
+        // record's own equinox instant — the layer's synodic
+        // words no longer speak on this page.
         lunarMarker: Object.freeze({
           angle:  lunarAngleForCyclePosition(lunarPos),
-          label:  lunar.phaseName || "Lunar marker",
-          detail: lunar.illuminationPercent != null ? `~${lunar.illuminationPercent}% illumination` : ""
+          label:  lunarWords ? lunarWords.name : "Lunar marker",
+          detail: lunarWords ? `~${lunarWords.illuminationPercent}% illumination` : ""
         }),
         dayOutOfTime: Object.freeze({
           angle:   patternAngleForDayOfYear(365),
@@ -346,6 +357,7 @@
       currentSolarSeasonAngle: seasonalProgressAngleForDate(now),
       seasonalProgress: seasonalQuarterProgressForDate(now),
       todayPatternPosition,
+      timeZone: tz,
       viewMode: "today"
     }));
   }

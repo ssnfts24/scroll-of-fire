@@ -2331,11 +2331,19 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
     var engine = window.CodexSkyEngine;
     if (engine) {
       try {
-        var phase = engine.moonPhase(date);
+        // The Moon's words come from the ONE lunar authority
+        // (Dec 3, 2026): the computed phase at the day's local
+        // midnight — the same reading every panel on this page
+        // shows. The engine's phase at whatever instant the
+        // cursor happened to carry no longer speaks here.
+        var authority = window.CodexLunarAuthority;
+        var civilOfDay = { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
+        var phase = authority && typeof authority.forCivil === "function"
+          ? authority.forCivil(civilOfDay)
+          : null;
         if (phase) text += " · the Moon is " + phase.name + ", " + Math.round(phase.illumination * 100) + "% lit";
         if (place) {
-          var civil = { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
-          var seg = sunSegment(civil, place, engine);
+          var seg = sunSegment(civilOfDay, place, engine);
           if (seg) text += seg;
         }
       } catch (err) { /* the season line stands as it was */ }

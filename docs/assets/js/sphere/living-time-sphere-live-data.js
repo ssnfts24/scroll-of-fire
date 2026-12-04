@@ -71,43 +71,24 @@
     };
   }
 
-  function resolveLunarState(todayModel, pattern) {
-    const codex = globalThis.CodexState || {};
-    if (codex.phaseName) {
-      const illumination = typeof codex.phaseIllumination === "number"
-        ? Number((codex.phaseIllumination * 100).toFixed(1))
-        : null;
-      return {
-        phaseName: codex.phaseName,
-        illuminationPercent: illumination,
-        source: "CodexState",
-        angle: todayModel?.lunarAngle ?? null,
-      };
-    }
-
-    const calendar = globalThis.SOFCalendar;
+  function resolveLunarState(todayModel, pattern, timeZone) {
+    // The ONE lunar authority (Dec 3, 2026): the sky engine's
+    // computed phase at the day's local midnight. This state
+    // was a cascade of three rival reckonings until today —
+    // CodexState (the calendar's mean-age cosine), SOFCalendar
+    // (the same cosine), and the Alignment Ledger's equinox
+    // layer (the synodic count at the year's equinox instant).
+    // No cascade now, and no ledger fallback: if the one
+    // reckoning cannot be read, the state says so.
     const dateKey = pattern.effectiveDate || pattern.civilDate;
-    if (calendar?.getMoonPhase && dateKey) {
-      try {
-        const phase = calendar.getMoonPhase(dateKey);
-        return {
-          phaseName: phase?.name || "Moon phase unavailable",
-          illuminationPercent: typeof phase?.illumination === "number"
-            ? Number((phase.illumination * 100).toFixed(1))
-            : null,
-          source: "SOFCalendar",
-          angle: todayModel?.lunarAngle ?? null,
-        };
-      } catch {
-        // Ignore and fall through to the alignment record fallback.
-      }
-    }
-
-    const fallback = todayModel?.sourceRecord?.equinox?.lunarLayer || {};
+    const authority = globalThis.CodexLunarAuthority;
+    const reading = authority && typeof authority.forDay === "function" && dateKey
+      ? authority.forDay(dateKey, timeZone)
+      : null;
     return {
-      phaseName: fallback.phaseName || "Lunar reference unavailable",
-      illuminationPercent: fallback.illuminationPercent ?? null,
-      source: "AlignmentLedgerData",
+      phaseName: reading ? reading.name : "Moon phase unavailable",
+      illuminationPercent: reading ? reading.illuminationPercent : null,
+      source: "CodexLunarAuthority",
       angle: todayModel?.lunarAngle ?? null,
     };
   }
@@ -373,7 +354,7 @@
       todayModel,
       yearModel,
       pattern,
-      lunar: resolveLunarState(todayModel, pattern),
+      lunar: resolveLunarState(todayModel, pattern, options.timeZone),
       solar: {
         ...solarSnapshot,
         angle: solarSnapshot.angle ?? todayModel?.currentSeasonalProgressAngle ?? todayModel?.currentSolarSeasonAngle ?? null,

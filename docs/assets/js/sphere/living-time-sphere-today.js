@@ -157,9 +157,20 @@
       _resolveCursorPosition(now, { timeZone: tz, boundaryMode: bm, manualSunset: ss })
       || _bootstrapPosition(todayModel, now, { timeZone: tz, boundaryMode: bm, manualSunset: ss });
 
-    // Alignment record for auxiliary fields (lunar, passage offsets).
+    // Alignment record for auxiliary fields (passage offsets).
     const record = globalThis.AlignmentLedgerData.getRecord({ year: selectedYear, timeZone: tz, boundaryMode: bm, manualSunset: ss });
-    const lunar  = record?.equinox?.lunarLayer || {};
+    // Today's Moon comes from the ONE lunar authority
+    // (Dec 3, 2026): the computed phase at today's local
+    // midnight. The year's equinox lunar layer spoke here
+    // until today — a different instant and a rival reckoning.
+    const lunarAuthority = globalThis.CodexLunarAuthority;
+    const lunarDayKey = pos?.effectiveDate || pos?.civilDate || null;
+    const lunarReading = lunarAuthority && typeof lunarAuthority.forDay === "function" && lunarDayKey
+      ? lunarAuthority.forDay(lunarDayKey, tz)
+      : null;
+    const lunar  = lunarReading
+      ? { phaseName: lunarReading.name, illuminationPercent: lunarReading.illuminationPercent }
+      : {};
     const offs   = record?.offsets             || {};
 
     // Passage status from EquinoxPassageEngine if available

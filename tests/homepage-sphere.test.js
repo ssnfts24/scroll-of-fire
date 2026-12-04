@@ -1418,6 +1418,54 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesEquationAlways = changed.has(
     "tests/sphere-equation-view.test.js"
   );
+  /*
+   * One Lunar Authority declaration (Dec 3, 2026 — Aaron's
+   * full-force order; the defect was mapped the same day: the
+   * Sphere read the Moon three ways at once — the sky line
+   * "Waning Crescent, 25% lit", Day Details "Last Quarter ·
+   * 35%", the stage banner "Last Quarter, 37% lit"). The
+   * ruling: ONE reckoning — the sky engine's computed phase
+   * at the day's local midnight, served by the new
+   * CodexLunarAuthority module — reads in every panel. The
+   * declared set names exactly the protected paths this
+   * build touches, each a lunar-reader rewiring and nothing
+   * else:
+   *   - the page (two script tags: the sky engine and the
+   *     authority load with the page, not lazily);
+   *   - the UI module (Day Details' phase reads the
+   *     authority instead of the calendar's mean-age cosine);
+   *   - the live data (the lunar cascade — CodexState,
+   *     SOFCalendar, the ledger's equinox layer — replaced
+   *     by the authority alone);
+   *   - the Today panel (today's Moon from the authority,
+   *     not the year's equinox layer);
+   *   - the model (the lunar marker's words reckoned by the
+   *     authority at the record's equinox instant, its angle
+   *     untouched; the today model carries its timezone);
+   *   - the accessibility text (the day in words: the marker
+   *     line reckoned at the equinox instant by the
+   *     authority, and today's own Moon line added).
+   * The build's other files (the authority and sky engine
+   * modules, the armillary, the sky-phase layer, the sky
+   * dome, the companion layer) live outside the protected
+   * directories. The ledger's own record data and the
+   * calendar core are byte-untouched. This change set
+   * declares itself by carrying its signature suite
+   * (tests/lunar-authority.test.js, outside the protected
+   * directories). Every other protected path still fails
+   * this test loudly.
+   */
+  const oneMoonDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-live-data.js",
+    "docs/assets/js/sphere/living-time-sphere-today.js",
+    "docs/assets/js/sphere/living-time-sphere-model.js",
+    "docs/assets/js/sphere/living-time-sphere-accessibility.js"
+  ]);
+  const carriesOneMoon = changed.has(
+    "tests/lunar-authority.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1453,7 +1501,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSiteLiving && siteLivingDeclaredProtected.has(file)) ||
         (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)) ||
         (carriesMobilePass && mobilePassDeclaredProtected.has(file)) ||
-        (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)),
+        (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)) ||
+        (carriesOneMoon && oneMoonDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

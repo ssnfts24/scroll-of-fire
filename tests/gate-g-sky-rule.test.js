@@ -52,10 +52,14 @@ function liftSkyBuilder() {
 }
 
 function makeContext(place) {
-  const context = { Date, Math, Number, String, console };
+  const context = { Date, Math, Number, String, console, Intl };
   context.window = context;
   context.globalThis = context;
   vm.runInNewContext(read("docs/assets/js/astronomy/sky-engine.js"), context);
+  // The ONE lunar authority (Dec 3, 2026): the sky line's Moon
+  // words come through it now, so the builder's machinery in
+  // this sandbox includes it, as the page does.
+  vm.runInNewContext(read("docs/assets/js/astronomy/lunar-authority.js"), context);
   context.SofEnvironmentState = {
     getEnvironmentState: () => ({ place }),
   };
