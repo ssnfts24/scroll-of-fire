@@ -1558,6 +1558,32 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesOneMoon = changed.has(
     "tests/lunar-authority.test.js"
   );
+  /*
+   * The Tap declaration (Dec 3, 2026 — the Universal Spark
+   * paper's four tap interactions, adopted by Aaron at 09:00
+   * PST; declaration added at this build's landing, Dec 3,
+   * 2026, in the fence's own convention, because the build
+   * shipped without one and its page crossing otherwise
+   * stands uncovered). The tap is a companion module
+   * (docs/assets/js/sphere-spark-tap.js + its stylesheet,
+   * outside the protected directories) riding the standing
+   * roads — goToday, openDayWorld, CodexMemory.recordWitness,
+   * openSchedule — and writing through no other. Its one
+   * crossing of the fence is the Sphere page itself: two late
+   * loader tags (its stylesheet and script) and their
+   * comment, beside the Sphere Spark's own late tag. Nothing
+   * else on the page. This change set declares itself by
+   * carrying its signature suite
+   * (tests/sphere-spark-tap.test.js, outside the protected
+   * directories). Every other protected path still fails
+   * this test loudly.
+   */
+  const tapDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesTap = changed.has(
+    "tests/sphere-spark-tap.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1597,7 +1623,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)) ||
         (carriesCameraUnion && cameraUnionDeclaredProtected.has(file)) ||
         (carriesSphereGeometry && sphereGeometryDeclaredProtected.has(file)) ||
-        (carriesOneMoon && oneMoonDeclaredProtected.has(file)),
+        (carriesOneMoon && oneMoonDeclaredProtected.has(file)) ||
+        (carriesTap && tapDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

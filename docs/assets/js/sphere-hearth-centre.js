@@ -643,6 +643,69 @@
     return Object.freeze(out);
   }
 
+  /* One station's work, in plain words, from the room's own
+   * contents — what the record says that post is doing now.
+   * This is what a tap on a crew Spark shows (the Universal
+   * Spark, slice 1: tap a crew Spark and it shows its station's
+   * work from the real record). Composed only from the frozen
+   * contents and the shown day; where the record holds nothing
+   * for a post, the line says the post's own work plainly and
+   * invents no more. `station` takes a crew station (fire,
+   * keeper-round, years) or a cast post (lectern is the
+   * keeper-round's post; planters, practice, porthole and
+   * day-desk are the room's standing posts). */
+  function stationWorkFor(station, contents, shown) {
+    const c = contents || {};
+    const embers = c.embers || { count: 0, gildedCount: 0 };
+    const cards = Array.isArray(c.cards) ? c.cards : [];
+    const goods = Array.isArray(c.goods) ? c.goods : [];
+    switch (station) {
+      case "fire":
+        return embers.count
+          ? `At the fire: ${embers.count} witnessed day${embers.count === 1 ? "" : "s"} banked as embers in the fire${embers.gildedCount ? `, ${embers.gildedCount} of them gilded` : ""}. The fire is the keeper's witnessed days, and tending it is this post's work.`
+          : "At the fire: the fire is the keeper's witnessed days. None stand banked yet, and tending the unlit count is this post's work.";
+      case "keeper-round":
+      case "lectern": {
+        const cardLine = cards.length
+          ? `${cards.length} card${cards.length === 1 ? "" : "s"} rest on the lectern, the First Card first.`
+          : "The lectern stands ready for the First Card.";
+        const goodsLine = goods.length
+          ? `${goods.length} carried thing${goods.length === 1 ? "" : "s"} ${goods.length === 1 ? "rests" : "rest"} on the shelves.`
+          : "The shelves stand empty.";
+        return `On the lectern round: ${cardLine} ${goodsLine}`;
+      }
+      case "years": {
+        const worlds = Array.isArray(c.roadWorlds) ? c.roadWorlds : [];
+        return "At the years' line: keeping the line from a day to the same day in other years."
+          + (worlds.length ? ` The road's worlds aboard: ${worlds.join(", ")}.` : "");
+      }
+      case "planters": {
+        const m = c.todayMoon;
+        return m && m.n
+          ? `At the planters: the Garden's thirteen Moons stand in their rings. Today's Moon is ${m.n}${m.name ? ` · ${m.name}` : ""}${m.practice ? ` — its practice: ${m.practice}` : ""}.`
+          : "At the planters: the Garden's thirteen Moons stand in their rings.";
+      }
+      case "practice":
+        return c.practiceToday === true
+          ? "At the practice stone: today stands in practice."
+          : c.practiceToday === false
+            ? "At the practice stone: no practice stands on today yet."
+            : "At the practice stone: the keeper's practice days are kept here.";
+      case "porthole": {
+        const m = c.shownMoon;
+        return m && m.n
+          ? `At the porthole: the shown Moon stands there — Moon ${m.n}${m.name ? ` · ${m.name}` : ""}.`
+          : "At the porthole: the Sphere itself, seen from inside.";
+      }
+      case "day-desk":
+        return shown && shown.patternDay
+          ? `At the day desk: the shown day stands open — Moon ${shown.moon} · Day ${shown.moonDay} · Pattern Day ${shown.patternDay}.`
+          : "At the day desk: the day the Sphere shows stands open here.";
+      default:
+        return "At work at their post.";
+    }
+  }
+
   /* Everything the room holds, as plain data — the record's
    * contents and nothing else. The tests pin this shape: the
    * room is the record, so what is counted here is what stands
@@ -2241,6 +2304,21 @@
     }
   }
 
+  /* The Universal Spark, slice 1 (the tap): a tap on a Spark
+   * in this room is announced on the document, and the tap
+   * layer (sphere-spark-tap.js) opens its option card from
+   * the announcement. The pick still returns its own detail
+   * for the standing label road; the announcement is additive
+   * and best-effort, and in a room with no document (the
+   * tests) it simply does not happen. */
+  function announceTap(detail) {
+    try {
+      const doc = globalThis.document;
+      if (!doc || typeof doc.dispatchEvent !== "function") return;
+      doc.dispatchEvent(new globalThis.CustomEvent("sphere:spark-tap", { detail }));
+    } catch { /* the pick's own detail stands without the card */ }
+  }
+
   const extension = {
     id: EXTENSION_ID,
     metadata: { version: VERSION, purpose: "the Hearth at the centre of the Sphere — the heart, tended by the keeper's own Spark" },
@@ -2522,17 +2600,77 @@
         const arch = shown.archetype
           ? ` The Codex names this day ${shown.archetype[0]}${shown.archetype[1] ? ` — ${shown.archetype[1]}` : ""}.`
           : "";
+        const summary = shown.patternDay
+          ? `Moon ${shown.moon} · Day ${shown.moonDay} · Pattern Day ${shown.patternDay} of 364.${arch}`
+          : "The day as it stands.";
+        // The tap (Universal Spark, slice 1): the keeper's own
+        // Spark was tapped in its room — the tap layer opens
+        // its option card. The speaking above stands as it
+        // always did; the card is beside it, not instead of it.
+        announceTap({ who: "keeper", where: "hearth", name: name || null, summary });
         return {
           handled: true,
           type: "hearth-centre-spark",
           label: name ? `${name}, at work at the heart` : "Your Spark, at work at the heart",
           title: name || "Your Spark",
-          summary: shown.patternDay
-            ? `Moon ${shown.moon} · Day ${shown.moonDay} · Pattern Day ${shown.patternDay} of 364.${arch}`
-            : "The day as it stands.",
+          summary,
           position: hits[0].point
             ? { x: hits[0].point.x, y: hits[0].point.y, z: hits[0].point.z }
             : null,
+        };
+      }
+      if (pickData.kind === "crew" || pickData.kind === "cast") {
+        // The tap (Universal Spark, slice 1): a crew Spark
+        // shows its station's work from the real record. The
+        // member's own line and the station's work are composed
+        // from the room's frozen contents — nothing invented —
+        // and the tap is announced so the tap layer can stand
+        // its option card beside the detail.
+        const c = state.contents || {};
+        const pos = hits[0].point
+          ? { x: hits[0].point.x, y: hits[0].point.y, z: hits[0].point.z }
+          : null;
+        if (pickData.kind === "crew") {
+          const entry = (Array.isArray(c.crew) ? c.crew : []).find(
+            (m) => m.role === pickData.role && m.world === pickData.world
+          );
+          const line = entry ? entry.line : `${pickData.name} — of the keeper's crew.`;
+          const work = stationWorkFor(pickData.station, c, state.shown);
+          announceTap({
+            who: "crew",
+            name: pickData.name || (entry && entry.mate ? entry.mate.name : null),
+            station: pickData.station,
+            line,
+            work,
+          });
+          return {
+            handled: true,
+            type: "hearth-centre-crew",
+            label: `${pickData.name}, of the crew`,
+            title: pickData.name,
+            summary: `${line} ${work}`,
+            position: pos,
+          };
+        }
+        const member = (Array.isArray(c.cast) ? c.cast : []).find(
+          (m) => m.name === pickData.name && m.post === pickData.post
+        );
+        const line = member ? member.line : `${pickData.name} — of the sample cast.`;
+        const work = stationWorkFor(pickData.post, c, state.shown);
+        announceTap({
+          who: "cast",
+          name: pickData.name,
+          station: pickData.post,
+          line,
+          work,
+        });
+        return {
+          handled: true,
+          type: "hearth-centre-cast",
+          label: `${pickData.name}, of the sample cast`,
+          title: pickData.name,
+          summary: `${line} ${work}`,
+          position: pos,
         };
       }
       if (pickData.kind === "first-card" || pickData.kind === "lectern") {
@@ -3723,6 +3861,16 @@
         startPos = stopPosition(THREE, stops[0]);
       }
       built.group.position.copy(startPos);
+      // The Universal Spark, slice 1: a crew Spark can be
+      // tapped. The pick carries who they are; pick() answers
+      // with their station's work from the record.
+      pickable(built.group, {
+        kind: "crew",
+        station: entry.station,
+        role: entry.role,
+        world: entry.world,
+        name: entry.mate.name,
+      });
       state.crewGroup.add(built.group);
       state.crewParts.push({
         entry,
@@ -3756,6 +3904,14 @@
       const stops = castStopsFor(member.post);
       const startPos = stopPosition(THREE, stops[0]);
       built.group.position.copy(startPos);
+      // The Universal Spark, slice 1: a cast Spark can be
+      // tapped too — framed as a sample in every line, as
+      // everywhere else the cast is named.
+      pickable(built.group, {
+        kind: "cast",
+        post: member.post,
+        name: member.name,
+      });
       state.crewGroup.add(built.group);
       state.crewParts.push({
         entry: Object.freeze({ cast: true, name: member.name, kind: member.kind, post: member.post }),
@@ -4252,6 +4408,7 @@
     stationForRole,
     sampleCastFor,
     castAtWorkFor,
+    stationWorkFor,
     CAST_POSTS,
     extension,
     enterCentreView,
