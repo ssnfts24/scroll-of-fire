@@ -27,6 +27,13 @@
   display: none;
 }
 
+/* The far-zoom step-down (Dec 3, 2026): at the Years stop the
+   disc rides at the instrument's scale, not the near scale. */
+.sphere-sky-phase-disc.is-far {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
 .sphere-sky-phase-dark {
   fill: rgba(10, 12, 20, 0.55);
   stroke: rgba(243, 231, 211, 0.5);

@@ -137,6 +137,13 @@ function loadRailLabelVisible(overrides = {}) {
     // harness world has them coincide at Moon 8, as the earlier
     // B7.60.1/B7.60.2 harnesses implicitly assumed.
     selectedMoon: 8,
+    // Inside-view build (Dec 3, 2026) — the gate's years-stop branch
+    // also closes over the layout pass's ctx camera (its position's
+    // length is the camera's distance). The harness world stands at
+    // distance 0, below the years stop's 4.25 gate, so the branch
+    // stays inert and the far-band rule below it governs, exactly
+    // as these B7.60.1 cases intend.
+    camera: { position: { length: () => 0 } },
     ...overrides
   };
   const names = [
@@ -147,7 +154,8 @@ function loadRailLabelVisible(overrides = {}) {
     "dayLabelMode",
     "cameraOverhead",
     "calendarDisclosure",
-    "selectedMoon"
+    "selectedMoon",
+    "camera"
   ];
   const factory = new Function(...names, `${chunk}\nreturn railLabelVisible;`);
   return factory(...names.map(name => deps[name]));

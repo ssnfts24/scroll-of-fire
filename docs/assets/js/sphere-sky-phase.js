@@ -346,6 +346,17 @@
     var wrapRect = wrap.getBoundingClientRect();
     if (wrapRect.width < 10 || wrapRect.height < 10) return;
     discEl.classList.toggle("is-small", wrapRect.width < 300);
+    /* The far-zoom scale (Dec 3, 2026 — the detail pass at the
+     * Years stop): the disc stands at a fixed 2rem wherever it
+     * rides, so at the far stop it looms against a Sphere that
+     * distance has shrunk, sitting large on the rings. At the
+     * years band it takes the instrument's own presence
+     * discipline and steps down a size — the same law the
+     * shells and the Equation solids keep at that stop. The
+     * sky line carries the reading in words at every size, so
+     * nothing is lost when the picture steps down. */
+    var camDist = global.LivingTimeSphereCamera?.getState?.()?.dist;
+    discEl.classList.toggle("is-far", Number.isFinite(camDist) && camDist >= 4.25);
     var day = currentDayInfo.patternDay;
     if (day == null) {
       discEl.style.transform = "translate(-200px,-200px)";

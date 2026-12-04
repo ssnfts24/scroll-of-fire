@@ -122,6 +122,7 @@
   const state = {
     on: true, group: null, solids: [], core: null, ring: null,
     spokes: null, thread: null, plateLayer: null, plates: [],
+    farApplied: false,
   };
 
   function setOn(next) {
@@ -445,6 +446,36 @@
         for (let i = 0; i < state.solids.length; i += 1) {
           state.solids[i].rotation.y = (Number(nowMs) || 0) * 0.00021 + i * 1.3;
         }
+      }
+      /*
+       * The far presence (Dec 3, 2026 — the detail pass at the
+       * Years stop): the solids STAND at every distance (the
+       * always-visible law — they do not come off), but at the
+       * years band their near dress reads as tiny clutter
+       * inside the disc. There they quiet to the ring-and-core
+       * essence: the translucent fills step down to a breath,
+       * the edges and spokes dim toward lines, and the ring,
+       * the core light, and the axis thread carry the crown —
+       * the same presence discipline the shells received at
+       * that stop. Inside the years band the full dress
+       * returns, unchanged. (From the inside view the camera
+       * stands at the centre, well inside the band, so the
+       * crown reads from below in its full dress.)
+       */
+      const camDist = context.camera?.position ? context.camera.position.length() : 0;
+      const far = camDist >= 4.25;
+      if (far !== state.farApplied) {
+        state.farApplied = far;
+        for (const holder of state.solids) {
+          const fill = holder.children[0];
+          const edges = holder.children[1];
+          if (fill?.material) fill.material.opacity = far ? 0.045 : 0.16;
+          if (edges?.material) edges.material.opacity = far ? 0.5 : 0.9;
+        }
+        if (state.spokes?.material) state.spokes.material.opacity = far ? 0.22 : 0.42;
+        if (state.thread?.material) state.thread.material.opacity = far ? 0.2 : 0.38;
+        const halo = state.core?.children?.[1];
+        if (halo?.material) halo.material.opacity = far ? 0.1 : 0.16;
       }
       layoutPlates(context);
     },
