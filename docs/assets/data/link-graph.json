@@ -289,13 +289,18 @@
      "area": "codex"
     },
     {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    },
+    {
      "path": "everything.html",
      "title": "Everything — One Door",
      "area": "living-time"
     }
    ],
    "outTotal": 2,
-   "inTotal": 2
+   "inTotal": 3
   },
   "aiyana-dashboard.html": {
    "title": "Aiyana&rsquo;s Story Door",
@@ -874,6 +879,11 @@
      "area": "living-time"
     },
     {
+     "path": "account.html",
+     "title": "Your Account",
+     "area": "codex"
+    },
+    {
      "path": "aiyanas-world.html",
      "title": "Aiyana's World",
      "area": "living-time"
@@ -936,7 +946,7 @@
      "area": "living-time"
     }
    ],
-   "outTotal": 5,
+   "outTotal": 6,
    "inTotal": 10
   },
   "covenant-caravan.html": {
