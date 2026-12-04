@@ -174,7 +174,7 @@ test("Downloads reconciliation preserves snapshot accounting and reports rather 
   assert.equal(reconciliation.snapshot.parsedRows, 168);
   assert.equal(reconciliation.counts.added, 28); // +1: SEALS-AT-LANDING-PLAN.md (root file added by the F6 seals-at-landing PR). (Gate G Phase 3 note: a staged package-lock briefly read 29 mid-phase; it is not carried, and the generator's count on the landed tree is 28.)
   assert.equal(reconciliation.counts.removed, 0);
-  assert.equal(reconciliation.counts.changed, 0);
-  assert.equal(reconciliation.counts.unchanged, 168);
+  assert.equal(reconciliation.counts.changed, 9); // Dec 3, 2026 landing: PR #457's framing fixes honestly changed nine of the snapshot's tracked files (stratum head-notes, the hash-ledger relabels, the Equation's Love restored); the generator's count on the landed tree is 9, re-pinned here with its reason, as this pin's own convention provides.
+  assert.equal(reconciliation.counts.unchanged, 159);
   assert.ok(curation.entries.some(entry => entry.id === "downloads"));
 });
