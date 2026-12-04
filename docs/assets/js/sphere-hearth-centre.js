@@ -762,6 +762,11 @@
     roomGroup: null,
     roomDyn: null,
     roomStanding: false,
+    // The inside view (Dec 3, 2026): the camera's side of the
+    // bars, watched in render(), and whether the zoom road —
+    // not a door visit — is what stood the room this time.
+    zoomInside: false,
+    stoodByZoom: false,
     // The Spark's flight out (Dec 3, 2026): on leaving, the
     // figure walks one last leg to the room's door and is
     // gone; this flag is that leg's mark, read in updateRoam.
@@ -1826,6 +1831,30 @@
           else if (state.zoomArmed && camDist <= 0.95) {
             state.zoomArmed = false;
             enterCentreView(globalThis);
+          }
+        }
+      }
+      // The inside view (Aaron, Dec 3, 2026): the zoom road
+      // continues past the visit's threshold. Crossing the
+      // room's bars (the camera's isInside: dist <= 0.585) the
+      // keeper stands at the hook, and the room stands around
+      // them even when no door visit is live — a flight or a
+      // state set can cross without the visit's entry firing.
+      // The zoom road remembers when IT stood the room:
+      // crossing back out unstands only what the zoom road
+      // stood, and never under a live door visit — the visit's
+      // own leaving owns its room.
+      {
+        const cam = globalThis.LivingTimeSphereCamera;
+        const insideNow = typeof cam?.isInside === "function" ? cam.isInside() : false;
+        if (insideNow !== state.zoomInside) {
+          state.zoomInside = insideNow;
+          if (insideNow && !state.roomStanding) {
+            state.stoodByZoom = true;
+            setRoomStanding(globalThis, true);
+          } else if (!insideNow && state.stoodByZoom && !state.centreActive) {
+            state.stoodByZoom = false;
+            setRoomStanding(globalThis, false);
           }
         }
       }
@@ -3430,6 +3459,10 @@
     if (!cam?.enterCentre) return false;
     const entered = cam.enterCentre(root.performance?.now?.() || Date.now(), !instant);
     state.centreActive = true;
+    // A visit adopts the room however it came to stand: if the
+    // zoom road stood it (the inside view), the visit owns its
+    // standing from here and its own leaving unstands it.
+    state.stoodByZoom = false;
     state.sparkSpokenThisVisit = false;
     setCentreUi(root, true);
     setRoomStanding(root, true);

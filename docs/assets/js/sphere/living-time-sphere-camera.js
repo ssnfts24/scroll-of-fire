@@ -9,13 +9,57 @@
   const MAX_ZOOM = 10.0;  // furthest allowed — widened Dec 3, 2026 (Aaron: "we can expand further out as needed"), so the whole instrument, shells and crown together, can be given air at the far stop
   const FOV      = 55;    // field-of-view degrees
 
+  /*
+   * THE INSIDE VIEW (Aaron, Dec 3, 2026): the zoom is one
+   * continuous travel in three regimes. Outside the Hearth
+   * room's bars the camera orbits as shipped. The bars are the
+   * room's ten brass meridian ribs — a half-torus shell of
+   * radius 0.585 around the centre (sphere-hearth-centre.js,
+   * buildRoom) — and crossing them flips the viewpoint: inside,
+   * the camera stands at the centre, hooked on the axis pole,
+   * looking out. The hook is the pole's point above the plate
+   * and its globe, below the room's first latitude ring.
+   *
+   * The flip is engineered in _apply() only. Through the band
+   * (TRAVEL_FLOOR < dist <= ROOM_SHELL_RADIUS) the camera's
+   * position slides along the ray from the shell point (where
+   * the orbit derivation places it at the shell) to the hook,
+   * while the gaze follows the through-centre direction the
+   * orbit view itself has at the shell — looking out from the
+   * hook in the direction the keeper was already facing, so
+   * the crossing reads as passing through the bars, never as
+   * a cut, and the view direction is identical on both sides
+   * of the shell at the meeting point. At the floor the camera
+   * rests on the hook. Drag state (theta/phi) is untouched by
+   * the flip: the same drag that turned the orbit turns the
+   * gaze, in the same direction — drag left looks left, drag
+   * down pitches the gaze down toward the fire — the orbit
+   * drag's own travel continued through the centre.
+   *
+   * MIN_ZOOM stays the floor of the shipped stand-back
+   * behaviours' own arithmetic (presets, centre mode); the
+   * keeper's travel itself — wheel, pinch, zoom(), flights and
+   * setState — now runs to TRAVEL_FLOOR, so the centre is a
+   * place you stand, not a stop you hit.
+   */
+  const ROOM_SHELL_RADIUS = 0.585;  // the bars: the room's meridian ribs
+  const TRAVEL_FLOOR = 0.30;        // the hook rest: the zoom's near end
+  const HOOK = Object.freeze({ x: 0, y: 0.21, z: 0 });  // the axis pole's standing point
+
   // Mode-specific camera targets: { distance, phi, theta, targetRadius }
   // phi:   vertical angle from XZ plane (0 = horizontal, π/2 = top-down)
   // theta: horizontal rotation from +Z axis
+  // The Years preset stands at 4.6 (Dec 3, 2026, the detail
+  // pass at the Years stop): 3.75 never reached the years stage
+  // at all (the stage begins at 4.45), so the tab named Years
+  // landed on the year stage and the keeper pinched out by hand
+  // to wherever the instrument shrank small in its stage. 4.6 is
+  // the years stage standing with the cage at ~72% of a phone
+  // stage's width (measured, sphere-inside probe).
   const MODE_POSITIONS = Object.freeze({
     today:   Object.freeze({ distance: 2.25, phi: 0.78, theta: Math.PI, targetRadius: 0.2 }),
     passage: Object.freeze({ distance: 2.35, phi: 0.62, theta: Math.PI * 0.92, targetRadius: 0.1 }),
-    years:   Object.freeze({ distance: 3.75, phi: 0.82, theta: Math.PI, targetRadius: 0.05 }),
+    years:   Object.freeze({ distance: 4.6, phi: 0.82, theta: Math.PI, targetRadius: 0.05 }),
     pattern: Object.freeze({ distance: 2.05, phi: 1.28, theta: Math.PI, targetRadius: 0.08 }),
     default: Object.freeze({ distance: 2.8, phi: 0.7, theta: Math.PI, targetRadius: 0 }),
   });
@@ -154,10 +198,14 @@
     // Orrery view reads the field's fit instead of the bare
     // instrument's: while the view stands, a resize stands
     // the camera back to the FIELD's framing, never tighter.
+    // Camera union (Dec 3, 2026, Aaron's word): the inside
+    // stands above the Orrery here — a keeper inside the
+    // Sphere is never stood back by a resize, whichever view
+    // stands outside.
     const fit = _orreryActive
       ? Math.max(_fitDistance() || 0, _fitDistanceFor(ORRERY_FIT_RADIUS) || 0)
       : _fitDistance();
-    if (fit && _dist < fit && !_dragging && !_centreActive) {
+    if (fit && _dist < fit && !_dragging && !_centreActive && !isInside()) {
       _dist = Math.min(fit, MAX_ZOOM);
       _apply();
     }
@@ -219,14 +267,79 @@
       _batchDirty = true;
       return;
     }
-    // Spherical → Cartesian
-    const x = _dist * Math.cos(_phi) * Math.sin(_theta);
-    const y = _dist * Math.sin(_phi);
-    const z = _dist * Math.cos(_phi) * Math.cos(_theta);
-    _cam.position.set(x, y, z);
-    _cam.lookAt(_target.x, _target.y, _target.z);
+    const cosPhi = Math.cos(_phi);
+    const sinPhi = Math.sin(_phi);
+    const sinTheta = Math.sin(_theta);
+    const cosTheta = Math.cos(_theta);
+    if (_dist > ROOM_SHELL_RADIUS) {
+      // Outside the bars: the shipped orbit derivation, unchanged.
+      _cam.position.set(
+        _dist * cosPhi * sinTheta,
+        _dist * sinPhi,
+        _dist * cosPhi * cosTheta
+      );
+      _cam.lookAt(_target.x, _target.y, _target.z);
+    } else {
+      /*
+       * The band and the inside. The position slides from the
+       * shell point (t = 1, exactly where the orbit derivation
+       * stands at the shell) to the hook (t = 0, the travel
+       * floor). The gaze follows the through-centre direction
+       * — the direction the orbit view looks at the shell —
+       * so at the shell the two derivations agree in position
+       * and direction both, and the crossing is continuous.
+       * The pan target does not hold sway here: the hook holds
+       * the camera, and the gaze is theta/phi alone.
+       */
+      const t = Math.max(0, Math.min(1,
+        (_dist - TRAVEL_FLOOR) / (ROOM_SHELL_RADIUS - TRAVEL_FLOOR)));
+      const sx = ROOM_SHELL_RADIUS * cosPhi * sinTheta;
+      const sy = ROOM_SHELL_RADIUS * sinPhi;
+      const sz = ROOM_SHELL_RADIUS * cosPhi * cosTheta;
+      _cam.position.set(
+        HOOK.x + (sx - HOOK.x) * t,
+        HOOK.y + (sy - HOOK.y) * t,
+        HOOK.z + (sz - HOOK.z) * t
+      );
+      _cam.lookAt(
+        _cam.position.x - cosPhi * sinTheta,
+        _cam.position.y - sinPhi,
+        _cam.position.z - cosPhi * cosTheta
+      );
+    }
     _cam.updateProjectionMatrix();
     if (_onChange) _onChange();
+  }
+
+  // True while the camera stands inside the Hearth room's bars
+  // (the band counts: the crossing has begun). The room stands
+  // on this word (sphere-hearth-centre.js) and the stand-back
+  // behaviours suspend on it, exactly as for centre mode.
+  function isInside() {
+    return _dist <= ROOM_SHELL_RADIUS;
+  }
+
+  // The travel's living state, read by the day-world adapter
+  // (the years-rotation flow rides only the keeper's own hand)
+  // and by any surface that needs to know which regime the
+  // camera stands in. Additive: no behaviour rides on it here.
+  function travelState() {
+    return Object.freeze({
+      dragging: _dragging,
+      panning: _panning,
+      gliding: !!_glide,
+      transitioning: !!_transition,
+      easing: _distTarget != null,
+      inside: isInside(),
+      centre: _centreActive,
+    });
+  }
+
+  // The keeper's travel clamp: the zoom's roads run from the
+  // hook rest out to MAX_ZOOM. (MIN_ZOOM remains the shipped
+  // floor for presets and centre mode's own arithmetic.)
+  function _travelClamp(dist) {
+    return Math.max(TRAVEL_FLOOR, Math.min(MAX_ZOOM, dist));
   }
 
   function batch(fn) {
@@ -287,7 +400,7 @@
           _dist = _distTarget;
           _distTarget = null;
         }
-        _dist = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, _dist));
+        _dist = _travelClamp(_dist);
         _apply();
         dirty = true;
       }
@@ -309,8 +422,12 @@
       if (t >= 1) _transition = null;
     }
 
-    // Idle drift (only when no transition and not dragging)
-    if (_driftEnabled && !_transition && !_dragging) {
+    // Idle drift (only when no transition and not dragging).
+    // Inside the bars drift does not run at all (Dec 3, 2026):
+    // the keeper standing at the hook is never turned by an
+    // unattended hand, and no fit floor eases them back out —
+    // the inside suspensions extend centre mode's own law.
+    if (_driftEnabled && !_transition && !_dragging && !isInside()) {
       const dt = nowMs - _lastDriftTime;
       _lastDriftTime = nowMs;
       if (dt > 0 && dt < 500) { // guard against tab wake-up jumps
@@ -329,8 +446,11 @@
         // view raises the floor to the field's fit instead:
         // drift may turn the instrument from above, but it
         // never eases in past the framing the view was
-        // entered at.
-        const fit = _centreActive ? 0 : _orreryActive
+        // entered at. Camera union (Dec 3, 2026): the
+        // precedence is dwelling first — centre mode or
+        // inside reads as NO floor, above the Orrery's raised
+        // floor, which stands above the plain fit.
+        const fit = (_centreActive || isInside()) ? 0 : _orreryActive
           ? Math.max(_fitDistance() || 0, _fitDistanceFor(ORRERY_FIT_RADIUS) || 0)
           : _fitDistance();
         if (fit && _dist < fit) {
@@ -428,6 +548,10 @@
 
   function onPanMove(x, y) {
     if (!_panning || !_cam) return false;
+    // Inside the bars the hook holds the camera (Dec 3, 2026):
+    // a pan has nothing to move — the gaze turns on the drag,
+    // and the look target stays the keeper's to restore outside.
+    if (isInside()) return false;
     const dx = x - _panStartX;
     const dy = y - _panStartY;
     // Scale pan by camera distance so movement remains predictable at every zoom.
@@ -453,7 +577,7 @@
   // ── Zoom ─────────────────────────────────────────────────────────
 
   function zoom(delta) {
-    _dist = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, _dist + delta));
+    _dist = _travelClamp(_dist + delta);
     _transition = null;
     _distTarget = null;
     _apply();
@@ -467,7 +591,7 @@
      * staircase. Same total travel as the old direct zoom.
      */
     const base = _distTarget != null ? _distTarget : _dist;
-    _distTarget = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, base + e.deltaY * 0.005));
+    _distTarget = _travelClamp(base + e.deltaY * 0.005);
     _distEaseLastMs = performance.now();
     _transition = null;
     _glide = null;
@@ -488,7 +612,7 @@
   function onPinchMove(pixelDist) {
     if (_pinchStart == null) return;
     const scale = _pinchDist0 / Math.max(pixelDist, 1);
-    _dist = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, _pinchStart * scale));
+    _dist = _travelClamp(_pinchStart * scale);
     _apply();
   }
 
@@ -690,7 +814,7 @@
     _glide = null;      // a named flight owns the camera
     _distTarget = null;
     if (!animated) {
-      _dist  = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, dist ?? _dist));
+      _dist  = _travelClamp(dist ?? _dist);
       _phi   = phi   ?? _phi;
       _theta = theta ?? _theta;
       _target.x = targetX ?? _target.x;
@@ -706,7 +830,7 @@
       fromTargetX: _target.x,
       fromTargetY: _target.y,
       fromTargetZ: _target.z,
-      toDist:    Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, dist ?? _dist)),
+      toDist:    _travelClamp(dist ?? _dist),
       toPhi:     phi   ?? _phi,
       toTheta:   theta ?? _theta,
       toTargetX: targetX ?? _target.x,
@@ -736,7 +860,7 @@
   function setState(s) {
     _glide = null;
     _distTarget = null;
-    if (s.dist  != null) _dist  = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, s.dist));
+    if (s.dist  != null) _dist  = _travelClamp(s.dist);
     if (s.phi   != null) _phi   = s.phi;
     if (s.theta != null) _theta = s.theta;
     if (s.targetX != null) _target.x = s.targetX;
@@ -776,6 +900,8 @@
     enterCentre,
     exitCentre,
     isCentreActive,
+    isInside,
+    travelState,
     enterOrrery,
     exitOrrery,
     isOrreryActive,
@@ -787,5 +913,8 @@
     MODE_POSITIONS,
     MIN_ZOOM,
     MAX_ZOOM,
+    ROOM_SHELL_RADIUS,
+    TRAVEL_FLOOR,
+    HOOK,
   });
 })();

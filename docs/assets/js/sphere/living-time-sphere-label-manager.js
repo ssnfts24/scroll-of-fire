@@ -3657,6 +3657,69 @@
               );
             }
 
+            /*
+             * THE YEARS STOP (Aaron, Dec 3, 2026 — the detail
+             * pass at the Years stop): at the farthest band the
+             * disclosure centre's skeleton hangs off the ring's
+             * far arc — its five week anchors foreshorten into a
+             * vertical column below the disc, and its neighbours'
+             * anchors float at the disc's sides, detached from
+             * any structure the eye can follow. From the Years
+             * stop the only skeleton that stands is the SELECTED
+             * Moon's — the Moon the keeper is reading, whose
+             * anchors lie along the faced arc — keyed exactly
+             * as the overhead branch keys its own skeleton
+             * (B7.60.3's precedent), with the tilted aperture
+             * kept as a guard. Selected, pinned, and scheduled
+             * days already returned above are untouched, and
+             * the far band below the years stop is unchanged.
+             */
+            if (
+              !overhead
+              && camera?.position
+              && camera.position.length() >= 4.25
+            ) {
+              const yearsCenter =
+                Number(
+                  selectedMoon
+                  || 0
+                );
+
+              const yearsRawDistance =
+                yearsCenter
+                  ? Math.abs(moon - yearsCenter)
+                  : 0;
+
+              const yearsDistance =
+                yearsCenter
+                  ? Math.min(
+                      yearsRawDistance,
+                      13 - yearsRawDistance
+                    )
+                  : 0;
+
+              const yearsStructural =
+                !yearsCenter
+                  ? farFrontAnchor
+                  : (
+                      yearsDistance === 0
+                        ? farFrontAnchor
+                        : yearsDistance === 1
+                          ? farNeighborAnchor
+                          : false
+                    );
+
+              return (
+                apertureOpacity
+                  > 0.025
+                && yearsDistance <= 1
+                && (
+                  yearsStructural
+                  || scheduled
+                )
+              );
+            }
+
             return (
               sharedMoonWindow
                 .has(moon)

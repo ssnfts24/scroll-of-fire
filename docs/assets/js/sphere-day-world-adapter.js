@@ -107,10 +107,31 @@
   // the camera's azimuth (see render), so the line always stands
   // across the view's front, clear of the instrument's silhouette
   // (outer rings reach ~1.35; the line stands at ~2.0 out).
-  const SHELL_RADIUS = 0.29;
+  // The globes' radius (Dec 3, 2026, the detail pass at the
+  // Years stop): 0.29 projected to ~15.6% of the stage's
+  // height, and the open band at that stop — the disc's lower
+  // rim (≈71.8% of stage height) to the chip panel's top
+  // (≈85.5%) — is ~13.7%: no standing height fits a globe
+  // wider than its band, so the globes trim to 0.24 (~12.9%)
+  // and the line's height below seats them in the band.
+  const SHELL_RADIUS = 0.24;
   const SHELL_SPACING = 0.8;
-  const SHELL_LINE_Y = -0.35;
-  const SHELL_LINE_Z = 2.0;
+  // The line's standing height and depth (Dec 3, 2026, the
+  // detail pass at the Years stop): at Y −0.35 / Z 2.0 the
+  // globes projected to the stage's very bottom edge (centres
+  // y 641–660 of 662, boxes running off the stage and half
+  // under the chip panel, Aaron's frames exactly). A pure
+  // rise cannot fix it — the pitch foreshortens world Y at
+  // that depth (~66px per unit) while the nearer depth
+  // inflates the globes — so the line rises AND steps back:
+  // Y 0.18, Z 1.5 (still clear of the outer rings' ~1.35).
+  // Measured at the years stop (dist 4.6, phi 0.82), shares
+  // of stage height: centres ≈78.6%, boxes ≈72–85% — standing
+  // in the open band between the disc's lower rim (≈71.8%)
+  // and the chip panel's top (≈85.5%). Probes: sphere-inside
+  // tune-years + the inside probe's years stop.
+  const SHELL_LINE_Y = 0.18;
+  const SHELL_LINE_Z = 1.5;
 
   /* ── Pure helpers (unit-tested) ──────────────────────────────── */
 
@@ -783,6 +804,12 @@
     membrane: { lastCrossAt: 0, direction: null },
     notice: null,
     years: { group: null, shells: [], proxies: [], builtKey: "", fade: 0 },
+    // Rotate-to-change-years (Dec 3, 2026): the years-rotation
+    // flow's own bookkeeping — the last theta the flow read,
+    // the sub-day remainder it carries between frames, whether
+    // the keeper's hand is in the turn, and whether the range
+    // boundary has been named on this approach.
+    flow: { lastTheta: null, remainder: 0, active: false, boundaryNoted: false },
     patterns: {
       open: false,
       filter: { categories: null, standing: "any", recurringOnly: false, label: null },
@@ -2440,6 +2467,132 @@
   }
 
   /*
+   * ROTATE TO CHANGE YEARS (Aaron, Dec 3, 2026) — continuous
+   * time travel at the Years stop. Turning the Sphere turns
+   * time: the turn's travel maps to DAYS flowing through the
+   * one temporal cursor (SOFTemporalCursor — never a parallel
+   * state), one full turn carrying one Pattern year of days
+   * (364 + the Day Out of Time the cycle counts). Direction:
+   * Δtheta positive flows FORWARD — the app build's mapping
+   * (SPHEREZOOM: a drag at Δtheta +1.54 walked the standing
+   * year 2026 → 2027); on this camera a leftward hand-turn
+   * raises theta, so the same hand makes the same travel on
+   * both surfaces. The flow rides only the keeper's own hand —
+   * a drag or the glide it released, never a flight, a drift,
+   * or another surface's motion. Whole days move the cursor;
+   * the sub-day remainder carries between frames and rounds
+   * into the settle, so the day the keeper stops at is the
+   * selection, exactly where the hand stopped. The flow
+   * clamps at the studied range's boundary day (read live
+   * from the same ledger enterYear honours) and names the
+   * boundary rather than travelling where the face cannot
+   * stand.
+   */
+  const FLOW_DAYS_PER_RADIAN = 365 / (Math.PI * 2);
+
+  function flowYearAt(cursor, baseMs, days) {
+    try {
+      const pos = cursor.resolvePosition(new Date(baseMs + days * 86400000));
+      if (!pos) return null;
+      // The CIVIL Pattern year of the resolved day, the same
+      // reckoning supportedYearRange speaks (the ledger's
+      // study years). A coordinate-shaped position carries it
+      // on the remnant adapter; the cursor's resolvePosition
+      // summary carries it as the year of the window's anchor
+      // date (Moon 1 Day 1 falls in it — the reckoning the
+      // coordinate engine itself uses). The summary's own
+      // patternYear field is a RELATIVE index (the epoch year
+      // counts as 1), never a civil year: comparing it against
+      // the ledger's range clamped every flow move to zero,
+      // both ways, from anywhere — found by the inside probe,
+      // Dec 3, 2026 (both scripted turns flowed 0 days and the
+      // only trace was the clamp's own boundary notice).
+      const remnant = pos?.adapters?.remnant13Moons || pos?.remnant13Moons;
+      const remnantYear = Number(remnant?.patternYear);
+      if (Number.isFinite(remnantYear)) return remnantYear;
+      const anchor = pos?.anchorDate ? new Date(pos.anchorDate) : null;
+      if (anchor && Number.isFinite(anchor.getTime())) return anchor.getUTCFullYear();
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  function clampFlowDays(cursor, days, range) {
+    if (!range || !days) return days;
+    const iso = cursor.getCoordinate?.()?.gregorian?.isoDate;
+    const baseMs = iso ? Date.parse(`${iso}T00:00:00Z`) : NaN;
+    if (!Number.isFinite(baseMs)) return days;
+    const target = flowYearAt(cursor, baseMs, days);
+    if (target == null || (target >= range.min && target <= range.max)) return days;
+    let lo = 0;
+    let hi = days;
+    while (Math.abs(hi - lo) > 1) {
+      const mid = lo + Math.trunc((hi - lo) / 2);
+      const year = flowYearAt(cursor, baseMs, mid);
+      if (year != null && year >= range.min && year <= range.max) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  }
+
+  function flowMove(days) {
+    const cursor = global.SOFTemporalCursor;
+    if (!cursor?.moveDays || !days) return 0;
+    const range = supportedYearRange();
+    const clamped = clampFlowDays(cursor, days, range);
+    if (clamped !== days && range && !state.flow.boundaryNoted) {
+      state.flow.boundaryNoted = true;
+      state.notice = beyondRangeNotice(days > 0 ? range.max + 1 : range.min - 1, range);
+      updateChip();
+    }
+    if (!clamped) return 0;
+    cursor.moveDays(clamped, { source: "sphere-years-flow", reason: "years-rotation-flow" });
+    return clamped;
+  }
+
+  function settleYearsFlow() {
+    const flow = state.flow;
+    flow.active = false;
+    const settle = Math.round(flow.remainder);
+    flow.remainder = 0;
+    if (settle !== 0) flowMove(settle);
+  }
+
+  function updateYearsFlow(stage) {
+    const flow = state.flow;
+    const cam = global.LivingTimeSphereCamera;
+    const theta = cam?.getState?.()?.theta;
+    if (stage !== "years" || !Number.isFinite(theta)) {
+      flow.lastTheta = Number.isFinite(theta) ? theta : null;
+      if (flow.active) settleYearsFlow();
+      return;
+    }
+    const travel = typeof cam.travelState === "function" ? cam.travelState() : null;
+    const handIn = Boolean(travel && (travel.dragging || travel.gliding));
+    if (flow.lastTheta == null) flow.lastTheta = theta;
+    let dTheta = theta - flow.lastTheta;
+    if (dTheta > Math.PI) dTheta -= Math.PI * 2;
+    if (dTheta < -Math.PI) dTheta += Math.PI * 2;
+    flow.lastTheta = theta;
+    if (handIn && dTheta !== 0) {
+      flow.active = true;
+      flow.remainder += dTheta * FLOW_DAYS_PER_RADIAN;
+      const whole = Math.trunc(flow.remainder);
+      if (whole !== 0) {
+        const moved = flowMove(whole);
+        flow.remainder -= moved;
+        // A clamped move leaves travel the boundary cannot
+        // spend; drop it rather than storing it against the wall.
+        if (moved !== whole) flow.remainder = 0;
+      }
+    } else if (!handIn && flow.active) {
+      settleYearsFlow();
+    }
+    if (!handIn) flow.boundaryNoted = false;
+  }
+
+  /*
    * Entering a year: the cursor moves (the one temporal
    * authority — the selection bridge's own verified route), the
    * camera flies back to Year View distance, and the Sphere shows
@@ -2957,6 +3110,7 @@
           }
         }
       }
+      updateYearsFlow(stage);
       // The pattern overlay follows the lit set and the faced year.
       if (state.patterns.index) buildPatternOverlay(context);
       if (state.frameNudgePending

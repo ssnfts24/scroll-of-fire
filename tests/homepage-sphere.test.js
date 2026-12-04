@@ -1453,6 +1453,33 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesEquationAlways = changed.has(
     "tests/sphere-equation-view.test.js"
   );
+  /*
+   * Camera Union declaration (Dec 3, 2026 — Aaron's word, 21:59
+   * PST: "Resolve the camera union, prove both, resume the
+   * landing"). The inside view (PR #456) and Orrery Mode
+   * (PR #448, landed) both rewrote the same three places in the
+   * camera: the resize fit, the drift fit-floor, and the export
+   * list. The union keeps both, with one stated precedence:
+   * dwelling stands above framing — centre mode or the inside
+   * reads as NO fit floor and is never stood back by a resize,
+   * above the Orrery's field fit, which stands above the plain
+   * fit; the export list carries both builds' sets whole
+   * (isInside / travelState and enterOrrery / exitOrrery /
+   * isOrreryActive). No other camera line changes: both
+   * builds' probe evidence was re-measured whole on the
+   * resolved tree (the inside view's two turns and hook stand;
+   * the Orrery's fit and field at its stop). This declaration
+   * is carried by the same signature suite as the Equation
+   * Always declaration above, the Sphere line's standing
+   * carrier on this branch. Every other protected path still
+   * fails this test loudly.
+   */
+  const cameraUnionDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-camera.js"
+  ]);
+  const carriesCameraUnion = changed.has(
+    "tests/sphere-equation-view.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1489,7 +1516,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)) ||
         (carriesMobilePass && mobilePassDeclaredProtected.has(file)) ||
         (carriesOrreryMode && orreryModeDeclaredProtected.has(file)) ||
-        (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)),
+        (carriesEquationAlways && equationAlwaysDeclaredProtected.has(file)) ||
+        (carriesCameraUnion && cameraUnionDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

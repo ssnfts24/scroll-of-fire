@@ -798,7 +798,7 @@
     css.setAttribute("data-sphere-day-world", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-day-world-adapter.js?v=20261130-daycardsmall";
+    s.src = "assets/js/sphere-day-world-adapter.js?v=20261130-daycardsmall&iv=20261203-1";
     s.async = false;
     s.setAttribute("data-sphere-day-world", "");
     document.head.appendChild(s);
@@ -1047,11 +1047,11 @@
     if (document.querySelector("script[data-sphere-sky-phase]")) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "assets/css/sphere-sky-phase.css?v=20261202-1";
+    css.href = "assets/css/sphere-sky-phase.css?v=20261202-1&iv=20261203-1";
     css.setAttribute("data-sphere-sky-phase", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-sky-phase.js?v=20261203-1";
+    s.src = "assets/js/sphere-sky-phase.js?v=20261203-1&iv=20261203-1";
     s.async = false;
     s.setAttribute("data-sphere-sky-phase", "");
     document.head.appendChild(s);
