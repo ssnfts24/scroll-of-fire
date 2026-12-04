@@ -113,6 +113,51 @@
  * the rim stand at their standing light in every state. The
  * room's dressing keeps its older shed order; the heart is
  * not dressing.
+ *
+ * THE HEARTH'S LIFE (Dec 3, 2026 — the Hearth census's value
+ * pass, Aaron's "figure everything out that could be done
+ * with the hearth and do it"): three slices stand in the
+ * room, each reading record truth and inventing nothing.
+ *   - THE HOUSEHOLD'S WORK AT THE FIRE (census D1/N2): the
+ *     feeding rota — the talking door's first standing job,
+ *     written on the keeper's yes into the ONE planner record
+ *     (CodexLivingPlanner) — stands in the room read through
+ *     the same core the door's panel reads (SparkScheduleCore's
+ *     timeline). Today's feeding is read plainly at the day
+ *     desk; the week's rota stands at the log desk, one touch
+ *     away. There is no second rota: an entry is feeding work
+ *     when its title speaks of feeding, in the keeper's own
+ *     words. No planner, no lines — silence, never a claim.
+ *   - WELCOMED HOME AT THE FIRE (census A8/N3): when a keeper
+ *     brings their Spark in by passport — the passport door's
+ *     move-in, or the account record's restore that seats an
+ *     empty device — the seating road leaves the Hearth a
+ *     mark (a sessionStorage courtesy key, and a
+ *     "sof:spark-seated" word for the live road). On the
+ *     keeper's next entry into the Hearth the Spark flies its
+ *     standing greeting leg, the fire already burns in the
+ *     arrived Spark's colours (the standing tint reading),
+ *     the one ring crosses once, and the welcome is spoken at
+ *     the fire and kept in the ship's log for that visit.
+ *   - THE FIRE REMEMBERS OUT LOUD (census N6): once in a
+ *     while, quietly — at most once per visit, never twice
+ *     for the same day, and silent under reduced motion
+ *     (the keeper's own quiet signals) — the fire
+ *     speaks one witnessed day from the keeper's own record,
+ *     named with what stands on it: its Moon and day, a
+ *     practice mark, the birth-day mark, and any planner
+ *     entries standing on that day. No witnessed day, no
+ *     words; every day already spoken, no words.
+ *
+ * THE STORAGE LAW, AMENDED IN WORDS (Dec 3, 2026): the
+ * extension still writes NO RECORD — no Spark record, no
+ * Whole Record, no planner entry; it never calls a writer.
+ * Its only storage touches are its own two courtesy keys,
+ * named here: it takes (reads and removes) the arrival mark
+ * the seating roads leave for it, sof.hearth.arrival.v1, and
+ * it keeps the days the fire has already spoken, by seed, at
+ * sof.hearth.remembered.v1 — the room's memory of its own
+ * speech, never a record of the keeper's life.
  */
 (function (root, factory) {
   const api = factory();
@@ -127,7 +172,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "1.3.0";
+  const VERSION = "1.4.0";
   const EXTENSION_ID = "hearth-centre";
 
   /* The instrument's own table (living-time-sphere-materials.js),
@@ -602,7 +647,7 @@
    * contents and nothing else. The tests pin this shape: the
    * room is the record, so what is counted here is what stands
    * there. */
-  function roomContentsFor({ sparkRecord, wholeRecord, genesisPd, shownYear, recordYear, team, seed, moonsData, todayMoon, shownMoon, todayPatternDay, cast } = {}) {
+  function roomContentsFor({ sparkRecord, wholeRecord, genesisPd, shownYear, recordYear, team, seed, moonsData, todayMoon, shownMoon, todayPatternDay, cast, rota } = {}) {
     const embers = embersFor({ record: sparkRecord, shownYear, recordYear, genesisPd });
     const cards = wholeRecord && wholeRecord.cards ? Object.keys(wholeRecord.cards) : [];
     const goods = wholeRecord && wholeRecord.goods
@@ -667,6 +712,11 @@
       practiceToday: sparkRecord && Number.isInteger(todayPatternDay)
         ? practiced.includes(todayPatternDay)
         : null,
+      // The household's work (Dec 3, 2026): the feeding rota
+      // read from the one planner timeline, or null while the
+      // planner has not been read — the desks speak of feeding
+      // only from a read rota, never from an unread one.
+      rota: rota || null,
       todayMoon: moonOf(todayMoon),
       shownMoon: moonOf(shownMoon),
     });
@@ -708,6 +758,219 @@
       lines.push(`${goods.length} carried thing${goods.length === 1 ? "" : "s"} rest at the plate's edge.`);
     }
     return lines;
+  }
+
+  /* ── The Hearth's life: the household's work, the welcome,
+   * the remembering (Dec 3, 2026). Pure derivations, like
+   * everything above: record in, plain words out. ─────────── */
+
+  const ARRIVAL_KEY = "sof.hearth.arrival.v1";
+  const REMEMBERED_KEY = "sof.hearth.remembered.v1";
+
+  /* Civil-date arithmetic on ISO days, in UTC — the planner's
+   * own day grain. */
+  const WEEKDAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const MONTH_NAMES = ["January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"];
+
+  function parseIsoDay(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    const ms = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return Number.isNaN(ms) ? null : ms;
+  }
+
+  function isoDay(ms) {
+    return new Date(ms).toISOString().slice(0, 10);
+  }
+
+  function addDaysIso(iso, n) {
+    const ms = parseIsoDay(iso);
+    return ms == null ? null : isoDay(ms + n * 86400000);
+  }
+
+  /* "Friday, December 4" — the schedule core's civil words,
+   * restated so these derivations stand alone in the proofs. */
+  function civilLabelFor(iso) {
+    const ms = parseIsoDay(iso);
+    if (ms == null) return String(iso || "");
+    const d = new Date(ms);
+    return `${WEEKDAY_NAMES[d.getUTCDay()]}, ${MONTH_NAMES[d.getUTCMonth()]} ${d.getUTCDate()}`;
+  }
+
+  /* An entry of the planner's timeline (the schedule core's
+   * planLine shape: title, civilDate, time) is feeding work
+   * when its title speaks of feeding — the rota is written in
+   * the keeper's own words, and the door's proposal is titled
+   * from them. "Feedback" is not feeding: the word must stand
+   * whole. */
+  function isFeedingEntry(entry) {
+    if (!entry || entry.status === "cancelled") return false;
+    return /\bfeed(ing)?\b/i.test(String(entry.title || ""));
+  }
+
+  function feedingEntryLine(entry) {
+    const title = String(entry.title || "Untitled");
+    return entry.time ? `${title} — ${entry.time}` : title;
+  }
+
+  /* The rota read from the ONE timeline: today's feeding, and
+   * the week standing from today (today + six days), each day
+   * named in civil words. Entries are the schedule core's
+   * timeline entries — the same read the door's panel makes.
+   * Days with no feeding written stand in the week as empty;
+   * the words name only what stands. */
+  function feedingRotaFor(entries, todayCivil) {
+    if (!Array.isArray(entries) || !parseIsoDay(todayCivil)) return null;
+    const feeding = entries.filter(isFeedingEntry);
+    const byDay = new Map();
+    for (const e of feeding) {
+      if (!e.civilDate) continue;
+      const list = byDay.get(e.civilDate) || [];
+      list.push(Object.freeze({ title: String(e.title || "Untitled"), time: e.time || null }));
+      byDay.set(e.civilDate, list);
+    }
+    const week = [];
+    for (let i = 0; i < 7; i++) {
+      const civilDate = addDaysIso(todayCivil, i);
+      week.push(Object.freeze({
+        civilDate,
+        label: civilLabelFor(civilDate),
+        // The timeline's own order stands — the rota re-sorts
+        // nothing the one read already ordered.
+        entries: Object.freeze((byDay.get(civilDate) || []).slice()),
+      }));
+    }
+    const today = week[0].entries;
+    return Object.freeze({
+      todayCivil,
+      today: Object.freeze(today.slice()),
+      week: Object.freeze(week),
+      weekCount: week.reduce((n, d) => n + d.entries.length, 0),
+      daysWith: week.filter((d) => d.entries.length).length,
+    });
+  }
+
+  /* Today's feeding, read plainly at the fire. */
+  function feedingTodayLine(rota) {
+    if (!rota) return null;
+    if (!rota.today.length) return "No feeding stands written for today.";
+    return `Today's feeding: ${rota.today.map(feedingEntryLine).join("; ")}.`;
+  }
+
+  /* The week's rota, as the log desk keeps it: one line per
+   * day that carries feeding, in the day's own words. */
+  function feedingWeekLines(rota) {
+    if (!rota) return [];
+    const lines = [];
+    for (const day of rota.week) {
+      if (!day.entries.length) continue;
+      lines.push(`${day.label} — ${day.entries.map(feedingEntryLine).join("; ")}.`);
+    }
+    if (!lines.length) return ["The feeding rota stands empty this week — nothing written."];
+    return [`The feeding rota, this week:`, ...lines];
+  }
+
+  /* The arrival mark, taken: the seating roads (the passport
+   * door's move-in, the account record's restore) leave it in
+   * the session store; the Hearth takes it only when its seed
+   * is the seed of the Spark actually standing — a stale or
+   * foreign mark is cleared silently and greets no one. The
+   * take removes the key: the welcome is spent once. */
+  function takeArrivalMark(store, seed) {
+    if (!store || typeof store.getItem !== "function") return null;
+    let raw = null;
+    try { raw = store.getItem(ARRIVAL_KEY); } catch { return null; }
+    if (!raw) return null;
+    try { store.removeItem?.(ARRIVAL_KEY); } catch { /* the take stands */ }
+    let mark = null;
+    try { mark = JSON.parse(raw); } catch { return null; }
+    if (!mark || !seed || mark.seed !== seed) return null;
+    return Object.freeze({
+      name: mark.name ? String(mark.name) : null,
+      via: mark.via === "account" ? "account" : "passport",
+    });
+  }
+
+  /* The welcome, spoken at the fire and kept in the log for
+   * the visit. The fire's colours are the standing tint
+   * reading of the record; the line names what already stands. */
+  function welcomeLineFor({ name, via } = {}) {
+    const who = name ? String(name) : "Your Spark";
+    const road = via === "account"
+      ? "was seated here from your account"
+      : "came in by passport";
+    return `Welcomed home at the fire: ${who} ${road}, whole, with everything it carries — the fire burns in its colours.`;
+  }
+
+  /* The days the fire has already spoken, by seed — the room's
+   * memory of its own speech (see the storage law in the
+   * header). A different Spark's spoken days are its own. */
+  function spokenDaysFor(store, seed) {
+    if (!store || typeof store.getItem !== "function" || !seed) return [];
+    try {
+      const all = JSON.parse(store.getItem(REMEMBERED_KEY) || "{}");
+      return validDays(all && all[String(seed)]);
+    } catch { return []; }
+  }
+
+  function markDaySpoken(store, seed, patternDay) {
+    if (!store || typeof store.setItem !== "function" || !seed) return false;
+    if (!Number.isInteger(patternDay) || patternDay < 1 || patternDay > 364) return false;
+    try {
+      const all = JSON.parse(store.getItem(REMEMBERED_KEY) || "{}") || {};
+      const days = validDays(all[String(seed)]);
+      if (!days.includes(patternDay)) days.push(patternDay);
+      all[String(seed)] = days.slice(-364);
+      store.setItem(REMEMBERED_KEY, JSON.stringify(all));
+      return true;
+    } catch { return false; }
+  }
+
+  /* The remembering's pick: one witnessed day from the
+   * keeper's own record — never today, never a day already
+   * spoken — chosen by the seeded rotation the room's other
+   * growth uses (seed + the civil day), so the choice is
+   * reproducible and declared, never dressed as knowledge.
+   * No eligible day: null, and the fire says nothing. */
+  function rememberingPickFor({ record, genesisPd, todayPatternDay, moonsData, spokenDays, seedText, todayCivil } = {}) {
+    if (!record) return null;
+    const spoken = new Set(Array.isArray(spokenDays) ? spokenDays : []);
+    const days = validDays(record.daysSeen)
+      .filter((d) => d !== todayPatternDay && !spoken.has(d));
+    if (!days.length) return null;
+    const rand = mulberry32(hashString(
+      `hearth-remembering:${String(seedText || record.seed || "hearth")}:${String(todayCivil || "")}`));
+    const patternDay = days[Math.floor(rand() * days.length) % days.length];
+    const moon = Math.ceil(patternDay / 28);
+    const moonDay = ((patternDay - 1) % 28) + 1;
+    const rec = Array.isArray(moonsData) ? moonsData[moon - 1] : null;
+    return Object.freeze({
+      patternDay,
+      moon,
+      moonDay,
+      moonName: rec && rec.name ? String(rec.name) : null,
+      practice: validDays(record.practiceDays).includes(patternDay),
+      birth: Number.isInteger(genesisPd) && genesisPd === patternDay,
+    });
+  }
+
+  /* The remembering, in plain words: the day named, and what
+   * stands on it — from the record alone. standingTitles are
+   * the planner entries standing on that day, read by the
+   * browser half through the same timeline as the rota. */
+  function rememberingLineFor(pick, standingTitles) {
+    if (!pick) return null;
+    const moonWords = pick.moonName
+      ? `Moon ${pick.moon} · ${pick.moonName}, Day ${pick.moonDay}`
+      : `Moon ${pick.moon} · Day ${pick.moonDay}`;
+    let line = `The fire remembers: Pattern Day ${pick.patternDay} — ${moonWords} — stands witnessed in your keeping.`;
+    if (pick.practice) line += " Its ember burns gold — a practice day.";
+    if (pick.birth) line += " It is the day this Spark was met.";
+    const titles = (Array.isArray(standingTitles) ? standingTitles : [])
+      .map((t) => String(t || "")).filter(Boolean);
+    if (titles.length) line += ` Standing on it: ${titles.join("; ")}.`;
+    return line;
   }
 
   function moonElementFor(moon, moonsData) {
@@ -778,6 +1041,24 @@
     castCompanions: new Map(),
     arrivalsPending: [],
     settleTimer: null,
+    // The Hearth's life (Dec 3, 2026): the household read
+    // (the planner timeline + the rota derived from it, null
+    // until read), the welcome waiting from a seating, the
+    // welcome line the log keeps for the visit, this visit's
+    // remembering spent or not, and the voice element the
+    // fire speaks through (text only — the heart adds no
+    // sound, as its papers rule).
+    timeline: null,
+    rota: null,
+    householdPromise: null,
+    arrivalWelcome: null,
+    arrivalLogLine: null,
+    rememberedThisVisit: false,
+    voiceEl: null,
+    voiceTimer: null,
+    welcomeTimer: null,
+    rememberTimer: null,
+    seatedHandler: null,
   };
 
   /* The plate round is retired (Aaron's direction, Dec 3,
@@ -975,6 +1256,19 @@
     state.team = wholeRecord && wholeText
       ? parseTeam(teamSectionText(wholeText))
       : [];
+    // The welcome (Dec 3, 2026): a seating on another page
+    // (the passport door's move-in, the account's restore)
+    // leaves the Hearth a mark in the session store. It is
+    // taken only when the Spark it names is the Spark
+    // actually standing here, and it waits in the room until
+    // the keeper next enters — the greeting is the Hearth's,
+    // and it is spent nowhere else.
+    if (sparkRecord && !state.arrivalWelcome) {
+      try {
+        const mark = takeArrivalMark(root.sessionStorage, sparkRecord.seed);
+        if (mark) state.arrivalWelcome = mark;
+      } catch { /* no session store — the live road still speaks */ }
+    }
   }
 
   function shownFromContext(context) {
@@ -1017,6 +1311,7 @@
       team: state.team,
       seed,
       cast: state.cast || [],
+      rota: state.rota,
       moonsData: root.PatternCalendarData?.moons || null,
       todayMoon: shown.todayMoon,
       shownMoon: shown.moon,
@@ -1031,6 +1326,9 @@
       contents.goods.map((g) => `${g.id}=${g.origin}`).join(","),
       contents.crew.map((c) => `${c.role}@${c.world}`).join(","),
       contents.cast.map((c) => `${c.name}@${c.post}`).join(","),
+      contents.rota
+        ? contents.rota.week.map((d) => `${d.civilDate}:${d.entries.map((e) => e.title).join(",")}`).join(";")
+        : "rota-unread",
       contents.practiceToday === null ? "?" : contents.practiceToday ? "1" : "0",
       contents.todayMoon ? contents.todayMoon.n : 0,
       shown.selectedYear || 0,
@@ -1043,6 +1341,217 @@
     state.contents = contents;
     state.contentsKey = key;
     return changed;
+  }
+
+  /* ── The household read (Dec 3, 2026) ─────────────────────── */
+
+  /* Today, in the civil grain the planner keeps: the device's
+   * day at local midnight (Aaron, Nov 26, 2026 — one day,
+   * midnight, everywhere), read the way the schedule plane
+   * reads it. */
+  function todayCivil(root) {
+    try {
+      let timeZone = "UTC";
+      try { timeZone = root.Intl?.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+      const s = root.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "midnight" });
+      if (s && s.civilDate) return s.civilDate;
+    } catch { /* fall through */ }
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  }
+
+  /* The planner timeline, read through the same doors the
+   * door's panel reads: CodexLivingPlanner's records through
+   * SparkScheduleCore's timeline, the rota derived from that
+   * one read. Fail-soft throughout — an unreadable planner is
+   * an unread rota (null), never an empty one, and the desks
+   * say nothing of feeding until a read lands. */
+  function loadHousehold(root, force = false) {
+    if (state.householdPromise && !force) return state.householdPromise;
+    if (!root.document) return Promise.resolve();
+    state.householdPromise = (async () => {
+      try {
+        if (!root.SparkScheduleCore) {
+          await loadScript(root, "assets/js/spark-schedule-core.js?v=20261124-2", "schedule-core");
+        }
+        if (!root.CodexLivingPlanner) {
+          await loadScript(root, "assets/js/life-atlas/life-atlas-planner.js?v=20260819-b750", "living-planner");
+        }
+        const SchedCore = root.SparkScheduleCore || null;
+        const planner = root.CodexLivingPlanner || null;
+        if (!SchedCore || !planner || typeof planner.allPlans !== "function") return;
+        const plans = await planner.allPlans();
+        const civil = todayCivil(root);
+        const timeline = SchedCore.buildTimeline(plans || [], civil);
+        state.timeline = timeline;
+        state.rota = feedingRotaFor(timeline, civil);
+        if (state.context && !state.disposed) {
+          if (refreshContents(root, state.context)) rebuildDynamic(root, state.context);
+        }
+      } catch { /* the read lands when it lands; silence until then */ }
+    })();
+    return state.householdPromise;
+  }
+
+  /* ── The fire speaks (Dec 3, 2026) ──────────────────────────
+   * A quiet line of text at the stage's edge, standing only
+   * while the keeper stands in the Hearth. Text only — the
+   * heart's resting state is silence, and no sound is added. */
+
+  function ensureVoiceEl(root) {
+    if (state.voiceEl) return state.voiceEl;
+    const doc = root.document;
+    if (!doc) return null;
+    const wrap = doc.querySelector(".sphere-canvas-wrap");
+    if (!wrap) return null;
+    const el = doc.createElement("p");
+    el.id = "hearth-centre-voice";
+    el.className = "hearth-centre-voice";
+    el.setAttribute("aria-live", "polite");
+    el.hidden = true;
+    wrap.appendChild(el);
+    state.voiceEl = el;
+    return el;
+  }
+
+  function speakAtFire(root, text, holdMs = 12000) {
+    const el = ensureVoiceEl(root);
+    if (!el || !text) return false;
+    el.textContent = text;
+    el.hidden = false;
+    if (state.voiceTimer) { try { root.clearTimeout(state.voiceTimer); } catch { /* gone */ } }
+    state.voiceTimer = root.setTimeout?.(() => {
+      state.voiceTimer = null;
+      if (state.voiceEl) state.voiceEl.hidden = true;
+    }, holdMs) || null;
+    return true;
+  }
+
+  function hushFire(root) {
+    if (state.voiceTimer) {
+      try { root.clearTimeout?.(state.voiceTimer); } catch { /* gone */ }
+      state.voiceTimer = null;
+    }
+    if (state.voiceEl) state.voiceEl.hidden = true;
+  }
+
+  function clearVisitTimers(root) {
+    for (const key of ["welcomeTimer", "rememberTimer"]) {
+      if (state[key]) {
+        try { root.clearTimeout?.(state[key]); } catch { /* gone */ }
+        state[key] = null;
+      }
+    }
+  }
+
+  /* The visit's spoken life: a welcome waiting from a seating
+   * is spoken as the greeting leg lands — the ring crosses
+   * once, as on the standing law's other real acts — and the
+   * line is kept for the ship's log. Otherwise, once the
+   * keeper has dwelt a little, the fire may remember. */
+  function armVisitSpeech(root) {
+    clearVisitTimers(root);
+    if (state.arrivalWelcome) {
+      const wait = prefersReducedMotion(root) ? 300 : 1600;
+      state.welcomeTimer = root.setTimeout?.(() => {
+        state.welcomeTimer = null;
+        if (!state.centreActive || !state.arrivalWelcome) return;
+        const line = welcomeLineFor(state.arrivalWelcome);
+        state.arrivalWelcome = null;
+        state.arrivalLogLine = line;
+        fireRing(root.performance?.now?.() || Date.now());
+        speakAtFire(root, line);
+      }, wait) || null;
+      return;
+    }
+    state.rememberTimer = root.setTimeout?.(() => {
+      state.rememberTimer = null;
+      rememberOutLoud(root);
+    }, 6000) || null;
+  }
+
+  function visitIsStill(root) {
+    // The keeper's own quiet signals only: the host's
+    // reduced-motion flag and the device's reduced-motion
+    // choice. The renderer's motionMode is NOT read here:
+    // it stands at "still" from load until the keeper
+    // presses play, so reading it would mute the fire's
+    // voice in the page's ordinary state — and the voice
+    // is text, not motion.
+    const ctx = state.context || {};
+    return Boolean(ctx.reducedMotion)
+      || prefersReducedMotion(root);
+  }
+
+  /* The fire remembers out loud (census N6): once per visit,
+   * never the same day twice, silent under reduced motion —
+   * and in a quiet visit nothing is marked spoken, so the
+   * day keeps its turn for a livelier one. */
+  function rememberOutLoud(root) {
+    if (!state.centreActive || state.rememberedThisVisit) return;
+    if (visitIsStill(root)) return;
+    const record = state.sparkRecord;
+    if (!record) return;
+    const store = storage(root);
+    const civil = todayCivil(root);
+    const pick = rememberingPickFor({
+      record,
+      genesisPd: state.genesisPd,
+      todayPatternDay: state.shown?.todayPatternDay,
+      moonsData: root.PatternCalendarData?.moons || null,
+      spokenDays: spokenDaysFor(store, record.seed),
+      seedText: record.seed,
+      todayCivil: civil,
+    });
+    if (!pick) return;
+    // What stands on that day, from the same timeline the
+    // rota is read from — the day's civil date by the core's
+    // own road from the Pattern day.
+    let titles = [];
+    const SchedCore = root.SparkScheduleCore || null;
+    if (SchedCore && Array.isArray(state.timeline)) {
+      try {
+        const anchor = SchedCore.anchorYearForCivil(civil);
+        const dayCivil = anchor ? SchedCore.civilDateForPatternDay(anchor, pick.patternDay) : null;
+        if (dayCivil) {
+          titles = state.timeline
+            .filter((e) => e.civilDate === dayCivil)
+            .map((e) => e.title);
+        }
+      } catch { titles = []; }
+    }
+    const line = rememberingLineFor(pick, titles);
+    if (!line) return;
+    state.rememberedThisVisit = true;
+    markDaySpoken(store, record.seed, pick.patternDay);
+    speakAtFire(root, line, 14000);
+  }
+
+  /* The live road: a seating that lands while the keeper
+   * stands on this page speaks its word at once (the seating
+   * roads dispatch "sof:spark-seated" at their return
+   * points) — the same welcome the session mark would have
+   * brought after a reload. */
+  function armSeatedWord(root) {
+    if (state.seatedHandler || !root.addEventListener) return;
+    state.seatedHandler = (event) => {
+      if (state.disposed) return;
+      const detail = event?.detail || {};
+      readRecords(root);
+      if (state.sparkRecord && detail.seed
+        && detail.seed === state.sparkRecord.seed && !state.arrivalWelcome) {
+        state.arrivalWelcome = Object.freeze({
+          name: detail.name ? String(detail.name) : null,
+          via: detail.via === "account" ? "account" : "passport",
+        });
+      }
+      if (state.context && refreshContents(root, state.context)) {
+        rebuildDynamic(root, state.context);
+      }
+      if (state.centreActive && state.arrivalWelcome) armVisitSpeech(root);
+    };
+    root.addEventListener("sof:spark-seated", state.seatedHandler);
   }
 
   /* ── Scene building ───────────────────────────────────────── */
@@ -1742,6 +2251,7 @@
       const root = globalThis;
       await ensureDoors(root);
       readRecords(root);
+      loadHousehold(root);
       const THREE = context.THREE;
       if (!THREE || !context.scene) return;
       const group = new THREE.Group();
@@ -1764,6 +2274,7 @@
           const before = state.sparkRecord
             ? validDays(state.sparkRecord.daysSeen).join(",") : "";
           readRecords(globalThis);
+          loadHousehold(globalThis, true);
           const after = state.sparkRecord
             ? validDays(state.sparkRecord.daysSeen).join(",") : "";
           if (refreshContents(globalThis, state.context)) {
@@ -2128,6 +2639,17 @@
             lines.push(`Newly aboard this visit: ${state.arrivalsPending.join(", ")}.`);
             state.arrivalsPending = [];
           }
+          // The welcome, kept in the log for the visit that
+          // heard it spoken (Dec 3, 2026).
+          if (state.arrivalLogLine) {
+            lines.push(state.arrivalLogLine);
+            state.arrivalLogLine = null;
+          }
+          // The household's work, kept in the log: the week's
+          // feeding rota, read from the one planner record.
+          if (state.contents && state.contents.rota) {
+            lines.push(...feedingWeekLines(state.contents.rota));
+          }
           return {
             ...base,
             type: "hearth-centre-log",
@@ -2192,14 +2714,25 @@
         }
         if (pickData.station === "day-desk") {
           const moon = c.todayMoon;
+          let summary = moon && moon.name && shown.todayPatternDay
+            ? `Today: Moon ${moon.n} · ${moon.name}, Day ${shown.todayMoonDay || "—"} — Pattern Day ${shown.todayPatternDay}${shown.todayYear ? ` of Pattern Year ${shown.todayYear}` : ""}. The day desk keeps today where the keeper can see it.`
+            : "The day desk keeps today's packet — today stands as the Sphere reads it.";
+          // The household's work at the fire (Dec 3, 2026):
+          // today's feeding, read plainly from the one rota —
+          // and the week's rota one touch away, at the log
+          // desk. An unread rota says nothing here.
+          if (c.rota) {
+            summary += ` ${feedingTodayLine(c.rota)}`;
+            if (c.rota.weekCount) {
+              summary += ` The week's rota stands at the log desk — feeding on ${c.rota.daysWith} of the next seven days.`;
+            }
+          }
           return {
             ...base,
             type: "hearth-centre-day-desk",
             label: "The day desk",
             title: "Today's packet",
-            summary: moon && moon.name && shown.todayPatternDay
-              ? `Today: Moon ${moon.n} · ${moon.name}, Day ${shown.todayMoonDay || "—"} — Pattern Day ${shown.todayPatternDay}${shown.todayYear ? ` of Pattern Year ${shown.todayYear}` : ""}. The day desk keeps today where the keeper can see it.`
-              : "The day desk keeps today's packet — today stands as the Sphere reads it.",
+            summary,
           };
         }
         if (pickData.station === "years") {
@@ -2302,6 +2835,12 @@
         globalThis.removeEventListener?.("storage", state.recordHandler);
         state.recordHandler = null;
       }
+      if (state.seatedHandler) {
+        globalThis.removeEventListener?.("sof:spark-seated", state.seatedHandler);
+        state.seatedHandler = null;
+      }
+      clearVisitTimers(globalThis);
+      hushFire(globalThis);
       disposeObject(state.group);
       state.group = null;
       state.parts = {};
@@ -3464,6 +4003,9 @@
     // standing from here and its own leaving unstands it.
     state.stoodByZoom = false;
     state.sparkSpokenThisVisit = false;
+    state.rememberedThisVisit = false;
+    if (!state.rota) loadHousehold(root);
+    armVisitSpeech(root);
     setCentreUi(root, true);
     setRoomStanding(root, true);
     // Once the centre flight lands, the eye settles to
@@ -3512,6 +4054,8 @@
     const cam = root.LivingTimeSphereCamera;
     cam?.exitCentre?.(root.performance?.now?.() || Date.now());
     state.centreActive = false;
+    clearVisitTimers(root);
+    hushFire(root);
     if (state.settleTimer) {
       try { root.clearTimeout(state.settleTimer); } catch { /* gone */ }
       state.settleTimer = null;
@@ -3571,11 +4115,12 @@
     if (!doc.querySelector('link[data-hearth-centre="css"]')) {
       const css = doc.createElement("link");
       css.rel = "stylesheet";
-      css.href = "assets/css/sphere-hearth-centre.css?v=20261203-1&pl=20261130-polish";
+      css.href = "assets/css/sphere-hearth-centre.css?v=20261203-2&pl=20261130-polish";
       css.setAttribute("data-hearth-centre", "css");
       doc.head.appendChild(css);
     }
     root.LivingTimeSphereExtensionHost?.register?.(extension);
+    armSeatedWord(root);
 
     const buildControls = () => {
       const wrap = doc.querySelector(".sphere-canvas-wrap");
@@ -3684,6 +4229,18 @@
     RISING_EMBER_COUNT,
     roomContentsFor,
     shipsLogFor,
+    isFeedingEntry,
+    feedingRotaFor,
+    feedingTodayLine,
+    feedingWeekLines,
+    takeArrivalMark,
+    welcomeLineFor,
+    spokenDaysFor,
+    markDaySpoken,
+    rememberingPickFor,
+    rememberingLineFor,
+    ARRIVAL_KEY,
+    REMEMBERED_KEY,
     moonElementFor,
     moonTintHex,
     teamSectionText,

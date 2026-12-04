@@ -74,6 +74,41 @@ html.hearth-centre-active [data-inhabitant-driven="1"] {
   display: none;
 }
 
+/* The fire speaks (Dec 3, 2026): the welcome and the
+ * remembering stand as one quiet line of text at the stage's
+ * lower-left edge, in the controls' own voice — text only,
+ * spoken by no sound. It stands only while the keeper stands
+ * in the Hearth; leaving takes it down. */
+.hearth-centre-voice {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  z-index: 6;
+  max-width: min(30rem, calc(100% - 2rem));
+  margin: 0;
+  border: 1px solid rgba(255, 202, 122, 0.55);
+  background: rgba(14, 12, 24, 0.72);
+  color: #ffe9c4;
+  border-radius: 0.9rem;
+  padding: 0.55rem 0.85rem;
+  font: 500 0.92rem/1.45 system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(3px);
+  pointer-events: none;
+}
+
+.hearth-centre-voice[hidden] {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .hearth-centre-voice {
+    left: 0.45rem;
+    bottom: 3.1rem;
+    font-size: 0.88rem;
+  }
+}
+
 .hearth-centre-marker:hover,
 .hearth-centre-marker:focus-visible {
   background: rgba(46, 32, 12, 0.85);

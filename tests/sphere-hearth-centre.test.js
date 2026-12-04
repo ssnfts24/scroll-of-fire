@@ -145,6 +145,21 @@ test("P1: choosing another view (setMode) ends centre mode and restores shipped 
 
 const centre = require("../docs/assets/js/sphere-hearth-centre.js");
 
+/* The storage law, as amended in words by the hearth-life
+ * build (Dec 3, 2026, under the named declaration in the
+ * module's own header): the extension writes NO RECORD and
+ * calls no writer; its ONE storage write is the room's own
+ * courtesy store — the days the fire has already spoken, at
+ * its named key. The four pins that once read "no setItem
+ * anywhere" now read through this helper: any other storage
+ * write in the file fails every one of them. */
+function assertRoomWritesNoRecord(src, message) {
+  const writes = src.match(/\.setItem\s*\([^;]*/g) || [];
+  assert.equal(writes.length, 1, `${message} — exactly one courtesy write stands in the extension`);
+  assert.ok(/setItem\(REMEMBERED_KEY/.test(writes[0]),
+    `${message} — the one write is the remembered-days courtesy store`);
+}
+
 test("centre: colour parsing keeps the companion palette true (the #413 lesson)", () => {
   assert.equal(centre.colorHexFor("hsl(206 78% 62%)"), 0x53a8ea);
   assert.equal(centre.colorHexFor("#e8a34c"), 0xe8a34c);
@@ -202,7 +217,7 @@ test("centre: the Moon tint follows the shown Moon's element", () => {
 
 test("centre: source pins — the extension writes nothing and the shell carries it once", () => {
   const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
-  assert.ok(!/\.setItem\s*\(/.test(src), "no storage writes");
+  assertRoomWritesNoRecord(src, "no storage writes beyond the room's courtesy store");
   assert.ok(!/recordVisit|writeStored|writeHome/.test(src), "no record writers are called");
   assert.ok(!/PointLight/.test(src), "zero added dynamic lights");
   assert.ok(/new THREE\.Points\(/.test(src), "embers are one point draw");
@@ -387,7 +402,7 @@ test("room: source pins — the panel is gone, zoom entry is armed, the room sta
   assert.ok(/state\.zoomArmed && camDist <= 0\.95/.test(src),
     "the entry fires only inside the centre distance — a deliberate zoom-in to the heart");
   assert.ok(/hearth-centre-room/.test(src), "the room stands in the scene");
-  assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing");
+  assertRoomWritesNoRecord(src, "the room still writes no record");
   const css = fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8");
   assert.ok(!/hearth-centre-place|hearth-centre-doors/.test(css), "the panel's styles are gone with it");
 });
@@ -691,7 +706,7 @@ test("cast: framing — samples are named as samples, never as crew, never as th
     "cast figures stand under their own name in the scene");
   assert.ok(/function buildSpark[\s\S]{0,200}state\.companion/.test(src),
     "the keeper's Spark's figure is built from the record's companion alone");
-  assert.ok(!/\.setItem\s*\(/.test(src), "the room still writes nothing — the cast is never recorded");
+  assertRoomWritesNoRecord(src, "the room still writes no record — the cast is never recorded");
 });
 
 /* ── The heart always there (Aaron's direction, Nov 30, 2026) ──
@@ -785,6 +800,160 @@ test("heart: source pins — the rim, the thread, and the presence law", () => {
     "the record-facing year is the shown Pattern year, not the civil year");
   assert.equal((src.match(/new THREE\.Points\(/g) || []).length, 1,
     "still one point draw — the rising embers fold into the banked embers' draw");
-  assert.ok(!/\.setItem\s*\(/.test(src), "the heart still writes nothing");
+  assertRoomWritesNoRecord(src, "the heart still writes no record");
   assert.ok(!/PointLight/.test(src), "still zero added dynamic lights");
+});
+
+/* ── The Hearth's life (Dec 3, 2026): the rota, the welcome,
+ * the remembering. Each drawn from record truth alone. ────── */
+
+function fakeStore(seedData = {}) {
+  const map = new Map(Object.entries(seedData));
+  return {
+    getItem: (k) => (map.has(k) ? map.get(k) : null),
+    setItem: (k, v) => { map.set(k, String(v)); },
+    removeItem: (k) => { map.delete(k); },
+    has: (k) => map.has(k),
+  };
+}
+
+test("life: an entry is feeding work only when its title speaks of feeding", () => {
+  assert.equal(centre.isFeedingEntry({ title: "Feed the goats", status: "planned" }), true);
+  assert.equal(centre.isFeedingEntry({ title: "Morning feeding", status: "planned" }), true);
+  assert.equal(centre.isFeedingEntry({ title: "feed", status: "planned" }), true);
+  assert.equal(centre.isFeedingEntry({ title: "Feedback session", status: "planned" }), false);
+  assert.equal(centre.isFeedingEntry({ title: "Water the garden", status: "planned" }), false);
+  assert.equal(centre.isFeedingEntry({ title: "Feed the goats", status: "cancelled" }), false);
+  assert.equal(centre.isFeedingEntry(null), false);
+});
+
+test("life: the rota is read from the one timeline — today plainly, the week by day", () => {
+  const entries = [
+    { title: "Feed the chickens", civilDate: "2026-12-03", time: null, status: "planned" },
+    { title: "Feed the goats", civilDate: "2026-12-03", time: "07:00", status: "planned" },
+    { title: "Feed the goats", civilDate: "2026-12-04", time: "07:00", status: "planned" },
+    { title: "Feed the goats", civilDate: "2026-12-11", time: "07:00", status: "planned" },
+    { title: "Feed the goats", civilDate: "2026-12-05", time: "07:00", status: "cancelled" },
+    { title: "Close the day", civilDate: "2026-12-03", time: "19:00", status: "planned" },
+  ];
+  const rota = centre.feedingRotaFor(entries, "2026-12-03");
+  assert.ok(rota, "the rota stands");
+  assert.equal(rota.week.length, 7, "the week is seven days from today");
+  assert.equal(rota.week[0].label, "Thursday, December 3");
+  assert.deepEqual(rota.today.map((e) => e.title), ["Feed the chickens", "Feed the goats"],
+    "today's feeding, in the timeline's own order");
+  assert.equal(rota.weekCount, 3, "the day outside the week and the cancelled entry do not stand");
+  assert.equal(rota.daysWith, 2);
+  assert.equal(centre.feedingTodayLine(rota),
+    "Today's feeding: Feed the chickens; Feed the goats — 07:00.");
+  const lines = centre.feedingWeekLines(rota);
+  assert.equal(lines[0], "The feeding rota, this week:");
+  assert.ok(lines.some((l) => l.startsWith("Thursday, December 3 — Feed the chickens; Feed the goats — 07:00")));
+  assert.ok(lines.some((l) => l.startsWith("Friday, December 4 — Feed the goats")));
+  assert.equal(centre.feedingRotaFor(null, "2026-12-03"), null, "no read — no rota");
+  assert.equal(centre.feedingRotaFor(entries, "not-a-date"), null);
+});
+
+test("life: an empty rota says so plainly, at the desk and in the log", () => {
+  const rota = centre.feedingRotaFor([], "2026-12-03");
+  assert.equal(centre.feedingTodayLine(rota), "No feeding stands written for today.");
+  assert.deepEqual(centre.feedingWeekLines(rota),
+    ["The feeding rota stands empty this week — nothing written."]);
+  const room = centre.roomContentsFor({ sparkRecord: null, wholeRecord: null, rota });
+  assert.equal(room.rota, rota, "the room's contents carry the read rota");
+  const unread = centre.roomContentsFor({ sparkRecord: null, wholeRecord: null });
+  assert.equal(unread.rota, null, "unread is null, never an invented empty");
+});
+
+test("life: the arrival mark is taken only by the Spark it names, and spent once", () => {
+  const store = fakeStore({
+    [centre.ARRIVAL_KEY]: JSON.stringify({ seed: "seed-a", name: "Luor", via: "passport" }),
+  });
+  const mark = centre.takeArrivalMark(store, "seed-a");
+  assert.deepEqual(mark, { name: "Luor", via: "passport" });
+  assert.equal(store.has(centre.ARRIVAL_KEY), false, "the take removes the mark");
+  assert.equal(centre.takeArrivalMark(store, "seed-a"), null, "spent — it does not greet twice");
+
+  const foreign = fakeStore({
+    [centre.ARRIVAL_KEY]: JSON.stringify({ seed: "seed-b", name: "Other", via: "passport" }),
+  });
+  assert.equal(centre.takeArrivalMark(foreign, "seed-a"), null,
+    "a mark naming another Spark greets no one here");
+  assert.equal(foreign.has(centre.ARRIVAL_KEY), false, "the stale mark is cleared silently");
+
+  const corrupt = fakeStore({ [centre.ARRIVAL_KEY]: "{not json" });
+  assert.equal(centre.takeArrivalMark(corrupt, "seed-a"), null);
+  assert.equal(centre.takeArrivalMark(null, "seed-a"), null);
+});
+
+test("life: the welcome is spoken in plain words, by the road the Spark came in on", () => {
+  assert.equal(centre.welcomeLineFor({ name: "Luor", via: "passport" }),
+    "Welcomed home at the fire: Luor came in by passport, whole, with everything it carries — the fire burns in its colours.");
+  assert.match(centre.welcomeLineFor({ name: "Luor", via: "account" }), /was seated here from your account/);
+  assert.match(centre.welcomeLineFor({}), /^Welcomed home at the fire: Your Spark /);
+});
+
+test("life: spoken days are kept by seed, and a day once spoken is not spoken again", () => {
+  const store = fakeStore();
+  assert.deepEqual(centre.spokenDaysFor(store, "seed-a"), []);
+  assert.equal(centre.markDaySpoken(store, "seed-a", 92), true);
+  assert.equal(centre.markDaySpoken(store, "seed-a", 92), true, "marking twice keeps one mark");
+  assert.deepEqual(centre.spokenDaysFor(store, "seed-a"), [92]);
+  assert.deepEqual(centre.spokenDaysFor(store, "seed-b"), [], "another Spark's spoken days are its own");
+  assert.equal(centre.markDaySpoken(store, "seed-a", 0), false, "no such Pattern day");
+  assert.equal(centre.markDaySpoken(null, "seed-a", 92), false);
+});
+
+test("life: the remembering picks a witnessed day — never today, never one already spoken", () => {
+  const moons = [{ name: "Seed Flame" }, { name: "Root Waters" }, { name: "Breath Gate" }, { name: "Stone Witness" }];
+  const record = { seed: "seed-a", daysSeen: [10, 92, 200], practiceDays: [92] };
+  const base = {
+    record, genesisPd: 92, todayPatternDay: 231, moonsData: moons,
+    seedText: "seed-a", todayCivil: "2026-12-03",
+  };
+  const pick = centre.rememberingPickFor({ ...base, spokenDays: [] });
+  assert.ok([10, 92, 200].includes(pick.patternDay), "the pick is a witnessed day of the record");
+  const again = centre.rememberingPickFor({ ...base, spokenDays: [] });
+  assert.equal(again.patternDay, pick.patternDay, "the seeded choice is reproducible, not dressed as chance");
+  const last = centre.rememberingPickFor({ ...base, spokenDays: [10, 200] });
+  assert.equal(last.patternDay, 92);
+  assert.equal(last.moon, 4, "Pattern Day 92 stands in Moon 4");
+  assert.equal(last.moonDay, 8, "Pattern Day 92 is Day 8 of its Moon");
+  assert.equal(last.moonName, "Stone Witness");
+  assert.equal(last.practice, true, "a practice day is marked from the record");
+  assert.equal(last.birth, true, "the birth day is marked from the record");
+  assert.equal(centre.rememberingPickFor({ ...base, spokenDays: [10, 92, 200] }), null,
+    "every day spoken — the fire says nothing");
+  assert.equal(centre.rememberingPickFor({
+    ...base, record: { seed: "s", daysSeen: [231], practiceDays: [] }, spokenDays: [],
+  }), null, "today alone witnessed — today is never the remembering");
+  assert.equal(centre.rememberingPickFor({ ...base, record: null, spokenDays: [] }), null,
+    "no record — the fire says nothing");
+});
+
+test("life: the remembering's line names the day with what stands on it, from the record alone", () => {
+  const pick = { patternDay: 92, moon: 4, moonDay: 8, moonName: "Stone Witness", practice: true, birth: false };
+  const line = centre.rememberingLineFor(pick, ["Feed the goats"]);
+  assert.match(line, /^The fire remembers: Pattern Day 92 — Moon 4 · Stone Witness, Day 8 — stands witnessed in your keeping\./);
+  assert.match(line, /Its ember burns gold — a practice day\./);
+  assert.match(line, /Standing on it: Feed the goats\./);
+  const bare = centre.rememberingLineFor({ ...pick, practice: false }, []);
+  assert.ok(!/Standing on it/.test(bare), "nothing standing — nothing claimed");
+  assert.equal(centre.rememberingLineFor(null, []), null);
+});
+
+test("life: source pins — the rota reads the one planner, the welcome rides the seating roads", () => {
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(/CodexLivingPlanner/.test(src) && /SparkScheduleCore/.test(src),
+    "the rota is read through the planner and the schedule core — the door's own doors");
+  assert.ok(/sof:spark-seated/.test(src), "the live seating word is heard");
+  assert.ok(/hearth-centre-voice/.test(src), "the fire speaks through its own quiet element");
+  const passport = fs.readFileSync(path.join(root, "docs/assets/js/spark-passport.js"), "utf8");
+  assert.ok(/sof\.hearth\.arrival\.v1/.test(passport) && /sof:spark-seated/.test(passport),
+    "the passport door's move-in leaves the mark and speaks the word");
+  const dealer = fs.readFileSync(path.join(root, "docs/assets/js/spark-account-record.js"), "utf8");
+  assert.ok(/sof\.hearth\.arrival\.v1/.test(dealer) && /sof:spark-seated/.test(dealer),
+    "the account dealer's restore leaves the mark and speaks the word");
+  const css = fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8");
+  assert.ok(/\.hearth-centre-voice/.test(css), "the voice element is dressed in the room's own sheet");
 });
