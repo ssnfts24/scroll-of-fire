@@ -417,6 +417,36 @@
    "outTotal": 1,
    "inTotal": 5
   },
+  "app.html": {
+   "title": "Spark. Living Day — Download the App · Codex of Reality",
+   "area": "systems",
+   "out": [
+    {
+     "path": "install.html",
+     "title": "Get the App — Put the Codex on Your Home Screen · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "install.html",
+     "title": "Get the App — Put the Codex on Your Home Screen · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "outTotal": 2,
+   "inTotal": 2
+  },
   "assets/data/downloads-archive.html": {
    "title": "The full integrity archive — every file, every SHA-256 seal",
    "area": "codex",
@@ -746,7 +776,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 74,
+   "outTotal": 75,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -931,6 +961,11 @@
      "area": "living-time"
     },
     {
+     "path": "app.html",
+     "title": "Spark. Living Day — Download the App · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
@@ -952,7 +987,7 @@
     }
    ],
    "outTotal": 6,
-   "inTotal": 11
+   "inTotal": 12
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -2062,6 +2097,11 @@
    "area": "systems",
    "out": [
     {
+     "path": "app.html",
+     "title": "Spark. Living Day — Download the App · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "downloads.html",
      "title": "Downloads & Integrity",
      "area": "archive"
@@ -2087,10 +2127,15 @@
      "path": "everything.html",
      "title": "Everything — One Door",
      "area": "living-time"
+    },
+    {
+     "path": "app.html",
+     "title": "Spark. Living Day — Download the App · Codex of Reality",
+     "area": "systems"
     }
    ],
-   "outTotal": 1,
-   "inTotal": 4
+   "outTotal": 2,
+   "inTotal": 5
   },
   "invoke.html": {
    "title": "Invocation Lab",
