@@ -223,6 +223,42 @@ html.sphere-frozen .sphere-instrument-shell * {
   color: var(--rebuild-muted);
   text-align: center;
 }
+
+/* ── Sphere Visibility (Dec 4, 2026): the caption's room ──
+ * The caption stands in the sidebar now, as the room named
+ * "The framing" (sphere-rebuild.js). Its surface dresses —
+ * this sheet's centred column dress above, the armillary
+ * sheet's telling-block dress, the fit block that let the
+ * caption shrink and scroll inside itself above the stage —
+ * were all written for the column seat, and in the room
+ * they stand down: the room is a sidebar section like its
+ * neighbours, standing in their order, every word whole,
+ * scrolling with the sheet as one. The More door rests
+ * inside the room: its job (one quiet way to everything
+ * else) is the sheet the keeper is already standing in. */
+html.sphere-rebuilt body:not(.sphere-app) .sphere-sidebar .sphere-rebuild-caption {
+  display: block;
+  flex: none;
+  order: initial;
+  max-width: none;
+  max-height: none;
+  min-height: 0;
+  overflow: visible;
+  margin: 0 0 1.25rem;
+  padding: 1rem;
+  text-align: left;
+}
+html.sphere-rebuilt body:not(.sphere-app) .sphere-sidebar .sphere-rebuild-caption .sphere-all-tools {
+  display: none;
+}
+
+/* The camera row's buttons keep their whole labels (Sphere
+ * Visibility audit, Dec 4, 2026: a 94px label measured in a
+ * 77px button, cut). The row already wraps by its own dress;
+ * no button shrinks under its word now. */
+.sphere-rebuild-nav-room .sphere-cam-btn {
+  flex: 0 0 auto;
+}
 .sphere-rebuild-homestead .day-world-line {
   margin: 0.35rem 0;
 }

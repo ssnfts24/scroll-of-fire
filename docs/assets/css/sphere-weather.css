@@ -198,6 +198,31 @@
   cursor: pointer;
 }
 
+/* The marks' story and its door (Sphere Visibility, Dec 4,
+ * 2026): the standing legend is one line now; the whole
+ * story opens under it when the door is touched, in the
+ * legend's own seat, and the same door closes it. */
+.sphere-weather-legend-door {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--living-gold, #d8b46e);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.sphere-weather-legend-door[hidden] {
+  display: none;
+}
+.sphere-weather-legend-full {
+  display: block;
+  margin-top: 0.4rem;
+}
+.sphere-weather-legend-full[hidden] {
+  display: none;
+}
+
 /* ── the day's card block ───────────────────────────────── */
 
 .sphere-weather-block {

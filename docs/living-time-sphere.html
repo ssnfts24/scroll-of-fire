@@ -77,8 +77,8 @@
        stylesheet — links and tags only, in the neighbourhood the
        R3 waves opened. It loads last so the rebuilt arrangement
        has the final say over the page's own presentation. -->
-  <link rel="stylesheet" href="assets/css/sphere-rebuild.css?v=20261130-1-webbatch&sb=20261130-betterment&lf=20261201-landfit">
-  <link rel="stylesheet" href="assets/css/sphere-armillary.css?v=20261127-6-fitfix&lb=20261130-labeling&pl=20261130-polish&dp=20261203-1&sf=20261203-1">
+  <link rel="stylesheet" href="assets/css/sphere-rebuild.css?v=20261130-1-webbatch&sb=20261130-betterment&lf=20261201-landfit&sv=20261204-1">
+  <link rel="stylesheet" href="assets/css/sphere-armillary.css?v=20261127-6-fitfix&lb=20261130-labeling&pl=20261130-polish&dp=20261203-1&sf=20261203-1&sv=20261204-1">
   <!-- The Equation view's panel sheet (Dec 2, 2026, the mobile
        pass): the view is an extension-host geometry stage, off by
        default and summoned from its panel in the caption deck. -->
@@ -89,7 +89,7 @@
        bottom bar, and the menu sheet. Every frame rule is gated
        on the html class its script sets after the reseat, so
        the standing layout is untouched until the pass stands. -->
-  <link rel="stylesheet" href="assets/css/sphere-fullscreen.css?v=20261203-1&sf=20261203-1">
+  <link rel="stylesheet" href="assets/css/sphere-fullscreen.css?v=20261204-1&sf=20261203-1">
   <!-- The Sphere's portrait is the first thing the stage shows;
        start its fetch before the parser reaches the stage. -->
   <link rel="preload" as="image" href="assets/img/sphere/sphere-portrait.webp" fetchpriority="high">
@@ -122,6 +122,64 @@
     html:not(.sphere-rebuilt) .calendar-atlas-launcher,
     html:not(.sphere-rebuilt) .sphere-sidebar { display: none; }
     html:not(.sphere-rebuilt) .sphere-wrapper { margin-top: 0; }
+  </style>
+  <!-- Sphere Visibility (Dec 4, 2026 — Aaron, watching the live
+       page load: "It looks like it is loading like different
+       pages or things along with the Sphere so things like the
+       daily planner is popping up. Then the Sphere. Then another
+       thing. Then it loads the page you see."). The choreography
+       above held the surface only until the rebuilt shell stood;
+       after it, every module still seated itself in the open, in
+       stages — the Living Planner standing in the viewport, the
+       caption landing above the stage and growing, the weather
+       legend shoving the canvas down, the bottom bar swapping
+       its dress, the Moon line arriving last — seven visible
+       re-compositions, measured in the build's audit. This block
+       completes the choreography: until the frame stands
+       complete (html.sphere-settled, set by sphere-fullscreen.js
+       when the reseat stands, the Moon line is written, and the
+       weather legend is seated — with a hard ceiling and a
+       keeper-interaction release so the page can never stick),
+       the surface paints ONLY the stage, and the stage stands
+       in its final seat from the first frame: the wrapper's
+       margins reserve the title band's seat above and the
+       bottom bar's seat below, and the canvas wrap's top margin
+       and height are pinned (the measured settled box: the
+       Moon line's and the legend line's rows above the canvas,
+       the canvas's own settled height) against the page's own
+       early sizing, so when the settled mark lands and the
+       real pieces take their seats, nothing moves. The
+       numbers are the settled layout's own, measured at both
+       widths in the build's audit. Every other piece of the
+       page — the rooms sheet, the caption's new room, the menu,
+       the planner, the Spark's tray — wakes unpainted inside
+       its held seat. The app view (body.sphere-app) keeps its
+       own frame and is never held. -->
+  <style id="sphere-boot-settle">
+    html:not(.sphere-settled) body:not(.sphere-app) main.sphere-page > :not(.sphere-wrapper),
+    html:not(.sphere-settled) body:not(.sphere-app) .living-planner-shell,
+    html:not(.sphere-settled) body:not(.sphere-app) .living-command-window,
+    html:not(.sphere-settled) body:not(.sphere-app) .spark-launcher-dock,
+    html:not(.sphere-settled) body:not(.sphere-app) #obs-question-shell { display: none; }
+    html:not(.sphere-settled) body:not(.sphere-app) .sphere-wrapper > :not(.sphere-canvas-wrap) { display: none; }
+    html:not(.sphere-settled) body:not(.sphere-app) .sphere-wrapper {
+      margin-top: 33px !important;
+      margin-bottom: 69px !important;
+    }
+    html:not(.sphere-settled) body:not(.sphere-app) .sphere-canvas-wrap {
+      margin-top: 118px !important;
+      height: calc(100dvh - 33px - 118px - 69px) !important;
+    }
+    @media (max-width: 700px) {
+      html:not(.sphere-settled) body:not(.sphere-app) .sphere-wrapper {
+        margin-top: 27px !important;
+        margin-bottom: 131px !important;
+      }
+      html:not(.sphere-settled) body:not(.sphere-app) .sphere-canvas-wrap {
+        margin-top: 117px !important;
+        height: calc(100dvh - 27px - 117px - 131px) !important;
+      }
+    }
   </style>
 
   <!-- Core engines -->
@@ -438,7 +496,7 @@
    <script data-sphere-late data-src="assets/js/spark-companion.js?v=20261118-3"></script>
    <script data-sphere-late data-src="assets/js/spark-3d.js?v=20261119-1"></script>
    <script data-sphere-late data-src="assets/js/spark-presence.js?v=20261118-3"></script>
-   <script defer src="assets/js/sphere-companion-layer.js?v=20261127-2&lf=20261201-landfit&iv=20261203-1"></script>
+   <script defer src="assets/js/sphere-companion-layer.js?v=20261127-2&lf=20261201-landfit&iv=20261203-1&sv=20261204-1"></script>
    <!-- Sphere R3 Wave 1 — the Day World: an overlay layer beside the
         instrument (links and tags only; no protected file is touched).
         day-telling and day-notes are the canonical modules the room
@@ -481,14 +539,14 @@
         farm, and gives the Spark its conversation on this page.
         It drives the instrument only through the page's own public
         controls and reads only the canonical modules. -->
-   <script data-sphere-late data-src="assets/js/sphere-rebuild.js?v=20261130-1-webbatch&sb=20261130-betterment"></script>
+   <script data-sphere-late data-src="assets/js/sphere-rebuild.js?v=20261130-1-webbatch&sb=20261130-betterment&sv=20261204-1"></script>
    <script data-sphere-late data-src="assets/js/sphere-armillary.js?v=20261120-2&wb=20261130-webbatch&sb=20261130-betterment&lb=20261130-labeling&sf=20261203-1"></script>
    <!-- The full-screen pass (Dec 3, 2026 — Aaron: "Those options
         should be like menu buttons… The sphere should almost be
         full screen"): reseats the stage dock's options and the
         dock's doors behind a Menu button in the frame's bottom
         bar, once the rebuild and the armillary shell stand. -->
-   <script data-sphere-late data-src="assets/js/sphere-fullscreen.js?v=20261203-1"></script>
+   <script data-sphere-late data-src="assets/js/sphere-fullscreen.js?v=20261204-1"></script>
    <!-- Orrery Mode (Dec 2, 2026, Aaron's word on the held list):
         a companion layer beside the instrument, in the late set
         with the other rooms. It reads and writes time only
@@ -956,7 +1014,7 @@
           <div class="sphere-quick-nav" aria-label="Quick temporal navigation">
             <div class="sphere-quick-nav-search">
               <label for="sphere-quick-jump-input">Go to</label>
-              <input id="sphere-quick-jump-input" type="search" placeholder="Moon 5 Day 23, Day 135, 2027-04-14…" autocomplete="off" spellcheck="false">
+              <input id="sphere-quick-jump-input" type="search" placeholder="Moon 5 Day 23 · Day 135" autocomplete="off" spellcheck="false">
               <button id="sphere-quick-jump-submit" type="button">Go</button>
             </div>
             <div class="sphere-time-scale" role="group" aria-label="Temporal zoom scale">
@@ -966,7 +1024,7 @@
               <button type="button" data-sphere-time-scale="day">Day</button>
               <button type="button" data-sphere-time-scale="agenda">Agenda</button>
             </div>
-            <p id="sphere-quick-jump-status" class="sphere-quick-jump-status" role="status" aria-live="polite">Move through the Sphere or jump directly to a calendar coordinate.</p>
+            <p id="sphere-quick-jump-status" class="sphere-quick-jump-status" role="status" aria-live="polite">Move through the Sphere or jump directly to a calendar coordinate. A civil date works too, like 2027-04-14.</p>
           </div>
 
           <div class="sphere-view-tools" role="group" aria-label="Sphere calendar view">

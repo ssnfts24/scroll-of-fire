@@ -332,8 +332,11 @@ test("askings: the layer claims its own questions and leaves the farm's record a
 
 test("wiring: the companion layer loads the weather layer, and the Spark consults it", () => {
   const companion = read("docs/assets/js/sphere-companion-layer.js");
-  assert.ok(companion.includes("assets/js/sphere-weather.js?v=20261203-1"), "the script rides the companion road");
-  assert.ok(companion.includes("assets/css/sphere-weather.css?v=20261203-1"), "the stylesheet rides with it");
+  /* Sphere Visibility (Dec 4, 2026): the stamps moved to
+   * 20261204-1 with the legend's standing-line build; the
+   * road they name is unchanged. */
+  assert.ok(companion.includes("assets/js/sphere-weather.js?v=20261204-1"), "the script rides the companion road");
+  assert.ok(companion.includes("assets/css/sphere-weather.css?v=20261204-1"), "the stylesheet rides with it");
   const spark = read("docs/assets/js/sphere-spark.js");
   assert.ok(spark.includes("SphereWeather") && spark.includes("weatherSeat.ask"),
     "the Spark's ask consults the layer before the talking door");
