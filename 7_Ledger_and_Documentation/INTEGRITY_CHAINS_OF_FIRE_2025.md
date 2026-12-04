@@ -8,6 +8,8 @@
 **Repository:** [ssnfts24 / scroll-of-fire](https://github.com/ssnfts24/scroll-of-fire)  
 **Release Ref:** [Genesis Edition v1.0.0](https://github.com/ssnfts24/scroll-of-fire/releases/tag/v1.0.0)
 
+> **Relabelled December 2026:** The hashes in this ledger are placeholder records from 2025, presented below as "Seals of Verification." They were never computed from the files they name, and they must not be quoted as real fingerprints. Some values here are assigned to more than one document, which no real hash can be. For a verified fingerprint, see the archive edition of the Full Scroll Unsealed (`archive/Full_Scroll_Unsealed`, edition 1.0.0), whose SHA-256 is `81a015fb937f1664c2383fa38fddf956d281c6309a9584382c6dbc9d8b691400`, and the git history of this repository.
+
 ---
 
 ## 🜂 Preface — The Living Ledger

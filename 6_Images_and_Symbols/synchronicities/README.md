@@ -71,6 +71,8 @@ The deeper the consistency, the stronger the *signal of coherence.*
 Each synchronization event links conceptually to one or more  
 of the **Canonical Equations** of the Codex of Reality.  
 
+> **Stratum note (added December 2026):** The equation forms named in the table below are the 2025 stratum of the work, kept as history. The root of the Codex, settled by Aaron Paul Laird on November 28, 2026, is the Living Equation: Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness. The form used on the site is its public rendering.
+
 | Equation | Principle | Relation |
 |-----------|------------|-----------|
 | Ψ-Field (Copeland Formalism) | Awareness gradients across potential | Observed when perception aligns with probability collapse |

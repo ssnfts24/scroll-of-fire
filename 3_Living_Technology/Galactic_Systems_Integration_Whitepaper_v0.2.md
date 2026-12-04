@@ -11,6 +11,8 @@
 
 ---
 
+> **Stratum note (added December 2026):** The governing relation in this paper is a galaxy-scaled variant of the 2025 manuscript form of the Codex Equation, the earlier stratum of the work, kept as history. It stands here as the exploration of its time. The root of the Codex, settled by Aaron Paul Laird on November 28, 2026, is the Living Equation: Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness. The form used on the site is its public rendering.
+
 ## Abstract
 
 This v0.2 revision adds quantitative scaffolding to the v0.1 framework. The Earth Systems Integration model is scaled to galactic dimensions using measured astrophysical parameters: interstellar filament currents 10^17–10^19 A, hydrogen line 1.42040575177 GHz, pulsar timing stability <10^-15, and galactic disk scale height ~300 pc.

@@ -74,6 +74,8 @@ R = f(π, e, i, ħ, c, G, DNA, ΩDM, ΩΛ, H₀, 432, 528, 369, 144, 137, Φ, �
 
 **Plain meaning:** Reality = Resonance × Intention × Light × Consciousness × Source
 
+> **Settled order (November 28, 2026):** The root of the Codex is the Living Equation: Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness, five factors multiplied, with Consciousness as the exponent. The formula above is that root's public rendering, the form the site uses. The 2025 manuscript form is the earlier stratum, kept as history.
+
 | Symbol | Meaning |
 | :--- | :--- |
 | R | Resonant Reality |
