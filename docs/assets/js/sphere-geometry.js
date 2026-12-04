@@ -236,6 +236,43 @@
       (row) => Number.isFinite(Number(row?.[3])) && Number(row[3]) <= magLimit,
     );
   }
+  /* A plate's candidate places, in the order it tries them:
+   * the place beside its form first, then widening rings
+   * around the anchor (the day's stage is crowded, and a plate
+   * that only tries its own doorstep can lose every slot on a
+   * busy stop: the Equation audit's A2 lesson). Pure, so the
+   * signature suite can pin the search itself. */
+  function plateCandidates(px, py, w, h) {
+    const candidates = [
+      [px + 10, py - h - 8],
+      [px + 10, py + 10],
+      [px - w - 10, py - h - 8],
+      [px - w - 10, py + 10],
+      [px - w / 2, py - h - 12],
+      [px - w / 2, py + 14],
+    ];
+    for (const ringDist of [52, 90, 128]) {
+      for (const [dx, dy] of [
+        [0, -1], [1, -1], [1, 0], [1, 1],
+        [0, 1], [-1, 1], [-1, 0], [-1, -1],
+      ]) {
+        candidates.push([px + dx * ringDist - w / 2, py + dy * ringDist - h / 2]);
+      }
+    }
+    return candidates;
+  }
+  /* A candidate box stands only if it clears every blocked
+   * box by the standing margin: the plate yields to the day's
+   * own words, always. */
+  function plateBoxClear(box, blocked) {
+    return blocked.every(
+      (other) =>
+        box.x + box.w < other.x - 3 ||
+        other.x + other.w < box.x - 3 ||
+        box.y + box.h < other.y - 3 ||
+        other.y + other.h < box.y - 3,
+    );
+  }
 
   /* The forms and their jobs: one line each, plain words. The
    * plates on the Sphere and the panel under the stage both
@@ -675,7 +712,7 @@
     if (!plates.size) return;
     const camera = context.camera;
     const canvas = context.canvas || document.querySelector("canvas");
-    if (!camera || !canvas || typeof camera.project !== "function") return;
+    if (!camera || !canvas || !camera.position) return;
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const dist = camera.position.length();
@@ -727,15 +764,7 @@
           if (form.id === "stars" || spread >= PLATE_MIN_SPREAD_PX) {
             const w = plate.offsetWidth || 110;
             const h = plate.offsetHeight || 34;
-            const candidates = [
-              [px + 10, py - h - 8],
-              [px + 10, py + 10],
-              [px - w - 10, py - h - 8],
-              [px - w - 10, py + 10],
-              [px - w / 2, py - h - 12],
-              [px - w / 2, py + 14],
-            ];
-            for (const [rawX, rawY] of candidates) {
+            for (const [rawX, rawY] of plateCandidates(px, py, w, h)) {
               const x = Math.max(
                 4,
                 Math.min(rect.width - w - 4, Math.round(rawX)),
@@ -745,13 +774,7 @@
                 Math.min(rect.height - h - 4, Math.round(rawY)),
               );
               const box = { x, y, w, h };
-              const clear = blocked.every(
-                (other) =>
-                  box.x + box.w < other.x - 3 ||
-                  other.x + other.w < box.x - 3 ||
-                  box.y + box.h < other.y - 3 ||
-                  other.y + other.h < box.y - 3,
-              );
+              const clear = plateBoxClear(box, blocked);
               if (clear) {
                 plate.style.display = "";
                 plate.style.transform = `translate(${x}px, ${y}px)`;
@@ -977,6 +1000,8 @@
     equatorialToEcliptic,
     starPoint,
     brightStars,
+    plateCandidates,
+    plateBoxClear,
     planetRoadLine,
     extension,
     boot,

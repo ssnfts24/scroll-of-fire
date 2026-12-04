@@ -284,6 +284,27 @@ test("the module boots: the wrapper's boot call has a boot to call", () => {
   assert.equal(core.extension.id, "sphere-geometry");
 });
 
+test("the plate search tries the doorstep first, then widening rings", () => {
+  const candidates = core.plateCandidates(200, 200, 110, 34);
+  assert.equal(candidates.length, 30);
+  // The place beside the form is tried first.
+  assert.deepEqual(candidates[0], [210, 200 - 34 - 8]);
+  assert.deepEqual(candidates[1], [210, 210]);
+  // The rings widen: the farthest candidates sit farther from
+  // the anchor than the nearest ring's.
+  const dist = ([x, y]) => Math.hypot(x + 55 - 200, y + 17 - 200);
+  assert.ok(dist(candidates[29]) > dist(candidates[6]));
+  // The yield law: a box overlapping a blocked box never
+  // stands; a clear box does.
+  const blocked = [{ x: 100, y: 100, w: 50, h: 30 }];
+  assert.equal(core.plateBoxClear({ x: 110, y: 110, w: 40, h: 20 }, blocked), false);
+  assert.equal(core.plateBoxClear({ x: 200, y: 200, w: 40, h: 20 }, blocked), true);
+  assert.equal(core.plateBoxClear({ x: 0, y: 0, w: 40, h: 20 }, []), true);
+  // The guard that once silenced every plate (a camera has no
+  // project method; vectors do) must never return.
+  assert.ok(!moduleSource.includes("camera.project"));
+});
+
 test("each planet's road line names its tilt", () => {
   const mercury = core.planetRoadLine(core.PLANETS[0]);
   assert.equal(mercury.name, "Mercury's road");
