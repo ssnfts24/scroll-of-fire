@@ -1,6 +1,6 @@
 /* Scroll of Fire — Astrology + Planetary Mirror Layer
    Uses the effective Remnant date supplied by assets/js/moons.js.
-   When Sunset Boundary advances the calendar after sunset, this layer advances too.
+   When the Moons layer's boundary advances that date, this layer advances with it.
 
    Modes:
    1) Built-in symbolic planetary painter using simple cyclic approximations.
@@ -111,7 +111,7 @@
     set("[data-moon-reflection]", moonText || "13-Moon Cadence");
     set(
       "[data-moon-reflection-copy]",
-      "Reflection follows the effective Remnant date from the main calendar engine, including sunset turnover."
+      "Reflection follows the effective Remnant date the Moons layer supplies."
     );
     set(
       "[data-astro-status]",

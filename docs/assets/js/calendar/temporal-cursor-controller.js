@@ -71,7 +71,7 @@
   function getBoundary() {
     return (
       window.SOFObservatoryState?.boundary ||
-      'sunset'
+      'midnight'
     );
   }
 

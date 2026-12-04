@@ -1399,6 +1399,46 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesOrreryMode = changed.has(
     "docs/assets/js/sphere-orrery-mode.js"
   );
+  /*
+   * Midnight default declaration (Dec 3, 2026 — Aaron's
+   * standing ruling, Nov 26, 2026, live Nov 27: the whole
+   * site reads the day from local midnight, everywhere. The
+   * Dec 3, 2026 verification proved the ruling had never
+   * landed at the defaults: "sunset" — a fixed 18:00 local
+   * clock — was still the default at four layers). This
+   * change set declares itself by carrying its signature
+   * test (tests/midnight-default.test.js, which lives
+   * outside the protected directories), and its declared
+   * set names exactly the three protected paths it touches,
+   * one default word in each:
+   *   - the temporal cursor controller (getBoundary()'s
+   *     fallback 'sunset' -> 'midnight'; SOFObservatoryState
+   *     is never assigned anywhere, so the fallback is the
+   *     operative default — an explicit boundary choice
+   *     still stands);
+   *   - the temporal coordinate UI (its own label feed's
+   *     fallback 'sunset' -> 'midnight', so no coordinate
+   *     is stamped 'sunset' while its day math is midnight;
+   *     the coordinate engine records the word as a label
+   *     only and is itself untouched);
+   *   - the sphere model (buildTodayModel's fallback
+   *     boundaryMode || "sunset" -> "midnight"; an explicit
+   *     boundaryMode still stands).
+   * No geometry, rendering, camera, motion, or selection
+   * changes; the only label change is the boundary word
+   * itself, which is this build's whole subject. The Moons
+   * page's frozen config (part (d) of the verification) is
+   * Aaron's separate call and is not touched. Every other
+   * protected path still fails this test loudly.
+   */
+  const midnightDefaultDeclaredProtected = new Set([
+    "docs/assets/js/calendar/temporal-cursor-controller.js",
+    "docs/assets/js/calendar/temporal-coordinate-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-model.js"
+  ]);
+  const carriesMidnightDefault = changed.has(
+    "tests/midnight-default.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1434,7 +1474,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSiteLiving && siteLivingDeclaredProtected.has(file)) ||
         (carriesSphereTourFix && sphereTourFixDeclaredProtected.has(file)) ||
         (carriesMobilePass && mobilePassDeclaredProtected.has(file)) ||
-        (carriesOrreryMode && orreryModeDeclaredProtected.has(file)),
+        (carriesOrreryMode && orreryModeDeclaredProtected.has(file)) ||
+        (carriesMidnightDefault && midnightDefaultDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
