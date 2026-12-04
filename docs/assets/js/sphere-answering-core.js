@@ -58,6 +58,16 @@
  *   signs at all, the answer says so as a fact about the
  *   device, never as a fact about the day.
  *
+ * Correction Honoured (Dec 3, 2026; Aaron: "Add all of
+ * them."): the day's correction lines, pre-rendered by the
+ * corrections layer, stand in the answer immediately after
+ * the witnessed line — see (1b) in answerForDay. The
+ * witness upgrade itself (a correction witnesses its day)
+ * is the layer's act, in sphere-answering.js: it raises
+ * "unmarked"/"unknown" to "witnessed" only, so the ritual
+ * order closed > opened > witnessed > unopened is never
+ * reordered and a closed day is never lowered by it.
+ *
  * This core is pure: no storage, no DOM, no network, no
  * writes of any kind. The browser layer
  * (sphere-answering.js) reads the record through the
@@ -314,6 +324,13 @@
    *   signsOnDevice,       — how many signs this device holds in all
    *   repeatIndex,         — from buildRepeatIndex, or null
    *   openItems,           — [{ text }] standing open on the day (later stages)
+   *   corrections,         — the day's correction lines, pre-rendered
+   *                          by the Correction Honoured layer (Dec 3,
+   *                          2026; additive; absent means no correction
+   *                          stands on the day). They stand immediately
+   *                          after the witnessed line — "corrected"
+   *                          beside "witnessed", never as a stain — and
+   *                          the first joins the spoken form.
    *   showAll              — the keeper asked "show me all of them"
    * }
    * Returns { state, lines, spoken, capped } — lines is the
@@ -326,6 +343,8 @@
     const signs = Array.isArray(input.signs) ? input.signs : [];
     const notes = Array.isArray(input.notes) ? input.notes : [];
     const almanac = Array.isArray(input.almanac) ? input.almanac : [];
+    const corrections = (Array.isArray(input.corrections) ? input.corrections : [])
+      .filter((line) => typeof line === "string" && line.trim() !== "");
     const showAll = input.showAll === true;
 
     /* Unreadable whole: neither road could be read. P1-3's
@@ -343,6 +362,14 @@
     const witnessLine = WITNESS_LINES[input.witnessed] || WITNESS_LINES.unknown;
     lines.push(witnessLine);
     spoken.push(witnessLine);
+
+    /* (1b) Correction Honoured (Dec 3, 2026): the day's
+     * corrections stand immediately beside the witnessed
+     * line — a correction is an act on the day, marked as
+     * one, never as a stain — and the first correction line
+     * joins the spoken form, so the day is heard whole. */
+    for (const line of corrections) lines.push(line);
+    if (corrections.length) spoken.push(corrections[0]);
 
     /* (2) the keeper's own words, grouped by kind, capped */
     let capped = false;
@@ -413,8 +440,10 @@
       if (item && item.text) lines.push(String(item.text));
     }
 
-    /* Nothing kept at all, read whole: P1-3's first truth. */
-    const nothingKept = !signs.length && !notes.length && !almanac.length && !repeatLines.length && !openItems.length;
+    /* Nothing kept at all, read whole: P1-3's first truth.
+     * A day holding a correction holds something: the
+     * correction itself is kept for the day. */
+    const nothingKept = !signs.length && !notes.length && !almanac.length && !repeatLines.length && !openItems.length && !corrections.length;
     if (nothingKept && !partial) {
       lines.push("Nothing is kept for this day.");
       spoken.push("Nothing is kept for this day.");

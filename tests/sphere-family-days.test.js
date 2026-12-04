@@ -150,7 +150,11 @@ test("the map: Hadley's light stands on Pattern Day 230 of 2026", () => {
   assert.deepEqual([...map.lights.keys()], [230]);
   assert.equal(map.lights.get(230)[0].name, "Hadley");
   const lines = Core.linesForOpenedDay([hadley()], { civilDate: "2026-12-02", patternYear: 2026, patternDay: 230 });
-  assert.deepEqual(lines, ["Hadley's birthday — turns 10."]);
+  /* Re-pinned Dec 3, 2026 (Life Days): the telling now
+   * carries the count sentence and the other-years line,
+   * as Aaron's adopted spec requires — the mark states
+   * which count it keeps. */
+  assert.deepEqual(lines, ["Hadley's birthday — turns 10. Kept by the civil date: December 2, every year. A line runs from this day to the same day in other years."]);
 });
 
 test("the map: a Day Out of Time family day stands unnumbered", () => {
@@ -237,7 +241,9 @@ test("caps and duplicates read from the standing entries", () => {
 test("answers: whose day, this Moon's days, the list, readability", () => {
   const day = { civilDate: "2026-12-02", patternYear: 2026, patternDay: 230, moon: 9, moonDay: 6 };
   const whose = Core.answerAsking({ kind: "whose-day" }, { entries: [hadley()], read: "ok", day });
-  assert.deepEqual(whose.lines, ["Hadley's birthday — turns 10."]);
+  /* Re-pinned Dec 3, 2026 (Life Days): same count-sentence
+   * reason as the map test above. */
+  assert.deepEqual(whose.lines, ["Hadley's birthday — turns 10. Kept by the civil date: December 2, every year. A line runs from this day to the same day in other years."]);
   const moon = Core.answerAsking({ kind: "moon-list" }, { entries: [hadley()], read: "ok", day });
   assert.equal(moon.lines[0], "Family days in Moon 9:");
   assert.match(moon.lines[1], /December 2, 2026/);

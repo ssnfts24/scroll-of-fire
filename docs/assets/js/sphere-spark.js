@@ -898,6 +898,23 @@
       try { document.dispatchEvent(new CustomEvent("sof:life-atlas-records-changed", { detail })); } catch { /* the record stands either way */ }
     }
 
+    /* Correction Honoured (Dec 3, 2026): a confirmed
+     * correction made through these proposals is marked on
+     * its day by the corrections layer, after the
+     * correction itself stands — the day stays witnessed,
+     * and the correction stands beside the witness in the
+     * day's telling. Fail-soft, exactly as the witness
+     * write on completion is: a correction is never blocked
+     * by its mark, and an absent layer changes nothing. */
+    function noteCorrection(note) {
+      try {
+        const layer = window.SphereCorrections;
+        if (layer && typeof layer.noteCorrection === "function") {
+          void layer.noteCorrection(note);
+        }
+      } catch { /* the correction stands without its mark */ }
+    }
+
     const Sched = () => window.SparkScheduleCore || null;
     const SCHED_SOURCE = "From your record, on this device";
     const CHILD_SCHEDULE_LINE =
@@ -1253,6 +1270,7 @@
             });
             await planner.removePlan(match.id);
             announceRecordsChanged("delete", match.id);
+            noteCorrection({ civilDate: line.civilDate || match.civilDate, act: "removed", title: line.title || match.title });
           }
           addActionLine(
             `Taken off — ${matches.map((e) => `“${e.title}”`).join(", ")} no longer stands, and its beacon is gone from the Sphere. `,
@@ -1322,6 +1340,7 @@
           const line = after ? core.planLine(after) : null;
           if (!line || line.civilDate !== intent.stamp.civilDate) throw new Error("the move did not stand");
           announceRecordsChanged("update", match.id);
+          noteCorrection({ civilDate: match.civilDate || (match.stamp && match.stamp.civilDate), act: "moved", title: match.title, toCivilDate: intent.stamp.civilDate });
           reply(`Moved — “${match.title}” now stands on ${core.restateDay(intent.stamp)}, and its beacon moved with it.`);
           try { window.SphereRebuild?.showDay?.({ moon: intent.stamp.moon, day: intent.stamp.day, patternDay: intent.stamp.patternDay, civilDate: intent.stamp.civilDate }); } catch { /* the move stands without the jump */ }
         },

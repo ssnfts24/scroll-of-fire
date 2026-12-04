@@ -1067,9 +1067,25 @@
     }));
   }
 
+  /* Correction Honoured (Dec 3, 2026): a correction made
+   * through this panel is marked on its day by the
+   * corrections layer, after the correction itself stands —
+   * the day stays witnessed, and the correction stands
+   * beside the witness in the day's telling. Fail-soft: a
+   * correction is never blocked by its mark. */
+  function noteCorrection(note) {
+    try {
+      const layer = global.SphereCorrections;
+      if (layer && typeof layer.noteCorrection === "function") {
+        void layer.noteCorrection(note);
+      }
+    } catch { /* the correction stands without its mark */ }
+  }
+
   async function plannerWrite(action, item) {
     const planner = global.CodexLivingPlanner;
     if (!planner || !item?.id) return false;
+    let movedTo = null;
     try {
       if (action === "complete") {
         await planner.completePlan(item.id);
@@ -1079,6 +1095,7 @@
         const nextDate = shiftCivilDate(item.civilDate, 1);
         if (!nextDate) return false;
         await planner.updatePlan(item.id, { date: nextDate });
+        movedTo = nextDate;
       } else {
         return false;
       }
@@ -1086,6 +1103,11 @@
       return false;
     }
     dispatchRecordsChanged("day-world-adapter");
+    if (action === "remove") {
+      noteCorrection({ civilDate: item.civilDate, act: "removed", title: item.title || "" });
+    } else if (action === "postpone" && movedTo) {
+      noteCorrection({ civilDate: item.civilDate, act: "moved", title: item.title || "", toCivilDate: movedTo });
+    }
     return true;
   }
 
