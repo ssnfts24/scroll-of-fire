@@ -1830,9 +1830,15 @@
     const moonData = selected?.moon != null
       ? globalThis.PatternCalendarData?.moons?.[selected.moon - 1] || null
       : null;
-    const phase = globalThis.SOFCalendar?.getMoonPhase?.(_toIso(effectiveDate)) || null;
-    const lunarCyclePosition = typeof phase?.age === "number"
-      ? Number((((phase.age % 29.530588853) + 29.530588853) % 29.530588853 / 29.530588853).toFixed(6))
+    // The day's Moon comes from the ONE lunar authority
+    // (Dec 3, 2026): the sky engine's computed phase at the
+    // day's local midnight in this view's timezone — the same
+    // reading the sky line, the banner and the dome show.
+    // The calendar's mean-age phase (SOFCalendar.getMoonPhase)
+    // spoke here until today and disagreed with them.
+    const phase = globalThis.CodexLunarAuthority?.forDay?.(_toIso(effectiveDate), _state.timeZone) || null;
+    const lunarCyclePosition = typeof phase?.cyclePosition === "number"
+      ? phase.cyclePosition
       : null;
     const isToday = selected?.patternYear === live?.pattern?.patternYear
       && selected?.dayOfPatternYear != null
@@ -2696,7 +2702,13 @@
         lastEnvironmentUpdate: weatherTimestamp || live?.instant || "",
         sunsetSource: _state.manualSunset === "18:00" ? "Manual fallback" : "Configured local boundary",
         solarCalculationSource: "seasonal-approximation (anchor-interpolation)",
-        lunarCalculationSource: globalThis.AstronomySources?.sources?.lunar?.label || live?.lunar?.source || "Lunar calculation unavailable",
+        // The page's lunar readings are the ONE authority's
+        // (Dec 3, 2026); the AstronomySources label names the
+        // ledger dataset's own method and stands only where
+        // the authority does not.
+        lunarCalculationSource: globalThis.CodexLunarAuthority
+          ? "Computed sky — the Moon's place against the Sun at the day's local midnight (the one reckoning every panel reads)"
+          : (globalThis.AstronomySources?.sources?.lunar?.label || live?.lunar?.source || "Lunar calculation unavailable"),
         witnessStorageState: live?.witness?.source === "CodexMemory" ? `Local browser storage · ${_pluralize(witnessCount, "record", "records")}` : "Local browser storage unavailable",
         recurrenceDatasetRange: (() => {
           const years = globalThis.AlignmentLedgerData?.listSupportedYears?.() || [];

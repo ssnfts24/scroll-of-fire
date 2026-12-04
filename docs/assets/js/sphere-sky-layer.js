@@ -387,6 +387,20 @@
         renderMemo = { key: memoKey, sky: engine.skyForCivilDate(civil, place.lat, place.lon, tz) };
       }
       const sky = renderMemo.sky;
+      // The Moon's phase words and lit share come from the ONE
+      // lunar authority (Dec 3, 2026): the computed phase at
+      // this day's local midnight — the same reading the
+      // banner, the sky line and Day Details show. The dome's
+      // positions and rise/set events still come from the
+      // engine's day computation below; only the phase claim
+      // moves to the authority. (If the authority module were
+      // absent, the engine's own phase stands — the same
+      // reckoning at the day's local noon, never a rival one.)
+      const midnightUTC = Date.UTC(civil.year, civil.month - 1, civil.day, 0, 0, 0) - tz * 60000;
+      const lunarAuthority = window.CodexLunarAuthority;
+      const dayPhase = lunarAuthority && typeof lunarAuthority.forInstant === "function"
+        ? lunarAuthority.forInstant(new Date(midnightUTC))
+        : null;
       const isToday = (currentISO || todayISO()) === todayISO();
 
       // The standing: the keeper's hand wins; otherwise Day,
@@ -434,8 +448,10 @@
           `Sunrise ${formatTime(sky.sun.sunrise)} · solar noon ${formatTime(sky.sun.solarNoon)} · sunset ${formatTime(sky.sun.sunset)} · ${formatDaylight(sky.sun.daylightMinutes)} — computed on this device.`;
       }
 
-      // Moon line.
-      const phase = sky.phase;
+      // Moon line — the authority's reading for the day.
+      const phase = dayPhase
+        ? { name: dayPhase.name, illumination: dayPhase.illumination }
+        : sky.phase;
       const riseEv = sky.moon.events.find((e) => e.kind === "moonrise");
       const setEv = sky.moon.events.find((e) => e.kind === "moonset");
       let moonText = `Moon: ${phase.name}, ${Math.round(phase.illumination * 100)}% lit`;
@@ -498,7 +514,12 @@
       if (moonNow.altitude > -2) {
         const p = project(Math.max(moonNow.altitude, -2), moonNow.azimuth, R);
         const cxp = (C + p.x).toFixed(1), cyp = (C + p.y).toFixed(1);
-        const phaseNow = engine.moonPhase(moment);
+        // The drawn Moon's lit share and title speak the
+        // authority's day reading (the position dot itself is
+        // the engine's standing-moment place, as drawn).
+        const phaseNow = dayPhase
+          ? { name: dayPhase.name, illumination: dayPhase.illumination, waxing: dayPhase.waxing }
+          : engine.moonPhase(moment);
         parts.push(`<circle cx="${cxp}" cy="${cyp}" r="8" fill="#232c44" stroke="#8fa3c8" stroke-width="1"/>`);
         if (phaseNow.illumination > 0.01) {
           parts.push(`<path d="${moonLitPath(C + p.x, C + p.y, 8, phaseNow.illumination, phaseNow.waxing)}" fill="#e9edf6"><title>The Moon · ${phaseNow.name} · ${Math.round(phaseNow.illumination * 100)}% lit</title></path>`);
