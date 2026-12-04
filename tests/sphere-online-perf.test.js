@@ -91,15 +91,15 @@ test("online-perf: the late loader still stands at the end of the body", () => {
   assert.ok(page.includes("__sphereLateLoaded"));
 });
 
-test("online-perf: item H — the zoom furniture stands lighter at phone width", () => {
+test("online-perf: item H — the zoom furniture stands lighter at phone width (the chip's face made opaque by the Label Discipline law, Dec 3, 2026)", () => {
   const adapter = fs.readFileSync(
     path.join(root, "docs/assets/css/sphere-day-world-adapter.css"),
     "utf8"
   );
   assert.ok(adapter.includes("The Uncovered Sphere law"),
     "the adapter sheet carries the law's own section");
-  assert.ok(adapter.includes("background: rgba(12, 8, 5, 0.62)"),
-    "the orientation chip stands translucent at phone width");
+  assert.ok(adapter.includes("background: rgb(12, 8, 5)"),
+    "the orientation chip stands opaque at phone width — the Label Discipline build (Dec 3, 2026) superseded this pin's translucent face (rgba(12, 8, 5, 0.62)): a standing card is opaque, the ghosting Aaron named; the furniture's lighter footprint below stands unmoved");
   assert.ok(adapter.includes("max-height: 26dvh"),
     "the inspector's cap drops from 38dvh to 26dvh at phone width");
   const sheet = fs.readFileSync(

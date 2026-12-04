@@ -1707,6 +1707,35 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesStageFit = changed.has(
     "tests/sphere-stage-phone-fit.test.js"
   );
+  /*
+   * Label Discipline declaration (Dec 3, 2026 — Aaron's verdict
+   * over his own screenshots of the Sphere's day zoom: "There
+   * is confliction in the labeling and how the labeling acts
+   * is not very good"). One law for every label on the stage:
+   * exactly one day card stands at a time and cards are opaque;
+   * chips, markers, and the rim name tags yield rather than
+   * overlap; the script band quiets at the day stop. In the
+   * renderer this touches presentation only — the name-tag
+   * yield in the keep-whole pass (a tag whose screen box would
+   * overlap a higher tag's rests for that frame; no anchor,
+   * geometry, or label content moves) and the script band's
+   * light inside the day boundary (opacity and emissive only;
+   * its texture and inscription are untouched). In the sphere
+   * stylesheet it is one line: the semantic label's face made
+   * opaque. The build's other files live outside the protected
+   * directories (the Day World adapter and its sheet, carrying
+   * the one-card seat and the chip's opaque face). The
+   * declaration is carried by the build's own suite,
+   * tests/sphere-label-discipline.test.js. Every other
+   * protected path still fails this test loudly.
+   */
+  const labelDisciplineDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-renderer-3d.js",
+    "docs/assets/css/living-time-sphere.css"
+  ]);
+  const carriesLabelDiscipline = changed.has(
+    "tests/sphere-label-discipline.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1750,7 +1779,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesTap && tapDeclaredProtected.has(file)) ||
         (carriesMidnightDefault && midnightDefaultDeclaredProtected.has(file)) ||
         (carriesDayPlus && dayPlusDeclaredProtected.has(file)) ||
-        (carriesStageFit && stageFitDeclaredProtected.has(file)),
+        (carriesStageFit && stageFitDeclaredProtected.has(file)) ||
+        (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

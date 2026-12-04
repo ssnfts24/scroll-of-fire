@@ -48,8 +48,8 @@ test("the protected stylesheet is byte-unchanged by this pass", () => {
   const hash = crypto.createHash("sha256").update(bytes).digest("hex");
   assert.equal(
     hash,
-    "a4d2f19f96f4f9bf5b06f3ea874da1c90610eb7d7771aac11bdbf52a09343126",
-    "living-time-sphere.css as it stands since the Equation build's named declaration (Dec 3, 2026: the ≤620px Moon-pill ellipsis cap removed, nothing else); the polish is dressed in the unprotected sheets"
+    "406aac1fc9c0419ce133c4aa5ede3c47f371db4dc50f2ead7393f91589956d50",
+    "living-time-sphere.css as it stands since the Label Discipline build's named declaration (Dec 3, 2026: the semantic labels' face made solid rgb(5, 12, 20), was rgba(5, 12, 20, .88) — a standing card is opaque, the ghosting Aaron named; the Day-Plus build's live-today card rules stand in the sheet beside it; it follows the Equation build's declaration (the ≤620px Moon-pill ellipsis cap removed, nothing else); the polish is dressed in the unprotected sheets"
   );
 });
 
@@ -111,7 +111,7 @@ test("the Hearth's held light is polished, not redesigned", () => {
 
 test("the day card and the dock are polished over their standing bases", () => {
   const adapter = read("docs/assets/css/sphere-day-world-adapter.css");
-  assert.ok(adapter.includes("background: rgba(12, 8, 5, 0.62)"), "the pinned phone-width translucent base stands");
+  assert.ok(adapter.includes("background: rgb(12, 8, 5)"), "the day card's base stands opaque — the Label Discipline build (Dec 3, 2026) superseded the pinned phone-width translucent base (rgba(12, 8, 5, 0.62)): a standing card is opaque, the ghosting Aaron named");
   assert.ok(adapter.includes("the day card's light"), "the card's polish section stands");
   const app = read("docs/assets/css/living-time-sphere-app.css");
   assert.ok(app.includes("the dock's light"), "the dock's polish section stands");

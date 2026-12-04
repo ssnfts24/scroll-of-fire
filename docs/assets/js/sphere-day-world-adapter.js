@@ -1822,13 +1822,59 @@
    *   card's own close control, and it is not re-folded for
    *   that selection.
    */
+  /*
+   * The fold style is composed, never written piecemeal: it
+   * carries one rule per folded card, and every fold change
+   * rewrites the whole set, so no stale rule can outlive the
+   * state that raised it.
+   */
+  function writeFoldStyle(dom) {
+    if (!dom.foldStyle) return;
+    const rules = [];
+    if (state.foldedStrata) {
+      rules.push(
+        `.sphere-semantic-label[data-semantic-id="strata-year-${state.foldedStrata.year}"]{display:none!important}`
+      );
+    }
+    if (state.foldSelectedDayCard) {
+      rules.push(
+        `.sphere-semantic-label[data-semantic-id="selected-day"]{display:none!important}`
+      );
+    }
+    dom.foldStyle.textContent = rules.join("\n");
+  }
+
   function clearStrataFold(dom) {
-    if (dom.foldStyle) dom.foldStyle.textContent = "";
-    if (dom.chipYear) dom.chipYear.hidden = true;
     state.foldedStrata = null;
+    state.foldSelectedDayCard = false;
+    if (dom.chipYear) dom.chipYear.hidden = true;
+    writeFoldStyle(dom);
+  }
+
+  /* The strata fold alone releases; the seat law below keeps
+   * its own rule standing while the chip stands. */
+  function clearStrataOnly(dom) {
+    state.foldedStrata = null;
+    if (dom.chipYear) dom.chipYear.hidden = true;
+    writeFoldStyle(dom);
   }
 
   function foldDayPresentation(dom) {
+    /*
+     * One card seat (label discipline, Dec 3, 2026 — Aaron, over
+     * his screenshots of two day cards standing at once and
+     * reading through each other: "There is confliction in the
+     * labeling"). While the chip stands at a day stage it is the
+     * day's one card: the label manager's own selected-day card
+     * folds for exactly as long as the chip stands, by the same
+     * fold road as the strata card below. Every road into the
+     * chip (a tapped day, the steppers, Today, the other-years
+     * line) runs through updateChip into this fold, so no
+     * sequence of taps can stack the two; when the chip rests,
+     * clearStrataFold releases both folds and the selected-day
+     * card may stand alone again at the wider stops.
+     */
+    state.foldSelectedDayCard = true;
     const panel = document.getElementById("sphere-day-zoom-panel");
     let panelVisible = false;
     if (panel) {
@@ -1844,23 +1890,20 @@
     const patternDay = state.selection?.patternDay;
     if (!Number.isInteger(year) || !Number.isInteger(patternDay)
       || state.strataFoldDismissedFor === `${year}:${patternDay}`) {
-      clearStrataFold(dom);
+      clearStrataOnly(dom);
       return;
     }
     const card = document.querySelector(
       `.sphere-semantic-label[data-semantic-id="strata-year-${year}"]`
     );
     if (!card) {
-      clearStrataFold(dom);
+      clearStrataOnly(dom);
       return;
     }
     state.foldedStrata = { year, patternDay, card };
     dom.chipYearText.textContent = `Pattern Day ${patternDay} · the same day in ${year}`;
     dom.chipYear.hidden = false;
-    if (dom.foldStyle) {
-      dom.foldStyle.textContent =
-        `.sphere-semantic-label[data-semantic-id="strata-year-${year}"]{display:none!important}`;
-    }
+    writeFoldStyle(dom);
   }
 
   function updateChip() {
@@ -1875,6 +1918,13 @@
       && (stage === "approach" || stage === "living" || stage === "immersive"
         || stage === "years" || noticeLive);
     dom.chip.hidden = !show;
+    if (show && state.inspector && state.inspector.mode !== "closed") {
+      // One card seat: while the inspector stands, a chip update
+      // (a stepped day, a changed record) never re-seats the chip
+      // under it; the fold releases only at closeInspector.
+      state.chipFoldedForInspector = true;
+      dom.chip.hidden = true;
+    }
     if (!show) {
       dom.chipTitle.hidden = false;
       // Each standing starts at rest: the fuller text never
@@ -1956,9 +2006,29 @@
       : "The lived year stands lit. The road ahead is the calendar, unrecorded.";
   }
 
+  /*
+   * One card seat, the inspector's half (label discipline,
+   * Dec 3, 2026): the inspector is a card standing over the
+   * stage's own ground, so while it stands the chip folds —
+   * opening one dismisses the other, by the same act. Closing
+   * the inspector restores the chip through its own update,
+   * which re-seats it by the standing law of the moment.
+   */
+  function showInspector(dom) {
+    dom.inspector.hidden = false;
+    if (!dom.chip.hidden) {
+      state.chipFoldedForInspector = true;
+      dom.chip.hidden = true;
+    }
+  }
+
   function closeInspector() {
     state.inspector = { mode: "closed", itemId: null, cluster: null, confirmRemoveUntil: 0 };
     if (state.dom) state.dom.inspector.hidden = true;
+    if (state.chipFoldedForInspector) {
+      state.chipFoldedForInspector = false;
+      updateChip();
+    }
   }
 
   function openDayInspector() {
@@ -1992,7 +2062,7 @@
       });
       dom.actions.appendChild(schedule);
     }
-    dom.inspector.hidden = false;
+    showInspector(dom);
   }
 
   function openClusterInspector(clusterKind, ids) {
@@ -2011,7 +2081,7 @@
       dom.list.appendChild(row);
     }
     dom.actions.replaceChildren();
-    dom.inspector.hidden = false;
+    showInspector(dom);
   }
 
   function openRecordInspector(itemId) {
@@ -2055,7 +2125,7 @@
       if (await plannerWrite("remove", item)) closeInspector();
     });
     dom.actions.appendChild(remove);
-    dom.inspector.hidden = false;
+    showInspector(dom);
   }
 
   /* ── Travel inside the world ── */

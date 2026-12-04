@@ -34,9 +34,12 @@
   padding: 0.45rem 0.6rem;
   border: 1px solid rgba(218, 164, 91, 0.38);
   border-radius: 12px;
-  background: rgba(12, 8, 5, 0.82);
+  /* Label discipline (Dec 3, 2026): a standing card is opaque.
+     The old 0.82 face (0.62 at phone width) let the stage read
+     through the card — Aaron's ghosted second telling. The face
+     is solid now; nothing renders behind a standing card. */
+  background: rgb(12, 8, 5);
   color: #f2ead8;
-  backdrop-filter: blur(6px);
   pointer-events: none;
 }
 
@@ -207,7 +210,7 @@
   padding: 0.7rem 0.9rem calc(0.8rem + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(218, 164, 91, 0.45);
   border-radius: 16px 16px 0 0;
-  background: rgba(16, 11, 6, 0.97);
+  background: rgb(16, 11, 6);
   color: #f2ead8;
   box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.45);
 }
@@ -496,7 +499,7 @@ body.sphere-app .dw-door-row {
   padding: 0.7rem 0.9rem calc(0.8rem + env(safe-area-inset-bottom));
   border-top: 1px solid rgba(218, 164, 91, 0.45);
   border-radius: 16px 16px 0 0;
-  background: rgba(16, 11, 6, 0.97);
+  background: rgb(16, 11, 6);
   color: #f2ead8;
   box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.45);
 }
@@ -620,7 +623,7 @@ body.sphere-app .dw-door-row {
     max-width: min(15.5rem, calc(100% - 7.5rem));
     padding: 0.3rem 0.5rem;
     gap: 0.3rem;
-    background: rgba(12, 8, 5, 0.62);
+    background: rgb(12, 8, 5);
   }
 
   .dw-chip:not([data-dw-expanded="true"]) .dw-chip-crumb {
@@ -647,7 +650,7 @@ body.sphere-app .dw-door-row {
 
   .dw-inspector {
     max-height: 26dvh;
-    background: rgba(16, 11, 6, 0.94);
+    background: rgb(16, 11, 6);
   }
 }
 
