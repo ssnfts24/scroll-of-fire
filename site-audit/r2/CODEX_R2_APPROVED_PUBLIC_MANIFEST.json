@@ -700,6 +700,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/sphere-weather.css",
+      "sha256": "1d679ff945cbe8f704e9cf58d8db6380a7d9676140fea3d75911be82d8fbdd4d",
+      "publicUrl": "https://codexofreality.org/assets/css/sphere-weather.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/story-layer.css",
       "sha256": "0220059e6ae5b90190619e95e38e1d5e0766e6c0cc87859f1569c018623fa091",
       "publicUrl": "https://codexofreality.org/assets/css/story-layer.css",
@@ -4109,7 +4115,7 @@
     },
     {
       "path": "docs/assets/js/sphere-companion-layer.js",
-      "sha256": "481ec5bf7ca12bcaf2d7dfc7a9014f565dce283d3ef13a20713b4363c823ea15",
+      "sha256": "22782d2e74c763ffcd5230108ae2e78a0123ddcce15aa7abff4f5e78fa22dbd0",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-companion-layer.js",
       "status": "operational"
     },
@@ -4307,7 +4313,7 @@
     },
     {
       "path": "docs/assets/js/sphere-spark.js",
-      "sha256": "f823ad537e7534e4914c0d585012cdd29f9e9c76e5ab346270100e3882ec787d",
+      "sha256": "186882728d24fa7eaf40840029ff39f1b6ed535fff38a8e9980a28dd8517996f",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-spark.js",
       "status": "operational"
     },
@@ -4321,6 +4327,12 @@
       "path": "docs/assets/js/sphere-test-layers.js",
       "sha256": "610ff2dc51d75f96b38b1a0f121e51ec04fa3fca9dc8fb74016aef48086f1e01",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-test-layers.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/sphere-weather.js",
+      "sha256": "81203791ad22347ca98c13c3ae4ddbbb17072f0b4794b899add216bfdd34ebd8",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-weather.js",
       "status": "operational"
     },
     {
