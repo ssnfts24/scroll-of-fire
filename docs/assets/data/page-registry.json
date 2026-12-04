@@ -28,14 +28,14 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 218,
+    "pages": 219,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
       "Research": 49,
       "Living": 10,
       "Spark": 5,
-      "Play": 2,
+      "Play": 3,
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
@@ -265,7 +265,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:169baf300fb5",
+      "content_version": "sha256:cae714a1dbbc",
       "maintenance_status": "active"
     },
     {
@@ -636,6 +636,7 @@
         "micro.html",
         "moons.html",
         "one-word.html",
+        "pattern-breaker.html",
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
@@ -687,7 +688,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:acccff9266a8",
+      "content_version": "sha256:55c5d49f3c66",
       "maintenance_status": "active"
     },
     {
@@ -1710,7 +1711,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a8208b41f587",
+      "content_version": "sha256:0e499d975107",
       "maintenance_status": "r17-protected-terms"
     },
     {
@@ -1948,6 +1949,37 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:b72904a14130",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "pattern-breaker",
+      "path": "pattern-breaker.html",
+      "title": "Pattern Breaker — the Daily Puzzle · Scroll of Fire",
+      "description": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain — about two minutes, kept on your device only.",
+      "primary_domain": "Play",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/pattern-breaker.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:405d071f8f08",
       "maintenance_status": "active"
     },
     {

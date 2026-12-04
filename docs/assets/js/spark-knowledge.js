@@ -386,6 +386,12 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "pattern-breaker.html",
+   "name": "Pattern Breaker — the Daily Puzzle",
+   "about": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself.",
+   "domain": "Play"
+  },
+  {
    "path": "practices.html",
    "name": "the Practices",
    "about": "Short exercises for breath, attention, seeing, memory, and intention.",

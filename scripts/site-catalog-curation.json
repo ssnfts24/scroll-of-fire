@@ -347,6 +347,21 @@
       "featured": true
     },
     {
+      "id": "pattern-breaker",
+      "title": "Pattern Breaker — the Daily Puzzle",
+      "description": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain — about two minutes, kept on your device only.",
+      "area": "living-time",
+      "category": "Practice",
+      "resourceType": "page",
+      "status": "live",
+      "path": "pattern-breaker.html",
+      "related": [
+        "living-time-sphere",
+        "moons"
+      ],
+      "featured": false
+    },
+    {
       "id": "alignment-ledger",
       "title": "Alignment Ledger",
       "description": "Year-by-year record of moving astronomical gates against the fixed Pattern Calendar.",

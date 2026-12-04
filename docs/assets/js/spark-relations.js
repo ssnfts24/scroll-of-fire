@@ -221,8 +221,8 @@
           "label": "13 Moons Rollout Whitepaper"
         },
         {
-          "href": "codex-white-paper.html",
-          "label": "The Codex of Reality and the Living Sphere — A White Paper"
+          "href": "pattern-breaker.html",
+          "label": "Pattern Breaker — the Daily Puzzle"
         }
       ],
       "search.html": [

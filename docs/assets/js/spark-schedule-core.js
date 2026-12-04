@@ -313,11 +313,40 @@
     if (!raw || !ctx || !ctx.todayCivil) return null;
     const lower = raw.toLowerCase();
 
+    // The year plan comes off in one act, named as itself
+    // (Dec 3, 2026): "take the year plan off" is not an
+    // unschedule of a titled thing, so it is read before the
+    // generative branch can hear "plan" and answer wrongly.
+    if (/\b(take|remove|clear|undo|strip)\b[^.]*\byear plan\b/i.test(raw)
+      || /\byear plan\b[^.]*\b(off|down|out)\b/i.test(raw)) {
+      return { kind: "removeSpanPlan", scope: "year" };
+    }
+
+    // The learned ways are the keeper's to inspect by word.
+    if (/^(what have you (learned|learnt)|what do you know about my ways|show me what you('ve| have) learned|what are my learned ways)\b/i.test(raw)) {
+      return { kind: "learned" };
+    }
+
     // Generative: "make me a schedule", "plan my day", "a quiet day".
     if (/\b(make|build|create|give|plan)\b[^.]*\b(schedule|day|week)\b/i.test(raw)
       || /\brandom\s+schedule\b/i.test(raw)
       || /\bschedule\s+my\s+(day|week)\b/i.test(raw)) {
       const keyword = KEYWORDS.find((k) => lower.includes(k)) || null;
+      // Scope, read on a fresh ask too (Dec 3, 2026): "for the
+      // whole year", "every day", "all around the sphere" name
+      // the year; "the whole Moon" names one Moon. Before this,
+      // the scope words were never read and every generative
+      // ask silently shrank to one day.
+      if (/\bwhole year\b|\bfull year\b|\bevery day\b|\ball around the sphere\b|\bfor the year\b/i.test(raw)) {
+        return { kind: "generateYear", keyword };
+      }
+      if (/\bwhole moon\b|\bthis moon\b|\bfor the moon\b|\bfor\s+moon\b|\bmoon\s+\d{1,2}\b/i.test(raw)) {
+        const mm = /\bmoon\s+(\d{1,2})\b/i.exec(raw);
+        return { kind: "generateMoon", keyword, moon: mm ? Number(mm[1]) : null };
+      }
+      if (/\bthis week\b|\bfor the week\b|\bwhole week\b|\bfull week\b/i.test(raw)) {
+        return { kind: "generateWeek", keyword };
+      }
       const dayHit = parseDayPhrase(raw, ctx);
       if (dayHit && dayHit.invalid) return { kind: "invalid", message: dayHit.invalid };
       return {
@@ -607,6 +636,479 @@
     return { items, starter, mode: o.mode || "random", keyword: o.keyword || null, stamp: o.stamp || null };
   }
 
+  /* ── Scope follow-ups: words that act on a standing proposal ──
+   * Dec 3, 2026 (Aaron, from live use): a keeper who is shown a
+   * one-day plan and says "make it for the whole year" is acting
+   * ON that proposal — widening it. The parser below is stateless;
+   * this reader is the panel's way of hearing the follow-up as
+   * what it is. It returns a scope act or null; the panel only
+   * consults it while a generative proposal stands or was the
+   * last thing made, so ordinary talk is never captured by it. */
+
+  function parseScopeFollowUp(text) {
+    const raw = String(text || "").trim().replace(/^please\s+/i, "");
+    if (!raw) return null;
+    // A question about a span is not an act on a proposal:
+    // "tell me about the moon" must never widen anything.
+    if (/^(tell|what|when|why|how|who|show|explain|describe)\b/i.test(raw)) return null;
+    if (/\bwhole year\b|\bfull year\b|\bfor the year\b|\bevery day of the year\b|\bevery day\b|\ball year\b|\byear round\b|\ball around the sphere\b|\bthe whole sphere\b/i.test(raw)) {
+      return { scope: "year" };
+    }
+    const moonMatch = /\bmoon\s+(\d{1,2})\b/i.exec(raw);
+    if (moonMatch && /\b(make|do|for|just|whole|this|the)\b/i.test(raw)) {
+      const moon = Number(moonMatch[1]);
+      return moon >= 1 && moon <= 13 ? { scope: "moon", moon } : { scope: "moon", moon: null };
+    }
+    if (/\bwhole moon\b|\bthis moon\b|\bthe moon\b|\bjust (?:this |the )?moon\b/i.test(raw)) {
+      return { scope: "moon", moon: null };
+    }
+    if (/\bwhole week\b|\bthis week\b|\bjust (?:this |the )?week\b/i.test(raw)) {
+      return { scope: "week" };
+    }
+    if (/\bjust (?:the |one |a )?day\b|\bone day\b|\ba single day\b|\bback to (?:the |one )?day\b/i.test(raw)) {
+      return { scope: "day" };
+    }
+    if (/\bdo it anyway\b|\banyway\b|\btry again\b|\bgo on then\b/i.test(raw)
+      || /^(again|do it again)\.?$/i.test(raw)) {
+      return { scope: "again" };
+    }
+    return null;
+  }
+
+  /* ── Corrections: "not Fridays", "never mornings" ─────────────
+   * A correction is a teaching act, not an intent to schedule.
+   * The grammar is kept tight on purpose: a weekday named under
+   * "not/no/keep quiet" teaches heavy work off that weekday; a
+   * part of day named under "never/not/no" closes that part of
+   * day to anything the Spark sets. Anything outside this
+   * grammar is not a correction the core claims to hear. */
+
+  const WEEKDAY_LOOKUP = {};
+  WEEKDAY_NAMES.forEach((name, i) => {
+    WEEKDAY_LOOKUP[name.toLowerCase()] = i;
+    WEEKDAY_LOOKUP[`${name.toLowerCase()}s`] = i;
+  });
+  const SLOT_LOOKUP = { morning: "morning", mornings: "morning", midday: "midday", middays: "midday", afternoon: "afternoon", afternoons: "afternoon", evening: "evening", evenings: "evening" };
+
+  function parseCorrection(text) {
+    const raw = String(text || "").trim().replace(/^please\s+/i, "");
+    if (!raw) return null;
+    let m = /\bkeep\s+(sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?)\s+(quiet|light|free)\b/i.exec(raw);
+    if (m) return { kind: "quietWeekday", weekday: WEEKDAY_LOOKUP[m[1].toLowerCase()], phrase: m[0] };
+    m = /\b(?:not|no|never)\s+(?:any\s+)?(?:heavy\s+work\s+)?(?:on\s+)?(sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?)\b/i.exec(raw);
+    if (m) return { kind: "avoidHeavyWeekday", weekday: WEEKDAY_LOOKUP[m[1].toLowerCase()], phrase: m[0] };
+    m = /\b(?:never|not|no)\s+(?:more\s+)?(?:in\s+the\s+)?(mornings?|middays?|afternoons?|evenings?)\b/i.exec(raw);
+    if (m) return { kind: "avoidSlot", slot: SLOT_LOOKUP[m[1].toLowerCase()], phrase: m[0] };
+    return null;
+  }
+
+  // "Forget the Friday one", "forget that", "strike the morning
+  // one": the one-act correction of the learned record itself.
+  function parseForgetLearned(text) {
+    const raw = String(text || "").trim();
+    if (!/\b(forget|unlearn|strike)\b/i.test(raw)) return null;
+    const wd = /\b(sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?)\b/i.exec(raw);
+    if (wd) return { weekday: WEEKDAY_LOOKUP[wd[1].toLowerCase()] };
+    const sl = /\b(mornings?|middays?|afternoons?|evenings?)\b/i.exec(raw);
+    if (sl) return { slot: SLOT_LOOKUP[sl[1].toLowerCase()] };
+    if (/\b(that|it|this)\b/i.test(raw) || /\bforget\b/i.test(raw)) return { last: true };
+    return null;
+  }
+
+  /* ── The learned ways — slice 1 (Dec 3, 2026) ─────────────────
+   * Patterns drawn ONLY from the keeper's real acts and plain
+   * corrections, each carrying its evidence in plain words. The
+   * store itself lives on the keeper's device (the panel owns
+   * it); everything here is a pure function over the store's
+   * shape: { version, entries: [], acts: [] }. An entry:
+   * { id, kind, weekday?, slot?, category?, label, evidence,
+   *   source: "correction" | "acts", count, active, updatedCivil }
+   * Learning informs proposals; it never writes on its own. */
+
+  function emptyLearnedWays() {
+    return { version: 1, entries: [], acts: [] };
+  }
+  function learnedIdFor(c) {
+    return `${c.kind}:${c.weekday != null ? c.weekday : c.slot != null ? c.slot : c.category || ""}`;
+  }
+  function learnedLabelFor(c) {
+    if (c.kind === "avoidHeavyWeekday") return `Heavy work stays off ${WEEKDAY_NAMES[c.weekday]}s`;
+    if (c.kind === "quietWeekday") return `${WEEKDAY_NAMES[c.weekday]}s are kept quiet`;
+    if (c.kind === "avoidSlot") return `Nothing is set in the ${c.slot}`;
+    if (c.kind === "offerLessCategory") return `Fewer ${c.category} pieces are offered`;
+    return "A learned way";
+  }
+
+  // A correction lands at once. Repeating one strengthens the
+  // same entry rather than stacking copies of it.
+  function learnCorrection(ways, correction, civilDate) {
+    const w = ways && Array.isArray(ways.entries) ? ways : emptyLearnedWays();
+    const id = learnedIdFor(correction);
+    const existing = w.entries.find((e) => e.id === id);
+    if (existing) {
+      existing.active = true;
+      existing.count = (existing.count || 1) + 1;
+      existing.updatedCivil = civilDate || existing.updatedCivil || null;
+      return { ways: w, entry: existing, changed: false };
+    }
+    const entry = {
+      id,
+      kind: correction.kind,
+      weekday: correction.weekday != null ? correction.weekday : undefined,
+      slot: correction.slot || undefined,
+      category: correction.category || undefined,
+      label: learnedLabelFor(correction),
+      evidence: `You told me plainly — “${correction.phrase}”${civilDate ? `, on ${civilWords(civilDate)}` : ""}.`,
+      source: "correction",
+      count: 1,
+      active: true,
+      updatedCivil: civilDate || null,
+    };
+    w.entries.push(entry);
+    return { ways: w, entry, changed: true };
+  }
+
+  // One act of the keeper's, remembered so patterns can be
+  // derived from what they DO, not only what they say.
+  function recordAct(ways, act) {
+    const w = ways && Array.isArray(ways.entries) ? ways : emptyLearnedWays();
+    if (!Array.isArray(w.acts)) w.acts = [];
+    w.acts.push({ ...act });
+    if (w.acts.length > 300) w.acts = w.acts.slice(-300);
+    return w;
+  }
+
+  const COUNT_WORDS = ["no", "once", "twice", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  function countWord(n) { return COUNT_WORDS[n] || String(n); }
+  function timesWord(n) { return n === 1 ? "once" : n === 2 ? "twice" : `${countWord(n)} times`; }
+
+  // Derivation: a pattern becomes a learned way only at three
+  // like acts, and its evidence says the count out loud. What is
+  // derived is announced by the panel at the moment it lands —
+  // never applied in silence.
+  function deriveLearned(ways) {
+    const w = ways && Array.isArray(ways.entries) ? ways : emptyLearnedWays();
+    const added = [];
+    const acts = Array.isArray(w.acts) ? w.acts : [];
+    const has = (kind, key, value) => w.entries.some((e) => e.active && e.kind === kind && e[key] === value);
+    const movedOff = {};
+    const removedCat = {};
+    for (const act of acts) {
+      if (act.type === "moved" && act.fromWeekday != null) {
+        movedOff[act.fromWeekday] = (movedOff[act.fromWeekday] || 0) + 1;
+      }
+      if (act.type === "removed" && act.category) {
+        removedCat[act.category] = (removedCat[act.category] || 0) + 1;
+      }
+    }
+    for (const [wd, count] of Object.entries(movedOff)) {
+      const weekday = Number(wd);
+      if (count >= 3 && !has("avoidHeavyWeekday", "weekday", weekday) && !has("quietWeekday", "weekday", weekday)) {
+        const entry = {
+          id: learnedIdFor({ kind: "avoidHeavyWeekday", weekday }),
+          kind: "avoidHeavyWeekday", weekday,
+          label: learnedLabelFor({ kind: "avoidHeavyWeekday", weekday }),
+          evidence: `You moved things off ${WEEKDAY_NAMES[weekday]}s ${timesWord(count)} in your record.`,
+          source: "acts", count, active: true, updatedCivil: null,
+        };
+        w.entries.push(entry);
+        added.push(entry);
+      }
+    }
+    for (const [category, count] of Object.entries(removedCat)) {
+      if (count >= 3 && !has("offerLessCategory", "category", category)) {
+        const entry = {
+          id: learnedIdFor({ kind: "offerLessCategory", category }),
+          kind: "offerLessCategory", category,
+          label: learnedLabelFor({ kind: "offerLessCategory", category }),
+          evidence: `You took ${category} pieces off ${timesWord(count)} after I set them.`,
+          source: "acts", count, active: true, updatedCivil: null,
+        };
+        w.entries.push(entry);
+        added.push(entry);
+      }
+    }
+    return { ways: w, added };
+  }
+
+  // Strike entries matching a selector ({ weekday } | { slot } |
+  // { last: true }). Struck entries stay in the record, marked —
+  // the keeper can see what was unlearned and when.
+  function strikeLearned(ways, selector) {
+    const w = ways && Array.isArray(ways.entries) ? ways : emptyLearnedWays();
+    const struck = [];
+    const matches = (e) => {
+      if (!e.active) return false;
+      if (selector.weekday != null) return e.weekday === selector.weekday;
+      if (selector.slot) return e.slot === selector.slot;
+      return false;
+    };
+    if (selector.last && !selector.weekday && !selector.slot) {
+      const active = w.entries.filter((e) => e.active);
+      const last = active[active.length - 1];
+      if (last) { last.active = false; struck.push(last); }
+      return { ways: w, struck };
+    }
+    for (const e of w.entries) {
+      if (matches(e)) { e.active = false; struck.push(e); }
+    }
+    return { ways: w, struck };
+  }
+
+  // The constraints a generator must honour, drawn from the
+  // active entries — and the entries themselves, so a proposal
+  // can NAME what it honoured.
+  function constraintsFromWays(ways) {
+    const out = { heavyFreeWeekdays: [], quietWeekdays: [], freeSlots: [], lessCategories: [], honoured: [] };
+    const entries = ways && Array.isArray(ways.entries) ? ways.entries.filter((e) => e.active) : [];
+    for (const e of entries) {
+      if (e.kind === "avoidHeavyWeekday") out.heavyFreeWeekdays.push(e.weekday);
+      else if (e.kind === "quietWeekday") { out.quietWeekdays.push(e.weekday); out.heavyFreeWeekdays.push(e.weekday); }
+      else if (e.kind === "avoidSlot") out.freeSlots.push(e.slot);
+      else if (e.kind === "offerLessCategory") out.lessCategories.push(e.category);
+      else continue;
+      out.honoured.push(e);
+    }
+    return out;
+  }
+
+  function learnedLines(ways) {
+    const entries = ways && Array.isArray(ways.entries) ? ways.entries.filter((e) => e.active) : [];
+    return entries.map((e) => `${e.label} — ${e.evidence}`);
+  }
+
+  /* ── Span generation: a Moon, a week, or the whole year ───────
+   * The year plan is the one-day generator's discipline at the
+   * year's scale: every piece carries its source (record /
+   * keyword / farm / lot), the randomness is seeded and declared,
+   * garden pieces ride the farm record's real windows (passed in
+   * as facts — this core holds no planting facts of its own),
+   * the seventh day of each Moon is kept quiet, and the days
+   * outside the count (the Day Out of Time, the Deep Time Day)
+   * are left open by the calendar's own rule: the plan writes
+   * nothing on them.
+   *
+   * facts: as generateSchedule, plus nothing.
+   * opts:  { days: [stamp], rng, keyword,
+   *          farmDays: { civilDate: { opens: [], openNow: [] } },
+   *          constraints: constraintsFromWays(...) | null,
+   *          titles, usualDaypart }
+   * farm window entries carry the farm panel's shape:
+   * { crop, cropId, kind, kindLabel, start, end } with kind in
+   * indoor | transplant | sow | fall. */
+
+  const MOON_LEANS = ["garden", "quiet", "deep work", "family"];
+  const HEAVY_LOT_TITLES = new Set(["Tend the garden for a spell"]);
+
+  function farmItemTitle(open) {
+    switch (open.kind) {
+      case "indoor": return `Start ${open.crop} indoors`;
+      case "transplant": return `${open.crop} goes out`;
+      case "sow": return `Direct sow the ${open.crop}`;
+      case "fall": return `Fall sowing of ${open.crop}`;
+      default: return `${open.crop} — ${open.kindLabel || "its window"}`;
+    }
+  }
+  function itemIsHeavy(item) {
+    if (!item) return false;
+    if (item.source === "farm") return true;
+    if (item.source === "keyword" && (item.keyword === "garden" || item.keyword === "deep work")) return true;
+    return HEAVY_LOT_TITLES.has(item.title);
+  }
+
+  function generateSpanSchedule(facts, opts) {
+    const f = facts || {};
+    const o = opts || {};
+    const days = Array.isArray(o.days) ? o.days : [];
+    const rng = typeof o.rng === "function" ? o.rng : rngFrom("span");
+    const titles = Array.isArray(f.titles) ? f.titles.filter(Boolean) : [];
+    const constraints = o.constraints || { heavyFreeWeekdays: [], quietWeekdays: [], freeSlots: [], lessCategories: [] };
+    const freeSlots = new Set(constraints.freeSlots || []);
+    const heavyFree = new Set([...(constraints.heavyFreeWeekdays || []), ...(constraints.quietWeekdays || [])]);
+    const quietWeekdays = new Set(constraints.quietWeekdays || []);
+    const lessCategories = new Set(constraints.lessCategories || []);
+    const farmDays = o.farmDays || {};
+    const thinRecord = (Number(f.planCount) || 0) < 3 && (Number(f.practiceDays) || 0) < 3;
+
+    const bySource = { record: 0, keyword: 0, farm: 0, lot: 0 };
+    let itemCount = 0;
+    let quietDays = 0;
+    let farmPlaced = 0;
+    let farmMissed = 0;
+
+    // Farm windows pending placement, keyed crop+kind: a window
+    // is placed on the first day it stands open that is not a
+    // heavy-free day — the window is a fact, the keeper's quiet
+    // day is a law, and the two are reconciled by waiting, never
+    // by planting out of season or forcing the quiet day.
+    const pendingFarm = new Map();
+    const farmKey = (e) => `${e.cropId || e.crop}:${e.kind}`;
+
+    const outDays = [];
+    for (const stamp of days) {
+      if (!stamp || stamp.outsideDay) {
+        outDays.push({ stamp, items: [], outside: true });
+        continue;
+      }
+      const civil = stamp.civilDate;
+      const weekday = weekdayOf(civil);
+      const isHeavyFree = heavyFree.has(weekday);
+      const isQuietDay = stamp.day % 7 === 0 || quietWeekdays.has(weekday);
+      if (isQuietDay) quietDays += 1;
+
+      const farmToday = farmDays[civil] || {};
+      for (const e of farmToday.openNow || []) {
+        const key = farmKey(e);
+        if (!pendingFarm.has(key)) pendingFarm.set(key, { entry: e, end: e.end || civil });
+        else pendingFarm.get(key).end = e.end || pendingFarm.get(key).end;
+      }
+
+      const items = [];
+      const usedTitles = new Set();
+      const usedSlots = new Set();
+      const push = (poolItem, source, sourceLine, keyword) => {
+        if (!poolItem || usedTitles.has(poolItem.title) || items.length >= 3) return false;
+        let slot = poolItem.slot || "midday";
+        if (freeSlots.has(slot)) {
+          slot = SLOT_ORDER.find((s) => !freeSlots.has(s) && !usedSlots.has(s))
+            || SLOT_ORDER.find((s) => !freeSlots.has(s));
+          if (!slot) return false;
+        }
+        let time = SLOT_TIMES[slot] || "12:00";
+        if (usedSlots.has(slot)) {
+          const bumped = Number(time.slice(0, 2)) + 1;
+          time = `${String(Math.min(bumped, 23)).padStart(2, "0")}:${time.slice(3)}`;
+        }
+        usedTitles.add(poolItem.title);
+        usedSlots.add(slot);
+        const item = {
+          title: poolItem.title, slot, time, source, sourceLine,
+          why: poolItem.why || "", keyword: keyword || null, heavy: false,
+        };
+        item.heavy = itemIsHeavy(item);
+        items.push(item);
+        bySource[source] = (bySource[source] || 0) + 1;
+        itemCount += 1;
+        return true;
+      };
+
+      // The Moon's turning stands on its first day, quietly.
+      if (stamp.day === 1) {
+        push({ title: `Witness the turning of Moon ${stamp.moon}`, slot: "morning", why: "A Moon's first day is a hinge; standing on it knowingly keeps the count honest." },
+          "keyword", "from the quiet practices — the Moon turns today", "quiet");
+      }
+
+      if (isQuietDay) {
+        // The seventh day (and any weekday the keeper keeps
+        // quiet) holds rest and the closing of the day — nothing
+        // heavy, nothing owed.
+        const restPool = KEYWORD_POOLS.rest.slice();
+        const restItem = restPool[Math.floor(rng() * restPool.length) % restPool.length];
+        push(restItem, "keyword", "from the rest practices — this day is kept quiet", "rest");
+        push(ACTIVITY_POOL.find((a) => a.title === "Close the day with the Spark"),
+          "lot", "by lot — honest randomness, declared");
+      } else {
+        // A farm window, when one stands open and due.
+        if (!isHeavyFree && pendingFarm.size) {
+          const due = [...pendingFarm.values()]
+            .sort((a, b) => (a.end < b.end ? -1 : 1))[0];
+          if (due && push({ title: farmItemTitle(due.entry), slot: "morning", why: "The window is the county's own record, not a guess — the work rides the day it opens." },
+            "farm", `from the farm record — the ${due.entry.kindLabel} window for ${due.entry.crop} stands open`)) {
+            pendingFarm.delete(farmKey(due.entry));
+            farmPlaced += 1;
+          }
+        }
+        // The Moon's lean — or the keeper's named word over it.
+        const lean = o.keyword || MOON_LEANS[(stamp.moon - 1) % MOON_LEANS.length];
+        const leanIsHeavy = lean === "garden" || lean === "deep work";
+        const effectiveLean = isHeavyFree && leanIsHeavy ? "quiet" : lean;
+        const leanSkipped = lessCategories.has("practice") && stamp.day % 2 === 0;
+        if (!leanSkipped && KEYWORD_POOLS[effectiveLean]) {
+          const pool = KEYWORD_POOLS[effectiveLean].filter((p) => !usedTitles.has(p.title));
+          if (pool.length) {
+            const item = pool[Math.floor(rng() * pool.length) % pool.length];
+            push(item, "keyword", `from the ${effectiveLean} practices — Moon ${stamp.moon}'s lean`, effectiveLean);
+          }
+        }
+        // The keeper's own pattern, offered back now and then.
+        if (titles.length && rng() < (lessCategories.has("task") ? 0.15 : 0.3)) {
+          const title = titles[Math.floor(rng() * titles.length) % titles.length];
+          const slot = SLOT_ORDER.includes(f.usualDaypart) ? f.usualDaypart
+            : f.usualDaypart === "dawn" ? "morning" : f.usualDaypart === "dusk" ? "evening" : "morning";
+          push({ title, slot, why: "It stands in your record already — your own pattern, offered back to you." },
+            "record", "from your record");
+        }
+        // Honest randomness fills what remains, to two or three.
+        const target = 2 + (rng() < 0.5 ? 1 : 0);
+        while (items.length < target) {
+          const pool = ACTIVITY_POOL.filter((a) => !usedTitles.has(a.title)
+            && !(isHeavyFree && HEAVY_LOT_TITLES.has(a.title)));
+          if (!pool.length) break;
+          const item = pool[Math.floor(rng() * pool.length) % pool.length];
+          if (!push(item, "lot", "by lot — honest randomness, declared")) break;
+        }
+      }
+      items.sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
+      outDays.push({ stamp, items, outside: false });
+    }
+    // Windows that closed unplaced are counted, never hidden.
+    farmMissed = pendingFarm.size;
+
+    const counted = outDays.filter((d) => !d.outside);
+    const withItems = counted.filter((d) => d.items.length);
+    const sampleIdx = [0, Math.floor(counted.length / 2), counted.length - 1];
+    const samples = [...new Set(sampleIdx)].map((i) => counted[i]).filter((d) => d && d.items.length);
+    return {
+      days: outDays,
+      totals: {
+        countedDays: counted.length,
+        outsideDays: outDays.length - counted.length,
+        daysWithItems: withItems.length,
+        itemCount,
+        bySource,
+        quietDays,
+        farmPlaced,
+        farmMissed,
+        starter: thinRecord,
+      },
+      samples,
+      keyword: o.keyword || null,
+    };
+  }
+
+  /* ── Span plan writes: shapes, tags, and the one-act removal ──
+   * A span plan is written as ordinary planner records carrying
+   * one batch tag, so taking it off is exact: the tagged records
+   * go, and nothing else in the record is touched. */
+
+  function spanPlanTag(anchorYear, scope, moon) {
+    return scope === "moon" ? `spark-span-plan:${anchorYear}:moon-${moon}`
+      : `spark-span-plan:${anchorYear}:${scope}`;
+  }
+  function spanPlanWrites(gen, tag) {
+    const writes = [];
+    for (const day of (gen && gen.days) || []) {
+      for (const item of day.items || []) {
+        writes.push({
+          title: item.title,
+          category: item.source === "record" || item.source === "farm" ? "task" : "practice",
+          date: day.stamp.civilDate,
+          time: item.time,
+          allDay: false,
+          notes: `Proposed by your Spark as one plan and set on your yes (${item.sourceLine}).${item.why ? ` ${item.why}` : ""} [${tag}]`,
+          tags: ["spark-span-plan", tag],
+        });
+      }
+    }
+    return writes;
+  }
+  function recordHasSpanTag(record, tag) {
+    return Boolean(record && Array.isArray(record.tags) && record.tags.includes(tag));
+  }
+  function isSpanPlanTag(tag) {
+    return /^spark-span-plan:\d+:(year|week|moon-\d{1,2})$/.test(String(tag || ""));
+  }
+
   /* ── View commands — the Spark's hands on the Sphere ───────── */
 
   const LAYER_WORDS = {
@@ -675,6 +1177,11 @@
     parseScheduleRequest, planLine, planState, buildTimeline,
     markerModel, STATE_PRIORITY,
     KEYWORD_POOLS, ACTIVITY_POOL, rngFrom, generateSchedule,
+    parseScopeFollowUp, parseCorrection, parseForgetLearned,
+    emptyLearnedWays, learnCorrection, recordAct, deriveLearned,
+    strikeLearned, constraintsFromWays, learnedLines,
+    generateSpanSchedule, MOON_LEANS, farmItemTitle, itemIsHeavy,
+    spanPlanTag, spanPlanWrites, recordHasSpanTag, isSpanPlanTag,
     parseShowCommand, LAYER_WORDS,
   };
 });

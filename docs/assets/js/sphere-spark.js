@@ -961,22 +961,32 @@
     /* ── Proposals: nothing is written before the keeper's yes ── */
 
     let pendingProposal = null;
-    function settleProposal(yes) {
+    function settleProposal(yes, how) {
       const pending = pendingProposal;
       if (!pending) return false;
       pendingProposal = null;
-      pending.settle(yes);
+      pending.settle(yes, how);
       return true;
     }
     // opts: { heading, body, confirmLabel, items?: [{label, sub}],
     //         chips?: { label, options: [{label, value}], selected,
     //                  onPick(value) },
-    //         onConfirm(keptItems|null, chipValue), onCancel? }
+    //         onConfirm(keptItems|null, chipValue), onCancel?,
+    //         onSettle?(yes, how), descriptor? }
+    // descriptor names the proposal's family ({family:"generate",
+    // scope}) so follow-up words — a widening, a correction —
+    // can act on the standing card instead of missing it.
     // Chips are the ease pass's one-tap answers inside a card:
     // they adjust the proposal (a time, a day) and never settle
     // it — the yes below stays the only road to a write.
     function propose(opts) {
-      if (pendingProposal) settleProposal(false);
+      // A new proposal supersedes a standing one QUIETLY
+      // (Dec 3, 2026): the keeper who restates or widens an ask
+      // has not declined anything, and must never be answered
+      // with the decline line. "Left unset" is for a real no —
+      // the button, or the keeper's own no-words — and nothing
+      // else.
+      if (pendingProposal) settleProposal(false, { superseded: true });
       const card = document.createElement("div");
       card.className = "sphere-spark-proposal";
       const head = document.createElement("p");
@@ -1063,7 +1073,7 @@
       log.scrollTop = log.scrollHeight;
 
       let settled = false;
-      const settle = (yes) => {
+      const settle = (yes, how) => {
         if (settled) return;
         settled = true;
         if (pendingProposal && pendingProposal.settle === settle) pendingProposal = null;
@@ -1071,15 +1081,19 @@
         noBtn.disabled = true;
         card.classList.add("is-settled");
         card.classList.add(yes ? "is-kept" : "is-passed");
+        if (opts.onSettle) { try { opts.onSettle(yes, how); } catch { /* the settle stands */ } }
         if (yes) {
           const keptItems = opts.items ? opts.items.filter((_, i) => kept[i]) : null;
           Promise.resolve(opts.onConfirm(keptItems, chipValue)).catch(() => {
             reply("Your planner would not take that just now — nothing was written. Tell me again in a moment.");
           });
+        } else if (how && how.superseded) {
+          // Superseded by the keeper's own next ask: no line.
+          // The new card below is the whole answer.
         } else if (opts.onCancel) opts.onCancel();
         else reply("Left unset, then — nothing was written. It stands ready whenever you name it again.");
       };
-      pendingProposal = { settle };
+      pendingProposal = { settle, descriptor: opts.descriptor || null };
       yesBtn.addEventListener("click", () => settle(true));
       noBtn.addEventListener("click", () => settle(false));
       if (voiceToggle.checked || viaMic) {
@@ -1253,6 +1267,7 @@
             });
             await planner.removePlan(match.id);
             announceRecordsChanged("delete", match.id);
+            announceLearned(noteLearnedAct({ type: "removed", title: match.title, category: match.category }));
           }
           addActionLine(
             `Taken off — ${matches.map((e) => `“${e.title}”`).join(", ")} no longer stands, and its beacon is gone from the Sphere. `,
@@ -1322,6 +1337,7 @@
           const line = after ? core.planLine(after) : null;
           if (!line || line.civilDate !== intent.stamp.civilDate) throw new Error("the move did not stand");
           announceRecordsChanged("update", match.id);
+          announceLearned(noteLearnedAct({ type: "moved", title: match.title, fromWeekday: core.weekdayOf(match.civilDate) }));
           reply(`Moved — “${match.title}” now stands on ${core.restateDay(intent.stamp)}, and its beacon moved with it.`);
           try { window.SphereRebuild?.showDay?.({ moon: intent.stamp.moon, day: intent.stamp.day, patternDay: intent.stamp.patternDay, civilDate: intent.stamp.civilDate }); } catch { /* the move stands without the jump */ }
         },
@@ -1392,10 +1408,17 @@
 
     /* ── Generative scheduling: proposals in full ────────────── */
 
+    // The last generative proposal made in this visit — the
+    // thing a scope follow-up ("make it for the whole year") or
+    // a correction ("not Fridays") acts on. Set by every
+    // generative proposal, day or span.
+    let standingGenerate = null;
+
     async function proposeGenerated(intent) {
       const core = Sched();
       const planner = plannerReady();
       if (!planner) { reply("Your planner is still waking up on this page — give it a moment and ask me again."); return; }
+      standingGenerate = { kind: "day", intent };
       const plans = await planner.allPlans();
       const timeline = core.buildTimeline(plans || [], schedCtx().todayCivil);
       const titles = [...new Set(timeline.filter((e) => e.state !== "done").map((e) => e.title))].slice(-10);
@@ -1424,6 +1447,11 @@
           item,
         })),
         confirmLabel: "Set the whole plan",
+        descriptor: { family: "generate", scope: "day" },
+        onSettle: (yes, how) => {
+          if (how && how.superseded) return;
+          announceLearned(noteLearnedAct({ type: yes ? "accepted" : "declined", family: "generate" }));
+        },
         onConfirm: async (keptItems) => {
           const kept = (keptItems || []).map((row) => row.item).filter(Boolean);
           if (!kept.length) { reply("Every piece was struck — nothing was written. Tell me what the day should hold instead."); return; }
@@ -1446,6 +1474,297 @@
           try { window.SphereRebuild?.showDay?.({ moon: intent.stamp.moon, day: intent.stamp.day, patternDay: intent.stamp.patternDay, civilDate: intent.stamp.civilDate }); } catch { /* the plan stands without the jump */ }
         },
       });
+    }
+
+    /* ── The learned ways: the Spark learns, in the open ───────
+     * Slice 1 (Dec 3, 2026, Aaron: "it's supposed to learn also,
+     * for deeper reasoning and understanding"). The store lives
+     * on this device, beside the keeper's record, under the same
+     * shelf-1 discipline: patterns from the keeper's real acts
+     * and plain corrections only, every entry carrying its
+     * evidence, correctable in one act, never applied silently —
+     * learning shapes proposals, and proposals still wait for
+     * the yes. The pure reasoning (derivation, constraints)
+     * lives in the schedule core; this panel owns the store. */
+
+    const LEARNED_KEY = "sof.sphere.spark.learned-ways.v1";
+    function readLearnedWays() {
+      const core = Sched();
+      if (!core) return null;
+      try {
+        const raw = window.localStorage.getItem(LEARNED_KEY);
+        const doc = raw ? JSON.parse(raw) : null;
+        if (doc && doc.seed && record && doc.seed === record.seed && doc.ways) return doc.ways;
+        if (doc && !doc.seed && doc.ways) return doc.ways;
+      } catch { /* a fresh store is the honest start */ }
+      return core.emptyLearnedWays();
+    }
+    function writeLearnedWays(ways) {
+      try {
+        window.localStorage.setItem(LEARNED_KEY, JSON.stringify({ seed: record ? record.seed : null, ways }));
+      } catch { /* the learning stands for this visit */ }
+    }
+    // Record one act; return any entries the act completed, so
+    // the moment a pattern is learned the keeper hears it —
+    // derivation is announced, never silent.
+    function noteLearnedAct(act) {
+      const core = Sched();
+      if (!core) return [];
+      const ways = readLearnedWays();
+      if (!ways) return [];
+      core.recordAct(ways, { ...act, at: new Date().toISOString() });
+      const { added } = core.deriveLearned(ways);
+      writeLearnedWays(ways);
+      return added;
+    }
+    function announceLearned(added) {
+      if (!added || !added.length) return;
+      for (const entry of added) {
+        reply(`Learned, from your own acts: ${entry.label.charAt(0).toLowerCase()}${entry.label.slice(1)} — ${entry.evidence} Say “forget that” if I have it wrong.`);
+      }
+    }
+    function answerLearned() {
+      const core = Sched();
+      const lines = core ? core.learnedLines(readLearnedWays()) : [];
+      if (!lines.length) {
+        reply("I have learned no ways from you yet — my plans lean on your standing record and on declared lot. Correct me once — “not Fridays”, “never mornings” — and it stands in my ways from that moment, with its evidence.");
+        return;
+      }
+      reply(`My learned ways, each with its evidence: ${lines.join(" · ")}. Correct me and the new word governs; say “forget the Friday one” to strike one.`);
+    }
+
+    /* ── Span plans: a week, a Moon, or the whole year ─────────
+     * One proposal for the whole span (Dec 3, 2026): a summary
+     * the keeper can judge, not hundreds of confirmations. On
+     * the yes the pieces are written as ordinary planner
+     * records carrying one batch tag, so the whole plan comes
+     * off in one act and nothing else in the record is touched. */
+
+    let farmCache = null;
+    async function loadFarmFacts(civilDates) {
+      try {
+        const Panel = window.CodexSphereFarmPanel;
+        if (!Panel || !Panel.windowEventsForDate) return null;
+        if (!farmCache) {
+          const res = await fetch("assets/data/farm-western-wa.json");
+          if (!res.ok) return null;
+          const data = await res.json();
+          let county = "lewis";
+          try {
+            const v = window.localStorage.getItem("sof.sphere.farm.county.v1");
+            if (v && /^[a-z-]+$/.test(v)) county = v;
+          } catch { /* the farm layer's default stands */ }
+          farmCache = { county, data };
+        }
+        const days = {};
+        for (const iso of civilDates) {
+          const ev = Panel.windowEventsForDate(farmCache.data, farmCache.county, iso);
+          if (ev && ev.ok) days[iso] = { opens: ev.opening, openNow: ev.openNow };
+        }
+        const loc = Panel.locationFor ? Panel.locationFor(farmCache.data, farmCache.county) : null;
+        return { days, countyName: loc ? loc.county : farmCache.county };
+      } catch { return null; }
+    }
+
+    function spanDaysFor(core, scope, moonNum, ctx) {
+      if (scope === "week") {
+        const days = [];
+        for (let i = 1; i <= 7; i += 1) days.push(core.stampForCivil(core.addDays(ctx.todayCivil, i)));
+        return { days: days.filter(Boolean), anchor: ctx.todayAnchorYear };
+      }
+      let anchor = ctx.todayAnchorYear;
+      const buildYear = (a) => {
+        const days = [];
+        const first = core.civilDateForPatternDay(a, 1);
+        const next = core.civilDateForPatternDay(a + 1, 1);
+        if (!first || !next) return days;
+        let cur = first;
+        while (cur && cur < next) {
+          const s = core.stampForCivil(cur);
+          if (s) days.push(s);
+          cur = core.addDays(cur, 1);
+        }
+        return days;
+      };
+      if (scope === "year") return { days: buildYear(anchor), anchor };
+      // One Moon, at its next standing: this year's, unless its
+      // days are already gone, in which case next year's.
+      const moon = moonNum || Math.floor((ctx.todayPatternDay - 1) / 28) + 1;
+      let days = buildYear(anchor).filter((s) => s.moon === moon);
+      if (days.length && days[days.length - 1].civilDate < ctx.todayCivil) {
+        anchor += 1;
+        days = buildYear(anchor).filter((s) => s.moon === moon);
+      }
+      return { days, anchor, moon };
+    }
+
+    function spanSummaryText(core, gen, meta) {
+      const t = gen.totals;
+      const parts = [];
+      parts.push("Made here, from your record on this device — nothing left this page to compose it.");
+      parts.push(`${t.itemCount} pieces across ${t.daysWithItems} of ${t.countedDays} counted days; most days carry two or three, and ${t.quietDays} seventh-days are kept quiet with rest and the closing of the day.`);
+      if (meta.farm) {
+        parts.push(`Garden pieces follow ${meta.farm.countyName}'s real windows — ${t.farmPlaced} window piece${t.farmPlaced === 1 ? "" : "s"} stand${t.farmPlaced === 1 ? "s" : ""}, each set while its window stands open, and nothing is planted out of season.${t.farmMissed ? ` ${t.farmMissed} window${t.farmMissed === 1 ? "" : "s"} closed before a lawful day came and ${t.farmMissed === 1 ? "was" : "were"} left unset, counted here rather than hidden.` : ""}`);
+      } else {
+        parts.push("The farm record could not be read on this page just now, so garden pieces are drawn by lot, not by window — I will not invent a window.");
+      }
+      if (meta.honoured && meta.honoured.length) {
+        parts.push(`Learned and honoured: ${meta.honoured.map((e) => e.label.charAt(0).toLowerCase() + e.label.slice(1)).join("; ")}.`);
+      } else {
+        parts.push("Nothing stands in my learned ways yet, so this plan leans on your standing record and the lot — and every piece says which it is.");
+      }
+      parts.push(t.starter
+        ? "Your record is young here, so much of this is by lot — honest randomness, declared, and seeded, so the same ask composes the same plan."
+        : "What your record does not shape is drawn by lot — honest randomness, declared, never dressed as wisdom.");
+      if (t.outsideDays) {
+        parts.push("The Day Out of Time is left open — it stands outside the count, and the plan writes nothing on it.");
+      }
+      if (gen.samples && gen.samples.length) {
+        parts.push(`Three days whole — ${gen.samples.map((s) => `${core.restateDay(s.stamp)}: ${s.items.map((i) => i.title).join("; ")}`).join(" · ")}.`);
+      }
+      return parts.join(" ");
+    }
+
+    async function proposeSpanPlan(scope, moonNum, keyword) {
+      const core = Sched();
+      const planner = plannerReady();
+      if (!planner) { reply("Your planner is still waking up on this page — give it a moment and ask me again."); return; }
+      const ctx = schedCtx();
+      if (!ctx) { reply("The Sphere has not settled on today yet — give it a moment and ask me again."); return; }
+      const span = spanDaysFor(core, scope, moonNum, ctx);
+      if (!span.days.length) { reply("That span would not resolve on the calendar — name it again and I will build it."); return; }
+      standingGenerate = { kind: "span", scope, moon: span.moon || moonNum || null, keyword: keyword || null };
+      const plans = await planner.allPlans();
+      const timeline = core.buildTimeline(plans || [], ctx.todayCivil);
+      const titles = [...new Set(timeline.filter((e) => e.state !== "done").map((e) => e.title))].slice(-10);
+      const play = playSummary(record, stamp());
+      const farm = await loadFarmFacts(span.days.map((d) => d.civilDate));
+      const constraints = core.constraintsFromWays(readLearnedWays());
+      const gen = core.generateSpanSchedule({
+        titles,
+        planCount: timeline.length,
+        practiceDays: Array.isArray(record.practiceDays) ? record.practiceDays.length : 0,
+        usualDaypart: play.usualDaypart || null,
+      }, {
+        days: span.days,
+        rng: core.rngFrom(`span:${span.anchor}:${scope}:${span.moon || ""}:${titles.length}:${timeline.length}`),
+        keyword: keyword || null,
+        farmDays: farm ? farm.days : null,
+        constraints,
+      });
+      const tag = core.spanPlanTag(span.anchor, scope, span.moon);
+      const scopeWords = scope === "year" ? `Pattern Year ${span.anchor}`
+        : scope === "moon" ? `Moon ${span.moon} of Pattern Year ${span.anchor}` : "the week ahead";
+      propose({
+        heading: scope === "year"
+          ? `A plan for the whole year — ${scopeWords}, Moon 1 · Day 1 to the Day Out of Time, the whole ring including the days already gone:`
+          : `A plan for ${scopeWords}:`,
+        body: spanSummaryText(core, gen, { farm, honoured: constraints.honoured }),
+        confirmLabel: "Set the whole plan",
+        descriptor: { family: "generate", scope },
+        onSettle: (yes, how) => {
+          if (how && how.superseded) return;
+          announceLearned(noteLearnedAct({ type: yes ? "accepted" : "declined", family: "generate" }));
+        },
+        onConfirm: async () => {
+          const writes = core.spanPlanWrites(gen, tag);
+          let landed = 0;
+          for (const w of writes) {
+            const saved = await planner.createPlan(w);
+            if (saved && saved.id) { landed += 1; announceRecordsChanged("create", saved.id); }
+          }
+          soundContext("line", companion, record, tag);
+          reply(landed === writes.length
+            ? `Set — ${landed} pieces stand across ${scopeWords}, each with its beacon on the Sphere. Open any day to see its pieces.`
+            : `Partly set — ${landed} of ${writes.length} pieces stand across ${scopeWords}. The rest would not write just now; ask me again for those.`);
+          if (landed) {
+            addActionLine(
+              `The ${scope === "year" ? "year" : scope === "moon" ? "Moon" : "week"} plan stands in your record. `,
+              `Take the ${scope === "year" ? "year" : scope === "moon" ? "Moon" : "week"} plan off`,
+              async () => {
+                const removed = await removeSpanPlans((rec) => core.recordHasSpanTag(rec, tag));
+                reply(removed != null
+                  ? `Taken off — ${removed} piece${removed === 1 ? "" : "s"} removed, and everything else in your record stands untouched.`
+                  : "That would not come off just now — the plan stands as it is.");
+              });
+            try { window.SphereRebuild?.showDay?.({ moon: span.days[0].moon, day: span.days[0].day, patternDay: span.days[0].patternDay, civilDate: span.days[0].civilDate }); } catch { /* the plan stands without the jump */ }
+          }
+        },
+      });
+    }
+
+    // Remove exactly the records a predicate tags as a span
+    // plan's. Returns the number removed, or null when the
+    // removal cannot be verified — the rest of the record is
+    // counted before and after, and must stand byte-untouched.
+    async function removeSpanPlans(predicate) {
+      const planner = plannerReady();
+      if (!planner) return null;
+      const before = await planner.allPlans();
+      const all = before || [];
+      const tagged = all.filter(predicate);
+      if (!tagged.length) return 0;
+      const othersBefore = JSON.stringify(all.filter((r) => !predicate(r)).map((r) => r.id));
+      for (const rec of tagged) {
+        await planner.removePlan(rec.id);
+        announceRecordsChanged("delete", rec.id);
+      }
+      const after = (await planner.allPlans()) || [];
+      const stillTagged = after.filter(predicate);
+      const othersAfter = JSON.stringify(after.map((r) => r.id));
+      if (stillTagged.length || othersAfter !== othersBefore) return null;
+      return tagged.length;
+    }
+
+    async function proposeRemoveSpanPlan(intent) {
+      const core = Sched();
+      const planner = plannerReady();
+      if (!planner) { reply("Your planner is still waking up on this page — give it a moment and tell me again."); return; }
+      const plans = (await planner.allPlans()) || [];
+      const isYears = (rec) => (rec.tags || []).some((t) => core.isSpanPlanTag(t) && /:year$/.test(t));
+      const count = plans.filter(isYears).length;
+      if (!count) { reply("No year plan stands in your record — there is nothing to take off."); return; }
+      propose({
+        heading: "Take the year plan off?",
+        body: `${count} pieces carry the year plan's tag. Only those go; everything else in your record stands untouched.`,
+        confirmLabel: "Take it off",
+        onConfirm: async () => {
+          const removed = await removeSpanPlans(isYears);
+          reply(removed != null
+            ? `Taken off — ${removed} piece${removed === 1 ? "" : "s"} removed, and the rest of your record stands exactly as it was.`
+            : "That would not come off cleanly just now — I have left the record as it stands. Tell me again in a moment.");
+        },
+      });
+    }
+
+    // Re-issue the standing generative proposal at a scope —
+    // the road a widening, narrowing, correction, or "do it
+    // anyway" travels. The old card settles quietly; the new
+    // one is composed on the learned ways as they now stand.
+    async function reissueGenerate(scope, moonNum) {
+      const core = Sched();
+      const g = standingGenerate;
+      if (!g) return false;
+      if (pendingProposal) settleProposal(false, { superseded: true });
+      if (scope === "again") {
+        if (g.kind === "day") await proposeGenerated(g.intent);
+        else await proposeSpanPlan(g.scope, g.moon, g.keyword);
+        return true;
+      }
+      if (scope === "day") {
+        const ctx = schedCtx();
+        if (!ctx) return false;
+        await proposeGenerated({
+          kind: "generate",
+          mode: g.keyword ? "keyword" : "random",
+          keyword: g.keyword || null,
+          stamp: core.stampForCivil(core.addDays(ctx.todayCivil, 1)),
+        });
+        return true;
+      }
+      const moon = scope === "moon" ? (moonNum != null ? moonNum : g.moon) : null;
+      await proposeSpanPlan(scope, moon, g.keyword || (g.intent && g.intent.keyword) || null);
+      return true;
     }
 
     /* ── View commands: the Spark's hands on the Sphere ────────
@@ -1547,6 +1866,11 @@
         case "move": await proposeMove(intent); return true;
         case "ask": await answerAsk(intent); return true;
         case "generate": await proposeGenerated(intent); return true;
+        case "generateYear": await proposeSpanPlan("year", null, intent.keyword); return true;
+        case "generateMoon": await proposeSpanPlan("moon", intent.moon, intent.keyword); return true;
+        case "generateWeek": await proposeSpanPlan("week", null, intent.keyword); return true;
+        case "removeSpanPlan": await proposeRemoveSpanPlan(intent); return true;
+        case "learned": answerLearned(); return true;
         default: return false;
       }
     }
@@ -1640,6 +1964,73 @@
       if (pendingProposal) {
         if (/^(yes|yeah|yep|set it|do it|ok|okay|sure|go ahead)\b/i.test(clean)) { settleProposal(true); viaMic = false; return; }
         if (/^(no|not now|never mind|cancel|discard|leave it)\b/i.test(clean)) { settleProposal(false); viaMic = false; return; }
+      }
+
+      // Follow-ups act on the STANDING proposal before any
+      // fresh parse (Dec 3, 2026 — the year-plan fault): a
+      // widening, a narrowing, a correction, or a "do it anyway"
+      // is a word ABOUT the card already on the table, and
+      // routing it as a fresh utterance is what turned "make it
+      // for the whole year" into a decline. Corrections teach in
+      // the same exchange: the learned-ways record takes the
+      // correction at once, the change is stated, and the
+      // standing proposal is re-issued honouring it.
+      {
+        const coreF = Sched();
+        if (coreF) {
+          const forget = coreF.parseForgetLearned(clean);
+          const correction = forget ? null : coreF.parseCorrection(clean);
+          const scopeAct = coreF.parseScopeFollowUp(clean);
+          const pendingIsGenerate = !!(pendingProposal && pendingProposal.descriptor && pendingProposal.descriptor.family === "generate");
+          if ((forget || correction || scopeAct) && childModeFor(window.localStorage, record && record.seed)) {
+            reply(CHILD_SCHEDULE_LINE);
+            viaMic = false;
+            return;
+          }
+          if (forget) {
+            const ways = readLearnedWays();
+            const struck = coreF.strikeLearned(ways, forget);
+            if (struck) {
+              writeLearnedWays(ways);
+              reply(`Struck — “${struck.label}” is out of my ways. The evidence stays in the record's history; nothing of it shapes a plan from now on.`);
+            } else {
+              reply("Nothing in my learned ways matches that — say “what have you learned” and I will read them out whole.");
+            }
+            viaMic = false;
+            return;
+          }
+          if (correction) {
+            const ways = readLearnedWays();
+            const ctxNow = schedCtx();
+            const { entry } = coreF.learnCorrection(ways, correction, ctxNow ? ctxNow.todayCivil : null);
+            writeLearnedWays(ways);
+            const cons = coreF.constraintsFromWays(ways);
+            if (scopeAct && standingGenerate) {
+              reply(`Learned — ${entry.label.charAt(0).toLowerCase()}${entry.label.slice(1)}. ${entry.evidence} Rebuilding the plan on the new way…`);
+              await reissueGenerate(scopeAct.scope, scopeAct.moon);
+            } else if (pendingIsGenerate && standingGenerate) {
+              reply(`Learned — ${entry.label.charAt(0).toLowerCase()}${entry.label.slice(1)}. ${entry.evidence} Here is the plan again, honouring it.`);
+              await reissueGenerate("again");
+            } else {
+              reply(`Learned — ${entry.label.charAt(0).toLowerCase()}${entry.label.slice(1)}. ${entry.evidence}${cons.honoured.length > 1 ? " It joins the ways I already keep." : ""}`);
+            }
+            viaMic = false;
+            return;
+          }
+          if (scopeAct && standingGenerate) {
+            await reissueGenerate(scopeAct.scope, scopeAct.moon);
+            viaMic = false;
+            return;
+          }
+          if (scopeAct && !standingGenerate && /\bit\b/i.test(clean)) {
+            // A scope with nothing standing to widen: never a
+            // bare can't-understand — the nearest doable thing,
+            // in one plain line.
+            reply("Nothing is standing to widen just now — I can compose a schedule for one day, a whole Moon, or the whole year. Say “make me a schedule for the whole year” and I will build it as one plan.");
+            viaMic = false;
+            return;
+          }
+        }
       }
 
       // Scheduling is the record's own work: parsed and kept on

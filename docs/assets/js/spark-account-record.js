@@ -43,6 +43,31 @@
  * stores nothing at sign-out and has no delete road at
  * all. Fail-soft throughout: no answer from the door
  * changes nothing here; the next sign-in tries again.
+ *
+ * THE SEATING (Dec 3, 2026 — Aaron's ruling: the
+ * passport governs, as the game took it in v0.29.0).
+ * The deliberate act itself now leaves its mark here:
+ * when the passport door moves a Spark in (or the
+ * keeper returns to the one set aside), the door calls
+ * noteSeat, which keeps a small seat marker — this
+ * account, this Spark's passport — and kicks a sync.
+ * A sync that then meets a different Spark in the
+ * account no longer stops at the fence: the device's
+ * Spark IS the passport-seated Spark, so the seating
+ * is carried to the account through the door's
+ * spark-seat action. The account's governing record
+ * becomes this Spark's; the displaced Spark's record
+ * rests whole server-side under its own passport,
+ * never deleted; and the union the seat composes is
+ * pulled back down, so anything the account held for
+ * this Spark stands here too. A re-seat never loses
+ * anything the account holds (Aaron's items clause:
+ * a passport carries identity only, and a thinner
+ * presentation never thins the account — the seat
+ * unions, additions-only, before anything is written).
+ * No marker, no seating: a different Spark met on a
+ * device where no passport act happened still stops
+ * at the fence above, untouched.
  */
 (function (root, factory) {
   const api = factory(root);
@@ -55,8 +80,9 @@
   function (root) {
     "use strict";
 
-    const VERSION = "spark-account-record/1.0.0";
+    const VERSION = "spark-account-record/1.1.0";
     const RELOAD_FLAG = "sof.account.record.restored-reload";
+    const SEAT_KEY = "sof.account.seat.v1";
 
     const state = { status: "idle", appliedStored: false };
 
@@ -90,6 +116,63 @@
       const d = new Date();
       const pad = (n) => String(n).padStart(2, "0");
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    /* The seat marker: which Spark the keeper last
+     * seated BY PASSPORT for the account this device is
+     * signed in to. It is the deliberate act's own
+     * footprint — written by the passport door (through
+     * noteSeat) and by this dealer whenever a sync
+     * confirms the governing Spark — and it is honoured
+     * only for the account it names: another account
+     * signing in on this device inherits no seat from
+     * it. Absent any account id to bind it to, no marker
+     * is written or read. */
+    function accountId() {
+      const api = account();
+      if (!api || typeof api.accountId !== "function") return null;
+      try { return api.accountId() || null; } catch (e) { return null; }
+    }
+
+    function markSeat(passport) {
+      const store = storage();
+      const id = accountId();
+      if (!store || !id || !passport) return;
+      try {
+        store.setItem(SEAT_KEY, JSON.stringify({ accountId: id, passport }));
+      } catch (e) { /* the marker is a road, never a gate */ }
+    }
+
+    function seatMarker() {
+      const store = storage();
+      const id = accountId();
+      if (!store || !id) return null;
+      try {
+        const raw = store.getItem(SEAT_KEY);
+        if (!raw) return null;
+        const marker = JSON.parse(raw);
+        return marker && marker.accountId === id
+          && typeof marker.passport === "string" && marker.passport
+          ? marker : null;
+      } catch (e) { return null; }
+    }
+
+    /* The passport door's call after a move-in (and the
+     * return road's, after a Spark is brought back):
+     * note the seating for this account, and where a
+     * session is already held, carry it to the account
+     * now. Fail-soft by design — the marker stands in
+     * storage either way, and the next sign-in sync
+     * walks the same road. */
+    function noteSeat(passport) {
+      if (typeof passport !== "string" || !passport) {
+        return Promise.resolve({ ok: false, reason: "no-passport" });
+      }
+      markSeat(passport);
+      if (!sessionToken()) {
+        return Promise.resolve({ ok: true, noted: true });
+      }
+      return syncNow();
     }
 
     /* The Spark record standing on this device, read the
@@ -134,9 +217,41 @@
         });
     }
 
+    /* Carry a passport seating to the account: the
+     * door's spark-seat makes this device's Spark the
+     * account's governing Spark (the displaced record
+     * rests whole), then one follow-up sync pulls the
+     * seat's union back down, so what the account held
+     * for this Spark stands here too. */
+    function reseatFromHere() {
+      const session = sessionToken();
+      const text = currentLocalText();
+      if (!session || !text) {
+        state.status = "different-spark";
+        return Promise.resolve({ ok: false, reason: "different-spark" });
+      }
+      return callDoor({ action: "spark-seat", session, record: text })
+        .then(function (out) {
+          if (!out || !out.ok) {
+            state.status = "different-spark";
+            return { ok: false, reason: (out && out.reason) || "different-spark" };
+          }
+          return syncNowRoad(true).then(function (follow) {
+            state.status = "reseated";
+            return follow && follow.ok
+              ? { ok: true, reseated: true, merged: !!follow.merged }
+              : { ok: true, reseated: true };
+          });
+        });
+    }
+
     /* The sign-in sync described in the header. Safe to
      * call any number of times. */
     function syncNow() {
+      return syncNowRoad(false);
+    }
+
+    function syncNowRoad(afterSeat) {
       const session = sessionToken();
       const Whole = whole();
       const Core = core();
@@ -166,6 +281,7 @@
             return { ok: true, empty: true };
           }
           return saveCurrent().then(function (saved) {
+            if (saved.ok) markSeat(Core.passportCodeFor(localSpark));
             state.status = saved.ok ? "saved" : "save-refused";
             return saved.ok ? { ok: true, saved: true } : saved;
           });
@@ -198,14 +314,24 @@
           }
           Whole.applyIncoming(store, Core, incoming);
           state.appliedStored = true;
+          markSeat(incoming.passportCode);
           state.status = "restored";
           return { ok: true, restored: true };
         }
 
-        /* Both stand. A different Spark here than the
-         * account holds: nothing merges or overwrites. */
+        /* Both stand, and they differ. Where the keeper
+         * seated THIS device's Spark by passport for this
+         * account, the seating is carried to the account
+         * — the passport governs, and the displaced
+         * Spark's record rests whole. Everywhere else
+         * the fence stands: nothing merges, nothing is
+         * overwritten. */
         const localPassport = Core.passportCodeFor(localSpark);
         if (localPassport !== incoming.passportCode) {
+          const marker = seatMarker();
+          if (marker && marker.passport === localPassport && !afterSeat) {
+            return reseatFromHere();
+          }
           state.status = "different-spark";
           return { ok: false, reason: "different-spark" };
         }
@@ -214,6 +340,7 @@
          * only, and the union is saved back up. */
         Whole.applyIncoming(store, Core, incoming);
         state.appliedStored = true;
+        markSeat(localPassport);
         return saveCurrent().then(function (saved) {
           state.status = saved.ok ? "merged" : "merged-local-only";
           return { ok: true, merged: true, saved: saved.ok };
@@ -232,6 +359,10 @@
       "saved": "Your account now holds your Spark — sign in " +
         "anywhere, and it is there.",
       "merged": "Your account holds your Spark, whole and up to date.",
+      "reseated": "Your Spark now governs your account — sign in " +
+        "anywhere, and this is the Spark that stands there. The " +
+        "Spark that stood here before rests whole in your account, " +
+        "nothing it carried lost, and its passport can bring it back.",
       "different-spark": "A different Spark lives on this device " +
         "than the one your account holds. Nothing was changed — " +
         "the passport door is the way to switch Sparks.",
@@ -299,6 +430,7 @@
       VERSION,
       syncNow,
       saveCurrent,
+      noteSeat,
       start,
       get ready() { return ready; },
       state() { return { status: state.status, appliedStored: state.appliedStored }; },

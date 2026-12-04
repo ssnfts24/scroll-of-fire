@@ -185,6 +185,24 @@
     } catch {
       /* nothing to clear */
     }
+    /* The seating is carried to the account (Dec 3,
+     * 2026 — the passport governs): the account-record
+     * dealer notes this Spark as the passport-seated
+     * one for the signed-in account and syncs, so the
+     * account's governing record becomes this Spark's
+     * and sign-in returns it ever after. The displaced
+     * Spark's record rests whole, on this device and in
+     * the account alike. Where the dealer is not loaded
+     * or no session is held, the note still stands in
+     * storage and the next sign-in sync walks the road. */
+    try {
+      const dealer = window.SparkAccountRecord;
+      if (dealer && typeof dealer.noteSeat === "function") {
+        dealer.noteSeat(Core.passportCodeFor(record));
+      }
+    } catch {
+      /* the seating note is a road, never a gate */
+    }
     note(`${Core.displayName(record, parsed.companion)} has moved in — the same Spark, grown from the same seed. This page will show it now.`);
     setTimeout(() => window.location.reload(), 900);
   }
@@ -212,6 +230,17 @@
         window.localStorage.removeItem(PREVIOUS_KEY);
       } catch {
         /* already gone */
+      }
+      /* A return is a seating too: the brought-back
+       * Spark governs the account again, and what it
+       * carried in the account comes home with it. */
+      try {
+        const dealer = window.SparkAccountRecord;
+        if (dealer && typeof dealer.noteSeat === "function") {
+          dealer.noteSeat(Core.passportCodeFor(stowed));
+        }
+      } catch {
+        /* the seating note is a road, never a gate */
       }
       note("The Spark raised here is back, its record whole. This page will show it now.");
       setTimeout(() => window.location.reload(), 900);

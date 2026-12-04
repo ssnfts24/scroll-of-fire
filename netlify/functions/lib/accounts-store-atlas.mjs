@@ -82,6 +82,7 @@ export async function createAtlasStore() {
   const resetCodes = db.collection("reset_codes");
   const resetGuards = db.collection("reset_guards");
   const sparkRecords = db.collection("spark_records");
+  const restingSparkRecords = db.collection("spark_records_resting");
 
   return {
     kind: "atlas",
@@ -221,6 +222,27 @@ export async function createAtlasStore() {
         ? { accountId: doc._id, passport: doc.passport, text: doc.text, updatedAt: doc.updatedAt }
         : null;
     },
+    /* ---- the resting seat (Dec 3, 2026 — passport
+     * governs): a Spark displaced by a passport seating
+     * rests here WHOLE, under its own passport, inside
+     * the same account. Nothing deletes a resting
+     * record but the account's own end. */
+    async getRestingSparkRecord(accountId, passport) {
+      const doc = await restingSparkRecords.findOne(
+        { _id: accountId + "|" + passport });
+      return doc
+        ? { accountId: doc.accountId, passport: doc.passport, text: doc.text, updatedAt: doc.updatedAt }
+        : null;
+    },
+    async putRestingSparkRecord(record) {
+      await restingSparkRecords.updateOne(
+        { _id: record.accountId + "|" + record.passport },
+        { $set: {
+          accountId: record.accountId, passport: record.passport,
+          text: record.text, updatedAt: record.updatedAt,
+        } },
+        { upsert: true });
+    },
     /* ---- the agent door (Gate G, Phase 4) ---- */
     async putAgentGrant(grant) {
       await agentGrants.updateOne(
@@ -264,6 +286,7 @@ export async function createAtlasStore() {
       await agentGrants.deleteMany({ accountId });
       await agentTrail.deleteMany({ accountId });
       await sparkRecords.deleteOne({ _id: accountId });
+      await restingSparkRecords.deleteMany({ accountId });
       return {
         accounts: a.deletedCount,
         magicTokens: m.deletedCount,
