@@ -839,7 +839,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "625af2853e6fb074af328845d1560e933b7d6df1c2c1ca28f2a614bce2d8c6e8",
+      "sha256": "1af72b8b887b547590086173e776c8cc0cb758b9fd9a87bff656d2431448538f",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -863,7 +863,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "bf966752e0297a67e403515d5e83ab42a1a933cc603871a14332a6e7ae8e3306",
+      "sha256": "4b84c645001d72ab32ec1d5061ed43a409dec5bdebd0f489ffe8fe4bfb0571dd",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3941,7 +3941,7 @@
     },
     {
       "path": "docs/assets/js/spark-home-world.js",
-      "sha256": "e68054c703fd9d39c3605280c3e31032c9d3bff1cf1d01343fdc58e579de8453",
+      "sha256": "9bffe84e924f6fb12faf8f3dd0957ff9e48fbcb57ff7521bc630141a185cd78d",
       "publicUrl": "https://codexofreality.org/assets/js/spark-home-world.js",
       "status": "operational"
     },
@@ -5795,13 +5795,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "116055277dd581fe01eb2ff26cb3a5ae3204a5698e5c827d86bac223efc753a1",
+      "sha256": "770041473491462bf1a7d2f82f44cd41832c76c86c052906dfcef0116b68158c",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "0b7b41cda7ac3929836b869cb0f3af30841da5d0bfd5987807e49f7e297c043b",
+      "sha256": "51c7a42ef212efdf3e2452f17f1784770d52054c1dfdca97f82404aca64ea6ac",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -5885,7 +5885,7 @@
     },
     {
       "path": "docs/companions.html",
-      "sha256": "e05009db77f9f699f9934f3375f9531bf568510d937dd1032b891184fcebc824",
+      "sha256": "ddccb24f9722ef9575743e0c0624fee848cda6e12b0da890257851947daaf32b",
       "publicUrl": "https://codexofreality.org/companions.html",
       "status": "operational"
     },
