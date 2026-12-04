@@ -180,6 +180,33 @@
       return;
     }
     writeRecord(record);
+    // The Hearth's welcome (Dec 3, 2026 — census A8/N3): a
+    // Spark brought in by passport is greeted at the fire,
+    // not on a settings screen. The seating leaves the
+    // Hearth its mark — a session courtesy key the Hearth
+    // takes when the keeper next stands in it — and speaks
+    // the live word for a keeper already standing there.
+    // Both are courtesies, guarded, never a gate on the seat.
+    try {
+      window.sessionStorage?.setItem("sof.hearth.arrival.v1", JSON.stringify({
+        seed: record.seed,
+        name: Core.displayName(record, parsed.companion),
+        via: "passport",
+      }));
+    } catch {
+      /* the welcome waits for another road */
+    }
+    try {
+      window.dispatchEvent(new CustomEvent("sof:spark-seated", {
+        detail: {
+          seed: record.seed,
+          name: Core.displayName(record, parsed.companion),
+          via: "passport",
+        },
+      }));
+    } catch {
+      /* the mark still stands */
+    }
     try {
       window.localStorage.removeItem(Core.PENDING_KEY);
     } catch {

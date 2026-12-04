@@ -199,6 +199,28 @@
           Whole.applyIncoming(store, Core, incoming);
           state.appliedStored = true;
           state.status = "restored";
+          /* The Hearth's welcome (Dec 3, 2026 — census
+           * A8/N3): a Spark seated from the account is
+           * greeted at the fire. Leave the Hearth its mark
+           * in the session store and speak the live word —
+           * courtesies, guarded, never a gate on the seat. */
+          try {
+            const companion = Core.generate(record.seed);
+            const name = Core.displayName
+              ? Core.displayName(record, companion)
+              : (companion && companion.name) || null;
+            const session = root.sessionStorage;
+            if (session) {
+              session.setItem("sof.hearth.arrival.v1", JSON.stringify({
+                seed: record.seed, name, via: "account",
+              }));
+            }
+            if (typeof root.dispatchEvent === "function" && root.CustomEvent) {
+              root.dispatchEvent(new root.CustomEvent("sof:spark-seated", {
+                detail: { seed: record.seed, name, via: "account" },
+              }));
+            }
+          } catch (e) { /* the seat stands either way */ }
           return { ok: true, restored: true };
         }
 
