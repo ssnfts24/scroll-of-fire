@@ -51,6 +51,34 @@
  *   full birth date. A month and day alone earns "birthday"
  *   with no age, ever.
  *
+ * LIFE DAYS (Dec 3, 2026; Aaron, adopting Witness's
+ * standing proposals: "As for your other ideas of
+ * additions. Add all of them."). Family days are life
+ * days, and this build completes them to that spec:
+ *
+ *   THE COUNT. Every life day keeps ONE count and its mark
+ *   says which. By the civil date — the standing road, and
+ *   what every entry kept before this build already means:
+ *   an entry with no count field reads as civil, so nothing
+ *   already kept changes its meaning. Families count
+ *   birthdays by the civil date; Hadley's birthday is
+ *   December 2 in every year, whatever the Pattern year
+ *   does. Or by the Pattern year: a Moon and a day of the
+ *   Moon, standing on that Pattern day in every Pattern
+ *   year — for days that are counted in Pattern years. The
+ *   years a day has stood count in the count it keeps: a
+ *   Pattern-kept birthday turns in Pattern years.
+ *
+ *   THE THIRD KIND. Beside birthday and anniversary, a day
+ *   the family counts (kind "counted"): its own name, no
+ *   person's, named as what it is.
+ *
+ *   THE OTHER-YEARS LINE. A life day's telling names its
+ *   line to the same day in other years — the one
+ *   instrument's same-day corridor, which the layered
+ *   years draw for the selected day; the telling states
+ *   that the line runs, and the count it runs by.
+ *
  * This core is pure: no storage, no DOM, no network, no
  * writes. It converts no instant into a day: the civil
  * dates it works with are the keeper's own named dates and
@@ -135,7 +163,10 @@
   }
   function cleanKind(value) {
     const k = typeof value === "string" ? value.trim().toLowerCase() : "";
-    return k === "birthday" || k === "anniversary" ? k : null;
+    return k === "birthday" || k === "anniversary" || k === "counted" ? k : null;
+  }
+  function cleanCount(value) {
+    return value === "pattern" ? "pattern" : "civil";
   }
   function cleanInt(value) {
     const n = Number(value);
@@ -144,12 +175,19 @@
 
   /*
    * One family entry, normalized from its Life Atlas
-   * record. The payload's month/day is the truth; a record
-   * whose name, kind, or month/day cannot be read is
-   * damaged — kept in the model as damaged (S3), never
-   * drawn, never guessed at. A Feb 29 month/day is valid
-   * as kept (the leap rule places it year by year); a
-   * year, when given, must make the date real.
+   * record. The payload is the truth, in the count the
+   * entry keeps:
+   *   civil   — month/day (and a year, when given). A
+   *             Feb 29 month/day is valid as kept (the
+   *             leap rule places it year by year); a year,
+   *             when given, must make the date real.
+   *   pattern — moon/moonDay (and patternYear, the first
+   *             Pattern year it was kept in, when given).
+   * A record whose name, kind, or kept anchor cannot be
+   * read is damaged — kept in the model as damaged (S3),
+   * never drawn, never guessed at. An entry with no count
+   * field reads as civil: nothing already kept changes
+   * its meaning.
    */
   function entryFromRecord(record) {
     if (!record || typeof record !== "object") return null;
@@ -158,11 +196,37 @@
     const nameText = typeof payload.name === "string" ? payload.name : null;
     const name = cleanName(payload.name);
     const kind = cleanKind(payload.kind);
+    const count = cleanCount(payload.count);
+    const retired = payload.retired === true;
+    let damaged = false;
+    if (!name || !kind) damaged = true;
+    if (count === "pattern") {
+      const moon = cleanInt(payload.moon);
+      const moonDay = cleanInt(payload.moonDay);
+      const patternYear = payload.patternYear == null ? null : cleanInt(payload.patternYear);
+      if (moon == null || moon < 1 || moon > 13) damaged = true;
+      if (moonDay == null || moonDay < 1 || moonDay > 28) damaged = true;
+      if (payload.patternYear != null && patternYear == null) damaged = true;
+      return {
+        id: typeof record.id === "string" && record.id ? record.id : null,
+        name: damaged ? (name || null) : name,
+        nameText: nameText,
+        kind: damaged ? (kind || null) : kind,
+        count: "pattern",
+        month: null,
+        day: null,
+        year: null,
+        moon: damaged ? null : moon,
+        moonDay: damaged ? null : moonDay,
+        patternYear: damaged ? null : patternYear,
+        retired,
+        damaged
+      };
+    }
     const month = cleanInt(payload.month);
     const day = cleanInt(payload.day);
     let year = payload.year == null ? null : cleanInt(payload.year);
-    let damaged = false;
-    if (!name || !kind || month == null || day == null) damaged = true;
+    if (month == null || day == null) damaged = true;
     if (month != null && (month < 1 || month > 12)) damaged = true;
     if (!damaged && day != null) {
       const maxDay = month === 2 ? 29 : MONTH_DAYS[month - 1];
@@ -177,10 +241,14 @@
       name: damaged ? (name || null) : name,
       nameText: nameText,
       kind: damaged ? (kind || null) : kind,
+      count: "civil",
       month: damaged ? null : month,
       day: damaged ? null : day,
       year: damaged ? null : year,
-      retired: payload.retired === true,
+      moon: null,
+      moonDay: null,
+      patternYear: null,
+      retired,
       damaged
     };
   }
@@ -191,13 +259,33 @@
 
   /* The entry's occurrence in one civil year: the civil
    * date it stands on that year. Feb 29 in a short year is
-   * kept on Feb 28 and says so. */
+   * kept on Feb 28 and says so. A Pattern-kept entry has no
+   * civil occurrence — its occurrence is per Pattern year
+   * (patternOccurrence below), and this returns null for it
+   * rather than guessing a civil date. */
   function occurrenceInYear(entry, civilYear) {
     if (!entry || entry.damaged || entry.month == null) return null;
+    if (entry.count === "pattern") return null;
     if (entry.month === 2 && entry.day === 29 && !isLeapYear(civilYear)) {
       return { civilDate: isoOf(civilYear, 2, 28), keptOnFeb28: true, trueDate: "February 29" };
     }
     return { civilDate: isoOf(civilYear, entry.month, entry.day), keptOnFeb28: false, trueDate: null };
+  }
+
+  /* The Pattern day a Pattern-kept entry stands on, in
+   * every Pattern year: (moon - 1) * 28 + moonDay. */
+  function patternDayOfEntry(entry) {
+    if (!entry || entry.count !== "pattern" || entry.moon == null || entry.moonDay == null) return null;
+    return (entry.moon - 1) * 28 + entry.moonDay;
+  }
+
+  /* A Pattern-kept entry's occurrence in one Pattern year:
+   * its Pattern day, and the civil date the anchor gives
+   * that day in that year (for naming, never for deciding). */
+  function patternOccurrence(entry, patternYear) {
+    const patternDay = patternDayOfEntry(entry);
+    if (patternDay == null || !Number.isInteger(patternYear)) return null;
+    return { patternDay, civilDate: civilDateForPatternDay(patternYear, patternDay) };
   }
 
   /* ── the Pattern mapping (anchor arithmetic) ─────────── */
@@ -264,6 +352,16 @@
     const unnumbered = [];
     for (const entry of Array.isArray(entries) ? entries : []) {
       if (!entry || entry.damaged || entry.retired) continue;
+      /* A Pattern-kept entry stands on its own Pattern day
+       * in every Pattern year, by its own anchor — no civil
+       * occurrence is consulted. */
+      if (entry.count === "pattern") {
+        const pd = patternDayOfEntry(entry);
+        if (pd == null) continue;
+        if (!lights.has(pd)) lights.set(pd, []);
+        lights.get(pd).push(entry);
+        continue;
+      }
       /* The occurrence that falls inside this Pattern
        * year's span: its month/day in the anchor year or
        * the year after, whichever the span holds. */
@@ -288,22 +386,30 @@
 
   /* ── naming an entry on its day ──────────────────────── */
 
-  /* "[Name]'s birthday" / "[Names]' anniversary", with the
-   * age or the years only from a year the keeper gave. */
+  /* "[Name]'s birthday" / "[Names]' anniversary" / a
+   * counted day under its own name, with the age or the
+   * years only from a year the keeper gave — counted in
+   * the count the entry keeps: occurrenceYear is a civil
+   * year for a civil entry and a Pattern year for a
+   * Pattern entry, and the base year is the entry's own
+   * (year for civil, patternYear for Pattern). */
   function dayName(entry, occurrenceYear) {
     if (!entry) return "";
+    const baseYear = entry.count === "pattern" ? entry.patternYear : entry.year;
+    const years = baseYear != null && occurrenceYear != null && occurrenceYear > baseYear
+      ? occurrenceYear - baseYear : null;
+    if (entry.kind === "counted") {
+      let line = entry.name + " — a day the family counts";
+      if (years != null) line += " — " + years + (years === 1 ? " year" : " years");
+      return line + ".";
+    }
     if (entry.kind === "birthday") {
       let line = entry.name + "'s birthday";
-      if (entry.year != null && occurrenceYear != null && occurrenceYear > entry.year) {
-        line += " — turns " + (occurrenceYear - entry.year);
-      }
+      if (years != null) line += " — turns " + years;
       return line + ".";
     }
     let line = entry.name + "'s anniversary";
-    if (entry.year != null && occurrenceYear != null && occurrenceYear > entry.year) {
-      const years = occurrenceYear - entry.year;
-      line += " — " + years + (years === 1 ? " year" : " years");
-    }
+    if (years != null) line += " — " + years + (years === 1 ? " year" : " years");
     return line + ".";
   }
 
@@ -316,6 +422,21 @@
    * their records stand whole in the repository, where the
    * day panel reads what stood, and the list answer names
    * them as retired. */
+  /* The count sentence every life day's telling carries:
+   * which count the mark keeps, and its line to the same
+   * day in other years — the one instrument's same-day
+   * corridor, drawn by the layered years for the selected
+   * day. The mark is never ambiguous about its count. */
+  function countLineFor(entry) {
+    if (!entry) return "";
+    if (entry.count === "pattern") {
+      return "Kept by the Pattern year: Moon " + entry.moon + ", Day " + entry.moonDay +
+        ", every Pattern year. A line runs from this day to the same day in other years.";
+    }
+    return "Kept by the civil date: " + (monthDayWords(entry.month, entry.day) || "") +
+      ", every year. A line runs from this day to the same day in other years.";
+  }
+
   function linesForOpenedDay(entries, day) {
     if (!day || !day.civilDate) return [];
     const lines = [];
@@ -323,6 +444,12 @@
     if (!here) return [];
     for (const entry of Array.isArray(entries) ? entries : []) {
       if (!entry || entry.damaged || entry.retired) continue;
+      if (entry.count === "pattern") {
+        if (day.patternYear == null || day.patternDay == null) continue;
+        if (patternDayOfEntry(entry) !== day.patternDay) continue;
+        lines.push(dayName(entry, day.patternYear) + " " + countLineFor(entry));
+        continue;
+      }
       const occ = occurrenceInYear(entry, here.year);
       if (!occ || occ.civilDate !== day.civilDate) continue;
       let line = dayName(entry, here.year);
@@ -332,6 +459,7 @@
       const place = placeInPatternYear(day.patternYear, day.civilDate);
       if (place && place.kind === "oot") line += " It stands on the Day Out of Time, outside the count.";
       if (place && place.kind === "deep") line += " It stands on the Deep Time Day, outside the count.";
+      line += " " + countLineFor(entry);
       lines.push(line);
     }
     return lines;
@@ -346,6 +474,24 @@
     const seen = new Set();
     for (const entry of Array.isArray(entries) ? entries : []) {
       if (!entry || entry.damaged || entry.retired) continue;
+      if (entry.count === "pattern") {
+        /* By Pattern days within the year, and across its
+         * seam into the next Pattern year, the same seven
+         * days — counted in the entry's own count. */
+        if (day.patternYear == null || day.patternDay == null) continue;
+        const pd = patternDayOfEntry(entry);
+        let ahead = pd - day.patternDay;
+        let occYear = day.patternYear;
+        if (ahead < 1) { ahead = pd + 364 - day.patternDay; occYear = day.patternYear + 1; }
+        if (ahead >= 1 && ahead <= NEAR_DAYS && !seen.has(entry.id || entry.name)) {
+          seen.add(entry.id || entry.name);
+          const civil = civilDateForPatternDay(occYear, pd);
+          lines.push(dayName(entry, occYear).replace(/\.$/, "")
+            + " is on " + (civilWords(civil) || civil)
+            + ", " + ahead + (ahead === 1 ? " day" : " days") + " from this day.");
+        }
+        continue;
+      }
       for (const civilYear of [Number(day.civilDate.slice(0, 4)), Number(day.civilDate.slice(0, 4)) + 1]) {
         const occ = occurrenceInYear(entry, civilYear);
         if (!occ) continue;
@@ -368,14 +514,31 @@
   function standingEntries(entries) {
     return (Array.isArray(entries) ? entries : []).filter((e) => e && !e.damaged && !e.retired);
   }
+  /* Duplicates and the per-day cap read per count: a
+   * civil December 2 and a Pattern Moon 9 Day 6 can share
+   * a civil date in one year and still be two different
+   * life days, kept by two different counts — neither is
+   * the other's duplicate, and each day's cap counts the
+   * entries standing on it in their own count. */
   function findDuplicate(entries, candidate) {
     const name = cleanName(candidate.name).toLowerCase();
+    const count = cleanCount(candidate.count);
     return standingEntries(entries).find((e) =>
-      cleanName(e.name).toLowerCase() === name &&
-      e.month === candidate.month && e.day === candidate.day && e.kind === candidate.kind) || null;
+      cleanName(e.name).toLowerCase() === name && e.kind === candidate.kind &&
+      e.count === count &&
+      (count === "pattern"
+        ? e.moon === candidate.moon && e.moonDay === candidate.moonDay
+        : e.month === candidate.month && e.day === candidate.day)) || null;
   }
   function dayCount(entries, month, day) {
-    return standingEntries(entries).filter((e) => e.month === month && e.day === day).length;
+    return standingEntries(entries).filter((e) => e.count !== "pattern" && e.month === month && e.day === day).length;
+  }
+  function dayCountFor(entries, candidate) {
+    if (candidate && cleanCount(candidate.count) === "pattern") {
+      return standingEntries(entries).filter((e) =>
+        e.count === "pattern" && e.moon === candidate.moon && e.moonDay === candidate.moonDay).length;
+    }
+    return dayCount(entries, candidate ? candidate.month : null, candidate ? candidate.day : null);
   }
   function findByName(entries, name, opts) {
     const want = cleanName(name).toLowerCase();
@@ -421,6 +584,19 @@
     return null;
   }
 
+  /* A Pattern date the keeper named: "Moon 9 Day 7" or
+   * "Moon 9, Day 7". Returns { moon, moonDay } or null.
+   * A Moon past 13 or a day past 28 does not exist in the
+   * count and is refused, never rounded. */
+  function parsePatternDate(text) {
+    const m = /^moon (\d{1,2}),? day (\d{1,2})$/i.exec(String(text || "").trim());
+    if (!m) return null;
+    const moon = Number(m[1]);
+    const moonDay = Number(m[2]);
+    if (moon < 1 || moon > 13 || moonDay < 1 || moonDay > 28) return null;
+    return { moon, moonDay };
+  }
+
   /*
    * parseActing(text) — the keeping sentences, or null.
    *   { act: "add", name, dateText, kindWord }
@@ -443,22 +619,43 @@
 
     m = /^add a family day[:\s]+([\s\S]+)$/i.exec(body0);
     if (m) {
-      const body = m[1];
-      /* The kind word, wherever it stands as its own
-       * comma piece or trailing word. */
+      let body = m[1];
+      /* The count hint, when the keeper names it: "by the
+       * pattern year" / "by the civil date". A phrase of
+       * the sentence, never part of the name. It rides the
+       * parse only when it stands in the sentence. */
+      let countHint = null;
+      const hintMatch = /\bby the (pattern year|civil date)\b/i.exec(body);
+      if (hintMatch) {
+        countHint = hintMatch[1].toLowerCase().indexOf("pattern") === 0 ? "pattern" : "civil";
+        body = body.replace(hintMatch[0], " ");
+      }
+      /* The kind phrase, wherever it stands as its own
+       * comma piece or trailing words. "counted day" is
+       * tried before "counted" so the phrase is read and
+       * removed whole; its kind word is "counted". */
       let kindWord = null;
-      const kindMatch = /(?:^|,\s*)(birthday|anniversary)\s*$/i.exec(body) ||
-        /(?:^|,\s*)(birthday|anniversary)(?:\s|,|$)/i.exec(body);
-      if (kindMatch) kindWord = kindMatch[1].toLowerCase();
-      /* The date, in any of the named shapes. */
+      let kindPhrase = null;
+      const kindMatch = /(?:^|,\s*)(birthday|anniversary|counted day|counted)\s*$/i.exec(body) ||
+        /(?:^|,\s*)(birthday|anniversary|counted day|counted)(?:\s|,|$)/i.exec(body);
+      if (kindMatch) {
+        kindPhrase = kindMatch[1].toLowerCase();
+        kindWord = kindPhrase === "counted day" ? "counted" : kindPhrase;
+      }
+      /* The date, in any of the named shapes. A Pattern
+       * date ("Moon 9 Day 7") is tried first: its "Day 7"
+       * tail would otherwise be misread as a civil shape. */
       let dateText = null;
-      const dateMatch = /(\d{4}-\d{2}-\d{2})|([a-z]+ \d{1,2}(?:,? \d{4})?)/i.exec(body);
+      const patternDateMatch = /\bmoon \d{1,2},? day \d{1,2}\b/i.exec(body);
+      const dateMatch = patternDateMatch || /(\d{4}-\d{2}-\d{2})|([a-z]+ \d{1,2}(?:,? \d{4})?)/i.exec(body);
       if (dateMatch) dateText = dateMatch[0];
       let name = body;
       if (dateText) name = name.replace(dateText, " ");
-      if (kindWord) name = name.replace(new RegExp("(?:^|,\\s*)" + kindWord + "(?:\\s|,|$)", "i"), " ");
+      if (kindPhrase) name = name.replace(new RegExp("(?:^|,\\s*)" + kindPhrase.replace(/ /g, "\\s+") + "(?:\\s|,|$)", "i"), " ");
       name = name.replace(/,+/g, " ").replace(/\s+/g, " ").trim();
-      return { act: "add", name: name || null, dateText, kindWord };
+      const parsedAdd = { act: "add", name: name || null, dateText, kindWord };
+      if (countHint) parsedAdd.countHint = countHint;
+      return parsedAdd;
     }
 
     m = /^change (.+?)'s family day to ([\s\S]+)$/i.exec(body0);
@@ -508,10 +705,18 @@
   /* ── the answers ─────────────────────────────────────── */
 
   function entryListLine(entry) {
+    if (entry.count === "pattern") {
+      let when = "Moon " + entry.moon + ", Day " + entry.moonDay;
+      if (entry.patternYear != null) {
+        const civil = civilDateForPatternDay(entry.patternYear, patternDayOfEntry(entry));
+        if (civil) when += " (" + (civilWords(civil) || civil) + ")";
+      }
+      return entry.name + " — " + entry.kind + ", " + when + " — kept by the Pattern year" + (entry.retired ? " (retired)" : "") + ".";
+    }
     const when = entry.year != null
       ? (civilWords(isoOf(entry.year, entry.month, entry.day)) || monthDayWords(entry.month, entry.day))
       : monthDayWords(entry.month, entry.day);
-    return entry.name + " — " + entry.kind + ", " + when + (entry.retired ? " (retired)" : "") + ".";
+    return entry.name + " — " + entry.kind + ", " + when + " — kept by the civil date" + (entry.retired ? " (retired)" : "") + ".";
   }
 
   function answerAsking(parsed, input) {
@@ -548,7 +753,10 @@
             named.add(entry.id || entry.name);
             const civil = civilDateForPatternDay(day.patternYear, pd);
             const occYear = civil ? Number(civil.slice(0, 4)) : day.patternYear;
-            lines.push(dayName(entry, occYear).replace(/\.$/, "") + " — " + (civilWords(civil) || civil) + ".");
+            /* A Pattern-kept entry's years count in Pattern
+             * years; a civil entry's in civil years. */
+            const nameYear = entry.count === "pattern" ? day.patternYear : occYear;
+            lines.push(dayName(entry, nameYear).replace(/\.$/, "") + " — " + (civilWords(civil) || civil) + ".");
           }
         }
         if (!lines.length) lines.unshift("No family days stand in this Moon in your record.");
@@ -559,11 +767,20 @@
       case "list": {
         const all = entries.filter((e) => e && !e.damaged);
         if (!all.length) {
-          const lines = ["No family days are kept in your record yet. Tell me “add a family day”, with a name, a date, and whether it is a birthday or an anniversary, and I will keep it."];
+          const lines = ["No family days are kept in your record yet. Tell me “add a family day”, with a name, a date, and what kind of day it is — a birthday, an anniversary, or a day your family counts — and I will keep it. The date can be a civil date, or a Moon and day kept by the Pattern year."];
           if (partialLine) lines.push(partialLine);
           return { state: "empty", lines };
         }
-        const sorted = all.slice().sort((a, b) => (a.month - b.month) || (a.day - b.day) || a.name.localeCompare(b.name));
+        /* Civil entries sort by their month and day;
+         * Pattern entries after them, by their Moon and
+         * day — each in its own count's order. */
+        const sortKey = (e) => e.count === "pattern"
+          ? [1, e.moon || 0, e.moonDay || 0]
+          : [0, e.month || 0, e.day || 0];
+        const sorted = all.slice().sort((a, b) => {
+          const ka = sortKey(a), kb = sortKey(b);
+          return (ka[0] - kb[0]) || (ka[1] - kb[1]) || (ka[2] - kb[2]) || a.name.localeCompare(b.name);
+        });
         const lines = ["Your family days:"].concat(sorted.map(entryListLine));
         if (partialLine) lines.push(partialLine);
         return { state: "ok", lines };
@@ -592,8 +809,10 @@
    * here so the layer and the tests share them. */
   const LINES = {
     addUnclear:
-      "I need three things to keep a family day: the name, the date, and whether it is a birthday or an anniversary. " +
-      "Say it like: add a family day: Hadley, December 2, 2016, birthday. Nothing was kept.",
+      "I need three things to keep a family day: the name, the date, and what kind of day it is — a birthday, an anniversary, or a day your family counts. " +
+      "Say it like: add a family day: Hadley, December 2, 2016, birthday. A day can also be kept by the Pattern year: add a family day: Luor, Moon 9 Day 7, birthday. Nothing was kept.",
+    patternUncounted:
+      "That day stands outside the count of the Pattern year, so it cannot be kept by the Pattern year. Nothing was kept.",
     duplicate:
       "That family day already stands in your record, so I kept the one that stands and added nothing.",
     dayFull:
@@ -612,10 +831,17 @@
   };
 
   function addConfirmation(entry) {
+    const label = entry.kind === "counted"
+      ? entry.name + ", a day the family counts"
+      : entry.name + "'s " + entry.kind;
+    if (entry.count === "pattern") {
+      return "Kept: " + label + ", Moon " + entry.moon + ", Day " + entry.moonDay +
+        " — kept by the Pattern year. " + LINES.keptWhere;
+    }
     const when = entry.year != null
       ? (civilWords(isoOf(entry.year, entry.month, entry.day)) || "")
       : monthDayWords(entry.month, entry.day);
-    return "Kept: " + entry.name + "'s " + entry.kind + ", " + when + ". " + LINES.keptWhere;
+    return "Kept: " + label + ", " + when + " — kept by the civil date. " + LINES.keptWhere;
   }
 
   return {
@@ -633,17 +859,22 @@
     entryFromRecord,
     isFamilyRecord,
     occurrenceInYear,
+    patternDayOfEntry,
+    patternOccurrence,
     placeInPatternYear,
     civilDateForPatternDay,
     buildYearMap,
     dayName,
+    countLineFor,
     linesForOpenedDay,
     nearLines,
     standingEntries,
     findDuplicate,
     dayCount,
+    dayCountFor,
     findByName,
     parseNamedDate,
+    parsePatternDate,
     parseActing,
     parseAsking,
     answerAsking,

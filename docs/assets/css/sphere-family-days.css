@@ -61,3 +61,74 @@
 @media (prefers-reduced-motion: reduce) {
   .sphere-family-days-light { animation: none; }
 }
+
+/*
+ * The day card (Life Days, Dec 3, 2026): the declaration
+ * act standing in the day desk. Quiet furniture in the
+ * desk's own dress — the rose copper appears only as the
+ * heading's rule, so the card reads as part of the day's
+ * telling, not as a new instrument. The form stacks at
+ * phone width; nothing here moves the Sphere.
+ */
+
+.sphere-family-days-card {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid rgba(214, 116, 92, 0.45);
+}
+
+.sphere-family-days-card-heading {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.sphere-family-days-card-list {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sphere-family-days-card-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.sphere-family-days-card-list li span {
+  flex: 1;
+}
+
+.sphere-family-days-card-retire {
+  flex: none;
+  font-size: 0.8rem;
+  padding: 0.15rem 0.55rem;
+}
+
+.sphere-family-days-card-none {
+  margin: 0 0 0.75rem;
+}
+
+.sphere-family-days-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sphere-family-days-card-name,
+.sphere-family-days-card-kind,
+.sphere-family-days-card-count,
+.sphere-family-days-card-year {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 0.5rem;
+}
+
+.sphere-family-days-card-keep {
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+}
+
+.sphere-family-days-card-status {
+  margin: 0.5rem 0 0;
+}

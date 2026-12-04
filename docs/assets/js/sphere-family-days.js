@@ -37,6 +37,19 @@
  * Nothing enters the Whole Record: this layer never reads
  * or writes the Spark record or the Whole Record, and its
  * tests guard that by source and by act.
+ *
+ * LIFE DAYS (Dec 3, 2026; Aaron: "Add all of them."). This
+ * layer also keeps the life-days completion: entries kept
+ * by the Pattern year beside the civil ones (the core
+ * carries the count), the counted kind, and the day card —
+ * a plain declaration act standing on the day's own card
+ * in the day desk: on the opened day, name the life day,
+ * say whose (or that the family counts it), choose its
+ * count, and keep it; retire it from the same card. The
+ * card writes through the very same candidate road as the
+ * Ask seat's add — one write path, two doors — and reads
+ * the opened day from the same published coordinate the
+ * answering layer reads.
  */
 (function (global) {
   "use strict";
@@ -156,27 +169,70 @@
     return occ ? occ.civilDate : null;
   }
 
+  /* The Pattern year a date stands in, by the anchor: the
+   * year whose April 17 has passed and whose next has not.
+   * String arithmetic on ISO dates only. */
+  function patternYearOf(now) {
+    var y = now.getFullYear();
+    var today = Core.isoOf(y, now.getMonth() + 1, now.getDate());
+    return today >= Core.isoOf(y, 4, 17) ? y : y - 1;
+  }
+
+  /* The entry's label, as the record's title shape: a
+   * person's day is "[Name]'s [kind]"; a counted day
+   * stands under its own name alone. */
+  function labelOf(entry) {
+    return entry.kind === "counted" ? entry.name : entry.name + "'s " + entry.kind;
+  }
+
   function buildRecord(entry, now) {
-    var civil = stampCivilDate(entry, now || new Date());
-    if (!civil) return null;
-    var temporal = stampFor(civil);
-    if (!temporal) return null;
-    return {
-      type: "milestone",
-      subtype: SUBTYPE,
-      title: entry.name + "'s " + entry.kind,
-      summary: entry.name + "'s " + entry.kind + ", " +
-        (entry.year != null ? Core.civilWords(civil) : Core.monthDayWords(entry.month, entry.day)) + ".",
-      temporal: temporal,
-      tags: [SUBTYPE],
-      payload: {
+    now = now || new Date();
+    var civil;
+    var payload;
+    var summary;
+    if (entry.count === "pattern") {
+      /* Stamped with this Pattern year's occurrence: the
+       * payload's Moon and day are the truth; the stamp is
+       * the Atlas's index shape for the year standing. */
+      var occ = Core.patternOccurrence(entry, patternYearOf(now));
+      if (!occ) return null;
+      civil = occ.civilDate;
+      payload = {
+        name: entry.name,
+        kind: entry.kind,
+        count: "pattern",
+        moon: entry.moon,
+        moonDay: entry.moonDay,
+        patternYear: entry.patternYear != null ? entry.patternYear : null,
+        retired: entry.retired === true
+      };
+      summary = labelOf(entry) + ", Moon " + entry.moon + ", Day " + entry.moonDay +
+        ", kept by the Pattern year.";
+    } else {
+      civil = stampCivilDate(entry, now);
+      if (!civil) return null;
+      payload = {
         name: entry.name,
         kind: entry.kind,
         month: entry.month,
         day: entry.day,
         year: entry.year,
         retired: entry.retired === true
-      },
+      };
+      summary = labelOf(entry) + ", " +
+        (entry.year != null ? Core.civilWords(civil) : Core.monthDayWords(entry.month, entry.day)) + ".";
+    }
+    if (!civil) return null;
+    var temporal = stampFor(civil);
+    if (!temporal) return null;
+    return {
+      type: "milestone",
+      subtype: SUBTYPE,
+      title: labelOf(entry),
+      summary: summary,
+      temporal: temporal,
+      tags: [SUBTYPE],
+      payload: payload,
       provenance: {
         sourceType: "sphere-family-days",
         sourceId: SOURCE_ID,
@@ -205,20 +261,55 @@
     return { matches: matches, standing: standing };
   }
 
-  function actAdd(parsed) {
+  /* The candidate an add builds, from the parsed sentence.
+   * A Pattern date keeps the Pattern count. A civil date
+   * keeps the civil count, unless the keeper named the
+   * Pattern year — then the day is re-anchored to the
+   * Pattern day the named civil date stands on, and keeps
+   * that count from then on; a year the keeper gave becomes
+   * the first Pattern year, so its years count the same
+   * either way. A civil date outside the count (the Day
+   * Out of Time, the Deep Time Day) cannot be re-anchored,
+   * and says so plainly. */
+  function candidateFromParsed(parsed) {
     var name = parsed.name ? parsed.name.trim() : "";
-    var date = parsed.dateText ? Core.parseNamedDate(parsed.dateText) : null;
     var kind = parsed.kindWord || null;
-    if (!name || !date || !kind) {
-      return Promise.resolve(answer([Core.LINES.addUnclear], "ask"));
+    if (!name || !kind) return { error: Core.LINES.addUnclear };
+    var patternDate = parsed.dateText ? Core.parsePatternDate(parsed.dateText) : null;
+    if (patternDate) {
+      return { candidate: { name: name, kind: kind, count: "pattern", moon: patternDate.moon, moonDay: patternDate.moonDay, patternYear: null, retired: false } };
     }
-    var candidate = { name: name, kind: kind, month: date.month, day: date.day, year: date.year, retired: false };
+    var date = parsed.dateText ? Core.parseNamedDate(parsed.dateText) : null;
+    if (!date) return { error: Core.LINES.addUnclear };
+    if (parsed.countHint === "pattern") {
+      var civilIso = Core.isoOf(date.year != null ? date.year : new Date().getFullYear(), date.month, date.day);
+      var py = Number(civilIso.slice(0, 4));
+      var place = Core.placeInPatternYear(py, civilIso);
+      var placeYear = py;
+      if (!place) { place = Core.placeInPatternYear(py - 1, civilIso); placeYear = py - 1; }
+      if (!place || place.kind !== "counted") return { error: Core.LINES.patternUncounted };
+      var pd = place.patternDay;
+      return { candidate: {
+        name: name, kind: kind, count: "pattern",
+        moon: Math.floor((pd - 1) / 28) + 1, moonDay: ((pd - 1) % 28) + 1,
+        patternYear: date.year != null ? placeYear : null, retired: false
+      } };
+    }
+    return { candidate: { name: name, kind: kind, count: "civil", month: date.month, day: date.day, year: date.year, retired: false } };
+  }
+
+  /* The one write road for a new life day: duplicates and
+   * caps read in the candidate's own count, then the
+   * repository's put, then the confirmation the core words.
+   * The Ask seat and the day card both write here — one
+   * write path, two doors. */
+  function keepCandidate(candidate) {
     return loadModel().then(function (m) {
       if (m.read === "failed") return answer([Core.LINES.noRoad], "failed");
       if (Core.findDuplicate(m.entries, candidate)) {
         return answer([Core.LINES.duplicate], "ok");
       }
-      if (Core.dayCount(m.entries, candidate.month, candidate.day) >= Core.CAP_PER_DAY) {
+      if (Core.dayCountFor(m.entries, candidate) >= Core.CAP_PER_DAY) {
         return answer([Core.LINES.dayFull], "ask");
       }
       if (Core.standingEntries(m.entries).length >= Core.CAP_STANDING) {
@@ -232,6 +323,68 @@
           notifyChanged(saved && saved.id);
           return reload().then(function () {
             return answer([Core.addConfirmation(candidate)], "ok");
+          });
+        }).catch(function () { return answer([Core.LINES.noRoad], "failed"); });
+      });
+    });
+  }
+
+  function actAdd(parsed) {
+    var built = candidateFromParsed(parsed);
+    if (built.error) return Promise.resolve(answer([built.error], "ask"));
+    return keepCandidate(built.candidate);
+  }
+
+  /* The day card's declaration: the candidate is built
+   * from the OPENED day — the plain act: name it, say
+   * whose (or that the family counts it), choose the
+   * count, keep it. fields: { name, kind, count, year },
+   * where year is the civil year it began (civil count)
+   * or the first Pattern year it was kept (Pattern
+   * count), empty for none. A day outside the count
+   * cannot be declared by the Pattern year, and says so. */
+  function declareFromCard(day, fields) {
+    if (!Core || !day) return Promise.resolve(answer(["Open a day first, and its life day can be kept from its card."], "ask"));
+    var name = fields && typeof fields.name === "string" ? fields.name.trim().replace(/\s+/g, " ") : "";
+    var kind = fields && (fields.kind === "birthday" || fields.kind === "anniversary" || fields.kind === "counted") ? fields.kind : null;
+    if (!name || !kind) {
+      return Promise.resolve(answer(["Name the day and what kind of day it is, and it will be kept. Nothing was kept."], "ask"));
+    }
+    var yearRaw = fields && fields.year != null && String(fields.year).trim() !== "" ? Number(fields.year) : null;
+    var year = Number.isInteger(yearRaw) ? yearRaw : null;
+    var candidate;
+    if (fields.count === "pattern") {
+      if (day.patternDay == null || day.moon == null || day.moonDay == null) {
+        return Promise.resolve(answer([Core.LINES.patternUncounted], "ask"));
+      }
+      candidate = { name: name, kind: kind, count: "pattern", moon: day.moon, moonDay: day.moonDay, patternYear: year, retired: false };
+    } else {
+      var here = Core.parseIso(day.civilDate);
+      if (!here) return Promise.resolve(answer([Core.LINES.noRoad], "failed"));
+      candidate = { name: name, kind: kind, count: "civil", month: here.month, day: here.day, year: year, retired: false };
+    }
+    return keepCandidate(candidate);
+  }
+
+  /* Retire by id, for the day card's own button: the
+   * keeper's act alone, on the entry standing in front of
+   * them. The Ask seat's retire-by-name is untouched. */
+  function retireEntry(id) {
+    return loadModel().then(function (m) {
+      if (m.read === "failed") return answer([Core.LINES.noRoad], "failed");
+      var entry = m.entries.find(function (e) { return e.id === id && !e.retired; });
+      if (!entry) return answer([Core.LINES.notFound], "ask");
+      var raw = m.rawById.get(entry.id);
+      if (!raw) return answer([Core.LINES.noRoad], "failed");
+      return resolveRepository().then(function (repo) {
+        if (!repo || typeof repo.put !== "function") return answer([Core.LINES.noRoad], "failed");
+        var record = Object.assign({}, raw, {
+          payload: Object.assign({}, raw.payload, { retired: true })
+        });
+        return Promise.resolve(repo.put(record)).then(function (saved) {
+          notifyChanged(saved && saved.id);
+          return reload().then(function () {
+            return answer(["Retired: " + labelOf(entry) + " no longer stands lit. The entry stays in your record, as retired."], "ok");
           });
         }).catch(function () { return answer([Core.LINES.noRoad], "failed"); });
       });
@@ -269,27 +422,46 @@
         return actAdd(parsed);
       case "change-date":
         return actOnNamed(parsed, function (entry, raw) {
+          var others = model.entries.filter(function (e) { return e.id !== entry.id; });
+          /* A change names the day it moves to, in either
+           * count; the entry keeps the count of the date it
+           * is changed to, and the line says which. */
+          var patternDate = Core.parsePatternDate(parsed.dateText || "");
+          if (patternDate) {
+            var pCandidate = { name: entry.name, kind: entry.kind, count: "pattern", moon: patternDate.moon, moonDay: patternDate.moonDay };
+            if (Core.findDuplicate(others, pCandidate)) return { line: Core.LINES.duplicate };
+            var pRecord = Object.assign({}, raw, {
+              payload: Object.assign({}, raw.payload, {
+                count: "pattern", moon: patternDate.moon, moonDay: patternDate.moonDay,
+                patternYear: entry.count === "pattern" ? entry.patternYear : null,
+                month: null, day: null, year: null
+              })
+            });
+            return { record: pRecord, line: "Changed: " + labelOf(entry) + " now stands on Moon " + patternDate.moon + ", Day " + patternDate.moonDay + ", kept by the Pattern year." };
+          }
           var date = Core.parseNamedDate(parsed.dateText || "");
           if (!date) {
-            return { line: "I could not read that date. Name it like December 2, 2016, and I will change it. Nothing was changed." };
+            return { line: "I could not read that date. Name it like December 2, 2016, or Moon 9 Day 7, and I will change it. Nothing was changed." };
           }
-          var candidate = { name: entry.name, kind: entry.kind, month: date.month, day: date.day, year: date.year, retired: false };
-          var dup = Core.findDuplicate(model.entries.filter(function (e) { return e.id !== entry.id; }), candidate);
+          var candidate = { name: entry.name, kind: entry.kind, count: "civil", month: date.month, day: date.day, year: date.year, retired: false };
+          var dup = Core.findDuplicate(others, candidate);
           if (dup) return { line: Core.LINES.duplicate };
           var record = Object.assign({}, raw, {
-            payload: Object.assign({}, raw.payload, { month: date.month, day: date.day, year: date.year })
+            payload: Object.assign({}, raw.payload, entry.count === "pattern"
+              ? { count: "civil", month: date.month, day: date.day, year: date.year, moon: null, moonDay: null, patternYear: null }
+              : { month: date.month, day: date.day, year: date.year })
           });
           var when = date.year != null
             ? (Core.civilWords(Core.isoOf(date.year, date.month, date.day)) || "")
             : Core.monthDayWords(date.month, date.day);
-          return { record: record, line: "Changed: " + entry.name + "'s " + entry.kind + " now stands on " + when + "." };
+          return { record: record, line: "Changed: " + labelOf(entry) + " now stands on " + when + "." };
         });
       case "rename":
         return actOnNamed(parsed, function (entry, raw) {
           var to = String(parsed.to || "").trim();
           if (!to) return { line: Core.LINES.notFound };
           var record = Object.assign({}, raw, {
-            title: to + "'s " + entry.kind,
+            title: entry.kind === "counted" ? to : to + "'s " + entry.kind,
             payload: Object.assign({}, raw.payload, { name: to })
           });
           return { record: record, line: "Renamed: the family day now stands under " + to + "'s name." };
@@ -299,14 +471,14 @@
           var record = Object.assign({}, raw, {
             payload: Object.assign({}, raw.payload, { retired: true })
           });
-          return { record: record, line: "Retired: " + entry.name + "'s " + entry.kind + " no longer stands lit. The entry stays in your record, as retired." };
+          return { record: record, line: "Retired: " + labelOf(entry) + " no longer stands lit. The entry stays in your record, as retired." };
         });
       case "restore":
         return actOnNamed(parsed, function (entry, raw) {
           var record = Object.assign({}, raw, {
             payload: Object.assign({}, raw.payload, { retired: false })
           });
-          return { record: record, line: "Brought back: " + entry.name + "'s " + entry.kind + " stands lit again." };
+          return { record: record, line: "Brought back: " + labelOf(entry) + " stands lit again." };
         });
       default:
         return Promise.resolve(null);
@@ -333,6 +505,158 @@
     Core.linesForOpenedDay(model.entries, day).forEach(function (line) { items.push({ text: line }); });
     Core.nearLines(model.entries, day).forEach(function (line) { items.push({ text: line }); });
     return items;
+  }
+
+  /* ── the day card: the declaration act, on the day itself ──
+   *
+   * A small card standing in the day desk beside the day's
+   * answer: the life days standing on the opened day, each
+   * with its telling and a Retire button (the keeper's act
+   * alone), and the declare form — name it, say whose (or
+   * that the family counts it), choose its count, keep it.
+   * The form is prefilled by the opened day itself: the
+   * civil count keeps this date every year; the Pattern
+   * count keeps this Moon and day every Pattern year. It
+   * rebuilds only when the opened day or the model changes,
+   * so a keeper's typing is never wiped by the heal. */
+
+  var cardEl = null;
+  var cardKey = "";
+
+  function entriesOnDay(day) {
+    if (!day) return [];
+    return model.entries.filter(function (e) {
+      if (!e || e.damaged || e.retired) return false;
+      if (e.count === "pattern") {
+        return day.patternDay != null && Core.patternDayOfEntry(e) === day.patternDay;
+      }
+      var here = Core.parseIso(day.civilDate);
+      if (!here) return false;
+      var occ = Core.occurrenceInYear(e, here.year);
+      return !!occ && occ.civilDate === day.civilDate;
+    });
+  }
+
+  function setCardStatus(text) {
+    if (!cardEl) return;
+    var status = cardEl.querySelector(".sphere-family-days-card-status");
+    if (status) status.textContent = text || "";
+  }
+
+  function renderCard() {
+    var heading = document.querySelector("#sphere-day-desk-heading");
+    var section = heading && heading.closest ? heading.closest(".sphere-sidebar-section") : null;
+    if (!section) return;
+    var day = openedDay();
+    if (!day || !model.loaded) return;
+    var key = (day.patternYear || "") + ":" + (day.patternDay != null ? day.patternDay : day.civilDate || "") + "|" +
+      model.entries.map(function (e) { return (e.id || e.name) + (e.retired ? ":r" : ""); }).join(",");
+    if (cardEl && cardEl.isConnected && cardKey === key) return;
+    cardKey = key;
+    if (!cardEl) {
+      cardEl = document.createElement("div");
+      cardEl.className = "sphere-family-days-card";
+    }
+    if (!cardEl.isConnected) section.appendChild(cardEl);
+    cardEl.innerHTML = "";
+
+    var head = document.createElement("h4");
+    head.className = "sphere-family-days-card-heading";
+    head.textContent = "Life days on this day";
+    cardEl.appendChild(head);
+
+    var standing = entriesOnDay(day);
+    if (standing.length) {
+      var list = document.createElement("ul");
+      list.className = "sphere-family-days-card-list";
+      standing.forEach(function (entry) {
+        var li = document.createElement("li");
+        var text = document.createElement("span");
+        var line = Core.linesForOpenedDay([entry], day)[0];
+        text.textContent = line || Core.dayName(entry, entry.count === "pattern" ? day.patternYear : null);
+        li.appendChild(text);
+        var retire = document.createElement("button");
+        retire.type = "button";
+        retire.className = "sphere-family-days-card-retire";
+        retire.textContent = "Retire";
+        retire.addEventListener("click", function () {
+          retire.disabled = true;
+          void retireEntry(entry.id).then(function (res) {
+            cardKey = "";
+            renderCard();
+            setCardStatus(res && res.lines ? res.lines[0] : "");
+          });
+        });
+        li.appendChild(retire);
+        list.appendChild(li);
+      });
+      cardEl.appendChild(list);
+    } else {
+      var none = document.createElement("p");
+      none.className = "sphere-family-days-card-none";
+      none.textContent = "No life day stands on this day yet.";
+      cardEl.appendChild(none);
+    }
+
+    var form = document.createElement("div");
+    form.className = "sphere-family-days-card-form";
+    var nameInput = document.createElement("input");
+    nameInput.type = "text";
+    nameInput.className = "sphere-family-days-card-name";
+    nameInput.placeholder = "Name — whose day, or the day's own name";
+    nameInput.setAttribute("aria-label", "Life day name");
+    var kindSelect = document.createElement("select");
+    kindSelect.className = "sphere-family-days-card-kind";
+    kindSelect.setAttribute("aria-label", "Kind of day");
+    [["birthday", "Birthday"], ["anniversary", "Anniversary"], ["counted", "A day the family counts"]].forEach(function (pair) {
+      var opt = document.createElement("option");
+      opt.value = pair[0];
+      opt.textContent = pair[1];
+      kindSelect.appendChild(opt);
+    });
+    var countSelect = document.createElement("select");
+    countSelect.className = "sphere-family-days-card-count";
+    countSelect.setAttribute("aria-label", "How the day is counted");
+    [["civil", "Kept by the civil date — this date every year"],
+     ["pattern", "Kept by the Pattern year — this Moon and day every year"]].forEach(function (pair) {
+      var opt = document.createElement("option");
+      opt.value = pair[0];
+      opt.textContent = pair[1];
+      countSelect.appendChild(opt);
+    });
+    var yearInput = document.createElement("input");
+    yearInput.type = "number";
+    yearInput.className = "sphere-family-days-card-year";
+    yearInput.placeholder = "Year it began (optional)";
+    yearInput.setAttribute("aria-label", "Year it began, optional");
+    var keepBtn = document.createElement("button");
+    keepBtn.type = "button";
+    keepBtn.className = "sphere-family-days-card-keep";
+    keepBtn.textContent = "Keep this life day";
+    keepBtn.addEventListener("click", function () {
+      keepBtn.disabled = true;
+      void declareFromCard(day, {
+        name: nameInput.value,
+        kind: kindSelect.value,
+        count: countSelect.value,
+        year: yearInput.value
+      }).then(function (res) {
+        cardKey = "";
+        renderCard();
+        setCardStatus(res && res.lines ? res.lines[0] : "");
+      });
+    });
+    form.appendChild(nameInput);
+    form.appendChild(kindSelect);
+    form.appendChild(countSelect);
+    form.appendChild(yearInput);
+    form.appendChild(keepBtn);
+    cardEl.appendChild(form);
+
+    var status = document.createElement("p");
+    status.className = "sphere-family-days-card-status";
+    status.setAttribute("role", "status");
+    cardEl.appendChild(status);
   }
 
   /* ── the face: one light per family day on the ring ────── */
@@ -389,6 +713,7 @@
     lightEls.forEach(function (el, patternDay) {
       el.classList.toggle("is-open", opened != null && patternDay === opened);
     });
+    renderCard();
   }
 
   function labelCentre(patternDay, wrapRect) {
@@ -501,6 +826,8 @@
     act: act,
     ask: ask,
     openItemsFor: openItemsFor,
+    declareFromCard: declareFromCard,
+    retireEntry: retireEntry,
     model: function () { return model; }
   });
 

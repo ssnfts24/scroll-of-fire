@@ -132,7 +132,11 @@ test("all function kept: the writers of the card's words are untouched", () => {
 
 test("the stamps: the companion layer carries the remake's cache stamps", () => {
   assert.match(companion, /sphere-day-world-adapter\.css\?v=20261130-daycardsmall/);
-  assert.match(companion, /sphere-day-world-adapter\.js\?v=20261130-daycardsmall/);
+  /* JS stamp re-pinned Dec 3, 2026 (Correction Honoured):
+   * the adapter's remove and postpone writes gained their
+   * correction marks, so its JS loader stamp moved to
+   * v=20261203-corrections; the CSS stamp stands. */
+  assert.match(companion, /sphere-day-world-adapter\.js\?v=20261203-corrections/);
 });
 
 test("the protected stylesheet stands byte-unchanged", () => {

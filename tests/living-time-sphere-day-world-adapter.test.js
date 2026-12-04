@@ -243,7 +243,11 @@ test("gold is today's colour only in the adapter's palette use", () => {
 
 test("the companion layer loads the adapter in the farm loader's pattern", () => {
   const companion = fs.readFileSync(path.join(root, "docs/assets/js/sphere-companion-layer.js"), "utf8");
-  assert.match(companion, /sphere-day-world-adapter\.js\?v=20261130-daycardsmall/);
+  /* JS stamp moved Dec 3, 2026 (Correction Honoured): the
+   * adapter's remove and postpone writes gained their
+   * correction marks, so the JS loader stamp moved; the CSS
+   * stamp below is unchanged, its sheet untouched. */
+  assert.match(companion, /sphere-day-world-adapter\.js\?v=20261203-corrections/);
   /* CSS stamp moved Nov 29, 2026 (online perf pass, item H — the
    * Uncovered Sphere law appends its phone rules to this sheet),
    * and again Nov 30, 2026 (the day card, made small — both

@@ -417,10 +417,39 @@
     } catch { return []; }
   }
 
+  /* Correction Honoured (Dec 3, 2026): the day's
+   * correction lines, read from the corrections layer's
+   * own model (its subtype read is that layer's; a layer
+   * that is absent or silent leaves no lines, never a
+   * guess). */
+  function correctionsForDay(day) {
+    var corrections = global.SphereCorrections;
+    if (!corrections || typeof corrections.forDay !== "function") return [];
+    try {
+      var found = corrections.forDay(day);
+      return Array.isArray(found) ? found : [];
+    } catch { return []; }
+  }
+
   function dayAnswerInput(day, notesResult, showAll) {
+    var corrections = correctionsForDay(day);
+    var witnessed = witnessStateFor(day);
+    /* A correction is itself an act on the day, and any
+     * touch witnesses a day (Nov 23, 2026): a day carrying
+     * a correction is told as witnessed. The upgrade only
+     * raises — "closed" keeps its place above it, and the
+     * ritual order closed > opened > witnessed > unopened
+     * is never reordered by a correction. ("opened" is a
+     * state of the app's day ritual; this page's witness
+     * reading holds closed / witnessed / unmarked /
+     * unknown, and the upgrade touches only the two lowest,
+     * raising them to witnessed.) */
+    if (corrections.length && (witnessed === "unmarked" || witnessed === "unknown")) {
+      witnessed = "witnessed";
+    }
     return {
       day: day,
-      witnessed: witnessStateFor(day),
+      witnessed: witnessed,
       signs: signsForDay(day),
       notes: notesResult.notes,
       almanac: almanacLinesForDay(day),
@@ -428,6 +457,7 @@
       signsOnDevice: signsModel.all.length,
       repeatIndex: repeatIndex,
       openItems: partIIOpenItems(day),
+      corrections: corrections,
       showAll: showAll === true
     };
   }

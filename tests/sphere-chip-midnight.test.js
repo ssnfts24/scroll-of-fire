@@ -223,7 +223,10 @@ test("the changed files ride fresh loaders — three stamp lines on the protecte
   // build changed sphere-spark.js (the resting station moved
   // to Aaron's lower-left seat), so its loader stamp moved to
   // v=20261203-1 and this pin follows the stamp it names.
-  assert.ok(page.includes("sphere-spark.js?v=20261203-1"), "the Sphere Spark's stamp moved");
+  // Re-pinned again Dec 3, 2026 (Correction Honoured): the
+  // correction hooks changed sphere-spark.js, so its loader
+  // stamp moved to v=20261203-2.
+  assert.ok(page.includes("sphere-spark.js?v=20261203-2"), "the Sphere Spark's stamp moved");
   const layer = read("docs/assets/js/sphere-companion-layer.js");
   assert.ok(layer.includes("sphere-spark-inhabitant.js?v=20261126-8"), "the inhabitant's stamp moved");
   assert.ok(layer.includes("sphere-spark-schedule.js?v=20261126-8"), "the schedule's stamp moved");

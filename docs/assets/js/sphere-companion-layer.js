@@ -798,7 +798,7 @@
     css.setAttribute("data-sphere-day-world", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-day-world-adapter.js?v=20261130-daycardsmall&iv=20261203-1";
+    s.src = "assets/js/sphere-day-world-adapter.js?v=20261203-corrections&iv=20261203-1";
     s.async = false;
     s.setAttribute("data-sphere-day-world", "");
     document.head.appendChild(s);
@@ -971,16 +971,16 @@
     if (document.querySelector("script[data-sphere-answering]")) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "assets/css/sphere-answering.css?v=20261202-1";
+    css.href = "assets/css/sphere-answering.css?v=20261203-1";
     css.setAttribute("data-sphere-answering", "");
     document.head.appendChild(css);
     const core = document.createElement("script");
-    core.src = "assets/js/sphere-answering-core.js?v=20261202-1";
+    core.src = "assets/js/sphere-answering-core.js?v=20261203-1";
     core.async = false;
     core.setAttribute("data-sphere-answering", "");
     document.head.appendChild(core);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-answering.js?v=20261202-1";
+    s.src = "assets/js/sphere-answering.js?v=20261203-1";
     s.async = false;
     s.setAttribute("data-sphere-answering", "");
     document.head.appendChild(s);
@@ -1075,18 +1075,44 @@
     if (document.querySelector("script[data-sphere-family-days]")) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "assets/css/sphere-family-days.css?v=20261202-1";
+    css.href = "assets/css/sphere-family-days.css?v=20261203-1";
     css.setAttribute("data-sphere-family-days", "");
     document.head.appendChild(css);
     const core = document.createElement("script");
-    core.src = "assets/js/sphere-family-days-core.js?v=20261202-1";
+    core.src = "assets/js/sphere-family-days-core.js?v=20261203-1";
     core.async = false;
     core.setAttribute("data-sphere-family-days", "");
     document.head.appendChild(core);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-family-days.js?v=20261202-1";
+    s.src = "assets/js/sphere-family-days.js?v=20261203-1";
     s.async = false;
     s.setAttribute("data-sphere-family-days", "");
+    document.head.appendChild(s);
+  })();
+
+  // Correction Honoured (Dec 3, 2026; Aaron: "Add all of
+  // them."): when a keeper corrects a day — moves an act,
+  // takes one off, fixes its words — the correction is
+  // marked on the day and the day stays witnessed. The
+  // marks are Life Atlas records in the keeper's own
+  // record (subtype "day-correction"), written only by the
+  // correction acts themselves; the answering layer reads
+  // them into the day's telling, beside its witnessed line.
+  // The mouth is a pure core (sphere-corrections-core.js);
+  // the layer draws nothing, so no stylesheet stands here —
+  // scripts only, loaded the same way, after the family
+  // days loader above.
+  (() => {
+    if (document.querySelector("script[data-sphere-corrections]")) return;
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-corrections-core.js?v=20261203-1";
+    core.async = false;
+    core.setAttribute("data-sphere-corrections", "core");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-corrections.js?v=20261203-1";
+    s.async = false;
+    s.setAttribute("data-sphere-corrections", "layer");
     document.head.appendChild(s);
   })();
 
