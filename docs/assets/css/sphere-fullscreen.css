@@ -34,30 +34,32 @@
   }
 }
 
-/* ── The moon line rides the stage ────────────────────────
- * The sky-phase line leaves the wrapper's flow (its ~49px
- * return to the stage) and stands as a chip at the stage's
- * top centre — same words, same size, in the stage
- * furniture's own pill dress (the year card's and the Moon
- * pill's language). While a stage card would meet it (the
- * Today card, the selected-year card), the script steps it
- * below the card (.is-shifted), the moon disc's own
- * pattern. */
+/* ── The moon line ────────────────────────────────────────
+ * It used to ride the stage as a chip at its top centre (its
+ * ~49px kept for the stage), stepping below stage cards when
+ * they met. Aaron's Dec 3, 2026 screenshots overruled the
+ * trade; the reseat below is the standing law. */
+/* Stage-fit reseat (Dec 3, 2026 — Aaron's tablet screenshots:
+ * the chip stood over the Sphere's top rings and forms at the
+ * top-down stop, and over its labels at the tilted stops). The
+ * line now stands in the stage's top margin instead: a flow
+ * row of the wrapper's column, above the canvas wrap, in the
+ * same pill dress — it covers no form, ring, or label at any
+ * stop, and the script's old step-below stepping (.is-shifted)
+ * has nothing left to step around. The stage gives back the
+ * line's own height, the honest trade the chip was avoiding. */
 html.sphere-fullscreen .sphere-wrapper .sphere-sky-phase-line {
-  position: absolute;
-  top: 0.35rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 6;
-  margin: 0;
+  position: static;
+  order: -1;
+  align-self: center;
+  transform: none;
+  z-index: auto;
+  margin: 0.3rem auto 0.1rem;
   padding: 0.22rem 0.75rem;
   border-radius: 999px;
   background: rgba(10, 8, 5, 0.66);
   white-space: nowrap;
   max-width: calc(100% - 2rem);
-}
-html.sphere-fullscreen .sphere-wrapper .sphere-sky-phase-line.is-shifted {
-  top: 4.1rem;
 }
 
 /* ── The stage dock stands down ───────────────────────────
@@ -79,6 +81,7 @@ html.sphere-fullscreen .sphere-stage-dock--emptied {
  * this sheet touches geometry only. */
 html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock {
   display: flex;
+  flex-wrap: wrap;
   align-items: stretch;
   gap: 0.5rem;
 }
@@ -118,6 +121,39 @@ html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-men
   flex: 0 0 auto;
   min-width: 5.4rem;
   font-size: 0.95rem;
+}
+
+/* ── Stage-fit: the bar never squeezes its own doors ─────
+ * (Dec 3, 2026 — Aaron's tablet screenshots: at phone width
+ * the segmented control, the Orrery door, and the Menu shared
+ * one row; the control is overflow-hidden by design, so the
+ * Pattern segment was cut mid-word under the Orrery door,
+ * and the labels of the middle segments ran together.) At
+ * phone width the mode control now takes its own full row —
+ * four equal segments, every label whole and spaced by its
+ * dividers — and the bar's other doors wrap to the row below
+ * it. Nothing in the bar overlaps or clips at this width. */
+@media (max-width: 700px) {
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-controls {
+    flex: 1 1 100%;
+  }
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn {
+    white-space: nowrap;
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+}
+/* The Spark's tray, seated in this flex dress (the armillary
+ * sheet carries the grid dress): it stands at the row's end,
+ * in the bar, over nothing. */
+html.living-time-sphere-page.spark-launchers-seated .sphere-rebuild-dock .spark-launcher-dock {
+  position: static;
+  margin-left: auto;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 html.sphere-menu-open .sphere-menu-btn {
   border-color: rgba(218, 164, 91, 0.55);

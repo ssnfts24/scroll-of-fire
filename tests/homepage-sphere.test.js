@@ -1676,6 +1676,37 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesDayPlus = changed.has(
     "tests/sphere-day-plus.test.js"
   );
+  /*
+   * Stage Phone-Fit declaration (Dec 3, 2026 — Aaron's tablet
+   * screenshots of the live page, 22:53–22:54 PST: "You can see
+   * what needs to be done. Also the ask and tour button is
+   * covering other buttons."). Five fixes, all in the page
+   * layer and the companion sheets (sphere-armillary.js/css,
+   * sphere-fullscreen.css, sphere-equation-view.js — each
+   * outside the protected directories): the Tour/Ask tray is
+   * seated into the bottom bar instead of floating over the
+   * Pattern tab; at phone width the bar's mode control takes
+   * its own full row so no segment clips; the Moon line stands
+   * in the stage's top margin instead of on the Sphere's face;
+   * the sky line's honest sentence names what is missing; the
+   * Equation plates' clamp re-measures true plate sizes. The
+   * one protected path this change set touches is the page
+   * itself, and only in five cache-stamp attributes (the
+   * armillary script and sheet, the fullscreen sheet, the
+   * equation view script and sheet). No geometry, rendering, camera,
+   * motion, selection, label, or calendar code changes; no
+   * record code is touched. This change set declares itself by
+   * carrying its signature suite
+   * (tests/sphere-stage-phone-fit.test.js, outside the
+   * protected directories). Every other protected path still
+   * fails this test loudly.
+   */
+  const stageFitDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesStageFit = changed.has(
+    "tests/sphere-stage-phone-fit.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1718,7 +1749,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesOneMoon && oneMoonDeclaredProtected.has(file)) ||
         (carriesTap && tapDeclaredProtected.has(file)) ||
         (carriesMidnightDefault && midnightDefaultDeclaredProtected.has(file)) ||
-        (carriesDayPlus && dayPlusDeclaredProtected.has(file)),
+        (carriesDayPlus && dayPlusDeclaredProtected.has(file)) ||
+        (carriesStageFit && stageFitDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

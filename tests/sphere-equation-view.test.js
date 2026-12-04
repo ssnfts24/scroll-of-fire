@@ -128,11 +128,11 @@ test("equation view: the panel stands open at the caption's foot", () => {
 
 test("equation view: one named defer script loads it, beside the Hearth centre's", () => {
   assert.ok(
-    html.includes('<script defer src="assets/js/sphere-equation-view.js?v=20261203-1&iv=20261203-1"></script>'),
-    "the declared script tag stands in the page (stamp moved with the always-standing build, Dec 3, 2026; moved again by the inside-view build, which edited the view for the far step-down)"
+    html.includes('<script defer src="assets/js/sphere-equation-view.js?v=20261203-1&iv=20261203-1&sf=20261203-1"></script>'),
+    "the declared script tag stands in the page (stamp moved with the always-standing build, Dec 3, 2026; moved again by the inside-view build, which edited the view for the far step-down; moved again by the stage phone-fit build, which re-measures the plates' true sizes)"
   );
   assert.ok(
-    html.includes('<link rel="stylesheet" href="assets/css/sphere-equation-view.css?v=20261203-1">'),
-    "its panel sheet stands in the page (stamp moved with it)"
+    html.includes('<link rel="stylesheet" href="assets/css/sphere-equation-view.css?v=20261203-2">'),
+    "its panel sheet stands in the page (stamp moved with it; moved again by the stage phone-fit build, which widened the plates' cap to their titles' true width)"
   );
 });
