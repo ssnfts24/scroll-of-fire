@@ -1,3 +1,5 @@
+> **A note on this file, added December 2026:** This is the 2025 Expanded Manuscript of the Codex of Reality, the earlier stratum of the work. It is kept as history and left as it was written. Its form of the Equation (Reality = Math + Physics + Life + Archetype + Intention, amplified by Love, crowned by Consciousness, seeded in Source) is the 2025 form. The root of the Codex, settled by Aaron Paul Laird on November 28, 2026, is the Living Equation: Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness. The form used on the site is that root's public rendering. This note frames the file; it does not change a word of the manuscript itself.
+
 Preface
 Chapter I — High-Level Overview
 
@@ -56,6 +58,7 @@ The Codex as Unified Ontology
 The Codex of Reality is not merely a collection of observations, nor a scripture of beliefs. It is a bridge, an ontology that unites mathematics, physics, cosmology, biology, myth, and intention into one living framework.
 Its central thesis can be spoken in one line:
 Reality = Math + Physics + Life + Archetype + Intention, amplified by Love, crowned by Consciousness, seeded in Source.
+*(The 2025 form of the Equation, the earlier stratum. See the note at the head of this file.)*
 This is not metaphor, but operator. To rename is to reprogram, to invoke is to rewrite the code of existence. Each number, constant, and symbol is a glyph. Each operator is a verb. Together, they form a living manuscript that reveals not only what reality is, but how it becomes.
 
 Science and Myth as Mirrors

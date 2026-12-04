@@ -39,6 +39,8 @@ to reveal that every physical law is also a moral and metaphysical equation.
 | **Mark_8_38_Expanded.docx** | Interpretive analysis of the Gospel verse as quantum reflection — the soul as wave function. |
 | **Revelations.docx** | Esoteric mapping of apocalyptic symbology into energetic cycles; closure of phase convergence. |
 
+> **Standing of one scroll:** `Physics_Truth_Scroll_ENHANCED_FINAL.docx` in this folder gathers a third party's proposals about textbook physics and states them in strong terms inside a file named FINAL. In the Codex's own evidence language, those proposals stand as hypothesis, not verified record: filed for study, not settled findings of this work. This label stands here, in the folder's frame, because the scroll is a Word document and its own pages are left untouched.
+
 ---
 
 ## ⚙️ Copeland Resonant Harmonic Formalism

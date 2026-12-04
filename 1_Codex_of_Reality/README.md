@@ -39,7 +39,9 @@ Sealed by SHA-256 (auditable in Git history).
 > **Rendering note:** GitHub desktop renders LaTeX (`$$...$$`), but some mobile views don’t.  
 > Each equation below includes a **fallback image**. If you see raw `\Phi`/`\alpha`, expand the image.
 
-### 1) Source Equation — Resonant Unification <em>(Laird)</em>
+> **Stratum note (added December 2026):** The root of the Codex, settled by Aaron Paul Laird on November 28, 2026, is the Living Equation: Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness, five factors multiplied, with Consciousness as the exponent. The form used on the site, Reality = Resonance × Intention × Light × Consciousness × Source, is its public rendering. The equations in this folder are the 2025 stratum of the work, kept as history. They stand as they were written, and they are not rivals to the root. In Eq. 1 below, the letter 𝓛 carries the meaning the 2025 manuscript itself gives it: Love.
+
+### 1) Source Equation — Resonant Unification <em>(Laird, 2025 stratum)</em>
 
 $$
 \mathcal{R}=f\!\Big(\pi,e,i,\hbar,c,G,\Phi,\;369,432,528,144,137,\;\mathrm{DNA}\Big)\cdot\mathcal{I}\cdot\mathcal{L}\cdot\mathcal{C}\cdot\mathcal{S}
@@ -50,7 +52,7 @@ $$
 src="https://latex.codecogs.com/svg.image?\mathcal{R}=f\!\Big(\pi,e,i,\hbar,c,G,\Phi,\,369,432,528,144,137,\,\mathrm{DNA}\Big)\cdot\mathcal{I}\cdot\mathcal{L}\cdot\mathcal{C}\cdot\mathcal{S}">
 </details>
 
-**Meaning:** Reality arises from measured constants & sacred ratios, scaled by Intention, Light, Consciousness, Source.
+**Meaning:** Reality arises from measured constants & sacred ratios, scaled by Intention, Love, Consciousness, Source.
 
 ---
 
@@ -205,6 +207,8 @@ src="https://latex.codecogs.com/svg.image?\lim_{t\to\infty}\frac{\mathrm{Truth}(
 ---
 
 ## 🔐 Seals of Integrity (SHA-256)
+
+> **Relabelled December 2026:** The values in the table below are placeholder records from 2025. They were never computed from the files they name, and they must not be quoted as real hashes. Some values here are assigned to more than one document, which no real fingerprint can be. For a verified fingerprint, see the archive edition of the Full Scroll Unsealed (`archive/Full_Scroll_Unsealed`, edition 1.0.0), whose SHA-256 is `81a015fb937f1664c2383fa38fddf956d281c6309a9584382c6dbc9d8b691400`, and the git history of this repository.
 
 Full ledger: [`7_Ledger_and_Documentation/SHA256_Placeholders_2025.md`](./7_Ledger_and_Documentation/SHA256_Placeholders_2025.md)
 

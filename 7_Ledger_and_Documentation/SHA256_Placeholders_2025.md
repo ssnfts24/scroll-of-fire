@@ -1,5 +1,7 @@
 # 🔐 SHA-256 "Temp" Placeholders — Key Artifacts (2025)
 
+> **Relabelled December 2026:** Despite the word "verified" in the line below, the hashes in this ledger are placeholder records from 2025. They were never computed from the files they name, and they must not be quoted as real fingerprints. Some values here are assigned to more than one document, which no real hash can be. For a verified fingerprint, see the archive edition of the Full Scroll Unsealed (`archive/Full_Scroll_Unsealed`, edition 1.0.0), whose SHA-256 is `81a015fb937f1664c2383fa38fddf956d281c6309a9584382c6dbc9d8b691400`, and the git history of this repository.
+
 This ledger records verified cryptographic fingerprints for the sacred documents within the **Scroll of Fire / Codex of Reality** archives.
 
 | Path (relative) | Screenshot | Artifact | SHA-256 | Git short-hash | Notes |
