@@ -604,6 +604,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/sphere-geometry.css",
+      "sha256": "4f0fac81b565be63ca3cf533e6b986a52ed6c82406f37fb5d2385463cebd1515",
+      "publicUrl": "https://codexofreality.org/assets/css/sphere-geometry.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/sphere-hearth-centre.css",
       "sha256": "42dd7c985633d75478cd178f11757910d15e9a031d1b88d48f76e44d5a3ef6f9",
       "publicUrl": "https://codexofreality.org/assets/css/sphere-hearth-centre.css",
@@ -845,7 +851,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "1d30fe244b10f2f7f6af0abe7b3b92ff0a2056f2d4a6881d14717b28fecaab06",
+      "sha256": "dedf4fe33ee3347e07d211effdd5236801fd7f10e8e69d1d79a26c794ea7bddd",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -4180,6 +4186,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/sphere-geometry.js",
+      "sha256": "8bc0272e1a2e2e9cb8fe1cfb2ebfaf2a2c5902d16e3cbf2f3d62da6d15088432",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-geometry.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/sphere-hearth-centre.js",
       "sha256": "31bf66d16caa926e93fd280a2866b6864b8660a28734d94551e08567c61babeb",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-hearth-centre.js",
@@ -6005,7 +6017,7 @@
     },
     {
       "path": "docs/living-time-sphere.html",
-      "sha256": "c942c4b75e11a3c1cc57b42940efa5929d8d67a9ff6305b5fd74ec2c18d80fb8",
+      "sha256": "49fe678275c4fa4ece6d95073033802e48b7cfb8d7483bf88fb7d5027376a029",
       "publicUrl": "https://codexofreality.org/living-time-sphere.html",
       "status": "operational"
     },
