@@ -1,0 +1,225 @@
+/*
+ * sphere-weather.css — the Weather layer's dress (Dec 3, 2026).
+ *
+ * Presence strength is the law: the marks and the standing
+ * weather are there if the eye goes looking, never louder
+ * than the day itself, and the Hearth stays the brightest
+ * thing on the face. Stale weather dims where it stands —
+ * staleness is visible, never silent.
+ */
+
+.sphere-weather-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.sphere-weather-marks.is-stale {
+  opacity: 0.45;
+}
+
+/* ── the ring marks ─────────────────────────────────────── */
+
+.sphere-weather-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 20px;
+  margin: -10px 0 0 -2px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+.sphere-weather-mark svg {
+  display: block;
+  width: 34px;
+  height: 20px;
+  overflow: visible;
+}
+
+.sphere-weather-mark .wx-drop {
+  fill: rgba(96, 165, 250, 0.75);
+  stroke: rgba(191, 219, 254, 0.9);
+  stroke-width: 0.7;
+}
+
+.sphere-weather-mark .wx-drop-strong {
+  fill: rgba(59, 130, 246, 0.98);
+  stroke: rgba(219, 234, 254, 1);
+}
+
+.sphere-weather-mark .wx-star {
+  fill: rgba(226, 232, 240, 0.55);
+  stroke: rgba(248, 250, 252, 0.85);
+  stroke-width: 0.6;
+}
+
+.sphere-weather-mark .wx-star-hard {
+  fill: rgba(248, 250, 252, 0.98);
+}
+
+.sphere-weather-mark .wx-flake {
+  fill: none;
+  stroke: rgba(186, 230, 253, 0.9);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+
+/* ── the weather standing on the ground ─────────────────── */
+
+.sphere-weather-cluster {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 132px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  opacity: 0.62;
+  transition: opacity 0.35s ease;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45));
+}
+
+.sphere-weather-cluster:hover,
+.sphere-weather-cluster:focus-visible {
+  opacity: 0.9;
+}
+
+.sphere-weather-cluster.is-forward {
+  opacity: 1;
+}
+
+.sphere-weather-cluster.is-stale {
+  opacity: 0.4;
+}
+
+.sphere-weather-cluster.is-stale.is-forward {
+  opacity: 0.75;
+}
+
+.sphere-weather-cluster svg {
+  display: block;
+  width: 132px;
+  height: 96px;
+  overflow: visible;
+}
+
+.sphere-weather-cluster .wx-ground {
+  fill: rgba(120, 96, 60, 0.35);
+  stroke: rgba(216, 180, 110, 0.35);
+  stroke-width: 0.8;
+}
+
+.sphere-weather-cluster .wx-frost-rim {
+  fill: none;
+  stroke: rgba(224, 242, 254, 0.85);
+  stroke-width: 1.6;
+}
+
+.sphere-weather-cluster .wx-sun circle {
+  fill: rgba(250, 204, 21, 0.9);
+  stroke: rgba(254, 240, 138, 0.9);
+  stroke-width: 1;
+}
+
+.sphere-weather-cluster .wx-sun line {
+  stroke: rgba(250, 204, 21, 0.75);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.sphere-weather-cluster .wx-rain-lines line {
+  stroke: rgba(125, 190, 255, 0.9);
+  stroke-width: 2;
+  stroke-linecap: round;
+  animation: sphere-weather-fall 1.15s linear infinite;
+}
+
+.sphere-weather-cluster .wx-snow-dots circle {
+  fill: rgba(240, 249, 255, 0.95);
+  animation: sphere-weather-drift 2.6s ease-in-out infinite alternate;
+}
+
+.sphere-weather-cluster .wx-wind path {
+  fill: none;
+  stroke: rgba(203, 225, 245, 0.8);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+@keyframes sphere-weather-fall {
+  0% { transform: translateY(-4px); opacity: 0; }
+  25% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(9px); opacity: 0; }
+}
+
+@keyframes sphere-weather-drift {
+  from { transform: translate(0, -2px); }
+  to { transform: translate(2.5px, 5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere-weather-cluster .wx-rain-lines line,
+  .sphere-weather-cluster .wx-snow-dots circle {
+    animation: none;
+  }
+}
+
+/* ── the legend ─────────────────────────────────────────── */
+
+.sphere-weather-legend {
+  margin: 0.45rem auto 0;
+  max-width: 44rem;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--living-muted, #b8a888);
+}
+
+.sphere-weather-legend.is-stale .sphere-weather-legend-text {
+  opacity: 0.75;
+}
+
+.sphere-weather-switch {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--living-gold, #d8b46e);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* ── the day's card block ───────────────────────────────── */
+
+.sphere-weather-block {
+  margin-top: 0.9rem;
+  border-top: 1px solid rgba(216, 180, 110, 0.22);
+  padding-top: 0.7rem;
+}
+
+.sphere-weather-block-heading {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--living-gold, #d8b46e);
+}
+
+.sphere-weather-block-line {
+  margin: 0.22rem 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.sphere-weather-block.is-stale .sphere-weather-block-body {
+  opacity: 0.72;
+}
