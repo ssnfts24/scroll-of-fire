@@ -1165,6 +1165,22 @@
       "featured": false
     },
     {
+      "id": "spark-living-day-app",
+      "title": "Spark. Living Day — Download the App",
+      "description": "Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "app.html",
+      "related": [
+        "get-the-app",
+        "downloads",
+        "living-time-sphere"
+      ],
+      "featured": false
+    },
+    {
       "id": "downloads",
       "title": "Downloads & Integrity",
       "description": "Integrity-sealed downloads of the root archive and numbered folders 1–7, with SHA-256 seals.",

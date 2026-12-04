@@ -619,6 +619,12 @@
       "reason": "The install door — a plain how-to page that puts the Codex on a phone's home screen. A doorway, not a room of the world; flat by design."
     },
     {
+      "id": "spark-living-day-app",
+      "title": "Spark. Living Day — Download the App",
+      "path": "app.html",
+      "reason": "The app's download door — a plain page that hands over the current build of Spark. Living Day and names its seal. A doorway, not a room of the world; flat by design."
+    },
+    {
       "id": "how-buying-works",
       "title": "How Buying Works",
       "path": "how-buying-works.html",

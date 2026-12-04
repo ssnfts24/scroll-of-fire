@@ -81,6 +81,12 @@ window.SparkKnowledge = {
    "domain": "Observatory"
   },
   {
+   "path": "app.html",
+   "name": "Spark. Living Day — Download the App · Codex of Reality",
+   "about": "Download Spark.",
+   "domain": "Products"
+  },
+  {
    "path": "birthday.html",
    "name": "The Birthday Spark",
    "about": "The Birthday Spark puts a birthday party together for a kid you name: candles, games, and a whole page party, different every time.",
