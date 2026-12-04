@@ -135,8 +135,8 @@ test("the protected stylesheet is byte-unchanged by this pass", () => {
   const hash = crypto.createHash("sha256").update(bytes).digest("hex");
   assert.equal(
     hash,
-    "e9d3d7f0ddabffe902a471502a71fd31021442b90773cc014a4303a5c60eec78",
-    "living-time-sphere.css as it stands since the Equation build's named declaration (Dec 3, 2026: the ≤620px Moon-pill ellipsis cap removed, so a pill takes its name's true width and this suite's own fit law measures the truth; nothing else in the sheet changed); any future change must update this hash under its own named declaration"
+    "aa57e4c5caa79da7e620d6c3136bef00ed57eb611ca428bcc7e3a0108009a5f9",
+    "living-time-sphere.css as it stands since the Label Discipline build's named declaration (Dec 3, 2026: the semantic labels' face made solid rgb(5, 12, 20), was rgba(5, 12, 20, .88) — a standing card is opaque, the ghosting Aaron named; it follows the Equation build's declaration (the ≤620px Moon-pill ellipsis cap removed, so a pill takes its name's true width and this suite's own fit law measures the truth; nothing else in the sheet changed); any future change must update this hash under its own named declaration"
   );
 });
 

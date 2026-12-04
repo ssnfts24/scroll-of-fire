@@ -2590,6 +2590,57 @@
   const _tagScratchProjected = { current: null };
   const _tagScratchDrawn = { current: null };
 
+  /*
+   * The script band's quiet (label discipline, Dec 3, 2026):
+   * the rim band carries the Moon names and the shown day's
+   * inscription in glowing script. At the wider stops that
+   * script is the reading matter; at the day stop (inside the
+   * Day World adapter's own approach boundary, 2.35) the day
+   * numerals are, and the band's lettering behind them is
+   * noise competing for the eye — half-words through the
+   * number field, in Aaron's screenshots. Inside the boundary
+   * the band dims to a quiet strength (opacity 0.32, the
+   * inscription's glow rested); outside it stands full. The
+   * band's geometry, texture, and inscription never change —
+   * only its light.
+   */
+  const ARMILLARY_SCRIPT_QUIET_DIST = 2.35;
+  let _armillaryScriptBandQuiet = null;
+  function _applyArmillaryScriptBandQuiet() {
+    const band = _objects.armillaryScriptBand;
+    if (!band?.material || !_camera?.position) return;
+    const quiet = _camera.position.length() < ARMILLARY_SCRIPT_QUIET_DIST;
+    if (_armillaryScriptBandQuiet === quiet) return;
+    _armillaryScriptBandQuiet = quiet;
+    const m = band.material;
+    if (quiet) {
+      m.transparent = true;
+      m.opacity = 0.32;
+      m.emissiveIntensity = 0.08;
+    } else {
+      m.transparent = false;
+      m.opacity = 1;
+      m.emissiveIntensity = 0.42;
+    }
+    m.needsUpdate = true;
+  }
+
+  /*
+   * The name tags' yield order (label discipline, Dec 3, 2026 —
+   * Aaron, over his screenshots: the gate names stacked three
+   * deep at one anchor, "confliction in the labeling"). The
+   * year's hinges stand first — the Year Gate, then the
+   * Equinox Passage, then the March Equinox — and the season
+   * turns after. A tag whose screen box would overlap a
+   * higher tag's box rests for that frame; it returns the
+   * moment the turning Sphere separates them. No anchor moves,
+   * and no tag is ever rested by anything but an overlap.
+   */
+  const ARMILLARY_TAG_YIELD_ORDER = Object.freeze([
+    "yearGate", "passage", "equinox",
+    "decemberSolstice", "juneSolstice", "septemberEquinox"
+  ]);
+
   function _keepArmillaryNameTagsWhole() {
     const tags = _objects.armillaryNameTags;
     if (!tags || !_camera || !_THREE) return;
@@ -2600,6 +2651,17 @@
     _camera.updateMatrixWorld?.();
     if (!_tagScratchProjected.current) _tagScratchProjected.current = new _THREE.Vector3();
     if (!_tagScratchDrawn.current) _tagScratchDrawn.current = new _THREE.Vector3();
+    // A tag rested by the yield below is re-raised at the head
+    // of every pass and judged again on this frame's geometry,
+    // so the rest lasts exactly as long as the overlap does.
+    for (const key of Object.keys(tags)) {
+      const sprite = tags[key];
+      if (sprite && sprite.userData.armillaryYieldRested) {
+        sprite.userData.armillaryYieldRested = false;
+        sprite.visible = true;
+      }
+    }
+    const standing = [];
     for (const key of Object.keys(tags)) {
       const sprite = tags[key];
       const anchor = sprite?.userData?.armillaryTagAnchor;
@@ -2621,10 +2683,38 @@
         if (sprite.position.x !== anchor.x || sprite.position.y !== anchor.y || sprite.position.z !== anchor.z) {
           sprite.position.set(anchor.x, anchor.y, anchor.z);
         }
+        standing.push({ key, sprite, cx: keptX, cy: keptY, hw: halfW, hh: halfH });
         continue;
       }
       const drawn = _tagScratchDrawn.current.set(keptX, keptY, projected.z).unproject(_camera);
       sprite.position.copy(drawn);
+      standing.push({ key, sprite, cx: keptX, cy: keptY, hw: halfW, hh: halfH });
+    }
+    /*
+     * The yield (label discipline, Dec 3, 2026): with every tag
+     * kept whole, walk the standing boxes in the yield order;
+     * a tag whose box overlaps a kept tag's box (a breath of
+     * pad between them) rests for this frame. The Year Gate,
+     * the Equinox Passage, and the March Equinox stand on
+     * nearly one anchor, so at most stops one of them reads
+     * and the others rest — never three half-words at once.
+     */
+    const keptBoxes = [];
+    for (const key of ARMILLARY_TAG_YIELD_ORDER) {
+      const entry = standing.find((s) => s.key === key);
+      if (!entry) continue;
+      const box = {
+        x0: entry.cx - entry.hw - 0.01, x1: entry.cx + entry.hw + 0.01,
+        y0: entry.cy - entry.hh - 0.01, y1: entry.cy + entry.hh + 0.01
+      };
+      const collides = keptBoxes.some((k) =>
+        box.x0 < k.x1 && box.x1 > k.x0 && box.y0 < k.y1 && box.y1 > k.y0);
+      if (collides) {
+        entry.sprite.visible = false;
+        entry.sprite.userData.armillaryYieldRested = true;
+      } else {
+        keptBoxes.push(box);
+      }
     }
   }
 
@@ -7233,6 +7323,7 @@
     );
 
     _keepArmillaryNameTagsWhole();
+    _applyArmillaryScriptBandQuiet();
     _renderer.render(_scene, _camera);
     _lastRenderTimestamp = Date.now();
   }

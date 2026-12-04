@@ -1843,9 +1843,12 @@ details[open] .sphere-what-summary::before { content: "▼ "; }
   padding: .38rem .42rem .38rem .55rem;
   border: 1px solid rgba(122, 215, 199, .34);
   border-radius: .62rem;
-  background: rgba(5, 12, 20, .88);
+  /* Label discipline (Dec 3, 2026): a standing card is opaque —
+     the old .88 face let the stage bleed through every semantic
+     card, so two tellings read through each other wherever cards
+     stood near one another. Solid now, like the day chip. */
+  background: rgb(5, 12, 20);
   box-shadow: 0 8px 24px rgba(0,0,0,.32);
-  backdrop-filter: blur(7px);
   color: rgba(226, 244, 241, .96);
   pointer-events: auto;
   line-height: 1.18;
