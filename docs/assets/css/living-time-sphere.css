@@ -1871,8 +1871,13 @@ details[open] .sphere-what-summary::before { content: "▼ "; }
    exactly on the day-numeral cluster in Top View on phone and opened the
    planner over the sphere on a stray tap. Only the selected-day card and
    living-plan cards — where scheduling/editing is the point — keep live
-   buttons. */
+   buttons. Day-plus (Dec 3, 2026): the live-today card joins them — when
+   the keeper stands on today, today's card is the selected day's own
+   card, and its "+ Schedule" is the day's scheduling door, Aaron's
+   direct order. Its button shows only then (the label manager's rule),
+   so no new stray-tap surface stands on any other day. */
 .sphere-semantic-label[data-semantic-id="selected-day"] button,
+.sphere-semantic-label[data-semantic-id="live-today"] button,
 .sphere-semantic-label[data-semantic-kind="living-plan"] button,
 .sphere-semantic-label[data-semantic-kind="living-plan-summary"] button {
   pointer-events: auto;
@@ -4294,11 +4299,13 @@ details[open] .sphere-what-summary::before { content: "▼ "; }
    auto, which made readout cards' buttons (notably the expanded Moon
    card's) swallow sphere taps in dense clusters. Readout cards are
    click-through (see the B7.61 card rule); only the selected-day card and
-   living-plan cards keep a live schedule button. */
+   living-plan cards keep a live schedule button. Day-plus (Dec 3, 2026)
+   adds the live-today card, for the reason stated at the card rule. */
 .sphere-semantic-label .sphere-semantic-label-schedule {
   pointer-events: none;
 }
 .sphere-semantic-label[data-semantic-id="selected-day"] .sphere-semantic-label-schedule,
+.sphere-semantic-label[data-semantic-id="live-today"] .sphere-semantic-label-schedule,
 .sphere-semantic-label[data-semantic-kind="living-plan"] .sphere-semantic-label-schedule,
 .sphere-semantic-label[data-semantic-kind="living-plan-summary"] .sphere-semantic-label-schedule {
   pointer-events: auto;

@@ -89,7 +89,12 @@ test("the page carries the stage cache bump on the protected stylesheet link", (
   // declaration: the link gains the eq token for the one change
   // that build makes in the sheet (the ≤620px Moon-pill ellipsis
   // cap removed). The stage-fit token still stands before it.
+  // Re-pinned Dec 4, 2026 under the Day-Plus build's named
+  // declaration: the link gains the dp token for that build's
+  // one change in the sheet (the live-today card joins the
+  // B7.61 live-button exceptions). The eq token still stands
+  // before it.
   assert.match(PAGE,
-    /assets\/css\/living-time-sphere\.css\?v=20260819-b752[^"]*&s=20261127-stagefit&eq=20261203-1"/,
+    /assets\/css\/living-time-sphere\.css\?v=20260819-b752[^"]*&s=20261127-stagefit&eq=20261203-1&dp=20261203-1"/,
     "the stylesheet link carries the stage-fit amendment's cache token and the Equation build's");
 });
