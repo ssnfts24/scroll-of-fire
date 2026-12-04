@@ -85,7 +85,11 @@ test("the mobile mark still means a phone browser, never the app", () => {
 });
 
 test("the page carries the stage cache bump on the protected stylesheet link", () => {
+  // Re-pinned Dec 3, 2026 under the Equation build's named
+  // declaration: the link gains the eq token for the one change
+  // that build makes in the sheet (the ≤620px Moon-pill ellipsis
+  // cap removed). The stage-fit token still stands before it.
   assert.match(PAGE,
-    /assets\/css\/living-time-sphere\.css\?v=20260819-b752[^"]*&s=20261127-stagefit"/,
-    "the stylesheet link carries the stage-fit amendment's cache token");
+    /assets\/css\/living-time-sphere\.css\?v=20260819-b752[^"]*&s=20261127-stagefit&eq=20261203-1"/,
+    "the stylesheet link carries the stage-fit amendment's cache token and the Equation build's");
 });

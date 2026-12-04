@@ -104,7 +104,7 @@ test("the protected stylesheet is byte-unchanged by this follow-up", () => {
   const hash = crypto.createHash("sha256").update(bytes).digest("hex");
   assert.equal(
     hash,
-    "dc461146e87871e7ac471decd96e6efa9c7d0ee97f8509260aa2081ba34fac49",
-    "living-time-sphere.css stands exactly as it stood on main 0d7c95b2; any future change must update this hash under its own named declaration"
+    "e9d3d7f0ddabffe902a471502a71fd31021442b90773cc014a4303a5c60eec78",
+    "living-time-sphere.css as it stands since the Equation build's named declaration (Dec 3, 2026: the ≤620px Moon-pill ellipsis cap removed, nothing else); any future change must update this hash under its own named declaration"
   );
 });

@@ -743,6 +743,11 @@
     shownKey: "",
     shown: null,
     centreActive: false,
+    marker: null,
+    markerWrap: null,
+    markerShown: false,
+    markerX: null,
+    markerY: null,
     sparkSpokenThisVisit: false,
     ring: { active: false, startedAt: 0 },
     roam: { leg: 0, from: null, to: null, startedAt: 0, legMs: 0, dwellUntil: 0, greeting: false },
@@ -1646,6 +1651,82 @@
     return out;
   }
 
+  /*
+   * The edge marker's hand (see buildControls for its law). One
+   * projection per render: the hearth's own centre, in stage
+   * space. Inside the stage (with a small inset) or inside the
+   * visit itself, the marker rests hidden — the Hearth needs no
+   * signpost while it stands in view. Outside, the marker takes
+   * the stage's edge along the line from the stage's centre to
+   * the hearth's projection, inset by its own half-size and a
+   * margin; a centre behind the camera answers at the bottom
+   * edge's middle, the way home from a faced day.
+   */
+  const markerVec = { v: null };
+  function updateHearthMarker(root, context) {
+    const marker = state.marker;
+    if (!marker) return;
+    const THREE = context?.THREE;
+    const camera = context?.camera;
+    const canvas = context?.canvas;
+    const wrap = state.markerWrap;
+    if (!THREE || !camera || !canvas || !wrap || state.centreActive) {
+      if (state.markerShown) { marker.hidden = true; state.markerShown = false; }
+      return;
+    }
+    if (!markerVec.v) markerVec.v = new THREE.Vector3();
+    const v = markerVec.v.set(0, PLATE_Y, 0).project(camera);
+    const canvasRect = canvas.getBoundingClientRect();
+    const wrapRect = wrap.getBoundingClientRect();
+    if (!canvasRect.width || !wrapRect.width) return;
+    const offX = canvasRect.left - wrapRect.left;
+    const offY = canvasRect.top - wrapRect.top;
+    const inset = 14;
+    let show = false;
+    let mx = 0;
+    let my = 0;
+    if (v.z > 1 || v.z < -1) {
+      // The centre stands behind the eye: home is back out.
+      show = true;
+      mx = offX + canvasRect.width / 2;
+      my = offY + canvasRect.height - inset - 16;
+    } else {
+      const px = offX + ((v.x + 1) / 2) * canvasRect.width;
+      const py = offY + ((1 - v.y) / 2) * canvasRect.height;
+      const inside = px >= offX + inset && px <= offX + canvasRect.width - inset
+        && py >= offY + inset && py <= offY + canvasRect.height - inset;
+      if (!inside) {
+        show = true;
+        const cx = offX + canvasRect.width / 2;
+        const cy = offY + canvasRect.height / 2;
+        let dx = px - cx;
+        let dy = py - cy;
+        const len = Math.hypot(dx, dy) || 1;
+        dx /= len; dy /= len;
+        const halfW = canvasRect.width / 2 - inset - 44;
+        const halfH = canvasRect.height / 2 - inset - 16;
+        const t = Math.min(
+          dx !== 0 ? Math.abs(halfW / dx) : Infinity,
+          dy !== 0 ? Math.abs(halfH / dy) : Infinity
+        );
+        mx = cx + dx * t;
+        my = cy + dy * t;
+      }
+    }
+    if (!show) {
+      if (state.markerShown) { marker.hidden = true; state.markerShown = false; }
+      return;
+    }
+    const rx = Math.round(mx);
+    const ry = Math.round(my);
+    if (!state.markerShown) { marker.hidden = false; state.markerShown = true; }
+    if (state.markerX !== rx || state.markerY !== ry) {
+      state.markerX = rx;
+      state.markerY = ry;
+      marker.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    }
+  }
+
   const extension = {
     id: EXTENSION_ID,
     metadata: { version: VERSION, purpose: "the Hearth at the centre of the Sphere — the heart, tended by the keeper's own Spark" },
@@ -1727,6 +1808,7 @@
     render(context, nowMs) {
       const parts = state.parts;
       if (!parts.hearth || state.disposed) return;
+      updateHearthMarker(globalThis, context);
       // Zoom-to-centre entry, ARMED (Aaron's ruling,
       // Nov 29, 2026, 17:41 PST): zoom-to-day is out and
       // zoom-in's only destination is the centre. The visit
@@ -3456,7 +3538,7 @@
     if (!doc.querySelector('link[data-hearth-centre="css"]')) {
       const css = doc.createElement("link");
       css.rel = "stylesheet";
-      css.href = "assets/css/sphere-hearth-centre.css?v=20261129-1&pl=20261130-polish";
+      css.href = "assets/css/sphere-hearth-centre.css?v=20261203-1&pl=20261130-polish";
       css.setAttribute("data-hearth-centre", "css");
       doc.head.appendChild(css);
     }
@@ -3483,6 +3565,34 @@
       bar.appendChild(enter);
       bar.appendChild(leave);
       wrap.appendChild(bar);
+      /*
+       * The Hearth's edge marker (Dec 3, 2026 — Aaron's law is
+       * the Hearth always visible; his close day-zoom screenshot
+       * showed the centre gone from the frame with nothing
+       * naming where it went). The marker is built here and
+       * driven from this module's render pass: whenever the
+       * hearth's projection falls outside the stage, the marker
+       * stands at the stage's edge in the centre's direction,
+       * and one tap flies home by the standing reset-view road.
+       * When the hearth is in frame, no marker stands. The
+       * protected day-zoom is untouched: this answers its
+       * leaving, it does not change its road.
+       */
+      const marker = doc.createElement("button");
+      marker.type = "button";
+      marker.id = "hearth-centre-marker";
+      marker.className = "hearth-centre-marker";
+      marker.setAttribute("data-hearth-marker", "");
+      marker.setAttribute("aria-label", "The Hearth — return to the centre of the Sphere");
+      marker.innerHTML = `<svg class="hearth-centre-marker-flame" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c1.8 3.1 5.5 6.6 5.5 11a5.5 5.5 0 1 1-11 0c0-1.9.8-3.6 1.9-5.2.5 1 1.3 1.8 2.3 2.2C10.3 8.6 11 5.4 12 2.5z" fill="currentColor"/></svg><span>The Hearth</span>`;
+      marker.hidden = true;
+      marker.addEventListener("click", () => {
+        try { root.LivingTimeSphereRenderer3d?.resetView?.(); } catch { /* best-effort, as every cross-module call here */ }
+        try { root.LivingTimeSphereInteraction?.resetView?.(wrap); } catch { /* best-effort */ }
+      });
+      wrap.appendChild(marker);
+      state.marker = marker;
+      state.markerWrap = wrap;
       return true;
     };
 

@@ -394,10 +394,42 @@
         return false;
       };
       var strides = 0;
-      while (coversWord(x, y) && strides < 8) {
+      while (coversWord(x, y) && strides < 24) {
         x += (dx / dist) * 8;
         y += (dy / dist) * 8;
         strides += 1;
+      }
+      /* The plate guard (Dec 3, 2026): the step-clear road leads
+       * toward the centre, and the centre is the Hearth's plate.
+       * A disc that has cleared the words can still land on the
+       * plate itself (Aaron's whole-Sphere screenshot: the disc
+       * standing over the plate, the fire's own ground). If the
+       * disc's box would cover the plate's circle, it steps back
+       * out along the same line to the circle's edge; if that
+       * ground is a word's, it tries either side of the line;
+       * if every road is a word's, the words win, as the standing
+       * law above has it, and the disc keeps the word-cleared
+       * seat. The stride budget also rose (8 → 24): a wide year
+       * card is wider than the old 64px of road. */
+      var pdx = x - cx;
+      var pdy = y - cy;
+      var pdist = Math.sqrt(pdx * pdx + pdy * pdy);
+      var guard = 52 + 17;
+      if (pdist > 0.01 && pdist < guard) {
+        var outX = cx + (pdx / pdist) * guard;
+        var outY = cy + (pdy / pdist) * guard;
+        if (!coversWord(outX, outY)) {
+          x = outX; y = outY;
+        } else {
+          var perpX = -(pdy / pdist);
+          var perpY = pdx / pdist;
+          var sideAx = outX + perpX * 36;
+          var sideAy = outY + perpY * 36;
+          var sideBx = outX - perpX * 36;
+          var sideBy = outY - perpY * 36;
+          if (!coversWord(sideAx, sideAy)) { x = sideAx; y = sideAy; }
+          else if (!coversWord(sideBx, sideBy)) { x = sideBx; y = sideBy; }
+        }
       }
       x = Math.max(18, Math.min(wrapRect.width - 18, x));
       y = Math.max(18, Math.min(wrapRect.height - 18, y));

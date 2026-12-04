@@ -1,8 +1,11 @@
-/* The Equation view panel (Sphere Evolution Programme, Dec 2,
- * 2026): the Living Equation's five forms, summoned onto the
- * Sphere from the caption deck. The panel speaks in the caption's
- * voice; the forms themselves are drawn by the extension in the
- * scene. Default off; the panel is words and one switch. */
+/* The Equation view (Sphere Evolution Programme, Dec 2, 2026;
+ * always standing, Dec 3, 2026): the Living Equation's five
+ * forms stand on the Sphere at all times, as the Hearth does.
+ * The panel under the stage carries the six label lines at
+ * every distance; the plates are the forms' own labels on the
+ * Sphere itself, projected by the module at working distances.
+ * There is no switch: Aaron's word (Dec 3, 2026) is that the
+ * Equation is always made visible, not clickable on and off. */
 
 .sphere-equation-view {
   margin: 0.65rem 0 0;
@@ -51,63 +54,78 @@
   color: #f3e7d3;
 }
 
-.sphere-equation-switches {
-  margin-top: 0.55rem;
+/* The label plates: one small card per form, standing off its
+ * form on the stage. Positioned by the module with a transform
+ * (left/top stay 0); the layer itself never takes a touch. */
+.equation-plate-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
 }
 
-.sphere-equation-btn {
-  min-height: 40px;
-  padding: 0.4rem 0.95rem;
+.equation-plate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.34rem;
+  max-width: 8.4rem;
+  padding: 0.26rem 0.44rem 0.3rem 0.4rem;
+  border: 1px solid rgba(216, 169, 78, 0.35);
+  border-radius: 0.55rem;
+  background: rgba(5, 12, 20, 0.82);
+  color: rgba(238, 232, 214, 0.96);
+  line-height: 1.2;
+  will-change: transform;
+}
+
+.equation-plate-dot {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.22rem;
   border-radius: 999px;
-  border: 1px solid rgba(216, 169, 78, 0.55);
-  background: rgba(216, 169, 78, 0.12);
-  color: #ffd98f;
-  font: inherit;
-  font-size: 0.92rem;
-  font-weight: 650;
-  cursor: pointer;
 }
 
-.sphere-equation-btn:hover,
-.sphere-equation-btn:focus-visible {
-  background: rgba(216, 169, 78, 0.25);
-  outline: none;
+.equation-plate-words {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
 }
 
-.sphere-equation-btn[aria-pressed="true"] {
-  background: rgba(216, 169, 78, 0.85);
-  color: #241708;
+.equation-plate-words strong {
+  font-size: 0.64rem;
+  font-weight: 750;
+  white-space: nowrap;
 }
 
-/* On a phone the panel rests as one slim door (Dec 2, 2026):
- * the caption's standing lines move into the guide sheet at
- * phone width, which would leave this panel alone at the head
- * of the frame eating the stage. Title and switch only; the
- * Equation's words stand in the panel's full dress on wider
- * screens, and on the Sphere itself, in the factors' labels,
- * whenever the view is summoned. The factor list stays folded
- * on a phone even while the view stands; the forms' own labels
- * carry their jobs there. */
+.equation-plate-words span {
+  font-size: 0.57rem;
+  color: rgba(222, 214, 192, 0.78);
+}
+
+/* On a phone the panel rests as one slim bar (Dec 2, 2026 fit
+ * law: the caption yields before the stage does — an open
+ * six-line panel measurably shrinks the stage and with it the
+ * Sphere's fitted distance). Title and the Equation's own line
+ * stand; the note and the factor list fold away, and the forms'
+ * own label plates carry their jobs on the Sphere itself —
+ * which is where a phone keeper reads them. On wider screens
+ * the panel carries all six lines, as above. */
 @media (max-width: 700px) {
   .sphere-equation-view {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
     margin-top: 0.4rem;
-    padding: 0.35rem 0.6rem;
+    padding: 0.45rem 0.6rem 0.55rem;
   }
-  .sphere-equation-line,
   .sphere-equation-note,
   .sphere-equation-factors {
     display: none;
   }
-  .sphere-equation-switches {
-    margin-top: 0;
-  }
-  .sphere-equation-btn {
-    min-height: 36px;
-    padding: 0.25rem 0.8rem;
-    font-size: 0.88rem;
+  .equation-plate {
+    max-width: 8rem;
+    padding: 0.22rem 0.4rem 0.26rem 0.36rem;
   }
 }

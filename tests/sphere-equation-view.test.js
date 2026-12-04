@@ -11,10 +11,18 @@
  * order, five distinct solids, a plain job line for each), the
  * seat math (five seats, 72 degrees apart, the first at the Year
  * Gate direction, all on one crown), the settled Equation text,
- * and the Visibility Doctrine in the module's own source: off by
- * default, targets only while summoned, drawn through the
- * extension host, and loaded by one named defer script beside
- * the Hearth centre's.
+ * and the standing law in the module's own source.
+ *
+ * RE-PINNED Dec 3, 2026 (Aaron, from his screenshots of the #449
+ * preview): "The equation and the hearth should always be made
+ * visible. Not click able on and off." The first build's pins
+ * held the Visibility Doctrine for this layer (off by default,
+ * targets only while summoned, a toggle in the panel). Aaron's
+ * word supersedes the doctrine FOR THIS LAYER ONLY: the view
+ * now stands always, its targets stand always, and the panel
+ * carries no switch. The interconnection the same word asked
+ * for (ring, spokes, axis thread) and the forms' own label
+ * plates are pinned too.
  */
 
 const test = require("node:test");
@@ -76,10 +84,8 @@ test("equation view: the seats form one crown — 72° apart, first at the Year 
   assert.ok(Math.abs(seats[0].x) < 1e-9 && Math.abs(seats[0].z + core.CROWN_RADIUS) < 1e-9);
 });
 
-test("equation view: off by default, and its targets stand only while summoned", () => {
-  assert.equal(core.isOn(), false, "the view starts off (Visibility Doctrine)");
-  assert.equal(core.extension.semanticTargets().length, 0, "no targets while it rests");
-  core.setOn(true);
+test("equation view: always standing, and its targets stand always (Aaron, Dec 3, 2026)", () => {
+  assert.equal(core.isOn(), true, "the view starts standing — always visible, not clickable on and off");
   const targets = core.extension.semanticTargets();
   assert.equal(targets.length, 6, "five factors and the core");
   assert.equal(targets[5].id, "equation-consciousness");
@@ -87,8 +93,21 @@ test("equation view: off by default, and its targets stand only while summoned",
     assert.ok(t.label && t.detail, `${t.id} is labelled with its job`);
     assert.ok(Number.isFinite(t.worldX) && Number.isFinite(t.worldZ), `${t.id} has a seat`);
   }
-  core.setOn(false);
-  assert.equal(core.extension.semanticTargets().length, 0, "put away, it leaves no label standing");
+  assert.ok(!/data-equation-btn/.test(source), "the panel carries no switch — there is nothing to click off");
+  assert.ok(!/Show the Equation|Hide the Equation/.test(source), "the old toggle's words are gone");
+});
+
+test("equation view: the geometry interconnects — ring, spokes, and the axis thread", () => {
+  assert.match(source, /equation-crown-ring/, "one true ring circle through the seats, in the Sphere's own ring language");
+  assert.match(source, /equation-spokes/, "one spoke from each form to the core");
+  assert.match(source, /equation-axis-thread/, "a thread from the core down the axis toward the Hearth");
+  assert.ok(core.THREAD_FOOT > 0 && core.THREAD_FOOT < core.CROWN_HEIGHT,
+    "the thread stops above the plate, never into the fire");
+});
+
+test("equation view: every form carries its own label plate", () => {
+  assert.match(source, /data-equation-plates/, "the module projects its own label plates");
+  assert.match(source, /equation-plate-words/, "each plate names the form and its job");
 });
 
 test("equation view: it draws through the extension host and registers once", () => {
@@ -97,22 +116,23 @@ test("equation view: it draws through the extension host and registers once", ()
   assert.match(source, /group\.visible = state\.on/, "mode-off purity: hidden while it rests");
 });
 
-test("equation view: the panel rests compact at the caption's foot", () => {
-  // The factor list opens only while the view stands; the resting
-  // panel is a door, not a billboard (the Nov 27 fit law: the
-  // caption yields before the stage does).
-  assert.match(source, /data-equation-factors hidden/);
-  assert.match(source, /state\.factorList\.hidden = !state\.on/);
+test("equation view: the panel stands open at the caption's foot", () => {
+  // The factor list stands open always: it is the label set that
+  // never leaves, at the distances where the on-Sphere plates
+  // step down (the Nov 27 fit law still governs the panel's
+  // compact dress on a phone, in its stylesheet).
+  assert.match(source, /data-equation-factors>/);
+  assert.ok(!/data-equation-factors hidden/.test(source), "the list is not folded away");
   assert.match(source, /caption\.appendChild\(section\)/, "it stands at the caption's foot, below the standing lines");
 });
 
 test("equation view: one named defer script loads it, beside the Hearth centre's", () => {
   assert.ok(
-    html.includes('<script defer src="assets/js/sphere-equation-view.js?v=20261202-1"></script>'),
-    "the declared script tag stands in the page"
+    html.includes('<script defer src="assets/js/sphere-equation-view.js?v=20261203-1"></script>'),
+    "the declared script tag stands in the page (stamp moved with the always-standing build, Dec 3, 2026)"
   );
   assert.ok(
-    html.includes('<link rel="stylesheet" href="assets/css/sphere-equation-view.css?v=20261202-1">'),
-    "its panel sheet stands in the page"
+    html.includes('<link rel="stylesheet" href="assets/css/sphere-equation-view.css?v=20261203-1">'),
+    "its panel sheet stands in the page (stamp moved with it)"
   );
 });
