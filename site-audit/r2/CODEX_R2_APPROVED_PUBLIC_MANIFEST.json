@@ -2777,7 +2777,7 @@
     },
     {
       "path": "docs/assets/js/alignment/alignment-ledger-data.js",
-      "sha256": "e56ac9869cc087de5b4f2ab86a15bac27b5a74d739f8f5ccd3b8b5c04f4dc2b2",
+      "sha256": "a28a4bd8a1dddc9d52ba23707206f218d295492b8997e916b6a1c17f0331cbde",
       "publicUrl": "https://codexofreality.org/assets/js/alignment/alignment-ledger-data.js",
       "status": "operational"
     },
@@ -2807,7 +2807,7 @@
     },
     {
       "path": "docs/assets/js/alignment/alignment-ui.js",
-      "sha256": "73880c77c681d6b62b069248d8e27ad1269a6d1ea6517f9589adf4cd8e62b438",
+      "sha256": "4f884d7fa7fa592221f12d02c59844c65684e6fb45631389c1ed5c6df711d0aa",
       "publicUrl": "https://codexofreality.org/assets/js/alignment/alignment-ui.js",
       "status": "operational"
     },
@@ -2831,7 +2831,7 @@
     },
     {
       "path": "docs/assets/js/astrology.js",
-      "sha256": "b975792ee97d8480b6fee9f9128680b0396ce5e690be74162173d59fa936f578",
+      "sha256": "8b69ef143de6fc3cc24c53f48fc7fb7951c444f2da420fcd4bfd0e0ef3c897ad",
       "publicUrl": "https://codexofreality.org/assets/js/astrology.js",
       "status": "operational"
     },
@@ -2843,7 +2843,7 @@
     },
     {
       "path": "docs/assets/js/astronomy/astronomy-version.js",
-      "sha256": "9a51eb84922445d7e29259ce805af8ca8be92a998f102b0ad4fe096283746e9e",
+      "sha256": "3bb05fb50aa54b9c670c7c90227f3980212044a3f9b3f3ce106f3f9a1d506aa7",
       "publicUrl": "https://codexofreality.org/assets/js/astronomy/astronomy-version.js",
       "status": "operational"
     },
@@ -2891,7 +2891,7 @@
     },
     {
       "path": "docs/assets/js/calendar-cor.js",
-      "sha256": "232b998bd1f8562804c7ee67f8dba8c633841dc8b3080968ed149919b0efdb76",
+      "sha256": "d77a349a8ea300818813c2ddc87128a55c02b4dfe0b2b8dd200f74998d58292e",
       "publicUrl": "https://codexofreality.org/assets/js/calendar-cor.js",
       "status": "operational"
     },
@@ -2939,13 +2939,13 @@
     },
     {
       "path": "docs/assets/js/calendar/temporal-coordinate-ui.js",
-      "sha256": "7d90f5c02319bb247cf40b37f2d5c015b13e98280cba06b9df760a8949db9c84",
+      "sha256": "9817c5530ba2335272970bc44a59aaba789113fd91903c923778371aeb3b0554",
       "publicUrl": "https://codexofreality.org/assets/js/calendar/temporal-coordinate-ui.js",
       "status": "operational"
     },
     {
       "path": "docs/assets/js/calendar/temporal-cursor-controller.js",
-      "sha256": "c73f89134e096ebcd02a9d709fcf38e3244d050282c25e348ef781ea0b2d86df",
+      "sha256": "6d3720deb8b17780664de6e0d28d5752332d9a748b0ebdc992f91c0f4f24cdc7",
       "publicUrl": "https://codexofreality.org/assets/js/calendar/temporal-cursor-controller.js",
       "status": "operational"
     },
@@ -4469,7 +4469,7 @@
     },
     {
       "path": "docs/assets/js/sphere/living-time-sphere-model.js",
-      "sha256": "2d688e95c01c70302c12891ddb669b4ac49991aa6810f15e842473261d38d213",
+      "sha256": "f5222be85acf2343c389df7e1011d00fd66350c0bced1ebab42b9b30b13f4b37",
       "publicUrl": "https://codexofreality.org/assets/js/sphere/living-time-sphere-model.js",
       "status": "operational"
     },
