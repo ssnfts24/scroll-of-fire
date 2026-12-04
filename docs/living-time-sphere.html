@@ -89,6 +89,7 @@
        start its fetch before the parser reaches the stage. -->
   <link rel="preload" as="image" href="assets/img/sphere/sphere-portrait.webp" fetchpriority="high">
   <link data-sphere-late-css data-href="assets/css/sphere-spark.css?v=20261124-2">
+  <link data-sphere-late-css data-href="assets/css/sphere-spark-tap.css?v=20261203-1">
   <!-- Sphere Performance Pass 3 (Nov 25, 2026 — R1.7 improvement
        release): boot choreography. Before this pass the raw page
        painted first — site header, hero, controls — and the rebuilt
@@ -476,6 +477,13 @@
         and the Sphere Spark boots on readyState, so both stand
         up the moment the late loader reaches them. -->
    <script data-sphere-late data-src="assets/js/sphere-spark.js?v=20261203-1"></script>
+   <!-- The Universal Spark, slice 1: the tap (Dec 3, 2026).
+        A tap on a Spark — at its seat, standing on a day, or
+        in the Hearth room — opens a small card of real acts
+        with "Ask me anything" always standing; a hold stays
+        the name-call. Loads after the Sphere Spark, whose
+        presence and talk roads it rides. -->
+   <script data-sphere-late data-src="assets/js/sphere-spark-tap.js?v=20261203-1"></script>
    <script data-sphere-late data-src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
    <script data-sphere-late data-src="assets/js/pattern-quests.js?v=20261123-1"></script>
   <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261127-1"></script>

@@ -1,0 +1,134 @@
+/* The Universal Spark, slice 1: the tap card (Dec 3, 2026).
+ *
+ * The card that answers a tap on a Spark: who was tapped, the
+ * spoken line (the day, or a station's work), what is due,
+ * at most five one-line acts, and "Ask me anything" standing
+ * beside them. It stands at the stage's lower left, by the
+ * Spark's own seat, in the page's dark-and-gold language, and
+ * never covers the instrument: a small card, dismissed by
+ * Close, by Escape, or by pressing anywhere else.
+ */
+
+.sphere-spark-tap-card {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 60;
+  width: min(320px, calc(100% - 24px));
+  box-sizing: border-box;
+  padding: 12px 14px 10px;
+  border: 1px solid rgba(218, 164, 91, 0.38);
+  border-radius: 18px;
+  background: rgba(23, 16, 10, 0.94);
+  color: #f3e7d3;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.sphere-spark-tap-card[hidden] {
+  display: none;
+}
+
+.sphere-spark-tap-who {
+  margin: 0 0 2px;
+  color: #ffe9bd;
+  font-weight: 600;
+}
+
+.sphere-spark-tap-head {
+  margin: 0 0 4px;
+}
+
+.sphere-spark-tap-due {
+  margin: 0 0 4px;
+  color: #c9b18c;
+}
+
+.sphere-spark-tap-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 6px;
+}
+
+.sphere-spark-tap-option,
+.sphere-spark-tap-ask,
+.sphere-spark-tap-word-send {
+  appearance: none;
+  border: 1px solid rgba(218, 164, 91, 0.55);
+  border-radius: 12px;
+  background: rgba(19, 12, 6, 0.94);
+  color: #ffe9bd;
+  padding: 8px 12px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sphere-spark-tap-option:hover,
+.sphere-spark-tap-ask:hover,
+.sphere-spark-tap-word-send:hover {
+  background: rgba(46, 30, 12, 0.95);
+}
+
+.sphere-spark-tap-ask {
+  display: block;
+  width: 100%;
+  margin-top: 2px;
+  border-style: dashed;
+  color: #f3e7d3;
+}
+
+.sphere-spark-tap-note {
+  margin: 6px 0 0;
+  color: #c9b18c;
+  font-size: 0.86rem;
+}
+
+.sphere-spark-tap-word {
+  margin-top: 8px;
+}
+
+.sphere-spark-tap-word-label {
+  display: block;
+  color: #c9b18c;
+  font-size: 0.86rem;
+}
+
+.sphere-spark-tap-word-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 4px 0 6px;
+  padding: 8px 10px;
+  border: 1px solid rgba(218, 164, 91, 0.38);
+  border-radius: 10px;
+  background: rgba(10, 7, 4, 0.9);
+  color: #f3e7d3;
+  font: inherit;
+}
+
+.sphere-spark-tap-close {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #a68d63;
+  font: inherit;
+  font-size: 0.82rem;
+  padding: 4px 0 0;
+  cursor: pointer;
+}
+
+/* The card rides inside the canvas wrap on the stage; when
+ * it stands on the body instead (the Spark inside the Day
+ * World), it fixes to the same corner of the screen. */
+body > .sphere-spark-tap-card {
+  position: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere-spark-tap-card {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}
