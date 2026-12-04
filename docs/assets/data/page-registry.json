@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 219,
+    "pages": 220,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 5
+      "Products": 6
     }
   },
   "pages": [
@@ -394,6 +394,38 @@
       "maintenance_status": "active"
     },
     {
+      "id": "spark-living-day-app",
+      "path": "app.html",
+      "title": "Spark. Living Day — Download the App · Codex of Reality",
+      "description": "Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/app.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "install.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:70d2b3ba501c",
+      "maintenance_status": "active"
+    },
+    {
       "id": "assets-data-downloads-archive",
       "path": "assets/data/downloads-archive.html",
       "title": "The full integrity archive — every file, every SHA-256 seal | Codex of Reality",
@@ -605,6 +637,7 @@
         "about-aaron.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
+        "app.html",
         "card-album.html",
         "circle.html",
         "claims-atlas.html",
@@ -688,7 +721,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:55c5d49f3c66",
+      "content_version": "sha256:f1a6744844dc",
       "maintenance_status": "active"
     },
     {
@@ -1526,6 +1559,7 @@
       "canonical_url": "https://codexofreality.org/install.html",
       "parent": "index.html",
       "related_pages": [
+        "app.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -1544,7 +1578,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:677b7748b57f",
+      "content_version": "sha256:e1e2cc4c3a83",
       "maintenance_status": "active"
     },
     {

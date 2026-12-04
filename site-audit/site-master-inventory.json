@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 525,
-    "publicHtmlPages": 219,
-    "catalogEntries": 83,
+    "resources": 526,
+    "publicHtmlPages": 220,
+    "catalogEntries": 84,
     "issueCounts": {
-      "no-global-navigation": 84,
+      "no-global-navigation": 85,
       "deployed-but-unlinked": 65,
       "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 1,
-      "not-linked-directly-from-homepage": 12,
+      "not-linked-directly-from-homepage": 13,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -450,6 +450,7 @@
         "about-aaron.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
+        "app.html",
         "card-album.html",
         "circle.html",
         "claims-atlas.html",
@@ -668,7 +669,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 195,
+        "inboundPages": 196,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -2339,7 +2340,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 199,
+        "inboundPages": 200,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13119,7 +13120,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13174,7 +13175,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13553,6 +13554,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "app.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -13571,7 +13573,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14102,7 +14104,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14347,7 +14349,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 199,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -19564,7 +19566,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19666,6 +19668,49 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "spark-living-day-app",
+      "title": "Spark. Living Day — Download the App · Codex of Reality",
+      "description": "Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "get-the-app",
+        "downloads",
+        "living-time-sphere"
+      ],
+      "sourcePath": "docs/app.html",
+      "publicUrl": "https://codexofreality.org/app.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "install.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/app.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "app.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -20658,7 +20703,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

@@ -95,12 +95,12 @@
           "label": "Get the App"
         },
         {
-          "href": "codex-atlas.html",
-          "label": "the Codex Atlas"
+          "href": "app.html",
+          "label": "Spark. Living Day — Download the App"
         },
         {
-          "href": "codex-white-paper.html",
-          "label": "The Codex of Reality and the Living Sphere — A White Paper"
+          "href": "codex-atlas.html",
+          "label": "the Codex Atlas"
         }
       ],
       "ethics.html": [
