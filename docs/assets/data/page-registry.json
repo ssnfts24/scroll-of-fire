@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 220,
+    "pages": 221,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 6
+      "Products": 7
     }
   },
   "pages": [
@@ -643,6 +643,7 @@
         "claims-atlas.html",
         "codex-guide.html",
         "codex-white-paper.html",
+        "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -721,7 +722,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f1a6744844dc",
+      "content_version": "sha256:b250d171f477",
       "maintenance_status": "active"
     },
     {
@@ -794,6 +795,38 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:5c86e78697b8",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "common-hearth",
+      "path": "common-hearth.html",
+      "title": "The Common Hearth · Codex of Reality",
+      "description": "The Common Hearth is a kit for any group that lives on Discord: a Spark of your own to keep the house, a shared calendar in both reckonings, and your own Sphere with your meetings standing on it. It is keeping our own house now, and it opens to Codex keepers first.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/common-hearth.html",
+      "parent": "index.html",
+      "related_pages": [
+        "app.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:8974b6cd41c4",
       "maintenance_status": "active"
     },
     {
@@ -1485,6 +1518,7 @@
         "codex-atlas.html",
         "codex-guide.html",
         "codex-white-paper.html",
+        "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1546,7 +1580,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a8540cf734a0",
+      "content_version": "sha256:cef0fe3da58b",
       "maintenance_status": "active"
     },
     {

@@ -44,7 +44,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **Aiyana's World** — Live; Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad — all kept only on the visitor's own device — and a story corner where additions wait for her yes before they can appear.
 - **Everything — One Door** — Live; Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.
 
-### Systems and Living Technology (19 catalog entries)
+### Systems and Living Technology (20 catalog entries)
 
 Practice tools, frequency systems and the Codex hub for building.
 
@@ -66,6 +66,7 @@ Practice tools, frequency systems and the Codex hub for building.
 - **Practices — the Exercises Wing** — Live; Short exercises for a human in the Training Grounds: breath, attention, seeing, memory, and intention. Each finished exercise seals a practice record in the visitor's own Life Atlas — the same record the garden reads as rain — on this device only.
 - **Get the App** — Live; Put the Codex of Reality on a phone's home screen like an app: what installing gives, the Android steps, the iPhone and iPad steps, and how the Spark. Living Day app differs.
 - **Spark. Living Day — Download the App** — Live; Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.
+- **The Common Hearth** — Live; The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.
 - **The Traveller's Map** — Live; The whole site drawn as the lands of one road: every place pictured by its cartoon scene, the Traveller's Road story in walking order with found chapters stamped by their Pattern day, the Year Thread showing today's place in the year and the keeper's trail, and the pages still waiting for their chapters named honestly.
 
 ### Evidence and Research (22 catalog entries)
@@ -120,9 +121,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **220**.
-- Total master-inventory records: **527**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **84**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **221**.
+- Total master-inventory records: **528**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **85**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -138,7 +139,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 67
-- HTML pages: 220
+- HTML pages: 221
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 10

@@ -503,6 +503,11 @@
           "id": "systems-archive",
           "title": "Interactive Archive",
           "path": "systems/archive.html"
+        },
+        {
+          "id": "common-hearth",
+          "title": "The Common Hearth",
+          "path": "common-hearth.html"
         }
       ]
     },
