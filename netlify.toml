@@ -61,3 +61,35 @@
   for = "/assets/img/*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+# The Sphere as a Discord Activity (Dec 4, 2026). Discord frames
+# the Activity through its proxy at {clientId}.discordsays.com,
+# with the Discord client as the framing parent, so the two pages
+# the Activity touches — the launch root it is handed at, and the
+# Sphere itself — must allow framing by Discord and only by
+# Discord (plus 'self', as everywhere). The blocks below stand
+# after the site-wide block and override it for these paths only;
+# every other page keeps the site-wide rule untouched. The CSP is
+# the site-wide string with frame-ancestors widened by exactly
+# the Discord origins. X-Frame-Options has no allowlist: its
+# ALLOW-FROM form is ignored by every current browser, which
+# leaves the CSP list as the one rule that speaks — the header
+# cannot be unset for a single path, so it is set to the form
+# that blocks nothing and the CSP does the guarding.
+[[headers]]
+  for = "/"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'"
+    X-Frame-Options = "ALLOW-FROM https://discord.com"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'"
+    X-Frame-Options = "ALLOW-FROM https://discord.com"
+
+[[headers]]
+  for = "/living-time-sphere.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'"
+    X-Frame-Options = "ALLOW-FROM https://discord.com"
