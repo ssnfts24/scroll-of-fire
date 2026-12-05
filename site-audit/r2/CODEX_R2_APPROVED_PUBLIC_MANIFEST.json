@@ -425,7 +425,7 @@
     },
     {
       "path": "docs/assets/css/shop.css",
-      "sha256": "b9d8f31389cd1025811974cdc21c286003bbb82449f2d46bdf9dee2f257eb016",
+      "sha256": "343ac9b9e6e17fe4ae11def14d820cfec2b7a3f76f139611bed3eae2f052f06a",
       "publicUrl": "https://codexofreality.org/assets/css/shop.css",
       "status": "operational"
     },
@@ -2683,6 +2683,24 @@
       "path": "docs/assets/img/shop/goods/your-spark-in-stickers.svg",
       "sha256": "b35bd152c8a391814fc704da89e74db54a8bdecd5d39553bec868dddbe3e72a6",
       "publicUrl": "https://codexofreality.org/assets/img/shop/goods/your-spark-in-stickers.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/holiday-christmas-surround.jpg",
+      "sha256": "515fb001c63e9574496e83906c08cdfa74baf138b34d62e1e928a8741ac5dc6e",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/holiday-christmas-surround.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/holiday-newyear-surround.jpg",
+      "sha256": "71ca6f861bb507629b77bb9c6daa89c63da0df5b0125df78f5e27229d5c95a4b",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/holiday-newyear-surround.jpg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/merch/holiday-spread-2026.jpg",
+      "sha256": "7367c23c6f4bd803e5d0e39442f9ca859118e43aa62d572abb9b0f0abe861c81",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/merch/holiday-spread-2026.jpg",
       "status": "operational"
     },
     {
@@ -5843,13 +5861,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "c216a34798b320a35fece1b505f7f1519312745db770315855bd0d1f8df7a028",
+      "sha256": "50d46ffa89c16f97c6688b3fce4269e48ceb0191f737d98ddebbc724125d2a3d",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "649053cbff3447a29e88ac074a3227b392c2f2fe639d6c1b175c7df8113a4902",
+      "sha256": "746d4b8e71ecf157bbad2989a8e5d3f442f1ecaea45f789275c68f9f2a799e49",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -12593,7 +12611,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "59c2e99e6053c248ea1baa77e848a2b3d39a2e22188bcbd5deac364b741ce1f4",
+      "sha256": "b650d9f3ee987d190f2b94d7bfac4828981172efbb4c62bfa659edcd4a3e7b36",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
