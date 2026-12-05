@@ -53,7 +53,7 @@
     },
     {
       "path": "docs/app.html",
-      "sha256": "e05cfdce3d0c6c5e739678bbb528b845c187c506372271fb06a544fc8a6e3a8a",
+      "sha256": "97d9a91bf10eeaee237f9656bad7937e28816e387880520d73ea6c7204505c36",
       "publicUrl": "https://codexofreality.org/app.html",
       "status": "operational"
     },
@@ -574,6 +574,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/sphere-discord-mode.css",
+      "sha256": "52e624ffc0b18833cfaa6783713919781de65118f4f985c9d76de96749748cac",
+      "publicUrl": "https://codexofreality.org/assets/css/sphere-discord-mode.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/sphere-equation-view.css",
       "sha256": "a88e08799184bd444cc19ea713843e3c26e7bcdb122ed21e8e836274ae5ace43",
       "publicUrl": "https://codexofreality.org/assets/css/sphere-equation-view.css",
@@ -869,7 +875,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "4346a7c04ae374110a707444cb8049d57ad18705ad4c47e28fe1ae6ea91040c3",
+      "sha256": "d2c7efeb6c9c16e797cc6c8066950dc2df440a895ddbec86e3adb7ecaafb56c4",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -4162,6 +4168,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/sphere-discord-activity.js",
+      "sha256": "d5ad0daad4675dc85c3522f87c3736391878178ef5d57fc4bd06055f3fb3e96a",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-discord-activity.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/sphere-equation-view.js",
       "sha256": "c013ea716fc5f084d7df9112f36eeb1dfbc6d5fa8bd5788b062c4560bb2a85a7",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-equation-view.js",
@@ -4621,6 +4633,12 @@
       "path": "docs/assets/js/travellers-map.js",
       "sha256": "884c3e567835136709bf8af876f158f92e2188a66376bb170eb9c8c6c40f61dd",
       "publicUrl": "https://codexofreality.org/assets/js/travellers-map.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/vendor/discord-embedded-app-sdk.js",
+      "sha256": "eea5f162ec7fa24926c6ba5ece365c846dfc549f6010efc9bb04401592453c67",
+      "publicUrl": "https://codexofreality.org/assets/js/vendor/discord-embedded-app-sdk.js",
       "status": "operational"
     },
     {
@@ -5801,13 +5819,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "985de653192a3f59ea1b84f99a1e71535b732072b5c4eefa4d7f636fff7284bf",
+      "sha256": "890fbd7eadf29509dd07bbd52ad4dba2c54f1d5cfaa3d612e9d2c16455df3fb9",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "76d620aafb1b91ed1b8f0486f286f3bfd0a49bc3b64160b85851b7d7120d0d91",
+      "sha256": "95d3294e2352ed745720cc2eab126461b9b37b906ec5d03bf2e0bbe841f316e4",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6023,7 +6041,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "ddf65e5abf16561c071939dce36feaa630bbe839f38f42b51935562925254ce1",
+      "sha256": "7d27ddeceeff4d7bd5b5a2594fcdc9ecb8b417f60a5a42da6746d716243e1793",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -6053,7 +6071,7 @@
     },
     {
       "path": "docs/living-time-sphere.html",
-      "sha256": "b65ed0e543e7c7e9e4834d1d64ba7332d307d01ff3bdc3576e3e4f64bf022092",
+      "sha256": "6894f5e5388591a994f80f1e1872be8140dd30b9577784d743a4c6ee63bc4614",
       "publicUrl": "https://codexofreality.org/living-time-sphere.html",
       "status": "operational"
     },
@@ -13090,6 +13108,12 @@
       "publicUrl": "https://codexofreality.org/assets/img/shared/social/README.md",
       "eligibility": "restricted-review",
       "reason": "Image pipeline note stored under the publish tree"
+    },
+    {
+      "path": "docs/assets/js/vendor/discord-embedded-app-sdk.LICENSE.md",
+      "publicUrl": "https://codexofreality.org/assets/js/vendor/discord-embedded-app-sdk.LICENSE.md",
+      "eligibility": "restricted-review",
+      "reason": "Asset folder README stored under the publish tree"
     },
     {
       "path": "docs/development/GENESIS-PROFILE-FORMAT.md",
