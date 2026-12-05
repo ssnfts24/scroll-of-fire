@@ -187,6 +187,25 @@
   opacity: 0.75;
 }
 
+/* The line fits whole at phone width (proximity pass,
+ * Dec 5, 2026 — Aaron's shot: the standing line and the
+ * anchor line flowing together ran off the frame's right
+ * edge mid-word, "What t..." clipped): at phone width the
+ * legend takes the stage's full width as its measure in
+ * every mode, wrapping on, and the anchor line stands
+ * under the standing line instead of flowing after it, so
+ * no word can leave the frame. */
+@media (max-width: 700px) {
+  .sphere-weather-legend {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+  .sphere-weather-anchor {
+    display: block;
+  }
+}
+
 .sphere-weather-switch {
   border: 0;
   background: transparent;
