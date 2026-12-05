@@ -719,7 +719,7 @@
     },
     {
       "path": "docs/assets/css/sphere-weather.css",
-      "sha256": "57157b91359843ac47c17199983a8e0e54022a3a723938d44fa919b546489fe2",
+      "sha256": "98f1e4151623ac8f58b956fac7b1820344e70c596847eec8e89eae6dd66503c1",
       "publicUrl": "https://codexofreality.org/assets/css/sphere-weather.css",
       "status": "operational"
     },
@@ -4199,7 +4199,7 @@
     },
     {
       "path": "docs/assets/js/sphere-equation-view.js",
-      "sha256": "a07849eef55f7c5f6fc075075efcd3bc579dd3f40c2e1d0f9f6e3b496bdf42a0",
+      "sha256": "f6dd89a467df588b307523bf9062f76938360a0847c77786c422817eccf05905",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-equation-view.js",
       "status": "operational"
     },
@@ -4247,7 +4247,7 @@
     },
     {
       "path": "docs/assets/js/sphere-geometry.js",
-      "sha256": "6e3d3d0af547d81aae99e50b9555e162809e82f48dbf47afca80ce499ec087f8",
+      "sha256": "8e3673b410b60793d25adeb9f615bb0dca423ac4798f91ad9172ac6c0cf483bc",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-geometry.js",
       "status": "operational"
     },
