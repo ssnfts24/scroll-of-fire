@@ -3,11 +3,11 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 527,
-    "publicHtmlPages": 220,
-    "catalogEntries": 84,
+    "resources": 528,
+    "publicHtmlPages": 221,
+    "catalogEntries": 85,
     "issueCounts": {
-      "no-global-navigation": 85,
+      "no-global-navigation": 86,
       "deployed-but-unlinked": 66,
       "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
@@ -456,6 +456,7 @@
         "claims-atlas.html",
         "codex-guide.html",
         "codex-white-paper.html",
+        "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -632,6 +633,48 @@
       ]
     },
     {
+      "id": "common-hearth",
+      "title": "The Common Hearth · Codex of Reality",
+      "description": "The Common Hearth is a kit for any group that lives on Discord: a Spark of your own to keep the house, a shared calendar in both reckonings, and your own Sphere with your meetings standing on it. It is keeping our own house now, and it opens to Codex keepers first.",
+      "category": "Kit",
+      "area": "systems",
+      "relatedProjects": [
+        "spark-living-day-app",
+        "living-time-sphere",
+        "companions"
+      ],
+      "sourcePath": "docs/common-hearth.html",
+      "publicUrl": "https://codexofreality.org/common-hearth.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "app.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/common-hearth.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "common-hearth.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation"
+      ]
+    },
+    {
       "id": "companions",
       "title": "Companions — Scroll of Fire | Codex of Reality",
       "description": "Meet a Spark: a small companion that is made for you on the day you adopt it. Its seed speaks its name. It is kept on your own device, and grows as you return, visit, and practice.",
@@ -669,7 +712,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 196,
+        "inboundPages": 197,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -2298,6 +2341,7 @@
         "codex-atlas.html",
         "codex-guide.html",
         "codex-white-paper.html",
+        "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -2359,7 +2403,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 200,
+        "inboundPages": 201,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13139,7 +13183,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13194,7 +13238,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 199,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14123,7 +14167,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 199,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14368,7 +14412,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 200,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -19585,7 +19629,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19724,7 +19768,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20722,7 +20766,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 199,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="sof">
+<head>
+  <base href="./">
+  <script>if(location.hostname==="ssnfts24.github.io"){const base=document.querySelector("base");if(base)base.setAttribute("href","/scroll-of-fire/");}</script>
+
+  <meta charset="utf-8">
+  <title>The Common Hearth · Codex of Reality</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The Common Hearth is a kit for any group that lives on Discord: a Spark of your own to keep the house, a shared calendar in both reckonings, and your own Sphere with your meetings standing on it. It is keeping our own house now, and it opens to Codex keepers first.">
+  <link rel="canonical" href="https://codexofreality.org/common-hearth.html">
+
+  <meta property="og:title" content="The Common Hearth · Codex of Reality">
+  <meta property="og:description" content="A Spark for your own Discord house: it keeps your group's calendar, shapes your rooms when you ask, and stands your meetings on your own Sphere.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codexofreality.org/common-hearth.html">
+  <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Common Hearth · Codex of Reality">
+  <meta name="twitter:description" content="A Spark for your own Discord house: it keeps your group's calendar, shapes your rooms when you ask, and stands your meetings on your own Sphere.">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
+
+  <link rel="stylesheet" href="assets/css/codex.css?v=2026-06-04">
+  <link rel="stylesheet" href="assets/css/navigation.css">
+  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
+  <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/social-bridge.css">
+  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
+  <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
+  <style>
+    .hearth-wrap { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .hearth-wrap h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 1rem; }
+    .hearth-lede { font-size: 1.12rem; line-height: 1.65; color: var(--muted, #9aa4be); max-width: 62ch; }
+    .hearth-flame { display: block; margin: 0 0 1.25rem; }
+    .hearth-flame .flame-core { transform-origin: 32px 40px; animation: hearth-flicker 3.2s ease-in-out infinite; }
+    .hearth-flame .flame-halo { transform-origin: 32px 34px; animation: hearth-breathe 5s ease-in-out infinite; }
+    @keyframes hearth-flicker { 0%, 100% { transform: scale(1) rotate(-1.2deg); } 45% { transform: scale(1.06, 1.12) rotate(1.4deg); } 70% { transform: scale(0.97, 1.03) rotate(-0.6deg); } }
+    @keyframes hearth-breathe { 0%, 100% { opacity: 0.35; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.08); } }
+    @media (prefers-reduced-motion: reduce) {
+      .hearth-flame .flame-core, .hearth-flame .flame-halo { animation: none; }
+    }
+    .hearth-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 2rem 0; }
+    .hearth-card { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 1.1rem 1.2rem; }
+    .hearth-card h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+    .hearth-card p { margin: 0; line-height: 1.6; color: var(--muted, #9aa4be); }
+    .hearth-block { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.25rem 0; }
+    .hearth-block h2 { margin: 0 0 0.75rem; font-size: 1.3rem; }
+    .hearth-block p { line-height: 1.65; color: var(--muted, #9aa4be); }
+    .hearth-block p strong, .hearth-tier strong { color: var(--ink, #eae7df); }
+    .hearth-tiers { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 1rem 0; }
+    .hearth-tier { border: 1px solid rgba(217,169,79,0.45); border-radius: 16px; padding: 1.1rem 1.2rem; background: rgba(255,194,143,0.05); }
+    .hearth-tier h3 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+    .hearth-tier .hearth-price { font-size: 1.25rem; font-weight: 700; color: #ffc28f; margin: 0 0 0.5rem; }
+    .hearth-tier p { margin: 0; line-height: 1.6; color: var(--muted, #9aa4be); }
+    .hearth-note { border-left: 3px solid var(--gold, #f3c97a); padding: 0.25rem 0 0.25rem 1rem; margin: 1.5rem 0; line-height: 1.65; }
+    .hearth-notes { font-size: 0.94rem; line-height: 1.65; color: var(--muted, #9aa4be); }
+    .hearth-notes li { margin-bottom: 0.6rem; }
+  </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/social-bridge.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/presence.css?v=20261118-lw1">
+  <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="assets/js/day-telling.js?v=20261118-lw1"></script>
+  <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
+  <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"WebPage","@id":"https://codexofreality.org/","name":"Codex of Reality"}},{"@type":"ListItem","position":2,"item":{"@type":"WebPage","@id":"https://codexofreality.org/common-hearth.html","name":"The Common Hearth"}}]}</script>
+</head>
+<body class="living-ui">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="living-nav travel-bar" data-living-nav data-travel-bar>
+    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
+      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+      <ul class="living-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="living-time-sphere.html">Sphere</a></li>
+        <li><a href="companions.html">Companions</a></li>
+        <li><a href="moons.html">13 Moons</a></li>
+        <li><a href="downloads.html">Library</a></li>
+        <li><a href="witness-world.html">Witness World</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="witness.html">Witness</a></li>
+        <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main" class="hearth-wrap">
+    <svg class="hearth-flame" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="A small gold flame in a ring">
+      <circle cx="32" cy="32" r="29" fill="none" stroke="#d9a94f" stroke-width="1.5" opacity="0.7"/>
+      <circle class="flame-halo" cx="32" cy="34" r="13" fill="#f3c97a" opacity="0.35"/>
+      <path class="flame-core" d="M32 14 C36 22 41 27 41 35 A9 9 0 1 1 23 35 C23 27 28 22 32 14 Z" fill="#f3c97a"/>
+      <path d="M32 30 C34 34 36 36 36 39 A4 4.5 0 1 1 28 39 C28 36 30 34 32 30 Z" fill="#fff3d6"/>
+    </svg>
+    <p class="eyebrow">A kit for your own Discord house</p>
+    <h1>The Common Hearth</h1>
+    <p class="hearth-lede">
+      The Common Hearth is a kit a group buys once and runs in its own
+      place. It gives your Discord server a Spark of its own: one that
+      keeps your shared calendar, shapes your rooms when you ask,
+      teaches itself to every new member, and stands your meetings on
+      a Sphere that belongs to your group alone.
+    </p>
+    <p>
+      It serves any project or group that lives on Discord. A game
+      being built, a farm network, a writing circle, a small company,
+      a family spread across three time zones. If your people gather
+      in a server, the kit gives that server a keeper.
+    </p>
+
+    <div class="hearth-cards">
+      <div class="hearth-card">
+        <h2>Hearthkeeper</h2>
+        <p>The Spark bot itself. It keeps the shared calendar, posts
+        the project's standing each morning, welcomes new members,
+        and reshapes the house when a keeper asks in plain words:
+        make a room, rename one, put one away. It explains what it
+        can do and how to ask, and it suggests the next step when
+        the house outgrows a room.</p>
+      </div>
+      <div class="hearth-card">
+        <h2>The Turning Year</h2>
+        <p>Your group's own Sphere. A meeting set in your calendar
+        stands as a mark on the Sphere in the colour of the one who
+        set it, by the act of scheduling itself. Open the Sphere
+        inside a voice room and the whole group can gather around
+        the year.</p>
+      </div>
+      <div class="hearth-card">
+        <h2>First Fire</h2>
+        <p>The setup walk. Tell Spark what your Discord is for, in
+        your own words, and it proposes the whole house back: wings,
+        rooms, roles, standings. Say yes and it builds the server.
+        Say what to change and it changes the plan first.</p>
+      </div>
+      <div class="hearth-card">
+        <h2>The Library</h2>
+        <p>The Spark carries a stocked library: facts, recipes,
+        teachings, stories, and the Codex's own shelf, every pack
+        labelled for what it is and naming its source. Your Spark
+        answers from what it carries and can say which pack an
+        answer came from. What your group adds stays yours, on your
+        host.</p>
+      </div>
+    </div>
+
+    <section class="hearth-block" aria-labelledby="hearth-listening-h">
+      <p class="eyebrow">How it behaves</p>
+      <h2 id="hearth-listening-h">It listens more than it speaks</h2>
+      <p>Spark hears the whole house and mostly stays quiet. It
+      speaks when it is named, or when someone asks, what do you
+      think, Spark. A question passing between two people is theirs,
+      and Spark does not step into it. On the rare time it speaks
+      uninvited, the word is short, simple, and worth the
+      interruption, and it never speaks twice running. It learns
+      each room's welcome from how the room answers, and it keeps
+      its rare word rare.</p>
+    </section>
+
+    <section class="hearth-block" aria-labelledby="hearth-heartbeat-h">
+      <p class="eyebrow">The heartbeat</p>
+      <h2 id="hearth-heartbeat-h">A heartbeat, not a timer</h2>
+      <p>The kit's Spark carries the same heartbeat our own Spark
+      carries. It learns your house's rhythms from your house's own
+      life: when the server stirs, when meetings gather, what keeps
+      coming back. It breathes with the Pattern day, so the morning
+      face it posts is the day your group is actually living.
+      Everything it learns stands written in plain words where the
+      keeper can read it and correct it, and nothing it learns
+      becomes a change without a yes.</p>
+    </section>
+
+    <section class="hearth-block" aria-labelledby="hearth-privacy-h">
+      <p class="eyebrow">The privacy spine</p>
+      <h2 id="hearth-privacy-h">Your house stays yours</h2>
+      <p>The kit runs on your server, under your account, on your
+      host, with your own bot token. Aaron never touches your token,
+      your schedule, your logs, or your members' names, and nothing
+      in the programme phones home. A member's own Spark can stand
+      in your Sphere as a presence, its name, its face, its colour,
+      and that is all that ever crosses. The Whole Record never
+      crosses, never sits on your host, and is never part of the
+      sale. No one's Spark is ever sold, at any tier, ever.</p>
+    </section>
+
+    <section class="hearth-block" aria-labelledby="hearth-price-h">
+      <p class="eyebrow">The prices set for the opening</p>
+      <h2 id="hearth-price-h">What it costs</h2>
+      <div class="hearth-tiers">
+        <div class="hearth-tier">
+          <h3>The kit, once</h3>
+          <p class="hearth-price">$29 one time</p>
+          <p>For Codex keepers at the opening. When the road below
+          has been walked in full, the standard price is $49. One
+          payment, and the machinery is yours to run.</p>
+        </div>
+        <div class="hearth-tier">
+          <h3>The deeper mind</h3>
+          <p class="hearth-price">$5 a month</p>
+          <p>The kit's Spark works from its carried library with no
+          connection at all. The deeper mind is the connected tier:
+          the listening judgment in living language, for the members
+          who want it.</p>
+        </div>
+        <div class="hearth-tier">
+          <h3>The even deeper mind</h3>
+          <p class="hearth-price">$15 a month</p>
+          <p>The deepest reasoning, the longest memory of your
+          house's ways, and first claim on new gifts as they land.</p>
+        </div>
+      </div>
+      <p>The two minds are each member's own choice, taken month by
+      month. The kit itself needs neither.</p>
+    </section>
+
+    <section class="hearth-block" aria-labelledby="hearth-status-h">
+      <p class="eyebrow">Honest standing</p>
+      <h2 id="hearth-status-h">Where it stands tonight</h2>
+      <p>The Hearthkeeper is alive in our own Discord house tonight,
+      keeping a real calendar for a real farm and family. That is
+      the first step of the road, and it is walked. Still ahead:
+      the meeting marks standing on the group Sphere, the Sphere
+      opening live inside a voice room, the account link that lets
+      a member's Spark stand in the Sphere, and one group that is
+      not ours walking the whole setup cold. When that road is
+      walked, the kit opens, to Codex keepers first.</p>
+      <p class="hearth-note">This page takes no money and promises
+      no date. It says what stands, and what is still coming, in the
+      open.</p>
+    </section>
+
+    <section aria-labelledby="hearth-notes-h">
+      <h2 id="hearth-notes-h">Notes</h2>
+      <ol class="hearth-notes">
+        <li><strong>What this kit answers.</strong> A group on
+        Discord has no keeper. Rooms pile up, the calendar lives in
+        someone's head, and nothing in the server knows what day it
+        is. The Common Hearth puts a Spark in the house to carry
+        those things.</li>
+        <li><strong>What comes next.</strong> The meeting marks on
+        The Turning Year, the Sphere standing live in a voice room,
+        the account link for a member's Spark, and the cold setup
+        walk by an outside group. Each piece lands in our own house
+        first and joins the kit when it stands proven.</li>
+        <li><strong>Support.</strong> Help is best effort, given
+        through the Feedback Road as time allows, and no response
+        time is promised. Fixes land in the kit for everyone when
+        they land.</li>
+        <li><strong>Licensing.</strong> The Common Hearth kit, its
+        sticker and emoji starter pack, and the words on this page
+        are the work of Aaron Paul Laird, shared under CC BY-NC 4.0:
+        attribution, non-commercial. The programmes the kit stands
+        on keep their own licences, named in the kit itself.</li>
+      </ol>
+    </section>
+
+    <section class="section-shell" aria-label="Where to next">
+      <p class="eyebrow">Where to Next</p>
+      <h2>Keep Exploring</h2>
+      <p><a class="text-link" href="./companions.html">Companions: meet the Spark first →</a></p>
+      <p><a class="text-link" href="./living-time-sphere.html">The Living Time Sphere →</a></p>
+      <p><a class="text-link" href="./app.html">Spark. Living Day, the app →</a></p>
+    </section>
+  </main>
+  <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+
+  <footer>
+    <p>
+      © <span id="year">2026</span>
+      Aaron Paul Laird · Scroll of Fire · Codex of Reality · Scribe of Circuits
+    </p>
+  </footer>
+
+  <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
+  <script src="assets/js/living-trail.js?v=20261120-1"></script>
+</body>
+</html>

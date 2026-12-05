@@ -281,7 +281,8 @@
       "entries": [
         "shop",
         "downloads",
-        "systems-archive"
+        "systems-archive",
+        "common-hearth"
       ],
       "id": "registry",
       "name": "The Registry & Storehouse",
