@@ -712,18 +712,131 @@
    * the stage's centre win; the rest wait in the panel below. */
   const PLATE_CAP_PHONE = 3;
   const PLATE_CAP_WIDE = 5;
-  function layoutPlates(context) {
-    const plates = state.plates;
-    if (!plates.size) return;
-    const camera = context.camera;
-    const canvas = context.canvas || document.querySelector("canvas");
-    if (!camera || !canvas || !camera.position) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const dist = camera.position.length();
-    const inVisit = document.documentElement.classList.contains(
-      "hearth-centre-active",
-    );
+
+  /* Blocked-ground cache (sphere performance pass, Dec 5,
+   * 2026 — the labels overhaul's named heaviest cost). The
+   * sweep below read the rect of EVERY semantic label, Moon
+   * disc and control on EVERY render frame — 100+ layout reads
+   * per frame at tablet width — and it ran before the gates
+   * that rest the plates, so the reads were paid even on
+   * frames where no plate could stand (travel, Years view,
+   * the visit, near distance). Two cuts, both by mechanism:
+   *
+   * 1. Gate first: when the plates rest by rule, no ground is
+   *    gathered at all. The seats loop in that state only ever
+   *    hid every plate; the early return below does exactly
+   *    that and nothing else changes.
+   * 2. Movement-keyed cadence: when plates may stand, the
+   *    ground is re-read only when something that can move it
+   *    has moved — the camera (position + facing, the label
+   *    manager's own signature construction), the canvas box,
+   *    the semantic band (CSS sizes key off it), the governor
+   *    tier, a canary size from each label family (any global
+   *    size driver — fonts, tier, band — moves a canary), or
+   *    the ground elements' own inline style / class / words
+   *    (the fingerprint: a label's rect is a function of
+   *    where its transform puts it and how big its box is,
+   *    and both are witnessed by those three). Resize, scroll
+   *    and the fonts' arrival invalidate outright, the
+   *    standing pattern of the renderer's protected-rects
+   *    cache and the label manager's geometry cache. The
+   *    values served are the values the live sweep returned;
+   *    only the reading is saved. Placement still pushes its
+   *    own boxes into a per-call copy, never the cache. */
+  let groundCache = null;
+  let groundStale = true;
+  let groundListenersArmed = false;
+  function armGroundListeners() {
+    if (groundListenersArmed) return;
+    groundListenersArmed = true;
+    const invalidate = () => { groundStale = true; };
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", invalidate, { passive: true });
+      window.addEventListener("scroll", invalidate, { capture: true, passive: true });
+    }
+    try {
+      document.fonts?.ready?.then(invalidate).catch(() => {});
+    } catch { /* no font promise: the canaries still witness size changes */ }
+  }
+  function groundClassOf(el) {
+    const c = el.className;
+    return c && c.baseVal !== undefined ? c.baseVal : String(c || "");
+  }
+  /* The ground's element list, in the sweep's own order, with
+   * the two canaries (the first semantic label, the first Moon
+   * disc) whose layout sizes witness global size drivers. */
+  function groundElements() {
+    const els = [];
+    let canarySemantic = null;
+    let canaryMoon = null;
+    const one = (el) => { if (el) els.push(el); };
+    one(document.querySelector(".sphere-moon-pill"));
+    one(document.querySelector(".sphere-sky-phase-disc"));
+    for (const el of document.querySelectorAll(
+      ".sphere-semantic-label:not(.is-dot)",
+    )) {
+      if (!canarySemantic) canarySemantic = el;
+      els.push(el);
+    }
+    /* The Moon identity discs are ground too (labels
+     * overhaul, Dec 4, 2026 — found by the Discord-shot
+     * audit): the renderer's thirteen numbered Moon discs
+     * (.sphere-moon-label) were missing from this pass's
+     * ground, so The Cage's plate stood over discs 1 and 2
+     * with its text running under them — the same overlap
+     * Aaron's Discord screenshot showed (discs 3, 4, 5 over
+     * The Cage). The Equation pass already yields to them;
+     * now both do. */
+    for (const el of document.querySelectorAll(".sphere-moon-label")) {
+      if (!canaryMoon) canaryMoon = el;
+      els.push(el);
+    }
+    for (const el of document.querySelectorAll(".equation-plate")) {
+      els.push(el);
+    }
+    /* Label discipline (Dec 4, 2026 — the labels overhaul): the
+     * stage's own controls are blocked ground too. The Play bar,
+     * the Hearth doors and the day-world chip were missing from
+     * this pass's ground, so plates slid under them and clipped
+     * (Aaron's tablet: the Horizon plate under the Play bar, the
+     * Moon's Road plate under The Hearth button). One shared
+     * ground now: the day's own words, the Equation's plates and
+     * the controls all stand first; a geometry plate takes only
+     * what is left. */
+    one(document.querySelector(".sphere-play-bar"));
+    one(document.getElementById("hearth-centre-enter"));
+    one(document.getElementById("hearth-centre-leave"));
+    one(document.querySelector(".dw-chip"));
+    return { els, canarySemantic, canaryMoon };
+  }
+  function groundKey(camera, rect, els, canarySemantic, canaryMoon) {
+    const p = camera.position;
+    const m = camera.matrixWorld?.elements;
+    const cam = m
+      ? [p.x, p.y, p.z, m[0], m[5], m[10]].map((v) => v.toFixed(4)).join(",")
+      : [p.x, p.y, p.z].map((v) => v.toFixed(4)).join(",");
+    const parts = [
+      cam,
+      [rect.left, rect.top, rect.width, rect.height]
+        .map((v) => Math.round(v))
+        .join(","),
+      document.querySelector(".sphere-semantic-label-layer")?.dataset?.band || "",
+      String(globalThis.LivingTimeSphereQualityGovernor?.tier?.() ?? ""),
+      document.documentElement.classList.contains("sof-discord-mode")
+        ? "discord"
+        : "web",
+      canarySemantic ? `${canarySemantic.offsetWidth}x${canarySemantic.offsetHeight}` : "-",
+      canaryMoon ? `${canaryMoon.offsetWidth}x${canaryMoon.offsetHeight}` : "-",
+    ];
+    for (const el of els) {
+      parts.push(el.style?.cssText || "", groundClassOf(el), el.textContent || "");
+    }
+    return parts.join("\u0001");
+  }
+  /* The sweep itself, its body unchanged from the labels
+   * overhaul: the cache above decides WHEN it runs, never
+   * what it reads. */
+  function sweepGround(rect) {
     const blocked = [];
     const blockedGround = (el) => {
       if (!el) return;
@@ -744,48 +857,16 @@
     )) {
       blockedGround(el);
     }
-    /* The Moon identity discs are ground too (labels
-     * overhaul, Dec 4, 2026 — found by the Discord-shot
-     * audit): the renderer's thirteen numbered Moon discs
-     * (.sphere-moon-label) were missing from this pass's
-     * ground, so The Cage's plate stood over discs 1 and 2
-     * with its text running under them — the same overlap
-     * Aaron's Discord screenshot showed (discs 3, 4, 5 over
-     * The Cage). The Equation pass already yields to them;
-     * now both do. */
     for (const el of document.querySelectorAll(".sphere-moon-label")) {
       blockedGround(el);
     }
     for (const el of document.querySelectorAll(".equation-plate")) {
       if (el.style.display !== "none") blockedGround(el);
     }
-    /* Label discipline (Dec 4, 2026 — the labels overhaul): the
-     * stage's own controls are blocked ground too. The Play bar,
-     * the Hearth doors and the day-world chip were missing from
-     * this pass's ground, so plates slid under them and clipped
-     * (Aaron's tablet: the Horizon plate under the Play bar, the
-     * Moon's Road plate under The Hearth button). One shared
-     * ground now: the day's own words, the Equation's plates and
-     * the controls all stand first; a geometry plate takes only
-     * what is left. */
     blockedGround(document.querySelector(".sphere-play-bar"));
     blockedGround(document.getElementById("hearth-centre-enter"));
     blockedGround(document.getElementById("hearth-centre-leave"));
     blockedGround(document.querySelector(".dw-chip"));
-    const THREE = context.THREE;
-    const centreVector = new THREE.Vector3(0, 0, 0).project(camera);
-    const centrePx = {
-      x: ((centreVector.x + 1) / 2) * rect.width,
-      y: ((1 - centreVector.y) / 2) * rect.height,
-    };
-    /* The stated step-downs (labels overhaul, Dec 4, 2026):
-     * explainers rest in the Years view — the years carry their
-     * own labels, and every form's line stands in the panel
-     * below the stage — and while the camera is travelling
-     * (drag, glide, flight, ease): quiet during travel, back at
-     * rest. Both are view rules stated here in the open, never a
-     * silent absence: the panel carries the words whenever the
-     * plates step down. */
     /* In Discord mode the frame's top-right is reserved
      * ground (labels overhaul, Dec 4, 2026): Discord's own
      * preview tile floats there, over the stage — it is not a
@@ -801,12 +882,65 @@
         h: rect.height * 0.3,
       });
     }
+    return blocked;
+  }
+  function groundFor(camera, rect) {
+    armGroundListeners();
+    const { els, canarySemantic, canaryMoon } = groundElements();
+    const key = groundKey(camera, rect, els, canarySemantic, canaryMoon);
+    if (!groundStale && groundCache && groundCache.key === key) {
+      return groundCache.rects.slice();
+    }
+    const rects = sweepGround(rect);
+    groundCache = { key, rects };
+    groundStale = false;
+    return rects.slice();
+  }
+
+  function layoutPlates(context) {
+    const plates = state.plates;
+    if (!plates.size) return;
+    const camera = context.camera;
+    const canvas = context.canvas || document.querySelector("canvas");
+    if (!camera || !canvas || !camera.position) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dist = camera.position.length();
+    const inVisit = document.documentElement.classList.contains(
+      "hearth-centre-active",
+    );
+    /* The stated step-downs (labels overhaul, Dec 4, 2026):
+     * explainers rest in the Years view — the years carry their
+     * own labels, and every form's line stands in the panel
+     * below the stage — and while the camera is travelling
+     * (drag, glide, flight, ease): quiet during travel, back at
+     * rest. Both are view rules stated here in the open, never a
+     * silent absence: the panel carries the words whenever the
+     * plates step down. Gate first (performance pass, Dec 5,
+     * 2026): in a stepped-down state, in the visit, or inside
+     * the plates' minimum distance, the seats loop below only
+     * ever hid every plate — so hide them and return before
+     * any ground is gathered. */
     const yearsView =
       document.querySelector("#sphere-mode-years")
         ?.getAttribute("aria-pressed") === "true";
     const travelling =
       globalThis.LivingTimeSphereCamera?.isAnimating?.() === true;
     const steppedDown = yearsView || travelling;
+    if (steppedDown || dist < PLATE_MIN_DIST || inVisit) {
+      for (const form of FORMS) {
+        const plate = plates.get(form.id);
+        if (plate) plate.style.display = "none";
+      }
+      return;
+    }
+    const blocked = groundFor(camera, rect);
+    const THREE = context.THREE;
+    const centreVector = new THREE.Vector3(0, 0, 0).project(camera);
+    const centrePx = {
+      x: ((centreVector.x + 1) / 2) * rect.width,
+      y: ((1 - centreVector.y) / 2) * rect.height,
+    };
     /* The stage-width cap (labels overhaul, Dec 4, 2026): at
      * most PLATE_CAP_PHONE plates stand at phone width, at most
      * PLATE_CAP_WIDE on wide stages, chosen nearest the stage's

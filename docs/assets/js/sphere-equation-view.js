@@ -288,6 +288,116 @@
     }
   }
 
+  /* Obstacle cache (sphere performance pass, Dec 5, 2026):
+   * see the note at the sweep's home in layoutPlates. */
+  let obstacleCache = null;
+  let obstacleStale = true;
+  let obstacleListenersArmed = false;
+  function armObstacleListeners() {
+    if (obstacleListenersArmed) return;
+    obstacleListenersArmed = true;
+    const invalidate = () => { obstacleStale = true; };
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", invalidate, { passive: true });
+      window.addEventListener("scroll", invalidate, { capture: true, passive: true });
+    }
+    try {
+      document.fonts?.ready?.then(invalidate).catch(() => {});
+    } catch { /* no font promise: the canaries still witness size changes */ }
+  }
+  function obstacleClassOf(el) {
+    const c = el.className;
+    return c && c.baseVal !== undefined ? c.baseVal : String(c || "");
+  }
+  const OBSTACLE_SELECTOR =
+    ".sphere-moon-label, .sphere-semantic-label, .sphere-sky-phase-disc, .sphere-sky-phase-line, .sphere-play-bar, .geometry-plate, #hearth-centre-enter, #hearth-centre-leave, .dw-chip";
+  function sweepObstacles(canvasRect, layerRect, offX, offY, els) {
+    const obstacles = [];
+    if (document.documentElement?.classList?.contains("sof-discord-mode")) {
+      /* Discord's reserved corner (labels overhaul, Dec 4,
+       * 2026): the client's preview tile floats over the
+       * frame's top-right — not a DOM element this pass can
+       * see — so the region is an obstacle by rule in this
+       * mode only, measured from Aaron's shot (roughly the
+       * top-right 38% × 30% of the frame). */
+      obstacles.push({
+        x: offX + canvasRect.width * 0.62,
+        y: offY,
+        w: canvasRect.width * 0.38,
+        h: canvasRect.height * 0.3,
+      });
+    }
+    /* One shared ground (labels overhaul, Dec 4, 2026): the
+     * geometry plates and the stage's own controls — the
+     * Hearth doors and the day-world chip — are obstacles
+     * here too, as this layer's plates already are in the
+     * geometry pass. Neither explainer stands on the other,
+     * and neither stands on a control. */
+    for (const el of els) {
+      if (el.closest("[data-equation-plates]")) continue;
+      // The yield protects words: Moon names, the keeper's
+      // cards, the sky line, the disc. A bare day-numeral disc
+      // is a mark, not a word — a plate's corner may share its
+      // edge of ground, as the Sphere's own marks share ground
+      // everywhere; it may never cover a name or a sentence.
+      const kind = el.getAttribute("data-semantic-kind") || "";
+      if (kind === "pattern-day-number" || kind === "intercalary-day-number") continue;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      const cs = typeof getComputedStyle === "function" ? getComputedStyle(el) : null;
+      if (cs && (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity || 1) <= 0.05)) continue;
+      obstacles.push({
+        x: r.left - layerRect.left, y: r.top - layerRect.top, w: r.width, h: r.height,
+      });
+    }
+    return obstacles;
+  }
+  function obstaclesFor(camera, canvasRect, layerRect, offX, offY) {
+    if (typeof document === "undefined") return [];
+    armObstacleListeners();
+    const els = [...document.querySelectorAll(OBSTACLE_SELECTOR)];
+    const p = camera.position;
+    const m = camera.matrixWorld?.elements;
+    const cam = m
+      ? [p.x, p.y, p.z, m[0], m[5], m[10]].map((v) => v.toFixed(4)).join(",")
+      : [p.x, p.y, p.z].map((v) => v.toFixed(4)).join(",");
+    const parts = [
+      cam,
+      [canvasRect.left, canvasRect.top, canvasRect.width, canvasRect.height]
+        .map((v) => Math.round(v)).join(","),
+      [layerRect.left, layerRect.top, layerRect.width, layerRect.height]
+        .map((v) => Math.round(v)).join(","),
+      document.querySelector(".sphere-semantic-label-layer")?.dataset?.band || "",
+      String(globalThis.LivingTimeSphereQualityGovernor?.tier?.() ?? ""),
+      document.documentElement?.classList?.contains("sof-discord-mode") ? "discord" : "web",
+    ];
+    let canarySemantic = null;
+    let canaryMoon = null;
+    for (const el of els) {
+      if (!canarySemantic && el.classList?.contains?.("sphere-semantic-label")) canarySemantic = el;
+      if (!canaryMoon && el.classList?.contains?.("sphere-moon-label")) canaryMoon = el;
+      parts.push(
+        el.style?.cssText || "",
+        obstacleClassOf(el),
+        el.getAttribute?.("data-semantic-kind") || "",
+        el.closest?.("[data-equation-plates]") ? "in" : "out",
+        el.textContent || "",
+      );
+    }
+    parts.push(
+      canarySemantic ? `${canarySemantic.offsetWidth}x${canarySemantic.offsetHeight}` : "-",
+      canaryMoon ? `${canaryMoon.offsetWidth}x${canaryMoon.offsetHeight}` : "-",
+    );
+    const key = parts.join("\u0001");
+    if (!obstacleStale && obstacleCache && obstacleCache.key === key) {
+      return obstacleCache.rects.slice();
+    }
+    const rects = sweepObstacles(canvasRect, layerRect, offX, offY, els);
+    obstacleCache = { key, rects };
+    obstacleStale = false;
+    return rects.slice();
+  }
+
   function layoutPlates(context) {
     const layer = state.plateLayer;
     if (!layer || !state.on) return;
@@ -346,51 +456,25 @@
      * its own ray, then to either side, and if no ground is
      * clear it steps down for that frame — a hidden plate beats
      * a covered word, and the panel still carries its line.
+     *
+     * Obstacle cache (sphere performance pass, Dec 5, 2026 —
+     * the same cut as the geometry pass's ground cache): the
+     * sweep under this comment used to re-read every obstacle's
+     * rect, and a computed style per obstacle, on EVERY layout
+     * — the same 100+ layout reads per frame at tablet width.
+     * The obstacles are now re-read only when something that
+     * can move them has moved, under the same key discipline
+     * as the geometry pass (camera signature, both reference
+     * rects, the semantic band, the governor tier, canary
+     * sizes, and a fingerprint of each obstacle's inline
+     * style, class, kind and words — the drivers of its rect
+     * and of this pass's skip rules), with resize, scroll and
+     * the fonts' arrival invalidating outright. The values
+     * served are the values the live sweep returned; only the
+     * reading is saved. Placement still pushes its own boxes
+     * into a per-call copy, never the cache.
      */
-    const obstacles = [];
-    if (typeof document !== "undefined"
-      && document.documentElement?.classList?.contains("sof-discord-mode")) {
-      /* Discord's reserved corner (labels overhaul, Dec 4,
-       * 2026): the client's preview tile floats over the
-       * frame's top-right — not a DOM element this pass can
-       * see — so the region is an obstacle by rule in this
-       * mode only, measured from Aaron's shot (roughly the
-       * top-right 38% × 30% of the frame). */
-      obstacles.push({
-        x: offX + canvasRect.width * 0.62,
-        y: offY,
-        w: canvasRect.width * 0.38,
-        h: canvasRect.height * 0.3,
-      });
-    }
-    if (typeof document !== "undefined") {
-      /* One shared ground (labels overhaul, Dec 4, 2026): the
-       * geometry plates and the stage's own controls — the
-       * Hearth doors and the day-world chip — are obstacles
-       * here too, as this layer's plates already are in the
-       * geometry pass. Neither explainer stands on the other,
-       * and neither stands on a control. */
-      const els = document.querySelectorAll(
-        ".sphere-moon-label, .sphere-semantic-label, .sphere-sky-phase-disc, .sphere-sky-phase-line, .sphere-play-bar, .geometry-plate, #hearth-centre-enter, #hearth-centre-leave, .dw-chip"
-      );
-      for (const el of els) {
-        if (el.closest("[data-equation-plates]")) continue;
-        // The yield protects words: Moon names, the keeper's
-        // cards, the sky line, the disc. A bare day-numeral disc
-        // is a mark, not a word — a plate's corner may share its
-        // edge of ground, as the Sphere's own marks share ground
-        // everywhere; it may never cover a name or a sentence.
-        const kind = el.getAttribute("data-semantic-kind") || "";
-        if (kind === "pattern-day-number" || kind === "intercalary-day-number") continue;
-        const r = el.getBoundingClientRect();
-        if (!r.width || !r.height) continue;
-        const cs = typeof getComputedStyle === "function" ? getComputedStyle(el) : null;
-        if (cs && (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity || 1) <= 0.05)) continue;
-        obstacles.push({
-          x: r.left - layerRect.left, y: r.top - layerRect.top, w: r.width, h: r.height,
-        });
-      }
-    }
+    const obstacles = obstaclesFor(camera, canvasRect, layerRect, offX, offY);
     const hits = (cx, cy, w, h) => {
       const x = cx - w / 2;
       const y = cy - h / 2;

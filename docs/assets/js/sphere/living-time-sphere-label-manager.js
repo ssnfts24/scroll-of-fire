@@ -1285,6 +1285,119 @@
       _watchGeom([geom.stage, geom.container, playEl]);
       return geom.playRect;
     }
+    /*
+     * Chrome-rects cache (sphere performance pass, Dec 5,
+     * 2026). update() read the sky-phase disc's rect, the day
+     * chip's rect and computed style, and both Hearth buttons'
+     * rects on EVERY call — before the signature early-out, so
+     * the reads were paid even by the twice-a-second
+     * still-camera ticks that then placed nothing. Those are
+     * stage chrome: their boxes change when their own state
+     * changes, and state is witnessed cheaply — element
+     * identity, the hidden flag, the inline style, the class,
+     * and (for the chip, whose words set its size) the words'
+     * length. Anything subtler is announced: a ResizeObserver
+     * on the chrome itself (accumulate-only, the _watchGeom
+     * discipline), the window's resize and scroll, and
+     * markDirty — every keeper-facing state change already
+     * travels through markDirty, the disc's comings and goings
+     * included. This is strictly stronger than the Play rect's
+     * identity-only cache above. The values served are the
+     * values the live reads returned, in the same plain-rect
+     * shape; only the reading is saved, and normalization
+     * against the container rect still happens per call.
+     */
+    let _chromeCache = null;
+    let _chromeObserver = null;
+    const _chromeWatched = new Set();
+    function _invalidateChrome() {
+      if (_chromeCache) _chromeCache.stale = true;
+    }
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", _invalidateChrome, { passive: true });
+      window.addEventListener("scroll", _invalidateChrome, { capture: true, passive: true });
+    }
+    function _watchChrome(els) {
+      if (typeof ResizeObserver === "undefined") return;
+      try {
+        if (!_chromeObserver) _chromeObserver = new ResizeObserver(_invalidateChrome);
+        for (const el of els) {
+          if (el && !_chromeWatched.has(el)) {
+            _chromeWatched.add(el);
+            _chromeObserver.observe(el);
+          }
+        }
+      } catch { /* no observer: identity + state + resize + markDirty still guard the cache */ }
+    }
+    function _chromeStateOf(el) {
+      if (!el) return "-";
+      return [
+        el.hidden ? "h" : "v",
+        el.style?.cssText || "",
+        String(el.className || "")
+      ].join("|");
+    }
+    function _chromeGround(stage) {
+      const wrap = stage?.closest?.(".sphere-canvas-wrap") || null;
+      const shell = stage?.closest?.(".sphere-instrument-shell") || null;
+      const disc = wrap?.querySelector?.(".sphere-sky-phase-disc") || null;
+      const chip = shell?.querySelector?.(".dw-chip") || null;
+      const [btnLeave, btnEnter] = ["hearth-centre-leave", "hearth-centre-enter"]
+        .map((hearthId) => wrap?.querySelector?.(`#${hearthId}`) || null);
+      const chipText = chip ? (chip.textContent || "").length : -1;
+      const cache = _chromeCache;
+      if (
+        cache && !cache.stale
+        && cache.discEl === disc && cache.chipEl === chip
+        && cache.btnLeaveEl === btnLeave && cache.btnEnterEl === btnEnter
+        && cache.discState === _chromeStateOf(disc)
+        && cache.chipState === _chromeStateOf(chip)
+        && cache.btnLeaveState === _chromeStateOf(btnLeave)
+        && cache.btnEnterState === _chromeStateOf(btnEnter)
+        && cache.chipText === chipText
+      ) {
+        return cache;
+      }
+      let discRect = null;
+      try {
+        const live = disc?.getBoundingClientRect?.();
+        if (live && live.width > 0 && live.height > 0) discRect = _plainRect(live);
+      } catch { /* chrome reads are best-effort, as before */ }
+      let chipRect = null;
+      if (chip && !chip.hidden) {
+        try {
+          const chipStyle = typeof getComputedStyle === "function" ? getComputedStyle(chip) : null;
+          const chipLive = chip.getBoundingClientRect?.();
+          if (
+            chipLive && chipLive.width > 0 && chipLive.height > 0
+            && chipStyle?.display !== "none" && chipStyle?.visibility !== "hidden"
+          ) {
+            chipRect = _plainRect(chipLive);
+          }
+        } catch { /* chrome reads are best-effort, as before */ }
+      }
+      const readBtn = (btn) => {
+        if (!btn || btn.hidden) return null;
+        try {
+          const live = btn.getBoundingClientRect?.();
+          if (live && live.width > 0 && live.height > 0) return _plainRect(live);
+        } catch { /* chrome reads are best-effort, as before */ }
+        return null;
+      };
+      const entry = {
+        stale: false,
+        discEl: disc, chipEl: chip, btnLeaveEl: btnLeave, btnEnterEl: btnEnter,
+        discState: _chromeStateOf(disc), chipState: _chromeStateOf(chip),
+        btnLeaveState: _chromeStateOf(btnLeave), btnEnterState: _chromeStateOf(btnEnter),
+        chipText,
+        discRect,
+        chipRect,
+        btnRects: [readBtn(btnLeave), readBtn(btnEnter)].filter(Boolean)
+      };
+      _chromeCache = entry;
+      _watchChrome([disc, chip, btnLeave, btnEnter]);
+      return entry;
+    }
     const _proximityState = createProximityState();
     /*
      * Anchor tracking (repair pass, Nov 22, 2026). The renderer
@@ -1566,6 +1679,10 @@
 
     function markDirty() {
       _dirty = true;
+      // A state change that re-places labels can also move the
+      // stage chrome (the disc parks and stands with the day);
+      // the chrome cache re-reads on the next pass.
+      _invalidateChrome();
     }
 
     function _trackSignature(camera) {
@@ -2498,13 +2615,18 @@
        * (a negative translate) when no day stands; a rect with
        * no on-stage presence adds nothing here.
        */
+      let chrome = { discRect: null, chipRect: null, chipEl: null, btnRects: [] };
       try {
-        const disc = stage?.closest?.(".sphere-canvas-wrap")?.querySelector?.(".sphere-sky-phase-disc");
-        const discLive = disc?.getBoundingClientRect?.();
-        if (discLive && discLive.width > 0 && discLive.height > 0
-          && discLive.right > stageRect.left && discLive.left < stageRect.left + stageRect.width
-          && discLive.bottom > stageRect.top && discLive.top < stageRect.top + stageRect.height) {
-          const normalizedDisc = normalizeRect(_plainRect(discLive), containerRect);
+        chrome = _chromeGround(stage);
+      } catch {
+        /* chrome lookup is best-effort */
+      }
+      try {
+        const discRect = chrome.discRect;
+        if (discRect
+          && discRect.left + discRect.width > stageRect.left && discRect.left < stageRect.left + stageRect.width
+          && discRect.top + discRect.height > stageRect.top && discRect.top < stageRect.top + stageRect.height) {
+          const normalizedDisc = normalizeRect(discRect, containerRect);
           if (normalizedDisc) blockedRects.push(normalizedDisc);
         }
       } catch {
@@ -2529,32 +2651,13 @@
       let cardRect = null;
       let chipEl = null;
       const zoomStageNow = String(stage?.dataset?.zoomStage || "");
-      try {
-        const shell = stage?.closest?.(".sphere-instrument-shell");
-        const chip = shell?.querySelector?.(".dw-chip");
-        chipEl = chip || null;
-        if (chip && !chip.hidden) {
-          const chipStyle = typeof getComputedStyle === "function" ? getComputedStyle(chip) : null;
-          const chipLive = chip.getBoundingClientRect?.();
-          if (
-            chipLive && chipLive.width > 0 && chipLive.height > 0
-            && chipStyle?.display !== "none" && chipStyle?.visibility !== "hidden"
-          ) {
-            cardRect = normalizeRect(_plainRect(chipLive), containerRect);
-          }
-        }
-        const wrap = stage?.closest?.(".sphere-canvas-wrap");
-        for (const hearthId of ["hearth-centre-leave", "hearth-centre-enter"]) {
-          const btn = wrap?.querySelector?.(`#${hearthId}`);
-          if (!btn || btn.hidden) continue;
-          const btnLive = btn.getBoundingClientRect?.();
-          if (btnLive && btnLive.width > 0 && btnLive.height > 0) {
-            const normalizedBtn = normalizeRect(_plainRect(btnLive), containerRect);
-            if (normalizedBtn) blockedRects.push(normalizedBtn);
-          }
-        }
-      } catch {
-        /* chrome lookup is best-effort */
+      chipEl = chrome.chipEl || null;
+      if (chrome.chipRect) {
+        cardRect = normalizeRect(chrome.chipRect, containerRect);
+      }
+      for (const btnRect of chrome.btnRects) {
+        const normalizedBtn = normalizeRect(btnRect, containerRect);
+        if (normalizedBtn) blockedRects.push(normalizedBtn);
       }
       if (cardRect) blockedRects.push(cardRect);
       // A day stands entered when the day-world chip stands or
