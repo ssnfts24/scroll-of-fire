@@ -1805,6 +1805,39 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLabelsOverhaul = changed.has(
     "tests/sphere-labels-overhaul.test.js"
   );
+  /*
+   * Group Sphere marks declaration (Dec 5, 2026 — Aaron's
+   * direction, Dec 4, 2026, 18:49 PST: when people schedule
+   * in the Discord house, the meeting stands on the group's
+   * shared Sphere by the same act; ruled with the design's
+   * three decisions the same evening, and ordered built
+   * Dec 5, 2026: "Work on all that"). The group Sphere
+   * design names this stage a protected release of the same
+   * kind the Circle's Stage 4 carries, landed as its own
+   * named release on a batched landing. This change set
+   * declares itself by carrying its signature file
+   * (tests/sphere-group-sphere-marks.test.js), and its
+   * declared set is EMPTY, stated in the open: the release
+   * touches no protected path at all. The marks stand in
+   * the scene through the extension host, the sanctioned
+   * seam the Hearth itself uses, from a new module outside
+   * the protected directories
+   * (docs/assets/js/sphere-discord-marks.js), loaded only in
+   * Discord mode by the Activity bridge (also outside the
+   * protected directories), seated by the mode sheet (also
+   * outside), and fed by a Netlify function outside the
+   * site tree. No geometry, rendering, camera, motion,
+   * selection, label, or calendar file is touched, and the
+   * page's behaviour on the open web is unchanged (the
+   * module is never loaded there). The empty set is the
+   * boundary: if a future change under this name reaches
+   * for a protected path, this test fails it loudly until
+   * the path is named here on purpose.
+   */
+  const groupSphereMarksDeclaredProtected = new Set([]);
+  const carriesGroupSphereMarks = changed.has(
+    "tests/sphere-group-sphere-marks.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1851,6 +1884,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesStageFit && stageFitDeclaredProtected.has(file)) ||
         (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)) ||
         (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
+        (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
