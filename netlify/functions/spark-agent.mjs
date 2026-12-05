@@ -57,7 +57,8 @@ async function createSharedStore() {
     async getCombinedSpend(monthKey) {
       const guide = shape(await readJson(`spend:${monthKey}`));
       const spark = shape(await readJson(`spend-spark:${monthKey}`));
-      return { guideUsd: guide.usd, sparkUsd: spark.usd };
+      const house = shape(await readJson(`spend-house:${monthKey}`));
+      return { guideUsd: guide.usd, sparkUsd: spark.usd, houseUsd: house.usd };
     },
     async addSparkSpend(monthKey, delta) {
       const key = `spend-spark:${monthKey}`;
