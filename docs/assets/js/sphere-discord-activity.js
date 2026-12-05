@@ -1,0 +1,194 @@
+/*
+ * The Sphere as a Discord Activity — the bridge (Dec 4, 2026).
+ *
+ * Shell only. This file never touches the instrument: no
+ * geometry, rendering, camera, motion, selection, or label is
+ * read or written here. It carries the page's Discord mode —
+ * the same gated-mode pattern the page already keeps for the
+ * app (?sofapp=1 → html.sof-app-mode), one door over:
+ *
+ *   - Discord launches the Activity at the site's mapped root,
+ *     inside its sandboxed iframe, carrying launch params
+ *     (frame_id, instance_id, platform). The homepage hands the
+ *     visit, params and all, to this page (see index.html).
+ *   - The gate in this page's head has already marked
+ *     html.sof-discord-mode before first paint when those
+ *     params are present. This bridge then:
+ *       1. loads the mode's own stylesheet
+ *          (assets/css/sphere-discord-mode.css),
+ *       2. retires any service-worker registration, so the
+ *          proxied origin Discord serves us from can never
+ *          hold a stale copy of the instrument,
+ *       3. performs the Embedded App SDK handshake — construct
+ *          DiscordSDK, await ready() — and nothing beyond it.
+ *
+ *   No authorize, no authenticate, no scopes: Discord's own
+ *   Activity lifecycle ties authentication to acquiring scopes
+ *   for specific features, and a public, read-only instrument
+ *   needs none. The Activity serves the public instrument
+ *   only — no keeper record is read or carried here; the
+ *   proxied origin holds none of the site's storage in any
+ *   case, so the Sphere stands in its public face, exactly as
+ *   it does for any visitor without a record.
+ *
+ *   If the handshake cannot complete (a plain browser tab
+ *   wearing crafted params, a client that never answers), the
+ *   bridge stands down after a bounded wait and the instrument
+ *   stands exactly as it does on the open web.
+ *
+ * Outside Discord this file does nothing at all: the gate
+ * stays shut and every line below is unreached.
+ *
+ * Docs this follows (Discord developer documentation):
+ *   - "How Activities Work" — the lifecycle: construct the SDK,
+ *     ready() resolves on the client's READY; authentication
+ *     follows only for scopes.
+ *   - "Building Your First Activity in Discord" — SDK setup,
+ *     URL Mapping at the / route, Enable Activities.
+ *   - "Local Development" — the proxy serves the Activity from
+ *     https://{clientId}.discordsays.com, which is where the
+ *     bridge reads the client id from at runtime; nothing about
+ *     the application is baked into the site.
+ */
+(function () {
+  "use strict";
+
+  var root = document.documentElement;
+
+  function launchParams() {
+    try {
+      return new URLSearchParams(location.search);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function looksLikeDiscordLaunch(params) {
+    return !!(
+      params &&
+      params.get("frame_id") &&
+      params.get("instance_id") &&
+      params.get("platform")
+    );
+  }
+
+  var params = launchParams();
+  var inDiscord =
+    root.classList.contains("sof-discord-mode") ||
+    looksLikeDiscordLaunch(params);
+  if (!inDiscord) return;
+
+  root.classList.add("sof-discord-mode");
+  root.dataset.sofDiscord = "1";
+
+  /* 1. The mode's own stylesheet, woken only in this mode —
+        the page's late-CSS pattern, carried by hand so the
+        open web never fetches the sheet. */
+  try {
+    var sheet = document.createElement("link");
+    sheet.rel = "stylesheet";
+    sheet.href = "assets/css/sphere-discord-mode.css?v=20261204-1";
+    sheet.dataset.sphereDiscordCss = "1";
+    document.head.appendChild(sheet);
+  } catch (e) { /* the web face stands */ }
+
+  /* 2. No service worker keeps a copy of the instrument on
+        the proxied origin. */
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+      navigator.serviceWorker.getRegistrations().then(function (regs) {
+        regs.forEach(function (reg) {
+          reg.unregister();
+        });
+      });
+    }
+  } catch (e) { /* nothing to retire */ }
+
+  /* The client id: Discord's proxy serves this Activity from
+     https://{clientId}.discordsays.com — the id is the first
+     label of the host we are actually served from (Discord
+     developer docs, Local Development / URL Mapping). A
+     client_id param is honoured as a local-harness stand-in
+     only; Discord itself never sends one. */
+  function resolveClientId() {
+    var host = location.hostname || "";
+    if (host.slice(-".discordsays.com".length) === ".discordsays.com") {
+      return host.split(".")[0] || null;
+    }
+    try {
+      return new URLSearchParams(location.search).get("client_id");
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function standDown(reason) {
+    root.classList.add("sof-discord-standalone");
+    root.dataset.discordStandalone = reason || "no-handshake";
+    try {
+      console.info("[sphere-discord] standing down:", reason);
+    } catch (e) { /* quiet */ }
+  }
+
+  var clientId = resolveClientId();
+  if (!clientId) {
+    standDown("no-client-id");
+    return;
+  }
+
+  /* 3. The handshake. The SDK is vendored beside the site's
+        own scripts and imported only here, only in this mode,
+        so the open web never fetches it either. Its URL is
+        resolved from this bridge's own script address, so the
+        import rides wherever the bridge itself was served
+        from — a module specifier could not take the plain
+        relative path a script tag can. */
+  var HANDSHAKE_WAIT_MS = 12000;
+  var bridgeScript = document.currentScript;
+  var sdkUrl = bridgeScript && bridgeScript.src
+    ? new URL("vendor/discord-embedded-app-sdk.js", bridgeScript.src).href
+    : "./assets/js/vendor/discord-embedded-app-sdk.js";
+
+  var readyPromise = import(sdkUrl)
+    .then(function (sdkModule) {
+      var sdk = new sdkModule.DiscordSDK(clientId, {
+        /* The page's console stays the page's own; the SDK's
+           default would forward every log line to the client
+           as captureLog commands. */
+        disableConsoleLogOverride: true,
+      });
+      window.SphereDiscordActivity = { sdk: sdk, clientId: clientId };
+      return Promise.race([
+        sdk.ready(),
+        new Promise(function (resolve) {
+          setTimeout(function () {
+            resolve("timeout");
+          }, HANDSHAKE_WAIT_MS);
+        }),
+      ]).then(function (outcome) {
+        if (outcome === "timeout") {
+          standDown("handshake-timeout");
+          return null;
+        }
+        root.classList.add("sof-discord-ready");
+        root.dataset.discordReady = "1";
+        try {
+          document.dispatchEvent(
+            new CustomEvent("sof:sphere-discord-ready", {
+              detail: { clientId: clientId },
+            })
+          );
+        } catch (e) { /* the class is the record */ }
+        return sdk;
+      });
+    })
+    .catch(function (err) {
+      standDown("sdk-error");
+      try {
+        console.info("[sphere-discord] SDK did not initialise:", err);
+      } catch (e) { /* quiet */ }
+      return null;
+    });
+
+  window.SphereDiscordActivityReady = readyPromise;
+})();
