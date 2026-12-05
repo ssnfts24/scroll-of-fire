@@ -61942,7 +61942,7 @@
       "title": "site-master-inventory.json",
       "format": "json",
       "bytes": 762721,
-      "sha256": "e7bb75831a64e9f3babd19b19d3836f33fc38885f87fe0fb4bfe68d216842f2f",
+      "sha256": "61245fb1a863bdb47ecf98410c09a4e8ee1eb6b9c0669599d9a15504b544165d",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
