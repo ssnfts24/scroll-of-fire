@@ -78,8 +78,11 @@ test("the homepage's script stack is deferred, in its own order", () => {
    * economy build (the Whole Record module joined the stack) plus
    * the card find layer — codex-cards.js + codex-cards-layer.js —
    * riding the homepage for the World Gate find. Counted on the
-   * merged tree during the entire-site fold. */
-  assert.equal(tags.length, 55, "the stack is whole");
+   * merged tree during the entire-site fold. 57 from Dec 5, 2026:
+   * the Birthday Spark's scroll moment joined the stack —
+   * spark-birthday-core.js (the one hat road) and
+   * spark-birthday-scroll.js, riding beside the app bridge. */
+  assert.equal(tags.length, 57, "the stack is whole");
   assert.ok(tags.every((t) => /\bdefer\b/.test(t)), "every script in the stack defers");
 });
 

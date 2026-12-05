@@ -648,7 +648,6 @@
       "relatedPages": [
         "account.html",
         "aiyanas-world.html",
-        "birthday.html",
         "card-album.html",
         "downloads.html",
         "how-buying-works.html",
@@ -759,7 +758,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (124 files)",
+      "title": "docs/assets/css (125 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -844,7 +843,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (322 files)",
+      "title": "docs/assets/js (323 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1978,9 +1977,9 @@
         "path": "birthday.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -2291,6 +2290,7 @@
         "aiyana-dashboard.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
+        "birthday.html",
         "caravan.html",
         "card-album.html",
         "circle.html",

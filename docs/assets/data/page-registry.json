@@ -808,7 +808,6 @@
       "related_pages": [
         "account.html",
         "aiyanas-world.html",
-        "birthday.html",
         "card-album.html",
         "downloads.html",
         "how-buying-works.html",
@@ -829,7 +828,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ddccb24f9722",
+      "content_version": "sha256:eed1c7e503af",
       "maintenance_status": "active"
     },
     {
@@ -1478,6 +1477,7 @@
         "aiyana-dashboard.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
+        "birthday.html",
         "caravan.html",
         "card-album.html",
         "circle.html",
@@ -1546,7 +1546,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7d27ddeceeff",
+      "content_version": "sha256:a8540cf734a0",
       "maintenance_status": "active"
     },
     {
