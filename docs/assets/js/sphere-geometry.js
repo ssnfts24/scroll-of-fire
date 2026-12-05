@@ -744,6 +744,18 @@
     )) {
       blockedGround(el);
     }
+    /* The Moon identity discs are ground too (labels
+     * overhaul, Dec 4, 2026 — found by the Discord-shot
+     * audit): the renderer's thirteen numbered Moon discs
+     * (.sphere-moon-label) were missing from this pass's
+     * ground, so The Cage's plate stood over discs 1 and 2
+     * with its text running under them — the same overlap
+     * Aaron's Discord screenshot showed (discs 3, 4, 5 over
+     * The Cage). The Equation pass already yields to them;
+     * now both do. */
+    for (const el of document.querySelectorAll(".sphere-moon-label")) {
+      blockedGround(el);
+    }
     for (const el of document.querySelectorAll(".equation-plate")) {
       if (el.style.display !== "none") blockedGround(el);
     }
@@ -774,6 +786,21 @@
      * rest. Both are view rules stated here in the open, never a
      * silent absence: the panel carries the words whenever the
      * plates step down. */
+    /* In Discord mode the frame's top-right is reserved
+     * ground (labels overhaul, Dec 4, 2026): Discord's own
+     * preview tile floats there, over the stage — it is not a
+     * DOM element our passes can see, so the region is blocked
+     * by rule in this mode only. Measured against Aaron's
+     * shot: the tile holds roughly the top-right 38% × 30% of
+     * the frame. */
+    if (document.documentElement.classList.contains("sof-discord-mode")) {
+      blocked.push({
+        x: rect.width * 0.62,
+        y: 0,
+        w: rect.width * 0.38,
+        h: rect.height * 0.3,
+      });
+    }
     const yearsView =
       document.querySelector("#sphere-mode-years")
         ?.getAttribute("aria-pressed") === "true";
@@ -849,12 +876,18 @@
         // nearest plates stand whenever any clear ground
         // exists on the stage; only when even the corners are
         // held do they wait in the panel below.
+        // In Discord mode the top-right corner is Discord's
+        // own (its preview tile floats there — Aaron's shot,
+        // Dec 4, 2026), so that seat is not offered.
+        const discordMode = document.documentElement.classList.contains(
+          "sof-discord-mode",
+        );
         for (const [cx, cy] of [
           [4, 4],
           [rect.width - w - 4, 4],
           [4, rect.height - h - 4],
           [rect.width - w - 4, rect.height - h - 4],
-        ]) {
+        ].filter((_, i) => !(discordMode && i === 1))) {
           const box = { x: cx, y: cy, w, h };
           if (plateBoxClear(box, blocked)) {
             plate.style.transform = `translate(${cx}px, ${cy}px)`;

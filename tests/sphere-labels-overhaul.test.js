@@ -68,6 +68,10 @@ test("one shared ground: the geometry pass blocks on the controls", () => {
   assert.match(geometryJs, /blockedGround\(document\.querySelector\("\.dw-chip"\)\)/);
 });
 
+test("one shared ground: the geometry pass yields to the Moon identity discs", () => {
+  assert.match(geometryJs, /querySelectorAll\("\.sphere-moon-label"\)\) \{\s*blockedGround\(el\);/);
+});
+
 test("one shared ground: the equation pass yields to geometry plates and the controls", () => {
   assert.match(equationJs, /\.geometry-plate, #hearth-centre-enter, #hearth-centre-leave, \.dw-chip/);
 });
@@ -133,4 +137,24 @@ test("the Selected Day card takes a seat: corners first for the selected-day car
 
 test("the chip leaves the leave-button's seat clear", () => {
   assert.match(adapterCss, /max-width: min\(30rem, max\(0px, calc\(100% - 0\.6rem - 10\.5rem\)\)\);/);
+});
+
+test("Discord mode: the weather line wraps inside the frame, clear of the tile's corner", () => {
+  const discordCss = read("docs/assets/css/sphere-discord-mode.css");
+  assert.match(discordCss, /html\.sof-discord-mode \.sphere-weather-legend \{[^}]*max-width: 100%;[^}]*padding-right: 34%;[^}]*overflow-wrap: break-word;/);
+  assert.match(discordCss, /html\.sof-discord-mode\.living-time-sphere-page \.sphere-play-bar \{[^}]*left: 0\.5rem;[^}]*right: auto;/);
+});
+
+test("Discord mode: the top-right region is reserved ground in both passes", () => {
+  assert.match(geometryJs, /rect\.width \* 0\.62/);
+  assert.match(geometryJs, /rect\.height \* 0\.3/);
+  assert.match(equationJs, /canvasRect\.width \* 0\.62/);
+  assert.match(equationJs, /canvasRect\.height \* 0\.3/);
+});
+
+test("Discord mode: neither plate pass offers the top-right corner seat", () => {
+  assert.match(geometryJs, /classList\.contains\(\s*"sof-discord-mode",?\s*\)/);
+  assert.match(geometryJs, /filter\(\(_, i\) => !\(discordMode && i === 1\)\)/);
+  assert.match(equationJs, /classList\?\.contains\("sof-discord-mode"\)/);
+  assert.match(equationJs, /filter\(\(c, i\) => !\(discordMode && i === 1\)\)/);
 });

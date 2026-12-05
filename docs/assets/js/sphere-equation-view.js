@@ -348,6 +348,21 @@
      * a covered word, and the panel still carries its line.
      */
     const obstacles = [];
+    if (typeof document !== "undefined"
+      && document.documentElement?.classList?.contains("sof-discord-mode")) {
+      /* Discord's reserved corner (labels overhaul, Dec 4,
+       * 2026): the client's preview tile floats over the
+       * frame's top-right — not a DOM element this pass can
+       * see — so the region is an obstacle by rule in this
+       * mode only, measured from Aaron's shot (roughly the
+       * top-right 38% × 30% of the frame). */
+      obstacles.push({
+        x: offX + canvasRect.width * 0.62,
+        y: offY,
+        w: canvasRect.width * 0.38,
+        h: canvasRect.height * 0.3,
+      });
+    }
     if (typeof document !== "undefined") {
       /* One shared ground (labels overhaul, Dec 4, 2026): the
        * geometry plates and the stage's own controls — the
@@ -427,12 +442,19 @@
         // before it rests, against the same obstacles. Only
         // when even the corners are held does it wait in the
         // panel below, where its line stands at every width.
+        // In Discord mode the top-right corner is Discord's
+        // own (its preview tile floats there — Aaron's shot,
+        // Dec 4, 2026), so that seat is not offered.
+        const discordMode = typeof document !== "undefined"
+          && document.documentElement?.classList?.contains("sof-discord-mode");
         chosen = [
           { x: minX, y: minY },
           { x: maxX, y: minY },
           { x: minX, y: maxY },
           { x: maxX, y: maxY },
-        ].find((c) => !hits(c.x, c.y, plate.w, plate.h));
+        ]
+          .filter((c, i) => !(discordMode && i === 1))
+          .find((c) => !hits(c.x, c.y, plate.w, plate.h));
       }
       if (!chosen) {
         if (plate.el.style.display !== "none") plate.el.style.display = "none";

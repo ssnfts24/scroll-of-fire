@@ -20,6 +20,17 @@
  * honestly. This sheet therefore carries no stage sizing of
  * its own. Nothing here touches geometry, rendering, camera,
  * motion, selection, or labels.
+ *
+ * Labels-overhaul extension (Dec 4, 2026, from Aaron's own
+ * screenshot of the Sphere inside Discord): Discord floats
+ * its own pale preview tile over the frame's top-right
+ * corner. The tile is Discord's, not ours — but our layout
+ * keeps clear of that corner in this mode: the weather line
+ * wraps inside the frame with its right side reserved, and
+ * the Play bar seats at the stage's top-left instead of its
+ * top-right. (The plate passes honour the same corner in
+ * this mode: no explainer plate takes the top-right corner
+ * seat — see sphere-geometry.js and sphere-equation-view.js.)
  */
 
 html.sof-discord-mode .site-header,
@@ -31,4 +42,32 @@ html.sof-discord-mode .sphere-hero {
    controls bar where the header stood. */
 html.sof-discord-mode .wrap {
   padding-top: 0;
+}
+
+/* The weather line wraps inside the frame (labels overhaul,
+ * Dec 4, 2026): in Aaron's Discord shot the line ran to the
+ * frame's right edge and was clipped mid-word under the
+ * preview tile. In this mode the legend takes the frame's
+ * full width as its measure, wraps its words inside it, and
+ * holds its right side clear of the tile's corner. */
+html.sof-discord-mode .sphere-weather-legend {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-right: 34%;
+  overflow-wrap: break-word;
+}
+
+/* The Play bar gives the tile its corner (labels overhaul,
+ * Dec 4, 2026): on the open page it seats at the stage's
+ * top-right — exactly where Discord's preview tile floats.
+ * In this mode it seats at the top-left, clear of the tile,
+ * with its doors reading from the left. */
+html.sof-discord-mode.living-time-sphere-page .sphere-play-bar {
+  left: 0.5rem;
+  right: auto;
+  transform: none;
+  align-items: flex-start;
+}
+html.sof-discord-mode.living-time-sphere-page .sphere-play-bar-doors {
+  justify-content: flex-start;
 }
