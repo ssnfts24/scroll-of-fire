@@ -96,17 +96,16 @@
 }
 
 /* On a phone the panel rests slim (the caption yields before
- * the stage does): title and note stand; the full line list
- * folds away, and the forms' own label plates carry their jobs
- * on the Sphere itself. On wider screens the panel carries
- * every line, as above. */
+ * the stage does): title and note stand compact. The full line
+ * list stands at every width since the labels overhaul
+ * (Dec 4, 2026): the stage-width plate cap and the travel and
+ * Years step-downs rest plates by rule now, and a rested
+ * plate's words must exist somewhere on the page — this panel
+ * is that somewhere, on a phone exactly as on a wide stage. */
 @media (max-width: 700px) {
   .sphere-geometry-panel {
     margin-top: 0.4rem;
     padding: 0.45rem 0.6rem 0.55rem;
-  }
-  .sphere-geometry-lines {
-    display: none;
   }
   .geometry-plate {
     max-width: 8rem;

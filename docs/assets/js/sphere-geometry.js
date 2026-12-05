@@ -707,6 +707,11 @@
    * form and steps aside for the day's own words. */
   const PLATE_MIN_DIST = 2.0;
   const PLATE_MIN_SPREAD_PX = 30;
+  /* The stage-width cap (labels overhaul, Dec 4, 2026): how
+   * many geometry plates may stand at once — the nearest to
+   * the stage's centre win; the rest wait in the panel below. */
+  const PLATE_CAP_PHONE = 3;
+  const PLATE_CAP_WIDE = 5;
   function layoutPlates(context) {
     const plates = state.plates;
     if (!plates.size) return;
@@ -742,51 +747,125 @@
     for (const el of document.querySelectorAll(".equation-plate")) {
       if (el.style.display !== "none") blockedGround(el);
     }
+    /* Label discipline (Dec 4, 2026 — the labels overhaul): the
+     * stage's own controls are blocked ground too. The Play bar,
+     * the Hearth doors and the day-world chip were missing from
+     * this pass's ground, so plates slid under them and clipped
+     * (Aaron's tablet: the Horizon plate under the Play bar, the
+     * Moon's Road plate under The Hearth button). One shared
+     * ground now: the day's own words, the Equation's plates and
+     * the controls all stand first; a geometry plate takes only
+     * what is left. */
+    blockedGround(document.querySelector(".sphere-play-bar"));
+    blockedGround(document.getElementById("hearth-centre-enter"));
+    blockedGround(document.getElementById("hearth-centre-leave"));
+    blockedGround(document.querySelector(".dw-chip"));
     const THREE = context.THREE;
     const centreVector = new THREE.Vector3(0, 0, 0).project(camera);
     const centrePx = {
       x: ((centreVector.x + 1) / 2) * rect.width,
       y: ((1 - centreVector.y) / 2) * rect.height,
     };
+    /* The stated step-downs (labels overhaul, Dec 4, 2026):
+     * explainers rest in the Years view — the years carry their
+     * own labels, and every form's line stands in the panel
+     * below the stage — and while the camera is travelling
+     * (drag, glide, flight, ease): quiet during travel, back at
+     * rest. Both are view rules stated here in the open, never a
+     * silent absence: the panel carries the words whenever the
+     * plates step down. */
+    const yearsView =
+      document.querySelector("#sphere-mode-years")
+        ?.getAttribute("aria-pressed") === "true";
+    const travelling =
+      globalThis.LivingTimeSphereCamera?.isAnimating?.() === true;
+    const steppedDown = yearsView || travelling;
+    /* The stage-width cap (labels overhaul, Dec 4, 2026): at
+     * most PLATE_CAP_PHONE plates stand at phone width, at most
+     * PLATE_CAP_WIDE on wide stages, chosen nearest the stage's
+     * centre — the keeper's focus. The rest wait in the panel
+     * below, whose lines stand at every width now. This answers
+     * the slot-starvation vanishing: a full day disclosure used
+     * to block every candidate seat and take ALL the plates
+     * down together, silently; now the nearest few stand by
+     * rule, and the cap — not the crowd — decides. */
+    const plateCap = rect.width <= 700 ? PLATE_CAP_PHONE : PLATE_CAP_WIDE;
+    const seats = [];
     for (const form of FORMS) {
       const plate = plates.get(form.id);
       const anchor =
         form.id === "stars" ? state.brightestStarPoint : state.anchors.get(form.id);
-      let standing = false;
-      if (anchor && dist >= PLATE_MIN_DIST && !inVisit) {
-        const vector = new THREE.Vector3(anchor.x, anchor.y, anchor.z);
-        const distToCam = vector.distanceTo(camera.position);
-        vector.project(camera);
-        if (vector.z < 1 && distToCam > 0.05) {
-          const px = ((vector.x + 1) / 2) * rect.width;
-          const py = ((1 - vector.y) / 2) * rect.height;
-          const spread = Math.hypot(px - centrePx.x, py - centrePx.y);
-          if (form.id === "stars" || spread >= PLATE_MIN_SPREAD_PX) {
-            const w = plate.offsetWidth || 110;
-            const h = plate.offsetHeight || 34;
-            for (const [rawX, rawY] of plateCandidates(px, py, w, h)) {
-              const x = Math.max(
-                4,
-                Math.min(rect.width - w - 4, Math.round(rawX)),
-              );
-              const y = Math.max(
-                4,
-                Math.min(rect.height - h - 4, Math.round(rawY)),
-              );
-              const box = { x, y, w, h };
-              const clear = plateBoxClear(box, blocked);
-              if (clear) {
-                plate.style.display = "";
-                plate.style.transform = `translate(${x}px, ${y}px)`;
-                blocked.push(box);
-                standing = true;
-                break;
-              }
-            }
+      plate.style.display = "none";
+      if (steppedDown || !anchor || dist < PLATE_MIN_DIST || inVisit) continue;
+      const vector = new THREE.Vector3(anchor.x, anchor.y, anchor.z);
+      const distToCam = vector.distanceTo(camera.position);
+      vector.project(camera);
+      if (vector.z >= 1 || distToCam <= 0.05) continue;
+      const px = ((vector.x + 1) / 2) * rect.width;
+      const py = ((1 - vector.y) / 2) * rect.height;
+      const spread = Math.hypot(px - centrePx.x, py - centrePx.y);
+      if (form.id !== "stars" && spread < PLATE_MIN_SPREAD_PX) continue;
+      seats.push({ form, plate, px, py, spread });
+    }
+    seats.sort((a, b) => a.spread - b.spread);
+    let standingCount = 0;
+    for (const seat of seats) {
+      if (standingCount >= plateCap) break;
+      const { plate, px, py } = seat;
+      // Measure the plate's true box (it stands hidden above):
+      // shown for the measure inside this same synchronous
+      // pass, and rested again if no seat clears.
+      plate.style.display = "";
+      const w = plate.offsetWidth || 110;
+      const h = plate.offsetHeight || 34;
+      let placed = false;
+      for (const [rawX, rawY] of plateCandidates(px, py, w, h)) {
+        const x = Math.max(
+          4,
+          Math.min(rect.width - w - 4, Math.round(rawX)),
+        );
+        const y = Math.max(
+          4,
+          Math.min(rect.height - h - 4, Math.round(rawY)),
+        );
+        const box = { x, y, w, h };
+        const clear = plateBoxClear(box, blocked);
+        if (clear) {
+          plate.style.transform = `translate(${x}px, ${y}px)`;
+          blocked.push(box);
+          standingCount += 1;
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) {
+        // The corner seats (labels overhaul, Dec 4, 2026,
+        // measured the same night): at a full day disclosure
+        // the anchor seats can ALL be blocked — the before
+        // probe's return-to-2.8 stop stood 59 day plates and
+        // zero geometry plates — so a capped plate tries the
+        // stage's corners before it rests, against the same
+        // blocked ground. The cap's promise is then true: the
+        // nearest plates stand whenever any clear ground
+        // exists on the stage; only when even the corners are
+        // held do they wait in the panel below.
+        for (const [cx, cy] of [
+          [4, 4],
+          [rect.width - w - 4, 4],
+          [4, rect.height - h - 4],
+          [rect.width - w - 4, rect.height - h - 4],
+        ]) {
+          const box = { x: cx, y: cy, w, h };
+          if (plateBoxClear(box, blocked)) {
+            plate.style.transform = `translate(${cx}px, ${cy}px)`;
+            blocked.push(box);
+            standingCount += 1;
+            placed = true;
+            break;
           }
         }
       }
-      if (!standing) plate.style.display = "none";
+      if (!placed) plate.style.display = "none";
     }
   }
 

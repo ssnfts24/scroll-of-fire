@@ -300,7 +300,20 @@
     const dist = camera.position ? camera.position.length() : 0;
     const canvasRect = canvas.getBoundingClientRect();
     const layerRect = layer.getBoundingClientRect();
-    if (!canvasRect.width || !layerRect.width || inVisit || dist < PLATE_MIN_DIST) {
+    /* The stated step-downs (labels overhaul, Dec 4, 2026),
+     * shared with the geometry plates: the plates rest in the
+     * Years view (the years carry their own labels; the six
+     * lines stand in the panel below at every width) and while
+     * the camera is travelling — quiet during travel, back at
+     * rest. The solids themselves stand at every distance, as
+     * the always-visible law holds; only their name plates
+     * step down, by rule, in the open. */
+    const yearsView = typeof document !== "undefined"
+      && document.querySelector("#sphere-mode-years")
+        ?.getAttribute("aria-pressed") === "true";
+    const travelling =
+      globalThis.LivingTimeSphereCamera?.isAnimating?.() === true;
+    if (!canvasRect.width || !layerRect.width || inVisit || dist < PLATE_MIN_DIST || yearsView || travelling) {
       for (const p of state.plates) if (p.el.style.display !== "none") p.el.style.display = "none";
       return;
     }
@@ -336,8 +349,14 @@
      */
     const obstacles = [];
     if (typeof document !== "undefined") {
+      /* One shared ground (labels overhaul, Dec 4, 2026): the
+       * geometry plates and the stage's own controls — the
+       * Hearth doors and the day-world chip — are obstacles
+       * here too, as this layer's plates already are in the
+       * geometry pass. Neither explainer stands on the other,
+       * and neither stands on a control. */
       const els = document.querySelectorAll(
-        ".sphere-moon-label, .sphere-semantic-label, .sphere-sky-phase-disc, .sphere-sky-phase-line, .sphere-play-bar"
+        ".sphere-moon-label, .sphere-semantic-label, .sphere-sky-phase-disc, .sphere-sky-phase-line, .sphere-play-bar, .geometry-plate, #hearth-centre-enter, #hearth-centre-leave, .dw-chip"
       );
       for (const el of els) {
         if (el.closest("[data-equation-plates]")) continue;
@@ -398,7 +417,23 @@
         tries.push(clampC(base.x - dirY * side, base.y + dirX * side));
         tries.push(clampC(base.x + dirY * side, base.y - dirX * side));
       }
-      const chosen = tries.find((c) => !hits(c.x, c.y, plate.w, plate.h));
+      let chosen = tries.find((c) => !hits(c.x, c.y, plate.w, plate.h));
+      if (!chosen) {
+        // The corner seats (labels overhaul, Dec 4, 2026):
+        // at a full day disclosure the ray seats can all be
+        // blocked — the measured return-to-2.8 stop stood 59
+        // day plates and no Equation plates at all — so a
+        // plate tries the layer's corners (the clamp extremes)
+        // before it rests, against the same obstacles. Only
+        // when even the corners are held does it wait in the
+        // panel below, where its line stands at every width.
+        chosen = [
+          { x: minX, y: minY },
+          { x: maxX, y: minY },
+          { x: minX, y: maxY },
+          { x: maxX, y: maxY },
+        ].find((c) => !hits(c.x, c.y, plate.w, plate.h));
+      }
       if (!chosen) {
         if (plate.el.style.display !== "none") plate.el.style.display = "none";
         plate.x = null; plate.y = null;

@@ -88,6 +88,20 @@
   // Moon 1's 28 numerals fused into one blob). The faced and
   // selected Moons are exempt — they are the subject being read.
   const PLATE_PITCH_FLOOR_PX = 16;
+  // Days shed by count, never by size (labels overhaul, Dec 4,
+  // 2026 — the house law the armillary sheet has carried since
+  // Dec 2, 2026, now enforced in the manager too): a day plate
+  // whose pitch cap would RENDER it under this diameter — the
+  // far band's own honest chip size, swell and growth included
+  // in the measure — steps down for that pass instead of
+  // shrinking into the 5–8px mush of Aaron's zoomed shots. It
+  // returns as the keeper approaches and its pitch opens. The
+  // selected day never sheds, and neither does a pinned day:
+  // a keeper's chosen days clear only on the keeper's act. The
+  // per-frame track enforces the same floor by fade (see
+  // _trackFrame), so a plate compressed mid-glide fades rather
+  // than shrinks between passes.
+  const PLATE_RENDER_FLOOR_PX = 10;
 
   function circularMoonDistance(a, b) {
     const d = Math.abs(Number(a) - Number(b)) % 13;
@@ -1833,6 +1847,23 @@
             const unit = entry.discPx * (entry.baseScale || 1) * Math.max(swell, 0.01);
             if (unit > 0) entry.shrink = Math.min(entry.shrink, renderedBound / unit);
           }
+          // The render floor, per frame (labels overhaul,
+          // Dec 4, 2026): the shrink above keeps the no-touch
+          // law, but a plate it crushes under the floor would
+          // render as mush between passes. It fades instead —
+          // the same fade channel the pill guard writes, held
+          // in its own field and combined at the write — and
+          // returns as the live pitch opens. The selected and
+          // pinned days never fade.
+          if (!entry.selected && !entry.pinned && entry.discPx > 0) {
+            const liveDia = entry.discPx
+              * (entry.baseScale || 1)
+              * (entry.shrink ?? 1)
+              * (entry.selected ? growth : entry.swell ? swell : 1);
+            entry.floorFade = liveDia < PLATE_RENDER_FLOOR_PX ? 0 : 1;
+          } else {
+            entry.floorFade = 1;
+          }
         }
         }
         /*
@@ -2283,7 +2314,9 @@
           const shrink = entry.kind === "plate" ? (entry.shrink ?? 1) : 1;
           const growthF = entry.selected ? growth : entry.swell ? swell : 1;
           const composite = shrink * growthF;
-          const fade = entry.kind === "plate" ? (entry.guardFade ?? 1) : 1;
+          const fade = entry.kind === "plate"
+            ? Math.min(entry.guardFade ?? 1, entry.floorFade ?? 1)
+            : 1;
           if (
             Math.abs(dx - (entry.writtenDx || 0)) < 0.05
             && Math.abs(dy - (entry.writtenDy || 0)) < 0.05
@@ -4460,6 +4493,27 @@
             Number.isFinite(plateCap) && plateCap > 0
               ? Math.min(natural, plateCap)
               : natural;
+          // Shed by count, never by size (PLATE_RENDER_FLOOR_PX
+          // above): the rendered diameter is the capped disc
+          // carried by the factor in force — the selected day's
+          // growth, the faced Moon's swell, else the disc
+          // itself. Under the floor, this plate steps down for
+          // the pass (the hide stands just below, beside the
+          // size read); the selected and pinned days never shed.
+          const plateRenderFactor = target.selected
+            ? Math.max(_growthEased, 1)
+            : (
+              frontMoon && Number(target.moon || 0) === frontMoon
+                ? Math.max(_swellEased, 1)
+                : 1
+            );
+          candidate._plateRenderedPx =
+            candidate._plateDiscPx * plateRenderFactor;
+          candidate._plateShed =
+            !target.selected
+            && !target.pinned
+            && candidate._plateDiscPx > 0
+            && candidate._plateRenderedPx < PLATE_RENDER_FLOOR_PX;
           if (Number.isFinite(plateCap) && plateCap > 0) {
             if (natural > plateCap) {
               const cappedW = Math.min(naturalW, plateCap);
@@ -4481,6 +4535,16 @@
               }
             }
           }
+        }
+        // The shed (labels overhaul, Dec 4, 2026): a plate
+        // under the render floor steps down for this pass —
+        // hidden whole, at its honest size or not at all —
+        // exactly the shape of the rail-suppression rest below.
+        if (candidate._plateShed) {
+          _hideEl(el);
+          _hideSemanticLeader(target.id);
+          activeSemanticIds.delete(target.id);
+          continue;
         }
         // A capped plate's box is read live (the cap pass above
         // set it on purpose); every other label's size comes
@@ -4700,6 +4764,7 @@
             baseY: railY,
             baseScale: apertureScale,
             selected: !!target.selected,
+            pinned: !!target.pinned,
             swell: !!(
               !target.selected
               && frontMoon
@@ -4931,20 +4996,18 @@
           { x: offsetX + stageRect.width - w - STAGE_PADDING, y: offsetY + stageRect.height - h - STAGE_PADDING }
         ];
 
-        const attempts = [
-          {
-            x:
-              outwardX
-              - w
-              / 2,
-            y:
-              outwardY
-              - h
-              / 2
-          },
+        const outwardAttempt = {
+          x:
+            outwardX
+            - w
+            / 2,
+          y:
+            outwardY
+            - h
+            / 2
+        };
 
-          ...cornerAttempts,
-
+        const anchorSideAttempts = [
           {
             x:
               candidate.anchorX
@@ -4985,6 +5048,21 @@
               + 12
           }
         ];
+
+        /* The Selected Day card takes a seat (labels overhaul,
+         * Dec 4, 2026): Aaron's shot showed it floating over the
+         * working field, because its first try was always its
+         * day's own ring ground. The card now tries the stage's
+         * corners FIRST (top-left first, the cornerAttempts
+         * order above) and the ring-side spots after; its leader
+         * line still points to its day, so the seat reads as a
+         * dock, not a drift. Every other card keeps the F3
+         * order: its anchor's outward spot, then the corners,
+         * then the ring's neighbourhood. */
+        const attempts =
+          target.id === "selected-day"
+            ? [...cornerAttempts, outwardAttempt, ...anchorSideAttempts]
+            : [outwardAttempt, ...cornerAttempts, ...anchorSideAttempts];
         let chosen = null;
         for (const attempt of attempts) {
           const left = clamp(attempt.x, offsetX + STAGE_PADDING, Math.max(offsetX + STAGE_PADDING, offsetX + stageRect.width - w - STAGE_PADDING));
