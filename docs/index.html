@@ -517,6 +517,9 @@
   <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
   <script defer src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
+  <link rel="stylesheet" href="assets/css/spark-birthday-scroll.css?v=20261205-1">
+  <script defer src="assets/js/spark-birthday-core.js?v=20261202-1"></script>
+  <script defer src="assets/js/spark-birthday-scroll.js?v=20261205-1"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
 </head>
@@ -2833,5 +2836,18 @@ Notes:
        after the canonical calendar, Codex Memory and the Moon's
        tint have had their say. Presentation only; writes nothing. -->
   <script defer src="assets/js/home-living-look.js?v=20261125-1"></script>
+  <!-- The Birthday Spark's scroll moment (Dec 5, 2026): a little
+       way down the page the Spark comes out partying at its corner
+       seat beside one line, and as the visitor keeps scrolling it
+       goes away. Once per page load. The drawing and the timing
+       live in spark-birthday-scroll.js; the figure is the party
+       page's own greeter, grown by the one hat road. -->
+  <div id="birthdaySparkMoment" class="bday-scroll" hidden>
+    <span class="bday-scroll-host">
+      <span id="birthdaySparkConfetti" class="bday-scroll-confetti" aria-hidden="true"></span>
+      <span id="birthdaySparkFigure" class="bday-scroll-figure" role="img" aria-label="The Birthday Spark, wearing a party hat"></span>
+    </span>
+    <a class="bday-scroll-line" href="./birthday.html">Send a birthday party</a>
+  </div>
 </body>
               </html>

@@ -465,15 +465,9 @@
    "title": "The Birthday Spark",
    "area": "codex",
    "out": [],
-   "in": [
-    {
-     "path": "companions.html",
-     "title": "Companions",
-     "area": "living-time"
-    }
-   ],
+   "in": [],
    "outTotal": 0,
-   "inTotal": 1
+   "inTotal": 0
   },
   "caravan.html": {
    "title": "Covenant Caravan — Redirect",
@@ -917,11 +911,6 @@
      "path": "aiyanas-world.html",
      "title": "Aiyana's World",
      "area": "living-time"
-    },
-    {
-     "path": "birthday.html",
-     "title": "The Birthday Spark",
-     "area": "codex"
     }
    ],
    "in": [
@@ -986,7 +975,7 @@
      "area": "living-time"
     }
    ],
-   "outTotal": 6,
+   "outTotal": 5,
    "inTotal": 12
   },
   "covenant-caravan.html": {

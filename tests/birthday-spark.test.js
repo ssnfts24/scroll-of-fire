@@ -10,7 +10,11 @@
  * read or written by any of it.
  *
  * These tests hold the core first (the code, the seed, the spec),
- * then the page and the seat as those stages land.
+ * then the page. The door's place moved on Aaron's word (Dec 5,
+ * 2026): out of the Companions About room, where it sat under a
+ * long explanation, and onto the home page as a scroll moment —
+ * the Spark comes out partying beside one line, and goes away as
+ * the visitor keeps scrolling.
  */
 
 const { test } = require("node:test");
@@ -169,31 +173,42 @@ test("names are trimmed, spaced, and capped", () => {
   assert.equal(Bday.clampAge(-2), 1);
 });
 
-/* ---- the seat: one small door on the Companions page ---- */
+/* ---- the door's place: out of the About room, onto the home page ---- */
 
 const companionsHtml = fs.readFileSync(path.join(root, "docs/companions.html"), "utf8");
+const indexHtml = fs.readFileSync(path.join(root, "docs/index.html"), "utf8");
 const birthdayHtml = fs.readFileSync(path.join(root, "docs/birthday.html"), "utf8");
 const glue = fs.readFileSync(path.join(root, "docs/assets/js/spark-birthday.js"), "utf8");
 const coreSrc = fs.readFileSync(path.join(root, "docs/assets/js/spark-birthday-core.js"), "utf8");
+const scrollSrc = fs.readFileSync(path.join(root, "docs/assets/js/spark-birthday-scroll.js"), "utf8");
+const scrollCss = fs.readFileSync(path.join(root, "docs/assets/css/spark-birthday-scroll.css"), "utf8");
 
-test("the seat stands in the About room, in the page's own door pattern", () => {
+test("the About room no longer carries the birthday block", () => {
   const about = companionsHtml.slice(companionsHtml.indexOf('data-room-panel="about"'));
-  assert.ok(about.includes("A party door: the Birthday Spark"), "the door's heading stands");
-  assert.ok(about.includes('id="birthdaySeatFigure"'), "the seat's figure stands");
-  assert.ok(about.includes('href="./birthday.html">Send a birthday party'), "the seat's link and its line stand");
-  const aiyana = about.indexOf("Aiyana");
-  const seat = about.indexOf("A party door: the Birthday Spark");
-  const explore = about.indexOf("Keep Exploring");
-  assert.ok(aiyana >= 0 && seat > aiyana && explore > seat,
-    "the seat stands after Aiyana's World door and before Keep Exploring — nothing else moved");
+  assert.ok(!about.includes("A party door"), "the long explanation is gone from the About room");
+  assert.ok(!about.includes("birthdaySeatFigure"), "the old seat's figure is gone");
+  assert.ok(!about.includes("birthday.html"), "no birthday link is left standing in the About room");
+  assert.ok(!companionsHtml.includes("spark-birthday-core.js"),
+    "the Companions page no longer loads the hat road for a seat that is not there");
 });
 
-test("the seat is framed honestly: a Spark of its own, never anyone's own", () => {
-  const about = companionsHtml.slice(companionsHtml.indexOf('data-room-panel="about"'));
-  const seatBlock = about.slice(about.indexOf("A party door"), about.indexOf("Keep Exploring")).replace(/\s+/g, " ");
-  assert.ok(seatBlock.includes("never anyone"), "the framing stands in the seat's own copy");
-  assert.ok(seatBlock.includes("nothing about the kid is stored anywhere"), "the no-storage truth stands beside the door");
-  assert.ok(companionsHtml.includes("spark-birthday-core.js"), "the Companions page loads the one hat road");
+test("the home page carries the scroll moment: one line, the party road", () => {
+  assert.ok(indexHtml.includes('id="birthdaySparkMoment"'), "the moment's seat stands on the home page");
+  assert.ok(indexHtml.includes('href="./birthday.html">Send a birthday party'),
+    "the one line stands, leading to the party page");
+  assert.ok(indexHtml.includes("spark-birthday-scroll.js"), "the home page loads the moment");
+  assert.ok(indexHtml.includes("spark-birthday-core.js"), "the home page loads the one hat road");
+  assert.ok(indexHtml.includes("spark-birthday-scroll.css"), "the home page loads the moment's dress");
+});
+
+test("the moment keeps its shape: out a little way down, gone as the scroll goes on, once per load", () => {
+  assert.ok(scrollSrc.includes("SHOW_AT"), "the coming-out mark stands named in the script");
+  assert.ok(scrollSrc.includes("GONE_AT"), "the going-away mark stands named in the script");
+  assert.ok(scrollSrc.includes("SEAT_SEED") && scrollSrc.includes("hostFigure"),
+    "the greeter is grown from the seat seed by the one hat road");
+  assert.ok(scrollSrc.includes("le-rail"), "the moment lifts clear of the home page's bottom path rail, measured from the rail itself");
+  assert.ok(scrollSrc.includes("spark-encounter"), "the moment waits while the first-visit meeting stands over the page");
+  assert.ok(scrollSrc.includes("removeEventListener"), "once it has gone, the moment stops listening");
 });
 
 /* ---- the page: the maker asks three things, the party stands ---- */
@@ -227,7 +242,7 @@ test("the name only ever lands as text, never as markup", () => {
 /* ---- the Update Gate: no Spark record is read or written ---- */
 
 test("the Gate: the birthday scripts touch no storage and no Spark record", () => {
-  for (const [name, src] of [["glue", glue], ["core", coreSrc]]) {
+  for (const [name, src] of [["glue", glue], ["core", coreSrc], ["scroll", scrollSrc]]) {
     for (const token of ["localStorage", "sessionStorage", "indexedDB", "document.cookie",
       "sof.spark", "SparkWholeRecord", "SparkPassport", "recordFromPassport"]) {
       assert.ok(!src.includes(token), `${name} never touches ${token}`);
@@ -238,7 +253,9 @@ test("the Gate: the birthday scripts touch no storage and no Spark record", () =
 
 test("no em dash stands in the new pages' public wording", () => {
   assert.ok(!birthdayHtml.includes("—"), "birthday.html is dash-free");
-  const seatStart = companionsHtml.indexOf("A party door: the Birthday Spark");
-  const seatBlock = companionsHtml.slice(seatStart, companionsHtml.indexOf("Keep Exploring", seatStart));
-  assert.ok(!seatBlock.includes("—"), "the seat's copy is dash-free");
+  const momentStart = indexHtml.indexOf('id="birthdaySparkMoment"');
+  const momentBlock = indexHtml.slice(indexHtml.lastIndexOf("<!--", momentStart), indexHtml.indexOf("</div>", momentStart));
+  assert.ok(!momentBlock.includes("—"), "the moment's own copy on the home page is dash-free");
+  assert.ok(!scrollSrc.includes("—"), "the moment's script is dash-free");
+  assert.ok(!scrollCss.includes("—"), "the moment's dress is dash-free");
 });
