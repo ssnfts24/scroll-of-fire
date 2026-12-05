@@ -20,6 +20,17 @@
  * honestly. This sheet therefore carries no stage sizing of
  * its own. Nothing here touches geometry, rendering, camera,
  * motion, selection, or labels.
+ *
+ * Labels-overhaul extension (Dec 4, 2026, from Aaron's own
+ * screenshot of the Sphere inside Discord): Discord floats
+ * its own pale preview tile over the frame's top-right
+ * corner. The tile is Discord's, not ours — but our layout
+ * keeps clear of that corner in this mode: the weather line
+ * wraps inside the frame with its right side reserved, and
+ * the Play bar seats at the stage's top-left instead of its
+ * top-right. (The plate passes honour the same corner in
+ * this mode: no explainer plate takes the top-right corner
+ * seat — see sphere-geometry.js and sphere-equation-view.js.)
  */
 
 html.sof-discord-mode .site-header,
@@ -31,4 +42,97 @@ html.sof-discord-mode .sphere-hero {
    controls bar where the header stood. */
 html.sof-discord-mode .wrap {
   padding-top: 0;
+}
+
+/* The weather line wraps inside the frame (labels overhaul,
+ * Dec 4, 2026): in Aaron's Discord shot the line ran to the
+ * frame's right edge and was clipped mid-word under the
+ * preview tile. In this mode the legend takes the frame's
+ * full width as its measure, wraps its words inside it, and
+ * holds its right side clear of the tile's corner. */
+html.sof-discord-mode .sphere-weather-legend {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-right: 34%;
+  overflow-wrap: break-word;
+}
+
+/* The Play bar gives the tile its corner (labels overhaul,
+ * Dec 4, 2026): on the open page it seats at the stage's
+ * top-right — exactly where Discord's preview tile floats.
+ * In this mode it seats at the top-left, clear of the tile,
+ * with its doors reading from the left. */
+html.sof-discord-mode.living-time-sphere-page .sphere-play-bar {
+  left: 0.5rem;
+  right: auto;
+  transform: none;
+  align-items: flex-start;
+}
+html.sof-discord-mode.living-time-sphere-page .sphere-play-bar-doors {
+  justify-content: flex-start;
+}
+
+/* The still face (Dec 5, 2026 — the persistence build):
+   when the Activity's surface is paused — the document
+   hidden, the page unloading, or the stage's WebGL context
+   lost — Discord's voice tile and the first moment back
+   would otherwise show black. The standing keeper
+   (sphere-discord-persistence.js) holds a still of the
+   Sphere as it stands and seats it here, full-frame, on
+   the page's own deep ground; when the instrument paints
+   again the still lifts. The seat never takes touch: it
+   is a face, not a control. It exists only in this mode
+   and only while shown — the element is created by the
+   keeper, hidden by default, and this sheet is never
+   loaded on the open web. */
+html.sof-discord-mode .sof-discord-stillface {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #05070d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+html.sof-discord-mode .sof-discord-stillface[hidden] {
+  display: none;
+}
+html.sof-discord-mode .sof-discord-stillface.is-shown {
+  opacity: 1;
+}
+html.sof-discord-mode .sof-discord-stillface img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* The house marks' plain line (Dec 5, 2026 — the marks layer,
+   sphere-discord-marks.js). When the marks feed is down or
+   stale, the Sphere stands without the house's marks and says
+   so in one plain line in the framing; the line's seat is the
+   foot of the stage wrap, quiet, in the mode's own words. The
+   element is created by the marks layer, hidden while the
+   feed stands fresh, and exists only in this mode. */
+html.sof-discord-mode .sof-house-marks-note {
+  position: fixed;
+  left: 50%;
+  bottom: 0.55rem;
+  transform: translateX(-50%);
+  max-width: min(92%, 34rem);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(5, 7, 13, 0.82);
+  color: #f2e6c9;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  z-index: 60;
+}
+html.sof-discord-mode .sof-house-marks-note[hidden] {
+  display: none;
 }

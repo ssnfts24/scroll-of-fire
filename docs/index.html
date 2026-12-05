@@ -504,6 +504,32 @@
     .day-door-steps .day-door-num{font-weight:700;color:#d9a94f;opacity:1}
   </style>
 
+  <style id="common-hearth-band-v20261204">
+    /* The Common Hearth band (Dec 4, 2026): one compact line under
+       Recent additions for the kit, warm and quiet, with a small
+       living flame. It takes little room and leads to the kit's own
+       page. Motion stops whole for reduced motion. */
+    .hearth-band{max-width:880px;padding-top:.4rem;padding-bottom:.4rem}
+    .hearth-band-link{display:flex;align-items:center;gap:1rem;
+      padding:.9rem 1.1rem;border:1px solid rgba(217,169,79,.45);border-radius:.9rem;
+      background:rgba(255,194,143,.06);color:inherit;text-decoration:none;
+      animation:hearth-band-glow 5s ease-in-out infinite}
+    .hearth-band-link:hover,.hearth-band-link:focus-visible{border-color:#d9a94f;background:rgba(255,194,143,.12)}
+    .hearth-band-flame{flex:0 0 auto}
+    .hearth-band-flame .hb-core{transform-origin:32px 38px;animation:hearth-band-flicker 3.2s ease-in-out infinite}
+    .hearth-band-flame .hb-halo{transform-origin:32px 34px;animation:hearth-band-breathe 5s ease-in-out infinite}
+    .hearth-band-text{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+    .hearth-band-text strong{font-size:1.08rem;color:#ffc28f}
+    .hearth-band-text span{opacity:.82;font-size:.94rem;line-height:1.45}
+    .hearth-band-arrow{margin-left:auto;font-size:1.25rem;color:#d9a94f;flex:0 0 auto}
+    @keyframes hearth-band-flicker{0%,100%{transform:scale(1) rotate(-1.2deg)}45%{transform:scale(1.06,1.12) rotate(1.4deg)}70%{transform:scale(.97,1.03) rotate(-.6deg)}}
+    @keyframes hearth-band-breathe{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.6;transform:scale(1.08)}}
+    @keyframes hearth-band-glow{0%,100%{box-shadow:0 0 0 rgba(243,201,122,0)}50%{box-shadow:0 0 22px rgba(243,201,122,.14)}}
+    @media (prefers-reduced-motion: reduce){
+      .hearth-band-link,.hearth-band-flame .hb-core,.hearth-band-flame .hb-halo{animation:none}
+    }
+  </style>
+
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
   <link rel="stylesheet" href="assets/css/spark-app-bridge.css?v=20261124-1">
   <link rel="stylesheet" href="assets/css/home-ambient-life.css?v=20261120-1">
@@ -517,6 +543,9 @@
   <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
   <script defer src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
+  <link rel="stylesheet" href="assets/css/spark-birthday-scroll.css?v=20261205-1">
+  <script defer src="assets/js/spark-birthday-core.js?v=20261202-1"></script>
+  <script defer src="assets/js/spark-birthday-scroll.js?v=20261205-1"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
 </head>
@@ -879,6 +908,26 @@
             <li><time datetime="2026-12-01">2026-12-01</time> <a href="./everything.html">Everything, through one door</a></li>
       </ul>
       <p><a href="timeline.html">See the whole record — every addition, on the Timeline →</a></p>
+    </section>
+
+    <!-- The Common Hearth band (Dec 4, 2026): one compact line for
+         the kit that gives a Discord group a Spark of its own. It
+         stands under Recent additions and leads to the kit's page.
+         Nothing else on the homepage moved. -->
+    <section class="section-shell hearth-band" aria-labelledby="hearth-band-title">
+      <a class="hearth-band-link" href="./common-hearth.html">
+        <svg class="hearth-band-flame" width="48" height="48" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="29" fill="none" stroke="#d9a94f" stroke-width="1.5" opacity="0.7"/>
+          <circle class="hb-halo" cx="32" cy="34" r="13" fill="#f3c97a" opacity="0.35"/>
+          <path class="hb-core" d="M32 14 C36 22 41 27 41 35 A9 9 0 1 1 23 35 C23 27 28 22 32 14 Z" fill="#f3c97a"/>
+          <path d="M32 30 C34 34 36 36 36 39 A4 4.5 0 1 1 28 39 C28 36 30 34 32 30 Z" fill="#fff3d6"/>
+        </svg>
+        <span class="hearth-band-text">
+          <strong id="hearth-band-title">The Common Hearth</strong>
+          <span>A Spark for your own Discord house: it keeps your group's calendar, shapes your rooms when you ask, and stands your meetings on your own Sphere.</span>
+        </span>
+        <span class="hearth-band-arrow" aria-hidden="true">→</span>
+      </a>
     </section>
 
     <section class="section-shell" id="first-visit" aria-labelledby="first-visit-title">
@@ -2833,5 +2882,18 @@ Notes:
        after the canonical calendar, Codex Memory and the Moon's
        tint have had their say. Presentation only; writes nothing. -->
   <script defer src="assets/js/home-living-look.js?v=20261125-1"></script>
+  <!-- The Birthday Spark's scroll moment (Dec 5, 2026): a little
+       way down the page the Spark comes out partying at its corner
+       seat beside one line, and as the visitor keeps scrolling it
+       goes away. Once per page load. The drawing and the timing
+       live in spark-birthday-scroll.js; the figure is the party
+       page's own greeter, grown by the one hat road. -->
+  <div id="birthdaySparkMoment" class="bday-scroll" hidden>
+    <span class="bday-scroll-host">
+      <span id="birthdaySparkConfetti" class="bday-scroll-confetti" aria-hidden="true"></span>
+      <span id="birthdaySparkFigure" class="bday-scroll-figure" role="img" aria-label="The Birthday Spark, wearing a party hat"></span>
+    </span>
+    <a class="bday-scroll-line" href="./birthday.html">Send a birthday party</a>
+  </div>
 </body>
               </html>

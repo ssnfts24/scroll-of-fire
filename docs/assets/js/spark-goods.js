@@ -175,7 +175,13 @@
         for (i = 0; i < 13; i++) { a = (i / 13) * Math.PI * 2; x = 160 + Math.cos(a) * 40; y = 118 + Math.sin(a) * 40; s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.4" fill="' + (i === 7 ? "#ffe9a8" : "#5a6a7d") + '"/>'; }
         return s + tag(196, 146);
       }
-      case "clasp": return '<circle cx="128" cy="98" r="7" fill="none" stroke="#c9a24b" stroke-width="2"/>' + tag(128, 98);
+      /* The clasp is a brass disc with the road's spiral pressed
+         into its face and the tag as its pin (its catalogue
+         definition) — drawn filled, after Aaron's Dec 5, 2026
+         report that the old outline ring did not show at all
+         on the Companions card. The spiral is the threshold
+         stone's own glyph, carried across. */
+      case "clasp": return '<g><circle cx="128" cy="98" r="9.5" fill="#c9a24b" stroke="#7a5c1e" stroke-width="1.6"/><g transform="translate(128 98) scale(0.9) translate(-158 -220)"><path d="M154 218 a6 6 0 1 1 6 6 a4 4 0 1 0 -4 -4" fill="none" stroke="#7a5c1e" stroke-width="1.5"/></g></g>' + tag(128, 98);
       case "circlet": return '<ellipse cx="160" cy="76" rx="30" ry="7" fill="none" stroke="#e8c97a" stroke-width="2.4"/>' + tag(160, 84);
       case "ribbon": return '<path d="M186 132 q16 10 10 26 q-4 10 -14 12" fill="none" stroke="#e8e2d0" stroke-width="5"/>' + tag(192, 146);
       case "veil": return '<path d="M118 96 a46 40 0 0 1 84 0 l0 10 a46 34 0 0 0 -84 0 z" fill="#d9d2e8" opacity="0.35"/>' + tag(196, 108);

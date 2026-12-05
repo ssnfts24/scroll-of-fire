@@ -7332,6 +7332,22 @@
     _syncSemanticZoomFromCamera(false);
     _updateMoonLabels(_viewMode, nowMs);
 
+    // The Moon identity numbers grow with approach (labels
+    // overhaul, Dec 4, 2026): their point size used to be a
+    // constant (36/40px) at every distance, so the numbers
+    // never answered the keeper's closeness. The size now
+    // carries a depth term — scale = clamp(2.25 / distance,
+    // 0.6, 2.0) — calm and small at the far stops, swelling
+    // as the keeper nears the Moon ring. Presentation only:
+    // no seat, anchor or disclosure moves.
+    const moonNumbers = _objects.moonIdentityNumbers;
+    if (moonNumbers?.material?.uniforms?.uPointSize) {
+      const camDist = Math.max(_camera.position.length(), 0.001);
+      const depthScale = Math.min(2.0, Math.max(0.6, 2.25 / camDist));
+      moonNumbers.material.uniforms.uPointSize.value =
+        (_isMobileWidth() ? 36 : 40) * depthScale;
+    }
+
     // B7.61 — wind drift, precipitation fall, cloud cost governor.
     _animateSky(nowMs);
 

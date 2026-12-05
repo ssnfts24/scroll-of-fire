@@ -1293,6 +1293,24 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "common-hearth",
+      "title": "The Common Hearth",
+      "description": "The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.",
+      "area": "systems",
+      "category": "Kit",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "common-hearth.html",
+      "url": "https://codexofreality.org/common-hearth.html",
+      "related": [
+        "spark-living-day-app",
+        "living-time-sphere",
+        "companions"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "downloads",
       "title": "Downloads & Integrity",
       "description": "Integrity-sealed downloads of the root archive and numbered folders 1–7, with SHA-256 seals.",

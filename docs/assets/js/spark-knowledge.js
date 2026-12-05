@@ -142,6 +142,12 @@ window.SparkKnowledge = {
    "domain": "Research"
   },
   {
+   "path": "common-hearth.html",
+   "name": "The Common Hearth · Codex of Reality",
+   "about": "The Common Hearth is a kit for any group that lives on Discord: a Spark of your own to keep the house, a shared calendar in both reckonings, and your…",
+   "domain": "Products"
+  },
+  {
    "path": "companions.html",
    "name": "the Hearth",
    "about": "Where your Spark lives — meet it, name it, and walk with it here. The Hearth stands at this room's heart, as it stands at the Sphere's centre.",

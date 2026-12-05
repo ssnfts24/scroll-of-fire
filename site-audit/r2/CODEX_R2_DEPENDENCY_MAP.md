@@ -107,33 +107,33 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 198 |
-| `docs/assets/css/spark-companion.css` | 196 |
-| `docs/assets/css/living-ui.css` | 161 |
+| `docs/assets/css/site-mobile.css` | 199 |
+| `docs/assets/css/spark-companion.css` | 197 |
+| `docs/assets/css/living-ui.css` | 162 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/spark-agent-seat.css` | 84 |
-| `docs/assets/css/codex.css` | 75 |
-| `docs/assets/css/navigation.css` | 62 |
-| `docs/assets/css/social-bridge.css` | 54 |
-| `docs/assets/css/living-moon-theme.css` | 45 |
+| `docs/assets/css/spark-agent-seat.css` | 85 |
+| `docs/assets/css/codex.css` | 76 |
+| `docs/assets/css/navigation.css` | 63 |
+| `docs/assets/css/social-bridge.css` | 56 |
+| `docs/assets/css/living-moon-theme.css` | 46 |
 | `docs/assets/css/animations.css` | 30 |
 | `docs/assets/css/story-layer.css` | 22 |
 | `docs/theory/equations/assets/css/codex.css` | 19 |
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 200 |
-| `docs/assets/js/spark-presence.js` | 194 |
-| `docs/assets/js/site.js` | 174 |
-| `docs/assets/js/living-ui.js` | 161 |
+| `docs/assets/js/spark-companion.js` | 201 |
+| `docs/assets/js/spark-presence.js` | 195 |
+| `docs/assets/js/site.js` | 175 |
+| `docs/assets/js/living-ui.js` | 162 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/spark-relations.js` | 89 |
-| `docs/assets/js/spark-agent-seat.js` | 84 |
+| `docs/assets/js/spark-relations.js` | 90 |
+| `docs/assets/js/spark-agent-seat.js` | 85 |
 | `docs/assets/js/spark-3d.js` | 71 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 57 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 57 |
-| `docs/assets/js/calendar/pattern-calendar-format.js` | 57 |
-| `docs/assets/js/calendar/pattern-calendar-boundary.js` | 57 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 58 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 58 |
+| `docs/assets/js/calendar/pattern-calendar-format.js` | 58 |
+| `docs/assets/js/calendar/pattern-calendar-boundary.js` | 58 |
 
 ## Protected systems (do not modify)
 

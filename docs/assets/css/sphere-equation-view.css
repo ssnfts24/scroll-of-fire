@@ -114,21 +114,20 @@
   color: rgba(222, 214, 192, 0.78);
 }
 
-/* On a phone the panel rests as one slim bar (Dec 2, 2026 fit
- * law: the caption yields before the stage does — an open
- * six-line panel measurably shrinks the stage and with it the
- * Sphere's fitted distance). Title and the Equation's own line
- * stand; the note and the factor list fold away, and the forms'
- * own label plates carry their jobs on the Sphere itself —
- * which is where a phone keeper reads them. On wider screens
- * the panel carries all six lines, as above. */
+/* On a phone the panel rests slim (Dec 2, 2026 fit law: the
+ * caption yields before the stage does). Title and the
+ * Equation's own line stand; the note folds away. The factor
+ * list stands at every width since the labels overhaul
+ * (Dec 4, 2026): the plates step down by rule in the Years
+ * view and during travel, and a stepped-down plate's line
+ * must exist somewhere on the page — this list is that
+ * somewhere, on a phone exactly as on a wide stage. */
 @media (max-width: 700px) {
   .sphere-equation-view {
     margin-top: 0.4rem;
     padding: 0.45rem 0.6rem 0.55rem;
   }
-  .sphere-equation-note,
-  .sphere-equation-factors {
+  .sphere-equation-note {
     display: none;
   }
   .equation-plate {

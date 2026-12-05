@@ -274,6 +274,58 @@
     );
   }
 
+  /* ── The proximity law (Aaron, Dec 5, 2026: "The labels
+   * need to show when I get closer to where they are from"):
+   * a plate stands only when the keeper is close enough to
+   * the thing it names for that thing to actually be read.
+   * Three measures, all of them the form's own: the camera's
+   * distance from the centre must sit inside the form's
+   * reveal band; the camera must be within revealDist of the
+   * form's anchor; and the form's own projected size must
+   * clear its floor — a form too small to read keeps its
+   * label waiting, whatever the cap would allow. The Stars
+   * are the one far-band form: their field stands at radius
+   * 4.6, so you approach them by travelling out, and their
+   * plate reveals in the far band only. Pure, so the
+   * signature suite can pin the table and the measures. */
+  const PLATE_TIE_PX = 190;
+  const PLATE_REVEAL = Object.freeze({
+    cage: Object.freeze({ maxDist: 3.2, revealDist: null, minRadiusPx: 90 }),
+    planets: Object.freeze({ maxDist: 3.4, revealDist: 2.4, minExtentPx: 120 }),
+    "moon-road": Object.freeze({ maxDist: 3.4, revealDist: 2.4, minExtentPx: 120 }),
+    "sun-road": Object.freeze({ maxDist: 3.4, revealDist: 2.4, minExtentPx: 120 }),
+    equator: Object.freeze({ maxDist: 3.4, revealDist: 2.4, minExtentPx: 120 }),
+    horizon: Object.freeze({ maxDist: 3.4, revealDist: 2.6, minExtentPx: 140 }),
+    stars: Object.freeze({ minDist: 3.4, revealDist: null, minExtentPx: null }),
+  });
+  /* A ring's readability in projected points: the geometric
+   * mean of its bounding box's sides. Face-on it is the
+   * ring's diameter; edge-on the box flattens and the mean
+   * falls with it — an edge-on ring cannot be read, and its
+   * label waits. */
+  function ringExtentPx(points) {
+    if (!points || points.length < 2) return 0;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const p of points) {
+      if (!p) return 0;
+      if (p.x < minX) minX = p.x;
+      if (p.x > maxX) maxX = p.x;
+      if (p.y < minY) minY = p.y;
+      if (p.y > maxY) maxY = p.y;
+    }
+    return Math.sqrt(Math.max(0, maxX - minX) * Math.max(0, maxY - minY));
+  }
+  /* The gap between a point and a box: 0 when the point
+   * stands inside the box, else the distance to its nearest
+   * edge. The portrayal tie is measured with it: a plate
+   * stands within PLATE_TIE_PX of its form's anchor, or it
+   * does not stand at all. */
+  function boxGapPx(px, py, box) {
+    const dx = Math.max(box.x - px, 0, px - (box.x + box.w));
+    const dy = Math.max(box.y - py, 0, py - (box.y + box.h));
+    return Math.hypot(dx, dy);
+  }
+
   /* The forms and their jobs: one line each, plain words. The
    * plates on the Sphere and the panel under the stage both
    * speak from this table, so the two can never drift apart. */
@@ -281,13 +333,13 @@
     Object.freeze({
       id: "cage",
       name: "The Cage",
-      job: "the Sphere's own skeleton; its bars are the door between outside and in",
+      job: "the Sphere's own skeleton; you cross its bars on the way inside",
       color: "#c9a86a",
     }),
     Object.freeze({
       id: "planets",
       name: "The Planets' Roads",
-      job: "each planet's orbit, tilted true; the planets ride their own roads",
+      job: "one ring for each planet's orbit, tilted at its true angle; the planets ride their own roads",
       color: "#aec7ea",
     }),
     Object.freeze({
@@ -299,7 +351,7 @@
     Object.freeze({
       id: "sun-road",
       name: "The Sun's Road",
-      job: "the flat the sun and the planets travel",
+      job: "the flat road the sun and the planets travel",
       color: "#e8c877",
     }),
     Object.freeze({
@@ -329,7 +381,7 @@
     return Object.freeze({
       id: `road-${planet.id}`,
       name: `${planet.name}'s road`,
-      job: `tilted ${tilt}° to the sun's road`,
+      job: `the road ${planet.name} rides, tilted ${tilt}° to the sun's road`,
     });
   }
 
@@ -707,19 +759,155 @@
    * form and steps aside for the day's own words. */
   const PLATE_MIN_DIST = 2.0;
   const PLATE_MIN_SPREAD_PX = 30;
-  function layoutPlates(context) {
-    const plates = state.plates;
-    if (!plates.size) return;
-    const camera = context.camera;
-    const canvas = context.canvas || document.querySelector("canvas");
-    if (!camera || !canvas || !camera.position) return;
-    const rect = canvas.getBoundingClientRect();
-    if (!rect.width || !rect.height) return;
-    const dist = camera.position.length();
-    const inVisit = document.documentElement.classList.contains(
-      "hearth-centre-active",
-    );
+  /* The stage-width cap (labels overhaul, Dec 4, 2026): how
+   * many geometry plates may stand at once — the nearest to
+   * the stage's centre win; the rest wait in the panel below. */
+  const PLATE_CAP_PHONE = 3;
+  const PLATE_CAP_WIDE = 5;
+
+  /* Blocked-ground cache (sphere performance pass, Dec 5,
+   * 2026 — the labels overhaul's named heaviest cost). The
+   * sweep below read the rect of EVERY semantic label, Moon
+   * disc and control on EVERY render frame — 100+ layout reads
+   * per frame at tablet width — and it ran before the gates
+   * that rest the plates, so the reads were paid even on
+   * frames where no plate could stand (travel, Years view,
+   * the visit, near distance). Two cuts, both by mechanism:
+   *
+   * 1. Gate first: when the plates rest by rule, no ground is
+   *    gathered at all. The seats loop in that state only ever
+   *    hid every plate; the early return below does exactly
+   *    that and nothing else changes.
+   * 2. Movement-keyed cadence: when plates may stand, the
+   *    ground is re-read only when something that can move it
+   *    has moved — the camera (position + facing, the label
+   *    manager's own signature construction), the canvas box,
+   *    the semantic band (CSS sizes key off it), the governor
+   *    tier, a canary size from each label family (any global
+   *    size driver — fonts, tier, band — moves a canary), or
+   *    the ground elements' own inline style / class / words
+   *    (the fingerprint: a label's rect is a function of
+   *    where its transform puts it and how big its box is,
+   *    and both are witnessed by those three). Resize, scroll
+   *    and the fonts' arrival invalidate outright, the
+   *    standing pattern of the renderer's protected-rects
+   *    cache and the label manager's geometry cache. The
+   *    values served are the values the live sweep returned;
+   *    only the reading is saved. Placement still pushes its
+   *    own boxes into a per-call copy, never the cache. */
+  let groundCache = null;
+  let groundStale = true;
+  let groundListenersArmed = false;
+  function armGroundListeners() {
+    if (groundListenersArmed) return;
+    groundListenersArmed = true;
+    const invalidate = () => { groundStale = true; };
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("resize", invalidate, { passive: true });
+      window.addEventListener("scroll", invalidate, { capture: true, passive: true });
+    }
+    try {
+      document.fonts?.ready?.then(invalidate).catch(() => {});
+    } catch { /* no font promise: the canaries still witness size changes */ }
+  }
+  function groundClassOf(el) {
+    const c = el.className;
+    return c && c.baseVal !== undefined ? c.baseVal : String(c || "");
+  }
+  /* The ground's element list, in the sweep's own order, with
+   * the two canaries (the first semantic label, the first Moon
+   * disc) whose layout sizes witness global size drivers. */
+  function groundElements() {
+    const els = [];
+    let canarySemantic = null;
+    let canaryMoon = null;
+    const one = (el) => { if (el) els.push(el); };
+    one(document.querySelector(".sphere-moon-pill"));
+    one(document.querySelector(".sphere-sky-phase-disc"));
+    for (const el of document.querySelectorAll(
+      ".sphere-semantic-label:not(.is-dot)",
+    )) {
+      if (!canarySemantic) canarySemantic = el;
+      els.push(el);
+    }
+    /* The Moon identity discs are ground too (labels
+     * overhaul, Dec 4, 2026 — found by the Discord-shot
+     * audit): the renderer's thirteen numbered Moon discs
+     * (.sphere-moon-label) were missing from this pass's
+     * ground, so The Cage's plate stood over discs 1 and 2
+     * with its text running under them — the same overlap
+     * Aaron's Discord screenshot showed (discs 3, 4, 5 over
+     * The Cage). The Equation pass already yields to them;
+     * now both do. */
+    for (const el of document.querySelectorAll(".sphere-moon-label")) {
+      if (!canaryMoon) canaryMoon = el;
+      els.push(el);
+    }
+    /* The bare day numerals in dot form (proximity pass,
+     * Dec 5, 2026): the sweep below never read them — the
+     * semantic loop above skips dots — yet a numeral standing
+     * on a plate's WORDS is the fault in Aaron's shot. They
+     * join the fingerprint here and the words ground in the
+     * sweep, so a plate's words are protected from them
+     * while its corner may still share their ground. */
+    for (const el of document.querySelectorAll(".sphere-semantic-label.is-dot")) {
+      const kind = el.getAttribute("data-semantic-kind") || "";
+      if (kind === "pattern-day-number" || kind === "intercalary-day-number") {
+        els.push(el);
+      }
+    }
+    for (const el of document.querySelectorAll(".equation-plate")) {
+      els.push(el);
+    }
+    /* Label discipline (Dec 4, 2026 — the labels overhaul): the
+     * stage's own controls are blocked ground too. The Play bar,
+     * the Hearth doors and the day-world chip were missing from
+     * this pass's ground, so plates slid under them and clipped
+     * (Aaron's tablet: the Horizon plate under the Play bar, the
+     * Moon's Road plate under The Hearth button). One shared
+     * ground now: the day's own words, the Equation's plates and
+     * the controls all stand first; a geometry plate takes only
+     * what is left. */
+    one(document.querySelector(".sphere-play-bar"));
+    one(document.getElementById("hearth-centre-enter"));
+    one(document.getElementById("hearth-centre-leave"));
+    one(document.querySelector(".dw-chip"));
+    return { els, canarySemantic, canaryMoon };
+  }
+  function groundKey(camera, rect, els, canarySemantic, canaryMoon) {
+    const p = camera.position;
+    const m = camera.matrixWorld?.elements;
+    const cam = m
+      ? [p.x, p.y, p.z, m[0], m[5], m[10]].map((v) => v.toFixed(4)).join(",")
+      : [p.x, p.y, p.z].map((v) => v.toFixed(4)).join(",");
+    const parts = [
+      cam,
+      [rect.left, rect.top, rect.width, rect.height]
+        .map((v) => Math.round(v))
+        .join(","),
+      document.querySelector(".sphere-semantic-label-layer")?.dataset?.band || "",
+      String(globalThis.LivingTimeSphereQualityGovernor?.tier?.() ?? ""),
+      document.documentElement.classList.contains("sof-discord-mode")
+        ? "discord"
+        : "web",
+      canarySemantic ? `${canarySemantic.offsetWidth}x${canarySemantic.offsetHeight}` : "-",
+      canaryMoon ? `${canaryMoon.offsetWidth}x${canaryMoon.offsetHeight}` : "-",
+    ];
+    for (const el of els) {
+      parts.push(el.style?.cssText || "", groundClassOf(el), el.textContent || "");
+    }
+    return parts.join("\u0001");
+  }
+  /* The sweep itself: the cache above decides WHEN it runs,
+   * never what it reads. Two grounds come back (proximity
+   * pass, Dec 5, 2026): the full ground, which a plate's
+   * whole box must clear, and the words ground — the bare
+   * day numerals — which only a plate's words must clear.
+   * A numeral may share a plate's corner; it may never
+   * stand on its words. */
+  function sweepGround(rect) {
     const blocked = [];
+    const wordBlocked = [];
     const blockedGround = (el) => {
       if (!el) return;
       const r = el.getBoundingClientRect();
@@ -732,6 +920,24 @@
         });
       }
     };
+    const wordGround = (el) => {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0) {
+        wordBlocked.push({
+          x: r.left - rect.left,
+          y: r.top - rect.top,
+          w: r.width,
+          h: r.height,
+        });
+      }
+    };
+    for (const el of document.querySelectorAll(".sphere-semantic-label")) {
+      const kind = el.getAttribute("data-semantic-kind") || "";
+      if (kind === "pattern-day-number" || kind === "intercalary-day-number") {
+        wordGround(el);
+      }
+    }
     blockedGround(document.querySelector(".sphere-moon-pill"));
     blockedGround(document.querySelector(".sphere-sky-phase-disc"));
     for (const el of document.querySelectorAll(
@@ -739,54 +945,255 @@
     )) {
       blockedGround(el);
     }
+    for (const el of document.querySelectorAll(".sphere-moon-label")) {
+      blockedGround(el);
+    }
     for (const el of document.querySelectorAll(".equation-plate")) {
       if (el.style.display !== "none") blockedGround(el);
     }
+    blockedGround(document.querySelector(".sphere-play-bar"));
+    blockedGround(document.getElementById("hearth-centre-enter"));
+    blockedGround(document.getElementById("hearth-centre-leave"));
+    blockedGround(document.querySelector(".dw-chip"));
+    /* In Discord mode the frame's top-right is reserved
+     * ground (labels overhaul, Dec 4, 2026): Discord's own
+     * preview tile floats there, over the stage — it is not a
+     * DOM element our passes can see, so the region is blocked
+     * by rule in this mode only. Measured against Aaron's
+     * shot: the tile holds roughly the top-right 38% × 30% of
+     * the frame. */
+    if (document.documentElement.classList.contains("sof-discord-mode")) {
+      blocked.push({
+        x: rect.width * 0.62,
+        y: 0,
+        w: rect.width * 0.38,
+        h: rect.height * 0.3,
+      });
+    }
+    return { full: blocked, words: wordBlocked };
+  }
+  function groundFor(camera, rect) {
+    armGroundListeners();
+    const { els, canarySemantic, canaryMoon } = groundElements();
+    const key = groundKey(camera, rect, els, canarySemantic, canaryMoon);
+    if (!groundStale && groundCache && groundCache.key === key) {
+      return { full: groundCache.full.slice(), words: groundCache.words.slice() };
+    }
+    const ground = sweepGround(rect);
+    groundCache = { key, full: ground.full, words: ground.words };
+    groundStale = false;
+    return { full: ground.full.slice(), words: ground.words.slice() };
+  }
+
+  function layoutPlates(context) {
+    const plates = state.plates;
+    if (!plates.size) return;
+    const camera = context.camera;
+    const canvas = context.canvas || document.querySelector("canvas");
+    if (!camera || !canvas || !camera.position) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dist = camera.position.length();
+    const inVisit = document.documentElement.classList.contains(
+      "hearth-centre-active",
+    );
+    /* The stated step-downs (labels overhaul, Dec 4, 2026):
+     * explainers rest in the Years view — the years carry their
+     * own labels, and every form's line stands in the panel
+     * below the stage — and while the camera is travelling
+     * (drag, glide, flight, ease): quiet during travel, back at
+     * rest. Both are view rules stated here in the open, never a
+     * silent absence: the panel carries the words whenever the
+     * plates step down. Gate first (performance pass, Dec 5,
+     * 2026): in a stepped-down state, in the visit, or inside
+     * the plates' minimum distance, the seats loop below only
+     * ever hid every plate — so hide them and return before
+     * any ground is gathered. */
+    const yearsView =
+      document.querySelector("#sphere-mode-years")
+        ?.getAttribute("aria-pressed") === "true";
+    const travelling =
+      globalThis.LivingTimeSphereCamera?.isAnimating?.() === true;
+    const steppedDown = yearsView || travelling;
+    if (steppedDown || dist < PLATE_MIN_DIST || inVisit) {
+      for (const form of FORMS) {
+        const plate = plates.get(form.id);
+        if (plate) plate.style.display = "none";
+      }
+      return;
+    }
+    const ground = groundFor(camera, rect);
+    const blocked = ground.full;
+    const wordBlocked = ground.words;
     const THREE = context.THREE;
     const centreVector = new THREE.Vector3(0, 0, 0).project(camera);
     const centrePx = {
       x: ((centreVector.x + 1) / 2) * rect.width,
       y: ((1 - centreVector.y) / 2) * rect.height,
     };
+    const projectPt = (x, y, z) => {
+      const v = new THREE.Vector3(x, y, z).project(camera);
+      if (v.z >= 1) return null;
+      return {
+        x: ((v.x + 1) / 2) * rect.width,
+        y: ((1 - v.y) / 2) * rect.height,
+      };
+    };
+    /* The form's own projected size (proximity law, Dec 5,
+     * 2026): the cage by its projected radius, each ring by
+     * the geometric mean of its rim's projected box — the
+     * measure that falls as a ring turns edge-on. Computed
+     * once per form per pass, from the same numbers the
+     * forms are drawn with. */
+    const sizeDate = selectedDate();
+    const formSizePx = (form) => {
+      if (form.id === "cage") {
+        let radius = 0;
+        for (const [x, y, z] of [
+          [CAGE_RADIUS, 0, 0], [-CAGE_RADIUS, 0, 0],
+          [0, CAGE_RADIUS, 0], [0, -CAGE_RADIUS, 0],
+          [0, 0, CAGE_RADIUS], [0, 0, -CAGE_RADIUS],
+        ]) {
+          const p = projectPt(x, y, z);
+          if (p) radius = Math.max(radius, Math.hypot(p.x - centrePx.x, p.y - centrePx.y));
+        }
+        return radius;
+      }
+      let world = null;
+      if (form.id === "planets") {
+        const el = planetElements(PLANET_BY_ID.saturn, sizeDate);
+        world = ringPoints(el.nodeDeg, el.inclDeg, state.railR, 8);
+      } else if (form.id === "moon-road") {
+        world = ringPoints(moonNodeDeg(sizeDate), MOON_INCL_DEG, state.railR, 8);
+      } else if (form.id === "sun-road") {
+        world = ringPoints(0, 0, state.railR, 8);
+      } else if (form.id === "equator") {
+        world = [0, 45, 90, 135, 180, 225, 270, 315].map((a) =>
+          equatorRimPoint(a, state.railR),
+        );
+      } else if (form.id === "horizon") {
+        const r = state.railR * HORIZON_FACTOR;
+        world = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => {
+          const rad = (a * Math.PI) / 180;
+          return { x: r * Math.cos(rad), y: HORIZON_Y, z: r * Math.sin(rad) };
+        });
+      }
+      if (!world) return 0;
+      const projected = [];
+      for (const p of world) {
+        const q = projectPt(p.x, p.y, p.z);
+        if (!q) return 0;
+        projected.push(q);
+      }
+      return ringExtentPx(projected);
+    };
+    /* The stage-width cap (labels overhaul, Dec 4, 2026): at
+     * most PLATE_CAP_PHONE plates stand at phone width, at most
+     * PLATE_CAP_WIDE on wide stages. The rest wait in the panel
+     * below, whose lines stand at every width now. This answers
+     * the slot-starvation vanishing: a full day disclosure used
+     * to block every candidate seat and take ALL the plates
+     * down together, silently; now the nearest few stand by
+     * rule, and the cap — not the crowd — decides. Under the
+     * proximity law (Dec 5, 2026) the cap is filled
+     * NEAREST-FIRST BY APPROACH — the keeper's distance to
+     * each form — not by spread from the stage's centre: the
+     * labels show when you get closer to where they are from. */
+    const plateCap = rect.width <= 700 ? PLATE_CAP_PHONE : PLATE_CAP_WIDE;
+    const seats = [];
     for (const form of FORMS) {
       const plate = plates.get(form.id);
       const anchor =
         form.id === "stars" ? state.brightestStarPoint : state.anchors.get(form.id);
-      let standing = false;
-      if (anchor && dist >= PLATE_MIN_DIST && !inVisit) {
-        const vector = new THREE.Vector3(anchor.x, anchor.y, anchor.z);
-        const distToCam = vector.distanceTo(camera.position);
-        vector.project(camera);
-        if (vector.z < 1 && distToCam > 0.05) {
-          const px = ((vector.x + 1) / 2) * rect.width;
-          const py = ((1 - vector.y) / 2) * rect.height;
-          const spread = Math.hypot(px - centrePx.x, py - centrePx.y);
-          if (form.id === "stars" || spread >= PLATE_MIN_SPREAD_PX) {
-            const w = plate.offsetWidth || 110;
-            const h = plate.offsetHeight || 34;
-            for (const [rawX, rawY] of plateCandidates(px, py, w, h)) {
-              const x = Math.max(
-                4,
-                Math.min(rect.width - w - 4, Math.round(rawX)),
-              );
-              const y = Math.max(
-                4,
-                Math.min(rect.height - h - 4, Math.round(rawY)),
-              );
-              const box = { x, y, w, h };
-              const clear = plateBoxClear(box, blocked);
-              if (clear) {
-                plate.style.display = "";
-                plate.style.transform = `translate(${x}px, ${y}px)`;
-                blocked.push(box);
-                standing = true;
-                break;
-              }
-            }
-          }
-        }
+      plate.style.display = "none";
+      if (steppedDown || !anchor || dist < PLATE_MIN_DIST || inVisit) continue;
+      const vector = new THREE.Vector3(anchor.x, anchor.y, anchor.z);
+      const distToCam = vector.distanceTo(camera.position);
+      vector.project(camera);
+      if (vector.z >= 1 || distToCam <= 0.05) continue;
+      const px = ((vector.x + 1) / 2) * rect.width;
+      const py = ((1 - vector.y) / 2) * rect.height;
+      const spread = Math.hypot(px - centrePx.x, py - centrePx.y);
+      if (form.id !== "stars" && spread < PLATE_MIN_SPREAD_PX) continue;
+      /* The proximity gate itself: band, nearness, and the
+       * form's own size. A form outside its band, too far
+       * from the camera, or too small to read keeps its
+       * plate waiting in the panel — by rule, in the open. */
+      const reveal = PLATE_REVEAL[form.id];
+      if (reveal) {
+        if (reveal.maxDist != null && dist > reveal.maxDist) continue;
+        if (reveal.minDist != null && dist < reveal.minDist) continue;
+        if (reveal.revealDist != null && distToCam > reveal.revealDist) continue;
+        if (reveal.minRadiusPx != null && formSizePx(form) < reveal.minRadiusPx) continue;
+        if (reveal.minExtentPx != null && formSizePx(form) < reveal.minExtentPx) continue;
       }
-      if (!standing) plate.style.display = "none";
+      seats.push({ form, plate, px, py, distToCam });
+    }
+    seats.sort((a, b) => a.distToCam - b.distToCam);
+    let standingCount = 0;
+    for (const seat of seats) {
+      if (standingCount >= plateCap) break;
+      const { form, plate, px, py } = seat;
+      // Measure the plate's true box (it stands hidden above):
+      // shown for the measure inside this same synchronous
+      // pass, and rested again if no seat clears.
+      plate.style.display = "";
+      const w = plate.offsetWidth || 110;
+      const h = plate.offsetHeight || 34;
+      // The words' own box inside the plate, measured the
+      // same moment (the difference of the two rects cancels
+      // the plate's standing translate): the bare day
+      // numerals must clear THIS box, not the plate's whole
+      // frame — a numeral may share the corner, never the
+      // words (Aaron's law, Dec 5, 2026).
+      const wordsEl = plate.querySelector(".geometry-plate-words");
+      let wordsBox = null;
+      if (wordsEl) {
+        const pr = plate.getBoundingClientRect();
+        const wr = wordsEl.getBoundingClientRect();
+        wordsBox = {
+          dx: wr.left - pr.left,
+          dy: wr.top - pr.top,
+          w: wr.width,
+          h: wr.height,
+        };
+      }
+      let placed = false;
+      for (const [rawX, rawY] of plateCandidates(px, py, w, h)) {
+        const x = Math.max(
+          4,
+          Math.min(rect.width - w - 4, Math.round(rawX)),
+        );
+        const y = Math.max(
+          4,
+          Math.min(rect.height - h - 4, Math.round(rawY)),
+        );
+        const box = { x, y, w, h };
+        /* The portrayal tie (proximity law): a seat beyond
+         * PLATE_TIE_PX of the form's own anchor is not
+         * offered — a plate exiled across the stage is not
+         * visibly tied to its thing. The corner seats the
+         * overhaul added are withdrawn on the same law: if
+         * no in-reach seat clears the ground, the plate
+         * rests and its line stands in the panel below. */
+        if (boxGapPx(px, py, box) > PLATE_TIE_PX) continue;
+        if (!plateBoxClear(box, blocked)) continue;
+        if (wordsBox) {
+          const wb = {
+            x: box.x + wordsBox.dx,
+            y: box.y + wordsBox.dy,
+            w: wordsBox.w,
+            h: wordsBox.h,
+          };
+          if (!plateBoxClear(wb, wordBlocked)) continue;
+        }
+        plate.style.transform = `translate(${x}px, ${y}px)`;
+        blocked.push(box);
+        standingCount += 1;
+        placed = true;
+        break;
+      }
+      if (!placed) plate.style.display = "none";
     }
   }
 
@@ -909,7 +1316,7 @@
       { name: FORM_BY_ID.horizon.name, job: FORM_BY_ID.horizon.job },
       {
         name: FORM_BY_ID.stars.name,
-        job: 'the bright stars at their real places, from the sky catalog (epoch 2016.5), <span data-geometry-star-count>their count still settling</span> of them at magnitude 2.9 and brighter',
+        job: 'the bright stars at their real places; <span data-geometry-star-count>their count still settling</span> of them stand here, every one magnitude 2.9 or brighter',
       },
     ];
     return lines;
@@ -1002,6 +1409,10 @@
     brightStars,
     plateCandidates,
     plateBoxClear,
+    PLATE_TIE_PX,
+    PLATE_REVEAL,
+    ringExtentPx,
+    boxGapPx,
     planetRoadLine,
     extension,
     boot,

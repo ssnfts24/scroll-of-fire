@@ -30,7 +30,13 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.6rem;
-  max-width: min(30rem, calc(100% - 1.2rem));
+  /* The chip leaves the leave-button's seat clear (labels
+     overhaul, Dec 4, 2026): inside the visit, the chip ran
+     under the "See the whole Sphere" door at bottom-right.
+     Its width now stops 10.5rem short of the stage's right
+     edge (plus its own 0.6rem left seat), so the Hearth doors
+     keep their ground at every width. */
+  max-width: min(30rem, max(0px, calc(100% - 0.6rem - 10.5rem)));
   padding: 0.45rem 0.6rem;
   border: 1px solid rgba(218, 164, 91, 0.38);
   border-radius: 12px;

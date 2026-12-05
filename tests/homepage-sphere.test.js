@@ -1769,6 +1769,75 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLabelDiscipline = changed.has(
     "tests/sphere-label-discipline.test.js"
   );
+  /*
+   * Labels + Visibility Overhaul declaration (Dec 4, 2026 —
+   * Aaron's direction over his tablet screenshots of v56:
+   * "Need to work on labels and how they are viewed. After a
+   * while all those labels were not showing. The days need to
+   * get bigger as you get closer and arrange better as well as
+   * the moon days. Really go over the details of the Sphere...
+   * Make everything make sense."). Under the R1.7 improvement
+   * release, this change set touches exactly two protected
+   * paths, presentation only:
+   *   - the label manager (day plates shed by count, never by
+   *     size: a plate whose pitch cap would render it under
+   *     10px steps down for the pass, and the per-frame track
+   *     fades it under the same floor; the Selected Day card
+   *     tries the stage's corners before its ring ground. No
+   *     anchor, pitch, swell constant, cap fraction, gate, or
+   *     selection changes — the swell constants and the 0.8
+   *     pitch law are pinned untouched by the build's suite);
+   *   - the renderer (the Moon identity numbers' point size
+   *     gains a depth term, scale = clamp(2.25 / distance,
+   *     0.6, 2.0); no seat, anchor, disclosure, geometry, or
+   *     picking changes).
+   * The build's other files live outside the protected
+   * directories (the geometry and Equation plate passes and
+   * their sheets, the Day World adapter's sheet). The
+   * declaration is carried by the build's own suite,
+   * tests/sphere-labels-overhaul.test.js. Every other
+   * protected path still fails this test loudly.
+   */
+  const labelsOverhaulDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-label-manager.js",
+    "docs/assets/js/sphere/living-time-sphere-renderer-3d.js"
+  ]);
+  const carriesLabelsOverhaul = changed.has(
+    "tests/sphere-labels-overhaul.test.js"
+  );
+  /*
+   * Group Sphere marks declaration (Dec 5, 2026 — Aaron's
+   * direction, Dec 4, 2026, 18:49 PST: when people schedule
+   * in the Discord house, the meeting stands on the group's
+   * shared Sphere by the same act; ruled with the design's
+   * three decisions the same evening, and ordered built
+   * Dec 5, 2026: "Work on all that"). The group Sphere
+   * design names this stage a protected release of the same
+   * kind the Circle's Stage 4 carries, landed as its own
+   * named release on a batched landing. This change set
+   * declares itself by carrying its signature file
+   * (tests/sphere-group-sphere-marks.test.js), and its
+   * declared set is EMPTY, stated in the open: the release
+   * touches no protected path at all. The marks stand in
+   * the scene through the extension host, the sanctioned
+   * seam the Hearth itself uses, from a new module outside
+   * the protected directories
+   * (docs/assets/js/sphere-discord-marks.js), loaded only in
+   * Discord mode by the Activity bridge (also outside the
+   * protected directories), seated by the mode sheet (also
+   * outside), and fed by a Netlify function outside the
+   * site tree. No geometry, rendering, camera, motion,
+   * selection, label, or calendar file is touched, and the
+   * page's behaviour on the open web is unchanged (the
+   * module is never loaded there). The empty set is the
+   * boundary: if a future change under this name reaches
+   * for a protected path, this test fails it loudly until
+   * the path is named here on purpose.
+   */
+  const groupSphereMarksDeclaredProtected = new Set([]);
+  const carriesGroupSphereMarks = changed.has(
+    "tests/sphere-group-sphere-marks.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1814,6 +1883,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesDayPlus && dayPlusDeclaredProtected.has(file)) ||
         (carriesStageFit && stageFitDeclaredProtected.has(file)) ||
         (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)) ||
+        (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
+        (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );

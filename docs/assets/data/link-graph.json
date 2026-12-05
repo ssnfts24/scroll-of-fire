@@ -442,10 +442,15 @@
      "path": "install.html",
      "title": "Get the App — Put the Codex on Your Home Screen · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "common-hearth.html",
+     "title": "The Common Hearth · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 2,
-   "inTotal": 2
+   "inTotal": 3
   },
   "assets/data/downloads-archive.html": {
    "title": "The full integrity archive — every file, every SHA-256 seal",
@@ -465,15 +470,9 @@
    "title": "The Birthday Spark",
    "area": "codex",
    "out": [],
-   "in": [
-    {
-     "path": "companions.html",
-     "title": "Companions",
-     "area": "living-time"
-    }
-   ],
+   "in": [],
    "outTotal": 0,
-   "inTotal": 1
+   "inTotal": 0
   },
   "caravan.html": {
    "title": "Covenant Caravan — Redirect",
@@ -776,7 +775,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 75,
+   "outTotal": 76,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -889,6 +888,41 @@
    "outTotal": 4,
    "inTotal": 7
   },
+  "common-hearth.html": {
+   "title": "The Common Hearth · Codex of Reality",
+   "area": "systems",
+   "out": [
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    },
+    {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere — The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    },
+    {
+     "path": "app.html",
+     "title": "Spark. Living Day — Download the App · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
+   "outTotal": 3,
+   "inTotal": 2
+  },
   "companions.html": {
    "title": "Companions",
    "area": "living-time",
@@ -917,11 +951,6 @@
      "path": "aiyanas-world.html",
      "title": "Aiyana's World",
      "area": "living-time"
-    },
-    {
-     "path": "birthday.html",
-     "title": "The Birthday Spark",
-     "area": "codex"
     }
    ],
    "in": [
@@ -966,6 +995,11 @@
      "area": "systems"
     },
     {
+     "path": "common-hearth.html",
+     "title": "The Common Hearth · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
@@ -986,8 +1020,8 @@
      "area": "living-time"
     }
    ],
-   "outTotal": 6,
-   "inTotal": 12
+   "outTotal": 5,
+   "inTotal": 13
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -2089,7 +2123,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 58,
+   "outTotal": 59,
    "inTotal": 8
   },
   "install.html": {
@@ -2454,13 +2488,13 @@
      "area": "living-time"
     },
     {
-     "path": "episodes.html",
-     "title": "The Episode Library",
-     "area": "living-time"
+     "path": "common-hearth.html",
+     "title": "The Common Hearth · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 5,
-   "inTotal": 20
+   "inTotal": 21
   },
   "map.html": {
    "title": "The Traveller's Map",

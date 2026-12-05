@@ -308,7 +308,7 @@ test("the plate search tries the doorstep first, then widening rings", () => {
 test("each planet's road line names its tilt", () => {
   const mercury = core.planetRoadLine(core.PLANETS[0]);
   assert.equal(mercury.name, "Mercury's road");
-  assert.equal(mercury.job, "tilted 7.0° to the sun's road");
+  assert.equal(mercury.job, "the road Mercury rides, tilted 7.0° to the sun's road");
   const neptune = core.planetRoadLine(core.PLANETS[6]);
-  assert.equal(neptune.job, "tilted 1.8° to the sun's road");
+  assert.equal(neptune.job, "the road Neptune rides, tilted 1.8° to the sun's road");
 });
