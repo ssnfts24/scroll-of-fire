@@ -12,7 +12,7 @@
       "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 1,
-      "not-linked-directly-from-homepage": 13,
+      "not-linked-directly-from-homepage": 12,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -2333,6 +2333,7 @@
         "aiyana-dashboard.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
+        "app.html",
         "birthday.html",
         "caravan.html",
         "card-album.html",
@@ -19735,8 +19736,8 @@
     },
     {
       "id": "spark-living-day-app",
-      "title": "Spark. Living Day — Download the App · Codex of Reality",
-      "description": "Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.",
+      "title": "Downloads — the App and the Game · Codex of Reality",
+      "description": "Downloads: Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game. Each file with its current build, its download, and its SHA-256 seal, on one short page.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -19765,15 +19766,14 @@
         "path": "app.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
