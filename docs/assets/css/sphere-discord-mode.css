@@ -109,3 +109,30 @@ html.sof-discord-mode .sof-discord-stillface img {
   object-fit: contain;
   display: block;
 }
+
+/* The house marks' plain line (Dec 5, 2026 — the marks layer,
+   sphere-discord-marks.js). When the marks feed is down or
+   stale, the Sphere stands without the house's marks and says
+   so in one plain line in the framing; the line's seat is the
+   foot of the stage wrap, quiet, in the mode's own words. The
+   element is created by the marks layer, hidden while the
+   feed stands fresh, and exists only in this mode. */
+html.sof-discord-mode .sof-house-marks-note {
+  position: fixed;
+  left: 50%;
+  bottom: 0.55rem;
+  transform: translateX(-50%);
+  max-width: min(92%, 34rem);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(5, 7, 13, 0.82);
+  color: #f2e6c9;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  z-index: 60;
+}
+html.sof-discord-mode .sof-house-marks-note[hidden] {
+  display: none;
+}
