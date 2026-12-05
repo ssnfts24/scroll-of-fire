@@ -362,6 +362,23 @@
     return words;
   }
 
+  /* The legend's standing line (Sphere Visibility, Dec 4,
+   * 2026 — Aaron's arrival screenshot: the legend stood
+   * 152px tall above a 259px stage, a paragraph where the
+   * Dec 2 ruling allows one line). The surface keeps one
+   * line: the marks are forecast only, and whose forecast
+   * they are; the anchor line that already rides the legend
+   * names the place and carries the switch. The whole story
+   * of the marks (legendMain, every word kept) stands
+   * behind the legend's own door — the marks explaining
+   * themselves where a touch asks, per the adopted gap. */
+  function legendStanding(state, payload) {
+    if (state === "gone" || !payload) return offLine();
+    var words = "Weather marks, forecast only · " + PROVIDER + ".";
+    if (state === "stale") words = "This forecast is stale. " + words;
+    return words;
+  }
+
   function normalizeAsking(text) {
     return String(text == null ? "" : text)
       .replace(/[‘’]/g, "'")
@@ -413,6 +430,8 @@
   var clusterEl = null;
   var legendEl = null;
   var legendTextEl = null;
+  var legendFullEl = null;
+  var legendDoorEl = null;
   var switchBtn = null;
   var blockEl = null;
   var blockBodyEl = null;
@@ -963,6 +982,26 @@
       readEl.appendChild(switchBtn);
       legendEl.appendChild(readEl);
       legendEl._nameEl = nameEl;
+      /* The marks' whole story, behind its door (see
+       * legendStanding): the door stands at the end of the
+       * standing line; the story opens under it, in the
+       * legend's own seat, and closes with the same door. */
+      legendEl.appendChild(document.createTextNode(" "));
+      legendDoorEl = document.createElement("button");
+      legendDoorEl.type = "button";
+      legendDoorEl.className = "sphere-weather-legend-door";
+      legendDoorEl.textContent = "What the marks mean";
+      legendDoorEl.setAttribute("aria-expanded", "false");
+      legendFullEl = document.createElement("span");
+      legendFullEl.className = "sphere-weather-legend-full";
+      legendFullEl.hidden = true;
+      legendDoorEl.addEventListener("click", function () {
+        var open = legendFullEl.hidden;
+        legendFullEl.hidden = !open;
+        legendDoorEl.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      legendEl.appendChild(legendDoorEl);
+      legendEl.appendChild(legendFullEl);
       /* The legend stands with the layer, directly beneath
        * the stage, after the sky's line when it stands. */
       var skyLine = document.querySelector(".sphere-sky-phase-line");
@@ -979,7 +1018,14 @@
     var key = state + "|" + anchorId + "|" + (payload ? payload.updateTime : "");
     if (key === legendKey) return;
     legendKey = key;
-    legendTextEl.textContent = legendMain(state, payload);
+    legendTextEl.textContent = legendStanding(state, payload);
+    legendFullEl.textContent = legendMain(state, payload);
+    var hasStory = state !== "gone" && Boolean(payload);
+    legendDoorEl.hidden = !hasStory;
+    if (!hasStory) {
+      legendFullEl.hidden = true;
+      legendDoorEl.setAttribute("aria-expanded", "false");
+    }
     legendEl._nameEl.textContent = anchorId === "morton" ? "Morton" : "Randle";
     switchBtn.textContent = "Read for " + (anchorId === "morton" ? "Randle" : "Morton");
     legendEl.classList.toggle("is-stale", state === "stale");

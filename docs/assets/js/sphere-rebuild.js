@@ -451,6 +451,36 @@
       : null;
     if (sidebar && deskRoom) sidebar.insertBefore(deskRoom, sidebar.firstChild);
 
+    // Sphere Visibility (Dec 4, 2026 — Aaron's screenshots of
+    // the live page: the Equation card, the Working Geometry
+    // card, and the sky lines stood stacked above the stage,
+    // and the Sphere itself stood in the bottom quarter of the
+    // phone's screen, 259px of an 892px screen, 223px of a
+    // 1280px tablet). The Dec 2 ruling was already standing
+    // law — the phone view is Sphere-first, the explanation
+    // shrunk to the stage's own lines — and the caption is the
+    // explanation's seat, so the caption leaves the surface
+    // column and takes a room in the sidebar instead: "The
+    // framing", seated after the Navigate-the-year room. Every
+    // tenant keeps its own wiring and its full words — the sky
+    // line (which the menu's Sky section borrows from here and
+    // returns here), the season line, the telling line, The
+    // Equation panel, The Working Geometry panel — they are
+    // all read by class or id wherever they stand, and the
+    // fullscreen pass now reads the caption document-wide for
+    // the same reason. The stage dock and the dock keep the
+    // seats they took against the caption's old place above:
+    // directly after the stage, in the column, in that order.
+    if (sidebar) {
+      caption.classList.add("sphere-sidebar-section");
+      const framingHeading = document.createElement("h2");
+      framingHeading.className = "sphere-sidebar-heading";
+      framingHeading.textContent = "The framing";
+      caption.prepend(framingHeading);
+      if (navRoom && navRoom.parentElement === sidebar) navRoom.after(caption);
+      else sidebar.appendChild(caption);
+    }
+
     // The temporal coordinate panel builds itself a few seconds
     // after the instrument and sets its root at the head of main —
     // in front of the stage. It is navigation chrome, so whenever

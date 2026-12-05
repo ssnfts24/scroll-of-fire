@@ -1213,11 +1213,11 @@
     if (document.querySelector("script[data-sphere-weather]")) return;
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = "assets/css/sphere-weather.css?v=20261203-1";
+    css.href = "assets/css/sphere-weather.css?v=20261204-1";
     css.setAttribute("data-sphere-weather", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-weather.js?v=20261203-1";
+    s.src = "assets/js/sphere-weather.js?v=20261204-1";
     s.async = false;
     s.setAttribute("data-sphere-weather", "");
     document.head.appendChild(s);

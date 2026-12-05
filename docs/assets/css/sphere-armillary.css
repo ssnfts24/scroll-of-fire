@@ -58,6 +58,12 @@ html.living-time-sphere-page {
 }
 
 html.living-time-sphere-page body {
+  /* Sphere Visibility (Dec 4, 2026): the vh line is the
+   * fallback for a browser with no dvh support — without it
+   * such a browser computes no height at all and the page
+   * grows and scrolls, the state in Aaron's arrival
+   * screenshot. dvh wins wherever it is understood. */
+  height: 100vh;
   height: 100dvh;
   overflow: hidden;
   overscroll-behavior: none;
@@ -68,6 +74,7 @@ html.living-time-sphere-page body:not(.sphere-app) .site-header {
 }
 
 html.living-time-sphere-page body:not(.sphere-app) main.sphere-page {
+  height: 100vh;
   height: 100dvh;
   display: flex;
   flex-direction: column;

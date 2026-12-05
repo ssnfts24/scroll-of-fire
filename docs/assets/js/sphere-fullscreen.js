@@ -60,7 +60,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "20261203-1";
+  const VERSION = "20261204-1";
 
   function el(tag, className) {
     const node = document.createElement(tag);
@@ -91,7 +91,11 @@
       dock,
       quickNav,
       modeControls,
-      caption: main.querySelector(":scope > .sphere-rebuild-caption"),
+      /* Sphere Visibility (Dec 4, 2026): the caption stands in
+       * its sidebar room now (sphere-rebuild.js), not in the
+       * surface column — the sky line's home is read
+       * document-wide, the element itself, wherever it stands. */
+      caption: document.querySelector(".sphere-rebuild-caption"),
       wrapper: main.querySelector(":scope > .sphere-wrapper"),
       doorRow: main.querySelector(":scope > .dw-door-row") || doorRowEl,
       modeSummary: stageDock.querySelector("#sphere-mode-summary"),
@@ -357,6 +361,53 @@
       if (frame) { try { build(frame); } catch (err) { /* the standing layout keeps the page */ } }
     }
   }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+  /* ── The settled mark (Sphere Visibility, Dec 4, 2026) ──
+   * The boot settle block in the page (style#sphere-boot-
+   * settle) holds the surface at the stage alone, in its
+   * final seat, until this mark lands. The mark waits for
+   * the whole frame: this pass stood (html.sphere-
+   * fullscreen), the Moon line written, and the weather
+   * legend seated. Three releases guard the wait so the
+   * page can never stick: the deferred-tools event (the
+   * page's own word that its late set has loaded) settles
+   * after a short grace; a hard ceiling settles regardless;
+   * and the keeper's first touch or key settles at once —
+   * a keeper never waits on a held paint. The app view is
+   * not this watch's business: the boot block's rules are
+   * scoped off while body.sphere-app stands (that class
+   * also stands transiently mid-boot, while the app shell
+   * makes its entry before the rebuilt frame takes over —
+   * an early settle on it would release the hold into the
+   * middle of the boot), so the mark waits for the frame's
+   * own conditions regardless of which view is standing. */
+  (function settleWatch() {
+    const rootEl = document.documentElement;
+    if (rootEl.classList.contains("sphere-settled")) return;
+    let done = false;
+    const startedAt = Date.now();
+    function settle() {
+      if (done) return;
+      done = true;
+      window.clearInterval(timer);
+      rootEl.classList.add("sphere-settled");
+    }
+    window.addEventListener("pointerdown", settle, { once: true, capture: true });
+    window.addEventListener("keydown", settle, { once: true, capture: true });
+    document.addEventListener("sof:sphere-deferred-tools-ready", () => {
+      window.setTimeout(settle, 2000);
+    }, { once: true });
+    function probe() {
+      if (done) return;
+      const moon = document.querySelector(".sphere-sky-phase-line");
+      const frameStood = rootEl.classList.contains("sphere-fullscreen");
+      const moonWritten = Boolean(moon) && moon.textContent.trim().length > 0;
+      const legendSeated = Boolean(document.querySelector(".sphere-weather-legend"));
+      if ((frameStood && moonWritten && legendSeated) || Date.now() - startedAt > 30000) settle();
+    }
+    const timer = window.setInterval(probe, 250);
+    probe();
+  })();
 
   /* The frame stands in its own time (the rebuild, then the
    * armillary shell); this layer waits for the whole frame —

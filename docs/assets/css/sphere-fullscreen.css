@@ -15,20 +15,16 @@
  */
 
 /* ── The band slims ───────────────────────────────────────
- * At phone width the sky line's band seat shows its primary
- * line only. The secondary and selected lines are not cut:
- * while the menu stands open the whole sky line stands in
- * the sheet (sphere-fullscreen.js moves the one element),
- * where this caption-scoped rule no longer reaches it. */
+ * Sphere Visibility (Dec 4, 2026): the caption no longer
+ * stands in the surface column — it keeps a room in the
+ * sidebar ("The framing", sphere-rebuild.js) — so this
+ * block's old work (slimming the caption's band seat at
+ * phone width, folding the sky line's secondary lines while
+ * it stood on the surface) has no seat left to serve. The
+ * sky line stands whole in its room, and whole in this
+ * sheet while the menu borrows it. The title band's slim
+ * margin stands: the band is the surface's first line. */
 @media (max-width: 700px) {
-  html.sphere-fullscreen .sphere-rebuild-caption {
-    padding-top: 0.4rem;
-    padding-bottom: 0.2rem;
-  }
-  html.sphere-fullscreen .sphere-rebuild-caption .sphere-skyline .sphere-live-environment-secondary,
-  html.sphere-fullscreen .sphere-rebuild-caption .sphere-skyline .sphere-live-environment-selected {
-    display: none;
-  }
   html.sphere-fullscreen .sphere-title-band {
     margin: 0.1rem 0 0.05rem;
   }
@@ -322,36 +318,31 @@ html.sphere-menu-open .sphere-menu-sheet {
 }
 
 /* ── The desktop band ─────────────────────────────────────
- * Past phone width the caption deck stops stacking: the
- * season line and the Equation panel stand as two columns
- * (the panel's seat and dress in the deck untouched), and
- * the sky line and the telling line take the full width
- * under them. The deck's height becomes the taller column,
- * not the sum of the stack. */
-@media (min-width: 701px) {
-  html.sphere-fullscreen .sphere-rebuild-caption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    column-gap: 1.5rem;
-    row-gap: 0.4rem;
-  }
-  html.sphere-fullscreen .sphere-rebuild-caption .sphere-season-line {
-    flex: 1 1 30%;
-    min-width: 16rem;
-    order: 1;
-  }
-  html.sphere-fullscreen .sphere-rebuild-caption .sphere-equation-view {
-    flex: 1 1 55%;
-    min-width: 20rem;
-    order: 2;
-  }
-  html.sphere-fullscreen .sphere-rebuild-caption .sphere-skyline {
-    flex: 1 1 100%;
-    order: 3;
-  }
-  html.sphere-fullscreen .sphere-rebuild-caption .sphere-ambient-line {
-    flex: 1 1 100%;
-    order: 4;
-  }
+ * Sphere Visibility (Dec 4, 2026): the caption deck this
+ * block dressed — the season line and the Equation panel as
+ * two columns above the stage at desktop width — left the
+ * surface with the caption's move to its sidebar room (see
+ * the band note above). In the room the caption's tenants
+ * stand in their standing order, whole, and the room
+ * scrolls with its sheet. The block stands removed, its
+ * reason recorded here. */
+
+/* ── The Spark's tray rests while a sheet stands ──────────
+ * (Sphere Visibility, Dec 4, 2026 — Aaron's menu screenshot:
+ * the Tour/Ask tray floated over the menu sheet's Sky
+ * section, the NOW line reading out from behind it.) The
+ * tray is a fixed body child (spark-intro.js) at z-index
+ * 110; the sheet's 5901 cannot win from inside its stacking
+ * context, and a tray that stands outside the armillary's
+ * dock seat — created or re-created after the seat's watch —
+ * floats free over whatever sheet is open. While the menu
+ * or the rooms stand open, the tray rests: visibility, the
+ * house pattern for resting the launchers (the evolution
+ * opening rests them the same way), so nothing is covered
+ * and the tray returns the moment the sheet closes. A tray
+ * seated in the bottom bar is under the sheet's backdrop
+ * already; resting it changes nothing the keeper can see. */
+html.sphere-menu-open .spark-launcher-dock,
+html.armillary-rooms-open .spark-launcher-dock {
+  visibility: hidden;
 }
