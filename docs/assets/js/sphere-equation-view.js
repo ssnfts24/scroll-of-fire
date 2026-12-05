@@ -5,7 +5,7 @@
  * The Living Equation drawn as five forms around one centre:
  * the five Platonic solids stand for the Equation's five factors
  * on a crown above the ring, around a small bright core for
- * Consciousness, the power the five are raised to.
+ * Consciousness, the power the five factors are raised to.
  *
  *   Reality = (Energy × Information × Intention × Memory × Flow)^Consciousness
  *
@@ -77,15 +77,15 @@
   const FACTORS = Object.freeze([
     Object.freeze({ id: "energy", name: "Energy", solid: "Tetrahedron", geometry: "tetrahedron", color: 0xff9d5c, job: "what can be spent and changed" }),
     Object.freeze({ id: "information", name: "Information", solid: "Cube", geometry: "cube", color: 0x8fd0ff, job: "what can be known and carried" }),
-    Object.freeze({ id: "intention", name: "Intention", solid: "Octahedron", geometry: "octahedron", color: 0xffd98f, job: "what you aim it at" }),
+    Object.freeze({ id: "intention", name: "Intention", solid: "Octahedron", geometry: "octahedron", color: 0xffd98f, job: "the aim you set for the rest" }),
     Object.freeze({ id: "memory", name: "Memory", solid: "Dodecahedron", geometry: "dodecahedron", color: 0xb7a6ff, job: "what is kept" }),
-    Object.freeze({ id: "flow", name: "Flow", solid: "Icosahedron", geometry: "icosahedron", color: 0x8fe3b0, job: "how it moves" }),
+    Object.freeze({ id: "flow", name: "Flow", solid: "Icosahedron", geometry: "icosahedron", color: 0x8fe3b0, job: "how everything moves" }),
   ]);
 
   const CORE = Object.freeze({
     id: "consciousness",
     name: "Consciousness",
-    job: "the power the five are raised to",
+    job: "the power the five factors are raised to",
     color: 0xfff3c4,
   });
 
@@ -250,6 +250,15 @@
 
   const PLATE_MIN_DIST = 2.0;
   const PLATE_MIN_RING_PX = 40;
+  /* The proximity law (Aaron, Dec 5, 2026): the crown's
+   * plates stand only inside the reveal band — camera
+   * distance 3.2 and in — and only while each solid's own
+   * projected size can be read (14px and up), and a plate
+   * seats only within PLATE_TIE_PX of its form's seat, so a
+   * name never stands exiled from the thing it names. */
+  const PLATE_MAX_DIST = 3.2;
+  const PLATE_MIN_SOLID_PX = 14;
+  const PLATE_TIE_PX = 190;
 
   function plateText(factor) {
     return { title: `${factor.name} · ${factor.solid}`, job: factor.job };
@@ -310,9 +319,10 @@
     return c && c.baseVal !== undefined ? c.baseVal : String(c || "");
   }
   const OBSTACLE_SELECTOR =
-    ".sphere-moon-label, .sphere-semantic-label, .sphere-sky-phase-disc, .sphere-sky-phase-line, .sphere-play-bar, .geometry-plate, #hearth-centre-enter, #hearth-centre-leave, .dw-chip";
+    ".sphere-moon-label, .sphere-semantic-label, .sphere-sky-phase-disc, .sphere-sky-phase-line, .sphere-moon-pill, .sphere-play-bar, .geometry-plate, #hearth-centre-enter, #hearth-centre-leave, .dw-chip";
   function sweepObstacles(canvasRect, layerRect, offX, offY, els) {
     const obstacles = [];
+    const wordObstacles = [];
     if (document.documentElement?.classList?.contains("sof-discord-mode")) {
       /* Discord's reserved corner (labels overhaul, Dec 4,
        * 2026): the client's preview tile floats over the
@@ -332,7 +342,11 @@
      * Hearth doors and the day-world chip — are obstacles
      * here too, as this layer's plates already are in the
      * geometry pass. Neither explainer stands on the other,
-     * and neither stands on a control. */
+     * and neither stands on a control. The Return Path chip
+     * (.sphere-moon-pill) joins the selector in the
+     * proximity pass (Dec 5, 2026): it was missing here, so
+     * an Equation plate could stand on the chip the geometry
+     * pass already yields to. */
     for (const el of els) {
       if (el.closest("[data-equation-plates]")) continue;
       // The yield protects words: Moon names, the keeper's
@@ -340,17 +354,26 @@
       // is a mark, not a word — a plate's corner may share its
       // edge of ground, as the Sphere's own marks share ground
       // everywhere; it may never cover a name or a sentence.
+      // The proximity pass (Dec 5, 2026) narrows that
+      // exemption by Aaron's law: a numeral may share the
+      // plate's corner, never its WORDS — so numerals are
+      // swept as word-obstacles, tested against each plate's
+      // words box alone, not exempted outright.
       const kind = el.getAttribute("data-semantic-kind") || "";
-      if (kind === "pattern-day-number" || kind === "intercalary-day-number") continue;
       const r = el.getBoundingClientRect();
       if (!r.width || !r.height) continue;
       const cs = typeof getComputedStyle === "function" ? getComputedStyle(el) : null;
       if (cs && (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity || 1) <= 0.05)) continue;
-      obstacles.push({
+      const box = {
         x: r.left - layerRect.left, y: r.top - layerRect.top, w: r.width, h: r.height,
-      });
+      };
+      if (kind === "pattern-day-number" || kind === "intercalary-day-number") {
+        wordObstacles.push(box);
+      } else {
+        obstacles.push(box);
+      }
     }
-    return obstacles;
+    return { full: obstacles, words: wordObstacles };
   }
   function obstaclesFor(camera, canvasRect, layerRect, offX, offY) {
     if (typeof document === "undefined") return [];
@@ -390,12 +413,12 @@
     );
     const key = parts.join("\u0001");
     if (!obstacleStale && obstacleCache && obstacleCache.key === key) {
-      return obstacleCache.rects.slice();
+      return { full: obstacleCache.full.slice(), words: obstacleCache.words.slice() };
     }
-    const rects = sweepObstacles(canvasRect, layerRect, offX, offY, els);
-    obstacleCache = { key, rects };
+    const ground = sweepObstacles(canvasRect, layerRect, offX, offY, els);
+    obstacleCache = { key, full: ground.full, words: ground.words };
     obstacleStale = false;
-    return rects.slice();
+    return { full: ground.full.slice(), words: ground.words.slice() };
   }
 
   function layoutPlates(context) {
@@ -423,7 +446,7 @@
         ?.getAttribute("aria-pressed") === "true";
     const travelling =
       globalThis.LivingTimeSphereCamera?.isAnimating?.() === true;
-    if (!canvasRect.width || !layerRect.width || inVisit || dist < PLATE_MIN_DIST || yearsView || travelling) {
+    if (!canvasRect.width || !layerRect.width || inVisit || dist < PLATE_MIN_DIST || dist > PLATE_MAX_DIST || yearsView || travelling) {
       for (const p of state.plates) if (p.el.style.display !== "none") p.el.style.display = "none";
       return;
     }
@@ -474,11 +497,33 @@
      * reading is saved. Placement still pushes its own boxes
      * into a per-call copy, never the cache.
      */
-    const obstacles = obstaclesFor(camera, canvasRect, layerRect, offX, offY);
-    const hits = (cx, cy, w, h) => {
+    const ground = obstaclesFor(camera, canvasRect, layerRect, offX, offY);
+    const obstacles = ground.full;
+    const wordObstacles = ground.words;
+    const hits = (cx, cy, w, h, words) => {
       const x = cx - w / 2;
       const y = cy - h / 2;
-      return obstacles.some((o) => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y);
+      if (obstacles.some((o) => x < o.x + o.w && x + w > o.x && y < o.y + o.h && y + h > o.y)) return true;
+      /* The words test (proximity pass, Dec 5, 2026): the
+       * bare day numerals are obstacles to the plate's WORDS
+       * alone. A numeral under the plate's corner stands; a
+       * numeral under its name or its job does not. */
+      if (words && wordObstacles.length) {
+        const wx = x + words.dx;
+        const wy = y + words.dy;
+        return wordObstacles.some(
+          (o) => wx < o.x + o.w && wx + words.w > o.x && wy < o.y + o.h && wy + words.h > o.y,
+        );
+      }
+      return false;
+    };
+    /* The portrayal tie (proximity law): the gap between the
+     * form's own projected seat and the plate's box must stay
+     * within PLATE_TIE_PX, or the seat is not offered. */
+    const tieClear = (anchor, cx, cy, w, h) => {
+      const dx = Math.max(cx - w / 2 - anchor.x, 0, anchor.x - (cx + w / 2));
+      const dy = Math.max(cy - h / 2 - anchor.y, 0, anchor.y - (cy + h / 2));
+      return Math.hypot(dx, dy) <= PLATE_TIE_PX;
     };
     const place = (plate, anchor, dx, dy, dirX, dirY) => {
       if (!anchor) { if (plate.el.style.display !== "none") plate.el.style.display = "none"; return; }
@@ -496,6 +541,21 @@
         plate.w = plate.el.offsetWidth || 120;
         plate.h = plate.el.offsetHeight || 34;
         plate.wFor = canvasRect.width;
+        // The words' own box inside the plate, measured the
+        // same moment (the difference of the two rects
+        // cancels the plate's standing translate): the bare
+        // day numerals must clear THIS box.
+        const wordsEl = plate.el.querySelector(".equation-plate-words");
+        if (wordsEl) {
+          const pr = plate.el.getBoundingClientRect();
+          const wr = wordsEl.getBoundingClientRect();
+          plate.words = {
+            dx: wr.left - pr.left,
+            dy: wr.top - pr.top,
+            w: wr.width,
+            h: wr.height,
+          };
+        }
       }
       const pad = 6;
       const minX = offX + pad + plate.w / 2;
@@ -516,30 +576,17 @@
         tries.push(clampC(base.x - dirY * side, base.y + dirX * side));
         tries.push(clampC(base.x + dirY * side, base.y - dirX * side));
       }
-      let chosen = tries.find((c) => !hits(c.x, c.y, plate.w, plate.h));
-      if (!chosen) {
-        // The corner seats (labels overhaul, Dec 4, 2026):
-        // at a full day disclosure the ray seats can all be
-        // blocked — the measured return-to-2.8 stop stood 59
-        // day plates and no Equation plates at all — so a
-        // plate tries the layer's corners (the clamp extremes)
-        // before it rests, against the same obstacles. Only
-        // when even the corners are held does it wait in the
-        // panel below, where its line stands at every width.
-        // In Discord mode the top-right corner is Discord's
-        // own (its preview tile floats there — Aaron's shot,
-        // Dec 4, 2026), so that seat is not offered.
-        const discordMode = typeof document !== "undefined"
-          && document.documentElement?.classList?.contains("sof-discord-mode");
-        chosen = [
-          { x: minX, y: minY },
-          { x: maxX, y: minY },
-          { x: minX, y: maxY },
-          { x: maxX, y: maxY },
-        ]
-          .filter((c, i) => !(discordMode && i === 1))
-          .find((c) => !hits(c.x, c.y, plate.w, plate.h));
-      }
+      /* The corner seats the overhaul added are withdrawn
+       * (proximity law, Dec 5, 2026): a plate exiled to a
+       * corner is not visibly tied to its form — the very
+       * failure in Aaron's shot. A seat must clear the ground
+       * AND stand within the tie of the form's own seat; if
+       * none does, the plate rests and its line stands in
+       * the panel below, where it stands at every width. */
+      const chosen = tries.find(
+        (c) => tieClear(anchor, c.x, c.y, plate.w, plate.h)
+          && !hits(c.x, c.y, plate.w, plate.h, plate.words),
+      );
       if (!chosen) {
         if (plate.el.style.display !== "none") plate.el.style.display = "none";
         plate.x = null; plate.y = null;
@@ -563,6 +610,20 @@
       const seat = seatFor(index);
       const sp = project(seat.x, seat.y, seat.z);
       if (!sp) { place(plate, null, 0, 0, 0, 0); return; }
+      /* The form's own size (proximity law): the solid's
+       * projected reach from its seat must be readable —
+       * PLATE_MIN_SOLID_PX and up — or its plate waits,
+       * whatever room the stage has. */
+      let solidPx = 0;
+      for (const off of [
+        [SOLID_RADIUS, 0, 0],
+        [0, SOLID_RADIUS, 0],
+        [0, 0, SOLID_RADIUS],
+      ]) {
+        const q = project(seat.x + off[0], seat.y + off[1], seat.z + off[2]);
+        if (q) solidPx = Math.max(solidPx, Math.hypot(q.x - sp.x, q.y - sp.y));
+      }
+      if (solidPx < PLATE_MIN_SOLID_PX) { place(plate, null, 0, 0, 0, 0); return; }
       let dx = sp.x - centre.x;
       let dy = sp.y - centre.y;
       const len = Math.hypot(dx, dy) || 1;

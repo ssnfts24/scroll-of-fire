@@ -86,13 +86,25 @@ test("stated step-downs: both explainer passes rest in Years view and during tra
 test("the cap, not the crowd: geometry plates cap at 3 phone / 5 wide, nearest centre first", () => {
   assert.match(geometryJs, /const PLATE_CAP_PHONE = 3;/);
   assert.match(geometryJs, /const PLATE_CAP_WIDE = 5;/);
-  assert.match(geometryJs, /seats\.sort\(\(a, b\) => a\.spread - b\.spread\)/);
+  // SUPERSEDED in its ordering by the proximity law (Dec 5,
+  // 2026): the cap is now filled nearest-first BY APPROACH
+  // (the keeper's distance to each form) — pinned in
+  // tests/sphere-labels-proximity.test.js. The cap itself,
+  // and this build's promise that the crowd never decides,
+  // stand unchanged.
   assert.match(geometryJs, /standingCount >= plateCap/);
 });
 
 test("the corner seats: a capped plate tries the stage's corners before it rests", () => {
-  assert.match(geometryJs, /const box = \{ x: cx, y: cy, w, h \};\s*if \(plateBoxClear\(box, blocked\)\)/);
-  assert.match(equationJs, /chosen = \[\s*\{ x: minX, y: minY \},/);
+  // WITHDRAWN by the proximity law (Dec 5, 2026): a plate
+  // exiled to a corner is not visibly tied to its form, so
+  // both passes now seat only within reach of the anchor.
+  // The withdrawal itself is pinned in
+  // tests/sphere-labels-proximity.test.js.
+  assert.ok(!geometryJs.includes("[rect.width - w - 4, rect.height - h - 4]"),
+    "the geometry pass offers no corner seats");
+  assert.ok(!equationJs.includes("{ x: minX, y: minY },"),
+    "the equation pass offers no corner seats");
 });
 
 test("the panels carry the words at phone width", () => {
@@ -153,8 +165,15 @@ test("Discord mode: the top-right region is reserved ground in both passes", () 
 });
 
 test("Discord mode: neither plate pass offers the top-right corner seat", () => {
+  // SUBSUMED by the proximity law (Dec 5, 2026): with the
+  // corner seats withdrawn whole, no corner — the tile's
+  // included — is offered in any mode; the reserved region
+  // itself still stands as ground in both passes (pinned
+  // above). The geometry pass still reads the mode for that
+  // region.
   assert.match(geometryJs, /classList\.contains\(\s*"sof-discord-mode",?\s*\)/);
-  assert.match(geometryJs, /filter\(\(_, i\) => !\(discordMode && i === 1\)\)/);
-  assert.match(equationJs, /classList\?\.contains\("sof-discord-mode"\)/);
-  assert.match(equationJs, /filter\(\(c, i\) => !\(discordMode && i === 1\)\)/);
+  assert.ok(!geometryJs.includes("discordMode && i === 1"),
+    "no corner-seat filtering remains in the geometry pass: there are no corner seats");
+  assert.ok(!equationJs.includes("discordMode && i === 1"),
+    "no corner-seat filtering remains in the equation pass: there are no corner seats");
 });

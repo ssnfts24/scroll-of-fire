@@ -67,7 +67,7 @@ test("equation view: every factor carries its plain job line (clarity §5)", () 
     assert.ok(!f.job.includes("—"), "plain words, no em dash");
   }
   assert.equal(core.CORE.name, "Consciousness");
-  assert.match(core.CORE.job, /power the five are raised to/);
+  assert.match(core.CORE.job, /power the five factors are raised to/);
 });
 
 test("equation view: the seats form one crown — 72° apart, first at the Year Gate", () => {
