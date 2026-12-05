@@ -82,8 +82,8 @@ window.SparkKnowledge = {
   },
   {
    "path": "app.html",
-   "name": "Spark. Living Day — Download the App · Codex of Reality",
-   "about": "Download Spark.",
+   "name": "Downloads — the App and the Game · Codex of Reality",
+   "about": "Downloads: Spark.",
    "domain": "Products"
   },
   {

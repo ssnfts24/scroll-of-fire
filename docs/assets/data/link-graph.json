@@ -418,7 +418,7 @@
    "inTotal": 5
   },
   "app.html": {
-   "title": "Spark. Living Day — Download the App · Codex of Reality",
+   "title": "Downloads — the App and the Game · Codex of Reality",
    "area": "systems",
    "out": [
     {
@@ -430,6 +430,11 @@
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
+    },
+    {
+     "path": "downloads.html",
+     "title": "Downloads & Integrity",
+     "area": "archive"
     }
    ],
    "in": [
@@ -437,6 +442,11 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     },
     {
      "path": "install.html",
@@ -449,8 +459,8 @@
      "area": "systems"
     }
    ],
-   "outTotal": 2,
-   "inTotal": 3
+   "outTotal": 3,
+   "inTotal": 4
   },
   "assets/data/downloads-archive.html": {
    "title": "The full integrity archive — every file, every SHA-256 seal",
@@ -904,7 +914,7 @@
     },
     {
      "path": "app.html",
-     "title": "Spark. Living Day — Download the App · Codex of Reality",
+     "title": "Downloads — the App and the Game · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -970,6 +980,11 @@
      "area": "codex"
     },
     {
+     "path": "app.html",
+     "title": "Downloads — the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "everything.html",
      "title": "Everything — One Door",
      "area": "living-time"
@@ -988,11 +1003,6 @@
      "path": "spark-echo.html",
      "title": "Spark Echo — the Memory Game",
      "area": "living-time"
-    },
-    {
-     "path": "app.html",
-     "title": "Spark. Living Day — Download the App · Codex of Reality",
-     "area": "systems"
     },
     {
      "path": "common-hearth.html",
@@ -1165,13 +1175,18 @@
      "area": "codex"
     },
     {
+     "path": "app.html",
+     "title": "Downloads — the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "install.html",
      "title": "Get the App — Put the Codex on Your Home Screen · Codex of Reality",
      "area": "systems"
     }
    ],
    "outTotal": 10,
-   "inTotal": 4
+   "inTotal": 5
   },
   "episodes.html": {
    "title": "The Episode Library",
@@ -2123,7 +2138,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 59,
+   "outTotal": 60,
    "inTotal": 8
   },
   "install.html": {
@@ -2132,7 +2147,7 @@
    "out": [
     {
      "path": "app.html",
-     "title": "Spark. Living Day — Download the App · Codex of Reality",
+     "title": "Downloads — the App and the Game · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2153,6 +2168,11 @@
      "area": "codex"
     },
     {
+     "path": "app.html",
+     "title": "Downloads — the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "downloads.html",
      "title": "Downloads & Integrity",
      "area": "archive"
@@ -2161,11 +2181,6 @@
      "path": "everything.html",
      "title": "Everything — One Door",
      "area": "living-time"
-    },
-    {
-     "path": "app.html",
-     "title": "Spark. Living Day — Download the App · Codex of Reality",
-     "area": "systems"
     }
    ],
    "outTotal": 2,
