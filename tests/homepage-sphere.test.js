@@ -657,6 +657,39 @@ test("no R1.7 protected file is touched by this branch", () => {
     "docs/assets/js/sphere-app-mode.js"
   );
   /*
+   * Discord Activity declaration (Dec 4, 2026 — Aaron's
+   * ruling, in his own words: "Go straight to the full Sphere
+   * activity"; the Sphere stands inside the Discord server
+   * "Codex of Reality — The Hearth" as an embedded Activity,
+   * launched from its voice rooms). The same family as the
+   * Gate D app-mode release above. This change set declares
+   * itself by carrying its signature file (the Activity
+   * bridge, which lives outside the protected directories and
+   * is inert without Discord's launch params), and its
+   * declared set names exactly one protected path: the Sphere
+   * page, changed by exactly two insertions — a small gate
+   * script in the head, beside the app gate, that sets the
+   * sof-discord-mode class before first paint only when
+   * Discord's launch params (frame_id, instance_id, platform)
+   * are present, and one defer script tag beside the app-mode
+   * tag. The bridge and its mode stylesheet live outside the
+   * protected directories (the sheet is woken by the bridge,
+   * not linked from the page); the framing headers that let
+   * Discord frame the page ride netlify.toml, also outside
+   * the protected paths. No geometry, rendering, camera,
+   * motion, selection, label, or calendar file is touched,
+   * and the page's behaviour on the open web is unchanged
+   * (the gate sets nothing without the launch params). The
+   * build's own suite is tests/sphere-discord-activity.test.js.
+   * Every other protected path still fails this test loudly.
+   */
+  const discordActivityDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesDiscordActivity = changed.has(
+    "docs/assets/js/sphere-discord-activity.js"
+  );
+  /*
    * Mobile stage declaration (Nov 24, 2026 — Aaron's named
    * release of this one piece, Dashboard #57, in his own
    * words: "Release the Sphere stage piece"; the same family
@@ -1817,7 +1850,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesDayPlus && dayPlusDeclaredProtected.has(file)) ||
         (carriesStageFit && stageFitDeclaredProtected.has(file)) ||
         (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)) ||
-        (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)),
+        (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
+        (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

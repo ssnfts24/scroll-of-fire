@@ -1,0 +1,34 @@
+/*
+ * Sphere Discord mode (Dec 4, 2026) — the Activity's shell.
+ *
+ * Every rule is gated on html.sof-discord-mode, a class the
+ * page's own boot gate sets before first paint only when
+ * Discord's launch params are present (or latched from them
+ * this session). Without the class this stylesheet changes
+ * nothing — and the sheet itself is loaded only in the mode,
+ * woken by sphere-discord-activity.js, so the open web never
+ * fetches it at all.
+ *
+ * The budget it carries is a voice frame's: the site header
+ * and the hero band are ABSENT (not slimmed), so the controls
+ * and the stage stand first in the frame, and the framing
+ * rooms keep their seats below, reachable by the frame's own
+ * scroll. Nothing here sizes the stage: the app-mode sheet's
+ * standing note (Nov 24, 2026) records that the instrument
+ * sizes its canvas from the protected sheet's own shell
+ * system, and outside presentation rules cannot lift it
+ * honestly. This sheet therefore carries no stage sizing of
+ * its own. Nothing here touches geometry, rendering, camera,
+ * motion, selection, or labels.
+ */
+
+html.sof-discord-mode .site-header,
+html.sof-discord-mode .sphere-hero {
+  display: none;
+}
+
+/* The frame is the whole room: no page margin above the
+   controls bar where the header stood. */
+html.sof-discord-mode .wrap {
+  padding-top: 0;
+}
