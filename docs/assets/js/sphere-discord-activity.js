@@ -16,10 +16,19 @@
  *     params are present. This bridge then:
  *       1. loads the mode's own stylesheet
  *          (assets/css/sphere-discord-mode.css),
- *       2. retires any service-worker registration, so the
+ *       2. loads the standing keeper
+ *          (assets/js/sphere-discord-persistence.js) — the
+ *          module that remembers the Sphere's standing
+ *          across the Activity's relaunches and shows a
+ *          still face while the surface is paused (Dec 5,
+ *          2026: Aaron's "when I exit out the discord screen
+ *          the sphere goes away" — Discord ends the session,
+ *          but the Sphere he returns to is ours to stand
+ *          back up where it was),
+ *       3. retires any service-worker registration, so the
  *          proxied origin Discord serves us from can never
  *          hold a stale copy of the instrument,
- *       3. performs the Embedded App SDK handshake — construct
+ *       4. performs the Embedded App SDK handshake — construct
  *          DiscordSDK, await ready() — and nothing beyond it.
  *
  *   No authorize, no authenticate, no scopes: Discord's own
@@ -92,7 +101,24 @@
     document.head.appendChild(sheet);
   } catch (e) { /* the web face stands */ }
 
-  /* 2. No service worker keeps a copy of the instrument on
+  /* 2. The standing keeper, loaded only in this mode, from
+        this bridge's own address (the same resolution the
+        SDK import below uses). It keeps the Sphere's
+        standing across the Activity's relaunches and holds
+        a still face for the paused surface; it drives the
+        instrument only through the page's own public
+        surfaces, and stands down quietly on any failure. */
+  try {
+    var keeper = document.createElement("script");
+    keeper.src = new URL(
+      "sphere-discord-persistence.js",
+      document.currentScript.src
+    ).href;
+    keeper.dataset.sphereDiscordPersistence = "1";
+    document.head.appendChild(keeper);
+  } catch (e) { /* the instrument stands as it does on the web */ }
+
+  /* 3. No service worker keeps a copy of the instrument on
         the proxied origin. */
   try {
     if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
@@ -136,7 +162,7 @@
     return;
   }
 
-  /* 3. The handshake. The SDK is vendored beside the site's
+  /* 4. The handshake. The SDK is vendored beside the site's
         own scripts and imported only here, only in this mode,
         so the open web never fetches it either. Its URL is
         resolved from this bridge's own script address, so the

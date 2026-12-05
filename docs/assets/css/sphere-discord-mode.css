@@ -71,3 +71,41 @@ html.sof-discord-mode.living-time-sphere-page .sphere-play-bar {
 html.sof-discord-mode.living-time-sphere-page .sphere-play-bar-doors {
   justify-content: flex-start;
 }
+
+/* The still face (Dec 5, 2026 — the persistence build):
+   when the Activity's surface is paused — the document
+   hidden, the page unloading, or the stage's WebGL context
+   lost — Discord's voice tile and the first moment back
+   would otherwise show black. The standing keeper
+   (sphere-discord-persistence.js) holds a still of the
+   Sphere as it stands and seats it here, full-frame, on
+   the page's own deep ground; when the instrument paints
+   again the still lifts. The seat never takes touch: it
+   is a face, not a control. It exists only in this mode
+   and only while shown — the element is created by the
+   keeper, hidden by default, and this sheet is never
+   loaded on the open web. */
+html.sof-discord-mode .sof-discord-stillface {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  background: #05070d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+html.sof-discord-mode .sof-discord-stillface[hidden] {
+  display: none;
+}
+html.sof-discord-mode .sof-discord-stillface.is-shown {
+  opacity: 1;
+}
+html.sof-discord-mode .sof-discord-stillface img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
