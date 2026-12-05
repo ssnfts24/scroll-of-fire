@@ -446,3 +446,38 @@ test("UPDATE GATE (record 365): goods data changes reshape no Spark record — a
   assert.strictEqual(Whole.compose(Whole.parse(fixture, Core), Core), fixture,
     "a Whole Record carrying the worth pass's goods must come out byte-identical");
 });
+
+/* Every good pictured (Dec 5, 2026 — Aaron, on his phone: the
+ * Cloak-Clasp card showed a bare orb, "items are not showing").
+ * The census behind this test: all 67 thumbnails existed and all
+ * 65 stage keys had drawings; the one failure was a drawing that
+ * did not depict its item. These pins hold the class shut:
+ * a picture file for every good, a drawing for every stage key,
+ * and the clasp drawn as its catalogue defines it — a brass disc
+ * with the road's spiral pressed in — in the drawing code and
+ * in its harvested thumbnail alike. */
+test("every good has its picture file, and every stage key has a drawing", () => {
+  const stall = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
+  for (const it of items) {
+    const pic = path.join(root, "docs/assets/img/shop/goods", it.id + ".svg");
+    assert.ok(fs.existsSync(pic), "no picture file for: " + it.id);
+    assert.ok(it.stage, "no stage key for: " + it.id);
+    if (it.stage.startsWith("wrap-")) continue; // wraps draw as the petal ring / spiral path
+    assert.ok(stall.includes('case "' + it.stage + '":'), "no drawing case for stage: " + it.stage);
+  }
+});
+
+test("the Cloak-Clasp is drawn as its catalogue defines it, in code and thumbnail alike", () => {
+  const stall = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
+  const line = stall.split("\n").find((l) => l.includes('case "clasp":'));
+  assert.ok(line, "the clasp drawing case stands");
+  assert.ok(line.includes('<circle cx="128" cy="98" r="9.5" fill="#c9a24b"'),
+    "the clasp is a filled brass disc at the shoulder");
+  assert.ok(line.includes("M154 218 a6 6 0 1 1 6 6 a4 4 0 1 0 -4 -4"),
+    "the road's spiral is pressed into its face");
+  const thumb = fs.readFileSync(path.join(root, "docs/assets/img/shop/goods/the-cloak-clasp-of-the-road.svg"), "utf8");
+  assert.ok(thumb.includes('<circle cx="128" cy="98" r="9.5" fill="#c9a24b"'),
+    "the thumbnail carries the disc");
+  assert.ok(thumb.includes("M154 218 a6 6 0 1 1 6 6 a4 4 0 1 0 -4 -4"),
+    "the thumbnail carries the spiral");
+});
