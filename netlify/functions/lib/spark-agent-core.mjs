@@ -544,7 +544,7 @@ function approxTokens(text) {
 /*
  * Build the seat. Dependencies are injected so the whole seat is
  * testable without a network or a host:
- *   store:    { getCombinedSpend(monthKey) -> { guideUsd, sparkUsd },
+ *   store:    { getCombinedSpend(monthKey) -> { guideUsd, sparkUsd, houseUsd },
  *               addSparkSpend(monthKey, { usd, exchanges }),
  *               getRateEvents(visitorKey), setRateEvents(visitorKey, ts[]) }
  *   provider: { complete({ messages, maxOutputTokens }) ->
@@ -558,7 +558,12 @@ export function createSparkAgent({ config, store, provider, now = () => new Date
     return {
       monthKey,
       guideUsd: Number(combined?.guideUsd) || 0,
-      sparkUsd: Number(combined?.sparkUsd) || 0
+      sparkUsd: Number(combined?.sparkUsd) || 0,
+      /* The house seat's line (spark-house), counted in the one
+       * ceiling alongside this seat's and the Guide's. A store
+       * that predates the house seat reports nothing for it,
+       * which reads as zero — the line exists, unspent. */
+      houseUsd: Number(combined?.houseUsd) || 0
     };
   }
 
@@ -572,7 +577,7 @@ export function createSparkAgent({ config, store, provider, now = () => new Date
     }
     try {
       const meter = await readMeter();
-      const combinedUsd = meter.guideUsd + meter.sparkUsd;
+      const combinedUsd = meter.guideUsd + meter.sparkUsd + meter.houseUsd;
       const open = combinedUsd < config.ceilingUsd;
       /* Router rule 6 made visible: as the month's meter climbs,
        * the seat says how it is tightening — shortening briefings,
@@ -589,6 +594,7 @@ export function createSparkAgent({ config, store, provider, now = () => new Date
           month: meter.monthKey,
           guideUsd: Math.round(meter.guideUsd * 10000) / 10000,
           sparkUsd: Math.round(meter.sparkUsd * 10000) / 10000,
+          houseUsd: Math.round(meter.houseUsd * 10000) / 10000,
           combinedUsd: Math.round(combinedUsd * 10000) / 10000,
           ceilingUsd: config.ceilingUsd
         }
@@ -622,7 +628,7 @@ export function createSparkAgent({ config, store, provider, now = () => new Date
     } catch {
       return { mode: "unavailable", reply: METER_NOTICE, actions: [], httpStatus: 200 };
     }
-    const combinedUsd = meter.guideUsd + meter.sparkUsd;
+    const combinedUsd = meter.guideUsd + meter.sparkUsd + meter.houseUsd;
     if (combinedUsd >= config.ceilingUsd) {
       return { mode: "ceiling", reply: CEILING_NOTICE, actions: [], httpStatus: 200 };
     }
@@ -706,6 +712,7 @@ export function createSparkAgent({ config, store, provider, now = () => new Date
         month: meter.monthKey,
         sparkUsd: Math.round((meter.sparkUsd + costUsd) * 10000) / 10000,
         guideUsd: Math.round(meter.guideUsd * 10000) / 10000,
+        houseUsd: Math.round(meter.houseUsd * 10000) / 10000,
         ceilingUsd: config.ceilingUsd
       },
       httpStatus: 200
