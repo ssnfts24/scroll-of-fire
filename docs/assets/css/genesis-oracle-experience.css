@@ -1,0 +1,74 @@
+
+/* ── The Genesis Oracle experience (Dec 5, 2026) ─────────────
+   The Meeting, the greeting, the company, the Oracle Spark's
+   panel, the ceremony and its five lights, and the shaped
+   page. The shaped page takes its accent from the birth
+   Moon's own family, the same accents the Living Moon Theme
+   carries for each Moon (--ox-accent is set from the birth
+   Moon at reshaping; the table below is the standing form
+   when the attribute alone speaks). */
+.oracle-main[data-birth-moon="1"]{--ox-accent:#ffb066}
+.oracle-main[data-birth-moon="2"]{--ox-accent:#6fd3c9}
+.oracle-main[data-birth-moon="3"]{--ox-accent:#a8d8ff}
+.oracle-main[data-birth-moon="4"]{--ox-accent:#d8c391}
+.oracle-main[data-birth-moon="5"]{--ox-accent:#e8c877}
+.oracle-main[data-birth-moon="6"]{--ox-accent:#ff8a5c}
+.oracle-main[data-birth-moon="7"]{--ox-accent:#cfc4ff}
+.oracle-main[data-birth-moon="8"]{--ox-accent:#5fb8d8}
+.oracle-main[data-birth-moon="9"]{--ox-accent:#b9cf8e}
+.oracle-main[data-birth-moon="10"]{--ox-accent:#e0aa6e}
+.oracle-main[data-birth-moon="11"]{--ox-accent:#b9c8ff}
+.oracle-main[data-birth-moon="12"]{--ox-accent:#62c9e8}
+.oracle-main[data-birth-moon="13"]{--ox-accent:#f0d9a0}
+.oracle-main[data-birth-moon]{--line:color-mix(in oklab,var(--ox-accent,#f3c97a) 26%,transparent)}
+.oracle-main[data-birth-moon] .eyebrow{color:var(--ox-accent,#f3c97a)}
+.oracle-main[data-birth-moon] .oracle-spark-panel{border-color:color-mix(in oklab,var(--ox-accent,#f3c97a) 45%,transparent)}
+
+.oracle-day-band{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;justify-content:space-between;padding:.65rem .9rem;margin-bottom:1rem;border:1px solid var(--line);border-radius:.9rem;background:rgba(255,255,255,.04);font-size:.92rem}
+.oracle-day-band .ox-band-motif{display:inline-flex;width:44px;height:44px;flex:0 0 auto}
+.oracle-day-band .ox-band-motif svg{width:44px;height:44px}
+
+.oracle-company{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start}
+.oracle-figure{margin:0;display:grid;gap:.45rem;justify-items:center;text-align:center;cursor:pointer;max-width:180px}
+.oracle-figure .ox-figure-art{display:grid;place-items:center;width:96px;height:96px}
+.oracle-figure .ox-figure-art svg{width:96px;height:96px}
+.oracle-figure figcaption{display:grid;gap:.15rem;font-size:.9rem}
+.oracle-figure:focus-visible{outline:2px solid rgba(122,243,255,.5);outline-offset:4px;border-radius:1rem}
+.oracle-companion-panel{margin-top:.9rem;padding:.85rem 1rem;border:1px dashed var(--line);border-radius:.9rem;background:rgba(255,255,255,.03)}
+.oracle-companion-panel p{margin:.3rem 0}
+.oracle-greeting{margin-top:1rem;font-size:1.02rem}
+.oracle-greeting p{margin:.45rem 0}
+.oracle-greeting .ox-greeting-spark{color:var(--muted)}
+
+.oracle-convo{max-height:340px;overflow:auto;display:grid;gap:.5rem;margin:.9rem 0;padding:.8rem;border:1px solid rgba(243,201,122,.14);border-radius:.9rem;background:rgba(0,0,0,.22)}
+.oracle-convo:empty{display:none}
+.ox-line{margin:0}
+.ox-line strong{color:var(--gold)}
+.ox-you strong{color:var(--cyan)}
+.ox-spark strong{color:var(--ox-accent,#b9cf8e)}
+.oracle-keep-compose{margin-top:1rem;padding:.9rem 1rem;border:1px solid var(--line);border-radius:.9rem;background:rgba(255,255,255,.03)}
+.ox-keep-lines{margin:.6rem 0;padding-left:1.2rem}
+
+.oracle-lights{display:flex;gap:1rem;flex-wrap:wrap;margin:.6rem 0 1rem}
+.ox-light{display:grid;justify-items:center;gap:.3rem;min-width:56px}
+.ox-light-dot{width:22px;height:22px;border-radius:50%;background:var(--ox-light-color,#888);opacity:calc(.18 + var(--ox-light-strength,.12) * .82);box-shadow:0 0 calc(6px + var(--ox-light-strength,.12) * 22px) var(--ox-light-color,#888)}
+.ox-light-edge .ox-light-dot{border-radius:38% 62% 55% 45%}
+.ox-light-name{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion: no-preference){
+  .ox-light-flicker .ox-light-dot{animation:ox-flicker 2.6s ease-in-out infinite}
+  @keyframes ox-flicker{0%,100%{opacity:calc(.18 + var(--ox-light-strength,.12) * .82)}50%{opacity:calc(.1 + var(--ox-light-strength,.12) * .6)}}
+}
+.ox-stilling{font-style:italic;color:var(--muted)}
+.ox-ceremony-section{margin-top:1.1rem}
+.ox-ceremony-section h3{color:var(--gold);margin-bottom:.4rem}
+.ox-seal-presented{display:grid;place-items:center;margin:.8rem 0}
+.ox-seal-presented svg{width:min(300px,80vw);height:auto}
+
+@media (max-width:600px){
+  .oracle-figure .ox-figure-art{width:76px;height:76px}
+  .oracle-figure .ox-figure-art svg{width:76px;height:76px}
+  .oracle-convo{max-height:280px}
+}
+@media print{
+  .oracle-meeting,.oracle-spark-panel .actions,.oracle-ceremony .actions{display:none!important}
+}

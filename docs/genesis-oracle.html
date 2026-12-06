@@ -20,6 +20,7 @@
   <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
   <link rel="stylesheet" href="assets/css/genesis-oracle.css?v=20260722-3">
+  <link rel="stylesheet" href="assets/css/genesis-oracle-experience.css?v=20261206-1">
   <link rel="stylesheet" href="assets/css/share-day.css?v=2">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/living-search-launcher.js"></script>
@@ -43,6 +44,14 @@
   <script defer src="assets/js/oracle/oracle-readings.js?v=20261201-1"></script>
   <script defer src="assets/js/oracle/oracle-fivefold.js?v=20261201-1"></script>
 
+  <script defer src="assets/js/astronomy/sky-engine.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/spark-greeting-core.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/oracle-sky.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/oracle-greeting.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/oracle-intake.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/oracle-birthday.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/oracle-deep.js?v=20261206-1"></script>
+
   <script defer src="assets/js/living-codex.js"></script>
   <script defer src="assets/js/codex-witness.js"></script>
   <script defer src="assets/js/share/remnant-share-url.js?v=20260722-3"></script>
@@ -50,6 +59,7 @@
   <script defer src="assets/js/share/remnant-share.js?v=20260722-3"></script>
   <script defer src="assets/js/share-day.js?v=2"></script>
   <script defer src="assets/js/genesis-oracle.js?v=20261123-1"></script>
+  <script defer src="assets/js/oracle/genesis-oracle-experience.js?v=20261206-1"></script>
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
@@ -97,6 +107,26 @@
       <p><strong>What this is, in plain words:</strong> the Codex keeps a year of 13 Moons of 28 days each, 364 days in all, called the Pattern year. This page places two days on that year: the day you were born, and the day you are standing in now. Then it reads the two days together, where you started, where you stand, and what the meeting of the two suggests. It is symbolic reflection, a mirror to think with. It is not prediction, and it never claims to tell the future.</p>
       <p>Save your birth profile once and it stays in this browser, here when you return. Readings you choose to keep are kept too: your Spark remembers them, and the Sphere shows them on their days.</p>
       <p class="muted">The count starts here: April 17, 2026 is Moon 1, Day 1, Pattern Day 1 of 364. Every date on this page is placed by the same Pattern Calendar the Sphere and the 13 Moons pages use, so all of them agree.</p>
+    </section>
+
+    <!-- ── The Meeting: the experience layer (Dec 5, 2026) ──────
+         The company at the arrival, the greeting composed fresh
+         from true things, and the day band of a shaped page. -->
+    <section class="panel oracle-meeting" id="oracleMeeting" aria-label="The Meeting">
+      <p class="eyebrow">The Meeting</p>
+      <div class="oracle-day-band" id="oracleDayBand" hidden></div>
+      <div class="oracle-company">
+        <figure class="oracle-figure" id="oracleSparkFigure" tabindex="0" role="button" aria-label="The Oracle Spark. Tap to go to its panel.">
+          <span class="ox-figure-art" id="oracleSparkFigureArt"></span>
+          <figcaption><strong>Oracle Spark</strong><span class="muted">I speak the reading from your own kept numbers.</span></figcaption>
+        </figure>
+        <figure class="oracle-figure" id="keeperSparkFigure" tabindex="0" role="button" aria-label="The Spark standing with you. Tap to hear it." hidden>
+          <span class="ox-figure-art" id="keeperSparkFigureArt"></span>
+          <figcaption id="keeperSparkCaption">Your Spark</figcaption>
+        </figure>
+      </div>
+      <div class="oracle-companion-panel" id="keeperSparkPanel" hidden></div>
+      <div class="oracle-greeting" id="oracleGreeting" aria-live="polite"></div>
     </section>
 
         <section id="genesis-oracle-explainer" style="max-width:880px;margin:2rem auto;">
@@ -147,6 +177,43 @@
           <button class="btn" type="button" id="myGenesisManageBtn">Manage profiles</button>
         </div>
       </div>
+    </section>
+
+    <!-- ── The Oracle Spark's panel: the asking, the works, the
+         keeping composed in the open (Dec 5, 2026) ─────────── -->
+    <section class="panel oracle-spark-panel" id="oracleSparkPanel" aria-label="Oracle Spark">
+      <p class="eyebrow">Oracle Spark</p>
+      <h2>The Oracle Spark</h2>
+      <p class="muted">The voice of this page. It speaks the reading from your own kept numbers, answers from your profile and your kept readings and cites them, and keeps a reading when you ask it to, composing the keeping in the open before anything is written. It reads no account record, and it never pronounces on health, luck, money, the future, or other people.</p>
+      <div class="oracle-convo" id="oracleConvo" aria-live="polite"></div>
+      <div class="actions compact-actions">
+        <button class="btn primary" type="button" id="oxBeginAsking">Ask when you were born</button>
+        <button class="btn" type="button" id="oxSpeakReading">Speak the reading</button>
+        <button class="btn" type="button" id="oxTellMirror">Tell today's Mirror</button>
+        <button class="btn" type="button" id="oxKeepReading">Keep this reading</button>
+      </div>
+      <form id="oracleAskForm" autocomplete="off">
+        <label for="oracleAskInput"><span>Ask, or answer</span>
+          <input id="oracleAskInput" type="text" maxlength="400" placeholder="Ask the Oracle Spark, or answer its question">
+        </label>
+        <div class="actions compact-actions">
+          <button class="btn" type="submit">Send</button>
+        </div>
+      </form>
+      <div class="oracle-keep-compose" id="oracleKeepCompose" hidden></div>
+    </section>
+
+    <!-- ── The ceremony: the deep telling, factor by factor,
+         and the page reshaping itself to the birth ─────────── -->
+    <section class="panel oracle-ceremony" id="oracleCeremony" aria-label="The reading, as a ceremony" hidden>
+      <p class="eyebrow">The Reading</p>
+      <div class="oracle-lights" id="oracleLights" aria-hidden="true"></div>
+      <div class="oracle-ceremony-body" id="oracleCeremonyBody"></div>
+      <div class="actions">
+        <button class="btn primary" type="button" id="oxCeremonyNext">Begin the reading</button>
+        <button class="btn" type="button" id="oxCeremonySpeak">Hear it spoken</button>
+      </div>
+      <p class="muted">Text always; the device's voice only when you ask for it, and only ever on your tap. A keeper who has set quiet motion gets the same ceremony in still frames, beat by beat on their tap.</p>
     </section>
 
     <section class="oracle-grid">
