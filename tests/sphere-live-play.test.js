@@ -51,7 +51,7 @@ const ui = read("docs/assets/js/sphere/living-time-sphere-ui.js");
 const layered = require(path.join(root, "docs/assets/js/sphere-layered-years.js"));
 
 test("the Sphere page carries the live-play tags beside the games tag", () => {
-  const gamesAt = page.indexOf("assets/js/sphere-play.js?v=20261206-1");
+  const gamesAt = page.indexOf("assets/js/sphere-play.js?v=20261206-2");
   const liveAt = page.indexOf("assets/js/sphere-live-play.js?v=20261206-1");
   assert.ok(gamesAt > -1, "the games tag carries this build's version bump");
   assert.ok(liveAt > gamesAt, "the live-play tag stands after the games tag, so the bar stands before the cluster");

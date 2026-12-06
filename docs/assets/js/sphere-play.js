@@ -20,8 +20,11 @@
  *     Spark sounds a few notes of its motif; the keeper taps the
  *     same notes back on the pads.
  *   - Catch the turning — armed with one tap, it waits for the
- *     daypart light to really turn (dawn, day, dusk, night) and
- *     gives the keeper a minute to catch it.
+ *     daypart light to really turn (dawn, day, dusk, night);
+ *     any tap on the gate in the new light's first hour
+ *     witnesses it. (The symbol build, Dec 6, 2026, removed the
+ *     old one-minute race: witnessing, not reflexes — §6.4 of
+ *     the symbol design. There is no failure state.)
  *
  * Everything is bound to the one clock: every finished round is
  * written to the keeper's one record (the Spark record's play
@@ -36,14 +39,13 @@
  * one-tap prediction, the hunt itself, a reveal stated as a
  * count, and an answer card kept in the Life Atlas. A quest
  * never scores; a missed prediction is kept too, because the
- * card records the learning. Catch the turning's minute
- * survives only as an attention frame: a turning not caught
- * is not recorded — only catches are written.
+ * card records the learning. A turning not witnessed is not
+ * recorded — only witnessed turnings are written.
  */
 (function () {
   "use strict";
 
-  const VERSION = "sphere-play/1.2.0";
+  const VERSION = "sphere-play/1.3.0";
   const $ = (sel, base) => (base || document).querySelector(sel);
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -88,23 +90,23 @@
       <div class="sphere-play-games">
         <div class="sphere-play-game" data-play-hunt>
           <h3>Find the day</h3>
-          <p class="sphere-play-status" role="status">How to play: the Spark names a day — say, Moon 5 · Day 16. Spin the Sphere, or tap a Moon and then a day number, until the day you are standing on is that day. The Sphere tells you where you are standing as you search.</p>
+          <p class="sphere-play-status" role="status">How to play: the Spark names a day — and one true thing about it: its archetype, and the Moon it lives under. Spin the Sphere, or tap a Moon and then a day number, until the day you are standing on is that day. As you search, the Sphere tells you how far you stand from it, in Moons and days.</p>
           <p class="sphere-play-teach">What it teaches: the shape of the year — where every Moon and every day sits in the count of 364.</p>
           <button type="button" class="sphere-play-btn" data-play-hunt-start>Play</button>
         </div>
         <div class="sphere-play-game" data-play-echo>
           <h3>Echo</h3>
-          <p class="sphere-play-status" role="status">How to play: press Play and listen. Your Spark sounds a few notes of its own motif, and the numbered pads light as they sound. Tap the same pads back in the same order.</p>
+          <p class="sphere-play-status" role="status">How to play: press Play and listen. Your Spark sounds a few notes of its own motif, and the note-stones light as they sound. Tap the same stones back in the same order. Miss a note and you hear the motif only as far as the miss, learn where it sits, and try once more from there.</p>
           <p class="sphere-play-teach">What it teaches: listening for pattern — the motif is your Spark's signature, the same notes its seed has always given it.</p>
           <div class="sphere-play-pads" role="group" aria-label="Echo pads"></div>
           <button type="button" class="sphere-play-btn" data-play-echo-start>Play</button>
         </div>
         <div class="sphere-play-game" data-play-turning>
           <h3>Catch the turning</h3>
-          <p class="sphere-play-status" role="status">How to play: press Arm now, and stay on this page. The day's light turns four times — at 5 and 10 in the morning, 5 in the evening, 9 at night. When the next turning comes, you have one minute to press “Caught it!”</p>
-          <p class="sphere-play-teach">What it teaches: attention — most turnings of the day pass unwitnessed; this one asks you to be there for one. A turning not caught is not recorded — only catches are written.</p>
+          <p class="sphere-play-status" role="status">How to play: press Arm now, and stay on this page. The day's light turns four times — at 5 and 10 in the morning, 5 in the evening, 9 at night. When a turning comes, a gate stands on the stage for the new light's first hour; tap it any time in that hour and the turning is witnessed. There is no race and no way to be too slow inside the hour.</p>
+          <p class="sphere-play-teach">What it teaches: attention — most turnings of the day pass unwitnessed; this one asks you to be there for one. A turning not witnessed is not recorded — only witnessed turnings are written, and an unwitnessed one takes nothing.</p>
           <button type="button" class="sphere-play-btn" data-play-turning-arm>Arm</button>
-          <button type="button" class="sphere-play-btn sphere-play-catch" data-play-turning-catch hidden>Caught it!</button>
+          <button type="button" class="sphere-play-btn sphere-play-catch" data-play-turning-catch hidden>Witness the turning</button>
         </div>
       </div>
       <div class="sphere-play-quest-cards" data-quest-cards hidden>
@@ -129,8 +131,8 @@
       <div class="sphere-play-bar-doors" id="sphere-play-bar-choices" hidden>
         <button type="button" class="sphere-play-bar-btn" data-play-bar-hunt>Find the day<span class="sphere-play-bar-hint">I name a day — move the Sphere until you stand on it</span></button>
         <button type="button" class="sphere-play-bar-btn" data-play-bar-echo>Echo<span class="sphere-play-bar-hint">Hear your Spark's notes — tap them back in order</span></button>
-        <button type="button" class="sphere-play-bar-btn" data-play-bar-arm>Catch the turning<span class="sphere-play-bar-hint">Arm it — catch the light as it turns</span></button>
-        <button type="button" class="sphere-play-bar-btn" data-play-bar-catch hidden>Caught it!</button>
+        <button type="button" class="sphere-play-bar-btn" data-play-bar-arm>Catch the turning<span class="sphere-play-bar-hint">Arm it — witness the light as it turns</span></button>
+        <button type="button" class="sphere-play-bar-btn" data-play-bar-catch hidden>Witness the turning</button>
       </div>
       <p class="sphere-play-bar-status" role="status" hidden></p>
       <div class="sphere-play-bar-pads" data-play-bar-pads hidden></div>`;
@@ -211,7 +213,10 @@
      * one-line close. The pure frame lives in pattern-quests.js;
      * this is its wiring. One offer a day; a kind turned away
      * for good is never offered again; hints are free and the
-     * Spark never just gives the answer. */
+     * Spark never just gives the answer. While a taken quest
+     * rides, the stage bar carries data-quest-riding (and the
+     * question in data-quest-question) so the symbol layer can
+     * stand the quest mark lit beside Games (§6.5). */
     const PQ = window.CodexPatternQuests || null;
     const QUEST_KINDS = PQ ? PQ.QUESTS.map(q => q.kind) : [];
     let activeQuest = null;
@@ -277,6 +282,10 @@
           if (activeQuest.kind === "hunt") huntBtn.click();
           else if (activeQuest.kind === "echo") echoBtn.click();
           else if (activeQuest.kind === "turning") armBtn.click();
+          // The question speaks once from the light seat as its
+          // game starts (§6.5), so a keeper standing on the
+          // Sphere hears what is riding without leaving it.
+          if (activeQuest.question) stageSay(`The question: ${activeQuest.question}`, 9000);
         });
         questPredictionsEl.appendChild(b);
       }
@@ -299,6 +308,10 @@
         activeQuest.question = PQ.questionFor(quest, {});
       }
       questQuestionEl.textContent = activeQuest.question ? `The question: ${activeQuest.question}` : "";
+      // The quest mark stands lit beside Games while the quest
+      // rides (§6.5) — the symbol layer reads these off the bar.
+      stageBar.dataset.questRiding = "1";
+      stageBar.dataset.questQuestion = activeQuest.question || "";
       renderPredictions(quest);
       questLine.textContent =
         "Make your guess first — one tap. Then hunt: " +
@@ -371,6 +384,8 @@
       }
       const judged = PQ.judge(current.quest, current.predictionId, facts);
       activeQuest = null;
+      delete stageBar.dataset.questRiding;
+      delete stageBar.dataset.questQuestion;
       if (!judged) { renderQuestPanel(); return; }
       let cardLine = "";
       try {
@@ -433,17 +448,63 @@
     const huntStatus = section.querySelector("[data-play-hunt] .sphere-play-status");
     const huntBtn = section.querySelector("[data-play-hunt-start]");
     let huntTarget = null;
+    let huntFromPd = null;
+
+    // The day's face, from the calendar's own tables — the same
+    // authority (PatternCalendarData) that names the standing
+    // day everywhere else on this page (§6.2: the names used are
+    // the calendar's own).
+    const moonNameFor = (moon) => {
+      try { return window.PatternCalendarData?.moons?.[moon - 1]?.name || null; } catch { return null; }
+    };
+    const archetypeFor = (day) => {
+      try { return window.PatternCalendarData?.dayArchetypes?.[day - 1]?.[0] || null; } catch { return null; }
+    };
+    const dayFace = (target) => {
+      const arch = archetypeFor(target.day);
+      const moonName = moonNameFor(target.moon);
+      return {
+        arch,
+        moonName,
+        phrase: `Moon ${target.moon} · Day ${target.day}${arch ? ` — the day of the ${arch}` : ""}${moonName ? `, under ${moonName}` : ""}`
+      };
+    };
+    // Distance in the year's own terms: whole Moons and days,
+    // along the year's shortest arc.
+    const distanceText = (diff) => {
+      const abs = Math.abs(diff);
+      const moons = Math.floor(abs / 28);
+      const days = abs % 28;
+      const parts = [];
+      if (moons) parts.push(`${moons} Moon${moons === 1 ? "" : "s"}`);
+      if (days) parts.push(`${days} day${days === 1 ? "" : "s"}`);
+      return parts.length ? parts.join(" and ") : "no distance at all";
+    };
 
     function endHunt(won) {
       if (!huntTarget) return;
       const target = huntTarget;
+      const fromPd = huntFromPd;
       huntTarget = null;
+      huntFromPd = null;
       huntBtn.textContent = "Play again";
       if (won) {
-        huntStatus.textContent = `You found it — Moon ${target.moon} · Day ${target.day}. The Sphere itself says so.`;
-        stageSay(`You found it — Moon ${target.moon} · Day ${target.day}. The Sphere itself says so.`, 9000);
+        const face = dayFace(target);
+        // The close names the day whole, from the light seat,
+        // and the found day is witnessed: the play log entry
+        // carries the day's name and the day it was found from
+        // (§6.2). The found day stands selected on the
+        // instrument, grown by the selected-day law — its bloom.
+        const close = `You found it — ${face.phrase}. Pattern day ${target.patternDay} of 364, witnessed${fromPd ? ` — found from Pattern day ${fromPd}` : ""}. The Sphere itself says so.`;
+        huntStatus.textContent = close;
+        stageSay(close, 12000);
         window.SphereSpark?.soundMotif?.("day");
-        window.SphereSpark?.logPlay?.("hunt", { target: { moon: target.moon, day: target.day, patternDay: target.patternDay } });
+        window.SphereSpark?.logPlay?.("hunt", {
+          target: { moon: target.moon, day: target.day, patternDay: target.patternDay },
+          name: face.arch,
+          moonName: face.moonName,
+          foundFrom: fromPd ? { patternDay: fromPd } : null
+        });
         void finishQuest("hunt", { patternDay: target.patternDay, targetMoon: target.moon, targetDay: target.day });
         noteRecord();
       }
@@ -472,9 +533,25 @@
       questTarget = null;
       if (!drawn) { huntStatus.textContent = "The calendar is still waking up — try again in a moment."; return; }
       huntTarget = drawn;
+      const shownNow = shownCoordinate();
+      huntFromPd = shownNow ? Number(shownNow.dayOfPatternYear) || null : null;
       lastHuntStanding = null;
-      huntStatus.textContent = `Find this day: Moon ${drawn.moon} · Day ${drawn.day}. Spin the Sphere, tap a moon and a day, or use Choose a day — as you move, the Sphere tells you which day you are standing on.`;
-      stageSay(`Find this day: Moon ${drawn.moon} · Day ${drawn.day}. Spin the Sphere until you are standing on it.`);
+      const face = dayFace(drawn);
+      // The glimpse (§6.2): the target's Moon label pulses once
+      // at the rim — a furniture class on the label, struck by
+      // the symbol sheet; the instrument itself does not move.
+      let glimpsed = false;
+      for (const label of document.querySelectorAll(".sphere-moon-label")) {
+        if ((label.textContent || "").trim().startsWith(`Moon ${drawn.moon} `) || (label.textContent || "").trim() === `Moon ${drawn.moon}`) {
+          label.classList.add("sphere-symbols-glimpse");
+          window.setTimeout(() => label.classList.remove("sphere-symbols-glimpse"), 1600);
+          glimpsed = true;
+          break;
+        }
+      }
+      const ask = `Find ${face.phrase}.${glimpsed ? " You saw its Moon flash once. Find it again." : ""} Spin the Sphere, tap a moon and a day, or use Choose a day — as you move, the Sphere tells you how far you stand from it.`;
+      huntStatus.textContent = ask;
+      stageSay(ask);
       $(".sphere-wrapper")?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
     });
 
@@ -492,7 +569,15 @@
         lastHuntStanding = pd;
         const m = Math.floor((pd - 1) / 28) + 1;
         const d = ((pd - 1) % 28) + 1;
-        const line = `You are standing on Moon ${m} · Day ${d} — not the day yet. The day you want is Moon ${huntTarget.moon} · Day ${huntTarget.day}.`;
+        // The standing line speaks distance, in the year's own
+        // terms (§6.2) — the keeper learns the year's geography
+        // by feel, not by matching coordinates off a readout.
+        let diff = huntTarget.patternDay - pd;
+        if (diff > 182) diff -= 364;
+        if (diff < -182) diff += 364;
+        const line = diff === 0
+          ? `You are standing on Moon ${m} · Day ${d}.`
+          : `You are standing on Moon ${m} · Day ${d} — the day you want is ${distanceText(diff)} ${diff > 0 ? "ahead of you" : "behind you"}.`;
         huntStatus.textContent = line;
         stageSay(line);
       }
@@ -508,6 +593,37 @@
     let echoSequence = [];
     let echoStep = 0;
     let echoPads = [];
+    let echoMissUsed = false;
+    const ORDINALS = ["first", "second", "third", "fourth"];
+
+    // Whose voice this is (§6.3: the game names it, every time).
+    // Read from the same record read buildEcho already makes.
+    function sparkName() {
+      try {
+        const Core = window.SparkCompanion;
+        const raw = window.localStorage.getItem(Core.STORAGE_KEY);
+        const record = raw ? JSON.parse(raw) : null;
+        const companion = record ? Core.generate(record.seed) : null;
+        return companion ? Core.displayName(record, companion) : null;
+      } catch { return null; }
+    }
+
+    // Sound a stretch of the motif, lighting room and stage
+    // stones as each note sounds — the replay the miss teaches
+    // by (§6.3) and the kind ending both ride this one road.
+    function playEchoNotes(indices, done) {
+      const Spark = window.SphereSpark;
+      indices.forEach((padIndex, k) => {
+        window.setTimeout(() => {
+          Spark?.soundNote(echoPads[padIndex].note, 0.34);
+          const b = padsEl.children[padIndex];
+          if (b) { b.classList.add("sphere-play-pad-lit"); window.setTimeout(() => b.classList.remove("sphere-play-pad-lit"), 260); }
+          const sb = stagePads.children[padIndex];
+          if (sb) { sb.classList.add("sphere-play-pad-lit"); window.setTimeout(() => sb.classList.remove("sphere-play-pad-lit"), 260); }
+          if (k === indices.length - 1 && done) window.setTimeout(done, 420);
+        }, 420 * (k + 1));
+      });
+    }
 
     function buildEcho() {
       const Core = window.SparkCompanion;
@@ -542,23 +658,53 @@
             if (echoSequence[echoStep] === i) {
               echoStep += 1;
               if (echoStep >= echoSequence.length) {
-                echoStatus.textContent = "That is the motif, note for note. Your Spark heard itself in you.";
-                stageSay("That is the motif, note for note. Your Spark heard itself in you.", 9000);
+                const held = echoSequence.length;
+                const name = sparkName();
+                // The close names the holding, not a score (§6.3).
+                const close = `You held all ${held} notes of ${name ? `${name}'s` : "your Spark's"} motif.`;
+                echoStatus.textContent = close;
+                stageSay(close, 9000);
                 stageEchoPads(false);
                 Spark.soundMotif("day");
-                Spark.logPlay("echo", { notes: echoSequence.length });
-                void finishQuest("echo", { notes: echoSequence.length });
+                Spark.logPlay("echo", { notes: held });
+                void finishQuest("echo", { notes: held });
                 echoSequence = [];
                 echoBtn.textContent = "Play again";
                 noteRecord();
               } else {
                 echoStatus.textContent = `Good — ${echoStep} of ${echoSequence.length}. Keep going.`;
               }
+            } else if (!echoMissUsed) {
+              // Failure teaches (§6.3): the round does not die.
+              // The motif replays only as far as the missed note,
+              // the place is named in the motif's own terms, and
+              // the keeper tries once more from the miss.
+              echoMissUsed = true;
+              const missedAt = echoStep;
+              const expected = echoSequence[missedAt];
+              const prev = missedAt > 0 ? echoSequence[missedAt - 1] : null;
+              const here = echoPads[expected]?.note || 0;
+              const before = prev != null ? echoPads[prev]?.note || 0 : null;
+              const place = before == null || here === before
+                ? "the same note again"
+                : here > before ? "the high one" : "the low one";
+              const line = `Not that stone — the ${ORDINALS[missedAt] || ""} note is ${place}. Hear the motif as far as there, then try from that note.`;
+              echoStatus.textContent = line;
+              stageSay(line, 8000);
+              playEchoNotes(echoSequence.slice(0, missedAt + 1), () => {
+                echoStatus.textContent = `Now you — from the ${ORDINALS[missedAt] || ""} note.`;
+                stageSay(`Now you — from the ${ORDINALS[missedAt] || ""} note.`);
+              });
             } else {
-              echoStatus.textContent = "Not quite that note. Listen once more, then try again.";
-              stageSay("Not quite that note. Hear it again, then try.", 6000);
-              stageEchoPads(false);
+              // A second miss ends the round kindly, with the
+              // motif played whole — the keeper leaves having
+              // heard it, which is the teaching (§6.3).
+              const whole = echoSequence.slice();
+              const name = sparkName();
               echoSequence = [];
+              echoStatus.textContent = `That was the round — hear ${name ? `${name}'s` : "your Spark's"} motif whole once more. It will keep.`;
+              stageSay("That was the round — the motif whole once more. It will keep.", 8000);
+              playEchoNotes(whole, () => stageEchoPads(false));
               echoBtn.textContent = "Hear it again";
             }
           });
@@ -571,6 +717,15 @@
         const count = Math.max(2, Math.min(4, growth ? growth.maxNotes : 2));
         const steps = identity?.signatureSteps?.length ? identity.signatureSteps : [0, 2, 1, 3];
         echoBtn.dataset.sequence = JSON.stringify(steps.slice(0, count).map((s) => Math.abs(s) % echoPads.length));
+        // Growth, said aloud (§6.3): if the voice has grown a
+        // note since the keeper last played, the next round's
+        // asking line says so. A UI memory only — the count the
+        // keeper last heard, never a record field.
+        try {
+          const lastHeard = Number(window.localStorage.getItem("sphere-echo-last-count-v1") || 0);
+          echoBtn.dataset.grownNote = lastHeard && count > lastHeard ? "1" : "";
+          echoBtn.dataset.noteCount = String(count);
+        } catch { /* no memory: the round simply starts */ }
       } catch { /* the pads stand silent rather than wrong */ }
     }
 
@@ -581,76 +736,132 @@
       if (!seq.length) { echoStatus.textContent = "Your Spark is still finding its voice for this game."; return; }
       echoSequence = seq;
       echoStep = 0;
-      echoStatus.textContent = "Listen…";
+      echoMissUsed = false;
+      const name = sparkName();
+      const grown = echoBtn.dataset.grownNote === "1";
+      try {
+        if (echoBtn.dataset.noteCount) window.localStorage.setItem("sphere-echo-last-count-v1", echoBtn.dataset.noteCount);
+        echoBtn.dataset.grownNote = "";
+      } catch { /* the round stands either way */ }
+      // The ask names whose voice it is, every time (§6.3).
+      const ask = `${grown ? "My voice has grown — the motif has a new note. " : ""}Hear ${name ? `${name}'s` : "your Spark's"} motif — tap it back. Listen…`;
+      echoStatus.textContent = ask;
       stageEchoPads(true);
-      stageSay("Listen…");
-      seq.forEach((padIndex, i) => {
-        window.setTimeout(() => {
-          Spark?.soundNote(echoPads[padIndex].note, 0.34);
-          const b = padsEl.children[padIndex];
-          if (b) { b.classList.add("sphere-play-pad-lit"); window.setTimeout(() => b.classList.remove("sphere-play-pad-lit"), 260); }
-          const sb = stagePads.children[padIndex];
-          if (sb) { sb.classList.add("sphere-play-pad-lit"); window.setTimeout(() => sb.classList.remove("sphere-play-pad-lit"), 260); }
-          if (i === seq.length - 1) window.setTimeout(() => { echoStatus.textContent = "Now you — tap the same notes back."; stageSay("Now you — tap the same notes back."); }, 420);
-        }, 420 * (i + 1));
+      stageSay(ask);
+      playEchoNotes(seq, () => {
+        echoStatus.textContent = "Now you — tap the same notes back.";
+        stageSay("Now you — tap the same notes back.");
       });
     });
     buildEcho();
 
-    /* ── Catch the turning ────────────────────────────────────── */
+    /* ── Catch the turning ──────────────────────────────────────
+     * Redesigned (Dec 6, 2026, §6.4): witnessing, not reflexes.
+     * The one-minute race is gone. When the watch is armed, the
+     * symbol layer stands a gate mark on the stage (it reads
+     * data-turning-armed off this bar); when the light turns,
+     * the gate stands open for the new daypart's FIRST HOUR and
+     * any tap on it in that hour witnesses the turning. There
+     * is no failure state: an unwitnessed turning records
+     * nothing and takes nothing, and the old failure line is
+     * struck — nothing here speaks it. */
     const turnStatus = section.querySelector("[data-play-turning] .sphere-play-status");
     const armBtn = section.querySelector("[data-play-turning-arm]");
     const catchBtn = section.querySelector("[data-play-turning-catch]");
     let armedBand = null;
-    let catchDeadline = 0;
+    let catchOpenUntil = 0;
+    let turnSpoke = false;
 
     const bandOf = () => window.SphereSparkCore?.daypartForHour ? window.SphereSparkCore.daypartForHour(new Date().getHours()) : null;
+    const TURN_HOURS = [5, 10, 17, 21];
     const nextTurnText = () => {
       const h = new Date().getHours();
-      const next = [5, 10, 17, 21, 29].find((x) => x > h) || 29;
+      const next = [...TURN_HOURS, 29].find((x) => x > h) || 29;
       const label = next === 29 ? "5 in the morning" : next === 5 ? "5 in the morning" : next === 10 ? "10 in the morning" : next === 17 ? "5 in the evening" : "9 in the evening";
       return label;
+    };
+    const minutesToNextTurn = () => {
+      const now = new Date();
+      for (const h of [...TURN_HOURS, 29]) {
+        const at = new Date(now);
+        at.setHours(h % 24, 0, 0, 0);
+        if (h === 29) at.setDate(at.getDate() + 1);
+        if (at > now) return Math.round((at - now) / 60000);
+      }
+      return null;
     };
 
     armBtn.addEventListener("click", () => {
       armedBand = bandOf();
       if (!armedBand) { turnStatus.textContent = "The day's clock is still waking up — try again in a moment."; return; }
       armBtn.disabled = true;
-      turnStatus.textContent = `Armed. The light is ${armedBand} now; it next turns at ${nextTurnText()}. Stay on the page, and catch it when it turns.`;
-      stageSay(`Armed. The light is ${armedBand} now; it next turns at ${nextTurnText()}.`);
+      turnSpoke = false;
+      stageBar.dataset.turningArmed = "1";
+      delete stageBar.dataset.turningOpen;
+      // Arming is honest about its bounds (§6.4): the watch
+      // lives on this page while it stands open.
+      turnStatus.textContent = `Armed. The light is ${armedBand} now; it next turns at ${nextTurnText()}. The watch lives on this page while it stands open — a gate will stand on the stage at the turning, and its first hour is yours.`;
+      stageSay(`Armed. The light is ${armedBand} now; it next turns at ${nextTurnText()}. The watch lives on this page while it stands open.`);
     });
 
     window.setInterval(() => {
+      // The hour ran out unwitnessed: the gate folds quietly.
+      // Nothing is recorded, nothing is taken (§6.4).
+      if (catchOpenUntil && Date.now() > catchOpenUntil && !catchBtn.hidden) {
+        catchBtn.hidden = true;
+        if (stageCatch) stageCatch.hidden = true;
+        catchOpenUntil = 0;
+        delete stageBar.dataset.turningOpen;
+        turnStatus.textContent = `That turning went unwitnessed, and nothing is taken. The light next turns at ${nextTurnText()} — arm the watch if you want it.`;
+        stageSay("That turning went unwitnessed, and nothing is taken.", 6000);
+        return;
+      }
       if (!armedBand) return;
       const now = bandOf();
       if (now && now !== armedBand) {
         armedBand = null;
-        catchDeadline = Date.now() + 60000;
+        delete stageBar.dataset.turningArmed;
+        // The gate stands open for the rest of the turning
+        // hour — the new daypart's first hour (§6.4).
+        const t = new Date();
+        catchOpenUntil = t.getTime() + (60 - t.getMinutes()) * 60000 - t.getSeconds() * 1000 - t.getMilliseconds();
         catchBtn.hidden = false;
         if (stageCatch) stageCatch.hidden = false;
+        stageBar.dataset.turningOpen = now;
         armBtn.disabled = false;
         armBtn.textContent = "Arm again";
-        turnStatus.textContent = `The light just turned to ${now} — catch it! You have a minute.`;
-        stageSay(`The light just turned to ${now} — catch it! You have a minute.`);
+        turnStatus.textContent = `The light just turned to ${now}. The gate stands open for its first hour — witness it when you are ready. There is no hurry inside the hour.`;
+        stageSay(`The light just turned to ${now}. The gate stands open for its first hour — witness it when you are ready.`, 9000);
         window.SphereSpark?.soundMotif?.("moment");
+        return;
       }
-      if (catchDeadline && Date.now() > catchDeadline && !catchBtn.hidden) {
-        catchBtn.hidden = true;
-        if (stageCatch) stageCatch.hidden = true;
-        catchDeadline = 0;
-        turnStatus.textContent = "The turning slipped past uncaught — it will come again. Arm it and wait with the Sphere.";
-        stageSay("The turning slipped past uncaught — it will come again.", 6000);
+      // As the hour nears, the Spark speaks once (§6.4).
+      if (!turnSpoke) {
+        const mins = minutesToNextTurn();
+        if (mins != null && mins <= 10) {
+          turnSpoke = true;
+          stageSay(`The light turns at ${nextTurnText()}. Stay with me.`, 8000);
+        }
       }
     }, 5000);
 
     catchBtn.addEventListener("click", () => {
-      if (!catchDeadline || Date.now() > catchDeadline) return;
+      if (!catchOpenUntil || Date.now() > catchOpenUntil) return;
       catchBtn.hidden = true;
       if (stageCatch) stageCatch.hidden = true;
-      catchDeadline = 0;
+      catchOpenUntil = 0;
+      delete stageBar.dataset.turningOpen;
       const band = bandOf();
-      turnStatus.textContent = `Caught — the light turned to ${band}, and you were here for it. It stands in your record.`;
-      stageSay(`Caught — the light turned to ${band}, and you were here for it.`, 9000);
+      // The close speaks in the day's own terms (§6.4), and the
+      // witnessed turning is written to the record as before —
+      // the same play log, the same shape.
+      const shown = shownCoordinate();
+      const pd = shown ? Number(shown.dayOfPatternYear) : null;
+      const dayName = pd >= 1 && pd <= 364
+        ? `Moon ${Math.floor((pd - 1) / 28) + 1} · Day ${((pd - 1) % 28) + 1}`
+        : null;
+      turnStatus.textContent = `You witnessed the turning into ${band}${dayName ? `, ${dayName}` : ""}. It stands in your record.`;
+      stageSay(`You witnessed the turning into ${band}${dayName ? `, ${dayName}` : ""}.`, 9000);
       window.SphereSpark?.soundMotif?.("day");
       window.SphereSpark?.logPlay?.("turning", { band });
       void finishQuest("turning", { band });

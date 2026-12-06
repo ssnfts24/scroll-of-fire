@@ -77,7 +77,7 @@ test("every game says what it is, how to play, and what it teaches (Nov 22, 2026
   ]) {
     assert.ok(play.includes(line), `the room speaks plainly: ${line}`);
   }
-  for (const hint of ["I name a day — move the Sphere until you stand on it", "Hear your Spark's notes — tap them back in order", "Arm it — catch the light as it turns"]) {
+  for (const hint of ["I name a day — move the Sphere until you stand on it", "Hear your Spark's notes — tap them back in order", "Arm it — witness the light as it turns"]) {
     assert.ok(play.includes(hint), `the stage door explains itself: ${hint}`);
   }
   assert.ok(play.includes("You are standing on Moon"), "the hunt tells the keeper where the search stands");

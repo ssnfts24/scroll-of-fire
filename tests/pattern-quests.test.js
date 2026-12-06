@@ -217,7 +217,7 @@ test("the Sphere page loads the quest frame before the play room, and the room s
   assert.ok(play.includes("finishQuest(\"hunt\""), "the hunt's finish feeds the frame");
   assert.ok(play.includes("finishQuest(\"echo\""), "the echo's finish feeds the frame");
   assert.ok(play.includes("finishQuest(\"turning\""), "the turning's catch feeds the frame");
-  assert.ok(play.includes("not caught is not recorded"), "the attention frame's law is on its face");
+  assert.ok(play.includes("not witnessed is not recorded"), "the witnessing law is on its face (the symbol build, Dec 6, 2026: witnessing, not reflexes — §6.4)");
   assert.ok(play.includes("data-quest-panel"), "the quest panel stands in the room");
   assert.ok(play.includes("data-quest-cards"), "the answer-card shelf stands in the room");
 });
