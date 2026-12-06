@@ -114,11 +114,37 @@ export const SHOP_ITEMS = {
     priceCents: 999,
     delivery: "email-download",
   },
+  /* The year now running, at half price (Dec 6, 2026,
+   * Aaron's word): Pattern Year 1, April 17, 2026 to
+   * April 16, 2027, the same Edition 4 build, the same
+   * delivery road, at a clean $5. */
+  "pattern-calendar-2026-2027": {
+    shelf: "The Pattern Calendar 2026–2027 — A Printable Year of Thirteen Moons (PDF)",
+    shelfPriceWords: "$5.00 USD",
+    priceCents: 500,
+    delivery: "email-download",
+  },
 };
 
-/** The one delivered item's id, named once here and
+/** The first delivered item's id, named once here and
  *  read by the function face and the download seat. */
 export const CALENDAR_ITEM_ID = "pattern-calendar-2027-2028";
+
+/** The delivered calendars, whole: an item is a
+ *  calendar exactly when its shelf record carries the
+ *  email-download delivery — the record decides, so a
+ *  future year joins the road by its record alone. */
+export function isCalendarItem(item) {
+  return typeof item === "string"
+    && !!(SHOP_ITEMS[item] && SHOP_ITEMS[item].delivery === "email-download");
+}
+
+/** Each calendar's short name, the name its delivery
+ *  letter carries ("Your Pattern Calendar …"). */
+export const CALENDAR_TITLES = {
+  "pattern-calendar-2027-2028": "Pattern Calendar 2027–2028",
+  "pattern-calendar-2026-2027": "Pattern Calendar 2026–2027",
+};
 
 const present = (env, name) =>
   typeof env[name] === "string" && env[name].length > 0;
@@ -189,7 +215,7 @@ export function buildShopSessionForm({ item, successUrl, cancelUrl, giftRecipien
   const gift = typeof giftRecipient === "string"
     ? giftRecipient.trim().toLowerCase() : "";
   if (gift) {
-    if (item !== CALENDAR_ITEM_ID) {
+    if (!isCalendarItem(item)) {
       return { ok: false, reason: "gift-only-for-the-calendar",
         words: "A gift address can only ride with the Pattern " +
           "Calendar — it is the shelf's delivered piece. " +
@@ -426,13 +452,13 @@ function tokenSignature(secret, body) {
  *  order. Fails closed: with the shop's secret unset
  *  there is nothing honest to sign with, and no
  *  token is made. */
-export function createCalendarDownloadToken(env, { email, sessionId }) {
+export function createCalendarDownloadToken(env, { email, sessionId, item }) {
   const secret = env[SHOP_ENV.webhookSecret];
   if (typeof secret !== "string" || secret.length === 0) {
     return { ok: false, reason: "download-signing-not-set" };
   }
   const payload = {
-    v: 1, item: CALENDAR_ITEM_ID,
+    v: 1, item: item || CALENDAR_ITEM_ID,
     email: String(email || "").trim().toLowerCase(),
     sid: String(sessionId || ""),
   };
@@ -467,7 +493,7 @@ export function verifyCalendarDownloadToken(env, token) {
   try {
     payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
   } catch { payload = null; }
-  if (!payload || payload.v !== 1 || payload.item !== CALENDAR_ITEM_ID
+  if (!payload || payload.v !== 1 || !isCalendarItem(payload.item)
       || typeof payload.email !== "string" || !EMAIL_SHAPE.test(payload.email)
       || typeof payload.sid !== "string" || payload.sid.length === 0) {
     return { ok: false, reason: "token-refused" };
@@ -496,7 +522,7 @@ export function buildCalendarDownloadLink({ siteOrigin, token }) {
  * a named result — the order stands recorded either
  * way; delivery owed is reported, never hidden.
  */
-export async function deliverCalendarDownload({ env, transport, email, link, giftFrom }) {
+export async function deliverCalendarDownload({ env, transport, email, link, giftFrom, calendarTitle }) {
   const webhook = env[MAILER_ENV.webhook];
   if (typeof webhook !== "string" || webhook.length === 0) {
     return { ok: false, delivery: "owed", reason: "no-mailer" };
@@ -514,6 +540,7 @@ export async function deliverCalendarDownload({ env, transport, email, link, gif
       body: JSON.stringify({
         email, link, purpose: "codex-calendar-delivery",
         ...(giftFrom ? { giftFrom } : {}),
+        ...(calendarTitle ? { calendarTitle } : {}),
       }),
     });
   } catch {
@@ -537,7 +564,7 @@ export async function deliverCalendarDownload({ env, transport, email, link, gif
 export async function deliverCalendarForOrder({
   env, transport, event, order, already, siteOrigin,
 }) {
-  if (!order || order.item !== CALENDAR_ITEM_ID) {
+  if (!order || !isCalendarItem(order.item)) {
     return { ok: true, delivery: "not-owed" };
   }
   if (already) return { ok: true, delivery: "already-standing" };
@@ -556,7 +583,7 @@ export async function deliverCalendarForOrder({
     ? order.giftRecipient : null;
   const email = gift || buyer;
   const minted = createCalendarDownloadToken(env, {
-    email, sessionId: order.sessionId,
+    email, sessionId: order.sessionId, item: order.item,
   });
   if (!minted.ok) {
     return { ok: false, delivery: "owed", reason: minted.reason };
@@ -567,6 +594,7 @@ export async function deliverCalendarForOrder({
   return deliverCalendarDownload({
     env, transport, email, link,
     ...(gift ? { giftFrom: buyer } : {}),
+    calendarTitle: CALENDAR_TITLES[order.item],
   });
 }
 
@@ -633,9 +661,9 @@ export async function readMyShopOrders(store, {
       currency: typeof order.currency === "string" ? order.currency : "",
       sessionId: order.sessionId,
     };
-    if (row.item === CALENDAR_ITEM_ID) {
+    if (isCalendarItem(row.item)) {
       const minted = createCalendarDownloadToken(env || {}, {
-        email, sessionId: order.sessionId,
+        email, sessionId: order.sessionId, item: row.item,
       });
       if (minted.ok) {
         row.downloadUrl = buildCalendarDownloadLink({

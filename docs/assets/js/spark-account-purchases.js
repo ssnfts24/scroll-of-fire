@@ -39,12 +39,15 @@
    * SHOP_ITEMS names — the calendar is the delivered
    * piece; the two bands are the forge pieces. */
   var CALENDAR_ITEM_ID = "pattern-calendar-2027-2028";
+  var CALENDAR_ITEM_IDS = {
+    "pattern-calendar-2027-2028": 1, "pattern-calendar-2026-2027": 1,
+  };
   var BAND_ITEM_IDS = { "tensor-band": 1, "tensor-band-pair": 1 };
   var MONTHS = ["January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"];
 
   function shopKind(item) {
-    if (item === CALENDAR_ITEM_ID) return "calendar";
+    if (CALENDAR_ITEM_IDS[item]) return "calendar";
     if (BAND_ITEM_IDS[item]) return "band";
     return "shop";
   }
@@ -225,7 +228,7 @@
   }
 
   return {
-    CALENDAR_ITEM_ID, BAND_ITEM_IDS, shopKind, dateWords,
+    CALENDAR_ITEM_ID, CALENDAR_ITEM_IDS, BAND_ITEM_IDS, shopKind, dateWords,
     purchaseRows, keeperSession, keeperEmail, keeperPassport,
     loadOrders, load,
   };
