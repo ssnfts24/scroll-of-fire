@@ -720,11 +720,11 @@
    * the site's own same-origin modules; the earning path itself
    * makes no network calls and reports nothing anywhere. */
   const STACK = [
-    ["CodexLifeAtlasSchema", "assets/js/life-atlas/life-atlas-schema.js"],
-    ["CodexLifeAtlasRepository", "assets/js/life-atlas/life-atlas-repository.js"],
-    ["CodexLifeAtlasIndexedDb", "assets/js/life-atlas/life-atlas-indexeddb.js"],
-    ["CodexLifeAtlasRuntime", "assets/js/life-atlas/life-atlas-runtime.js"],
-    ["CodexRecordHelpers", "assets/js/life-atlas/record-helpers.js"]
+    ["CodexLifeAtlasSchema", "life-atlas/life-atlas-schema.js"],
+    ["CodexLifeAtlasRepository", "life-atlas/life-atlas-repository.js"],
+    ["CodexLifeAtlasIndexedDb", "life-atlas/life-atlas-indexeddb.js"],
+    ["CodexLifeAtlasRuntime", "life-atlas/life-atlas-runtime.js"],
+    ["CodexRecordHelpers", "life-atlas/record-helpers.js"]
   ];
 
   function moduleBase() {

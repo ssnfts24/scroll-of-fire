@@ -456,6 +456,7 @@
     });
   }
   moreButton.addEventListener("click", async () => {
+    if (!current) return;
     const previous = state.shown;
     const next = Math.min(current.results.length, state.shown + PAGE_SIZE);
     const id = current.id;

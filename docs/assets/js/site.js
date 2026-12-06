@@ -499,8 +499,13 @@
       navigator.clipboard &&
       window.isSecureContext
     ) {
-      await navigator.clipboard.writeText(value);
-      return;
+      try {
+        await navigator.clipboard.writeText(value);
+        return;
+      } catch {
+        /* A refused clipboard write falls through to the manual
+           fallback below instead of escaping as an error. */
+      }
     }
 
     const textarea = document.createElement("textarea");

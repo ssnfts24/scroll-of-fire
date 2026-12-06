@@ -213,17 +213,17 @@ window.MoonTZ = (function(){
   const $ = (s, r=document)=>r.querySelector(s);
 
   // DOM
-  const y=$("#yr"), tzLab=$("#tzLabel"), dateLab=$("#dateLabel");
+  const y=$("#yr")||$("#year"), tzLab=$("#tzLabel"), dateLab=$("#dateLabel");
   const go=$("#go"), pauseBtn=$("#pause"), resetBtn=$("#reset"), stopBtn=$("#stop");
   const fg=$("#fg"), phase=$("#phase"), count=$("#count");
   const car=$("#car"), line=$("#line"), wit=$("#wit");
   const toLedger=$("#toLedger"), btnCopy=$("#copy"), btnClear=$("#clear");
 
-  // Year & labels
-  y.textContent = String(new Date().getFullYear());
+  // Year & labels (a page without a label span must never lose the tool over it)
+  if (y) y.textContent = String(new Date().getFullYear());
   function paintLabels(){
-    tzLab.textContent = MoonTZ.getTZ();
-    dateLab.textContent = MoonTZ.isoDateWall();
+    if (tzLab) tzLab.textContent = MoonTZ.getTZ();
+    if (dateLab) dateLab.textContent = MoonTZ.isoDateWall();
   }
   paintLabels();
 
