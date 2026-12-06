@@ -23,7 +23,11 @@
   <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-shop-1200x630.jpg">
 
   <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
-  <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/pay/pay-app-icon-180.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Codex Pay">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
 
   <link rel="stylesheet" href="assets/css/codex.css?v=2026-06-04">
   <link rel="stylesheet" href="assets/css/navigation.css">
@@ -64,6 +68,17 @@
     .pay-dl .pay-dl-price { font-weight: 700; color: #ffc28f; }
     .pay-notes { font-size: 0.94rem; line-height: 1.65; color: var(--muted, #9aa4be); }
     .pay-notes li { margin-bottom: 0.6rem; }
+    .pay-app-note { border: 1px solid rgba(217,169,79,0.45); border-radius: 12px; padding: 0.9rem 1.1rem; line-height: 1.6; color: var(--muted, #9aa4be); background: rgba(255,194,143,0.06); }
+    .pay-app-note strong { color: var(--ink, #eae7df); }
+    .pay-photo { margin: 0 0 1.1rem; }
+    .pay-photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(217,169,79,0.35); }
+    .pay-photo-card img { width: auto; max-width: 300px; max-height: 430px; margin: 0 auto; }
+    .pay-photo figcaption { margin-top: 0.45rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted, #9aa4be); text-align: center; }
+    .pay-details { font-size: 0.97rem; }
+    .pay-secure { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.92rem; line-height: 1.55; color: var(--muted, #9aa4be); margin: 0.7rem 0 0; }
+    .pay-secure svg { flex: none; margin-top: 0.15rem; }
+    .pay-dest { font-size: 0.88rem; line-height: 1.55; color: var(--muted, #9aa4be); margin: 0.45rem 0 0; }
+    .pay-dest strong { color: var(--ink, #eae7df); }
   </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
@@ -112,6 +127,12 @@
       good changes hands at the table. Nothing here ships, and no
       road on this page asks for an address.
     </p>
+    <p class="pay-app-note">
+      <strong>Keep this page on your phone like an app:</strong>
+      open your browser&rsquo;s menu and tap Add to Home screen.
+      The gold wheel lands on your home screen, and this page opens
+      full screen from it, ready at the table.
+    </p>
     <p>
       Every amount on this page is set before you tap. The card road
       opens Stripe&rsquo;s own checkout. The Venmo and Cash App roads
@@ -133,8 +154,16 @@
         <figcaption>Cash App, any amount</figcaption>
       </figure>
     </div>
+    <p class="pay-dest">
+      These two codes open only Venmo at venmo.com and Cash App at
+      cash.app, nothing else.
+    </p>
 
     <section class="pay-good" aria-labelledby="pay-calendar-h">
+      <figure class="pay-photo">
+        <img src="assets/img/shop/calendar-preview/cover.png" alt="The Pattern Calendar's cover" width="1650" height="1275" loading="lazy" decoding="async">
+        <figcaption>The printed calendar&rsquo;s cover</figcaption>
+      </figure>
       <p class="eyebrow">Printed, wire bound</p>
       <h2 id="pay-calendar-h">The Pattern Calendar, in print</h2>
       <p class="pay-price">$25</p>
@@ -146,11 +175,38 @@
         and its civil date, and the Days Outside the Count at the
         year&rsquo;s end.
       </p>
+      <p class="pay-details">
+        What is inside: every Moon stands whole on its own page,
+        with its own picture. Every day cell carries its Pattern
+        Day number, its day of the Moon, and its civil date, the
+        Moon&rsquo;s phases on their true days, and ruled room to
+        write your own entries. The year&rsquo;s four crossings
+        stand on their days, the June Solstice, the September
+        Equinox, the December Solstice, and the March Equinox,
+        computed from the sun&rsquo;s path. The year closes with
+        the Day Out of Time and a Deep Time Day before the Year
+        Gate opens the next year on April 17, 2028, and a last
+        page, How This Year Works, explains the whole instrument
+        in plain words.
+      </p>
       <div class="pay-roads">
         <a class="pay-btn" href="https://buy.stripe.com/9B6aEYfioe2zgNE2eKdjO00" target="_blank" rel="noopener">Pay $25 by card</a>
         <a class="pay-btn" href="https://venmo.com/u/CodexOfReality?txn=pay&amp;amount=25&amp;note=The%20Pattern%20Calendar%20(print)" target="_blank" rel="noopener">Pay $25 with Venmo</a>
         <a class="pay-btn" href="https://cash.app/$CodexOfReality/25" target="_blank" rel="noopener">Pay $25 with Cash App</a>
       </div>
+      <p class="pay-secure">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#d9a94f" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#d9a94f" stroke-width="1.8"/><circle cx="12" cy="15" r="1.6" fill="#d9a94f"/></svg>
+        <span>Card payments are handled by Stripe on its secure
+        checkout. Your card number never touches this page.</span>
+      </p>
+      <p class="pay-dest">
+        Where each road goes: card to <strong>Stripe</strong> at
+        buy.stripe.com, Venmo to <strong>@CodexOfReality</strong>
+        at venmo.com, Cash App to <strong>$CodexOfReality</strong>
+        at cash.app. Check the name matches before you pay. The
+        codes below open only those same places, with the amount
+        filled in.
+      </p>
       <div class="pay-qrs">
         <figure class="pay-qr">
           <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-calendar-25.png" alt="Venmo QR code that opens a 25 dollar payment to CodexOfReality for the printed Pattern Calendar" width="980" height="980"></div>
@@ -174,19 +230,48 @@
     </section>
 
     <section class="pay-good" aria-labelledby="pay-deck-h">
+      <figure class="pay-photo pay-photo-card">
+        <img src="assets/img/pay/product-deck-moon-01.png" alt="Seed Flame, Moon 1 of 13, a printed card face of the Codex game deck: a gold crescent moon over a dark horizon" width="825" height="1125" loading="lazy" decoding="async">
+        <figcaption>Seed Flame, the first Moon card, as printed</figcaption>
+      </figure>
       <p class="eyebrow">The game cards</p>
       <h2 id="pay-deck-h">The Codex game deck</h2>
       <p class="pay-price">$24.99</p>
       <p>
-        The Codex of Reality card deck: the game cards of the Codex,
-        printed and boxed, the same cards the SPARK! game plays
-        with, made for hands and a table.
+        The First Edition deck: twenty-seven cards, printed and
+        boxed, poker size at 2.5 by 3.5 inches, made for hands and
+        a table. The thirteen Moons of the Pattern year, the eight
+        studied Words in their Hebrew letters, and the six Spark
+        Kinds.
+      </p>
+      <p class="pay-details">
+        The Moons run Seed Flame, Root Waters, Breath Gate, Stone
+        Witness, Living Word, Fire Trial, Crown Balance, Deep
+        Mirror, Return Path, Builder&rsquo;s Hand, Star
+        Remembrance, River of Signs, and Completion Seal. Each
+        card carries its art, its name, its essence, and its
+        resonance, in house gold on a deep ground, and every card
+        shares one back: the flame ringed by thirteen dots, one
+        for each Moon.
       </p>
       <div class="pay-roads">
         <a class="pay-btn" href="https://buy.stripe.com/bJe28s8U0bUrdBs2eKdjO01" target="_blank" rel="noopener">Pay $24.99 by card</a>
         <a class="pay-btn" href="https://venmo.com/u/CodexOfReality?txn=pay&amp;amount=24.99&amp;note=Codex%20game%20deck" target="_blank" rel="noopener">Pay $24.99 with Venmo</a>
         <a class="pay-btn" href="https://cash.app/$CodexOfReality/24.99" target="_blank" rel="noopener">Pay $24.99 with Cash App</a>
       </div>
+      <p class="pay-secure">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#d9a94f" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#d9a94f" stroke-width="1.8"/><circle cx="12" cy="15" r="1.6" fill="#d9a94f"/></svg>
+        <span>Card payments are handled by Stripe on its secure
+        checkout. Your card number never touches this page.</span>
+      </p>
+      <p class="pay-dest">
+        Where each road goes: card to <strong>Stripe</strong> at
+        buy.stripe.com, Venmo to <strong>@CodexOfReality</strong>
+        at venmo.com, Cash App to <strong>$CodexOfReality</strong>
+        at cash.app. Check the name matches before you pay. The
+        codes below open only those same places, with the amount
+        filled in.
+      </p>
       <div class="pay-qrs">
         <figure class="pay-qr">
           <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-deck-2499.png" alt="Venmo QR code that opens a 24 dollar and 99 cent payment to CodexOfReality for the Codex game deck" width="740" height="740"></div>
@@ -210,19 +295,44 @@
     </section>
 
     <section class="pay-good" aria-labelledby="pay-tarot-h">
+      <figure class="pay-photo pay-photo-card">
+        <img src="assets/img/pay/product-tarot-hearth.png" alt="The Hearth, the center card of the Codex tarot deck: a gold flame ringed by thirteen dots on black" width="825" height="1425" loading="lazy" decoding="async">
+        <figcaption>The Hearth, the deck&rsquo;s center card, as printed</figcaption>
+      </figure>
       <p class="eyebrow">The tarot</p>
       <h2 id="pay-tarot-h">The Codex tarot deck</h2>
       <p class="pay-price">$39.99</p>
       <p>
-        The Codex of Reality tarot deck: the tarot of the Codex,
-        printed and boxed, its cards drawn from the Scroll of
-        Fire&rsquo;s own imagery and order.
+        Sixty-nine cards, tarot size, printed and boxed. The deck
+        is built on the Living Equation: five families, Energy,
+        Information, Intention, Memory, and Flow, each running
+        through the thirteen Moons, with Consciousness, the Day
+        Out of Time, and Deep Time completing the count.
+      </p>
+      <p class="pay-details">
+        At the center stands the Hearth, placed, never drawn:
+        every reading gathers there. The card pictured above is
+        the Hearth itself, in the house gold on black that the
+        whole deck wears.
       </p>
       <div class="pay-roads">
         <a class="pay-btn" href="https://buy.stripe.com/3cIbJ20nu5w3fJA7z4djO02" target="_blank" rel="noopener">Pay $39.99 by card</a>
         <a class="pay-btn" href="https://venmo.com/u/CodexOfReality?txn=pay&amp;amount=39.99&amp;note=Codex%20tarot%20deck" target="_blank" rel="noopener">Pay $39.99 with Venmo</a>
         <a class="pay-btn" href="https://cash.app/$CodexOfReality/39.99" target="_blank" rel="noopener">Pay $39.99 with Cash App</a>
       </div>
+      <p class="pay-secure">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#d9a94f" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#d9a94f" stroke-width="1.8"/><circle cx="12" cy="15" r="1.6" fill="#d9a94f"/></svg>
+        <span>Card payments are handled by Stripe on its secure
+        checkout. Your card number never touches this page.</span>
+      </p>
+      <p class="pay-dest">
+        Where each road goes: card to <strong>Stripe</strong> at
+        buy.stripe.com, Venmo to <strong>@CodexOfReality</strong>
+        at venmo.com, Cash App to <strong>$CodexOfReality</strong>
+        at cash.app. Check the name matches before you pay. The
+        codes below open only those same places, with the amount
+        filled in.
+      </p>
       <div class="pay-qrs">
         <figure class="pay-qr">
           <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-tarot-3999.png" alt="Venmo QR code that opens a 39 dollar and 99 cent payment to CodexOfReality for the Codex tarot deck" width="740" height="740"></div>
@@ -268,6 +378,23 @@
       </p>
     </section>
 
+    <section class="pay-block" aria-labelledby="pay-seller-h">
+      <p class="eyebrow">Who you are paying</p>
+      <h2 id="pay-seller-h">Codex of Reality, by Aaron Paul Laird</h2>
+      <p>
+        This is the in-person payment page of the Codex of Reality,
+        the work of Aaron Paul Laird:
+        <a href="https://codexofreality.org">codexofreality.org</a>.
+        Questions about a payment go to the shop at
+        <a href="mailto:codexofrealityshop@gmail.com">codexofrealityshop@gmail.com</a>.
+      </p>
+      <p>
+        Every payment sends you a receipt. Stripe emails one for
+        card payments, and Venmo and Cash App keep yours in the
+        app, under the same names printed beside the buttons above.
+      </p>
+    </section>
+
     <section aria-labelledby="pay-notes-h">
       <h2 id="pay-notes-h">Notes</h2>
       <ol class="pay-notes">
@@ -277,6 +404,13 @@
         printed calendar in hand. This page is that road: every way
         to pay for the printed goods, on one page a phone can open
         at a table.</li>
+        <li><strong>This page as an app.</strong> The page rides
+        the Codex&rsquo;s one installed app as its Pay shortcut,
+        under the gold wheel, and a phone can also set it on the
+        home screen straight from this page, as the note at the
+        top of the page walks through. Either way it opens full
+        screen, with the goods, their pictures, and every road to
+        pay on one screen.</li>
         <li><strong>What comes next.</strong> The PayPal seat above
         is built and waiting for Aaron&rsquo;s PayPal.Me name; the
         moment it is set, the PayPal buttons and codes stand beside
