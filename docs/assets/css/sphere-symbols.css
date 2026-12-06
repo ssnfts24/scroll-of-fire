@@ -1,0 +1,489 @@
+/* The Sphere Symbol Set (Dec 6, 2026).
+ *
+ * The seats, the flash, the pops, and the cards of the symbol
+ * build (sphere-symbols-design-2026-12-06.md, §§1–5). One law
+ * shapes every rule here — the Solid Seat Rule (§2.4): no
+ * words ever stand directly on the rings, and no words ever
+ * stand under a marker's glow. Every panel is fully opaque:
+ * the dark seat (#17100a, gold hairline) for the instrument,
+ * the light seat (#f3e7d3, dark words #241708) for play —
+ * play speaks light; the instrument speaks dark (§2.5).
+ *
+ * The seat (§1): 44 px round, ground #17100a opaque, hairline
+ * #d8a45b at 55%, art 28 px. The chosen state inverts: the
+ * seat fills gold and the line turns dark; on filled seats
+ * Stream deepens to #2f7a6e (§11.1). */
+
+/* ── The layer and the seat ─────────────────────────────── */
+
+.sphere-symbols-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 27;
+  pointer-events: none;
+  /* A container, so the seats can answer the stage's own
+   * height (see the Planets' Roads seat below). The layer is
+   * stretched by its inset, never sized by its content, so
+   * size containment costs the layout nothing. */
+  container-type: size;
+}
+
+.sphere-symbols-seat {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  color: #f3e7d3;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sphere-symbols-seat[hidden] {
+  display: none;
+}
+
+.sphere-sym-art {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+.sphere-sym-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sphere-sym-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The filled state (§1): gold seat, dark line. The glyph's own
+ * presentation attributes are overridden only inside a filled
+ * seat, and only the line gold and Stream — hearts keep their
+ * hue, deepened where §11.1 names it. */
+.sphere-symbols-seat.is-lit,
+.sphere-symbols-pop-row.is-chosen {
+  background: #d8a45b;
+}
+.sphere-symbols-seat.is-lit .sphere-sym-art svg [stroke="#d8a45b"],
+.sphere-symbols-pop-row.is-chosen .sphere-sym-art svg [stroke="#d8a45b"] {
+  stroke: #241708;
+}
+.sphere-symbols-seat.is-lit .sphere-sym-art svg [stroke="#4fae9f"],
+.sphere-symbols-pop-row.is-chosen .sphere-sym-art svg [stroke="#4fae9f"] {
+  stroke: #2f7a6e;
+}
+.sphere-symbols-seat.is-lit .sphere-sym-art svg [fill="#e9ba6d"],
+.sphere-symbols-pop-row.is-chosen .sphere-sym-art svg [fill="#e9ba6d"] {
+  fill: #7a5518;
+}
+
+/* The seats' places (§§3, 5). */
+.sphere-symbols-film-seat { left: 0.6rem; top: 3.6rem; }
+.sphere-symbols-today-seat { right: 0.6rem; top: 42%; }
+.sphere-symbols-year-seat { right: 0.6rem; top: calc(42% + 3.4rem); }
+.sphere-symbols-moonroad-seat { left: 0.6rem; bottom: 0.6rem; }
+.sphere-symbols-planets-seat { right: 0.6rem; bottom: 4.4rem; }
+
+/* On a short stage the right column cannot hold the pair and
+ * the Planets' Roads seat both (they would stand on each
+ * other — measured on the 267 px phone band). There the
+ * Planets' Roads mark takes the left edge, under the film
+ * mark, clear of the Moon's Road seat below it. On a tall
+ * stage its named seat stands: the right side, above the
+ * Hearth (§3.10). */
+@container (max-height: 340px) {
+  .sphere-symbols-planets-seat {
+    right: auto;
+    left: 0.6rem;
+    bottom: auto;
+    top: 7.4rem;
+  }
+}
+.sphere-symbols-gate-seat {
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0.6rem;
+}
+
+/* The quest mark stands in the play bar, beside Games (§3.11)
+ * — in the bar's own column, not on the layer. */
+.sphere-play-bar .sphere-symbols-quest-seat {
+  position: static;
+  transform: none;
+}
+
+/* ── The name flash (§2.1) ──────────────────────────────── */
+
+.sphere-symbols-flash {
+  position: absolute;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  color: #f3e7d3;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 1;
+  transition: opacity 200ms ease;
+}
+
+.sphere-symbols-flash[hidden] { display: none; }
+.sphere-symbols-flash.is-fading { opacity: 0; }
+
+/* ── The options pop (§2.2) — dark seat ─────────────────── */
+
+.sphere-symbols-pop {
+  position: absolute;
+  min-width: 11.5rem;
+  padding: 0.4rem;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  pointer-events: auto;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sphere-symbols-pop[hidden] { display: none; }
+
+.sphere-symbols-pop-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.3rem 0.7rem 0.3rem 0.45rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #f3e7d3;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: left;
+}
+
+.sphere-symbols-pop-row.is-chosen {
+  color: #241708;
+  font-weight: 600;
+}
+
+/* ── The description card (§2.3) — dark seat ────────────── */
+
+.sphere-symbols-card {
+  position: absolute;
+  width: min(19rem, 86vw);
+  padding: 0.85rem 2.4rem 0.85rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  color: #f3e7d3;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+.sphere-symbols-card[hidden] { display: none; }
+
+.sphere-symbols-card-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.sphere-symbols-card-body {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.sphere-symbols-card-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+
+.sphere-symbols-card-actions:empty { margin-top: 0; }
+
+.sphere-symbols-card-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.3rem 0.75rem 0.3rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: transparent;
+  color: #f3e7d3;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sphere-symbols-card-act .sphere-sym-art { width: 24px; height: 24px; }
+
+.sphere-symbols-card-close {
+  position: absolute;
+  top: 0.3rem;
+  right: 0.3rem;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sphere-symbols-card-close .sphere-sym-art { width: 18px; height: 18px; }
+
+/* ── The film panel (§3.13): a solid seated panel over the
+ * stage; the foot seat on the page stands untouched. */
+
+.sphere-symbols-film {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(560px, 94%);
+  padding: 0.85rem 0.95rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  color: #f3e7d3;
+  pointer-events: auto;
+  z-index: 7;
+}
+
+.sphere-symbols-film[hidden] { display: none; }
+
+.sphere-symbols-film .sphere-symbols-card-title { margin-bottom: 0.55rem; }
+
+.sphere-symbols-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* ── The dressed standing controls ──────────────────────── */
+
+/* Play / Pause: the symbol seat (§3.1). The two faces are
+ * parted by color outright (§11.1) — Sunroad point against
+ * Stream bead — so the seat keeps its dark ground in both
+ * states; the chosen-state inversion belongs to the options
+ * (the speed rows above, the tabs, the lit marks). */
+html.living-time-sphere-page .sphere-live-play-btn {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html.living-time-sphere-page .sphere-live-play-btn[aria-pressed="true"] {
+  background: #17100a;
+  color: #f3e7d3;
+}
+
+/* The Stepping Stones live only inside Play's pop (§3.2). */
+.sphere-live-play-speeds { display: none; }
+
+/* Games: the Three Doors seat (§3.3). While the list stands
+ * open the seat inverts — the door is open. */
+html.living-time-sphere-page .sphere-play-bar-toggle {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+html.living-time-sphere-page .sphere-play-bar-toggle[aria-expanded="true"] {
+  background: #d8a45b;
+}
+html.living-time-sphere-page .sphere-play-bar-toggle[aria-expanded="true"] .sphere-sym-art svg [stroke="#d8a45b"] {
+  stroke: #241708;
+}
+
+/* ── The light seat (§2.5): the Games list, the games'
+ * speaking line, and the Echo strip. Cream ground #f3e7d3,
+ * dark words #241708, gold hairline. */
+
+html.living-time-sphere-page .sphere-play-bar-doors {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.35rem;
+  width: min(17rem, 88vw);
+  padding: 0.5rem;
+  border-radius: 14px;
+  border: 1px solid rgba(216, 164, 91, 0.85);
+  background: #f3e7d3;
+}
+
+html.living-time-sphere-page .sphere-play-bar-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.4rem 0.7rem 0.4rem 0.5rem;
+  border-radius: 10px;
+  border: 1px solid rgba(36, 23, 8, 0.25);
+  background: transparent;
+  color: #241708;
+  font-size: 0.9rem;
+  white-space: normal;
+  text-align: left;
+}
+
+html.living-time-sphere-page .sphere-play-bar-btn .sphere-sym-art { width: 28px; height: 28px; }
+
+html.living-time-sphere-page .sphere-play-bar-btn .sphere-play-bar-hint {
+  color: rgba(36, 23, 8, 0.72);
+  max-width: none;
+}
+
+html.living-time-sphere-page .sphere-play-bar-btn { flex-wrap: wrap; }
+html.living-time-sphere-page .sphere-play-bar-btn .sphere-play-bar-hint { flex-basis: 100%; padding-left: 2.4rem; margin-top: 0; }
+
+html.living-time-sphere-page .sphere-play-bar-btn[disabled] { opacity: 0.45; }
+
+/* The catch door, while its hour stands open, keeps its words
+ * on the light seat too — it is play speaking. */
+html.living-time-sphere-page .sphere-play-bar-btn[data-play-bar-catch] {
+  justify-content: center;
+  font-weight: 600;
+  border-color: rgba(36, 23, 8, 0.45);
+}
+
+/* The games' speaking line on the stage takes the light seat
+ * for as long as a game is speaking. */
+html.living-time-sphere-page .sphere-play-bar-status {
+  background: #f3e7d3;
+  border: 1px solid rgba(216, 164, 91, 0.85);
+  color: #241708;
+  text-align: left;
+}
+
+/* The Echo strip: the game's table at the stage's foot — a
+ * light-seat strip, and the stones on it (§6.3). */
+html.living-time-sphere-page .sphere-play-bar-pads {
+  padding: 0.45rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 164, 91, 0.85);
+  background: #f3e7d3;
+}
+
+/* The note-stones: round, dark-seated on the light strip,
+ * each carrying its note's step-mark. Room and stage alike —
+ * the numbered squares retire everywhere (§6.3). */
+html.living-time-sphere-page .sphere-play-pad {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  color: #f3e7d3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sphere-sym-stone-mark { display: block; width: 30px; height: 26px; }
+.sphere-sym-stone-mark svg { display: block; width: 100%; height: 100%; }
+
+html.living-time-sphere-page .sphere-play-pad.sphere-play-pad-lit {
+  background: #d8a45b;
+}
+
+/* ── The Hearth's seat (§3.4): its standing button, dressed.
+ * The leave button keeps its words — it is a way back, not a
+ * mark in the set. */
+#hearth-centre-enter {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 164, 91, 0.55);
+  background: #17100a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── The Moon medallion's tap (§3.8): the disc takes taps so
+ * its flash can speak; its face is untouched. */
+.sphere-canvas-wrap .sphere-sky-phase-disc {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* ── The view tabs' lead marks (§4): mark and word together. */
+.sphere-sym-tab-mark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 0.35rem;
+  vertical-align: -3px;
+}
+
+.sphere-sym-tab-mark svg { display: block; width: 100%; height: 100%; }
+
+/* ── The hunt's glimpse (§6.2): the target's Moon label
+ * pulses once and goes dark. A furniture class only — the
+ * instrument does not move. */
+.sphere-moon-label.sphere-symbols-glimpse {
+  animation: sphere-symbols-glimpse 1.5s ease-in-out 1;
+}
+
+@keyframes sphere-symbols-glimpse {
+  0%, 100% { filter: none; }
+  30%, 65% { filter: drop-shadow(0 0 7px rgba(240, 171, 46, 0.95)) brightness(1.5); }
+}
+
+/* ── Stillness (§2.6): under reduced motion, flashes and
+ * cards appear and disappear plainly. */
+@media (prefers-reduced-motion: reduce) {
+  .sphere-symbols-flash { transition: none; }
+  .sphere-moon-label.sphere-symbols-glimpse { animation: none; }
+}

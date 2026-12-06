@@ -2046,6 +2046,33 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesDetailing = changed.has(
     "tests/sphere-detailing.test.js"
   );
+  /*
+   * Sphere symbol set declaration (Dec 6, 2026 — Aaron approved
+   * symbol sheet v3: "That's good. Use those."). This change
+   * set declares itself by carrying its signature file
+   * (tests/sphere-symbols.test.js, outside the protected
+   * directories), and its declared set names exactly one
+   * protected path: the Sphere page, changed by page furniture
+   * only — one script tag and one stylesheet link riding the
+   * late roads, a comment naming the build, and the version
+   * bump on sphere-play.js, an asset this build touches. The
+   * symbol module, its sheet, and the games' redesign
+   * (sphere-play.js: the hunt's face and distance lines,
+   * Echo's stones and second chance, the turning's gate and
+   * first-hour window) all live outside the protected
+   * directories. No geometry, rendering, camera, motion,
+   * selection, label, calendar, service-worker, or version
+   * file is touched, and the instrument's behaviour is
+   * unchanged — the symbols press the standing controls' own
+   * buttons, one logic path throughout. Every other protected
+   * path still fails this test loudly.
+   */
+  const sphereSymbolsDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSphereSymbols = changed.has(
+    "tests/sphere-symbols.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2098,6 +2125,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSphereDemoSeat && sphereDemoSeatDeclaredProtected.has(file)) ||
         (carriesLivePlay && livePlayDeclaredProtected.has(file)) ||
         (carriesDetailing && detailingDeclaredProtected.has(file)) ||
+        (carriesSphereSymbols && sphereSymbolsDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
