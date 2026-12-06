@@ -911,7 +911,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "f69927ddc10556acb7fb652589c6aff40d416306b125d72e1273639f7bc8c357",
+      "sha256": "4e74ab2647dfb020718b9bd8d06e65b17f33ec0cc55914efdd64a9f694473fe0",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -2275,6 +2275,24 @@
       "path": "docs/assets/img/pay/pay-app-icon-maskable-512.png",
       "sha256": "2d9729fd5d4d00624288b5a88bd26dc21df0742b00f707906d873e05be9097b3",
       "publicUrl": "https://codexofreality.org/assets/img/pay/pay-app-icon-maskable-512.png",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/pay/paypal-qr-calendar-25.png",
+      "sha256": "20d395f2c95f8fc928e64ac750a74135e0da13814124b59992d3b6223d2e4160",
+      "publicUrl": "https://codexofreality.org/assets/img/pay/paypal-qr-calendar-25.png",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/pay/paypal-qr-deck-2499.png",
+      "sha256": "854bfa8b4817dd0c4f25cf7d42145dba66c72ec179408b4b04435e390937785c",
+      "publicUrl": "https://codexofreality.org/assets/img/pay/paypal-qr-deck-2499.png",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/pay/paypal-qr-tarot-3999.png",
+      "sha256": "7d9aee3668f3c47873f6df01f71c93d8a3a041d4821af48436f7108d28e642d3",
+      "publicUrl": "https://codexofreality.org/assets/img/pay/paypal-qr-tarot-3999.png",
       "status": "operational"
     },
     {
@@ -6149,13 +6167,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "f4de09138d180a9400dfd74cf2739ae80b3c32cec3dace9c2ad5e006a2050499",
+      "sha256": "475740680c0fd0df04a42110c634eba456b2fa697cfb3218be3e7c5a5742f078",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "479cfa84b4ed7f9a3a2559975ba24796e43a86c306bcd1e47bcc38534bbe907f",
+      "sha256": "3b8afc39e68b16606ef5c9636e6d104b2213135e2d2aaae77f2f9ed38ac5682d",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6455,7 +6473,7 @@
     },
     {
       "path": "docs/pay.html",
-      "sha256": "0b1c1b39200d6a87a48a2812897c40a35689279ef74e2e9c2bb220bf687dd799",
+      "sha256": "025c93d9eaf518691819c3c310e16e3ddc1f79605bda8a71f732f4ef2c136f30",
       "publicUrl": "https://codexofreality.org/pay.html",
       "status": "operational"
     },

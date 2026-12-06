@@ -1098,7 +1098,6 @@
         "garden.html",
         "how-buying-works.html",
         "index.html",
-        "install.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
@@ -2082,7 +2081,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0b1c1b39200d",
+      "content_version": "sha256:025c93d9eaf5",
       "maintenance_status": "active"
     },
     {
