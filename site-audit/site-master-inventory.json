@@ -13411,6 +13411,7 @@
         "about-aaron.html",
         "account.html",
         "aiyanas-world.html",
+        "app.html",
         "card-album.html",
         "circle.html",
         "codex-white-paper.html",
@@ -13420,7 +13421,6 @@
         "garden.html",
         "how-buying-works.html",
         "index.html",
-        "install.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
@@ -13637,7 +13637,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -19769,7 +19769,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

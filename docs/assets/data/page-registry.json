@@ -422,7 +422,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c214dd5f14fb",
+      "content_version": "sha256:cafbdd6883a2",
       "maintenance_status": "active"
     },
     {
@@ -1087,6 +1087,7 @@
         "about-aaron.html",
         "account.html",
         "aiyanas-world.html",
+        "app.html",
         "card-album.html",
         "circle.html",
         "codex-white-paper.html",
@@ -1096,7 +1097,6 @@
         "garden.html",
         "how-buying-works.html",
         "index.html",
-        "install.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
@@ -1119,7 +1119,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6c767d87691e",
+      "content_version": "sha256:f347d8c3d88d",
       "maintenance_status": "active"
     },
     {
