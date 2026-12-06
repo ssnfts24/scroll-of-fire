@@ -64366,7 +64366,7 @@
       "title": "page-weight-budget.json",
       "format": "json",
       "bytes": 4085,
-      "sha256": "bf32a3f7c462843d0012dadcb955f7d56038878efe867b659a60ab0d7946b16b",
+      "sha256": "ddea8f3609abbc2238df573fa0a764ced03d21326c5464c4dab0fd803be47bdc",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
