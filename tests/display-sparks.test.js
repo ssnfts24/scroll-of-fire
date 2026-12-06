@@ -386,7 +386,7 @@ test("battery, Shop: prices, the price chain, gifts, parts, widening, an honest 
   // Room facts.
   res = Mind.answer(kb, "what is the cheapest thing here?", {});
   assert.ok(blocksText(res).includes("lowest price on the shelves"));
-  assert.ok(blocksText(res).includes("$9.99"));
+  assert.ok(blocksText(res).includes("$5.00"));
   res = Mind.answer(kb, "what do you sell?", {});
   assert.ok(blocksText(res).includes("stand in families"));
   res = Mind.answer(kb, "how do embers work?", {});
