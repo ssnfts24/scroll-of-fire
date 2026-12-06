@@ -2118,6 +2118,29 @@
         }
       }
 
+      // The almanac lore layer's askings (Dec 5, 2026; stage
+      // two of the Sphere Layers paper) are answered by the
+      // lore layer from its own tables — planting windows,
+      // frost dates, Moon lore, the season's outlook and
+      // asks, and the proposal road — every line labelled
+      // lore in its own words, and the farm's own record
+      // guarded away from it (the weather seat's fence,
+      // kept). It stands after the weather ask and before
+      // the talking door, as the weather ask does.
+      const loreSeat = window.SphereAlmanacLore;
+      if (loreSeat && typeof loreSeat.ask === "function") {
+        const loreAnswer = await loreSeat.ask(clean);
+        if (loreAnswer && Array.isArray(loreAnswer.lines) && loreAnswer.lines.length) {
+          const spoken = (Array.isArray(loreAnswer.spoken) && loreAnswer.spoken[0])
+            || loreAnswer.lines[0];
+          soundContext("line", companion, record, clean);
+          addLine("spark", spoken, loreAnswer.source || "From the almanac lore layer, on this device");
+          if (voiceToggle.checked || viaMic) speak(spoken);
+          viaMic = false;
+          return;
+        }
+      }
+
       if (seatState === "unavailable") {
         addLine("spark", "That one needs the talking door, and the door is closed on this page. Ask me about your days, your practice, or today, and I can answer from your record.", "From your record, on this device");
         return;

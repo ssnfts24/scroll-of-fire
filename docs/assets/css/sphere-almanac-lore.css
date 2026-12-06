@@ -1,0 +1,115 @@
+/*
+ * sphere-almanac-lore.css — the Almanac Lore layer's dress
+ * (Dec 5, 2026).
+ *
+ * Presence strength is the law, as it is for the weather:
+ * the bands and the tint are there if the eye goes looking,
+ * never louder than the day itself, and the Hearth stays
+ * the brightest thing on the face. The lore's dress is its
+ * own — a soft green-gold pill behind the day label, never
+ * the weather's blue drop, white star, or pale flake: lore
+ * and fact never share a mark, and they never share a
+ * colour's meaning either.
+ */
+
+.sphere-almanac-lore-bands {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* ── the ring bands ─────────────────────────────────────── */
+
+.sphere-almanac-lore-band {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 46px;
+  height: 16px;
+  margin: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background: rgba(132, 168, 74, 0.28);
+  border: 1px solid rgba(190, 214, 130, 0.35);
+  box-shadow: 0 0 6px rgba(132, 168, 74, 0.18);
+}
+
+/* ── the season's outlook tint, on the label seats ──────── */
+
+/* The tint rides the day labels' own seats: a soft warm
+ * wash behind the number, presence strength only. It marks
+ * the months the picked day's season covers — the outlook
+ * standing on the ring without a word of it spoken. */
+.sphere-day-number.sphere-almanac-lore-tinted,
+[data-semantic-id^="pattern-day-number-"].sphere-almanac-lore-tinted {
+  background: rgba(216, 164, 65, 0.14);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(216, 164, 65, 0.10);
+}
+
+/* ── the legend ─────────────────────────────────────────── */
+
+.sphere-almanac-lore-legend {
+  margin: 0.45rem auto 0;
+  max-width: 44rem;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--living-muted, #b8a888);
+}
+
+@media (max-width: 700px) {
+  .sphere-almanac-lore-legend {
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
+  }
+}
+
+/* The lore's whole story and its door, in the weather
+ * legend's shape: one standing line, the story behind the
+ * door, in the legend's own seat. */
+.sphere-almanac-lore-legend-door {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: var(--living-gold, #d8b46e);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.sphere-almanac-lore-legend-door[hidden] {
+  display: none;
+}
+.sphere-almanac-lore-legend-full {
+  display: block;
+  margin-top: 0.4rem;
+}
+.sphere-almanac-lore-legend-full[hidden] {
+  display: none;
+}
+
+/* ── the day's card block ───────────────────────────────── */
+
+.sphere-almanac-lore-block {
+  margin-top: 0.9rem;
+  border-top: 1px solid rgba(132, 168, 74, 0.28);
+  padding-top: 0.7rem;
+}
+
+.sphere-almanac-lore-block-heading {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--living-gold, #d8b46e);
+}
+
+.sphere-almanac-lore-block-line {
+  margin: 0.22rem 0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
