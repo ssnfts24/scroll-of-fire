@@ -1000,6 +1000,26 @@
 
       els.stop?.addEventListener("click", stopSession);
 
+      /* Additive live hook for the Instrument Face (Dec 5, 2026):
+         the governed session's true state, readable at any moment
+         so the Sphere in the room can show the hold and the
+         release. Read-only; no behaviour changes. */
+      window.__sofGovernedLive = () => {
+        const holding = Boolean(holdTimer);
+        const elapsed = session
+          ? (session.heldSeconds || 0) +
+            (holding && holdStartedAt ? (Date.now() - holdStartedAt) / 1000 : 0)
+          : 0;
+        return {
+          active: Boolean(session),
+          phaseIndex: session ? session.phaseIndex : -1,
+          holding,
+          holdElapsedSeconds: Math.round(elapsed * 10) / 10,
+          holdTotalSeconds: session ? session.lengthMinutes * 60 : 0,
+          complete: Boolean(session && session.phaseIndex >= PHASES.length - 1 && session.witnessed)
+        };
+      };
+
       window.addEventListener(
         "pagehide",
         () => {
