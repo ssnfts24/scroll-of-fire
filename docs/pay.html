@@ -47,8 +47,15 @@
     .pay-lede { font-size: 1.12rem; line-height: 1.65; color: var(--muted, #9aa4be); max-width: 58ch; margin: 0 auto; }
     .pay-how { font-size: 1rem; line-height: 1.6; color: var(--muted, #9aa4be); max-width: 58ch; margin: 1rem auto 0; }
     .pay-mark { display: block; margin: 0 auto 1.25rem; }
-    .pay-app-note { border: 1px solid rgba(217,169,79,0.45); border-radius: 12px; padding: 0.9rem 1.1rem; line-height: 1.6; color: var(--muted, #9aa4be); background: rgba(255,194,143,0.06); max-width: 640px; margin: 1.5rem auto 0; text-align: left; }
-    .pay-app-note strong { color: var(--ink, #eae7df); }
+    .pay-install { border: 1px solid rgba(217,169,79,0.45); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; line-height: 1.6; color: var(--muted, #9aa4be); background: rgba(255,194,143,0.06); max-width: 640px; margin: 1.5rem auto 0; text-align: left; }
+    .pay-install strong { color: var(--ink, #eae7df); font-size: 1.05rem; }
+    .pay-install p { margin: 0.35rem 0 0; }
+    .pay-install-btn { appearance: none; border: 0; font: inherit; font-weight: 700; font-size: 0.98rem; color: #241a04; background: linear-gradient(180deg, #f3c97a, #d9a94f); border-radius: 999px; padding: 0.65rem 1.3rem; margin-top: 0.85rem; cursor: pointer; transition: transform 0.15s ease, filter 0.2s ease; }
+    .pay-install-btn:hover { filter: brightness(1.05); }
+    .pay-install-btn:active { transform: scale(0.97); }
+    .pay-install-steps { margin: 0.85rem 0 0.15rem; padding-left: 1.35rem; }
+    .pay-install-steps li { margin: 0.3rem 0; }
+    .pay-install[hidden] { display: none; }
 
     /* The view switch: one good at a time, or the whole table. */
     .pay-switch { display: flex; justify-content: center; margin: 2.25rem auto 1.1rem; }
@@ -155,7 +162,7 @@
     .pay-mode-all .pay-good:nth-child(3) { animation-delay: 0.16s; }
     .pay-qr:not([hidden]) { animation: payFade 0.35s ease both; }
     @media (prefers-reduced-motion: reduce) {
-      .pay-track, .pay-btn, .pay-pill, .pay-qtab, .pay-switch-btn, .pay-arrow, .pay-good-card { transition: none !important; }
+      .pay-track, .pay-btn, .pay-pill, .pay-qtab, .pay-switch-btn, .pay-arrow, .pay-good-card, .pay-install-btn { transition: none !important; }
       .pay-head > *, .pay-mode-focus .pay-good.is-active .pay-good-in > *, .pay-mode-all .pay-good, .pay-qr:not([hidden]) { animation: none !important; }
     }
   </style>
@@ -222,12 +229,19 @@
         open with the price and the good&rsquo;s name already filled
         in, and each QR code carries the same payment, ready to scan.
       </p>
-      <p class="pay-app-note">
-        <strong>Keep this page on your phone like an app:</strong>
-        open your browser&rsquo;s menu and tap Add to Home screen.
-        The gold wheel lands on your home screen, and this page opens
-        full screen from it, ready at the table.
-      </p>
+      <div class="pay-install" id="payInstall">
+        <strong>Put Codex Pay on your phone</strong>
+        <p>
+          Set this page on your home screen under the gold wheel, and
+          it opens full screen like an app, ready at the table.
+        </p>
+        <button type="button" class="pay-install-btn" id="payInstallBtn">Add Codex Pay to your home screen</button>
+        <ol class="pay-install-steps" id="payInstallSteps">
+          <li>Open your browser&rsquo;s menu. On an iPhone, tap Share instead.</li>
+          <li>Tap Add to Home Screen.</li>
+          <li>The gold wheel lands on your home screen as Codex Pay. Tap it any time to open this page full screen.</li>
+        </ol>
+      </div>
     </div>
 
     <div class="pay-switch" role="group" aria-label="Choose how to view the goods">
@@ -572,7 +586,7 @@
         <li><strong>This page as an app.</strong> The page rides
         the Codex&rsquo;s one installed app as its Pay shortcut,
         under the gold wheel, and a phone can also set it on the
-        home screen straight from this page, as the note at the
+        home screen straight from this page, as the seat at the
         top of the page walks through. Either way it opens full
         screen, with the goods, their pictures, and every road to
         pay on one screen.</li>
@@ -748,6 +762,48 @@
       });
 
       render();
+    })();
+
+    /* THE INSTALL SEAT. The seat under the page's head offers this
+       page as Codex Pay on the home screen. Where the browser
+       offers its own install prompt (Android and Chromium), the
+       seat's button fires that prompt. Everywhere else, and on an
+       iPhone, the button opens the three plain steps that stand in
+       the seat. The steps stand open without JavaScript, so the
+       road is never hidden. When the page already opens as the
+       installed app, the seat hides itself: there is nothing left
+       to put on the phone. The seat stands above the goods and
+       never covers a payment road. */
+    (function () {
+      const seat = document.getElementById("payInstall");
+      const btn = document.getElementById("payInstallBtn");
+      const steps = document.getElementById("payInstallSteps");
+      if (!seat || !btn || !steps) return;
+      const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+      if (standalone) {
+        seat.hidden = true;
+        return;
+      }
+      steps.hidden = true;
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        seat.hidden = true;
+      });
+      btn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (err) { /* the choice is the buyer's */ }
+          deferredPrompt = null;
+          return;
+        }
+        steps.hidden = !steps.hidden;
+      });
     })();
   </script>
   <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
