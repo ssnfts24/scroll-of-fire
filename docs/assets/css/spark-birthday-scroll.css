@@ -1,8 +1,11 @@
 /* The Birthday Spark's scroll moment on the home page.
-   A small corner seat, bottom right, clear of the agent seat at
-   bottom left and of everything the page asks a hand to touch.
-   The Spark rises, bounces in its party hat under falling
-   confetti, and speaks one line beside itself. Then it goes.
+   A small corner seat, bottom right. The Spark rises, bounces in
+   its party hat under falling confetti, and speaks one line
+   beside itself. Then it goes. The whole moment, figure and line
+   together, is one link to the party page: a tap anywhere on it
+   arrives at the offering. The seat's own Spark ember stands in
+   the same corner, so the script lifts the moment clear of it,
+   measured at show time (spark-birthday-scroll.js).
    Calm on a phone: small figure, one short pill of a line. */
 
 .bday-scroll {
@@ -10,13 +13,19 @@
   right: 0.8rem;
   bottom: 0.8rem;
   z-index: 55;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.55rem;
   pointer-events: none;
   opacity: 0;
   transform: translateY(14px);
   transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.bday-scroll-offer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  pointer-events: auto;
+  text-decoration: none;
+  color: inherit;
 }
 
 .bday-scroll[hidden] {
@@ -78,7 +87,6 @@
 }
 
 .bday-scroll-line {
-  pointer-events: auto;
   margin-bottom: 0.9rem;
   padding: 0.55rem 0.95rem;
   border: 1px solid rgba(212, 175, 55, 0.65);
@@ -88,12 +96,11 @@
   font-size: 0.95rem;
   line-height: 1.2;
   white-space: nowrap;
-  text-decoration: none;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 }
 
-.bday-scroll-line:hover,
-.bday-scroll-line:focus-visible {
+.bday-scroll-offer:hover .bday-scroll-line,
+.bday-scroll-offer:focus-visible .bday-scroll-line {
   background: rgba(38, 30, 12, 0.97);
   border-color: #d9a94f;
 }
@@ -102,6 +109,9 @@
   .bday-scroll {
     right: 0.6rem;
     bottom: 0.6rem;
+  }
+
+  .bday-scroll-offer {
     gap: 0.45rem;
   }
 
