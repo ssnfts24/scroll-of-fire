@@ -84,7 +84,7 @@ All images in this directory are part of the
 active research within the Scroll of Fire.
 
 Unauthorized commercial use is prohibited.  
-License: **CC BY-NC 4.0**
+License: **© Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.**
 
 ---
 

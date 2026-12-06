@@ -13,8 +13,8 @@
   "counts": {
     "added": 28,
     "removed": 0,
-    "changed": 9,
-    "unchanged": 159
+    "changed": 16,
+    "unchanged": 152
   },
   "added": [
     "ADVANCED-REBUILD-HANDOFF.md",
@@ -56,7 +56,12 @@
     {
       "path": "1_Codex_of_Reality/README.md",
       "snapshotSha256": "16a45438e329212843cf01bdd363c5b48e570aba3957dded24ec5e0e3ac27a4c",
-      "currentSha256": "93431596d4b886d70576b4bb0102a71741607632146fa0b3d96bac883b2aae25"
+      "currentSha256": "7a9bb6d3137ab79b22da0b789e4b3db0c0d9330276aa329ceb21e27b1f050ba1"
+    },
+    {
+      "path": "2_Witness_Scrolls/README.md",
+      "snapshotSha256": "89c0af59cfb594f085055ce980fef3ee4f5e83f213a44ce46d9690e02edcb704",
+      "currentSha256": "e0a33f3d35dd150b2dcdee3934ff965c525d8f664fa7ffaecd0e6a6bd47d941a"
     },
     {
       "path": "2_Witness_Scrolls/The Fire That Erased the Old World_ 1870-1910 (1).html",
@@ -71,22 +76,52 @@
     {
       "path": "3_Living_Technology/Galactic_Systems_Integration_Whitepaper_v0.2.md",
       "snapshotSha256": "d2c2fa191fabb90ab4fd8f4578457686c75831d7fcda60609ca14eaf690e6f3b",
-      "currentSha256": "c9eb7c91543d89b513f5c9fa23f75f170b2af0d8de3b8cdf23ae39755875dfe9"
+      "currentSha256": "12de7c9fac130ebaa141e2956ad561e9743464142b93a9aba60dc1eef4d9f788"
+    },
+    {
+      "path": "3_Living_Technology/README.md",
+      "snapshotSha256": "840eba22a5c8b879c0a35dbe4b550766c0f38056bcd96db27cf3953129621f02",
+      "currentSha256": "b872791ebfa6d37ad154962f99d6dbae4c73fdd7b87e93efdfdcea8115863fdd"
+    },
+    {
+      "path": "4_Formalism_and_Physics/Copeland_Formalism_Summary.md",
+      "snapshotSha256": "1af1178e0ce8133a8fa6fc443da43d5ed0e6a305e0805aa272124bc576a6dc74",
+      "currentSha256": "4de487733138b8d3d6bdb3435341892df98daf39113950db509f70c75337631c"
     },
     {
       "path": "4_Formalism_and_Physics/README.md",
       "snapshotSha256": "c404fca2628eed6153920da39b61bd0943681e08d39fbf52c559ef4e3ba57ffa",
-      "currentSha256": "21cf802eeb7054369fb3b4860618b8041a692e9ad55d0c9cf1543518337048da"
+      "currentSha256": "a2c5dc600bcc0853d2be1d555e24529349d5a076ef0377effd5458c82fdd025d"
+    },
+    {
+      "path": "5_Living_Scribe/README.md",
+      "snapshotSha256": "280f2cd5b2b6e9bef7feb13a036514a7c202a959d82101e9f9f13c298eda2fb5",
+      "currentSha256": "91d945acebe1b3cd7c21afc2f5fb5805f5f5db9aaf57157b44102c1bdfb40b81"
+    },
+    {
+      "path": "6_Images_and_Symbols/README.md",
+      "snapshotSha256": "b61a0d68ef430f3d1577e7db22010027b71c547f71c044fffe97b494fab7a107",
+      "currentSha256": "fed4110e48a6c75de80afbcf53fb8b53511d8dd363f93041c05cf148c33a541c"
+    },
+    {
+      "path": "6_Images_and_Symbols/Living_Technology/README.md",
+      "snapshotSha256": "cfa325b3454e2e571973a57ba934f8667e09b8394f6001b3de826a9db0553f33",
+      "currentSha256": "5966be5b2c944bd56626f4136d6e4807c90ab0c2d488a9c4202574595ed2a85f"
     },
     {
       "path": "6_Images_and_Symbols/synchronicities/README.md",
       "snapshotSha256": "ff1678b0684b3914dfe09bdd3b2f1d1b0eb837aec4f62e45443bde931ad51388",
-      "currentSha256": "c726275155b29ee6c3183c21636e110279737c1882fd30aa2c4a2121e6d6eef8"
+      "currentSha256": "9dcd7e03d6afe908fb59c720122fdcae248759311ccf32d06c491319a9204b42"
     },
     {
       "path": "7_Ledger_and_Documentation/INTEGRITY_CHAINS_OF_FIRE_2025.md",
       "snapshotSha256": "d04119cf19bd2d5aa102a0f0a1938514aa1710e12989b30cf6ded94640b68ae1",
       "currentSha256": "d9ecccffd5661ac8e8ed2078b7a04251bcb890594eee975315bf17fac0a0eb10"
+    },
+    {
+      "path": "7_Ledger_and_Documentation/Renaming_Protocol.md",
+      "snapshotSha256": "a97a321665f80e04f1d4e136fcd73fbaf786c3c078a7b03e6948a8caa7664620",
+      "currentSha256": "507728ebd984eb152ffca4bd53d3c94461d1872fae5380a57492400b715c7597"
     },
     {
       "path": "7_Ledger_and_Documentation/SHA256_Placeholders_2025.md",

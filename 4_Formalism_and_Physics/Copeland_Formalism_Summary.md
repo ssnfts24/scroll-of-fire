@@ -53,6 +53,6 @@ and future expansions of the **Copeland–Laird Equations of Resonant Realities*
 
 ### ⚖️ Attribution
 Referenced concepts © Christopher W. Copeland (ψ(x)-Formalism, CRHC v1.0)  
-Integrated and expanded upon within **The Codex of Reality** © Aaron Paul Laird, under CC BY-NC 4.0.
+Integrated and expanded upon within **The Codex of Reality** © Aaron Paul Laird, under the licence in the repository's LICENSE.md (all rights reserved from November 23, 2026; copies obtained before that date were licensed CC BY-NC 4.0).
 
 > “All harmonics resolve to One Source — frequency as remembrance, not division.”

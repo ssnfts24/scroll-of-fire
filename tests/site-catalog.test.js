@@ -174,7 +174,7 @@ test("Downloads reconciliation preserves snapshot accounting and reports rather 
   assert.equal(reconciliation.snapshot.parsedRows, 168);
   assert.equal(reconciliation.counts.added, 28); // +1: SEALS-AT-LANDING-PLAN.md (root file added by the F6 seals-at-landing PR). (Gate G Phase 3 note: a staged package-lock briefly read 29 mid-phase; it is not carried, and the generator's count on the landed tree is 28.)
   assert.equal(reconciliation.counts.removed, 0);
-  assert.equal(reconciliation.counts.changed, 9); // Dec 3, 2026 landing: PR #457's framing fixes honestly changed nine of the snapshot's tracked files (stratum head-notes, the hash-ledger relabels, the Equation's Love restored); the generator's count on the landed tree is 9, re-pinned here with its reason, as this pin's own convention provides.
-  assert.equal(reconciliation.counts.unchanged, 159);
+  assert.equal(reconciliation.counts.changed, 16); // Dec 3, 2026 landing pinned 9 (PR #457's framing fixes). Dec 6, 2026 landing: the licensing rulings (Aaron, Dec 5, 2026) honestly changed seven more of the snapshot's tracked files (the folder README licence lines brought under the Nov 23, 2026 ruling and the whitepaper's reserved notice), moving the count to 16; the generator's count on the landed tree is 16, re-pinned here with its reason, as this pin's own convention provides.
+  assert.equal(reconciliation.counts.unchanged, 152);
   assert.ok(curation.entries.some(entry => entry.id === "downloads"));
 });

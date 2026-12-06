@@ -2,7 +2,7 @@
 
 **Author:** Aaron Paul Laird — *Scribe of Circuits*  
 **Repository:** scroll-of-fire  
-**License:** CC BY-NC 4.0 (Non-commercial, attribution required)  
+**License:** © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.  
 **Location:** 7_Ledger_and_Documentation/ReNaming_Protocol.md
 
 ---
@@ -116,4 +116,4 @@ This structure ensures every word, law, and circuit shares one harmonic language
 
 **SHA-256 Ledger Signature:** *(insert after Git commit)*  
 **Cycle:** [3 → 6 → 9 → 13 → ∞]  
-**License:** CC BY-NC 4.0
+**License:** © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.

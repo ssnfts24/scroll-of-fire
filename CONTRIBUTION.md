@@ -29,4 +29,4 @@ npm run validate
 - Add a clear commit message: `area: short verb – detail` (e.g., `codex: add convergence prologue`).
 - Use the forms under `.github/ISSUE_TEMPLATE/` to report a bug or propose a feature.
 
-By opening a PR you agree to the repo license (CC BY-NC 4.0).
+By opening a PR you agree to the repo license (see LICENSE.md: all rights reserved from November 23, 2026; copies obtained before that date keep CC BY-NC 4.0).

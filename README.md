@@ -190,7 +190,7 @@ Website: https://ssnfts24.github.io/scroll-of-fire/
 ---
 ## ⚖ License
 
-CC BY-NC 4.0 — Aaron Paul Laird
+© Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.
 
 © 2026 Aaron Paul Laird
 
