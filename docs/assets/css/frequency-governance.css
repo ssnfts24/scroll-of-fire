@@ -1106,3 +1106,70 @@ input[type="range"]::-moz-range-thumb {
   font-size: 0.85rem;
   line-height: 1.5;
 }
+
+/* --------------------------- the Governed Session ----------------------------
+   The session layer (docs/assets/js/frequency-session.js): the
+   resume card, the phase progress, the carrier rows with their
+   Harmonic Gate readouts. Phone-first, large targets. */
+
+.fses-resume {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 0.6rem;
+  background: rgba(212, 175, 55, 0.07);
+  padding: 0.7rem 0.9rem;
+  margin: 0.7rem 0;
+}
+
+.fses-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0.7rem 0;
+  font-size: 0.95rem;
+}
+
+.fses-dot {
+  opacity: 0.55;
+}
+
+.fses-dot.is-here {
+  opacity: 1;
+  font-weight: 700;
+  color: #e8c766;
+}
+
+.fses-dot.is-done {
+  opacity: 0.9;
+}
+
+.fses-field {
+  display: block;
+  margin: 0.6rem 0;
+}
+
+.fses-field > span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.fses-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+.fses-carrier {
+  border: 1px solid rgba(244, 241, 232, 0.14);
+  border-radius: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  margin: 0.7rem 0;
+}
+
+.fses-gate-read {
+  margin: 0.3rem 0 0;
+}
+
+.fses-nav .fg-btn {
+  min-height: 44px;
+}

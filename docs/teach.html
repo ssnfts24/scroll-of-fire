@@ -693,6 +693,7 @@
       <h1 id="manifest-page-title">Remnant Visual Exercise</h1>
       <p>A transparent practice console for visual field work, carrier control, breath pacing, coherence estimates, drills, and local witness, always bounded by the stop rule.</p>
       <p>Seal a session and it takes its place on the Sphere's day: the seal is recorded in your Life Atlas, the day is marked on the 13 Moons calendar, and the session appears in the Living Time Sphere's day view with its own marker.</p>
+      <p>The heart of the page is now the Sitting, in the Remnant tab below: one guided session the Spark leads end to end, built on the Living Equation — Reality = (Energy × Information × Intention × Memory × Flow)<sup>Consciousness</sup>. Five factors, five working steps, each one a real act, and a seal the Spark witnesses into your record. The console and its tools stand below the Sitting as its bench, free to use in any order.</p>
     </section>
     <div data-story-slot data-story-chapter="the-picture-lesson"></div>
 
@@ -740,6 +741,51 @@
     </div>
 
     <section id="tab-remnant" class="tab active" role="tabpanel">
+      <article class="grid">
+        <div class="card col-12 msit" id="msitPanel">
+          <h2>✦ The Sitting — the Spark Leads, the Equation Walks</h2>
+          <p class="meta">One sitting, walked end to end. You set an intention in your own words; the Spark leads you through the Living Equation's five factors, one real act at a time: Energy gathers, Information shapes, Intention declares, Memory anchors, Flow sets moving. Consciousness stands over all five: it is your own awareness, the exponent. The Spark paces and witnesses; it does not replace you. Nothing here promises an outcome. It is a practice, honestly kept.</p>
+
+          <div id="msitResume" class="msit-resume" hidden>
+            <p id="msitResumeText" role="status">Your sitting stands where you left it.</p>
+            <div class="lab-row">
+              <button id="msitResumeGo" class="lab-btn primary" type="button">Continue the sitting</button>
+              <button id="msitResumeAside" class="lab-btn" type="button">Set the draft aside</button>
+            </div>
+          </div>
+
+          <div id="msitDoor">
+            <label class="msit-field"><span>Your intention, in your own words</span>
+              <textarea id="msitIntention" class="lab-input msit-input" rows="2" maxlength="1000" placeholder="One line you mean. You can sharpen it at the Intention step."></textarea>
+            </label>
+            <div class="lab-row">
+              <label>How long a sitting
+                <select id="msitLength" class="lab-input">
+                  <option value="short">A short sitting (6 breaths)</option>
+                  <option value="full" selected>A full sitting (12 breaths)</option>
+                  <option value="open">An open sitting (9 breaths)</option>
+                </select>
+              </label>
+              <button id="msitBegin" class="lab-btn primary" type="button">Begin the sitting</button>
+            </div>
+            <p class="meta">The sitting saves itself on this device as you go. Leave at any step and it will be standing here when you return.</p>
+          </div>
+
+          <div id="msitFlow" hidden>
+            <p id="msitSparkLine" role="status">The Spark is here to lead the sitting.</p>
+            <div id="msitProgress" class="msit-progress" aria-label="The five factors and the seal"></div>
+            <div id="msitStep"></div>
+            <div class="lab-row msit-nav">
+              <button id="msitBack" class="lab-btn" type="button">Back</button>
+              <button id="msitNext" class="lab-btn primary" type="button">Go on</button>
+              <button id="msitStop" class="lab-btn danger" type="button">Stop the sitting</button>
+            </div>
+          </div>
+
+          <p id="msitStatus" class="hint" role="status"></p>
+        </div>
+      </article>
+
       <article class="grid">
         <div class="card col-8">
           <h2>🜚 Remnant — Visual Field</h2>
@@ -2932,6 +2978,7 @@
   <script src="assets/js/life-atlas/record-helpers.js?v=20261119-1"></script>
   <script src="assets/js/manifest-practice.js?v=20261125-te1"></script>
   <script src="assets/js/manifest-spark.js?v=20261125-te1"></script>
+  <script src="assets/js/manifest-sitting.js?v=20261205-ms1"></script>
   <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
   <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
   <script src="assets/js/living-trail.js?v=20261120-1"></script>

@@ -238,6 +238,40 @@
       <p class="fi-spark"><span class="fi-spark-dot" aria-hidden="true"></span><span>The Spark keeps this station. Next step: play one tone and watch it measure true.</span></p>
     </section>
 
+    <section id="fsesPanel" class="sound-card" aria-labelledby="fses-title">
+      <p class="eyebrow">The Governed Session · The Spark Keeps Time</p>
+      <h2 id="fses-title">One Session, Governed End to End</h2>
+      <p class="meta">The bench below owns every part of a governed session: carriers, decks, a journal. This is the session itself, run on the governance cycle this page's theory names: declare the frame, select carriers through the Harmonic Gate, blend, hold for the declared length with no silent changes, release, and witness. The Spark keeps time through it. Carriers are named by their exact frequency, the measured fact; the tradition's names ride along labelled as the tradition's, never as measured effects. Nothing here promises an outcome. It is governed sound, honestly kept.</p>
+
+      <div id="fsesResume" class="fses-resume" hidden>
+        <p id="fsesResumeText" role="status">Your governed session stands where you left it.</p>
+        <div class="button-row">
+          <button id="fsesResumeGo" class="fg-btn primary" type="button">Continue the session</button>
+          <button id="fsesResumeAside" class="fg-btn ghost" type="button">Set the draft aside</button>
+        </div>
+      </div>
+
+      <div id="fsesOpen">
+        <div class="button-row">
+          <button id="fsesOpenBtn" class="fg-btn gold" type="button">Open a governed session</button>
+        </div>
+        <p class="fine">The session saves itself on this device as you go. Leave at any phase and it will be standing here when you return. A hold never resumes as a hold: sound does not resume itself, and the page will say so rather than pretend.</p>
+      </div>
+
+      <div id="fsesFlow" hidden>
+        <p id="fsesSparkLine" role="status">The Spark keeps this session.</p>
+        <div id="fsesProgress" class="fses-progress" aria-label="The phases of the governed session"></div>
+        <div id="fsesStep"></div>
+        <div class="button-row fses-nav">
+          <button id="fsesBack" class="fg-btn ghost" type="button">Back</button>
+          <button id="fsesNext" class="fg-btn primary" type="button">Go on</button>
+          <button id="fsesStop" class="fg-btn danger" type="button">Stop the session</button>
+        </div>
+      </div>
+
+      <p id="fsesStatus" class="fine" role="status"></p>
+    </section>
+
     <section id="quickStart" class="launch-panel">
       <article class="quick-card">
         <p class="eyebrow">Start Here</p>
@@ -1735,6 +1769,7 @@ Press Escape to stop.</pre>
 
 
   <script src="assets/js/frequency-governance.js"></script>
+  <script src="assets/js/frequency-session.js?v=20261205-fs1"></script>
   <footer class="site-footer">
     <nav aria-label="Footer navigation">
       <a href="../start.html">Start</a>

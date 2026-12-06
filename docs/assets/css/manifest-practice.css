@@ -145,3 +145,94 @@
     transition: none;
   }
 }
+
+/* ------------------------------ the Sitting ------------------------------
+   The led session (docs/assets/js/manifest-sitting.js): the door,
+   the resume card, the five-factor progress, the step cards, and
+   the breath ring. Phone-first: one column, large targets. */
+
+.msit .msit-field {
+  display: block;
+  margin: 0.6rem 0;
+}
+
+.msit .msit-field > span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.msit .msit-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.msit-resume {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 0.6rem;
+  background: rgba(212, 175, 55, 0.07);
+  padding: 0.7rem 0.9rem;
+  margin: 0.7rem 0;
+}
+
+.msit-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  margin: 0.7rem 0;
+  font-size: 0.95rem;
+}
+
+.msit-dot {
+  opacity: 0.55;
+}
+
+.msit-dot.is-here {
+  opacity: 1;
+  font-weight: 700;
+  color: #e8c766;
+}
+
+.msit-dot.is-done {
+  opacity: 0.9;
+}
+
+.msit-ring-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 0.6rem 0;
+}
+
+.msit-ring {
+  width: 170px;
+  height: 170px;
+}
+
+.msit-ring-bg {
+  fill: none;
+  stroke: rgba(244, 241, 232, 0.18);
+  stroke-width: 5;
+}
+
+.msit-ring-fg {
+  fill: none;
+  stroke: #e8c766;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.msit-ring-num {
+  fill: #f4f1e8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.msit-nav {
+  margin-top: 0.8rem;
+}
+
+.msit-nav .lab-btn {
+  min-height: 44px;
+}
