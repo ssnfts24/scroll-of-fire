@@ -230,3 +230,74 @@
     animation-duration: 0ms !important;
   }
 }
+
+/* -----------------------------------------------------------------------
+   10. QUIET INTERACTION LAYER (site-wide motion pass, Dec 5, 2026)
+   Aaron's word: "subtle animations all across this site" — nice,
+   designed, stylized, and quiet. This layer is a floor, not a voice:
+   every rule is wrapped in :where() so its specificity is zero and
+   any page's own rule stands above it untouched. It only fills the
+   gaps where a page has not spoken about motion itself.
+
+   What it gives every page that loads this sheet:
+     - interactive furniture (links, buttons, fields, summaries)
+       eases its colour, border, opacity and transform instead of
+       snapping;
+     - cards lift two pixels toward the hand on hover-capable
+       pointers, and buttons settle a breath under a press;
+     - panels and doors ease opacity/transform when a page's own
+       script changes their state, instead of blinking.
+   Movement rides on transform and opacity only — no box can change
+   its place or size because of anything here, and pages still paint
+   in their final seats from the first frame. The whole layer lives
+   inside prefers-reduced-motion: no-preference; under reduce,
+   section 9 above stills the site completely, as before.
+   The Sphere instrument loads neither this sheet nor motion.js;
+   nothing here can reach it.
+   ----------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+
+  /* Interactive furniture answers the hand, softly. */
+  :where(a, button, summary, [role="button"], input, select, textarea, label) {
+    transition:
+      color 180ms ease,
+      background-color 180ms ease,
+      border-color 180ms ease,
+      opacity 180ms ease,
+      transform 180ms ease;
+  }
+
+  /* Panels, doors and cards ease their state changes. */
+  :where(.panel, .tabPanel, .door-card,
+         .card, .nav-card, .atlas-card, .term-card, .graph-card,
+         .canon-card, .rw-card, .good-card, .merch-card, .hub-card,
+         .lab-card, .desk-card, .pw-card, .equinox-card,
+         .theory-orb-card, .equation-card, .aa-project-card,
+         .mini-card, .aiyana-dash-card) {
+    transition:
+      opacity 240ms ease,
+      transform 240ms ease,
+      background-color 240ms ease,
+      border-color 240ms ease;
+  }
+
+  /* A press settles, never bounces. */
+  :where(button, summary, [role="button"],
+         .btn, .lab-btn, .dash-btn, .dash-btn-small, .pw-btn,
+         .spark-button, .circle-big-btn, .nav-drop-btn):active {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+/* Cards rise two pixels toward the hand — only where a hand can
+   hover. On touch screens nothing here stirs. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :where(.card, .nav-card, .atlas-card, .term-card, .graph-card,
+         .canon-card, .door-card, .rw-card, .good-card, .merch-card,
+         .hub-card, .lab-card, .desk-card, .pw-card, .equinox-card,
+         .theory-orb-card, .equation-card, .aa-project-card,
+         .mini-card, .aiyana-dash-card):hover {
+    transform: translateY(-2px);
+  }
+}

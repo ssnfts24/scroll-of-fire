@@ -30,7 +30,19 @@
     if (!("IntersectionObserver" in window)) return;
 
     /* Select major structural sections, panels, and card groups.
-       Do not select every paragraph. */
+       Do not select every paragraph. The list is curated class by
+       class: section and room containers only, never individual
+       cards, and never anything that can match inside the Living
+       Sphere instrument (the Sphere page does not load this script,
+       and no selector here names a sphere class). Extended across
+       the site's page families in the site-wide motion pass,
+       Dec 5, 2026. The long-form reader families (.rw-section,
+       .wp-section) are deliberately NOT named: a whitepaper
+       section can stand tens of thousands of pixels tall, and a
+       7%-of-the-element threshold could never be met inside one
+       viewport — such a section would wait forever to be revealed.
+       Those pages run living-ui's staged reveals, which are built
+       for readers; this observer leaves them to it. */
     const SELECTORS = [
       ".section-shell",
       ".hub-grid",
@@ -44,6 +56,13 @@
       ".signal-strip",
       ".witness-strip",
       ".codex-seal",
+      ".al-section",
+      ".wm-section",
+      ".page-intro",
+      ".acct-home-room",
+      ".ww-room",
+      ".hearth-block",
+      ".atlas-area",
     ].join(", ");
 
     const targets = Array.from(document.querySelectorAll(SELECTORS));
@@ -66,6 +85,23 @@
       /* Add .reveal class after a microtask so the element is
          initially visible; the animation adds opacity:0 a frame later */
       if (el.classList.contains("in")) return;
+      /* One gate only (the site's law since Nov 29, 2026, when two
+         reveal systems gating the same homepage sections left
+         whole viewports blank on Aaron's phone): living-ui marks
+         the sections it stages with .lui-reveal-pending before
+         this script runs. An element living-ui has claimed keeps
+         living-ui's gate alone — this observer never adds a
+         second one on top of it. */
+      if (el.classList.contains("lui-reveal-pending")) return;
+      /* Tall-container guard (motion pass, Dec 5, 2026): the
+         observer asks for 7% of the element inside the viewport.
+         A container more than about two and a half viewports tall
+         (an atlas region, a glossary shell) can never show 7% of
+         itself at once on a phone — it would wait forever,
+         invisible. Such containers are simply never hidden: the
+         reveal is for human-scale blocks, and a section that
+         cannot be revealed is never put in the hidden state. */
+      if (el.getBoundingClientRect().height > window.innerHeight * 2.5) return;
       el.classList.add("reveal");
       observer.observe(el);
     });
