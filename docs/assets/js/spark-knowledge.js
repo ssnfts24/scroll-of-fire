@@ -145,7 +145,13 @@ window.SparkKnowledge = {
    "path": "common-hearth.html",
    "name": "The Common Hearth · Codex of Reality",
    "about": "The Common Hearth is a kit for any group that lives on Discord: a Spark of your own to keep the house, a shared calendar in both reckonings, and your…",
-   "domain": "Products"
+   "domain": "Products",
+   "aliases": [
+    "common hearth",
+    "the common hearth",
+    "the discord kit",
+    "discord kit"
+   ]
   },
   {
    "path": "companions.html",
@@ -473,7 +479,13 @@ window.SparkKnowledge = {
    "path": "scroll/index.html",
    "name": "Scroll of Fire — Unsealed Library",
    "about": "Read the preserved Scroll of Fire manuscript in an organized, source-linked library.",
-   "domain": "Knowledge"
+   "domain": "Knowledge",
+   "aliases": [
+    "the library",
+    "library",
+    "the unsealed library",
+    "unsealed library"
+   ]
   },
   {
    "path": "scroll/lexicon.html",
@@ -533,7 +545,13 @@ window.SparkKnowledge = {
    "path": "systems/frequencies.html",
    "name": "Frequency Governance",
    "about": "Frequency Governance is the Scroll of Fire sound observatory by Aaron Paul Laird: intent paths, harmonic fields, Paleo-Hebrew Name presets, T-7 pract…",
-   "domain": "Research"
+   "domain": "Research",
+   "aliases": [
+    "frequency governance",
+    "the frequencies",
+    "frequencies",
+    "the sound observatory"
+   ]
   },
   {
    "path": "systems/mind-renewal.html",
@@ -567,7 +585,9 @@ window.SparkKnowledge = {
    "aliases": [
     "visual exercise",
     "the manifest",
-    "manifest exercise"
+    "manifest exercise",
+    "manifestation",
+    "the manifestation page"
    ]
   },
   {
