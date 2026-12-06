@@ -205,7 +205,8 @@
         Where each road goes: card to <strong>Stripe</strong> at
         buy.stripe.com, Venmo to <strong>@CodexOfReality</strong>
         at venmo.com, Cash App to <strong>$CodexOfReality</strong>
-        at cash.app. Check the name matches before you pay. The
+        at cash.app, and PayPal at paypal.com. Check the name
+        matches before you pay. The
         codes below open only those same places, with the amount
         filled in.
       </p>
@@ -219,7 +220,7 @@
           <figcaption>Cash App, $25, the printed calendar</figcaption>
         </figure>
       </div>
-      <div data-paypal-seat data-paypal-amount="25" data-paypal-label="the printed Pattern Calendar">
+      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-4CAZH9C5FA94" data-paypal-label="the printed Pattern Calendar">
         <div class="pay-roads">
           <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $25 with PayPal</a>
         </div>
@@ -270,7 +271,8 @@
         Where each road goes: card to <strong>Stripe</strong> at
         buy.stripe.com, Venmo to <strong>@CodexOfReality</strong>
         at venmo.com, Cash App to <strong>$CodexOfReality</strong>
-        at cash.app. Check the name matches before you pay. The
+        at cash.app, and PayPal at paypal.com. Check the name
+        matches before you pay. The
         codes below open only those same places, with the amount
         filled in.
       </p>
@@ -284,7 +286,7 @@
           <figcaption>Cash App, $24.99, the game deck</figcaption>
         </figure>
       </div>
-      <div data-paypal-seat data-paypal-amount="24.99" data-paypal-label="the Codex game deck">
+      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-5X575FPK778V" data-paypal-label="the Codex game deck">
         <div class="pay-roads">
           <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $24.99 with PayPal</a>
         </div>
@@ -331,7 +333,8 @@
         Where each road goes: card to <strong>Stripe</strong> at
         buy.stripe.com, Venmo to <strong>@CodexOfReality</strong>
         at venmo.com, Cash App to <strong>$CodexOfReality</strong>
-        at cash.app. Check the name matches before you pay. The
+        at cash.app, and PayPal at paypal.com. Check the name
+        matches before you pay. The
         codes below open only those same places, with the amount
         filled in.
       </p>
@@ -345,7 +348,7 @@
           <figcaption>Cash App, $39.99, the tarot deck</figcaption>
         </figure>
       </div>
-      <div data-paypal-seat data-paypal-amount="39.99" data-paypal-label="the Codex tarot deck">
+      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-EJRJDSTP5F7D" data-paypal-label="the Codex tarot deck">
         <div class="pay-roads">
           <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $39.99 with PayPal</a>
         </div>
@@ -414,11 +417,11 @@
         screen, with the goods, their pictures, and every road to
         pay on one screen.</li>
         <li><strong>What comes next.</strong> The PayPal seat above
-        is built and waiting for Aaron&rsquo;s PayPal.Me name; the
-        moment it is set, the PayPal buttons and codes stand beside
-        the others with nothing else to change. More printed goods
-        join this page as their stock comes in, each with the same
-        four roads.</li>
+        stands live: each good&rsquo;s PayPal button and code open
+        that good&rsquo;s own payment page at paypal.com, made in
+        Aaron&rsquo;s business PayPal. More printed goods join this
+        page as their stock comes in, each with the same four
+        roads.</li>
         <li><strong>If something goes wrong.</strong> Each road
         keeps its own receipt: Stripe emails one for card payments,
         and Venmo, Cash App, and PayPal keep the payment in your
@@ -454,25 +457,26 @@
   </footer>
 
   <script>
-    /* THE PAYPAL SEAT. Aaron's PayPal.Me name goes in PAYPAL_ME,
-       in this one place, and every PayPal button and QR code on
-       this page is built from it. While it stands empty, each
-       good's seat shows its plain fallback line instead. The QR
-       images are named beside the goods they serve:
-       assets/img/pay/paypal-qr-calendar-25.png,
+    /* THE PAYPAL SEAT. Each good carries its own PayPal payment
+       link in its seat (data-paypal-url), made in Aaron's business
+       PayPal and verified live on Dec 6, 2026: the printed
+       calendar at $25, the game deck at $24.99, the tarot deck at
+       $39.99. The script sets each button from its seat's link,
+       shows the button and the QR code beside it, and hides the
+       plain fallback line. The QR images are named beside the
+       goods they serve: assets/img/pay/paypal-qr-calendar-25.png,
        assets/img/pay/paypal-qr-deck-2499.png,
-       assets/img/pay/paypal-qr-tarot-3999.png. */
-    const PAY_PAGE_CONFIG = { PAYPAL_ME: "" };
+       assets/img/pay/paypal-qr-tarot-3999.png, and each code
+       opens the same payment link as its button. */
     (function () {
-      const name = (PAY_PAGE_CONFIG.PAYPAL_ME || "").trim();
-      if (!name) return;
       document.querySelectorAll("[data-paypal-seat]").forEach((seat) => {
-        const amount = seat.getAttribute("data-paypal-amount");
+        const url = (seat.getAttribute("data-paypal-url") || "").trim();
+        if (!url) return;
         const link = seat.querySelector("[data-paypal-link]");
         const qr = seat.querySelector("[data-paypal-qr]");
         const fallback = seat.querySelector("[data-paypal-fallback]");
         if (link) {
-          link.href = "https://www.paypal.com/paypalme/" + name + "/" + amount;
+          link.href = url;
           link.hidden = false;
         }
         if (qr) {
