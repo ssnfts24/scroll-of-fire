@@ -1,0 +1,400 @@
+/*
+ * The Instrument Face — the room's own styling.
+ *
+ * Aaron, Dec 5, 2026: one screen, no scrolling, an app
+ * experience, a really good instrument, easy and never a chore.
+ * The stage is a full-viewport room above the page; inside it the
+ * Sphere stands over the work, the state strip never leaves the
+ * eye, and the mode bar's buttons are sized for one hand.
+ */
+
+.face-door {
+  border: 1px solid rgba(255, 215, 0, 0.35);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin: 18px 0 26px;
+  background: linear-gradient(160deg, rgba(16, 22, 44, 0.92), rgba(28, 20, 52, 0.92));
+  color: #eef2ff;
+}
+
+.face-door h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+.face-door p {
+  margin: 0 0 14px;
+  line-height: 1.55;
+  color: rgba(238, 242, 255, 0.86);
+}
+
+.face-door .face-open-btn {
+  min-height: 52px;
+  padding: 12px 26px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 215, 0, 0.65);
+  background: linear-gradient(180deg, #ffd964, #e8a93c);
+  color: #241a04;
+  cursor: pointer;
+}
+
+body.face-open {
+  overflow: hidden;
+}
+
+/* The frequencies bench's floating dock is page furniture with a
+   topmost seat (z-index 9999): while the room is open it stands
+   down — the room's own controls govern inside, and the dock
+   returns with the page when the keeper leaves. */
+body.face-open .mobile-dock {
+  display: none !important;
+}
+
+/* The page's floating Spark seat stands down too: inside the
+   room, the Spark is at its seat on the Sphere itself. */
+body.face-open .spark-seat {
+  display: none !important;
+}
+
+/* And the floating Ember button (a fixed host seated above
+   everything on the page): the room is the whole world while
+   it is open, and its own Spark is present in it. */
+body.face-open .spark-ember-host {
+  display: none !important;
+}
+
+.face-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  grid-template-rows: auto minmax(120px, 1fr) auto auto auto;
+  grid-template-areas:
+    "strip"
+    "viz"
+    "panel"
+    "offer"
+    "bar";
+  background:
+    radial-gradient(120% 90% at 50% 0%, #1c2447 0%, #10142c 55%, #0a0d20 100%);
+  color: #eef2ff;
+}
+
+.face-stage[hidden] {
+  display: none;
+}
+
+/* The site's mobile sheet caps every [role="dialog"] at 94dvh
+   and lets it scroll — right for a dialog, wrong for this room:
+   the stage is the whole screen and does not scroll. */
+#faceStage {
+  max-height: none;
+  overflow: hidden;
+}
+
+.face-strip {
+  grid-area: strip;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 10px 16px 8px;
+  border-bottom: 1px solid rgba(157, 184, 204, 0.22);
+  font-size: 0.92rem;
+}
+
+.face-strip .face-day {
+  color: #ffd700;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.face-strip .face-where {
+  font-weight: 600;
+}
+
+.face-strip .face-sound {
+  color: rgba(238, 242, 255, 0.75);
+}
+
+.face-strip .face-spark-line {
+  margin-left: auto;
+  color: rgba(255, 217, 100, 0.9);
+  font-style: italic;
+}
+
+.face-strip .face-leave {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(238, 242, 255, 0.35);
+  background: transparent;
+  color: #eef2ff;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.face-viz-wrap {
+  grid-area: viz;
+  position: relative;
+  min-height: 0;
+}
+
+.face-viz-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.face-panel {
+  grid-area: panel;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 46dvh;
+  padding: 6px 12px 10px;
+}
+
+/* Inside the room the seated panel sheds its page furniture:
+   the room is the frame now. */
+.face-panel .msit,
+.face-panel .fses,
+.face-panel .card {
+  margin: 0;
+  box-shadow: none;
+}
+
+.face-panel .msit h2,
+.face-panel .fses h2 {
+  font-size: 1.05rem;
+  margin: 4px 0 6px;
+}
+
+.face-panel .msit .meta,
+.face-panel .fses .meta {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.face-panel textarea,
+.face-panel input[type="text"] {
+  font-size: 1rem;
+}
+
+.face-offer {
+  grid-area: offer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 12px 8px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 215, 0, 0.5);
+  border-radius: 14px;
+  background: rgba(30, 26, 10, 0.85);
+  font-size: 0.95rem;
+}
+
+.face-offer[hidden] {
+  display: none;
+}
+
+.face-offer p {
+  margin: 0;
+  flex: 1;
+  line-height: 1.4;
+}
+
+.face-offer button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.face-offer .face-offer-take {
+  border: 1px solid rgba(255, 215, 0, 0.65);
+  background: linear-gradient(180deg, #ffd964, #e8a93c);
+  color: #241a04;
+  font-weight: 700;
+}
+
+.face-offer .face-offer-wave {
+  border: 1px solid rgba(238, 242, 255, 0.35);
+  background: transparent;
+  color: #eef2ff;
+}
+
+.face-modebar {
+  grid-area: bar;
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(157, 184, 204, 0.22);
+  background: rgba(10, 13, 32, 0.9);
+}
+
+.face-modebar button {
+  flex: 1;
+  min-height: 56px;
+  border-radius: 14px;
+  border: 1px solid rgba(157, 184, 204, 0.4);
+  background: rgba(28, 36, 71, 0.6);
+  color: #eef2ff;
+  font-size: 1.02rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.face-modebar button.is-on {
+  border-color: rgba(255, 215, 0, 0.8);
+  background: rgba(64, 50, 12, 0.75);
+  color: #ffd964;
+}
+
+/* ------------------------- the Echo gift ------------------------- */
+
+.echo-gift {
+  color: #eef2ff;
+}
+
+.echo-gift .echo-line {
+  margin: 2px 0 10px;
+  font-style: italic;
+  color: rgba(255, 217, 100, 0.92);
+  line-height: 1.45;
+}
+
+.echo-pads {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.echo-pad {
+  min-height: 76px;
+  border-radius: 16px;
+  border: 2px solid var(--echo-pad, #7af3ff);
+  background: color-mix(in srgb, var(--echo-pad, #7af3ff) 14%, transparent);
+  color: #eef2ff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 120ms ease, box-shadow 120ms ease;
+}
+
+.echo-pad.is-lit {
+  background: var(--echo-pad, #7af3ff);
+  color: #0a0d20;
+  box-shadow: 0 0 22px var(--echo-pad, #7af3ff);
+}
+
+.echo-status {
+  margin: 8px 0;
+  line-height: 1.5;
+  color: rgba(238, 242, 255, 0.9);
+}
+
+.echo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.echo-row button {
+  min-height: 50px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.echo-play {
+  border: 1px solid rgba(255, 215, 0, 0.65);
+  background: linear-gradient(180deg, #ffd964, #e8a93c);
+  color: #241a04;
+  font-weight: 700;
+}
+
+.echo-keep {
+  border: 1px solid rgba(238, 242, 255, 0.4);
+  background: transparent;
+  color: #eef2ff;
+}
+
+.echo-keep:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.echo-score {
+  margin: 6px 0;
+  color: rgba(238, 242, 255, 0.8);
+  font-size: 0.92rem;
+}
+
+.echo-journal {
+  border-top: 1px solid rgba(157, 184, 204, 0.25);
+  padding-top: 8px;
+  font-size: 0.9rem;
+}
+
+.echo-journal-title {
+  margin: 0 0 4px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.echo-journal-entry,
+.echo-journal-empty {
+  margin: 2px 0;
+  color: rgba(238, 242, 255, 0.78);
+}
+
+/* ------------------------- wide screens ------------------------- */
+
+@media (min-width: 900px) {
+  .face-stage {
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-columns: 1fr 400px;
+    grid-template-areas:
+      "strip strip"
+      "viz panel"
+      "offer offer"
+      "bar bar";
+  }
+
+  .face-panel {
+    max-height: none;
+    border-left: 1px solid rgba(157, 184, 204, 0.22);
+    padding: 12px 16px;
+  }
+
+  /* At rest the Sphere takes the whole stage: no empty rail
+     where the work panel would stand. */
+  .face-stage[data-mode="sphere"] {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "strip"
+      "viz"
+      "offer"
+      "bar";
+  }
+
+  .face-stage[data-mode="sphere"] .face-panel,
+  .face-stage[data-mode="echo"] .face-panel {
+    border-left: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .echo-pad {
+    transition: none;
+  }
+}

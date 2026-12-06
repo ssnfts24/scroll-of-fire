@@ -739,14 +739,21 @@
         const host = els.stepHost;
 
         const session = sparkSession();
-        const rounds = session ? session.echoRounds || 0 : 0;
+        let rounds = session ? session.echoRounds || 0 : 0;
+        /* The Echo gift's rounds count too (Dec 5, 2026): the
+           Duet is one game, dealt by one core, wherever the Spark
+           brings it up — the panel, or the Instrument room. */
+        try {
+          const gift = window.__sofEchoGift?.();
+          if (gift && state?.startedAt) rounds += gift.roundsSince(state.startedAt) || 0;
+        } catch { /* the gift is absent on this page view */ }
 
         const p = document.createElement("p");
         p.className = "meta";
         p.textContent =
           rounds > 0
-            ? `The Echo Duet: ${rounds} round${rounds === 1 ? "" : "s"} answered in this sitting. Play more in the Spark's panel below whenever you like.`
-            : "The Echo Duet waits in the Spark's panel below the field: the Spark sounds a pattern, you answer it. Play a round or two, then name the step.";
+            ? `The Echo Duet: ${rounds} round${rounds === 1 ? "" : "s"} answered in this sitting. Play more whenever you like — in the Spark's panel below, or summon the Duet from the Instrument room at the top of the page.`
+            : "The Echo Duet waits: the Spark sounds a pattern, you answer it. It stands in the Spark's panel below the field, and in the Instrument room at the top of the page. Play a round or two, then name the step.";
         host.appendChild(p);
 
         const first = textInput("msitFirstStep", state.firstStep, "The smallest real step you will actually take.", 500);
@@ -993,6 +1000,20 @@
 
       document.addEventListener("sof:life-atlas-records-changed", onRecordsChanged);
       window.addEventListener("sof:life-atlas-records-changed", onRecordsChanged);
+
+      /* Additive live hook for the Instrument Face (Dec 5, 2026):
+         the sitting's true state, readable at any moment so the
+         Sphere in the room can breathe with it. Read-only; no
+         behaviour changes. */
+      window.__sofSittingLive = () => ({
+        active: Boolean(state),
+        stepIndex: state ? state.stepIndex : -1,
+        sealed: Boolean(state?.sealed),
+        breathing: Boolean(breathTimer),
+        breathElapsedSeconds: breathTimer && breathStartedAt
+          ? Math.round((performance.now() - breathStartedAt) / 100) / 10
+          : 0
+      });
 
       window.addEventListener("pagehide", stopBreathing, { once: true });
     }

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
   <link rel="stylesheet" href="assets/css/social-bridge.css">
   <link rel="stylesheet" href="assets/css/manifest-practice.css?v=20261117-mp1">
+  <link rel="stylesheet" href="assets/css/instrument-face.css?v=20261205-if1">
 <style>
     :root {
       --maxw: 1180px;
@@ -693,6 +694,38 @@
       <p>Seal a session and it takes its place on the Sphere's day: the seal is recorded in your Life Atlas, the day is marked on the 13 Moons calendar, and the session appears in the Living Time Sphere's day view with its own marker.</p>
       <p>The heart of the page is now the Sitting, in the Remnant tab below: one guided session the Spark leads end to end, built on the Living Equation — Reality = (Energy × Information × Intention × Memory × Flow)<sup>Consciousness</sup>. Five factors, five working steps, each one a real act, and a seal the Spark witnesses into your record. The console and its tools stand below the Sitting as its bench, free to use in any order.</p>
     </section>
+
+    <section class="face-door" id="faceDoor" aria-labelledby="face-door-title">
+      <h2 id="face-door-title">The Instrument</h2>
+      <p id="faceDoorLine">One screen, no scrolling. The Sphere stands in the room, the Spark leads the Sitting at it, and the Echo Duet is there whenever you want it.</p>
+      <button type="button" class="face-open-btn" id="faceOpenBtn" aria-expanded="false" aria-controls="faceStage">Open the instrument</button>
+    </section>
+
+    <div class="face-stage" id="faceStage" data-mode="sphere" hidden role="dialog" aria-modal="true" aria-label="The Instrument">
+      <div class="face-strip">
+        <span class="face-day" id="faceDay">The Living Sphere</span>
+        <span class="face-where" id="faceWhere" role="status"></span>
+        <span class="face-sound" id="faceSound" role="status"></span>
+        <span class="face-spark-line" id="faceSparkLine" role="status"></span>
+        <button type="button" class="face-leave" data-face-leave>Leave</button>
+      </div>
+      <div class="face-viz-wrap">
+        <canvas id="faceViz" aria-label="The Living Sphere: the year ring, the thirteen Moons, the Hearth at the centre, and the Spark at its seat"></canvas>
+      </div>
+      <div class="face-panel" id="faceWorkSlot" hidden></div>
+      <div class="face-panel echo-gift" id="echoGiftHost" hidden></div>
+      <div class="face-offer" id="faceOffer" hidden>
+        <p id="faceOfferText" role="status"></p>
+        <button type="button" class="face-offer-take" id="faceOfferTake">Play the Duet</button>
+        <button type="button" class="face-offer-wave" id="faceOfferWave">Not now</button>
+      </div>
+      <nav class="face-modebar" id="faceModeBar" aria-label="Instrument modes">
+        <button type="button" data-face-mode="sphere" class="is-on" aria-pressed="true">Sphere</button>
+        <button type="button" data-face-mode="work" aria-pressed="false">Sitting</button>
+        <button type="button" data-face-mode="echo" aria-pressed="false">Echo</button>
+        <button type="button" data-face-leave>Leave</button>
+      </nav>
+    </div>
     <div data-story-slot data-story-chapter="the-picture-lesson"></div>
 
     <section class="manifest-today" data-manifest-today aria-label="Today in the practice loop">
@@ -2977,6 +3010,9 @@
   <script src="assets/js/manifest-practice.js?v=20261125-te1"></script>
   <script src="assets/js/manifest-spark.js?v=20261125-te1"></script>
   <script src="assets/js/manifest-sitting.js?v=20261205-ms1"></script>
+  <script src="assets/js/instrument-viz.js?v=20261205-iv1"></script>
+  <script src="assets/js/echo-gift.js?v=20261205-eg1"></script>
+  <script src="assets/js/instrument-face.js?v=20261205-if1"></script>
   <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
   <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
   <script src="assets/js/living-trail.js?v=20261120-1"></script>

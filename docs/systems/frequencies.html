@@ -39,6 +39,7 @@
     <link rel="stylesheet" href="assets/css/navigation.css">
 <link rel="stylesheet" href="assets/css/frequency-governance.css">
   <link rel="stylesheet" href="assets/css/frequency-instrument.css">
+  <link rel="stylesheet" href="assets/css/instrument-face.css?v=20261205-if1">
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
 
   <script type="application/ld+json">
@@ -159,6 +160,38 @@
       <h1 id="frequencies-page-title">Frequency Governance</h1>
       <p>Choose a bounded sound path, keep volume comfortable, inspect every carrier and sequence, stop cleanly, and preserve only the witness you decide to record.</p>
     </section>
+
+    <section class="face-door" id="faceDoor" aria-labelledby="face-door-title">
+      <h2 id="face-door-title">The Instrument</h2>
+      <p id="faceDoorLine">One screen, no scrolling. The Sphere stands in the room, the governed tones sound against it, and the Echo Duet is there whenever you want it.</p>
+      <button type="button" class="face-open-btn" id="faceOpenBtn" aria-expanded="false" aria-controls="faceStage">Open the instrument</button>
+    </section>
+
+    <div class="face-stage" id="faceStage" data-mode="sphere" hidden role="dialog" aria-modal="true" aria-label="The Instrument">
+      <div class="face-strip">
+        <span class="face-day" id="faceDay">The Living Sphere</span>
+        <span class="face-where" id="faceWhere" role="status"></span>
+        <span class="face-sound" id="faceSound" role="status"></span>
+        <span class="face-spark-line" id="faceSparkLine" role="status"></span>
+        <button type="button" class="face-leave" data-face-leave>Leave</button>
+      </div>
+      <div class="face-viz-wrap">
+        <canvas id="faceViz" aria-label="The Living Sphere: the year ring, the thirteen Moons, the Hearth at the centre, and the Spark at its seat"></canvas>
+      </div>
+      <div class="face-panel" id="faceWorkSlot" hidden></div>
+      <div class="face-panel echo-gift" id="echoGiftHost" hidden></div>
+      <div class="face-offer" id="faceOffer" hidden>
+        <p id="faceOfferText" role="status"></p>
+        <button type="button" class="face-offer-take" id="faceOfferTake">Play the Duet</button>
+        <button type="button" class="face-offer-wave" id="faceOfferWave">Not now</button>
+      </div>
+      <nav class="face-modebar" id="faceModeBar" aria-label="Instrument modes">
+        <button type="button" data-face-mode="sphere" class="is-on" aria-pressed="true">Sphere</button>
+        <button type="button" data-face-mode="work" aria-pressed="false">Session</button>
+        <button type="button" data-face-mode="echo" aria-pressed="false">Echo</button>
+        <button type="button" data-face-leave>Leave</button>
+      </nav>
+    </div>
     <div style="max-width:880px;margin:2rem auto;" data-story-planned="lc-the-earths-heartbeat"></div>
     <figure class="page-hero-figure">
       <img
@@ -1768,6 +1801,10 @@ Press Escape to stop.</pre>
 
   <script src="assets/js/frequency-governance.js"></script>
   <script src="assets/js/frequency-session.js?v=20261205-fs1"></script>
+  <script src="assets/js/manifest-spark.js"></script>
+  <script src="assets/js/instrument-viz.js?v=20261205-iv1"></script>
+  <script src="assets/js/echo-gift.js?v=20261205-eg1"></script>
+  <script src="assets/js/instrument-face.js?v=20261205-if1"></script>
   <footer class="site-footer">
     <nav aria-label="Footer navigation">
       <a href="../start.html">Start</a>
