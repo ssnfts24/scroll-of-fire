@@ -31,6 +31,104 @@
    * context go before a new one stands. */
   let bigCtrl3d = null;
 
+  /* The home figure's standing context, kept so an equip
+   * change from the shelf below can redress it in place. */
+  let homeArt = null; // { record, companion, stage, revealed }
+
+  /* Whether DOMContentLoaded has passed. This module runs
+   * before it (the page's deferred order), so the listener
+   * is sure to catch it; a showing that happens afterwards
+   * reads the flag instead. */
+  let domContentLoaded = false;
+  document.addEventListener("DOMContentLoaded", () => { domContentLoaded = true; }, { once: true });
+
+  /* The Spark at home wears what the record says it wears
+   * (Dec 5, 2026 — Aaron's report: his Spark was not where
+   * its item was. The home figure drew the born wrap only,
+   * and no goods ever stood on it here; the one dressed
+   * figure lived in the Stall room as a tap-driven try-on
+   * that forgot everything at reload). The dressing is
+   * the Whole Record's #D, read through the record's own
+   * refresh road; the figure that wears it is the stall
+   * stage's one figure road, with the keeper set from this
+   * page's own record — no second dressing road. When
+   * nothing is dressed, the Spark stands plainly itself,
+   * exactly as it always has, 3D body included. */
+  function readDressWhole() {
+    try {
+      const Whole = window.SparkWholeRecord;
+      if (!Whole || !Whole.refreshStored) return {};
+      const rec = Whole.refreshStored(window.localStorage, Core);
+      return (rec && rec.dress) || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function paintPlainArt(with3d) {
+    const art = $("#spark-big-art");
+    if (!art || !homeArt) return;
+    if (bigCtrl3d) {
+      bigCtrl3d.dispose();
+      bigCtrl3d = null;
+    }
+    art.classList.remove("has-3d");
+    art.innerHTML = Core.renderSVG(homeArt.companion, {
+      stage: homeArt.stage.index, revealed: homeArt.revealed,
+      wrap: Core.wrapFor(homeArt.record)
+    });
+    /* Its 3D body stands here at home, where WebGL is to
+     * be had — the same seed, the same stage, turning
+     * gently. Where it is not, the flat drawing above
+     * stands as it always did. */
+    if (with3d && window.Spark3D) {
+      try {
+        bigCtrl3d = window.Spark3D.mount(art, homeArt.companion, {
+          stage: homeArt.stage.index,
+          px: 190,
+          revealed: homeArt.revealed,
+          wrap: Core.wrapFor(homeArt.record)
+        });
+      } catch {
+        bigCtrl3d = null;
+      }
+      if (bigCtrl3d) art.classList.add("has-3d");
+    }
+  }
+
+  function paintDressedArt() {
+    const Stage = window.SparkStallStage;
+    const art = $("#spark-big-art");
+    if (!Stage || !art || !homeArt) return;
+    Stage.whenReady().then((catalogue) => {
+      if (!catalogue || !homeArt) return;
+      /* The dressing may have changed while the catalogue
+       * loaded — read it again and dress by what stands. */
+      const dress = readDressWhole();
+      const ids = Object.values(dress).filter(Boolean);
+      if (!ids.length) return;
+      Stage.setKeeper(Stage.readKeeper());
+      const rows = Stage.itemsByIds(ids);
+      if (!rows.length) return;
+      if (bigCtrl3d) {
+        bigCtrl3d.dispose();
+        bigCtrl3d = null;
+      }
+      art.classList.remove("has-3d");
+      const name = Core.displayName(homeArt.record, homeArt.companion);
+      art.innerHTML = Stage.figure(rows,
+        `${name}, wearing what stands on them`, null);
+    });
+  }
+
+  /* The shelf in this room announces every equip change;
+   * the figure answers in the same breath. */
+  window.addEventListener("sof:spark-dress-changed", () => {
+    if (!homeArt) return;
+    if (Object.keys(readDressWhole()).length) paintDressedArt();
+    else paintPlainArt(true);
+  });
+
   /* The Spark's day is the page's day (pass 8): the device's
    * timezone at a midnight boundary, as the page's own panels
    * resolve it — never the cursor's sunset default or the
@@ -477,26 +575,32 @@
     view.hidden = false;
 
     const revealed = Core.revealsFor({ record, companion }).revealed;
-    $("#spark-big-art").innerHTML = Core.renderSVG(companion, { stage: stage.index, revealed, wrap: Core.wrapFor(record) });
-    /* Its 3D body stands here at home, where WebGL is to be had —
-     * the same seed, the same stage, turning gently. Where it is
-     * not, the flat drawing above stands as it always did. */
-    if (bigCtrl3d) {
-      bigCtrl3d.dispose();
-      bigCtrl3d = null;
-    }
-    if (window.Spark3D) {
-      try {
-        bigCtrl3d = window.Spark3D.mount($("#spark-big-art"), companion, {
-          stage: stage.index,
-          px: 190,
-          revealed,
-          wrap: Core.wrapFor(record)
-        });
-      } catch {
-        bigCtrl3d = null;
-      }
-      if (bigCtrl3d) $("#spark-big-art").classList.add("has-3d");
+    homeArt = { record, companion, stage, revealed };
+    /* Plainly itself when nothing is dressed — the 3D body
+     * included; dressed from the record when a dressing
+     * stands, the dressed figure taking the same seat. The
+     * Whole Record module stands AFTER this page's module in
+     * the page's script order, and this showing can run
+     * before it arrives — a dressing read in that gap reads
+     * empty and the Spark would stand undressed beside its
+     * item (Aaron's fault, in load-order form). So when the
+     * module is not up yet, the plain figure stands without
+     * its 3D mount for the moment, and the dressing is read
+     * again at DOMContentLoaded — the moment every deferred
+     * module on the page stands. */
+    if (window.SparkWholeRecord) {
+      const dress = readDressWhole();
+      paintPlainArt(!Object.keys(dress).length);
+      if (Object.keys(dress).length) paintDressedArt();
+    } else if (domContentLoaded) {
+      paintPlainArt(true);
+    } else {
+      paintPlainArt(false);
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!homeArt) return;
+        if (Object.keys(readDressWhole()).length) paintDressedArt();
+        else paintPlainArt(true);
+      }, { once: true });
     }
     $("#spark-big-name").textContent = name;
     $("#spark-big-kind").textContent =

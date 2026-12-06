@@ -461,6 +461,39 @@
       return parts.join(";");
     }
 
+    /* The dressing's channel for a good, from the catalogue
+     * table above — null when the good has no channel the
+     * dressing carries. Sticker sheets and home pieces have
+     * none: a sheet is held out, a home piece stands at home;
+     * neither is worn, so neither can be put on or taken off. */
+    function channelOf(id) {
+      const ch = GOOD_CHANNEL.get(id);
+      return ch && CHANNELS.includes(ch) ? ch : null;
+    }
+
+    /* The equip act (Dec 5, 2026 — Aaron's report from the
+     * Companions page: the card said the item was attached,
+     * with no clear way to attach or detach it; until this
+     * act, nothing on the site wrote the dressing at all).
+     * This record with one good put on or taken off: putting
+     * on sets the good's channel (one good per channel — the
+     * channel's standing good steps down to the shelf);
+     * taking off clears the channel only when this good
+     * stands in it. Nothing else in the record moves — the
+     * goods and their origins are untouched, because a good
+     * taken off stays carried: detach is not un-owning. The
+     * seal is NOT recomputed here; sealing stays the write
+     * doors' act (withSeal), the way compose never mints one. */
+    function withDress(rec, id, on) {
+      if (!rec) return rec;
+      const ch = channelOf(id);
+      if (!ch) return rec;
+      const dress = { ...(rec.dress || {}) };
+      if (on) dress[ch] = id;
+      else if (dress[ch] === id) delete dress[ch];
+      return { ...rec, dress };
+    }
+
     /* A card id's shape: a lowercase slug — the album's ids
      * are the family's; the shape is checked, never the
      * membership, exactly as the game checks it. */
@@ -1580,6 +1613,8 @@
       voiceDescribe,
       parse,
       compose,
+      channelOf,
+      withDress,
       mergedWith,
       linkSummary,
       carriesLines,
