@@ -335,9 +335,20 @@
 
   function formatCoordinate(detail) {
     const c = detail?.coordinate || detail || {};
-    const moon = c.moon ?? c.patternMoon;
-    const day = c.day ?? c.moonDay ?? c.patternDayOfMoon;
-    const patternDay = c.dayOfPatternYear ?? c.patternDay;
+    // The canonical coordinate as the cursor publishes it carries the
+    // Pattern position under remnant13Moons (moon / moonDay /
+    // patternDay). This reader originally looked only for flat
+    // fields on the coordinate itself, which the published shape
+    // has never carried — so the header stood at "Aligning Living
+    // Time…" through the whole load and beyond, while the day bar
+    // (fed by the state-strip mirror below) moved on without it
+    // (Aaron, Dec 5, 2026). Read the position from the one
+    // canonical place it stands; the flat fallbacks remain for any
+    // older flat detail a dispatcher may still send.
+    const remnant = c.remnant13Moons || c.adapters?.remnant13Moons || {};
+    const moon = c.moon ?? c.patternMoon ?? remnant.moon;
+    const day = c.day ?? c.moonDay ?? c.patternDayOfMoon ?? remnant.moonDay ?? remnant.day;
+    const patternDay = c.dayOfPatternYear ?? c.patternDay ?? remnant.patternDay ?? remnant.dayOfPatternYear;
     if (moon != null && day != null) {
       return `Moon ${moon} · Day ${day}${patternDay != null ? ` · Pattern Day ${patternDay}` : ""}`;
     }
@@ -352,6 +363,13 @@
   window.addEventListener("sof:temporal-cursor-ready", (e) => onCursor(e.detail));
   window.addEventListener("sof:temporal-cursor-change", (e) => onCursor(e.detail));
   window.addEventListener("sof:selected-date-change", (e) => onCursor(e.detail));
+  // If the cursor already stands when this shell builds, its boot
+  // publication may already have passed; read the standing
+  // coordinate once so the header never waits on a future change.
+  try {
+    const standing = window.SOFTemporalCursor?.getCoordinate?.();
+    if (standing) onCursor({ coordinate: standing });
+  } catch { /* the events above remain the road */ }
 
   // Fallback + day bar mirror: the state strip is the instrument's own
   // readout; whatever it says, the day bar says.

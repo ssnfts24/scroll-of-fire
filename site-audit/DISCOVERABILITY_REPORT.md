@@ -292,8 +292,8 @@ Snapshot commit `af3078a5fc2c` declares 168 files / 210.01 MB; 168 rows were par
 
 - Added since snapshot: **28**
 - Removed since snapshot: **0**
-- Changed hash: **9**
-- Unchanged: **159**
+- Changed hash: **16**
+- Unchanged: **152**
 
 The page itself was not changed. Full lists are in `downloads-reconciliation.json`.
 
@@ -310,7 +310,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `aiyanas-world.html` | 1 | 1 | no | yes | 6 |
 | `alignment-ledger.html` | 1 | 1 | yes | yes | 5 |
 | `app.html` | 1 | 1 | no | yes | 4 |
-| `assets/data/downloads-archive.html` | 2 | 2 | no | no | 1 |
+| `assets/data/downloads-archive.html` | 2 | 2 | no | yes | 1 |
 | `birthday.html` | 1 | 1 | no | no | 1 |
 | `caravan.html` | 1 | 1 | no | no | 1 |
 | `card-album.html` | 1 | 1 | no | yes | 4 |
@@ -457,14 +457,14 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `scripture/word-studies/shem.html` | 3 | 3 | no | yes | 8 |
 | `scroll-of-fire-codex-of-reality-remnant-whitepaper.html` | 1 | 1 | yes | no | 6 |
 | `scroll/atlas.html` | 2 | 2 | yes | yes | 110 |
-| `scroll/data/shelf-evidence.html` | 2 | 2 | no | no | 1 |
-| `scroll/data/shelf-foundations.html` | 2 | 2 | no | no | 1 |
-| `scroll/data/shelf-history.html` | 2 | 2 | no | no | 1 |
-| `scroll/data/shelf-prophecy.html` | 2 | 2 | no | no | 1 |
-| `scroll/data/shelf-reference.html` | 2 | 2 | no | no | 1 |
-| `scroll/data/shelf-scripture.html` | 2 | 2 | no | no | 1 |
-| `scroll/data/shelf-technology.html` | 2 | 2 | no | no | 1 |
-| `scroll/data/shelf-witness.html` | 2 | 2 | no | no | 1 |
+| `scroll/data/shelf-evidence.html` | 2 | 2 | no | yes | 1 |
+| `scroll/data/shelf-foundations.html` | 2 | 2 | no | yes | 1 |
+| `scroll/data/shelf-history.html` | 2 | 2 | no | yes | 1 |
+| `scroll/data/shelf-prophecy.html` | 2 | 2 | no | yes | 1 |
+| `scroll/data/shelf-reference.html` | 2 | 2 | no | yes | 1 |
+| `scroll/data/shelf-scripture.html` | 2 | 2 | no | yes | 1 |
+| `scroll/data/shelf-technology.html` | 2 | 2 | no | yes | 1 |
+| `scroll/data/shelf-witness.html` | 2 | 2 | no | yes | 1 |
 | `scroll/editorial.html` | 1 | 1 | yes | yes | 114 |
 | `scroll/index.html` | 1 | 1 | yes | yes | 121 |
 | `scroll/lexicon.html` | 1 | 1 | yes | yes | 113 |

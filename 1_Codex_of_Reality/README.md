@@ -240,7 +240,7 @@ Full ledger: [`7_Ledger_and_Documentation/SHA256_Placeholders_2025.md`](./7_Ledg
 ## ⚖️ License & Attribution
 
 **Author:** Aaron Paul Laird — <em>Scribe of Circuits</em>  
-**License:** [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — Attribution required, non-commercial use only.  
+**License:** © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.  
 **Integrity Reference:** `COD-CORE-777`  
 **Verification Hash (README):** `sha256:e4f63f28abf98ad2fcd201b6c92c5d97b0a73e52922f607f1232b1e4e8d014fa`  
 **Verification Seal:** `Verified: COD-EQUATION-SEQUENCE-2025.10.17`

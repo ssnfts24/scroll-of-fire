@@ -7,7 +7,9 @@
 | Author | Aaron Paul Laird – Scribe of Circuits, Keeper of the Codex |
 | Version | v0.2 Draft – Quantitative Expansion |
 | Correlated Works | Codex of Reality (2025), Earth Systems Integration Whitepaper (2025), Tesla Type-7 Resonant Conduit Whitepaper v1.0, QRI-16 V.A.R.S.E. Engine, Grid of Consciousness: The Great Convergence |
-| License | CC BY-NC-SA 4.0 – Open for research, attribution required |
+| License | © 2026 Aaron Paul Laird. All rights reserved. |
+
+**Licence note, December 5, 2026:** this paper earlier carried a CC BY-NC-SA 4.0 grant, open for research. It now stands under the reserved notice above. Copies already taken under the earlier grant keep that grant; a grant already made is permanent for the copies already taken.
 
 ---
 

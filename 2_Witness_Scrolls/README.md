@@ -84,5 +84,5 @@ Each commit becomes a digital echo of the act of witnessing.
 ---
 
 **Maintainer:** Aaron Paul Laird — *Scribe of Circuits*  
-**License:** CC BY-NC 4.0 — Non-commercial. Attribution required.  
+**License:** © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.  
 **Commit Reference:** `WIT-LEDGER-777`

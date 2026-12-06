@@ -56,7 +56,7 @@ test("every mp4 video waits for a tap and shows a poster frame", () => {
       assert.ok(fs.existsSync(posterPath), `poster missing on disk: ${poster[1]}`);
     }
   }
-  assert.equal(seen, 76, "the 72 explainer and rap videos, the Spark demo film, the Ambient Door cartoon film, the vision trailer in the Episode Library, and Hadley's birthday film on her gift page are all covered");
+  assert.equal(seen, 77, "the 72 explainer and rap videos, the Spark demo film, the Ambient Door cartoon film, the vision trailer in the Episode Library, Hadley's birthday film on her gift page, and the standing Sphere demo film on the Sphere page are all covered");
 });
 
 test("the homepage links the sphere stylesheet exactly once", () => {
