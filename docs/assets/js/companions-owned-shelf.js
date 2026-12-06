@@ -17,19 +17,45 @@
  * Gifted), its plain DOES line from the catalogue (what
  * you see when the Spark wears or carries it — the worth
  * pass, Dec 1, 2026, carried through the shared core's
- * mergeOwned), and its state: "On your Spark" when it stands
- * in the record on this device, or one button — "Put on
- * my Spark" — when an order names it but this device
- * does not hold it yet. The button writes through the
- * SAME lineage write the stall's return flow uses (the
- * shared core's attachGood: brass tag, obtained
- * "purchased", hash-chained), then the account carry
- * (SparkWholeRecordAccount.pushAfterPurchase) takes the
- * updated record onward, and the Whole Record view above
- * is redrawn from the same shelf — its plain goods lines
- * yield to these pictured cards, one component, so the
- * carries view is this shelf (spark-whole-record-link.js
- * skips its THINGS CARRIED lines once this shelf stands).
+ * mergeOwned), and its state, readable at a glance.
+ *
+ * THE EQUIP ACT (Dec 5, 2026 — Aaron's report: the card
+ * said the item was attached, with no clear way to attach
+ * or detach it; until this pass the state line "On your
+ * Spark" was printed for every good standing on this
+ * device, worn or not, and the record's dressing — the
+ * #D section, the actual equip state — had no writer on
+ * the site at all). Now the words mean what they say:
+ *   - a good named by an order but not yet on this device
+ *     offers "Put on my Spark": the lineage write brings
+ *     it home (the shared core's attachGood: brass tag,
+ *     obtained "purchased", hash-chained — the SAME write
+ *     the stall's return flow uses), and then the equip
+ *     write puts it on, as this page's own copy promises;
+ *   - a good on this device but not worn says so —
+ *     "Yours — not on your Spark" — with the same button;
+ *   - a worn good says "On your Spark" and offers
+ *     "Take it off": the dressing's channel clears, and
+ *     the good stays yours on this shelf — detach is not
+ *     un-owning, and the hash-chained provenance is never
+ *     rewritten;
+ *   - a good with no dressing channel (sticker sheets,
+ *     home pieces) says "Yours" and offers no wear
+ *     button: a sheet is held out, a home piece stands
+ *     at home; neither is worn.
+ * The equip write goes through the standing Whole Record
+ * road (refreshStored → withDress → withSeal →
+ * writeStored), then the account carry
+ * (SparkAccountRecord.saveCurrent, and
+ * SparkWholeRecordAccount.pushAfterPurchase where the
+ * dealer does not stand) takes the updated record onward,
+ * the Whole Record view is redrawn from the same shelf —
+ * its plain goods lines yield to these pictured cards,
+ * one component, so the carries view is this shelf
+ * (spark-whole-record-link.js skips its THINGS CARRIED
+ * lines once this shelf stands) — and the shelf announces
+ * sof:spark-dress-changed, so the Spark at the head of
+ * this room dresses or undresses in the same breath.
  *
  * THE ACCOUNT HOLDS THE SPARK (Dec 1, 2026, later the
  * same day — Aaron's ruling after this shelf's first
@@ -111,12 +137,74 @@
 
   var catalogueById = {};
   var cardsById = {};
+  var lastCards = [];
+  var lastSignedIn = false;
+
+  /* ---- the dressing: the record's equip state ---- */
+  function whole() { return window.SparkWholeRecord || null; }
+  function companionCore() { return window.SparkCompanion || null; }
+
+  /* A Spark stands on this device when its record does —
+   * the same read every surface makes. No Spark, no
+   * wearing: the shelf still stands, and its cards say
+   * "Yours" until a Spark comes home to wear them. */
+  function sparkStands() {
+    try {
+      var Core = companionCore();
+      if (!Core || !Core.parseSeed) return false;
+      var raw = window.localStorage.getItem(Core.STORAGE_KEY || "sof.spark.v1");
+      if (!raw) return false;
+      var record = JSON.parse(raw);
+      return !!(record && Core.parseSeed(record.seed));
+    } catch (e) { return false; }
+  }
+
+  /* The dressing as it stands, read through the record's
+   * own refresh road — the same road the account save
+   * reads before it carries the record onward. */
+  function readDress() {
+    try {
+      var Whole = whole();
+      var Core = companionCore();
+      if (!Whole || !Core || !Whole.refreshStored) return {};
+      var rec = Whole.refreshStored(window.localStorage, Core);
+      return (rec && rec.dress) || {};
+    } catch (e) { return {}; }
+  }
+
+  /* The equip write: refresh, change the one channel,
+   * seal, store. Returns false when no record stands to
+   * write — the caller names the failure in plain words,
+   * and nothing is half-written. */
+  function writeDress(id, on) {
+    try {
+      var Whole = whole();
+      var Core = companionCore();
+      if (!Whole || !Core || !Whole.refreshStored || !Whole.withDress) return false;
+      var rec = Whole.refreshStored(window.localStorage, Core);
+      if (!rec) return false;
+      var next = Whole.withSeal(Whole.withDress(rec, id, on), Core);
+      Whole.writeStored(window.localStorage, Whole.compose(next, Core));
+      return true;
+    } catch (e) { return false; }
+  }
 
   function cardHtml(card) {
-    var state = card.onSpark
-      ? '<p class="owned-card-state">On your Spark</p>'
-      : '<button type="button" class="spark-button owned-card-put" ' +
+    var state;
+    if (card.worn) {
+      state = '<p class="owned-card-state">On your Spark</p>' +
+        '<button type="button" class="spark-button owned-card-take" ' +
+        'data-take-off="' + esc(card.id) + '">Take it off</button>';
+    } else if (card.onSpark) {
+      state = card.channel && sparkStands()
+        ? '<p class="owned-card-state">Yours — not on your Spark</p>' +
+          '<button type="button" class="spark-button owned-card-put" ' +
+          'data-put-on="' + esc(card.id) + '">Put on my Spark</button>'
+        : '<p class="owned-card-state">Yours</p>';
+    } else {
+      state = '<button type="button" class="spark-button owned-card-put" ' +
         'data-put-on="' + esc(card.id) + '">Put on my Spark</button>';
+    }
     return '<article class="owned-card" data-owned-card="' + esc(card.id) + '">' +
       '<img class="owned-card-art" width="320" height="240" loading="lazy" alt="" ' +
       'src="assets/img/shop/goods/' + esc(card.id) + '.svg">' +
@@ -130,6 +218,14 @@
   }
 
   function render(cards, signedIn) {
+    lastCards = cards;
+    lastSignedIn = signedIn;
+    var Whole = whole();
+    var dress = readDress();
+    cards.forEach(function (c) {
+      c.channel = Whole && Whole.channelOf ? Whole.channelOf(c.id) : null;
+      c.worn = !!(c.channel && dress[c.channel] === c.id);
+    });
     cardsById = {};
     cards.forEach(function (c) { cardsById[c.id] = c; });
     /* The heading stands in the HTML itself (record 364);
@@ -166,40 +262,27 @@
     if (el) el.textContent = text;
   }
 
-  host.addEventListener("click", function (ev) {
-    var t = ev.target && ev.target.closest ? ev.target : null;
-    var btn = t && t.closest ? t.closest("[data-put-on]") : null;
-    if (!btn) return;
-    var id = btn.getAttribute("data-put-on");
-    var card = cardsById[id];
-    if (!card || card.onSpark) return;
-    var entry = Core.attachGood(window.localStorage, id,
-      catalogueById[id], { sessionId: card.sessionId }, todayPattern());
-    if (!entry) {
-      note(card.name + " could not be written just now — it stays " +
-        "yours in your orders, and tapping again writes it.");
-      return;
-    }
-    card.onSpark = true;
-    card.state = "on-spark";
-    var cardEl = host.querySelector('[data-owned-card="' + id + '"]');
-    if (cardEl) {
-      var holder = document.createElement("div");
-      holder.innerHTML = cardHtml(card);
-      cardEl.replaceWith(holder.firstChild);
-    }
-    note(card.name + " now stands on your Spark.");
+  /* After any equip change: the shelf redraws from the
+   * record's fresh dressing (one good stepping on can
+   * step another in its channel down), the Whole Record
+   * view redraws, the Spark at the head of the room is
+   * told to dress or undress, and the account carry takes
+   * the updated record onward — the wearing stands
+   * server-side: sign out, sign in, it is still on. */
+  function afterEquipChange(card, on, verbLine) {
+    render(lastCards, lastSignedIn);
+    note(verbLine);
     var link = window.SparkWholeLink;
     if (link && typeof link.redraw === "function") link.redraw();
-    /* The account holds the Spark: the updated record is
-     * saved to the account, so the wearing stands
-     * server-side — sign out, sign in, it is still on. */
+    try {
+      window.dispatchEvent(new CustomEvent("sof:spark-dress-changed"));
+    } catch (e) { /* the figure re-reads the record on its own turns */ }
     var dealer = window.SparkAccountRecord;
     if (dealer && typeof dealer.saveCurrent === "function") {
       dealer.saveCurrent().then(function (saved) {
         if (saved && saved.ok) {
-          note(card.name + " now stands on your Spark, and your " +
-            "account holds it — sign in anywhere and it is there.");
+          note(verbLine + " Your account holds it too — sign in " +
+            "anywhere and it is there.");
         }
       }).catch(function () {});
     }
@@ -207,11 +290,74 @@
     if (carrier && typeof carrier.pushAfterPurchase === "function") {
       carrier.pushAfterPurchase().then(function (carried) {
         if (carried && !dealer) {
-          note(card.name + " now stands on your Spark, and your " +
-            "account is carrying it to your other devices.");
+          note(verbLine + " Your account is carrying it to your " +
+            "other devices.");
         }
       }).catch(function () {});
     }
+  }
+
+  host.addEventListener("click", function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target : null;
+    if (!t || !t.closest) return;
+
+    var offBtn = t.closest("[data-take-off]");
+    if (offBtn) {
+      var offId = offBtn.getAttribute("data-take-off");
+      var offCard = cardsById[offId];
+      if (!offCard || !offCard.worn) return;
+      if (!writeDress(offId, false)) {
+        note(offCard.name + " could not be taken off just now — " +
+          "it stands as it stood, and tapping again tries again.");
+        return;
+      }
+      afterEquipChange(offCard, false,
+        offCard.name + " is off your Spark. It stays yours, " +
+        "on this shelf.");
+      return;
+    }
+
+    var btn = t.closest("[data-put-on]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-put-on");
+    var card = cardsById[id];
+    if (!card || card.worn) return;
+    /* The lineage write first, when the good is not yet on
+     * this device: it brings the good home. A good already
+     * home skips it — attachGood is idempotent, and the
+     * equip write below is the whole act for it. */
+    if (!card.onSpark) {
+      var entry = Core.attachGood(window.localStorage, id,
+        catalogueById[id], { sessionId: card.sessionId }, todayPattern());
+      if (!entry) {
+        note(card.name + " could not be written just now — it stays " +
+          "yours in your orders, and tapping again writes it.");
+        return;
+      }
+      card.onSpark = true;
+      card.state = "on-spark";
+    }
+    /* Then the equip write, when the good has a channel
+     * and a Spark stands to wear it — the act this page's
+     * copy has promised since the shelf first stood. */
+    var Whole = whole();
+    card.channel = Whole && Whole.channelOf ? Whole.channelOf(id) : null;
+    if (card.channel && sparkStands()) {
+      if (!writeDress(id, true)) {
+        render(lastCards, lastSignedIn);
+        note(card.name + " is yours on this shelf, but it could " +
+          "not be put on your Spark just now — tap its button " +
+          "again to finish putting it on.");
+        return;
+      }
+      afterEquipChange(card, true,
+        card.name + " now stands on your Spark.");
+      return;
+    }
+    render(lastCards, lastSignedIn);
+    note(card.name + " is yours on this shelf now.");
+    var link = window.SparkWholeLink;
+    if (link && typeof link.redraw === "function") link.redraw();
   });
 
   /* The first drawing waits for the account-record

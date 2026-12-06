@@ -36,6 +36,12 @@
 (function () {
   "use strict";
   var section = document.getElementById("spark-stall");
+  /* Whether DOMContentLoaded has passed — this module runs
+   * before it (it stands early in the page's order), so the
+   * listener below is sure to catch it; a fetch that lands
+   * afterwards reads the flag instead. */
+  var domContentLoaded = false;
+  document.addEventListener("DOMContentLoaded", function () { domContentLoaded = true; }, { once: true });
   /* No early return here: the figure road below is shared
      with the shop's Spark preview window (Dec 2, 2026),
      which loads this file on a page where no stall stands.
@@ -47,6 +53,15 @@
 
   var catalogue = null;
   var itemsById = {};
+  var readyWaiters = []; // whenReady callers waiting on the catalogue
+  function whenReady() {
+    if (catalogue) return Promise.resolve(catalogue);
+    return new Promise(function (res) { readyWaiters.push(res); });
+  }
+  function settleReady() {
+    var waiting = readyWaiters.splice(0);
+    waiting.forEach(function (res) { res(catalogue); });
+  }
   var keeper = null; // { record, companion, name } when a Spark record stands here
   var wornIds = {}; // item id -> true, for the goods standing on the stage
   var lastStoodId = null; // the good most recently stood on the stage — its sample wears the stage
@@ -546,6 +561,31 @@
     data.items.forEach(function (it) { itemsById[it.id] = it; });
     keeper = readKeeper();
 
+    /* The stage opens on the record's truth (Dec 5, 2026):
+     * a keeper's stage shows what their Spark actually
+     * wears — the Whole Record's dressing — before any
+     * tap, so the stage and the shelf under the Spark read
+     * the same standing. The try-on itself stays free and
+     * writes nothing, as the stall's copy says; with no
+     * record standing, the stage starts empty and the
+     * samples wear only what is tapped, in memory only. */
+    if (keeper) {
+      try {
+        var Whole = window.SparkWholeRecord;
+        var CompanionCore = window.SparkCompanion;
+        if (Whole && Whole.readStored && Whole.parse && CompanionCore) {
+          var storedText = Whole.readStored(window.localStorage);
+          var storedRec = storedText ? Whole.parse(storedText, CompanionCore) : null;
+          if (storedRec && storedRec.dress) {
+            Object.keys(storedRec.dress).forEach(function (ch) {
+              var did = storedRec.dress[ch];
+              if (itemsById[did]) { wornIds[did] = true; lastStoodId = did; }
+            });
+          }
+        }
+      } catch (e) { /* the stage starts as it stood */ }
+    }
+
     var byShelf = { worn: [], carried: [], wraps: [], trails: [], itself: [], ground: [] };
     data.items.forEach(function (it) {
       var sh = shelfOf(it);
@@ -593,6 +633,8 @@
       lin.innerHTML = "<strong>Provenance — a certificate without a chain.</strong> " + data.lineage.about +
         " The record carries: " + data.lineage.fields.join(", ") + ". " + data.lineage.note;
     }
+    syncTiles();
+    settleReady();
     drawStage();
   }
   /* ---- the shared stage road ----
@@ -610,12 +652,35 @@
     figure: figureSVG,
     sampleFor: sampleFor,
     samples: samples,
-    shelfOf: shelfOf
+    shelfOf: shelfOf,
+    /* The catalogue, once it stands (Dec 5, 2026): the
+     * Companions home figure dresses itself through this
+     * same road — one catalogue, one figure builder, no
+     * second dressing road anywhere. Resolves with the
+     * catalogue, or null when it could not be read. */
+    whenReady: whenReady,
+    itemsByIds: function (ids) {
+      return (ids || []).map(function (id) { return itemsById[id]; })
+        .filter(Boolean);
+    }
   };
 
   /* ---- the stall's own boot: only where the stall stands ---- */
   if (section) {
-    fetch("assets/data/spark-goods.json").then(function (r) { return r.json(); }).then(render).catch(function () {
+    fetch("assets/data/spark-goods.json").then(function (r) { return r.json(); }).then(function (data) {
+      /* This module stands FIRST in the page's script order,
+       * and a warm catalogue can land before the companion
+       * core and the Whole Record module — later in the
+       * order — have run at all: rendered in that gap, the
+       * stage would read no keeper and no dressing, and a
+       * keeper's Spark would open as a sample beside its
+       * own goods. DOMContentLoaded is the moment every
+       * deferred module on the page stands, so the render
+       * waits for it whenever it has not already passed. */
+      if (domContentLoaded) render(data);
+      else document.addEventListener("DOMContentLoaded", function () { render(data); }, { once: true });
+    }).catch(function () {
+      settleReady();
       noteEl.textContent = "The catalogue could not be read just now — the stall itself is unchanged, and the till is still closed.";
     });
   }
