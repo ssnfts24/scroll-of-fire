@@ -898,18 +898,6 @@
       "status": "operational"
     },
     {
-      "path": "docs/assets/data/page-registry.json",
-      "sha256": "68b3060d2f5eabcd229a9779391ed51faba532b677df2a21636ccb09a5eb88ad",
-      "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
-      "status": "operational"
-    },
-    {
-      "path": "docs/assets/data/page-registry.json",
-      "sha256": "68b3060d2f5eabcd229a9779391ed51faba532b677df2a21636ccb09a5eb88ad",
-      "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
-      "status": "operational"
-    },
-    {
       "path": "docs/assets/data/spark-goods.json",
       "sha256": "4c5b75fd5f47aea288fcbc30504bc2f2b12c22a99470f2a6bac9aaf7ad85e623",
       "publicUrl": "https://codexofreality.org/assets/data/spark-goods.json",
