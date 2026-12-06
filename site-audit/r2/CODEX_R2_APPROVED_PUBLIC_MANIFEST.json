@@ -652,6 +652,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/sphere-live-play.css",
+      "sha256": "aba2b91535b6a30b1d2c289fc46f3cfd6864adb5969771b107d93c977bb2ef81",
+      "publicUrl": "https://codexofreality.org/assets/css/sphere-live-play.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/sphere-oracle-markers.css",
       "sha256": "a6140d5277edcd284cbbdcb2e8160cf0e490abf403363ede99fed3c813129fd9",
       "publicUrl": "https://codexofreality.org/assets/css/sphere-oracle-markers.css",
@@ -893,7 +899,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "68b3060d2f5eabcd229a9779391ed51faba532b677df2a21636ccb09a5eb88ad",
+      "sha256": "824cc87467f3d9efb4c3b64620b3b9e55cc5edfc6b033e5cb87f264670579741",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -4349,8 +4355,14 @@
     },
     {
       "path": "docs/assets/js/sphere-layered-years.js",
-      "sha256": "217974d138b49ab9f2c98da3668d6c2c37b5e6f2c258a09d69a2978a4b8de47c",
+      "sha256": "2698b9646fe1d98eb72715df4ad1ca08b9fb84aeae93bd4376fcb618607e304e",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-layered-years.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/sphere-live-play.js",
+      "sha256": "87f9f20e0d410600fc9f972339d08785706c7737236146b8191d0ea66dbe4c02",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-live-play.js",
       "status": "operational"
     },
     {
@@ -4367,7 +4379,7 @@
     },
     {
       "path": "docs/assets/js/sphere-play.js",
-      "sha256": "60939c795dea6bdf84a665d0427cbf64fce35a3b57b0faae9912f44dac2b6275",
+      "sha256": "d2ee0b9544ca1edbe5ca002346a8f4a86c84bc656a2807e4251cdae5dd8f288d",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-play.js",
       "status": "operational"
     },
@@ -4577,7 +4589,7 @@
     },
     {
       "path": "docs/assets/js/sphere/living-time-sphere-model.js",
-      "sha256": "f5222be85acf2343c389df7e1011d00fd66350c0bced1ebab42b9b30b13f4b37",
+      "sha256": "6d10bfc0733f73bb4609ac7ca6921aafbb471e3cc55a35031dcf4220cc53d9ec",
       "publicUrl": "https://codexofreality.org/assets/js/sphere/living-time-sphere-model.js",
       "status": "operational"
     },
@@ -4667,7 +4679,7 @@
     },
     {
       "path": "docs/assets/js/sphere/living-time-sphere-ui.js",
-      "sha256": "2de7c18792480acaf2d2dd1d0db08712b04a1c0fb77eabc3fd2b3f2f779f02e9",
+      "sha256": "4f7036e063adbc68c57fa2a3e19c45327f83bd990198dbbe0cf6fff44991c5c3",
       "publicUrl": "https://codexofreality.org/assets/js/sphere/living-time-sphere-ui.js",
       "status": "operational"
     },
@@ -6179,7 +6191,7 @@
     },
     {
       "path": "docs/living-time-sphere.html",
-      "sha256": "1b457d66a9d0856c5238bbad27eed254796fe4bedb6ab1d5dc9609293e12a67c",
+      "sha256": "c69eaebab749c67606ea1c070bd86b1b62ed2dd4d9d86a7299277cf179cb19b3",
       "publicUrl": "https://codexofreality.org/living-time-sphere.html",
       "status": "operational"
     },
