@@ -2174,16 +2174,40 @@
    * so the word is lawful on any page; it is spent on
    * reading, and it stales in two minutes. */
   const ARRIVAL_KEY = "sof.spark.arrival.v1";
+  /* The knowledge's paths are root-relative ("shop.html",
+   * "systems/frequencies.html"); a page standing in a folder
+   * must climb out before it follows one, or the road lands
+   * in its own folder and dies (found Dec 5, 2026, asking
+   * from the frequencies page). One resolver for every road
+   * this module walks. */
+  function rootHref(href) {
+    if (!href || typeof href !== "string") return href;
+    if (/^(https?:)?\/\//.test(href) || href.startsWith("/") || href.startsWith("#")) return href;
+    const segs = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+    const depth = Math.max(0, segs.length - 1);
+    return "../".repeat(depth) + href;
+  }
+  /* This page's root-relative path — the shape the knowledge
+   * names places by, where pageKey() gives only the file's
+   * name. The wayfinding's here-checks and page offers read
+   * this shape. */
+  function herePath() {
+    const p = window.location.pathname.replace(/^\//, "");
+    return p === "" ? "index.html" : p;
+  }
   function leaveArrival(href, line) {
     if (!href || !line) return;
     try {
-      window.sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify({ page: href, line, at: Date.now() }));
+      /* The far side's presence matches the note by the
+       * file's name (its pageKey), so the note carries the
+       * name, not the root-relative path. */
+      window.sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify({ page: href.split("/").pop(), line, at: Date.now() }));
     } catch { /* the journey still lands; the word rests */ }
     /* Every led journey also notes the road back (v2):
      * the page being left, so the far side's Ask can offer
      * the way home as one tap. */
     try {
-      window.sessionStorage.setItem(ROADBACK_KEY, JSON.stringify({ from: pageKey(), at: Date.now() }));
+      window.sessionStorage.setItem(ROADBACK_KEY, JSON.stringify({ from: herePath(), at: Date.now() }));
     } catch { /* the road back rests; the journey still lands */ }
   }
 
@@ -2604,7 +2628,7 @@
         ? " That's the whole place — when you're ready, open Ask and I'll take you back to where we started."
         : " When you're ready, open Ask and tap “Go on” — or end the journey there.");
       leaveArrival(stop.path, line);
-      window.location.href = stop.path;
+      window.location.href = rootHref(stop.path);
     }
     function startTour() {
       const stops = tourStopsNow();
@@ -2633,7 +2657,7 @@
         add(`Take me back to ${originName}`, () => {
           clearTour();
           leaveArrival(tour.origin, arriveLineFor(tour.origin));
-          window.location.href = tour.origin;
+          window.location.href = rootHref(tour.origin);
         }, true);
       }
       add("End the journey here", () => {
@@ -2651,7 +2675,9 @@
     const PAGE_OFFERS = {
       "shop.html": { label: "What do I carry?", question: "what do I carry" },
       "living-time-sphere.html": { label: "Have I witnessed today?", question: "have I witnessed today" },
-      "companions.html": { label: "Who works the Hearth?", question: "who works the hearth" }
+      "companions.html": { label: "Who works the Hearth?", question: "who works the hearth" },
+      "frequencies.html": { label: "What is Frequency Governance?", question: "what is frequency governance" },
+      "teach.html": { label: "What is the Manifest practice?", question: "what is manifestation" }
     };
     function addFirstOffers(add) {
       let used = 0;
@@ -2659,7 +2685,7 @@
       const extra = PAGE_OFFERS[here];
       if (extra) { add(extra.label, () => ask(extra.question)); used += 1; }
       if (window.SparkWayfinding && window.SparkKnowledge) {
-        for (const o of window.SparkWayfinding.firstOffers(window.SparkKnowledge, here)) {
+        for (const o of window.SparkWayfinding.firstOffers(window.SparkKnowledge, herePath())) {
           if (used >= 3) break;
           add(o.label, () => ask(o.question));
           used += 1;
@@ -2702,11 +2728,11 @@
        * gold tap. A walking journey speaks for itself, so
        * the plain road back rests while one is under way. */
       const back = tour ? null : readRoadBack();
-      if (back && back.from !== pageKey()) {
+      if (back && back.from !== herePath()) {
         const nm = placeNameFor(back.from) || "where you were";
         add(`Take me back to ${nm}`, () => {
           leaveArrival(back.from, arriveLineFor(back.from));
-          window.location.href = back.from;
+          window.location.href = rootHref(back.from);
         }, true);
       }
       /* After an answer, its true next questions — each one
@@ -2746,7 +2772,7 @@
         if (!road || !road.href) continue;
         add(road.label || "Go", () => {
           leaveArrival(road.href, road.arriveLine);
-          window.location.href = road.href;
+          window.location.href = rootHref(road.href);
         }, true);
       }
       /* Depth on a follow-up tap: short first, then more. */
@@ -2775,7 +2801,7 @@
      * word, and brings them. Within a visit, a typed
      * question also carries the visit's last subject, so
      * "and the game?" chains from the app (v2). */
-    async function ask(question) {
+    async function askInner(question) {
       if (over) return;
       asked = true;
       armRest();
@@ -2793,6 +2819,12 @@
       const { world, leanState } = await collectWorld(record, companion);
       if (over) return;
       let a = null;
+      /* A typed question is the keeper's own words, as against
+       * a tapped offered question (its id). Declared here, before
+       * every core that reads it — the Sphere walk below first.
+       * (Dec 5, 2026: this declaration once stood below the walk
+       * block, and every ask died on it in silence.) */
+      const typed = typeof question === "string" && !(Answers && Answers.QUESTIONS.some((q) => q.id === question));
       /* The Sphere walk, by name (Part D): asking for a part
        * of the walk runs that segment alone; asking for the
        * walk or what was missed names the unseen parts as
@@ -2823,7 +2855,7 @@
           }
         }
       }
-      const typed = typeof question === "string" && !(Answers && Answers.QUESTIONS.some((q) => q.id === question));
+      /* `typed` is declared above, before the Sphere walk. */
       let wf = null;
       /* The acting claim stands before every answering
        * core: a plain sentence asking the Spark to add a
@@ -2848,7 +2880,7 @@
       if (!a && typed && (await ensureWayfinding())) {
         if (over) return;
         wf = window.SparkWayfinding.answer(question, window.SparkKnowledge, {
-          here: pageKey(),
+          here: herePath(),
           today: world.today,
           last: readVisit()
         });
@@ -2900,7 +2932,7 @@
         window.setTimeout(() => {
           if (over) return;
           leaveArrival(a.href, a.arriveLine);
-          window.location.href = a.href;
+          window.location.href = rootHref(a.href);
         }, 2800);
       }
       /* The answer's words are longer or shorter than the
@@ -2918,6 +2950,24 @@
         pinWatch();
       });
       speak(companion, a.text);
+    }
+
+    /* The asking never fails silently (Aaron's report, Dec 5,
+     * 2026: he typed, clicked Ask, and heard nothing back).
+     * Any stumble inside a core lands here and is spoken
+     * plainly — what happened, and what the Spark can still
+     * do — with the offered questions standing again. */
+    async function ask(question) {
+      try {
+        await askInner(question);
+      } catch {
+        if (over) return;
+        roam.textEl.textContent =
+          "Something in me stumbled over that one, and I'd rather say so than leave you silence. " +
+          "I can still take you to a place by name, and answer about your day, your cards, and the days you've sealed — or tap one of these.";
+        roam.hintEl.textContent = "Tap a question — or write it in other words.";
+        showChoices({ unknown: true });
+      }
     }
 
     send.addEventListener("click", () => {
@@ -3044,7 +3094,7 @@
     const ember = document.querySelector(".spark-ember");
     if (ember) { ember.click(); return; }
     if (!window.location.pathname.endsWith("companions.html")) {
-      window.location.href = "companions.html#spark-meet";
+      window.location.href = rootHref("companions.html#spark-meet");
     }
   }
 
