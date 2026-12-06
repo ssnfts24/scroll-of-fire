@@ -48,7 +48,7 @@
     addEventListener('DOMContentLoaded', ()=>{
       const tgt=document.querySelector('.eq')||document.body;
       if('IntersectionObserver'in window){
-        const io=new IntersectionObserver((e)=>{ if(e.some(x=>x.isIntersecting)){ io.disconnect(); loadMJ(); }},{rootMargin:'800px 0'});
+        const io=new IntersectionObserver((e)=>{ if(e.some(x=>x.isIntersecting)){ io.disconnect(); loadMJ(); }},{rootMargin:'800px 0px'});
         io.observe(tgt);
       } else loadMJ();
     });

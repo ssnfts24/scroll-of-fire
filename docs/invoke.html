@@ -769,8 +769,10 @@ header .nav{display:flex;align-items:center;justify-content:space-between;gap:10
       validateNext();
     }
 
-    // Carrier skin cycler (utility)
-    byId('cycleCarrier').addEventListener('click', ()=>{
+    // Carrier skin cycler (utility) — wire it only where the button stands,
+    // so a page without it still finishes its boot and wires everything else.
+    const cycleCarrierBtn = byId('cycleCarrier');
+    if (cycleCarrierBtn) cycleCarrierBtn.addEventListener('click', ()=>{
       const all=['432','528','369','144','963'];
       const i = all.indexOf(S.sigma.carrier||'432');
       const next = all[(i+1)%all.length];

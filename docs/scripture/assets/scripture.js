@@ -254,7 +254,7 @@
       var c = el('button', { type: 'button', class: 'cite', 'aria-label': 'Copy link to ' + id, text: '🔗' });
       c.addEventListener('click', function () {
         var url = location.href.split('#')[0] + '#' + id;
-        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { c.textContent = '✓'; setTimeout(function () { c.textContent = '🔗'; }, 1200); });
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { c.textContent = '✓'; setTimeout(function () { c.textContent = '🔗'; }, 1200); }).catch(function () { c.textContent = '🔗'; });
         else location.hash = id;
       });
       v.insertBefore(el('div', { class: 'vtools' }, [b, c]), v.firstChild.nextSibling);
@@ -545,7 +545,7 @@
       body.textContent = '';
       if (!v) { body.textContent = 'Today\u2019s verse could not be opened. Every chapter below is open instead.'; return; }
       body.appendChild(el('span', { class: 'sf-today-text', text: '\u201C' + v.en + '\u201D ' }));
-      body.appendChild(el('a', { href: SLUG[p[0]] + '/' + pad(p[1]) + '.html#' + ref, text: refLabel(ref) + ' \u2014 read it in the chapter' }));
+      body.appendChild(el('a', { href: base + SLUG[p[0]] + '/' + pad(p[1]) + '.html#' + ref, text: refLabel(ref) + ' \u2014 read it in the chapter' }));
     }).catch(function () { body.textContent = 'Today\u2019s verse could not be loaded. Every chapter below is open instead.'; });
   }
   function buildReadingShelf(lede) {
@@ -560,7 +560,7 @@
       var line = el('p', { class: 'sf-shelf-line' }, [el('strong', { text: NAME[b] + ': ' })]);
       list.forEach(function (ch, i) {
         if (i) line.appendChild(doc.createTextNode(' \u00B7 '));
-        line.appendChild(el('a', { href: SLUG[b] + '/' + pad(ch) + '.html', text: String(ch) }));
+        line.appendChild(el('a', { href: base + SLUG[b] + '/' + pad(ch) + '.html', text: String(ch) }));
       });
       kids.push(line);
     });
@@ -574,7 +574,7 @@
     var lede = doc.querySelector('.sf-index main .lede');
     if (lede && state.last && SLUG[state.last.book]) {
       var s = state.last;
-      lede.parentNode.insertBefore(el('p', { class: 'resume' }, ['Continue where you left off: ', el('a', { href: SLUG[s.book] + '/' + pad(s.chapter) + '.html' + (s.verse ? '#' + s.verse + (s.word ? '/' + s.word : '') : ''), text: NAME[s.book] + ' ' + s.chapter + (s.verse ? ':' + s.verse.split('.')[2] : '') }), ' (saved in this browser only)']), lede.nextSibling);
+      lede.parentNode.insertBefore(el('p', { class: 'resume' }, ['Continue where you left off: ', el('a', { href: base + SLUG[s.book] + '/' + pad(s.chapter) + '.html' + (s.verse ? '#' + s.verse + (s.word ? '/' + s.word : '') : ''), text: NAME[s.book] + ' ' + s.chapter + (s.verse ? ':' + s.verse.split('.')[2] : '') }), ' (saved in this browser only)']), lede.nextSibling);
     }
     buildTodayVerse(lede);
     buildReadingShelf(lede);
