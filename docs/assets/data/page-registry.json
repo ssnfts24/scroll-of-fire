@@ -1748,7 +1748,7 @@
     {
       "id": "living-time-sphere",
       "path": "living-time-sphere.html",
-      "title": "Living Time Sphere — The 13 Moons Remnant Living Time Observatory",
+      "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
       "description": "The Living Time Sphere places fixed Pattern Time at the center and lets moving astronomical cycles travel around it. Select a day, Passage, or year to witness how the layers meet.",
       "primary_domain": "Observatory",
       "page_type": "page",
@@ -1780,7 +1780,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d28e2fb6e85e",
+      "content_version": "sha256:a7ac7f5bd52b",
       "maintenance_status": "r17-protected-terms"
     },
     {
