@@ -532,6 +532,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/sphere-almanac-lore.css",
+      "sha256": "20cab8a5e0cb2edea30351040ac8a3613fe3d7a7ab3bf84c10bc6c3bf68c5e06",
+      "publicUrl": "https://codexofreality.org/assets/css/sphere-almanac-lore.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/sphere-ambient.css",
       "sha256": "df8f5c2f8dd577281f7f712f66d068ce19b7ea7ead374caac1b76a8c0acb2abb",
       "publicUrl": "https://codexofreality.org/assets/css/sphere-ambient.css",
@@ -4120,6 +4126,18 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/sphere-almanac-lore-core.js",
+      "sha256": "ea65bc2483ac0ea43a8dcdd96198970ac0bcbd9760da5977118be9443994a33f",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-almanac-lore-core.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/sphere-almanac-lore.js",
+      "sha256": "d70ad8ebde190e503ea9ddeabc183713f15910b8297435b8c5ac513756bf25af",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-almanac-lore.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/sphere-almanac.js",
       "sha256": "01f5ce50a68e5a653601526f2c6d273a60e9a02d869ebda034d43ba100d88028",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-almanac.js",
@@ -4157,7 +4175,7 @@
     },
     {
       "path": "docs/assets/js/sphere-companion-layer.js",
-      "sha256": "563d49fab380214b09b4564264d20d3f796c419774d7b4d1aeeff9550fc8228e",
+      "sha256": "0d2243685c839d74aa295046f98c1216b7183c47a65fe26d074f4d8962cb39ff",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-companion-layer.js",
       "status": "operational"
     },
@@ -4373,7 +4391,7 @@
     },
     {
       "path": "docs/assets/js/sphere-spark.js",
-      "sha256": "186882728d24fa7eaf40840029ff39f1b6ed535fff38a8e9980a28dd8517996f",
+      "sha256": "9f1dde1ecb63071aecb4f74901ae5349a2106a5a4e7ef0270547bc67bd957355",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-spark.js",
       "status": "operational"
     },

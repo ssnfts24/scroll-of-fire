@@ -1223,6 +1223,40 @@
     document.head.appendChild(s);
   })();
 
+  // The Almanac Lore on the Sphere (Dec 5, 2026; stage two
+  // of the Sphere Layers paper): the lore half of the
+  // Almanac layer, beside the farm almanac's record half —
+  // planting windows standing as quiet bands on the ring,
+  // the season's outlook tint on the covered months, the
+  // day's Almanac block in the Day Desk's room, and the
+  // proposal road (the Almanac proposes, the keeper
+  // decides, once). Every lore line is labelled lore in its
+  // own words; lore never shares a mark with fact. The
+  // mouth is a pure core (sphere-almanac-lore-core.js); the
+  // layer's only writes are tagged planner plans through
+  // the planner's public face and its own named local hold,
+  // and it never touches the Whole Record. Loaded the same
+  // way as the weather — a stylesheet, the core, the layer,
+  // nothing else in this layer changes.
+  (() => {
+    if (document.querySelector("script[data-sphere-almanac-lore]")) return;
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/css/sphere-almanac-lore.css?v=20261205-1";
+    css.setAttribute("data-sphere-almanac-lore", "");
+    document.head.appendChild(css);
+    const core = document.createElement("script");
+    core.src = "assets/js/sphere-almanac-lore-core.js?v=20261205-1";
+    core.async = false;
+    core.setAttribute("data-sphere-almanac-lore", "core");
+    document.head.appendChild(core);
+    const s = document.createElement("script");
+    s.src = "assets/js/sphere-almanac-lore.js?v=20261205-1";
+    s.async = false;
+    s.setAttribute("data-sphere-almanac-lore", "layer");
+    document.head.appendChild(s);
+  })();
+
 
   // ── The Spark's presence on this page was RESET (Nov 20, 2026) ──
   // Aaron's order: a full reset of the Spark layer, built fresh —
