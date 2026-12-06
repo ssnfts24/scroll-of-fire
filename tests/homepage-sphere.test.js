@@ -1894,6 +1894,33 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLoadIn = changed.has(
     "tests/sphere-load-in-2026-12-06.test.js"
   );
+  /*
+   * Sphere demo seat declaration (Dec 5, 2026 — Aaron, on
+   * watching the professional Sphere demo: "That is good. Use
+   * it."; and the same night, when the placement stopped at
+   * this test's line and the routes were put to him: "Declare
+   * it under the R2 mechanism."). This change set declares
+   * itself by carrying its signature file
+   * (tests/sphere-demo-seat.test.js, outside the protected
+   * directories), and its declared set names exactly one
+   * protected path: the Sphere page, changed by page furniture
+   * only — one compact section at the foot of the page's main,
+   * below the instrument: a heading, one line naming the film,
+   * and the player with its poster and preload="none", in the
+   * site's standing film pattern. The film and its poster
+   * stand in docs/assets/media/, outside the protected
+   * directories. No geometry, rendering, camera, motion,
+   * selection, label, calendar, service-worker, or version
+   * file is touched, and the instrument's behaviour is
+   * unchanged. Every other protected path still fails this
+   * test loudly.
+   */
+  const sphereDemoSeatDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSphereDemoSeat = changed.has(
+    "tests/sphere-demo-seat.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1942,6 +1969,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
         (carriesDisplaySparks && displaySparksDeclaredProtected.has(file)) ||
         (carriesLoadIn && loadInDeclaredProtected.has(file)) ||
+        (carriesSphereDemoSeat && sphereDemoSeatDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
