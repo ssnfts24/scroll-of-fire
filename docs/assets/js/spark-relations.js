@@ -110,7 +110,7 @@
         },
         {
           "href": "theory/equations/eq09.html",
-          "label": "Equation 9 — Ethical Law"
+          "label": "Equation 9 · Ethical Law"
         },
         {
           "href": "teach.html",
@@ -350,7 +350,7 @@
         },
         {
           "href": "theory/equations/eq02.html",
-          "label": "Equation 2 — Witness"
+          "label": "Equation 2 · Witness"
         }
       ]
     }

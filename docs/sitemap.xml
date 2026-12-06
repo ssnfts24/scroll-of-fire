@@ -888,4 +888,49 @@
     <loc>https://codexofreality.org/scripture/word-studies/shem.html</loc>
   </url>
 <!-- R2-02 scripture sitemap:end -->
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-evidence.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-foundations.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-history.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-prophecy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-reference.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-scripture.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-technology.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/scroll/data/shelf-witness.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://codexofreality.org/assets/data/downloads-archive.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
 </urlset>
