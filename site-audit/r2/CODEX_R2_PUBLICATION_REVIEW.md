@@ -102,6 +102,7 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/how-buying-works.html` | codexofrealityshop@gmail.com | — |
 | `docs/index.html` | codexofrealityshop@gmail.com | — |
 | `docs/invoke.html` | friend@node.org, team@example.com | — |
+| `docs/pay.html` | codexofrealityshop@gmail.com | — |
 | `docs/shop.html` | codexofrealityshop@gmail.com, their@email.example, you@email.example | — |
 
 ## Not deployed but present in the public repository
