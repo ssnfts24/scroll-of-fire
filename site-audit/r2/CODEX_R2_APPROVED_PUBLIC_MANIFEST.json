@@ -911,7 +911,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "4e74ab2647dfb020718b9bd8d06e65b17f33ec0cc55914efdd64a9f694473fe0",
+      "sha256": "bbe93b9d50eabc0c63c0478c3dc34bb572441161ceee9cea127a159438976bb1",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -2297,13 +2297,13 @@
     },
     {
       "path": "docs/assets/img/pay/product-deck-moon-01.png",
-      "sha256": "5a4cd669c14b39adc33cd6873cfd9ddc0357800af9bb51001d350398ddfe5ddf",
+      "sha256": "c18c7a4b61d60d18a3449e9e1d4fb35159bcc804cfb69ed714d25593e631e969",
       "publicUrl": "https://codexofreality.org/assets/img/pay/product-deck-moon-01.png",
       "status": "operational"
     },
     {
       "path": "docs/assets/img/pay/product-tarot-hearth.png",
-      "sha256": "4214610c3f743760d155a01a91547be8771b4ee081d0f894ba9102720bf314bf",
+      "sha256": "1f50e315a3b6b4c320d8c02fcf3e92721e964efa0467b06856137f79947c965b",
       "publicUrl": "https://codexofreality.org/assets/img/pay/product-tarot-hearth.png",
       "status": "operational"
     },
@@ -6167,13 +6167,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "475740680c0fd0df04a42110c634eba456b2fa697cfb3218be3e7c5a5742f078",
+      "sha256": "7a47b790d0bb4d5c1c4328bfc2a93a9ca0d6a842af6eb9340e3f9982f33b6bdf",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "3b8afc39e68b16606ef5c9636e6d104b2213135e2d2aaae77f2f9ed38ac5682d",
+      "sha256": "13c4c060d2beaf38070843963cffea637acf782b8339fe9c2db580c0300b3846",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6473,7 +6473,7 @@
     },
     {
       "path": "docs/pay.html",
-      "sha256": "025c93d9eaf518691819c3c310e16e3ddc1f79605bda8a71f732f4ef2c136f30",
+      "sha256": "1b8c74fad27111543b2e4f967a6e86d88cfffdda91c35bc71d765b6ee2d604d4",
       "publicUrl": "https://codexofreality.org/pay.html",
       "status": "operational"
     },
