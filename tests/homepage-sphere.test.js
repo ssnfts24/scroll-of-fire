@@ -1838,6 +1838,30 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesGroupSphereMarks = changed.has(
     "tests/sphere-group-sphere-marks.test.js"
   );
+  /*
+   * Display Sparks seat declaration (Dec 5, 2026 — Aaron adopted
+   * the site's six display Sparks whole, the Moon Spark and the
+   * Day Out of Time Spark standing on the Sphere page). The
+   * release declares itself by carrying its signature file
+   * (tests/display-sparks.test.js, outside the protected
+   * directories). Its declared set names exactly one protected
+   * path, docs/living-time-sphere.html, and the touch is exactly:
+   * one stylesheet link, one empty seat section after the hero
+   * description (a page chip OUTSIDE the instrument), and two
+   * script tags at the end of the body. The seat fills only on
+   * the new moon, the full moon, and the Day Out of Time, by the
+   * one calendar and lunar authorities, and removes itself on
+   * every other day. No geometry, rendering, camera, motion,
+   * selection, label, or calendar file is touched, and the
+   * instrument's behaviour is unchanged. Every other protected
+   * path still fails this test loudly.
+   */
+  const displaySparksDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesDisplaySparks = changed.has(
+    "tests/display-sparks.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1884,6 +1908,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesStageFit && stageFitDeclaredProtected.has(file)) ||
         (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)) ||
         (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
+        (carriesDisplaySparks && displaySparksDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
