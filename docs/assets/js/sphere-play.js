@@ -72,7 +72,7 @@
     section.setAttribute("aria-label", "Play with the Sphere");
     section.innerHTML = `
       <h2 class="sphere-play-title">Play with the Sphere</h2>
-      <p class="sphere-play-line">Three small games, played on the real Sphere. Nothing here ever shows a false day. Each one says plainly what it is, how you play, and what it teaches — and the Play button on the Sphere itself starts any of them. The three are also the first Pattern Quests: most days your Spark offers one — a question, a guess, a hunt, and an answer card for your Atlas.</p>
+      <p class="sphere-play-line">Three small games, played on the real Sphere. Nothing here ever shows a false day. Each one says plainly what it is, how you play, and what it teaches — and the Games button on the Sphere itself starts any of them. The three are also the first Pattern Quests: most days your Spark offers one — a question, a guess, a hunt, and an answer card for your Atlas.</p>
       <div class="sphere-play-quest" data-quest-panel hidden>
         <p class="sphere-play-quest-offer" data-quest-offer role="status"></p>
         <p class="sphere-play-quest-question" data-quest-question></p>
@@ -125,7 +125,7 @@
     stageBar.className = "sphere-play-bar";
     stageBar.setAttribute("data-sphere-play-bar", "");
     stageBar.innerHTML = `
-      <button type="button" class="sphere-play-bar-toggle" aria-expanded="false" aria-controls="sphere-play-bar-choices">Play</button>
+      <button type="button" class="sphere-play-bar-toggle" aria-expanded="false" aria-controls="sphere-play-bar-choices">Games</button>
       <div class="sphere-play-bar-doors" id="sphere-play-bar-choices" hidden>
         <button type="button" class="sphere-play-bar-btn" data-play-bar-hunt>Find the day<span class="sphere-play-bar-hint">I name a day — move the Sphere until you stand on it</span></button>
         <button type="button" class="sphere-play-bar-btn" data-play-bar-echo>Echo<span class="sphere-play-bar-hint">Hear your Spark's notes — tap them back in order</span></button>

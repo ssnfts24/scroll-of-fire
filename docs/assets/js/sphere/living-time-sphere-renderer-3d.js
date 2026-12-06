@@ -9062,6 +9062,19 @@
     _applyLayerVisibility(vl, _semanticZoomState || { band: "medium", visibility: {} });
     const band = _semanticZoomState?.band || "medium";
 
+    // Load-in fix (Dec 6, 2026): the armillary face follows the shown
+    // day on the lightweight path too. updateScene has always run
+    // this sync; updateSelectedState never did, so after any
+    // lightweight day change — including the boot's cursor
+    // reconciliation — the hub plate and script band kept the
+    // previous day's Moon/day/Pattern numbers while every other
+    // surface moved (Aaron, Dec 5, 2026: the medallion read Pattern
+    // Day 218 while the page announced Day 233). The sync is
+    // state-key guarded: it re-inks only when the shown day actually
+    // changed, and it changes no geometry — the plate simply reads
+    // the model it was always drawn from.
+    _syncArmillaryDressing();
+
     const selected = model.selectedPatternPosition || model.todayPatternPosition || null;
     const todayLunarAngle = Number(model.lunarAngle ?? 0);
     const selectedLunarAngle = _resolveLunarAngleForSelected(selected, todayLunarAngle);

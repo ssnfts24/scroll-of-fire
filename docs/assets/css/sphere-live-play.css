@@ -1,0 +1,167 @@
+/* Live Play on the Sphere (Dec 6, 2026).
+ *
+ * The stage's live-play cluster: one Play/Pause pill and the
+ * three speed steps, standing as the first row of the play bar
+ * in the bar's own gold-glass language. While time flows, the
+ * bar's games furniture clears off the instrument (last block)
+ * so the Sphere is what you watch; it returns when the flow
+ * stops. The solo seat is the fallback for a stage where the
+ * games bar never stands. */
+
+.sphere-live-play {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  pointer-events: auto;
+}
+
+.sphere-live-play-btn {
+  min-height: 40px;
+  padding: 0.35rem 1rem;
+  border: 1px solid rgba(218, 164, 91, 0.55);
+  border-radius: 999px;
+  background: rgba(23, 16, 10, 0.92);
+  color: #f3e7d3;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sphere-live-play-btn[aria-pressed="true"] {
+  background: rgba(218, 164, 91, 0.88);
+  color: #1d1307;
+  font-weight: 600;
+}
+
+.sphere-live-play-btn[disabled],
+.sphere-live-play-speed[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sphere-live-play-speeds {
+  display: flex;
+  border: 1px solid rgba(218, 164, 91, 0.55);
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(23, 16, 10, 0.92);
+}
+
+.sphere-live-play-speed {
+  min-height: 40px;
+  padding: 0.35rem 0.6rem;
+  border: 0;
+  background: transparent;
+  color: #f3e7d3;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sphere-live-play-speed[aria-pressed="true"] {
+  background: rgba(218, 164, 91, 0.88);
+  color: #1d1307;
+  font-weight: 600;
+}
+
+.sphere-live-play-status {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(23, 16, 10, 0.92);
+  border: 1px solid rgba(218, 164, 91, 0.4);
+  color: #f3e7d3;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.sphere-live-play-status[hidden] {
+  display: none;
+}
+
+/* The fallback seat: no games bar — the cluster stands alone
+ * at the stage's top-right corner, where the Play button
+ * stands on the phone stage. */
+.sphere-live-play-solo {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 26;
+  max-width: 96vw;
+}
+
+/* While time flows, the games furniture clears off the
+ * instrument. The cluster itself — Play/Pause and the speed
+ * steps — stays, so the flow is always one press from rest. */
+.sphere-play-bar.sphere-live-play-on .sphere-play-bar-toggle,
+.sphere-play-bar.sphere-live-play-on .sphere-play-bar-doors,
+.sphere-play-bar.sphere-live-play-on .sphere-play-bar-status,
+.sphere-play-bar.sphere-live-play-on .sphere-play-bar-pads {
+  display: none !important;
+}
+
+/* ── The Spark's subtle life (Aaron, Dec 6, 2026, 00:33 PST:
+ * "Give it more subtle animations") ──────────────────────────
+ *
+ * Three small lives, each on its own property so they compose
+ * and none fights the presence's script-driven orbit:
+ *   - the figure's hover drift — transform on the inner
+ *     button, ±2 px on a slow ease, a hover, not a bounce;
+ *   - the breathing glow — the art's own drop-shadow pulsing
+ *     slowly around its standing values, so the light breathes
+ *     and the figure does not swell;
+ *   - the flow's answer — while time flows (the wrap carries
+ *     sphere-live-play-on), the art sways a single degree on
+ *     the standalone rotate property, and on each passing day
+ *     the module sets sphere-spark-attend, leaning the art a
+ *     few pixels toward the road on the standalone translate
+ *     property, then settling back.
+ * The character is untouched: the art, the seat, and the orbit
+ * are exactly as they stood. Under reduced motion every one of
+ * these stands still — a still Spark, no drift. */
+
+.sphere-spark-orbit {
+  animation: sphere-live-drift 6.5s ease-in-out infinite alternate;
+}
+@keyframes sphere-live-drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(1.5px, -2.5px); }
+}
+
+.sphere-spark-art {
+  animation: sphere-live-glow 5.5s ease-in-out infinite;
+  transition: translate 0.45s ease;
+}
+@keyframes sphere-live-glow {
+  0%, 100% { filter: drop-shadow(0 0 8px hsla(var(--sphere-moon-hue, 36), 85%, 65%, 0.45)); }
+  50% { filter: drop-shadow(0 0 13px hsla(var(--sphere-moon-hue, 36), 85%, 65%, 0.65)); }
+}
+
+.sphere-live-play-on .sphere-spark-art {
+  animation: sphere-live-glow 5.5s ease-in-out infinite,
+    sphere-live-sway 8s ease-in-out infinite;
+}
+@keyframes sphere-live-sway {
+  0%, 100% { rotate: -1.2deg; }
+  50% { rotate: 1.2deg; }
+}
+
+.sphere-spark-attend .sphere-spark-art {
+  translate: 2px -1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sphere-spark-orbit,
+  .sphere-spark-art {
+    animation: none !important;
+  }
+  .sphere-spark-art {
+    transition: none !important;
+  }
+}

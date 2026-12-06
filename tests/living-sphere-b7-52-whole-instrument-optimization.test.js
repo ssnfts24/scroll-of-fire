@@ -128,16 +128,30 @@ test('B7.52 keeps environment, workbench and atlas tooling off the first interac
   // (engine + controller) and the everyday toolbar bindings are the
   // sphere's own first-screen controls, not below-the-instrument tools.
   // In phase three they stayed dead until the whole idle queue drained —
-  // the Today button inert, the Day World door disabled. They now land
-  // in phase one, still after first frame + idle, so first paint is
-  // untouched; this pins them there so they cannot drift back.
+  // the Today button inert, the Day World door disabled. They landed
+  // in phase one under that repair.
+  // Load-in fix (Dec 6, 2026): phase one still starts only after the
+  // first frame plus an idle queue, so the header stood at "Aligning
+  // Living Time…" for the whole visible load and the cursor's boot
+  // reconciliation landed mid-viewing. The cursor pair now loads in
+  // its own lane at DOMContentLoaded (loadCursorLane) — earlier than
+  // phase one, first paint untouched — and this pins the pair THERE
+  // so they cannot drift back into any phase. The everyday toolbar
+  // bindings stay pinned in phase one, as the repair placed them.
   const phaseOneStart = sphere.indexOf('const phaseOne = [');
   const phaseOneEnd = sphere.indexOf('];', phaseOneStart);
   const phaseOne = sphere.slice(phaseOneStart, phaseOneEnd);
+  assert.match(phaseOne, /living-time-sphere-everyday\.js/);
   for (const token of [
-    'temporal-coordinate-engine.js', 'temporal-cursor-controller.js',
-    'living-time-sphere-everyday.js'
-  ]) assert.match(phaseOne, new RegExp(token.replaceAll('.', '\\.')));
+    'temporal-coordinate-engine.js', 'temporal-cursor-controller.js'
+  ]) assert.doesNotMatch(phaseOne, new RegExp(token.replaceAll('.', '\\.')));
+  const laneStart = sphere.indexOf('const cursorLaneSrcs = [');
+  const laneEnd = sphere.indexOf('];', laneStart);
+  const cursorLane = sphere.slice(laneStart, laneEnd);
+  for (const token of [
+    'temporal-coordinate-engine.js', 'temporal-cursor-controller.js'
+  ]) assert.match(cursorLane, new RegExp(token.replaceAll('.', '\\.')));
+  assert.match(sphere, /document\.addEventListener\("DOMContentLoaded", loadCursorLane/);
   const fixedScripts = sphere.slice(phaseThreeEnd, sphere.indexOf('</head>'));
   assert.doesNotMatch(fixedScripts, /<script defer src="assets\/js\/environment\/environment-state\.js/);
   assert.doesNotMatch(fixedScripts, /<script defer src="assets\/js\/sphere\/living-time-calendar-workbench\.js/);
