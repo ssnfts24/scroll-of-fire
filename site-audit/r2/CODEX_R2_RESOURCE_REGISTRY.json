@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2977,
-    "bytes": 1391927876,
+    "bytes": 1391928015,
     "byGroup": {
       "tooling": 506,
       "manuscript": 17,
@@ -68469,8 +68469,8 @@
       "path": "tests/site-catalog.test.js",
       "title": "site-catalog.test.js",
       "format": "js",
-      "bytes": 9187,
-      "sha256": "7cce692ca339dfe16f3b459ffbd98d85ea779d5e259eb5d11dbd2c27fc5cb1ef",
+      "bytes": 9326,
+      "sha256": "fa1d176dc1181bce8545083a4ef763267ed4a5c3200f10c3e57467dbe75a88ac",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
