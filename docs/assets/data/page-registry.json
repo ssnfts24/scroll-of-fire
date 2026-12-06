@@ -1911,7 +1911,7 @@
       "id": "moons",
       "path": "moons.html",
       "title": "Remnant 13 Moons — Living Calendar | Scroll of Fire",
-      "description": "A living 13×28 Remnant calendar with sunset day boundaries, Shabbat alignment, moon phase, prophetic mirror readings, daily witness logs, astrology mirror, planetary alignments, field layers, pattern tracking, Codex seals, and Scroll of Fire coherence tools.",
+      "description": "A living 13×28 Remnant calendar with midnight day boundaries, Shabbat alignment, moon phase, prophetic mirror readings, daily witness logs, astrology mirror, planetary alignments, field layers, pattern tracking, Codex seals, and Scroll of Fire coherence tools.",
       "primary_domain": "Observatory",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/moons.html",
@@ -1950,7 +1950,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:da9157db30a8",
+      "content_version": "sha256:ae1af5df4ef1",
       "maintenance_status": "active"
     },
     {

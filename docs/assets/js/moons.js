@@ -12,7 +12,7 @@
   const LOCATION_KEY = "sof_moons_location_v1";
 
   const DEFAULT_CONFIG = {
-    dayBoundary: "sunset",
+    dayBoundary: "midnight",
     fallbackSunset: "18:00",
     shabbat: {
       enabled: true,

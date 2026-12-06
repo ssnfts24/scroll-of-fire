@@ -4,7 +4,7 @@
   dir="ltr"
   class="sof carrier-432"
   data-carriers="432,528,369,144,963"
-  data-day-boundary="sunset"
+  data-day-boundary="midnight"
 >
 <head>
 
@@ -21,12 +21,12 @@
 
   <meta
     name="description"
-    content="A living 13×28 Remnant calendar with sunset day boundaries, Shabbat alignment, moon phase, prophetic mirror readings, daily witness logs, astrology mirror, planetary alignments, field layers, pattern tracking, Codex seals, and Scroll of Fire coherence tools."
+    content="A living 13×28 Remnant calendar with midnight day boundaries, Shabbat alignment, moon phase, prophetic mirror readings, daily witness logs, astrology mirror, planetary alignments, field layers, pattern tracking, Codex seals, and Scroll of Fire coherence tools."
   >
 
   <meta
     name="keywords"
-    content="Remnant 13 Moons, 13×28 calendar, Shabbat calendar, sunset day boundary, Scroll of Fire, Codex of Reality, moon phase, witness ledger, Aaron Paul Laird"
+    content="Remnant 13 Moons, 13×28 calendar, Shabbat calendar, midnight day boundary, Scroll of Fire, Codex of Reality, moon phase, witness ledger, Aaron Paul Laird"
   >
 
   <meta name="author" content="Aaron Paul Laird">
@@ -57,7 +57,7 @@
 
   <meta
     property="og:description"
-    content="A 13×28 living calendar with sunset day boundaries, Shabbat alignment, visible moon phase, daily mirror readings, witness logs, astrology, field layers, and Codex seals."
+    content="A 13×28 living calendar with midnight day boundaries, Shabbat alignment, visible moon phase, daily mirror readings, witness logs, astrology, field layers, and Codex seals."
   >
 
   <meta
@@ -88,7 +88,7 @@
 
   <meta
     name="twitter:description"
-    content="A 13×28 living calendar with sunset day boundaries, Shabbat alignment, moon phase, mirror readings, astrology, and witness tools."
+    content="A 13×28 living calendar with midnight day boundaries, Shabbat alignment, moon phase, mirror readings, astrology, and witness tools."
   >
 
   <meta
@@ -142,7 +142,7 @@
 
   <script>
     window.SOF_MOONS_CONFIG = Object.freeze({
-      dayBoundary: "sunset",
+      dayBoundary: "midnight",
       fallbackSunset: "18:00",
 
       shabbat: {
@@ -176,7 +176,7 @@
           "@id": "https://codexofreality.org/#organization"
         },
         "image": "https://codexofreality.org/assets/img/moons/app/og-image-1200x630.webp",
-        "description": "A symbolic 13×28 calendar and witness interface with sunset day boundaries, Shabbat alignment, moon phase, mirror readings, astrology, field layers, and Codex seals."
+        "description": "A symbolic 13×28 calendar and witness interface with midnight day boundaries, Shabbat alignment, moon phase, mirror readings, astrology, field layers, and Codex seals."
       },
       {
         "@type": "Person",
@@ -236,7 +236,7 @@
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
 </head>
 
-<body class="living-ui" data-remnant-boundary="sunset">
+<body class="living-ui" data-remnant-boundary="midnight">
   <canvas id="skyBg" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="living-nav travel-bar" data-living-nav data-travel-bar>
@@ -597,7 +597,7 @@
 
         <aside class="notice">
           <strong>🔥 Living Calendar Mode:</strong>
-          day turnover is configured for local sunset, Shabbat is mapped to
+          day turnover is configured for local midnight, Shabbat is mapped to
           Moon Days 2, 9, 16, and 23, and the continuous seven-day week remains
           unbroken through the Year Gate.
         </aside>
@@ -956,7 +956,7 @@
                   id="boundaryMode"
                   class="lab-input"
                 >
-                  <option value="sunset" selected>
+                  <option value="sunset">
                     Local Sunset
                   </option>
 
@@ -964,7 +964,7 @@
                     Manual Sunset Time
                   </option>
 
-                  <option value="midnight">
+                  <option value="midnight" selected>
                     Midnight
                   </option>
                 </select>
@@ -1041,8 +1041,8 @@
               role="status"
               aria-live="polite"
             >
-              Calendar day changes at local sunset. When location is
-              unavailable, 6:00 PM is used.
+              Calendar day changes at local midnight, the same
+              boundary the rest of the site keeps.
             </p>
           </article>
 
@@ -1108,7 +1108,7 @@
 
             <div class="stat">
               <span>Boundary</span>
-              <strong id="statBoundary">Sunset</strong>
+              <strong id="statBoundary">Midnight</strong>
             </div>
 
             <div class="stat">
@@ -2145,8 +2145,9 @@
             <h2>Gregorian Calendar Overlay</h2>
 
             <p class="subtitle">
-              Shows how each civil date maps into the Remnant count. After
-              sunset, the effective Remnant date advances.
+              Shows how each civil date maps into the Remnant count. Under
+              the sunset boundary, the effective Remnant date advances
+              after sunset.
             </p>
 
             <div
@@ -2845,7 +2846,7 @@
       function boundarySnapshot() {
         const mode = $("boundaryMode")
           ? $("boundaryMode").value
-          : "sunset";
+          : "midnight";
 
         const clock = parseClock(
           $("sunsetInput")
