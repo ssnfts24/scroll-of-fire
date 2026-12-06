@@ -1293,6 +1293,23 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "pay-in-person",
+      "title": "Pay at the Table",
+      "description": "Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.",
+      "area": "artifacts",
+      "category": "Guide",
+      "resourceType": "page",
+      "status": "live",
+      "path": "pay.html",
+      "url": "https://codexofreality.org/pay.html",
+      "related": [
+        "shop",
+        "how-buying-works"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "common-hearth",
       "title": "The Common Hearth",
       "description": "The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.",

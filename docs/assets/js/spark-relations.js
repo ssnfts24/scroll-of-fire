@@ -271,12 +271,12 @@
           "label": "How Buying Works"
         },
         {
-          "href": "codex-atlas.html",
-          "label": "the Codex Atlas"
+          "href": "pay.html",
+          "label": "Pay at the Table"
         },
         {
-          "href": "everything.html",
-          "label": "Everything — One Door"
+          "href": "codex-atlas.html",
+          "label": "the Codex Atlas"
         }
       ],
       "start.html": [

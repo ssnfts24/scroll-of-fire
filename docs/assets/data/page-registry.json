@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 221,
+    "pages": 222,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 7
+      "Products": 8
     }
   },
   "pages": [
@@ -671,6 +671,7 @@
         "moons.html",
         "one-word.html",
         "pattern-breaker.html",
+        "pay.html",
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
@@ -722,7 +723,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8f8bb7729a9d",
+      "content_version": "sha256:782f5ba5bfe6",
       "maintenance_status": "active"
     },
     {
@@ -2049,6 +2050,38 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:9b9b5976128c",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "pay-in-person",
+      "path": "pay.html",
+      "title": "Pay at the Table · Codex of Reality",
+      "description": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal. The calendar downloads stand at the shop.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/pay.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "how-buying-works.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:c4ded9471454",
       "maintenance_status": "active"
     },
     {
