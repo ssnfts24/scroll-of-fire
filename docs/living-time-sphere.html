@@ -587,7 +587,7 @@
    <script defer src="assets/js/sphere/living-time-sphere-temporal-legibility.js?v=20260817-1"></script>
   <script defer src="assets/js/sphere/living-time-sphere-temporal-strata.js?v=20261123-details&eq=20261203-1"></script>
   <script defer src="assets/js/sphere-crossings.js?v=20261130-equinox1"></script>
-  <script defer src="assets/js/sphere-layered-years.js?v=20261130-equinox1&pl=20261130-polish&ph=20261201-pinchhandoff"></script>
+  <script defer src="assets/js/sphere-layered-years.js?v=20261130-equinox1&pl=20261130-polish&ph=20261201-pinchhandoff&lp=20261206-1"></script>
    <script defer src="assets/js/sphere/life-atlas-record-sphere-extension.js?v=20260819-b750&r=20260820-b757&u=20260820-b7582-railalign&s=20260820-b7592b-laneswap&f=20260820-b7592c-face&d=20260821-b7592d7-unified"></script>
    <script defer src="assets/js/sphere-hearth-centre.js?v=20261203-4&h=20261130-hearth&pl=20261130-polish&iv=20261203-1"></script>
   <!-- The Equation view (Dec 2, 2026, the mobile pass): a named,
@@ -619,7 +619,7 @@
    <script defer src="assets/js/sphere/living-time-sphere-url-state.js?v=20260815-6"></script>
    <script defer src="assets/js/sphere/living-time-sphere-mount.js?v=20260815-6"></script>
    <script defer src="assets/js/sphere/living-time-sphere-today.js"></script>
-   <script defer src="assets/js/sphere/living-time-sphere-ui.js?v=20260819-b752&r=20260820-b757&a=20260820-b7585v3-auto"></script>
+   <script defer src="assets/js/sphere/living-time-sphere-ui.js?v=20260819-b752&r=20260820-b757&a=20260820-b7585v3-auto&lp=20261206-1"></script>
    <script defer src="assets/js/sphere/living-time-sphere-app-shell.js?v=20261118-b761-fixes&sb=20261130-betterment&li=20261206-1"></script>
    <script defer src="assets/js/sphere-app-mode.js?v=20261129-stagecolumn"></script>
    <script defer src="assets/js/sphere-discord-activity.js?v=20261204-1"></script>
@@ -719,7 +719,17 @@
    <script data-sphere-late data-src="assets/js/sphere-spark-tap.js?v=20261203-1"></script>
    <script data-sphere-late data-src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
    <script data-sphere-late data-src="assets/js/pattern-quests.js?v=20261123-1"></script>
-  <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261127-1"></script>
+  <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261206-1"></script>
+   <!-- Live Play (Dec 6, 2026 — Aaron: "have a real life play
+        button so it moves around"; "Build the live Play"): the
+        stage's live-play cluster — Play/Pause and the three
+        speed steps standing first in the play bar, driving the
+        Temporal Lens's own playback through the one canonical
+        cursor, and the Spark's subtle life in its sheet. The
+        module lives outside the protected directories; this
+        page changes by these two tags and the version bumps on
+        the assets this build touches, nothing else. -->
+   <script data-sphere-late data-src="assets/js/sphere-live-play.js?v=20261206-1"></script>
    <script defer>
      document.addEventListener("DOMContentLoaded", () => {
        const container = document.getElementById("sphere-container");
@@ -743,6 +753,7 @@
      }, { once: true });
    </script>
   <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-live-play.css?v=20261206-1">
   <style id="sphere-page-order">
     /* Sphere page reorganization (Nov 29, 2026) — the doors
        row's own styling. Page CSS only; no instrument stylesheet

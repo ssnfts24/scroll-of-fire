@@ -199,7 +199,26 @@
   // Build a complete model for a single year.
   function buildYearModel({ year, timeZone, boundaryMode, manualSunset } = {}) {
     assertDependencies();
-    const record = globalThis.AlignmentLedgerData.getRecord({ year, timeZone, boundaryMode, manualSunset });
+    /*
+     * The measured record (Live Play build, Dec 6, 2026): the
+     * ledger's equinox table holds measured records for its
+     * study years, and a year outside the table has no measured
+     * record to stand on. The model then builds from the empty
+     * record this function's own fallbacks already keep —
+     * every read below is defensive (`record.equinox?.…`,
+     * `|| {}`). Before this guard, an out-of-table year —
+     * reached by a deep link or a stale saved state — threw
+     * the whole model away and the render with it (RangeError:
+     * No equinox reference record); now the page stands, and
+     * the canonical roads settle the standing year back inside
+     * the measured span, as they do today.
+     */
+    let record;
+    try {
+      record = globalThis.AlignmentLedgerData.getRecord({ year, timeZone, boundaryMode, manualSunset });
+    } catch (_) {
+      record = {};
+    }
     const pos    = record.equinox?.patternPosition || {};
     // The authority's reading at the equinox instant, for the
     // marker's words (see lunarMarker below). The ledger

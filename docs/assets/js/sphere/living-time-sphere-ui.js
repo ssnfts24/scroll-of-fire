@@ -5940,7 +5940,31 @@
     const years = typeof globalThis.AlignmentLedgerData?.listSupportedYears === "function"
       ? globalThis.AlignmentLedgerData.listSupportedYears()
       : Array.from({ length: 13 }, (_, i) => 2014 + i);
-    const normalizedYears = years.map(Number).filter(Number.isFinite).sort((a, b) => a - b);
+    /*
+     * Year travel (Live Play build, Dec 6, 2026 — Aaron, from the
+     * live page: "The year switch on the sphere is not working how
+     * I expected. And it only has 2026 2027 2028."). The switch's
+     * list is the measured years — the years the instrument can
+     * fully stand on — read live from the ledger's own list, so
+     * when the measured record grows, the switch grows with it
+     * by construction. That the span is the measured table's
+     * (2014–2027 today) is a measured fact, not an assumption:
+     * probed Dec 6, 2026, a switch to 2076 built its model (with
+     * the model guard in living-time-sphere-model.js) but the
+     * canonical cursor road carried the standing year back to
+     * 2027 — the model's selected civil date is snapshot-borne,
+     * and the snapshots span the measured years. Travel beyond
+     * the table therefore does not hold on this instrument yet;
+     * widening it is a release of its own (extend the measured
+     * equinox record and the snapshot civil road), named in the
+     * build's checkpoint, not smuggled into this one. The
+     * standing year joins the list if it ever stands outside
+     * it, so the switch never refuses the year already stood on.
+     */
+    const normalizedYears = Array.from(new Set([
+      ...years.map(Number).filter(Number.isFinite),
+      Number(_state.year)
+    ])).filter(Number.isFinite).sort((a, b) => a - b);
 
     const applyYear = (y, source = "year-navigator") => {
       y = Number(y);
@@ -5956,6 +5980,19 @@
       _syncYearSelect(y);
       _persistSelectedState();
       renderSphere(container);
+      /*
+       * The event-driven panels (the day-zoom date, the answering
+       * panel, the temporal-coordinate panel, the farm day line)
+       * refresh on livingtime:selectionchange — the word the
+       * canonical day road speaks at the end of every selected-day
+       * flush. A year switch never spoke it, so a pure year-to-year
+       * switch left those panels standing in the old year until
+       * the day itself next moved (measured, Dec 6, 2026: switch
+       * 2020→2019 and all four still told 2020 at 9 s). Speak it
+       * here, from the same helper, on the same model road — the
+       * day carried, the year moved, every follower hears both.
+       */
+      _emitCalendarWorkbenchEvent("livingtime:selectionchange", buildCurrentModel(), { source });
     };
 
     ["sphere-year-select", "sphere-year-nav-select"].forEach(id => {

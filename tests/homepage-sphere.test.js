@@ -1921,6 +1921,49 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSphereDemoSeat = changed.has(
     "tests/sphere-demo-seat.test.js"
   );
+  /*
+   * Live Play declaration (Dec 6, 2026 — Aaron, from the live
+   * page: "The play either needs to be heavily rethought. Or
+   * have a real life play button so it moves around." —
+   * "Build the live Play" — "Make it a good one." The same
+   * night: "Give it more subtle animations" for the Spark,
+   * and the year-travel items: "The year switch on the sphere
+   * is not working how I expected. And it only has 2026 2027
+   * 2028." — "And rotating the sphere left and right didn't
+   * change years."). The release declares itself by carrying
+   * its signature file (tests/sphere-live-play.test.js,
+   * outside the protected directories). Its declared set
+   * names exactly two protected paths and the touches are
+   * exactly: on docs/living-time-sphere.html — one script
+   * tag and one stylesheet link riding the late roads, plus
+   * version bumps on the assets this build touches; and in
+   * docs/assets/js/sphere/living-time-sphere-ui.js — the
+   * year-navigator wiring only: the switch's list read live
+   * from the measured years with the standing year joined to
+   * it, and the one livingtime:selectionchange emission at
+   * the end of a year switch, the same word the day road
+   * speaks, so the event-driven panels follow a year switch
+   * as they follow a day; and in
+   * docs/assets/js/sphere/living-time-sphere-model.js — one
+   * guard in buildYearModel: a year with no measured equinox
+   * record builds its model from the empty record the
+   * function's own fallbacks already keep, instead of
+   * throwing the model and the render away.
+   * The live play itself is a new module and sheet
+   * outside the protected directories that press the Temporal
+   * Lens's own Play and set its own speed select — no second
+   * engine, no geometry, rendering, camera, motion, selection,
+   * label, or calendar logic touched. Every other protected
+   * path still fails this test loudly.
+   */
+  const livePlayDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-model.js"
+  ]);
+  const carriesLivePlay = changed.has(
+    "tests/sphere-live-play.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1970,6 +2013,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesDisplaySparks && displaySparksDeclaredProtected.has(file)) ||
         (carriesLoadIn && loadInDeclaredProtected.has(file)) ||
         (carriesSphereDemoSeat && sphereDemoSeatDeclaredProtected.has(file)) ||
+        (carriesLivePlay && livePlayDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
