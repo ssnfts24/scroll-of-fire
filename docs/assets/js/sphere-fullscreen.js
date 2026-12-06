@@ -397,13 +397,29 @@
     document.addEventListener("sof:sphere-deferred-tools-ready", () => {
       window.setTimeout(settle, 2000);
     }, { once: true });
+    // Load-in fix (Dec 6, 2026): the mark also waits for the
+    // temporal cursor. The cursor's boot publication is what
+    // reconciles the Sphere's boot selection with the canonical
+    // day; settling before it landed released the hold into the
+    // middle of that reconciliation, so the keeper watched the
+    // day flip and the header clear only after the page was
+    // already standing (Aaron, Dec 5, 2026). The cursor publishes
+    // synchronously when its controller executes (it now loads in
+    // its own lane at DOMContentLoaded), so the controller's
+    // global standing IS the publication; a cursor that never
+    // arrives (failed load) leaves the global absent and the mark
+    // settles without it — the page is never held hostage.
+    let cursorHeard = false;
+    window.addEventListener("sof:temporal-cursor-ready", () => { cursorHeard = true; }, { once: true });
+    window.addEventListener("sof:temporal-cursor-change", () => { cursorHeard = true; }, { once: true });
     function probe() {
       if (done) return;
       const moon = document.querySelector(".sphere-sky-phase-line");
       const frameStood = rootEl.classList.contains("sphere-fullscreen");
       const moonWritten = Boolean(moon) && moon.textContent.trim().length > 0;
       const legendSeated = Boolean(document.querySelector(".sphere-weather-legend"));
-      if ((frameStood && moonWritten && legendSeated) || Date.now() - startedAt > 30000) settle();
+      const cursorPublished = cursorHeard || typeof window.SOFTemporalCursor !== "undefined";
+      if ((frameStood && moonWritten && legendSeated && cursorPublished) || Date.now() - startedAt > 30000) settle();
     }
     const timer = window.setInterval(probe, 250);
     probe();

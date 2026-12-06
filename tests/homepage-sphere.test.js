@@ -1863,6 +1863,38 @@ test("no R1.7 protected file is touched by this branch", () => {
     "tests/display-sparks.test.js"
   );
   /*
+   * Sphere load-in declaration (Dec 6, 2026 — Aaron, Dec 5, 2026:
+   * the Sphere "needs to load in highly professional and
+   * wonderfully. It's a bit glitch loading in", and "the moon
+   * numbers need fixing also"). The release declares itself by
+   * carrying its signature file (tests/sphere-load-in-2026-12-06
+   * .test.js, outside the protected directories). Its declared
+   * set names exactly three protected paths, and the touches are
+   * exactly: in the page — one inline entrance style block (the
+   * stage pieces' first-paint seats and the pre-settle overlay
+   * hold, values identical to their late sheets), the canonical
+   * cursor pair moved from the deferred phase queue into a
+   * DOMContentLoaded lane in the page's own boot script, and
+   * cache stamps; in the renderer — updateSelectedState now runs
+   * the same state-key-guarded armillary dressing sync
+   * updateScene always ran, so the hub plate and script band read
+   * the shown day (a label/state sync; no geometry); in the app
+   * shell — the header's coordinate reader reads the Pattern
+   * position from the canonical coordinate's remnant13Moons, plus
+   * a one-time read of an already-standing cursor. No geometry,
+   * rendering, camera, motion, selection, or label behaviour is
+   * changed; the instrument's settled appearance is identical.
+   * Every other protected path still fails this test loudly.
+   */
+  const loadInDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-renderer-3d.js",
+    "docs/assets/js/sphere/living-time-sphere-app-shell.js"
+  ]);
+  const carriesLoadIn = changed.has(
+    "tests/sphere-load-in-2026-12-06.test.js"
+  );
+  /*
    * Sphere demo seat declaration (Dec 5, 2026 — Aaron, on
    * watching the professional Sphere demo: "That is good. Use
    * it."; and the same night, when the placement stopped at
@@ -1936,6 +1968,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)) ||
         (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
         (carriesDisplaySparks && displaySparksDeclaredProtected.has(file)) ||
+        (carriesLoadIn && loadInDeclaredProtected.has(file)) ||
         (carriesSphereDemoSeat && sphereDemoSeatDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
