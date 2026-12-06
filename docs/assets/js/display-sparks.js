@@ -1,22 +1,41 @@
-/* The display Sparks, standing in their places (Dec 5, 2026).
+/* The display Sparks, standing in their places (Dec 5, 2026;
+ * real minds the same night, Aaron's word: "So I thought
+ * they would act like actual sparks. And be actual sparks.").
  *
- * Six of the site's OWN Sparks, each with one job, each plainly
- * framed as the site's cast — never the visitor's own Spark,
- * whose record this file never reads or writes. All reckoning
- * comes from the standing authorities on each page:
- * PatternCalendar for the day, CodexLunarAuthority for the
- * Moon, the shop page's own JSON-LD for the catalogue, and
- * each page's own printed words for versions and shelves.
- * If an authority is missing on a page, the Spark says so
- * plainly in its panel instead of guessing.
+ * Six of the site's OWN Sparks, each keeping one room from a
+ * compact seat (Aaron, Dec 5, 2026: "No sense in taking up
+ * that much room on a page... Only info that's necessary and
+ * things like that stay advanced and simple."): a small
+ * figure, its name, one line saying its keeping, the ask
+ * field, and its answers. The room's real content takes the
+ * page; the Spark keeps its room from the seat at its head.
+ *
+ * Each Spark answers from a real mind: the room mind
+ * (display-sparks-mind.js) holding the room's knowledge
+ * (display-sparks-rooms.js), both lazy-loaded at the first
+ * ask, the road spark-intro.js takes for its own cores — so
+ * the seat costs no page weight until a visitor asks. The
+ * knowledge is built from the page's own live data: the
+ * shelf's cards, the shop's catalogue and families, the
+ * game's worlds and deal, the calendar and lunar
+ * reckonings. When a question seeks a place or topic of the
+ * wider site, the mount puts it to the site's own ask mind
+ * (spark-knowledge.js + spark-wayfinding.js, the same files
+ * the keeper's Spark answers from), lazy-loaded the same
+ * way. A room answers first from its own keeping.
+ *
+ * The cast law stands whole: these Sparks are the site's
+ * own, framed in the one line each seat carries. This file
+ * reads no Spark record, writes no storage, and never
+ * touches the visitor's own Spark seat. If an authority or a
+ * mind will not open on a page, the Spark says so plainly in
+ * its seat instead of guessing or going silent.
  */
 (function () {
   "use strict";
 
   var Core = window.DisplaySparksCore;
   if (!Core) return;
-
-  var CAST_LINE = "One of the site's own Sparks, here to keep this room. Not your Spark; yours is your own.";
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -25,26 +44,232 @@
     return n;
   }
 
-  function orb(label) {
+  /* -------------------------------------------- lazy minds */
+
+  var scriptBase = (function () {
+    var s = document.querySelector('script[src*="display-sparks.js"]');
+    if (s) {
+      var src = s.getAttribute("src") || "";
+      var cut = src.lastIndexOf("/");
+      if (cut >= 0) return src.slice(0, cut + 1);
+    }
+    return "assets/js/";
+  })();
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var t = document.createElement("script");
+      t.src = src;
+      t.onload = function () { resolve(); };
+      t.onerror = function () { reject(new Error("load failed")); };
+      document.head.appendChild(t);
+    });
+  }
+
+  var mindsPromise = null;
+  function ensureMinds() {
+    if (window.DisplaySparksMind && window.DisplaySparksRooms) return Promise.resolve(true);
+    if (!mindsPromise) {
+      mindsPromise = (async function () {
+        try {
+          if (!window.DisplaySparksMind) await loadScript(scriptBase + "display-sparks-mind.js?v=20261205-1");
+          if (!window.DisplaySparksRooms) await loadScript(scriptBase + "display-sparks-rooms.js?v=20261205-1");
+          return !!(window.DisplaySparksMind && window.DisplaySparksRooms);
+        } catch (e) { return false; }
+      })();
+    }
+    return mindsPromise;
+  }
+
+  var siteMindPromise = null;
+  function ensureSiteMind() {
+    if (window.SparkWayfinding && window.SparkKnowledge) return Promise.resolve(true);
+    if (!siteMindPromise) {
+      siteMindPromise = (async function () {
+        try {
+          if (!window.SparkKnowledge) await loadScript(scriptBase + "spark-knowledge.js?v=20261130-1");
+          if (!window.SparkWayfinding) await loadScript(scriptBase + "spark-wayfinding.js?v=20261130-2");
+          return !!(window.SparkWayfinding && window.SparkKnowledge);
+        } catch (e) { return false; }
+      })();
+    }
+    return siteMindPromise;
+  }
+
+  /* ---------------------------------------------- the seat */
+
+  function orb() {
     var wrap = el("div", "ds-orb");
     wrap.setAttribute("aria-hidden", "true");
     wrap.innerHTML =
-      '<svg viewBox="0 0 64 64" width="54" height="54" role="presentation">' +
+      '<svg viewBox="0 0 64 64" width="36" height="36" role="presentation">' +
       '<circle cx="32" cy="32" r="26" fill="#f2b63c"/>' +
       '<circle cx="32" cy="32" r="26" fill="none" stroke="#a86e12" stroke-width="2"/>' +
       '<circle cx="24" cy="24" r="7" fill="#ffe9ad" opacity="0.85"/>' +
       '<circle cx="32" cy="34" r="4.5" fill="#7a4d08"/>' +
       '<circle cx="20" cy="40" r="2.4" fill="#7a4d08"/>' +
       '<circle cx="44" cy="40" r="2.4" fill="#7a4d08"/></svg>';
-    wrap.appendChild(el("span", "ds-orb-name", label));
     return wrap;
   }
+
+  // The one seat every display Spark keeps, in every room:
+  // figure, name, one line of keeping, the ask, the answers.
+  // Not your Spark; yours is your own, and its seat stands
+  // untouched elsewhere on the page.
+  function seat(mount, name, keepLine, placeholder) {
+    mount.classList.add("ds-panel");
+    var head = el("div", "ds-head");
+    head.appendChild(orb());
+    var idBox = el("div", "ds-id");
+    idBox.appendChild(el("span", "ds-name", name));
+    idBox.appendChild(el("span", "ds-keep", keepLine));
+    head.appendChild(idBox);
+    mount.appendChild(head);
+    var form = el("form", "ds-form");
+    var input = el("input");
+    input.type = "text";
+    input.placeholder = placeholder;
+    input.setAttribute("aria-label", "Ask " + name);
+    var button = el("button", null, "Ask");
+    button.type = "submit";
+    form.appendChild(input);
+    form.appendChild(button);
+    mount.appendChild(form);
+    var answer = el("div", "ds-answer");
+    mount.appendChild(answer);
+    return { form: form, input: input, answer: answer };
+  }
+
+  function roadsRow(links) {
+    var nav = el("nav", "ds-roads");
+    nav.setAttribute("aria-label", "Roads");
+    links.forEach(function (l) {
+      if (!l || !l.href) return;
+      var a = el("a", "ds-road", l.label || "Go");
+      a.href = l.href;
+      nav.appendChild(a);
+    });
+    return nav;
+  }
+
+  function itemLine(item, priced) {
+    var li = el("li");
+    var main = (item.links && item.links[0]) || null;
+    var a = el("a", null, item.name);
+    a.href = main ? main.href : "#";
+    li.appendChild(a);
+    var tail = priced && item.priceLine ? item.priceLine : item.tail;
+    if (tail) li.appendChild(el("span", "ds-tail", " — " + tail));
+    if (item.links && item.links.length > 1) {
+      item.links.slice(1).forEach(function (l) {
+        li.appendChild(document.createTextNode(" · "));
+        var x = el("a", "ds-extra", l.label || "Its road");
+        x.href = l.href;
+        li.appendChild(x);
+      });
+    }
+    return li;
+  }
+
+  function renderBlocks(answer, blocks) {
+    answer.textContent = "";
+    blocks.forEach(function (b) {
+      if (b.type === "items") {
+        if (b.part) answer.appendChild(el("p", "ds-part", "For " + b.part + ":"));
+        else if (b.lead) answer.appendChild(el("p", "ds-line", b.lead));
+        var ul = el("ul", "ds-list");
+        b.items.forEach(function (item) { ul.appendChild(itemLine(item, b.priced)); });
+        answer.appendChild(ul);
+      } else if (b.type === "text") {
+        if (b.part) answer.appendChild(el("p", "ds-part", "For " + b.part + ":"));
+        answer.appendChild(el("p", "ds-line", b.text));
+        if (b.links && b.links.length) answer.appendChild(roadsRow(b.links));
+      } else if (b.type === "miss") {
+        answer.appendChild(el("p", "ds-line", b.text));
+        if (b.nearest && b.nearest.length) {
+          var ul2 = el("ul", "ds-list");
+          b.nearest.forEach(function (item) { ul2.appendChild(itemLine(item, false)); });
+          answer.appendChild(ul2);
+        } else if (b.doors && b.doors.length) {
+          answer.appendChild(roadsRow(b.doors));
+        }
+      }
+    });
+  }
+
+  function renderText(answer, text, links) {
+    answer.textContent = "";
+    answer.appendChild(el("p", "ds-line", text));
+    if (links && links.length) answer.appendChild(roadsRow(links));
+  }
+
+  /* ------------------------------------- the asking itself */
+
+  function herePath() {
+    var p = window.location.pathname || "";
+    return p.slice(p.lastIndexOf("/") + 1) || "index.html";
+  }
+
+  // Wire a seat to its room: the room mind first, from the
+  // room's own keeping; the site's real ask mind when the
+  // room grounds nothing and the wider site may hold it.
+  function wireAsk(s, getKb, opts) {
+    var memory = {};
+    var wfLast = null;
+    var kb = null;
+    s.form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var q = s.input.value.trim();
+      if (!q) {
+        renderText(s.answer, opts.emptyLine);
+        return;
+      }
+      ensureMinds().then(function (ok) {
+        if (!ok || !window.DisplaySparksMind || !window.DisplaySparksRooms) {
+          renderText(s.answer, opts.failLine);
+          return;
+        }
+        if (!kb) kb = getKb(window.DisplaySparksMind, window.DisplaySparksRooms);
+        if (!kb) {
+          renderText(s.answer, opts.failLine);
+          return;
+        }
+        var res = window.DisplaySparksMind.answer(kb, q, memory);
+        memory = res.memory;
+        if (res.grounded) { renderBlocks(s.answer, res.blocks); return; }
+        // Nothing in the room: ask the site's own mind.
+        ensureSiteMind().then(function (siteOk) {
+          if (!siteOk) { renderBlocks(s.answer, res.blocks); return; }
+          var summary = opts.today ? opts.today() : null;
+          var wf = null;
+          try {
+            wf = window.SparkWayfinding.answer(q, window.SparkKnowledge, {
+              here: herePath(),
+              today: summary && typeof summary.moon === "number"
+                ? { moon: summary.moon, moonName: summary.moonName } : null,
+              last: wfLast
+            });
+          } catch (e) { wf = null; }
+          if (!wf || (wf.kind === "unknown-place" && !kb.useSiteUnknown)) {
+            renderBlocks(s.answer, res.blocks);
+            return;
+          }
+          var intent = window.SparkWayfinding.intentOf(window.SparkWayfinding.normalize(q));
+          if (wf.place) wfLast = { subject: { type: "place", path: wf.place.path }, intent: intent };
+          else if (wf.topic) wfLast = { subject: { type: "topic", id: wf.topic.id }, intent: intent };
+          var lead = wf.kind === "unknown-place" ? "" : "That stands beyond this room: ";
+          var links = wf.href ? [{ label: wf.label || "Take me there", href: wf.href }] : (wf.roads || []);
+          renderText(s.answer, lead + wf.text, links);
+        });
+      });
+    });
+  }
+
+  /* -------------------------------------------- the day */
 
   function todaySummary() {
     var engine = window.PatternCalendar;
     if (!engine || typeof engine.fromCivilDate !== "function") return null;
-    // The site's own road: the day reads at LOCAL midnight, in the visitor's
-    // own time zone, exactly as the site Spark reads it (spark-intro.js).
     var tz;
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { tz = undefined; }
     try { return engine.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "midnight" }); }
@@ -58,82 +283,53 @@
       summary.moon + ", Day " + summary.day + " of the Pattern year.";
   }
 
-  function panel(mount, title) {
-    mount.classList.add("ds-panel");
-    mount.appendChild(orb(title));
-    var body = el("div", "ds-body");
-    body.appendChild(el("h2", "ds-title", title));
-    body.appendChild(el("p", "ds-cast", CAST_LINE));
-    mount.appendChild(body);
-    return body;
+  function shortDate(d) {
+    try {
+      return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+    } catch (e) { return ""; }
   }
 
   /* ------------------------------------------- Shop Spark */
 
-  function shopSpark() {
-    var mount = document.getElementById("display-shop-spark");
-    if (!mount) return;
-    var body = panel(mount, "The Shop Spark");
-    var summary = todaySummary();
-    body.appendChild(el("p", "ds-line", "Welcome in. " + dayLine(summary) +
-      " I keep this shop: I know every good on its shelves and what each one costs today."));
-
+  function shopGoods() {
     var texts = [];
     var scripts = document.querySelectorAll('script[type="application/ld+json"]');
     for (var i = 0; i < scripts.length; i++) texts.push(scripts[i].textContent || "");
-    var goods = Core.catalogueFromJsonLdTexts(texts);
+    return Core.catalogueFromJsonLdTexts(texts);
+  }
+
+  function shopSpark() {
+    var mount = document.getElementById("display-shop-spark");
+    if (!mount) return;
+    var s = seat(mount, "The Shop Spark",
+      "One of the site's own Sparks, keeping this shop.",
+      "A good by name, a price, a gift for someone who…");
+    var goods = shopGoods();
+    var summary = todaySummary();
     if (!goods.length) {
-      body.appendChild(el("p", "ds-line", "The shelves would not open for me just now, so I cannot name a good or a price honestly. The goods themselves stand below, each with its own road."));
+      renderText(s.answer, "The shelves would not open for me just now, so I cannot name a good or a price honestly. The goods themselves stand below, each with its own road.");
       return;
     }
-
     var featured = Core.featuredForDay(goods, summary ? summary.dayOfPatternYear : 1);
-    body.appendChild(el("h3", "ds-sub", "Today's featured shelf"));
-    body.appendChild(el("p", "ds-note", "Three goods stand forward today, dealt by the Pattern Day. Every good stands every day; this is a rotation, never a scarcity."));
-    var list = el("ul", "ds-list");
-    featured.forEach(function (good) {
-      var li = el("li");
+    var p = el("p", "ds-line");
+    p.appendChild(document.createTextNode("Featured today: "));
+    featured.forEach(function (good, i) {
+      if (i) p.appendChild(document.createTextNode(" · "));
       var a = el("a", null, good.name);
       a.href = good.url;
-      li.appendChild(a);
-      li.appendChild(el("span", "ds-price", " — " + Core.priceLine(good)));
-      if (good.description) li.appendChild(el("p", "ds-desc", good.description));
-      list.appendChild(li);
+      p.appendChild(a);
+      var pl = Core.priceLine(good);
+      if (pl) p.appendChild(el("span", "ds-tail", " " + pl));
     });
-    body.appendChild(list);
+    p.appendChild(document.createTextNode(" — a rotation, never a scarcity."));
+    s.answer.appendChild(p);
 
-    body.appendChild(el("h3", "ds-sub", "What fits a person who…"));
-    var form = el("form", "ds-form");
-    var input = el("input");
-    input.type = "text";
-    input.placeholder = "…loves the night sky, keeps a garden, is learning the calendar";
-    input.setAttribute("aria-label", "Describe the person");
-    var button = el("button", null, "Ask the Shop Spark");
-    button.type = "submit";
-    form.appendChild(input);
-    form.appendChild(button);
-    body.appendChild(form);
-    var answer = el("div", "ds-answer");
-    body.appendChild(answer);
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      answer.textContent = "";
-      var fits = Core.fitAnswer(goods, input.value);
-      if (!fits.length) {
-        answer.appendChild(el("p", "ds-line", "Nothing on the shelves speaks to those words. Try the words of the thing itself: calendar, copper, mug, poster, tee, hoodie, print."));
-        return;
-      }
-      var ul = el("ul", "ds-list");
-      fits.forEach(function (good) {
-        var li = el("li");
-        var a = el("a", null, good.name);
-        a.href = good.url;
-        li.appendChild(a);
-        li.appendChild(el("span", "ds-price", " — " + Core.priceLine(good) +
-          ". Its own road is its page at Fourthwall; buying stands there, and I will walk you to the door."));
-        ul.appendChild(li);
-      });
-      answer.appendChild(ul);
+    wireAsk(s, function (Mind, Rooms) {
+      return Rooms.buildShopKb(Mind, Core, goods, featured);
+    }, {
+      emptyLine: "Ask me in plain words: a good by name, a price, or a gift for someone.",
+      failLine: "My mind would not open just now. The goods themselves stand below, each with its own road.",
+      today: todaySummary
     });
   }
 
@@ -142,122 +338,72 @@
   function librarySpark() {
     var mount = document.getElementById("display-library-spark");
     if (!mount) return;
-    var body = panel(mount, "The Library Spark");
+    var s = seat(mount, "The Library Spark",
+      "One of the site's own Sparks, keeping this shelf.",
+      "Ask for a thing by what it is about");
     var summary = todaySummary();
-    body.appendChild(el("p", "ds-line", "I keep this shelf. " + dayLine(summary) +
-      " Ask me for a thing by what it is about, and I will find where it stands here."));
+    renderText(s.answer, dayLine(summary));
 
-    var items = [];
+    var cards = [];
     var articles = document.querySelectorAll("article.card");
     for (var i = 0; i < articles.length; i++) {
       var h3 = articles[i].querySelector("h3");
-      var p = articles[i].querySelector("p");
-      var a = articles[i].querySelector("a");
-      if (!h3 || !a) continue;
-      items.push({
+      var p0 = articles[i].querySelector("p");
+      if (!h3) continue;
+      var links = [];
+      var as = articles[i].querySelectorAll("a[href]");
+      for (var j = 0; j < as.length; j++) {
+        links.push({ label: as[j].textContent.trim(), href: as[j].getAttribute("href") || "" });
+      }
+      if (!links.length) continue;
+      cards.push({
         name: h3.textContent.trim(),
-        description: p ? p.textContent.trim() : "",
-        url: a.getAttribute("href") || "",
-        shelf: "the top shelf"
+        description: p0 ? p0.textContent.trim() : "",
+        links: links
       });
     }
-    if (!items.length) {
-      body.appendChild(el("p", "ds-line", "The shelf would not open for me just now. The things themselves stand below with their own roads."));
+    if (!cards.length) {
+      renderText(s.answer, "The shelf would not open for me just now. The things themselves stand below with their own roads.");
       return;
     }
+    var archiveLink = document.querySelector(".archive-fallback a[href]");
+    var archiveHref = archiveLink ? archiveLink.getAttribute("href") : null;
 
-    var form = el("form", "ds-form");
-    var input = el("input");
-    input.type = "text";
-    input.placeholder = "…the white paper, the moons, scripture, the app";
-    input.setAttribute("aria-label", "What are you looking for");
-    var button = el("button", null, "Ask the Library Spark");
-    button.type = "submit";
-    form.appendChild(input);
-    form.appendChild(button);
-    body.appendChild(form);
-    var answer = el("div", "ds-answer");
-    body.appendChild(answer);
-
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      answer.textContent = "";
-      var fits = Core.fitAnswer(items, input.value);
-      if (!fits.length) {
-        answer.appendChild(el("p", "ds-line", "Nothing on this shelf speaks to those words. The whole shelf stands below, in plain order."));
-        return;
-      }
-      fits.forEach(function (item) {
-        var box = el("div", "ds-found");
-        var a = el("a", null, item.name);
-        a.href = item.url;
-        box.appendChild(a);
-        box.appendChild(el("p", "ds-desc", "From " + item.shelf + ". " + item.description));
-        var speak = el("button", "ds-speak", "Read it aloud");
-        speak.type = "button";
-        speak.addEventListener("click", function () {
-          if (!("speechSynthesis" in window)) {
-            speak.textContent = "This device has no voice fitted, so I cannot read aloud here.";
-            speak.disabled = true;
-            return;
-          }
-          try {
-            window.speechSynthesis.cancel();
-            var u = new SpeechSynthesisUtterance(item.name + ". " + item.description);
-            window.speechSynthesis.speak(u);
-          } catch (e) {
-            speak.textContent = "The voice would not start on this device.";
-          }
-        });
-        box.appendChild(speak);
-        answer.appendChild(box);
-      });
+    wireAsk(s, function (Mind, Rooms) {
+      return Rooms.buildLibraryKb(Mind, cards, archiveHref);
+    }, {
+      emptyLine: "Ask me for a thing by what it is about, and I will find where it stands here.",
+      failLine: "My mind would not open just now. The whole shelf stands below, in plain order.",
+      today: todaySummary
     });
   }
 
   /* ------------------------------------------- Game Spark */
 
-  function versionNear(headingId) {
-    var h = document.getElementById(headingId);
-    if (!h) return null;
-    var section = h.closest("section") || h.parentElement;
-    if (!section) return null;
-    var text = section.textContent || "";
-    var m = /v\d+\.\d+(?:\.\d+)?/.exec(text);
-    if (m) return m[0];
-    var links = section.querySelectorAll("a[href]");
-    for (var i = 0; i < links.length; i++) {
-      var mm = /[-/]v(\d+(?:\.\d+){0,2})(?:[-./]|$)/.exec(links[i].getAttribute("href") || "");
-      if (mm) return "v" + mm[1];
-    }
-    return null;
-  }
-
   function gameSpark() {
     var mount = document.getElementById("display-game-spark");
     if (!mount) return;
-    var body = panel(mount, "The Game Spark");
+    var s = seat(mount, "The Game Spark",
+      "One of the site's own Sparks, keeping this door.",
+      "A world by name, today's world, the builds");
     var summary = todaySummary();
     var days = Core.daysFromSummary(summary);
+    var todayPos = days != null ? Core.worldPositionForDays(days) : null;
     if (summary && summary.isDayOutOfTime) {
-      body.appendChild(el("p", "ds-line", "Today is the Day Out of Time, and the road rests: no World of the Day is dealt, in the game or here. Rest is part of the road."));
+      renderText(s.answer, "Today is the Day Out of Time, and the road rests: no World of the Day is dealt, in the game or here. Rest is part of the road.");
     } else if (days != null) {
-      body.appendChild(el("p", "ds-line", "Today's World of the Day is " +
-        Core.worldNameForDays(days) + ". The same world is dealt to every keeper today, by the game's own deal; it is a door, not a duty, and nothing is won or lost by walking it."));
+      renderText(s.answer, "Today's World of the Day is " + Core.worldNameForDays(days) + ", dealt to every keeper today by the game's own deal.");
     } else {
-      body.appendChild(el("p", "ds-line", dayLine(summary)));
+      renderText(s.answer, dayLine(summary));
     }
-    var appV = versionNear("app-build-h");
-    var gameV = versionNear("game-build-h");
-    var facts = [];
-    if (appV) facts.push("Spark. Living Day stands at " + appV + " on this page");
-    if (gameV) facts.push("SPARK! Wake the World stands at " + gameV);
-    if (facts.length) {
-      body.appendChild(el("p", "ds-line", facts.join("; ") +
-        ". The downloads themselves stand on this page with their seals. Waking worlds is the whole of the game; no power is sold here, ever."));
-    } else {
-      body.appendChild(el("p", "ds-line", "The builds' own words would not open for me just now; the downloads stand on this page with their seals, and those are the true numbers."));
-    }
+
+    wireAsk(s, function (Mind, Rooms) {
+      return Rooms.buildGameKb(Core, { summary: summary, days: days, todayPos: todayPos });
+    }, {
+      emptyLine: "Ask me a world by name, or ask for today's world.",
+      failLine: "My mind would not open just now. The downloads stand on this page with their seals.",
+      today: todaySummary
+    });
   }
 
   /* ------------------------------ the Sphere's seat Sparks */
@@ -266,24 +412,36 @@
     var mount = document.getElementById("display-sphere-seat");
     if (!mount) return;
     var summary = todaySummary();
-    var seat = Core.restDaySeat(summary);
+    var seatInfo = Core.restDaySeat(summary);
     var lunar = null;
-    if (!seat && window.CodexLunarAuthority && summary) {
+    if (!seatInfo && window.CodexLunarAuthority && summary) {
       var now = new Date();
       try {
         lunar = window.CodexLunarAuthority.forCivil({
           year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate()
         });
       } catch (e) { lunar = null; }
-      seat = Core.moonSeat(lunar);
+      seatInfo = Core.moonSeat(lunar);
     }
-    if (!seat) { mount.remove(); return; }
-    var body = panel(mount, seat.kind === "rest" ? "The Day Out of Time Spark" : "The Moon Spark");
-    body.appendChild(el("p", "ds-line", seat.line));
-    if (lunar && seat.kind !== "rest") {
-      body.appendChild(el("p", "ds-note", "By the one lunar reckoning the whole Sphere keeps: " +
-        lunar.name + ", " + lunar.illuminationPercent + "% lit."));
+    if (!seatInfo) { mount.remove(); return; }
+    var isRest = seatInfo.kind === "rest";
+    var s = seat(mount, isRest ? "The Day Out of Time Spark" : "The Moon Spark",
+      isRest ? "One of the site's own Sparks, keeping the day outside the count."
+        : "One of the site's own Sparks, keeping the Moon's seat.",
+      "A Moon by name or number, the next full Moon");
+    var line = seatInfo.line;
+    if (lunar && !isRest) {
+      line += " " + lunar.name + ", " + lunar.illuminationPercent + "% lit, by the one lunar reckoning the whole Sphere keeps.";
     }
+    renderText(s.answer, line);
+
+    wireAsk(s, function (Mind, Rooms) {
+      return Rooms.buildSphereKb({ summary: summary, lunar: lunar, dayLine: dayLine, shortDate: shortDate });
+    }, {
+      emptyLine: "Ask me a Moon by name or number, or ask when the next full Moon stands.",
+      failLine: "My mind would not open just now. The Sphere around you keeps the reckoning itself.",
+      today: todaySummary
+    });
   }
 
   /* ------------------------------------------- Lost Spark */
@@ -291,24 +449,27 @@
   function lostSpark() {
     var mount = document.getElementById("display-lost-spark");
     if (!mount) return;
-    var body = panel(mount, "The Lost Spark");
-    var summary = todaySummary();
-    body.appendChild(el("p", "ds-line", "You have come to a gate that did not open, and that is all that has happened. " +
-      dayLine(summary) + " I keep this broken gate; let me walk you somewhere real."));
+    var s = seat(mount, "The Lost Spark",
+      "One of the site's own Sparks, keeping this broken gate.",
+      "Name a place, and I will find its door");
     var roads = [
       ["living-time-sphere.html", "The Living Sphere"],
       ["shop.html", "The Shop"],
       ["downloads.html", "The Library & Downloads"],
       ["app.html", "The Downloads Door"]
     ];
-    var nav = el("nav", "ds-roads");
-    nav.setAttribute("aria-label", "Roads home");
-    roads.forEach(function (r) {
-      var a = el("a", "ds-road", r[1]);
-      a.href = r[0];
-      nav.appendChild(a);
+    renderText(s.answer, "You have come to a gate that did not open, and that is all that has happened. " +
+      dayLine(todaySummary()));
+    s.answer.appendChild(roadsRow(roads.map(function (r) { return { href: r[0], label: r[1] }; })));
+    var roadLinks = roads.map(function (r) { return { href: r[0], label: r[1] }; });
+
+    wireAsk(s, function (Mind, Rooms) {
+      return Rooms.buildLostKb(roadLinks);
+    }, {
+      emptyLine: "Name a place, and I will find its door.",
+      failLine: "My mind would not open just now. The standing roads are above, and each one is real.",
+      today: todaySummary
     });
-    body.appendChild(nav);
   }
 
   function init() {
