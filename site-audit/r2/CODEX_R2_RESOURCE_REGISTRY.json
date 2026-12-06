@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 2962,
-    "bytes": 1377789651,
+    "bytes": 1377795047,
     "byGroup": {
       "tooling": 502,
       "manuscript": 17,
@@ -17638,8 +17638,8 @@
       "path": "docs/assets/img/shop/merch/tee-03-sphere-wheel.jpg",
       "title": "tee-03-sphere-wheel.jpg",
       "format": "jpg",
-      "bytes": 23217,
-      "sha256": "1bffe81aa709776f9a3e50a8867a4f977141a9a6c32e74c1b30acd1d577d426e",
+      "bytes": 28613,
+      "sha256": "98353bb5cdaf714b4c736fded98f1c69f6994e1e594b203669ece0ec125b661f",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
