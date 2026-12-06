@@ -292,8 +292,8 @@ Snapshot commit `af3078a5fc2c` declares 168 files / 210.01 MB; 168 rows were par
 
 - Added since snapshot: **28**
 - Removed since snapshot: **0**
-- Changed hash: **9**
-- Unchanged: **159**
+- Changed hash: **16**
+- Unchanged: **152**
 
 The page itself was not changed. Full lists are in `downloads-reconciliation.json`.
 
