@@ -467,7 +467,7 @@
     },
     {
       "path": "docs/assets/css/spark-birthday-scroll.css",
-      "sha256": "f912a2a03708d3f89a27e36d384eecb77d277ad14ea8b8bdae1637e92b69e54e",
+      "sha256": "8498b54baf462aaff84c532a6d099dabb623099a0f438aef70142d671e3d7340",
       "publicUrl": "https://codexofreality.org/assets/css/spark-birthday-scroll.css",
       "status": "operational"
     },
@@ -887,7 +887,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "6f9b55f623c12fadbbc5fab79283ca952d5ec129634f3ecb5bd0f3ae26e94f8e",
+      "sha256": "8387a3c5af27bda2d5210c8ee14c9ce8be1d3131106a7d3226a1f1b0873b28bd",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3929,7 +3929,7 @@
     },
     {
       "path": "docs/assets/js/spark-birthday-scroll.js",
-      "sha256": "3c82fa8f6aca75046b1e29f0279a288193fe97a3bcb85957bdd85693a5f5c4a0",
+      "sha256": "cccc1fbe9dfb00e0d5ce6c7a2b67bd5e22625ace9dd9390ca2b3f34003daef01",
       "publicUrl": "https://codexofreality.org/assets/js/spark-birthday-scroll.js",
       "status": "operational"
     },
@@ -6107,7 +6107,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "36372627e7aedbe0bd651126de8e32284675c87a781c524cc0f739848e1cca5e",
+      "sha256": "91501178ae3083869ceaff4b9c6158416daf9b7edd8c295be44ebc20682f481b",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
