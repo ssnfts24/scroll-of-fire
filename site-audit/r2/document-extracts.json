@@ -666,6 +666,12 @@
       "status": "text-extracted",
       "words": 75
     },
+    "docs/assets/media/pattern-calendar-2026-moon-9-sample.pdf": {
+      "bytes": 337017,
+      "format": "pdf",
+      "sha256": "435c0d9d40805e24dfc7ebf40f5188cf75d5e4d7df630bb0b7153a65d7286463",
+      "status": "parser-unavailable"
+    },
     "docs/assets/media/pattern-calendar-moon-9-sample.pdf": {
       "bytes": 336593,
       "format": "pdf",
@@ -733,6 +739,12 @@
       "sha256": "81a015fb937f1664c2383fa38fddf956d281c6309a9584382c6dbc9d8b691400",
       "status": "text-extracted",
       "words": 95599
+    },
+    "netlify/functions/lib/assets/pattern-calendar-2026-2027.pdf": {
+      "bytes": 3589875,
+      "format": "pdf",
+      "sha256": "aa9ba778e455474aaff350b70dc85e0dddd0bc0e2cc2839245481e9909056551",
+      "status": "parser-unavailable"
     },
     "netlify/functions/lib/assets/pattern-calendar-2027-2028.pdf": {
       "bytes": 3589578,

@@ -5,9 +5,10 @@
  * This is the address a bought calendar's delivery
  * email carries (the shop's webhook sends it through
  * the door's mailer; lib/shop-core.mjs, CALENDAR
- * DELIVERY). It serves exactly one file — the Pattern
- * Calendar 2027–2028 PDF — and only to a request whose
- * `token` verifies under the shop's own secret.
+ * DELIVERY). It serves the file the token names — the
+ * Pattern Calendar 2027–2028 PDF, or the 2026–2027
+ * PDF beside it (Dec 6, 2026) — and only to a request
+ * whose `token` verifies under the shop's own secret.
  *
  * THE FILE STANDS NOWHERE PUBLIC. Its bytes ride in
  * the function bundle from lib/assets/ (carried by
@@ -32,30 +33,37 @@ import { fileURLToPath } from "node:url";
 
 import { verifyCalendarDownloadToken } from "./lib/shop-core.mjs";
 
-const PDF_NAME = "pattern-calendar-2027-2028.pdf";
+/* The served files, by the item the token names. */
+const PDF_BY_ITEM = {
+  "pattern-calendar-2027-2028": "pattern-calendar-2027-2028.pdf",
+  "pattern-calendar-2026-2027": "pattern-calendar-2026-2027.pdf",
+};
 
-let cachedBytes = null;
+const cachedBytes = {};
 
 /* The bundled file's resting places, in the guide's
  * own candidate pattern: beside this function in the
  * bundle, and at its repo path when the function runs
  * from the tree. First readable candidate wins. */
-function loadPdfBytes() {
-  if (cachedBytes) return cachedBytes;
+function loadPdfBytes(item) {
+  const name = PDF_BY_ITEM[item];
+  if (!name) return null;
+  if (cachedBytes[name]) return cachedBytes[name];
   const candidates = [];
-  if (process.env.CALENDAR_PDF_PATH) {
+  if (process.env.CALENDAR_PDF_PATH
+      && item === "pattern-calendar-2027-2028") {
     candidates.push(process.env.CALENDAR_PDF_PATH);
   }
   const here = path.dirname(fileURLToPath(import.meta.url));
-  candidates.push(path.join(here, "lib", "assets", PDF_NAME));
+  candidates.push(path.join(here, "lib", "assets", name));
   candidates.push(path.join(
-    here, "netlify", "functions", "lib", "assets", PDF_NAME));
+    here, "netlify", "functions", "lib", "assets", name));
   candidates.push(path.join(
-    process.cwd(), "netlify", "functions", "lib", "assets", PDF_NAME));
+    process.cwd(), "netlify", "functions", "lib", "assets", name));
   for (const candidate of candidates) {
     try {
-      cachedBytes = fs.readFileSync(candidate);
-      return cachedBytes;
+      cachedBytes[name] = fs.readFileSync(candidate);
+      return cachedBytes[name];
     } catch {
       /* try the next candidate */
     }
@@ -79,7 +87,7 @@ export default async function handler(req) {
       + "link is in the email the shop sent its buyer — the whole "
       + "link, exactly as it arrived.\n");
   }
-  const bytes = loadPdfBytes();
+  const bytes = loadPdfBytes(verdict.item);
   if (!bytes) {
     return plain(500,
       "The calendar could not be reached on this side of the door. "
@@ -90,7 +98,7 @@ export default async function handler(req) {
     status: 200,
     headers: {
       "content-type": "application/pdf",
-      "content-disposition": `attachment; filename="${PDF_NAME}"`,
+      "content-disposition": `attachment; filename="${PDF_BY_ITEM[verdict.item]}"`,
       "content-length": String(bytes.length),
       "cache-control": "private, no-store",
     },

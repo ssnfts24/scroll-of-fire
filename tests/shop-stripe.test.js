@@ -179,7 +179,8 @@ test("the grant shape is the door's one shape, rail named by the session", () =>
 test("the shop shelf sells only its standard pieces, by name", async () => {
   const env = { STRIPE_SECRET_KEY: "sk_test_double" };
   assert.deepEqual(Object.keys(SHOP_ITEMS),
-    ["tensor-band", "tensor-band-pair", "pattern-calendar-2027-2028"]);
+    ["tensor-band", "tensor-band-pair", "pattern-calendar-2027-2028",
+     "pattern-calendar-2026-2027"]);
   const oneOfOne = await createShopCheckout({
     env, transport: noTransport, item: "covenant-band-green-tide",
     successUrl: "https://codexofreality.org/shop.html?order=placed",

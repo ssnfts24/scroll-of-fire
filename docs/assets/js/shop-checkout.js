@@ -122,10 +122,14 @@
              * field names a recipient, the address rides
              * with the checkout and the return words are
              * the gift's own — the link goes to them. */
-            var isCalendar = button.getAttribute("data-shop-item")
-              === "pattern-calendar-2027-2028";
+            var boughtItem = button.getAttribute("data-shop-item");
+            var isCalendar = boughtItem
+              === "pattern-calendar-2027-2028"
+              || boughtItem === "pattern-calendar-2026-2027";
             var giftField = isCalendar
-              ? document.getElementById("calendar-gift-email")
+              ? document.getElementById(boughtItem
+                === "pattern-calendar-2026-2027"
+                ? "calendar-2026-gift-email" : "calendar-gift-email")
               : null;
             var giftRecipient = giftField
               ? (giftField.value || "").trim() : "";
