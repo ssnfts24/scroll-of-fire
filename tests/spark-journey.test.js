@@ -18,7 +18,7 @@ test("the Ask loads the wayfinding lazily and consults it for typed questions", 
   assert.match(intro, /spark-knowledge\.js\?v=20261130-1/);
   assert.match(intro, /spark-wayfinding\.js\?v=20261130-2/, "the v2 wayfinding carries its own stamp (moved from -1 when the core grew follow-ups and offers)");
   assert.match(intro, /window\.SparkWayfinding\.answer\(question, window\.SparkKnowledge/);
-  assert.match(intro, /here: pageKey\(\)/, "the wayfinding is told where the keeper stands");
+  assert.match(intro, /here: herePath\(\)/, "the wayfinding is told where the keeper stands — by the root-relative path the knowledge names places by (Dec 5, 2026: pageKey()'s bare filename never matched a foldered place, so a keeper standing in a folder was told they stood nowhere)");
   assert.match(intro, /today: world\.today/, "and what today is, from the canonical cursor");
 });
 
@@ -27,7 +27,7 @@ test("the Ask leads a journey the keeper's words asked for, and leaves the arriv
   assert.match(intro, /leaveArrival\(a\.href, a\.arriveLine\)/);
   assert.match(intro, /const ARRIVAL_KEY = "sof\.spark\.arrival\.v1"/);
   const leaveIdx = intro.indexOf("leaveArrival(a.href, a.arriveLine)");
-  const navIdx = intro.indexOf("window.location.href = a.href", leaveIdx);
+  const navIdx = intro.indexOf("window.location.href = rootHref(a.href)", leaveIdx);
   assert.ok(leaveIdx > -1 && navIdx > leaveIdx, "the word is left before the road is taken");
 });
 
