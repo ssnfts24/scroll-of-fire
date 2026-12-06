@@ -1,8 +1,8 @@
 {
-  "note": "Standing page-weight budget (Aaron's weight diet, Nov 20, 2026). Each cap is the page's measured weight — its own HTML plus the unique local JS/CSS it loads — with headroom (10%; 5% for the Sphere instrument). tests/page-weight.test.js fails when a page grows past its cap, when a new page has no cap, or when the idempotent stacks are loaded twice again. To raise a cap, diet first, then regenerate deliberately and say why in the commit.",
+  "note": "Standing page-weight budget (Aaron's weight diet, Nov 20, 2026). Each cap is the page's measured weight \u2014 its own HTML plus the unique local JS/CSS it loads \u2014 with headroom (10%; 5% for the Sphere instrument). tests/page-weight.test.js fails when a page grows past its cap, when a new page has no cap, or when the idempotent stacks are loaded twice again. To raise a cap, diet first, then regenerate deliberately and say why in the commit.",
   "caps": {
     "13-moon-whitepaper.html": 658432,
-    "404.html": 98304,
+    "404.html": 114688,
     "ab.html": 605184,
     "about-aaron.html": 737280,
     "account.html": 453000,

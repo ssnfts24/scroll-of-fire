@@ -1,0 +1,64 @@
+/* The display Sparks' panels (Dec 5, 2026). One shape for the
+   site's own cast, wherever one stands: a gold orb, a name, the
+   cast line that frames it plainly, and its working words. */
+.ds-panel {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  max-width: 880px;
+  margin: 1.5rem auto;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(168, 110, 18, 0.45);
+  border-radius: 14px;
+  background: rgba(242, 182, 60, 0.07);
+}
+.ds-orb { flex: 0 0 auto; text-align: center; }
+.ds-orb-name {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+  max-width: 72px;
+}
+.ds-body { flex: 1 1 auto; min-width: 0; text-align: left; }
+.ds-title { margin: 0 0 0.25rem; font-size: 1.25rem; }
+.ds-cast { margin: 0 0 0.6rem; font-size: 0.82rem; font-style: italic; opacity: 0.8; }
+.ds-line { margin: 0.35rem 0; }
+.ds-sub { margin: 0.9rem 0 0.3rem; font-size: 1rem; }
+.ds-note { margin: 0.2rem 0; font-size: 0.85rem; opacity: 0.85; }
+.ds-list { margin: 0.3rem 0; padding-left: 1.1rem; }
+.ds-price { font-weight: 600; }
+.ds-desc { margin: 0.15rem 0 0.5rem; font-size: 0.9rem; opacity: 0.9; }
+.ds-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+.ds-form input {
+  flex: 1 1 240px;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 110, 18, 0.5);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+.ds-form button, .ds-speak {
+  padding: 0.55rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 110, 18, 0.65);
+  background: rgba(242, 182, 60, 0.16);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.ds-found { margin: 0.5rem 0; }
+.ds-roads { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+.ds-road {
+  padding: 0.5rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 110, 18, 0.65);
+  background: rgba(242, 182, 60, 0.16);
+  text-decoration: none;
+  color: inherit;
+  font-weight: 600;
+}
+@media (max-width: 560px) {
+  .ds-panel { flex-direction: column; }
+}
