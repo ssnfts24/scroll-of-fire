@@ -148,6 +148,16 @@ export function validateDelivery(payload, { siteUrl } = {}) {
           || !EMAIL_SHAPE.test(payload.giftFrom))) {
       return { ok: false, reason: "email-shape" };
     }
+    /* A delivery may name WHICH calendar it carries, so
+     * the letter names the bought year. One bounded
+     * line, no header riding on it, or it is refused. */
+    if (payload.calendarTitle !== undefined
+        && (typeof payload.calendarTitle !== "string"
+          || payload.calendarTitle.length === 0
+          || payload.calendarTitle.length > 80
+          || /[\r\n]/.test(payload.calendarTitle))) {
+      return { ok: false, reason: "title-shape" };
+    }
     return {
       ok: true,
       email: payload.email.toLowerCase(),
@@ -155,6 +165,8 @@ export function validateDelivery(payload, { siteUrl } = {}) {
       purpose: payload.purpose,
       ...(payload.giftFrom
         ? { giftFrom: payload.giftFrom.toLowerCase() } : {}),
+      ...(payload.calendarTitle
+        ? { calendarTitle: payload.calendarTitle } : {}),
     };
   }
   if (payload.purpose === SUNDAY_SEND_PURPOSE) {
@@ -310,13 +322,14 @@ export function composeResetMessage(delivery, { from }) {
  * the message says so plainly, and says what to do if
  * the mail was not earned. */
 export function composeCalendarMessage(delivery, { from }) {
+  const title = delivery.calendarTitle || "Pattern Calendar 2027–2028";
   if (delivery.giftFrom) {
     return {
       from,
       to: delivery.email,
-      subject: "A Pattern Calendar 2027–2028 — sent to you as a gift",
+      subject: "A " + title + " — sent to you as a gift",
       text: [
-        "A gift for you — the Pattern Calendar 2027–2028.",
+        "A gift for you — the " + title + ".",
         "",
         "It was sent to you by " + delivery.giftFrom + ",",
         "bought at the Codex of Reality shop.",
@@ -339,9 +352,9 @@ export function composeCalendarMessage(delivery, { from }) {
   return {
     from,
     to: delivery.email,
-    subject: "Your Pattern Calendar 2027–2028 — its download link",
+    subject: "Your " + title + " — its download link",
     text: [
-      "Thank you — your Pattern Calendar 2027–2028 is yours.",
+      "Thank you — your " + title + " is yours.",
       "",
       "Download the PDF here:",
       "",

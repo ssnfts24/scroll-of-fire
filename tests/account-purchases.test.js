@@ -60,9 +60,11 @@ test("the row kinds are the shop shelf's own ids, classified plainly", async () 
   const shopCore = await import(
     "../netlify/functions/lib/shop-core.mjs");
   assert.deepEqual(Object.keys(shopCore.SHOP_ITEMS).sort(), [
-    Purchases.CALENDAR_ITEM_ID, ...Object.keys(Purchases.BAND_ITEM_IDS),
+    ...Object.keys(Purchases.CALENDAR_ITEM_IDS),
+    ...Object.keys(Purchases.BAND_ITEM_IDS),
   ].sort(), "the client's kind ids are exactly the shop record's item ids");
   assert.equal(Purchases.shopKind(Purchases.CALENDAR_ITEM_ID), "calendar");
+  assert.equal(Purchases.shopKind("pattern-calendar-2026-2027"), "calendar");
   assert.equal(Purchases.shopKind("tensor-band"), "band");
   assert.equal(Purchases.shopKind("tensor-band-pair"), "band");
   assert.equal(Purchases.shopKind("anything-else"), "shop");

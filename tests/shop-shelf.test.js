@@ -68,7 +68,7 @@ test("the goods shelf shows the whole catalogue: 22 in full, the rest by name an
 
 test("only the standard shelf pieces carry buy buttons", () => {
   const items = [...shop.matchAll(/data-shop-item="([^"]+)"/g)].map((m) => m[1]).sort();
-  assert.deepEqual(items, ["pattern-calendar-2027-2028", "tensor-band", "tensor-band-pair"]);
+  assert.deepEqual(items, ["pattern-calendar-2026-2027", "pattern-calendar-2027-2028", "tensor-band", "tensor-band-pair"]);
 });
 
 test("the buyer's practical page stands: shipping, timing, returns", () => {
