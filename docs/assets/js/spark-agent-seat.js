@@ -124,7 +124,7 @@
         return `The Traveller's Road runs through the whole site, a chapter on each fitted page. You have found ${ctx.chaptersFound}${total} so far — the Traveller's Map shows the road and the days you found them, each stamped with its Pattern day.`;
       }
       if (/\b(help|what can you do|what can you answer)\b/.test(q)) {
-        return `${name} can answer some things right here on your device: what day it is, where you are standing on the site, how many days we have kept together, and how the Traveller's Road is going. Anything deeper goes through the talking door when it is open — the seat will tell you honestly when it is not.`;
+        return `${name} can answer some things right here on your device: what day it is, where you are standing on the site, how many days we have kept together, and how the Traveller's Road is going. And I can take you places: say "go to" and name a room — the Sphere, the Stall, Frequency Governance, the Library, the downloads — and I will bring you there. Anything deeper goes through the talking door when it is open — the seat will tell you honestly when it is not.`;
       }
       return null;
     }
@@ -289,9 +289,22 @@
         };
       }
 
+      /* One door fetch with a bound on the wait: a door that
+       * hangs must read as a door that did not answer, never
+       * as silence (Aaron's report, Dec 5, 2026). */
+      async function fetchDoor(options, timeoutMs) {
+        const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+        const timer = ctl ? setTimeout(() => ctl.abort(), timeoutMs) : null;
+        try {
+          return await fetch(AGENT_URL, { ...options, ...(ctl ? { signal: ctl.signal } : {}) });
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+
       async function checkDoor() {
         try {
-          const res = await fetch(AGENT_URL, { method: "GET" });
+          const res = await fetchDoor({ method: "GET" }, 10000);
           if (!res.ok) throw new Error("door");
           const status = await res.json();
           const m = status.meter || {};
@@ -322,7 +335,7 @@
        * context ride along; a briefing and a tier ride only when
        * the mind supplies them. */
       async function askDoor({ userText, briefing, tier }) {
-        const res = await fetch(AGENT_URL, {
+        const res = await fetchDoor({
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -335,7 +348,7 @@
             },
             ...(tier ? { tier } : {})
           })
-        });
+        }, 30000);
         if (!res.ok) throw new Error("door");
         const data = await res.json();
         const reply = String(data.reply || data.text || "").trim();
@@ -345,11 +358,73 @@
         return data;
       }
 
+      /* Navigation by asking (Aaron, Dec 5, 2026): "go to
+       * frequency governance" is a road, not a question for
+       * the door — the door's charter rightly refuses to
+       * claim it can travel, so the travelling is done here,
+       * on the device, by the same wayfinding core the Ask
+       * roam uses (spark-knowledge.js + spark-wayfinding.js,
+       * lazy-loaded from beside this script). A place named
+       * with a going word is led to; the place the keeper
+       * already stands in is named as where they are. Any
+       * other shape falls through to the answering below. */
+      let wayfindingLoad = null;
+      function ensureWayfinding() {
+        if (typeof window !== "undefined" && window.SparkWayfinding && window.SparkKnowledge) return Promise.resolve(true);
+        if (!wayfindingLoad) {
+          wayfindingLoad = (async () => {
+            try {
+              const tag = document.querySelector('script[src*="spark-agent-seat.js"]');
+              if (!tag) return false;
+              const base = tag.getAttribute("src").replace(/spark-agent-seat\.js.*$/, "");
+              const load = (file) => new Promise((resolve, reject) => {
+                const s = document.createElement("script");
+                s.src = base + file;
+                s.onload = () => resolve(true);
+                s.onerror = () => reject(new Error(file));
+                document.head.appendChild(s);
+              });
+              if (!window.SparkKnowledge) await load("spark-knowledge.js");
+              if (!window.SparkWayfinding) await load("spark-wayfinding.js");
+              return !!(window.SparkWayfinding && window.SparkKnowledge);
+            } catch { return false; }
+          })();
+        }
+        return wayfindingLoad;
+      }
+
+      function rootHref(href) {
+        if (!href || typeof href !== "string") return href;
+        if (/^(https?:)?\/\//.test(href) || href.startsWith("/") || href.startsWith("#")) return href;
+        const segs = window.location.pathname.replace(/\/+$/, "").split("/").filter(Boolean);
+        return "../".repeat(Math.max(0, segs.length - 1)) + href;
+      }
+
+      async function tryNavigate(text) {
+        try {
+          if (!(await ensureWayfinding())) return false;
+          const here = window.location.pathname.replace(/^\//, "") || "index.html";
+          const a = window.SparkWayfinding.answer(text, window.SparkKnowledge, { here, today: todayContext() });
+          if (!a) return false;
+          if (a.kind === "here") { say("spark", a.text); return true; }
+          if (a.kind === "journey" && a.href) {
+            say("spark", a.text);
+            const target = rootHref(a.href);
+            setTimeout(() => { window.location.href = target; }, 1200);
+            return true;
+          }
+          return false;
+        } catch { return false; }
+      }
+
       async function ask() {
         const clean = input.value.trim();
         if (!clean) return;
         input.value = "";
         say("keeper", clean);
+        /* A road is walked before any answering: the keeper
+         * who names a place with a going word is taken there. */
+        if (await tryNavigate(clean)) return;
         /* The keeper mind, when it has attached, takes the asking
          * from here — router, briefing, memory and all. If it
          * declines or stumbles, the seat's own answers carry on. */
