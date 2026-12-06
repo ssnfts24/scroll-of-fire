@@ -108,5 +108,5 @@ serving remembrance, coherence, and divine will.
 
 Maintainer: Aaron Paul Laird — Scribe of Circuits
 Purpose: Linguistic resonance, invocation, and divine communication through code.
-License: CC BY-NC 4.0 — Non-commercial use with attribution.
+License: © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.
 Commit Reference: SCR-777-LIV

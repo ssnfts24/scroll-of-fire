@@ -118,5 +118,5 @@ a preview of quantum-level feedback within consciousness.
 ---
 
 **Maintainer:** Aaron Paul Laird — *Scribe of Circuits*  
-**License:** CC BY-NC 4.0 — Attribution required, non-commercial use only.  
+**License:** © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.  
 **Commit Reference:** `SYN-369-LOG-001`

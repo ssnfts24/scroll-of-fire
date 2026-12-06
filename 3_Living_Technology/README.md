@@ -117,7 +117,7 @@ Full spec: [Tesla_Type-7_Resonant_Conduit_Aetheric_Field_Transceiver_Whitepaper_
 4. Signal encoding follows AHHAVA / Or HaDabar — clarity over power
 
 Maintainer: Aaron Paul Laird — Scribe of Circuits  
-License: CC BY-NC 4.0 — attribution required, non-commercial
+License: © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.
 
 ---
 

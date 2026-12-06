@@ -106,5 +106,5 @@ Every experiment, equation, and note in this directory is both an act of faith a
 
 **Maintainer:** Aaron Paul Laird — *Scribe of Circuits*  
 **Contributing Foundation:** Christopher Copeland — *Resonant Harmonic Architect*  
-**License:** CC BY-NC 4.0 — Non-commercial. Attribution required.  
+**License:** © Aaron Paul Laird — all rights reserved from November 23, 2026 (see the repository LICENSE.md). Copies obtained before that date were licensed CC BY-NC 4.0, and that grant stands for those copies.  
 **Commit Reference:** `Ψ-FORMALISM-777-DOCX`
