@@ -410,6 +410,12 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "pay.html",
+   "name": "Pay at the Table · Codex of Reality",
+   "about": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venm…",
+   "domain": "Products"
+  },
+  {
    "path": "practices.html",
    "name": "the Practices",
    "about": "Short exercises for breath, attention, seeing, memory, and intention.",

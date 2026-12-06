@@ -630,6 +630,12 @@
       "reason": "The app's download door — a plain page that hands over the current build of Spark. Living Day and names its seal. A doorway, not a room of the world; flat by design."
     },
     {
+      "id": "pay-in-person",
+      "title": "Pay at the Table",
+      "path": "pay.html",
+      "reason": "The payment page — one page of roads for paying Aaron in person for the printed goods: card, Venmo, Cash App, and PayPal, each amount set before the tap. A doorway, not a room of the world; flat by design."
+    },
+    {
       "id": "how-buying-works",
       "title": "How Buying Works",
       "path": "how-buying-works.html",

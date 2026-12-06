@@ -785,7 +785,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 76,
+   "outTotal": 77,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -1878,13 +1878,18 @@
      "area": "living-time"
     },
     {
+     "path": "pay.html",
+     "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
    "outTotal": 2,
-   "inTotal": 5
+   "inTotal": 6
   },
   "hub.html": {
    "title": "Systems Hub",
@@ -2483,6 +2488,11 @@
      "area": "living-time"
     },
     {
+     "path": "pay.html",
+     "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "read-your-own-day.html",
      "title": "Read Your Own Day · the Spark teaches you your day",
      "area": "living-time"
@@ -2501,15 +2511,10 @@
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
      "area": "living-time"
-    },
-    {
-     "path": "common-hearth.html",
-     "title": "The Common Hearth · Codex of Reality",
-     "area": "systems"
     }
    ],
    "outTotal": 5,
-   "inTotal": 21
+   "inTotal": 22
   },
   "map.html": {
    "title": "The Traveller's Map · Codex of Reality",
@@ -2853,6 +2858,36 @@
     }
    ],
    "outTotal": 4,
+   "inTotal": 1
+  },
+  "pay.html": {
+   "title": "Pay at the Table · Codex of Reality",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
+     "path": "how-buying-works.html",
+     "title": "How Buying Works · The Stall",
+     "area": "artifacts"
+    },
+    {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 3,
    "inTotal": 1
   },
   "practices.html": {
@@ -18123,6 +18158,11 @@
      "area": "systems"
     },
     {
+     "path": "pay.html",
+     "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
@@ -18139,7 +18179,7 @@
     }
    ],
    "outTotal": 7,
-   "inTotal": 11
+   "inTotal": 12
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",

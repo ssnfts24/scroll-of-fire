@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 528,
-    "publicHtmlPages": 221,
-    "catalogEntries": 85,
+    "resources": 529,
+    "publicHtmlPages": 222,
+    "catalogEntries": 86,
     "issueCounts": {
-      "no-global-navigation": 86,
+      "no-global-navigation": 87,
       "deployed-but-unlinked": 66,
       "unreachable-from-homepage": 3,
       "compatibility-redirect-page": 8,
-      "reachable-only-through-atlas": 1,
-      "not-linked-directly-from-homepage": 12,
+      "reachable-only-through-atlas": 2,
+      "not-linked-directly-from-homepage": 13,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -484,6 +484,7 @@
         "moons.html",
         "one-word.html",
         "pattern-breaker.html",
+        "pay.html",
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
@@ -711,7 +712,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 197,
+        "inboundPages": 198,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -869,7 +870,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (310 files)",
+      "title": "docs/assets/img (318 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2404,7 +2405,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 201,
+        "inboundPages": 202,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13184,7 +13185,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 199,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13239,7 +13240,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 200,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13905,7 +13906,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14168,7 +14169,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 200,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14413,7 +14414,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 201,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14562,6 +14563,49 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "pay-in-person",
+      "title": "Pay at the Table · Codex of Reality",
+      "description": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal. The calendar downloads stand at the shop.",
+      "category": "Guide",
+      "area": "artifacts",
+      "relatedProjects": [
+        "shop",
+        "how-buying-works"
+      ],
+      "sourcePath": "docs/pay.html",
+      "publicUrl": "https://codexofreality.org/pay.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "how-buying-works.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/pay.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "pay.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -19630,7 +19674,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 199,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20766,7 +20810,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 200,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
