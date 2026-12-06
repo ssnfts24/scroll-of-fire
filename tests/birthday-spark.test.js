@@ -194,8 +194,16 @@ test("the About room no longer carries the birthday block", () => {
 
 test("the home page carries the scroll moment: one line, the party road", () => {
   assert.ok(indexHtml.includes('id="birthdaySparkMoment"'), "the moment's seat stands on the home page");
-  assert.ok(indexHtml.includes('href="./birthday.html">Send a birthday party'),
-    "the one line stands, leading to the party page");
+  assert.ok(indexHtml.includes('class="bday-scroll-offer" href="./birthday.html"'),
+    "one link carries the whole moment to the party page");
+  assert.ok(indexHtml.includes('<span class="bday-scroll-line">Send a birthday party</span>'),
+    "the one line stands inside the link, in plain words");
+  const moment = indexHtml.slice(indexHtml.indexOf('id="birthdaySparkMoment"'), indexHtml.indexOf('id="birthdaySparkMoment"') + 700);
+  const offerAt = moment.indexOf("bday-scroll-offer");
+  const figureAt = moment.indexOf("birthdaySparkFigure");
+  const lineAt = moment.indexOf("bday-scroll-line");
+  assert.ok(offerAt > -1 && figureAt > offerAt && lineAt > figureAt,
+    "the figure and the line both stand inside the one link, so a tap on the Spark itself arrives too");
   assert.ok(indexHtml.includes("spark-birthday-scroll.js"), "the home page loads the moment");
   assert.ok(indexHtml.includes("spark-birthday-core.js"), "the home page loads the one hat road");
   assert.ok(indexHtml.includes("spark-birthday-scroll.css"), "the home page loads the moment's dress");
@@ -207,8 +215,20 @@ test("the moment keeps its shape: out a little way down, gone as the scroll goes
   assert.ok(scrollSrc.includes("SEAT_SEED") && scrollSrc.includes("hostFigure"),
     "the greeter is grown from the seat seed by the one hat road");
   assert.ok(scrollSrc.includes("le-rail"), "the moment lifts clear of the home page's bottom path rail, measured from the rail itself");
+  assert.ok(scrollSrc.includes("spark-ember-host"),
+    "the moment also lifts clear of the visitor's own Spark ember in the same corner, so its seat never covers the line's last word");
   assert.ok(scrollSrc.includes("spark-encounter"), "the moment waits while the first-visit meeting stands over the page");
   assert.ok(scrollSrc.includes("removeEventListener"), "once it has gone, the moment stops listening");
+});
+
+test("the whole moment is the link, and a failed drawing never kills the offering", () => {
+  const offerRule = scrollCss.slice(scrollCss.indexOf(".bday-scroll-offer {"), scrollCss.indexOf("}", scrollCss.indexOf(".bday-scroll-offer {")));
+  assert.ok(offerRule.includes("pointer-events: auto"),
+    "the one link takes the tap anywhere on the moment, the figure included");
+  assert.ok(!scrollSrc.includes("if (!Core || !Bday || !root || !figure) return;"),
+    "a missing hat road no longer returns the whole moment into silence");
+  assert.ok(scrollSrc.includes("if (!root) return;"),
+    "only a missing seat itself stops the moment; the drawing is best-effort around the standing line");
 });
 
 /* ---- the page: the maker asks three things, the party stands ---- */
