@@ -646,8 +646,13 @@
         // opened the Sphere files for the details fixes): this
         // marker is the selected day carried into that year, so
         // the detail says exactly that, not the instrument's
-        // internal name for the layer.
-        detail: `Pattern day ${selectedDay} · the same day in ${year}`,
+        // internal name for the layer. Detailing (Dec 6, 2026):
+        // for the reference year — the year the visitor is
+        // standing in — "the same day in 2026" only echoed the
+        // label above it, so its detail says what it is.
+        detail: selected
+          ? `Pattern day ${selectedDay} · the day you are standing on`
+          : `Pattern day ${selectedDay} · the same day in ${year}`,
         kind: "temporal-year",
         worldX: point.x,
         worldY: point.y,

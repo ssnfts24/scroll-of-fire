@@ -1993,6 +1993,59 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLivePlay = changed.has(
     "tests/sphere-live-play.test.js"
   );
+  /*
+   * Sphere detailing declaration (Dec 6, 2026 — Aaron's
+   * order: "Work on the detailing also so more of it makes
+   * sense", re-confirmed the same morning: "Work on all of
+   * that"). Wording only, under Aaron's standing clarity law
+   * (Dec 2, 2026: every form labelled with its job, every
+   * measurement carrying its what/how/why, plain words
+   * first). The declared set names exactly the protected
+   * paths this pass touches, each a wording change and
+   * nothing else:
+   *   - the accessibility text (the day in words: the
+   *     equinox-moment Moon line names its moment instead of
+   *     reading as a second, contradicting Moon for the day;
+   *     the Passage line names the Passage and rounds its
+   *     hours and days honestly; the Pattern angle and the
+   *     Passage and spiral lines carry their one-clause
+   *     measure — clockwise from the top, depth 0 at the
+   *     centre to 1 at the rim);
+   *   - the UI module (the measured-year span in four
+   *     standing texts is read from the ledger's own list —
+   *     the navigator's source — instead of a hardcoded
+   *     "2014–2026" that stood a year behind the record;
+   *     two "What am I seeing?" lines plained);
+   *   - the Today panel (the same span fix in its spiral
+   *     summary line);
+   *   - the temporal strata (the reference year's card
+   *     detail no longer echoes its own label: "the day you
+   *     are standing on"; every other year keeps its
+   *     sentence);
+   *   - the page (cache-stamp bumps on the two stamped
+   *     touched assets only: the UI module and the temporal
+   *     strata).
+   * The pass's other files (the armillary readout, the
+   * geometry panel, the Spark companion introductions) live
+   * outside the protected directories. No geometry,
+   * rendering, camera, motion, selection, label-seating, or
+   * calendar code changes; the load-in and live-Play builds'
+   * behaviour is untouched; no Spark record is read or
+   * written. This change set declares itself by carrying its
+   * signature suite (tests/sphere-detailing.test.js, outside
+   * the protected directories). Every other protected path
+   * still fails this test loudly.
+   */
+  const detailingDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-accessibility.js",
+    "docs/assets/js/sphere/living-time-sphere-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-today.js",
+    "docs/assets/js/sphere/living-time-sphere-temporal-strata.js"
+  ]);
+  const carriesDetailing = changed.has(
+    "tests/sphere-detailing.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2044,6 +2097,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLoadIn && loadInDeclaredProtected.has(file)) ||
         (carriesSphereDemoSeat && sphereDemoSeatDeclaredProtected.has(file)) ||
         (carriesLivePlay && livePlayDeclaredProtected.has(file)) ||
+        (carriesDetailing && detailingDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`

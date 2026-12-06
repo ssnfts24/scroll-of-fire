@@ -17,13 +17,22 @@
       : null;
     const lunar_pct = lunarWords ? `${lunarWords.illuminationPercent}%` : "unknown";
 
+    // Detailing (Dec 6, 2026): the year in words names what
+    // each figure measures. The Passage is the stretch from
+    // the equinox to the Year Gate, rounded the way a reader
+    // can use it (about a tenth of a day, whole hours) — the
+    // hundredths stood here before and served no one. The
+    // lunar line is the Moon AT THE EQUINOX MOMENT, and now
+    // says so: unmarked, it read as today's Moon and
+    // contradicted the today line below it.
+    const passageDays = offs.equinoxToYearGateDays || 0;
     const lines = [
       `Selected year ${model.year}.`,
       pos.moon != null
         ? `Equinox entered at Moon ${pos.moon} (${pos.moonName}), Day ${pos.day}.`
         : `Equinox fell outside the 364-day count.`,
-      `The Passage lasted ${Number(((offs.equinoxToYearGateDays || 0) * 24).toFixed(2))} hours (${Number((offs.equinoxToYearGateDays || 0).toFixed(4))} days) under the selected boundary.`,
-      `Lunar marker: ${lunarWords ? lunarWords.name : "unknown phase"} at approximately ${lunar_pct} illumination.`,
+      `The Passage — the stretch from the equinox to the Year Gate, where the Pattern year begins — lasted about ${Number(passageDays.toFixed(1))} days (${Math.round(passageDays * 24)} hours).`,
+      `At the equinox moment, the Moon stood at ${lunarWords ? lunarWords.name : "an unknown phase"}, about ${lunar_pct} lit.`,
       pos.weekGate ? `Week Gate: ${pos.weekGate}.` : "",
       pos.archetype ? `Archetype: ${pos.archetype}.` : ""
     ].filter(Boolean);
@@ -31,8 +40,10 @@
     if (previousYearRecord) {
       const prevOffs = previousYearRecord.offsets || {};
       const diffMs   = (offs.equinoxToYearGateMilliseconds || 0) - (prevOffs.equinoxToYearGateMilliseconds || 0);
-      const diffHrs  = Number((diffMs / 3600000).toFixed(2));
-      lines.push(`Compared with ${previousYearRecord.year}, Passage duration changed by ${diffHrs > 0 ? "+" : ""}${diffHrs} hours.`);
+      const diffHrs  = Math.round(diffMs / 3600000);
+      lines.push(diffHrs === 0
+        ? `Compared with ${previousYearRecord.year}, the Passage lasted the same length.`
+        : `Compared with ${previousYearRecord.year}, the Passage lasted about ${Math.abs(diffHrs)} hours ${diffHrs > 0 ? "longer" : "shorter"}.`);
     }
 
     return lines.join("\n");
@@ -57,7 +68,7 @@
       reading
         ? `The Moon today: ${reading.name}, ${reading.illuminationPercent}% lit.`
         : `The Moon today: unavailable.`,
-      `Current Pattern angle: ${(model.currentPatternAngle || 0).toFixed(1)}°.`
+      `The day stands at ${(model.currentPatternAngle || 0).toFixed(1)}° on the ring, measured clockwise from the top, where the Year Gate stands.`
     ].join("\n");
   }
 
@@ -66,9 +77,9 @@
     const offs = model.sourceRecord?.offsets || {};
     return [
       `Living Time Sphere — Passage view for ${model.year}.`,
-      `Equinox Gate angle: ${model.passageStartAngle.toFixed(1)}°.`,
-      `Year Gate angle: ${model.passageEndAngle.toFixed(1)}° (top).`,
-      `Passage arc spans ${model.passage?.durationHours?.toFixed(2) || "—"} hours.`,
+      `The Passage begins at ${model.passageStartAngle.toFixed(1)}° on the ring, the equinox's place, measured clockwise from the top.`,
+      `The Year Gate stands at the top of the ring (${model.passageEndAngle.toFixed(1)}°).`,
+      `The Passage arc spans about ${model.passage?.durationHours != null ? Math.round(model.passage.durationHours) : "—"} hours.`,
       buildYearDescription({ model })
     ].join("\n");
   }
@@ -76,7 +87,7 @@
   function buildSpiralDescription(spiral) {
     if (!spiral?.years) return "No spiral model loaded.";
     const list = spiral.years.map(y =>
-      `Year ${y.year}: spiral angle ${y.yearSpiralAngle.toFixed(1)}°, depth ${y.yearSpiralRadius.toFixed(3)}.`
+      `Year ${y.year}: spiral angle ${y.yearSpiralAngle.toFixed(1)}° clockwise from the top, depth ${y.yearSpiralRadius.toFixed(3)} (0 at the centre, 1 at the rim).`
     ).join("\n");
     return `13-year spiral summary:\n${list}`;
   }

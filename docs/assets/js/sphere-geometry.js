@@ -1316,7 +1316,7 @@
       { name: FORM_BY_ID.horizon.name, job: FORM_BY_ID.horizon.job },
       {
         name: FORM_BY_ID.stars.name,
-        job: 'the bright stars at their real places; <span data-geometry-star-count>their count still settling</span> of them stand here, every one magnitude 2.9 or brighter',
+        job: 'the bright stars at their real places; <span data-geometry-star-count>their count still settling</span> of them stand here, every one bright enough to see with the naked eye on a clear night (magnitude 2.9 or brighter)',
       },
     ];
     return lines;

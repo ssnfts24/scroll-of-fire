@@ -803,7 +803,7 @@
         : "";
     const glow = companion.shape ? companion.shape.glow : "soft";
     return (
-      `Look closely: a ${companion.form}, ${companion.markings.style} for markings` +
+      `Look closely: ${/^[aeiou]/i.test(companion.form || "") ? "an" : "a"} ${companion.form}, ${companion.markings.style} for markings` +
       `${crest}, with a ${glow} glow. No other Spark is built quite like this one.`
     );
   }
@@ -2693,7 +2693,7 @@
       name,
       greeting: "Hey — I'm the Spark you adopt.",
       intro: companion
-        ? `I'm ${name}, a ${companion.kindName} Spark — ${companion.temperament}, and ${companion.trait}. ${companion.kindLine}`
+        ? `I'm ${name}, ${/^[aeiou]/i.test(companion.kindName || "") ? "an" : "a"} ${companion.kindName} Spark — ${companion.temperament}, and ${companion.trait}. ${companion.kindLine}`
         : `I'm ${name}.`,
       voice: companion ? VOICE_LINES[companion.kind] || "" : "",
       look: lookLineFor(companion),
