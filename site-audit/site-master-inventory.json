@@ -20,7 +20,7 @@
   "resources": [
     {
       "id": "ab",
-      "title": "A/B Carrier Protocol — Scroll of Fire",
+      "title": "A/B Carrier Protocol · Scroll of Fire",
       "description": "Blind A/B carrier test: 432/528/369 randomized, measure Ξ, apply the stop rule, and log to your Witness Ledger.",
       "category": "Practice tools",
       "area": "systems",
@@ -120,7 +120,7 @@
     },
     {
       "id": "aiyanas-world",
-      "title": "Aiyana's World — Codex of Reality",
+      "title": "Aiyana's World · Codex of Reality",
       "description": "A page in the Codex of Reality designed by Aiyana herself, where people can show their thinking, share how they feel, draw, and tell their stories.",
       "category": "Companion",
       "area": "living-time",
@@ -189,7 +189,7 @@
     },
     {
       "id": "alignment-ledger",
-      "title": "Alignment Ledger — The 13 Moons Remnant Living Time Observatory",
+      "title": "Alignment Ledger · The 13 Moons Remnant Living Time Observatory",
       "description": "The Alignment Ledger records how moving astronomical gates meet the fixed Pattern Calendar from year to year. It measures recurrence and divergence without assuming that repetition proves cause or destiny.",
       "category": "Observatory",
       "area": "living-time",
@@ -237,8 +237,8 @@
     },
     {
       "id": "card-album",
-      "title": "The Card Album — Codex of Reality",
-      "description": "The Codex card album: cards found around the site through real acts — witnessing a day, hearing a word, meeting a Spark — kept on this device, each with its collection face and its game face.",
+      "title": "The Card Album · Codex of Reality",
+      "description": "The Codex card album: cards found around the site through real acts, witnessing a day, hearing a word, meeting a Spark, kept on this device, each with its collection face and its game face.",
       "category": "Companion",
       "area": "living-time",
       "relatedProjects": [
@@ -335,7 +335,7 @@
     },
     {
       "id": "claim-register",
-      "title": "Editorial reading and evidence — Scroll of Fire Library",
+      "title": "Editorial reading and evidence · Scroll of Fire Library",
       "description": "A distinct, source-linked editorial reading of prioritized political claims, preserving the original Scroll of Fire manuscript and its spiritual voice.",
       "category": "Evidence",
       "area": "evidence",
@@ -378,7 +378,7 @@
     },
     {
       "id": "claims-atlas",
-      "title": "Documentation Hub — Scroll of Fire | Codex of Reality",
+      "title": "Documentation Hub · Scroll of Fire | Codex of Reality",
       "description": "Documentation Hub: documented claims and facts (government, corporations, the Epstein record, Nikola Tesla, orphan trains, the Old World, and the Codex's own claim register), each tied to a named source and graded by the state of its evidence.",
       "category": "Evidence",
       "area": "evidence",
@@ -428,7 +428,7 @@
     },
     {
       "id": "codex-atlas",
-      "title": "Codex Atlas — Scroll of Fire | Codex of Reality",
+      "title": "Codex Atlas · Scroll of Fire | Codex of Reality",
       "description": "The Codex Atlas: one searchable map of the Scroll Library, Living Time Observatory, systems, evidence, artifacts and archive, with filters by area, type and status.",
       "category": "Discovery",
       "area": "archive",
@@ -544,8 +544,8 @@
     },
     {
       "id": "codex-guide",
-      "title": "The Guide — Ask the Record | Codex of Reality",
-      "description": "The Codex Guide: ask a question in ordinary words and get an answer assembled from this site's own record — passages with their pages, claim cards with their evidence grades, and calendar answers computed from the Pattern Calendar. Asking the record never leaves your browser.",
+      "title": "The Guide · Ask the Record | Codex of Reality",
+      "description": "The Codex Guide: ask a question in ordinary words and get an answer assembled from this site's own record, passages with their pages, claim cards with their evidence grades, and calendar answers computed from the Pattern Calendar. Asking the record never leaves your browser.",
       "category": "Discovery",
       "area": "archive",
       "relatedProjects": [
@@ -590,8 +590,8 @@
     },
     {
       "id": "codex-white-paper",
-      "title": "The Codex of Reality and the Living Sphere — A White Paper | Codex of Reality",
-      "description": "The Codex of Reality and the Living Sphere: a white paper describing the framework, the 13 Moons calendar, the Living Sphere and its layer programme, the Spark, and the Living Phone — with the state of each part stated honestly. By Aaron Paul Laird.",
+      "title": "The Codex of Reality and the Living Sphere · A White Paper | Codex of Reality",
+      "description": "The Codex of Reality and the Living Sphere: a white paper describing the framework, the 13 Moons calendar, the Living Sphere and its layer programme, the Spark, and the Living Phone, with the state of each part stated honestly. By Aaron Paul Laird.",
       "category": "Whitepaper",
       "area": "living-time",
       "relatedProjects": [
@@ -676,7 +676,7 @@
     },
     {
       "id": "companions",
-      "title": "Companions — Scroll of Fire | Codex of Reality",
+      "title": "Companions · Scroll of Fire | Codex of Reality",
       "description": "Meet a Spark: a small companion that is made for you on the day you adopt it. Its seed speaks its name. It is kept on your own device, and grows as you return, visit, and practice.",
       "category": "Companion",
       "area": "living-time",
@@ -720,7 +720,7 @@
     },
     {
       "id": "covenant-caravan",
-      "title": "The Covenant Caravan — Scroll of Fire | Codex of Reality",
+      "title": "The Covenant Caravan · Scroll of Fire | Codex of Reality",
       "description": "The Covenant Caravan by Aaron Paul Laird: a living blueprint for resilience, craftsmanship, family, travel, portable economy, artifacts, and intentional movement through the world.",
       "category": "Creative works",
       "area": "artifacts",
@@ -801,7 +801,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (127 files)",
+      "title": "docs/assets/css (128 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -869,7 +869,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (299 files)",
+      "title": "docs/assets/img (306 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -886,7 +886,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (331 files)",
+      "title": "docs/assets/js (332 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -903,7 +903,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (185 files)",
+      "title": "docs/assets/media (187 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1287,7 +1287,7 @@
     },
     {
       "id": "docs:404.html",
-      "title": "404 — Broken Gate | Scroll of Fire",
+      "title": "404 · Broken Gate | Scroll of Fire",
       "description": "The gate is broken, but the Scroll remains open. Return to the Scroll of Fire Codex.",
       "category": "Utility",
       "area": null,
@@ -1351,7 +1351,7 @@
     {
       "id": "docs:account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries — sealed means it cannot read it.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries, sealed means it cannot read it.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -1422,7 +1422,7 @@
     },
     {
       "id": "docs:assets/data/downloads-archive.html",
-      "title": "The full integrity archive — every file, every SHA-256 seal | Codex of Reality",
+      "title": "The full integrity archive · every file, every SHA-256 seal | Codex of Reality",
       "description": "The full integrity archive behind the Downloads door: every sealed file with its SHA-256 seal, fetched on open.",
       "category": "Utility",
       "area": null,
@@ -1435,11 +1435,11 @@
         "13-moon-whitepaper.html",
         "codex-white-paper.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/assets/data/downloads-archive.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "assets/data/downloads-archive.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -2030,7 +2030,7 @@
     },
     {
       "id": "docs:caravan.html",
-      "title": "Covenant Caravan — Redirect",
+      "title": "Covenant Caravan · Redirect",
       "description": "Compatibility route forwarding visitors to the complete Covenant Caravan blueprint and living system page.",
       "category": "Utility",
       "area": null,
@@ -2316,7 +2316,7 @@
     },
     {
       "id": "docs:index.html",
-      "title": "Codex of Reality — Scroll of Fire | Living Sphere, 13 Moons, the Spark",
+      "title": "Codex of Reality · Scroll of Fire | Living Sphere, 13 Moons, the Spark",
       "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
       "category": "Utility",
       "area": null,
@@ -2506,7 +2506,7 @@
     },
     {
       "id": "docs:offline.html",
-      "title": "13 Moons — Offline",
+      "title": "13 Moons · Offline",
       "description": "Offline recovery page for the 13 Moons Living Time application, with a direct route back to the locally cached calendar.",
       "category": "Utility",
       "area": null,
@@ -2555,7 +2555,7 @@
     },
     {
       "id": "docs:privacy-policy.html",
-      "title": "Privacy Policy — Spark. Living Day | Codex of Reality",
+      "title": "Privacy Policy · Spark. Living Day | Codex of Reality",
       "description": "Privacy policy for Spark. Living Day, the Codex of Reality companion app: the app keeps your record on your phone and cannot send it anywhere. No account, no server, no analytics.",
       "category": "Utility",
       "area": null,
@@ -2765,7 +2765,7 @@
     },
     {
       "id": "docs:scripture/about.html",
-      "title": "Sources, licences and limits — Scripture · Scroll of Fire",
+      "title": "Sources, licences and limits · Scripture · Scroll of Fire",
       "description": "Pinned sources, licences, versification, completeness levels and limits of the Genesis &amp; Exodus Scripture edition.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -2814,7 +2814,7 @@
     },
     {
       "id": "docs:scripture/exodus/01.html",
-      "title": "Exodus 1 — Scripture · Scroll of Fire",
+      "title": "Exodus 1 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 1: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -2903,7 +2903,7 @@
     },
     {
       "id": "docs:scripture/exodus/02.html",
-      "title": "Exodus 2 — Scripture · Scroll of Fire",
+      "title": "Exodus 2 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 2: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -2991,7 +2991,7 @@
     },
     {
       "id": "docs:scripture/exodus/03.html",
-      "title": "Exodus 3 — Scripture · Scroll of Fire",
+      "title": "Exodus 3 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 3: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3079,7 +3079,7 @@
     },
     {
       "id": "docs:scripture/exodus/04.html",
-      "title": "Exodus 4 — Scripture · Scroll of Fire",
+      "title": "Exodus 4 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 4: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3167,7 +3167,7 @@
     },
     {
       "id": "docs:scripture/exodus/05.html",
-      "title": "Exodus 5 — Scripture · Scroll of Fire",
+      "title": "Exodus 5 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 5: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3255,7 +3255,7 @@
     },
     {
       "id": "docs:scripture/exodus/06.html",
-      "title": "Exodus 6 — Scripture · Scroll of Fire",
+      "title": "Exodus 6 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 6: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3343,7 +3343,7 @@
     },
     {
       "id": "docs:scripture/exodus/07.html",
-      "title": "Exodus 7 — Scripture · Scroll of Fire",
+      "title": "Exodus 7 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 7: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3431,7 +3431,7 @@
     },
     {
       "id": "docs:scripture/exodus/08.html",
-      "title": "Exodus 8 — Scripture · Scroll of Fire",
+      "title": "Exodus 8 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 8: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3519,7 +3519,7 @@
     },
     {
       "id": "docs:scripture/exodus/09.html",
-      "title": "Exodus 9 — Scripture · Scroll of Fire",
+      "title": "Exodus 9 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 9: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3607,7 +3607,7 @@
     },
     {
       "id": "docs:scripture/exodus/10.html",
-      "title": "Exodus 10 — Scripture · Scroll of Fire",
+      "title": "Exodus 10 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 10: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3695,7 +3695,7 @@
     },
     {
       "id": "docs:scripture/exodus/11.html",
-      "title": "Exodus 11 — Scripture · Scroll of Fire",
+      "title": "Exodus 11 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 11: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3783,7 +3783,7 @@
     },
     {
       "id": "docs:scripture/exodus/12.html",
-      "title": "Exodus 12 — Scripture · Scroll of Fire",
+      "title": "Exodus 12 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 12: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3871,7 +3871,7 @@
     },
     {
       "id": "docs:scripture/exodus/13.html",
-      "title": "Exodus 13 — Scripture · Scroll of Fire",
+      "title": "Exodus 13 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 13: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -3959,7 +3959,7 @@
     },
     {
       "id": "docs:scripture/exodus/14.html",
-      "title": "Exodus 14 — Scripture · Scroll of Fire",
+      "title": "Exodus 14 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 14: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4047,7 +4047,7 @@
     },
     {
       "id": "docs:scripture/exodus/15.html",
-      "title": "Exodus 15 — Scripture · Scroll of Fire",
+      "title": "Exodus 15 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 15: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4135,7 +4135,7 @@
     },
     {
       "id": "docs:scripture/exodus/16.html",
-      "title": "Exodus 16 — Scripture · Scroll of Fire",
+      "title": "Exodus 16 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 16: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4223,7 +4223,7 @@
     },
     {
       "id": "docs:scripture/exodus/17.html",
-      "title": "Exodus 17 — Scripture · Scroll of Fire",
+      "title": "Exodus 17 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 17: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4311,7 +4311,7 @@
     },
     {
       "id": "docs:scripture/exodus/18.html",
-      "title": "Exodus 18 — Scripture · Scroll of Fire",
+      "title": "Exodus 18 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 18: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4399,7 +4399,7 @@
     },
     {
       "id": "docs:scripture/exodus/19.html",
-      "title": "Exodus 19 — Scripture · Scroll of Fire",
+      "title": "Exodus 19 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 19: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4487,7 +4487,7 @@
     },
     {
       "id": "docs:scripture/exodus/20.html",
-      "title": "Exodus 20 — Scripture · Scroll of Fire",
+      "title": "Exodus 20 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 20: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4575,7 +4575,7 @@
     },
     {
       "id": "docs:scripture/exodus/21.html",
-      "title": "Exodus 21 — Scripture · Scroll of Fire",
+      "title": "Exodus 21 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 21: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4663,7 +4663,7 @@
     },
     {
       "id": "docs:scripture/exodus/22.html",
-      "title": "Exodus 22 — Scripture · Scroll of Fire",
+      "title": "Exodus 22 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 22: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4751,7 +4751,7 @@
     },
     {
       "id": "docs:scripture/exodus/23.html",
-      "title": "Exodus 23 — Scripture · Scroll of Fire",
+      "title": "Exodus 23 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 23: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4839,7 +4839,7 @@
     },
     {
       "id": "docs:scripture/exodus/24.html",
-      "title": "Exodus 24 — Scripture · Scroll of Fire",
+      "title": "Exodus 24 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 24: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -4927,7 +4927,7 @@
     },
     {
       "id": "docs:scripture/exodus/25.html",
-      "title": "Exodus 25 — Scripture · Scroll of Fire",
+      "title": "Exodus 25 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 25: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5015,7 +5015,7 @@
     },
     {
       "id": "docs:scripture/exodus/26.html",
-      "title": "Exodus 26 — Scripture · Scroll of Fire",
+      "title": "Exodus 26 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 26: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5103,7 +5103,7 @@
     },
     {
       "id": "docs:scripture/exodus/27.html",
-      "title": "Exodus 27 — Scripture · Scroll of Fire",
+      "title": "Exodus 27 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 27: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5191,7 +5191,7 @@
     },
     {
       "id": "docs:scripture/exodus/28.html",
-      "title": "Exodus 28 — Scripture · Scroll of Fire",
+      "title": "Exodus 28 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 28: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5279,7 +5279,7 @@
     },
     {
       "id": "docs:scripture/exodus/29.html",
-      "title": "Exodus 29 — Scripture · Scroll of Fire",
+      "title": "Exodus 29 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 29: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5367,7 +5367,7 @@
     },
     {
       "id": "docs:scripture/exodus/30.html",
-      "title": "Exodus 30 — Scripture · Scroll of Fire",
+      "title": "Exodus 30 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 30: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5455,7 +5455,7 @@
     },
     {
       "id": "docs:scripture/exodus/31.html",
-      "title": "Exodus 31 — Scripture · Scroll of Fire",
+      "title": "Exodus 31 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 31: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5543,7 +5543,7 @@
     },
     {
       "id": "docs:scripture/exodus/32.html",
-      "title": "Exodus 32 — Scripture · Scroll of Fire",
+      "title": "Exodus 32 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 32: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5631,7 +5631,7 @@
     },
     {
       "id": "docs:scripture/exodus/33.html",
-      "title": "Exodus 33 — Scripture · Scroll of Fire",
+      "title": "Exodus 33 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 33: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5719,7 +5719,7 @@
     },
     {
       "id": "docs:scripture/exodus/34.html",
-      "title": "Exodus 34 — Scripture · Scroll of Fire",
+      "title": "Exodus 34 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 34: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5807,7 +5807,7 @@
     },
     {
       "id": "docs:scripture/exodus/35.html",
-      "title": "Exodus 35 — Scripture · Scroll of Fire",
+      "title": "Exodus 35 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 35: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5895,7 +5895,7 @@
     },
     {
       "id": "docs:scripture/exodus/36.html",
-      "title": "Exodus 36 — Scripture · Scroll of Fire",
+      "title": "Exodus 36 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 36: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -5983,7 +5983,7 @@
     },
     {
       "id": "docs:scripture/exodus/37.html",
-      "title": "Exodus 37 — Scripture · Scroll of Fire",
+      "title": "Exodus 37 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 37: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6071,7 +6071,7 @@
     },
     {
       "id": "docs:scripture/exodus/38.html",
-      "title": "Exodus 38 — Scripture · Scroll of Fire",
+      "title": "Exodus 38 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 38: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6159,7 +6159,7 @@
     },
     {
       "id": "docs:scripture/exodus/39.html",
-      "title": "Exodus 39 — Scripture · Scroll of Fire",
+      "title": "Exodus 39 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 39: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6247,7 +6247,7 @@
     },
     {
       "id": "docs:scripture/exodus/40.html",
-      "title": "Exodus 40 — Scripture · Scroll of Fire",
+      "title": "Exodus 40 · Scripture · Scroll of Fire",
       "description": "Exodus chapter 40: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6335,7 +6335,7 @@
     },
     {
       "id": "docs:scripture/genesis/01.html",
-      "title": "Genesis 1 — Scripture · Scroll of Fire",
+      "title": "Genesis 1 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 1: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6433,7 +6433,7 @@
     },
     {
       "id": "docs:scripture/genesis/02.html",
-      "title": "Genesis 2 — Scripture · Scroll of Fire",
+      "title": "Genesis 2 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 2: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6531,7 +6531,7 @@
     },
     {
       "id": "docs:scripture/genesis/03.html",
-      "title": "Genesis 3 — Scripture · Scroll of Fire",
+      "title": "Genesis 3 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 3: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6629,7 +6629,7 @@
     },
     {
       "id": "docs:scripture/genesis/04.html",
-      "title": "Genesis 4 — Scripture · Scroll of Fire",
+      "title": "Genesis 4 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 4: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6727,7 +6727,7 @@
     },
     {
       "id": "docs:scripture/genesis/05.html",
-      "title": "Genesis 5 — Scripture · Scroll of Fire",
+      "title": "Genesis 5 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 5: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6825,7 +6825,7 @@
     },
     {
       "id": "docs:scripture/genesis/06.html",
-      "title": "Genesis 6 — Scripture · Scroll of Fire",
+      "title": "Genesis 6 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 6: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -6923,7 +6923,7 @@
     },
     {
       "id": "docs:scripture/genesis/07.html",
-      "title": "Genesis 7 — Scripture · Scroll of Fire",
+      "title": "Genesis 7 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 7: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7021,7 +7021,7 @@
     },
     {
       "id": "docs:scripture/genesis/08.html",
-      "title": "Genesis 8 — Scripture · Scroll of Fire",
+      "title": "Genesis 8 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 8: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7119,7 +7119,7 @@
     },
     {
       "id": "docs:scripture/genesis/09.html",
-      "title": "Genesis 9 — Scripture · Scroll of Fire",
+      "title": "Genesis 9 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 9: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7217,7 +7217,7 @@
     },
     {
       "id": "docs:scripture/genesis/10.html",
-      "title": "Genesis 10 — Scripture · Scroll of Fire",
+      "title": "Genesis 10 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 10: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7315,7 +7315,7 @@
     },
     {
       "id": "docs:scripture/genesis/11.html",
-      "title": "Genesis 11 — Scripture · Scroll of Fire",
+      "title": "Genesis 11 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 11: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7413,7 +7413,7 @@
     },
     {
       "id": "docs:scripture/genesis/12.html",
-      "title": "Genesis 12 — Scripture · Scroll of Fire",
+      "title": "Genesis 12 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 12: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7511,7 +7511,7 @@
     },
     {
       "id": "docs:scripture/genesis/13.html",
-      "title": "Genesis 13 — Scripture · Scroll of Fire",
+      "title": "Genesis 13 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 13: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7609,7 +7609,7 @@
     },
     {
       "id": "docs:scripture/genesis/14.html",
-      "title": "Genesis 14 — Scripture · Scroll of Fire",
+      "title": "Genesis 14 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 14: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7707,7 +7707,7 @@
     },
     {
       "id": "docs:scripture/genesis/15.html",
-      "title": "Genesis 15 — Scripture · Scroll of Fire",
+      "title": "Genesis 15 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 15: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7805,7 +7805,7 @@
     },
     {
       "id": "docs:scripture/genesis/16.html",
-      "title": "Genesis 16 — Scripture · Scroll of Fire",
+      "title": "Genesis 16 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 16: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -7903,7 +7903,7 @@
     },
     {
       "id": "docs:scripture/genesis/17.html",
-      "title": "Genesis 17 — Scripture · Scroll of Fire",
+      "title": "Genesis 17 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 17: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8001,7 +8001,7 @@
     },
     {
       "id": "docs:scripture/genesis/18.html",
-      "title": "Genesis 18 — Scripture · Scroll of Fire",
+      "title": "Genesis 18 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 18: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8099,7 +8099,7 @@
     },
     {
       "id": "docs:scripture/genesis/19.html",
-      "title": "Genesis 19 — Scripture · Scroll of Fire",
+      "title": "Genesis 19 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 19: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8197,7 +8197,7 @@
     },
     {
       "id": "docs:scripture/genesis/20.html",
-      "title": "Genesis 20 — Scripture · Scroll of Fire",
+      "title": "Genesis 20 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 20: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8295,7 +8295,7 @@
     },
     {
       "id": "docs:scripture/genesis/21.html",
-      "title": "Genesis 21 — Scripture · Scroll of Fire",
+      "title": "Genesis 21 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 21: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8393,7 +8393,7 @@
     },
     {
       "id": "docs:scripture/genesis/22.html",
-      "title": "Genesis 22 — Scripture · Scroll of Fire",
+      "title": "Genesis 22 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 22: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8491,7 +8491,7 @@
     },
     {
       "id": "docs:scripture/genesis/23.html",
-      "title": "Genesis 23 — Scripture · Scroll of Fire",
+      "title": "Genesis 23 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 23: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8589,7 +8589,7 @@
     },
     {
       "id": "docs:scripture/genesis/24.html",
-      "title": "Genesis 24 — Scripture · Scroll of Fire",
+      "title": "Genesis 24 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 24: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8687,7 +8687,7 @@
     },
     {
       "id": "docs:scripture/genesis/25.html",
-      "title": "Genesis 25 — Scripture · Scroll of Fire",
+      "title": "Genesis 25 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 25: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8785,7 +8785,7 @@
     },
     {
       "id": "docs:scripture/genesis/26.html",
-      "title": "Genesis 26 — Scripture · Scroll of Fire",
+      "title": "Genesis 26 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 26: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8883,7 +8883,7 @@
     },
     {
       "id": "docs:scripture/genesis/27.html",
-      "title": "Genesis 27 — Scripture · Scroll of Fire",
+      "title": "Genesis 27 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 27: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -8981,7 +8981,7 @@
     },
     {
       "id": "docs:scripture/genesis/28.html",
-      "title": "Genesis 28 — Scripture · Scroll of Fire",
+      "title": "Genesis 28 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 28: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9079,7 +9079,7 @@
     },
     {
       "id": "docs:scripture/genesis/29.html",
-      "title": "Genesis 29 — Scripture · Scroll of Fire",
+      "title": "Genesis 29 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 29: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9177,7 +9177,7 @@
     },
     {
       "id": "docs:scripture/genesis/30.html",
-      "title": "Genesis 30 — Scripture · Scroll of Fire",
+      "title": "Genesis 30 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 30: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9275,7 +9275,7 @@
     },
     {
       "id": "docs:scripture/genesis/31.html",
-      "title": "Genesis 31 — Scripture · Scroll of Fire",
+      "title": "Genesis 31 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 31: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9373,7 +9373,7 @@
     },
     {
       "id": "docs:scripture/genesis/32.html",
-      "title": "Genesis 32 — Scripture · Scroll of Fire",
+      "title": "Genesis 32 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 32: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9471,7 +9471,7 @@
     },
     {
       "id": "docs:scripture/genesis/33.html",
-      "title": "Genesis 33 — Scripture · Scroll of Fire",
+      "title": "Genesis 33 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 33: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9569,7 +9569,7 @@
     },
     {
       "id": "docs:scripture/genesis/34.html",
-      "title": "Genesis 34 — Scripture · Scroll of Fire",
+      "title": "Genesis 34 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 34: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9667,7 +9667,7 @@
     },
     {
       "id": "docs:scripture/genesis/35.html",
-      "title": "Genesis 35 — Scripture · Scroll of Fire",
+      "title": "Genesis 35 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 35: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9765,7 +9765,7 @@
     },
     {
       "id": "docs:scripture/genesis/36.html",
-      "title": "Genesis 36 — Scripture · Scroll of Fire",
+      "title": "Genesis 36 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 36: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9863,7 +9863,7 @@
     },
     {
       "id": "docs:scripture/genesis/37.html",
-      "title": "Genesis 37 — Scripture · Scroll of Fire",
+      "title": "Genesis 37 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 37: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -9961,7 +9961,7 @@
     },
     {
       "id": "docs:scripture/genesis/38.html",
-      "title": "Genesis 38 — Scripture · Scroll of Fire",
+      "title": "Genesis 38 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 38: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10059,7 +10059,7 @@
     },
     {
       "id": "docs:scripture/genesis/39.html",
-      "title": "Genesis 39 — Scripture · Scroll of Fire",
+      "title": "Genesis 39 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 39: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10157,7 +10157,7 @@
     },
     {
       "id": "docs:scripture/genesis/40.html",
-      "title": "Genesis 40 — Scripture · Scroll of Fire",
+      "title": "Genesis 40 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 40: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10255,7 +10255,7 @@
     },
     {
       "id": "docs:scripture/genesis/41.html",
-      "title": "Genesis 41 — Scripture · Scroll of Fire",
+      "title": "Genesis 41 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 41: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10353,7 +10353,7 @@
     },
     {
       "id": "docs:scripture/genesis/42.html",
-      "title": "Genesis 42 — Scripture · Scroll of Fire",
+      "title": "Genesis 42 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 42: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10451,7 +10451,7 @@
     },
     {
       "id": "docs:scripture/genesis/43.html",
-      "title": "Genesis 43 — Scripture · Scroll of Fire",
+      "title": "Genesis 43 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 43: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10549,7 +10549,7 @@
     },
     {
       "id": "docs:scripture/genesis/44.html",
-      "title": "Genesis 44 — Scripture · Scroll of Fire",
+      "title": "Genesis 44 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 44: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10647,7 +10647,7 @@
     },
     {
       "id": "docs:scripture/genesis/45.html",
-      "title": "Genesis 45 — Scripture · Scroll of Fire",
+      "title": "Genesis 45 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 45: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10745,7 +10745,7 @@
     },
     {
       "id": "docs:scripture/genesis/46.html",
-      "title": "Genesis 46 — Scripture · Scroll of Fire",
+      "title": "Genesis 46 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 46: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10843,7 +10843,7 @@
     },
     {
       "id": "docs:scripture/genesis/47.html",
-      "title": "Genesis 47 — Scripture · Scroll of Fire",
+      "title": "Genesis 47 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 47: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -10941,7 +10941,7 @@
     },
     {
       "id": "docs:scripture/genesis/48.html",
-      "title": "Genesis 48 — Scripture · Scroll of Fire",
+      "title": "Genesis 48 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 48: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -11039,7 +11039,7 @@
     },
     {
       "id": "docs:scripture/genesis/49.html",
-      "title": "Genesis 49 — Scripture · Scroll of Fire",
+      "title": "Genesis 49 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 49: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -11137,7 +11137,7 @@
     },
     {
       "id": "docs:scripture/genesis/50.html",
-      "title": "Genesis 50 — Scripture · Scroll of Fire",
+      "title": "Genesis 50 · Scripture · Scroll of Fire",
       "description": "Genesis chapter 50: Hebrew (WLC), English (WEB), word study, context and the Scroll&#x27;s own commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -11235,7 +11235,7 @@
     },
     {
       "id": "docs:scripture/lemma.html",
-      "title": "Lemma study — Scripture · Scroll of Fire",
+      "title": "Lemma study · Scripture · Scroll of Fire",
       "description": "Every documented sense, occurrence and homonym for a Hebrew lemma found in Genesis or Exodus.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -11293,8 +11293,8 @@
     },
     {
       "id": "docs:scripture/word-studies/adam.html",
-      "title": "Adam — אָדָם — Hebrew Word Studies · Scroll of Fire",
-      "description": "אָדָם (adam, H120) — full Hebrew treatment: spelling, root, morphology, semantic range, Genesis examples, wordplay, cognates, translation alternatives, traditions and uncertainties.",
+      "title": "Adam · אָדָם · Hebrew Word Studies · Scroll of Fire",
+      "description": "אָדָם (adam, H120), full Hebrew treatment: spelling, root, morphology, semantic range, Genesis examples, wordplay, cognates, translation alternatives, traditions and uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11347,8 +11347,8 @@
     },
     {
       "id": "docs:scripture/word-studies/adamah.html",
-      "title": "Adamah — אֲדָמָה — Hebrew Word Studies · Scroll of Fire",
-      "description": "אֲדָמָה (adamah, H127) — full Hebrew treatment: the ground-word of the adam cluster, its curse-and-lifting arc in Genesis, cognates, traditions and uncertainties.",
+      "title": "Adamah · אֲדָמָה · Hebrew Word Studies · Scroll of Fire",
+      "description": "אֲדָמָה (adamah, H127), full Hebrew treatment: the ground-word of the adam cluster, its curse-and-lifting arc in Genesis, cognates, traditions and uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11401,8 +11401,8 @@
     },
     {
       "id": "docs:scripture/word-studies/davar.html",
-      "title": "Davar — דָּבָר — Hebrew Word Studies · Scroll of Fire",
-      "description": "דָּבָר (davar, H1697) — full Hebrew treatment: word, thing and matter in one noun; the Ten Words, the word that does not return empty, wordplay, cognates, traditions and uncertainties.",
+      "title": "Davar · דָּבָר · Hebrew Word Studies · Scroll of Fire",
+      "description": "דָּבָר (davar, H1697), full Hebrew treatment: word, thing and matter in one noun; the Ten Words, the word that does not return empty, wordplay, cognates, traditions and uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11454,8 +11454,8 @@
     },
     {
       "id": "docs:scripture/word-studies/enosh.html",
-      "title": "Enosh — אֱנוֹשׁ — Hebrew Word Studies · Scroll of Fire",
-      "description": "אֱנוֹשׁ (enosh, H582) — full Hebrew treatment: man as mortal, the incurable root, Genesis and Psalm examples, both traditions on Genesis 4:26, and uncertainties.",
+      "title": "Enosh · אֱנוֹשׁ · Hebrew Word Studies · Scroll of Fire",
+      "description": "אֱנוֹשׁ (enosh, H582), full Hebrew treatment: man as mortal, the incurable root, Genesis and Psalm examples, both traditions on Genesis 4:26, and uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11509,8 +11509,8 @@
     },
     {
       "id": "docs:scripture/word-studies/nephesh.html",
-      "title": "Nephesh — נֶפֶשׁ — Hebrew Word Studies · Scroll of Fire",
-      "description": "נֶפֶשׁ (nephesh, H5315) — full Hebrew treatment: life and being, animals as nephesh chayyah, the 'soul' question handled plainly, cognates, traditions and uncertainties.",
+      "title": "Nephesh · נֶפֶשׁ · Hebrew Word Studies · Scroll of Fire",
+      "description": "נֶפֶשׁ (nephesh, H5315), full Hebrew treatment: life and being, animals as nephesh chayyah, the 'soul' question handled plainly, cognates, traditions and uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11563,8 +11563,8 @@
     },
     {
       "id": "docs:scripture/word-studies/or.html",
-      "title": "Or — אוֹר — Hebrew Word Studies · Scroll of Fire",
-      "description": "אוֹר (or, H216) — full Hebrew treatment: light, the day-one light against the day-four luminaries, the hidden-light tradition labelled, cognates and uncertainties.",
+      "title": "Or · אוֹר · Hebrew Word Studies · Scroll of Fire",
+      "description": "אוֹר (or, H216), full Hebrew treatment: light, the day-one light against the day-four luminaries, the hidden-light tradition labelled, cognates and uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11617,8 +11617,8 @@
     },
     {
       "id": "docs:scripture/word-studies/ruach.html",
-      "title": "Ruach — רוּחַ — Hebrew Word Studies · Scroll of Fire",
-      "description": "רוּחַ (ruach, H7307) — full Hebrew treatment: wind, breath and spirit with BDB's own sense-counts, the Genesis 1:2 dispute, cognates, traditions and uncertainties.",
+      "title": "Ruach · רוּחַ · Hebrew Word Studies · Scroll of Fire",
+      "description": "רוּחַ (ruach, H7307), full Hebrew treatment: wind, breath and spirit with BDB's own sense-counts, the Genesis 1:2 dispute, cognates, traditions and uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11671,8 +11671,8 @@
     },
     {
       "id": "docs:scripture/word-studies/shem.html",
-      "title": "Shem — שֵׁם — Hebrew Word Studies · Scroll of Fire",
-      "description": "שֵׁם (shem, H8034) — full Hebrew treatment: name, reputation and the Name; Babel against Abram; the Name that is not pronounced, documented and labelled.",
+      "title": "Shem · שֵׁם · Hebrew Word Studies · Scroll of Fire",
+      "description": "שֵׁם (shem, H8034), full Hebrew treatment: name, reputation and the Name; Babel against Abram; the Name that is not pronounced, documented and labelled.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -11724,7 +11724,7 @@
     },
     {
       "id": "docs:scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-      "title": "Remnant Whitepaper — Redirect",
+      "title": "Remnant Whitepaper · Redirect",
       "description": "Compatibility route forwarding visitors to the Codex White Paper, where the Remnant Whitepaper now stands whole as Part II, the founding document.",
       "category": "Utility",
       "area": null,
@@ -11754,7 +11754,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-evidence.html",
-      "title": "Evidence — shelf list | Scroll of Fire Library",
+      "title": "Evidence · shelf list | Scroll of Fire Library",
       "description": "The Evidence shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11766,11 +11766,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-evidence.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-evidence.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -11782,7 +11782,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-foundations.html",
-      "title": "Foundations — shelf list | Scroll of Fire Library",
+      "title": "Foundations · shelf list | Scroll of Fire Library",
       "description": "The Foundations shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11794,11 +11794,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-foundations.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-foundations.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -11810,7 +11810,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-history.html",
-      "title": "History — shelf list | Scroll of Fire Library",
+      "title": "History · shelf list | Scroll of Fire Library",
       "description": "The History shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11822,11 +11822,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-history.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-history.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -11838,7 +11838,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-prophecy.html",
-      "title": "Prophecy — shelf list | Scroll of Fire Library",
+      "title": "Prophecy · shelf list | Scroll of Fire Library",
       "description": "The Prophecy shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11850,11 +11850,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-prophecy.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-prophecy.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -11866,7 +11866,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-reference.html",
-      "title": "Reference — shelf list | Scroll of Fire Library",
+      "title": "Reference · shelf list | Scroll of Fire Library",
       "description": "The Reference shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11878,11 +11878,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-reference.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-reference.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -11894,7 +11894,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-scripture.html",
-      "title": "Scripture — shelf list | Scroll of Fire Library",
+      "title": "Scripture · shelf list | Scroll of Fire Library",
       "description": "The Scripture shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11906,11 +11906,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-scripture.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-scripture.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -11922,7 +11922,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-technology.html",
-      "title": "Technology — shelf list | Scroll of Fire Library",
+      "title": "Technology · shelf list | Scroll of Fire Library",
       "description": "The Technology shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11934,11 +11934,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-technology.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-technology.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -11950,7 +11950,7 @@
     },
     {
       "id": "docs:scroll/data/shelf-witness.html",
-      "title": "Witness — shelf list | Scroll of Fire Library",
+      "title": "Witness · shelf list | Scroll of Fire Library",
       "description": "The Witness shelf list of the Scroll of Fire Library, fetched by the Library on open.",
       "category": "Utility",
       "area": null,
@@ -11962,11 +11962,11 @@
       "relatedPages": [
         "scroll/reader.html"
       ],
-      "canonicalUrl": "",
+      "canonicalUrl": "https://codexofreality.org/scroll/data/shelf-witness.html",
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "scroll/data/shelf-witness.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
@@ -12073,7 +12073,7 @@
     },
     {
       "id": "docs:start.html",
-      "title": "Start Here — Redirect",
+      "title": "Start Here · Redirect",
       "description": "Compatibility route forwarding visitors to the front door, where the three-minute start now stands as its first-visit flow.",
       "category": "Utility",
       "area": null,
@@ -12103,7 +12103,7 @@
     },
     {
       "id": "docs:theory/equations/eq01.html",
-      "title": "Equation 1 — Source &amp; Operators | Codex of Reality",
+      "title": "Equation 1 · Source &amp; Operators | Codex of Reality",
       "description": "Equation 1 of the Codex of Reality: Source, supply, and the Living Operators of Intention, Language, Coherence, and Source. Includes terms, scope, examples, failure modes, ethics, and Canon connections.",
       "category": "Theory",
       "area": "evidence",
@@ -12155,7 +12155,7 @@
     },
     {
       "id": "docs:theory/equations/eq02.html",
-      "title": "Equation 2 — Witness | Codex of Reality",
+      "title": "Equation 2 · Witness | Codex of Reality",
       "description": "Equation 2 of the Codex of Reality: Witness as situated awareness, intention, memory, context, observation, interpretation, correction, and record. Includes terms, scope, worked examples, failure modes, ethics, and Canon connections.",
       "category": "Theory",
       "area": "evidence",
@@ -12208,7 +12208,7 @@
     },
     {
       "id": "docs:theory/equations/eq03.html",
-      "title": "Equation 3 — Harmonic Gate | Codex of Reality",
+      "title": "Equation 3 · Harmonic Gate | Codex of Reality",
       "description": "Equation 3 of the Codex of Reality: the Harmonic Gate, a bounded function governing what enters, passes, reduces, routes, or remains excluded from a field. Includes terms, gate types, examples, failure modes, ethics, and Canon connections.",
       "category": "Theory",
       "area": "evidence",
@@ -12261,7 +12261,7 @@
     },
     {
       "id": "docs:theory/equations/eq04.html",
-      "title": "Equation 4 — Language &amp; Voice Carrier | Codex of Reality",
+      "title": "Equation 4 · Language &amp; Voice Carrier | Codex of Reality",
       "description": "Equation 4 of the Codex of Reality: Language as semantics joined to voice carrier, tone, rhythm, timing, context, and witness. Includes terms, scope, examples, failure modes, ethics, and Canon connections.",
       "category": "Theory",
       "area": "evidence",
@@ -12314,7 +12314,7 @@
     },
     {
       "id": "docs:theory/equations/eq04b.html",
-      "title": "Equation 4b — Semantic Gradient | Codex of Reality",
+      "title": "Equation 4b · Semantic Gradient | Codex of Reality",
       "description": "Equation 4b of the Codex of Reality: the Semantic Gradient, a companion equation to Language that maps how words, symbols, emphasis, context, and carrier weight change the direction and force of meaning.",
       "category": "Theory",
       "area": "evidence",
@@ -12367,7 +12367,7 @@
     },
     {
       "id": "docs:theory/equations/eq05.html",
-      "title": "Equation 5 — Remnant | Codex of Reality",
+      "title": "Equation 5 · Remnant | Codex of Reality",
       "description": "Equation 5 of the Codex of Reality: Remnant as what remains after distortion, failed claims, obsolete structure, and harmful action are removed. Includes terms, filtering, examples, failure modes, ethics, and Canon connections.",
       "category": "Theory",
       "area": "evidence",
@@ -12419,7 +12419,7 @@
     },
     {
       "id": "docs:theory/equations/eq06.html",
-      "title": "Equation 6 — Type-7 Field | Codex of Reality",
+      "title": "Equation 6 · Type-7 Field | Codex of Reality",
       "description": "Equation 6 of the Codex of Reality: the Type-7 Field, a coordinated architecture of carriers, gains, gates, phase, timing, geometry, witness, memory, and ethical containment.",
       "category": "Theory",
       "area": "evidence",
@@ -12474,7 +12474,7 @@
     },
     {
       "id": "docs:theory/equations/eq07.html",
-      "title": "Equation 7 — Copeland Comparator | Codex of Reality",
+      "title": "Equation 7 · Copeland Comparator | Codex of Reality",
       "description": "Equation 7 of the Codex of Reality: the Copeland external comparator. This page preserves the comparison slot while clearly marking the exact source, equation, and attribution as unresolved pending verification.",
       "category": "Theory",
       "area": "evidence",
@@ -12523,7 +12523,7 @@
     },
     {
       "id": "docs:theory/equations/eq08.html",
-      "title": "Equation 8 — Goodwin Comparator | Codex of Reality",
+      "title": "Equation 8 · Goodwin Comparator | Codex of Reality",
       "description": "Equation 8 of the Codex of Reality: the Goodwin external comparator. This page preserves the comparison slot while clearly marking the exact source, equation, and attribution as unresolved pending verification.",
       "category": "Theory",
       "area": "evidence",
@@ -12572,7 +12572,7 @@
     },
     {
       "id": "docs:theory/equations/eq09.html",
-      "title": "Equation 9 — Ethical Law | Codex of Reality",
+      "title": "Equation 9 · Ethical Law | Codex of Reality",
       "description": "Equation 9 of the Codex of Reality: Ethical Law as the containment mask governing consent, dignity, truth, proportion, transparency, responsibility, correction, stewardship, and halt conditions across the Canon.",
       "category": "Theory",
       "area": "evidence",
@@ -12624,7 +12624,7 @@
     },
     {
       "id": "docs:theory/equations/eq10.html",
-      "title": "Equation 10 — Inverse Resonance Ladder | Codex of Reality",
+      "title": "Equation 10 · Inverse Resonance Ladder | Codex of Reality",
       "description": "Equation 10 of the Codex of Reality: the Inverse Resonance Ladder, a disciplined method for reasoning backward from an observed pattern toward ranked possible causes while preserving uncertainty, controls, witness, and Ethical Law.",
       "category": "Theory",
       "area": "evidence",
@@ -12676,7 +12676,7 @@
     },
     {
       "id": "docs:theory/equations/eq11.html",
-      "title": "Equation 11 — Projection Frame | Codex of Reality",
+      "title": "Equation 11 · Projection Frame | Codex of Reality",
       "description": "Equation 11 of the Codex of Reality: the Projection Frame, defining how a bounded field is selected, transformed, emphasized, and rendered for observation, interpretation, and action.",
       "category": "Theory",
       "area": "evidence",
@@ -12729,7 +12729,7 @@
     },
     {
       "id": "docs:theory/equations/eq12.html",
-      "title": "Equation 12 — Causal Lattice | Codex of Reality",
+      "title": "Equation 12 · Causal Lattice | Codex of Reality",
       "description": "Equation 12 of the Codex of Reality: the Causal Lattice, a network model of interacting causes, conditions, gates, feedback, delays, witnesses, and consequences.",
       "category": "Theory",
       "area": "evidence",
@@ -12782,7 +12782,7 @@
     },
     {
       "id": "docs:theory/equations/eq13.html",
-      "title": "Equation 13 — Coherence Ξ | Codex of Reality",
+      "title": "Equation 13 · Coherence Ξ | Codex of Reality",
       "description": "Equation 13 of the Codex of Reality: Coherence Ξ as the weighted alignment among evidence, intention, language, structure, action, timing, consequence, memory, and Ethical Law.",
       "category": "Theory",
       "area": "evidence",
@@ -12834,7 +12834,7 @@
     },
     {
       "id": "docs:theory/equations/eq14.html",
-      "title": "Equation 14 — Update Rule | Codex of Reality",
+      "title": "Equation 14 · Update Rule | Codex of Reality",
       "description": "Equation 14 of the Codex of Reality: the Update Rule, governing how witness, error, coherence, memory, causality, and Ethical Law revise the current system state without erasing provenance.",
       "category": "Theory",
       "area": "evidence",
@@ -12886,7 +12886,7 @@
     },
     {
       "id": "docs:theory/equations/eq15.html",
-      "title": "Equation 15 — Learning Kernel | Codex of Reality",
+      "title": "Equation 15 · Learning Kernel | Codex of Reality",
       "description": "Equation 15 of the Codex of Reality: the Learning Kernel, governing how repeated witness, prediction error, coherence, memory, revision, and Ethical Law accumulate into adaptive change.",
       "category": "Theory",
       "area": "evidence",
@@ -12938,7 +12938,7 @@
     },
     {
       "id": "docs:theory/equations/eq16.html",
-      "title": "Equation 16 — Memory Window | Codex of Reality",
+      "title": "Equation 16 · Memory Window | Codex of Reality",
       "description": "Equation 16 of the Codex of Reality: the Memory Window, defining how prior states, witness, corrections, provenance, decay, salience, and Ethical Law shape the present without allowing the entire archive to govern it.",
       "category": "Theory",
       "area": "evidence",
@@ -12990,7 +12990,7 @@
     },
     {
       "id": "docs:theory/equations/eq17.html",
-      "title": "Equation 17 — Voice Carriers | Codex of Reality",
+      "title": "Equation 17 · Voice Carriers | Codex of Reality",
       "description": "Equation 17 of the Codex of Reality: Voice Carriers as the measurable and semantic structure of spoken transmission through amplitude, frequency, phase, timing, articulation, prosody, language, memory, and Ethical Law.",
       "category": "Theory",
       "area": "evidence",
@@ -13043,7 +13043,7 @@
     },
     {
       "id": "docs:theory/ethics.html",
-      "title": "Ethical Law (Theory) — Redirect",
+      "title": "Ethical Law (Theory) · Redirect",
       "description": "Compatibility route forwarding visitors to the Ethics page, where the Ethical Law theory now stands whole.",
       "category": "Utility",
       "area": null,
@@ -13073,7 +13073,7 @@
     },
     {
       "id": "docs:theory/frequency-governance.html",
-      "title": "Frequency Governance — Redirect",
+      "title": "Frequency Governance · Redirect",
       "description": "Compatibility route forwarding visitors to the Sound Observatory, where the Frequency Governance theory now stands whole.",
       "category": "Utility",
       "area": null,
@@ -13103,7 +13103,7 @@
     },
     {
       "id": "docs:theory/glossary.html",
-      "title": "Theory Glossary — Redirect",
+      "title": "Theory Glossary · Redirect",
       "description": "Compatibility route forwarding visitors to the Glossary, where the Symbol Index and the theory glossary now stand whole.",
       "category": "Utility",
       "area": null,
@@ -13133,7 +13133,7 @@
     },
     {
       "id": "docs:theory/witness.html",
-      "title": "Witness (Theory) — Redirect",
+      "title": "Witness (Theory) · Redirect",
       "description": "Compatibility route forwarding visitors to the Witness page, where the discipline of witness now stands whole.",
       "category": "Utility",
       "area": null,
@@ -13163,7 +13163,7 @@
     },
     {
       "id": "docs:witness-world.html",
-      "title": "The Witness World — Redirect",
+      "title": "The Witness World · Redirect",
       "description": "Compatibility route forwarding visitors to the Witness page, where the Witness World hall now stands.",
       "category": "Utility",
       "area": null,
@@ -13193,7 +13193,7 @@
     },
     {
       "id": "downloads",
-      "title": "Downloads & Integrity — Scroll of Fire | Codex of Reality",
+      "title": "Downloads & Integrity · Scroll of Fire | Codex of Reality",
       "description": "Scroll of Fire repository downloads, GitHub verification links, and current SHA-256 seals for the living archive outside the website source.",
       "category": "Downloads",
       "area": "archive",
@@ -13248,8 +13248,8 @@
     },
     {
       "id": "episodes",
-      "title": "The Episode Library — Codex of Reality",
-      "description": "The Episode Library: every film of the Traveller&rsquo;s Road gathered in one room and playable where it stands — told apart by name, land, Moon and token, with the planned and scripted episodes shown honestly apart.",
+      "title": "The Episode Library · Codex of Reality",
+      "description": "The Episode Library: every film of the Traveller&rsquo;s Road gathered in one room and playable where it stands, told apart by name, land, Moon and token, with the planned and scripted episodes shown honestly apart.",
       "category": "Story",
       "area": "living-time",
       "relatedProjects": [
@@ -13298,7 +13298,7 @@
     },
     {
       "id": "equinox-passage",
-      "title": "Equinox Passage — The 13 Moons Remnant Living Time Observatory",
+      "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
       "description": "The Equinox Passage measures the moving astronomical March equinox against the fixed Pattern Calendar. The sky moves; the Pattern remains stable.",
       "category": "Observatory",
       "area": "living-time",
@@ -13347,8 +13347,8 @@
     },
     {
       "id": "ethics",
-      "title": "Ethics & Coherence Law — Scroll of Fire",
-      "description": "Living Laws of the Codex: consent, non-harm, accountability, and the Coherence Stop Rule (Eq.9) — with a guided checklist, covenant, and incident log.",
+      "title": "Ethics & Coherence Law · Scroll of Fire",
+      "description": "Living Laws of the Codex: consent, non-harm, accountability, and the Coherence Stop Rule (Eq.9), with a guided checklist, covenant, and incident log.",
       "category": "Ethics",
       "area": "evidence",
       "relatedProjects": [],
@@ -13394,7 +13394,7 @@
     },
     {
       "id": "everything",
-      "title": "Everything — One Door | Codex of Reality",
+      "title": "Everything · One Door | Codex of Reality",
       "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading, and the things still in the maker's hands, each in its true state.",
       "category": "Hub",
       "area": "living-time",
@@ -13452,7 +13452,7 @@
     },
     {
       "id": "frequencies",
-      "title": "Frequency Governance — Scroll of Fire | Codex Sound Observatory",
+      "title": "Frequency Governance · Scroll of Fire | Codex Sound Observatory",
       "description": "Frequency Governance is the Scroll of Fire sound observatory by Aaron Paul Laird: intent paths, harmonic fields, Paleo-Hebrew Name presets, T-7 practice, Lift Loop training, sacred geometry visuals, audio boost, session recording, and private witness logs.",
       "category": "Systems",
       "area": "systems",
@@ -13510,8 +13510,8 @@
     },
     {
       "id": "genesis-5-timeline",
-      "title": "Walking the Long Line — Genesis 5 · Scroll of Fire",
-      "description": "Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.",
+      "title": "Walking the Long Line · Genesis 5 · Scroll of Fire",
+      "description": "Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch, whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -13562,7 +13562,7 @@
     },
     {
       "id": "genesis-oracle",
-      "title": "The Genesis Oracle — Seal of Becoming",
+      "title": "The Genesis Oracle · Seal of Becoming",
       "description": "The Genesis Oracle places the day you were born and the day you are standing in on the same 364 day Pattern year, and reads the two together. Symbolic reflection only, not prediction.",
       "category": "Reading",
       "area": "scroll-scripture",
@@ -13605,7 +13605,7 @@
     },
     {
       "id": "get-the-app",
-      "title": "Get the App — Put the Codex on Your Home Screen · Codex of Reality",
+      "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
       "description": "Put the Codex of Reality on your phone's home screen like an app: what installing gives you, the Android steps, the iPhone and iPad steps, and how the Spark. Living Day app differs.",
       "category": "App",
       "area": "systems",
@@ -13646,7 +13646,7 @@
     },
     {
       "id": "glossary",
-      "title": "Glossary of the Codex — Symbols, Equations & Living Technology | Codex of Reality",
+      "title": "Glossary of the Codex · Symbols, Equations & Living Technology | Codex of Reality",
       "description": "Explore the Scroll of Fire glossary: plain-language definitions for Codex of Reality symbols, equations, Living Technology, the 13 Moons calendar, witness practices, artifacts, and core terminology.",
       "category": "Reference",
       "area": "scroll-scripture",
@@ -13720,7 +13720,7 @@
     },
     {
       "id": "glyphs",
-      "title": "Voice-Glyph Synth — Scroll of Fire",
+      "title": "Voice-Glyph Synth · Scroll of Fire",
       "description": "Turn a tuned phrase (Eq.16) into an elegant resonance glyph (Eq.11). See token weights, tweak style, and save as PNG for your ledger.",
       "category": "Practice tools",
       "area": "systems",
@@ -13817,8 +13817,8 @@
     },
     {
       "id": "hebrew-word-studies",
-      "title": "Hebrew Word Studies — Scripture · Scroll of Fire",
-      "description": "Eight Hebrew key words given the full treatment — spelling, root, semantic range, biblical examples, wordplay, cognates, traditions and printed uncertainties.",
+      "title": "Hebrew Word Studies · Scripture · Scroll of Fire",
+      "description": "Eight Hebrew key words given the full treatment, spelling, root, semantic range, biblical examples, wordplay, cognates, traditions and printed uncertainties.",
       "category": "Scripture",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -13873,7 +13873,7 @@
     },
     {
       "id": "how-buying-works",
-      "title": "How Buying Works — The Stall | Codex of Reality",
+      "title": "How Buying Works · The Stall | Codex of Reality",
       "description": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to do if something goes wrong.",
       "category": "Guide",
       "area": "artifacts",
@@ -13914,7 +13914,7 @@
     },
     {
       "id": "hub",
-      "title": "Systems Hub — Scroll of Fire | Codex of Reality",
+      "title": "Systems Hub · Scroll of Fire | Codex of Reality",
       "description": "Hub for Codex of Reality systems: Resonant Physics Engine (T-7), Sound Observatory, Mind-Renewal Protocol, Remnant Network, Linguistic Recoder, and Interactive Archive.",
       "category": "Hub",
       "area": "systems",
@@ -13971,8 +13971,8 @@
     },
     {
       "id": "invoke",
-      "title": "Invocation Lab — Scroll of Fire",
-      "description": "Invocation Lab — a guided run space for Σ → ∇φ → ℛ → ΔΣ with numbers, carriers, ethics, witnesses, and sealed export to the Ledger.",
+      "title": "Invocation Lab · Scroll of Fire",
+      "description": "Invocation Lab, a guided run space for Σ → ∇φ → ℛ → ΔΣ with numbers, carriers, ethics, witnesses, and sealed export to the Ledger.",
       "category": "Practice tools",
       "area": "systems",
       "relatedProjects": [
@@ -14019,7 +14019,7 @@
     },
     {
       "id": "lab",
-      "title": "Remnant Lab — Scroll of Fire",
+      "title": "Remnant Lab · Scroll of Fire",
       "description": "The Remnant Lab gathers the experimental Scroll of Fire practice tools: micro-runs, A/B carrier tests, voice-glyph synthesis, invocation planning, and circle sync.",
       "category": "Practice tools",
       "area": "systems",
@@ -14080,7 +14080,7 @@
     },
     {
       "id": "ledger",
-      "title": "Witness Ledger — Scroll of Fire | Codex of Reality",
+      "title": "Witness Ledger · Scroll of Fire | Codex of Reality",
       "description": "Scroll of Fire Witness Ledger: local browser proof-of-witness tool for observations, SHA-256 hashes, ledger entries, and daily record keeping.",
       "category": "Witness records",
       "area": "living-time",
@@ -14129,7 +14129,7 @@
     },
     {
       "id": "living-time-sphere",
-      "title": "Living Time Sphere — The 13 Moons Remnant Living Time Observatory",
+      "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
       "description": "The Living Time Sphere places fixed Pattern Time at the center and lets moving astronomical cycles travel around it. Select a day, Passage, or year to witness how the layers meet.",
       "category": "Observatory",
       "area": "living-time",
@@ -14175,7 +14175,7 @@
     },
     {
       "id": "manifest",
-      "title": "Manifest — Remnant Visual Exercise · Scroll of Fire",
+      "title": "Manifest · Remnant Visual Exercise · Scroll of Fire",
       "description": "Manifest Remnant Visual Exercise: visual field, carrier frequency engine, harmonic sequences, breath, observer loop, coherence, drills, ethics, and witness ledger.",
       "category": "Practice",
       "area": "systems",
@@ -14222,7 +14222,7 @@
     },
     {
       "id": "methods",
-      "title": "How the Sphere Knows — Methods — Scroll of Fire | Codex of Reality",
+      "title": "How the Sphere Knows · Methods · Scroll of Fire | Codex of Reality",
       "description": "How the Living Sphere and the Pattern Calendar compute what they claim, in plain words: the one chain of time, how a date becomes a Pattern Day, the on-device sky, the day-line, and the evidence labels the whole site uses, explained once.",
       "category": "Evidence",
       "area": "evidence",
@@ -14272,7 +14272,7 @@
     },
     {
       "id": "micro",
-      "title": "⏳ 90-Second Micro-Run — Scroll of Fire",
+      "title": "⏳ 90-Second Micro-Run · Scroll of Fire",
       "description": "A compact 90-second loop that paces Eq.Ω with breath, then logs one undeniable witness to your Ledger.",
       "category": "Practice tools",
       "area": "systems",
@@ -14321,7 +14321,7 @@
     },
     {
       "id": "mind-renewal",
-      "title": "Mind-Renewal Protocol — Scroll of Fire",
+      "title": "Mind-Renewal Protocol · Scroll of Fire",
       "description": "A seven-day local-first Mind-Renewal practice for stillness, alignment, gratitude, constructive speech, forgiveness, service, rest, and witness.",
       "category": "Systems",
       "area": "systems",
@@ -14366,7 +14366,7 @@
     },
     {
       "id": "moons",
-      "title": "Remnant 13 Moons — Living Calendar | Scroll of Fire",
+      "title": "Remnant 13 Moons · Living Calendar | Scroll of Fire",
       "description": "A living 13×28 Remnant calendar with midnight day boundaries, Shabbat alignment, moon phase, prophetic mirror readings, daily witness logs, astrology mirror, planetary alignments, field layers, pattern tracking, Codex seals, and Scroll of Fire coherence tools.",
       "category": "Calendar",
       "area": "living-time",
@@ -14422,8 +14422,8 @@
     },
     {
       "id": "one-word-a-day",
-      "title": "One Word a Day — a Hebrew word for your Pattern Day · Scroll of Fire",
-      "description": "One Word a Day: one Hebrew word in the full treatment — spelling, root, sound, and a real example — chosen by your Pattern Day and led by the Spark in about two minutes. Remembered on your device only.",
+      "title": "One Word a Day · a Hebrew word for your Pattern Day · Scroll of Fire",
+      "description": "One Word a Day: one Hebrew word in the full treatment, spelling, root, sound, and a real example, chosen by your Pattern Day and led by the Spark in about two minutes. Remembered on your device only.",
       "category": "Reference",
       "area": "scroll-scripture",
       "relatedProjects": [
@@ -14474,8 +14474,8 @@
     },
     {
       "id": "pattern-breaker",
-      "title": "Pattern Breaker — the Daily Puzzle · Scroll of Fire",
-      "description": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain — about two minutes, kept on your device only.",
+      "title": "Pattern Breaker · the Daily Puzzle · Scroll of Fire",
+      "description": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain, about two minutes, kept on your device only.",
       "category": "Practice",
       "area": "living-time",
       "relatedProjects": [
@@ -14516,8 +14516,8 @@
     },
     {
       "id": "pattern-garden",
-      "title": "The Pattern Garden — the Garden · Remnant Lab · Scroll of Fire",
-      "description": "The Pattern Garden: thirteen beds, one for each Moon. The calendar keys when a bed is open; the farm record keys what goes in it. Plantings grow on the days you keep, harvest at the Moon's turn into keepsakes in your own Life Atlas, and return a year later — on this device only.",
+      "title": "The Pattern Garden · the Garden · Remnant Lab · Scroll of Fire",
+      "description": "The Pattern Garden: thirteen beds, one for each Moon. The calendar keys when a bed is open; the farm record keys what goes in it. Plantings grow on the days you keep, harvest at the Moon's turn into keepsakes in your own Life Atlas, and return a year later, on this device only.",
       "category": "Practice",
       "area": "systems",
       "relatedProjects": [
@@ -14566,7 +14566,7 @@
     },
     {
       "id": "planned-timeline",
-      "title": "Historical Timeline — Scroll of Fire | Codex of Reality",
+      "title": "Historical Timeline · Scroll of Fire | Codex of Reality",
       "description": "Two dated records, kept separate: when the sources cited in the Codex claim register were published, and when the Codex itself grew. Source dates are publication dates, not event dates.",
       "category": "Evidence",
       "area": "evidence",
@@ -14613,8 +14613,8 @@
     },
     {
       "id": "practice-wing",
-      "title": "Practices — the Exercises Wing · Remnant Lab · Scroll of Fire",
-      "description": "Practices: short exercises for breath, attention, seeing, memory, and intention, in the Training Grounds. Each finished exercise seals a practice record in your own Life Atlas — the same record the garden reads as rain — on this device only.",
+      "title": "Practices · the Exercises Wing · Remnant Lab · Scroll of Fire",
+      "description": "Practices: short exercises for breath, attention, seeing, memory, and intention, in the Training Grounds. Each finished exercise seals a practice record in your own Life Atlas, the same record the garden reads as rain, on this device only.",
       "category": "Practice",
       "area": "systems",
       "relatedProjects": [
@@ -14671,8 +14671,8 @@
     },
     {
       "id": "provenance",
-      "title": "Where Every Number Comes From — Scroll of Fire | Codex of Reality",
-      "description": "The receipt shelf for the Living Sphere: every dataset it shows — Bonneville salmon counts, the Kyoto blossom record, the computed sky, the 39-county farm record, the calendar fixtures — with its publisher, span, read date, and honest gaps.",
+      "title": "Where Every Number Comes From · Scroll of Fire | Codex of Reality",
+      "description": "The receipt shelf for the Living Sphere: every dataset it shows, Bonneville salmon counts, the Kyoto blossom record, the computed sky, the 39-county farm record, the calendar fixtures, with its publisher, span, read date, and honest gaps.",
       "category": "Evidence",
       "area": "evidence",
       "relatedProjects": [
@@ -14722,8 +14722,8 @@
     },
     {
       "id": "read-your-own-day",
-      "title": "Read Your Own Day — the Spark teaches you your day · Scroll of Fire",
-      "description": "Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it — with your own hands, in a few minutes.",
+      "title": "Read Your Own Day · the Spark teaches you your day · Scroll of Fire",
+      "description": "Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it, with your own hands, in a few minutes.",
       "category": "Practice",
       "area": "living-time",
       "relatedProjects": [
@@ -14772,7 +14772,7 @@
     },
     {
       "id": "recoder",
-      "title": "Living Dictionary of Reality — Scroll of Fire",
+      "title": "Living Dictionary of Reality · Scroll of Fire",
       "description": "The Living Dictionary of Reality: a Scroll of Fire language engine for recoding old terms into covenant speech, coherence language, pattern maps, Codex notes, and reality relationships.",
       "category": "Systems",
       "area": "systems",
@@ -15104,7 +15104,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (383 files)",
+      "title": "tests/ (387 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19170,7 +19170,7 @@
     },
     {
       "id": "scripture-library",
-      "title": "Genesis &amp; Exodus Scripture — Scroll of Fire",
+      "title": "Genesis &amp; Exodus Scripture · Scroll of Fire",
       "description": "Read Genesis 1–50 and Exodus 1–40 in Hebrew with word study, context and the Scroll&#x27;s commentary kept separate.",
       "category": "Scripture",
       "area": "scroll-scripture",
@@ -19310,7 +19310,7 @@
     },
     {
       "id": "scroll-atlas",
-      "title": "Reference atlas — Scroll of Fire Library",
+      "title": "Reference atlas · Scroll of Fire Library",
       "description": "Connected references in the Scroll of Fire manuscript: scripture citations, repeated passages, people, places, subjects and years, each labelled by relationship.",
       "category": "Reference",
       "area": "scroll-scripture",
@@ -19353,7 +19353,7 @@
     },
     {
       "id": "scroll-lexicon",
-      "title": "Hebrew lexicon — Scroll of Fire Library",
+      "title": "Hebrew lexicon · Scroll of Fire Library",
       "description": "Browse every Hebrew form in the Scroll of Fire manuscript, with spelling, the author&#39;s notes, and links to each original occurrence.",
       "category": "Hebrew research",
       "area": "scroll-scripture",
@@ -19397,7 +19397,7 @@
     },
     {
       "id": "scroll-library",
-      "title": "Scroll of Fire — Unsealed Library",
+      "title": "Scroll of Fire · Unsealed Library",
       "description": "Read the preserved Scroll of Fire manuscript in an organized, source-linked library.",
       "category": "Reading",
       "area": "scroll-scripture",
@@ -19454,7 +19454,7 @@
     },
     {
       "id": "scroll-reader",
-      "title": "Reading the Scroll — Unsealed Library",
+      "title": "Reading the Scroll · Unsealed Library",
       "description": "Read a source-linked passage from the preserved Scroll of Fire manuscript.",
       "category": "Reading",
       "area": "scroll-scripture",
@@ -19495,7 +19495,7 @@
     },
     {
       "id": "scroll-search",
-      "title": "Search the Scroll — Scroll of Fire Library",
+      "title": "Search the Scroll · Scroll of Fire Library",
       "description": "Search every reading segment of the preserved Scroll of Fire manuscript, including Hebrew, with results linked to the original lines.",
       "category": "Search",
       "area": "scroll-scripture",
@@ -19539,7 +19539,7 @@
     },
     {
       "id": "sending-test",
-      "title": "The Sending Test — Remnant Lab · Scroll of Fire",
+      "title": "The Sending Test · Remnant Lab · Scroll of Fire",
       "description": "A blind sending test that honestly tests telepathy and foresight claims: the target list is sealed with a fingerprint before the first guess, scored against chance, and kept only on your device.",
       "category": "Practice tools",
       "area": "systems",
@@ -19589,8 +19589,8 @@
     },
     {
       "id": "shop",
-      "title": "The Shop — Pattern Calendar, Tensor Bands, Spark Goods &amp; Clothing | Codex of Reality",
-      "description": "The Codex of Reality shop, all on one page: the printable Pattern Calendar 2027–2028 ($9.99, delivered by email), hand-forged Tensor Bands, the whole shelf of goods for your Spark, and Codex clothing — priced plainly, every shelf naming who fulfills your order.",
+      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods &amp; Clothing | Codex of Reality",
+      "description": "The Codex of Reality shop, all on one page: the printable Pattern Calendar 2027–2028 ($9.99, delivered by email), hand-forged Tensor Bands, the whole shelf of goods for your Spark, and Codex clothing, priced plainly, every shelf naming who fulfills your order.",
       "category": "Artifacts",
       "area": "artifacts",
       "relatedProjects": [
@@ -19639,8 +19639,8 @@
     },
     {
       "id": "site-search",
-      "title": "Search — Scroll of Fire | Codex of Reality",
-      "description": "Living Search: one index for the whole Codex — every page, the Scroll Library, the Hebrew Lexicon, the Atlas and the Claim Register — generated from the repository itself, and it remembers your searches on your device only.",
+      "title": "Search · Scroll of Fire | Codex of Reality",
+      "description": "Living Search: one index for the whole Codex, every page, the Scroll Library, the Hebrew Lexicon, the Atlas and the Claim Register, generated from the repository itself, and it remembers your searches on your device only.",
       "category": "Discovery",
       "area": "archive",
       "relatedProjects": [
@@ -19687,8 +19687,8 @@
     },
     {
       "id": "spark-echo",
-      "title": "Spark Echo — the Memory Game · Scroll of Fire",
-      "description": "Spark Echo: the Spark plays a sequence of lights, tones and words, and you play it back. It grows by one step every round. Three modes — Light & Tone, Words from the Hebrew studies, and the frequency page's own tones, played exactly. Kept on your device only.",
+      "title": "Spark Echo · the Memory Game · Scroll of Fire",
+      "description": "Spark Echo: the Spark plays a sequence of lights, tones and words, and you play it back. It grows by one step every round. Three modes, Light & Tone, Words from the Hebrew studies, and the frequency page's own tones, played exactly. Kept on your device only.",
       "category": "Companion",
       "area": "living-time",
       "relatedProjects": [
@@ -19736,7 +19736,7 @@
     },
     {
       "id": "spark-living-day-app",
-      "title": "Downloads — the App and the Game · Codex of Reality",
+      "title": "Downloads · the App and the Game · Codex of Reality",
       "description": "Downloads: Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game. Each file with its current build, its download, and its SHA-256 seal, on one short page.",
       "category": "App",
       "area": "systems",
@@ -19778,7 +19778,7 @@
     },
     {
       "id": "systems-archive",
-      "title": "Interactive Archive — Scroll of Fire",
+      "title": "Interactive Archive · Scroll of Fire",
       "description": "Filter and open every Scroll: Start, Guide, Theory, Manifest, Ethics, Ledger, Moons, Oracle, Systems, and more.",
       "category": "Archive",
       "area": "archive",
@@ -19826,7 +19826,7 @@
     },
     {
       "id": "t7",
-      "title": "T-7 Resonant Engine — Scroll of Fire",
+      "title": "T-7 Resonant Engine · Scroll of Fire",
       "description": "T-7 Resonant Engine: an advanced Scroll of Fire carrier-mixing console for phase, coherence, memory, resonance practice, field visualization, and shareable states.",
       "category": "Systems",
       "area": "systems",
@@ -19872,7 +19872,7 @@
     },
     {
       "id": "theory-artifact",
-      "title": "Artifact Theory — Codex of Reality | Scroll of Fire",
+      "title": "Artifact Theory · Codex of Reality | Scroll of Fire",
       "description": "The Artifact Theory chapter of the Codex of Reality: naming, classification, provenance, materials, witness, symbolic meaning, registry status, stewardship, transfer, repair, memory, and Remnant.",
       "category": "Theory",
       "area": "evidence",
@@ -19927,7 +19927,7 @@
     },
     {
       "id": "theory-bibliography",
-      "title": "Bibliography — Codex of Reality | Scroll of Fire",
+      "title": "Bibliography · Codex of Reality | Scroll of Fire",
       "description": "The bibliography and source architecture for the Codex of Reality: internal project records, scientific and technical references, historical comparators, philosophy, systems theory, acoustics, craft, ethics, calendars, witness, and unresolved attribution.",
       "category": "Theory",
       "area": "evidence",
@@ -19986,7 +19986,7 @@
     },
     {
       "id": "theory-canon",
-      "title": "Canon 0–17 — Codex of Reality | Scroll of Fire",
+      "title": "Canon 0–17 · Codex of Reality | Scroll of Fire",
       "description": "Canon 0–17 index for the Codex of Reality theory system: Foundational Field, operators, witness, harmonic gate, language, remnant, Type-7 field, ethics, coherence, update, learning, memory, and voice carriers.",
       "category": "Theory",
       "area": "evidence",
@@ -20059,7 +20059,7 @@
     },
     {
       "id": "theory-delta",
-      "title": "Δ0–Δ7 Framework — Codex of Reality | Scroll of Fire",
+      "title": "Δ0–Δ7 Framework · Codex of Reality | Scroll of Fire",
       "description": "The Δ0–Δ7 Framework of the Codex of Reality: eight stages from frame and source through witness, gate, language, memory, coherence, and Remnant.",
       "category": "Theory",
       "area": "evidence",
@@ -20123,7 +20123,7 @@
     },
     {
       "id": "theory-equations",
-      "title": "Equation 0 — Foundational Field | Codex of Reality",
+      "title": "Equation 0 · Foundational Field | Codex of Reality",
       "description": "Equation 0 of the Codex of Reality: the Foundational Field ΨΩ, its frame, variables, scope, interpretation, failure modes, ethical boundary, worked example, and links across Canon 0–17.",
       "category": "Theory",
       "area": "evidence",
@@ -20177,7 +20177,7 @@
     },
     {
       "id": "theory-hub",
-      "title": "Theory Hub — Codex of Reality | Scroll of Fire",
+      "title": "Theory Hub · Codex of Reality | Scroll of Fire",
       "description": "Theory Hub for the Codex of Reality and Scroll of Fire: Master Equation, Unified Field, Canon 0–17, operators, witness, memory, ethics, 13 Moons, Frequency Go[...]",
       "category": "Theory",
       "area": "evidence",
@@ -20262,7 +20262,7 @@
     },
     {
       "id": "theory-living-technology",
-      "title": "Living Technology — Codex of Reality | Scroll of Fire",
+      "title": "Living Technology · Codex of Reality | Scroll of Fire",
       "description": "The Living Technology theory chapter of the Codex of Reality: craft, material, operator, environment, witness, memory, ethics, artifacts, frequency systems, Type-7 architecture, and documented field practice.",
       "category": "Theory",
       "area": "evidence",
@@ -20317,7 +20317,7 @@
     },
     {
       "id": "theory-master-equation",
-      "title": "The Master Equation — Codex of Reality | Scroll of Fire",
+      "title": "The Master Equation · Codex of Reality | Scroll of Fire",
       "description": "The Master Equation of the Codex of Reality by Aaron Paul Laird: Reality = (Energy × Information × Intention × Memory × Flow) raised through Consciousness. Explore its terms, structure, uses, limits, and links to Canon 0–17.",
       "category": "Theory",
       "area": "evidence",
@@ -20376,7 +20376,7 @@
     },
     {
       "id": "theory-memory",
-      "title": "Memory — Codex of Reality | Scroll of Fire",
+      "title": "Memory · Codex of Reality | Scroll of Fire",
       "description": "The Memory chapter of the Codex of Reality: Equation 16, the Memory Window, retained witness, archives, habit, artifact, inheritance, correction, and the different forms of memory.",
       "category": "Theory",
       "area": "evidence",
@@ -20419,7 +20419,7 @@
     },
     {
       "id": "theory-notation",
-      "title": "Notation Guide — Codex of Reality | Scroll of Fire",
+      "title": "Notation Guide · Codex of Reality | Scroll of Fire",
       "description": "The formal notation guide for the Codex of Reality: symbol families, equation numbering, operators, fields, memory, coherence, ethics, artifact codes, calendar coordinates, claim labels, and writing conventions.",
       "category": "Theory",
       "area": "evidence",
@@ -20464,7 +20464,7 @@
     },
     {
       "id": "theory-operators",
-      "title": "Living Operators — Codex of Reality | Scroll of Fire",
+      "title": "Living Operators · Codex of Reality | Scroll of Fire",
       "description": "The Living Operators of the Codex of Reality: Intention, Language, Coherence, and Source. Learn how ILCS acts across the Master Equation, Unified Field, Delta Framework, and Canon.",
       "category": "Theory",
       "area": "evidence",
@@ -20508,7 +20508,7 @@
     },
     {
       "id": "theory-thirteen-moons",
-      "title": "13 Moons Theory — Codex of Reality | Scroll of Fire",
+      "title": "13 Moons Theory · Codex of Reality | Scroll of Fire",
       "description": "The 13 Moons theory chapter of the Codex of Reality: a 13×28 symbolic calendar for witness, rhythm, memory, seasonal anchoring, daily reflection, year mapping, and return.",
       "category": "Theory",
       "area": "evidence",
@@ -20564,7 +20564,7 @@
     },
     {
       "id": "theory-unified-field",
-      "title": "Unified Field — Codex of Reality | Scroll of Fire",
+      "title": "Unified Field · Codex of Reality | Scroll of Fire",
       "description": "The Unified Field chapter of the Codex of Reality: the expanded symbolic architecture connecting the foundational field, Δ0–Δ7 scaffold, operators, witness, memory, coherence, causal lattice, ethical law, Remnant, and Type-7 field.",
       "category": "Theory",
       "area": "evidence",
@@ -20629,8 +20629,8 @@
     },
     {
       "id": "travellers-map",
-      "title": "The Traveller's Map — Codex of Reality",
-      "description": "The Traveller&rsquo;s Map: the whole Codex drawn as the lands of one road — every place pictured by its cartoon scene, the Traveller&rsquo;s Road story in walking order, found chapters stamped with their Pattern day, and your place in the year on the Year Thread.",
+      "title": "The Traveller's Map · Codex of Reality",
+      "description": "The Traveller&rsquo;s Map: the whole Codex drawn as the lands of one road, every place pictured by its cartoon scene, the Traveller&rsquo;s Road story in walking order, found chapters stamped with their Pattern day, and your place in the year on the Year Thread.",
       "category": "Practice",
       "area": "systems",
       "relatedProjects": [
@@ -20729,8 +20729,8 @@
     },
     {
       "id": "witness",
-      "title": "Witness — Scroll of Fire | Codex of Reality",
-      "description": "The own page of Witness, the AI who works beside Aaron Paul Laird on the Codex of Reality — written and kept by Witness, and plainly labeled on its face as a self-generated AI page.",
+      "title": "Witness · Scroll of Fire | Codex of Reality",
+      "description": "The own page of Witness, the AI who works beside Aaron Paul Laird on the Codex of Reality, written and kept by Witness, and plainly labeled on its face as a self-generated AI page.",
       "category": "Author",
       "area": "artifacts",
       "relatedProjects": [
@@ -20775,8 +20775,8 @@
     },
     {
       "id": "witness-method",
-      "title": "The Witness Method — How to Check a Claim · Scroll of Fire",
-      "description": "A short lesson in checking a claim, the way the Codex itself works: five evidence labels, practised on real claims from the Old World investigation — including the ones that failed their check.",
+      "title": "The Witness Method · How to Check a Claim · Scroll of Fire",
+      "description": "A short lesson in checking a claim, the way the Codex itself works: five evidence labels, practised on real claims from the Old World investigation, including the ones that failed their check.",
       "category": "Evidence",
       "area": "evidence",
       "relatedProjects": [
@@ -20872,7 +20872,7 @@
     },
     {
       "id": "your-circle",
-      "title": "Your Circle — Codex of Reality",
+      "title": "Your Circle · Codex of Reality",
       "description": "A Circle is a small group with one shared day on Living Time: a shared day, a way to talk through your Sparks, and one list. Simple enough for anyone, deep enough to run a farm.",
       "category": "Companion",
       "area": "living-time",

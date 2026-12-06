@@ -1058,7 +1058,7 @@
     css.setAttribute("data-sphere-sky-phase", "");
     document.head.appendChild(css);
     const s = document.createElement("script");
-    s.src = "assets/js/sphere-sky-phase.js?v=20261203-1&iv=20261203-1";
+    s.src = "assets/js/sphere-sky-phase.js?v=20261206-1&iv=20261203-1";
     s.async = false;
     s.setAttribute("data-sphere-sky-phase", "");
     document.head.appendChild(s);

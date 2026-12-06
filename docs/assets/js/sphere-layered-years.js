@@ -947,7 +947,35 @@
    *    Dec 1, 2026 the far-band pinch itself travels on: once the
    *    years have acted — or plainly cannot — the same gesture is
    *    handed to the camera mid-flight (pinchRoute above), so the
-   *    road to the centre starts from the far view too. ── */
+   *    road to the centre starts from the far view too.
+   *
+   *    The drag road (Live Play build, Dec 6, 2026 — Aaron: "And
+   *    rotating the sphere left and right didn't change years"):
+   *    in the far band, a sideways drag on the instrument itself
+   *    turns the years continuously — the primary road, matching
+   *    the app, where rotate-to-change-years already lives. The
+   *    drag claims the gesture the pinch's way (capture-phase
+   *    shield, below) once its travel is plainly sideways; every
+   *    DRAG_YEAR_PX of travel steps one year through the page's
+   *    own year navigator, so the keeper's day is carried across
+   *    by the navigator's own law and the days scroll as the
+   *    years turn. Drag left = year up, drag right = year down —
+   *    the wheel's standing direction. Outside the far band the
+   *    drag is the camera's, exactly as before: at working
+   *    distance a sideways drag is how you face a Moon, and this
+   *    road does not steal the instrument's first gesture. ── */
+
+  const DRAG_CLAIM_PX = 14; // sideways travel before the years claim the drag
+  const DRAG_YEAR_PX = 72; // sideways travel per year stepped
+
+  // Whole years for an accumulated drag travel, and the travel
+  // left over — the wheel's sign law: negative travel (leftward)
+  // steps the year up. Pure; pinned by tests.
+  function dragYearsFor(accumulatedDx) {
+    const acc = Number(accumulatedDx) || 0;
+    const years = -Math.trunc(acc / DRAG_YEAR_PX);
+    return { years, rest: acc + years * DRAG_YEAR_PX };
+  }
 
   const gesture = {
     wheelAcc: 0,
@@ -957,7 +985,13 @@
     capturing: false,
     pinchStart: 0,
     pinchFired: false,
-    handedOff: false
+    handedOff: false,
+    dragId: null,
+    dragStartX: 0,
+    dragStartY: 0,
+    dragLastX: 0,
+    dragAcc: 0,
+    dragClaimed: false
   };
 
   function currentBand(container) {
@@ -1007,6 +1041,19 @@
 
     container.addEventListener("pointerdown", (e) => {
       gesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      // The drag road arms on a lone touch in the far band; a
+      // second finger hands the gesture to the pinch, as always.
+      if (gesture.pointers.size === 1 && state.enabled && currentBand(container) === "far" && onStage(e, container)) {
+        gesture.dragId = e.pointerId;
+        gesture.dragStartX = e.clientX;
+        gesture.dragStartY = e.clientY;
+        gesture.dragLastX = e.clientX;
+        gesture.dragAcc = 0;
+        gesture.dragClaimed = false;
+      } else if (gesture.pointers.size !== 1) {
+        gesture.dragId = null;
+        gesture.dragClaimed = false;
+      }
       if (gesture.pointers.size === 2 && state.enabled && currentBand(container) === "far" && onStage(e, container)) {
         const [a, b] = Array.from(gesture.pointers.values());
         gesture.pinchStart = Math.hypot(a.x - b.x, a.y - b.y);
@@ -1020,6 +1067,43 @@
     container.addEventListener("pointermove", (e) => {
       if (!gesture.pointers.has(e.pointerId)) return;
       gesture.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      // The drag road: a lone far-band pointer whose travel is
+      // plainly sideways claims the gesture for the years. Until
+      // the claim, every move still reaches the renderer, so a
+      // tap or a vertical pull is never stolen; from the claim
+      // on, the capture shield stays up, as it does for pinch.
+      if (gesture.dragId === e.pointerId && !gesture.capturing) {
+        if (gesture.pointers.size !== 1) {
+          gesture.dragId = null;
+          gesture.dragClaimed = false;
+        } else {
+          const dx = e.clientX - gesture.dragLastX;
+          gesture.dragLastX = e.clientX;
+          gesture.dragAcc += dx;
+          const totalDx = e.clientX - gesture.dragStartX;
+          const totalDy = e.clientY - gesture.dragStartY;
+          if (!gesture.dragClaimed) {
+            if (Math.abs(totalDx) >= DRAG_CLAIM_PX && Math.abs(totalDx) > 1.2 * Math.abs(totalDy)) {
+              gesture.dragClaimed = true;
+            } else if (Math.abs(totalDy) >= 24 && Math.abs(totalDy) > Math.abs(totalDx)) {
+              gesture.dragId = null; // a vertical gesture is the camera's
+            }
+          }
+          if (gesture.dragClaimed) {
+            e.stopPropagation();
+            const { years, rest } = dragYearsFor(gesture.dragAcc);
+            if (years !== 0) {
+              // At most three steps ride one move; a fling's
+              // leftover travel is forgiven, never queued, so
+              // the years never run away from the hand.
+              const steps = Math.max(-3, Math.min(3, years));
+              gesture.dragAcc = years === steps ? rest : 0;
+              for (let i = 0; i < Math.abs(steps); i += 1) stepYear(Math.sign(steps));
+            }
+            return;
+          }
+        }
+      }
       if (!gesture.capturing) return;
       e.stopPropagation();
       if (gesture.pointers.size !== 2) return;
@@ -1048,6 +1132,15 @@
     }, true);
 
     const endPointer = (e) => {
+      // A claimed drag ends under the same shield it travelled
+      // under: the renderer never completes a gesture it did
+      // not witness, so the day the years carried stays carried.
+      if (e.pointerId === gesture.dragId) {
+        if (gesture.dragClaimed) e.stopPropagation();
+        gesture.dragId = null;
+        gesture.dragClaimed = false;
+        gesture.dragAcc = 0;
+      }
       gesture.pointers.delete(e.pointerId);
       if (gesture.pointers.size < 2) {
         if (gesture.handedOff) {
@@ -1167,6 +1260,7 @@
     patternYearWording,
     plateDetail,
     wheelStepDirection,
+    dragYearsFor,
     pinchDecision,
     pinchRoute,
     stillMode,

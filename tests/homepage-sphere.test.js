@@ -1862,6 +1862,137 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesDisplaySparks = changed.has(
     "tests/display-sparks.test.js"
   );
+  /*
+   * Sphere share-meta declaration (Dec 5, 2026 — Aaron granted
+   * the Sphere page's share stack as one of two small named
+   * releases at 23:22 PST: head-only share metadata, the title
+   * separator brought to the house middle dot and the full
+   * og/twitter stack seated after the canonical, the share
+   * image at the Sphere master. The metadata branch prepared
+   * the change the same night and this test refused it for
+   * want of a declaration; at 23:49 PST Aaron ruled: "Declare
+   * it under the R2 mechanism."). This change set declares
+   * itself by carrying its signature file
+   * (tests/sphere-share-meta.test.js, outside the protected
+   * directories), and its declared set names exactly one
+   * protected path: the Sphere page, changed in its head
+   * only — the title separator and fifteen share-meta lines
+   * after the canonical link; the canonical and theme-color
+   * already stand and stay untouched, and the page's body is
+   * byte-identical. No geometry, rendering, camera, motion,
+   * selection, label, calendar, service-worker, or version
+   * file is touched, and the instrument's behaviour is
+   * unchanged. Every other protected path still fails this
+   * test loudly.
+   */
+  const sphereShareMetaDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSphereShareMeta = changed.has(
+    "tests/sphere-share-meta.test.js"
+  );
+  /*
+   * Sphere load-in declaration (Dec 6, 2026 — Aaron, Dec 5, 2026:
+   * the Sphere "needs to load in highly professional and
+   * wonderfully. It's a bit glitch loading in", and "the moon
+   * numbers need fixing also"). The release declares itself by
+   * carrying its signature file (tests/sphere-load-in-2026-12-06
+   * .test.js, outside the protected directories). Its declared
+   * set names exactly three protected paths, and the touches are
+   * exactly: in the page — one inline entrance style block (the
+   * stage pieces' first-paint seats and the pre-settle overlay
+   * hold, values identical to their late sheets), the canonical
+   * cursor pair moved from the deferred phase queue into a
+   * DOMContentLoaded lane in the page's own boot script, and
+   * cache stamps; in the renderer — updateSelectedState now runs
+   * the same state-key-guarded armillary dressing sync
+   * updateScene always ran, so the hub plate and script band read
+   * the shown day (a label/state sync; no geometry); in the app
+   * shell — the header's coordinate reader reads the Pattern
+   * position from the canonical coordinate's remnant13Moons, plus
+   * a one-time read of an already-standing cursor. No geometry,
+   * rendering, camera, motion, selection, or label behaviour is
+   * changed; the instrument's settled appearance is identical.
+   * Every other protected path still fails this test loudly.
+   */
+  const loadInDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-renderer-3d.js",
+    "docs/assets/js/sphere/living-time-sphere-app-shell.js"
+  ]);
+  const carriesLoadIn = changed.has(
+    "tests/sphere-load-in-2026-12-06.test.js"
+  );
+  /*
+   * Sphere demo seat declaration (Dec 5, 2026 — Aaron, on
+   * watching the professional Sphere demo: "That is good. Use
+   * it."; and the same night, when the placement stopped at
+   * this test's line and the routes were put to him: "Declare
+   * it under the R2 mechanism."). This change set declares
+   * itself by carrying its signature file
+   * (tests/sphere-demo-seat.test.js, outside the protected
+   * directories), and its declared set names exactly one
+   * protected path: the Sphere page, changed by page furniture
+   * only — one compact section at the foot of the page's main,
+   * below the instrument: a heading, one line naming the film,
+   * and the player with its poster and preload="none", in the
+   * site's standing film pattern. The film and its poster
+   * stand in docs/assets/media/, outside the protected
+   * directories. No geometry, rendering, camera, motion,
+   * selection, label, calendar, service-worker, or version
+   * file is touched, and the instrument's behaviour is
+   * unchanged. Every other protected path still fails this
+   * test loudly.
+   */
+  const sphereDemoSeatDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSphereDemoSeat = changed.has(
+    "tests/sphere-demo-seat.test.js"
+  );
+  /*
+   * Live Play declaration (Dec 6, 2026 — Aaron, from the live
+   * page: "The play either needs to be heavily rethought. Or
+   * have a real life play button so it moves around." —
+   * "Build the live Play" — "Make it a good one." The same
+   * night: "Give it more subtle animations" for the Spark,
+   * and the year-travel items: "The year switch on the sphere
+   * is not working how I expected. And it only has 2026 2027
+   * 2028." — "And rotating the sphere left and right didn't
+   * change years."). The release declares itself by carrying
+   * its signature file (tests/sphere-live-play.test.js,
+   * outside the protected directories). Its declared set
+   * names exactly two protected paths and the touches are
+   * exactly: on docs/living-time-sphere.html — one script
+   * tag and one stylesheet link riding the late roads, plus
+   * version bumps on the assets this build touches; and in
+   * docs/assets/js/sphere/living-time-sphere-ui.js — the
+   * year-navigator wiring only: the switch's list read live
+   * from the measured years with the standing year joined to
+   * it, and the one livingtime:selectionchange emission at
+   * the end of a year switch, the same word the day road
+   * speaks, so the event-driven panels follow a year switch
+   * as they follow a day; and in
+   * docs/assets/js/sphere/living-time-sphere-model.js — one
+   * guard in buildYearModel: a year with no measured equinox
+   * record builds its model from the empty record the
+   * function's own fallbacks already keep, instead of
+   * throwing the model and the render away.
+   * The live play itself is a new module and sheet
+   * outside the protected directories that press the Temporal
+   * Lens's own Play and set its own speed select — no second
+   * engine, no geometry, rendering, camera, motion, selection,
+   * label, or calendar logic touched. Every other protected
+   * path still fails this test loudly.
+   */
+  const livePlayDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-model.js"
+  ]);
+  const carriesLivePlay = changed.has(
+    "tests/sphere-live-play.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -1909,6 +2040,10 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)) ||
         (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
         (carriesDisplaySparks && displaySparksDeclaredProtected.has(file)) ||
+        (carriesSphereShareMeta && sphereShareMetaDeclaredProtected.has(file)) ||
+        (carriesLoadIn && loadInDeclaredProtected.has(file)) ||
+        (carriesSphereDemoSeat && sphereDemoSeatDeclaredProtected.has(file)) ||
+        (carriesLivePlay && livePlayDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
