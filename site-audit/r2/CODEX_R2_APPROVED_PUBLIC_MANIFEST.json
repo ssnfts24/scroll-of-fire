@@ -904,18 +904,6 @@
       "status": "operational"
     },
     {
-      "path": "docs/assets/data/page-registry.json",
-      "sha256": "7b2c0f4bceae5bb8429725e05d1d4b362e6cfdf8a6d70d498fca61a0bf734363",
-      "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
-      "status": "operational"
-    },
-    {
-      "path": "docs/assets/data/page-registry.json",
-      "sha256": "7b2c0f4bceae5bb8429725e05d1d4b362e6cfdf8a6d70d498fca61a0bf734363",
-      "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
-      "status": "operational"
-    },
-    {
       "path": "docs/assets/data/spark-goods.json",
       "sha256": "4c5b75fd5f47aea288fcbc30504bc2f2b12c22a99470f2a6bac9aaf7ad85e623",
       "publicUrl": "https://codexofreality.org/assets/data/spark-goods.json",
@@ -5989,30 +5977,6 @@
       "path": "docs/assets/search/manifest.json",
       "sha256": "42389832878287e12c1b3d62d6819fc3b386884027acb607bb01d1ba3dbb483a",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
-      "status": "operational"
-    },
-    {
-      "path": "docs/assets/search/manifest.json",
-      "sha256": "42389832878287e12c1b3d62d6819fc3b386884027acb607bb01d1ba3dbb483a",
-      "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
-      "status": "operational"
-    },
-    {
-      "path": "docs/assets/search/manifest.json",
-      "sha256": "42389832878287e12c1b3d62d6819fc3b386884027acb607bb01d1ba3dbb483a",
-      "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
-      "status": "operational"
-    },
-    {
-      "path": "docs/assets/search/pages.json",
-      "sha256": "f13718aa4d5e371e65adf7f3dbc6cb9e5b640c821db16e7a48e11cc09c338bf7",
-      "publicUrl": "https://codexofreality.org/assets/search/pages.json",
-      "status": "operational"
-    },
-    {
-      "path": "docs/assets/search/pages.json",
-      "sha256": "f13718aa4d5e371e65adf7f3dbc6cb9e5b640c821db16e7a48e11cc09c338bf7",
-      "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
     {
