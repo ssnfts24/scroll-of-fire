@@ -222,7 +222,18 @@ test("details 3: the year targets say the same day in that year — no jargon st
   assert.ok(Array.isArray(targets) && targets.length > 0, "the year targets stand");
   for (const target of targets) {
     const year = target.id.replace("strata-year-", "");
-    assert.equal(target.detail, `Pattern day 221 · the same day in ${year}`, target.id);
+    // Detailing re-pin (Dec 6, 2026): the reference year's
+    // detail no longer echoes its own label ("Selected year
+    // 2026" / "the same day in 2026"); it says the day you
+    // are standing on. Every other year keeps this test's
+    // original sentence, word for word.
+    assert.equal(
+      target.detail,
+      year === "2026"
+        ? "Pattern day 221 · the day you are standing on"
+        : `Pattern day 221 · the same day in ${year}`,
+      target.id
+    );
     assert.ok(!/temporal membrane/i.test(target.detail), target.id);
   }
   const source = fs.readFileSync(strataPath, "utf8");

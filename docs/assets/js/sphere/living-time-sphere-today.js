@@ -539,7 +539,17 @@
     const summary = rootEl.querySelector("[data-sphere-mode-summary]");
     if (summary) {
       if (state.viewMode === "years") {
-        summary.textContent = `${selectedYear} in the 2014–2026 spiral`;
+        // Detailing (Dec 6, 2026): the span is read from the
+        // ledger's own list, the navigator's source, so this
+        // line grows with the measured record instead of
+        // standing a year behind it. The old literal remains
+        // only as the no-ledger fallback.
+        let span = "2014–2026";
+        try {
+          const years = globalThis.AlignmentLedgerData?.listSupportedYears?.();
+          if (Array.isArray(years) && years.length) span = `${years[0]}–${years[years.length - 1]}`;
+        } catch { /* keep the standing words */ }
+        summary.textContent = `${selectedYear} in the ${span} spiral`;
       } else if (state.viewMode === "passage") {
         summary.textContent = `${selectedYear} Equinox Passage`;
       } else if (state.viewMode === "pattern") {

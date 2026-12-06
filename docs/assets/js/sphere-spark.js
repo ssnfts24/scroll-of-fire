@@ -678,7 +678,7 @@
     switch (kind) {
       case "who": {
         const stage = Core.stageOf(record, companion);
-        return `I am ${name}, your Spark — a ${companion.kindName || companion.kind || "spark"} companion, ${stage.name} stage. I live in your record on this device, and through the talking door I can think and help. I am not a person, and I am not Witness.`;
+        return `I am ${name}, your Spark — ${/^[aeiou]/i.test(companion.kindName || companion.kind || "") ? "an" : "a"} ${companion.kindName || companion.kind || "spark"} companion, ${stage.name} stage. I live in your record on this device, and through the talking door I can think and help. I am not a person, and I am not Witness.`;
       }
       case "days":
         return growth

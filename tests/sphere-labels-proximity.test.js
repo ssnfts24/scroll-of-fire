@@ -76,7 +76,10 @@ test("sense audit: the eight rewritten texts stand in the two tables", () => {
   assert.equal(byId.horizon.job, "the flat of the land; what stands above it is in the sky");
   assert.equal(byId.stars.job, "the bright stars at their real places");
   // The stars panel line lost its catalog jargon.
-  assert.match(geometryJs, /of them stand here, every one magnitude 2\.9 or brighter/);
+  // Detailing re-pin (Dec 6, 2026): plain words first — the
+  // brightness is said in words a visitor already knows, and
+  // the magnitude stands after it, explained by them.
+  assert.match(geometryJs, /of them stand here, every one bright enough to see with the naked eye on a clear night \(magnitude 2\.9 or brighter\)/);
   assert.ok(!geometryJs.includes("epoch 2016.5), <span"), "the panel line carries no epoch jargon");
   // The Equation's three.
   assert.match(equationJs, /job: "the aim you set for the rest"/);

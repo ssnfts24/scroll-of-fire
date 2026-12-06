@@ -2610,7 +2610,7 @@
         availability: recurrence
           ? "Historical comparison exists in the supported study range."
           : "No recurrence currently clears the supported similarity threshold.",
-        relation: `Compares selected year ${_state.year} across the 2014–2026 study range.`,
+        relation: `Compares selected year ${_state.year} across the ${_measuredYearSpan()} study range.`,
         layerId: "recurrence",
         sphereLabel: "Historical connection line",
         visibleOnSphere: _mappedLayerVisible("recurrence"),
@@ -3714,6 +3714,23 @@
     });
   }
 
+  // Detailing (Dec 6, 2026): the measured years are read
+  // from the ledger's own list — the same source the year
+  // navigator offers — so the standing words that name the
+  // span always match the instrument (a hardcoded span
+  // stood in five places after the record grew a year past
+  // it). The old literal remains only as the no-ledger
+  // fallback, so behaviour without the ledger is unchanged.
+  function _measuredYearSpan() {
+    try {
+      const years = globalThis.AlignmentLedgerData?.listSupportedYears?.();
+      if (Array.isArray(years) && years.length) {
+        return `${years[0]}–${years[years.length - 1]}`;
+      }
+    } catch { /* fall through to the standing words */ }
+    return "2014–2026";
+  }
+
   function _updateModeSummary(model) {
     const el = document.getElementById("sphere-mode-summary");
     if (!el) return;
@@ -3723,7 +3740,7 @@
     } else if (mode === "passage") {
       el.textContent = `${model?.year || "—"} Equinox passage`;
     } else if (mode === "years") {
-      el.textContent = `2014–2026 Alignment spiral · Year ${_state.year}`;
+      el.textContent = `${_measuredYearSpan()} Alignment spiral · Year ${_state.year}`;
     } else if (mode === "pattern") {
       el.textContent = "13 Moons × 28 Days";
     }
@@ -3734,10 +3751,10 @@
     if (!el) return;
     const selected = _resolveSelectedPatternPosition(buildCurrentModel());
     const texts = {
-      today:   `This view places the active Pattern day inside the fixed 13 × 28 calendar. The bright marker highlights ${selected?.moon != null ? `Moon ${selected.moon} Day ${selected.day}` : "the selected day"}, and the lunar marker remains independent of the Pattern ring.`,
+      today:   `This view places the active Pattern day inside the fixed 13 × 28 calendar. The bright marker highlights ${selected?.moon != null ? `Moon ${selected.moon} Day ${selected.day}` : "the selected day"}, and the Moon's own marker travels its own road, apart from the Pattern ring.`,
       passage: "This view shows the distance between the March Equinox and Moon 1 Day 1 for the selected year. The passage arc, Year Gate, and selected day stay aligned to the same calendar engine.",
-      years:   "This view compares the Equinox position and Passage duration across 2014–2026. Tap a year marker to inspect that year, while the selected day stays readable in the detail panel.",
-      pattern: "This view shows the full 13 × 28 geometry. Day dots mark all 364 counted days, Shabbat gates, the selected day, and today without leaving the current visual system."
+      years:   `This view compares the Equinox position and Passage duration across ${_measuredYearSpan()}. Tap a year marker to inspect that year, while the selected day stays readable in the detail panel.`,
+      pattern: "This view shows the full 13 × 28 geometry. Day dots mark all 364 counted days, week gates, the selected day, and today without leaving the current visual system."
     };
     el.textContent = texts[mode] || "";
   }
@@ -3760,7 +3777,7 @@
       text = `${year} Passage · Moon ${startMoon} Day ${startDay} → Moon 1 Day 1 · ${selectedLabel}`;
     } else if (viewMode === "years") {
       const selectedLabel = selected?.moon != null ? `Moon ${selected.moon} · Day ${selected.day}` : "No day selected";
-      text = `Alignment Spiral · 2014–2026 · Year ${year} · ${selectedLabel}`;
+      text = `Alignment Spiral · ${_measuredYearSpan()} · Year ${year} · ${selectedLabel}`;
     } else if (viewMode === "pattern") {
       text = selected?.moon != null
         ? `13 Moons × 28 Days · Moon ${selected.moon} · Day ${selected.day} · Day ${selected.dayOfPatternYear}/364`

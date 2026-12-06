@@ -1733,7 +1733,11 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
       var conv = conversionForSelection(pos);
       setText(where, "Moon " + pos.moon + " · Day " + pos.day + " · Pattern Day " + pos.dayOfPatternYear + " of 364" +
         (conv ? " · Pattern Year " + conv.patternYear : ""));
-      setText(telling, archetype ? moonName + " — " + archetype : moonName);
+      // Detailing (Dec 6, 2026): the second word is the day's
+      // archetype — name it, as the page's own text model
+      // does ("Archetype: Witness"), instead of leaving two
+      // bare names joined by a dash.
+      setText(telling, archetype ? moonName + " · Archetype: " + archetype : moonName);
       // The packed telling (Sphere design Phase 3): one line
       // per riding ring, each named for its ring, each present
       // only when its ring rides and its data exists. Absence
