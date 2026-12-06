@@ -5,10 +5,11 @@
    greeting, the asking, the ceremony, and the keeping,
    assembled on the standing Genesis Oracle page from the
    experience modules (spark-greeting-core, oracle-greeting,
-   oracle-sky, oracle-deep, oracle-intake, oracle-birthday)
-   over the rework's authorities (GenesisOracleEngine and its
-   modules, PatternCalendar, CodexSkyEngine). It builds no
-   second engine and no second astronomy.
+   oracle-sky, oracle-deep, oracle-intake, oracle-birthday,
+   oracle-gazetteer) over the rework's authorities
+   (GenesisOracleEngine and its modules, PatternCalendar,
+   CodexSkyEngine). It builds no second engine and no
+   second astronomy.
 
    THE FENCES, kept in this file's own shape:
    - NO NAME-ASKING, ever (Aaron, Dec 5, 2026, 23:10 PST).
@@ -25,6 +26,16 @@
      account record: the Spark Update Gate's negative proof
      for this build, pinned by tests/oracle-experience
      .test.js.
+   - THE PLACE AND ITS GROUND (Dec 6, 2026): the asking
+     resolves a birthplace name through the gazetteer, in
+     the open, at the read-back. Resolved ground rides the
+     kept entry beside the place as given (name, region,
+     country, coordinates, standard offset), so the birth
+     sky is read from it and the greeting reads tonight's
+     sky from the newest ground kept. Entries kept before
+     the gazetteer carry no ground and read whole: the
+     shape grows forward-only, and nothing kept is ever
+     rewritten to add ground it was not kept with.
    - THE KEPT-READINGS ADDITION (Aaron, Dec 6, 2026,
      08:38 PST): what the Oracle gathers is stored with the
      Spark's own memory of the visit, on this device,
@@ -374,9 +385,19 @@
     if (!raw || typeof raw !== "object") return null;
     var iso = /^(\d{4})-(\d{2})-(\d{2})$/.test(String(raw.birthDate || "")) ? String(raw.birthDate) : null;
     if (!iso) return null;
+    /* Absent means absent: a null or missing value is
+       never read as zero (Number(null) is 0, and zero is
+       a real coordinate and a real offset, so the guard
+       stands before the coercion, for every field). */
     function ci(v, lo, hi) {
+      if (v == null || v === "") return null;
       var n = Number(v);
       return Number.isInteger(n) && n >= lo && n <= hi ? n : null;
+    }
+    function cf(v, lo, hi) {
+      if (v == null || v === "") return null;
+      var n = Number(v);
+      return Number.isFinite(n) && n >= lo && n <= hi ? n : null;
     }
     return {
       version: KEPT_VERSION,
@@ -385,6 +406,19 @@
       birthTime: typeof raw.birthTime === "string" ? raw.birthTime : "",
       hourKnown: raw.hourKnown === true,
       placeText: typeof raw.placeText === "string" && raw.placeText ? raw.placeText : null,
+      /* The resolved ground (Dec 6, 2026): the place's
+         name as the gazetteer speaks it, and its
+         coordinates. Entries kept before the gazetteer
+         stood, and entries whose place never resolved,
+         carry nulls here and read whole exactly as they
+         were written: the shape only grows, forward-only,
+         and nothing already kept is rewritten. */
+      placeName: typeof raw.placeName === "string" && raw.placeName ? raw.placeName : null,
+      placeRegion: typeof raw.placeRegion === "string" && raw.placeRegion ? raw.placeRegion : null,
+      placeCountry: typeof raw.placeCountry === "string" && raw.placeCountry ? raw.placeCountry : null,
+      placeLatitude: cf(raw.placeLatitude, -90, 90),
+      placeLongitude: cf(raw.placeLongitude, -180, 180),
+      placeTzOffsetMinutes: ci(raw.placeTzOffsetMinutes, -840, 840),
       profileId: typeof raw.profileId === "string" && raw.profileId ? raw.profileId : null,
       intention: typeof raw.intention === "string" && raw.intention ? raw.intention : null,
       headline: typeof raw.headline === "string" ? raw.headline : "",
@@ -429,6 +463,31 @@
     return found;
   }
 
+  /* The sky place standing in a kept entry: its resolved
+     ground, in the shape the sky layer consumes, or null
+     when the entry carries none (kept before the
+     gazetteer, or its place never resolved). The greeting
+     reads tonight's sky from the newest ground the
+     visitor has given the Oracle, and from no other. */
+  function keptPlace(entry) {
+    if (!entry) return null;
+    if (!Number.isFinite(entry.placeLatitude) || !Number.isFinite(entry.placeLongitude)) return null;
+    return {
+      latitude: entry.placeLatitude,
+      longitude: entry.placeLongitude,
+      tzOffsetMinutes: Number.isInteger(entry.placeTzOffsetMinutes) ? entry.placeTzOffsetMinutes : 0
+    };
+  }
+
+  function latestKeptPlace(log) {
+    var entries = log || [];
+    for (var i = entries.length - 1; i >= 0; i--) {
+      var place = keptPlace(entries[i]);
+      if (place) return place;
+    }
+    return null;
+  }
+
   /* The Memory seat's record facts, counted from the kept
      log against this birth day: how many readings stand
      kept, and what stands on this same Moon and day in
@@ -465,6 +524,8 @@
     readKeptLog: readKeptLog,
     appendKeptReading: appendKeptReading,
     latestKeptFor: latestKeptFor,
+    keptPlace: keptPlace,
+    latestKeptPlace: latestKeptPlace,
     recordFacts: recordFacts,
     sentenceForm: sentenceForm
   };
@@ -538,7 +599,12 @@
     var readings = global.GenesisOracleReadings && storage ? global.GenesisOracleReadings.readLog(storage) : [];
     var out = Greeting.compose({
       now: new Date(),
-      place: null,
+      /* Tonight's sky is read from the newest ground
+         standing in the kept log, the one ground the
+         visitor has given the Oracle. None kept, none
+         claimed: the greeting then carries no sky body,
+         exactly as before. */
+      place: Core.latestKeptPlace(kept),
       companion: state.companion,
       profile: state.standing,
       hasKeptReading: kept.length > 0 || readings.length > 0,
@@ -766,7 +832,11 @@
     var intention = intentionEl && intentionEl.value ? intentionEl.value.trim() : null;
     var sky = null;
     if (global.GenesisOracleSky) {
-      sky = global.GenesisOracleSky.birthSky({ dateISO: input.birthDate }, { place: null, hourKnown: input.hourKnown });
+      /* The birth night is read from the resolved ground
+         when the asking found it, and without a horizon
+         when it did not: the gazetteer's place rides the
+         input, or nothing does. */
+      sky = global.GenesisOracleSky.birthSky({ dateISO: input.birthDate }, { place: input.place || null, hourKnown: input.hourKnown });
     }
     var profile = Core.buildDeepProfile(result, { intention: intention });
     var today = Core.buildTodayFacts(result);
@@ -799,6 +869,14 @@
 
   /* ── the keeping, composed in the open ───────────────── */
 
+  function placeLabelOf(place) {
+    var G = global.GenesisOracleGazetteer;
+    if (G && typeof G.label === "function") return G.label(place);
+    return [place.name, place.region, place.country]
+      .filter(function (p) { return p && p !== "United States"; })
+      .join(", ");
+  }
+
   function composeKeeping() {
     var host = $("oracleKeepCompose");
     var c = state.lastCeremony;
@@ -815,7 +893,7 @@
     var lines = [
       "Born " + global.GenesisOracleIntake.longForm(input.birthDate) + ", a " + (global.GenesisOracleIntake.weekdayOf(input.birthDate) || "day") + ".",
       input.hourKnown ? "The hour stands as " + input.birthTime + ", as given." : "The hour stands as unknown, and the reading says so.",
-      input.placeText ? "The place stands as " + input.placeText + ", as given. The sky was read without a horizon, the place carrying no coordinates here." : "No place was given; the sky was read without a horizon.",
+      input.place ? "The place stands as " + placeLabelOf(input.place) + ", as given, and the sky was read from that ground: where the planets stood at dusk, and the brightest star, are part of the reading." : (input.placeText ? "The place stands as " + input.placeText + ", as given. The sky was read without a horizon, the place carrying no coordinates here." : "No place was given; the sky was read without a horizon."),
       "Pattern Day " + (pos.dayOfPatternYear || "outside the count") + (pos.moonNumber ? ", Moon " + pos.moonNumber + " (" + (pos.moonName || "") + "), day " + pos.dayInMoon : "") + ".",
       age != null ? "The age in full years today, derived from the birth date: " + age + "." : "",
       genesis ? "The Genesis Day: " + (genesis.isToday ? "today itself" : genesis.daysUntil + " days off" + (genesis.civilISO ? ", on " + global.GenesisOracleIntake.longForm(genesis.civilISO) : "")) + ". Its Moon birthday is marked when it comes round." : ""
@@ -840,6 +918,12 @@
       birthTime: input.hourKnown ? input.birthTime : "",
       hourKnown: input.hourKnown,
       placeText: input.placeText,
+      placeName: input.place ? input.place.name : null,
+      placeRegion: input.place ? (input.place.region || null) : null,
+      placeCountry: input.place ? (input.place.country || null) : null,
+      placeLatitude: input.place ? input.place.latitude : null,
+      placeLongitude: input.place ? input.place.longitude : null,
+      placeTzOffsetMinutes: input.place ? input.place.tzOffsetMinutes : null,
       profileId: c.profileId,
       intention: c.intention || null,
       headline: "Birth reading · born under " + (pos.moonName || "a day outside the count") + " · Day " + (pos.dayInMoon != null ? pos.dayInMoon : "outside the count") + " · Tone " + (c.result.coreSignature ? c.result.coreSignature.tone : "outside the count"),
@@ -924,7 +1008,8 @@
           birthTime: state.standing.input.birthTime || "",
           hourKnown: !!(state.standing.input.birthTime),
           profileId: state.standing.id,
-          placeText: null
+          placeText: null,
+          place: null
         });
         c = state.lastCeremony;
       }

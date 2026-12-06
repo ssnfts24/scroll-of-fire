@@ -43,6 +43,10 @@
    carried only when a place stands in the record. No
    place means no altitude claims: the bodies are named
    with their standing (evening, morning) and nothing more.
+   A place reaches this file as coordinates: the asking
+   resolves a name to ground through the gazetteer
+   (oracle-gazetteer.js), and a name it cannot resolve
+   arrives as no place at all, never as borrowed ground.
 
    Consumers already standing:
    - oracle-greeting.js calls tonightSky({ now, place,
@@ -316,7 +320,10 @@
     var date = new Date(year, month - 1, day, 21, 0, 0); // the night of the birth day, local reading
     var engine = resolveEngine(opts);
     var place = opts.place || null;
-    var withPlace = !!place;
+    /* A place counts only when it carries coordinates: a
+       name without ground earns no horizon claims, and the
+       description below says the gap in words. */
+    var withPlace = !!(place && Number.isFinite(Number(place.latitude)) && Number.isFinite(Number(place.longitude)));
 
     var phase = moonPhaseAt(engine, date);
     var placeInYear = patternPlace(opts.calendar, year, month, day);
@@ -421,7 +428,7 @@
       out.patternMoon = placeInYear.moon;
       out.moonName = placeInYear.moonName;
     }
-    if (place) {
+    if (place && Number.isFinite(Number(place.latitude)) && Number.isFinite(Number(place.longitude))) {
       var bodies = bodiesAt(engine, now, place)
         .filter(function (b) { return b.visible && (b.standing === "evening" || b.standing === "night"); })
         .sort(byBrightness);

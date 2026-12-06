@@ -17,6 +17,19 @@
    whose birth it is reading — a profile question, not a
    name-asking. Only a yes at the read-back opens the
    ceremony; a no returns to the day beat.
+
+   THE PLACE AND ITS GROUND (Dec 6, 2026): a place given by
+   name is carried to the gazetteer (oracle-gazetteer.js),
+   which knows the ground of well-known places. Resolved,
+   the place rides the input as coordinates, and the sky
+   is read from that ground. A name standing on more than
+   one far-apart place is never guessed between: the flow
+   asks which ground, by number, before the read-back. A
+   name the gazetteer does not know stands as given, with
+   no coordinates, and the read-back says the sky will be
+   read without a horizon. The place as typed is always
+   kept beside whatever the gazetteer found, so nothing
+   the visitor said is silently replaced.
    ════════════════════════════════════════════════════════════ */
 (function (global) {
   "use strict";
@@ -177,16 +190,38 @@
     return WEEKDAYS[d.getUTCDay()];
   }
 
+  /* The gazetteer, reached the same way the sky reaches
+     its engine: handed in per flow when a test or a page
+     wants its own, else the standing global. Absent, every
+     place stands as given and unresolved, exactly as the
+     asking behaved before the gazetteer stood. */
+  function gazetteerOf(opts) {
+    if (opts && opts.gazetteer) return opts.gazetteer;
+    return global.GenesisOracleGazetteer || null;
+  }
+
+  function placeLabel(place) {
+    var G = global.GenesisOracleGazetteer;
+    if (G && typeof G.label === "function") return G.label(place);
+    return [place.name, place.region, place.country]
+      .filter(function (p) { return p && p !== "United States"; })
+      .join(", ");
+  }
+
   /* ── the flow ────────────────────────────────────────────
      Beats: date → hour → whose (only when several profiles
-     stand) → place → confirm → done. A "no" at confirm
-     returns to the day beat. The flow holds inputs as given,
-     separate from any version-stamped result. */
+     stand) → place → whose ground (only when the name
+     stands on more than one far-apart place) → confirm →
+     done. A "no" at confirm returns to the day beat. The
+     flow holds inputs as given, separate from any
+     version-stamped result. */
   function createFlow(opts) {
     opts = opts || {};
     var several = !!opts.severalProfiles;
     var profiles = Array.isArray(opts.profiles) ? opts.profiles : [];
-    var input = { birthDate: null, birthTime: null, hourKnown: false, profileId: null, placeText: null };
+    var gazetteer = gazetteerOf(opts);
+    var input = { birthDate: null, birthTime: null, hourKnown: false, profileId: null, placeText: null, place: null };
+    var placeCandidates = null;
     var step = "date";
 
     function prompt() {
@@ -194,6 +229,7 @@
       if (step === "hour") return "And the hour, if you know it? An hour you are sure of sharpens the reading. If you do not know it, say so plainly, and the reading will say it worked without one. It will never be filled in for you.";
       if (step === "whose") return "More than one Genesis profile stands here. Whose birth am I reading? Answer with the number: " + profiles.map(function (p, i) { return (i + 1) + ". " + (p.label || p.id); }).join("  ");
       if (step === "place") return "And the place you were born, if you want the sky read from it? A place lets the reading say where the planets stood at dusk. It is optional: say skip, and the sky is read without a horizon.";
+      if (step === "placewhich") return "More than one known place carries that name, and they stand far apart, so I will not guess between them. Which ground is yours? Answer with the number: " + (placeCandidates || []).map(function (p, i) { return (i + 1) + ". " + placeLabel(p); }).join("  ") + " Or say none of these, and the place stands as you gave it, with the sky read without a horizon.";
       if (step === "confirm") return confirmLine();
       return "";
     }
@@ -202,7 +238,8 @@
       var parts = [];
       parts.push("Here is what stands, read back in full. Born " + longForm(input.birthDate) + ", a " + weekdayOf(input.birthDate) + ".");
       parts.push(input.hourKnown ? "The hour stands as " + input.birthTime + ", as given." : "The hour stands as unknown, and the reading will say so.");
-      if (input.placeText) parts.push("The place stands as " + input.placeText + ", as given.");
+      if (input.place) parts.push("The place stands as " + placeLabel(input.place) + ", as given, and the sky will be read from that ground.");
+      else if (input.placeText) parts.push("The place stands as " + input.placeText + ", as given. It stands in no list of known ground the Oracle carries, so the sky will be read without a horizon, and the reading will say so.");
       parts.push("Is this right? Say yes, and the ceremony begins. Say no, and we go back to the day.");
       return parts.join(" ");
     }
@@ -232,8 +269,42 @@
         return { ok: true, reply: prompt(), step: step };
       }
       if (step === "place") {
-        if (/^(skip|no|none|pass)$/i.test(t)) input.placeText = null;
-        else input.placeText = t;
+        if (/^(skip|no|none|pass)$/i.test(t)) {
+          input.placeText = null;
+          input.place = null;
+          step = "confirm";
+          return { ok: true, reply: confirmLine(), step: step };
+        }
+        input.placeText = t;
+        input.place = null;
+        var found = null;
+        try { found = gazetteer ? gazetteer.resolve(t) : null; } catch (e) { found = null; }
+        if (found && found.status === "resolved" && found.place) {
+          input.place = found.place;
+          step = "confirm";
+          return { ok: true, reply: confirmLine(), step: step };
+        }
+        if (found && found.status === "ambiguous" && Array.isArray(found.candidates) && found.candidates.length > 1) {
+          placeCandidates = found.candidates;
+          step = "placewhich";
+          return { ok: true, reply: prompt(), step: step };
+        }
+        step = "confirm";
+        return { ok: true, reply: confirmLine(), step: step };
+      }
+      if (step === "placewhich") {
+        if (/^(none|none of these|neither|skip|no|pass)$/i.test(t)) {
+          input.place = null;
+          placeCandidates = null;
+          step = "confirm";
+          return { ok: true, reply: confirmLine(), step: step };
+        }
+        var pidx = Number(t.replace(/\D/g, "")) - 1;
+        if (!(placeCandidates && pidx >= 0 && pidx < placeCandidates.length)) {
+          return { ok: false, reply: "Answer with the number of the place, or say none of these. " + prompt(), step: step };
+        }
+        input.place = placeCandidates[pidx];
+        placeCandidates = null;
         step = "confirm";
         return { ok: true, reply: confirmLine(), step: step };
       }
@@ -241,7 +312,8 @@
         var yn = parseYesNo(t);
         if (yn === null) return { ok: false, reply: "Say yes, and the ceremony begins. Say no, and we go back to the day.", step: step };
         if (yn === false) {
-          input = { birthDate: null, birthTime: null, hourKnown: false, profileId: null, placeText: null };
+          input = { birthDate: null, birthTime: null, hourKnown: false, profileId: null, placeText: null, place: null };
+          placeCandidates = null;
           step = "date";
           return { ok: true, reply: "Then nothing stands, and we begin again. " + prompt(), step: step };
         }
