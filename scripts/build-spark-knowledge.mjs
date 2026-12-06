@@ -219,7 +219,16 @@ const PLACE_CURATION = {
   "teach.html": {
     name: "the Visual Exercise",
     about: "The Manifest exercise — a visual practice the Spark leads with you.",
-    aliases: ["visual exercise", "the manifest", "manifest exercise"]
+    aliases: ["visual exercise", "the manifest", "manifest exercise", "manifestation", "the manifestation page"]
+  },
+  "common-hearth.html": {
+    aliases: ["common hearth", "the common hearth", "the discord kit", "discord kit"]
+  },
+  "scroll/index.html": {
+    aliases: ["the library", "library", "the unsealed library", "unsealed library"]
+  },
+  "systems/frequencies.html": {
+    aliases: ["frequency governance", "the frequencies", "frequencies", "the sound observatory"]
   },
   "one-word.html": {
     name: "One Word a Day",

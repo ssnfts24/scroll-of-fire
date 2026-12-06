@@ -181,7 +181,7 @@ test("visit memory, the road back, and the journey live in the session only", ()
   for (const key of ["sof.spark.visit.v1", "sof.spark.roadback.v1", "sof.spark.tour.v1"]) {
     assert.ok(intro.includes(`"${key}"`), `${key} stands in the Ask`);
   }
-  const askBody = intro.slice(intro.indexOf("async function ask(question)"), intro.indexOf("send.addEventListener"));
+  const askBody = intro.slice(intro.indexOf("async function askInner(question)"), intro.indexOf("send.addEventListener"));
   assert.match(askBody, /last: readVisit\(\)/, "typed questions carry the visit's last subject to the core");
   assert.ok(!/localStorage\.setItem\("sof\.spark\.(visit|roadback|tour)/.test(intro),
     "none of the three roads is kept past the visit");
