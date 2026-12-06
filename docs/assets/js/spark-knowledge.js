@@ -76,13 +76,13 @@ window.SparkKnowledge = {
   },
   {
    "path": "alignment-ledger.html",
-   "name": "Alignment Ledger",
+   "name": "Alignment Ledger · The 13 Moons Remnant Living Time Observatory",
    "about": "The Alignment Ledger records how moving astronomical gates meet the fixed Pattern Calendar from year to year.",
    "domain": "Observatory"
   },
   {
    "path": "app.html",
-   "name": "Downloads — the App and the Game · Codex of Reality",
+   "name": "Downloads · the App and the Game · Codex of Reality",
    "about": "Downloads: Spark.",
    "domain": "Products"
   },
@@ -131,13 +131,13 @@ window.SparkKnowledge = {
   },
   {
    "path": "codex-guide.html",
-   "name": "The Guide — Ask the Record",
-   "about": "The Codex Guide: ask a question in ordinary words and get an answer assembled from this site's own record — passages with their pages, claim cards wi…",
+   "name": "The Guide · Ask the Record",
+   "about": "The Codex Guide: ask a question in ordinary words and get an answer assembled from this site's own record, passages with their pages, claim cards wit…",
    "domain": "Spark"
   },
   {
    "path": "codex-white-paper.html",
-   "name": "The Codex of Reality and the Living Sphere — A White Paper",
+   "name": "The Codex of Reality and the Living Sphere · A White Paper",
    "about": "The Codex of Reality and the Living Sphere: a white paper describing the framework, the 13 Moons calendar, the Living Sphere and its layer programme,…",
    "domain": "Research"
   },
@@ -220,7 +220,7 @@ window.SparkKnowledge = {
   },
   {
    "path": "everything.html",
-   "name": "Everything — One Door",
+   "name": "Everything · One Door",
    "about": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop, your Spark, the circles, the reading, and the things still in the…",
    "domain": "Observatory"
   },
@@ -238,8 +238,8 @@ window.SparkKnowledge = {
   },
   {
    "path": "genesis-5-timeline.html",
-   "name": "Walking the Long Line — Genesis 5",
-   "about": "Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose…",
+   "name": "Walking the Long Line · Genesis 5",
+   "about": "Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch, whose…",
    "domain": "Knowledge"
   },
   {
@@ -283,7 +283,7 @@ window.SparkKnowledge = {
   },
   {
    "path": "how-buying-works.html",
-   "name": "How Buying Works — The Stall",
+   "name": "How Buying Works · The Stall",
    "about": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to…",
    "domain": "Products"
   },
@@ -327,7 +327,7 @@ window.SparkKnowledge = {
   {
    "path": "invoke.html",
    "name": "Invocation Lab",
-   "about": "Invocation Lab — a guided run space for Σ → ∇φ → ℛ → ΔΣ with numbers, carriers, ethics, witnesses, and sealed export to the Ledger.",
+   "about": "Invocation Lab, a guided run space for Σ → ∇φ → ℛ → ΔΣ with numbers, carriers, ethics, witnesses, and sealed export to the Ledger.",
    "domain": "Tools"
   },
   {
@@ -361,13 +361,13 @@ window.SparkKnowledge = {
   },
   {
    "path": "map.html",
-   "name": "The Traveller's Map",
-   "about": "The Traveller’s Map: the whole Codex drawn as the lands of one road — every place pictured by its cartoon scene, the Traveller’s Road story in walkin…",
+   "name": "The Traveller's Map · Codex of Reality",
+   "about": "The Traveller’s Map: the whole Codex drawn as the lands of one road, every place pictured by its cartoon scene, the Traveller’s Road story in walking…",
    "domain": "Stories"
   },
   {
    "path": "methods.html",
-   "name": "How the Sphere Knows — Methods",
+   "name": "How the Sphere Knows · Methods",
    "about": "How the Living Sphere and the Pattern Calendar compute what they claim, in plain words: the one chain of time, how a date becomes a Pattern Day, the…",
    "domain": "Research"
   },
@@ -405,7 +405,7 @@ window.SparkKnowledge = {
   },
   {
    "path": "pattern-breaker.html",
-   "name": "Pattern Breaker — the Daily Puzzle",
+   "name": "Pattern Breaker · the Daily Puzzle",
    "about": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself.",
    "domain": "Play"
   },
@@ -423,25 +423,25 @@ window.SparkKnowledge = {
   },
   {
    "path": "privacy-policy.html",
-   "name": "Privacy Policy — Spark. Living Day",
+   "name": "Privacy Policy · Spark. Living Day",
    "about": "Privacy policy for Spark.",
    "domain": "Tools"
   },
   {
    "path": "provenance.html",
    "name": "Where Every Number Comes From",
-   "about": "The receipt shelf for the Living Sphere: every dataset it shows — Bonneville salmon counts, the Kyoto blossom record, the computed sky, the 39-county…",
+   "about": "The receipt shelf for the Living Sphere: every dataset it shows, Bonneville salmon counts, the Kyoto blossom record, the computed sky, the 39-county…",
    "domain": "Research"
   },
   {
    "path": "read-your-own-day.html",
-   "name": "Read Your Own Day — the Spark teaches you your day",
-   "about": "Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it…",
+   "name": "Read Your Own Day · the Spark teaches you your day",
+   "about": "Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it,…",
    "domain": "Living"
   },
   {
    "path": "scripture/about.html",
-   "name": "Sources, licences and limits — Scripture",
+   "name": "Sources, licences and limits · Scripture",
    "about": "Pinned sources, licences, versification, completeness levels and limits of the Genesis & Exodus Scripture edition.",
    "domain": "Knowledge"
   },
@@ -453,14 +453,14 @@ window.SparkKnowledge = {
   },
   {
    "path": "scripture/lemma.html",
-   "name": "Lemma study — Scripture",
+   "name": "Lemma study · Scripture",
    "about": "Every documented sense, occurrence and homonym for a Hebrew lemma found in Genesis or Exodus.",
    "domain": "Knowledge"
   },
   {
    "path": "scripture/word-studies/index.html",
-   "name": "Hebrew Word Studies — Scripture",
-   "about": "Eight Hebrew key words given the full treatment — spelling, root, semantic range, biblical examples, wordplay, cognates, traditions and printed uncer…",
+   "name": "Hebrew Word Studies · Scripture",
+   "about": "Eight Hebrew key words given the full treatment, spelling, root, semantic range, biblical examples, wordplay, cognates, traditions and printed uncert…",
    "domain": "Knowledge"
   },
   {
@@ -477,7 +477,7 @@ window.SparkKnowledge = {
   },
   {
    "path": "scroll/index.html",
-   "name": "Scroll of Fire — Unsealed Library",
+   "name": "Scroll of Fire · Unsealed Library",
    "about": "Read the preserved Scroll of Fire manuscript in an organized, source-linked library.",
    "domain": "Knowledge",
    "aliases": [
@@ -495,7 +495,7 @@ window.SparkKnowledge = {
   },
   {
    "path": "scroll/reader.html",
-   "name": "Reading the Scroll — Unsealed Library",
+   "name": "Reading the Scroll · Unsealed Library",
    "about": "Read a source-linked passage from the preserved Scroll of Fire manuscript.",
    "domain": "Knowledge"
   },
@@ -531,7 +531,7 @@ window.SparkKnowledge = {
   },
   {
    "path": "spark-echo.html",
-   "name": "Spark Echo — the Memory Game",
+   "name": "Spark Echo · the Memory Game",
    "about": "Spark Echo: the Spark plays a sequence of lights, tones and words, and you play it back.",
    "domain": "Play"
   },
@@ -603,67 +603,67 @@ window.SparkKnowledge = {
   },
   {
    "path": "theory/artifact-theory.html",
-   "name": "Artifact Theory",
+   "name": "Artifact Theory · Codex of Reality",
    "about": "The Artifact Theory chapter of the Codex of Reality: naming, classification, provenance, materials, witness, symbolic meaning, registry status, stewa…",
    "domain": "Research"
   },
   {
    "path": "theory/bibliography.html",
-   "name": "Bibliography",
+   "name": "Bibliography · Codex of Reality",
    "about": "The bibliography and source architecture for the Codex of Reality: internal project records, scientific and technical references, historical comparat…",
    "domain": "Research"
   },
   {
    "path": "theory/canon.html",
-   "name": "Canon 0–17",
+   "name": "Canon 0–17 · Codex of Reality",
    "about": "Canon 0–17 index for the Codex of Reality theory system: Foundational Field, operators, witness, harmonic gate, language, remnant, Type-7 field, ethi…",
    "domain": "Research"
   },
   {
    "path": "theory/delta-framework.html",
-   "name": "Δ0–Δ7 Framework",
+   "name": "Δ0–Δ7 Framework · Codex of Reality",
    "about": "The Δ0–Δ7 Framework of the Codex of Reality: eight stages from frame and source through witness, gate, language, memory, coherence, and Remnant.",
    "domain": "Research"
   },
   {
    "path": "theory/living-technology.html",
-   "name": "Living Technology",
+   "name": "Living Technology · Codex of Reality",
    "about": "The Living Technology theory chapter of the Codex of Reality: craft, material, operator, environment, witness, memory, ethics, artifacts, frequency s…",
    "domain": "Research"
   },
   {
    "path": "theory/master-equation.html",
-   "name": "The Master Equation",
+   "name": "The Master Equation · Codex of Reality",
    "about": "The Master Equation of the Codex of Reality by Aaron Paul Laird: Reality = (Energy × Information × Intention × Memory × Flow) raised through Consciou…",
    "domain": "Research"
   },
   {
    "path": "theory/memory.html",
-   "name": "Memory",
+   "name": "Memory · Codex of Reality",
    "about": "The Memory chapter of the Codex of Reality: Equation 16, the Memory Window, retained witness, archives, habit, artifact, inheritance, correction, and…",
    "domain": "Research"
   },
   {
    "path": "theory/notation.html",
-   "name": "Notation Guide",
+   "name": "Notation Guide · Codex of Reality",
    "about": "The formal notation guide for the Codex of Reality: symbol families, equation numbering, operators, fields, memory, coherence, ethics, artifact codes…",
    "domain": "Research"
   },
   {
    "path": "theory/operators.html",
-   "name": "Living Operators",
+   "name": "Living Operators · Codex of Reality",
    "about": "The Living Operators of the Codex of Reality: Intention, Language, Coherence, and Source.",
    "domain": "Research"
   },
   {
    "path": "theory/thirteen-moons.html",
-   "name": "13 Moons Theory",
+   "name": "13 Moons Theory · Codex of Reality",
    "about": "The 13 Moons theory chapter of the Codex of Reality: a 13×28 symbolic calendar for witness, rhythm, memory, seasonal anchoring, daily reflection, yea…",
    "domain": "Research"
   },
   {
    "path": "theory/unified-field.html",
-   "name": "Unified Field",
+   "name": "Unified Field · Codex of Reality",
    "about": "The Unified Field chapter of the Codex of Reality: the expanded symbolic architecture connecting the foundational field, Δ0–Δ7 scaffold, operators, w…",
    "domain": "Research"
   },
@@ -680,8 +680,8 @@ window.SparkKnowledge = {
   },
   {
    "path": "witness-method.html",
-   "name": "The Witness Method — How to Check a Claim",
-   "about": "A short lesson in checking a claim, the way the Codex itself works: five evidence labels, practised on real claims from the Old World investigation —…",
+   "name": "The Witness Method · How to Check a Claim",
+   "about": "A short lesson in checking a claim, the way the Codex itself works: five evidence labels, practised on real claims from the Old World investigation,…",
    "domain": "Research"
   },
   {

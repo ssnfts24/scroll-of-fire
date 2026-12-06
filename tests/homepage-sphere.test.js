@@ -1863,6 +1863,35 @@ test("no R1.7 protected file is touched by this branch", () => {
     "tests/display-sparks.test.js"
   );
   /*
+   * Sphere share-meta declaration (Dec 5, 2026 — Aaron granted
+   * the Sphere page's share stack as one of two small named
+   * releases at 23:22 PST: head-only share metadata, the title
+   * separator brought to the house middle dot and the full
+   * og/twitter stack seated after the canonical, the share
+   * image at the Sphere master. The metadata branch prepared
+   * the change the same night and this test refused it for
+   * want of a declaration; at 23:49 PST Aaron ruled: "Declare
+   * it under the R2 mechanism."). This change set declares
+   * itself by carrying its signature file
+   * (tests/sphere-share-meta.test.js, outside the protected
+   * directories), and its declared set names exactly one
+   * protected path: the Sphere page, changed in its head
+   * only — the title separator and fifteen share-meta lines
+   * after the canonical link; the canonical and theme-color
+   * already stand and stay untouched, and the page's body is
+   * byte-identical. No geometry, rendering, camera, motion,
+   * selection, label, calendar, service-worker, or version
+   * file is touched, and the instrument's behaviour is
+   * unchanged. Every other protected path still fails this
+   * test loudly.
+   */
+  const sphereShareMetaDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesSphereShareMeta = changed.has(
+    "tests/sphere-share-meta.test.js"
+  );
+  /*
    * Sphere load-in declaration (Dec 6, 2026 — Aaron, Dec 5, 2026:
    * the Sphere "needs to load in highly professional and
    * wonderfully. It's a bit glitch loading in", and "the moon
@@ -2011,6 +2040,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLabelDiscipline && labelDisciplineDeclaredProtected.has(file)) ||
         (carriesLabelsOverhaul && labelsOverhaulDeclaredProtected.has(file)) ||
         (carriesDisplaySparks && displaySparksDeclaredProtected.has(file)) ||
+        (carriesSphereShareMeta && sphereShareMetaDeclaredProtected.has(file)) ||
         (carriesLoadIn && loadInDeclaredProtected.has(file)) ||
         (carriesSphereDemoSeat && sphereDemoSeatDeclaredProtected.has(file)) ||
         (carriesLivePlay && livePlayDeclaredProtected.has(file)) ||

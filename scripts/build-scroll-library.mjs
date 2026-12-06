@@ -205,7 +205,7 @@ const shelfIndex = shelves.map(shelf => {
     const structuralNote = section.contentBearing ? "" : `<small>Structural heading · opens in its reading context</small>`;
     return `<li><a href="${sectionReaderHref(section)}"><span>${escapeHtml(section.title)}</span><small>Original line ${section.line}</small>${structuralNote}</a>${duplicateLinks}</li>`;
   }).join("\n");
-  const fragment = `<!doctype html>\n<html lang="en" data-data-fragment>\n<head>\n<meta charset="utf-8">\n<base href="../">\n<title>${escapeHtml(shelf.title)} — shelf list | Scroll of Fire Library</title>\n<meta name="description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n</head>\n<body>\n<ol class="shelf-list" data-shelf-list="${shelf.id}">\n${links}\n</ol>\n</body>\n</html>\n`;
+  const fragment = `<!doctype html>\n<html lang="en" data-data-fragment>\n<head>\n<meta charset="utf-8">\n<meta name="theme-color" content="#05070d">\n<base href="../">\n<title>${escapeHtml(shelf.title)} · shelf list | Scroll of Fire Library</title>\n<meta name="description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<link rel="icon" type="image/png" href="/assets/img/shared/branding/favicon.png">\n<link rel="apple-touch-icon" href="/assets/img/shared/branding/favicon.png">\n<link rel="canonical" href="https://codexofreality.org/scroll/data/shelf-${shelf.id}.html">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Codex of Reality">\n<meta property="og:title" content="${escapeHtml(shelf.title)} · shelf list">\n<meta property="og:description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<meta property="og:url" content="https://codexofreality.org/scroll/data/shelf-${shelf.id}.html">\n<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="The Library · Codex of Reality">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${escapeHtml(shelf.title)} · shelf list">\n<meta name="twitter:description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">\n</head>\n<body>\n<ol class="shelf-list" data-shelf-list="${shelf.id}">\n${links}\n</ol>\n</body>\n</html>\n`;
   fs.writeFileSync(path.join(outputRoot, "data", `shelf-${shelf.id}.html`), fragment);
   return `<details class="index-shelf" id="shelf-${shelf.id}" data-shelf-src="data/shelf-${shelf.id}.html"><summary><span class="shelf-number">${shelf.icon}</span><span><strong>${escapeHtml(shelf.title)}</strong><small>${shelfSections[shelf.id].length} original sections</small></span></summary><p class="shelf-fallback"><a href="data/shelf-${shelf.id}.html">Open the full ${escapeHtml(shelf.title)} shelf list</a> (${shelfSections[shelf.id].length} sections).</p><ol data-shelf-mount></ol></details>`;
 }).join("\n");
@@ -230,18 +230,18 @@ const homepage = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Read the preserved Scroll of Fire manuscript in an organized, source-linked library.">
   <meta name="theme-color" content="#05070d">
-  <title>Scroll of Fire — Unsealed Library</title>
+  <title>Scroll of Fire · Unsealed Library</title>
   <link rel="canonical" href="https://codexofreality.org/scroll/index.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Codex of Reality">
-  <meta property="og:title" content="Scroll of Fire — Unsealed Library">
+  <meta property="og:title" content="Scroll of Fire · Unsealed Library">
   <meta property="og:description" content="Read the preserved Scroll of Fire manuscript in an organized, source-linked library.">
   <meta property="og:url" content="https://codexofreality.org/scroll/index.html">
-<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Scroll of Fire — Unsealed Library">
+  <meta name="twitter:title" content="Scroll of Fire · Unsealed Library">
   <meta name="twitter:description" content="Read the preserved Scroll of Fire manuscript in an organized, source-linked library.">
-  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
   <link rel="icon" type="image/png" href="../assets/img/shared/branding/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/shared/branding/favicon.png">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -281,7 +281,7 @@ const homepage = `<!doctype html>
        room's own layer, worn over the one token sheet (codex.css). -->
   <link rel="stylesheet" href="../assets/css/living-moon-theme.css?v=20261119-1">
   <link rel="stylesheet" href="assets/living-look-library.css">
-${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Scroll of Fire — Unsealed Library", "https://codexofreality.org/scroll/index.html"]])}</head>
+${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Scroll of Fire · Unsealed Library", "https://codexofreality.org/scroll/index.html"]])}</head>
 <body class="library-home living-ui">
   <a class="skip-link" href="#main">Skip to library</a>
   ${livingNav("scroll")}
@@ -379,18 +379,18 @@ const reader = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Read a source-linked passage from the preserved Scroll of Fire manuscript.">
   <meta name="theme-color" content="#05070d">
-  <title>Reading the Scroll — Unsealed Library</title>
+  <title>Reading the Scroll · Unsealed Library</title>
   <link rel="canonical" href="https://codexofreality.org/scroll/reader.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Codex of Reality">
-  <meta property="og:title" content="Reading the Scroll — Unsealed Library">
+  <meta property="og:title" content="Reading the Scroll · Unsealed Library">
   <meta property="og:description" content="Read a source-linked passage from the preserved Scroll of Fire manuscript.">
   <meta property="og:url" content="https://codexofreality.org/scroll/reader.html">
-<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Reading the Scroll — Unsealed Library">
+  <meta name="twitter:title" content="Reading the Scroll · Unsealed Library">
   <meta name="twitter:description" content="Read a source-linked passage from the preserved Scroll of Fire manuscript.">
-  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
   <link rel="icon" type="image/png" href="../assets/img/shared/branding/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/shared/branding/favicon.png">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -450,26 +450,28 @@ ${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Unsealed 
 
 
 function toolPage({ file, title, description, bodyClass, current, intro, body, scripts }) {
+  const metaTitle = title.replace(/ — /g, " · ").replace(/—/g, " · ");
+  const metaDesc = description.replace(/ — /g, ", ").replace(/—/g, ", ");
   const tab = (href, label, id) => `<a href="${href}"${current === id ? ' aria-current="page"' : ""}>${label}</a>`;
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="description" content="${escapeHtml(metaDesc)}">
   <meta name="theme-color" content="#05070d">
-  <title>${escapeHtml(title)} — Scroll of Fire Library</title>
+  <title>${escapeHtml(metaTitle)} · Scroll of Fire Library</title>
   <link rel="canonical" href="https://codexofreality.org/scroll/${file}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Codex of Reality">
-  <meta property="og:title" content="${escapeHtml(title)} — Scroll of Fire Library">
-  <meta property="og:description" content="${escapeHtml(description)}">
+  <meta property="og:title" content="${escapeHtml(metaTitle)} · Scroll of Fire Library">
+  <meta property="og:description" content="${escapeHtml(metaDesc)}">
   <meta property="og:url" content="https://codexofreality.org/scroll/${file}">
-<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${escapeHtml(title)} — Scroll of Fire Library">
-  <meta name="twitter:description" content="${escapeHtml(description)}">
-  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg">
+  <meta name="twitter:title" content="${escapeHtml(metaTitle)} · Scroll of Fire Library">
+  <meta name="twitter:description" content="${escapeHtml(metaDesc)}">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
   <link rel="icon" type="image/png" href="../assets/img/shared/branding/favicon.png">
   <link rel="apple-touch-icon" href="../assets/img/shared/branding/favicon.png">
   <link rel="manifest" href="../manifest.webmanifest">
