@@ -899,7 +899,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "514df945e5e6ba16b480b8eca4719124aa01542da0b5334355d1de569af1164e",
+      "sha256": "b27d1c365d8e22d20968b9e77a176871eda9031d50cbd858e97fa3a1ea5cba62",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3911,7 +3911,7 @@
     },
     {
       "path": "docs/assets/js/site.js",
-      "sha256": "83340700bbb4361d148ad3777bc425d62f3ebe4083fc95f1ad5ac63e84ad7d13",
+      "sha256": "4ffcf15a8148cae4e167ccc686a6391ee7d5434f379d48724dd1f40cf380578e",
       "publicUrl": "https://codexofreality.org/assets/js/site.js",
       "status": "operational"
     },
@@ -3965,7 +3965,7 @@
     },
     {
       "path": "docs/assets/js/spark-activities.js",
-      "sha256": "4542627f4dd5629b301ec3adc7f0cd3e5b0a354a443b8f3d32448ec0b78181ce",
+      "sha256": "2edebe5439e66244c8352e8e59f0738d4214ad73e30af94090311f8e130b727b",
       "publicUrl": "https://codexofreality.org/assets/js/spark-activities.js",
       "status": "operational"
     },
@@ -6035,7 +6035,7 @@
     },
     {
       "path": "docs/circle.html",
-      "sha256": "f95845e33a381b80b975a3a6eea7bd34b94af05a6906f2887fc1954626047ba1",
+      "sha256": "b2e9ab2a70c830448f71f417bf0390d271c619052c20c444bde5ed5b13594932",
       "publicUrl": "https://codexofreality.org/circle.html",
       "status": "operational"
     },
@@ -6131,7 +6131,7 @@
     },
     {
       "path": "docs/equinox-passage.html",
-      "sha256": "a69f407395ffe9e1e0e56f4f611aa02acf6824ee073bdf2e06d14ca51cd52c5e",
+      "sha256": "dcd5ff8b5aff1329cf1385aa711c42bfdfefe9481ed1016bf41ea4ac7b39e14c",
       "publicUrl": "https://codexofreality.org/equinox-passage.html",
       "status": "operational"
     },
@@ -6215,7 +6215,7 @@
     },
     {
       "path": "docs/invoke.html",
-      "sha256": "e9a3ce8b6751c000b6c080d91275a5f609cd664f2763bb93dd496c51e77dc223",
+      "sha256": "ff90bda18107c28cd30313ddaada5c899edc71a24d42aea6f6ac72210e13a280",
       "publicUrl": "https://codexofreality.org/invoke.html",
       "status": "operational"
     },
@@ -6251,7 +6251,7 @@
     },
     {
       "path": "docs/micro.html",
-      "sha256": "6f67426695c05daac9f4f32564ba60ddddb6bdf7c63899c65645e69c3a0f9b0b",
+      "sha256": "25b14771c81e49277c124cefb1ba82dae34d89d88b4fdb329e9effa60b0599ee",
       "publicUrl": "https://codexofreality.org/micro.html",
       "status": "operational"
     },
@@ -6317,7 +6317,7 @@
     },
     {
       "path": "docs/scripture/assets/scripture.js",
-      "sha256": "3997bd2637ab151d8691f18a1cbcf21ad7c115b5b13c0a843f0486e58bdcbf89",
+      "sha256": "97859ed1b81de9414aa5af8443395ec665599f08f583073fa996804c002ccad3",
       "publicUrl": "https://codexofreality.org/scripture/assets/scripture.js",
       "status": "partially-reviewed"
     },
@@ -7775,7 +7775,7 @@
     },
     {
       "path": "docs/scroll/assets/search.js",
-      "sha256": "061b9854f712602903218d6c7bd5b10abd6a0f19f51749aad41f2655389825cb",
+      "sha256": "791182e58c63d90d877de4ba6bac8fb7d2da8c64344cdf329e74b1ce1132da2a",
       "publicUrl": "https://codexofreality.org/scroll/assets/search.js",
       "status": "operational"
     },
