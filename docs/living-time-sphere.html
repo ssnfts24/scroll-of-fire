@@ -732,7 +732,7 @@
    <script data-sphere-late data-src="assets/js/sphere-spark-tap.js?v=20261203-1"></script>
    <script data-sphere-late data-src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
    <script data-sphere-late data-src="assets/js/pattern-quests.js?v=20261123-1"></script>
-  <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261206-1"></script>
+  <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261206-2"></script>
    <!-- Live Play (Dec 6, 2026 — Aaron: "have a real life play
         button so it moves around"; "Build the live Play"): the
         stage's live-play cluster — Play/Pause and the three
@@ -743,6 +743,23 @@
         page changes by these two tags and the version bumps on
         the assets this build touches, nothing else. -->
    <script data-sphere-late data-src="assets/js/sphere-live-play.js?v=20261206-1"></script>
+   <!-- The Sphere Symbol Set (Dec 6, 2026 — Aaron approved sheet
+        v3: "That's good. Use those."): the stage's text furniture
+        takes its symbol seats — Play/Pause and the Stepping
+        Stones pop, the Games doors on their light seat, the
+        Hearth, Today, the Selected Year, the Day Page, the Moon
+        medallion's tap, the two road marks, the quest mark, the
+        turning gate, the film mark, and the view tabs' lead
+        marks — with the name flash, the options pop, and the
+        description card of the design paper
+        (sphere-symbols-design-2026-12-06.md). Furniture only,
+        under the R1.7 improvement release: the module lives
+        outside the protected directories and presses the
+        standing controls' own buttons; this page changes by
+        these two tags and the version bumps on the assets this
+        build touches, nothing else. Declared in
+        tests/sphere-symbols.test.js. -->
+   <script data-sphere-late data-src="assets/js/sphere-symbols.js?v=20261206-1"></script>
    <script defer>
      document.addEventListener("DOMContentLoaded", () => {
        const container = document.getElementById("sphere-container");
@@ -767,6 +784,7 @@
    </script>
   <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
   <link data-sphere-late-css data-href="assets/css/sphere-live-play.css?v=20261206-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-symbols.css?v=20261206-1">
   <style id="sphere-page-order">
     /* Sphere page reorganization (Nov 29, 2026) — the doors
        row's own styling. Page CSS only; no instrument stylesheet
