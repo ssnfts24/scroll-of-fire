@@ -313,3 +313,73 @@ export async function mergePurchaseIntoStoredRecord(engine, accountsStore, order
   });
   return { ok: true, accountId, merged: true };
 }
+
+/**
+ * One Ember spend joins the stored record's ledger
+ * (Dec 5, 2026 — the Ember discount road): the server
+ * twin of the engine's own appendEmberSpend, over a
+ * record TEXT instead of a device store. The event is
+ * the ledger's own spend shape, s<day>-<tag>:<amount>,
+ * built and validated exactly as the device door builds
+ * it (day clamped to 0..364, the tag's standing shape,
+ * a whole positive amount). Refusals, all before any
+ * composition: the text does not parse or carries no
+ * passport (spark-record-shape), the seal is damaged
+ * (spark-record-damaged — refused whole, never
+ * repaired), the purse stands in debt (debt), or the
+ * balance cannot cover the spend (shortfall). The same
+ * event already standing counts as appended (already) —
+ * a redelivered settlement never spends twice. The
+ * result is composed canonically and sealed by the
+ * engine's own write door; the caller stores it.
+ */
+export function appendEmberSpendToRecordText(engine, text, { day, tag, amount } = {}) {
+  const { Core, Whole } = engine;
+  const n = Math.floor(Number(amount) || 0);
+  if (!(n >= 1)) return { ok: false, reason: "amount" };
+  const d = Number.isInteger(day) && day >= 0 && day <= 364 ? day : 0;
+  if (typeof tag !== "string" || !/^[a-z0-9]{4,12}$/.test(tag)) {
+    return { ok: false, reason: "tag" };
+  }
+  let rec = null;
+  try {
+    rec = typeof text === "string" && text ? Whole.parse(text, Core) : null;
+  } catch {
+    return { ok: false, reason: "spark-record-shape" };
+  }
+  if (!rec || !rec.passportCode) return { ok: false, reason: "spark-record-shape" };
+  if (rec.sealState === "damaged") return { ok: false, reason: "spark-record-damaged" };
+  const raw = `s${d}-${tag}:${n}`;
+  const balance = Whole.emberBalance(rec.embers);
+  if ((rec.embers || []).includes(raw)) {
+    return { ok: true, already: true, balance, raw, text };
+  }
+  if (balance < 0) return { ok: false, reason: "debt", balance };
+  if (n > balance) return { ok: false, reason: "shortfall", balance };
+  const standing = Whole.withSeal(
+    { ...rec, embers: Whole.unionEmbers(rec.embers, [raw]) }, Core);
+  const next = Whole.emberBalance(standing.embers);
+  return {
+    ok: true, already: false, balance: next, raw,
+    text: Whole.compose(standing, Core), passport: rec.passportCode,
+  };
+}
+
+/**
+ * The stored record's Ember balance, read the one way
+ * (Dec 5, 2026): parse, refuse a damaged seal whole,
+ * and compute the sum from the ledger. Returns
+ * { ok, balance } or a named refusal.
+ */
+export function emberBalanceOfRecordText(engine, text) {
+  const { Core, Whole } = engine;
+  let rec = null;
+  try {
+    rec = typeof text === "string" && text ? Whole.parse(text, Core) : null;
+  } catch {
+    return { ok: false, reason: "spark-record-shape" };
+  }
+  if (!rec || !rec.passportCode) return { ok: false, reason: "spark-record-shape" };
+  if (rec.sealState === "damaged") return { ok: false, reason: "spark-record-damaged" };
+  return { ok: true, balance: Whole.emberBalance(rec.embers), passport: rec.passportCode };
+}

@@ -886,7 +886,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (329 files)",
+      "title": "docs/assets/js (331 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -15002,7 +15002,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (46 files)",
+      "title": "netlify/ (48 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15104,7 +15104,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (381 files)",
+      "title": "tests/ (383 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
