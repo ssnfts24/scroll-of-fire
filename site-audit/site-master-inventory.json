@@ -802,7 +802,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (129 files)",
+      "title": "docs/assets/css (130 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -887,7 +887,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (335 files)",
+      "title": "docs/assets/js (340 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -13412,6 +13412,7 @@
         "about-aaron.html",
         "account.html",
         "aiyanas-world.html",
+        "app.html",
         "card-album.html",
         "circle.html",
         "codex-white-paper.html",
@@ -13421,7 +13422,6 @@
         "garden.html",
         "how-buying-works.html",
         "index.html",
-        "install.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
@@ -13638,7 +13638,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15080,7 +15080,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (41 files)",
+      "title": "scripts/ (42 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15148,7 +15148,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (390 files)",
+      "title": "tests/ (397 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19813,7 +19813,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

@@ -68,6 +68,7 @@
 | Script | Referenced output paths (first 8) |
 | --- | --- |
 | `scripts/apply-living-nav.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html` |
+| `scripts/apply-motion.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/account.html` |
 | `scripts/apply-one-nav.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/aiyanas-world.html` |
 | `scripts/apply-site-mobile.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html` |
 | `scripts/apply-spark-presence.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html`, `docs/companions.html` |
@@ -111,12 +112,12 @@
 | `docs/assets/css/spark-companion.css` | 198 |
 | `docs/assets/css/living-ui.css` | 163 |
 | `docs/scripture/assets/scripture.css` | 102 |
+| `docs/assets/css/animations.css` | 95 |
 | `docs/assets/css/spark-agent-seat.css` | 86 |
 | `docs/assets/css/codex.css` | 77 |
 | `docs/assets/css/navigation.css` | 64 |
 | `docs/assets/css/social-bridge.css` | 58 |
 | `docs/assets/css/living-moon-theme.css` | 47 |
-| `docs/assets/css/animations.css` | 30 |
 | `docs/assets/css/story-layer.css` | 22 |
 | `docs/theory/equations/assets/css/codex.css` | 19 |
 
@@ -127,13 +128,13 @@
 | `docs/assets/js/site.js` | 176 |
 | `docs/assets/js/living-ui.js` | 163 |
 | `docs/scripture/assets/scripture.js` | 102 |
+| `docs/assets/js/motion.js` | 94 |
 | `docs/assets/js/spark-relations.js` | 91 |
 | `docs/assets/js/spark-agent-seat.js` | 86 |
 | `docs/assets/js/spark-3d.js` | 71 |
 | `docs/assets/js/calendar/pattern-calendar-version.js` | 59 |
 | `docs/assets/js/calendar/pattern-calendar-data.js` | 59 |
 | `docs/assets/js/calendar/pattern-calendar-format.js` | 59 |
-| `docs/assets/js/calendar/pattern-calendar-boundary.js` | 59 |
 
 ## Protected systems (do not modify)
 

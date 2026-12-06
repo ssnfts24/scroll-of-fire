@@ -312,7 +312,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `aiyana-dashboard.html` | 1 | 1 | no | no | 1 |
 | `aiyanas-world.html` | 1 | 1 | no | yes | 6 |
 | `alignment-ledger.html` | 1 | 1 | yes | yes | 5 |
-| `app.html` | 1 | 1 | no | yes | 4 |
+| `app.html` | 1 | 1 | no | yes | 5 |
 | `assets/data/downloads-archive.html` | 2 | 2 | no | yes | 1 |
 | `birthday.html` | 1 | 1 | no | no | 1 |
 | `caravan.html` | 1 | 1 | no | no | 1 |
@@ -340,7 +340,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `how-buying-works.html` | 1 | 1 | no | yes | 6 |
 | `hub.html` | 1 | 1 | yes | yes | 50 |
 | `index.html` | 0 | 0 | no | yes | 202 |
-| `install.html` | 1 | 1 | no | yes | 5 |
+| `install.html` | 1 | 1 | no | yes | 4 |
 | `invoke.html` | 1 | 1 | yes | yes | 6 |
 | `lab.html` | 1 | 1 | yes | yes | 9 |
 | `ledger.html` | 1 | 1 | yes | yes | 70 |
