@@ -216,5 +216,9 @@ test("the changed files ride fresh loaders on the page", () => {
   // correction hooks changed sphere-spark.js, so its loader
   // stamp moved to v=20261203-2.
   assert.ok(page.includes("sphere-spark.js?v=20261203-2"), "the Sphere Spark's stamp moved");
-  assert.ok(page.includes("sphere-play.js?v=20261127-1"), "the Play room's stamp moved");
+  // Re-pinned Dec 6, 2026 (Live Play): the games toggle's label
+  // changed in sphere-play.js (Play became Games, so the stage's
+  // Play can be the live Play), so its loader stamp moved to
+  // v=20261206-1 and this pin follows the stamp it names.
+  assert.ok(page.includes("sphere-play.js?v=20261206-1"), "the Play room's stamp moved");
 });

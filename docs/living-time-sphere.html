@@ -206,6 +206,84 @@
       }
     }
   </style>
+  <!-- Load-in completion (Dec 6, 2026 — Aaron, Dec 5: the Sphere
+       "needs to load in highly professional and wonderfully. It's a
+       bit glitch loading in"). The settle choreography above held
+       the document view; the app view — the keeper's own view — was
+       never held, and three stage pieces had no seat until a late
+       stylesheet landed: the portrait stood in-flow at its raw
+       image size, the luxury loader stood in-flow inside the
+       container (it has no CSS anywhere) and its height vanished
+       when the canvas mounted, and the Hearth controls stood
+       in-flow until their sheet arrived. This block gives those
+       pieces their final seats from the first paint — the same
+       values their late sheets carry, so nothing moves when the
+       sheets land — and completes the entrance in BOTH views:
+       until the settled mark, the stage's DOM overlays (the Moon
+       label layer, the Hearth controls) stand invisible in their
+       seats over the portrait; on settle they fade in on a short
+       stagger (Hearth first, labels after) while the portrait
+       crossfades to the whole, settled instrument. Opacity only —
+       no box moves. The failsafe animations guarantee the page
+       can never be trapped: if every script dies, the portrait
+       still lifts and the overlays still appear at 34s. -->
+  <style id="sphere-boot-entrance">
+    .sphere-instrument-shell { position: relative; }
+    #sphere-container { position: relative; }
+    .sphere-portrait {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 1;
+      transition: opacity 600ms ease;
+    }
+    .sphere-portrait.is-live { opacity: 0; }
+    @keyframes sphere-portrait-failsafe { to { opacity: 0; visibility: hidden; } }
+    .sphere-portrait:not(.is-managed) {
+      animation: sphere-portrait-failsafe 1ms linear 34s forwards;
+    }
+    .sphere-luxury-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-align: center;
+      pointer-events: none;
+    }
+    .hearth-centre-controls {
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      z-index: 6;
+      display: flex;
+      gap: 0.45rem;
+      pointer-events: none;
+    }
+    html:not(.sphere-settled) .sphere-moon-labels,
+    html:not(.sphere-settled) .hearth-centre-controls { opacity: 0; }
+    .hearth-centre-controls { transition: opacity 450ms ease 60ms; }
+    .sphere-moon-labels { transition: opacity 450ms ease 210ms; }
+    @keyframes sphere-overlay-failsafe { to { opacity: 1; } }
+    html:not(.sphere-settled) .sphere-moon-labels,
+    html:not(.sphere-settled) .hearth-centre-controls {
+      animation: sphere-overlay-failsafe 1ms linear 34s forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sphere-portrait,
+      .sphere-moon-labels,
+      .hearth-centre-controls { transition: none; }
+    }
+  </style>
 
   <!-- Core engines -->
   <script defer src="assets/js/moons-version.js?v=20260819-b752&r=20260820-b757"></script>
@@ -242,8 +320,15 @@
       // the canonical pipeline and the toolbar is static first-screen HTML;
       // neither has a late dependency (the cursor degrades gracefully
       // without its engine and re-emits when the engine lands).
-      "assets/js/calendar/temporal-coordinate-engine.js?v=20260816-2",
-      "assets/js/calendar/temporal-cursor-controller.js?v=20261117-1",
+      // Load-in fix (Dec 6, 2026): the cursor pair no longer rides this
+      // phase. Even phase one starts only after the first frame plus an
+      // idle queue, so the header stood at "Aligning Living Time…" for
+      // the whole visible load and the cursor's boot reconciliation
+      // landed mid-viewing as a visible day flip. The pair now loads in
+      // its own lane the moment DOMContentLoaded fires (see
+      // loadCursorLane below) — after every defer script has registered
+      // its listeners, before the phased queue begins. The toolbar
+      // bindings stay in this phase, as the repair placed them.
       "assets/js/sphere/living-time-sphere-everyday.js?v=20260819-b731",
       "assets/js/life-atlas/life-atlas-planner-ui.js?v=20260819-b750",
       "assets/js/life-atlas/living-command-window.js?v=20260819-b750"
@@ -275,6 +360,45 @@
     ];
     let scheduled = false;
     let loading = false;
+
+    // Load-in fix (Dec 6, 2026): the cursor lane. The canonical cursor
+    // is the head of the pipeline (cursor → PatternCalendar → canonical
+    // state → projection bus → Sphere), and the page's first screen is
+    // incomplete until it publishes: the app header stands at
+    // "Aligning Living Time…" and the Sphere's boot selection is not
+    // reconciled with Live Today until cursor-ready lands. The lane
+    // loads the engine, then the controller, back to back with no idle
+    // or quiet waits, starting at DOMContentLoaded — the first moment
+    // every defer script has registered its cursor listeners, so the
+    // controller's boot publication reaches the same audience it
+    // reached from the phase queue, only far earlier in page time.
+    const cursorLaneSrcs = [
+      "assets/js/calendar/temporal-coordinate-engine.js?v=20260816-2",
+      "assets/js/calendar/temporal-cursor-controller.js?v=20261117-1"
+    ];
+    let cursorLaneStarted = false;
+    function loadCursorLane() {
+      if (cursorLaneStarted) return;
+      cursorLaneStarted = true;
+      let index = 0;
+      const next = () => {
+        if (index >= cursorLaneSrcs.length) return;
+        const src = cursorLaneSrcs[index++];
+        if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) { next(); return; }
+        const script = document.createElement("script");
+        script.src = src;
+        script.dataset.sofDeferredSrc = src;
+        script.onload = next;
+        script.onerror = next;
+        document.head.appendChild(script);
+      };
+      next();
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadCursorLane, { once: true });
+    } else {
+      loadCursorLane();
+    }
 
     // Sphere page reorganization (Nov 29, 2026): the first-frame
     // gate. Phases two and three wait for the instrument's first
@@ -463,7 +587,7 @@
    <script defer src="assets/js/sphere/living-time-sphere-temporal-legibility.js?v=20260817-1"></script>
   <script defer src="assets/js/sphere/living-time-sphere-temporal-strata.js?v=20261123-details&eq=20261203-1"></script>
   <script defer src="assets/js/sphere-crossings.js?v=20261130-equinox1"></script>
-  <script defer src="assets/js/sphere-layered-years.js?v=20261130-equinox1&pl=20261130-polish&ph=20261201-pinchhandoff"></script>
+  <script defer src="assets/js/sphere-layered-years.js?v=20261130-equinox1&pl=20261130-polish&ph=20261201-pinchhandoff&lp=20261206-1"></script>
    <script defer src="assets/js/sphere/life-atlas-record-sphere-extension.js?v=20260819-b750&r=20260820-b757&u=20260820-b7582-railalign&s=20260820-b7592b-laneswap&f=20260820-b7592c-face&d=20260821-b7592d7-unified"></script>
    <script defer src="assets/js/sphere-hearth-centre.js?v=20261203-4&h=20261130-hearth&pl=20261130-polish&iv=20261203-1"></script>
   <!-- The Equation view (Dec 2, 2026, the mobile pass): a named,
@@ -495,8 +619,8 @@
    <script defer src="assets/js/sphere/living-time-sphere-url-state.js?v=20260815-6"></script>
    <script defer src="assets/js/sphere/living-time-sphere-mount.js?v=20260815-6"></script>
    <script defer src="assets/js/sphere/living-time-sphere-today.js"></script>
-   <script defer src="assets/js/sphere/living-time-sphere-ui.js?v=20260819-b752&r=20260820-b757&a=20260820-b7585v3-auto"></script>
-   <script defer src="assets/js/sphere/living-time-sphere-app-shell.js?v=20261118-b761-fixes&sb=20261130-betterment"></script>
+   <script defer src="assets/js/sphere/living-time-sphere-ui.js?v=20260819-b752&r=20260820-b757&a=20260820-b7585v3-auto&lp=20261206-1"></script>
+   <script defer src="assets/js/sphere/living-time-sphere-app-shell.js?v=20261118-b761-fixes&sb=20261130-betterment&li=20261206-1"></script>
    <script defer src="assets/js/sphere-app-mode.js?v=20261129-stagecolumn"></script>
    <script defer src="assets/js/sphere-discord-activity.js?v=20261204-1"></script>
    <!-- Sphere deepening (overlay only): the Spark companion's
@@ -566,13 +690,13 @@
         It drives the instrument only through the page's own public
         controls and reads only the canonical modules. -->
    <script data-sphere-late data-src="assets/js/sphere-rebuild.js?v=20261130-1-webbatch&sb=20261130-betterment&sv=20261204-1"></script>
-   <script data-sphere-late data-src="assets/js/sphere-armillary.js?v=20261120-2&wb=20261130-webbatch&sb=20261130-betterment&lb=20261130-labeling&sf=20261203-1"></script>
+   <script data-sphere-late data-src="assets/js/sphere-armillary.js?v=20261120-2&wb=20261130-webbatch&sb=20261130-betterment&lb=20261130-labeling&sf=20261206-1"></script>
    <!-- The full-screen pass (Dec 3, 2026 — Aaron: "Those options
         should be like menu buttons… The sphere should almost be
         full screen"): reseats the stage dock's options and the
         dock's doors behind a Menu button in the frame's bottom
         bar, once the rebuild and the armillary shell stand. -->
-   <script data-sphere-late data-src="assets/js/sphere-fullscreen.js?v=20261204-1"></script>
+   <script data-sphere-late data-src="assets/js/sphere-fullscreen.js?v=20261206-1"></script>
    <!-- Orrery Mode (Dec 2, 2026, Aaron's word on the held list):
         a companion layer beside the instrument, in the late set
         with the other rooms. It reads and writes time only
@@ -595,7 +719,17 @@
    <script data-sphere-late data-src="assets/js/sphere-spark-tap.js?v=20261203-1"></script>
    <script data-sphere-late data-src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
    <script data-sphere-late data-src="assets/js/pattern-quests.js?v=20261123-1"></script>
-  <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261127-1"></script>
+  <script data-sphere-late data-src="assets/js/sphere-play.js?v=20261206-1"></script>
+   <!-- Live Play (Dec 6, 2026 — Aaron: "have a real life play
+        button so it moves around"; "Build the live Play"): the
+        stage's live-play cluster — Play/Pause and the three
+        speed steps standing first in the play bar, driving the
+        Temporal Lens's own playback through the one canonical
+        cursor, and the Spark's subtle life in its sheet. The
+        module lives outside the protected directories; this
+        page changes by these two tags and the version bumps on
+        the assets this build touches, nothing else. -->
+   <script data-sphere-late data-src="assets/js/sphere-live-play.js?v=20261206-1"></script>
    <script defer>
      document.addEventListener("DOMContentLoaded", () => {
        const container = document.getElementById("sphere-container");
@@ -619,6 +753,7 @@
      }, { once: true });
    </script>
   <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-live-play.css?v=20261206-1">
   <style id="sphere-page-order">
     /* Sphere page reorganization (Nov 29, 2026) — the doors
        row's own styling. Page CSS only; no instrument stylesheet
@@ -2090,6 +2225,23 @@
           <a href="alignment-ledger.html" class="sphere-btn">Open Alignment Ledger</a>
           <a href="equinox-passage.html"  class="sphere-btn">Open Equinox Passage</a>
         </div>
+      </section>
+
+      <!-- 11. The standing Sphere demo (declared release, Dec 5, 2026:
+           page furniture only, below the instrument; the instrument's
+           markup, scripts, and behaviour are untouched. Declared in
+           the protection test as the Sphere demo seat.) -->
+      <section aria-labelledby="sphereDemoHeading">
+        <h2 id="sphereDemoHeading">The Sphere, in motion</h2>
+        <p>One short film: the Sphere turning, two days chosen, the Hearth at its centre, and a day set down in the calendar.</p>
+        <video controls preload="none" playsinline width="1280" height="800"
+          style="width:100%;height:auto;display:block"
+          poster="assets/media/sphere-demo-poster.webp"
+          src="assets/media/sphere-demo.mp4"
+          aria-label="Video: the Living Time Sphere demo, a short flight through the Sphere">
+          Your browser does not support the video element. The instrument
+          above is the Sphere itself, live on this page.
+        </video>
       </section>
 
     </main>

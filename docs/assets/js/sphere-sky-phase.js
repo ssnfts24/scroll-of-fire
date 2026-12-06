@@ -293,11 +293,21 @@
   function ensureLine() {
     var w = document.querySelector(".sphere-canvas-wrap");
     if (!w || !w.parentElement) return null;
-    if (!lineEl || !lineEl.isConnected || lineEl.previousElementSibling !== w) {
+    // One line, ever (load-in fix, Dec 6, 2026): the frame systems
+    // relocate the canvas wrap and this line during the boot, and
+    // the old seat check then minted a SECOND line element instead
+    // of re-seating the first — two identical Moon lines stacked in
+    // the caption, the page stating the Moon twice on one screen.
+    // Adopt the standing line wherever it currently sits and move
+    // it home; only a page with no line at all mints one.
+    if (!lineEl || !lineEl.isConnected) {
+      lineEl = document.querySelector(".sphere-sky-phase-line");
+    }
+    if (!lineEl) {
       lineEl = document.createElement("p");
       lineEl.className = "sphere-sky-phase-line";
-      w.after(lineEl);
     }
+    if (lineEl.previousElementSibling !== w) w.after(lineEl);
     return lineEl;
   }
 
@@ -312,9 +322,24 @@
     var heading = document.getElementById("sphere-day-desk-heading");
     var section = heading ? heading.closest(".sphere-sidebar-section") : null;
     if (!section) return null;
-    if (!blockEl || !blockEl.isConnected || blockEl.parentElement !== section) {
-      blockEl = document.createElement("div");
-      blockEl.className = "sphere-sky-phase-block";
+    // The same one-element law as the line (Dec 6, 2026): adopt and
+    // re-seat the standing block rather than minting a twin when a
+    // relocation moves its parent.
+    if (!blockEl || !blockEl.isConnected) {
+      blockEl = section.querySelector(".sphere-sky-phase-block");
+      if (blockEl) {
+        blockBodyEl = blockEl.querySelector(".sphere-sky-phase-block-body");
+        blockKey = "";
+      }
+    }
+    if (!blockEl || blockEl.parentElement !== section) {
+      if (!blockEl) {
+        blockEl = document.createElement("div");
+        blockEl.className = "sphere-sky-phase-block";
+      } else {
+        section.appendChild(blockEl);
+        return blockEl;
+      }
       var title = document.createElement("p");
       title.className = "sphere-sky-phase-block-heading";
       title.textContent = "The sky over this day";

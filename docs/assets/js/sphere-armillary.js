@@ -6,8 +6,11 @@
  *
  *  1. The warm portrait's handoff: the portrait still is in the
  *     page from the first paint; this watches the renderer's own
- *     diagnostics and fades the portrait out the moment the live
- *     instrument reports its first rendered frame.
+ *     diagnostics and the page's settled mark, and fades the
+ *     portrait out once the live instrument stands whole beneath
+ *     it (Dec 6, 2026: it first faded at the first rendered frame,
+ *     which exposed the staged assembly the portrait exists to
+ *     cover — see portraitHandoff).
  *  2. The app shell (Aaron, Nov 20, 2026: no endless scrolling):
  *     the page locks to the viewport — top line, the Sphere, one
  *     dock — and everything else moves into the one rooms sheet
@@ -373,24 +376,43 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
   function portraitHandoff() {
     var img = document.querySelector("[data-sphere-portrait]");
     if (!img) return;
+    // Load-in fix (Dec 6, 2026): the handoff waits for the settled
+    // page, not the first frame. The first frame is the instrument's
+    // most partial moment — the core calendar alone, with the
+    // progressive geometry, the labels, and the cursor's boot
+    // reconciliation still to land — and fading the portrait there
+    // exposed the whole assembly (Aaron, Dec 5, 2026: the stage
+    // stood as a brown wash with floating planets while the header
+    // still read "Aligning…"). The portrait now holds until the
+    // page's own settled mark (html.sphere-settled: the reseat
+    // stood, the Moon line written, the legend seated, the cursor
+    // published) AND a real frame stands beneath it, then crossfades
+    // once to the whole instrument. The hard cap and the keeper's
+    // first touch or key still release it, exactly as the settle
+    // watch releases its hold — the page can never wait on the
+    // portrait. is-managed tells the inline boot CSS that this
+    // script owns the portrait (its 34s failsafe stands down).
+    img.classList.add("is-managed");
     var done = false;
     function reveal() {
       if (done) return;
       done = true;
+      window.removeEventListener("pointerdown", reveal, true);
+      window.removeEventListener("keydown", reveal, true);
       img.classList.add("is-live");
       window.setTimeout(function () { img.style.display = "none"; }, PORTRAIT_FADE_MS);
     }
+    window.addEventListener("pointerdown", reveal, true);
+    window.addEventListener("keydown", reveal, true);
     var startedAt = Date.now();
     var timer = window.setInterval(function () {
+      var settled = document.documentElement.classList.contains("sphere-settled");
       var renderer = window.LivingTimeSphereRenderer3d;
       var diag = null;
       try { diag = renderer && renderer.getDiagnostics ? renderer.getDiagnostics() : null; } catch (err) { diag = null; }
-      if (diag && diag.stageState && diag.stageState.firstFrame === "rendered") {
-        window.clearInterval(timer);
-        reveal();
-        return;
-      }
-      if (document.querySelector("#sphere-container svg.living-time-sphere-svg")) {
+      var frameStood = !!(diag && diag.stageState && diag.stageState.firstFrame === "rendered") ||
+        !!document.querySelector("#sphere-container svg.living-time-sphere-svg");
+      if (settled && frameStood) {
         window.clearInterval(timer);
         reveal();
         return;
