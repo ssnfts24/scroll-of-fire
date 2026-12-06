@@ -869,7 +869,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (306 files)",
+      "title": "docs/assets/img (310 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -903,7 +903,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (187 files)",
+      "title": "docs/assets/media (188 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -15002,7 +15002,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (48 files)",
+      "title": "netlify/ (49 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15104,7 +15104,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (387 files)",
+      "title": "tests/ (388 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
