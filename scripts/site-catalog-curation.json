@@ -1226,6 +1226,21 @@
       "featured": false
     },
     {
+      "id": "spatt-about",
+      "title": "SPATT: Spark, Pay at the Table",
+      "description": "SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the founding list a seller raises a hand to. The app itself is fenced until its release; the page carries no download.",
+      "area": "artifacts",
+      "category": "Guide",
+      "resourceType": "page",
+      "status": "live",
+      "path": "spatt/about.html",
+      "related": [
+        "spatt-hosted-shops",
+        "spatt-house-rules"
+      ],
+      "featured": false
+    },
+    {
       "id": "common-hearth",
       "title": "The Common Hearth",
       "description": "The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.",

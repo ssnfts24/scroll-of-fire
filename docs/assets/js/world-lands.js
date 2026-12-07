@@ -564,6 +564,12 @@
   ],
   "flat": [
     {
+      "id": "spatt-about",
+      "title": "SPATT: Spark, Pay at the Table",
+      "path": "spatt/about.html",
+      "reason": "SPATT's own page: the coming-soon word and the founding list, standing beside the directory it speaks for. A record shelf, not story country; flat by design."
+    },
+    {
       "id": "spatt-hosted-shops",
       "title": "Hosted Shops",
       "path": "spatt/index.html",
