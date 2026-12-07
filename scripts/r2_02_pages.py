@@ -59,11 +59,11 @@ def head(title, desc, base, canonical_path, extra=""):
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="https://codexofreality.org/{E(canonical_path)}">
-<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
+<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-scripture-1200x630.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{E(title)}">
 <meta name="twitter:description" content="{E(desc)}">
-<meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">
+<meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-scripture-1200x630.jpg">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" type="image/png" href="{base}../assets/img/shared/branding/favicon.png">
 <link rel="apple-touch-icon" href="{base}../assets/img/shared/branding/favicon.png">

@@ -318,7 +318,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `caravan.html` | 1 | 1 | no | no | 1 |
 | `card-album.html` | 1 | 1 | no | yes | 4 |
 | `circle.html` | 1 | 1 | yes | yes | 7 |
-| `claims-atlas.html` | 1 | 1 | no | yes | 7 |
+| `claims-atlas.html` | 1 | 1 | no | yes | 8 |
 | `codex-atlas.html` | 1 | 1 | yes | yes | 118 |
 | `codex-guide.html` | 1 | 1 | no | yes | 4 |
 | `codex-white-paper.html` | 1 | 1 | no | yes | 8 |
@@ -330,10 +330,10 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `equinox-passage.html` | 1 | 1 | yes | yes | 6 |
 | `ethics.html` | 1 | 1 | yes | yes | 46 |
 | `everything.html` | 1 | 1 | no | yes | 3 |
-| `garden.html` | 1 | 1 | no | yes | 7 |
+| `garden.html` | 1 | 1 | no | yes | 8 |
 | `genesis-5-timeline.html` | 1 | 1 | no | yes | 3 |
 | `genesis-oracle.html` | 1 | 1 | yes | yes | 42 |
-| `glossary.html` | 1 | 1 | yes | yes | 12 |
+| `glossary.html` | 1 | 1 | yes | yes | 13 |
 | `glyphs.html` | 1 | 1 | no | yes | 4 |
 | `guide.html` | 1 | 1 | no | yes | 6 |
 | `hadley/index.html` | — | — | no | no | 0 |
@@ -353,7 +353,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `one-word.html` | 1 | 1 | no | yes | 3 |
 | `pattern-breaker.html` | 2 | — | no | yes | 1 |
 | `pay.html` | 2 | — | no | yes | 1 |
-| `practices.html` | 1 | 1 | no | yes | 8 |
+| `practices.html` | 1 | 1 | no | yes | 9 |
 | `privacy-policy.html` | 1 | 1 | no | yes | 1 |
 | `provenance.html` | 1 | 1 | no | yes | 5 |
 | `read-your-own-day.html` | 1 | 1 | no | yes | 4 |
@@ -470,7 +470,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `scroll/data/shelf-technology.html` | 2 | 2 | no | yes | 1 |
 | `scroll/data/shelf-witness.html` | 2 | 2 | no | yes | 1 |
 | `scroll/editorial.html` | 1 | 1 | yes | yes | 114 |
-| `scroll/index.html` | 1 | 1 | yes | yes | 121 |
+| `scroll/index.html` | 1 | 1 | yes | yes | 122 |
 | `scroll/lexicon.html` | 1 | 1 | yes | yes | 113 |
 | `scroll/reader.html` | 2 | 2 | no | yes | 10 |
 | `scroll/search.html` | 2 | 2 | yes | yes | 113 |

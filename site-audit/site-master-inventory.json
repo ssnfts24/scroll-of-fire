@@ -419,7 +419,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -870,7 +870,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (327 files)",
+      "title": "docs/assets/img (340 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -13712,7 +13712,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 12,
+        "inboundPages": 13,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14558,7 +14558,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14706,7 +14706,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -19491,7 +19491,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 121,
+        "inboundPages": 122,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -20686,17 +20686,22 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "aiyanas-world.html",
+        "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
         "episodes.html",
         "ethics.html",
+        "garden.html",
         "genesis-oracle.html",
+        "glossary.html",
         "hub.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "practices.html",
+        "scroll/index.html",
         "shop.html",
         "start.html",
         "systems/frequencies.html",

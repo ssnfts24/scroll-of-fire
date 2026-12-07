@@ -141,3 +141,49 @@
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding-top: 0.8rem;
 }
+
+/* The Traveller's Map (Front Door build, Dec 6, 2026): the drawn map
+ * stands in the cartoon-scene frame, widened; its key names the lands
+ * in the road's walking order, each opening its own door. */
+.travellers-map {
+  max-width: 980px;
+}
+
+.travellers-map a {
+  display: block;
+}
+
+.map-key {
+  list-style: none;
+  margin: 1.25rem auto 0.5rem;
+  padding: 0;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.55rem 1rem;
+  text-align: left;
+}
+
+.map-key a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(218, 164, 91, 0.28);
+  border-radius: 12px;
+  text-decoration: none;
+}
+
+.map-key-num {
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: #c9a24b;
+  color: #161108;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
