@@ -14,6 +14,17 @@
   <meta property="og:url" content="https://codexofreality.org/spatt/about.html">
   <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/spatt-ad-card-1200x630.png">
   <meta property="og:image:alt" content="SPATT, Spark, Pay at the Table. One payment. No rent. No cut of your sales. Coming soon from the Codex of Reality.">
+  <script>
+    /* The typewriter's clean start, armed here in the head before the
+       body is parsed: when motion is allowed and the typing can run,
+       the typed lines are veiled from the first paint, so no reader
+       sees a line whole and then taken away. Without script, without
+       IntersectionObserver, or under reduced motion, nothing is armed
+       and every line stands whole and still in the HTML. */
+    if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("type-armed");
+    }
+  </script>
   <style>
     body { margin: 0; background: #05070d; color: #e8e2d0; font-family: Georgia, 'Times New Roman', serif; }
     main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
@@ -48,6 +59,20 @@
     .type-line { margin: 0 0 .8rem; font-size: 1.12rem; line-height: 1.5; min-height: 1.5em; }
     .type-line:last-child { margin-bottom: 0; }
     .type-line.is-typing .type-text { border-right: 2px solid #c9a24b; padding-right: 2px; }
+    /* The glowing wave (Aaron, Dec 7, 2026): as a line types, a
+       soft band of warm gold light rides at the typing's head,
+       brightest at the freshest characters and easing away behind
+       them. The tiers are spans the typewriter builds as it goes;
+       a finished line carries none and stands in its normal dress. */
+    .type-wave-1 { color: #f2e5ba; text-shadow: 0 0 7px rgba(201, 162, 75, .38); }
+    .type-wave-2 { color: #f7e9bd; text-shadow: 0 0 9px rgba(219, 182, 94, .55); }
+    .type-wave-3 { color: #fff0c2; text-shadow: 0 0 12px rgba(247, 233, 189, .8); }
+    /* The armed veil: a typed line's words rest on the frame's own
+       ground until its typing begins. The words are visibility-hidden,
+       never display-hidden, so each line's box stands at its full
+       height from the first paint and nothing shifts as it types. */
+    html.type-armed .type-text { visibility: hidden; }
+    html.type-armed .type-line.is-live .type-text { visibility: visible; }
 
     /* The ask. */
     .ask { border: 1px solid #2a2f3a; border-radius: 14px; background: #0d0f14; padding: 1.4rem 1.25rem; margin: 2rem 0 0; }
@@ -78,6 +103,41 @@
     .paper .seal { font-family: 'Courier New', monospace; font-size: .78rem; color: #9a917c; word-break: break-all; }
     .paper .ver { color: #9a917c; font-size: .9rem; }
     .foot { border-top: 1px solid #2a2f3a; margin-top: 3rem; padding-top: 1.5rem; }
+
+    /* The subtle pass (Aaron, Dec 7, 2026): the sky breathes, a quiet
+       presence, sections settle once, seals take light, a star lights
+       on joining. All of it stands down under reduced motion, below. */
+    .starlight { position: relative; overflow: hidden; }
+    .starlight > *:not(.shoot) { position: relative; z-index: 1; }
+    .starlight::before, .starlight::after { content: ""; position: absolute; top: 0; left: 50%; z-index: 0; border-radius: 50%; pointer-events: none; }
+    .starlight::before { width: 2px; height: 2px; color: #f3e7c8; animation: tw 7s ease-in-out infinite alternate;
+      box-shadow: -520px 40px, -430px 150px, -350px 70px, -300px 300px, -260px 470px, -190px 190px, -150px 540px, -90px 90px, -40px 380px, 30px 240px, 80px 560px, 130px 60px, 190px 330px, 240px 140px, 300px 500px, 350px 250px, 420px 90px, 480px 420px, 540px 180px; }
+    .starlight::after { width: 3px; height: 3px; color: #c9a24b; animation: tw 11s ease-in-out infinite alternate-reverse;
+      box-shadow: -470px 220px, -380px 420px, -220px 120px, -120px 330px, -60px 610px, 60px 170px, 150px 450px, 210px 40px, 280px 370px, 390px 300px, 460px 560px, 520px 60px, 110px 640px; }
+    @keyframes tw { from { opacity: .2; } to { opacity: .75; } }
+    .shoot { position: absolute; top: 9%; left: 76%; z-index: 0; width: 84px; height: 2px; border-radius: 2px; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent, #f7e9bd); transform: rotate(-22deg); }
+    .shoot.go { animation: shoot 1.1s ease-out; }
+    @keyframes shoot { 0% { opacity: 0; transform: rotate(-22deg) translateX(36px); } 18% { opacity: .85; } 100% { opacity: 0; transform: rotate(-22deg) translateX(-170px); } }
+    .pmark { display: block; width: 46px; height: 46px; margin: 0 auto 1.1rem; position: relative; }
+    .pm-glow { position: absolute; inset: -9px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,75,.30), transparent 65%); animation: tw 6s ease-in-out infinite alternate; }
+    .pm-ring { position: absolute; inset: 0; border: 1.5px solid #c9a24b; border-radius: 50%; animation: rot 90s linear infinite; }
+    .pm-ring::after { content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: #f7e9bd; box-shadow: 0 0 10px 3px rgba(247,233,189,.55); }
+    @keyframes rot { to { transform: rotate(360deg); } }
+    .rv { opacity: 0; transform: translateY(10px); transition: opacity .9s ease, transform .9s ease; }
+    .rv.on { opacity: 1; transform: none; }
+    .math.rv p { opacity: 0; transform: translateY(6px); transition: opacity .8s ease, transform .8s ease; transition-delay: calc(var(--d, 0) * 130ms); }
+    .math.rv.on p { opacity: 1; transform: none; }
+    .paper .seal { transition: color .5s ease, text-shadow .5s ease; }
+    .paper:hover .seal, .paper:focus-within .seal { color: #dcbc6d; text-shadow: 0 0 14px rgba(201,162,75,.5); }
+    .ask { position: relative; }
+    .jstar { position: absolute; top: 15px; right: 17px; width: 9px; height: 9px; border-radius: 50%; background: #f7e9bd; opacity: .15; transition: opacity 1.2s ease, box-shadow 1.2s ease; }
+    .ask.is-lit .jstar { opacity: 1; box-shadow: 0 0 16px 5px rgba(247,233,189,.5); }
+    @media (prefers-reduced-motion: reduce) {
+      .starlight::before, .starlight::after, .pm-ring, .pm-glow { animation: none; }
+      .shoot { display: none; }
+      .rv, .math.rv p { opacity: 1; transform: none; transition: none; }
+      .jstar, .paper .seal { transition: none; }
+    }
   </style>
   <link rel="stylesheet" href="../assets/css/living-ui.css">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -121,6 +181,8 @@
   <!-- The opening movement: the spotlight treatment folded in (Aaron,
     Dec 7, 2026). No download stands on this page, by the fence law. -->
   <section class="starlight" aria-labelledby="spatt-title">
+    <span class="shoot" aria-hidden="true"></span>
+    <span class="pmark" aria-hidden="true"><span class="pm-glow"></span><span class="pm-ring"></span></span>
     <p class="eyebrow">In the Starlight · For Sellers</p>
     <h1 id="spatt-title">
       <span class="spatt-name">SPATT</span>
@@ -137,6 +199,7 @@
   </section>
 
   <section class="ask" aria-labelledby="ask-first">
+    <span class="jstar" aria-hidden="true"></span>
     <h2 id="ask-first">Raise your hand for the founding circle</h2>
     <p>SPATT opens to a founding circle of sellers first, admitted by name. Leave your name and your email, and yours is one of the hands the door opens to.</p>
     <form class="wl-form" novalidate>
@@ -192,6 +255,7 @@
   <p>A shop tool that takes no rent and no cut has exactly one way to live: the people who use it carry it, once each, at a fair price. That is the whole bargain, stated plain. What is sold is software and setup. The Spark itself is never sold, in SPATT or anywhere.</p>
 
   <section class="ask" aria-labelledby="ask-founders">
+    <span class="jstar" aria-hidden="true"></span>
     <h2 id="ask-founders">Sign up for the founders</h2>
     <p>When SPATT opens, the founding list hears first, at the founding price of $19, before the price rises to $39. Raise your hand now and your name stands in the first circle.</p>
     <form class="wl-form" novalidate>
@@ -263,7 +327,11 @@
     /* The papers shelf stands whole in the HTML, its seals copied from
        the standing register, so this page and the papers room agree. */
 
-    /* The typewriter: presentation over whole lines, stilled with motion. */
+    /* The typewriter: presentation over whole lines, stilled with
+       motion. The head script has already veiled every line (the
+       type-armed class); each line is unveiled in the same breath
+       that empties it, so a line is never seen whole before it
+       types, and the lines still waiting their turn stay veiled. */
     if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       var lines = document.querySelectorAll("[data-type]");
       var frame = document.querySelector(".type-frame");
@@ -274,19 +342,116 @@
           var span = lines[i].querySelector(".type-text");
           if (!span) { typeLine(i + 1); return; }
           var full = span.textContent;
+          lines[i].classList.add("is-live");
           span.textContent = "";
           lines[i].classList.add("is-typing");
           var n = 0;
+          /* The glowing wave, built as the line types: the last
+             three characters brightest, the three before them
+             softer, the four before those faintest, the rest in
+             the line's normal dress. Each character rides the wave
+             as the head passes, then settles behind it; a finished
+             line is restored plain, no tier spans left standing. */
+          var render = function () {
+            var typed = full.slice(0, n);
+            var head = Math.min(3, typed.length);
+            var mid = Math.min(3, typed.length - head);
+            var faint = Math.min(4, typed.length - head - mid);
+            var doneAt = typed.length - head - mid - faint;
+            span.textContent = "";
+            if (doneAt > 0) span.appendChild(document.createTextNode(typed.slice(0, doneAt)));
+            [[faint, "type-wave-1"], [mid, "type-wave-2"], [head, "type-wave-3"]].forEach(function (tier) {
+              var part = typed.slice(doneAt, doneAt + tier[0]);
+              doneAt += tier[0];
+              if (!part) return;
+              var s = document.createElement("span");
+              s.className = tier[1];
+              s.textContent = part;
+              span.appendChild(s);
+            });
+          };
+          /* The pace, eased twice on Aaron's word (Dec 7, 2026):
+             42 ms a character, from 32 ms, itself eased from 24. */
           var timer = setInterval(function () {
             n += 1;
-            span.textContent = full.slice(0, n);
-            if (n >= full.length) { clearInterval(timer); lines[i].classList.remove("is-typing"); typeLine(i + 1); }
-          }, 24);
+            render();
+            if (n >= full.length) { clearInterval(timer); span.textContent = full; lines[i].classList.remove("is-typing"); typeLine(i + 1); }
+          }, 42);
         };
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) { if (e.isIntersecting && !started) { started = true; typeLine(0); io.disconnect(); } });
         }, { threshold: 0.3 });
         io.observe(frame);
+      }
+    }
+
+    /* The subtle pass: sections settle once as they arrive, the
+       honest math's figures count to themselves once, and a shooting
+       star crosses now and then. Every figure stands whole in the
+       HTML for any reader who never runs the motion. */
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && "IntersectionObserver" in window) {
+      var mathBox = document.querySelector(".math");
+      if (mathBox) {
+        /* The lines settle in order: each carries its own delay. */
+        mathBox.querySelectorAll("p").forEach(function (p, pi) { p.style.setProperty("--d", pi); });
+        /* Wrap the figures so they can count, tag by tag so the
+           markup is never touched: a figure's span holds its own
+           standing text, and the words never change. */
+        var figRe = /\$\d[\d,]*(?:\.\d+)?|\d+(?:\.\d+)?(?=\s*(?:percent|cents))/g;
+        mathBox.querySelectorAll("p:not(.small)").forEach(function (p) {
+          p.innerHTML = p.innerHTML.split(/(<[^>]+>)/).map(function (seg) {
+            if (seg.charAt(0) === "<") return seg;
+            return seg.replace(figRe, function (m) {
+              return '<span class="fig" data-v="' + m.replace(/[$,]/g, "") + '" data-p="' + (m.charAt(0) === "$" ? "$" : "") + '">' + m + "</span>";
+            });
+          }).join("");
+        });
+      }
+      var countMath = function () {
+        if (!mathBox) return;
+        mathBox.querySelectorAll(".fig").forEach(function (s, i) {
+          var target = parseFloat(s.getAttribute("data-v")), pre = s.getAttribute("data-p"), t0 = null;
+          setTimeout(function () {
+            var step = function (ts) {
+              if (!t0) t0 = ts;
+              var k = Math.min((ts - t0) / 1650, 1), e = 1 - Math.pow(1 - k, 3);
+              s.textContent = pre + Math.round(target * e).toLocaleString("en-US");
+              if (k < 1) requestAnimationFrame(step);
+              else s.textContent = pre + target.toLocaleString("en-US");
+            };
+            requestAnimationFrame(step);
+          }, i * 90);
+        });
+      };
+      /* Blocks arrive once. One gate only: the top-level sections
+         are the living layer's own staged reveal, so this pass arms
+         only the inner blocks that layer does not claim, and a block
+         too tall to ever meet the threshold is never hidden. */
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("on");
+          if (e.target === mathBox) countMath();
+          rio.unobserve(e.target);
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".proof, main > h2, main > p, .want li, .steps, .math, .paper, .foot").forEach(function (el) {
+        if (el.getBoundingClientRect().height > window.innerHeight * 2.5) return;
+        el.classList.add("rv");
+        rio.observe(el);
+      });
+      /* The shooting star: a rare pass, at no interval a reader
+         can time, and never while the page is hidden. */
+      var shoot = document.querySelector(".shoot");
+      if (shoot) {
+        var again = function () {
+          setTimeout(function () {
+            if (!document.hidden) { shoot.classList.remove("go"); void shoot.offsetWidth; shoot.classList.add("go"); }
+            again();
+          }, 18000 + Math.random() * 26000);
+        };
+        again();
       }
     }
 
@@ -312,6 +477,8 @@
             form.querySelectorAll("input, button, label").forEach(function (el) { el.style.display = "none"; });
             say.className = "wl-say is-joined";
             say.textContent = d.words || "You stand on the founding list.";
+            var card = form.closest(".ask");
+            if (card) card.classList.add("is-lit");
           } else {
             say.className = "wl-say is-error";
             say.textContent = (d && d.words) || "The list did not answer just now. Nothing was stored; try once more in a moment.";
