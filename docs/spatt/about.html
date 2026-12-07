@@ -14,6 +14,17 @@
   <meta property="og:url" content="https://codexofreality.org/spatt/about.html">
   <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/spatt-ad-card-1200x630.png">
   <meta property="og:image:alt" content="SPATT, Spark, Pay at the Table. One payment. No rent. No cut of your sales. Coming soon from the Codex of Reality.">
+  <script>
+    /* The typewriter's clean start, armed here in the head before the
+       body is parsed: when motion is allowed and the typing can run,
+       the typed lines are veiled from the first paint, so no reader
+       sees a line whole and then taken away. Without script, without
+       IntersectionObserver, or under reduced motion, nothing is armed
+       and every line stands whole and still in the HTML. */
+    if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("type-armed");
+    }
+  </script>
   <style>
     body { margin: 0; background: #05070d; color: #e8e2d0; font-family: Georgia, 'Times New Roman', serif; }
     main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
@@ -48,6 +59,12 @@
     .type-line { margin: 0 0 .8rem; font-size: 1.12rem; line-height: 1.5; min-height: 1.5em; }
     .type-line:last-child { margin-bottom: 0; }
     .type-line.is-typing .type-text { border-right: 2px solid #c9a24b; padding-right: 2px; }
+    /* The armed veil: a typed line's words rest on the frame's own
+       ground until its typing begins. The words are visibility-hidden,
+       never display-hidden, so each line's box stands at its full
+       height from the first paint and nothing shifts as it types. */
+    html.type-armed .type-text { visibility: hidden; }
+    html.type-armed .type-line.is-live .type-text { visibility: visible; }
 
     /* The ask. */
     .ask { border: 1px solid #2a2f3a; border-radius: 14px; background: #0d0f14; padding: 1.4rem 1.25rem; margin: 2rem 0 0; }
@@ -302,7 +319,11 @@
     /* The papers shelf stands whole in the HTML, its seals copied from
        the standing register, so this page and the papers room agree. */
 
-    /* The typewriter: presentation over whole lines, stilled with motion. */
+    /* The typewriter: presentation over whole lines, stilled with
+       motion. The head script has already veiled every line (the
+       type-armed class); each line is unveiled in the same breath
+       that empties it, so a line is never seen whole before it
+       types, and the lines still waiting their turn stay veiled. */
     if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
       var lines = document.querySelectorAll("[data-type]");
       var frame = document.querySelector(".type-frame");
@@ -313,6 +334,7 @@
           var span = lines[i].querySelector(".type-text");
           if (!span) { typeLine(i + 1); return; }
           var full = span.textContent;
+          lines[i].classList.add("is-live");
           span.textContent = "";
           lines[i].classList.add("is-typing");
           var n = 0;
