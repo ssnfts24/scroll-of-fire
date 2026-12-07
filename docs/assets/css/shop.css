@@ -1699,6 +1699,14 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
   letter-spacing:.04em;
   color:#fff6dc;
 }
+.spatt-spotlight-subline{
+  max-width:640px;
+  margin:1.1rem auto 0;
+  text-align:center;
+  font-size:clamp(1.02rem,3.8vw,1.18rem);
+  line-height:1.55;
+  color:#dfe4ff;
+}
 .spatt-type-frame{
   position:relative;
   max-width:640px;
