@@ -790,7 +790,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 77,
+   "outTotal": 79,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -18225,6 +18225,64 @@
    ],
    "outTotal": 5,
    "inTotal": 2
+  },
+  "spatt/index.html": {
+   "title": "Hosted Shops · SPATT · Codex of Reality",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 1,
+   "inTotal": 1
+  },
+  "spatt/keeper.html": {
+   "title": "The Gate's Log · Keeper Readout · Codex of Reality",
+   "area": "codex",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [],
+   "outTotal": 1,
+   "inTotal": 0
+  },
+  "spatt/rules.html": {
+   "title": "House Rules for Hosted Shops · Codex of Reality",
+   "area": "artifacts",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/keeper.html",
+     "title": "The Gate's Log · Keeper Readout · Codex of Reality",
+     "area": "codex"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 3
   },
   "start.html": {
    "title": "Start Here · Redirect",

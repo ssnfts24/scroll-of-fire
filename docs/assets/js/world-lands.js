@@ -564,6 +564,18 @@
   ],
   "flat": [
     {
+      "id": "spatt-hosted-shops",
+      "title": "Hosted Shops",
+      "path": "spatt/index.html",
+      "reason": "The hosted shops' directory: a plain list drawn from the gate's store, name, Spark, and one line each. A record shelf, not story country; flat by design."
+    },
+    {
+      "id": "spatt-house-rules",
+      "title": "House Rules for Hosted Shops",
+      "path": "spatt/rules.html",
+      "reason": "The House Rules for Hosted Shops: a document page, read at a market stall. Record, not story country; flat by design."
+    },
+    {
       "id": "codex-guide",
       "title": "The Codex Guide",
       "path": "codex-guide.html",

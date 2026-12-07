@@ -94,6 +94,7 @@ const DOMAIN_RULES = [
     "covenant-caravan.html", "episodes.html", "map.html", "hadley/index.html",
   ].includes(p), "Stories"],
   [p => p === "witness.html", "Community"],
+  [p => p.startsWith("spatt/"), "Products"],
   [p => [
     "shop.html", "downloads.html", "install.html", "app.html", "pay.html", "how-buying-works.html", "common-hearth.html",
     "assets/data/downloads-archive.html",
