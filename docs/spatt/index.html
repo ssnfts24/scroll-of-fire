@@ -67,6 +67,11 @@
 <main id="main">
   <h1>Hosted Shops</h1>
   <p>These shops stand under the Codex of Reality's roof. Each one is published from its seller's own phone, by SPATT (Spark, Pay at the Table), and each page is read at the gate against the <a href="/spatt/rules.html">House Rules for Hosted Shops</a> before it stands. What a seller stands at their own address is their own business; what stands here is kept by the gate.</p>
+  <div id="shopFindBox" hidden>
+    <label for="shopFind">Find a shop</label>
+    <input type="search" id="shopFind" placeholder="A shop's name, its Spark, or its seller" autocomplete="off"
+      style="display:block;width:100%;box-sizing:border-box;margin:.4rem 0 1.2rem;background:#0d0f14;color:#e8e2d0;border:1px solid #2a2f3a;border-radius:8px;padding:.6rem .8rem;font:inherit">
+  </div>
   <div id="shopList"><p class="fine">Reading the gate's directory…</p></div>
   <div class="gate">
     <h2>The gate</h2>
@@ -77,7 +82,19 @@
 <script>
   (function () {
     var box = document.getElementById('shopList');
+    var findBox = document.getElementById('shopFindBox');
+    var findInput = document.getElementById('shopFind');
+    /* The find box wakes on its trigger: when the standing
+       shops pass a screenful (eight), named in the gate's
+       core as FIND_TRIGGER and mirrored here. */
+    var FIND_TRIGGER = 8;
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function card(s) {
+      return '<div class="shop" data-find="' + esc((s.shop + ' ' + (s.spark || '') + ' ' + (s.seller || '') + ' ' + s.name).toLowerCase()) + '"><h3><a href=\'/spatt/' + encodeURIComponent(s.name) + '\'>' + esc(s.shop) + '</a></h3>'
+        + (s.spark ? '<p class="spark">Kept at the table by ' + esc(s.spark) + ', its Shop Spark</p>' : '')
+        + (s.line ? '<p class="line">' + esc(s.line) + '</p>' : '')
+        + '</div>';
+    }
     fetch('/.netlify/functions/spatt-host?action=directory')
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -86,12 +103,29 @@
           box.innerHTML = '<p class="fine">No hosted shop stands yet. The founding circle is gathering; the first shops will stand here as their sellers publish them.</p>';
           return;
         }
-        box.innerHTML = d.shops.map(function (s) {
-          return '<div class="shop"><h3><a href=\'/spatt/' + encodeURIComponent(s.name) + '\'>' + esc(s.shop) + '</a></h3>'
-            + (s.spark ? '<p class="spark">Kept at the table by ' + esc(s.spark) + ', its Shop Spark</p>' : '')
-            + (s.line ? '<p class="line">' + esc(s.line) + '</p>' : '')
-            + '</div>';
+        /* One seller may stand several shops: the directory
+           shows them as one seller's shops where the keeping
+           says so. */
+        var groups = [], byKey = {};
+        d.shops.forEach(function (s) {
+          var key = s.seller || s.shop;
+          if (!byKey[key]) { byKey[key] = { seller: s.seller || '', shops: [] }; groups.push(byKey[key]); }
+          byKey[key].shops.push(s);
+        });
+        box.innerHTML = groups.map(function (g) {
+          var head = (g.seller && (g.shops.length > 1 || g.seller !== g.shops[0].shop))
+            ? '<h2 class="seller-head" data-find="' + esc(g.seller.toLowerCase()) + '">Shops of ' + esc(g.seller) + '</h2>' : '';
+          return head + g.shops.map(card).join('');
         }).join('');
+        if (d.shops.length >= FIND_TRIGGER) {
+          findBox.hidden = false;
+          findInput.addEventListener('input', function () {
+            var q = findInput.value.trim().toLowerCase();
+            box.querySelectorAll('[data-find]').forEach(function (el) {
+              el.style.display = (!q || el.getAttribute('data-find').indexOf(q) >= 0) ? '' : 'none';
+            });
+          });
+        }
       })
       .catch(function () {
         box.innerHTML = '<p class="fine">The directory did not answer just now. The shops themselves stand at their own addresses; try again in a moment.</p>';

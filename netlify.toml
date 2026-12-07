@@ -105,6 +105,11 @@
 # gate's own roads (rules, keeper, index) are reserved names
 # in the name screen, so no shop can claim them either.
 [[redirects]]
+  from = "/spatt/:name/card.svg"
+  to = "/.netlify/functions/spatt-serve?name=:name&view=card"
+  status = 200
+
+[[redirects]]
   from = "/spatt/:name"
   to = "/.netlify/functions/spatt-serve?name=:name"
   status = 200
