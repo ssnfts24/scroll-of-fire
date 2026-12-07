@@ -802,7 +802,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (131 files)",
+      "title": "docs/assets/css (132 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -887,7 +887,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (348 files)",
+      "title": "docs/assets/js (349 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,

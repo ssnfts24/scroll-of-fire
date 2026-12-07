@@ -1,0 +1,120 @@
+/* ── The Oracle Room (Dec 6, 2026) ──────────────────────────
+   The room the Oracle experience stands in: stone walls,
+   a hearthlit Meeting, thresholds between the three places
+   (the Meeting, the Asking, the Reading), a sky opening in
+   the Reading where the chart and the Moon stand, and the
+   Oracle Spark's travelling seat. Gradients only, no
+   images: the stone is light and shadow, nothing fetched. */
+
+/* The day band, when the glue hides it, stays hidden: the
+   experience sheet's display rule otherwise holds the
+   empty band open as a bare pill on the room's ground. */
+.oracle-day-band[hidden]{display:none}
+
+/* The stone of the room: a cool dark wall behind the places. */
+.oracle-main{
+  background:
+    radial-gradient(120% 34rem at 50% -6rem, rgba(240,171,46,.07), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.014) 0 2px, transparent 2px 7px),
+    linear-gradient(180deg, #0a0d15 0%, #07090f 46%, #05070c 100%);
+}
+
+/* Thresholds: each place stands on its own ground, entered
+   across a stepped stone band with a gold hairline. */
+.oracle-meeting, .oracle-spark-panel, .oracle-ceremony{
+  position:relative;
+  border-top:1px solid rgba(201,162,75,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.04), inset 0 14px 22px -18px rgba(0,0,0,.9);
+}
+.oracle-meeting::before, .oracle-spark-panel::before, .oracle-ceremony::before{
+  content:""; position:absolute; left:0; right:0; top:0; height:9px; pointer-events:none;
+  background:
+    linear-gradient(90deg, transparent, rgba(201,162,75,.5), transparent) 0 0/100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 26px, rgba(0,0,0,.16) 26px 52px);
+  border-radius:.9rem .9rem 0 0;
+}
+
+/* The Meeting is hearthlit: a warm pool of light at the
+   company's feet, cooling to stone at the edges. */
+.oracle-meeting{
+  background:
+    radial-gradient(90% 16rem at 30% 0%, rgba(226,112,58,.13), transparent 62%),
+    radial-gradient(70% 13rem at 68% 0%, rgba(240,171,46,.10), transparent 60%),
+    linear-gradient(180deg, rgba(255,255,255,.028), rgba(0,0,0,.10));
+}
+/* The Asking stands cooler, lamplight on slate. */
+.oracle-spark-panel{
+  background:
+    radial-gradient(80% 12rem at 50% 0%, rgba(169,198,232,.06), transparent 62%),
+    linear-gradient(180deg, rgba(255,255,255,.022), rgba(0,0,0,.12));
+}
+/* The Reading opens to the sky at its head. */
+.oracle-ceremony{
+  background:
+    radial-gradient(110% 15rem at 50% -4rem, rgba(38,64,120,.34), rgba(10,17,32,.0) 62%),
+    linear-gradient(180deg, rgba(16,24,44,.35), rgba(0,0,0,.10) 40%);
+}
+
+/* The true faces breathe, quietly, where they stand. */
+@media (prefers-reduced-motion: no-preference){
+  .ox-figure-art svg[data-spark-form], .oracle-room-traveller-face svg{
+    animation:oracle-room-breathe 7s ease-in-out infinite;
+    transform-origin:50% 88%;
+  }
+  @keyframes oracle-room-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.022)}}
+}
+
+/* The travelling seat. */
+.oracle-room-traveller{
+  position:fixed; z-index:70; display:grid; justify-items:center; gap:.18rem;
+  padding:0; margin:0; background:none; border:0; cursor:pointer;
+  transition:left .9s cubic-bezier(.45,.05,.25,1), top .9s cubic-bezier(.45,.05,.25,1), width .9s cubic-bezier(.45,.05,.25,1), opacity .5s ease;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
+}
+.oracle-room-traveller:focus-visible{outline:2px solid rgba(122,243,255,.6); outline-offset:4px; border-radius:1rem}
+.oracle-room-traveller-face{display:block; width:100%}
+.oracle-room-traveller-face svg{width:100%; height:auto; display:block}
+.oracle-room-traveller-name{
+  font-size:.72rem; font-weight:700; letter-spacing:.06em; color:#f3c97a;
+  background:rgba(5,7,13,.82); border:1px solid rgba(201,162,75,.45);
+  padding:.14rem .5rem; border-radius:999px; white-space:nowrap;
+}
+.oracle-room-at-home .oracle-room-traveller-name{display:none}
+.oracle-room-home-covered .ox-figure-art{visibility:hidden}
+@media (prefers-reduced-motion: no-preference){
+  .oracle-room-traveller{opacity:0; transform:translateY(16px)}
+  .oracle-room-traveller.oracle-room-risen{opacity:1; transform:translateY(0)}
+}
+.oracle-room-still{transition:none}
+
+/* The sky opening, inside the Moon's section of the Reading. */
+.oracle-room-sky{
+  margin-top:1rem; padding:1rem .9rem .9rem;
+  border:1px solid rgba(169,198,232,.22); border-radius:50% 50% .9rem .9rem / 2.6rem 2.6rem .9rem .9rem;
+  background:
+    radial-gradient(90% 9rem at 50% 0%, rgba(64,96,160,.28), transparent 65%),
+    linear-gradient(180deg, #0a1120, #060a14);
+  display:grid; gap:.8rem; justify-items:center; text-align:center;
+}
+.oracle-room-sky-title{
+  margin:0; font-size:.74rem; font-weight:800; letter-spacing:.14em;
+  text-transform:uppercase; color:#a9c6e8;
+}
+.oracle-room-moon{margin:0; display:grid; justify-items:center; gap:.35rem}
+.oracle-room-moon figcaption{font-size:.9rem; color:var(--muted,#9aa3ad); max-width:34ch}
+.oracle-room-charts{display:flex; flex-wrap:wrap; gap:1rem; justify-content:center}
+.oracle-room-chart{margin:0; display:grid; justify-items:center; gap:.35rem; max-width:270px}
+.oracle-room-chart figcaption{font-size:.88rem; color:var(--muted,#9aa3ad)}
+.oracle-room-chart figcaption strong{color:#e8e4da}
+.oracle-room-dome{width:150px; height:150px}
+.oracle-room-dome-wind{fill:#a9c6e8; font-size:10px; font-weight:700}
+.oracle-room-dome-label{fill:#e8e4da; font-size:9px; font-weight:700}
+.oracle-room-noground{margin:0; max-width:52ch; font-size:.92rem; color:var(--muted,#9aa3ad)}
+.oracle-room-workings{justify-self:stretch; text-align:left; border-top:1px dashed rgba(169,198,232,.25); padding-top:.6rem}
+.oracle-room-workings summary{cursor:pointer; font-weight:700; color:#a9c6e8}
+.oracle-room-workings ul{margin:.55rem 0 .2rem; padding-left:1.15rem; display:grid; gap:.3rem}
+.oracle-room-workings li{font-size:.9rem}
+@media (max-width:600px){
+  .oracle-room-dome{width:132px; height:132px}
+  .oracle-room-chart{max-width:100%}
+}

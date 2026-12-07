@@ -633,6 +633,120 @@ test("SPARK UPDATE GATE: the experience modules carry no road to a Spark or acco
   assert.equal(storage.getItem(context.GenesisOracleBirthday.LOG_KEY), null);
 });
 
+/* ── the Oracle Room (Dec 6, 2026) ─────────────────────────
+   The room layer: true seed-born faces from fixed seeds,
+   the sky chart from the gazetteer's ground, the rendered
+   Moon, and the Gate proven over the room module too. */
+
+const ROOM_SCRIPTS = [
+  "docs/assets/js/spark-companion.js",
+  "docs/assets/js/spark-birth.js",
+  "docs/assets/js/astronomy/bright-stars.js",
+  "docs/assets/js/astronomy/sky-engine.js",
+  "docs/assets/js/oracle/oracle-room.js"
+];
+
+function makeRoomContext(storage) {
+  const context = { Date, Intl, URL, URLSearchParams, console };
+  context.globalThis = context;
+  context.window = context;
+  context.localStorage = storage || fakeStorage();
+  ROOM_SCRIPTS.forEach((s) => vm.runInNewContext(read(s), context));
+  return context;
+}
+
+test("room: the faces are true seed-born figures, each from its own fixed seed", () => {
+  const context = makeRoomContext();
+  const Room = context.GenesisOracleRoomCore;
+  const Core = context.SparkCompanion;
+  const Birth = context.SparkBirth;
+  assert.deepEqual([...Room.castNames()], ["Kalo", "Nan", "Seor", "Siram", "Galiri", "Raan"],
+    "the sample cast stands in its standing order");
+  assert.equal(Room.oracleSeed(Core), "spark1-12-321-5-oracleroom",
+    "the Oracle Spark's room seed is the fixed seed recorded in the build");
+  assert.equal(Room.castSeed(Core, "Siram"), "spark1-1-1-3-sample3", "Siram stands on the standing sample road");
+  const oracleFace = Room.faceSVG(Room.oracleSeed(Core), Core, Birth);
+  assert.ok(oracleFace && oracleFace.includes("data-spark-form"), "the Oracle Spark wears a true seed-born form, not a glyph");
+  const oracleCompanion = Core.generate(Room.oracleSeed(Core));
+  assert.ok(oracleCompanion && oracleCompanion.name, "the room seed generates a companion");
+  assert.ok(!oracleFace.includes(oracleCompanion.name),
+    "the generated seed-name is never carried on the Oracle Spark's figure: it is the Oracle Spark, and no other name");
+  for (const name of Room.castNames()) {
+    const face = Room.faceSVG(Room.castSeed(Core, name), Core, Birth);
+    assert.ok(face && face.includes("data-spark-form"), `${name} wears a true seed-born form`);
+  }
+  assert.notEqual(Room.faceSVG(Room.castSeed(Core, "Siram"), Core, Birth), oracleFace,
+    "each figure is drawn from its own seed: Siram is not the Oracle Spark");
+});
+
+test("room: the sky chart is drawn from the gazetteer's ground, at the sky layer's own windows", () => {
+  const context = makeRoomContext();
+  const Room = context.GenesisOracleRoomCore;
+  const chart = Room.skyChart(context.CodexSkyEngine, "1991-03-03",
+    { latitude: 47.61, longitude: -122.33, tzOffsetMinutes: -480 });
+  assert.ok(chart, "a resolved ground earns a chart");
+  assert.deepEqual([...chart.evening.filter((b) => !b.faint).map((b) => b.name)], ["Venus", "Jupiter", "Mars"],
+    "the evening chart plots the same evening company the telling names");
+  assert.ok(chart.morning.some((b) => b.name === "Saturn" && !b.faint), "Saturn stands in the morning chart");
+  assert.ok(chart.morning.some((b) => b.isMoon), "the Moon herself is plotted where she stood");
+  assert.ok(chart.morning.some((b) => b.name === "Uranus" && b.faint),
+    "a telescope body is plotted as below the eye's reach, never as seen");
+  assert.ok(chart.evening.every((b) => b.altitude > 0), "nothing below the horizon is plotted");
+  assert.equal(Room.skyChart(context.CodexSkyEngine, "1991-03-03", null), null,
+    "no ground, no chart: the room claims no horizon it was not given");
+});
+
+test("room: the birth Moon is rendered from the engine's own phase", () => {
+  const context = makeRoomContext();
+  const Room = context.GenesisOracleRoomCore;
+  const phase = context.CodexSkyEngine.moonPhase(new Date(Date.UTC(1991, 2, 3, 12, 0)));
+  const geo = Room.moonGeometry(phase);
+  assert.equal(geo.name, "Waning Gibbous");
+  assert.equal(geo.percent, 91);
+  assert.equal(geo.waxing, false);
+  assert.equal(geo.outerSweep, 0, "a waning Moon is lit from the east edge, as the northern sky shows her");
+  assert.ok(geo.rx > 0.8 && geo.rx < 0.84, "the terminator's width is the elongation's own");
+  const disc = Room.moonDiscSVG(phase, 110);
+  assert.ok(disc.includes("<path"), "a gibbous Moon is drawn with her terminator, not a flat circle");
+  assert.ok(disc.includes("Waning Gibbous"), "the disc names the phase it renders");
+});
+
+test("SPARK UPDATE GATE: the room module holds no road to any record, and a Whole Record stands untouched beside its work", () => {
+  const src = read("docs/assets/js/oracle/oracle-room.js");
+  assert.ok(!/localStorage|sessionStorage/.test(src), "the room touches no storage of any kind");
+  assert.ok(!/sof\.spark|SparkWholeRecord|spark-whole-record|passport/i.test(src), "the room names no Spark or account record road");
+  assert.ok(!/removeItem|setItem|getItem/.test(src), "the room reads and writes nothing that is kept");
+  const storage = fakeStorage();
+  storage.setItem("sof.spark.whole.v1", SELOR_WHOLE);
+  const context = makeRoomContext(storage);
+  const Room = context.GenesisOracleRoomCore;
+  /* Every act of the room: all seven faces drawn, the
+     chart computed, the Moon rendered. */
+  Room.faceSVG(Room.oracleSeed(context.SparkCompanion), context.SparkCompanion, context.SparkBirth);
+  for (const name of Room.castNames()) {
+    Room.faceSVG(Room.castSeed(context.SparkCompanion, name), context.SparkCompanion, context.SparkBirth);
+  }
+  Room.skyChart(context.CodexSkyEngine, "1991-03-03", { latitude: 47.61, longitude: -122.33, tzOffsetMinutes: -480 });
+  Room.moonDiscSVG(context.CodexSkyEngine.moonPhase(new Date(Date.UTC(1991, 2, 3, 12, 0))), 110);
+  assert.equal(storage.getItem("sof.spark.whole.v1"), SELOR_WHOLE,
+    "the Whole Record is byte-identical after the room's whole work");
+  assert.deepEqual([...storage._map.keys()], ["sof.spark.whole.v1"], "the room wrote nothing at all");
+});
+
+test("room: the page assembles the room, and Siram's job stands where Siram stands", () => {
+  const html = read("docs/genesis-oracle.html");
+  for (const src of ["spark-birth.js", "oracle/oracle-room.js", "oracle-room.css"]) {
+    assert.ok(html.includes(src), `the page loads ${src}`);
+  }
+  const glue = read("docs/assets/js/oracle/genesis-oracle-experience.js");
+  assert.ok(glue.includes("oracle:ceremony-composed"), "the glue tells the room when a reading stands composed");
+  assert.ok(glue.includes("Its job is to stand with you through the visit"),
+    "Siram's caption states its job where it stands");
+  assert.ok(glue.includes("my job here is the company"), "and its panel states the same job in its own voice");
+  assert.ok(!/—/.test(read("docs/assets/css/oracle-room.css")), "the room's CSS carries no em dash wording");
+  assert.ok(!/—/.test(read("docs/assets/js/oracle/oracle-room.js")), "the room's words carry no em dashes");
+});
+
 /* ── the page wiring ─────────────────────────────────────── */
 
 test("the page assembles the experience: mounts, modules, and no name-asking in the panel", () => {
