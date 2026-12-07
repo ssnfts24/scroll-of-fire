@@ -542,6 +542,12 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "spatt/about.html",
+   "name": "SPATT · Spark, Pay at the Table · Codex of Reality",
+   "about": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation.",
+   "domain": "Products"
+  },
+  {
    "path": "spatt/index.html",
    "name": "Hosted Shops · SPATT · Codex of Reality",
    "about": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rule…",

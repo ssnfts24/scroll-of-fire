@@ -40,7 +40,7 @@ export const NAME_MAX = 40;
    by name stands by his word. */
 export const RESERVED_NAMES = [
   "codex", "codexofreality", "spatt", "scroll-of-fire", "scrolloffire",
-  "official", "admin", "support", "keeper", "gate", "rules", "index",
+  "official", "admin", "support", "keeper", "gate", "rules", "index", "about",
   "paypal", "stripe", "venmo", "cashapp", "cash-app",
   "google", "apple", "amazon", "bank", "irs", "government",
 ];
