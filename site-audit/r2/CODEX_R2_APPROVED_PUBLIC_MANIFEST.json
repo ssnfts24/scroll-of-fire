@@ -388,6 +388,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/oracle-room.css",
+      "sha256": "52719ab13f48fd2aed505edf8c66f3774bdc0574705ecff1e690fa6b4e836ff6",
+      "publicUrl": "https://codexofreality.org/assets/css/oracle-room.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/paths.css",
       "sha256": "f4f749ee5599bfebc29047e3402cc10258c9618ac5555d8f476c042710fa071f",
       "publicUrl": "https://codexofreality.org/assets/css/paths.css",
@@ -917,7 +923,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "c51eb0235d8cddf5cf95828f9e48424e59657f7c783308f84374b1c0f4dac45e",
+      "sha256": "4aa3169b9a49968d35bf828f8e923840327c71f21f795c9e6abfb3803c4c1e45",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3845,7 +3851,7 @@
     },
     {
       "path": "docs/assets/js/oracle/genesis-oracle-experience.js",
-      "sha256": "c963332d4b325f22f3f08975ef9b71d7e4c771126d03b871a8609f190e5b7f4f",
+      "sha256": "2407a40a96a2e13a780f0c9bef70a40eb5d42fbe9799349d116edb8e03f30a21",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/genesis-oracle-experience.js",
       "status": "operational"
     },
@@ -3931,6 +3937,12 @@
       "path": "docs/assets/js/oracle/oracle-readings.js",
       "sha256": "0449daa66a77c9c170e839fe824996eac48f19c2abd195b73609a89ad04b8272",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-readings.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/oracle/oracle-room.js",
+      "sha256": "f1dfb9a5ba17aba00e49a150355692ada8966e31194e268b60cb4e731827b501",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-room.js",
       "status": "operational"
     },
     {
@@ -6407,7 +6419,7 @@
     },
     {
       "path": "docs/genesis-oracle.html",
-      "sha256": "bd3832f188a3416ac1adf66b4ee6dafd22799633e38ab8598a9a0639039acc14",
+      "sha256": "984a11ec751911b50c0a18386d742f1958e90aea6ea7168e2788c9def903ecd9",
       "publicUrl": "https://codexofreality.org/genesis-oracle.html",
       "status": "operational"
     },
