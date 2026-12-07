@@ -292,6 +292,71 @@ test(
 );
 
 test(
+  "the leap Deep Time Day (2028-04-16) stands outside the count on every surface",
+  () => {
+    const { PatternCalendar, SOFTemporalCursor } =
+      loadTemporalStack();
+
+    const instant = noonUtc("2028-04-16");
+
+    const direct =
+      PatternCalendar.fromCivilDate({
+        date: instant,
+        ...RESOLVE_OPTIONS
+      });
+
+    assert.equal(direct.dayOfPatternYear, null);
+    assert.equal(direct.isDayOutOfTime, false);
+    assert.equal(direct.isDeepTimeDay, true);
+
+    const resolved =
+      SOFTemporalCursor.resolvePosition(instant, RESOLVE_OPTIONS);
+
+    assert.ok(resolved);
+    assert.equal(resolved.dayOfPatternYear, null);
+    assert.equal(resolved.isDeepTimeDay, true);
+
+    SOFTemporalCursor.setDate(instant, {
+      source: "surface-agreement-test"
+    });
+
+    const remnant =
+      SOFTemporalCursor.getCoordinate().remnant13Moons;
+
+    assert.equal(remnant.patternDay, null, "no Pattern Day is invented for the Deep Time Day");
+    assert.equal(remnant.moon, null);
+    assert.equal(remnant.moonDay, null);
+    assert.equal(remnant.isDeepTimeDay, true);
+    assert.equal(
+      remnant.patternYear,
+      2027,
+      "the Deep Time Day closes the 2027 cycle; Pattern Day 1 of 2028 stands on April 17"
+    );
+
+    const selection =
+      dayZoom.selectionFromCursor(SOFTemporalCursor);
+
+    assert.equal(selection.patternDay, null);
+    assert.equal(selection.patternYear, 2027);
+
+    const view = dayZoom.buildDayView({
+      selection,
+      records: []
+    });
+
+    assert.equal(view.isOutsideCount, true);
+
+    // And the day after opens the new cycle cleanly, on its own day.
+    const first = PatternCalendar.fromCivilDate({
+      date: noonUtc("2028-04-17"),
+      ...RESOLVE_OPTIONS
+    });
+    assert.equal(first.dayOfPatternYear, 1);
+    assert.equal(first.patternYear, 3);
+  }
+);
+
+test(
   "Today, 13 Moons, and the homepage all load the canonical cursor",
   () => {
     const read = file =>
