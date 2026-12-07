@@ -1109,6 +1109,7 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/about.html",
         "theory.html",
         "witness-world.html",
         "witness.html",
@@ -1123,7 +1124,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c7303d3c4f56",
+      "content_version": "sha256:336337979749",
       "maintenance_status": "active"
     },
     {
@@ -1560,6 +1561,7 @@
         "search.html",
         "shop.html",
         "spark-echo.html",
+        "spatt/about.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -1585,7 +1587,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9d93dc5a19d1",
+      "content_version": "sha256:3811f379664e",
       "maintenance_status": "active"
     },
     {

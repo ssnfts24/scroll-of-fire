@@ -1423,14 +1423,14 @@
      "area": "artifacts"
     },
     {
-     "path": "how-buying-works.html",
-     "title": "How Buying Works · The Stall",
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
     },
     {
-     "path": "your-circle.html",
-     "title": "Your Circle · Codex of Reality",
-     "area": "living-time"
+     "path": "how-buying-works.html",
+     "title": "How Buying Works · The Stall",
+     "area": "artifacts"
     }
    ],
    "in": [
@@ -1450,7 +1450,7 @@
      "area": "artifacts"
     }
    ],
-   "outTotal": 20,
+   "outTotal": 21,
    "inTotal": 3
   },
   "garden.html": {
@@ -2061,6 +2061,11 @@
      "area": "systems"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -2084,11 +2089,6 @@
      "path": "garden.html",
      "title": "The Pattern Garden · the Garden · Remnant Lab",
      "area": "systems"
-    },
-    {
-     "path": "equinox-passage.html",
-     "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
     }
    ],
    "in": [
@@ -2138,7 +2138,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 60,
+   "outTotal": 61,
    "inTotal": 9
   },
   "install.html": {
@@ -18243,6 +18243,16 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
      "path": "spatt/rules.html",
      "title": "House Rules for Hosted Shops · Codex of Reality",
      "area": "artifacts"
@@ -18254,7 +18264,7 @@
     }
    ],
    "outTotal": 3,
-   "inTotal": 3
+   "inTotal": 5
   },
   "spatt/index.html": {
    "title": "Hosted Shops · SPATT · Codex of Reality",

@@ -12,7 +12,7 @@
       "unreachable-from-homepage": 4,
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 2,
-      "not-linked-directly-from-homepage": 16,
+      "not-linked-directly-from-homepage": 15,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -2400,6 +2400,7 @@
         "search.html",
         "shop.html",
         "spark-echo.html",
+        "spatt/about.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -13489,6 +13490,7 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/about.html",
         "theory.html",
         "witness-world.html",
         "witness.html",
@@ -19901,15 +19903,14 @@
         "path": "spatt/about.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
