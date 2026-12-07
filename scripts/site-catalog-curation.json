@@ -1196,6 +1196,22 @@
       "featured": false
     },
     {
+      "id": "the-clear-list",
+      "title": "The Clear List",
+      "description": "Every app, download, and good the Codex of Reality offers, on one page: Spark. Living Day and SPARK! Wake the World free, the Pattern Calendar downloads, the printed goods at the table, the handmade work, the clothing at Fourthwall, and the things coming or held, each with its price in plain words and its road.",
+      "area": "artifacts",
+      "category": "Guide",
+      "resourceType": "page",
+      "status": "live",
+      "path": "list.html",
+      "related": [
+        "shop",
+        "pay-in-person",
+        "spark-living-day-app"
+      ],
+      "featured": false
+    },
+    {
       "id": "common-hearth",
       "title": "The Common Hearth",
       "description": "The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.",
