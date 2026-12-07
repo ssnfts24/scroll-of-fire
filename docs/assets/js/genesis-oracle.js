@@ -36,7 +36,7 @@
     const node = document.getElementById(rootId);
     if (!node) return;
     node.innerHTML = "";
-    rows.forEach(({ label, value }) => {
+    rows.forEach(({ label, value, working }) => {
       const row = document.createElement("div");
       row.className = "kv";
       const key = document.createElement("strong");
@@ -44,6 +44,21 @@
       const val = document.createElement("span");
       val.textContent = value;
       row.append(key, val);
+      /* The workings, one tap under the number (the Oracle
+         Upgrade, Dec 6, 2026): a row that carries its working
+         shows it under a tap, in place: the old Technical
+         View's substance at the number itself, with the
+         all-workings gathering at the reading's foot. */
+      if (working) {
+        const det = document.createElement("details");
+        det.className = "kv-working";
+        const sum = document.createElement("summary");
+        sum.textContent = "Working";
+        const body = document.createElement("p");
+        body.textContent = working;
+        det.append(sum, body);
+        row.appendChild(det);
+      }
       node.appendChild(row);
     });
   }
@@ -530,11 +545,22 @@
       { label: "Moon Key", value: result.coreSignature.moonKey },
       { label: "Day Key", value: result.coreSignature.dayKey },
       { label: "Week Gate", value: result.coreSignature.weekGate },
-      { label: "Tone", value: `${result.coreSignature.tone} · ${result.coreSignature.toneProfile?.name || ""}` },
-      { label: "Resonant Sum", value: String(result.coreSignature.resonantSum) },
+      {
+        label: "Tone",
+        value: `${result.coreSignature.tone} · ${result.coreSignature.toneProfile?.name || ""}`,
+        working: result.patternPosition?.dayOfPatternYear
+          ? `Counted from the Pattern Day: Pattern Day ${result.patternPosition.dayOfPatternYear} gives Tone ${result.coreSignature.tone}, the tone being ((Pattern Day − 1) mod 13) + 1. ${result.methods?.toneResonant?.toneRole || ""}`.trim()
+          : result.methods?.toneResonant?.toneRole || ""
+      },
+      {
+        label: "Resonant Sum",
+        value: String(result.coreSignature.resonantSum),
+        working: result.methods?.toneResonant?.resonantSumRole || ""
+      },
       {
         label: "Tone ↔ Resonant Relationship",
-        value: `${result.methods?.toneResonant?.relationshipState || "—"} (Δ ${result.methods?.toneResonant?.delta ?? "—"})`
+        value: `${result.methods?.toneResonant?.relationshipState || "—"} (Δ ${result.methods?.toneResonant?.delta ?? "—"})`,
+        working: `Tone ${result.coreSignature.tone} against resonant sum ${result.coreSignature.resonantSum}: they stand Δ ${result.methods?.toneResonant?.delta ?? "—"} apart, which the reading calls ${result.methods?.toneResonant?.relationshipState || "—"}.`
       },
       { label: "Element", value: `${result.coreSignature.element.moonElement} × ${result.coreSignature.element.dayElement} (${result.coreSignature.element.relationship})` },
       {
@@ -543,7 +569,11 @@
           ? `${result.birthTimeLayer.gate} (${result.input.birthTime} ${result.birthTimeLayer.timezone})`
           : "unknown (birth time not provided; time-specific interpretation omitted)"
       },
-      { label: "Carrier", value: `${result.coreSignature.carrier.hz} Hz` },
+      {
+        label: "Carrier",
+        value: `${result.coreSignature.carrier.hz} Hz`,
+        working: "Chosen by tone and resonant sum together in the carrier table."
+      },
       { label: "Living Law", value: `${result.coreSignature.livingLaw?.index}. ${result.coreSignature.livingLaw?.name}` },
       { label: "Flame Path", value: `${result.coreSignature.flamePath?.index}. ${result.coreSignature.flamePath?.name}` },
       { label: "Primary Archetype", value: result.coreSignature.primaryArchetype },
@@ -624,14 +654,6 @@
 
     renderList("todayTransit", mirrorRows);
 
-    renderList("developmentPath", [
-      { label: "Tone Function", value: result.coreSignature.toneProfile.function },
-      { label: "Strength", value: result.coreSignature.toneProfile.strength },
-      { label: "Imbalance", value: result.coreSignature.toneProfile.imbalance },
-      { label: "Question", value: result.coreSignature.toneProfile.question },
-      { label: "Grounding", value: result.coreSignature.toneProfile.groundingAction }
-    ]);
-
     const methodSummary = [
       `${result.methods?.toneResonant?.toneRole || "Tone role unavailable."}`,
       `${result.methods?.toneResonant?.resonantSumRole || "Resonant Sum role unavailable."}`,
@@ -700,6 +722,43 @@
     })));
   }
 
+  /* The keeping grows (the Oracle Upgrade, Dec 6, 2026):
+     a kept birth reading accrues its returns inside the
+     keeping itself: how many times the Pattern has come
+     round to its day since the birth, how many of those
+     returns have passed since the reading was kept, and
+     when the next stands, reckoned fresh at the visit by
+     the birthday record, and written nowhere: the keeping
+     is additions-only, and a return is counted, never
+     stored. */
+  function keptReturnLine(entry) {
+    const Birthday = globalThis.GenesisOracleBirthday;
+    const cal = globalThis.PatternCalendar;
+    if (!Birthday || typeof Birthday.countReturns !== "function" || !cal || typeof cal.fromCivilDate !== "function") return null;
+    if (!entry || entry.kind !== "birth" || !entry.civilDate || !entry.patternDay) return null;
+    const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    const today = cal.fromCivilDate({ date: new Date(), timeZone: tzName, boundaryMode: "midnight" });
+    if (!today || !today.civilDate) return null;
+    const life = Birthday.countReturns({
+      calendar: cal, birthCivilISO: entry.civilDate, birthPatternDay: entry.patternDay,
+      timeZone: tzName, todayISO: today.civilDate
+    });
+    if (!life) return null;
+    let line = `Since the birth, the Pattern has come round to this day ${life.behind} ${life.behind === 1 ? "time" : "times"}`;
+    if (entry.at) {
+      const keptISO = entry.at.slice(0, 10);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(keptISO) && keptISO > entry.civilDate && keptISO <= today.civilDate) {
+        const atKeeping = Birthday.countReturns({
+          calendar: cal, birthCivilISO: entry.civilDate, birthPatternDay: entry.patternDay,
+          timeZone: tzName, todayISO: keptISO
+        });
+        if (atKeeping) line += `, ${life.behind - atKeeping.behind} of them since this reading was kept`;
+      }
+    }
+    line += life.nextIsToday ? "; the next return stands today." : `; the next return stands on ${life.nextISO}.`;
+    return line;
+  }
+
   function renderKeptReadings() {
     const host = document.getElementById("keptReadings");
     const recHost = document.getElementById("keptRecurrences");
@@ -734,6 +793,13 @@
         const intent = document.createElement("div");
         intent.textContent = `Intention: "${entry.intention}"`;
         li.appendChild(intent);
+      }
+      const returns = keptReturnLine(entry);
+      if (returns) {
+        const grown = document.createElement("div");
+        grown.className = "kept-returns";
+        grown.textContent = returns;
+        li.appendChild(grown);
       }
       list.appendChild(li);
     });
@@ -789,17 +855,16 @@
     return result;
   }
 
-  function initModes() {
-    $$("[data-mode]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const mode = btn.getAttribute("data-mode");
-        $$("[data-mode]").forEach(other => other.setAttribute("aria-pressed", String(other === btn)));
-        $$("[data-reading-mode]").forEach(panel => {
-          panel.hidden = panel.getAttribute("data-reading-mode") !== mode && mode !== "full";
-        });
-      });
-    });
-  }
+  /* The Reading Modes died in the Oracle Upgrade (Aaron,
+     Dec 6, 2026, 19:40 PST: the panel "needs to be rethought
+     or gone away. It's getting in the way on mobile"). There
+     are no modes: the reading stands as one unfolding column
+     seal and heart first, then the strands; the workings
+     stand one tap under each number and gathered at the
+     reading's foot, the Daily Mirror is a return, and the
+     Development Path is the keeping growing. Kept state or
+     links that named a mode resolve to the one reading:
+     nothing here hides a panel by mode any more. */
 
   function copyReading() {
     if (!lastResult) return;
@@ -925,8 +990,7 @@
       if (mine) openProfileReading(mine);
     });
     document.getElementById("myGenesisMirrorBtn")?.addEventListener("click", () => {
-      document.querySelector('[data-mode="daily"]')?.click();
-      document.querySelector('[data-reading-mode="daily"]')?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("dailyMirrorPanel")?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     document.getElementById("myGenesisManageBtn")?.addEventListener("click", () => {
       document.getElementById("savedRows")?.closest(".panel")?.scrollIntoView({ behavior: "smooth" });
@@ -1304,7 +1368,6 @@
   }
 
   function init() {
-    initModes();
     bindEvents();
     renderKeptReadings();
     checkOriginIsolation();

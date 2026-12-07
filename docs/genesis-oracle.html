@@ -19,8 +19,8 @@
 
   <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
-  <link rel="stylesheet" href="assets/css/genesis-oracle.css?v=20260722-3">
-  <link rel="stylesheet" href="assets/css/genesis-oracle-experience.css?v=20261206-1">
+  <link rel="stylesheet" href="assets/css/genesis-oracle.css?v=20261206-1">
+  <link rel="stylesheet" href="assets/css/genesis-oracle-experience.css?v=20261206-2">
   <link rel="stylesheet" href="assets/css/oracle-room.css?v=20261206-1">
   <link rel="stylesheet" href="assets/css/share-day.css?v=2">
   <script defer src="assets/js/site.js"></script>
@@ -51,9 +51,9 @@
   <script defer src="assets/js/oracle/oracle-sky.js?v=20261206-2"></script>
   <script defer src="assets/js/oracle/oracle-gazetteer.js?v=20261206-2"></script>
   <script defer src="assets/js/oracle/oracle-greeting.js?v=20261206-1"></script>
-  <script defer src="assets/js/oracle/oracle-intake.js?v=20261206-2"></script>
-  <script defer src="assets/js/oracle/oracle-birthday.js?v=20261206-1"></script>
-  <script defer src="assets/js/oracle/oracle-deep.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/oracle-intake.js?v=20261206-3"></script>
+  <script defer src="assets/js/oracle/oracle-birthday.js?v=20261206-2"></script>
+  <script defer src="assets/js/oracle/oracle-deep.js?v=20261206-2"></script>
 
   <script defer src="assets/js/living-codex.js"></script>
   <script defer src="assets/js/codex-witness.js"></script>
@@ -61,8 +61,8 @@
   <script defer src="assets/js/share/remnant-share-image.js?v=20260722-3"></script>
   <script defer src="assets/js/share/remnant-share.js?v=20260722-3"></script>
   <script defer src="assets/js/share-day.js?v=2"></script>
-  <script defer src="assets/js/genesis-oracle.js?v=20261123-1"></script>
-  <script defer src="assets/js/oracle/genesis-oracle-experience.js?v=20261206-2"></script>
+  <script defer src="assets/js/genesis-oracle.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/genesis-oracle-experience.js?v=20261206-3"></script>
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
@@ -76,7 +76,7 @@
   <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
   <script defer src="assets/js/spark-birth.js?v=20261206-1"></script>
-  <script defer src="assets/js/oracle/oracle-room.js?v=20261206-1"></script>
+  <script defer src="assets/js/oracle/oracle-room.js?v=20261206-2"></script>
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Genesis Oracle · Seal of Becoming">
 <meta name="twitter:description" content="Deterministic layered Genesis Oracle readings using one shared Pattern Calendar engine.">
@@ -145,18 +145,6 @@
         Your browser does not support the video element. The same tour is
         written out across this page.
       </video>
-    </section>
-
-    <section class="panel sticky-modes" aria-label="Reading mode controls">
-      <strong>Reading Modes</strong>
-      <p class="muted">Five ways to look at the same reading. Quick Seal is the short version, one paragraph and your seal picture. Full Reading is everything about your birth day. Daily Mirror sets your birth day beside today. Development Path is about growing with your reading over time. Technical View shows the working, every number and where it came from.</p>
-      <div class="actions compact-actions">
-        <button class="btn" type="button" data-mode="quick" aria-pressed="true">Quick Seal</button>
-        <button class="btn" type="button" data-mode="full" aria-pressed="false">Full Reading</button>
-        <button class="btn" type="button" data-mode="daily" aria-pressed="false">Daily Mirror</button>
-        <button class="btn" type="button" data-mode="development" aria-pressed="false">Development Path</button>
-        <button class="btn" type="button" data-mode="technical" aria-pressed="false">Technical View</button>
-      </div>
     </section>
 
     <section class="panel my-genesis-panel" id="myGenesisPanel" aria-label="Your Genesis profile">
@@ -251,9 +239,9 @@
         <p class="status" id="status" role="status" aria-live="polite">Ready.</p>
       </form>
 
-      <section class="panel" aria-label="Quick Seal" data-reading-mode="quick">
+      <section class="panel" aria-label="Quick Seal">
         <h2>Quick Seal</h2>
-        <p class="muted">Your whole birth reading in one short paragraph, with your seal, the picture drawn from your birth day and your name. Start here if you are new.</p>
+        <p class="muted">Your whole birth reading in one short paragraph, with your seal, the picture drawn from your birth day and your name. Start here if you are new: the reading deepens below, strand by strand, and there are no modes to choose between. It is one reading.</p>
         <div class="actions">
           <button class="btn" type="button" data-share-day-open data-share-source-id="oracle-quick-seal">Share Quick Seal</button>
           <button class="btn" type="button" id="keepBirthReading">Keep this reading</button>
@@ -262,7 +250,7 @@
       </section>
     </section>
 
-    <section class="panel" data-reading-mode="full">
+    <section class="panel">
       <h2>Generated Seal Visualization</h2>
       <div class="actions">
         <button class="btn" type="button" data-share-day-open data-share-source-id="oracle-generated-seal">Share Generated Seal</button>
@@ -275,31 +263,45 @@
       </div>
     </section>
 
-    <section class="panel" data-reading-mode="full">
+    <section class="panel">
       <h2>Core Genesis Signature</h2>
       <p class="muted">The facts of your birth day on the Pattern year, in one place. A few words to know: a <strong>Tone</strong> is the day's job, what kind of work the day is for, and every day carries one of 13. A <strong>Carrier</strong> is the day's hum, a frequency the day carries. The rest is dates and counts, shown exactly as the calendar gives them.</p>
       <div id="coreSignature" class="kv-grid"></div>
     </section>
 
-    <section class="panel" data-reading-mode="full">
+    <section class="panel">
       <h2>Moon–Day–Tone Reading</h2>
       <p class="muted">Your birth day read in words: what it gives you, where it can snag, and one practical thing to do with it.</p>
       <div id="moonDayToneReading" class="kv-grid"></div>
     </section>
 
-    <section class="panel" data-reading-mode="full">
+    <section class="panel">
       <h2>Name Signature</h2>
       <p class="muted">Your name counted three ways, letter by letter, and set beside your birth day. The Hebrew count is only ever given for names written in Hebrew letters. For a name in ordinary letters it says so, plainly, instead of pretending.</p>
       <div id="nameSignature" class="kv-grid"></div>
     </section>
 
-    <section class="panel" data-reading-mode="full">
+    <section class="panel">
       <h2>Living Law and Flame Path</h2>
       <p class="muted">Two guides that come with your birth day. The <strong>Living Law</strong> is the day's rule, one line to steer by. The <strong>Flame Path</strong> is the road, where this day points you next. Each is shown at its best, in its shadow, and as a small daily practice.</p>
       <div id="lawFlame" class="kv-grid"></div>
     </section>
 
-    <section class="panel" data-reading-mode="daily">
+    <section class="panel" aria-label="The workings">
+      <h2>The Workings</h2>
+      <p class="muted">Every number in the reading, and where it came from, gathered in one place at the reading's foot: every formula, every version, and a clear line between what is calculated, what is symbolically mapped, and what is reflective reading. The same workings stand one tap under each number in the Core Genesis Signature above.</p>
+      <details>
+        <summary>The workings, all of them</summary>
+        <pre id="methodsSummary" class="mono">Run a reading to view concise method summary.</pre>
+        <details>
+          <summary>Raw methods and derivations</summary>
+          <pre id="methodsRaw" class="mono">Run a reading to view formulas, raw values, and versions.</pre>
+        </details>
+      </details>
+    </section>
+
+
+    <section class="panel" id="dailyMirrorPanel">
       <h2>Daily Mirror</h2>
       <p>The mirror in plain words: your birth day on one side, today on the other, and the two read together. What they share, where they pull against each other, and one grounded thing to do today. Symbolic reflection only, not prediction.</p>
 
@@ -397,25 +399,6 @@
         </div>
       </div>
     </dialog>
-
-    <section class="panel" data-reading-mode="development">
-      <h2>Development Path</h2>
-      <p class="muted">Your birth tone read as a path: what it does well, where it overreaches, the question it keeps asking, and the grounded habit that grows it.</p>
-      <div id="developmentPath" class="kv-grid"></div>
-    </section>
-
-    <section class="panel" data-reading-mode="technical">
-      <h2>Technical / Methods View</h2>
-      <p class="muted">The working, for anyone who wants it: every formula, every version, and a clear line between what is calculated, what is symbolically mapped, and what is reflective reading.</p>
-      <pre id="methodsSummary" class="mono">Run a reading to view concise method summary.</pre>
-      <details>
-        <summary>Raw methods and derivations</summary>
-        <details>
-          <summary>Raw JSON</summary>
-          <pre id="methodsRaw" class="mono">Run a reading to view formulas, raw values, and versions.</pre>
-        </details>
-      </details>
-    </section>
 
     <section class="panel">
       <h2>Saved Profiles</h2>

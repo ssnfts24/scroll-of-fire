@@ -14,6 +14,17 @@
    otherwise, per Aaron's correction of Dec 5, 2026,
    23:10 PST), B6 the Mirror at depth.
 
+   THE ORACLE UPGRADE (Dec 6, 2026) adds, in the reading's
+   own order: the count of your days (after the Moon,
+   before the five factors), the Moon's-people composition
+   and the tone-in-habits sentence inside their seats, the
+   brightest body named in the sky's description movement,
+   "The doing of it" as the reading's end (a fitted
+   practice, the house breath, a watching brief), the
+   return line (the Daily Mirror as a return, reckoned
+   fresh at the visit), and the workings at the foot (the
+   old Technical View as one gathering of trace rows).
+
    THE METHOD (Part B, §B0): a telling sentence is one
    that could only be said of this keeper. Every sentence
    here traces to a named value handed in on the profile,
@@ -73,6 +84,15 @@
                       resonance: { class, reasons: [],
                                    exactMatches: [] },
                       gatheredSeal, hebrew }
+       life:     { birthISO, todayISO, ageYears, daysLived,
+                   behind, nextISO, nextInDays, nextIsToday,
+                   digitChain: [n, ...] }
+                          // the life count (the Oracle
+                          // Upgrade, Dec 6, 2026): civil days
+                          // lived and Genesis returns,
+                          // counted by the birthday record;
+                          // absent, the count, return and
+                          // workings strands narrow honestly
      }
    opts = {
      sky:        a GenesisOracleSky.birthSky result | null
@@ -138,6 +158,26 @@
 
   function present(v) { return v !== null && v !== undefined && v !== ""; }
   function pushIf(lines, cond, line) { if (cond && line) lines.push(line); }
+
+  /* Cardinal numbers in words, for the counts the upgrade
+     speaks aloud ("thirty-eight times", "ninety-four days
+     off"). Covers 0 to 999; past that the digits stand. */
+  var CARD_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+  var CARD_TENS = { 20: "twenty", 30: "thirty", 40: "forty", 50: "fifty", 60: "sixty", 70: "seventy", 80: "eighty", 90: "ninety" };
+  function numberWords(n) {
+    n = Number(n);
+    if (!Number.isFinite(n) || n < 0 || n > 999 || Math.trunc(n) !== n) return null;
+    if (n < 20) return CARD_ONES[n];
+    if (n < 100) {
+      var t = Math.floor(n / 10) * 10, r = n % 10;
+      return CARD_TENS[t] + (r ? "-" + CARD_ONES[r] : "");
+    }
+    var h = Math.floor(n / 100), rest = n % 100;
+    return CARD_ONES[h] + " hundred" + (rest ? " " + numberWords(rest) : "");
+  }
+  function countWords(n) { var w = numberWords(n); return w != null ? w : String(n); }
+  function capWords(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+  function withCommas(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 
   /* The tone read against the resonant sum: the engine's
      own classes (design §B3): delta 0 convergent,
@@ -208,13 +248,67 @@
     if (pos.archetype && pos.archetype.name && moon.essence) {
       lines.push("The day archetype, " + pos.archetype.name + ", is now spoken against the Moon's essence, " + moon.essence + ": two standing table entries set side by side, and their standing together is composition, named as such. No third thing is invented to join them.");
     }
+    if (moon.element && moon.essence && MOON_PEOPLE[moon.element]) {
+      lines.push("The Codex reads the people of a " + moon.element + " Moon as " + MOON_PEOPLE[moon.element] + " Their essence, in the table's words, is " + moon.essence + ".");
+    }
     if (sky && (sky.description.length || sky.reading.length)) {
       lines.push(sky.labelDescription);
       sky.description.forEach(function (l) { lines.push(l); });
+      var bodies = [].concat(sky.evening || [], sky.morning || [], sky.night || []);
+      var brightest = null;
+      bodies.forEach(function (b) {
+        if (b && typeof b.brightness === "number" && (!brightest || b.brightness < brightest.brightness)) brightest = b;
+      });
+      if (brightest) lines.push("The brightest of them was " + brightest.name + (brightest.placeWords ? ", " + brightest.placeWords : "") + ".");
       if (sky.reading.length) {
         lines.push(sky.labelReading);
         sky.reading.forEach(function (l) { lines.push(l); });
       }
+    }
+    return lines;
+  }
+
+  /* The Moon's people, one composition per element the
+     tables carry (the Oracle Upgrade, Dec 6, 2026). Each is
+     the Codex's reading of the element, spoken as the
+     Codex's reading inside the sentence itself, and the
+     Moon's own essence is woven in by quotation beside it.
+     Composition, named as composition. */
+  var MOON_PEOPLE = {
+    Water: "those who feel a room before they measure it: their knowing comes up through the feeling first, the way a river knows its banks before it knows its course.",
+    Fire: "those in whom things begin: the spark catches in them first, and their knowing comes as ignition, a thing suddenly alight that was only waiting.",
+    Earth: "those who build and keep: their knowing comes through the hands and through what lasts, and a thing is not true to them until it stands.",
+    Air: "those who carry word and signal: their knowing comes as a pattern heard across distance, and they are the first to notice when the message changes.",
+    Aether: "those who speak things into order: their knowing comes as the word that gathers the rest, the vow and the naming, and they hear the whole chord where others hear single notes."
+  };
+
+  /* ── The count of your days (the Oracle Upgrade) ────────
+     A life counted two honest ways: civil days lived, and
+     returns of the birth day around the ring. The counts
+     arrive on profile.life, counted by the birthday record
+     (Pattern years for the returns, civil arithmetic for
+     the days); a count that was not handed in is not
+     spoken. */
+  function layerCount(p) {
+    var life = p.life || null;
+    if (!life || life.daysLived == null) return null;
+    var lines = [];
+    var first = "You have lived " + withCommas(life.daysLived) + " days.";
+    if (life.ageYears != null) first += " Counted in full years, that is " + life.ageYears + " " + (Number(life.ageYears) === 1 ? "year" : "years") + " of them.";
+    lines.push(first);
+    if (life.behind != null) {
+      var second;
+      if (Number(life.behind) === 0) {
+        second = "The Pattern has not yet come round to your day since your birth.";
+      } else {
+        second = capWords(countWords(life.behind)) + " times the Pattern has come round to your day since your birth: " + countWords(life.behind) + " Moon " + (Number(life.behind) === 1 ? "birthday stands" : "birthdays stand") + " behind you.";
+      }
+      if (life.nextISO) {
+        var nextNum = life.nextIsToday ? Number(life.behind) : Number(life.behind) + 1;
+        if (life.nextIsToday) second += " The next stands today: today is your " + ordinal(nextNum) + " Moon birthday.";
+        else second += " The " + ordinal(nextNum) + " stands " + countWords(life.nextInDays) + " days off, on " + longForm(life.nextISO) + ".";
+      }
+      lines.push(second);
     }
     return lines;
   }
@@ -231,6 +325,13 @@
         if (tone.strength) s += "Its strength is " + tone.strength + ". ";
         if (tone.imbalance) s += "Its imbalance, the one its profile warns of by name, is " + tone.imbalance + ".";
         lines.push(s.trim());
+      }
+      if (tone.strength && tone.imbalance) {
+        lines.push("In a person's habits, this tone sounds like " + tone.strength + " turned up well, and " + tone.imbalance + " when it is turned up too far.");
+      } else if (tone.strength) {
+        lines.push("In a person's habits, this tone sounds like " + tone.strength + " turned up well.");
+      } else if (tone.imbalance) {
+        lines.push("In a person's habits, this tone sounds like " + tone.imbalance + " when it is turned up too far.");
       }
       if (tone.question) lines.push("Its question, which it will ask you in every Mirror from now on, is this: " + tone.question);
       if (tone.grounding) lines.push("And its grounding practice is " + tone.grounding + ".");
@@ -501,6 +602,100 @@
     return lines;
   }
 
+  /* ── The doing of it (the Oracle Upgrade) ───────────────
+     The reading's end is an action, fitted to the keeper's
+     own numbers: the tone's grounding practice first, with
+     its question; the house's standing breath once, at the
+     close; and a watching brief for the next Genesis Day.
+     A practice no table gave is not invented: its absence
+     is spoken, and the breath and the brief still stand. */
+  function layerDoing(p, opts) {
+    var lines = [];
+    var tone = p.tone || {};
+    var practice = null;
+    if (tone.grounding) practice = tone.grounding;
+    else if (p.flamePath && p.flamePath.practice) practice = p.flamePath.practice;
+    if (practice) {
+      var line = "Your practice, fitted to your own numbers: " + practice + ".";
+      if (tone.grounding && tone.question) line += " The question it carries: " + tone.question;
+      lines.push(line);
+    } else {
+      lines.push("No practice stands fitted to these numbers, and none is invented for them: the breath and the watching brief are the doing of it.");
+    }
+    lines.push("And the house's standing breath, offered once, at the close: inhale 4, hold 2, exhale 6, return.");
+    var life = p.life || null;
+    var genesis = opts.genesis || null;
+    if (genesis && genesis.isToday) {
+      lines.push("The watching brief is today itself: today is your Genesis Day. Set today beside your birth day, the way the Mirror does, and keep one line of what you find.");
+    } else if (life && life.nextISO) {
+      var num = life.nextIsToday ? Number(life.behind) : (life.behind != null ? Number(life.behind) + 1 : null);
+      lines.push("Watch for " + longForm(life.nextISO) + (num != null ? ", your " + ordinal(num) + " Moon birthday" : "") + ". When it comes, set that day beside the day you stand in, the way the Mirror does, and keep one line of what you find.");
+    } else if (genesis && genesis.civilISO) {
+      lines.push("Watch for " + longForm(genesis.civilISO) + ", your Genesis Day. When it comes, set that day beside the day you stand in, the way the Mirror does, and keep one line of what you find.");
+    } else {
+      lines.push("No watching brief stands: no Genesis Day could be counted for this birth, so none is promised. The practice and the breath are the doing of it.");
+    }
+    return lines;
+  }
+
+  /* ── The return line (the Oracle Upgrade) ───────────────
+     The Daily Mirror as a return, not a mode: one living
+     line at the reading's end, reckoned fresh at the visit
+     from today's facts and the life count. */
+  function layerReturn(p, opts) {
+    var today = opts.today, cmp = opts.comparison, life = p.life || null;
+    if (!today || !cmp || !present(today.patternDay) || !present(cmp.forward) || !present(cmp.back)) return null;
+    var line = "Today, " + (today.civilLong || "this day") + ", stands at Pattern Day " + today.patternDay;
+    if (present(today.moon)) line += ", Moon " + today.moon + (today.moonName ? " " + today.moonName : "") + ", day " + today.moonDay;
+    line += ": " + cmp.forward + " days forward of your day around the ring, " + cmp.back + " days short of it coming home.";
+    if (life && life.behind != null) {
+      line += " Since your birth the Pattern has come round to your day " + countWords(life.behind) + (Number(life.behind) === 1 ? " time" : " times");
+      if (life.nextISO) {
+        var num = life.nextIsToday ? Number(life.behind) : Number(life.behind) + 1;
+        line += "; the " + ordinal(num) + " return stands " + (life.nextIsToday ? "today." : "on " + longForm(life.nextISO) + ".");
+      } else line += ".";
+    }
+    return [line];
+  }
+
+  /* ── The workings (the Oracle Upgrade) ──────────────────
+     The old Technical View, at its natural place: one
+     gathering at the reading's foot, a trace row for every
+     strand that was spoken, in the strand's own order, so
+     every telling sentence can be followed back to the
+     value and the table it came from. */
+  function layerWorkings(p, opts) {
+    var pos = p.position || {};
+    var lines = [];
+    if (present(pos.patternDay) && pos.civilLong) {
+      lines.push("Your Pattern Day: counted from your civil date by the Pattern Calendar: " + pos.civilLong + " stands at Pattern Day " + pos.patternDay + ".");
+    }
+    if (p.tone && present(p.tone.num) && present(pos.patternDay)) {
+      lines.push("Your tone is counted from your Pattern Day: " + pos.patternDay + " gives Tone " + p.tone.num + ".");
+    }
+    if (p.life && p.life.digitChain && p.life.digitChain.length && present(p.resonantSum)) {
+      var chain = p.life.digitChain;
+      lines.push("Your resonant sum: your birth date's digits sum to " + chain[0] + (chain.length > 1 ? ", gathered to " + chain.slice(1).join(", gathered to ") : "") + ", and " + p.resonantSum + " is what stands.");
+    }
+    if (p.carrier && present(p.carrier.hz)) {
+      var cred = present(p.carrier.reduction) ? Number(p.carrier.reduction) : digitReduce(p.carrier.hz);
+      lines.push("Your carrier: chosen by tone and resonant sum together in the carrier table: " + p.carrier.hz + " hertz" + (cred != null ? ", reducing to " + cred : "") + ".");
+    }
+    if (p.life && p.life.daysLived != null && p.life.birthISO && p.life.todayISO) {
+      lines.push("Your days lived: counted day by day on the civil calendar from " + longForm(p.life.birthISO) + " to " + longForm(p.life.todayISO) + ": " + withCommas(p.life.daysLived) + " days" + (p.life.ageYears != null ? ", " + p.life.ageYears + " full years" : "") + ".");
+    }
+    if (p.life && p.life.behind != null) {
+      lines.push("Your Moon birthdays: counted by Pattern years, each Pattern year holding your day exactly once: " + p.life.behind + " stand behind" + (p.life.nextISO ? ", and the next is found by the calendar's own walk, standing on " + longForm(p.life.nextISO) : "") + ".");
+    }
+    if (p.tone && p.tone.grounding && present(p.tone.num)) {
+      lines.push("Your practice: the tone profile's own grounding line for Tone " + p.tone.num + ".");
+    }
+    if (opts.sky) {
+      lines.push("Your sky: computed by the estate's sky engine for " + (opts.sky.dateISO ? longForm(opts.sky.dateISO) : "the birth date") + (opts.skyPlace ? ", from the ground the asking resolved" : ", with no horizon, no ground having been given") + ".");
+    }
+    return lines;
+  }
+
   /* ── compose ─────────────────────────────────────────── */
   function compose(profile, opts) {
     profile = profile || {};
@@ -521,6 +716,7 @@
 
     add("day", "First, the day itself", layerDay(p));
     add("moon", "Your Moon", layerMoon(p, opts.sky || null));
+    add("count", "The count of your days", layerCount(p));
     add("energy", "Energy", seatEnergy(p, rel));
     add("information", "Information", seatInformation(p));
     add("intention", "Intention", seatIntention(p));
@@ -535,6 +731,9 @@
     add("signature", "The signature, whole, and your Seal", layerSignature(p, rel));
     add("name", "Your name", layerName(p));
     add("mirror", "The Mirror: your birth, against today", layerMirror(p, opts));
+    add("doing", "The doing of it", layerDoing(p, opts));
+    add("return", "Today, beside your day", layerReturn(p, opts));
+    add("workings", "The workings", layerWorkings(p, opts));
 
     var text = sections.map(function (s) {
       return s.title + "\n" + s.lines.join(" ");

@@ -30,6 +30,20 @@
    read without a horizon. The place as typed is always
    kept beside whatever the gazetteer found, so nothing
    the visitor said is silently replaced.
+
+   THE SENTENCE-WISE ASKING (the Oracle Upgrade, Dec 6,
+   2026): the asking reads a whole sentence, not only a
+   bare date. "I was born march 9th 1988" reads as March 9,
+   1988; a place and an hour riding in the same sentence
+   are lifted out as givens and carried to the read-back,
+   and the beats they answer are not asked again. A date
+   whose shape is complete but whose day does not exist
+   is refused WITH its reason, and the nearest real days
+   are offered. A day given with no year is not refused:
+   the year is asked as its own small beat. A slash date
+   that reads two ways is read the American way, month
+   first, and the read-back names the other reading aloud,
+   so the keeper's ear can catch it.
    ════════════════════════════════════════════════════════════ */
 (function (global) {
   "use strict";
@@ -37,6 +51,7 @@
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var MONTH_LOOKUP = {};
   MONTHS.forEach(function (m, i) { MONTH_LOOKUP[m.toLowerCase()] = i + 1; MONTH_LOOKUP[m.slice(0, 3).toLowerCase()] = i + 1; });
+  MONTH_LOOKUP.sept = 9; // "Sept" is how September is most often shortened in speech
   var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
   var ONES = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19 };
@@ -110,6 +125,13 @@
     // Slashes: 3/3/91 or 3/3/1991 (month first, as typed in the US)
     m = /^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/.exec(t);
     if (m) return makeDate(expandYear(Number(m[3])), Number(m[1]), Number(m[2]));
+    // Year first, month named: "1988 March 9", "1988, March the 9th"
+    m = /^(\d{4})\s*,?\s+([A-Za-z]+)\.?\s+(?:the\s+)?(\d{1,2}(?:st|nd|rd|th)?|[A-Za-z-]+)$/.exec(t);
+    if (m && MONTH_LOOKUP[m[2].toLowerCase()]) {
+      var yfDay = /^\d/.test(m[3]) ? Number(m[3].replace(/\D/g, "")) : wordsToNumber(m[3]);
+      if (yfDay == null) return null;
+      return makeDate(Number(m[1]), MONTH_LOOKUP[m[2].toLowerCase()], yfDay);
+    }
     // Month name, numeric or ordinal day, numeric or spoken year:
     // "March 3, 1991", "March 3rd, 1991", "March the third, nineteen ninety-one"
     m = /^([A-Za-z]+)\.?\s+(?:the\s+)?(\d{1,2}(?:st|nd|rd|th)?|[A-Za-z-]+)(?:\s*,?\s+(.+))?$/.exec(t);
@@ -132,6 +154,159 @@
       return makeDate(year2, month2, day2);
     }
     return null;
+  }
+
+  /* diagnoseDate(text) → { month, day, year, daysInMonth,
+     nearest: [iso, iso] } | null. Fires only when a date's
+     shape is complete, month, day and year all standing,
+     and the day does not exist in that month (February 30).
+     The nearest real days are the month's own last day and
+     the day the count rolls to in the month after, so the
+     refusal can offer them by name. The pinned contract
+     stands: parseBirthDate still returns null for the same
+     text; this only explains why. */
+  function diagnoseDate(text) {
+    var t = String(text || "").trim();
+    if (!t) return null;
+    var month = null, day = null, year = null, m;
+    m = /\b([A-Za-z]+)\.?\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s*,?\s+(\d{4})\b/.exec(t);
+    if (m && MONTH_LOOKUP[m[1].toLowerCase()]) { month = MONTH_LOOKUP[m[1].toLowerCase()]; day = Number(m[2]); year = Number(m[3]); }
+    if (month == null) {
+      m = /\b(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([A-Za-z]+)\.?\s*,?\s+(\d{4})\b/.exec(t);
+      if (m && MONTH_LOOKUP[m[2].toLowerCase()]) { month = MONTH_LOOKUP[m[2].toLowerCase()]; day = Number(m[1]); year = Number(m[3]); }
+    }
+    if (month == null) {
+      m = /\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/.exec(t);
+      if (m) { month = Number(m[1]); day = Number(m[2]); year = Number(m[3]); }
+    }
+    if (month == null) {
+      m = /\b(\d{4})-(\d{1,2})-(\d{1,2})\b/.exec(t);
+      if (m) { year = Number(m[1]); month = Number(m[2]); day = Number(m[3]); }
+    }
+    if (month == null || month < 1 || month > 12 || !(year >= 100 && year <= 9999) || !(day >= 1)) return null;
+    var dim = daysInMonth(year, month);
+    if (day <= dim) return null;
+    var clamp = makeDate(year, month, dim);
+    var rollIso = new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10);
+    return { month: month, day: day, year: year, daysInMonth: dim, nearest: [clamp.iso, rollIso] };
+  }
+
+  /* extractAsking(text): the sentence scanner. A birth
+     sentence is read whole: the day wherever it stands in
+     the sentence, and the place and the hour, when they
+     ride along, lifted out as givens. Returns {
+       date: {year, month, day, iso} | null,
+       partial: { month, day } | null,
+       impossible: diagnoseDate result | null,
+       placeText: string | null,
+       timeText: string | null,
+       time: parsed hour | null,
+       ambiguous: boolean, alternative: iso | null } */
+  function extractAsking(text) {
+    var t = String(text || "").trim();
+    var out = { date: null, partial: null, impossible: null, placeText: null, timeText: null, time: null, ambiguous: false, alternative: null };
+    if (!t) return out;
+    var dateSpan = null, timeSpan = null;
+
+    // Slash dates first, anywhere in the sentence: ambiguity
+    // lives here, and the whole-string shortcut below would
+    // swallow the flag (the bare parser reads a slash date
+    // the same US way, but it cannot name the other reading).
+    var sm = /\b(\d{1,2})\/(\d{1,2})\/(\d{2,4})\b/.exec(t);
+    if (sm) {
+      var sy = expandYear(Number(sm[3]));
+      var first = makeDate(sy, Number(sm[1]), Number(sm[2]));
+      if (first) {
+        out.date = first;
+        dateSpan = [sm.index, sm.index + sm[0].length];
+        var swapped = makeDate(sy, Number(sm[2]), Number(sm[1]));
+        if (swapped && swapped.iso !== first.iso) { out.ambiguous = true; out.alternative = swapped.iso; }
+      }
+    }
+    // The whole string next, exactly as the standing parser reads it.
+    if (!out.date) {
+      var whole = parseBirthDate(t);
+      if (whole) { out.date = whole; dateSpan = [0, t.length]; }
+    }
+    // ISO anywhere in the sentence.
+    if (!out.date) {
+      var im = /\b(\d{4})-(\d{1,2})-(\d{1,2})\b/.exec(t);
+      if (im) {
+        var isoDate = makeDate(Number(im[1]), Number(im[2]), Number(im[3]));
+        if (isoDate) { out.date = isoDate; dateSpan = [im.index, im.index + im[0].length]; }
+      }
+    }
+    // Month-name dates: token windows around a month word,
+    // longest reading wins ("I was born march 9th 1988").
+    if (!out.date) {
+      var tokens = t.split(/\s+/);
+      var offsets = [], pos = 0;
+      tokens.forEach(function (tok) { var at = t.indexOf(tok, pos); offsets.push(at); pos = at + tok.length; });
+      var best = null;
+      for (var i = 0; i < tokens.length; i++) {
+        var word = tokens[i].replace(/^[^A-Za-z]+|[^A-Za-z.]+$/g, "").replace(/\.$/, "").toLowerCase();
+        if (!MONTH_LOOKUP[word]) continue;
+        for (var start = Math.max(0, i - 3); start <= i; start++) {
+          for (var end = tokens.length; end >= i + 2; end--) {
+            var d = parseBirthDate(tokens.slice(start, end).join(" "));
+            if (d && (!best || end - start > best.len)) best = { date: d, start: start, end: end, len: end - start };
+          }
+        }
+      }
+      if (best) {
+        out.date = best.date;
+        dateSpan = [offsets[best.start], offsets[best.end - 1] + tokens[best.end - 1].length];
+      }
+    }
+    // No date: an unreal day with a complete shape, or a day
+    // standing with no year anywhere in the sentence.
+    if (!out.date) {
+      out.impossible = diagnoseDate(t);
+      if (!out.impossible) {
+        var pMonth = null, pDay = null, pm;
+        pm = /\b([A-Za-z]+)\.?\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\b/.exec(t);
+        if (pm && MONTH_LOOKUP[pm[1].toLowerCase()]) { pMonth = MONTH_LOOKUP[pm[1].toLowerCase()]; pDay = Number(pm[2]); }
+        if (pMonth == null) {
+          pm = /\b(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?([A-Za-z]+)\b/.exec(t);
+          if (pm && MONTH_LOOKUP[pm[2].toLowerCase()]) { pMonth = MONTH_LOOKUP[pm[2].toLowerCase()]; pDay = Number(pm[1]); }
+        }
+        if (pMonth != null && pDay >= 1 && pDay <= 31 && !/\b\d{4}\b/.test(t) && !/\b\d{1,2}\/\d{1,2}\//.test(t)) {
+          out.partial = { month: pMonth, day: pDay };
+        }
+      }
+    }
+    // The hour, when it rides along in the same sentence.
+    var timeMatch = /\b(\d{1,2}:\d{2}\s*(?:am|pm)?|\d{1,2}\s*(?:am|pm)|\d{1,2}\s+(?:in the\s+)?(?:afternoon|evening|morning)|\d{1,2}\s+in the\s+night|noon|midday|midnight)\b/i.exec(t);
+    if (timeMatch) {
+      var parsedTime = parseBirthTime(timeMatch[0]);
+      var tSpan = [timeMatch.index, timeMatch.index + timeMatch[0].length];
+      var overlaps = dateSpan && tSpan[0] < dateSpan[1] && tSpan[1] > dateSpan[0];
+      if (parsedTime && parsedTime.hhmm && !overlaps) {
+        out.time = parsedTime; out.timeText = timeMatch[0]; timeSpan = tSpan;
+      }
+    }
+    // The place, when it rides along: the words after "in",
+    // cut by the date's and the hour's own words and by the
+    // sentence's end. A time idiom ("in the afternoon") is
+    // not a place.
+    var lower = t.toLowerCase();
+    var inAt = -1, searchFrom = 0;
+    while (searchFrom < lower.length) {
+      var foundIn = lower.indexOf(" in ", searchFrom);
+      if (foundIn < 0) break;
+      var restAfter = t.slice(foundIn + 4);
+      if (/^(the\s+)?(afternoon|evening|morning|night)\b/i.test(restAfter)) { searchFrom = foundIn + 4; continue; }
+      if (dateSpan && foundIn >= dateSpan[0] && foundIn < dateSpan[1]) { searchFrom = foundIn + 4; continue; }
+      inAt = foundIn; break;
+    }
+    if (inAt >= 0) {
+      var placeStart = inAt + 4;
+      var placeEnd = t.length;
+      [dateSpan, timeSpan].forEach(function (span) { if (span && span[0] > placeStart && span[0] < placeEnd) placeEnd = span[0]; });
+      var placeText = t.slice(placeStart, placeEnd).replace(/[\s.,;:!?]+$/, "").replace(/\s+(at|on)\s*$/i, "").trim();
+      if (placeText && placeText.length <= 60 && !/\d{4}/.test(placeText)) out.placeText = placeText;
+    }
+    return out;
   }
 
   /* parseBirthTime(text) → { unknown: true } |
@@ -209,12 +384,16 @@
   }
 
   /* ── the flow ────────────────────────────────────────────
-     Beats: date → hour → whose (only when several profiles
+     Beats: date → (year, only when a day arrives with no
+     year) → hour → whose (only when several profiles
      stand) → place → whose ground (only when the name
      stands on more than one far-apart place) → confirm →
      done. A "no" at confirm returns to the day beat. The
      flow holds inputs as given, separate from any
-     version-stamped result. */
+     version-stamped result. Givens, a place or hour that
+     rode in the same sentence as the day, or a prefill
+     handed in at creation, settle their beats before the
+     flow opens, and those beats are not asked again. */
   function createFlow(opts) {
     opts = opts || {};
     var several = !!opts.severalProfiles;
@@ -222,10 +401,42 @@
     var gazetteer = gazetteerOf(opts);
     var input = { birthDate: null, birthTime: null, hourKnown: false, profileId: null, placeText: null, place: null };
     var placeCandidates = null;
+    var ambiguityNote = null;   // { typed, readAs, alternative } for a two-way slash date
+    var partialDay = null;      // { month, day } while the year beat stands open
+    var hourSettled = false, placeSettled = false, placeAmbiguousPending = false;
     var step = "date";
+
+    function settlePlaceFromText(text) {
+      input.placeText = text;
+      input.place = null;
+      var found = null;
+      try { found = gazetteer ? gazetteer.resolve(text) : null; } catch (e) { found = null; }
+      if (found && found.status === "ambiguous" && Array.isArray(found.candidates) && found.candidates.length > 1) {
+        placeCandidates = found.candidates;
+        placeAmbiguousPending = true;
+        placeSettled = false;
+        return;
+      }
+      if (found && found.status === "resolved" && found.place) input.place = found.place;
+      placeSettled = true;
+      placeAmbiguousPending = false;
+    }
+    function placeStep() { return placeSettled ? "confirm" : (placeAmbiguousPending ? "placewhich" : "place"); }
+    function afterHour() { return several ? "whose" : placeStep(); }
+    function afterDate() { return hourSettled ? afterHour() : "hour"; }
+    function givensNote(ex) {
+      var notes = [];
+      if (ex.time && ex.time.hhmm) notes.push("The hour rides with it, as given: " + input.birthTime + ".");
+      if (ex.placeText) notes.push("The place rides with it, as given: " + ex.placeText + ".");
+      return notes.length ? " " + notes.join(" ") : "";
+    }
+    function impossibleLine(im) {
+      return MONTHS[im.month - 1] + " " + im.day + " does not stand in " + im.year + ": " + MONTHS[im.month - 1] + " had " + im.daysInMonth + " days that year. The nearest real days are " + longForm(im.nearest[0]) + " and " + longForm(im.nearest[1]) + ". If one of those is your day, type it in full.";
+    }
 
     function prompt() {
       if (step === "date") return "When were you born? Type the day like you would say it: March 3, 1991, or 3/3/91. I will read it back in full before anything is kept.";
+      if (step === "year") return "I have " + MONTHS[partialDay.month - 1] + " " + partialDay.day + ". What year? Type it as a number, like 1988, or say it: nineteen eighty-eight.";
       if (step === "hour") return "And the hour, if you know it? An hour you are sure of sharpens the reading. If you do not know it, say so plainly, and the reading will say it worked without one. It will never be filled in for you.";
       if (step === "whose") return "More than one Genesis profile stands here. Whose birth am I reading? Answer with the number: " + profiles.map(function (p, i) { return (i + 1) + ". " + (p.label || p.id); }).join("  ");
       if (step === "place") return "And the place you were born, if you want the sky read from it? A place lets the reading say where the planets stood at dusk. It is optional: say skip, and the sky is read without a horizon.";
@@ -240,6 +451,7 @@
       parts.push(input.hourKnown ? "The hour stands as " + input.birthTime + ", as given." : "The hour stands as unknown, and the reading will say so.");
       if (input.place) parts.push("The place stands as " + placeLabel(input.place) + ", as given, and the sky will be read from that ground.");
       else if (input.placeText) parts.push("The place stands as " + input.placeText + ", as given. It stands in no list of known ground the Oracle carries, so the sky will be read without a horizon, and the reading will say so.");
+      if (ambiguityNote) parts.push("You typed the day as " + ambiguityNote.typed + "; I read the numbers the American way, month first, as " + longForm(ambiguityNote.readAs) + ". If you meant " + longForm(ambiguityNote.alternative) + ", say no here and type the day in words.");
       parts.push("Is this right? Say yes, and the ceremony begins. Say no, and we go back to the day.");
       return parts.join(" ");
     }
@@ -247,55 +459,75 @@
     function answer(text) {
       var t = String(text || "").trim();
       if (step === "date") {
-        var d = parseBirthDate(t);
-        if (!d) return { ok: false, reply: "I could not read that as a day that exists. Try it in full words: March 3, 1991. If the day itself is wrong, the reading would be wrong, so I will not guess at it.", step: step };
-        input.birthDate = d.iso;
-        step = "hour";
-        return { ok: true, reply: "Born " + longForm(d.iso) + ", a " + weekdayOf(d.iso) + ". " + prompt(), step: step };
+        var ex = extractAsking(t);
+        if (ex.date) {
+          input.birthDate = ex.date.iso;
+          if (ex.ambiguous) ambiguityNote = { typed: t, readAs: ex.date.iso, alternative: ex.alternative };
+          if (ex.time && ex.time.hhmm) { input.birthTime = ex.time.hhmm; input.hourKnown = true; hourSettled = true; }
+          if (ex.placeText) settlePlaceFromText(ex.placeText);
+          step = afterDate();
+          return { ok: true, reply: "Born " + longForm(ex.date.iso) + ", a " + weekdayOf(ex.date.iso) + "." + givensNote(ex) + " " + prompt(), step: step };
+        }
+        if (ex.partial) {
+          partialDay = ex.partial;
+          if (ex.time && ex.time.hhmm) { input.birthTime = ex.time.hhmm; input.hourKnown = true; hourSettled = true; }
+          if (ex.placeText) settlePlaceFromText(ex.placeText);
+          step = "year";
+          return { ok: true, reply: prompt(), step: step };
+        }
+        if (ex.impossible) return { ok: false, reply: impossibleLine(ex.impossible), step: step };
+        return { ok: false, reply: "I could not find a birth day in that. Give me the day in any of these forms: March 3, 1991; 3/3/91; the third of March, ninety-one. If the day itself is wrong, the reading would be wrong, so I will not guess at it.", step: step };
+      }
+      if (step === "year") {
+        var yv = /^\d{2,4}$/.test(t) ? expandYear(Number(t)) : parseSpokenYear(t);
+        if (yv == null) return { ok: false, reply: "I could not read that as a year. Type it as a number, like 1988, or say it: nineteen eighty-eight.", step: step };
+        var built = makeDate(yv, partialDay.month, partialDay.day);
+        if (!built) {
+          var dimY = daysInMonth(yv, partialDay.month);
+          var badLine = impossibleLine({ month: partialDay.month, day: partialDay.day, year: yv, daysInMonth: dimY, nearest: [makeDate(yv, partialDay.month, dimY).iso, new Date(Date.UTC(yv, partialDay.month - 1, partialDay.day)).toISOString().slice(0, 10)] });
+          partialDay = null;
+          step = "date";
+          return { ok: false, reply: badLine + " Type your day again in full.", step: step };
+        }
+        input.birthDate = built.iso;
+        partialDay = null;
+        step = afterDate();
+        return { ok: true, reply: "Born " + longForm(built.iso) + ", a " + weekdayOf(built.iso) + ". " + prompt(), step: step };
       }
       if (step === "hour") {
         var parsed = parseBirthTime(t);
         if (!parsed) return { ok: false, reply: "I could not read that as an hour. Say it plainly, like 3 in the afternoon, or say unknown, and unknown will stand.", step: step };
         if (parsed.unknown) { input.birthTime = null; input.hourKnown = false; }
         else { input.birthTime = parsed.hhmm; input.hourKnown = true; }
-        step = several ? "whose" : "place";
+        hourSettled = true;
+        step = afterHour();
         return { ok: true, reply: (parsed.unknown ? "The hour stands as unknown. " : "The hour stands as " + input.birthTime + ". ") + prompt(), step: step };
       }
       if (step === "whose") {
         var idx = Number(t.replace(/\D/g, "")) - 1;
         if (!(idx >= 0 && idx < profiles.length)) return { ok: false, reply: "Answer with the number of the profile. " + prompt(), step: step };
         input.profileId = profiles[idx].id;
-        step = "place";
-        return { ok: true, reply: prompt(), step: step };
+        step = placeStep();
+        return { ok: true, reply: step === "confirm" ? confirmLine() : prompt(), step: step };
       }
       if (step === "place") {
         if (/^(skip|no|none|pass)$/i.test(t)) {
           input.placeText = null;
           input.place = null;
+          placeSettled = true;
           step = "confirm";
           return { ok: true, reply: confirmLine(), step: step };
         }
-        input.placeText = t;
-        input.place = null;
-        var found = null;
-        try { found = gazetteer ? gazetteer.resolve(t) : null; } catch (e) { found = null; }
-        if (found && found.status === "resolved" && found.place) {
-          input.place = found.place;
-          step = "confirm";
-          return { ok: true, reply: confirmLine(), step: step };
-        }
-        if (found && found.status === "ambiguous" && Array.isArray(found.candidates) && found.candidates.length > 1) {
-          placeCandidates = found.candidates;
-          step = "placewhich";
-          return { ok: true, reply: prompt(), step: step };
-        }
-        step = "confirm";
-        return { ok: true, reply: confirmLine(), step: step };
+        settlePlaceFromText(t);
+        step = placeStep();
+        return { ok: true, reply: step === "confirm" ? confirmLine() : prompt(), step: step };
       }
       if (step === "placewhich") {
         if (/^(none|none of these|neither|skip|no|pass)$/i.test(t)) {
           input.place = null;
           placeCandidates = null;
+          placeSettled = true;
+          placeAmbiguousPending = false;
           step = "confirm";
           return { ok: true, reply: confirmLine(), step: step };
         }
@@ -305,6 +537,8 @@
         }
         input.place = placeCandidates[pidx];
         placeCandidates = null;
+        placeSettled = true;
+        placeAmbiguousPending = false;
         step = "confirm";
         return { ok: true, reply: confirmLine(), step: step };
       }
@@ -314,6 +548,9 @@
         if (yn === false) {
           input = { birthDate: null, birthTime: null, hourKnown: false, profileId: null, placeText: null, place: null };
           placeCandidates = null;
+          ambiguityNote = null;
+          partialDay = null;
+          hourSettled = false; placeSettled = false; placeAmbiguousPending = false;
           step = "date";
           return { ok: true, reply: "Then nothing stands, and we begin again. " + prompt(), step: step };
         }
@@ -321,6 +558,25 @@
         return { ok: true, done: true, reply: "Then the ceremony begins.", step: step, input: Object.assign({}, input) };
       }
       return { ok: false, reply: "", step: step };
+    }
+
+    /* A prefill handed in at creation: a birth sentence the
+       visitor spoke before the asking opened. The day stands
+       already; the hour and the place ride as givens exactly
+       as if they had been lifted from the asking's own first
+       sentence, and the flow opens at the first beat still
+       unanswered. */
+    var pre = opts.prefill || null;
+    if (pre && pre.birthDate && parseBirthDate(pre.birthDate)) {
+      input.birthDate = pre.birthDate;
+      if (pre.ambiguous && pre.alternative) ambiguityNote = { typed: pre.typed || pre.birthDate, readAs: pre.birthDate, alternative: pre.alternative };
+      if (pre.hourGiven) {
+        hourSettled = true;
+        if (pre.birthTime) { input.birthTime = pre.birthTime; input.hourKnown = true; }
+      }
+      if (pre.place) { input.place = pre.place; input.placeText = pre.placeText || null; placeSettled = true; }
+      else if (pre.placeText) settlePlaceFromText(pre.placeText);
+      step = afterDate();
     }
 
     return {
@@ -331,7 +587,7 @@
     };
   }
 
-  var api = { parseBirthDate: parseBirthDate, parseBirthTime: parseBirthTime, parseYesNo: parseYesNo, longForm: longForm, weekdayOf: weekdayOf, createFlow: createFlow };
+  var api = { parseBirthDate: parseBirthDate, parseBirthTime: parseBirthTime, parseYesNo: parseYesNo, longForm: longForm, weekdayOf: weekdayOf, createFlow: createFlow, extractAsking: extractAsking, diagnoseDate: diagnoseDate };
   global.GenesisOracleIntake = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
