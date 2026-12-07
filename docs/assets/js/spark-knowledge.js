@@ -108,7 +108,7 @@ window.SparkKnowledge = {
   {
    "path": "circle.html",
    "name": "Circle Sync",
-   "about": "Circle protocol: shared cadence, staggered entry, and a single closing seal.",
+   "about": "Circle Sync, the Covenant Circle protocol: a shared cadence, staggered entry, and one closing seal, with each person's impressions kept on their own…",
    "domain": "Living"
   },
   {
@@ -374,7 +374,7 @@ window.SparkKnowledge = {
   {
    "path": "micro.html",
    "name": "⏳ 90-Second Micro-Run",
-   "about": "A compact 90-second loop that paces Eq.",
+   "about": "A compact 90-second loop: breath, one intention, one witness, logged to your Ledger.",
    "domain": "Living"
   },
   {
