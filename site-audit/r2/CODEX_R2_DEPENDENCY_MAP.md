@@ -118,7 +118,7 @@
 | `docs/assets/css/navigation.css` | 64 |
 | `docs/assets/css/social-bridge.css` | 58 |
 | `docs/assets/css/living-moon-theme.css` | 47 |
-| `docs/assets/css/story-layer.css` | 22 |
+| `docs/assets/css/story-layer.css` | 21 |
 | `docs/theory/equations/assets/css/codex.css` | 19 |
 
 | Script | Pages |

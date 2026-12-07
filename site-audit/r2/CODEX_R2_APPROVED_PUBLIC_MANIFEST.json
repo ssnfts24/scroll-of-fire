@@ -364,6 +364,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/moons-redo.css",
+      "sha256": "72ca888e0a19d4575a1c794fc0fedea2b40dec572a598650b14d08e5cd9e1de2",
+      "publicUrl": "https://codexofreality.org/assets/css/moons-redo.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/moons.css",
       "sha256": "8d5263d1a48401c95a8169717a82038f349646f935c90e0e8b2b5878f44de1df",
       "publicUrl": "https://codexofreality.org/assets/css/moons.css",
@@ -899,7 +905,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "b57ce1933ae4eab0949f5a62006123323199384b3fcc0e55a682f156312d09cc",
+      "sha256": "81418080d1613568ab142091f68386cee76e1f369b13736dfb731f7080a0f0e3",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -923,7 +929,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "347f9fde16d0c390cc0b1edc0632519c8b14e2756dec38018b19b16e616142dc",
+      "sha256": "b7db02f2f0153bdd8afeb7424cfc010e7b53a6aeae79ab0b6511700b79c66b7c",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -2023,6 +2029,90 @@
       "path": "docs/assets/img/image-manifest.json",
       "sha256": "4b1a1627ec9059a01997d95656920acf1b4e35047c8146805079e823a33ef11b",
       "publicUrl": "https://codexofreality.org/assets/img/image-manifest.json",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-01-seed-flame.webp",
+      "sha256": "c8b1cdd8a158c10cf76f75d171503507729b1aaadd7caae9a6cdacdbf86c4971",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-01-seed-flame.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-02-root-waters.webp",
+      "sha256": "1c488f5094b4bbad08057bfefc67b9d548b1d07f95b4d788a6a60c9717e4825f",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-02-root-waters.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-03-breath-gate.webp",
+      "sha256": "e973a095cfffdc9e5dc8e3c5c21e0bd017f5976ea0f8db17f4fe103140ce4128",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-03-breath-gate.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-04-stone-witness.webp",
+      "sha256": "cbd969003341fe1be5a9e46875cc8fcd6361d4d8d2705fefe4d68f984fb1e11f",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-04-stone-witness.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-05-living-word.webp",
+      "sha256": "13476a2eb55891729ee446e9b134e9a979352a8689b5b945f0e5a3a8ef446ce5",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-05-living-word.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-06-fire-trial.webp",
+      "sha256": "ab76cd0a1cbfba4b199c1f05a5b692087a0ffb0639d11ecb1a6a1f6c47b4304e",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-06-fire-trial.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-07-crown-balance.webp",
+      "sha256": "18b103d306b485fe58cc9c25c6c4a7132e2f9eba5bef311d69665c98a513831b",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-07-crown-balance.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-08-deep-mirror.webp",
+      "sha256": "fbe9662f98fc5049fdb767dc6ef93feff33fa94cdfb44b5264a9c759602cca89",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-08-deep-mirror.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-09-return-path.webp",
+      "sha256": "fa31b936caa4766117f3d2193db074d58dc641961520838ff019577dd1742c6f",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-09-return-path.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-10-builders-hand.webp",
+      "sha256": "50a1bb9a52928c3a84534a25552de9cb43b881ea389b244ec9e128c01e937575",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-10-builders-hand.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-11-star-remembrance.webp",
+      "sha256": "2db42d89ba9de322a60bfe89c5cddcf2ee8bae58fa568d1cf2cf50b40d9d27c4",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-11-star-remembrance.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-12-river-of-signs.webp",
+      "sha256": "9248ec7ce67cb77e882267c82d4298e5cba197f10f8e7d189cc410368c61f5f4",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-12-river-of-signs.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/moon-13-completion-seal.webp",
+      "sha256": "3259159e7dd86ba5bcb127582cbbd1890e9fb8d8c2b947c4ba4d4ccc212a3921",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/moon-13-completion-seal.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/moons-redo/year-ring.webp",
+      "sha256": "544e9709c81dfe623d9a024c09a9352b337fc323c935a4e0a4d275cc90714493",
+      "publicUrl": "https://codexofreality.org/assets/img/moons-redo/year-ring.webp",
       "status": "operational"
     },
     {
@@ -3814,6 +3904,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/moons-redo.js",
+      "sha256": "c89227a499ae90f0d001b7846686057a90bfb189719c225c276f3a147e30e176",
+      "publicUrl": "https://codexofreality.org/assets/js/moons-redo.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/moons-schedule-handoff.js",
       "sha256": "45b17ef09cdcb0fba65ef3357da869daf45d11d91c2d117b209bfd7ba7119661",
       "publicUrl": "https://codexofreality.org/assets/js/moons-schedule-handoff.js",
@@ -4037,7 +4133,7 @@
     },
     {
       "path": "docs/assets/js/read-your-own-day.js",
-      "sha256": "c639a2ee53a9b50a61ebdc1e4d747a0b0655be7232b617304fb42e8f610316cd",
+      "sha256": "8b70c550b43dc5dbc0e02554fba444370d8258534d1d01e3d3544addf9f52382",
       "publicUrl": "https://codexofreality.org/assets/js/read-your-own-day.js",
       "status": "operational"
     },
@@ -6233,13 +6329,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "5e633a8347293eb51ea3c31df358927b24a952624809d6e34f5f7977e327afbf",
+      "sha256": "eb3f9c62ea04cd25c277ecebee988746e68c3ca8b7d74665c629835059ee4918",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "880b30931da492bb22e0990a46cd2415ae7207fd72904963f2957300fcbdf820",
+      "sha256": "f97c779549a88f74c00269fa52c7be8a4a2873eaf840b33fdf33567ee87e5435",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6515,7 +6611,7 @@
     },
     {
       "path": "docs/moons.html",
-      "sha256": "f1e238bab1c6a66ffa3304246c2fcaad4f5a3bf1da23f0865160f5ea6105892c",
+      "sha256": "3f9cd5d2784e83448210359cf31c2da06dbcc31313278a5be8d40c542e421260",
       "publicUrl": "https://codexofreality.org/moons.html",
       "status": "operational"
     },
@@ -6563,7 +6659,7 @@
     },
     {
       "path": "docs/read-your-own-day.html",
-      "sha256": "556c9e467d8f93b840b20333754116cde0ff58ed18642f65b54801244ec82011",
+      "sha256": "0e9e40f1c40732778d1e3419ff7f81abc09ac46fee1959eed0908ebf7958616a",
       "publicUrl": "https://codexofreality.org/read-your-own-day.html",
       "status": "operational"
     },
