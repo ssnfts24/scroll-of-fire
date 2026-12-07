@@ -39,6 +39,34 @@
  * Companions "Put on my Spark", record 362), which this
  * file never calls.
  *
+ * THE GOOD'S OWN VIEW (Dec 7, 2026 — Aaron, from his
+ * phone: "digital items I cannot select. It selects the
+ * whole box. I think those items and how they are
+ * selected and viewed needs to be different"): until
+ * today this script hung its preview on a click listener
+ * over the WHOLE card, so any tap anywhere on a digital
+ * good merely selected the box and lit its outline; the
+ * good itself could not be opened or read from here, and
+ * the preview panel the tap changed stands at the top of
+ * the section, off a phone's screen. Now each card
+ * carries two named controls and no card-wide listener:
+ * "See it on your Spark" previews, and brings the panel
+ * into view so the tap's answer can be seen; "View the
+ * good" opens the good's own view — the good worn on the
+ * Spark in full, what it does, its band and price, its
+ * Embers price where the catalogue carries one (the
+ * stall's own price line, in the stall's own shape), and
+ * the road to take it at the Stall. Ember on this shelf
+ * is presented the way the standing law runs it: digital
+ * goods carry a full Embers price at the Stall, where
+ * card or Embers pay at the same tap; the discount-code
+ * road (10 Embers = $1 off, never past half an item's
+ * price) belongs to the Fourthwall goods and is
+ * shop-ember.js's to speak. Still read only: the view
+ * writes nothing, wears nothing, and buys nothing —
+ * taking a good stays the Stall's road, as the section's
+ * own words have always said.
+ *
  * By default the panel shows what the keeper's Spark
  * already carries, read from the goods shelf at
  * sof.spark.goods.v1 the way the shop's Your Shelf reads
@@ -185,6 +213,22 @@
           });
         }
 
+        /* The good's price, in the stall's own shape
+         * (spark-goods.js's priceLine): band, dollars,
+         * and the Embers price where the catalogue
+         * carries one. Earned-only goods have no price,
+         * ever; edition and Moon-window goods carry no
+         * Embers price, and the line says so. */
+        function priceLineFor(it) {
+          if (it.rarity && it.rarity.type === "earned-only") {
+            return "Earned, never sold — no price, ever.";
+          }
+          var p = it.band + " · $" + it.price + " catalogue";
+          if (it.embers) p += " · or " + it.embers + " Embers";
+          else p += " · no Embers price";
+          return p;
+        }
+
         function preview(it, el) {
           var ids = baseIds.slice();
           if (ids.indexOf(it.id) === -1) ids.push(it.id);
@@ -214,14 +258,133 @@
             other.classList.remove("previewing");
           });
           if (el) el.classList.add("previewing");
+          /* The panel stands at the top of the section;
+           * on a phone the tapped good is far below it.
+           * Bring the panel into view, so the tap's
+           * answer is seen where the tap was made. */
+          if (panel && typeof panel.scrollIntoView === "function") {
+            panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          }
         }
 
-        /* Every good on the shelf becomes tappable: the
-         * full cards of the First Shelf and the compact
-         * rows after them alike, each named by the picture
-         * file it carries, which is the catalogue id. The
-         * button's printed words follow the state: a
-         * sample is never offered under "your Spark". */
+        /* ---- the good's own view (Dec 7, 2026) ----
+         * One view, built once, filled per good: the
+         * stall detail's shape on this page — the good
+         * worn on the Spark in full, what it does, its
+         * price in the stall's own line, and the road to
+         * take it. While it stands, the roaming presence
+         * steps aside (the body class shop.css answers),
+         * the menu-present precedent: furniture yields to
+         * the panel the keeper opened. */
+        var view = document.createElement("div");
+        view.className = "shop-good-view";
+        view.hidden = true;
+        var viewCard = document.createElement("div");
+        viewCard.className = "shop-good-view-card";
+        viewCard.setAttribute("role", "dialog");
+        viewCard.setAttribute("aria-modal", "true");
+        var viewClose = document.createElement("button");
+        viewClose.type = "button";
+        viewClose.className = "shop-good-view-close";
+        viewClose.textContent = "Close";
+        var viewArt = document.createElement("div");
+        viewArt.className = "shop-good-view-art";
+        var viewName = document.createElement("h3");
+        viewName.className = "shop-good-view-name";
+        var viewPrice = document.createElement("p");
+        viewPrice.className = "shop-good-view-price";
+        var viewDoes = document.createElement("p");
+        viewDoes.className = "shop-good-view-does";
+        var viewOn = document.createElement("p");
+        viewOn.className = "shop-good-view-on";
+        var viewRoad = document.createElement("p");
+        viewRoad.className = "shop-good-view-road";
+        var viewRoadWords = document.createElement("span");
+        var viewLink = document.createElement("a");
+        viewLink.className = "btn shop-good-view-link";
+        viewLink.href = "companions.html#spark-stall";
+        viewLink.textContent = "Take it at the Stall";
+        viewRoad.appendChild(viewRoadWords);
+        viewRoad.appendChild(viewLink);
+        viewCard.appendChild(viewClose);
+        viewCard.appendChild(viewArt);
+        viewCard.appendChild(viewName);
+        viewCard.appendChild(viewPrice);
+        viewCard.appendChild(viewDoes);
+        viewCard.appendChild(viewOn);
+        viewCard.appendChild(viewRoad);
+        view.appendChild(viewCard);
+        /* The view hangs on the body, not the section: the
+         * living layer's reveal machinery transforms <main>,
+         * and a fixed layer inside a transformed ancestor
+         * stops being fixed to the screen — it scrolls away
+         * under the header instead of standing over the
+         * page. On the body it is a true screen layer. */
+        if (document.body && document.body.appendChild) {
+          document.body.appendChild(view);
+        } else {
+          section.appendChild(view);
+        }
+
+        var viewReturn = null;
+        function openView(it, btn) {
+          var ids = baseIds.slice();
+          if (ids.indexOf(it.id) === -1) ids.push(it.id);
+          var items = buildSet(byId, ids);
+          viewArt.innerHTML = Stage.figure(items, keeper
+            ? it.name + ", shown on " + keeper.name + ", your Spark"
+            : it.name + ", shown on " + (sampleName(it) || "a sample Spark") +
+              ", a sample Spark, an example only", it);
+          viewName.textContent = it.name;
+          viewPrice.textContent = priceLineFor(it);
+          viewDoes.textContent = it.does || it.onSpark || "";
+          viewOn.textContent = it.onSpark || "";
+          var earnedOnly = it.rarity && it.rarity.type === "earned-only";
+          viewRoadWords.textContent = earnedOnly
+            ? "Earned by living the days with your Spark. It is never sold, here or anywhere."
+            : "Goods are taken at the Stall, beside your Spark — card or Embers pay at the same tap.";
+          viewLink.hidden = !!earnedOnly;
+          viewReturn = btn || null;
+          view.hidden = false;
+          if (document.body && document.body.classList) {
+            document.body.classList.add("shop-good-view-open");
+          }
+          if (typeof viewClose.focus === "function") viewClose.focus();
+        }
+        function closeView() {
+          view.hidden = true;
+          if (document.body && document.body.classList) {
+            document.body.classList.remove("shop-good-view-open");
+          }
+          if (viewReturn && typeof viewReturn.focus === "function") {
+            viewReturn.focus();
+          }
+          viewReturn = null;
+        }
+        viewClose.addEventListener("click", closeView);
+        view.addEventListener("click", function (ev) {
+          if (ev.target === view) closeView();
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && !view.hidden) closeView();
+        });
+
+        /* Every good on the shelf gains its two named
+         * controls: the full cards of the First Shelf and
+         * the compact rows after them alike, each named
+         * by the picture file it carries, which is the
+         * catalogue id. The buttons' printed words follow
+         * the state: a sample is never offered under
+         * "your Spark". NO click listener stands on the
+         * card itself (Dec 7, 2026): the whole box is
+         * never the tap target again — a tap that means
+         * nothing does nothing, and the two acts a keeper
+         * can take stand on their own buttons. The
+         * card also gains the good's Embers line, where
+         * the catalogue carries one, so Ember's standing
+         * on a digital good is printed where the good
+         * stands, the way the Fourthwall goods print
+         * theirs. */
         var tappables = [];
         section.querySelectorAll(".good-card, .catalogue-list li")
           .forEach(function (el) { tappables.push(el); });
@@ -232,6 +395,8 @@
             : null;
           var it = m ? byId[m[1]] : null;
           if (!it) return;
+          var actions = document.createElement("span");
+          actions.className = "good-actions";
           var btn = document.createElement("button");
           btn.type = "button";
           btn.className = "good-preview-btn";
@@ -240,8 +405,28 @@
             : "See it on a sample Spark";
           btn.setAttribute("aria-label",
             "See " + it.name + " on " + (keeper ? "your Spark" : "a sample Spark"));
-          el.appendChild(btn);
-          el.addEventListener("click", function () { preview(it, el); });
+          btn.addEventListener("click", function () { preview(it, el); });
+          actions.appendChild(btn);
+          var viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.className = "good-view-btn";
+          viewBtn.textContent = "View the good";
+          viewBtn.setAttribute("aria-label",
+            "View " + it.name + " — what it is, its price, and the road to take it");
+          viewBtn.addEventListener("click", function () { openView(it, viewBtn); });
+          actions.appendChild(viewBtn);
+          if (it.embers) {
+            var emberLine = document.createElement("span");
+            emberLine.className = "good-ember-line";
+            emberLine.textContent = "or " + it.embers + " Embers at the Stall";
+            actions.appendChild(emberLine);
+          } else if (it.rarity && it.rarity.type === "earned-only") {
+            var earnedLine = document.createElement("span");
+            earnedLine.className = "good-ember-line";
+            earnedLine.textContent = "Earned by living — never sold";
+            actions.appendChild(earnedLine);
+          }
+          el.appendChild(actions);
         });
 
         if (reset) reset.addEventListener("click", drawBase);
