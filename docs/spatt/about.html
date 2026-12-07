@@ -370,13 +370,13 @@
               span.appendChild(s);
             });
           };
-          /* The pace, eased on Aaron's word (Dec 7, 2026): 32 ms
-             a character, a third slower than the first 24 ms. */
+          /* The pace, eased twice on Aaron's word (Dec 7, 2026):
+             42 ms a character, from 32 ms, itself eased from 24. */
           var timer = setInterval(function () {
             n += 1;
             render();
             if (n >= full.length) { clearInterval(timer); span.textContent = full; lines[i].classList.remove("is-typing"); typeLine(i + 1); }
-          }, 32);
+          }, 42);
         };
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) { if (e.isIntersecting && !started) { started = true; typeLine(0); io.disconnect(); } });
@@ -415,7 +415,7 @@
           setTimeout(function () {
             var step = function (ts) {
               if (!t0) t0 = ts;
-              var k = Math.min((ts - t0) / 1100, 1), e = 1 - Math.pow(1 - k, 3);
+              var k = Math.min((ts - t0) / 1650, 1), e = 1 - Math.pow(1 - k, 3);
               s.textContent = pre + Math.round(target * e).toLocaleString("en-US");
               if (k < 1) requestAnimationFrame(step);
               else s.textContent = pre + target.toLocaleString("en-US");
