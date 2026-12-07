@@ -77,6 +77,12 @@
   <p id="out" class="fine"></p>
   <div id="logBox"></div>
 
+  <h2>The founding list</h2>
+  <p>SPATT's wait list, the founding hand-raises from the app's page: a name and an email each, held by the house, never sold, never shared. It answers to the same house key, typed above.</p>
+  <div><button id="readWaitlistBtn" type="button">Read the founding list</button></div>
+  <p id="wlOut" class="fine"></p>
+  <div id="wlBox"></div>
+
   <h2>Aaron's hand</h2>
   <p>Unpublish a standing shop at once, or release a held page by your word. Both stand in the log.</p>
   <div class="row">
@@ -121,6 +127,21 @@
             + '<span class="when">' + esc(e.at) + '</span><br>' + esc(e.detail) + '</div>';
         }).join('') || '<p class="fine">The log is empty.</p>';
       }).catch(function () { say('The readout did not answer.'); });
+    });
+    document.getElementById('readWaitlistBtn').addEventListener('click', function () {
+      var out = document.getElementById('wlOut');
+      out.textContent = 'Reading…';
+      fetch('/.netlify/functions/spatt-waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Spatt-House-Key': key() },
+        body: JSON.stringify({ action: 'list' })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.ok) { out.textContent = d.words || d.error || 'The list did not answer. Check the house key.'; return; }
+        out.textContent = d.count + ' founding hand(s) raised.';
+        document.getElementById('wlBox').innerHTML = d.list.map(function (e) {
+          return '<div class="entry"><strong>' + esc(e.name) + '</strong> · ' + esc(e.email) + '<br><span class="when">' + esc(e.at) + '</span></div>';
+        }).join('') || '<p class="fine">No hand raised yet.</p>';
+      }).catch(function () { out.textContent = 'The list did not answer.'; });
     });
     document.getElementById('readFoundingBtn').addEventListener('click', function () {
       call({ action: 'founding-list' }).then(function (d) {
