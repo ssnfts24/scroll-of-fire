@@ -26,6 +26,22 @@ const shelves = [
   { id: "witness", title: "Witness", note: "Personal testimony, declarations, prayer, and remnant identity.", icon: "07" },
   { id: "reference", title: "Reference", note: "Appendices, indices, glossary passages, and remaining source sections.", icon: "08" }
 ];
+
+// Shelf-end plate motifs, one per shelf kind (Dec 6, 2026 placement of the
+// Library's drawn shelf plates). Builder-only: this map is deliberately NOT
+// part of the shelf objects above, which are serialized into
+// docs/scroll/data/library.json — a file the search-phase guard holds
+// unchanged. The plates themselves live in docs/assets/img/library/.
+const shelfPlates = {
+  foundations: "a cut stone block",
+  scripture: "an open book",
+  history: "an hourglass",
+  evidence: "a balance scale",
+  technology: "a gear around a small flame",
+  prophecy: "an open eye over a horizon line",
+  witness: "a ringed sphere with an open eye",
+  reference: "a compass rose"
+};
 function hash(bytes) {
   return crypto.createHash("sha256").update(bytes).digest("hex");
 }
@@ -205,9 +221,9 @@ const shelfIndex = shelves.map(shelf => {
     const structuralNote = section.contentBearing ? "" : `<small>Structural heading · opens in its reading context</small>`;
     return `<li><a href="${sectionReaderHref(section)}"><span>${escapeHtml(section.title)}</span><small>Original line ${section.line}</small>${structuralNote}</a>${duplicateLinks}</li>`;
   }).join("\n");
-  const fragment = `<!doctype html>\n<html lang="en" data-data-fragment>\n<head>\n<meta charset="utf-8">\n<meta name="theme-color" content="#05070d">\n<base href="../">\n<title>${escapeHtml(shelf.title)} · shelf list | Scroll of Fire Library</title>\n<meta name="description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<link rel="icon" type="image/png" href="/assets/img/shared/branding/favicon.png">\n<link rel="apple-touch-icon" href="/assets/img/shared/branding/favicon.png">\n<link rel="canonical" href="https://codexofreality.org/scroll/data/shelf-${shelf.id}.html">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Codex of Reality">\n<meta property="og:title" content="${escapeHtml(shelf.title)} · shelf list">\n<meta property="og:description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<meta property="og:url" content="https://codexofreality.org/scroll/data/shelf-${shelf.id}.html">\n<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="The Library · Codex of Reality">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${escapeHtml(shelf.title)} · shelf list">\n<meta name="twitter:description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">\n</head>\n<body>\n<ol class="shelf-list" data-shelf-list="${shelf.id}">\n${links}\n</ol>\n</body>\n</html>\n`;
+  const fragment = `<!doctype html>\n<html lang="en" data-data-fragment>\n<head>\n<meta charset="utf-8">\n<meta name="theme-color" content="#05070d">\n<base href="../">\n<title>${escapeHtml(shelf.title)} · shelf list | Scroll of Fire Library</title>\n<meta name="description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<link rel="icon" type="image/png" href="/assets/img/shared/branding/favicon.png">\n<link rel="apple-touch-icon" href="/assets/img/shared/branding/favicon.png">\n<link rel="canonical" href="https://codexofreality.org/scroll/data/shelf-${shelf.id}.html">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Codex of Reality">\n<meta property="og:title" content="${escapeHtml(shelf.title)} · shelf list">\n<meta property="og:description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<meta property="og:url" content="https://codexofreality.org/scroll/data/shelf-${shelf.id}.html">\n<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="The Library · Codex of Reality">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="${escapeHtml(shelf.title)} · shelf list">\n<meta name="twitter:description" content="The ${escapeHtml(shelf.title)} shelf list of the Scroll of Fire Library, fetched by the Library on open.">\n<meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-library-1200x630.jpg">\n</head>\n<body>\n<img class="shelf-plate" src="../assets/img/library/shelf-${shelf.id}.webp" alt="The ${escapeHtml(shelf.title)} shelf's end plate: ${shelfPlates[shelf.id]}, in gold on black." width="504" height="497" loading="lazy" decoding="async" style="width:120px;height:auto;display:block;margin:0 0 1rem;border-radius:8px;">\n<ol class="shelf-list" data-shelf-list="${shelf.id}">\n${links}\n</ol>\n</body>\n</html>\n`;
   fs.writeFileSync(path.join(outputRoot, "data", `shelf-${shelf.id}.html`), fragment);
-  return `<details class="index-shelf" id="shelf-${shelf.id}" data-shelf-src="data/shelf-${shelf.id}.html"><summary><span class="shelf-number">${shelf.icon}</span><span><strong>${escapeHtml(shelf.title)}</strong><small>${shelfSections[shelf.id].length} original sections</small></span></summary><p class="shelf-fallback"><a href="data/shelf-${shelf.id}.html">Open the full ${escapeHtml(shelf.title)} shelf list</a> (${shelfSections[shelf.id].length} sections).</p><ol data-shelf-mount></ol></details>`;
+  return `<details class="index-shelf" id="shelf-${shelf.id}" data-shelf-src="data/shelf-${shelf.id}.html"><summary><span class="shelf-number">${shelf.icon}</span><span><strong>${escapeHtml(shelf.title)}</strong><small>${shelfSections[shelf.id].length} original sections</small></span></summary><img class="shelf-plate" src="../assets/img/library/shelf-${shelf.id}.webp" alt="The ${escapeHtml(shelf.title)} shelf's end plate: ${shelfPlates[shelf.id]}, in gold on black." width="504" height="497" loading="lazy" decoding="async" style="width:132px;height:auto;display:block;margin:.8rem 0;border-radius:8px;"><p class="shelf-fallback"><a href="data/shelf-${shelf.id}.html">Open the full ${escapeHtml(shelf.title)} shelf list</a> (${shelfSections[shelf.id].length} sections).</p><ol data-shelf-mount></ol></details>`;
 }).join("\n");
 
 // The one travel bar — the same markup scripts/apply-living-nav.mjs
@@ -298,6 +314,9 @@ ${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Scroll of
         <p class="ll-day-line" role="note"><span data-ll-day-text>Today in the Library</span></p>
         <h1>A scroll kept<br><em>whole.</em></h1>
         <p class="hero-description">Enter the author’s complete manuscript through a quieter reading room. Every passage remains in its original words, with a path back to the source.</p>
+        <figure class="world-art" style="max-width:500px;margin:1.5rem auto;">
+          <img src="../assets/img/library/library-door.webp" alt="The Library's door: a high library with tall shelves rising into warm shadow, a lamp-lit reading table, and a red thread running along one shelf." width="1280" height="1920" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px;">
+        </figure>
         <div class="ll-today">
           <span class="ll-spark" aria-hidden="true"><i></i><i></i><i></i></span>
           <div>
@@ -428,6 +447,9 @@ ${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Unsealed 
     <article class="reading-column" id="reading" data-reading aria-live="polite">
       <p class="eyebrow">The preserved source</p><h1 class="reader-title">Loading passage…</h1>
       <p class="reader-lede">The reader is opening this passage from the archival manuscript.</p>
+    <figure class="world-art" style="max-width:130px;margin:1rem auto;">
+      <img src="../assets/img/library/shelf-end-plate.webp" alt="The Library's shelf-end plate: a circular seal with radiating shelf spokes, in gold on dark wood, the shared emblem of the Library's rooms." width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px;">
+    </figure>
       <div data-passage></div>
       <aside class="related-panel" data-related hidden aria-labelledby="related-title"></aside>
     </article>
@@ -557,7 +579,10 @@ const lexiconPage = toolPage({
   current: "lexicon",
   scripts: ["lexicon.js"],
   intro: `<p class="eyebrow">Hebrew reference · ${audit.hebrewTerms.length} forms indexed</p><h1>Hebrew lexicon of the manuscript</h1>
-    <p>Every Hebrew form that appears in the original, searchable with or without vowel marks. Each entry separates the literal spelling, the author’s own transliteration, the author’s stated root or gloss, and where the form occurs. No definitions have been added beyond what the manuscript itself says.</p>`,
+    <p>Every Hebrew form that appears in the original, searchable with or without vowel marks. Each entry separates the literal spelling, the author’s own transliteration, the author’s stated root or gloss, and where the form occurs. No definitions have been added beyond what the manuscript itself says.</p>
+    <figure class="world-art" style="max-width:150px;margin:1rem auto;">
+      <img src="../assets/img/library/shelf-end-plate.webp" alt="The Library's shelf-end plate: a circular seal with radiating shelf spokes, in gold on dark wood, the shared emblem of the Library's rooms." width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px;">
+    </figure>`,
   body: `    <section class="search-panel" aria-label="Lexicon search">
       <form class="search-form" role="search" data-lex-form>
         <label for="lex-input">Find a Hebrew form</label>
@@ -598,7 +623,10 @@ const atlasPage = toolPage({
   current: "atlas",
   scripts: ["atlas.js"],
   intro: `<p class="eyebrow">Connected references</p><h1>Reference atlas</h1>
-    <p>Follow scriptures, repeated passages, names, places, subjects, and years across the manuscript. Every link states <em>how</em> two things are related. A shared subject is a navigation aid, not proof of a historical or causal connection.</p>`,
+    <p>Follow scriptures, repeated passages, names, places, subjects, and years across the manuscript. Every link states <em>how</em> two things are related. A shared subject is a navigation aid, not proof of a historical or causal connection.</p>
+    <figure class="world-art" style="max-width:150px;margin:1rem auto;">
+      <img src="../assets/img/library/shelf-end-plate.webp" alt="The Library's shelf-end plate: a circular seal with radiating shelf spokes, in gold on dark wood, the shared emblem of the Library's rooms." width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px;">
+    </figure>`,
   body: `    <section id="scroll-atlas-explainer" style="max-width:880px;margin:2rem auto;">
       <div class="section-heading"><div><p class="eyebrow">Watch · The Explainer</p><h2>Follow the connections, labelled by kind.</h2></div><p>A short spoken tour of the Reference Atlas: scriptures, repeated passages, names, places, subjects, and years traced across the manuscript — with every link stating how the two things are related. Press play and let the page explain itself.</p></div>
       <video controls preload="none" width="1280" height="720"
@@ -639,7 +667,10 @@ const editorialPage = toolPage({
   current: "editorial",
   scripts: ["editorial-navigation.js", "editorial.js"],
   intro: `<p class="eyebrow">A separate reading edition · evidence linked</p><h1>Politics under equal scrutiny</h1>
-    <p>This expanded reading preserves the author’s spiritual warning and investigative concerns while distinguishing documented events, allegations, forecasts, scripture, and interpretation. It does not replace the frozen original.</p>`,
+    <p>This expanded reading preserves the author’s spiritual warning and investigative concerns while distinguishing documented events, allegations, forecasts, scripture, and interpretation. It does not replace the frozen original.</p>
+    <figure class="world-art" style="max-width:150px;margin:1rem auto;">
+      <img src="../assets/img/library/shelf-end-plate.webp" alt="The Library's shelf-end plate: a circular seal with radiating shelf spokes, in gold on dark wood, the shared emblem of the Library's rooms." width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px;">
+    </figure>`,
   body: `      <p class="notice editorial-notice">The original political sequences repeat. This edition presents one canonical revision and links both complete original occurrences. No archival passage, prayer, or source wording is deleted. Citation links could not be inspected from this environment; source-review status is shown for every claim.</p>
     <p class="editorial-links"><a href="evidence/register.md">Read the complete evidence register (Markdown)</a> · <a href="evidence/claim-register.json">Machine-readable claim register (JSON)</a> · <a href="archive/Full_Scroll_Unsealed.txt">Frozen original</a></p>
     <section id="evidence-explainer" style="max-width:880px;margin:2rem auto;">
