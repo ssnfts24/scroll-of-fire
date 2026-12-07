@@ -214,6 +214,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/genesis-oracle-experience.css",
+      "sha256": "c673b1849c7830216ff643601120116e05cbd422133152098ace38c3e31036dc",
+      "publicUrl": "https://codexofreality.org/assets/css/genesis-oracle-experience.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/genesis-oracle.css",
       "sha256": "4622b4231734a78fec335cc664367ade5b4d0f341d1763b670edcc8fe2c65b21",
       "publicUrl": "https://codexofreality.org/assets/css/genesis-oracle.css",
@@ -911,7 +917,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "4e74ab2647dfb020718b9bd8d06e65b17f33ec0cc55914efdd64a9f694473fe0",
+      "sha256": "c51eb0235d8cddf5cf95828f9e48424e59657f7c783308f84374b1c0f4dac45e",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -2297,13 +2303,13 @@
     },
     {
       "path": "docs/assets/img/pay/product-deck-moon-01.png",
-      "sha256": "5a4cd669c14b39adc33cd6873cfd9ddc0357800af9bb51001d350398ddfe5ddf",
+      "sha256": "ff9b24482ea3325131389b2ac9ab4e0babbfeaea3d476b9bcbbdfe06a003500e",
       "publicUrl": "https://codexofreality.org/assets/img/pay/product-deck-moon-01.png",
       "status": "operational"
     },
     {
       "path": "docs/assets/img/pay/product-tarot-hearth.png",
-      "sha256": "4214610c3f743760d155a01a91547be8771b4ee081d0f894ba9102720bf314bf",
+      "sha256": "708b13059d5fffc5263ee701a1a39c5b7305a92acf9528f8f92c381632ddb032",
       "publicUrl": "https://codexofreality.org/assets/img/pay/product-tarot-hearth.png",
       "status": "operational"
     },
@@ -3838,9 +3844,21 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/oracle/genesis-oracle-experience.js",
+      "sha256": "c963332d4b325f22f3f08975ef9b71d7e4c771126d03b871a8609f190e5b7f4f",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/genesis-oracle-experience.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/oracle/oracle-aspects.js",
       "sha256": "bc41cb21e0b2a7833adf7dcd03800ef91873b7cc0e12ff01fd9809003afe2ccf",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-aspects.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/oracle/oracle-birthday.js",
+      "sha256": "ac13f3fbbc23eafefa8a719908a6780b19d7205ae72ce39cbb2f0ff50ebb5ddf",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-birthday.js",
       "status": "operational"
     },
     {
@@ -3856,6 +3874,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/oracle/oracle-deep.js",
+      "sha256": "c3a09bee28984eeae047a9917f69e64475576ee4dd50bac90b83fdac29437d81",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-deep.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/oracle/oracle-engine.js",
       "sha256": "1e3d44fb6f4c07c9b100fc5925b17f339c3aa6f3b641f4c175693a19826810cf",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-engine.js",
@@ -3865,6 +3889,24 @@
       "path": "docs/assets/js/oracle/oracle-fivefold.js",
       "sha256": "bfb73257108576e7b1a781a3d4d5eba8504fc3aa0830b3d7fb32792d96c6ed08",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-fivefold.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/oracle/oracle-gazetteer.js",
+      "sha256": "b939e623bb0618997b1c0009b76d8b8202c185595b11fbd9683e95b6ed49a406",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-gazetteer.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/oracle/oracle-greeting.js",
+      "sha256": "10b99a7b6405af4977078694c3d899f3e23616e8832596be5c5c99f1c9895591",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-greeting.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/oracle/oracle-intake.js",
+      "sha256": "6dc125fd542da36252865ebf13fa642212122716e34ec8dfcc43676123ab69f4",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-intake.js",
       "status": "operational"
     },
     {
@@ -3898,6 +3940,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/oracle/oracle-sky.js",
+      "sha256": "4297e100637c1ff6286fd8d18d3f5b3f9b030c18ed31d587e3f7c0395858a581",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-sky.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/oracle/oracle-storage.js",
       "sha256": "e7507567e989805bfa5ec389691999b804642548e8b1e7aaaf53a0015d342e1d",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-storage.js",
@@ -3907,6 +3955,12 @@
       "path": "docs/assets/js/oracle/oracle-version.js",
       "sha256": "0e168267d10b1debdc625bd782fb9ad7e2161bb2771577b99e10422f8553c466",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-version.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/oracle/spark-greeting-core.js",
+      "sha256": "58fc9d852b855bcac7bdee04870932a078b61c63cb91df27dccbd6f9eb629ad8",
+      "publicUrl": "https://codexofreality.org/assets/js/oracle/spark-greeting-core.js",
       "status": "operational"
     },
     {
@@ -6167,13 +6221,37 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "475740680c0fd0df04a42110c634eba456b2fa697cfb3218be3e7c5a5742f078",
+      "sha256": "ee070c2555fb9e667cee1b4dab937e1f79aafe7f3746b46733dd43e7ea61ca8c",
+      "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/search/manifest.json",
+      "sha256": "ee070c2555fb9e667cee1b4dab937e1f79aafe7f3746b46733dd43e7ea61ca8c",
+      "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/search/manifest.json",
+      "sha256": "ee070c2555fb9e667cee1b4dab937e1f79aafe7f3746b46733dd43e7ea61ca8c",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "3b8afc39e68b16606ef5c9636e6d104b2213135e2d2aaae77f2f9ed38ac5682d",
+      "sha256": "945792abd046deef592180c6fd7f2deca77cfea959ebc37822f3135c5782dd9d",
+      "publicUrl": "https://codexofreality.org/assets/search/pages.json",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/search/pages.json",
+      "sha256": "945792abd046deef592180c6fd7f2deca77cfea959ebc37822f3135c5782dd9d",
+      "publicUrl": "https://codexofreality.org/assets/search/pages.json",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/search/pages.json",
+      "sha256": "945792abd046deef592180c6fd7f2deca77cfea959ebc37822f3135c5782dd9d",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6353,7 +6431,7 @@
     },
     {
       "path": "docs/genesis-oracle.html",
-      "sha256": "f442a49059d70de7fbeeff7a4d67dcbf5c120a71a8a6d2371428df5e5f8faa11",
+      "sha256": "bd3832f188a3416ac1adf66b4ee6dafd22799633e38ab8598a9a0639039acc14",
       "publicUrl": "https://codexofreality.org/genesis-oracle.html",
       "status": "operational"
     },
@@ -6473,7 +6551,7 @@
     },
     {
       "path": "docs/pay.html",
-      "sha256": "025c93d9eaf518691819c3c310e16e3ddc1f79605bda8a71f732f4ef2c136f30",
+      "sha256": "46b8856eb81976a468e0ceedac7a7a767bde0cabc0f2deaddc82015a8e3ed25a",
       "publicUrl": "https://codexofreality.org/pay.html",
       "status": "operational"
     },

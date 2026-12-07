@@ -42,45 +42,138 @@
   <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
   <style>
     .pay-wrap { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-    .pay-wrap h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 1rem; }
-    .pay-lede { font-size: 1.12rem; line-height: 1.65; color: var(--muted, #9aa4be); max-width: 62ch; }
-    .pay-mark { display: block; margin: 0 0 1.25rem; }
-    .pay-good { background: rgba(255,255,255,0.035); border: 1px solid rgba(217,169,79,0.45); border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.25rem 0; }
-    .pay-good h2 { margin: 0 0 0.35rem; font-size: 1.35rem; }
-    .pay-good .pay-price { font-size: 1.5rem; font-weight: 700; color: #ffc28f; margin: 0 0 0.6rem; }
+    .pay-head { text-align: center; }
+    .pay-wrap h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.1; margin: 0 0 1rem; }
+    .pay-lede { font-size: 1.12rem; line-height: 1.65; color: var(--muted, #9aa4be); max-width: 58ch; margin: 0 auto; }
+    .pay-how { font-size: 1rem; line-height: 1.6; color: var(--muted, #9aa4be); max-width: 58ch; margin: 1rem auto 0; }
+    .pay-mark { display: block; margin: 0 auto 1.25rem; }
+    .pay-install { border: 1px solid rgba(217,169,79,0.45); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; line-height: 1.6; color: var(--muted, #9aa4be); background: rgba(255,194,143,0.06); max-width: 640px; margin: 1.5rem auto 0; text-align: left; }
+    .pay-install strong { color: var(--ink, #eae7df); font-size: 1.05rem; }
+    .pay-install p { margin: 0.35rem 0 0; }
+    .pay-install-btn { appearance: none; border: 0; font: inherit; font-weight: 700; font-size: 0.98rem; color: #241a04; background: linear-gradient(180deg, #f3c97a, #d9a94f); border-radius: 999px; padding: 0.65rem 1.3rem; margin-top: 0.85rem; cursor: pointer; transition: transform 0.15s ease, filter 0.2s ease; }
+    .pay-install-btn:hover { filter: brightness(1.05); }
+    .pay-install-btn:active { transform: scale(0.97); }
+    .pay-install-steps { margin: 0.85rem 0 0.15rem; padding-left: 1.35rem; }
+    .pay-install-steps li { margin: 0.3rem 0; }
+    .pay-install[hidden] { display: none; }
+
+    /* The view switch: one good at a time, or the whole table. */
+    .pay-switch { display: flex; justify-content: center; margin: 2.25rem auto 1.1rem; }
+    .pay-switch-in { display: inline-flex; border: 1px solid rgba(217,169,79,0.6); border-radius: 999px; padding: 4px; background: rgba(255,255,255,0.03); }
+    .pay-switch-btn { appearance: none; border: 0; background: transparent; color: var(--muted, #9aa4be); font: inherit; font-weight: 600; font-size: 0.98rem; padding: 0.55rem 1.15rem; border-radius: 999px; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease; }
+    .pay-switch-btn:active { transform: scale(0.97); }
+    .pay-switch-btn[aria-pressed="true"] { background: linear-gradient(180deg, #f3c97a, #d9a94f); color: #241a04; }
+
+    /* The stage bar: arrows, named position pills, and the count. */
+    .pay-stagebar { display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; margin: 0 auto 0.5rem; }
+    .pay-arrow { appearance: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(217,169,79,0.6); background: rgba(255,194,143,0.07); color: #f3c97a; font-size: 1.35rem; line-height: 1; cursor: pointer; transition: background 0.2s ease, transform 0.15s ease; }
+    .pay-arrow:active { transform: scale(0.94); background: rgba(255,194,143,0.2); }
+    .pay-pill { appearance: none; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.03); color: var(--muted, #9aa4be); font: inherit; font-size: 0.88rem; font-weight: 600; padding: 0.5rem 0.85rem; border-radius: 999px; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease; }
+    .pay-pill:active { transform: scale(0.97); }
+    .pay-pill[aria-current="true"] { background: rgba(255,194,143,0.14); border-color: rgba(217,169,79,0.75); color: var(--ink, #eae7df); }
+    .pay-count { text-align: center; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted, #9aa4be); margin: 0.15rem 0 0.5rem; }
+    .pay-hint { text-align: center; font-size: 0.9rem; color: var(--muted, #9aa4be); margin: 0 0 0.75rem; }
+    .pay-mode-all .pay-stagebar, .pay-mode-all .pay-count, .pay-mode-all .pay-hint { display: none; }
+
+    /* The stage: a sliding track in focus view, a clean stack in all view. */
+    .pay-stage { overflow: hidden; border-radius: 22px; touch-action: pan-y; }
+    .pay-stage img { -webkit-user-drag: none; user-select: none; }
+    .pay-track { display: flex; align-items: stretch; transition: transform 0.6s cubic-bezier(0.22, 0.8, 0.24, 1); }
+    .pay-mode-all .pay-track { display: block; transform: none !important; }
+    .pay-good { flex: 0 0 100%; box-sizing: border-box; padding: 10px; visibility: hidden; }
+    .pay-good.is-active { visibility: visible; }
+    .pay-mode-all .pay-good { visibility: visible; padding: 0; margin: 0 0 1.5rem; }
+    .pay-good-card { height: 100%; box-sizing: border-box; background: radial-gradient(130% 55% at 50% 0%, rgba(217,169,79,0.12), rgba(255,255,255,0.03) 58%); border: 1px solid rgba(217,169,79,0.4); border-radius: 18px; padding: 1.6rem 1.4rem 1.7rem; transition: border-color 0.45s ease, box-shadow 0.45s ease; }
+    .pay-good.is-active .pay-good-card { border-color: rgba(217,169,79,0.85); box-shadow: 0 0 0 1px rgba(217,169,79,0.35), 0 22px 55px rgba(0,0,0,0.5), 0 0 46px rgba(217,169,79,0.15); }
+    .pay-mode-all .pay-good-card { border-color: rgba(217,169,79,0.6); box-shadow: 0 16px 40px rgba(0,0,0,0.4), 0 0 30px rgba(217,169,79,0.08); }
+    .pay-good .eyebrow { text-align: center; }
+    .pay-good h2 { margin: 0 0 0.3rem; font-size: clamp(1.55rem, 4.5vw, 1.9rem); text-align: center; }
+    .pay-good .pay-price { font-size: clamp(2.1rem, 6vw, 2.6rem); font-weight: 700; color: #ffc28f; margin: 0 0 0.7rem; text-align: center; line-height: 1.1; }
     .pay-good p { line-height: 1.65; color: var(--muted, #9aa4be); }
     .pay-good p strong { color: var(--ink, #eae7df); }
-    .pay-roads { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.4rem; }
-    .pay-btn { display: inline-block; padding: 0.7rem 1.1rem; border-radius: 999px; border: 1px solid rgba(217,169,79,0.65); background: rgba(255,194,143,0.08); color: var(--ink, #eae7df); font-weight: 600; text-decoration: none; line-height: 1.2; }
-    .pay-btn:active { background: rgba(255,194,143,0.2); }
-    .pay-qrs { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0 0.25rem; }
-    .pay-qr { margin: 0; width: 168px; }
+    .pay-photo { margin: 0 0 1.1rem; }
+    .pay-photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(217,169,79,0.35); }
+    .pay-photo-card img { width: auto; max-width: min(300px, 80%); margin: 0 auto; }
+    .pay-photo figcaption { margin-top: 0.45rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted, #9aa4be); text-align: center; }
+
+    /* The four roads: one clear column of big buttons. */
+    .pay-roads { display: grid; gap: 0.6rem; margin: 1.1rem 0 0.4rem; }
+    .pay-btn { display: block; text-align: center; padding: 0.95rem 1.1rem; border-radius: 14px; border: 1px solid rgba(217,169,79,0.65); background: rgba(255,194,143,0.08); color: var(--ink, #eae7df); font-weight: 600; font-size: 1.05rem; text-decoration: none; line-height: 1.25; transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease; }
+    .pay-btn:active { transform: scale(0.98); background: rgba(255,194,143,0.2); }
+    .pay-btn-card { background: linear-gradient(180deg, #f3c97a, #d9a94f); border-color: #d9a94f; color: #241a04; box-shadow: 0 8px 24px rgba(217,169,79,0.25); }
+    .pay-btn-card:active { background: linear-gradient(180deg, #f7d68d, #e2b45c); }
+    .pay-secure { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.92rem; line-height: 1.55; color: var(--muted, #9aa4be); margin: 0.8rem 0 0; text-align: left; }
+    .pay-secure svg { flex: none; margin-top: 0.15rem; }
+    .pay-dest { font-size: 0.88rem; line-height: 1.55; color: var(--muted, #9aa4be); margin: 0.45rem 0 0; text-align: left; }
+    .pay-dest strong { color: var(--ink, #eae7df); }
+
+    /* The codes: one tap picks the road, one code stands large. */
+    .pay-qrbox { margin-top: 1.15rem; border-top: 1px solid rgba(217,169,79,0.25); padding-top: 1.05rem; }
+    .pay-qrbox-label { text-align: center; font-weight: 600; color: var(--ink, #eae7df); margin: 0 0 0.7rem; }
+    .pay-qrtabs { display: flex; justify-content: center; gap: 0.45rem; flex-wrap: wrap; margin: 0 0 0.9rem; }
+    .pay-qtab { appearance: none; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.03); color: var(--muted, #9aa4be); font: inherit; font-size: 0.92rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 999px; cursor: pointer; transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.15s ease; }
+    .pay-qtab:active { transform: scale(0.97); }
+    .pay-qtab[aria-selected="true"] { background: rgba(255,194,143,0.14); border-color: rgba(217,169,79,0.75); color: var(--ink, #eae7df); }
+    .pay-qr { margin: 0 auto; width: 196px; max-width: 70vw; }
+    .pay-qr[hidden] { display: none; }
     .pay-qr .pay-qr-tile { background: #ffffff; border-radius: 12px; padding: 10px; }
     .pay-qr img { display: block; width: 100%; height: auto; }
     .pay-qr figcaption { margin-top: 0.45rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted, #9aa4be); text-align: center; }
-    .pay-paypal-note { font-size: 0.95rem; }
+    .pay-paypal-note { font-size: 0.95rem; text-align: center; }
+    .pay-paypal-note[hidden] { display: none; }
+
+    /* What is inside: one quiet fold per good. */
+    .pay-more { margin: 0.9rem 0 0; text-align: left; }
+    .pay-more summary { cursor: pointer; color: #f3c97a; font-weight: 600; font-size: 0.98rem; padding: 0.35rem 0; }
+    .pay-details { font-size: 0.97rem; margin: 0.4rem 0 0; }
+
+    /* The blocks below the stage. */
     .pay-block { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.25rem 0; }
     .pay-block h2 { margin: 0 0 0.75rem; font-size: 1.3rem; }
     .pay-block p { line-height: 1.65; color: var(--muted, #9aa4be); }
     .pay-block p strong { color: var(--ink, #eae7df); }
+    .pay-any .pay-qrs { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin: 1rem 0 0.25rem; }
+    .pay-any .pay-qr { margin: 0; width: 168px; }
+    .pay-any .pay-dest { text-align: center; }
     .pay-dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; padding: 0.8rem 0; border-top: 1px solid rgba(255,255,255,0.1); }
     .pay-dl:first-of-type { border-top: none; }
     .pay-dl .pay-dl-name { font-weight: 600; color: var(--ink, #eae7df); }
     .pay-dl .pay-dl-price { font-weight: 700; color: #ffc28f; }
+    .pay-dl .pay-btn { display: inline-block; padding: 0.7rem 1.1rem; border-radius: 999px; font-size: 1rem; }
     .pay-notes { font-size: 0.94rem; line-height: 1.65; color: var(--muted, #9aa4be); }
     .pay-notes li { margin-bottom: 0.6rem; }
-    .pay-app-note { border: 1px solid rgba(217,169,79,0.45); border-radius: 12px; padding: 0.9rem 1.1rem; line-height: 1.6; color: var(--muted, #9aa4be); background: rgba(255,194,143,0.06); }
-    .pay-app-note strong { color: var(--ink, #eae7df); }
-    .pay-photo { margin: 0 0 1.1rem; }
-    .pay-photo img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(217,169,79,0.35); }
-    .pay-photo-card img { width: auto; max-width: 300px; max-height: 430px; margin: 0 auto; }
-    .pay-photo figcaption { margin-top: 0.45rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted, #9aa4be); text-align: center; }
-    .pay-details { font-size: 0.97rem; }
-    .pay-secure { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.92rem; line-height: 1.55; color: var(--muted, #9aa4be); margin: 0.7rem 0 0; }
-    .pay-secure svg { flex: none; margin-top: 0.15rem; }
-    .pay-dest { font-size: 0.88rem; line-height: 1.55; color: var(--muted, #9aa4be); margin: 0.45rem 0 0; }
-    .pay-dest strong { color: var(--ink, #eae7df); }
+
+    /* Motion, with restraint. */
+    @keyframes payRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes payFade { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+    .pay-head > * { animation: payRise 0.6s ease both; }
+    .pay-head > *:nth-child(2) { animation-delay: 0.06s; }
+    .pay-head > *:nth-child(3) { animation-delay: 0.12s; }
+    .pay-head > *:nth-child(4) { animation-delay: 0.18s; }
+    .pay-head > *:nth-child(5) { animation-delay: 0.24s; }
+    .pay-mode-focus .pay-good.is-active .pay-good-in > * { animation: payRise 0.5s ease both; }
+    .pay-mode-focus .pay-good.is-active .pay-good-in > *:nth-child(2) { animation-delay: 0.05s; }
+    .pay-mode-focus .pay-good.is-active .pay-good-in > *:nth-child(3) { animation-delay: 0.1s; }
+    .pay-mode-focus .pay-good.is-active .pay-good-in > *:nth-child(4) { animation-delay: 0.15s; }
+    .pay-mode-focus .pay-good.is-active .pay-good-in > *:nth-child(5) { animation-delay: 0.2s; }
+    .pay-mode-focus .pay-good.is-active .pay-good-in > *:nth-child(6) { animation-delay: 0.25s; }
+    .pay-mode-all .pay-good { animation: payRise 0.55s ease both; }
+    .pay-mode-all .pay-good:nth-child(2) { animation-delay: 0.08s; }
+    .pay-mode-all .pay-good:nth-child(3) { animation-delay: 0.16s; }
+    .pay-qr:not([hidden]) { animation: payFade 0.35s ease both; }
+    @media (prefers-reduced-motion: reduce) {
+      .pay-track, .pay-btn, .pay-pill, .pay-qtab, .pay-switch-btn, .pay-arrow, .pay-good-card, .pay-install-btn { transition: none !important; }
+      .pay-head > *, .pay-mode-focus .pay-good.is-active .pay-good-in > *, .pay-mode-all .pay-good, .pay-qr:not([hidden]) { animation: none !important; }
+    }
   </style>
+  <noscript>
+    <style>
+      .pay-switch, .pay-stagebar, .pay-count, .pay-hint { display: none !important; }
+      .pay-track { display: block !important; transform: none !important; }
+      .pay-good { visibility: visible !important; padding: 0; margin: 0 0 1.5rem; }
+      .pay-qrbox .pay-qrtabs { display: none !important; }
+    </style>
+  </noscript>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
   <link rel="stylesheet" href="assets/css/social-bridge.css?v=20261119-1">
@@ -115,57 +208,70 @@
     </nav>
   </div>
 
-  <main id="main" class="pay-wrap">
-    <svg class="pay-mark" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="The Codex wheel: a gold ring with a flame at its heart">
-      <circle cx="32" cy="32" r="29" fill="none" stroke="#d9a94f" stroke-width="1.5" opacity="0.7"/>
-      <path d="M32 14 C36 22 41 27 41 35 A9 9 0 1 1 23 35 C23 27 28 22 32 14 Z" fill="#f3c97a"/>
-      <path d="M32 30 C34 34 36 36 36 39 A4 4.5 0 1 1 28 39 C28 36 30 34 32 30 Z" fill="#fff3d6"/>
-    </svg>
-    <p class="eyebrow">Codex of Reality · In person</p>
-    <h1>Pay at the table</h1>
-    <p class="pay-lede">
-      This page is for buying from Aaron face to face. Pick the good,
-      pay the way you like, card, Venmo, Cash App, or PayPal, and the
-      good changes hands at the table. Nothing here ships, and no
-      road on this page asks for an address.
-    </p>
-    <p class="pay-app-note">
-      <strong>Keep this page on your phone like an app:</strong>
-      open your browser&rsquo;s menu and tap Add to Home screen.
-      The gold wheel lands on your home screen, and this page opens
-      full screen from it, ready at the table.
-    </p>
-    <p>
-      Every amount on this page is set before you tap. The card road
-      opens Stripe&rsquo;s own checkout. The Venmo and Cash App roads
-      open with the price and the good&rsquo;s name already filled
-      in, and each QR code below carries the same payment, ready to
-      scan. To pay any other amount, scan a general code and type
-      the amount yourself:
-      <a href="https://www.venmo.com/u/CodexOfReality" target="_blank" rel="noopener">Venmo, @CodexOfReality</a>
-      ·
-      <a href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Cash App, $CodexOfReality</a>
-    </p>
-    <div class="pay-qrs">
-      <figure class="pay-qr">
-        <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-codexofreality.png" alt="Venmo QR code for CodexOfReality, any amount" width="740" height="740"></div>
-        <figcaption>Venmo, any amount</figcaption>
-      </figure>
-      <figure class="pay-qr">
-        <div class="pay-qr-tile"><img src="assets/img/pay/cashapp-qr-codexofreality.png" alt="Cash App QR code for $CodexOfReality, any amount" width="740" height="740"></div>
-        <figcaption>Cash App, any amount</figcaption>
-      </figure>
+  <main id="main" class="pay-wrap pay-mode-focus">
+    <div class="pay-head">
+      <svg class="pay-mark" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="The Codex wheel: a gold ring with a flame at its heart">
+        <circle cx="32" cy="32" r="29" fill="none" stroke="#d9a94f" stroke-width="1.5" opacity="0.7"/>
+        <path d="M32 14 C36 22 41 27 41 35 A9 9 0 1 1 23 35 C23 27 28 22 32 14 Z" fill="#f3c97a"/>
+        <path d="M32 30 C34 34 36 36 36 39 A4 4.5 0 1 1 28 39 C28 36 30 34 32 30 Z" fill="#fff3d6"/>
+      </svg>
+      <p class="eyebrow">Codex of Reality · In person</p>
+      <h1>Pay at the table</h1>
+      <p class="pay-lede">
+        This page is for buying from Aaron face to face. Pick the good,
+        pay the way you like, card, Venmo, Cash App, or PayPal, and the
+        good changes hands at the table. Nothing here ships, and no
+        road on this page asks for an address.
+      </p>
+      <p class="pay-how">
+        Every amount on this page is set before you tap. The card road
+        opens Stripe&rsquo;s own checkout. The Venmo and Cash App roads
+        open with the price and the good&rsquo;s name already filled
+        in, and each QR code carries the same payment, ready to scan.
+      </p>
+      <div class="pay-install" id="payInstall">
+        <strong>Put Codex Pay on your phone</strong>
+        <p>
+          Set this page on your home screen under the gold wheel, and
+          it opens full screen like an app, ready at the table.
+        </p>
+        <button type="button" class="pay-install-btn" id="payInstallBtn">Add Codex Pay to your home screen</button>
+        <ol class="pay-install-steps" id="payInstallSteps">
+          <li>Open your browser&rsquo;s menu. On an iPhone, tap Share instead.</li>
+          <li>Tap Add to Home Screen.</li>
+          <li>The gold wheel lands on your home screen as Codex Pay. Tap it any time to open this page full screen.</li>
+        </ol>
+      </div>
     </div>
-    <p class="pay-dest">
-      These two codes open only Venmo at venmo.com and Cash App at
-      cash.app, nothing else.
-    </p>
 
-    <section class="pay-good" aria-labelledby="pay-calendar-h">
+    <div class="pay-switch" role="group" aria-label="Choose how to view the goods">
+      <div class="pay-switch-in">
+        <button type="button" class="pay-switch-btn" id="payViewFocus" aria-pressed="true">One at a time</button>
+        <button type="button" class="pay-switch-btn" id="payViewAll" aria-pressed="false">See all three</button>
+      </div>
+    </div>
+
+    <div class="pay-stagebar">
+      <button type="button" class="pay-arrow" id="payPrev" aria-label="Previous good">&#8249;</button>
+      <button type="button" class="pay-pill" data-go="0" aria-current="true">Calendar</button>
+      <button type="button" class="pay-pill" data-go="1" aria-current="false">Game deck</button>
+      <button type="button" class="pay-pill" data-go="2" aria-current="false">Tarot deck</button>
+      <button type="button" class="pay-arrow" id="payNext" aria-label="Next good">&#8250;</button>
+    </div>
+    <p class="pay-count" id="payCount" aria-live="polite">1 of 3</p>
+    <p class="pay-hint">Swipe, tap a name, or use the arrows to see the other goods.</p>
+
+    <div class="pay-stage" id="payStage" aria-roledescription="carousel" aria-label="The three goods">
+      <div class="pay-track" id="payTrack">
+
+    <section class="pay-good is-active" aria-labelledby="pay-calendar-h">
+      <div class="pay-good-card">
+      <div class="pay-good-in">
       <figure class="pay-photo">
         <img src="assets/img/shop/calendar-preview/cover.png" alt="The Pattern Calendar's cover" width="1650" height="1275" loading="lazy" decoding="async">
         <figcaption>The printed calendar&rsquo;s cover</figcaption>
       </figure>
+      <div>
       <p class="eyebrow">Printed, wire bound</p>
       <h2 id="pay-calendar-h">The Pattern Calendar, in print</h2>
       <p class="pay-price">$25</p>
@@ -177,24 +283,30 @@
         and its civil date, and the Days Outside the Count at the
         year&rsquo;s end.
       </p>
-      <p class="pay-details">
-        What is inside: every Moon stands whole on its own page,
-        with its own picture. Every day cell carries its Pattern
-        Day number, its day of the Moon, and its civil date, the
-        Moon&rsquo;s phases on their true days, and ruled room to
-        write your own entries. The year&rsquo;s four crossings
-        stand on their days, the June Solstice, the September
-        Equinox, the December Solstice, and the March Equinox,
-        computed from the sun&rsquo;s path. The year closes with
-        the Day Out of Time and a Deep Time Day before the Year
-        Gate opens the next year on April 17, 2028, and a last
-        page, How This Year Works, explains the whole instrument
-        in plain words.
-      </p>
+      <details class="pay-more">
+        <summary>What is inside</summary>
+        <p class="pay-details">
+          Every Moon stands whole on its own page,
+          with its own picture. Every day cell carries its Pattern
+          Day number, its day of the Moon, and its civil date, the
+          Moon&rsquo;s phases on their true days, and ruled room to
+          write your own entries. The year&rsquo;s four crossings
+          stand on their days, the June Solstice, the September
+          Equinox, the December Solstice, and the March Equinox,
+          computed from the sun&rsquo;s path. The year closes with
+          the Day Out of Time and a Deep Time Day before the Year
+          Gate opens the next year on April 17, 2028, and a last
+          page, How This Year Works, explains the whole instrument
+          in plain words.
+        </p>
+      </details>
+      </div>
+      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-4CAZH9C5FA94" data-paypal-label="the printed Pattern Calendar">
       <div class="pay-roads">
-        <a class="pay-btn" href="https://buy.stripe.com/9B6aEYfioe2zgNE2eKdjO00" target="_blank" rel="noopener">Pay $25 by card</a>
+        <a class="pay-btn pay-btn-card" href="https://buy.stripe.com/9B6aEYfioe2zgNE2eKdjO00" target="_blank" rel="noopener">Pay $25 by card</a>
         <a class="pay-btn" href="https://venmo.com/u/CodexOfReality?txn=pay&amp;amount=25&amp;note=The%20Pattern%20Calendar%20(print)" target="_blank" rel="noopener">Pay $25 with Venmo</a>
         <a class="pay-btn" href="https://cash.app/$CodexOfReality/25" target="_blank" rel="noopener">Pay $25 with Cash App</a>
+        <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $25 with PayPal</a>
       </div>
       <p class="pay-secure">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#d9a94f" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#d9a94f" stroke-width="1.8"/><circle cx="12" cy="15" r="1.6" fill="#d9a94f"/></svg>
@@ -210,57 +322,72 @@
         codes below open only those same places, with the amount
         filled in.
       </p>
-      <div class="pay-qrs">
-        <figure class="pay-qr">
+      <div class="pay-qrbox">
+        <p class="pay-qrbox-label">Or scan a code to pay</p>
+        <div class="pay-qrtabs" role="tablist" aria-label="Choose which code to scan">
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="venmo" aria-selected="true">Venmo</button>
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="cashapp" aria-selected="false">Cash App</button>
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="paypal" aria-selected="false">PayPal</button>
+        </div>
+        <figure class="pay-qr" data-qr-panel="venmo">
           <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-calendar-25.png" alt="Venmo QR code that opens a 25 dollar payment to CodexOfReality for the printed Pattern Calendar" width="980" height="980"></div>
           <figcaption>Venmo, $25, the printed calendar</figcaption>
         </figure>
-        <figure class="pay-qr">
+        <figure class="pay-qr" data-qr-panel="cashapp" hidden>
           <div class="pay-qr-tile"><img src="assets/img/pay/cashapp-qr-calendar-25.png" alt="Cash App QR code that opens a 25 dollar payment to $CodexOfReality" width="740" height="740"></div>
           <figcaption>Cash App, $25, the printed calendar</figcaption>
         </figure>
-      </div>
-      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-4CAZH9C5FA94" data-paypal-label="the printed Pattern Calendar">
-        <div class="pay-roads">
-          <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $25 with PayPal</a>
-        </div>
-        <figure class="pay-qr" data-paypal-qr hidden>
+        <figure class="pay-qr" data-qr-panel="paypal" data-paypal-qr hidden>
           <div class="pay-qr-tile"><img data-paypal-qr-img data-paypal-qr-src="assets/img/pay/paypal-qr-calendar-25.png" alt="PayPal QR code that opens a 25 dollar payment for the printed Pattern Calendar" width="740" height="740"></div>
           <figcaption>PayPal, $25, the printed calendar</figcaption>
         </figure>
         <p class="pay-paypal-note" data-paypal-fallback>PayPal: ask Aaron at the table and he will bring it up on his phone.</p>
       </div>
+      </div>
+      </div>
+      </div>
     </section>
 
     <section class="pay-good" aria-labelledby="pay-deck-h">
+      <div class="pay-good-card">
+      <div class="pay-good-in">
       <figure class="pay-photo pay-photo-card">
-        <img src="assets/img/pay/product-deck-moon-01.png" alt="Seed Flame, Moon 1 of 13, a printed card face of the Codex game deck: a gold crescent moon over a dark horizon" width="825" height="1125" loading="lazy" decoding="async">
+        <img src="assets/img/pay/product-deck-moon-01.png" alt="Seed Flame, Moon 1 of 13, a printed card face of the Codex game deck: a small flame kindling on a dark shore under a star field, its smoke rising in a dotted spiral" width="580" height="790" loading="lazy" decoding="async">
         <figcaption>Seed Flame, the first Moon card, as printed</figcaption>
       </figure>
+      <div>
       <p class="eyebrow">The game cards</p>
       <h2 id="pay-deck-h">The Codex game deck</h2>
       <p class="pay-price">$24.99</p>
       <p>
-        The First Edition deck: twenty-seven cards, printed and
+        The First Edition deck: forty-four cards, printed and
         boxed, poker size at 2.5 by 3.5 inches, made for hands and
-        a table. The thirteen Moons of the Pattern year, the eight
-        studied Words in their Hebrew letters, and the six Spark
-        Kinds.
+        a table. Forty designs: the thirteen Moons of the Pattern
+        year, the eight studied Words in their Hebrew letters, the
+        six Spark Kinds, and thirteen Lands, with the First Card,
+        the Hearth, and two helper cards completing the deck.
       </p>
-      <p class="pay-details">
-        The Moons run Seed Flame, Root Waters, Breath Gate, Stone
-        Witness, Living Word, Fire Trial, Crown Balance, Deep
-        Mirror, Return Path, Builder&rsquo;s Hand, Star
-        Remembrance, River of Signs, and Completion Seal. Each
-        card carries its art, its name, its essence, and its
-        resonance, in house gold on a deep ground, and every card
-        shares one back: the flame ringed by thirteen dots, one
-        for each Moon.
-      </p>
+      <details class="pay-more">
+        <summary>What is inside</summary>
+        <p class="pay-details">
+          The Moons run Seed Flame, Root Waters, Breath Gate, Stone
+          Witness, Living Word, Fire Trial, Crown Balance, Deep
+          Mirror, Return Path, Builder&rsquo;s Hand, Star
+          Remembrance, River of Signs, and Completion Seal. Each
+          Moon card carries its painted art, its practice, its
+          Pattern Days, its tone, and its resonance, and the Words,
+          Kinds, and Lands carry their own painted faces in the same
+          house gold on a deep ground. Every card shares one printed
+          back.
+        </p>
+      </details>
+      </div>
+      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-5X575FPK778V" data-paypal-label="the Codex game deck">
       <div class="pay-roads">
-        <a class="pay-btn" href="https://buy.stripe.com/bJe28s8U0bUrdBs2eKdjO01" target="_blank" rel="noopener">Pay $24.99 by card</a>
+        <a class="pay-btn pay-btn-card" href="https://buy.stripe.com/bJe28s8U0bUrdBs2eKdjO01" target="_blank" rel="noopener">Pay $24.99 by card</a>
         <a class="pay-btn" href="https://venmo.com/u/CodexOfReality?txn=pay&amp;amount=24.99&amp;note=Codex%20game%20deck" target="_blank" rel="noopener">Pay $24.99 with Venmo</a>
         <a class="pay-btn" href="https://cash.app/$CodexOfReality/24.99" target="_blank" rel="noopener">Pay $24.99 with Cash App</a>
+        <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $24.99 with PayPal</a>
       </div>
       <p class="pay-secure">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#d9a94f" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#d9a94f" stroke-width="1.8"/><circle cx="12" cy="15" r="1.6" fill="#d9a94f"/></svg>
@@ -276,33 +403,40 @@
         codes below open only those same places, with the amount
         filled in.
       </p>
-      <div class="pay-qrs">
-        <figure class="pay-qr">
+      <div class="pay-qrbox">
+        <p class="pay-qrbox-label">Or scan a code to pay</p>
+        <div class="pay-qrtabs" role="tablist" aria-label="Choose which code to scan">
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="venmo" aria-selected="true">Venmo</button>
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="cashapp" aria-selected="false">Cash App</button>
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="paypal" aria-selected="false">PayPal</button>
+        </div>
+        <figure class="pay-qr" data-qr-panel="venmo">
           <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-deck-2499.png" alt="Venmo QR code that opens a 24 dollar and 99 cent payment to CodexOfReality for the Codex game deck" width="740" height="740"></div>
           <figcaption>Venmo, $24.99, the game deck</figcaption>
         </figure>
-        <figure class="pay-qr">
+        <figure class="pay-qr" data-qr-panel="cashapp" hidden>
           <div class="pay-qr-tile"><img src="assets/img/pay/cashapp-qr-deck-2499.png" alt="Cash App QR code that opens a 24 dollar and 99 cent payment to $CodexOfReality" width="740" height="740"></div>
           <figcaption>Cash App, $24.99, the game deck</figcaption>
         </figure>
-      </div>
-      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-5X575FPK778V" data-paypal-label="the Codex game deck">
-        <div class="pay-roads">
-          <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $24.99 with PayPal</a>
-        </div>
-        <figure class="pay-qr" data-paypal-qr hidden>
+        <figure class="pay-qr" data-qr-panel="paypal" data-paypal-qr hidden>
           <div class="pay-qr-tile"><img data-paypal-qr-img data-paypal-qr-src="assets/img/pay/paypal-qr-deck-2499.png" alt="PayPal QR code that opens a 24 dollar and 99 cent payment for the Codex game deck" width="740" height="740"></div>
           <figcaption>PayPal, $24.99, the game deck</figcaption>
         </figure>
         <p class="pay-paypal-note" data-paypal-fallback>PayPal: ask Aaron at the table and he will bring it up on his phone.</p>
       </div>
+      </div>
+      </div>
+      </div>
     </section>
 
     <section class="pay-good" aria-labelledby="pay-tarot-h">
+      <div class="pay-good-card">
+      <div class="pay-good-in">
       <figure class="pay-photo pay-photo-card">
-        <img src="assets/img/pay/product-tarot-hearth.png" alt="The Hearth, the center card of the Codex tarot deck: a gold flame ringed by thirteen dots on black" width="825" height="1425" loading="lazy" decoding="async">
+        <img src="assets/img/pay/product-tarot-hearth.png" alt="The Hearth, the center card of the Codex tarot deck: a painted round stone hearth with a fire, a kettle hanging over it, and candles ringed on the floor" width="580" height="1001" loading="lazy" decoding="async">
         <figcaption>The Hearth, the deck&rsquo;s center card, as printed</figcaption>
       </figure>
+      <div>
       <p class="eyebrow">The tarot</p>
       <h2 id="pay-tarot-h">The Codex tarot deck</h2>
       <p class="pay-price">$39.99</p>
@@ -313,16 +447,23 @@
         through the thirteen Moons, with Consciousness, the Day
         Out of Time, and Deep Time completing the count.
       </p>
-      <p class="pay-details">
-        At the center stands the Hearth, placed, never drawn:
-        every reading gathers there. The card pictured above is
-        the Hearth itself, in the house gold on black that the
-        whole deck wears.
-      </p>
+      <details class="pay-more">
+        <summary>What is inside</summary>
+        <p class="pay-details">
+          At the center stands the Hearth, placed, never drawn:
+          every reading gathers there. The card pictured above is
+          the Hearth itself, painted as a round stone hearth with
+          the fire lit, a kettle hanging over it, and candles
+          ringed on the floor.
+        </p>
+      </details>
+      </div>
+      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-EJRJDSTP5F7D" data-paypal-label="the Codex tarot deck">
       <div class="pay-roads">
-        <a class="pay-btn" href="https://buy.stripe.com/3cIbJ20nu5w3fJA7z4djO02" target="_blank" rel="noopener">Pay $39.99 by card</a>
+        <a class="pay-btn pay-btn-card" href="https://buy.stripe.com/3cIbJ20nu5w3fJA7z4djO02" target="_blank" rel="noopener">Pay $39.99 by card</a>
         <a class="pay-btn" href="https://venmo.com/u/CodexOfReality?txn=pay&amp;amount=39.99&amp;note=Codex%20tarot%20deck" target="_blank" rel="noopener">Pay $39.99 with Venmo</a>
         <a class="pay-btn" href="https://cash.app/$CodexOfReality/39.99" target="_blank" rel="noopener">Pay $39.99 with Cash App</a>
+        <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $39.99 with PayPal</a>
       </div>
       <p class="pay-secure">
         <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="#d9a94f" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#d9a94f" stroke-width="1.8"/><circle cx="12" cy="15" r="1.6" fill="#d9a94f"/></svg>
@@ -338,26 +479,59 @@
         codes below open only those same places, with the amount
         filled in.
       </p>
-      <div class="pay-qrs">
-        <figure class="pay-qr">
+      <div class="pay-qrbox">
+        <p class="pay-qrbox-label">Or scan a code to pay</p>
+        <div class="pay-qrtabs" role="tablist" aria-label="Choose which code to scan">
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="venmo" aria-selected="true">Venmo</button>
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="cashapp" aria-selected="false">Cash App</button>
+          <button type="button" class="pay-qtab" role="tab" data-qr-tab="paypal" aria-selected="false">PayPal</button>
+        </div>
+        <figure class="pay-qr" data-qr-panel="venmo">
           <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-tarot-3999.png" alt="Venmo QR code that opens a 39 dollar and 99 cent payment to CodexOfReality for the Codex tarot deck" width="740" height="740"></div>
           <figcaption>Venmo, $39.99, the tarot deck</figcaption>
         </figure>
-        <figure class="pay-qr">
+        <figure class="pay-qr" data-qr-panel="cashapp" hidden>
           <div class="pay-qr-tile"><img src="assets/img/pay/cashapp-qr-tarot-3999.png" alt="Cash App QR code that opens a 39 dollar and 99 cent payment to $CodexOfReality" width="740" height="740"></div>
           <figcaption>Cash App, $39.99, the tarot deck</figcaption>
         </figure>
-      </div>
-      <div data-paypal-seat data-paypal-url="https://www.paypal.com/ncp/payment/PLB-EJRJDSTP5F7D" data-paypal-label="the Codex tarot deck">
-        <div class="pay-roads">
-          <a class="pay-btn" data-paypal-link target="_blank" rel="noopener" hidden>Pay $39.99 with PayPal</a>
-        </div>
-        <figure class="pay-qr" data-paypal-qr hidden>
+        <figure class="pay-qr" data-qr-panel="paypal" data-paypal-qr hidden>
           <div class="pay-qr-tile"><img data-paypal-qr-img data-paypal-qr-src="assets/img/pay/paypal-qr-tarot-3999.png" alt="PayPal QR code that opens a 39 dollar and 99 cent payment for the Codex tarot deck" width="740" height="740"></div>
           <figcaption>PayPal, $39.99, the tarot deck</figcaption>
         </figure>
         <p class="pay-paypal-note" data-paypal-fallback>PayPal: ask Aaron at the table and he will bring it up on his phone.</p>
       </div>
+      </div>
+      </div>
+      </div>
+    </section>
+
+      </div>
+    </div>
+
+    <section class="pay-block pay-any" aria-labelledby="pay-any-h">
+      <p class="eyebrow">Any other amount</p>
+      <h2 id="pay-any-h">Pay any amount</h2>
+      <p>
+        To pay any other amount, scan a general code and type
+        the amount yourself:
+        <a href="https://www.venmo.com/u/CodexOfReality" target="_blank" rel="noopener">Venmo, @CodexOfReality</a>
+        ·
+        <a href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Cash App, $CodexOfReality</a>
+      </p>
+      <div class="pay-qrs">
+        <figure class="pay-qr">
+          <div class="pay-qr-tile"><img src="assets/img/pay/venmo-qr-codexofreality.png" alt="Venmo QR code for CodexOfReality, any amount" width="740" height="740"></div>
+          <figcaption>Venmo, any amount</figcaption>
+        </figure>
+        <figure class="pay-qr">
+          <div class="pay-qr-tile"><img src="assets/img/pay/cashapp-qr-codexofreality.png" alt="Cash App QR code for $CodexOfReality, any amount" width="740" height="740"></div>
+          <figcaption>Cash App, any amount</figcaption>
+        </figure>
+      </div>
+      <p class="pay-dest">
+        These two codes open only Venmo at venmo.com and Cash App at
+        cash.app, nothing else.
+      </p>
     </section>
 
     <section class="pay-block" aria-labelledby="pay-downloads-h">
@@ -412,7 +586,7 @@
         <li><strong>This page as an app.</strong> The page rides
         the Codex&rsquo;s one installed app as its Pay shortcut,
         under the gold wheel, and a phone can also set it on the
-        home screen straight from this page, as the note at the
+        home screen straight from this page, as the seat at the
         top of the page walks through. Either way it opens full
         screen, with the goods, their pictures, and every road to
         pay on one screen.</li>
@@ -485,6 +659,150 @@
           qr.hidden = false;
         }
         if (fallback) fallback.hidden = true;
+      });
+    })();
+
+    /* THE TWO VIEWS AND THE CODES. The page opens in focus view:
+       one good at a time on a sliding track, moved by swipe, by
+       the named pills, or by the arrows. "See all three" stacks
+       the whole table at once; "One at a time" returns. In each
+       good, one tap on a code tab stands that road's QR code
+       large; the PayPal code stands only when its seat wired it
+       above, and the plain fallback line stands in its place
+       when it did not. Nothing here touches a payment link: the
+       buttons above are plain links, and this script only moves
+       the view. */
+    (function () {
+      const main = document.getElementById("main");
+      const track = document.getElementById("payTrack");
+      const stage = document.getElementById("payStage");
+      if (!main || !track || !stage) return;
+      const goods = Array.from(track.querySelectorAll(".pay-good"));
+      const pills = Array.from(document.querySelectorAll(".pay-pill"));
+      const count = document.getElementById("payCount");
+      const btnFocus = document.getElementById("payViewFocus");
+      const btnAll = document.getElementById("payViewAll");
+      const btnPrev = document.getElementById("payPrev");
+      const btnNext = document.getElementById("payNext");
+      let idx = 0;
+      let allView = false;
+
+      function render() {
+        goods.forEach((good, i) => {
+          const active = allView || i === idx;
+          good.classList.toggle("is-active", active);
+          if (allView) good.removeAttribute("aria-hidden");
+          else good.setAttribute("aria-hidden", i === idx ? "false" : "true");
+        });
+        pills.forEach((pill, i) => {
+          pill.setAttribute("aria-current", !allView && i === idx ? "true" : "false");
+        });
+        if (count) count.textContent = (idx + 1) + " of " + goods.length;
+        if (!allView) track.style.transform = "translateX(" + (-idx * 100) + "%)";
+      }
+      function go(n) {
+        idx = ((n % goods.length) + goods.length) % goods.length;
+        render();
+      }
+      function setView(all) {
+        allView = all;
+        main.classList.toggle("pay-mode-all", all);
+        main.classList.toggle("pay-mode-focus", !all);
+        if (btnFocus) btnFocus.setAttribute("aria-pressed", all ? "false" : "true");
+        if (btnAll) btnAll.setAttribute("aria-pressed", all ? "true" : "false");
+        render();
+      }
+      if (btnFocus) btnFocus.addEventListener("click", () => setView(false));
+      if (btnAll) btnAll.addEventListener("click", () => setView(true));
+      if (btnPrev) btnPrev.addEventListener("click", () => go(idx - 1));
+      if (btnNext) btnNext.addEventListener("click", () => go(idx + 1));
+      pills.forEach((pill) => {
+        pill.addEventListener("click", () => go(parseInt(pill.getAttribute("data-go"), 10) || 0));
+      });
+      let startX = null;
+      stage.addEventListener("pointerdown", (event) => {
+        if (allView) return;
+        if (event.target.closest("a, button, summary, details")) return;
+        startX = event.clientX;
+      });
+      stage.addEventListener("pointerup", (event) => {
+        if (startX === null) return;
+        const dx = event.clientX - startX;
+        startX = null;
+        if (Math.abs(dx) < 48) return;
+        go(dx < 0 ? idx + 1 : idx - 1);
+      });
+      stage.addEventListener("pointercancel", () => { startX = null; });
+
+      goods.forEach((good) => {
+        const tabs = Array.from(good.querySelectorAll("[data-qr-tab]"));
+        const panels = {};
+        good.querySelectorAll("[data-qr-panel]").forEach((panel) => {
+          panels[panel.getAttribute("data-qr-panel")] = panel;
+        });
+        const fallback = good.querySelector("[data-paypal-fallback]");
+        function showPanel(road) {
+          tabs.forEach((tab) => {
+            tab.setAttribute("aria-selected", tab.getAttribute("data-qr-tab") === road ? "true" : "false");
+          });
+          Object.entries(panels).forEach(([name, panel]) => {
+            panel.hidden = name !== road;
+          });
+          if (fallback) {
+            const paypalPanel = panels.paypal;
+            const wired = paypalPanel && paypalPanel.querySelector("img") &&
+              paypalPanel.querySelector("img").getAttribute("src");
+            fallback.hidden = !(road === "paypal" && !wired);
+          }
+        }
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => showPanel(tab.getAttribute("data-qr-tab")));
+        });
+        showPanel("venmo");
+      });
+
+      render();
+    })();
+
+    /* THE INSTALL SEAT. The seat under the page's head offers this
+       page as Codex Pay on the home screen. Where the browser
+       offers its own install prompt (Android and Chromium), the
+       seat's button fires that prompt. Everywhere else, and on an
+       iPhone, the button opens the three plain steps that stand in
+       the seat. The steps stand open without JavaScript, so the
+       road is never hidden. When the page already opens as the
+       installed app, the seat hides itself: there is nothing left
+       to put on the phone. The seat stands above the goods and
+       never covers a payment road. */
+    (function () {
+      const seat = document.getElementById("payInstall");
+      const btn = document.getElementById("payInstallBtn");
+      const steps = document.getElementById("payInstallSteps");
+      if (!seat || !btn || !steps) return;
+      const standalone = window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true;
+      if (standalone) {
+        seat.hidden = true;
+        return;
+      }
+      steps.hidden = true;
+      let deferredPrompt = null;
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        seat.hidden = true;
+      });
+      btn.addEventListener("click", async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (err) { /* the choice is the buyer's */ }
+          deferredPrompt = null;
+          return;
+        }
+        steps.hidden = !steps.hidden;
       });
     })();
   </script>
