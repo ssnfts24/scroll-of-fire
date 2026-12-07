@@ -2462,6 +2462,102 @@
    "gamePresence": "Sound, in the game: the hero hums the kept Moons' hums on the road — the current Moon's hum in the road header's greeting — each learned at its moon's pace and known in the hero's own voice. Earned by keeping the year; never sold, in the game as everywhere.",
    "worth": "It carries no price, and that is its worth: thirteen hums for thirteen moons, gathered at the pace of real days — kept on the site, in the app, and in the game, and sold nowhere.",
    "deepDetail": "Earned by keeping the Moons, never sold: a repertoire that cannot be completed faster than a year, gathered at the pace of real days. Every kind learns the same thirteen hums in its own voice — the moon's hum at a Fire pitch, a Water pitch, a Shadow pitch — and on the road the day's greeting carries the current Moon's hum. Its worth is that it carries no price: the sound of a whole year kept in company, kept on the site, in the app, and in the game, and sold nowhere."
+  },
+  {
+   "id": "comet-crest",
+   "name": "Comet Crest",
+   "category": "worn",
+   "band": "Pocket",
+   "price": 2,
+   "embers": null,
+   "sellingPoint": "A crest of comet light for the road, the game's own hat",
+   "does": "Your Spark wears a crest of comet light — the hat the game's wardrobe sells, here under the same id.",
+   "onSpark": "A crest of pale comet light riding above the flame; tag at its root.",
+   "source": "game-wardrobe-2026-12-07",
+   "surface": "site",
+   "rarity": {
+    "type": "open"
+   },
+   "stage": "crest",
+   "detail": {
+    "what": "A hat in the shape of a comet's crest, drawn in the game's own hand.",
+    "means": "For a Spark that travels far and fast, and a keeper who wants the travelling seen.",
+    "kinds": "It rides every form the same way, a small bright crest above the flame.",
+    "design": "One item, one id, everywhere: the game's wardrobe piece and this catalogue good are the same good, so buying it here dresses the Spark there.",
+    "story": "The game's wardrobe has carried the Comet Crest since the economy was built; the catalogue takes it up under its own id so the stall can sell what the game shows."
+   },
+   "use": {
+    "app": "In Living Day the crest rides the Spark through the day.",
+    "game": "In SPARK! this is the wardrobe's Comet Crest itself — the same good: buy it here and it is the piece your Spark wears there.",
+    "site": "Wear it at the stall on travelling days."
+   },
+   "gamePresence": "Hat slot: a crest of comet light above the hero in the menus and in flight. In the game this piece is the Comet Crest, one id in both places.",
+   "worth": "Two dollars buys the travelling crest once — and it then rides your Spark on the site, in the app, and in the game.",
+   "deepDetail": "The game's own hat, taken into the catalogue under its own id (Dec 7, 2026, the shelf's door build): one item, one id, everywhere. $2 earns it: a crest of comet light for the road, on the site, in the app, and in the game."
+  },
+  {
+   "id": "prism-trail",
+   "name": "Prism Trail",
+   "category": "trails",
+   "band": "Pocket",
+   "price": 2,
+   "embers": null,
+   "sellingPoint": "A trail of prism light for the road, the game's own trail",
+   "does": "Your Spark trails prism light as it goes — the trail the game's wardrobe sells, here under the same id.",
+   "onSpark": "A fall of split light behind the flame, colours separating as it streams; tag at the trail's head.",
+   "source": "game-wardrobe-2026-12-07",
+   "surface": "site",
+   "rarity": {
+    "type": "open"
+   },
+   "stage": "prismlight",
+   "detail": {
+    "what": "A trail that splits the Spark's light into its colours as it streams behind.",
+    "means": "For a Spark whose light is many-coloured, and a keeper who wants the spectrum seen.",
+    "kinds": "On a comet it braids into the tail; on a moth it streams from the wing-tips in two falls.",
+    "design": "One item, one id, everywhere: the game's wardrobe piece and this catalogue good are the same good, so buying it here dresses the Spark there.",
+    "story": "The game's wardrobe has carried the Prism Trail since the economy was built; the catalogue takes it up under its own id so the stall can sell what the game shows."
+   },
+   "use": {
+    "app": "In Living Day the prism trail streams behind the Spark through the day.",
+    "game": "In SPARK! this is the wardrobe's Prism Trail itself — the same good: buy it here and it is the piece your Spark wears there.",
+    "site": "Stream it at the stall and the split light follows your Spark across every room."
+   },
+   "gamePresence": "Trail slot: a fall of prism light behind the hero in flight, colours separating as it streams. In the game this piece is the Prism Trail, one id in both places.",
+   "worth": "Two dollars buys the prism trail once — and it then streams behind your Spark on the site, in the app, and in the game.",
+   "deepDetail": "The game's own trail, taken into the catalogue under its own id (Dec 7, 2026, the shelf's door build): one item, one id, everywhere. $2 earns it: a trail of split light for the road, on the site, in the app, and in the game."
+  },
+  {
+   "id": "aurora-glow",
+   "name": "Aurora Glow",
+   "category": "worn",
+   "band": "Pocket",
+   "price": 0.99,
+   "embers": null,
+   "sellingPoint": "A glow of aurora light for the road, the game's own glow — at the game's own 99 cents",
+   "does": "Your Spark glows with aurora light — the glow the game's wardrobe sells, here under the same id, at the game's own price.",
+   "onSpark": "A slow aurora of green and rose light around the flame; tag at the glow's root.",
+   "source": "game-wardrobe-2026-12-07",
+   "surface": "site",
+   "rarity": {
+    "type": "open"
+   },
+   "stage": "auroralight",
+   "detail": {
+    "what": "A glow of aurora light that stands around the Spark, shifting slow as the northern sky.",
+    "means": "For a Spark that carries the far north with it, and a keeper who wants the quiet light seen.",
+    "kinds": "It stands around every form the same way, a halo of moving colour.",
+    "design": "One item, one id, everywhere: the game's wardrobe piece and this catalogue good are the same good, so buying it here dresses the Spark there. Its price is the game's own glow price — 99 cents, the road's handshake — and the catalogue carries it as it stands rather than rounding it to a band.",
+    "story": "The game's wardrobe has carried the Aurora Glow since the economy was built, at 99 cents; the catalogue takes it up under its own id, at its own price, so the stall can sell what the game shows."
+   },
+   "use": {
+    "app": "In Living Day the aurora glow stands around the Spark through the day.",
+    "game": "In SPARK! this is the wardrobe's Aurora Glow itself — the same good: buy it here and it is the piece your Spark wears there.",
+    "site": "Stand in it at the stall on quiet days."
+   },
+   "gamePresence": "Glow slot: a slow aurora of green and rose light around the hero in the menus and in flight. In the game this piece is the Aurora Glow, one id in both places.",
+   "worth": "Ninety-nine cents buys the aurora glow once — the game's handshake price — and it then stands around your Spark on the site, in the app, and in the game.",
+   "deepDetail": "The game's own glow, taken into the catalogue under its own id and at its own 99 cents (Dec 7, 2026, the shelf's door build): one item, one id, everywhere. 99 cents earns it: a glow of aurora light for the road, on the site, in the app, and in the game."
   }
  ]
 }

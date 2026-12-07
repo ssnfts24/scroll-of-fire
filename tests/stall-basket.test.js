@@ -723,7 +723,8 @@ test("page: the stall settles a real earned balance end-to-end — spend event i
   assert.equal(spends.length, 1, "exactly one spend event was appended");
   assert.match(spends[0], /^s\d{1,3}-[a-z0-9]{4,12}:18$/,
     "the spend is the Pocket good's ruled Ember price, 18");
-  assert.equal(Whole.emberBalance(rec.embers), 12);
+  assert.equal(Whole.emberBalance(rec.embers), 120,
+    "counted in tenths since the port learned the game's count (Dec 7, 2026): 12.0 Embers");
   assert.equal(readJson(local, EMBERS_KEY).balance, 12,
     "the mirror answers the computed balance after settlement");
   assert.match(bar.innerHTML, /Paid in Embers — thank you/);

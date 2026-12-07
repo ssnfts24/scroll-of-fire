@@ -48,11 +48,14 @@ test("the book stands held, not for sale — and carries no price here", () => {
 test("the goods shelf shows the whole catalogue: 22 in full, the rest by name and band", () => {
   // The shelf slice runs from the shelf to the clothing
   // section that follows it in the redesigned programme.
+  // 48 rows since Dec 7, 2026: the game's three
+  // purchasable pieces (Comet Crest, Prism Trail,
+  // Aurora Glow) stand on the shelf with the rest.
   const shelf = shop.slice(shop.indexOf('id="spark-goods-shelf"'), shop.indexOf('id="clothing-merch"'));
   const cards = shelf.match(/class="good-card"/g) || [];
   assert.equal(cards.length, 22);
   const rows = shelf.match(/<li>\s*<span>/g) || [];
-  assert.equal(rows.length, 45);
+  assert.equal(rows.length, 48);
   for (const item of goodsData.items) {
     const shown = item.name.replace(/&/g, "&amp;");
     assert.ok(shelf.includes(shown), `good shown on the shelf: ${item.name}`);

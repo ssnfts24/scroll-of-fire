@@ -162,7 +162,8 @@
       ["chime-set---the-moon-tones", "sound"], ["chime-set---hearth-and-copper", "sound"],
       ["the-arrival-bell", "sound"], ["the-whistle-call", "sound"],
       ["episode-hums---the-first-shelf", "sound"],
-      ["the-moon-hum-repertoire", "sound"]
+      ["the-moon-hum-repertoire", "sound"],
+      ["comet-crest", "worn"], ["prism-trail", "trail"], ["aurora-glow", "worn"]
     ];
     const GOOD_CHANNEL = new Map(GOODS);
     const GOOD_NAME = new Map([
@@ -196,7 +197,9 @@
       ["the-arrival-bell", "The Arrival Bell"],
       ["the-whistle-call", "The Whistle Call"],
       ["episode-hums---the-first-shelf", "Episode Hums — The First Shelf"],
-      ["the-moon-hum-repertoire", "The Moon Hum Repertoire"]
+      ["the-moon-hum-repertoire", "The Moon Hum Repertoire"],
+      ["comet-crest", "Comet Crest"], ["prism-trail", "Prism Trail"],
+      ["aurora-glow", "Aurora Glow"]
     ]);
 
     /* The game's wardrobe: slots in order, items id → slot,
@@ -609,35 +612,92 @@
     const EMBERS_MIRROR_KEY = "sof.spark.embers.v1";
     const EMBER_DAY_MAX = 364;
 
+    /* Amounts in this port are counted in TENTHS of an
+     * Ember (Dec 7, 2026 — the ledger port taught the
+     * road kinds): the game's port (EmberLedger) has
+     * counted tenths since the Ember Design, and every
+     * standing kind keeps its whole-Ember worth (w +3
+     * reads as 30 tenths), so a purse earned under the
+     * old rates stands un-revalued. The road kinds the
+     * game mints — v under the tenths seal (place 2,
+     * with its d/p/o suffixes), k (a country arrived,
+     * its Great Waking), t (a giant met), m1 (the comet
+     * met), f (a field guide page opened) — parse here
+     * exactly as the game reads them, so a record
+     * carrying them round-trips whole on this surface
+     * too: before this, parseEmbers dropped them like
+     * junk and a sync through the site lost them. */
     function parseEmberEvent(raw) {
       if (typeof raw !== "string") return null;
       const s = raw.trim();
       let m;
       const dayOk = (d) => Number.isInteger(d) && d >= 1 && d <= EMBER_DAY_MAX;
       if ((m = /^w(\d{1,3})$/.exec(s)) && dayOk(+m[1])) {
-        return { raw: s, kind: "w", day: +m[1], amount: 3 };
+        return { raw: s, kind: "w", day: +m[1], amount: 30 };
       }
       if ((m = /^c(\d{1,3})$/.exec(s)) && dayOk(+m[1])) {
-        return { raw: s, kind: "c", day: +m[1], amount: 2 };
+        return { raw: s, kind: "c", day: +m[1], amount: 20 };
       }
       if ((m = /^p(\d{1,3})([ab])$/.exec(s)) && dayOk(+m[1])) {
-        return { raw: s, kind: "p", day: +m[1], slot: m[2], amount: 3 };
+        return { raw: s, kind: "p", day: +m[1], slot: m[2], amount: 30 };
       }
       if ((m = /^g(\d{1,3})([abc])$/.exec(s)) && dayOk(+m[1])) {
-        return { raw: s, kind: "g", day: +m[1], slot: m[2], amount: 1 };
+        return { raw: s, kind: "g", day: +m[1], slot: m[2], amount: 10 };
       }
-      if ((m = /^v(\d{1,4})-(\d{1,4})(d?)$/.exec(s))) {
-        const deep = m[3] === "d";
-        return { raw: s, kind: "v", world: +m[1], place: +m[2], deep, amount: deep ? 1 : 3 };
+      if ((m = /^v(\d{1,4})-(\d{1,4})([dpo]?)$/.exec(s))) {
+        const place = +m[2];
+        const suf = m[3] || "";
+        if (place === 1) {
+          // the first arrangement: whole Embers, kept whole
+          if (suf === "d") return { raw: s, kind: "v", world: +m[1], place, deep: true, amount: 10 };
+          if (suf === "") return { raw: s, kind: "v", world: +m[1], place, deep: false, amount: 30 };
+          return null;
+        }
+        if (place === 2) {
+          // the tenths arrangement (Ember Design, Dec 6, 2026)
+          if (suf === "d") return { raw: s, kind: "v", world: +m[1], place, deep: true, amount: 2 };
+          if (suf === "p") return { raw: s, kind: "v", world: +m[1], place, par: true, amount: 2 };
+          if (suf === "o") return { raw: s, kind: "v", world: +m[1], place, oneShot: true, amount: 3 };
+          if (suf === "") return { raw: s, kind: "v", world: +m[1], place, amount: 5 };
+          return null;
+        }
+        // any other place is the standing arrangement's
+        // seal as the older ports wrote it: +3 whole,
+        // its deep chain +1 whole
+        if (suf === "d") return { raw: s, kind: "v", world: +m[1], place, deep: true, amount: 10 };
+        if (suf === "") return { raw: s, kind: "v", world: +m[1], place, amount: 30 };
+        return null;
+      }
+      if ((m = /^k(\d{1,3})([ag])$/.exec(s))) {
+        return { raw: s, kind: "k", world: +m[1], great: m[2] === "g", amount: m[2] === "g" ? 10 : 2 };
+      }
+      if ((m = /^t(\d{1,4})$/.exec(s))) {
+        return { raw: s, kind: "t", world: +m[1], amount: 2 };
+      }
+      if (s === "m1") {
+        return { raw: s, kind: "m", amount: 2 };
+      }
+      if ((m = /^f([a-z0-9][a-z0-9-]{0,24})$/.exec(s))) {
+        return { raw: s, kind: "f", entry: m[1], amount: 1 };
       }
       if ((m = /^s(\d{1,3})-([a-z0-9]{4,12}):(\d{1,6})$/.exec(s)) &&
           +m[1] >= 0 && +m[1] <= EMBER_DAY_MAX && +m[3] >= 1) {
-        return { raw: s, kind: "s", day: +m[1], tag: m[2], amount: -(+m[3]) };
+        return { raw: s, kind: "s", day: +m[1], tag: m[2], amount: -(+m[3]) * 10 };
       }
       if ((m = /^y(\d{1,4}):(-?\d{1,9})$/.exec(s))) {
-        return { raw: s, kind: "y", year: +m[1], amount: +m[2] };
+        return { raw: s, kind: "y", year: +m[1], amount: (+m[2]) * 10 };
       }
       return null;
+    }
+
+    /* A balance in tenths, written the way the purse
+     * is spoken on every surface: one decimal, always
+     * ("99.0", "2.3") — the game's EmberLedger.fmt,
+     * mirrored. */
+    function emberFmt(tenths) {
+      const t = Math.trunc(Number(tenths) || 0);
+      const a = Math.abs(t);
+      return `${t < 0 ? "-" : ""}${Math.floor(a / 10)}.${a % 10}`;
     }
 
     /* The canonical order (§4): by day, then kind, then key.
@@ -649,6 +709,10 @@
     function emberSortKey(ev) {
       const dayKey = ev.kind === "y" ? -1
         : ev.kind === "v" ? 10000 + ev.world * 10000 + ev.place
+        : ev.kind === "k" ? 200000000 + ev.world
+        : ev.kind === "t" ? 300000000 + ev.world
+        : ev.kind === "m" ? 400000000
+        : ev.kind === "f" ? 500000000
         : ev.day;
       return [dayKey, ev.kind, ev.raw];
     }
@@ -689,18 +753,23 @@
      * anchor holds the year's net, spends included. Game
      * events are world-keyed, not day-keyed, and count
      * alongside the anchors. */
+    /* The computed balance, in TENTHS. Year-fold: when
+     * a year anchor stands, day-keyed events are
+     * superseded on read — still carried, never counted
+     * twice; the anchor holds the year's net, spends
+     * included. Game events (v, k, t, m, f) are
+     * world-keyed, not day-keyed, and count alongside
+     * the anchors — the game's balance, mirrored. */
     function emberBalance(events) {
       const parsed = (Array.isArray(events) ? events : [])
         .map(parseEmberEvent).filter(Boolean);
-      const anchors = parsed.filter((ev) => ev.kind === "y");
+      const anchored = parsed.some((ev) => ev.kind === "y");
       let total = 0;
-      if (anchors.length) {
-        for (const ev of parsed) {
-          if (ev.kind === "y" || ev.kind === "v") total += ev.amount;
-        }
-        return total;
+      for (const ev of parsed) {
+        if (anchored && ev.kind !== "y" && ev.kind !== "v" && ev.kind !== "k"
+            && ev.kind !== "t" && ev.kind !== "m" && ev.kind !== "f") continue;
+        total += ev.amount;
       }
-      for (const ev of parsed) total += ev.amount;
       return total;
     }
 
@@ -1154,7 +1223,7 @@
       }
       if ((rec.embers || []).length) {
         const bal = emberBalance(rec.embers);
-        parts.push(bal < 0 ? "a purse in debt" : `${bal} Ember${bal === 1 ? "" : "s"} in its purse`);
+        parts.push(bal < 0 ? "a purse in debt" : `${emberFmt(bal)} Ember${bal === 10 ? "" : "s"} in its purse`);
       }
       if (Object.keys(rec.wardrobe || {}).length) parts.push("its wardrobe");
       if (rec.voice) parts.push("its own voice");
@@ -1210,9 +1279,9 @@
         out.push("EMBERS");
         const balance = emberBalance(rec.embers);
         out.push(balance < 0
-          ? `The purse stands ${-balance} Ember${balance === -1 ? "" : "s"} in debt — ` +
+          ? `The purse stands ${emberFmt(-balance)} Ember${balance === -10 ? "" : "s"} in debt — ` +
             "goods already delivered are never taken back; new Ember spends wait until earnings refill the purse"
-          : `${balance} Ember${balance === 1 ? "" : "s"} in the purse — earned by living the days, never bought`);
+          : `${emberFmt(balance)} Ember${balance === 10 ? "" : "s"} in the purse — earned by living the days, never bought`);
       }
       const slots = SLOTS.filter((s) => rec.wardrobe && rec.wardrobe[s]);
       if (slots.length) {
@@ -1389,10 +1458,16 @@
      * only when the ledger's line count still matches it;
      * otherwise the reader counts from the start. The mirror
      * is not part of the record text and never travels. */
+    /* The mirror is the stall's cache, and the stall
+     * counts whole Embers — so the mirror is written in
+     * whole Embers (the balance's whole part, toward
+     * zero), while the ledger itself, the only truth,
+     * counts tenths. Callers pass the tenths balance;
+     * the conversion stands here and nowhere else. */
     function writeEmberMirror(storage, balance, lines) {
       try {
         if (!storage) return;
-        const mirror = { balance };
+        const mirror = { balance: Math.trunc((Number(balance) || 0) / 10) };
         if (Number.isInteger(lines) && lines >= 0) mirror.lines = lines;
         storage.setItem(EMBERS_MIRROR_KEY, JSON.stringify(mirror));
       } catch { /* the record still carries the truth */ }
@@ -1400,8 +1475,11 @@
 
     /* Recompute the balance from the stored record's ledger
      * and refresh the mirror. Returns { balance, debt } —
-     * or { refused: true } when the stored record's seal is
-     * damaged, or null when no record stands. */
+     * the balance in WHOLE Embers (the shop-facing reading:
+     * the whole Embers a purse can spend, its tenths
+     * standing in the ledger), debt read from the tenths
+     * truth — or { refused: true } when the stored record's
+     * seal is damaged, or null when no record stands. */
     function refreshEmberMirror(storage, core) {
       const text = readStored(storage);
       if (!text) return null;
@@ -1409,7 +1487,7 @@
       if (rec.sealState === "damaged") return { refused: true };
       const balance = emberBalance(rec.embers);
       writeEmberMirror(storage, balance, (rec.embers || []).length);
-      return { balance, debt: balance < 0 };
+      return { balance: Math.trunc(balance / 10), debt: balance < 0 };
     }
 
     /* The earning hook, storage side: union the events the
@@ -1440,7 +1518,7 @@
       }
       const balance = emberBalance(standing.embers);
       writeEmberMirror(storage, balance, (standing.embers || []).length);
-      return { balance, debt: balance < 0, added: merged.length - before };
+      return { balance: Math.trunc(balance / 10), debt: balance < 0, added: merged.length - before };
     }
 
     /* The stall's settlement door: append ONE spend event
@@ -1471,19 +1549,23 @@
         if (rec && rec.sealState === "damaged") return { ok: false, reason: "damaged" };
       }
       const raw = `s${day}-${tag}:${n}`;
+      // the spend is asked in whole Embers (the event's
+      // own shape); the purse is counted in tenths —
+      // the refusals read the tenths truth
       const balance = emberBalance(rec.embers);
+      const whole = Math.trunc(balance / 10);
       if ((rec.embers || []).includes(raw)) {
         writeEmberMirror(storage, balance, (rec.embers || []).length);
-        return { ok: true, balance, already: true };
+        return { ok: true, balance: whole, already: true };
       }
-      if (balance < 0) return { ok: false, reason: "debt", balance };
-      if (n > balance) return { ok: false, reason: "shortfall", balance };
+      if (balance < 0) return { ok: false, reason: "debt", balance: whole };
+      if (n * 10 > balance) return { ok: false, reason: "shortfall", balance: whole };
       const standing = withSeal(
         { ...rec, embers: unionEmbers(rec.embers, [raw]) }, core);
       writeStored(storage, compose(standing, core));
       const next = emberBalance(standing.embers);
       writeEmberMirror(storage, next, (standing.embers || []).length);
-      return { ok: true, balance: next };
+      return { ok: true, balance: Math.trunc(next / 10) };
     }
 
     /* The Link's receiving road, storage side: parse the
@@ -1623,6 +1705,7 @@
       unionTeam,
       EMBERS_MIRROR_KEY,
       parseEmberEvent,
+      emberFmt,
       parseEmbers,
       encodeEmbers,
       emberBalance,

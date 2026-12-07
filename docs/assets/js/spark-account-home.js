@@ -108,7 +108,21 @@
         case "v":
           return ev.deep
             ? { label: `The game, gone deep — World ${ev.world}`, amount: ev.amount }
+            : ev.par
+            ? { label: `The game, at par — World ${ev.world}`, amount: ev.amount }
+            : ev.oneShot
+            ? { label: `The game, in one shot — World ${ev.world}`, amount: ev.amount }
             : { label: `The game — World ${ev.world}, place ${ev.place}`, amount: ev.amount };
+        case "k":
+          return ev.great
+            ? { label: `A Great Waking — Country ${ev.world}`, amount: ev.amount }
+            : { label: `The game — a new country, Country ${ev.world}`, amount: ev.amount };
+        case "t":
+          return { label: `The game — a giant met, World ${ev.world}`, amount: ev.amount };
+        case "m":
+          return { label: "The game — the comet met", amount: ev.amount };
+        case "f":
+          return { label: "The game — a field guide page opened", amount: ev.amount };
         case "s":
           return {
             label: ev.day > 0
@@ -343,11 +357,12 @@
         if (!box || !balEl) return;
         const Whole = root.SparkWholeRecord;
         const view = walletView(rec, Whole, 8);
-        balEl.textContent = String(view.balance);
+        balEl.textContent = Whole && typeof Whole.emberFmt === "function"
+          ? Whole.emberFmt(view.balance) : String(view.balance);
         box.textContent = "";
         if (view.debt) {
           box.appendChild(make("p", "acct-wallet-debt",
-            `The purse stands ${-view.balance} Ember${view.balance === -1 ? "" : "s"} in debt — ` +
+            `The purse stands ${Whole && typeof Whole.emberFmt === "function" ? Whole.emberFmt(-view.balance) : -view.balance} Ember${view.balance === -10 ? "" : "s"} in debt — ` +
             "goods already delivered are never taken back; new Ember spends " +
             "wait until earnings refill the purse."));
         }
@@ -363,7 +378,8 @@
           row.appendChild(make("span", "acct-wallet-what", line.label));
           row.appendChild(make("span",
             line.amount >= 0 ? "acct-wallet-plus" : "acct-wallet-minus",
-            (line.amount >= 0 ? "+" : "−") + Math.abs(line.amount)));
+            (line.amount >= 0 ? "+" : "−") + (Whole && typeof Whole.emberFmt === "function"
+              ? Whole.emberFmt(Math.abs(line.amount)) : Math.abs(line.amount))));
           list.appendChild(row);
         }
         box.appendChild(list);
