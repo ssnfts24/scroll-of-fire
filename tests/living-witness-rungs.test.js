@@ -375,13 +375,17 @@ test("pages: the Guide page carries its fence and its form", () => {
   assert.match(html, /codex-guide\.js/);
 });
 
-test("pages: the 13 Moons page carries the Day Notes panel", () => {
+test("pages: the 13 Moons page carries no Day Notes panel (retired by the Dec 6, 2026 redo)", () => {
+  /* Day Notes stood on the old app-page. The redo retired the
+     panel whole — the teaching page keeps no notes and no store;
+     the site's witness-writing surface is the Witness Ledger.
+     The Day Notes module's own behaviour stays pinned by the
+     rung tests in this file, which drive the module directly. */
   const html = fs.readFileSync(path.join(DOCS, "moons.html"), "utf8");
 
-  assert.match(html, /data-day-notes/);
-  assert.match(html, /day-notes\.js/);
+  assert.doesNotMatch(html, /data-day-notes/);
+  assert.doesNotMatch(html, /day-notes\.js/);
   assert.match(html, /presence-guidance\.js/);
-  assert.match(html, /codex-guide\.html/);
 });
 
 test("pages: the search page opens a door to the Guide", () => {

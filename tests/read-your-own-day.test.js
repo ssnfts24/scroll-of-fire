@@ -15,7 +15,9 @@
  *      the road, and degrades to a blank state on corrupt data —
  *      the Spark keeps your place, and only your place.
  *  (d) The doors point at the real surfaces: the Sphere page and
- *      Day Notes on the 13 Moons page (which carries the anchor).
+ *      the Witness Ledger (the Dec 6, 2026 13 Moons redo retired
+ *      Day Notes from the Moons page; the Ledger is the standing
+ *      witness book the practice doors to now).
  */
 
 const assert = require("node:assert/strict");
@@ -198,17 +200,13 @@ test("the doors point at the real surfaces", () => {
   assert.equal(ReadYourOwnDay.SPHERE_HREF, "living-time-sphere.html");
   assert.ok(fs.existsSync(path.join(root, "docs", ReadYourOwnDay.SPHERE_HREF)));
 
-  const [notesPage, anchor] = ReadYourOwnDay.DAY_NOTES_HREF.split("#");
-  assert.equal(notesPage, "moons.html");
-  const moons = read("docs/moons.html");
-  assert.ok(
-    new RegExp('id="' + anchor + '"').test(moons),
-    "the Day Notes anchor stands on the 13 Moons page"
-  );
+  assert.equal(ReadYourOwnDay.LEDGER_HREF, "ledger.html");
+  assert.ok(fs.existsSync(path.join(root, "docs", ReadYourOwnDay.LEDGER_HREF)));
 
   const page = read("docs/read-your-own-day.html");
   assert.match(page, /living-time-sphere\.html/, "the page doors to the Sphere");
-  assert.match(page, /moons\.html#day-notes/, "the page doors to Day Notes");
+  assert.match(page, /ledger\.html/, "the page doors to the Witness Ledger");
+  const moons = read("docs/moons.html");
   assert.match(moons, /read-your-own-day\.html/, "the 13 Moons page doors back to the practice");
   const home = read("docs/index.html");
   assert.match(home, /read-your-own-day\.html/, "the homepage (Today) doors to the practice");

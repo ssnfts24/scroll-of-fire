@@ -253,8 +253,10 @@ test("the doors import the helpers — the copies are gone", () => {
 });
 
 test("the door pages load the shared module before the doors", () => {
+  /* moons.html stood in this map until the Dec 6, 2026 redo
+     retired its record layer (manifest practice and its helpers)
+     whole; the teaching page loads no record module now. */
   const pages = {
-    "moons.html": "manifest-practice.js",
     "teach.html": "manifest-practice.js",
     "garden.html": "pattern-garden.js"
   };
