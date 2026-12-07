@@ -484,7 +484,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `sending-test.html` | 2 | 2 | no | yes | 3 |
 | `shop.html` | 1 | 1 | yes | yes | 203 |
 | `spark-echo.html` | 1 | 1 | no | yes | 2 |
-| `spatt/about.html` | 1 | 1 | no | yes | 4 |
+| `spatt/about.html` | 1 | 1 | no | yes | 5 |
 | `spatt/index.html` | 2 | 2 | no | yes | 5 |
 | `spatt/keeper.html` | — | — | no | no | 0 |
 | `spatt/rules.html` | 2 | 2 | no | yes | 5 |

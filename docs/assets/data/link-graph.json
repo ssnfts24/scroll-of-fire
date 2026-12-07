@@ -18046,6 +18046,11 @@
    "area": "artifacts",
    "out": [
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "spatt/index.html",
      "title": "Hosted Shops · SPATT · Codex of Reality",
      "area": "artifacts"
@@ -18163,7 +18168,7 @@
      "area": "living-time"
     }
    ],
-   "outTotal": 9,
+   "outTotal": 10,
    "inTotal": 15
   },
   "spark-echo.html": {
@@ -18251,10 +18256,15 @@
      "path": "spatt/rules.html",
      "title": "House Rules for Hosted Shops · Codex of Reality",
      "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
    "outTotal": 3,
-   "inTotal": 4
+   "inTotal": 5
   },
   "spatt/index.html": {
    "title": "Hosted Shops · SPATT · Codex of Reality",

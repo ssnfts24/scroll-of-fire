@@ -19706,6 +19706,7 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
         "start.html",
@@ -19905,7 +19906,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

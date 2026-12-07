@@ -11131,6 +11131,7 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
         "start.html",
@@ -11149,7 +11150,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:27d8a5f2857a",
+      "content_version": "sha256:f324532a1404",
       "maintenance_status": "active"
     },
     {
