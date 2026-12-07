@@ -111,11 +111,12 @@ Artifact registry, covenant works, circles and author pages.
 - **Hosted Shops** — Live; The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules: name, Shop Spark, and one line each, with no prices and no goods.
 - **House Rules for Hosted Shops** — Live; Short enough to read at a market stall: who may stand under the Codex roof, what may be sold there, the gate that reads each page, Aaron's hand, and the seller's own-ground freedom.
 
-### Archive and Downloads (6 catalog entries)
+### Archive and Downloads (7 catalog entries)
 
 Integrity-sealed downloads, preserved originals and the interactive archive.
 
 - **Downloads & Integrity** — Live; Integrity-sealed downloads of the root archive and numbered folders 1–7, with SHA-256 seals.
+- **The White Papers** — Live; Seven sealed papers, one per part of the work: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each stands as a download with its SHA-256 seal printed beside it, and the register shows every seal's succession.
 - **Interactive Archive** — Live; Filterable index of every Scroll page and system.
 - **Repository README** — Source only; Project overview and contribution context on GitHub.
 - **Codex Atlas** — Live; A unified discovery page for the Scroll Library, Living Time, systems, research, artifacts and archive.
@@ -124,9 +125,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **225**.
-- Total master-inventory records: **532**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **88**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **226**.
+- Total master-inventory records: **534**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **89**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -142,9 +143,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 67
-- HTML pages: 225
+- HTML pages: 226
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 10
 - Repository root file: 58
-- Static assets: 24
+- Static assets: 25

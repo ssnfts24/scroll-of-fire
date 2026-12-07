@@ -3,18 +3,19 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 532,
-    "publicHtmlPages": 225,
-    "catalogEntries": 88,
+    "resources": 534,
+    "publicHtmlPages": 226,
+    "catalogEntries": 89,
     "issueCounts": {
-      "no-global-navigation": 89,
+      "no-global-navigation": 90,
       "deployed-but-unlinked": 66,
       "unreachable-from-homepage": 4,
       "compatibility-redirect-page": 8,
-      "reachable-only-through-atlas": 4,
-      "not-linked-directly-from-homepage": 15,
+      "reachable-only-through-atlas": 5,
+      "not-linked-directly-from-homepage": 16,
       "not-published-in-catalog": 30,
-      "unnamed-image-needs-descriptive-title": 21
+      "unnamed-image-needs-descriptive-title": 21,
+      "not-in-sitemap": 1
     }
   },
   "resources": [
@@ -483,6 +484,7 @@
         "micro.html",
         "moons.html",
         "one-word.html",
+        "papers.html",
         "pattern-breaker.html",
         "pay.html",
         "practices.html",
@@ -714,7 +716,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 201,
+        "inboundPages": 202,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -998,6 +1000,23 @@
       "relatedProjects": [],
       "sourcePath": "docs/manifest.webmanifest",
       "publicUrl": "https://codexofreality.org/manifest.webmanifest",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
+      "id": "docs-assets:papers",
+      "title": "docs/papers (7 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers",
+      "publicUrl": "https://codexofreality.org/papers",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -2407,7 +2426,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 205,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13226,7 +13245,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 202,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13281,7 +13300,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14210,7 +14229,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14442,7 +14461,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -19702,7 +19721,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 202,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20835,6 +20854,51 @@
       ]
     },
     {
+      "id": "white-papers",
+      "title": "The White Papers · Codex of Reality",
+      "description": "The white papers of the Codex of Reality: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each paper stands here as a download with its SHA-256 seal printed beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers.html",
+      "publicUrl": "https://codexofreality.org/papers.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "whitepaper-13-moons",
       "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
       "description": "The official rollout whitepaper for The 13 Moons Remnant Living Time Observatory: the phased plan for the Pattern Calendar, Equinox Passage, Alignment Ledger, Witness System, Codex Theory integration, research tools, PWA, API, and Living Time Commons.",
@@ -20923,7 +20987,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

@@ -1257,6 +1257,23 @@
       "featured": true
     },
     {
+      "id": "white-papers",
+      "title": "The White Papers",
+      "description": "Seven sealed papers, one per part of the work: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each stands as a download with its SHA-256 seal printed beside it, and the register shows every seal's succession.",
+      "area": "archive",
+      "category": "Whitepaper",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "papers.html",
+      "related": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "featured": false
+    },
+    {
       "id": "systems-archive",
       "title": "Interactive Archive",
       "description": "Filterable index of every Scroll page and system.",
