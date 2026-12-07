@@ -857,7 +857,7 @@
     },
     {
       "path": "docs/assets/data/codex-story.json",
-      "sha256": "15679e898026ed9580871927e4bd70c74f2d303b4619dd1ab223eabedcfa88c4",
+      "sha256": "d7ebfd83dde64175018df5d2400f456f31494516aa1e0ac67201b28332388e83",
       "publicUrl": "https://codexofreality.org/assets/data/codex-story.json",
       "status": "operational"
     },
@@ -905,7 +905,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "81418080d1613568ab142091f68386cee76e1f369b13736dfb731f7080a0f0e3",
+      "sha256": "d00b2b2c13910631c02d1fbadd493e91cdf7d1033fb995f029ae2acd99325633",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -929,7 +929,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "4f43301aebdb77a15f21a0a0a0ff5c67643e19784426bd4ec7995f4552dff5a7",
+      "sha256": "fe6426a8e930df5a56989b30496ec3879874f3f3cd43956aa857da3a12cee929",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -4649,7 +4649,7 @@
     },
     {
       "path": "docs/assets/js/spark-knowledge.js",
-      "sha256": "daba65e99c46fc692ae703327885cc5df63be83fb4eeb570444f617c04b19eab",
+      "sha256": "951fbfc68d4a37c24ababd44defe92014ef2035af40445ff0edd58fbbae2c8a8",
       "publicUrl": "https://codexofreality.org/assets/js/spark-knowledge.js",
       "status": "operational"
     },
@@ -5393,7 +5393,7 @@
     },
     {
       "path": "docs/assets/js/world-lands.js",
-      "sha256": "2dacf559a4a4be2b1ab61087a105b2d9cbff876bc5e025a9f6f5f9e581b9aba3",
+      "sha256": "c72f00aeab5736d3031d5c42b20a7c803ced3316ca9e5483e8f4c1db920284b3",
       "publicUrl": "https://codexofreality.org/assets/js/world-lands.js",
       "status": "operational"
     },
@@ -6533,7 +6533,7 @@
     },
     {
       "path": "docs/assets/search/atlas.json",
-      "sha256": "70fe5aa21b960a72d5b241a7543ab542d3d6bc6efc37ac5836e81ce04bb60229",
+      "sha256": "1431505c4944a2ef8ac734daba3d606304914fe1bb3802e56ea7dc1cbf928541",
       "publicUrl": "https://codexofreality.org/assets/search/atlas.json",
       "status": "operational"
     },
@@ -6551,13 +6551,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "9b741f101ef4a360b74c7d00919a86eb96583d7ef581640dae4c3c37e1b37954",
+      "sha256": "d6d220ecd99b7c5c3e9ab796f1adf64f0ea94e0c92ad456899f091ccce5571dd",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "f7be4d2df8db03bf91008ddd32b46a850affaf5a5fc78361c67a0b8b958a0135",
+      "sha256": "204cdb8983ea59b59318543f51f611152638ad7a04062495968665c6151fb53b",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6623,7 +6623,7 @@
     },
     {
       "path": "docs/codex-atlas.html",
-      "sha256": "f57682f1cbe4f92c1a049826b2fc0d727f1e3d261d35c83c225b20238bc97931",
+      "sha256": "e2a4615c9c4239468866efc0db42f944397528395d3b9d453d818fdfc59f611b",
       "publicUrl": "https://codexofreality.org/codex-atlas.html",
       "status": "operational"
     },
@@ -6683,7 +6683,7 @@
     },
     {
       "path": "docs/data/site-catalog.json",
-      "sha256": "275f68d0e98e747a55475a43a370b06962b0f6844ae9a03fdff7240bb4049a1c",
+      "sha256": "a088c30f40a64492cbbd1ad009f713da5f049878025e1a21794347039f62d3b9",
       "publicUrl": "https://codexofreality.org/data/site-catalog.json",
       "status": "operational"
     },
@@ -13315,6 +13315,24 @@
       "path": "docs/spark-echo.html",
       "sha256": "3cc64c9223a37489c5fb0affb8b2d908c78a5b963115fed746eedf0bcc490ca7",
       "publicUrl": "https://codexofreality.org/spark-echo.html",
+      "status": "operational"
+    },
+    {
+      "path": "docs/spatt/index.html",
+      "sha256": "c39e02eef952ec620931f6672560195884f1e84c71861c9cbf45c25987d0c2b5",
+      "publicUrl": "https://codexofreality.org/spatt/",
+      "status": "operational"
+    },
+    {
+      "path": "docs/spatt/keeper.html",
+      "sha256": "659856a87f58912753bd14ce58359155f3d7f8328e3941fc982966430f5016e1",
+      "publicUrl": "https://codexofreality.org/spatt/keeper.html",
+      "status": "operational"
+    },
+    {
+      "path": "docs/spatt/rules.html",
+      "sha256": "bad3546d30256217c42d10b2c895dd4fed8ac2c56af35d4f58ab7099c4e62fa3",
+      "publicUrl": "https://codexofreality.org/spatt/rules.html",
       "status": "operational"
     },
     {
