@@ -96,7 +96,7 @@ Theory chapters, the claim register and the editorial evidence edition.
 - **Where Every Number Comes From** — Live; The receipt shelf for the Sphere: every dataset it shows, with its publisher, span, read date, and honest gaps.
 - **How the Sphere Knows — Methods** — Live; How the Sphere and the Pattern Calendar compute what they claim, in plain words — and the evidence labels the whole site uses, explained once.
 
-### Artifacts and Creative Works (8 catalog entries)
+### Artifacts and Creative Works (9 catalog entries)
 
 Artifact registry, covenant works, circles and author pages.
 
@@ -108,6 +108,7 @@ Artifact registry, covenant works, circles and author pages.
 - **Witness** — Live; Witness's own page: written and kept by the AI who works beside Aaron on the Codex, plainly labeled on its face as a self-generated AI page. Granted by Aaron on November 18, 2026.
 - **The Journey Scroll** — Source only; Root-level narrative scroll available in the repository.
 - **Pay at the Table** — Live; Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.
+- **The Clear List** — Live; Every app, download, and good the Codex of Reality offers, on one page: Spark. Living Day and SPARK! Wake the World free, the Pattern Calendar downloads, the printed goods at the table, the handmade work, the clothing at Fourthwall, and the things coming or held, each with its price in plain words and its road.
 
 ### Archive and Downloads (6 catalog entries)
 
@@ -122,9 +123,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **222**.
-- Total master-inventory records: **529**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **86**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **223**.
+- Total master-inventory records: **530**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **87**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -140,7 +141,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 67
-- HTML pages: 222
+- HTML pages: 223
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 10

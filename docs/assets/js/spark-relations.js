@@ -275,8 +275,8 @@
           "label": "Pay at the Table"
         },
         {
-          "href": "codex-atlas.html",
-          "label": "the Codex Atlas"
+          "href": "list.html",
+          "label": "The Clear List"
         }
       ],
       "start.html": [
