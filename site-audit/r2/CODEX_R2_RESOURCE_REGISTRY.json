@@ -3,10 +3,10 @@
   "purpose": "Development-only registry of every tracked or intended repository file. Not a publication list.",
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
-    "files": 3032,
-    "bytes": 1399745040,
+    "files": 3033,
+    "bytes": 1399756787,
     "byGroup": {
-      "tooling": 519,
+      "tooling": 520,
       "manuscript": 17,
       "unlabelled-image": 21,
       "witness-record": 20,
@@ -35,7 +35,7 @@
       "scripture-source": 15
     },
     "byPublicationEligibility": {
-      "development-only": 563,
+      "development-only": 564,
       "pending-publication-review": 43,
       "restricted-review": 182,
       "protected-immutable": 21,
@@ -43,7 +43,7 @@
       "approved-public": 2212
     },
     "byExamination": {
-      "inventoried-only": 2865,
+      "inventoried-only": 2866,
       "parser-unavailable": 21,
       "text-extracted": 39,
       "archive-listed": 2,
@@ -63580,7 +63580,7 @@
       "title": "site-master-inventory.json",
       "format": "json",
       "bytes": 764391,
-      "sha256": "796f2597ccba45c600d37096a08af2b8dbbcbc62e354837d558e6fee1c99baf6",
+      "sha256": "5aef89190986f37797471901e75b13cca3c88ca07066b1a2a431a9cee1f554ac",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -71453,6 +71453,30 @@
       "format": "js",
       "bytes": 6591,
       "sha256": "a832d6e27e411be609f2a65b0c8a4e63b3edc4a5233f9c9301bd5d88b04ba445",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
+      "id": "r2:tests-sphere-days-visibility-law-test-js-a2bf92",
+      "path": "tests/sphere-days-visibility-law.test.js",
+      "title": "sphere-days-visibility-law.test.js",
+      "format": "js",
+      "bytes": 11747,
+      "sha256": "4b0e965cbdb5d06826cd966f04fbb024b4f406c3b93391145607ac6b5368c0b9",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
