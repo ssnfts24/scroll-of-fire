@@ -1122,7 +1122,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68931c93b5ba",
+      "content_version": "sha256:c7303d3c4f56",
       "maintenance_status": "active"
     },
     {
@@ -11128,6 +11128,8 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -11144,7 +11146,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f69b1d88491d",
+      "content_version": "sha256:8861c077e28b",
       "maintenance_status": "active"
     },
     {
@@ -11217,7 +11219,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c39e02eef952",
+      "content_version": "sha256:c1ad2171cd21",
       "maintenance_status": "active"
     },
     {
