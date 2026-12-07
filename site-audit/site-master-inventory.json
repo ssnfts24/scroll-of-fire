@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 534,
-    "publicHtmlPages": 226,
-    "catalogEntries": 89,
+    "resources": 532,
+    "publicHtmlPages": 225,
+    "catalogEntries": 88,
     "issueCounts": {
-      "no-global-navigation": 90,
+      "no-global-navigation": 89,
       "deployed-but-unlinked": 66,
       "unreachable-from-homepage": 4,
       "compatibility-redirect-page": 8,
-      "reachable-only-through-atlas": 5,
-      "not-linked-directly-from-homepage": 16,
+      "reachable-only-through-atlas": 2,
+      "not-linked-directly-from-homepage": 15,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -500,7 +500,6 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
-        "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
         "start.html",
@@ -715,7 +714,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 202,
+        "inboundPages": 201,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -873,7 +872,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (379 files)",
+      "title": "docs/assets/img (378 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -999,23 +998,6 @@
       "relatedProjects": [],
       "sourcePath": "docs/manifest.webmanifest",
       "publicUrl": "https://codexofreality.org/manifest.webmanifest",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "supporting-asset",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "docs-assets:papers",
-      "title": "docs/papers (7 files)",
-      "description": "Static assets, data and generated artifacts served from docs/.",
-      "category": "Static assets",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "docs/papers",
-      "publicUrl": "https://codexofreality.org/papers",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -2425,7 +2407,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 206,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13244,7 +13226,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 202,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13299,7 +13281,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14228,7 +14210,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14460,7 +14442,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -15092,7 +15074,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (57 files)",
+      "title": "netlify/ (54 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15194,7 +15176,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (402 files)",
+      "title": "tests/ (401 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19704,6 +19686,8 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -19720,7 +19704,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 202,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19867,50 +19851,6 @@
       ]
     },
     {
-      "id": "spatt-about",
-      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Raise your hand for the founding circle.",
-      "category": "Guide",
-      "area": "artifacts",
-      "relatedProjects": [
-        "spatt-hosted-shops",
-        "spatt-house-rules"
-      ],
-      "sourcePath": "docs/spatt/about.html",
-      "publicUrl": "https://codexofreality.org/spatt/about.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "companions.html",
-        "downloads.html",
-        "index.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "shop.html",
-        "spatt/index.html",
-        "spatt/rules.html",
-        "witness-world.html",
-        "witness.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/spatt/about.html",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "spatt/about.html",
-        "inSitemap": true,
-        "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
-        "pagesWithNavLinkToIt": 0
-      },
-      "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
-      ]
-    },
-    {
       "id": "spatt-hosted-shops",
       "title": "Hosted Shops · SPATT · Codex of Reality",
       "description": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules.",
@@ -19943,13 +19883,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -19973,7 +19912,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "spatt/about.html",
         "spatt/index.html",
         "witness-world.html",
         "witness.html"
@@ -19986,13 +19924,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -20986,7 +20923,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
