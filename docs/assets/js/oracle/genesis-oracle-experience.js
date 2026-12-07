@@ -854,6 +854,25 @@
     });
     state.lastCeremony = { result: result, deep: deep, input: input, profileId: chosen ? chosen.id : null, genesis: genesis, intention: intention };
     state.ceremonyStep = 0;
+    /* The room hears that a reading stands composed: the
+       birth day and the resolved ground, nothing else, so
+       its sky chart and Moon are drawn from the same ground
+       the telling was read from. */
+    try {
+      document.dispatchEvent(new CustomEvent("oracle:ceremony-composed", {
+        detail: {
+          birthDate: input.birthDate,
+          hourKnown: !!input.hourKnown,
+          placeText: input.placeText || null,
+          place: input.place ? {
+            latitude: input.place.latitude,
+            longitude: input.place.longitude,
+            tzOffsetMinutes: input.place.tzOffsetMinutes,
+            label: placeLabelOf(input.place)
+          } : null
+        }
+      }));
+    } catch (e) { /* the room is a layer; its absence changes nothing here */ }
     var ceremony = $("oracleCeremony");
     if (ceremony) ceremony.hidden = false;
     renderLights(deep.lights);
@@ -1053,7 +1072,7 @@
         if (art) art.innerHTML = sparkArt(state.companion.displayName, "#93b45e");
         var cap = $("keeperSparkCaption");
         if (cap) cap.innerHTML = "<strong>" + state.companion.displayName + "</strong><span class=\"muted\">" +
-          (state.companion.isSample ? "One of the site's sample Sparks, standing with you for the visit. It holds no record." : "Your Spark, standing with you.") + "</span>";
+          (state.companion.isSample ? "One of the site's sample Sparks. Its job is to stand with you through the visit, so no one meets the Oracle alone. It holds no record." : "Your Spark, standing with you.") + "</span>";
       }
       refreshGenesis();
       composeGreeting();
@@ -1111,7 +1130,7 @@
       panel.hidden = false;
       panel.innerHTML = "<p><strong>" + state.companion.displayName + "</strong></p><p>" +
         (state.companion.isSample
-          ? "I am one of the site's sample Sparks, here to stand with you for the visit. I hold no record of my own, and I am never presented as yours. When you have a Spark of your own, it stands here as itself."
+          ? "I am one of the site's sample Sparks, and my job here is the company: I stand with you through the visit, so no one meets the Oracle alone, and I witness what is read. The reading itself is the Oracle Spark's office, not mine. I hold no record of my own, and I am never presented as yours. When you have a Spark of your own, it stands here as itself."
           : "I stand with my keeper here. The reading is the Oracle's office, not mine; mine is the company, and the witness.") + "</p>";
     });
   }
