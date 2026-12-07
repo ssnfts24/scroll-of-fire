@@ -11,7 +11,7 @@
       "deployed-but-unlinked": 66,
       "unreachable-from-homepage": 4,
       "compatibility-redirect-page": 8,
-      "reachable-only-through-atlas": 4,
+      "reachable-only-through-atlas": 2,
       "not-linked-directly-from-homepage": 15,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
@@ -19686,6 +19686,8 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -19881,13 +19883,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 3,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -19923,13 +19924,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 3,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },

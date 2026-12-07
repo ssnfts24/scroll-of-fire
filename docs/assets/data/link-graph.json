@@ -18041,6 +18041,16 @@
    "area": "artifacts",
    "out": [
     {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "how-buying-works.html",
      "title": "How Buying Works · The Stall",
      "area": "artifacts"
@@ -18108,6 +18118,11 @@
      "area": "scroll-scripture"
     },
     {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "how-buying-works.html",
      "title": "How Buying Works · The Stall",
      "area": "artifacts"
@@ -18143,8 +18158,8 @@
      "area": "evidence"
     }
    ],
-   "outTotal": 7,
-   "inTotal": 13
+   "outTotal": 9,
+   "inTotal": 14
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -18199,6 +18214,11 @@
      "path": "spatt/rules.html",
      "title": "House Rules for Hosted Shops · Codex of Reality",
      "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
    "in": [
@@ -18206,10 +18226,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
-   "outTotal": 1,
-   "inTotal": 1
+   "outTotal": 2,
+   "inTotal": 2
   },
   "spatt/keeper.html": {
    "title": "The Gate's Log · Keeper Readout · Codex of Reality",
@@ -18244,10 +18269,15 @@
      "path": "spatt/keeper.html",
      "title": "The Gate's Log · Keeper Readout · Codex of Reality",
      "area": "codex"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
    "outTotal": 0,
-   "inTotal": 3
+   "inTotal": 4
   },
   "start.html": {
    "title": "Start Here · Redirect",
