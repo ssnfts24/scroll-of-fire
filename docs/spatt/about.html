@@ -59,6 +59,14 @@
     .type-line { margin: 0 0 .8rem; font-size: 1.12rem; line-height: 1.5; min-height: 1.5em; }
     .type-line:last-child { margin-bottom: 0; }
     .type-line.is-typing .type-text { border-right: 2px solid #c9a24b; padding-right: 2px; }
+    /* The glowing wave (Aaron, Dec 7, 2026): as a line types, a
+       soft band of warm gold light rides at the typing's head,
+       brightest at the freshest characters and easing away behind
+       them. The tiers are spans the typewriter builds as it goes;
+       a finished line carries none and stands in its normal dress. */
+    .type-wave-1 { color: #f2e5ba; text-shadow: 0 0 7px rgba(201, 162, 75, .38); }
+    .type-wave-2 { color: #f7e9bd; text-shadow: 0 0 9px rgba(219, 182, 94, .55); }
+    .type-wave-3 { color: #fff0c2; text-shadow: 0 0 12px rgba(247, 233, 189, .8); }
     /* The armed veil: a typed line's words rest on the frame's own
        ground until its typing begins. The words are visibility-hidden,
        never display-hidden, so each line's box stands at its full
@@ -338,11 +346,37 @@
           span.textContent = "";
           lines[i].classList.add("is-typing");
           var n = 0;
+          /* The glowing wave, built as the line types: the last
+             three characters brightest, the three before them
+             softer, the four before those faintest, the rest in
+             the line's normal dress. Each character rides the wave
+             as the head passes, then settles behind it; a finished
+             line is restored plain, no tier spans left standing. */
+          var render = function () {
+            var typed = full.slice(0, n);
+            var head = Math.min(3, typed.length);
+            var mid = Math.min(3, typed.length - head);
+            var faint = Math.min(4, typed.length - head - mid);
+            var doneAt = typed.length - head - mid - faint;
+            span.textContent = "";
+            if (doneAt > 0) span.appendChild(document.createTextNode(typed.slice(0, doneAt)));
+            [[faint, "type-wave-1"], [mid, "type-wave-2"], [head, "type-wave-3"]].forEach(function (tier) {
+              var part = typed.slice(doneAt, doneAt + tier[0]);
+              doneAt += tier[0];
+              if (!part) return;
+              var s = document.createElement("span");
+              s.className = tier[1];
+              s.textContent = part;
+              span.appendChild(s);
+            });
+          };
+          /* The pace, eased on Aaron's word (Dec 7, 2026): 32 ms
+             a character, a third slower than the first 24 ms. */
           var timer = setInterval(function () {
             n += 1;
-            span.textContent = full.slice(0, n);
-            if (n >= full.length) { clearInterval(timer); lines[i].classList.remove("is-typing"); typeLine(i + 1); }
-          }, 24);
+            render();
+            if (n >= full.length) { clearInterval(timer); span.textContent = full; lines[i].classList.remove("is-typing"); typeLine(i + 1); }
+          }, 32);
         };
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) { if (e.isIntersecting && !started) { started = true; typeLine(0); io.disconnect(); } });
