@@ -78,6 +78,41 @@
     .paper .seal { font-family: 'Courier New', monospace; font-size: .78rem; color: #9a917c; word-break: break-all; }
     .paper .ver { color: #9a917c; font-size: .9rem; }
     .foot { border-top: 1px solid #2a2f3a; margin-top: 3rem; padding-top: 1.5rem; }
+
+    /* The subtle pass (Aaron, Dec 7, 2026): the sky breathes, a quiet
+       presence, sections settle once, seals take light, a star lights
+       on joining. All of it stands down under reduced motion, below. */
+    .starlight { position: relative; overflow: hidden; }
+    .starlight > *:not(.shoot) { position: relative; z-index: 1; }
+    .starlight::before, .starlight::after { content: ""; position: absolute; top: 0; left: 50%; z-index: 0; border-radius: 50%; pointer-events: none; }
+    .starlight::before { width: 2px; height: 2px; color: #f3e7c8; animation: tw 7s ease-in-out infinite alternate;
+      box-shadow: -520px 40px, -430px 150px, -350px 70px, -300px 300px, -260px 470px, -190px 190px, -150px 540px, -90px 90px, -40px 380px, 30px 240px, 80px 560px, 130px 60px, 190px 330px, 240px 140px, 300px 500px, 350px 250px, 420px 90px, 480px 420px, 540px 180px; }
+    .starlight::after { width: 3px; height: 3px; color: #c9a24b; animation: tw 11s ease-in-out infinite alternate-reverse;
+      box-shadow: -470px 220px, -380px 420px, -220px 120px, -120px 330px, -60px 610px, 60px 170px, 150px 450px, 210px 40px, 280px 370px, 390px 300px, 460px 560px, 520px 60px, 110px 640px; }
+    @keyframes tw { from { opacity: .2; } to { opacity: .75; } }
+    .shoot { position: absolute; top: 9%; left: 76%; z-index: 0; width: 84px; height: 2px; border-radius: 2px; pointer-events: none; opacity: 0; background: linear-gradient(90deg, transparent, #f7e9bd); transform: rotate(-22deg); }
+    .shoot.go { animation: shoot 1.1s ease-out; }
+    @keyframes shoot { 0% { opacity: 0; transform: rotate(-22deg) translateX(36px); } 18% { opacity: .85; } 100% { opacity: 0; transform: rotate(-22deg) translateX(-170px); } }
+    .pmark { display: block; width: 46px; height: 46px; margin: 0 auto 1.1rem; position: relative; }
+    .pm-glow { position: absolute; inset: -9px; border-radius: 50%; background: radial-gradient(circle, rgba(201,162,75,.30), transparent 65%); animation: tw 6s ease-in-out infinite alternate; }
+    .pm-ring { position: absolute; inset: 0; border: 1.5px solid #c9a24b; border-radius: 50%; animation: rot 90s linear infinite; }
+    .pm-ring::after { content: ""; position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%; background: #f7e9bd; box-shadow: 0 0 10px 3px rgba(247,233,189,.55); }
+    @keyframes rot { to { transform: rotate(360deg); } }
+    .rv { opacity: 0; transform: translateY(10px); transition: opacity .9s ease, transform .9s ease; }
+    .rv.on { opacity: 1; transform: none; }
+    .math.rv p { opacity: 0; transform: translateY(6px); transition: opacity .8s ease, transform .8s ease; transition-delay: calc(var(--d, 0) * 130ms); }
+    .math.rv.on p { opacity: 1; transform: none; }
+    .paper .seal { transition: color .5s ease, text-shadow .5s ease; }
+    .paper:hover .seal, .paper:focus-within .seal { color: #dcbc6d; text-shadow: 0 0 14px rgba(201,162,75,.5); }
+    .ask { position: relative; }
+    .jstar { position: absolute; top: 15px; right: 17px; width: 9px; height: 9px; border-radius: 50%; background: #f7e9bd; opacity: .15; transition: opacity 1.2s ease, box-shadow 1.2s ease; }
+    .ask.is-lit .jstar { opacity: 1; box-shadow: 0 0 16px 5px rgba(247,233,189,.5); }
+    @media (prefers-reduced-motion: reduce) {
+      .starlight::before, .starlight::after, .pm-ring, .pm-glow { animation: none; }
+      .shoot { display: none; }
+      .rv, .math.rv p { opacity: 1; transform: none; transition: none; }
+      .jstar, .paper .seal { transition: none; }
+    }
   </style>
   <link rel="stylesheet" href="../assets/css/living-ui.css">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -121,6 +156,8 @@
   <!-- The opening movement: the spotlight treatment folded in (Aaron,
     Dec 7, 2026). No download stands on this page, by the fence law. -->
   <section class="starlight" aria-labelledby="spatt-title">
+    <span class="shoot" aria-hidden="true"></span>
+    <span class="pmark" aria-hidden="true"><span class="pm-glow"></span><span class="pm-ring"></span></span>
     <p class="eyebrow">In the Starlight · For Sellers</p>
     <h1 id="spatt-title">
       <span class="spatt-name">SPATT</span>
@@ -137,6 +174,7 @@
   </section>
 
   <section class="ask" aria-labelledby="ask-first">
+    <span class="jstar" aria-hidden="true"></span>
     <h2 id="ask-first">Raise your hand for the founding circle</h2>
     <p>SPATT opens to a founding circle of sellers first, admitted by name. Leave your name and your email, and yours is one of the hands the door opens to.</p>
     <form class="wl-form" novalidate>
@@ -192,6 +230,7 @@
   <p>A shop tool that takes no rent and no cut has exactly one way to live: the people who use it carry it, once each, at a fair price. That is the whole bargain, stated plain. What is sold is software and setup. The Spark itself is never sold, in SPATT or anywhere.</p>
 
   <section class="ask" aria-labelledby="ask-founders">
+    <span class="jstar" aria-hidden="true"></span>
     <h2 id="ask-founders">Sign up for the founders</h2>
     <p>When SPATT opens, the founding list hears first, at the founding price of $19, before the price rises to $39. Raise your hand now and your name stands in the first circle.</p>
     <form class="wl-form" novalidate>
@@ -290,6 +329,76 @@
       }
     }
 
+    /* The subtle pass: sections settle once as they arrive, the
+       honest math's figures count to themselves once, and a shooting
+       star crosses now and then. Every figure stands whole in the
+       HTML for any reader who never runs the motion. */
+    var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && "IntersectionObserver" in window) {
+      var mathBox = document.querySelector(".math");
+      if (mathBox) {
+        /* The lines settle in order: each carries its own delay. */
+        mathBox.querySelectorAll("p").forEach(function (p, pi) { p.style.setProperty("--d", pi); });
+        /* Wrap the figures so they can count, tag by tag so the
+           markup is never touched: a figure's span holds its own
+           standing text, and the words never change. */
+        var figRe = /\$\d[\d,]*(?:\.\d+)?|\d+(?:\.\d+)?(?=\s*(?:percent|cents))/g;
+        mathBox.querySelectorAll("p:not(.small)").forEach(function (p) {
+          p.innerHTML = p.innerHTML.split(/(<[^>]+>)/).map(function (seg) {
+            if (seg.charAt(0) === "<") return seg;
+            return seg.replace(figRe, function (m) {
+              return '<span class="fig" data-v="' + m.replace(/[$,]/g, "") + '" data-p="' + (m.charAt(0) === "$" ? "$" : "") + '">' + m + "</span>";
+            });
+          }).join("");
+        });
+      }
+      var countMath = function () {
+        if (!mathBox) return;
+        mathBox.querySelectorAll(".fig").forEach(function (s, i) {
+          var target = parseFloat(s.getAttribute("data-v")), pre = s.getAttribute("data-p"), t0 = null;
+          setTimeout(function () {
+            var step = function (ts) {
+              if (!t0) t0 = ts;
+              var k = Math.min((ts - t0) / 1100, 1), e = 1 - Math.pow(1 - k, 3);
+              s.textContent = pre + Math.round(target * e).toLocaleString("en-US");
+              if (k < 1) requestAnimationFrame(step);
+              else s.textContent = pre + target.toLocaleString("en-US");
+            };
+            requestAnimationFrame(step);
+          }, i * 90);
+        });
+      };
+      /* Blocks arrive once. One gate only: the top-level sections
+         are the living layer's own staged reveal, so this pass arms
+         only the inner blocks that layer does not claim, and a block
+         too tall to ever meet the threshold is never hidden. */
+      var rio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("on");
+          if (e.target === mathBox) countMath();
+          rio.unobserve(e.target);
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".proof, main > h2, main > p, .want li, .steps, .math, .paper, .foot").forEach(function (el) {
+        if (el.getBoundingClientRect().height > window.innerHeight * 2.5) return;
+        el.classList.add("rv");
+        rio.observe(el);
+      });
+      /* The shooting star: a rare pass, at no interval a reader
+         can time, and never while the page is hidden. */
+      var shoot = document.querySelector(".shoot");
+      if (shoot) {
+        var again = function () {
+          setTimeout(function () {
+            if (!document.hidden) { shoot.classList.remove("go"); void shoot.offsetWidth; shoot.classList.add("go"); }
+            again();
+          }, 18000 + Math.random() * 26000);
+        };
+        again();
+      }
+    }
+
     /* The founding list: both stands of the form run the one road. */
     document.querySelectorAll(".wl-form").forEach(function (form) {
       var say = form.querySelector(".wl-say");
@@ -312,6 +421,8 @@
             form.querySelectorAll("input, button, label").forEach(function (el) { el.style.display = "none"; });
             say.className = "wl-say is-joined";
             say.textContent = d.words || "You stand on the founding list.";
+            var card = form.closest(".ask");
+            if (card) card.classList.add("is-lit");
           } else {
             say.className = "wl-say is-error";
             say.textContent = (d && d.words) || "The list did not answer just now. Nothing was stored; try once more in a moment.";
