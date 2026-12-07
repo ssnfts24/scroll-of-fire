@@ -4693,3 +4693,61 @@ details[open] .sphere-what-summary::before { content: "▼ "; }
     font-size: 0.72rem;
   }
 }
+
+/*
+ * Days-visibility law (Dec 6, 2026) — §8 the wave, R1 the
+ * enter fade. Both ride the compositor's independent roads
+ * (the CSS `translate`, `scale` and `opacity` properties), so
+ * they never fight the label passes' transform writes.
+ *
+ * The wave: one crest travelling the ring over 30 s. Each
+ * drawn day's seat carries its phase as a negative
+ * animation-delay set by the label manager from the one law
+ * in the semantic-zoom module. The rise is ≈1.5% of the
+ * stage (≈6 px at a 390 px phone stage, ≈12 px on a wide
+ * stage). Travel pauses it (the stage's data-wave-travel
+ * flag); reduced motion stills it outright.
+ */
+@keyframes sof-day-wave {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 calc(var(--sof-wave-rise, 6px) * -1); }
+}
+
+.sof-day-wave {
+  --sof-wave-rise: 6px;
+  animation: sof-day-wave 30s ease-in-out infinite;
+}
+
+@media (min-width: 760px) {
+  .sof-day-wave {
+    --sof-wave-rise: 12px;
+  }
+}
+
+[data-wave-travel="1"] .sof-day-wave {
+  animation-play-state: paused;
+}
+
+/*
+ * R1 — a label entering the set fades and grows in over
+ * ~180 ms instead of popping; a label that merely re-seats
+ * glides, as before.
+ */
+@keyframes sof-label-enter {
+  from { opacity: 0; scale: 0.96; }
+  to { opacity: 1; scale: 1; }
+}
+
+.sphere-semantic-label.sof-label-enter {
+  animation: sof-label-enter 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sof-day-wave {
+    animation: none;
+  }
+
+  .sphere-semantic-label.sof-label-enter {
+    animation: none;
+  }
+}

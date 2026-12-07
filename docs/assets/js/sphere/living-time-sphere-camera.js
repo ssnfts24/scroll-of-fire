@@ -204,15 +204,55 @@
     // stands outside.
     const fit = _orreryActive
       ? Math.max(_fitDistance() || 0, _fitDistanceFor(ORRERY_FIT_RADIUS) || 0)
-      : _fitDistance();
+      : _restingFit();
     if (fit && _dist < fit && !_dragging && !_centreActive && !isInside()) {
       _dist = Math.min(fit, MAX_ZOOM);
       _apply();
     }
   }
 
+  /*
+   * The resting fit (R9 completed, Dec 6, 2026): the two
+   * stand-backs — this resize floor and the drift floor in
+   * update() — exist so the resting view is never cropped.
+   * The days-visibility law redefines the resting frame
+   * itself: for every mode but Years, the frame the camera
+   * rests in is the Working seat, so the floors stand at the
+   * capped fit, not the raw full-instrument fit. Without
+   * this, the boot's own first resize stood the camera back
+   * out to ≈3.66 and the capped preset never stood at all —
+   * measured in the programme's own browser pass.
+   */
+  function _restingFit() {
+    const fit = _fitDistance();
+    if (!fit) return fit;
+    if (_mode === "years") return fit;
+    return Math.min(fit, _workingFitCap());
+  }
+
   function _isMobileViewport() {
     return typeof window !== "undefined" && window.innerWidth < 680;
+  }
+
+  /*
+   * R9 — the boot lands in the Working country (days-visibility
+   * law, Dec 6, 2026; the study's F1). The full-instrument fit
+   * on a portrait phone stage measures ≈3.66 — the FAR band,
+   * where day numbers are hidden — so a phone visitor's first
+   * frame could not show the days the page exists to show. The
+   * resting presets (every mode but the Years stop, whose home
+   * IS the far country) therefore cap the fit's contribution at
+   * the Working country's outer line minus a margin: phone
+   * 3.01 − 0.16 ≈ 2.85, desktop 3.25 − 0.16 ≈ 3.09. The two
+   * stand-backs (resize and drift) floor at the same capped
+   * fit through _restingFit — the resting frame itself is
+   * the law's, so a resize or an idle minute cannot walk the
+   * opening seat back out to the far country.
+   */
+  function _workingFitCap() {
+    const w = typeof window !== "undefined" ? (window.innerWidth || 1024) : 1024;
+    const offset = w < 480 ? 0.24 : (w < 760 ? 0.12 : 0);
+    return 3.25 - offset - 0.16;
   }
 
   function _presetForMode(mode) {
@@ -221,7 +261,8 @@
       // Even on a desktop window gone portrait-narrow, the
       // resting presets frame the whole instrument.
       const fit = _fitDistance();
-      return fit ? { ...base, distance: Math.max(base.distance, Math.min(fit, MAX_ZOOM)) } : base;
+      const cap = mode === "years" ? MAX_ZOOM : _workingFitCap();
+      return fit ? { ...base, distance: Math.max(base.distance, Math.min(fit, cap)) } : base;
     }
     return {
       ...base,
@@ -239,7 +280,7 @@
       distance: Math.max(
         MIN_ZOOM,
         base.distance + (mode === "years" ? -0.1 : 0.3),
-        Math.min(_fitDistance() || 0, MAX_ZOOM)
+        Math.min(_fitDistance() || 0, mode === "years" ? MAX_ZOOM : _workingFitCap())
       ),
       phi: mode === "pattern" ? Math.min(1.42, base.phi + 0.05) : base.phi,
       targetRadius: mode === "today" ? 0.26 : mode === "pattern" ? 0.12 : base.targetRadius,
@@ -452,7 +493,7 @@
         // floor, which stands above the plain fit.
         const fit = (_centreActive || isInside()) ? 0 : _orreryActive
           ? Math.max(_fitDistance() || 0, _fitDistanceFor(ORRERY_FIT_RADIUS) || 0)
-          : _fitDistance();
+          : _restingFit();
         if (fit && _dist < fit) {
           const goal = Math.min(fit, MAX_ZOOM);
           _dist += (goal - _dist) * 0.08;
@@ -591,7 +632,26 @@
      * staircase. Same total travel as the old direct zoom.
      */
     const base = _distTarget != null ? _distTarget : _dist;
-    _distTarget = _travelClamp(base + e.deltaY * 0.005);
+    let destination = base + e.deltaY * 0.005;
+    /*
+     * The stride rule (days-visibility law, Dec 6, 2026, §2 —
+     * the study's F2: one wheel notch travelled ≈1.32 distance
+     * units, wider than the whole medium or near band, so the
+     * wheel road crossed whole countries without ever resting
+     * in them). A wheel destination now clamps at the next
+     * country line until the glide lands; the next notch may
+     * cross the next line. Pinch, being the hand itself, is
+     * unchanged.
+     */
+    const zoomLaw = globalThis.LivingTimeSphereSemanticZoom;
+    if (typeof zoomLaw?.clampTravelDestination === "function") {
+      destination = zoomLaw.clampTravelDestination({
+        from: _dist,
+        to: destination,
+        screenWidth: typeof window !== "undefined" ? (window.innerWidth || 1024) : 1024,
+      });
+    }
+    _distTarget = _travelClamp(destination);
     _distEaseLastMs = performance.now();
     _transition = null;
     _glide = null;

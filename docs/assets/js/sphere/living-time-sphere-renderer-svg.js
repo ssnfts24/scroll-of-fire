@@ -298,6 +298,11 @@
       if (activeMoon === moon && viewMode !== "years" && dayLabelMode !== "hidden") {
         const shouldShowDayLabel = dayLabelMode === "all"
           || (dayLabelMode === "selected" && isSelected)
+          // The Approach window (days-visibility law, Dec 6,
+          // 2026): the still honours the same widening window
+          // the 3D gate applies — circular distance around the
+          // selected day, key days always standing.
+          || (dayLabelMode === "window" && (isSelected || isToday || Math.min(selectedDelta, 364 - selectedDelta) <= (semanticZoomState?.dayLabelWindow ?? dayNeighborWindow)))
           || (dayLabelMode === "key" && (isSelected || isToday || sameWeekAsSelected || selectedDelta <= dayNeighborWindow || [1, 7, 14, 21, 28].includes(day)));
         if (shouldShowDayLabel) {
           const labelPoint = polarToXY(angle, rings.patternRing * 0.9, cx, cy);

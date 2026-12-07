@@ -62,11 +62,7 @@
    * given — the caller passes the picked day's local midnight,
    * the site's standing day law. The calendar's synodic count
    * no longer speaks here. */
-  function phaseReading(instant) {
-    var Authority = global.CodexLunarAuthority || null;
-    if (!Authority || typeof Authority.forInstant !== "function") return null;
-    buildCalls += 1;
-    var reading = Authority.forInstant(instant);
+  function shapeOf(reading) {
     if (!reading) return null;
     return {
       phaseName: reading.name,
@@ -76,6 +72,53 @@
       cyclePosition: reading.cyclePosition,
       waxing: reading.waxing
     };
+  }
+
+  function phaseReading(instant) {
+    var Authority = global.CodexLunarAuthority || null;
+    if (!Authority || typeof Authority.forInstant !== "function") return null;
+    buildCalls += 1;
+    return shapeOf(Authority.forInstant(instant));
+  }
+
+  /* The page's own zone, from the standing sources in their
+   * own order: the observatory state's word (the one the
+   * temporal cursor itself prefers), the URL's tz (the zone
+   * the page's state round-trips), then the state module's
+   * default — the same zone Day Details, the Today panel and
+   * the live snapshot reckon the day in. */
+  function pageZone() {
+    var z = null;
+    try { z = global.SOFObservatoryState && global.SOFObservatoryState.timezone; } catch (e) { z = null; }
+    if (!z) {
+      try { z = new URLSearchParams(global.location ? global.location.search : "").get("tz"); } catch (e) { z = null; }
+    }
+    if (!z) {
+      try {
+        var st = global.LivingTimeSphereState;
+        if (st && typeof st.createState === "function") z = st.createState().timeZone;
+      } catch (e) { z = null; }
+    }
+    return z || null;
+  }
+
+  /* The picked day's reading through the authority's own
+   * zone-aware door (Dec 6, 2026 — the last cross-zone rival
+   * closed): this layer used to reckon midnight in the
+   * DEVICE's zone while every other panel reckons the day in
+   * the page's zone, so a screen whose device stood in
+   * another zone could show two Moons at once — measured in
+   * the programme's browser pass (the sky line's "Waning
+   * Crescent, 4% lit" beside the observatory's "New Moon").
+   * One authority, one zone, one midnight: the reading is
+   * now the authority's forDay in the page's zone, the same
+   * call the live snapshot makes. The device-midnight road
+   * below stands only where no page zone can be read. */
+  function phaseReadingForDay(iso, zone) {
+    var Authority = global.CodexLunarAuthority || null;
+    if (!Authority || typeof Authority.forDay !== "function" || !iso || !zone) return null;
+    buildCalls += 1;
+    return shapeOf(Authority.forDay(iso, zone));
   }
 
   /* The next named turn, by plain arithmetic on the cycle:
@@ -212,8 +255,11 @@
     var picked = pickedDay();
     if (!picked) return;
     if (picked.civilISO === currentKey && currentReading) return;
-    var midnight = new Date(picked.year, picked.month, picked.day, 0, 0, 0);
-    var reading = phaseReading(midnight);
+    var reading = phaseReadingForDay(picked.civilISO, pageZone());
+    if (!reading) {
+      var midnight = new Date(picked.year, picked.month, picked.day, 0, 0, 0);
+      reading = phaseReading(midnight);
+    }
     currentKey = picked.civilISO;
     currentDayInfo = picked;
     currentReading = reading;

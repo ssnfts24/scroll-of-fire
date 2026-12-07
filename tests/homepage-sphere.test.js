@@ -2073,6 +2073,69 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSphereSymbols = changed.has(
     "tests/sphere-symbols.test.js"
   );
+  /*
+   * Days-visibility declaration (Dec 6, 2026 — Aaron:
+   * "Commission both Sphere builds"; "Do all the building we
+   * talked about. Anything you can take charge of to make
+   * this sphere way better."). The Sphere programme: the
+   * days-visibility law (the six countries, the stride rule,
+   * the opacity ramp, the Approach window, approach growth,
+   * the wave), the last rival Moon fallbacks closed, the
+   * kept-record marks made tappable, and true seed faces at
+   * the Hearth. This change set declares itself by carrying
+   * its signature suite (tests/sphere-days-visibility-law
+   * .test.js, outside the protected directories), and its
+   * declared set names exactly the protected paths it
+   * touches, each touch named:
+   *   - the semantic-zoom module (the law itself, as pure
+   *     functions of distance; the near band's dayLabelMode
+   *     becomes "window" — disclosure widening monotonically);
+   *   - the camera (the boot's fit contribution capped at
+   *     the Working line for every mode but Years, so a phone
+   *     opens on drawn days; the wheel destination clamped
+   *     by the stride rule);
+   *   - the renderer (the semantic state enriched with the
+   *     country, window and approach scale; the day-node
+   *     field's opacity ramped per frame between the bands'
+   *     own anchors; the tap capture floored at 22 px; the
+   *     kept-record gems and trail lights pickable, each
+   *     explaining itself in one line);
+   *   - the label manager (the Approach window gate in the
+   *     rail rule, key days exempt; the wave seated on the
+   *     plates' CSS translate road with per-seat delays and
+   *     a travel pause; entering labels fading in; the
+   *     approach factor composed into plate scale and the
+   *     tracked baseScale alike);
+   *   - the SVG renderer (the still honours the window);
+   *   - the state and URL-state modules ("window" accepted
+   *     so the effective mode round-trips; never a stored
+   *     preference);
+   *   - the stylesheet (the wave and enter-fade keyframes
+   *     and their reduced-motion stilling, appended at the
+   *     sheet's end; no standing rule edited — the sheet's
+   *     byte pins are re-declared with this build's hash in
+   *     the five pinning suites).
+   * The programme's other files (the layered years' Deep
+   * Far growth, the sky layer's closed fallbacks, the
+   * Hearth's true faces and stated purposes) live outside
+   * the protected directories. The R1.7 regression manifest
+   * (tests/sphere-improvement-release.test.js) stands green
+   * on this tree. Every other protected path still fails
+   * this test loudly.
+   */
+  const daysVisibilityDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-semantic-zoom.js",
+    "docs/assets/js/sphere/living-time-sphere-camera.js",
+    "docs/assets/js/sphere/living-time-sphere-renderer-3d.js",
+    "docs/assets/js/sphere/living-time-sphere-label-manager.js",
+    "docs/assets/js/sphere/living-time-sphere-renderer-svg.js",
+    "docs/assets/js/sphere/living-time-sphere-state.js",
+    "docs/assets/js/sphere/living-time-sphere-url-state.js",
+    "docs/assets/css/living-time-sphere.css"
+  ]);
+  const carriesDaysVisibility = changed.has(
+    "tests/sphere-days-visibility-law.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2127,6 +2190,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesDetailing && detailingDeclaredProtected.has(file)) ||
         (carriesSphereSymbols && sphereSymbolsDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
+        (carriesDaysVisibility && daysVisibilityDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
