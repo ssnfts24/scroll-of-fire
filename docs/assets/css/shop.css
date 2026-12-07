@@ -1738,20 +1738,22 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
   color:#f4f1de;
 }
 .spatt-type-line:last-child{ margin-bottom:0; }
-.spatt-type-line.is-typing .spatt-type-text::after{
-  content:"";
-  display:inline-block;
-  width:.52em;
-  height:1.02em;
-  margin-left:.12em;
-  vertical-align:-0.14em;
-  background:var(--gold, #f3c97a);
-  animation:spatt-caret 0.85s steps(1) infinite;
-}
-@keyframes spatt-caret{
-  0%, 55% { opacity:1; }
-  56%, 100% { opacity:0; }
-}
+.spatt-type-line.is-typing .spatt-type-text{ border-right:2px solid #c9a24b; padding-right:2px; }
+/* The glowing wave, at the site typing standard (PR #523; brought
+   to this seat Dec 7, 2026 on Aaron's word): as a line types, a
+   soft band of warm gold light rides at the typing's head,
+   brightest at the freshest characters and easing away behind
+   them. The tiers are spans the typewriter builds as it goes;
+   a finished line carries none and stands in its normal dress. */
+.spatt-type-wave-1{ color:#f2e5ba; text-shadow:0 0 7px rgba(201, 162, 75, .38); }
+.spatt-type-wave-2{ color:#f7e9bd; text-shadow:0 0 9px rgba(219, 182, 94, .55); }
+.spatt-type-wave-3{ color:#fff0c2; text-shadow:0 0 12px rgba(247, 233, 189, .8); }
+/* The armed veil: a typed line's words rest on the frame's own
+   ground until its typing begins. The words are visibility-hidden,
+   never display-hidden, so each line's box stands at its full
+   height from the first paint and nothing shifts as it types. */
+html.type-armed .spatt-type-text{ visibility:hidden; }
+html.type-armed .spatt-type-line.is-live .spatt-type-text{ visibility:visible; }
 .spatt-spotlight-points{
   list-style:none;
   max-width:640px;
@@ -1791,6 +1793,6 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
   color:#c6cdf2;
 }
 .spatt-spotlight-road a{ color:var(--gold, #f3c97a); }
-@media (prefers-reduced-motion: reduce){
-  .spatt-type-line.is-typing .spatt-type-text::after{ animation:none; }
-}
+/* Under reduced motion the typewriter never runs and nothing is
+   armed (the head script stands down), so every typed line stands
+   whole and still; there is no caret or wave to still. */
