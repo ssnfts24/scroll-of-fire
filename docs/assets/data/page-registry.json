@@ -28,11 +28,11 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 225,
+    "pages": 226,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
-      "Research": 49,
+      "Research": 50,
       "Living": 10,
       "Spark": 5,
       "Play": 3,
@@ -670,6 +670,7 @@
         "micro.html",
         "moons.html",
         "one-word.html",
+        "papers.html",
         "pattern-breaker.html",
         "pay.html",
         "practices.html",
@@ -725,7 +726,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e2a4615c9c42",
+      "content_version": "sha256:79bce6ae67a2",
       "maintenance_status": "active"
     },
     {
@@ -2008,6 +2009,37 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:606059cba0c6",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "white-papers",
+      "path": "papers.html",
+      "title": "The White Papers · Codex of Reality",
+      "description": "The white papers of the Codex of Reality: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each paper stands here as a download with its SHA-256 seal printed beside it.",
+      "primary_domain": "Research",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/papers.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "linked",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:3f71b578319d",
       "maintenance_status": "active"
     },
     {

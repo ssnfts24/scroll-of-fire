@@ -75,7 +75,7 @@ const DOMAIN_RULES = [
   [p => p === "glossary.html" || p === "glyphs.html" || p === "genesis-5-timeline.html" || p === "one-word.html", "Knowledge"],
   [p => p === "theory.html" || p.startsWith("theory/"), "Research"],
   [p => [
-    "13-moon-whitepaper.html", "codex-white-paper.html",
+    "13-moon-whitepaper.html", "codex-white-paper.html", "papers.html",
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
     "claims-atlas.html", "hub.html", "ethics.html", "methods.html", "witness-method.html",
     "provenance.html", "lab.html",

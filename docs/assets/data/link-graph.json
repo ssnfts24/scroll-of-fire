@@ -785,7 +785,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 79,
+   "outTotal": 80,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -2784,6 +2784,20 @@
    ],
    "outTotal": 3,
    "inTotal": 3
+  },
+  "papers.html": {
+   "title": "The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
   },
   "pattern-breaker.html": {
    "title": "Pattern Breaker · the Daily Puzzle",

@@ -1,6 +1,10 @@
 {
   "flat": [
     {
+      "entry": "white-papers",
+      "reason": "The White Papers room: a record shelf of sealed documents with their hashes printed beside them. Record, not story country; flat by design."
+    },
+    {
       "entry": "spatt-hosted-shops",
       "reason": "The hosted shops' directory: a plain list drawn from the gate's store, name, Spark, and one line each. A record shelf, not story country; flat by design."
     },

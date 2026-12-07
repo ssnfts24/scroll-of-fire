@@ -1,5 +1,5 @@
 {
-  "note": "Standing page-weight budget (Aaron's weight diet, Nov 20, 2026). Each cap is the page's measured weight \u2014 its own HTML plus the unique local JS/CSS it loads \u2014 with headroom (10%; 5% for the Sphere instrument). tests/page-weight.test.js fails when a page grows past its cap, when a new page has no cap, or when the idempotent stacks are loaded twice again. To raise a cap, diet first, then regenerate deliberately and say why in the commit.",
+  "note": "Standing page-weight budget (Aaron's weight diet, Nov 20, 2026). Each cap is the page's measured weight — its own HTML plus the unique local JS/CSS it loads — with headroom (10%; 5% for the Sphere instrument). tests/page-weight.test.js fails when a page grows past its cap, when a new page has no cap, or when the idempotent stacks are loaded twice again. To raise a cap, diet first, then regenerate deliberately and say why in the commit.",
   "caps": {
     "13-moon-whitepaper.html": 685000,
     "404.html": 135000,
@@ -18,6 +18,7 @@
     "codex-atlas.html": 716000,
     "codex-guide.html": 641984,
     "codex-white-paper.html": 795000,
+    "common-hearth.html": 594000,
     "companions.html": 1310000,
     "covenant-caravan.html": 768000,
     "downloads.html": 753664,
@@ -30,8 +31,8 @@
     "genesis-oracle.html": 1285000,
     "glossary.html": 999000,
     "glyphs.html": 676000,
-    "hadley/index.html": 368000,
     "guide.html": 715100,
+    "hadley/index.html": 368000,
     "how-buying-works.html": 655360,
     "hub.html": 906000,
     "index.html": 1912000,
@@ -46,9 +47,10 @@
     "moons.html": 935000,
     "offline.html": 8192,
     "one-word.html": 686080,
-    "practices.html": 917000,
+    "papers.html": 617000,
     "pattern-breaker.html": 611373,
     "pay.html": 665400,
+    "practices.html": 917000,
     "privacy-policy.html": 619000,
     "provenance.html": 730112,
     "read-your-own-day.html": 672768,
@@ -56,10 +58,10 @@
     "search.html": 667000,
     "sending-test.html": 727000,
     "shop.html": 1250600,
+    "spark-echo.html": 675000,
     "spatt/index.html": 520000,
     "spatt/keeper.html": 520000,
     "spatt/rules.html": 520000,
-    "spark-echo.html": 675000,
     "start.html": 712704,
     "systems/archive.html": 697000,
     "systems/frequencies.html": 1293500,
@@ -107,7 +109,6 @@
     "witness-method.html": 650000,
     "witness-world.html": 598016,
     "witness.html": 865000,
-    "your-circle.html": 658800,
-    "common-hearth.html": 594000
+    "your-circle.html": 658800
   }
 }

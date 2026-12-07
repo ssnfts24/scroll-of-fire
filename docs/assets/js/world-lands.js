@@ -564,6 +564,12 @@
   ],
   "flat": [
     {
+      "id": "white-papers",
+      "title": "The White Papers",
+      "path": "papers.html",
+      "reason": "The White Papers room: a record shelf of sealed documents with their hashes printed beside them. Record, not story country; flat by design."
+    },
+    {
       "id": "spatt-hosted-shops",
       "title": "Hosted Shops",
       "path": "spatt/index.html",
