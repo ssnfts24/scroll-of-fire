@@ -2136,6 +2136,32 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesDaysVisibility = changed.has(
     "tests/sphere-days-visibility-law.test.js"
   );
+  /*
+   * Leap seam declaration (Dec 6, 2026 — Aaron's word: "We
+   * need to fix that though"). The seam logged Nov 20, 2026:
+   * the coordinate engine's fallback decomposition — the
+   * fixed 365-day cycle it used when PatternCalendar is not
+   * loaded — counted the leap Deep Time Day (2028-04-16) as
+   * Pattern Day 1 of the next cycle, where PatternCalendar
+   * holds it outside the count. The Nov 20 closing had closed
+   * the seam only on the canonical path. This change set
+   * declares itself by carrying its signature test
+   * (tests/leap-seam-fix.test.js, which walks the leap spans
+   * day by day in both engine paths), and its declared set
+   * names exactly one protected path: the coordinate engine,
+   * whose fallback now walks the same anniversary windows
+   * PatternCalendar counts by. No geometry, rendering,
+   * camera, motion, selection, or label file is touched, and
+   * the canonical path's outputs are byte-identical before
+   * and after (proven in the change set's battery). Every
+   * other protected path still fails this test loudly.
+   */
+  const leapSeamDeclaredProtected = new Set([
+    "docs/assets/js/calendar/temporal-coordinate-engine.js"
+  ]);
+  const carriesLeapSeam = changed.has(
+    "tests/leap-seam-fix.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2191,6 +2217,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSphereSymbols && sphereSymbolsDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDaysVisibility && daysVisibilityDeclaredProtected.has(file)) ||
+        (carriesLeapSeam && leapSeamDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
