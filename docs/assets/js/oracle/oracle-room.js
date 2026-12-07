@@ -120,8 +120,8 @@
      The eye is never covered: the mantle's neckline dips
      below it and the circlet band rides above it. */
   var DRESS_STAR = "M0 -5 C0.8 -1.5 1.5 -0.8 5 0 C1.5 0.8 0.8 1.5 0 5 C-0.8 1.5 -1.5 0.8 -5 0 C-1.5 -0.8 -0.8 -1.5 0 -5 Z";
-  function dressStar(x, y, s, fill, opacity) {
-    return '<path transform="translate(' + x + " " + y + ") scale(" + s + ')" d="' + DRESS_STAR + '" fill="' + fill + '" opacity="' + opacity + '"/>';
+  function dressStar(x, y, s, fill, opacity, delay) {
+    return '<path class="oracle-dress-star" style="animation-delay:' + delay + 's" transform="translate(' + x + " " + y + ") scale(" + s + ')" d="' + DRESS_STAR + '" fill="' + fill + '" opacity="' + opacity + '"/>';
   }
   function dressFigure(svg, mode) {
     if (!svg || typeof svg !== "string" || svg.indexOf("</svg>") < 0) return svg;
@@ -131,15 +131,15 @@
     if (full) {
       g += '<path d="M38 66 Q36 76 34 84" fill="none" stroke="#263354" stroke-width="1.3"/>';
       g += '<path d="M62 66 Q64 76 66 84" fill="none" stroke="#263354" stroke-width="1.3"/>';
-      g += dressStar(36, 74, 0.46, "#e9e2cf", 0.9) + dressStar(64, 75, 0.4, "#e9e2cf", 0.85) + dressStar(41, 83, 0.34, "#c9a24b", 0.9);
+      g += dressStar(36, 74, 0.46, "#e9e2cf", 0.9, -0.7) + dressStar(64, 75, 0.4, "#e9e2cf", 0.85, -2.6) + dressStar(41, 83, 0.34, "#c9a24b", 0.9, -4.2);
       g += '<path fill-rule="evenodd" d="M50 78 m-5.5 0 a5.5 5.5 0 1 0 11 0 a5.5 5.5 0 1 0 -11 0 M46.8 75.8 m-4.6 0 a4.6 4.6 0 1 0 9.2 0 a4.6 4.6 0 1 0 -9.2 0" fill="#e9e2cf"/>';
       g += '<path d="M31 84 Q50 92 69 84" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.75"/>';
     }
     g += '<path d="M25 56 Q50 70 75 56" fill="none" stroke="#c9a24b" stroke-width="1.6"/>';
-    g += dressStar(50, 64.5, 0.5, "#c9a24b", 1);
+    g += dressStar(50, 64.5, 0.5, "#c9a24b", 1, -1.5);
     g += '<path d="M33 38 Q50 29 67 38 L67 43.5 Q50 34.5 33 43.5 Z" fill="#131a2e" stroke="#c9a24b" stroke-width="0.9"/>';
-    g += '<circle cx="50" cy="36.8" r="2.2" fill="#e9e2cf" stroke="#c9a24b" stroke-width="0.7"/>';
-    if (full) g += dressStar(41, 38.5, 0.3, "#c9a24b", 0.95) + dressStar(59, 38.5, 0.3, "#c9a24b", 0.95);
+    g += '<circle cx="50" cy="36.8" r="2.2" fill="#e9e2cf" stroke="#c9a24b" stroke-width="0.7" class="oracle-dress-gem"/>';
+    if (full) g += dressStar(41, 38.5, 0.3, "#c9a24b", 0.95, -3.3) + dressStar(59, 38.5, 0.3, "#c9a24b", 0.95, -5.1);
     g += "</g>";
     return svg.replace("</svg>", g + "</svg>");
   }
@@ -347,42 +347,130 @@
     traveller.addEventListener("click", walkStep);
   }
 
-  function seatRect(which) {
-    var stand = $("oracleSparkFigureArt");
-    if (which === "meeting") return stand ? stand.getBoundingClientRect() : null;
-    if (which === "reading") {
-      /* The Reading seat rests beside the words currently
-         standing: the last section the ceremony has
-         rendered, not the panel's distant head. Before the
-         first section, it rests at the panel itself. */
-      var body = $("oracleCeremonyBody");
-      var sections = body ? body.querySelectorAll(".ox-ceremony-section") : null;
-      var anchor = sections && sections.length ? sections[sections.length - 1] : $("oracleCeremony");
-      if (!anchor || anchor.hidden) return null;
-      var rr = anchor.getBoundingClientRect();
-      if (!rr.width) return null;
-      var w2 = Math.min(84, Math.max(64, rr.width * 0.22));
-      return { left: rr.right - w2 - 6, top: rr.top + 6, width: w2, height: w2 };
+  /* ── the traveller's rest stops ───────────────────────
+     The traveller stands in DOCUMENT coordinates and
+     scrolls with the page: it waits at its stop instead of
+     chasing the reader. Every stop outside the Meeting is
+     a reserved foot: empty room kept at the foot of the
+     place it attends (padding on the anchor, or a spacer
+     standing under the conversation), so the figure, its
+     name plate, and its shadow stand below the words and
+     over nothing, by construction. One stop at a time:
+     the reservation moves with the seat. */
+
+  var guestPadEl = null;
+  var guestSpacerEl = null;
+
+  function forgetPad() {
+    if (guestPadEl) { guestPadEl.classList.remove("oracle-room-guest-pad"); guestPadEl = null; }
+  }
+  function removeSpacer() {
+    if (guestSpacerEl) { guestSpacerEl.remove(); guestSpacerEl = null; }
+  }
+  function setGuestPad(el) {
+    removeSpacer();
+    if (guestPadEl === el) return;
+    forgetPad();
+    guestPadEl = el;
+    el.classList.add("oracle-room-guest-pad");
+  }
+  function clearGuestStop() { forgetPad(); removeSpacer(); }
+
+  /* The asking's stop: a spacer standing under the
+     conversation, inside the panel, so the traveller rests
+     at the conversation's own foot, clear of its words and
+     clear of the doors below it. */
+  function ensurePanelSpacer() {
+    var convo = $("oracleConvo");
+    if (!convo || !convo.parentNode) return null;
+    forgetPad();
+    if (!guestSpacerEl) {
+      guestSpacerEl = doc.createElement("div");
+      guestSpacerEl.className = "oracle-room-guest-spacer";
+      guestSpacerEl.setAttribute("aria-hidden", "true");
     }
-    var panel = which === "panel" ? $("oracleSparkPanel") : which === "keep" ? $("oracleKeepCompose") : $("oracleCeremony");
-    if (!panel || panel.hidden) return null;
-    var r = panel.getBoundingClientRect();
-    if (!r.width) return null;
-    var w = Math.min(84, Math.max(64, r.width * 0.22));
-    return { left: r.right - w - 10, top: r.top + 10, width: w, height: w };
+    if (guestSpacerEl.parentNode !== convo.parentNode || guestSpacerEl.previousSibling !== convo) {
+      convo.parentNode.insertBefore(guestSpacerEl, convo.nextSibling);
+    }
+    return guestSpacerEl;
+  }
+
+  function documentRect(el) {
+    if (!el) return null;
+    var r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    return {
+      left: r.left + (global.scrollX || 0),
+      top: r.top + (global.scrollY || 0),
+      width: r.width, height: r.height
+    };
+  }
+
+  function seatStop(which) {
+    if (which === "meeting") {
+      clearGuestStop();
+      var stand = $("oracleSparkFigureArt");
+      return stand ? { el: stand, home: true } : null;
+    }
+    if (which === "panel") {
+      var spacer = ensurePanelSpacer();
+      if (spacer) return { el: spacer, home: false };
+      var panel = $("oracleSparkPanel");
+      if (!panel || panel.hidden) return null;
+      setGuestPad(panel);
+      return { el: panel, home: false };
+    }
+    if (which === "keep") {
+      var keep = $("oracleKeepCompose");
+      if (!keep || keep.hidden) return null;
+      setGuestPad(keep);
+      return { el: keep, home: false };
+    }
+    /* The Reading (and any other call): the foot of the
+       last section standing, or of the ceremony body
+       before the first section stands. */
+    var body = $("oracleCeremonyBody");
+    var sections = body ? body.querySelectorAll(".ox-ceremony-section") : null;
+    if (sections) {
+      for (var i = sections.length - 1; i >= 0; i--) {
+        if (documentRect(sections[i])) { setGuestPad(sections[i]); return { el: sections[i], home: false }; }
+      }
+    }
+    var anchor = body && documentRect(body) ? body : $("oracleCeremony");
+    if (!anchor || anchor.hidden) return null;
+    setGuestPad(anchor);
+    return { el: anchor, home: false };
   }
 
   function placeTraveller() {
     if (!traveller) return;
-    var rect = seatRect(seat);
-    if (!rect) { traveller.hidden = true; return; }
-    traveller.hidden = false;
-    traveller.style.left = rect.left + "px";
-    traveller.style.top = rect.top + "px";
-    traveller.style.width = rect.width + "px";
-    traveller.classList.toggle("oracle-room-at-home", seat === "meeting");
+    var stop = seatStop(seat);
     var stand = $("oracleSparkFigure");
-    if (stand) stand.classList.toggle("oracle-room-home-covered", seat === "meeting");
+    if (!stop) {
+      traveller.hidden = true;
+      if (stand) stand.classList.remove("oracle-room-home-covered");
+      return;
+    }
+    var rect = documentRect(stop.el);
+    if (!rect) {
+      traveller.hidden = true;
+      if (stand) stand.classList.remove("oracle-room-home-covered");
+      return;
+    }
+    traveller.hidden = false;
+    traveller.classList.toggle("oracle-room-at-home", !!stop.home);
+    if (stop.home) {
+      traveller.style.width = rect.width + "px";
+      traveller.style.left = rect.left + "px";
+      traveller.style.top = rect.top + "px";
+    } else {
+      var w = Math.min(84, Math.max(64, rect.width * 0.22));
+      traveller.style.width = w + "px";
+      var h = traveller.offsetHeight || w;
+      traveller.style.left = (rect.left + rect.width - w - 10) + "px";
+      traveller.style.top = (rect.top + rect.height - h - 8) + "px";
+    }
+    if (stand) stand.classList.toggle("oracle-room-home-covered", !!stop.home);
   }
 
   function dock(which, scrollTarget) {
@@ -395,18 +483,17 @@
     placeTraveller();
   }
 
-  /* While a travel settles (the page itself may still be
-     gliding), the seat is re-measured, so the Spark lands
-     beside its words and not where they were. */
+  /* While a travel settles (the place it attends may still
+     be built or revealed around it), the stop is re-measured,
+     so the Spark lands at the foot of its place as it finally
+     stands, and not where the place stood mid-building. */
   setInterval(function () {
     if (traveller && !traveller.hidden && Date.now() < followUntil) placeTraveller();
   }, 90);
-  var scrollTick = false;
-  global.addEventListener("scroll", function () {
-    if (scrollTick) return;
-    scrollTick = true;
-    global.requestAnimationFrame(function () { scrollTick = false; placeTraveller(); });
-  }, { passive: true });
+  /* No scroll listener: the stops stand in document
+     coordinates, so scrolling never moves the traveller. It
+     re-seats only when its place itself changes: a dock, a
+     reveal (the observer below), or a resize. */
   global.addEventListener("resize", placeTraveller);
 
   /* The walk: one tap on the Spark, one step of the visit.
