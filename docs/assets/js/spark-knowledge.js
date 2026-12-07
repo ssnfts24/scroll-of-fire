@@ -542,6 +542,24 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "spatt/index.html",
+   "name": "Hosted Shops · SPATT · Codex of Reality",
+   "about": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rule…",
+   "domain": "Products"
+  },
+  {
+   "path": "spatt/keeper.html",
+   "name": "The Gate's Log · Keeper Readout · Codex of Reality",
+   "about": "The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.",
+   "domain": "Products"
+  },
+  {
+   "path": "spatt/rules.html",
+   "name": "House Rules for Hosted Shops · Codex of Reality",
+   "about": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the sel…",
+   "domain": "Products"
+  },
+  {
    "path": "systems/archive.html",
    "name": "Interactive Archive",
    "about": "Filter and open every Scroll: Start, Guide, Theory, Manifest, Ethics, Ledger, Moons, Oracle, Systems, and more.",

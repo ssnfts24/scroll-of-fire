@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 529,
-    "publicHtmlPages": 222,
-    "catalogEntries": 86,
+    "resources": 532,
+    "publicHtmlPages": 225,
+    "catalogEntries": 88,
     "issueCounts": {
-      "no-global-navigation": 87,
+      "no-global-navigation": 89,
       "deployed-but-unlinked": 66,
-      "unreachable-from-homepage": 3,
+      "unreachable-from-homepage": 4,
       "compatibility-redirect-page": 8,
-      "reachable-only-through-atlas": 2,
-      "not-linked-directly-from-homepage": 13,
+      "reachable-only-through-atlas": 4,
+      "not-linked-directly-from-homepage": 15,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -500,6 +500,8 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -712,7 +714,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 201,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -2405,7 +2407,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 202,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -11997,6 +11999,45 @@
       ]
     },
     {
+      "id": "docs:spatt/keeper.html",
+      "title": "The Gate's Log · Keeper Readout · Codex of Reality",
+      "description": "The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/spatt/keeper.html",
+      "publicUrl": "https://codexofreality.org/spatt/keeper.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/keeper.html",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "spatt/keeper.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
+      ]
+    },
+    {
       "id": "docs:specifications/alignment-ledger-v1.md",
       "title": "specifications/alignment-ledger-v1.md",
       "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
@@ -13185,7 +13226,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 202,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13240,7 +13281,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14169,7 +14210,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14401,7 +14442,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 201,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -15033,7 +15074,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (49 files)",
+      "title": "netlify/ (54 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15135,7 +15176,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (400 files)",
+      "title": "tests/ (401 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19661,7 +19702,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 202,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19805,6 +19846,91 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "spatt-hosted-shops",
+      "title": "Hosted Shops · SPATT · Codex of Reality",
+      "description": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules.",
+      "category": "Shops",
+      "area": "artifacts",
+      "relatedProjects": [
+        "pay-in-person",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/spatt/index.html",
+      "publicUrl": "https://codexofreality.org/spatt/index.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/index.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "spatt/index.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 3,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "spatt-house-rules",
+      "title": "House Rules for Hosted Shops · Codex of Reality",
+      "description": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the seller's own-ground freedom.",
+      "category": "Guide",
+      "area": "artifacts",
+      "relatedProjects": [
+        "spatt-hosted-shops"
+      ],
+      "sourcePath": "docs/spatt/rules.html",
+      "publicUrl": "https://codexofreality.org/spatt/rules.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/rules.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "spatt/rules.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 3,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -20797,7 +20923,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

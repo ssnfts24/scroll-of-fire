@@ -1310,6 +1310,39 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "spatt-hosted-shops",
+      "title": "Hosted Shops",
+      "description": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules: name, Shop Spark, and one line each, with no prices and no goods.",
+      "area": "artifacts",
+      "category": "Shops",
+      "resourceType": "page",
+      "status": "live",
+      "path": "spatt/index.html",
+      "url": "https://codexofreality.org/spatt/index.html",
+      "related": [
+        "pay-in-person",
+        "common-hearth"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "spatt-house-rules",
+      "title": "House Rules for Hosted Shops",
+      "description": "Short enough to read at a market stall: who may stand under the Codex roof, what may be sold there, the gate that reads each page, Aaron's hand, and the seller's own-ground freedom.",
+      "area": "artifacts",
+      "category": "Guide",
+      "resourceType": "page",
+      "status": "live",
+      "path": "spatt/rules.html",
+      "url": "https://codexofreality.org/spatt/rules.html",
+      "related": [
+        "spatt-hosted-shops"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "common-hearth",
       "title": "The Common Hearth",
       "description": "The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.",
