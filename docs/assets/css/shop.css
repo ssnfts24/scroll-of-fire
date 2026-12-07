@@ -871,7 +871,8 @@
   cursor:pointer;
 }
 
-.good-preview-btn{
+.good-preview-btn,
+.good-view-btn{
   justify-self:start;
   padding:.4rem .7rem;
   border:1px solid rgba(255,255,255,.18);
@@ -882,7 +883,8 @@
   cursor:pointer;
 }
 
-.catalogue-list .good-preview-btn{
+.catalogue-list .good-preview-btn,
+.catalogue-list .good-view-btn{
   flex:none;
   padding:.25rem .55rem;
   font-size:.8rem;
@@ -892,6 +894,130 @@
 .catalogue-list li.previewing{
   outline:2px solid rgba(201,162,75,.75);
   outline-offset:2px;
+}
+
+/* The good's own controls and Embers line — Dec 7, 2026:
+   the two named buttons stand in one row on the card,
+   and the good's Embers standing (its full Embers price
+   at the Stall, or its earned-only line) prints under
+   them, on the card where the good stands. */
+.good-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  align-items:center;
+}
+
+.good-ember-line{
+  flex-basis:100%;
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* The good's own view — Dec 7, 2026: the stall detail's
+   shape, on the shop page. A view the keeper opens with
+   a named button and closes the same way; it stands over
+   the page while it is read, and nothing else moves. */
+.shop-good-view{
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  background:rgba(3,5,9,.74);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  overflow-y:auto;
+  padding:12px;
+}
+
+.shop-good-view[hidden]{
+  display:none;
+}
+
+.shop-good-view-card{
+  position:relative;
+  width:100%;
+  max-width:560px;
+  margin-top:4vh;
+  padding:1.1rem 1.2rem 1.2rem;
+  border:1px solid rgba(243,201,122,.4);
+  border-radius:14px;
+  background:#0d1017;
+  color:var(--text);
+}
+
+.shop-good-view-art svg{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:10px;
+}
+
+.shop-good-view-close{
+  position:absolute;
+  top:.6rem;
+  right:.6rem;
+  padding:.4rem .75rem;
+  border:1px solid rgba(243,201,122,.55);
+  border-radius:10px;
+  background:rgba(201,162,75,.1);
+  color:var(--text);
+  font-size:.88rem;
+  cursor:pointer;
+  z-index:1;
+}
+
+.shop-good-view-name{
+  margin:.7rem 0 .3rem;
+  font-size:1.15rem;
+}
+
+.shop-good-view-price{
+  margin:.2rem 0 .5rem;
+  font-weight:700;
+}
+
+.shop-good-view-does,
+.shop-good-view-on{
+  margin:.35rem 0;
+  color:var(--muted);
+}
+
+.shop-good-view-road{
+  margin:.85rem 0 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  align-items:center;
+}
+
+/* The seat yields on the shop page — Dec 7, 2026
+   (Aaron's phone screenshots: the roaming Spark figure
+   lying across the goods cards, covering a card's own
+   button words). At phone width the walker RESTS at its
+   dock on this page — the Oracle room's own rule — so
+   the figure and its name stand in their corner and
+   cross no card; the shelf grows bottom clearance so
+   its last cards can always scroll clear of the dock.
+   The seat itself stands whole: Spark, name, Tour/Ask.
+   And while the good's own view stands open, the
+   presence steps aside entirely, the menu-present
+   precedent: furniture yields to the opened panel. */
+@media (max-width:640px){
+  body.shop-page .spark-walker{
+    transform:none !important;
+  }
+  body.shop-page #spark-goods-shelf{
+    padding-bottom:6.5rem;
+  }
+}
+
+body.shop-page.shop-good-view-open .spark-presence{
+  display:none;
+}
+body.shop-page.shop-good-view-open .spark-walker,
+body.shop-page.shop-good-view-open .spark-presence-bubble{
+  visibility:hidden;
 }
 
 @media (max-width:640px){
