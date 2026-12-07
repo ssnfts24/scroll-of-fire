@@ -21,7 +21,12 @@
   const VALID_CAMERA_PRESETS = Object.freeze(["reset", "top", "tilted", "edge", "focus", "overview", "detail", "spiral"]);
   const VALID_MOON_LABEL_MODES = Object.freeze(["essential", "balanced", "all", "none", "contextual", "selected", "hidden"]);
   const VALID_MOON_LABEL_DISTANCES = Object.freeze(["tight", "standard", "wide"]);
-  const VALID_DAY_LABEL_MODES = Object.freeze(["key", "all", "selected", "hidden"]);
+  // "window" (days-visibility law, Dec 6, 2026) is a camera
+  // EFFECTIVE mode only — the near band's widening window. It is
+  // never a stored user preference: the state picker accepts it
+  // so a semantic state can round-trip, and the renderer's
+  // preference resolution treats it as Auto (see renderer-3d).
+  const VALID_DAY_LABEL_MODES = Object.freeze(["key", "all", "selected", "hidden", "window"]);
 
   const LAYER_REGISTRY = Object.freeze({
     pattern:     Object.freeze({ id: "pattern",     group: "Pattern",     label: "Pattern structure", public: true,  compactDefault: true }),

@@ -1175,6 +1175,20 @@
     });
     const result = Object.freeze({
       ...resolved,
+      // The days-visibility law's named state (Dec 6, 2026):
+      // the country the camera stands in, the Approach window's
+      // radius, and the approach-growth scale — all pure
+      // functions of the same distance, riding the one resolve
+      // so every consumer reads the same law.
+      country: typeof zoom.resolveCountry === "function"
+        ? zoom.resolveCountry({ distance, screenWidth })
+        : null,
+      dayLabelWindow: typeof zoom.dayLabelWindowAt === "function"
+        ? zoom.dayLabelWindowAt({ distance, screenWidth })
+        : null,
+      approachScale: typeof zoom.approachScaleAt === "function"
+        ? zoom.approachScaleAt({ distance, screenWidth })
+        : null,
       sourceType: Number.isFinite(rawDistance) ? "camera-distance-live" : "camera-distance-fallback",
       distance,
       phi: Number.isFinite(phi) ? phi : null,
@@ -2879,7 +2893,9 @@
   // for each day of the shown year that carries a plan in the
   // keeper's own record. The page layer supplies the days (from
   // the planner, the record's own source); the renderer only
-  // places them. Display only — no picking, no calendar math.
+  // places them. No calendar math — and, since Dec 6, 2026,
+  // tappable: every mark on the Sphere explains itself at a
+  // touch (the take-charge pass; see _handleClick).
   function _setRecordMarkers(patternDays) {
     const days = [...new Set((patternDays || []).map(Number).filter((d) => d >= 1 && d <= 364))].sort((a, b) => a - b);
     _objects.armillaryRecordDays = days;
@@ -2912,6 +2928,8 @@
       const angle = ((d - 0.5) / 364) * 360;
       const { x, z } = angleToXZ(angle, mat.SIZES.patternRing);
       const gem = new THREE.Mesh(geo, material);
+      gem.name = "recordGemMarker";
+      gem.userData = { type: "record-gem", dayOfPatternYear: d };
       gem.position.set(x, 0.02, z);
       group.add(gem);
     }
@@ -2926,8 +2944,9 @@
   // stood on — a plan kept, a practice done, a game stamped —
   // supplied by the page layer from the keeper's own record.
   // Gold, where the planned gems are teal: what is DONE lights
-  // the year; what is planned gems it. Display only, like the
-  // gems — no picking, no calendar math, no score.
+  // the year; what is planned gems it. No calendar math, no
+  // score — and tappable since Dec 6, 2026, like the gems: a
+  // touch on the light explains it (see _handleClick).
   function _setTrailMarkers(patternDays) {
     const days = [...new Set((patternDays || []).map(Number).filter((d) => d >= 1 && d <= 364))].sort((a, b) => a - b);
     _objects.armillaryTrailDays = days;
@@ -2960,6 +2979,8 @@
       const angle = ((d - 0.5) / 364) * 360;
       const { x, z } = angleToXZ(angle, mat.SIZES.patternRing);
       const light = new THREE.Mesh(geo, material);
+      light.name = "trailLightMarker";
+      light.userData = { type: "trail-light", dayOfPatternYear: d };
       light.position.set(x, 0.012, z);
       group.add(light);
     }
@@ -3631,6 +3652,11 @@
       selectedPatternPosition: _model?.selectedPatternPosition || _model?.todayPatternPosition || null,
       showAllMobileLabels: _moonLabelMode === "all",
       dayLabelMode: _effectiveDayLabelMode(),
+      // The days-visibility law's Approach window radius rides
+      // the same call, so the label gate widens by the law's own
+      // number rather than a second reckoning of the distance.
+      dayLabelWindow: _semanticZoomState?.dayLabelWindow ?? null,
+      approachScale: _semanticZoomState?.approachScale ?? null,
       cameraOverhead: _cameraOverhead(),
       calendarDisclosure,
       selectedMarkerPosition: _objects.selectedDayMarker?.position
@@ -6106,7 +6132,13 @@
   // must never write that transient result back into _dayLabelMode.
   function _normalizeDayLabelPreference(value, fallback = "key") {
     const mode = String(value || "").trim().toLowerCase();
-    return ["key", "all", "selected", "hidden"].includes(mode)
+    // "window" is the days-visibility law's near-band effective
+    // mode (Dec 6, 2026): it normalizes so the semantic result
+    // can flow through, but it is never a stored preference —
+    // _effectiveDayLabelMode's branch below treats anything that
+    // is not all/selected/hidden as Auto, so a "window" arriving
+    // as a preference simply means Auto, exactly as "key" does.
+    return ["key", "all", "selected", "hidden", "window"].includes(mode)
       ? mode
       : fallback;
   }
@@ -6185,6 +6217,8 @@
       || next.band !== _semanticZoomState.band
       || !!next.overhead !== !!_semanticZoomState.overhead
       || next.dayLabelMode !== _semanticZoomState.dayLabelMode
+      || next.dayLabelWindow !== _semanticZoomState.dayLabelWindow
+      || next.country !== _semanticZoomState.country
       || next.moonLabelMode !== _semanticZoomState.moonLabelMode
       || next.maxConnections !== _semanticZoomState.maxConnections
       || next.dayNodeOpacity !== _semanticZoomState.dayNodeOpacity
@@ -7330,6 +7364,24 @@
 
     // Update sphere-anchored Moon labels
     _syncSemanticZoomFromCamera(false);
+
+    // R1 — the day-node field's opacity is a RAMP, not the
+    // bands' steps (days-visibility law, Dec 6, 2026): the
+    // semantic sync still applies the band value when the state
+    // changes, and this per-frame read of the same pure law
+    // carries the field continuously between anchors while the
+    // camera travels, so a band crossing never flips the field
+    // in one frame. One pure function, one uniform write.
+    if (_objects.dayNodes?.material && _objects.dayNodes.visible) {
+      const zoomLaw = globalThis.LivingTimeSphereSemanticZoom;
+      if (typeof zoomLaw?.dayNodeOpacityAt === "function") {
+        _objects.dayNodes.material.opacity = zoomLaw.dayNodeOpacityAt({
+          distance: _camera.position.length(),
+          screenWidth: _semanticScreenWidth(),
+        });
+      }
+    }
+
     _updateMoonLabels(_viewMode, nowMs);
 
     // The Moon identity numbers grow with approach (labels
@@ -8782,6 +8834,37 @@
       return;
     }
 
+    /*
+     * The kept-record marks explain themselves (Dec 6, 2026 —
+     * the take-charge pass, closing the Dec 3 gap "every mark
+     * explaining itself at a touch"): a tap that lands on a
+     * teal gem or a warm trail light names the day it stands
+     * on and what the mark means, in one breath. The mark
+     * answers for itself and the tap goes no further — the
+     * day beneath stays tappable everywhere around the mark.
+     */
+    const recordMarkGroups = [
+      _objects.armillaryRecordGroup,
+      _objects.armillaryTrailGroup,
+    ].filter(g => g && g.visible);
+    if (recordMarkGroups.length) {
+      const markHits = raycaster.intersectObjects(recordMarkGroups, true);
+      if (markHits.length > 0) {
+        const obj = markHits[0].object;
+        const dayOfYear = Number(obj.userData?.dayOfPatternYear || 0);
+        if (dayOfYear >= 1 && dayOfYear <= 364) {
+          const moonOfDay = Math.floor((dayOfYear - 1) / 28) + 1;
+          const dayOfMoon = ((dayOfYear - 1) % 28) + 1;
+          const markText = obj.userData?.type === "trail-light"
+            ? `Pattern Day ${dayOfYear} · Moon ${moonOfDay} Day ${dayOfMoon}\nA warm light: a day you have actually stood on. A plan kept, a practice done, or a game stamped.`
+            : `Pattern Day ${dayOfYear} · Moon ${moonOfDay} Day ${dayOfMoon}\nA teal gem: a day that carries a plan in your own record.`;
+          _showFloatingLabel(obj.position, markText, e.clientX, e.clientY);
+          if (onMarkerSelect) onMarkerSelect({ type: obj.userData?.type || "record-mark", year: _model?.year, metadata: obj.userData || null });
+          return;
+        }
+      }
+    }
+
     const markers = (_objects.spiralMarkers || []).filter(m => m.visible);
     const hits    = raycaster.intersectObjects(markers);
     if (hits.length > 0) {
@@ -8878,13 +8961,34 @@
     // 0.030) resolved a tap on a numeral to the next week's cell — the
     // measured +7/+8 wrong-day selection in the lab tap protocol.
     const calendarGeometry = globalThis.LivingTimeSphereCalendarGeometry;
+    /*
+     * §8.5 — the capture floor (days-visibility law, Dec 6,
+     * 2026): a tap landing within 22 px of a drawn day's seat
+     * enters the nearest drawn day. The display-cell search
+     * measures in radial-factor units, so the 22 px floor is
+     * converted through the camera's own projection scale at
+     * the ring's depth (22 px of the stage's height, at the
+     * camera's standing distance) and floored against the
+     * standing 0.12 tolerance — whichever reaches further is
+     * the capture, and capture never invents a day beyond the
+     * nearest cell the search itself finds.
+     */
+    const capturePx = 22;
+    const camDist = _camera?.position?.length?.() || 0;
+    const fovRad = ((Number(_camera?.fov) || 55) * Math.PI) / 180;
+    const worldPerPx = camDist > 0 && rect.height > 0
+      ? (2 * camDist * Math.tan(fovRad / 2)) / rect.height
+      : 0;
+    const captureTolerance = worldPerPx > 0 && patternRadius > 0
+      ? Math.max(0.12, (capturePx * worldPerPx) / patternRadius)
+      : 0.12;
     const matrixHit = calendarGeometry?.nearestDisplayCell?.(
       angle,
       radius / patternRadius,
       {
         dayNumberWeek1: CALENDAR_RAIL.dayNumberPresentationWeek1,
         dayNumberWeekStep: CALENDAR_RAIL.dayNumberPresentationWeekStep,
-        maxDistance: 0.12
+        maxDistance: captureTolerance
       }
     );
     if (matrixHit) {

@@ -393,9 +393,16 @@
       // banner, the sky line and Day Details show. The dome's
       // positions and rise/set events still come from the
       // engine's day computation below; only the phase claim
-      // moves to the authority. (If the authority module were
-      // absent, the engine's own phase stands — the same
-      // reckoning at the day's local noon, never a rival one.)
+      // moves to the authority. (Dec 6, 2026 — the last rival
+      // fallbacks closed: this layer used to fall back to the
+      // engine's phase at local noon for the line, and at the
+      // current moment for the dome's disc, when the
+      // authority could not be read — a second Moon standing
+      // beside the first on the same screen, the Dec 3 defect
+      // in miniature. Now the authority's doctrine holds
+      // here too: no reading, no phase claim — the line says
+      // so, and the dome draws the Moon's place without a
+      // lit share.)
       const midnightUTC = Date.UTC(civil.year, civil.month - 1, civil.day, 0, 0, 0) - tz * 60000;
       const lunarAuthority = window.CodexLunarAuthority;
       const dayPhase = lunarAuthority && typeof lunarAuthority.forInstant === "function"
@@ -448,13 +455,16 @@
           `Sunrise ${formatTime(sky.sun.sunrise)} · solar noon ${formatTime(sky.sun.solarNoon)} · sunset ${formatTime(sky.sun.sunset)} · ${formatDaylight(sky.sun.daylightMinutes)} — computed on this device.`;
       }
 
-      // Moon line — the authority's reading for the day.
+      // Moon line — the authority's reading for the day, or
+      // an honest word that the one reckoning cannot be read.
       const phase = dayPhase
         ? { name: dayPhase.name, illumination: dayPhase.illumination }
-        : sky.phase;
+        : null;
       const riseEv = sky.moon.events.find((e) => e.kind === "moonrise");
       const setEv = sky.moon.events.find((e) => e.kind === "moonset");
-      let moonText = `Moon: ${phase.name}, ${Math.round(phase.illumination * 100)}% lit`;
+      let moonText = phase
+        ? `Moon: ${phase.name}, ${Math.round(phase.illumination * 100)}% lit`
+        : "Moon: phase unavailable";
       if (riseEv) moonText += ` · rises ${formatTime(riseEv.at)}`;
       if (setEv) moonText += ` · sets ${formatTime(setEv.at)}`;
       moonLineEl.textContent = moonText + " — computed on this device.";
@@ -516,12 +526,14 @@
         const cxp = (C + p.x).toFixed(1), cyp = (C + p.y).toFixed(1);
         // The drawn Moon's lit share and title speak the
         // authority's day reading (the position dot itself is
-        // the engine's standing-moment place, as drawn).
+        // the engine's standing-moment place, as drawn). No
+        // authority reading, no lit share: the dot stands
+        // unlit rather than wearing another moment's Moon.
         const phaseNow = dayPhase
           ? { name: dayPhase.name, illumination: dayPhase.illumination, waxing: dayPhase.waxing }
-          : engine.moonPhase(moment);
+          : null;
         parts.push(`<circle cx="${cxp}" cy="${cyp}" r="8" fill="#232c44" stroke="#8fa3c8" stroke-width="1"/>`);
-        if (phaseNow.illumination > 0.01) {
+        if (phaseNow && phaseNow.illumination > 0.01) {
           parts.push(`<path d="${moonLitPath(C + p.x, C + p.y, 8, phaseNow.illumination, phaseNow.waxing)}" fill="#e9edf6"><title>The Moon · ${phaseNow.name} · ${Math.round(phaseNow.illumination * 100)}% lit</title></path>`);
         }
       }

@@ -427,11 +427,31 @@
   }
 
   function currentDepth() {
+    let base = DEFAULT_DEPTH;
     try {
       const d = root.LivingTimeSphereTemporalStrata?.state?.depth;
-      if (Number.isFinite(Number(d))) return clampDepth(d);
+      if (Number.isFinite(Number(d))) base = clampDepth(d);
     } catch (_) { /* fall through */ }
-    return DEFAULT_DEPTH;
+    /*
+     * R10 — Deep Far growth (days-visibility law, Dec 6,
+     * 2026): past the years distance (4.6) the shells' spread
+     * steps outward as the camera recedes, reaching the
+     * depth law's full spread at the far stop (10), so the
+     * years separate at the stop built for reading them
+     * apart. The growth is quantized to 0.02 steps: reconcile
+     * keys on depth, and the shells' own scale easing smooths
+     * between steps, so a zoom-out re-seats the shells a
+     * handful of times instead of rebuilding every frame.
+     */
+    try {
+      const dist = Number(root.LivingTimeSphereCamera?.getState?.()?.dist);
+      if (Number.isFinite(dist) && dist > 4.6) {
+        const t = Math.min(1, (dist - 4.6) / (10 - 4.6));
+        const grown = base + (0.36 - base) * t;
+        return clampDepth(Math.round(grown / 0.02) * 0.02);
+      }
+    } catch (_) { /* fall through */ }
+    return base;
   }
 
   /* ── Scene state ── */

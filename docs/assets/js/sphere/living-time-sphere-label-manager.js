@@ -967,6 +967,15 @@
     let _semanticLeaderSvg = null;
     const _semanticEls = new Map();
     const _semanticLeaderEls = new Map();
+    // R1 (days-visibility law, Dec 6, 2026): the ids standing
+    // at the last pass — a label whose id is absent here is
+    // ENTERING the set and fades in; the hide loop clears the
+    // class so a later entry fades again.
+    let _semanticStandingIds = new Set();
+    // §8.2: the wave's resume-after-settle timer (the pause
+    // itself is the stage's data-wave-travel flag, set in
+    // update while lite passes say the camera is travelling).
+    let _waveResumeTimer = 0;
     /*
      * Label size cache (Nov 25, 2026 — Aaron: "Its really
      * lagging"). A label's size is a fact of its text and its
@@ -2562,6 +2571,15 @@
       // B7.42.1 — explicit disclosure mode from renderer.
       dayLabelMode = "key",
 
+      // Days-visibility law (Dec 6, 2026): the Approach
+      // window's radius, from the renderer's one semantic
+      // resolve. Null when the resolve predates the law.
+      dayLabelWindow = null,
+
+      // §8.4: the approach-growth factor from the same
+      // resolve. Null when the resolve predates the law.
+      approachScale = null,
+
       // B7.45 — same camera window used by schedule symbols.
       calendarDisclosure = null,
 
@@ -3876,6 +3894,87 @@
           }
 
           /*
+           * The Approach window (days-visibility law, Dec 6,
+           * 2026 — design §6 item 4): in the near band the day
+           * labels stand inside a window around the selected
+           * day, ±3 seats at the Working line widening to ±13
+           * at the Close line, so Approach is one continuous
+           * deepening of the standing disclosure, not new
+           * furniture. Key days — the selected, pinned, today,
+           * gate and scheduled days — stand in every band and
+           * are untouched by the window; the window only
+           * decides the unkeyed seats. The radius arrives from
+           * the renderer's one semantic resolve; absent, the
+           * window is unbounded and the standing rules decide.
+           */
+          if (
+            String(
+              dayLabelMode
+              || ""
+            )
+              .toLowerCase()
+            === "window"
+          ) {
+            const windowDay =
+              Number(
+                target.dayOfPatternYear
+                || 0
+              );
+
+            const windowSelectedDay =
+              Number(
+                selectedPatternPosition
+                  ?.dayOfPatternYear
+                || 0
+              );
+
+            const windowRadius =
+              Number(
+                dayLabelWindow
+              );
+
+            const windowKeyDay =
+              !!(
+                target.selected
+                || target.pinned
+                || target.today
+                || target.gateDay
+                || Number(
+                  target.dayScheduleCount
+                  || 0
+                ) > 0
+              );
+
+            if (
+              !windowKeyDay
+              && windowDay >= 1
+              && windowSelectedDay >= 1
+              && Number.isFinite(
+                windowRadius
+              )
+            ) {
+              const windowLinear =
+                Math.abs(
+                  windowDay
+                  - windowSelectedDay
+                );
+
+              const windowCircular =
+                Math.min(
+                  windowLinear,
+                  364 - windowLinear
+                );
+
+              if (
+                windowCircular
+                > windowRadius
+              ) {
+                return false;
+              }
+            }
+          }
+
+          /*
            * Populate ALL canonical days which physically enter the aperture.
            * No selected-Moon gate, no week-anchor-only gate.
            */
@@ -4453,6 +4552,13 @@
         }
         if (!el) continue;
         activeSemanticIds.add(target.id);
+        // R1 — a label ENTERING the set fades and grows in over
+        // ~180 ms (the stylesheet's sof-label-enter animation,
+        // riding the compositor's independent opacity/scale
+        // roads); a label that merely re-seats glides, as
+        // before. The hide loop clears the class, so a later
+        // entry fades again.
+        if (!_semanticStandingIds.has(target.id)) el.classList.add("sof-label-enter");
         el._semanticTarget = target;
         /*
          * Refresh writes (sphere lag pass 2, Nov 26, 2026): a
@@ -4838,6 +4944,20 @@
                   * 0.07
                 );
 
+          // §8.4 — approach growth (days-visibility law, Dec 6,
+          // 2026): every drawn day's seat scale rides the one
+          // distance ramp (≈0.9× at the Working line to ≈1.1×
+          // at the Close line), composed here and folded into
+          // the tracked baseScale below, so the pass and the
+          // track loop compose the same size. It belongs to
+          // distance, not motion, so it stands under reduced
+          // motion too. Absent (a caller predating the law),
+          // the factor is 1 and the standing sizes are exact.
+          const approachFactor =
+            Number.isFinite(Number(approachScale))
+              ? Number(approachScale)
+              : 1;
+
           // The selected day's approach growth rides the same
           // transform (overnight pass): a pass must compose the
           // growth in force right now, or it would snap the day
@@ -4846,15 +4966,100 @@
           // 2026) for every unselected plate of the faced Moon.
           const plateScale =
             target.selected
-              ? apertureScale * _growthEased
+              ? apertureScale * _growthEased * approachFactor
               : (
                 frontMoon && Number(target.moon || 0) === frontMoon
-                  ? apertureScale * _swellEased
-                  : apertureScale
+                  ? apertureScale * _swellEased * approachFactor
+                  : apertureScale * approachFactor
               );
 
           el.style.transform =
             `translate(-50%, -50%) scale(${plateScale.toFixed(3)})`;
+
+          /*
+           * §8 — the wave's seat (days-visibility law, Dec 6,
+           * 2026): a drawn day rides the ring's one wave in
+           * the countries that draw days (Working, Approach,
+           * Close; Threshold only when inside it), resting in
+           * Deep Far, in Years, and while a day is open. The
+           * rise rides the CSS `translate` property — the
+           * compositor's own road, independent of this pass's
+           * transform and of the track loop's — with the
+           * seat's phase baked in as a negative delay from the
+           * one law in the semantic-zoom module, so the whole
+           * ring is one travelling crest. Travel pauses it via
+           * the stage's data-wave-travel flag; reduced motion
+           * stills it in the stylesheet. Intercalary days are
+           * not of the 364 seats and never ride.
+           */
+          {
+            const waveLaw =
+              globalThis.LivingTimeSphereSemanticZoom;
+
+            const waveSeat =
+              Number(
+                target.dayOfPatternYear
+                || 0
+              );
+
+            let waveRides = false;
+
+            if (
+              target.kind === "pattern-day-number"
+              && waveSeat >= 1
+              && typeof waveLaw?.waveRunsInCountry === "function"
+            ) {
+              const waveCountry =
+                typeof waveLaw.resolveCountry === "function"
+                  ? waveLaw.resolveCountry({
+                      distance: _lastCameraDistance,
+                      screenWidth: stageRect?.width
+                    })
+                  : null;
+
+              let waveInside = false;
+
+              try {
+                waveInside =
+                  !!globalThis.LivingTimeSphereCamera
+                    ?.getState?.()
+                    ?.inside;
+              } catch (_) {
+                waveInside = false;
+              }
+
+              waveRides =
+                !!waveLaw.waveRunsInCountry(
+                  waveCountry,
+                  {
+                    dayOpen: !!dayEntered,
+                    inside: waveInside
+                  }
+                );
+            }
+
+            if (waveRides) {
+              if (
+                !el.classList.contains("sof-day-wave")
+              ) {
+                el.classList.add("sof-day-wave");
+              }
+
+              const waveDelay =
+                `${Math.round(waveLaw.waveDelayMsForSeat(waveSeat - 1))}ms`;
+
+              if (
+                el.style.animationDelay !== waveDelay
+              ) {
+                el.style.animationDelay = waveDelay;
+              }
+            } else if (
+              el.classList.contains("sof-day-wave")
+            ) {
+              el.classList.remove("sof-day-wave");
+              el.style.animationDelay = "";
+            }
+          }
 
           // Anchor tracking (repair pass, Nov 22, 2026): this
           // plate rides its world anchor between layout passes,
@@ -4865,7 +5070,7 @@
             world: [target.worldX, target.worldY, target.worldZ],
             baseX: railX,
             baseY: railY,
-            baseScale: apertureScale,
+            baseScale: apertureScale * approachFactor,
             selected: !!target.selected,
             pinned: !!target.pinned,
             swell: !!(
@@ -5237,8 +5442,27 @@
       }
       for (const [id, el] of _semanticEls.entries()) {
         if (!activeSemanticIds.has(id)) {
+          el.classList.remove("sof-label-enter");
           _hideEl(el);
           _hideSemanticLeader(id);
+        }
+      }
+      _semanticStandingIds = new Set(activeSemanticIds);
+
+      // §8.2 — the wave pauses while the camera travels (lite
+      // passes) and resumes ~300 ms after a settled (full)
+      // pass, its phase kept: the pause is the stage's
+      // data-wave-travel flag, and CSS animation-play-state
+      // freezes each seat's animation clock in place.
+      if (stage) {
+        if (interactionLite) {
+          if (_waveResumeTimer) { clearTimeout(_waveResumeTimer); _waveResumeTimer = 0; }
+          stage.dataset.waveTravel = "1";
+        } else if (stage.dataset.waveTravel && !_waveResumeTimer) {
+          _waveResumeTimer = setTimeout(() => {
+            _waveResumeTimer = 0;
+            if (stage) delete stage.dataset.waveTravel;
+          }, 300);
         }
       }
 

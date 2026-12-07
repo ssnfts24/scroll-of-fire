@@ -9,7 +9,7 @@
   const VALID_CONNECTIONS = new Set(["off", "selected", "contextual", "full", "custom"]);
   const VALID_MOTIONS     = new Set(["still", "drift", "reduced"]);
   const VALID_LABEL_DISTANCES = new Set(["tight", "standard", "wide"]);
-  const VALID_DAY_LABELS  = new Set(["key", "all", "selected", "hidden"]);
+  const VALID_DAY_LABELS  = new Set(["key", "all", "selected", "hidden", "window"]);
 
   function normalizeYear(value) {
     const s = String(value || "").trim();

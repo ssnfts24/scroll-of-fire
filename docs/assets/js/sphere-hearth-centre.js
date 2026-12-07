@@ -73,6 +73,18 @@
  * from the first presentation is gone — the doors are
  * walked, in the room.
  *
+ * TRUE FACES AND PURPOSE AT THE HEARTH (Aaron, Dec 6, 2026):
+ * the keeper's Spark and each sample of the cast present
+ * their true seed-born faces — SparkCompanion.renderSVG's
+ * own portrait of the seed, on a disc at the body's front —
+ * in place of the primitive crest and eye they wore before;
+ * the roster crew keep their cradle forms, which are their
+ * own seed-born forms. Every figure's job stands in words
+ * where a tap can read it: the keeper's Spark's in
+ * KEEPER_SPARK_JOB, a crew member's in their line and their
+ * station's work, a cast member's in their line. A figure
+ * with no job does not stand.
+ *
  * The extension WRITES NOTHING. It reads the Spark record and
  * the Whole Record through the same doors the home module
  * uses, and it never calls a writer. Performance fences from
@@ -1789,6 +1801,77 @@
     data.stillApplied = still;
   }
 
+  /* ── True seed faces at the Hearth (Aaron, Dec 6, 2026:
+   * "For the hearth as well. Same thing. The sparks in the
+   * hearth should be the same way. And have purpose.") ──
+   * Every SparkCompanion Spark that stands in this room —
+   * the keeper's own, and each of the sample cast — presents
+   * its TRUE seed-born face: the one face
+   * SparkCompanion.renderSVG draws from its seed, the same
+   * rendering family the Oracle Room adopts, carried on a
+   * small disc at the front of its room body. The room's
+   * older primitive face (a cone crest, a white eye, a
+   * pupil) was a stand-in: it said "a Spark" where the seed
+   * itself says who. The portrait is the renderSVG figure
+   * cropped to its head (the figure stands at (50, 52) in
+   * its 100-box; the crop keeps the face, its markings, and
+   * the crown of its bearing) and rasterized once per figure
+   * into a canvas texture. The flame wrap is drawn with the
+   * wrap lifted (renderSVG's wrap: 0): the keeper's figure
+   * wears the room's own 3D flame, and one flame is drawn
+   * once. The roster crew are not SparkCompanion companions:
+   * their seed-born form is the game's cradle, re-grown draw
+   * for draw in this file, and they keep it — it is their
+   * true form, not a glyph. Purpose stands with every
+   * figure: the keeper's Spark's job is named in
+   * KEEPER_SPARK_JOB and spoken at its tap; a crew member's
+   * line names their title and post, and a cast member's
+   * line names their post's work — a figure with no job
+   * does not stand, and none does. */
+  const KEEPER_SPARK_JOB =
+    "Its work at the heart: keeper of the day. It tends the fire, works the round of the stations, and speaks the day as it stands.";
+
+  function buildTrueFace(THREE, root, companion, stage) {
+    const Core = state.doors.core || root.SparkCompanion || null;
+    if (!Core || typeof Core.renderSVG !== "function" || !companion) return null;
+    let svg = "";
+    try {
+      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0 }) || "");
+    } catch { return null; }
+    const open = svg.indexOf(">");
+    const close = svg.lastIndexOf("</svg>");
+    if (open < 0 || close < 0 || close <= open) return null;
+    const portrait =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 22 60 60" width="256" height="256">`
+      + svg.slice(open + 1, close)
+      + "</svg>";
+    let texture = null;
+    let material = null;
+    try {
+      const cnv = root.document.createElement("canvas");
+      cnv.width = 256;
+      cnv.height = 256;
+      const ctx = cnv.getContext("2d");
+      if (!ctx) return null;
+      texture = new THREE.CanvasTexture(cnv);
+      material = new THREE.MeshBasicMaterial({
+        map: texture, transparent: true, opacity: 0, depthWrite: false,
+      });
+      const img = new root.Image();
+      img.onload = () => {
+        try {
+          ctx.drawImage(img, 0, 0, 256, 256);
+          texture.needsUpdate = true;
+          material.opacity = 1;
+        } catch { /* the body stands without the portrait rather than with a wrong one */ }
+      };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(portrait);
+    } catch { return null; }
+    const disc = new THREE.Mesh(new THREE.CircleGeometry(0.26, 28), material);
+    disc.name = "hearth-true-face";
+    return disc;
+  }
+
   function buildSpark(THREE, root) {
     const Core = state.doors.core;
     const companion = state.companion;
@@ -1841,20 +1924,17 @@
       tail.rotation.x = Math.PI / 2 + 0.35;
       g.add(tail);
     }
-    const crest = new THREE.Mesh(
-      new THREE.ConeGeometry(0.13, 0.34, 6),
-      new THREE.MeshBasicMaterial({ color: colorHexFor(pal.accent, 0xd86a3c) })
-    );
-    crest.position.y = 1.02;
-    g.add(crest);
-    const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.145, 10, 8),
-      new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    eyeW.position.set(0, 0.62, 0.33);
-    g.add(eyeW);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6),
-      new THREE.MeshBasicMaterial({ color: 0x1a1410 }));
-    pupil.position.set(0, 0.62, 0.45);
-    g.add(pupil);
+    // The true seed-born face (Dec 6, 2026): the seed's own
+    // renderSVG portrait on a disc at the body's front, in
+    // place of the primitive crest and eye this figure used
+    // to wear. It turns with the body, breathes with the
+    // group's own motion, and is the same face the keeper
+    // meets on every other surface.
+    const face = buildTrueFace(THREE, root, companion, state.stageIndex);
+    if (face) {
+      face.position.set(0, 0.58, 0.30);
+      g.add(face);
+    }
     // Its glow: a soft radial sprite in its own glow colour —
     // the room's second (and last) canvas texture.
     let sprite = null;
@@ -2600,9 +2680,13 @@
         const arch = shown.archetype
           ? ` The Codex names this day ${shown.archetype[0]}${shown.archetype[1] ? ` — ${shown.archetype[1]}` : ""}.`
           : "";
+        // Its purpose, stated where it stands (Dec 6, 2026):
+        // the keeper's Spark carries its one-line job in the
+        // same card that speaks the day, the way a crew
+        // member's card carries their post's work.
         const summary = shown.patternDay
-          ? `Moon ${shown.moon} · Day ${shown.moonDay} · Pattern Day ${shown.patternDay} of 364.${arch}`
-          : "The day as it stands.";
+          ? `${KEEPER_SPARK_JOB} Moon ${shown.moon} · Day ${shown.moonDay} · Pattern Day ${shown.patternDay} of 364.${arch}`
+          : `${KEEPER_SPARK_JOB} The day as it stands.`;
         // The tap (Universal Spark, slice 1): the keeper's own
         // Spark was tapped in its room — the tap layer opens
         // its option card. The speaking above stands as it
@@ -3736,20 +3820,16 @@
       tail.rotation.x = Math.PI / 2 + 0.35;
       g.add(tail);
     }
-    const crest = new THREE.Mesh(
-      new THREE.ConeGeometry(0.13, 0.34, 6),
-      new THREE.MeshBasicMaterial({ color: colorHexFor(pal.accent, 0xd86a3c) })
-    );
-    crest.position.y = 1.02;
-    g.add(crest);
-    const eyeW = new THREE.Mesh(new THREE.SphereGeometry(0.145, 10, 8),
-      new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    eyeW.position.set(0, 0.62, 0.33);
-    g.add(eyeW);
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6),
-      new THREE.MeshBasicMaterial({ color: 0x1a1410 }));
-    pupil.position.set(0, 0.62, 0.45);
-    g.add(pupil);
+    // The true seed-born face (Dec 6, 2026), at stage 0 as
+    // a sample stands: the seed's own renderSVG portrait on
+    // a disc at the body's front, in place of the primitive
+    // crest and eye — the same face the stall shows for
+    // this same sample, from this same seed.
+    const face = buildTrueFace(THREE, root, companion, 0);
+    if (face) {
+      face.position.set(0, 0.58, 0.30);
+      g.add(face);
+    }
     let sprite = null;
     try {
       const cnv = root.document.createElement("canvas");
@@ -4408,6 +4488,7 @@
     stationForRole,
     sampleCastFor,
     castAtWorkFor,
+    KEEPER_SPARK_JOB,
     stationWorkFor,
     CAST_POSTS,
     extension,
