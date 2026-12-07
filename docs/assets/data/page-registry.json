@@ -797,7 +797,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6ba5f90f2927",
+      "content_version": "sha256:b6b02a607608",
       "maintenance_status": "active"
     },
     {
@@ -10588,6 +10588,7 @@
       "canonical_url": "https://codexofreality.org/codex-white-paper.html",
       "parent": "index.html",
       "related_pages": [
+        "13-moon-whitepaper.html",
         "codex-white-paper.html"
       ],
       "search_keywords": "unsourced",
@@ -10599,7 +10600,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:02b1fa4356ad",
+      "content_version": "sha256:a97e43d11dfa",
       "maintenance_status": "active"
     },
     {
@@ -11709,7 +11710,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:381974e698c9",
+      "content_version": "sha256:08cc20908164",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11759,7 +11760,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:19c6aceaa8b7",
+      "content_version": "sha256:6ad63a4595b3",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11824,7 +11825,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b0c274211045",
+      "content_version": "sha256:d1c2244cdac2",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11879,7 +11880,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c6d33d97c638",
+      "content_version": "sha256:fccc4c0237c9",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12839,7 +12840,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ee9f30c8c90f",
+      "content_version": "sha256:559e14c6dd36",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12889,7 +12890,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:13b197fed156",
+      "content_version": "sha256:e1c64ae968b0",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12923,7 +12924,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3cec36dffce3",
+      "content_version": "sha256:1328a2d27d87",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12961,7 +12962,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68745e08977a",
+      "content_version": "sha256:c5913f33efef",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12996,7 +12997,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1a984f8d2f41",
+      "content_version": "sha256:75daec481134",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13009,6 +13010,7 @@
       "canonical_url": "https://codexofreality.org/theory/thirteen-moons.html",
       "parent": "index.html",
       "related_pages": [
+        "13-moon-whitepaper.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -13043,7 +13045,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a884dcff5f6c",
+      "content_version": "sha256:72c7c34d024e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13099,7 +13101,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7ba5496b4363",
+      "content_version": "sha256:8cbed585a1ca",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {

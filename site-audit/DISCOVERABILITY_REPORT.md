@@ -311,7 +311,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 
 | Page | Hops from home | Hops w/o Atlas | In nav | In sitemap | Inbound pages |
 |---|---:|---:|:-:|:-:|---:|
-| `13-moon-whitepaper.html` | 1 | 1 | yes | yes | 9 |
+| `13-moon-whitepaper.html` | 1 | 1 | yes | yes | 11 |
 | `404.html` | — | — | no | no | 0 |
 | `ab.html` | 1 | 1 | no | yes | 3 |
 | `about-aaron.html` | 1 | 1 | yes | yes | 5 |

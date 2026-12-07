@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-label="Delta plate: the eight stages rising as steps">
+<title>Delta plate: the eight stages rising as steps</title>
+<rect width="1100" height="640" rx="18" fill="#05070d"/>
+<circle cx="550" cy="290" r="212" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.55"/>
+<rect x="290" y="430" width="58" height="14" fill="#c9a227" opacity="0.45"/>
+<text x="319" y="414" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ0</text>
+<rect x="364" y="394" width="58" height="14" fill="#c9a227" opacity="0.52"/>
+<text x="393" y="378" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ1</text>
+<rect x="438" y="358" width="58" height="14" fill="#c9a227" opacity="0.59"/>
+<text x="467" y="342" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ2</text>
+<rect x="512" y="322" width="58" height="14" fill="#c9a227" opacity="0.66"/>
+<text x="541" y="306" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ3</text>
+<rect x="586" y="286" width="58" height="14" fill="#c9a227" opacity="0.73"/>
+<text x="615" y="270" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ4</text>
+<rect x="660" y="250" width="58" height="14" fill="#c9a227" opacity="0.80"/>
+<text x="689" y="234" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ5</text>
+<rect x="734" y="214" width="58" height="14" fill="#c9a227" opacity="0.87"/>
+<text x="763" y="198" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ6</text>
+<rect x="808" y="178" width="58" height="14" fill="#c9a227" opacity="0.94"/>
+<text x="837" y="162" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#f3ead2" text-anchor="middle" font-weight="normal">Δ7</text>
+<line x1="270" y1="452" x2="920" y2="452" stroke="#c9a227" stroke-width="1.6" opacity="0.6"/>
+<text x="550" y="556" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#c9a227" text-anchor="middle" font-weight="normal">Δ0–Δ7</text>
+<text x="550" y="590" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#b9b09a" text-anchor="middle" font-weight="normal">eight stages, climbed in order, returned from whole</text>
+</svg>

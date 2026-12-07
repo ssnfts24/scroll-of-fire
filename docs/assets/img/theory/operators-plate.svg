@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-label="Operators plate: Source, Intention, Language, Coherence">
+<title>Operators plate: Source, Intention, Language, Coherence</title>
+<rect width="1100" height="640" rx="18" fill="#05070d"/>
+<circle cx="550" cy="290" r="212" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.55"/>
+<circle cx="250" cy="290" r="72" fill="none" stroke="#c9a227" stroke-width="2.2"/>
+<text x="250" y="306" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#f3ead2" text-anchor="middle" font-weight="normal">✦</text>
+<text x="250" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#c9a227" text-anchor="middle" font-weight="normal">Source</text>
+<circle cx="450" cy="290" r="72" fill="none" stroke="#c9a227" stroke-width="2.2"/>
+<text x="450" y="306" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#f3ead2" text-anchor="middle" font-weight="normal">➤</text>
+<text x="450" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#c9a227" text-anchor="middle" font-weight="normal">Intention</text>
+<circle cx="650" cy="290" r="72" fill="none" stroke="#c9a227" stroke-width="2.2"/>
+<text x="650" y="306" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#f3ead2" text-anchor="middle" font-weight="normal">∿</text>
+<text x="650" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#c9a227" text-anchor="middle" font-weight="normal">Language</text>
+<circle cx="850" cy="290" r="72" fill="none" stroke="#c9a227" stroke-width="2.2"/>
+<text x="850" y="306" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#f3ead2" text-anchor="middle" font-weight="normal">◎</text>
+<text x="850" y="402" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#c9a227" text-anchor="middle" font-weight="normal">Coherence</text>
+<text x="550" y="556" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#c9a227" text-anchor="middle" font-weight="normal">The Living Operators</text>
+<text x="550" y="590" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#b9b09a" text-anchor="middle" font-weight="normal">Source supplies, Intention directs, Language shapes, Coherence tests</text>
+</svg>

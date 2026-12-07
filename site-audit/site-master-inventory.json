@@ -872,7 +872,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (378 files)",
+      "title": "docs/assets/img (388 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -11737,6 +11737,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "13-moon-whitepaper.html",
         "codex-white-paper.html"
       ],
       "canonicalUrl": "https://codexofreality.org/codex-white-paper.html",
@@ -20677,6 +20678,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "13-moon-whitepaper.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -20877,7 +20879,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 9,
+        "inboundPages": 11,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
