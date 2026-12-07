@@ -22,31 +22,28 @@ const worker = fs.readFileSync(
   "utf8"
 );
 
-test("Moons loads the interface refinement after core styles", () => {
-  const core = html.indexOf("assets/css/moons.css");
-  const refinement = html.indexOf("assets/css/moons-interface.css");
+test("Moons loads its redo sheet after the core sheets", () => {
+  /* The Dec 6, 2026 redo replaced moons.css + moons-interface.css on
+     this page with the one redo sheet, loaded after the token sheet. */
+  const core = html.indexOf("assets/css/codex.css");
+  const redo = html.indexOf("assets/css/moons-redo.css");
 
   assert.ok(core >= 0);
-  assert.ok(refinement > core);
+  assert.ok(redo > core);
+  assert.ok(!html.includes("assets/css/moons-interface.css"), "the retired interface sheet is not loaded");
 });
 
-test("Today panel exposes one command-surface layout hook", () => {
+test("the today band is the page's one today surface", () => {
   assert.match(
     html,
-    /id="todayPanel"\s+class="tabPanel active today-command-surface"/
+    /<section class="today-band" id="today"/
   );
 });
 
-test("canonical Today Sphere is promoted to ambient visual stage", () => {
-  assert.match(
-    html,
-    /id="moons-sphere-today-card" class="card sphere-today-card moons-ambient-stage"/
-  );
-
-  assert.match(
-    html,
-    /id="moons-sphere-today-preview"/
-  );
+test("no Sphere card stands on the page; the Sphere is doored", () => {
+  assert.doesNotMatch(html, /moons-sphere-today-card/);
+  assert.doesNotMatch(html, /moons-sphere-today-preview/);
+  assert.match(html, /href="living-time-sphere\.html\?marker=today"/);
 });
 
 test("ambient stage never steals page pointer input", () => {
