@@ -30,6 +30,7 @@
 
 .oracle-company{display:flex;gap:1.2rem;flex-wrap:wrap;align-items:flex-start}
 .oracle-figure{margin:0;display:grid;gap:.45rem;justify-items:center;text-align:center;cursor:pointer;max-width:180px}
+.oracle-figure[hidden]{display:none}
 .oracle-figure .ox-figure-art{display:grid;place-items:center;width:96px;height:96px}
 .oracle-figure .ox-figure-art svg{width:96px;height:96px}
 .oracle-figure figcaption{display:grid;gap:.15rem;font-size:.9rem}

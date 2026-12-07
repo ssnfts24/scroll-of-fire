@@ -297,7 +297,8 @@ test("deep: June Hartley reproduces the worked example on the real engine", () =
   assert.equal(genesis.daysUntil, 88);
   assert.equal(genesis.civilISO, "2027-03-03");
   const ids = deep.sections.map((s) => s.id).join(",");
-  assert.equal(ids, "opening,day,moon,energy,information,intention,memory,flow,gathering,signature,name,mirror");
+  assert.equal(ids, "opening,day,moon,count,energy,information,intention,memory,flow,gathering,signature,name,mirror,doing,return,workings",
+    "the upgrade's order: the count after the Moon, the doing and the return after the Mirror, the workings at the foot");
   const T = deep.text;
   assert.ok(T.includes("Pattern Day 321") && T.includes("forty-sixth week") && T.includes("Week of Formation") && T.includes("archetype Star"));
   assert.ok(T.includes("River of Signs") && T.includes("639 hertz") && T.includes("movement, omens, living flow"));
@@ -315,6 +316,23 @@ test("deep: June Hartley reproduces the worked example on the real engine", () =
   assert.ok(T.includes("the Hebrew values are not applied to a Latin name"));
   assert.ok(T.includes("276 days forward") && T.includes("88 days short") && T.includes("March 3, 2027"));
   assert.ok(T.includes("close one open loop from this week"));
+  /* The upgrade's strands, June's own values (Dec 6, 2026). */
+  assert.ok(T.includes("You have lived 13,061 days") && T.includes("that is 35 years of them"),
+    "the count of her days: 13,061 days, 35 full years");
+  assert.ok(T.includes("thirty-five Moon birthdays stand behind you") && T.includes("The thirty-sixth stands eighty-eight days off, on March 3, 2027"),
+    "her returns: 35 behind, the thirty-sixth on March 3, 2027");
+  assert.ok(T.includes("The Codex reads the people of a Water Moon as"),
+    "the Moon's-people sentence stands, labelled as the Codex's reading in the sentence itself");
+  assert.ok(T.includes("In a person's habits, this tone sounds like resilience turned up well, and nostalgia when it is turned up too far"),
+    "the tone in habits, from her tone profile's own strength and imbalance");
+  assert.ok(T.includes("The brightest of them was Venus"), "the brightest body is named in the description movement");
+  assert.ok(T.includes("inhale 4, hold 2, exhale 6, return"), "the doing carries the house breath");
+  assert.ok(T.includes("Watch for March 3, 2027, your thirty-sixth Moon birthday"), "the doing's watching brief names her next return");
+  assert.ok(T.includes("the Pattern has come round to your day thirty-five times; the thirty-sixth return stands on March 3, 2027"),
+    "the return line stands at the reading's end, reckoned fresh");
+  assert.ok(T.includes("Your days lived: counted day by day on the civil calendar from March 3, 1991 to December 5, 2026: 13,061 days, 35 full years"),
+    "the workings trace the count");
+  assert.ok(T.includes("Your tone is counted from your Pattern Day: 321 gives Tone 9"), "the workings trace the tone");
   assert.equal(deep.lights.energy.state, "near-harmonic");
   assert.equal(deep.lights.energy.level, "strong");
   assert.equal(deep.lights.information.level, "standing with its named gap");
@@ -660,11 +678,14 @@ test("room: the faces are true seed-born figures, each from its own fixed seed",
   const Room = context.GenesisOracleRoomCore;
   const Core = context.SparkCompanion;
   const Birth = context.SparkBirth;
-  assert.deepEqual([...Room.castNames()], ["Kalo", "Nan", "Seor", "Siram", "Galiri", "Raan"],
-    "the sample cast stands in its standing order");
+  assert.deepEqual([...Room.castNames()], ["Kalo", "Nan", "Seor", "Galiri", "Raan"],
+    "the cast stands in its standing order, Siram removed (Aaron, Dec 6, 2026, 19:47 PST)");
   assert.equal(Room.oracleSeed(Core), "spark1-12-321-5-oracleroom",
     "the Oracle Spark's room seed is the fixed seed recorded in the build");
-  assert.equal(Room.castSeed(Core, "Siram"), "spark1-1-1-3-sample3", "Siram stands on the standing sample road");
+  assert.equal(Room.castSeed(Core, "Siram"), null,
+    "Siram stands nowhere in the Oracle: the cast machinery holds no seed for it");
+  assert.equal(Room.castSeed(Core, "Galiri"), "spark1-1-1-4-sample4", "Galiri's kind index did not move when Siram came off");
+  assert.equal(Room.castSeed(Core, "Raan"), "spark1-1-1-5-sample5", "Raan's kind index did not move when Siram came off");
   const oracleFace = Room.faceSVG(Room.oracleSeed(Core), Core, Birth);
   assert.ok(oracleFace && oracleFace.includes("data-spark-form"), "the Oracle Spark wears a true seed-born form, not a glyph");
   const oracleCompanion = Core.generate(Room.oracleSeed(Core));
@@ -675,8 +696,8 @@ test("room: the faces are true seed-born figures, each from its own fixed seed",
     const face = Room.faceSVG(Room.castSeed(Core, name), Core, Birth);
     assert.ok(face && face.includes("data-spark-form"), `${name} wears a true seed-born form`);
   }
-  assert.notEqual(Room.faceSVG(Room.castSeed(Core, "Siram"), Core, Birth), oracleFace,
-    "each figure is drawn from its own seed: Siram is not the Oracle Spark");
+  assert.notEqual(Room.faceSVG(Room.castSeed(Core, "Galiri"), Core, Birth), oracleFace,
+    "each figure is drawn from its own seed: Galiri is not the Oracle Spark");
 });
 
 test("room: the sky chart is drawn from the gazetteer's ground, at the sky layer's own windows", () => {
@@ -720,8 +741,9 @@ test("SPARK UPDATE GATE: the room module holds no road to any record, and a Whol
   storage.setItem("sof.spark.whole.v1", SELOR_WHOLE);
   const context = makeRoomContext(storage);
   const Room = context.GenesisOracleRoomCore;
-  /* Every act of the room: all seven faces drawn, the
-     chart computed, the Moon rendered. */
+  /* Every act of the room: all six faces drawn (the
+     Oracle Spark and the five of the cast), the chart
+     computed, the Moon rendered. */
   Room.faceSVG(Room.oracleSeed(context.SparkCompanion), context.SparkCompanion, context.SparkBirth);
   for (const name of Room.castNames()) {
     Room.faceSVG(Room.castSeed(context.SparkCompanion, name), context.SparkCompanion, context.SparkBirth);
@@ -733,18 +755,20 @@ test("SPARK UPDATE GATE: the room module holds no road to any record, and a Whol
   assert.deepEqual([...storage._map.keys()], ["sof.spark.whole.v1"], "the room wrote nothing at all");
 });
 
-test("room: the page assembles the room, and Siram's job stands where Siram stands", () => {
+test("room: the page assembles the room, and Siram stands nowhere in the Oracle", () => {
   const html = read("docs/genesis-oracle.html");
   for (const src of ["spark-birth.js", "oracle/oracle-room.js", "oracle-room.css"]) {
     assert.ok(html.includes(src), `the page loads ${src}`);
   }
   const glue = read("docs/assets/js/oracle/genesis-oracle-experience.js");
   assert.ok(glue.includes("oracle:ceremony-composed"), "the glue tells the room when a reading stands composed");
-  assert.ok(glue.includes("Its job is to stand with you through the visit"),
-    "Siram's caption states its job where it stands");
-  assert.ok(glue.includes("my job here is the company"), "and its panel states the same job in its own voice");
+  assert.ok(!glue.includes('displayName: "Siram"'), "no figure is assigned to Siram in the Meeting");
+  assert.ok(!glue.includes("stand with you through the visit"), "Siram's caption is gone");
+  assert.ok(!glue.includes("my job here is the company"), "Siram's panel speech is gone");
+  const roomSrc = read("docs/assets/js/oracle/oracle-room.js");
+  assert.ok(!/name: "Siram"/.test(roomSrc), "the room's cast holds no Siram entry");
   assert.ok(!/—/.test(read("docs/assets/css/oracle-room.css")), "the room's CSS carries no em dash wording");
-  assert.ok(!/—/.test(read("docs/assets/js/oracle/oracle-room.js")), "the room's words carry no em dashes");
+  assert.ok(!/—/.test(roomSrc), "the room's words carry no em dashes");
 });
 
 /* ── the page wiring ─────────────────────────────────────── */
@@ -765,4 +789,231 @@ test("the page assembles the experience: mounts, modules, and no name-asking in 
   assert.ok(!panel.includes("Full Name") && !/input[^>]*\sname=/.test(panel),
     "the experience panel asks for no name: its one input is the ask-and-answer field");
   assert.ok(!/em dash|—/.test(read("docs/assets/css/genesis-oracle-experience.css")), "the experience CSS carries no em dash wording");
+});
+
+/* ── THE ORACLE UPGRADE (Dec 6, 2026) ──────────────────────
+   The sentence-wise asking, the life count, the doing, the
+   return line, the workings, the strand answerer, the
+   death of the modes, and the dress. Fixtures computed with
+   the estate's real engine and calendar in the prep run:
+   March 9, 1988 read on Dec 6, 2026 stands at Pattern Day
+   328, Moon 12 River of Signs day 20, Tone 3 Signal,
+   resonant sum 2 near-harmonic, carrier 963 Hz, Water and
+   Earth, Law Waters, Flame Path Mercy; 38 years, 14,151
+   days, 38 returns behind, the thirty-ninth on March 10,
+   2027, 94 days off. */
+
+test("upgrade: the date battery, twenty-six forms", () => {
+  const context = makeContext();
+  const Intake = context.GenesisOracleIntake;
+  const forms = [
+    ["I was born march 9th 1988", "1988-03-09"],
+    ["march 9th 1988", "1988-03-09"],
+    ["March 9, 1988", "1988-03-09"],
+    ["March 9th, 1988", "1988-03-09"],
+    ["9 March 1988", "1988-03-09"],
+    ["9th March 1988", "1988-03-09"],
+    ["the 9th of March, 1988", "1988-03-09"],
+    ["3/9/88", "1988-03-09"],
+    ["9/3/1988", "1988-09-03"],
+    ["1988-03-09", "1988-03-09"],
+    ["March ninth, nineteen eighty eight", "1988-03-09"],
+    ["march the ninth, nineteen eighty-eight", "1988-03-09"],
+    ["March nine, 1988", "1988-03-09"],
+    ["March 9 88", "1988-03-09"],
+    ["I was born on March 9, 1988", "1988-03-09"],
+    ["my birthday is 9 March 1988", "1988-03-09"],
+    ["born March 9, 1988 in Seattle", "1988-03-09"],
+    ["March 9, 1988 at 3 in the afternoon", "1988-03-09"],
+    ["Sept 9, 1988", "1988-09-09"],
+    ["1988 March 9", "1988-03-09"],
+    ["the third of March, ninety-one", "1991-03-03"],
+    ["March 3rd, 1991", "1991-03-03"],
+    ["Feb 29, 1988", "1988-02-29"]
+  ];
+  for (const [text, iso] of forms) {
+    const ex = Intake.extractAsking(text);
+    assert.equal(ex.date && ex.date.iso, iso, `the battery reads "${text}" as ${iso}`);
+  }
+  const place = Intake.extractAsking("born March 9, 1988 in Seattle");
+  assert.equal(place.placeText, "Seattle", "the place rides in the same sentence, as a given");
+  const hour = Intake.extractAsking("March 9, 1988 at 3 in the afternoon");
+  assert.equal(hour.time && hour.time.hhmm, "15:00", "the hour rides in the same sentence, as a given");
+  const amb = Intake.extractAsking("9/3/1988");
+  assert.equal(amb.ambiguous, true, "a two-way slash date is flagged");
+  assert.equal(amb.alternative, "1988-03-09", "and the other reading is carried for the read-back");
+  const feb30 = Intake.extractAsking("February 30, 1990");
+  assert.equal(feb30.date, null);
+  assert.deepEqual([feb30.impossible.daysInMonth, ...feb30.impossible.nearest], [28, "1990-02-28", "1990-03-02"],
+    "February 30, 1990 is refused with its reason and its nearest real days");
+  const feb29 = Intake.extractAsking("Feb 29, 1989");
+  assert.deepEqual([feb29.impossible.daysInMonth, ...feb29.impossible.nearest], [28, "1989-02-28", "1989-03-01"],
+    "February 29, 1989 is refused with its reason and its nearest real days");
+  const partial = Intake.extractAsking("March 9").partial;
+  assert.ok(partial && partial.month === 3 && partial.day === 9,
+    "a day with no year is a partial, not a refusal");
+  assert.equal(Intake.parseBirthDate("February 30, 1991"), null,
+    "the pinned contract stands: the bare parser still refuses the unreal day");
+});
+
+test("upgrade: the asking carries a whole sentence through its beats", () => {
+  const context = makeContext();
+  const Intake = context.GenesisOracleIntake;
+  /* Aaron's own sentence, place riding: the day and the
+     place settle at once; the hour is the first question. */
+  const flow = Intake.createFlow({});
+  let r = flow.answer("I was born march 9th 1988 in Seattle");
+  assert.equal(r.ok, true);
+  assert.equal(flow.step, "hour", "the day and the given place settle; the hour is asked");
+  assert.ok(r.reply.includes("March 9, 1988") && r.reply.includes("Seattle"), "the read-back names the day and the given place");
+  r = flow.answer("unknown");
+  assert.equal(flow.step, "confirm", "a resolved given place is not asked again");
+  assert.ok(r.reply.includes("Seattle"), "the place stands in the read-back as given");
+  r = flow.answer("yes");
+  assert.equal(r.done, true);
+  assert.equal(r.input.birthDate, "1988-03-09");
+  assert.equal(r.input.placeText, "Seattle");
+  assert.ok(r.input.place && r.input.place.latitude, "the given place resolved through the gazetteer");
+
+  /* The partial: the year is its own small beat. */
+  const flow2 = Intake.createFlow({});
+  flow2.answer("March 9");
+  assert.equal(flow2.step, "year", "a day with no year opens the year beat");
+  const r2 = flow2.answer("1988");
+  assert.equal(r2.ok, true);
+  assert.equal(flow2.input.birthDate, "1988-03-09");
+  assert.equal(flow2.step, "hour");
+
+  /* The unreal day, inside the flow: reasoned, offered, unrepaired. */
+  const flow3 = Intake.createFlow({});
+  const r3 = flow3.answer("February 30, 1990");
+  assert.equal(r3.ok, false);
+  assert.ok(r3.reply.includes("does not stand in 1990") && r3.reply.includes("February 28, 1990") && r3.reply.includes("March 2, 1990"),
+    "the refusal gives its reason and offers the nearest real days");
+  assert.equal(flow3.step, "date", "nothing was repaired into a claim");
+
+  /* The two-way slash date: the read-back names the other reading. */
+  const flow4 = Intake.createFlow({});
+  flow4.answer("9/3/1988");
+  flow4.answer("unknown");
+  const r4 = flow4.answer("skip");
+  assert.ok(r4.reply.includes("month first") && r4.reply.includes("September 3, 1988") && r4.reply.includes("March 9, 1988"),
+    "the read-back names the ambiguity aloud");
+
+  /* A prefill: the asking opens with the day in hand. */
+  const flow5 = Intake.createFlow({ prefill: { birthDate: "1988-03-09", hourGiven: true, birthTime: "15:00" } });
+  assert.equal(flow5.step, "place", "a prefilled day and hour open at the first unanswered beat");
+  assert.equal(flow5.input.birthDate, "1988-03-09");
+  assert.equal(flow5.input.birthTime, "15:00");
+});
+
+test("upgrade: the life count fixtures, counted by the birthday record", () => {
+  const context = makeContext();
+  const Core = context.GenesisOracleExperienceCore;
+  const march = Core.lifeFacts("1988-03-09", 328, "2026-12-06", "UTC");
+  assert.equal(march.daysLived, 14151, "March 9, 1988 on Dec 6, 2026: 14,151 days lived");
+  assert.equal(march.behind, 38, "38 returns behind");
+  assert.equal(march.nextISO, "2027-03-10", "the thirty-ninth return stands on March 10, 2027");
+  assert.equal(march.nextInDays, 94, "94 days off");
+  assert.equal(march.ageYears, 38, "38 full years");
+  assert.deepEqual([...march.digitChain], [38, 11, 2], "the birth date's digits gather 38 to 11 to 2");
+  const june = Core.lifeFacts("1991-03-03", 321, "2026-12-05", "UTC");
+  assert.equal(june.daysLived, 13061, "June Hartley on Dec 5, 2026: 13,061 days lived");
+  assert.equal(june.behind, 35, "35 returns behind");
+  assert.equal(june.nextISO, "2027-03-03", "the thirty-sixth return stands on March 3, 2027");
+  assert.equal(june.nextInDays, 88, "88 days off");
+  assert.equal(june.ageYears, 35, "35 full years");
+});
+
+test("upgrade: the March 9, 1988 reading, composed whole from Aaron's sentence's day", () => {
+  const context = makeContext();
+  const Core = context.GenesisOracleExperienceCore;
+  const result = context.GenesisOracleEngine.run({
+    name: "", birthDate: "1988-03-09", birthTime: "", timeZone: "UTC",
+    boundaryMode: "midnight", sunsetTime: "18:00", currentDate: "2026-12-06T19:00:00.000Z"
+  });
+  assert.equal(result.patternPosition.dayOfPatternYear, 328);
+  assert.equal(result.coreSignature.tone, 3);
+  assert.equal(result.coreSignature.resonantSum, 2);
+  assert.equal(result.coreSignature.carrier.hz, 963);
+  const profile = Core.buildDeepProfile(result, {});
+  const sky = context.GenesisOracleSky.birthSky({ dateISO: "1988-03-09" }, { hourKnown: false });
+  const today = Core.buildTodayFacts(result);
+  const comparison = Core.buildComparison(result, today);
+  const genesis = Core.genesisFacts(328, today.civilISO, "UTC");
+  const deep = context.GenesisOracleDeep.compose(profile, { sky, record: null, today, comparison, genesis });
+  const T = deep.text;
+  assert.ok(T.includes("Week of Testing") && T.includes("archetype Bread"), "his day stands as the fixtures say");
+  assert.ok(T.includes("You have lived 14,151 days") && T.includes("The thirty-ninth stands ninety-four days off, on March 10, 2027"));
+  assert.ok(T.includes("In a person's habits, this tone sounds like communication turned up well, and noise when it is turned up too far"));
+  assert.ok(T.includes("The brightest of them was Venus"), "his sky's brightest body is named: Venus");
+  assert.ok(T.includes("last quarter, 67% lit") && T.includes("Venus and Jupiter") && T.includes("Mercury, Mars, and Saturn"),
+    "his birth sky stands as the prep run computed it");
+  assert.ok(T.includes("Your practice, fitted to your own numbers: pause before speech. The question it carries: What needs to be said cleanly?"),
+    "the doing is fitted to Tone 3's own grounding line");
+  assert.ok(T.includes("Watch for March 10, 2027, your thirty-ninth Moon birthday"));
+  assert.ok(T.includes("the thirty-ninth return stands on March 10, 2027"), "the return line closes the reading");
+  assert.ok(T.includes("Your resonant sum: your birth date's digits sum to 38, gathered to 11, gathered to 2"),
+    "the workings trace the sum's own arithmetic");
+  assert.ok(!T.includes("—"), "no em dashes in the telling");
+});
+
+test("upgrade: the strand answerer answers from the reading's own strands", () => {
+  const context = makeContext();
+  const { deep } = juneDeep(context);
+  const Core = context.GenesisOracleExperienceCore;
+  const why = Core.strandAnswer(deep, "Why is my tone 9?");
+  assert.ok(why && why.some((l) => l.includes("321 gives Tone 9")), "why is answered from the workings trace");
+  const mean = Core.strandAnswer(deep, "What does that mean for me?");
+  assert.ok(mean && mean.some((l) => l.includes("reads the people of")) && mean.some((l) => l.includes("In a person's habits")),
+    "meaning is the reading's own meaning lines, re-spoken, no new claims");
+  const again = Core.strandAnswer(deep, "Tell me the Moon part again");
+  assert.ok(again && again.some((l) => l.includes("River of Signs")), "again re-speaks the named section");
+  const doing = Core.strandAnswer(deep, "What should I do?");
+  assert.ok(doing && doing.some((l) => l.includes("inhale 4, hold 2, exhale 6")), "practice is answered by the doing");
+  const count = Core.strandAnswer(deep, "How many days have I lived?");
+  assert.ok(count && count.some((l) => l.includes("13,061 days")), "a direct strand question is answered by its strand");
+  assert.equal(Core.strandAnswer(deep, "What is the weather like in Randle?"), null,
+    "a question outside the strands is not answered from them");
+});
+
+test("upgrade: the modes are gone, and the keeping grows", () => {
+  const html = read("docs/genesis-oracle.html");
+  assert.ok(!html.includes("data-mode") && !html.includes("data-reading-mode"),
+    "no mode buttons, no mode panels: the reading is one unfolding column");
+  assert.ok(!html.includes("sticky-modes") && !html.includes("Reading Modes"), "the modes panel is gone from the page");
+  assert.ok(html.includes('id="dailyMirrorPanel"'), "the Daily Mirror stands as a panel in its own right, not a mode");
+  assert.ok(!html.includes('id="developmentPath"'), "the Development Path panel is gone: its substance is the keeping growing");
+  assert.ok(html.includes("The workings, all of them"), "the all-workings gathering stands at the reading's foot");
+  const legacy = read("docs/assets/js/genesis-oracle.js");
+  assert.ok(!legacy.includes("initModes") && !legacy.includes("[data-mode]"), "no mode machinery remains in the page script");
+  assert.ok(legacy.includes("keptReturnLine"), "kept readings accrue their returns inside the keeping");
+  assert.ok(legacy.includes("kv-working"), "the workings stand one tap under each number");
+  const css = read("docs/assets/css/genesis-oracle.css");
+  assert.ok(!css.includes("sticky-modes"), "no sticky modes furniture remains in the stylesheet");
+});
+
+test("upgrade: the dress is presentation only, and the Spark beneath it is unchanged", () => {
+  const context = makeRoomContext();
+  const Room = context.GenesisOracleRoomCore;
+  const Core = context.SparkCompanion;
+  const Birth = context.SparkBirth;
+  const face = Room.faceSVG(Room.oracleSeed(Core), Core, Birth);
+  assert.ok(!face.includes("oracle-dress"), "the seed-born figure itself carries no dress: faceSVG is untouched");
+  const full = Room.dressFigure(face, "full");
+  assert.ok(full.includes('data-dress="full"') && full.includes('class="oracle-dress"'), "the full dress stands over the figure");
+  assert.ok(full.includes("#131a2e") && full.includes("#c9a24b") && full.includes("#e9e2cf"),
+    "the dress is worked in the room's own night, gold, and Moon white");
+  const stripped = full.replace(/<g class="oracle-dress"[\s\S]*?<\/g>/, "");
+  assert.equal(stripped, face, "take the dress off and the figure is byte-for-byte the Spark the renderer drew");
+  const travel = Room.dressFigure(face, "travel");
+  assert.ok(travel.includes('data-dress="travel"'), "the travelling form carries the trimmed dress");
+  assert.ok(travel.includes("M25 56 Q50 70 75 56") && travel.includes('cx="50" cy="36.8"'),
+    "the travel trim keeps the mantle's gold edge and the circlet's gem");
+  assert.ok(!travel.includes("evenodd"), "and leaves the crescent and the star scatter to the full dress");
+  assert.equal(travel.replace(/<g class="oracle-dress"[\s\S]*?<\/g>/, ""), face,
+    "the travelling Spark, undressed, is the same Spark too");
+  const roomSrc = read("docs/assets/js/oracle/oracle-room.js");
+  assert.ok(roomSrc.includes('dressFigure(oracleSVG, "full")') && roomSrc.includes('dressFigure(oracleSVG, "travel")'),
+    "the dress stands where the room draws the Oracle Spark: the Meeting stand and the travelling form");
 });

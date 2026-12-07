@@ -230,6 +230,11 @@
         explanation: sentenceForm(core.element.explanation)
       } : null
     };
+    var todayGate = result.dailyMirror && result.dailyMirror.dailyGate;
+    if (input.birthDate && pos.dayOfPatternYear && todayGate && todayGate.civilDate) {
+      var life = lifeFacts(input.birthDate, pos.dayOfPatternYear, todayGate.civilDate, input.timeZone || "UTC");
+      if (life) profile.life = life;
+    }
     var name = String(input.name || "").trim();
     if (name && result.nameSignature) {
       var ns = result.nameSignature;
@@ -373,6 +378,119 @@
       calendar: cal, fromCivilISO: todayISO, timeZone: timeZone || "UTC", birthPatternDay: birthPatternDay
     });
     return { daysUntil: days, civilISO: next ? next.iso : null, isToday: days === 0 };
+  }
+
+  /* ── the life count (the Oracle Upgrade, Dec 6, 2026) ───
+     Days lived and Genesis returns for a birth, counted by
+     the birthday record (Pattern years for the returns,
+     civil arithmetic for the days), plus the birth date's
+     digit chain for the workings' resonant-sum trace. */
+  function lifeFacts(birthISO, birthPatternDay, todayISO, timeZone) {
+    var Birthday = global.GenesisOracleBirthday;
+    var cal = global.PatternCalendar;
+    if (!Birthday || typeof Birthday.countReturns !== "function" || !cal) return null;
+    if (!birthISO || !todayISO || !birthPatternDay) return null;
+    var counted = Birthday.countReturns({
+      calendar: cal, birthCivilISO: birthISO, birthPatternDay: birthPatternDay,
+      timeZone: timeZone || "UTC", todayISO: todayISO
+    });
+    if (!counted) return null;
+    var sum = String(birthISO).replace(/\D/g, "").split("").reduce(function (a, d) { return a + Number(d); }, 0);
+    var chain = [sum];
+    var v = sum;
+    while (v > 9) { v = String(v).split("").reduce(function (a, c) { return a + Number(c); }, 0); chain.push(v); }
+    return {
+      birthISO: birthISO,
+      todayISO: todayISO,
+      ageYears: ageInYears(birthISO, todayISO),
+      daysLived: counted.daysLived,
+      behind: counted.behind,
+      nextISO: counted.nextISO,
+      nextInDays: counted.nextInDays,
+      nextIsToday: counted.nextIsToday,
+      digitChain: chain
+    };
+  }
+
+  /* ── the strand answerer (the Oracle Upgrade) ───────────
+     Follow-up questions answered from the reading that
+     stands, and from nothing else. Why → the workings'
+     trace rows for the strand named. What does it mean for
+     me → the reading's own meaning lines re-spoken (the
+     Moon's people, the tone in habits, the fitted
+     practice); no new claims are made. Again → the named
+     section re-spoken. Practice → the doing. Returns an
+     array of lines, or null when the question is not one
+     of these, so the standing handlers answer as before. */
+  function strandAnswer(deep, text) {
+    if (!deep || !Array.isArray(deep.sections)) return null;
+    var t = String(text || "").toLowerCase();
+    var byId = {};
+    deep.sections.forEach(function (s) { byId[s.id] = s; });
+    function sectionLines(id) { var s = byId[id]; return s ? s.lines.slice() : null; }
+    function findLine(id, marker) {
+      var s = byId[id];
+      if (!s) return null;
+      for (var i = 0; i < s.lines.length; i++) if (s.lines[i].indexOf(marker) >= 0) return s.lines[i];
+      return null;
+    }
+    var STRANDS = [
+      { words: ["moon", "sky", "planet", "venus", "brightest"], section: "moon", trace: ["Your sky"] },
+      { words: ["tone", "energy", "habit"], section: "energy", trace: ["Your tone is counted"] },
+      { words: ["count", "days lived", "how many days", "birthday", "birthdays", "genesis", "returns"], section: "count", trace: ["Your days lived", "Your Moon birthdays"] },
+      { words: ["name"], section: "name", trace: [] },
+      { words: ["mirror", "today"], section: "mirror", trace: [] },
+      { words: ["seal", "signature", "numbers", "sum", "carrier"], section: "signature", trace: ["Your resonant sum", "Your carrier"] },
+      { words: ["practice", "doing", "breath"], section: "doing", trace: ["Your practice"] }
+    ];
+    function strandFor(text2) {
+      for (var i = 0; i < STRANDS.length; i++) {
+        for (var j = 0; j < STRANDS[i].words.length; j++) {
+          if (text2.indexOf(STRANDS[i].words[j]) >= 0) return STRANDS[i];
+        }
+      }
+      return null;
+    }
+    if (/\bpractice\b|what should i do|what do i do|what can i do/.test(t)) {
+      return sectionLines("doing");
+    }
+    if (/what does (that|this|it) mean|mean for me|meaning of|what does my/.test(t)) {
+      var lines = [];
+      var people = findLine("moon", "reads the people of");
+      var habits = findLine("energy", "In a person's habits");
+      var doing = byId.doing && byId.doing.lines.length ? byId.doing.lines[0] : null;
+      if (people) lines.push(people);
+      if (habits) lines.push(habits);
+      if (doing) lines.push(doing);
+      return lines.length ? lines : null;
+    }
+    if (/\bwhy\b|how do you know|how is (that|it|this) counted|where does (that|it|this) come from|how did you (get|count|read)/.test(t)) {
+      var workings = byId.workings;
+      if (!workings) return null;
+      var strand = strandFor(t);
+      if (strand && strand.trace.length) {
+        var rows = workings.lines.filter(function (l) {
+          return strand.trace.some(function (m) { return l.indexOf(m) >= 0; });
+        });
+        if (rows.length) return rows;
+      }
+      return workings.lines.slice();
+    }
+    if (/\bagain\b/.test(t) || /show me/.test(t) || /\brepeat\b/.test(t)) {
+      var st = strandFor(t);
+      if (st) return sectionLines(st.section);
+      return null;
+    }
+    /* A direct question naming a strand ("how many days
+       have I lived", "what is my tone") is answered by that
+       strand's own section, re-spoken. Genesis Day and
+       birthday questions stay with their standing handler,
+       which answers from the kept record. */
+    if (!/genesis|birthday/.test(t) && (/\?|^(what|how|tell|say|give)\b/.test(t))) {
+      var direct = strandFor(t);
+      if (direct) return sectionLines(direct.section);
+    }
+    return null;
   }
 
   /* ── the kept-readings log (Dec 6 addition) ──────────────
@@ -520,6 +638,8 @@
     ringDistance: ringDistance,
     ageInYears: ageInYears,
     genesisFacts: genesisFacts,
+    lifeFacts: lifeFacts,
+    strandAnswer: strandAnswer,
     normalizeKeptEntry: normalizeKeptEntry,
     readKeptLog: readKeptLog,
     appendKeptReading: appendKeptReading,
@@ -546,6 +666,7 @@
     standing: null,        // the My Genesis profile record, when one stands
     companion: null,       // { displayName, isSample, keeperName } for the greeting
     lastCeremony: null,    // { result, deep, input, profileId }
+    pendingBirth: null,    // a birth sentence offered before the asking opened
     flow: null,            // the intake flow, while the asking stands open
     ceremonyStep: 0,
     genesis: null          // Genesis facts for the standing birth, when known
@@ -564,7 +685,7 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
-  /* ── the company: two house-drawn figures ────────────── */
+  /* ── the figures: house-drawn art for the Sparks who stand ── */
 
   function sparkArt(seedWord, accent) {
     var beads = "";
@@ -674,6 +795,28 @@
         /(my (wife|husband|partner|child|son|daughter|mother|father|friend))/.test(t)) {
       oracleSays("That seat stands outside my office. I read the day you were born and the day you stand in, from your own numbers, and I pronounce on nothing else: no health, no luck, no money, no future, and no other person.");
       return;
+    }
+    /* A birth sentence with no asking open (the Oracle
+       Upgrade): the day is read where it stands in the
+       sentence, and the asking is offered with the day
+       already in hand. */
+    var Intake = global.GenesisOracleIntake;
+    if (Intake && typeof Intake.extractAsking === "function") {
+      var ex = Intake.extractAsking(text);
+      if (ex && ex.date) {
+        state.pendingBirth = { dateISO: ex.date.iso, time: ex.time, placeText: ex.placeText, ambiguous: ex.ambiguous, alternative: ex.alternative, typed: text };
+        oracleSays("That is a birth day I can read: " + Intake.longForm(ex.date.iso) + ", a " + Intake.weekdayOf(ex.date.iso) + ". Say the word, and the asking begins with the day already in hand.");
+        return;
+      }
+    }
+    /* Follow-ups about the reading that stands are answered
+       from its own strands, and from nothing else. */
+    if (state.lastCeremony) {
+      var strandLines = Core.strandAnswer(state.lastCeremony.deep, text);
+      if (strandLines) {
+        strandLines.forEach(function (l) { oracleSays(l); });
+        return;
+      }
     }
     if (/genesis day|moon birthday|birthday/.test(t)) {
       if (state.genesis) {
@@ -850,7 +993,8 @@
     });
     var genesis = Core.genesisFacts(result.patternPosition.dayOfPatternYear, todayISO(), tz());
     var deep = global.GenesisOracleDeep.compose(profile, {
-      sky: sky, record: record, today: today, comparison: comparison, genesis: genesis
+      sky: sky, record: record, today: today, comparison: comparison, genesis: genesis,
+      skyPlace: !!(input.place && Number.isFinite(Number(input.place.latitude)) && Number.isFinite(Number(input.place.longitude)))
     });
     state.lastCeremony = { result: result, deep: deep, input: input, profileId: chosen ? chosen.id : null, genesis: genesis, intention: intention };
     state.ceremonyStep = 0;
@@ -983,14 +1127,15 @@
 
   /* ── wiring ──────────────────────────────────────────── */
 
-  function beginAsking() {
+  function beginAsking(prefill) {
     var Intake = global.GenesisOracleIntake;
     if (!Intake) return;
     state.flow = Intake.createFlow({
       severalProfiles: state.profiles.length > 1,
       profiles: state.profiles.map(function (p) {
         return { id: p.id, label: (p.input && (p.input.name || p.input.birthDate)) || p.id };
-      })
+      }),
+      prefill: prefill || null
     });
     /* The intake flow's prompt method, reached by bracket:
        the site keeps window.prompt off every path, and this
@@ -1014,6 +1159,33 @@
         runCeremony(flowInput);
       }
       return;
+    }
+    /* A birth sentence spoken before the asking opened
+       stands offered (see answerFreeQuestion): a yes begins
+       the asking with the day already in hand. */
+    if (state.pendingBirth) {
+      var Intake2 = global.GenesisOracleIntake;
+      var yn = Intake2 ? Intake2.parseYesNo(text) : null;
+      if (yn === true) {
+        var pre = state.pendingBirth;
+        state.pendingBirth = null;
+        beginAsking({
+          birthDate: pre.dateISO,
+          hourGiven: !!pre.time,
+          birthTime: pre.time ? pre.time.hhmm : null,
+          placeText: pre.placeText,
+          ambiguous: pre.ambiguous,
+          alternative: pre.alternative,
+          typed: pre.typed
+        });
+        return;
+      }
+      if (yn === false) {
+        state.pendingBirth = null;
+        oracleSays("Then it stands only as a day you named, and nothing begins. The asking is there whenever you want it.");
+        return;
+      }
+      state.pendingBirth = null;
     }
     answerFreeQuestion(text);
   }
@@ -1057,22 +1229,29 @@
       /* The company: the visitor's own Spark when the page's
          presence layer already shows one (its displayed
          name, read from the page, never from any record this
-         file touches); the plainly framed sample cast when
-         none stands. */
+         file touches). When none stands, the Meeting stands
+         on the Oracle Spark alone: no sample figure takes
+         the seat (Siram removed, Aaron's ruling, Dec 6, 2026). */
       var presenceName = null;
       var nameEl = document.querySelector(".spark-presence-name");
       if (nameEl && nameEl.textContent.trim()) presenceName = nameEl.textContent.trim();
       var standingName = state.standing && state.standing.input ? state.standing.input.name || null : null;
+      /* The company is the visitor's own Spark, when the page's
+         presence layer shows one. When none stands, no figure
+         takes its place: Siram, the sample companion of the Room
+         build, was ruled off by Aaron (Dec 6, 2026, 19:47 PST)
+         as having no purpose, and the Oracle Upgrade removed it.
+         The Meeting stands on the Oracle Spark alone, and the
+         keeper figure stays hidden. */
       if (presenceName) state.companion = { displayName: presenceName, isSample: false, keeperName: standingName };
-      else state.companion = { displayName: "Siram", isSample: true, keeperName: standingName };
+      else state.companion = null;
       var keeperFigure = $("keeperSparkFigure");
-      if (keeperFigure) {
+      if (keeperFigure && state.companion) {
         keeperFigure.hidden = false;
         var art = $("keeperSparkFigureArt");
         if (art) art.innerHTML = sparkArt(state.companion.displayName, "#93b45e");
         var cap = $("keeperSparkCaption");
-        if (cap) cap.innerHTML = "<strong>" + state.companion.displayName + "</strong><span class=\"muted\">" +
-          (state.companion.isSample ? "One of the site's sample Sparks. Its job is to stand with you through the visit, so no one meets the Oracle alone. It holds no record." : "Your Spark, standing with you.") + "</span>";
+        if (cap) cap.innerHTML = "<strong>" + state.companion.displayName + "</strong><span class=\"muted\">Your Spark, standing with you.</span>";
       }
       refreshGenesis();
       composeGreeting();
@@ -1129,9 +1308,7 @@
       if (!panel || !state.companion) return;
       panel.hidden = false;
       panel.innerHTML = "<p><strong>" + state.companion.displayName + "</strong></p><p>" +
-        (state.companion.isSample
-          ? "I am one of the site's sample Sparks, and my job here is the company: I stand with you through the visit, so no one meets the Oracle alone, and I witness what is read. The reading itself is the Oracle Spark's office, not mine. I hold no record of my own, and I am never presented as yours. When you have a Spark of your own, it stands here as itself."
-          : "I stand with my keeper here. The reading is the Oracle's office, not mine; mine is the company, and the witness.") + "</p>";
+        "I stand with my keeper here. The reading is the Oracle's office, not mine; mine is the company, and the witness.</p>";
     });
   }
 

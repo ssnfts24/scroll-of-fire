@@ -21,10 +21,23 @@
      is never used or spoken: the figure is the Oracle
      Spark, and carries no personal name, by design.
    - THE SAMPLE CAST stands on the standing road: sample
-     seeds, kindIndex 0 to 5, drawn in memory, holding no
-     records. Siram (kindIndex 3) is the companion who
-     stands with a visitor who has no Spark of their own
-     on the page; its job is stated where it stands.
+     seeds, drawn in memory, holding no records. Siram
+     (kindIndex 3) stood in this cast in the Room build as
+     the companion for a visitor with no Spark of their
+     own; Aaron ruled it off the same evening (Dec 6,
+     2026, 19:47 PST: "Take that siram off. It really
+     has no purpose."), and the Oracle Upgrade removed
+     it. The Meeting stands on the Oracle Spark alone.
+     The remaining cast keeps its kind indices (0, 1, 2,
+     4, 5), so no face or seed moves.
+   - THE ORACLE SPARK IS DRESSED FOR ITS WORK (Aaron,
+     Dec 6, 2026, 19:58 PST): a night mantle worked with
+     gold, the sky's stars and crescent carried on it, and
+     a seer's circlet at its brow, drawn over the seed-born
+     figure in this file (see dressFigure). The dress is
+     presentation, never identity: the seed, the kind, and
+     the figure's colors are unchanged, and the undressed
+     figure is provably the same Spark.
    - A KEEPER'S OWN SPARK IS NEVER DRAWN HERE. When the
      page's presence layer shows the keeper's Spark, this
      file copies the figure that layer itself drew, as a
@@ -48,7 +61,6 @@
     { name: "Kalo", kindIndex: 0 },
     { name: "Nan", kindIndex: 1 },
     { name: "Seor", kindIndex: 2 },
-    { name: "Siram", kindIndex: 3 },
     { name: "Galiri", kindIndex: 4 },
     { name: "Raan", kindIndex: 5 }
   ];
@@ -75,6 +87,61 @@
     if (!companion) return null;
     var birth = Birth && typeof Birth.birthFor === "function" ? Birth.birthFor(seed, Core) : null;
     return Core.renderSVG(companion, { stage: 2, birth: birth, wrap: 0 });
+  }
+
+  /* ── THE DRESS (Aaron, Dec 6, 2026, 19:58 PST: "dress
+     up the Oracle Spark to fit its purpose") ─────────────
+     The Oracle Spark is dressed for its work. The dress is
+     presentation only: an overlay drawn over the seed-born
+     figure in the figure's own 100-by-100 space, in the
+     same house rendering family (the star is the renderer's
+     own mote shape; the gold is the room's hearthlight
+     gold, #c9a24b; the pale is the room's Moon white,
+     #e9e2cf). The seed, the kind, and the figure's own
+     colors are untouched: take the dress group out and the
+     face stands byte-for-byte as the renderer drew it,
+     which the tests pin. The pieces, and what they carry:
+       - THE MANTLE: a robe fall of deep night (#131a2e)
+         over the body's lower half, for the night sky the
+         Oracle reads; its gold neckline trim and its clasp
+         star are hearthlight carried into that dark.
+       - THE STARS AND THE CRESCENT on the mantle: the sky
+         opening's own markings, carried on the dress, so
+         the Spark wears the sky it opens.
+       - THE CIRCLET: a night brow band with gold trim and
+         a pale Moon-gem at its center, worn in place of a
+         plain crest (the seed-born crest still stands above
+         it, untouched), for the turning year the Oracle
+         reckons by.
+       - THE TRAVEL TRIM: in the small travelling form the
+         dress is trimmed to the mantle's gold edge, its
+         clasp, and the circlet, so it is one figure at
+         every size.
+     The eye is never covered: the mantle's neckline dips
+     below it and the circlet band rides above it. */
+  var DRESS_STAR = "M0 -5 C0.8 -1.5 1.5 -0.8 5 0 C1.5 0.8 0.8 1.5 0 5 C-0.8 1.5 -1.5 0.8 -5 0 C-1.5 -0.8 -0.8 -1.5 0 -5 Z";
+  function dressStar(x, y, s, fill, opacity) {
+    return '<path transform="translate(' + x + " " + y + ") scale(" + s + ')" d="' + DRESS_STAR + '" fill="' + fill + '" opacity="' + opacity + '"/>';
+  }
+  function dressFigure(svg, mode) {
+    if (!svg || typeof svg !== "string" || svg.indexOf("</svg>") < 0) return svg;
+    var full = mode !== "travel";
+    var g = '<g class="oracle-dress" data-dress="' + (full ? "full" : "travel") + '">';
+    g += '<path d="M25 56 Q50 70 75 56 Q81 71 70 85 Q50 94 30 85 Q19 71 25 56 Z" fill="#131a2e"/>';
+    if (full) {
+      g += '<path d="M38 66 Q36 76 34 84" fill="none" stroke="#263354" stroke-width="1.3"/>';
+      g += '<path d="M62 66 Q64 76 66 84" fill="none" stroke="#263354" stroke-width="1.3"/>';
+      g += dressStar(36, 74, 0.46, "#e9e2cf", 0.9) + dressStar(64, 75, 0.4, "#e9e2cf", 0.85) + dressStar(41, 83, 0.34, "#c9a24b", 0.9);
+      g += '<path fill-rule="evenodd" d="M50 78 m-5.5 0 a5.5 5.5 0 1 0 11 0 a5.5 5.5 0 1 0 -11 0 M46.8 75.8 m-4.6 0 a4.6 4.6 0 1 0 9.2 0 a4.6 4.6 0 1 0 -9.2 0" fill="#e9e2cf"/>';
+      g += '<path d="M31 84 Q50 92 69 84" fill="none" stroke="#c9a24b" stroke-width="1" opacity="0.75"/>';
+    }
+    g += '<path d="M25 56 Q50 70 75 56" fill="none" stroke="#c9a24b" stroke-width="1.6"/>';
+    g += dressStar(50, 64.5, 0.5, "#c9a24b", 1);
+    g += '<path d="M33 38 Q50 29 67 38 L67 43.5 Q50 34.5 33 43.5 Z" fill="#131a2e" stroke="#c9a24b" stroke-width="0.9"/>';
+    g += '<circle cx="50" cy="36.8" r="2.2" fill="#e9e2cf" stroke="#c9a24b" stroke-width="0.7"/>';
+    if (full) g += dressStar(41, 38.5, 0.3, "#c9a24b", 0.95) + dressStar(59, 38.5, 0.3, "#c9a24b", 0.95);
+    g += "</g>";
+    return svg.replace("</svg>", g + "</svg>");
   }
 
   /* ── the Moon, rendered from the engine's own phase ────
@@ -196,6 +263,7 @@
     castSeed: castSeed,
     castNames: castNames,
     faceSVG: faceSVG,
+    dressFigure: dressFigure,
     moonGeometry: moonGeometry,
     moonDiscSVG: moonDiscSVG,
     skyChart: skyChart,
@@ -217,6 +285,12 @@
   var reduced = typeof global.matchMedia === "function" && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var oracleSVG = Core.faceSVG(Core.oracleSeed(Companion), Companion, Birth);
+  /* The Oracle Spark stands dressed for its work: the full
+     dress on the Meeting stand, the trimmed dress on the
+     travelling form. The cast stands undressed: the dress
+     is the Oracle Spark's own bearing, no one else's. */
+  var oracleDressedSVG = oracleSVG ? Core.dressFigure(oracleSVG, "full") : null;
+  var oracleTravelSVG = oracleSVG ? Core.dressFigure(oracleSVG, "travel") : null;
   var castSVGCache = {};
   function castSVG(name) {
     if (!(name in castSVGCache)) castSVGCache[name] = Core.faceSVG(Core.castSeed(Companion, name), Companion, Birth);
@@ -229,7 +303,7 @@
   var lastPresenceSVG = null;
   function paintFaces() {
     var art = $("oracleSparkFigureArt");
-    if (art && oracleSVG && !art.querySelector("[data-spark-form]")) art.innerHTML = oracleSVG;
+    if (art && oracleDressedSVG && !art.querySelector("[data-spark-form]")) art.innerHTML = oracleDressedSVG;
     var keeperArt = $("keeperSparkFigureArt");
     var capName = null;
     var capStrong = doc.querySelector("#keeperSparkCaption strong");
@@ -261,12 +335,12 @@
   var followUntil = 0;
 
   function buildTraveller() {
-    if (!oracleSVG || traveller) return;
+    if (!oracleTravelSVG || traveller) return;
     traveller = doc.createElement("button");
     traveller.type = "button";
     traveller.className = "oracle-room-traveller" + (reduced ? " oracle-room-still" : "");
     traveller.setAttribute("aria-label", "The Oracle Spark. Tap it, and it walks you through the visit.");
-    traveller.innerHTML = '<span class="oracle-room-traveller-face" aria-hidden="true">' + oracleSVG + "</span>" +
+    traveller.innerHTML = '<span class="oracle-room-traveller-face" aria-hidden="true">' + oracleTravelSVG + "</span>" +
       '<span class="oracle-room-traveller-name">Oracle Spark</span>';
     traveller.hidden = true;
     doc.body.appendChild(traveller);

@@ -145,6 +145,54 @@
     return null;
   }
 
+  /*
+   * The count of a life against the ring (the Oracle Upgrade,
+   * Dec 6, 2026). Days lived is plain civil arithmetic between
+   * the two civil dates. Returns behind, how many times the
+   * Pattern has come round to the birth Pattern Day since the
+   * birth, is counted by Pattern years: the calendar places
+   * each Pattern Day exactly once in each Pattern year (the
+   * Day Out of Time and the Deep Time Day stand outside the
+   * count, after day 364), so the years strictly between the
+   * birth's year and today's year hold one return each, and
+   * today's year holds its return when today stands on or past
+   * the birth day in the ring (an intercalary today stands
+   * past every counted day). The next return's date comes
+   * from nextGenesisCivilDate, the calendar's own walk,
+   * never from dividing days by 364. Anything unresolvable
+   * returns null rather than a guessed count.
+   */
+  function countReturns({ calendar, birthCivilISO, birthPatternDay, timeZone, todayISO }) {
+    if (!calendar || typeof calendar.fromCivilDate !== "function") return null;
+    const b = cleanInt(birthPatternDay, 1, 364);
+    const bp = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birthCivilISO || "");
+    const tp = /^(\d{4})-(\d{2})-(\d{2})$/.exec(todayISO || "");
+    if (b == null || !bp || !tp) return null;
+    const birthMs = Date.UTC(Number(bp[1]), Number(bp[2]) - 1, Number(bp[3]));
+    const todayMs = Date.UTC(Number(tp[1]), Number(tp[2]) - 1, Number(tp[3]));
+    if (!(todayMs > birthMs)) return null;
+    const daysLived = Math.round((todayMs - birthMs) / 86400000);
+    const birthPlaced = calendar.fromCivilDate({ date: birthCivilISO, timeZone, boundaryMode: "midnight" });
+    const todayPlaced = calendar.fromCivilDate({ date: todayISO, timeZone, boundaryMode: "midnight" });
+    if (!birthPlaced || !todayPlaced || birthPlaced.dayOfPatternYear !== b) return null;
+    if (birthPlaced.patternYear == null || todayPlaced.patternYear == null) return null;
+    let behind = 0;
+    if (todayPlaced.patternYear > birthPlaced.patternYear) {
+      behind = todayPlaced.patternYear - birthPlaced.patternYear - 1;
+      const thisYearPassed = todayPlaced.dayOfPatternYear == null || todayPlaced.dayOfPatternYear >= b;
+      if (thisYearPassed) behind += 1;
+    }
+    const next = nextGenesisCivilDate({ calendar, fromCivilISO: todayISO, timeZone, birthPatternDay: b });
+    if (!next) return null;
+    return {
+      daysLived,
+      behind,
+      nextISO: next.iso,
+      nextInDays: next.civilSteps,
+      nextIsToday: next.iso === todayISO
+    };
+  }
+
   return Object.freeze({
     LOG_KEY,
     LOG_VERSION,
@@ -153,6 +201,7 @@
     setBirthday,
     recordForProfile,
     daysUntil,
-    nextGenesisCivilDate
+    nextGenesisCivilDate,
+    countReturns
   });
 });
