@@ -312,10 +312,13 @@ test(
     assert.match(todayModule, /SOFTemporalCursor/);
     assert.match(todayModule, /cursor\.resolvePosition/);
 
-    // The 13 Moons page loads the cursor controller alongside the
-    // canonical calendar.
+    // The 13 Moons page loads the canonical calendar and reads
+    // today from it directly. Until the Dec 6, 2026 redo it also
+    // loaded the cursor controller for its day-travel surface; the
+    // teaching page has no travel surface, so no cursor stands
+    // here — the one authority is read, not driven.
     const moonsPage = read("docs/moons.html");
-    assert.match(moonsPage, /temporal-cursor-controller\.js/);
+    assert.doesNotMatch(moonsPage, /temporal-cursor-controller\.js/);
     assert.match(moonsPage, /pattern-calendar\.js/);
 
     // The homepage's Sphere instrument loads the cursor and drives

@@ -8,7 +8,7 @@
  *   1. Find today — the Moon, the day of the Moon, and the Pattern
  *      Day, read at runtime from the ONE temporal authority
  *      (PatternCalendar.fromCivilDate — the same computation the
- *      Sphere, the homepage telling, and Day Notes run). This
+ *      Sphere, the homepage telling, and the Witness Ledger run). This
  *      module keeps no clock of its own and hard-codes no dates:
  *      every number on the page comes out of the authority's
  *      summary for the visitor's own civil day.
@@ -21,9 +21,11 @@
  *      any one touch makes it witnessed (Aaron's ruling,
  *      Nov 23, 2026).
  *   4. Witness today — the visitor is walked to the real surface
- *      where that happens: Day Notes on the 13 Moons page, which
- *      opens on today and writes a real note into the visitor's
- *      own Life Atlas. This practice fakes no record of its own:
+ *      where that happens: the Witness Ledger, which takes a line
+ *      for today into the visitor's own keeping on this device.
+ *      (Until Dec 6, 2026 this door led to Day Notes on the 13 Moons
+ *      page; the 13 Moons redo retired that panel, and the Ledger is
+ *      the site's standing witness book.) This practice fakes no record of its own:
  *      the only thing it stores is the visitor's place in these
  *      steps, in localStorage on this device, so the Spark can
  *      say "I kept your place" and resume. No day record, no
@@ -66,7 +68,7 @@
     ]);
 
     const SPHERE_HREF = "living-time-sphere.html";
-    const DAY_NOTES_HREF = "moons.html#day-notes";
+    const LEDGER_HREF = "ledger.html";
 
     /* ------------------------- state -------------------------- */
 
@@ -179,7 +181,7 @@
         case "holds":
           return "A day holds more than its numbers. It holds its name, its moon's practice, and whatever you put on it. And a day is witnessed by any one touch: open it, add to it, or close it with me. One touch is enough.";
         case "witness":
-          return "One touch, then, to finish. Day Notes on the 13 Moons page opens on today. Add one line — anything true — and today is witnessed, in your own record, on your own device.";
+          return "One touch, then, to finish. The Witness Ledger takes a line for today. Add one line — anything true — and today is witnessed, in your own record, on your own device.";
         case "done":
           return "That is the whole road: find the day, see it, know what it holds, and touch it. Come back any day — every day has an address, and now you can read it.";
         default:
@@ -409,7 +411,7 @@
         if (step.id === "witness") {
           bodyEl.appendChild(
             paragraph(
-              "Day Notes opens on today, on the 13 Moons page. Write one line — what happened, what you noticed, what tomorrow asks. That line is a real record in your own Life Atlas, on this device only, and the touch witnesses the day."
+              "The Witness Ledger is the site's own book for the day. Write one line — what happened, what you noticed, what tomorrow asks. That line is a real record in your own keeping, on this device only, and the touch witnesses the day."
             )
           );
           bodyEl.appendChild(
@@ -418,7 +420,7 @@
               "ryod-note"
             )
           );
-          const notesDoor = door("Open Day Notes — add one line to today →", DAY_NOTES_HREF);
+          const notesDoor = door("Open the Witness Ledger — add one line to today →", LEDGER_HREF);
           notesDoor.addEventListener("click", () => {
             state = saveState(storage, { step: 3, done: true });
           });
@@ -451,7 +453,7 @@
         );
         setActions([
           door("Open the Sphere →", SPHERE_HREF),
-          door("Open Day Notes →", DAY_NOTES_HREF)
+          door("Open the Witness Ledger →", LEDGER_HREF)
         ]);
       }
 
@@ -471,7 +473,7 @@
       STORAGE_KEY,
       STEPS,
       SPHERE_HREF,
-      DAY_NOTES_HREF,
+      LEDGER_HREF,
       blankState,
       cleanState,
       loadState,

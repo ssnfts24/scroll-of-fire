@@ -143,7 +143,7 @@ test(
 );
 
 test(
-  "13 Moons remains one ambient Sphere",
+  "13 Moons carries no ambient Sphere (retired by the Dec 6, 2026 redo)",
   () => {
     const matches =
       MOONS.match(
@@ -153,7 +153,7 @@ test(
 
     assert.equal(
       matches.length,
-      1
+      0
     );
   }
 );

@@ -102,10 +102,19 @@ test("downloads opens with a top shelf and folds the archive behind one door", (
   assert.ok(html.includes("63fffe8f8889194504794789c8d55e73c9c843734d321ba4bd9dce4f79191dcd"), "the app's true seal is on the shelf");
 });
 
-test("moons names its one flow: read, write, seal", () => {
+test("moons names its one flow: stand in today, walk the year, go on (Dec 6, 2026 redo)", () => {
+  /* The old app-page named a read/write/seal flow strip for its
+     record machinery. The redo retired the record layer; the page's
+     one flow now is the visitor's own: the today band first, the
+     wheel, the thirteen Moons, and the doors onward. */
   const html = read("moons.html");
-  assert.ok(html.includes('id="moons-flow-title"'), "the flow strip stands");
-  assert.ok(html.includes('href="#flowPanel"'), "the strip doors to the seal");
+  const band = html.indexOf('class="today-band"');
+  const wheel = html.indexOf('id="wheel"');
+  const firstMoon = html.indexOf('id="moon-1"');
+  const doors = html.indexOf('class="doors-room"');
+  assert.ok(band > -1 && wheel > band && firstMoon > wheel && doors > firstMoon,
+    "the flow stands in order: today, the wheel, the Moons, the doors");
+  assert.ok(!html.includes('id="moons-flow-title"'), "the retired flow strip does not stand");
 });
 
 test("the white paper names its sources and method", () => {
