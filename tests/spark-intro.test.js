@@ -158,6 +158,25 @@ test("the Tour and Ask doors stand in one dock, clear of the words (Aaron, Nov 2
     "the Ask door no longer floats on its own");
 });
 
+test("the dock carries no black space, and dissipates whole while the Spark works (Aaron, Dec 6, 2026)", () => {
+  const dockBlock = introCss.match(/\n\.spark-launcher-dock\s*\{([^}]*)\}/);
+  assert.ok(dockBlock, "the dock's own rule stands");
+  assert.match(dockBlock[1], /background: transparent/,
+    "the dock's ground is transparent — no black space under the buttons");
+  assert.ok(!dockBlock[1].includes("rgba(5, 8, 16, 0.97)"),
+    "the opaque tray background is gone");
+  assert.ok(!/box-shadow/.test(dockBlock[1]),
+    "the tray's shadow is gone with it");
+  assert.match(dockBlock[1], /transition: opacity 0\.25s ease/,
+    "the dock fades quietly as it dissipates and returns");
+  assert.match(introCss, /body\.spark-roam-open \.spark-launcher-dock/,
+    "the roam-open hide rule names the dock itself, so nothing of the seat stands while the Spark works");
+  assert.match(introCss, /body\.spark-roam-open \.spark-launcher-dock\s*\{\s*opacity: 0/,
+    "the hidden dock is faded out, not merely invisible");
+  assert.match(introCss, /prefers-reduced-motion: reduce\)\s*\{[\s\S]{0,400}?\.spark-launcher-dock\s*\{\s*transition: none/,
+    "under reduced motion the dock's hide and return are instant");
+});
+
 test("page tours point at the room itself: targets scroll into view and wear the ring of light", () => {
   assert.match(intro, /scrollIntoView/);
   assert.match(intro, /spark-tour-spot/);
