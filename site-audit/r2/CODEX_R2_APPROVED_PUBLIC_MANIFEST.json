@@ -929,7 +929,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "4bf4ae293ba20fb553bd0afe02aa05054bc576f7cd298d1b4db921ce523087c9",
+      "sha256": "b5d4420c79b871075e8ed29019cda64e21ae065a815b0af3b53487765f3373e4",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -13325,7 +13325,7 @@
     },
     {
       "path": "docs/spatt/about.html",
-      "sha256": "60d57748373e33d483eb62d23d74922b49d5d223060133cb695455800e63cf95",
+      "sha256": "cc1aa5183d22b6d32f74ebf134eb676456cf67d60eb0b217a90cf80ffb09af06",
       "publicUrl": "https://codexofreality.org/spatt/about.html",
       "status": "operational"
     },
