@@ -265,7 +265,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ad8b51c819fa",
+      "content_version": "sha256:6290259e9276",
       "maintenance_status": "active"
     },
     {
@@ -542,7 +542,7 @@
       "id": "circle",
       "path": "circle.html",
       "title": "Circle Sync — Scroll of Fire",
-      "description": "Circle protocol: shared cadence, staggered entry, and a single closing seal. Tracks local Ξ impressions—ethics-first.",
+      "description": "Circle Sync, the Covenant Circle protocol: a shared cadence, staggered entry, and one closing seal, with each person's impressions kept on their own device. Ethics first.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/circle.html",
@@ -576,7 +576,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:72e6f90811dd",
+      "content_version": "sha256:54e7db8977b5",
       "maintenance_status": "active"
     },
     {
@@ -947,7 +947,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5fa41d399b33",
+      "content_version": "sha256:7409f4080cc5",
       "maintenance_status": "active"
     },
     {
@@ -1491,7 +1491,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1a7468ce3d6a",
+      "content_version": "sha256:48767f6f5e73",
       "maintenance_status": "active"
     },
     {
@@ -1823,7 +1823,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b52459e3092f",
+      "content_version": "sha256:6daabaac94e5",
       "maintenance_status": "active"
     },
     {
@@ -1871,7 +1871,7 @@
       "id": "micro",
       "path": "micro.html",
       "title": "⏳ 90-Second Micro-Run · Scroll of Fire",
-      "description": "A compact 90-second loop that paces Eq.Ω with breath, then logs one undeniable witness to your Ledger.",
+      "description": "A compact 90-second loop: breath, one intention, one witness, logged to your Ledger.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/micro.html",
@@ -1905,7 +1905,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dffb9b328bf2",
+      "content_version": "sha256:4d147f4fddbd",
       "maintenance_status": "active"
     },
     {
@@ -1975,7 +1975,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:085aee75e32e",
+      "content_version": "sha256:2faba10a4865",
       "maintenance_status": "active"
     },
     {
@@ -11260,7 +11260,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:25ff4bd42259",
+      "content_version": "sha256:97b4817a6839",
       "maintenance_status": "active"
     },
     {

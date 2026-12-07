@@ -287,7 +287,7 @@
     {
       "id": "circle",
       "title": "Circle Sync — Scroll of Fire",
-      "description": "Circle protocol: shared cadence, staggered entry, and a single closing seal. Tracks local Ξ impressions—ethics-first.",
+      "description": "Circle Sync, the Covenant Circle protocol: a shared cadence, staggered entry, and one closing seal, with each person's impressions kept on their own device. Ethics first.",
       "category": "Community",
       "area": "artifacts",
       "relatedProjects": [
@@ -14274,7 +14274,7 @@
     {
       "id": "micro",
       "title": "⏳ 90-Second Micro-Run · Scroll of Fire",
-      "description": "A compact 90-second loop that paces Eq.Ω with breath, then logs one undeniable witness to your Ledger.",
+      "description": "A compact 90-second loop: breath, one intention, one witness, logged to your Ledger.",
       "category": "Practice tools",
       "area": "systems",
       "relatedProjects": [
