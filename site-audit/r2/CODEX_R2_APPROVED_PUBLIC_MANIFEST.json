@@ -389,7 +389,7 @@
     },
     {
       "path": "docs/assets/css/oracle-room.css",
-      "sha256": "52719ab13f48fd2aed505edf8c66f3774bdc0574705ecff1e690fa6b4e836ff6",
+      "sha256": "60879646345035f3824c6f368f5fd671d56925c102bdf5651d9c3d1883b866bd",
       "publicUrl": "https://codexofreality.org/assets/css/oracle-room.css",
       "status": "operational"
     },
@@ -923,7 +923,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "bf247b7aea4744919ab105bedb5f429b690da100d7592b9185a5210edbabbb9f",
+      "sha256": "347f9fde16d0c390cc0b1edc0632519c8b14e2756dec38018b19b16e616142dc",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3941,7 +3941,7 @@
     },
     {
       "path": "docs/assets/js/oracle/oracle-room.js",
-      "sha256": "e445c732b3802d69de3fa7bba6d5debdc51c4372d6e570e92684b541ec75936f",
+      "sha256": "1a33b8e632b130119ee08967c7606d1da73be8a7bfbac8b73a080da5e9ccc7e1",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-room.js",
       "status": "operational"
     },
@@ -6419,7 +6419,7 @@
     },
     {
       "path": "docs/genesis-oracle.html",
-      "sha256": "9a4a45a79182ea99cb122351ec72f67bb87ac2b9884a1cc3574f96574a32e432",
+      "sha256": "e55e4672ca607f0f5cf0494835c3b9c4fd03ee8bc4962f8f96da4477ee355a38",
       "publicUrl": "https://codexofreality.org/genesis-oracle.html",
       "status": "operational"
     },

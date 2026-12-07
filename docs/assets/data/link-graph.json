@@ -9,7 +9,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -69,7 +69,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -118,7 +118,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -178,7 +178,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -407,15 +407,10 @@
      "path": "living-time-sphere.html",
      "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
-    },
-    {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
     }
    ],
    "outTotal": 1,
-   "inTotal": 5
+   "inTotal": 4
   },
   "app.html": {
    "title": "Downloads · the App and the Game · Codex of Reality",
@@ -809,7 +804,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -825,18 +820,13 @@
      "area": "codex"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "search.html",
      "title": "Search",
      "area": "archive"
     }
    ],
    "outTotal": 3,
-   "inTotal": 4
+   "inTotal": 3
   },
   "codex-white-paper.html": {
    "title": "The Codex of Reality and the Living Sphere · A White Paper",
@@ -949,7 +939,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1044,7 +1034,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1259,7 +1249,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -1285,18 +1275,13 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "13-moon-whitepaper.html",
      "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
     }
    ],
    "outTotal": 3,
-   "inTotal": 6
+   "inTotal": 5
   },
   "ethics.html": {
    "title": "Ethics & Coherence Law",
@@ -1384,7 +1369,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1520,18 +1505,13 @@
      "area": "systems"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
     }
    ],
    "outTotal": 4,
-   "inTotal": 7
+   "inTotal": 6
   },
   "genesis-5-timeline.html": {
    "title": "Walking the Long Line · Genesis 5",
@@ -1554,7 +1534,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1640,13 +1620,18 @@
      "area": "systems"
     },
     {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "theory.html",
      "title": "Theory Hub · Codex of Reality",
      "area": "evidence"
     }
    ],
    "outTotal": 2,
-   "inTotal": 8
+   "inTotal": 9
   },
   "glossary.html": {
    "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
@@ -1674,7 +1659,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -2057,7 +2042,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -2398,18 +2383,18 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "hub.html",
+     "title": "Systems Hub",
      "area": "systems"
     }
    ],
    "outTotal": 1,
-   "inTotal": 21
+   "inTotal": 20
   },
   "living-time-sphere.html": {
    "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
@@ -2417,7 +2402,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -2498,11 +2483,6 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "13-moon-whitepaper.html",
      "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
@@ -2510,6 +2490,11 @@
     {
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
+     "area": "living-time"
+    },
+    {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -2642,13 +2627,18 @@
    "inTotal": 4
   },
   "moons.html": {
-   "title": "Remnant 13 Moons · Living Calendar",
+   "title": "The 13 Moons · The Pattern Calendar",
    "area": "living-time",
    "out": [
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     },
     {
      "path": "read-your-own-day.html",
@@ -2656,44 +2646,14 @@
      "area": "living-time"
     },
     {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "codex-guide.html",
-     "title": "The Guide · Ask the Record",
-     "area": "archive"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
-    },
-    {
-     "path": "systems/frequencies.html",
-     "title": "Frequency Governance",
-     "area": "systems"
-    },
-    {
-     "path": "alignment-ledger.html",
-     "title": "Alignment Ledger · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
+     "path": "genesis-oracle.html",
+     "title": "The Genesis Oracle · Seal of Becoming",
+     "area": "scroll-scripture"
     },
     {
      "path": "provenance.html",
      "title": "Where Every Number Comes From",
      "area": "evidence"
-    },
-    {
-     "path": "equinox-passage.html",
-     "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "garden.html",
-     "title": "The Pattern Garden · the Garden · Remnant Lab",
-     "area": "systems"
     }
    ],
    "in": [
@@ -2768,7 +2728,7 @@
      "area": "living-time"
     }
    ],
-   "outTotal": 10,
+   "outTotal": 5,
    "inTotal": 19
   },
   "offline.html": {
@@ -2777,7 +2737,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -2831,7 +2791,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3037,7 +2997,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3059,8 +3019,13 @@
      "area": "living-time"
     },
     {
+     "path": "ledger.html",
+     "title": "Witness Ledger",
+     "area": "living-time"
+    },
+    {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3072,11 +3037,6 @@
      "path": "teach.html",
      "title": "Manifest · Remnant Visual Exercise",
      "area": "systems"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
     }
    ],
    "in": [
@@ -3097,7 +3057,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -18163,6 +18123,11 @@
      "area": "artifacts"
     },
     {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
@@ -18179,7 +18144,7 @@
     }
    ],
    "outTotal": 7,
-   "inTotal": 12
+   "inTotal": 13
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -18425,11 +18390,6 @@
      "area": "systems"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
      "area": "living-time"
@@ -18446,7 +18406,7 @@
     }
    ],
    "outTotal": 0,
-   "inTotal": 11
+   "inTotal": 10
   },
   "systems/mind-renewal.html": {
    "title": "Mind-Renewal Protocol",
@@ -18551,7 +18511,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -18637,11 +18597,6 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
@@ -18663,7 +18618,7 @@
     }
    ],
    "outTotal": 10,
-   "inTotal": 13
+   "inTotal": 12
   },
   "theory.html": {
    "title": "Theory Hub · Codex of Reality",

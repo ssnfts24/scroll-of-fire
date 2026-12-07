@@ -732,15 +732,18 @@ test("frequency-governance.js calls CodexMemory.recordFrequency on loadPath", ()
   assert.ok(recordIdx > loadPathIdx, "loadPath should call recordFrequency after its definition");
 });
 
-test("moons.html loads codex-memory.js", () => {
+test("moons.html keeps no memory store (the Dec 6, 2026 redo)", () => {
+  /* The old app-page carried the codex-memory continuity card. The
+     redo retired it whole: the teaching page's only record is the
+     calendar's own reading of today, and it keeps no store. */
   const html = read("docs/moons.html");
-  assert.ok(html.includes("codex-memory.js"), "codex-memory.js not loaded in moons.html");
+  assert.ok(!html.includes("codex-memory.js"), "codex-memory.js is not loaded in moons.html");
 });
 
-test("moons.html has memory continuity card", () => {
+test("moons.html has no memory continuity card (the Dec 6, 2026 redo)", () => {
   const html = read("docs/moons.html");
-  assert.ok(html.includes("moonsMemoryCard"), "moons memory card missing");
-  assert.ok(html.includes("codexmemorychange"), "moons memory card should listen for codexmemorychange");
+  assert.ok(!html.includes("moonsMemoryCard"), "the retired memory card does not stand");
+  assert.ok(!html.includes("codexmemorychange"), "no memory listener stands on the page");
 });
 
 /* ------------------------------------------------------------------ */

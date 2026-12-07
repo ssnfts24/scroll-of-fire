@@ -147,25 +147,24 @@ test("every day of the counted year gets a telling, in order", () => {
   assert.equal(intercalary, 1); // the Day Out of Time closes the 365-day window
 });
 
-test("moons page carries the telling panel, module, and plain static fallback", () => {
+test("moons page carries the today band, the redo layer, and a plain static fallback", () => {
+  /* The Dec 6, 2026 redo retired the Day Telling panel with the rest
+     of the old app-page. The telling's job — where today stands, in
+     plain words — is carried now by the today band, read live from
+     PatternCalendar by moons-redo.js. The engine fixtures above stand
+     untouched: the calendar math never moved. */
   const html = read("docs/moons.html");
-  assert.match(html, /id="dayTellingPanel"/);
-  assert.match(html, /assets\/js\/day-telling\.js/);
-  // The static fallback is date-neutral: a sealed day (the panel once
-  // carried 2026-11-18, Moon 8 Day 20, Pattern Day 216) is false on
-  // every other day. The generated telling above pins the real math.
-  const panel = html.slice(html.indexOf('id="dayTellingPanel"'), html.indexOf("manifest-today"));
-  assert.match(panel, /Today in the Pattern calendar/);
-  assert.ok(!/November 18, 2026/.test(panel), "no sealed civil date in the static fallback");
-  assert.ok(!/Day 20 of the Deep Mirror moon/.test(panel), "no sealed coordinate in the static fallback");
-  assert.ok(!/Pattern Day 216/.test(panel), "no sealed Pattern Day in the static fallback");
-  assert.match(html, /The Codex's reading/);
+  assert.match(html, /class="today-band"/);
+  assert.match(html, /assets\/js\/moons-redo\.js/);
+  assert.match(html, /assets\/js\/calendar\/pattern-calendar\.js/);
+  // The static fallback is date-neutral: no sealed day stands in it.
+  const band = html.slice(html.indexOf('class="today-band"'), html.indexOf('id="wheel"'));
+  assert.match(band, /Today stands inside the count/);
+  assert.ok(!/December 6, 2026/.test(band), "no sealed civil date in the static fallback");
+  assert.ok(!/Return Path/.test(band), "no sealed Moon in the static fallback");
+  assert.ok(!/Pattern Day 234/.test(band), "no sealed Pattern Day in the static fallback");
 
-  const moonsJs = read("docs/assets/js/moons.js");
-  assert.match(moonsJs, /renderDayTelling\(context\)/);
-  assert.match(moonsJs, /globalThis\.DayTelling/);
-  assert.match(moonsJs, /CALENDAR\.fromCivilDate/);
-
-  const css = read("docs/assets/css/moons-interface.css");
-  assert.match(css, /\.day-telling/);
+  const redoJs = read("docs/assets/js/moons-redo.js");
+  assert.match(redoJs, /PatternCalendar/);
+  assert.match(redoJs, /fromCivilDate/);
 });
