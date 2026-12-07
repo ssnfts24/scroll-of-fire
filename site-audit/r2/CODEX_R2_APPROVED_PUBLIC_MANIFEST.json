@@ -905,7 +905,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "dec9416e41944a871bedd1774f799a64bf5a8db30742843cd6c897ac171119db",
+      "sha256": "15b14ae423f63eb4e92631c798abb8d04d072b882d49849e5fda93134135386e",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -929,7 +929,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "07a5f85ac66e7165a8afd38617c55e03a12252762b5b37ffca8f0bf81dbf2af2",
+      "sha256": "4bf4ae293ba20fb553bd0afe02aa05054bc576f7cd298d1b4db921ce523087c9",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -6557,13 +6557,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "8da380a7dae30cc5ce02e978eb7edfba3fd0f4e9c06cae711c13d06a09abe2c2",
+      "sha256": "8599b0b41a849d482b6df37fb926c75b38e31b2da84ca1d3fdcda8b252d12956",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "bcfb086c135d1a80f2811aa800163e2c06623bc448012b1835468c04ed471a47",
+      "sha256": "c724c13bcb7655c2cfe0d03bebb670ae7b77b50e23ec9d3bb6bdb26880d36320",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6725,7 +6725,7 @@
     },
     {
       "path": "docs/everything.html",
-      "sha256": "c7303d3c4f56ed7692b191899156a575907a5113630257adbf18fce4c80483c6",
+      "sha256": "3363379797498e7979ca64ed413d2a77282ce550b2993a8a2bdc41fe32cc4132",
       "publicUrl": "https://codexofreality.org/everything.html",
       "status": "operational"
     },
@@ -6785,7 +6785,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "9d93dc5a19d1a4fd5712d5999a637397b826b3a539a57ba970c3ea3af04929df",
+      "sha256": "3811f379664e6ec321bd3ee8f1147b576305ed80603fbc9d63c57b80ba533ac5",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
