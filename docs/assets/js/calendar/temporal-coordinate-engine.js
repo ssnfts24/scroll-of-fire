@@ -387,9 +387,11 @@
      * outside the count. When PatternCalendar is present and the
      * anchor is the canonical epoch, the decomposition (counted
      * day, Day Out of Time, Deep Time Day, true cycle length) is
-     * taken from it whole. The fixed-365 path remains only as a
-     * fallback for contexts that load this engine without the
-     * calendar.
+     * taken from it whole. The fallback below remains for
+     * contexts that load this engine without the calendar; since
+     * Dec 6, 2026 it decomposes by the same window arithmetic
+     * (see the fallback branch), so the two paths cannot
+     * disagree about a leap cycle either.
      */
     const canonical =
       anchorConfig.year === DEFAULT_ANCHOR.year &&
@@ -419,17 +421,79 @@
         dayWithinCycle = 363 + (canonical.intercalaryIndex || 1);
       }
     } else {
-      yearIndex = Math.floor(offset / 365);
-      dayWithinCycle = positiveModulo(offset, 365);
-      patternDay =
-        dayWithinCycle < 364
-          ? dayWithinCycle + 1
-          : null;
-      isYearGate = dayWithinCycle === 364;
+      /*
+       * Leap-true fallback (Dec 6, 2026 — the seam's remaining
+       * form, closed). The old decomposition cut the offset into
+       * fixed 365-day cycles, so a cycle whose civil window
+       * holds a February 29 drifted: its Deep Time Day read as
+       * Pattern Day 1 of the next cycle, the true Pattern Day 1
+       * read as Pattern Day 2, and every later cycle boundary
+       * crept a day earlier still. PatternCalendar's arithmetic
+       * is windows, not fixed cycles: a window runs anchor
+       * anniversary to anchor anniversary (365 days, or 366
+       * when a February 29 falls inside), counted days are
+       * 1–364, the Day Out of Time stands outside after them,
+       * and in a 366-day window the Deep Time Day stands
+       * outside after that. Walk the true windows in either
+       * direction from the anchor, so this fallback agrees with
+       * the canonical reading on every day — counted or
+       * outside — even with no calendar loaded.
+       */
+      let remaining = offset;
+      let cycleStartYear = anchorConfig.year;
+
+      if (remaining >= 0) {
+        for (;;) {
+          const windowLength = daysBetween(
+            atLocalNoon(cycleStartYear, anchorConfig.month, anchorConfig.day),
+            atLocalNoon(cycleStartYear + 1, anchorConfig.month, anchorConfig.day)
+          );
+
+          if (remaining < windowLength) {
+            cycleLength = windowLength;
+            break;
+          }
+
+          remaining -= windowLength;
+          cycleStartYear += 1;
+        }
+      } else {
+        for (;;) {
+          const windowLength = daysBetween(
+            atLocalNoon(cycleStartYear - 1, anchorConfig.month, anchorConfig.day),
+            atLocalNoon(cycleStartYear, anchorConfig.month, anchorConfig.day)
+          );
+
+          if (remaining >= -windowLength) {
+            cycleLength = windowLength;
+            remaining += windowLength;
+            cycleStartYear -= 1;
+            break;
+          }
+
+          remaining += windowLength;
+          cycleStartYear -= 1;
+        }
+      }
+
+      yearIndex = cycleStartYear - anchorConfig.year;
+      dayWithinCycle = remaining;
+
+      if (dayWithinCycle < 364) {
+        patternDay = dayWithinCycle + 1;
+        isYearGate = false;
+      } else if (dayWithinCycle === 364) {
+        patternDay = null;
+        isYearGate = true;
+      } else {
+        patternDay = null;
+        isYearGate = false;
+        isDeepTimeDay = true;
+      }
     }
 
     const outsideLabel = isDeepTimeDay
-      ? (canonical?.moonName || 'Deep Time Day')
+      ? (canonical?.moonName || getPatternCalendarData()?.deepTimeDayName || 'Deep Time Day')
       : 'Year Gate';
 
     const moon =
