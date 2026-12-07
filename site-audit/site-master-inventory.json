@@ -19704,6 +19704,7 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
         "start.html",
@@ -19902,8 +19903,8 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

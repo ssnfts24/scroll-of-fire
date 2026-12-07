@@ -1764,6 +1764,26 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
   color:#dfe4ff;
 }
 .spatt-spotlight-points strong{ color:var(--gold, #f3c97a); }
+.spatt-spotlight-join{
+  margin:1.4rem auto 0;
+  text-align:center;
+}
+.spatt-spotlight-join-link{
+  display:inline-block;
+  padding:.62rem 1.5rem;
+  border:1px solid rgba(201,162,75,.75);
+  border-radius:999px;
+  background:rgba(5,8,22,.55);
+  color:var(--gold, #f3c97a);
+  font-weight:700;
+  letter-spacing:.06em;
+  text-decoration:none;
+}
+.spatt-spotlight-join-link:hover,
+.spatt-spotlight-join-link:focus-visible{
+  background:rgba(201,162,75,.16);
+  border-color:var(--gold, #f3c97a);
+}
 .spatt-spotlight-road{
   max-width:640px;
   margin:1.5rem auto 0;
