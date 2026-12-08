@@ -27,7 +27,23 @@
  * The cast law stands whole: these Sparks are the site's
  * own, framed in the one line each seat carries. This file
  * reads no Spark record, writes no storage, and never
- * touches the visitor's own Spark seat. If an authority or a
+ * touches the visitor's own Spark seat.
+ *
+ * THE ORACLE STANDARD AT THESE SEATS (Dec 7, 2026): each
+ * seat's Spark now wears its own seed-born face (the seat
+ * standard core, spark-seat-standard.js: a fixed seed per
+ * seat, its character derived by the estate's own roads,
+ * the widened birth profile worn) in place of the shared
+ * gold orb every room Spark once wore, and each seat opens
+ * with the composed greeting (oracle/spark-greeting-core.js,
+ * per-seat speaker pools, day facts from the seat's own
+ * reckoning). Greeting state is kept in PAGE MEMORY ONLY —
+ * the lawful home under cast law, which forbids storage
+ * writes at these seats. The room line (featured shelf /
+ * day line / world line) stands after the greeting, its
+ * facts untouched. The face and greeting roads lazy-load
+ * at the seat, the way the minds do; if they will not open,
+ * the gold orb and the room line stand as they always did. If an authority or a
  * mind will not open on a page, the Spark says so plainly in
  * its seat instead of guessing or going silent.
  */
@@ -96,6 +112,99 @@
     return siteMindPromise;
   }
 
+  /* --------------------- the standard: face + greeting */
+
+  var facesPromise = null;
+  function ensureFaces() {
+    if (window.SparkSeatStandard && window.SparkBirth && window.SparkGreetingCore && window.SparkCompanion) {
+      return Promise.resolve(true);
+    }
+    if (!facesPromise) {
+      facesPromise = (async function () {
+        try {
+          if (!window.SparkCompanion) await loadScript(scriptBase + "spark-companion.js?v=20261126-8");
+          if (!window.SparkBirth) await loadScript(scriptBase + "spark-birth.js?v=20261207-1");
+          if (!window.SparkSeatStandard) await loadScript(scriptBase + "spark-seat-standard.js?v=20261207-1");
+          if (!window.SparkGreetingCore) await loadScript(scriptBase + "oracle/spark-greeting-core.js?v=20261207-1");
+          return !!(window.SparkSeatStandard && window.SparkBirth && window.SparkGreetingCore && window.SparkCompanion);
+        } catch (e) { return false; }
+      })();
+    }
+    return facesPromise;
+  }
+
+  // Greeting state, in page memory only (cast law): the last
+  // greeting each seat gave on THIS page, so it never gives
+  // the same one twice in a row while the page stands. It
+  // dies with the page and is written nowhere.
+  var greetingStates = {};
+
+  function seasonName(d) {
+    var m = d.getMonth();
+    if (m === 11 || m <= 1) return "winter";
+    if (m <= 4) return "spring";
+    if (m <= 7) return "summer";
+    return "autumn";
+  }
+
+  // The day facts for a seat's greeting, from that seat's own
+  // reckoning: the Pattern calendar summary the seat already
+  // reads, the lunar reading where the seat holds one, the
+  // game's deal where the seat deals one.
+  function greetingFacts(seatId, summary, extra) {
+    var G = window.SparkGreetingCore;
+    var facts = {
+      watchKey: G ? G.watchKeyFor(new Date()) : "morning",
+      patternDay: summary ? summary.dayOfPatternYear : null,
+      moon: summary ? summary.moon : null,
+      moonDay: summary ? summary.day : null,
+      isDayOutOfTime: !!(summary && summary.isDayOutOfTime),
+      seasonName: seasonName(new Date()),
+      moonLine: null,
+      worldName: null
+    };
+    if (extra) {
+      if (extra.moonLine) facts.moonLine = extra.moonLine;
+      if (extra.worldName) facts.worldName = extra.worldName;
+    }
+    return facts;
+  }
+
+  // Stand the seat's own face in place of the shared orb, and
+  // open the seat with its composed greeting. Both ride the
+  // lazy road; on any failure the orb and the room line stand
+  // untouched, exactly as they did before the standard came.
+  function standStandard(s, seatId, summary, extra) {
+    ensureFaces().then(function (ok) {
+      if (!ok) return;
+      var Std = window.SparkSeatStandard;
+      var character = null;
+      try { character = Std.characterFor(seatId, window.SparkCompanion, window.SparkBirth); } catch (e) { character = null; }
+      if (character && character.companion) {
+        try {
+          s.orb.innerHTML = window.SparkCompanion.renderSVG(character.companion, { stage: 0, birth: character.profile });
+          s.orb.classList.add("ds-face");
+          s.nameEl.textContent = character.name;
+          s.nameEl.title = character.title + " — " + character.epithet;
+        } catch (e) { /* the orb stands */ }
+      }
+      var speaker = null;
+      try { speaker = Std.speakerFor(seatId, window.SparkCompanion, window.SparkBirth); } catch (e) { speaker = null; }
+      if (!speaker) return;
+      var state = greetingStates[seatId] || { count: 0, lastText: "", lastSource: "" };
+      var facts = greetingFacts(seatId, summary, extra);
+      facts.firstVisit = !state.count;
+      facts.returnVisit = !!state.count;
+      var out = null;
+      try { out = window.SparkGreetingCore.compose({ facts: facts, speakers: [speaker], state: state }); } catch (e) { out = null; }
+      if (!out || !out.text) return;
+      greetingStates[seatId] = out.state;
+      var p = el("p", "ds-line ds-greeting");
+      p.textContent = out.text;
+      s.greeting.appendChild(p);
+    });
+  }
+
   /* ---------------------------------------------- the seat */
 
   function orb() {
@@ -119,9 +228,11 @@
   function seat(mount, name, keepLine, placeholder) {
     mount.classList.add("ds-panel");
     var head = el("div", "ds-head");
-    head.appendChild(orb());
+    var orbEl = orb();
+    head.appendChild(orbEl);
     var idBox = el("div", "ds-id");
-    idBox.appendChild(el("span", "ds-name", name));
+    var nameEl = el("span", "ds-name", name);
+    idBox.appendChild(nameEl);
     idBox.appendChild(el("span", "ds-keep", keepLine));
     head.appendChild(idBox);
     mount.appendChild(head);
@@ -135,9 +246,11 @@
     form.appendChild(input);
     form.appendChild(button);
     mount.appendChild(form);
+    var greeting = el("div", "ds-greeting-box");
+    mount.appendChild(greeting);
     var answer = el("div", "ds-answer");
     mount.appendChild(answer);
-    return { form: form, input: input, answer: answer };
+    return { form: form, input: input, answer: answer, orb: orbEl, nameEl: nameEl, greeting: greeting };
   }
 
   function roadsRow(links) {
@@ -306,6 +419,7 @@
       "A good by name, a price, a gift for someone who…");
     var goods = shopGoods();
     var summary = todaySummary();
+    standStandard(s, "shop", summary, null);
     if (!goods.length) {
       renderText(s.answer, "The shelves would not open for me just now, so I cannot name a good or a price honestly. The goods themselves stand below, each with its own road.");
       return;
@@ -342,6 +456,7 @@
       "One of the site's own Sparks, keeping this shelf.",
       "Ask for a thing by what it is about");
     var summary = todaySummary();
+    standStandard(s, "library", summary, null);
     renderText(s.answer, dayLine(summary));
 
     var cards = [];
@@ -388,6 +503,9 @@
       "A world by name, today's world, the builds");
     var summary = todaySummary();
     var days = Core.daysFromSummary(summary);
+    standStandard(s, "game", summary, {
+      worldName: days != null && !(summary && summary.isDayOutOfTime) ? Core.worldNameForDays(days) : null
+    });
     var todayPos = days != null ? Core.worldPositionForDays(days) : null;
     if (summary && summary.isDayOutOfTime) {
       renderText(s.answer, "Today is the Day Out of Time, and the road rests: no World of the Day is dealt, in the game or here. Rest is part of the road.");
@@ -434,6 +552,9 @@
       line += " " + lunar.name + ", " + lunar.illuminationPercent + "% lit, by the one lunar reckoning the whole Sphere keeps.";
     }
     renderText(s.answer, line);
+    standStandard(s, isRest ? "rest" : "moon", summary, {
+      moonLine: lunar ? "The Moon is " + lunar.name + ", " + lunar.illuminationPercent + "% lit." : null
+    });
 
     wireAsk(s, function (Mind, Rooms) {
       return Rooms.buildSphereKb({ summary: summary, lunar: lunar, dayLine: dayLine, shortDate: shortDate });
@@ -458,8 +579,10 @@
       ["downloads.html", "The Library & Downloads"],
       ["app.html", "The Downloads Door"]
     ];
+    var lostSummary = todaySummary();
+    standStandard(s, "lost", lostSummary, null);
     renderText(s.answer, "You have come to a gate that did not open, and that is all that has happened. " +
-      dayLine(todaySummary()));
+      dayLine(lostSummary));
     s.answer.appendChild(roadsRow(roads.map(function (r) { return { href: r[0], label: r[1] }; })));
     var roadLinks = roads.map(function (r) { return { href: r[0], label: r[1] }; });
 

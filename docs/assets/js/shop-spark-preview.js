@@ -79,7 +79,9 @@
  * A visitor with no Spark record meets the stall's own
  * sample cast, framed the way the site frames it on the
  * homepage and at the Hearth: BY NAME (Kalo, Nan, Seor,
- * Siram, Galiri, Raan), in the title, the line, and the
+ * Galiri, Raan — five since Dec 7, 2026, when Siram came
+ * off the cast under the purpose ruling), in the title,
+ * the line, and the
  * figure's label — a sample, an example only, never
  * named as the visitor's own Spark, held in page memory
  * only. When a tapped good brings a different member of

@@ -301,6 +301,31 @@
   /* ── Browser layer ──────────────────────────────────────────── */
 
   const Core = window.SparkCompanion || null;
+
+  /* The widened birth profile, worn at this seat (Dec 7,
+   * 2026, the Oracle standard): spark-birth.js loads at boot
+   * from the companion script's own road — the folder the
+   * page's spark-companion.js script tag names — and both
+   * drawings here hand the profile in. If it will not open,
+   * birthFor() yields null and the drawings stand exactly
+   * as they did before the widening. */
+  function birthFor(companion) {
+    try {
+      return window.SparkBirth && companion
+        ? window.SparkBirth.birthFor(companion.seed, Core) : null;
+    } catch { return null; }
+  }
+  function ensureBirth(done) {
+    if (window.SparkBirth || typeof document === "undefined") { done(); return; }
+    var tag = document.querySelector('script[src*="spark-companion.js"]');
+    var src = tag ? (tag.getAttribute("src") || "").replace(/spark-companion\.js.*$/, "spark-birth.js?v=20261207-1") : "";
+    if (!src) { done(); return; }
+    var el = document.createElement("script");
+    el.src = src;
+    el.onload = done;
+    el.onerror = done;
+    document.head.appendChild(el);
+  }
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (sel, base) => (base || document).querySelector(sel);
 
@@ -507,7 +532,7 @@
     holder.innerHTML = `
       <button type="button" class="sphere-spark-orbit" aria-label="${name}, your Spark — tap to talk">
         <span class="sphere-spark-halo" aria-hidden="true"></span>
-        <span class="sphere-spark-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record), flameTier: "simple" })}</span>
+        <span class="sphere-spark-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record), flameTier: "simple", birth: birthFor(companion) })}</span>
         <span class="sphere-spark-nameplate" aria-hidden="true">
           <span class="sphere-spark-name">${name}</span>
           <span class="sphere-spark-kind">${companion.kindName || companion.kind || "Spark"} · ${stage.name}</span>
@@ -819,7 +844,7 @@
 
     section.innerHTML = `
       <div class="sphere-spark-talk-head">
-        <span class="sphere-spark-talk-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record) })}</span>
+        <span class="sphere-spark-talk-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record), birth: birthFor(companion) })}</span>
         <div>
           <h2 class="sphere-spark-talk-title">${name}</h2>
           <p class="sphere-spark-talk-stage">${companion.kindName || companion.kind || "Spark"} · ${stage.name}${growth ? ` · voice: ${growth.name}` : ""}${presence ? ` · ${presence.name}` : ""}</p>
@@ -2244,6 +2269,10 @@
 
   function boot() {
     if (!Core) return;
+    ensureBirth(bootNow);
+  }
+
+  function bootNow() {
     // The ease pass's gate for the schedule layer: the timeline
     // rail's one-tap completion must know child mode, and the
     // marker layer keeps no store of its own — so the panel,

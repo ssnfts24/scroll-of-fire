@@ -83,6 +83,28 @@
     });
   }
 
+  /* The widened birth profile, worn at this seat (Dec 7,
+   * 2026, the Oracle standard): spark-birth.js lazy-loads in
+   * start(); every drawing here hands the profile in. Until
+   * it stands, birthFor() yields null and every drawing
+   * stands byte-identical, as before the widening. */
+  let birthReady = null;
+  function ensureBirth() {
+    if (window.SparkBirth) return Promise.resolve(true);
+    if (!birthReady) {
+      birthReady = loadScript(scriptBase() + "spark-birth.js?v=20261207-1")
+        .then(() => !!window.SparkBirth)
+        .catch(() => false);
+    }
+    return birthReady;
+  }
+  function birthFor(companion) {
+    try {
+      return window.SparkBirth && companion
+        ? window.SparkBirth.birthFor(companion.seed, Core) : null;
+    } catch { return null; }
+  }
+
   async function ensureCalendar() {
     if (window.PatternCalendar) return true;
     const base = scriptBase();
@@ -382,7 +404,8 @@
     face.innerHTML = Core.renderSVG(companion, {
       stage: data.stageIndex,
       revealed: Core.revealsFor({ record, companion }).revealed,
-      wrap: Core.wrapFor(record)
+      wrap: Core.wrapFor(record),
+      birth: birthFor(companion)
     });
     container.appendChild(face);
     const row = (label, value) => {
@@ -583,7 +606,7 @@
       `<div class="spark-panel-grid" role="group" aria-label="Your Spark's options"></div>` +
       `</div></div>` +
       `<button type="button" class="spark-presence-button" aria-expanded="false">` +
-      `<span class="spark-presence-art">${Core.renderSVG(companion, { stage: stage.index, revealed: Core.revealsFor({ record, companion }).revealed, wrap: Core.wrapFor(record) })}</span>` +
+      `<span class="spark-presence-art">${Core.renderSVG(companion, { stage: stage.index, revealed: Core.revealsFor({ record, companion }).revealed, wrap: Core.wrapFor(record), birth: birthFor(companion) })}</span>` +
       `<span class="spark-presence-name"></span></button>`;
     host.querySelector(".spark-presence-button").setAttribute(
       "aria-label",
@@ -1331,7 +1354,7 @@
         art.classList.remove("has-3d");
         ctrl = null;
       }
-      art.innerHTML = Core.renderSVG(companion, { stage: stage.index, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()) });
+      art.innerHTML = Core.renderSVG(companion, { stage: stage.index, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()), birth: birthFor(companion) });
       if (window.Spark3D) {
         const grownSize = companion.shape
           ? companion.shape.size * (1 + stage.index * 0.07)
@@ -1976,7 +1999,8 @@
         walkerArt.innerHTML = Core.renderSVG(companion, {
           stage: stage.index,
           revealed: revealedNow(),
-          wrap: next
+          wrap: next,
+          birth: birthFor(companion)
         });
       }
       redrawArt();
@@ -2034,7 +2058,7 @@
         a.href = canvas.toDataURL("image/png");
         a.click();
       };
-      const svg = Core.renderSVG(companion, { stage: stage.index, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()) }).replace(
+      const svg = Core.renderSVG(companion, { stage: stage.index, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()), birth: birthFor(companion) }).replace(
         "<svg ",
         '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="460" '
       );
@@ -3655,7 +3679,7 @@
     host.innerHTML =
       `<div class="spark-encounter" role="dialog" aria-label="Meet your Spark" data-gait="${gait}">` +
       `<button type="button" class="spark-encounter-artbtn" aria-label="Say hello to ${companion.name}">` +
-      `<span class="spark-encounter-art">${Core.renderSVG(companion, { stage: 0, flameTier: "simple" })}</span></button>` +
+      `<span class="spark-encounter-art">${Core.renderSVG(companion, { stage: 0, flameTier: "simple", birth: birthFor(companion) })}</span></button>` +
       `<div class="spark-encounter-words">` +
       `<p class="spark-encounter-greet"></p>` +
       `<p class="spark-encounter-intro"></p>` +
@@ -3764,7 +3788,7 @@
       "aria-label",
       `A Spark is waiting to meet you — ${companion.name}. Tap to say hello.`
     );
-    button.innerHTML = `<span class="spark-ember-art">${Core.renderSVG(companion, { stage: 0, flameTier: "glyph" })}</span>`;
+    button.innerHTML = `<span class="spark-ember-art">${Core.renderSVG(companion, { stage: 0, flameTier: "glyph", birth: birthFor(companion) })}</span>`;
     button.addEventListener("click", () => {
       host.remove();
       renderEncounter(companion, seed, today);
@@ -3815,6 +3839,7 @@
 
   async function start() {
     const hasCalendar = await ensureCalendar();
+    await ensureBirth();
     loadLiving();
     loadIntro();
     const today = hasCalendar ? todayCoordinate() : null;
