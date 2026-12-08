@@ -16,7 +16,7 @@
  */
 
 import { getStore } from "@netlify/blobs";
-import { serveShop, NOT_FOUND_HTML } from "./lib/spatt-host-core.mjs";
+import { serveShop, serveCard, NOT_FOUND_HTML } from "./lib/spatt-host-core.mjs";
 
 const SHOP_CSP = [
   "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation",
@@ -39,6 +39,23 @@ export default async function handler(req) {
     async setJSON(key, value) { await store.setJSON(key, value); },
   };
   try {
+    if (url.searchParams.get("view") === "card") {
+      const card = await serveCard(wrap, name);
+      if (card.status === 200 && card.svg) {
+        return new Response(card.svg, {
+          status: 200,
+          headers: {
+            "Content-Type": "image/svg+xml; charset=utf-8",
+            "Cache-Control": "public, max-age=300",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      }
+      return new Response(NOT_FOUND_HTML, {
+        status: 404,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
     const out = await serveShop(wrap, name);
     if (out.status === 200 && out.html) {
       return new Response(out.html, {

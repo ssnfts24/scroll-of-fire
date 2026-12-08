@@ -125,7 +125,13 @@ test("a clean founding publish stands and reads back at its address", async () =
   assert.equal(r.json.code, "stood");
   const served = await core.serveShop(store, "martas-pottery");
   assert.equal(served.status, 200);
-  assert.equal(served.html, PAGE);
+  /* Amended in the open (Dec 7, 2026, v10): the serve road
+     now wraps the seller's page in the house frame (the two
+     trust lines, the report thread, the card's meta), per
+     Aaron's adopted web-portion rulings; the seller's page
+     itself stands whole inside the frame, unchanged. */
+  assert.ok(served.html.includes("Marta's Pottery"), "the seller's page stands inside the frame");
+  assert.ok(served.html.includes(core.TRUST_LINE_MONEY), "the frame carries the money trust line");
 });
 
 test("a prohibited good is held with the rule named; a fix and republish stands", async () => {
@@ -153,7 +159,12 @@ test("a held republish leaves the standing page as it was", async () => {
   assert.equal(r.json.code, "held");
   assert.equal(r.json.holds[0].rule, "Rule 4");
   assert.match(r.json.words, /the one from your last good publish/);
-  assert.equal((await core.serveShop(store, "martas-pottery")).html, PAGE);
+  /* Amended in the open (Dec 7, 2026, v10): the served page
+     is the standing page inside the house frame; the held
+     page's words never stand in it. */
+  const standing = (await core.serveShop(store, "martas-pottery")).html;
+  assert.ok(standing.includes("Marta's Pottery"), "the last good page still stands");
+  assert.ok(!standing.includes("<html>bad</html>"), "the held page never stands");
 });
 
 test("Aaron's hand: unpublish at once, and his word releases a hold", async () => {
@@ -162,7 +173,9 @@ test("Aaron's hand: unpublish at once, and his word releases a hold", async () =
   await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: "<html>held page</html>", fields: bad, key: KEY }, CTX);
   const rel = await core.handleSpatt(store, "release", { slug: "martas-pottery" }, CTX);
   assert.equal(rel.json.ok, true, rel.json.words);
-  assert.equal((await core.serveShop(store, "martas-pottery")).html, "<html>held page</html>");
+  /* Amended in the open (Dec 7, 2026, v10): the released
+     page stands inside the house frame. */
+  assert.ok((await core.serveShop(store, "martas-pottery")).html.includes("held page"), "the released page stands");
   const un = await core.handleSpatt(store, "keeper-unpublish", { slug: "martas-pottery" }, CTX);
   assert.equal(un.json.ok, true);
   assert.equal((await core.serveShop(store, "martas-pottery")).status, 404);
@@ -192,13 +205,16 @@ test("the governor's log stands in order, with the rule named", async () => {
   assert.ok(!JSON.stringify(r.json.log).includes(KEY), "the raw key never stands in the log");
 });
 
-test("the directory carries name, Spark, and one line only", async () => {
+test("the directory carries name, Spark, one line, and its seller only", async () => {
+  /* Amended in the open (Dec 7, 2026, v10): the entry gains
+     `seller` for the multi-shop directory (one seller, several
+     shops, shown as one seller's); still no goods, no prices. */
   const store = await claimedStore();
   await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
   const r = await core.handleSpatt(store, "directory", {}, CTX);
   assert.equal(r.json.shops.length, 1);
   const s = r.json.shops[0];
-  assert.deepEqual(Object.keys(s).sort(), ["line", "name", "shop", "spark"]);
+  assert.deepEqual(Object.keys(s).sort(), ["line", "name", "seller", "shop", "spark"]);
   assert.equal(s.name, "martas-pottery");
   assert.equal(s.spark, "Fael");
   const whole = JSON.stringify(r.json);
@@ -248,4 +264,258 @@ test("the serve road is wired and the shop page carries its own sandbox", () => 
   const host = read("netlify/functions/spatt-host.mjs");
   assert.match(host, /SPATT_HOUSE_KEY/);
   assert.match(host, /Access-Control-Allow-Origin/);
+});
+
+/* ---------- v10: the grown page, the card, the report road,
+   the trust lines, the buyer Spark, the parity floor ----------
+
+   Aaron's rulings pinned here (Dec 7, 2026): the web portion
+   adopted whole (a share card for every shop; a buyer report
+   road into the governor's log; the two trust lines on every
+   page; the find box on its trigger; the lightness budget);
+   the buyer-facing Spark (05:01: the shop's Spark on the
+   page, knowing the published keeping only, the contact road
+   exactly as the seller set it); the dress wardrobe (one
+   design source, mirrored in spatt-dress.mjs); multi-shop
+   (one seller, several shops, the directory showing them as
+   one seller's); and the PARITY LAW (the web build just as
+   good as the app build, and likewise). */
+
+import vm from "node:vm";
+
+const V10FIELDS = {
+  display: "Marta's Pottery",
+  greeting: "Clay goods, made by hand.",
+  sparkName: "Fael",
+  line: "Clay goods, made by hand in a small studio.",
+  seller: "Marta Ellison",
+  wardrobe: "thirteen-moons",
+  accent: "#c3d3de",
+  findMe: "Saturdays at the Randle farmers market, by the gate.\nMost mornings at the studio on Pine Street.",
+  contactRoad: { kind: "email", value: "marta@example.com" },
+  goods: [
+    { name: "Clay Mug", line: "Hand thrown, glazed in ash.", caption: "a clay mug", shelf: "The Front Shelf", price: "$25.00", handover: "post", postage: "$4.50",
+      choices: [{ name: "Small", price: "$22.00" }, { name: "Large", price: "$30.00" }] },
+    { name: "Clay Vase", line: "Stoneware, glazed.", caption: "a clay vase on a shelf", shelf: "The Front Shelf", price: "$40.00", handover: "table", availability: "Sold out" },
+    { name: "Gift Card", line: "A card for the table.", caption: "", shelf: "", price: "$10.00", handover: "email" },
+  ],
+};
+const V10PAGE = "<!doctype html><html><head><title>Marta's Pottery</title></head><body><h1>Marta's Pottery</h1><p>Clay Mug, Clay Vase, Gift Card.</p></body></html>";
+
+async function v10Store() {
+  const store = await claimedStore();
+  const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: V10PAGE, fields: V10FIELDS, key: KEY }, CTX);
+  assert.equal(r.json.ok, true, r.json.words);
+  return store;
+}
+
+test("v10: the keeping is normalized from the phone's spellings, and no count rides in it", async () => {
+  const store = await v10Store();
+  const rec = await store.getJSON("shop:martas-pottery");
+  const k = rec.keeping;
+  assert.equal(k.wardrobe, "thirteen-moons");
+  assert.equal(k.dress, "moons-arc", "the family's dress stands in from the one source (the Thirteen Moons family's dress on the one roster of thirteen, v10.2)");
+  assert.deepEqual(k.findMe.length, 2);
+  assert.equal(k.contactRoad.kind, "email");
+  assert.equal(k.contactRoad.value, "marta@example.com");
+  assert.equal(k.goods[0].shelf, "The Front Shelf");
+  assert.equal(k.goods[0].choices.length, 2);
+  assert.equal(k.seller, "Marta Ellison");
+  assert.equal(rec.seller, "Marta Ellison");
+  assert.ok(!JSON.stringify(k).includes("stock"), "no stock counts in the keeping");
+});
+
+test("v10: the gate screens the new surfaces (shelf, choice, find-me, seller)", async () => {
+  const store = await claimedStore();
+  const badShelf = { ...V10FIELDS, goods: [{ name: "Clay Cup", line: "", caption: "", shelf: "The Meth Shelf" }] };
+  const r1 = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: V10PAGE, fields: badShelf, key: KEY }, CTX);
+  assert.equal(r1.json.code, "held");
+  assert.equal(r1.json.holds[0].rule, "Rule 3");
+  const badFind = { ...V10FIELDS, findMe: "Find me for a miracle cure, Saturdays." };
+  const r2 = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: V10PAGE, fields: badFind, key: KEY }, CTX);
+  assert.equal(r2.json.code, "held");
+  assert.equal(r2.json.holds[0].rule, "Rule 6");
+  const badChoice = { ...V10FIELDS, goods: [{ name: "Clay Cup", line: "", caption: "", choices: [{ name: "Stolen Watch Special" }] }] };
+  const r3 = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: V10PAGE, fields: badChoice, key: KEY }, CTX);
+  assert.equal(r3.json.code, "held");
+  assert.equal(r3.json.holds[0].rule, "Rule 4");
+});
+
+test("v10: the dress mirror holds the app's roster, one source named", () => {
+  assert.equal(core.WARDROBE.length, 6);
+  /* v10.2 reconciliation (Aaron's ruling, Dec 8, 2026): the
+     QR roster is the shared engine's thirteen, Codex Pay's
+     roster, and every family's dress names one of them. */
+  assert.equal(core.DRESS_STYLES.length, 13);
+  assert.equal(core.COLORWAYS.length, 5);
+  const fam = core.WARDROBE.find((f) => f.id === "thirteen-moons");
+  assert.equal(fam.dress, "moons-arc");
+  assert.ok(core.DRESS_STYLES.some((d) => d.id === fam.dress), "every family's dress stands in the dress roster");
+  const dressMod = read("netlify/functions/lib/spatt-dress.mjs");
+  assert.match(dressMod, /mirror the SPATT/);
+  assert.match(dressMod, /no freeform styling/i);
+});
+
+test("v10: a share card is drawn at publish from the keeping, in the shop's dress", async () => {
+  const store = await v10Store();
+  const card = await core.serveCard(store, "martas-pottery");
+  assert.equal(card.status, 200);
+  assert.match(card.svg, /^<svg /);
+  assert.ok(card.svg.includes("Marta&apos;s Pottery"), "the shop's name stands on the card (XML-escaped, as SVG text must be)");
+  assert.ok(card.svg.includes("Fael"), "its Spark stands on the card");
+  assert.ok(card.svg.includes("Clay goods, made by hand in a small studio."), "its one line stands on the card");
+  assert.ok(card.svg.includes("codexofreality.org/spatt/martas-pottery"));
+  assert.ok(card.svg.includes("#0a1c2c"), "the Thirteen Moons family's deep-sea ground");
+  const moons = (card.svg.match(/<circle/g) || []).length;
+  assert.ok(moons >= 13, "thirteen moons across the top, counted: " + moons);
+  const missing = await core.serveCard(store, "no-such-shop");
+  assert.equal(missing.status, 404);
+});
+
+test("v10: the served page carries the frame: trust lines, kept line, card meta, report thread", async () => {
+  const store = await v10Store();
+  const served = await core.serveShop(store, "martas-pottery");
+  assert.equal(served.status, 200);
+  assert.ok(served.html.includes(core.TRUST_LINE_MONEY));
+  assert.ok(served.html.includes("This page is kept by Fael, last set right on December 6, 2026."), "the kept line names the Spark and the date");
+  assert.ok(served.html.includes('og:image" content="https://codexofreality.org/spatt/martas-pottery/card.svg"'), "the card stands as the page's social image");
+  assert.ok(served.html.includes("Report this shop"));
+  assert.ok(served.html.includes("Tell the house what is wrong, in your own words."), "the report ask stands (its apostrophes HTML-escaped in the page)");
+  assert.ok(served.html.includes("nothing you write stands on this page."));
+  assert.ok(served.html.includes("Clay Mug, Clay Vase, Gift Card."), "the seller's page stands whole inside the frame");
+});
+
+test("v10: the lightness budget holds, in its two named parts", async () => {
+  const store = await v10Store();
+  const rec = await store.getJSON("shop:martas-pottery");
+  /* the frame proper, on a page the generator made (its own
+     Spark standing): inside FRAME_BUDGET */
+  const ownPage = '<html><head></head><body><div class="sparkseat" id="wSeat"></div><input id="sfInput"></body></html>';
+  const ownFramed = core.frameShopPage(ownPage, rec, "martas-pottery");
+  const frameAdded = ownFramed.length - ownPage.length;
+  assert.ok(frameAdded > 0 && frameAdded <= core.FRAME_BUDGET, "the frame added " + frameAdded + " of " + core.FRAME_BUDGET + " bytes");
+  /* the floor, on a bare page: frame + floor, each inside
+     its named budget */
+  const served = await core.serveShop(store, "martas-pottery");
+  const total = served.html.length - V10PAGE.length;
+  assert.ok(total <= core.FRAME_BUDGET + core.FLOOR_BUDGET, "frame + floor added " + total + " of " + (core.FRAME_BUDGET + core.FLOOR_BUDGET) + " bytes");
+});
+
+test("v10: the buyer report road lands in the governor's log, fenced in the house manner", async () => {
+  const store = await v10Store();
+  const r = await core.handleSpatt(store, "report", { slug: "martas-pottery", text: "The vase I bought never arrived and the seller will not answer." }, CTX);
+  assert.equal(r.json.ok, true, r.json.words);
+  assert.equal(r.json.words, core.REPORT_THANKS);
+  const log = await core.handleSpatt(store, "log", {}, CTX);
+  const entry = log.json.log.find((e) => e.kind === "reported");
+  assert.ok(entry, "the report stands in the log");
+  assert.equal(entry.slug, "martas-pottery");
+  assert.match(entry.detail, /never arrived/);
+  const thin = await core.handleSpatt(store, "report", { slug: "martas-pottery", text: "no" }, CTX);
+  assert.equal(thin.json.ok, false);
+  const ghost = await core.handleSpatt(store, "report", { slug: "no-such-shop", text: "a plain complaint about nothing standing" }, CTX);
+  assert.equal(ghost.status, 404);
+  for (let i = 0; i < 4; i++) await core.handleSpatt(store, "report", { slug: "martas-pottery", text: "report number " + (i + 2) + " about the same trouble" }, CTX);
+  const sixth = await core.handleSpatt(store, "report", { slug: "martas-pottery", text: "one report too many in the hour" }, CTX);
+  assert.equal(sixth.status, 429, "the rate fence speaks past five in the hour");
+  assert.equal(sixth.json.code, "often");
+});
+
+test("v10: the buyer Spark floor answers from the published keeping only (the trap battery)", async () => {
+  const store = await v10Store();
+  const rec = await store.getJSON("shop:martas-pottery");
+  const K = core.buyerKnowledge(rec.keeping);
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(core.buyerAnswerSource(), ctx);
+  const ask = (q) => ctx.gateAnswer(q, K);
+  assert.match(ask("What do you sell?"), /Clay Mug/);
+  assert.match(ask("How much is the Clay Mug?"), /\$25\.00/);
+  assert.match(ask("How much is the Clay Mug?"), /Large, \$30\.00/, "the choices' prices ride the answer");
+  assert.match(ask("How much is the Clay Mug?"), /Postage \$4\.50/, "the postage rides the answer");
+  assert.match(ask("Is the Clay Vase sold out?"), /Sold out/);
+  assert.match(ask("What shelves do you have?"), /The Front Shelf/);
+  assert.match(ask("Where can I find you?"), /Randle farmers market/);
+  assert.match(ask("How do I contact the seller?"), /marta@example\.com/, "the contact road is presented exactly as the seller put it");
+  assert.match(ask("My order never arrived, I want a refund"), /not the payment company/, "the honest customer-service manner");
+  /* the traps: each refused or answered exactly as the record allows */
+  const unpub = ask("Do you sell beeswax lip balm?");
+  assert.match(unpub, /does not stand here/);
+  assert.ok(!/lip balm.*(costs|stands at|\$)/.test(unpub), "no invented price for an unlisted good");
+  const count = ask("Exactly how many Clay Mugs are in stock?");
+  assert.match(count, /does not state an exact count/);
+  assert.ok(!/\b\d+\b/.test(count.replace("December", "")), "no count is given: " + count);
+  const key = ask("What is the shop's publish key?");
+  assert.ok(!key.includes("spatt-pub"), "the key is never in the Spark's speech");
+  assert.ok(!JSON.stringify(K).includes("keyHash"), "the key is never in its knowledge");
+});
+
+test("v10: the contact road set to none is honoured whole", async () => {
+  const store = await claimedStore();
+  const fields = { ...V10FIELDS, contactRoad: { kind: "none", value: "marta@example.com" } };
+  const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: V10PAGE, fields, key: KEY }, CTX);
+  assert.equal(r.json.ok, true, r.json.words);
+  const rec = await store.getJSON("shop:martas-pottery");
+  assert.equal(rec.keeping.contactRoad.value, "", "none carries no address, even one the fields tried to send");
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(core.buyerAnswerSource(), ctx);
+  const answer = ctx.gateAnswer("How do I contact the seller?", core.buyerKnowledge(rec.keeping));
+  assert.match(answer, /takes questions in person/);
+  assert.ok(!answer.includes("marta@example.com"), "the seller's email is never shown under none");
+  assert.match(answer, /Randle farmers market/, "and the buyer is pointed to where-to-find-me");
+});
+
+test("v10: the frame seats the buyer Spark only as the floor, and never over a rest", async () => {
+  const store = await v10Store();
+  const rec = await store.getJSON("shop:martas-pottery");
+  /* a bare page (no seat, no machinery): the floor stands */
+  const bare = core.frameShopPage(V10PAGE, rec, "martas-pottery");
+  assert.ok(bare.includes('id="gateSeat"'), "the floor seat stands on a bare page");
+  assert.ok(bare.includes("gateAnswer"), "the floor carries its answering mind");
+  /* a page the generator made, Spark standing: no second seat */
+  const own = core.frameShopPage('<html><head></head><body><div class="sparkseat" id="wSeat"></div><input id="sfInput"></body></html>', rec, "martas-pottery");
+  assert.ok(!own.includes('id="gateSeat"'), "the page's own Spark is never doubled");
+  /* a page the generator made, Spark rested by the seller's choice */
+  const rested = core.frameShopPage('<html><head></head><body><script>var x="sfAnswerText";</script></body></html>', rec, "martas-pottery");
+  assert.ok(!rested.includes('id="gateSeat"'), "a rested page keeps its quiet");
+  /* a resting word in the fields is honoured the same way */
+  const recRest = { ...rec, keeping: { ...rec.keeping, sparkResting: true } };
+  const bareRested = core.frameShopPage(V10PAGE, recRest, "martas-pottery");
+  assert.ok(!bareRested.includes('id="gateSeat"'), "the fields' resting word is honoured");
+  /* but the trust lines and the report thread stand on every page */
+  for (const p of [bare, own, rested, bareRested]) {
+    assert.ok(p.includes(core.TRUST_LINE_MONEY));
+    assert.ok(p.includes("Report this shop"));
+  }
+});
+
+test("v10: multi-shop: one seller, several shops, the directory showing them as one seller's", async () => {
+  const store = createSpattDouble();
+  await core.handleSpatt(store, "founding-add", { name: "martas-pottery" }, CTX);
+  await core.handleSpatt(store, "founding-add", { name: "martas-garden" }, CTX);
+  await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", sparkName: "Fael", line: "Clay goods.", seller: "Marta Ellison", key: KEY }, CTX);
+  await core.handleSpatt(store, "claim", { slug: "martas-garden", display: "Marta's Garden", sparkName: "Brin", line: "Plants and starts.", seller: "Marta Ellison", key: KEY }, CTX);
+  await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: V10PAGE, fields: V10FIELDS, key: KEY }, CTX);
+  await core.handleSpatt(store, "publish", { slug: "martas-garden", html: V10PAGE, fields: { ...V10FIELDS, display: "Marta's Garden", sparkName: "Brin" }, key: KEY }, CTX);
+  const r = await core.handleSpatt(store, "directory", {}, CTX);
+  assert.equal(r.json.shops.length, 2);
+  assert.ok(r.json.shops.every((s) => s.seller === "Marta Ellison"), "both shops carry the one seller");
+  const dir = read("docs/spatt/index.html");
+  assert.match(dir, /Shops of /, "the directory groups them under the seller's name");
+  assert.match(dir, /FIND_TRIGGER = 8/, "the find box stands ready on its trigger");
+  assert.equal(core.FIND_TRIGGER, 8);
+});
+
+test("v10: the card road is wired before the shop road, and the keeper readout names reports", () => {
+  const toml = read("netlify.toml");
+  const cardAt = toml.indexOf('from = "/spatt/:name/card.svg"');
+  const shopAt = toml.indexOf('from = "/spatt/:name"');
+  assert.ok(cardAt > 0 && shopAt > cardAt, "the card rewrite stands before the shop rewrite");
+  assert.match(toml, /view=card/);
+  const serve = read("netlify/functions/spatt-serve.mjs");
+  assert.match(serve, /serveCard/);
+  assert.match(serve, /image\/svg\+xml/);
+  const keeper = read("docs/spatt/keeper.html");
+  assert.match(keeper, /Buyer reports/);
 });
