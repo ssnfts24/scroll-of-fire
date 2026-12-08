@@ -905,7 +905,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "15b14ae423f63eb4e92631c798abb8d04d072b882d49849e5fda93134135386e",
+      "sha256": "52c1c4fb34e35cb86f40afefc90585ad85d7d77a7b7e30221014bdb9c4659ea8",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -929,7 +929,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "d0d96e8708d5a78a18d5fb149307b48a6be38767abc924f82c195afde38d4deb",
+      "sha256": "753c6df6aac075245763774955300d537d7c1e4f5c7ac2e630bb5780d246988c",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3280,15 +3280,75 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/img/theory/artifact-theory-plate.svg",
+      "sha256": "271a15d6b71b5ad41a9129118a204fcdbfe6dc09294f34e14fdd8fbb5ef33422",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/artifact-theory-plate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/bibliography-plate.svg",
+      "sha256": "48cc071e84fa8796674db80b0063af85f4f8083e4864f41239c21e93b2ae9254",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/bibliography-plate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/canon-plate.svg",
+      "sha256": "f9411c74d942a763406b4b29b19135e2ff1a557e17907a98da6ac5ca2f3c5d84",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/canon-plate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/delta-plate.svg",
+      "sha256": "fee271a444901d459c9fe1d3c17b405a6dfebba2f1f0e44668d154fec70ee7e5",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/delta-plate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/factor-solids-plate.svg",
+      "sha256": "43fbdc08cfc17bd5cbb519ec9e7b066a7608a4d0b3a68bb33c19e85a3aa0b3f6",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/factor-solids-plate.svg",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/img/theory/factor-solids-plate.webp",
       "sha256": "739ab7ba28b52ad4251d4e36e4ba35a5242bacd641eb397cb1ecc3c7a448ea87",
       "publicUrl": "https://codexofreality.org/assets/img/theory/factor-solids-plate.webp",
       "status": "operational"
     },
     {
+      "path": "docs/assets/img/theory/living-equation-plate.svg",
+      "sha256": "544385d441bef5ec46624bfa817b4ff4ac3d7ea4088c8e714abe4a52a58098b6",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/living-equation-plate.svg",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/img/theory/living-equation-plate.webp",
       "sha256": "a3231a73eff984611eafef74e4a454686e9c448acec42cbc976a62c68270e5a5",
       "publicUrl": "https://codexofreality.org/assets/img/theory/living-equation-plate.webp",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/living-technology-plate.svg",
+      "sha256": "c117d0005ee9932d86d28a8c2e99c0abc1af54c014b784721628c6f72aa6d559",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/living-technology-plate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/memory-plate.svg",
+      "sha256": "a3c1b94204eecfb0d7e0a8a01c6800b001030dd06704bbb5afb3e125e7180c55",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/memory-plate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/notation-plate.svg",
+      "sha256": "8fe72134edcc34471c5a1aa1b66b6556bf010bc04985ab5b688392218524d47a",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/notation-plate.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/theory/operators-plate.svg",
+      "sha256": "2ec1f3eb5f889995c2ecc53dc55624d7075480e788860c9e57306a9b71efb8e7",
+      "publicUrl": "https://codexofreality.org/assets/img/theory/operators-plate.svg",
       "status": "operational"
     },
     {
@@ -6575,13 +6635,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "540e618d82efedb9d1919a0b09e385729745b953d9da9287ddd3ddd9ec6cbfe6",
+      "sha256": "334c21b88be25ffac7221ddec549eb091599290bcfb95e9b3c8dd4e0dadcfd3a",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "b31f15df998d3892b5369da9314a9ba11b9bf6ebe9398c6df46fec66683987a5",
+      "sha256": "2b40855e165b1ef7d3af0f0e39765a673072484da094a6809a0d87cb6ce78b7e",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6659,7 +6719,7 @@
     },
     {
       "path": "docs/codex-white-paper.html",
-      "sha256": "6ba5f90f2927b7297b3a91c289c982d72ca7a15d7e333e51edabf5c2c6d65b8a",
+      "sha256": "b6b02a6076086070059189b408cccd8886dee4e70276a6aa064de5d4c1262430",
       "publicUrl": "https://codexofreality.org/codex-white-paper.html",
       "status": "operational"
     },
@@ -8297,7 +8357,7 @@
     },
     {
       "path": "docs/scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-      "sha256": "02b1fa4356ad442a16de530dd4a65f69b25d90a8cf95ebd619737af1314756b7",
+      "sha256": "a97e43d11dfa2361ae2541137e9d86ac5eada96d892505086e8ddcdbe8b00960",
       "publicUrl": "https://codexofreality.org/scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
       "status": "operational"
     },
@@ -13427,25 +13487,25 @@
     },
     {
       "path": "docs/theory/artifact-theory.html",
-      "sha256": "381974e698c9bbdae34a57390a592f8d1dd033c6fdf2ea83438727fa95226ef1",
+      "sha256": "08cc20908164c1256fa161a6c70c64a44071ded7e32768449849a1921d6ba6bf",
       "publicUrl": "https://codexofreality.org/theory/artifact-theory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/bibliography.html",
-      "sha256": "19c6aceaa8b7adcf017a04fc1962c640c5727749fcc96cee99e1477a9be76c6d",
+      "sha256": "6ad63a4595b38ec7a3ef4cda31f78b03db2d29c17a171253f10064d342fb9e14",
       "publicUrl": "https://codexofreality.org/theory/bibliography.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/canon.html",
-      "sha256": "b0c2742110453443bdf47503a2296aae8e63709e6843518cb83753f06c75b7ca",
+      "sha256": "d1c2244cdac2519c7c08080b39f1bb423bc78cd9c157481053795bf4c1c67647",
       "publicUrl": "https://codexofreality.org/theory/canon.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/delta-framework.html",
-      "sha256": "c6d33d97c63842ccd329adb3fba02a90e2649ad92903162638afc631f8795f2d",
+      "sha256": "fccc4c0237c982ef21c92895a4f6ed4d12b5262f28204fa9c8100d4f39d6a1b4",
       "publicUrl": "https://codexofreality.org/theory/delta-framework.html",
       "status": "operational"
     },
@@ -13583,43 +13643,43 @@
     },
     {
       "path": "docs/theory/living-technology.html",
-      "sha256": "ee9f30c8c90fcca4a5700b780bfccb146e3bee1bb523272321c6c400c668d471",
+      "sha256": "559e14c6dd36cd2667f6c28c13fc00a699325a2f2d2c61b153e19e5fa8b8525c",
       "publicUrl": "https://codexofreality.org/theory/living-technology.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/master-equation.html",
-      "sha256": "13b197fed15657cab0ded02c40d2014400b59e3af8d447a361880058609874a8",
+      "sha256": "e1c64ae968b0b0703e65939bf8651b78a91f561b4874e0f263fee88e5d4baab9",
       "publicUrl": "https://codexofreality.org/theory/master-equation.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/memory.html",
-      "sha256": "3cec36dffce3767be071b3f5fb37a2f73756a55a11506aed4c2a6ed06f38b2e2",
+      "sha256": "1328a2d27d87dc7e6d4ad21d06d0cea86bf97c645414f34cca654806e0d40269",
       "publicUrl": "https://codexofreality.org/theory/memory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/notation.html",
-      "sha256": "68745e08977a0f8559f1ede34e75ad17b8cf29d5d7fc90b521b3682d5aec0c8c",
+      "sha256": "c5913f33efef9c83480e90f404021570a54edd2f951902c9865e34529348e819",
       "publicUrl": "https://codexofreality.org/theory/notation.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/operators.html",
-      "sha256": "1a984f8d2f414c5de0c6fb1c355e548ea07ba682de5056b7f895d44cb06a9486",
+      "sha256": "75daec4811347a36dc383bfef932436faded1a99353554c3c9d154f7946d7b77",
       "publicUrl": "https://codexofreality.org/theory/operators.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/thirteen-moons.html",
-      "sha256": "a884dcff5f6c3ce73dd6855cb9f960015f4f39218618e121195712fa7aa8e110",
+      "sha256": "72c7c34d024e60093789dc59dca3b2e2daa158e2f6a5884ad172566c9f28e520",
       "publicUrl": "https://codexofreality.org/theory/thirteen-moons.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/unified-field.html",
-      "sha256": "7ba5496b4363342561b87a653afc7e72e16cd2c898d98011ffd95390ba2e20fb",
+      "sha256": "8cbed585a1cad1c9c4ef7ef294235cc58fe837857ce12aefcd9a9479c49eb704",
       "publicUrl": "https://codexofreality.org/theory/unified-field.html",
       "status": "operational"
     },
