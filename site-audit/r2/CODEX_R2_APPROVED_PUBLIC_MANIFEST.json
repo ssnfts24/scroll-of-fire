@@ -664,6 +664,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/sphere-grand13.css",
+      "sha256": "3f4b645fa9a1db50153873a00a29015482f9a7e7f77702439c58841cddf4d6ac",
+      "publicUrl": "https://codexofreality.org/assets/css/sphere-grand13.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/sphere-hearth-centre.css",
       "sha256": "42dd7c985633d75478cd178f11757910d15e9a031d1b88d48f76e44d5a3ef6f9",
       "publicUrl": "https://codexofreality.org/assets/css/sphere-hearth-centre.css",
@@ -929,7 +935,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "753c6df6aac075245763774955300d537d7c1e4f5c7ac2e630bb5780d246988c",
+      "sha256": "3bd98d9bfb065a5a92a761315d571522f9fc40a0b4812e0a6956c023277112b7",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3526,6 +3532,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/calendar/grand13-turns.js",
+      "sha256": "f96c638589f423e9b68a23cbf033ad0f9c5f39f5fcc2c8dd9cee884a70a7324a",
+      "publicUrl": "https://codexofreality.org/assets/js/calendar/grand13-turns.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/calendar/pattern-calendar-boundary.js",
       "sha256": "39e3398f0a1600971ecad9568fca4c40be940b365291065a076f5cc4f32e78ae",
       "publicUrl": "https://codexofreality.org/assets/js/calendar/pattern-calendar-boundary.js",
@@ -4235,7 +4247,7 @@
     },
     {
       "path": "docs/assets/js/oracle/genesis-oracle-experience.js",
-      "sha256": "936459704dcd86d786387fc777eb97d35436bc71057d4969b81818376085afa8",
+      "sha256": "93b43fa054cda8ed28e2a44e99a975d67b481fc8fcc4af6d33d752d2c6c03cbb",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/genesis-oracle-experience.js",
       "status": "operational"
     },
@@ -4265,13 +4277,13 @@
     },
     {
       "path": "docs/assets/js/oracle/oracle-deep.js",
-      "sha256": "f94294a8ac5eff8b02284bdfa27947c95a3acb1de5ead30d47661aff35ffaff2",
+      "sha256": "1b9742d63204b927ce8b25a3e8e436649ec5623cd1d8122eb753f8ce52e1ebe4",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-deep.js",
       "status": "operational"
     },
     {
       "path": "docs/assets/js/oracle/oracle-engine.js",
-      "sha256": "cc27342e4ad912066dfdf56afdc17372e95bb88ba3c687d8539b4bad848c222c",
+      "sha256": "5e26bf74e36ec22f9f9dbb3bba8ef700b957365a5ba7ef37a62831101714fd14",
       "publicUrl": "https://codexofreality.org/assets/js/oracle/oracle-engine.js",
       "status": "operational"
     },
@@ -5011,6 +5023,12 @@
       "path": "docs/assets/js/sphere-geometry.js",
       "sha256": "7b5204c409940a3a7517d622fa75b5ff7174afc5b886f87de4d236646bec573c",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-geometry.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/sphere-grand13.js",
+      "sha256": "908952b6b08235ddf73104de60d373a33464377f94322b76891d19d712aba510",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-grand13.js",
       "status": "operational"
     },
     {
@@ -6827,7 +6845,7 @@
     },
     {
       "path": "docs/genesis-oracle.html",
-      "sha256": "e55e4672ca607f0f5cf0494835c3b9c4fd03ee8bc4962f8f96da4477ee355a38",
+      "sha256": "b21bc14c558ee91d0f9d3d05eb59fbe5e30813e4ba6724cb33ed9b0704525c5b",
       "publicUrl": "https://codexofreality.org/genesis-oracle.html",
       "status": "operational"
     },
@@ -6899,7 +6917,7 @@
     },
     {
       "path": "docs/living-time-sphere.html",
-      "sha256": "465609dc4470bea22fb0b28e334c0c3a51344983f6df7d0af229bd8515423f39",
+      "sha256": "0cdd5cb1ccfca8dbc7597d46c7fed9f0071ffa2f9f50312925f651a0d9ce4fee",
       "publicUrl": "https://codexofreality.org/living-time-sphere.html",
       "status": "operational"
     },
