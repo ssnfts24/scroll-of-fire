@@ -1,6 +1,18 @@
 {
   "flat": [
     {
+      "entry": "spatt-about",
+      "reason": "SPATT's own page: the coming-soon word and the founding list, standing beside the directory it speaks for. A record shelf, not story country; flat by design."
+    },
+    {
+      "entry": "spatt-hosted-shops",
+      "reason": "The hosted shops' directory: a plain list drawn from the gate's store, name, Spark, and one line each. A record shelf, not story country; flat by design."
+    },
+    {
+      "entry": "spatt-house-rules",
+      "reason": "The House Rules for Hosted Shops: a document page, read at a market stall. Record, not story country; flat by design."
+    },
+    {
       "entry": "codex-guide",
       "reason": "The Codex Guide is record-only by its approved rulebook and carries no story (bible §8 rule 12). A quiet room off the Gate, plainly the Guide's."
     },

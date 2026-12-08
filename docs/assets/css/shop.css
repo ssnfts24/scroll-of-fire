@@ -871,7 +871,8 @@
   cursor:pointer;
 }
 
-.good-preview-btn{
+.good-preview-btn,
+.good-view-btn{
   justify-self:start;
   padding:.4rem .7rem;
   border:1px solid rgba(255,255,255,.18);
@@ -882,7 +883,8 @@
   cursor:pointer;
 }
 
-.catalogue-list .good-preview-btn{
+.catalogue-list .good-preview-btn,
+.catalogue-list .good-view-btn{
   flex:none;
   padding:.25rem .55rem;
   font-size:.8rem;
@@ -892,6 +894,130 @@
 .catalogue-list li.previewing{
   outline:2px solid rgba(201,162,75,.75);
   outline-offset:2px;
+}
+
+/* The good's own controls and Embers line — Dec 7, 2026:
+   the two named buttons stand in one row on the card,
+   and the good's Embers standing (its full Embers price
+   at the Stall, or its earned-only line) prints under
+   them, on the card where the good stands. */
+.good-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+  align-items:center;
+}
+
+.good-ember-line{
+  flex-basis:100%;
+  font-size:.8rem;
+  color:var(--muted);
+}
+
+/* The good's own view — Dec 7, 2026: the stall detail's
+   shape, on the shop page. A view the keeper opens with
+   a named button and closes the same way; it stands over
+   the page while it is read, and nothing else moves. */
+.shop-good-view{
+  position:fixed;
+  inset:0;
+  z-index:1200;
+  background:rgba(3,5,9,.74);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  overflow-y:auto;
+  padding:12px;
+}
+
+.shop-good-view[hidden]{
+  display:none;
+}
+
+.shop-good-view-card{
+  position:relative;
+  width:100%;
+  max-width:560px;
+  margin-top:4vh;
+  padding:1.1rem 1.2rem 1.2rem;
+  border:1px solid rgba(243,201,122,.4);
+  border-radius:14px;
+  background:#0d1017;
+  color:var(--text);
+}
+
+.shop-good-view-art svg{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:10px;
+}
+
+.shop-good-view-close{
+  position:absolute;
+  top:.6rem;
+  right:.6rem;
+  padding:.4rem .75rem;
+  border:1px solid rgba(243,201,122,.55);
+  border-radius:10px;
+  background:rgba(201,162,75,.1);
+  color:var(--text);
+  font-size:.88rem;
+  cursor:pointer;
+  z-index:1;
+}
+
+.shop-good-view-name{
+  margin:.7rem 0 .3rem;
+  font-size:1.15rem;
+}
+
+.shop-good-view-price{
+  margin:.2rem 0 .5rem;
+  font-weight:700;
+}
+
+.shop-good-view-does,
+.shop-good-view-on{
+  margin:.35rem 0;
+  color:var(--muted);
+}
+
+.shop-good-view-road{
+  margin:.85rem 0 0;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.6rem;
+  align-items:center;
+}
+
+/* The seat yields on the shop page — Dec 7, 2026
+   (Aaron's phone screenshots: the roaming Spark figure
+   lying across the goods cards, covering a card's own
+   button words). At phone width the walker RESTS at its
+   dock on this page — the Oracle room's own rule — so
+   the figure and its name stand in their corner and
+   cross no card; the shelf grows bottom clearance so
+   its last cards can always scroll clear of the dock.
+   The seat itself stands whole: Spark, name, Tour/Ask.
+   And while the good's own view stands open, the
+   presence steps aside entirely, the menu-present
+   precedent: furniture yields to the opened panel. */
+@media (max-width:640px){
+  body.shop-page .spark-walker{
+    transform:none !important;
+  }
+  body.shop-page #spark-goods-shelf{
+    padding-bottom:6.5rem;
+  }
+}
+
+body.shop-page.shop-good-view-open .spark-presence{
+  display:none;
+}
+body.shop-page.shop-good-view-open .spark-walker,
+body.shop-page.shop-good-view-open .spark-presence-bubble{
+  visibility:hidden;
 }
 
 @media (max-width:640px){
@@ -1646,3 +1772,153 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
 @media (prefers-reduced-motion: reduce){
   #holiday-selection .goods-rail, #clothing-merch .goods-rail{ scroll-behavior:auto; }
 }
+
+/* SPATT SPOTLIGHT — COMING SOON (Dec 7, 2026): the starlight section.
+   Night ground, house gold, big display letters. The star field is drawn
+   with CSS gradients only, no image. The type frame is a crafted double
+   border with a star plaque set into its top edge. */
+.spatt-spotlight{
+  position:relative;
+  margin-top:clamp(1.2rem,3vw,2rem);
+  padding:clamp(1.8rem,5vw,3.2rem) clamp(1.2rem,4vw,2.6rem);
+  border:1px solid rgba(201,162,75,.5);
+  border-radius:22px;
+  background-color:#101736;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,246,220,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 68%, rgba(255,246,220,.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 14%, rgba(243,201,122,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 78%, rgba(255,246,220,.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 78% 30%, rgba(255,246,220,.85) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 60%, rgba(243,201,122,.6) 50%, transparent 51%),
+    radial-gradient(ellipse 90% 65% at 50% 0%, rgba(64,86,178,.38), transparent 70%);
+  color:#eef0ff;
+  overflow:hidden;
+}
+.spatt-spotlight-eyebrow{
+  margin:0 0 .4rem;
+  text-align:center;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  font-size:.78rem;
+  font-weight:700;
+  color:var(--gold, #f3c97a);
+}
+.spatt-spotlight-title{
+  margin:0;
+  text-align:center;
+  line-height:1.02;
+}
+.spatt-spotlight-name{
+  display:block;
+  font-size:clamp(3.6rem,15vw,7.6rem);
+  font-weight:800;
+  letter-spacing:.1em;
+  color:var(--gold, #f3c97a);
+  text-shadow:0 0 26px rgba(243,201,122,.45), 0 2px 0 rgba(0,0,0,.35);
+}
+.spatt-spotlight-soon{
+  display:block;
+  margin-top:.35rem;
+  font-size:clamp(1.35rem,5.4vw,2.2rem);
+  font-weight:600;
+  letter-spacing:.04em;
+  color:#fff6dc;
+}
+.spatt-spotlight-subline{
+  max-width:640px;
+  margin:1.1rem auto 0;
+  text-align:center;
+  font-size:clamp(1.02rem,3.8vw,1.18rem);
+  line-height:1.55;
+  color:#dfe4ff;
+}
+.spatt-type-frame{
+  position:relative;
+  max-width:640px;
+  margin:1.7rem auto 0;
+  padding:1.25rem 1.3rem 1.05rem;
+  border:1px solid rgba(201,162,75,.75);
+  outline:1px solid rgba(201,162,75,.35);
+  outline-offset:5px;
+  background:rgba(5,8,22,.55);
+}
+.spatt-type-frame::before{
+  content:"✦ ✦ ✦";
+  position:absolute;
+  top:-.68rem;
+  left:50%;
+  transform:translateX(-50%);
+  padding:0 .7rem;
+  background:#101736;
+  color:var(--gold, #f3c97a);
+  font-size:.8rem;
+  letter-spacing:.45em;
+  white-space:nowrap;
+}
+.spatt-type-line{
+  margin:0 0 .55rem;
+  min-height:1.5em;
+  font-size:clamp(1.02rem,3.6vw,1.22rem);
+  line-height:1.5;
+  color:#f4f1de;
+}
+.spatt-type-line:last-child{ margin-bottom:0; }
+.spatt-type-line.is-typing .spatt-type-text{ border-right:2px solid #c9a24b; padding-right:2px; }
+/* The glowing wave, at the site typing standard (PR #523; brought
+   to this seat Dec 7, 2026 on Aaron's word): as a line types, a
+   soft band of warm gold light rides at the typing's head,
+   brightest at the freshest characters and easing away behind
+   them. The tiers are spans the typewriter builds as it goes;
+   a finished line carries none and stands in its normal dress. */
+.spatt-type-wave-1{ color:#f2e5ba; text-shadow:0 0 7px rgba(201, 162, 75, .38); }
+.spatt-type-wave-2{ color:#f7e9bd; text-shadow:0 0 9px rgba(219, 182, 94, .55); }
+.spatt-type-wave-3{ color:#fff0c2; text-shadow:0 0 12px rgba(247, 233, 189, .8); }
+/* The armed veil: a typed line's words rest on the frame's own
+   ground until its typing begins. The words are visibility-hidden,
+   never display-hidden, so each line's box stands at its full
+   height from the first paint and nothing shifts as it types. */
+html.type-armed .spatt-type-text{ visibility:hidden; }
+html.type-armed .spatt-type-line.is-live .spatt-type-text{ visibility:visible; }
+.spatt-spotlight-points{
+  list-style:none;
+  max-width:640px;
+  margin:1.6rem auto 0;
+  padding:0;
+  display:grid;
+  gap:.55rem;
+  font-size:1.02rem;
+  line-height:1.5;
+  color:#dfe4ff;
+}
+.spatt-spotlight-points strong{ color:var(--gold, #f3c97a); }
+.spatt-spotlight-join{
+  margin:1.4rem auto 0;
+  text-align:center;
+}
+.spatt-spotlight-join-link{
+  display:inline-block;
+  padding:.62rem 1.5rem;
+  border:1px solid rgba(201,162,75,.75);
+  border-radius:999px;
+  background:rgba(5,8,22,.55);
+  color:var(--gold, #f3c97a);
+  font-weight:700;
+  letter-spacing:.06em;
+  text-decoration:none;
+}
+.spatt-spotlight-join-link:hover,
+.spatt-spotlight-join-link:focus-visible{
+  background:rgba(201,162,75,.16);
+  border-color:var(--gold, #f3c97a);
+}
+.spatt-spotlight-road{
+  max-width:640px;
+  margin:1.5rem auto 0;
+  text-align:center;
+  color:#c6cdf2;
+}
+.spatt-spotlight-road a{ color:var(--gold, #f3c97a); }
+/* Under reduced motion the typewriter never runs and nothing is
+   armed (the head script stands down), so every typed line stands
+   whole and still; there is no caret or wave to still. */

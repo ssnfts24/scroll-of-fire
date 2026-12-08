@@ -94,3 +94,17 @@
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'"
     X-Frame-Options = "ALLOW-FROM https://discord.com"
+
+# Hosted SPATT shops (Dec 6, 2026): /spatt/<name> serves the
+# page the seller's phone published, from the gate's store, by
+# way of the spatt-serve function. Static files stand first:
+# the directory at /spatt/, the rules at /spatt/rules.html, and
+# the keeper readout at /spatt/keeper.html are real files in
+# docs/spatt/, and Netlify serves a real file before a rewrite
+# that is not forced, so those roads are never shadowed. The
+# gate's own roads (rules, keeper, index) are reserved names
+# in the name screen, so no shop can claim them either.
+[[redirects]]
+  from = "/spatt/:name"
+  to = "/.netlify/functions/spatt-serve?name=:name"
+  status = 200

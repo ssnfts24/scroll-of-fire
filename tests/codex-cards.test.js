@@ -874,9 +874,10 @@ test("album faces (Aaron, Nov 25 2026): cards wear a trading card's anatomy — 
 
 test("wiring: the find flow rides the three real surfaces; the album stands", () => {
   const moons = read("docs/moons.html");
-  const dayNotesAt = moons.indexOf("day-notes.js");
-  assert.ok(moons.indexOf("codex-cards.js", dayNotesAt) > dayNotesAt, "moons.html loads the registry after Day Notes");
-  assert.ok(moons.indexOf("codex-cards-layer.js", dayNotesAt) > dayNotesAt, "moons.html loads the find layer");
+  /* The Dec 6, 2026 redo retired Day Notes with the old app-page; the
+     find flow still rides the Moons surface on its own store. */
+  assert.ok(moons.includes("codex-cards.js"), "moons.html loads the registry");
+  assert.ok(moons.includes("codex-cards-layer.js"), "moons.html loads the find layer");
 
   const companions = read("docs/companions.html");
   assert.ok(companions.includes("codex-cards.js"), "companions.html loads the registry");

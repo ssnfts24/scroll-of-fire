@@ -158,7 +158,7 @@
         birthDate: profile.input?.birthDate || "",
         birthTime: profile.input?.birthTime || "",
         timeZone: profile.input?.timeZone || "UTC",
-        boundaryMode: profile.input?.boundaryMode || "midnight",
+        boundaryMode: profile.input?.boundaryMode || "sunset",
         sunsetTime: profile.input?.sunsetTime || "18:00",
         selectedProfile: {
           patternPosition: profile.calculated.patternPosition,
@@ -181,7 +181,7 @@
     if ($("#inDate")) $("#inDate").value = input.birthDate || "";
     if ($("#inTime")) $("#inTime").value = input.birthTime || "";
     if ($("#inTZ")) $("#inTZ").value = input.timeZone || "America/Los_Angeles";
-    if ($("#inBoundary")) $("#inBoundary").value = input.boundaryMode || "midnight";
+    if ($("#inBoundary")) $("#inBoundary").value = input.boundaryMode || "sunset";
     if ($("#inSunset")) $("#inSunset").value = input.sunsetTime || "18:00";
   }
 
@@ -633,7 +633,7 @@
           `Pattern Year ${dailyGate.patternYear ?? "—"} · Moon ${dailyGate.moon ?? "Outside"} ${dailyGate.moonName || ""} · Day ${dailyGate.moonDay ?? "Outside"} · Day ${dailyGate.dayOf364 ?? "Outside"}/364`,
           `${dailyGate.weekGate || "Week Gate"} · ${dailyGate.dayArchetype || "Day Archetype"} · Tone ${dailyGate.tone ?? "—"}`,
           `${dailyGate.visibleLunarPhase || "Moon phase"} · ${dailyGate.shabbatState || "Ordinary Day"}`,
-          `${dailyGate.timeZone || "UTC"} · ${dailyGate.boundaryMode || "midnight"}${dailyGate.manualSunset ? ` · ${dailyGate.manualSunset}` : ""} · ${dailyGate.astronomySource || "approximate-synodic-phase"}`
+          `${dailyGate.timeZone || "UTC"} · ${dailyGate.boundaryMode || "sunset"}${dailyGate.manualSunset ? ` · ${dailyGate.manualSunset}` : ""} · ${dailyGate.astronomySource || "approximate-synodic-phase"}`
         ].join(" | ")
       },
       { label: "2. Opening", value: mirror.opening || "—" },
@@ -737,7 +737,7 @@
     if (!Birthday || typeof Birthday.countReturns !== "function" || !cal || typeof cal.fromCivilDate !== "function") return null;
     if (!entry || entry.kind !== "birth" || !entry.civilDate || !entry.patternDay) return null;
     const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-    const today = cal.fromCivilDate({ date: new Date(), timeZone: tzName, boundaryMode: "midnight" });
+    const today = cal.fromCivilDate({ date: new Date(), timeZone: tzName, boundaryMode: "sunset" });
     if (!today || !today.civilDate) return null;
     const life = Birthday.countReturns({
       calendar: cal, birthCivilISO: entry.civilDate, birthPatternDay: entry.patternDay,
@@ -837,7 +837,7 @@
       birthDate: $("#inDate")?.value || "",
       birthTime: $("#inTime")?.value || "",
       timeZone: $("#inTZ")?.value.trim() || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
-      boundaryMode: $("#inBoundary")?.value || "midnight",
+      boundaryMode: $("#inBoundary")?.value || "sunset",
       sunsetTime: $("#inSunset")?.value || "18:00",
       selectedProfile
     };

@@ -4,7 +4,7 @@
   "engine": "living-search-bm25-v1",
   "note": "Generated from the sealed catalog and Scroll data. The index Netlify and GitHub Pages serve is this committed artifact; regenerate with npm run search:index after site:catalog.",
   "sources": {
-    "docs/data/site-catalog.json": "275f68d0e98e747a55475a43a370b06962b0f6844ae9a03fdff7240bb4049a1c",
+    "docs/data/site-catalog.json": "ef98248c82b8ad69debd48bffb2f52bf1584b6dd28dfdfb9134647d5e5aa8925",
     "docs/scroll/data/library.json": "86370223f9bffe5fc30afc4c13767cb283f2f0cd2499321d84d166279ef24588",
     "docs/scroll/data/reader-segments.json": "2624fe5640fd4abcf63499b32f28e36a532c8253f9a7cd2983833a1aa33297dc",
     "docs/scroll/search/lexicon/lexicon-index.json": "92e4169f9a75bfa5467ab5bb57d77cca990a11cd2ab8ba8248685561a571b879",
@@ -38,22 +38,22 @@
     }
   ],
   "counts": {
-    "pages": 195,
-    "pagePassages": 1387,
+    "pages": 199,
+    "pagePassages": 1400,
     "scrollSections": 817,
     "scrollSegments": 1609,
     "scrolls": 2426,
-    "atlas": 86,
+    "atlas": 89,
     "lexicon": 911,
     "claims": 21,
-    "total": 4831
+    "total": 4847
   },
   "shards": {
     "pages": {
       "file": "pages.json",
-      "count": 1387,
-      "bytes": 1774817,
-      "sha256": "880b30931da492bb22e0990a46cd2415ae7207fd72904963f2957300fcbdf820"
+      "count": 1400,
+      "bytes": 1788540,
+      "sha256": "f933c7127a43ee6addd6de193398dc2a3745f6b8a6b94f9cd84cb0448f1d8a79"
     },
     "scrolls": {
       "file": "scrolls.json",
@@ -63,9 +63,9 @@
     },
     "atlas": {
       "file": "atlas.json",
-      "count": 86,
-      "bytes": 24645,
-      "sha256": "70fe5aa21b960a72d5b241a7543ab542d3d6bc6efc37ac5836e81ce04bb60229"
+      "count": 89,
+      "bytes": 25840,
+      "sha256": "722d1a7a179e71e7718dd4fc14886e06e643e55fd941268d8b8e7e63e6495f55"
     },
     "lexicon": {
       "file": "lexicon.json",

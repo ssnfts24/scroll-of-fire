@@ -251,7 +251,7 @@
     const get = (t) => (parts.find((p) => p.type === t) || {}).value;
     if (!get("year")) return null;
     const iso = `${get("year")}-${get("month")}-${get("day")}`;
-    const summary = calendar.fromCivilDate({ date: iso, timeZone, boundaryMode: "midnight" });
+    const summary = calendar.fromCivilDate({ date: Date.now(), timeZone, boundaryMode: "sunset" });
     const civil = new Date().toLocaleDateString("en-US", {
       weekday: "long", year: "numeric", month: "long", day: "numeric",
     });

@@ -2162,6 +2162,52 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLeapSeam = changed.has(
     "tests/leap-seam-fix.test.js"
   );
+  /*
+   * Sunset standard declaration (Dec 7, 2026 — Aaron's
+   * ruling, 18:04 PST: "Make sunset the standard everywhere").
+   * The Pattern Day, its Moon day, and the Day Turn's 13
+   * hours all turn at sunset; the Nov 26, 2026 midnight
+   * reading this branch supersedes stood as the site's law
+   * until this word. This change set declares itself by
+   * carrying its signature test (tests/sunset-standard
+   * .test.js, which lives outside the protected directories
+   * and re-pins the fixtures under the standard), and its
+   * declared set names exactly the five protected paths it
+   * touches — in each, the temporal derivation only: one
+   * default boundary word (or its normalization fallback),
+   * nothing else:
+   *   - pattern-calendar.js (the authority's own default
+   *     boundaryMode "midnight" -> "sunset", and an unlisted
+   *     mode now normalizes to "sunset" instead of
+   *     "midnight"; the boundary arithmetic is untouched);
+   *   - temporal-cursor-controller.js (getBoundary()'s
+   *     fallback 'midnight' -> 'sunset'; an explicit boundary
+   *     choice still stands);
+   *   - temporal-coordinate-engine.js (the coordinate's
+   *     recorded boundary word defaults to 'sunset'; the
+   *     engine's decomposition arithmetic is untouched);
+   *   - temporal-coordinate-ui.js (its label feed's fallback
+   *     'midnight' -> 'sunset', so no coordinate is stamped
+   *     'midnight' while its day math is sunset);
+   *   - living-time-sphere-model.js (buildTodayModel's
+   *     fallback boundaryMode || "midnight" -> "sunset"; an
+   *     explicit boundaryMode still stands).
+   * No geometry, rendering, camera, motion, selection, or
+   * label file is touched; the only label change is the
+   * boundary word itself, which is this build's whole
+   * subject. Every other protected path still fails this
+   * test loudly.
+   */
+  const sunsetStandardDeclaredProtected = new Set([
+    "docs/assets/js/calendar/pattern-calendar.js",
+    "docs/assets/js/calendar/temporal-cursor-controller.js",
+    "docs/assets/js/calendar/temporal-coordinate-engine.js",
+    "docs/assets/js/calendar/temporal-coordinate-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-model.js"
+  ]);
+  const carriesSunsetStandard = changed.has(
+    "tests/sunset-standard.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2218,6 +2264,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDaysVisibility && daysVisibilityDeclaredProtected.has(file)) ||
         (carriesLeapSeam && leapSeamDeclaredProtected.has(file)) ||
+        (carriesSunsetStandard && sunsetStandardDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );

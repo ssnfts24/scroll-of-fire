@@ -218,14 +218,14 @@
     return h >= 5 && h < 10 ? "dawn" : h >= 10 && h < 17 ? "day" : h >= 17 && h < 21 ? "dusk" : "night";
   }
 
-  // One day, midnight, everywhere (Aaron, Nov 26, 2026): the
+  // One day, sunset, everywhere (Aaron, Dec 7, 2026): the
   // Sphere's Spark reads the day the way the whole house now
-  // does — the device's own zone, the day turning at midnight —
+  // does — the device's own zone, the day turning at sunset —
   // so every stamp it writes names the same day the keeper sees.
   function todayOptions() {
     let timeZone = "UTC";
     try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
-    return { timeZone, boundaryMode: "midnight" };
+    return { timeZone, boundaryMode: "sunset" };
   }
 
   function patternStamp(global, now) {

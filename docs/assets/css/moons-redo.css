@@ -1,0 +1,134 @@
+/* The 13 Moons, redone (Dec 6, 2026). Black and gold, Cinzel display,
+   hairline frames. Each Moon's section carries its element's weight in
+   its layout; the family holds through type, frame, and measure. */
+
+.moons-wrap { max-width: 1080px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+.moons-head { text-align: center; }
+.moons-eyebrow { color: var(--gold, #c9a24b); letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.8rem; margin: 0 0 0.75rem; }
+.moons-head h1 { font-family: var(--display); font-size: clamp(2.4rem, 7vw, 3.6rem); line-height: 1.08; margin: 0 0 1rem; }
+.moons-lede { font-size: 1.12rem; line-height: 1.65; color: var(--muted, #9aa4be); max-width: 60ch; margin: 0 auto; }
+.moons-hero { margin: 2rem auto 0; max-width: 880px; }
+.moons-hero img { width: 100%; height: auto; display: block; border: 1px solid rgba(201,162,75,0.35); }
+
+.room-title { font-family: var(--display); font-size: clamp(1.5rem, 4.5vw, 2rem); text-align: center; margin: 0 0 1.25rem; }
+
+/* ---- today band ---- */
+.today-band { border: 1px solid rgba(201,162,75,0.55); padding: 1.4rem 1.25rem; text-align: center; margin: 2.5rem auto 0; max-width: 760px; background: rgba(201,162,75,0.05); }
+.today-kicker { color: var(--gold, #c9a24b); letter-spacing: 0.22em; text-transform: uppercase; font-size: 0.75rem; margin: 0 0 0.5rem; }
+.today-line { font-family: var(--display); font-size: clamp(1.25rem, 4.5vw, 1.7rem); line-height: 1.3; margin: 0; }
+.today-sub { color: var(--muted, #9aa4be); line-height: 1.6; margin: 0.6rem auto 0; max-width: 56ch; }
+.today-door { display: inline-block; margin-top: 1rem; color: #241a04; background: linear-gradient(180deg, #f3c97a, #d9a94f); border-radius: 999px; padding: 0.6rem 1.25rem; font-weight: 700; text-decoration: none; }
+.today-share-row { margin: 0.9rem 0 0; }
+.today-share { appearance: none; background: none; border: 1px solid rgba(201,162,75,0.55); color: var(--gold, #c9a24b); border-radius: 999px; padding: 0.45rem 1.1rem; font: inherit; font-size: 0.92rem; cursor: pointer; }
+.today-share:hover { border-color: #c9a24b; }
+
+/* ---- the explainer film ---- */
+.explainer-room { margin: 3.5rem auto 0; max-width: 820px; }
+.explainer-line { color: var(--muted, #9aa4be); line-height: 1.65; text-align: center; max-width: 58ch; margin: 0 auto 1.25rem; }
+.explainer-room video { border: 1px solid rgba(201,162,75,0.35); }
+
+/* ---- the wheel ---- */
+.wheel-room { margin: 3.5rem auto 0; max-width: 760px; }
+.year-wheel { width: 100%; height: auto; display: block; }
+.year-wheel .wheel-arc path { stroke: rgba(201,162,75,0.55); stroke-width: 1; }
+.year-wheel .wheel-arc.el-fire path { fill: rgba(217,123,63,0.30); }
+.year-wheel .wheel-arc.el-water path { fill: rgba(91,140,192,0.30); }
+.year-wheel .wheel-arc.el-air path { fill: rgba(185,196,214,0.22); }
+.year-wheel .wheel-arc.el-earth path { fill: rgba(176,141,95,0.32); }
+.year-wheel .wheel-arc.el-aether path { fill: rgba(166,143,214,0.28); }
+.year-wheel .wheel-num { fill: #eae7df; font-family: var(--display); font-size: 21px; text-anchor: middle; dominant-baseline: central; }
+.year-wheel .wheel-arc.is-today path { fill: #c9a24b; }
+.year-wheel .wheel-arc.is-today .wheel-num { fill: #241a04; font-weight: 700; }
+.wheel-hearth-ring { fill: none; stroke: rgba(201,162,75,0.5); stroke-width: 1.5; }
+.wheel-centre-big { fill: #eae7df; font-family: var(--display); font-size: 44px; text-anchor: middle; }
+.wheel-centre-small { fill: #9aa4be; font-size: 15px; text-anchor: middle; }
+.wheel-gate-tick { stroke: #c9a24b; stroke-width: 3; }
+.wheel-gate-label { fill: #c9a24b; font-family: var(--display); font-size: 16px; text-anchor: middle; }
+.wheel-outside { fill: rgba(201,162,75,0.16); stroke: #c9a24b; stroke-width: 1.5; }
+.wheel-outside-leap { fill: none; stroke-dasharray: 4 4; }
+.wheel-note { color: var(--muted, #9aa4be); line-height: 1.65; text-align: center; max-width: 58ch; margin: 1rem auto 0; }
+
+/* ---- the count strip ---- */
+.count-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin: 1.5rem auto 0; max-width: 900px; }
+.strip-cell, .strip-outside { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; border: 1px solid rgba(201,162,75,0.4); padding: 0.55rem 0.7rem; min-width: 7.2rem; text-decoration: none; color: inherit; }
+.strip-cell:hover { border-color: #c9a24b; }
+.strip-cell.is-today { background: rgba(201,162,75,0.16); border-color: #c9a24b; }
+.strip-num { font-family: var(--display); color: var(--gold, #c9a24b); font-size: 0.95rem; }
+.strip-name { font-size: 0.92rem; text-align: center; }
+.strip-days { color: var(--muted, #9aa4be); font-size: 0.78rem; }
+.strip-plus { align-self: center; color: var(--gold, #c9a24b); font-size: 1.2rem; }
+.strip-outside { border-style: dashed; }
+.count-line { text-align: center; color: var(--muted, #9aa4be); margin: 1.1rem auto 0; line-height: 1.6; }
+
+/* ---- how the year is put together ---- */
+.shape-room { margin: 3.5rem auto 0; }
+.shape-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .shape-grid { grid-template-columns: repeat(3, 1fr); } }
+.shape-card { border: 1px solid rgba(201,162,75,0.35); padding: 1.15rem 1.2rem; }
+.shape-card h3 { font-family: var(--display); font-size: 1.12rem; margin: 0 0 0.6rem; }
+.shape-card p { color: var(--muted, #9aa4be); line-height: 1.65; margin: 0; }
+
+/* ---- the thirteen Moons ---- */
+.moons-list { margin-top: 1rem; }
+.moon-section { border-top: 1px solid rgba(201,162,75,0.4); padding: 2.75rem 0 2.5rem; --el: #c9a24b; }
+.moon-section.el-fire { --el: #d97b3f; }
+.moon-section.el-water { --el: #5b8cc0; }
+.moon-section.el-air { --el: #b9c4d6; }
+.moon-section.el-earth { --el: #b08d5f; }
+.moon-section.el-aether { --el: #a68fd6; }
+.moon-section.is-today { border-top: 2px solid #c9a24b; }
+.moon-head { display: flex; align-items: baseline; gap: 1rem; }
+.moon-number { font-family: var(--display); font-size: clamp(2.6rem, 9vw, 4rem); color: var(--el); line-height: 1; }
+.moon-kicker { color: var(--el); letter-spacing: 0.18em; text-transform: uppercase; font-size: 0.75rem; margin: 0 0 0.3rem; }
+.moon-title h2 { font-family: var(--display); font-size: clamp(1.7rem, 6vw, 2.4rem); margin: 0; line-height: 1.12; }
+.moon-art { margin: 1.4rem 0 0; }
+.moon-art img { width: 100%; height: auto; display: block; border: 1px solid color-mix(in srgb, var(--el) 45%, transparent); }
+.moon-ask { font-family: var(--display); font-size: clamp(1.15rem, 4vw, 1.45rem); line-height: 1.45; border-left: 3px solid var(--el); padding-left: 1rem; margin: 1.5rem 0 0; }
+.moon-facts { margin: 1.5rem 0 0; }
+.moon-facts > div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem; padding: 0.55rem 0; border-top: 1px solid rgba(234,231,223,0.12); }
+.moon-facts dt { color: var(--muted, #9aa4be); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 0.15rem; }
+.moon-facts dd { margin: 0; line-height: 1.55; }
+.moon-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.45rem; max-width: 340px; margin: 1.6rem 0 0; }
+.moon-dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--el) 65%, transparent); justify-self: center; }
+.moon-dot.is-today { background: #c9a24b; border-color: #c9a24b; box-shadow: 0 0 10px rgba(201,162,75,0.8); }
+.moon-days-note { color: var(--muted, #9aa4be); font-size: 0.88rem; line-height: 1.55; margin: 0.7rem 0 0; }
+
+/* element layouts at width: the element carries weight in the layout */
+@media (min-width: 760px) {
+  /* Water flows: art runs down the right side, facts read alongside. */
+  .moon-section.el-water .moon-art { float: right; width: 44%; margin: 0.4rem 0 1rem 1.5rem; }
+  .moon-section.el-water::after { content: ""; display: block; clear: both; }
+  /* Fire spreads: facts stand in a row like a hearth line. */
+  .moon-section.el-fire .moon-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 1.25rem; }
+  .moon-section.el-fire .moon-facts > div { grid-template-columns: 1fr; gap: 0.2rem; }
+  /* Earth is built: facts stand as fitted stones, two by two. */
+  .moon-section.el-earth .moon-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .moon-section.el-earth .moon-facts > div { border: 1px solid color-mix(in srgb, var(--el) 40%, transparent); border-radius: 10px; padding: 0.7rem 0.85rem; grid-template-columns: 1fr; gap: 0.2rem; }
+  /* Air has room to breathe: wider measure, facts spaced apart. */
+  .moon-section.el-air .moon-facts > div { padding: 0.95rem 0; }
+  .moon-section.el-air .moon-ask { margin-top: 2.2rem; }
+  /* Aether gathers to the centre. */
+  .moon-section.el-aether .moon-head { justify-content: center; text-align: left; }
+  .moon-section.el-aether .moon-art { max-width: 620px; margin-left: auto; margin-right: auto; }
+  .moon-section.el-aether .moon-ask { border-left: 0; border-top: 3px solid var(--el); padding: 1rem 0 0; text-align: center; max-width: 34ch; margin-left: auto; margin-right: auto; }
+  .moon-section.el-aether .moon-days { margin-left: auto; margin-right: auto; }
+  .moon-section.el-aether .moon-days-note { text-align: center; }
+}
+
+/* ---- doors onward ---- */
+.doors-room { margin: 3.5rem auto 0; }
+.doors-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .doors-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .doors-grid { grid-template-columns: repeat(4, 1fr); } }
+.doors-prov { text-align: center; color: var(--muted, #9aa4be); margin: 1.25rem auto 0; line-height: 1.6; }
+.doors-prov a { color: var(--gold, #c9a24b); }
+.door-card { border: 1px solid rgba(201,162,75,0.45); padding: 1.25rem; text-decoration: none; color: inherit; display: flex; flex-direction: column; gap: 0.5rem; }
+.door-card:hover { border-color: #c9a24b; background: rgba(201,162,75,0.05); }
+.door-name { font-family: var(--display); font-size: 1.2rem; color: var(--gold, #c9a24b); }
+.door-line { color: var(--muted, #9aa4be); line-height: 1.6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .moon-dot.is-today { animation: moons-dot-breathe 3.2s ease-in-out infinite; }
+  @keyframes moons-dot-breathe { 0%, 100% { box-shadow: 0 0 6px rgba(201,162,75,0.55); } 50% { box-shadow: 0 0 14px rgba(201,162,75,0.95); } }
+}

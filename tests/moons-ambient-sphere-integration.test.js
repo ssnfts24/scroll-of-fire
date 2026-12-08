@@ -6,24 +6,28 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
 const HTML = fs.readFileSync(path.join(ROOT, "docs/moons.html"), "utf8");
 
-test("Moons uses one canonical ambient Sphere in the Today panel", () => {
-  const matches = HTML.match(/runtimeProfile:\s*"ambient"/g) || [];
+/* The Dec 6, 2026 redo retired the ambient Sphere card from the
+   13 Moons page whole: the page teaches the year, and the Sphere is
+   reached by its door, standing on its own page as the one
+   instrument. These pins hold the retirement: no Sphere stack of
+   any kind is parsed or mounted on the Moons page. The earlier
+   pins (one canonical ambient mount, selection synchronization,
+   boundary preservation through the card) described machinery that
+   no longer stands here; the Sphere page's own tests hold the
+   instrument itself. */
 
-  assert.equal(
-    matches.length,
-    1,
-    `expected exactly 1 ambient mount, found ${matches.length}`
-  );
+test("Moons carries no ambient Sphere mount (retired by the redo)", () => {
+  const matches = HTML.match(/runtimeProfile:\s*"ambient"/g) || [];
+  assert.equal(matches.length, 0, "no ambient mount stands on the page");
+  assert.doesNotMatch(HTML, /moons-sphere-today-card/);
+  assert.doesNotMatch(HTML, /moons-sphere-today-preview/);
+  assert.doesNotMatch(HTML, /living-time-sphere\.css/);
 });
 
-test("Moons Today sphere no longer declares a competing auto renderer", () => {
-  const start = HTML.indexOf("function initTodaySphereCard()");
-  assert.ok(start >= 0, "Today Sphere init must exist");
-  const end = HTML.indexOf("function init()", start);
-  const block = HTML.slice(start, end > start ? end : start + 7000);
-
-  assert.match(block, /runtimeProfile:\s*"ambient"/);
-  assert.doesNotMatch(block, /renderer:\s*"auto"/);
+test("Moons parses no Sphere stack at all", () => {
+  assert.doesNotMatch(HTML, /assets\/js\/sphere\//);
+  assert.doesNotMatch(HTML, /LivingTimeSphere/);
+  assert.doesNotMatch(HTML, /function initTodaySphereCard\(\)/);
 });
 
 test("retired compact Sphere is absent from Moons Today panel", () => {
@@ -48,24 +52,6 @@ test("retired compact Sphere is absent from Moons Today panel", () => {
   );
 });
 
-test("Moons selected date is mapped through canonical PatternCalendar before Sphere refresh", () => {
-  assert.match(HTML, /function syncTodaySphereSelection\(\)/);
-  assert.match(HTML, /ScrollOfFireMoons\.selectedCivilDate\(\)/);
-  assert.match(HTML, /PatternCalendar\.fromCivilDate\(\{/);
-  assert.match(HTML, /selectedDay:\s*mapped\.dayOfPatternYear/);
-  assert.match(HTML, /selectedMoon:\s*mapped\.moon/);
-  assert.match(HTML, /selectedMarker:\s*"day-"\s*\+\s*mapped\.dayOfPatternYear/);
-});
-
-test("Moons render event drives ambient Sphere selection synchronization", () => {
-  assert.match(
-    HTML,
-    /addEventListener\("sof:moon-render",\s*function\(\)\s*\{\s*syncTodaySphereSelection\(\);/s
-  );
-});
-
-test("ambient Sphere synchronization preserves configured temporal boundary", () => {
-  assert.match(HTML, /timeZone:\s*opts\.timeZone/);
-  assert.match(HTML, /boundaryMode:\s*opts\.boundaryMode/);
-  assert.match(HTML, /manualSunset:\s*opts\.manualSunset/);
+test("the Sphere is reached by its door, standing at today", () => {
+  assert.match(HTML, /href="living-time-sphere\.html\?marker=today"/);
 });

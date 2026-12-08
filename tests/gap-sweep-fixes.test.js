@@ -75,16 +75,19 @@ test("the hub's two scripts share one fetch of the hub data file", () => {
   assert.ok(!patterns.includes("await fetch(HUB_URL)"), "the pattern layer no longer fetches the file itself");
 });
 
-test("13 Moons: the day leads, the configuration note follows it, terms are glossed", () => {
+test("13 Moons: the day leads, and the page's terms are plain (Dec 6, 2026 redo)", () => {
+  /* The old app-page opened with a configuration note ("Living
+     Calendar Mode: …") standing over the day's telling, with the
+     Field number glossed beside it. The redo retired that whole
+     surface: the day leads in the today band, the year's shape is
+     stated in plain words, and no configuration block opens the
+     page. */
   const html = read(docs, "moons.html");
-  const tellingAt = html.indexOf('id="dayTellingPanel"');
-  const noteAt = html.indexOf("Living Calendar Mode:");
-  assert.ok(tellingAt > -1 && noteAt > tellingAt, "the configuration note stands after the day's telling");
-  const hero = html.slice(0, html.indexOf('id="dayTellingPanel"'));
-  assert.ok(!hero.includes("Living Calendar Mode:"), "the hero no longer opens with configuration");
-  assert.ok(html.includes('class="hero-note"'), "the plain-words note is on the page");
-  assert.ok(html.includes("Earth Hum"), "7.83 Hz is glossed in plain words");
-  assert.ok(html.includes("Field number"), "the Field number is glossed in plain words");
-  const css = read(docs, "assets/css/moons-interface.css");
-  assert.ok(css.includes("#moons-sphere-today-preview .sphere-day-point"), "the mini-sphere day points carry a hit-area rule");
+  const bandAt = html.indexOf('class="today-band"');
+  const wheelAt = html.indexOf('id="wheel"');
+  assert.ok(bandAt > -1 && wheelAt > bandAt, "the day leads: the today band stands before the wheel");
+  assert.ok(!html.includes("Living Calendar Mode:"), "no configuration note stands on the page");
+  assert.ok(!html.includes("dayTellingPanel"), "the retired telling panel does not stand");
+  assert.ok(html.includes("Day Out of Time"), "the outside days are named in plain words");
+  assert.ok(html.includes("local sunset"), "the day boundary is stated in plain words");
 });

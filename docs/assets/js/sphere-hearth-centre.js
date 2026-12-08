@@ -1438,7 +1438,7 @@
     try {
       let timeZone = "UTC";
       try { timeZone = root.Intl?.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
-      const s = root.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "midnight" });
+      const s = root.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "sunset" });
       if (s && s.civilDate) return s.civilDate;
     } catch { /* fall through */ }
     const d = new Date();

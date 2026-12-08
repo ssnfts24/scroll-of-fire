@@ -98,20 +98,21 @@
     wrap.insertBefore(nameLine, wrap.firstChild);
 
     // Today's truth, from the one canonical line only — read the
-    // house way (Aaron's ruling, Nov 26, 2026: the whole site
-    // reads the day from local midnight). The device's own zone
-    // and the midnight boundary ride both calls; bare calls read
-    // the UTC day, so this greeting named tomorrow in the evening
-    // while the page named today (Pattern Day 226 on 225).
+    // house way (Aaron's ruling, Dec 7, 2026: the whole site
+    // reads the day from local sunset; the day is born at the
+    // Turning). The device's own zone and the sunset boundary
+    // ride both calls; bare calls read the UTC day, so this
+    // greeting named tomorrow in the evening while the page
+    // named today (Pattern Day 226 on 225).
     let summary = null;
     let telling = null;
     try {
       const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (globalThis.PatternCalendar?.fromCivilDate) {
-        summary = globalThis.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
+        summary = globalThis.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" });
       }
       if (globalThis.DayTelling?.tellForDate) {
-        telling = globalThis.DayTelling.tellForDate(new Date(), { timeZone, boundaryMode: "midnight" });
+        telling = globalThis.DayTelling.tellForDate(new Date(), { timeZone, boundaryMode: "sunset" });
       }
     } catch {
       summary = null;
