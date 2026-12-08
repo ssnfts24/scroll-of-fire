@@ -143,9 +143,9 @@ test("the cast law: no record read, no storage written, the framing stands in th
   assert.ok(mount.includes("Not your Spark"), "the framing says plainly whose it is not");
 });
 
-test("the day reads at local midnight, the site's own road", () => {
+test("the day reads at local sunset, the site's own road", () => {
   const mount = fs.readFileSync(path.join(root, "docs/assets/js/display-sparks.js"), "utf8");
-  assert.match(mount, /boundaryMode: "midnight"/);
+  assert.match(mount, /boundaryMode: "sunset"/);
   assert.match(mount, /resolvedOptions\(\)\.timeZone/);
 });
 

@@ -109,14 +109,14 @@
     try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
     if (window.SOFTemporalCursor && typeof window.SOFTemporalCursor.resolvePosition === "function") {
       try {
-        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "midnight" });
+        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "sunset" });
         if (pos) return pos;
       } catch {
         /* fall through to the calendar itself */
       }
     }
     if (window.PatternCalendar) {
-      return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
+      return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" });
     }
     return null;
   }

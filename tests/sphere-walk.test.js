@@ -16,7 +16,7 @@
  *      intent + the Ask's own matching in spark-intro.js).
  *   6. The closing beat suggests the overview once only.
  *   7. A keeper who skipped is never re-offered the walk.
- *   8. The Today segment's fixtures, read at local midnight.
+ *   8. The Today segment's fixtures, read at local sunset.
  *   9. Spark Update Gate: the walk writes only its own key.
  */
 
@@ -183,7 +183,7 @@ test("7 · a keeper who skipped is never re-offered: the offer marks stand as be
   assert.doesNotMatch(boot, /sphereWalkState|SPHERE_SEGMENTS/);
 });
 
-test("8 · the Today segment's fixtures, read at local midnight", () => {
+test("8 · the Today segment's fixtures, read at local sunset", () => {
   const calCtx = { Intl, Date, URL, console, location: { href: "https://codexofreality.org/living-time-sphere.html", hostname: "codexofreality.org" } };
   calCtx.globalThis = calCtx;
   calCtx.window = calCtx;
@@ -204,7 +204,7 @@ test("8 · the Today segment's fixtures, read at local midnight", () => {
   const dec = atMidnight("2026-12-02T08:00:00Z"); // local midnight, PST
   assert.deepEqual([dec.moon, dec.day, dec.dayOfPatternYear].map(Number), [9, 6, 230]);
   /* and the Today segment speaks exactly those fields */
-  assert.match(intro, /Today stands in Moon \$\{t\.moon\} · Day \$\{t\.day\} — Pattern Day \$\{t\.dayOfPatternYear\}, read at local midnight\./);
+  assert.match(intro, /Today stands in Moon \$\{t\.moon\} · Day \$\{t\.day\} — Pattern Day \$\{t\.dayOfPatternYear\}, read at local sunset\./);
 });
 
 test("9 · Spark Update Gate: the walk writes only its own namespace", () => {

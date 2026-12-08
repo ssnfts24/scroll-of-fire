@@ -370,7 +370,7 @@
   }
 
   // The house today read (the day-align law, as everywhere on this
-  // page): the device's own zone, the midnight boundary — never a
+  // page): the device's own zone, the sunset boundary — never a
   // bare call. Used only as the fallback behind the model's own
   // today position.
   function houseToday() {
@@ -378,7 +378,7 @@
       return root.PatternCalendar?.fromCivilDate?.({
         date: new Date(),
         timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
-        boundaryMode: "midnight"
+        boundaryMode: "sunset"
       }) || null;
     } catch (_) { return null; }
   }

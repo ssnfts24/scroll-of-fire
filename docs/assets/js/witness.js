@@ -42,9 +42,9 @@
           }).format(new Date());
           if (iso) {
             mapped = calendar.fromCivilDate({
-              date: iso,
+              date: Date.now(),
               timeZone,
-              boundaryMode: "midnight"
+              boundaryMode: "sunset"
             });
           }
         }

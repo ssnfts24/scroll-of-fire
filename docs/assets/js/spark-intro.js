@@ -164,12 +164,12 @@
     try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
     if (window.SOFTemporalCursor && typeof window.SOFTemporalCursor.resolvePosition === "function") {
       try {
-        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "midnight" });
+        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "sunset" });
         if (pos) return pos;
       } catch { /* fall through */ }
     }
     if (window.PatternCalendar) {
-      try { return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" }); } catch { return null; }
+      try { return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" }); } catch { return null; }
     }
     return null;
   }
@@ -1270,8 +1270,8 @@
       build(ctx) {
         const t = ctx.today;
         const line = t && t.moon != null
-          ? `Today stands in Moon ${t.moon} · Day ${t.day} — Pattern Day ${t.dayOfPatternYear}, read at local midnight.`
-          : `I read today at local midnight, the same here as everywhere in the house.`;
+          ? `Today stands in Moon ${t.moon} · Day ${t.day} — Pattern Day ${t.dayOfPatternYear}, read at local sunset.`
+          : `I read today at local sunset, the same here as everywhere in the house.`;
         return {
           anim: "point", speak: true, segmentId: "today", visual: "day", today: ctx.today,
           text: `${line} And you can always come back to it: the guide bar's Today brings the Sphere home to this day. I will press it now, the way you would.`,

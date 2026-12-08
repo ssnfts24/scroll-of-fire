@@ -875,7 +875,7 @@ window.SparkKnowledge = {
     "the calendar"
    ],
    "line": "Living Time is the calendar the Codex keeps: 13 Moons of 28 days — 364 days — plus a Day Out of Time that belongs to no Moon. Every day carries a Pattern Day number.",
-   "more": "The day turns at local midnight, everywhere. The Sphere shows the whole year at once; the Moons page tells today in plain words.",
+   "more": "The day turns at sunset, everywhere — the new day is born at the Turning, when the sun goes down. The Sphere shows the whole year at once; the Moons page tells today in plain words.",
    "href": "moons.html",
    "label": "See the Moons"
   },

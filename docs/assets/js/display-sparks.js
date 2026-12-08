@@ -272,7 +272,7 @@
     if (!engine || typeof engine.fromCivilDate !== "function") return null;
     var tz;
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { tz = undefined; }
-    try { return engine.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "midnight" }); }
+    try { return engine.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" }); }
     catch (e) { return null; }
   }
 

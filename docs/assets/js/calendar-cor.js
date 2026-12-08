@@ -6,7 +6,7 @@
   const KNOWN_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14, 0);
 
   const DEFAULT_CONFIG = {
-    dayBoundary: "midnight",
+    dayBoundary: "sunset",
     fallbackSunset: "18:00"
   };
 
@@ -88,7 +88,7 @@
     });
 
     const iso = [parts.year, parts.month, parts.day].join("-");
-    const boundary = CONFIG.dayBoundary || "midnight";
+    const boundary = CONFIG.dayBoundary || "sunset";
 
     if (boundary === "midnight") {
       return iso;
