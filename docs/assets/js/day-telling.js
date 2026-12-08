@@ -253,7 +253,7 @@
     const summary = engine.fromCivilDate({
       date,
       timeZone: options.timeZone || "UTC",
-      boundaryMode: options.boundaryMode || "midnight",
+      boundaryMode: options.boundaryMode || "sunset",
       sunsetTime: options.sunsetTime
     });
     return tell(summary, data);

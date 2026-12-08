@@ -18,7 +18,7 @@
   function getRecord({ year, timeZone, boundaryMode, manualSunset } = {}) {
     assertDependencies();
     const tz       = timeZone     || "America/Los_Angeles";
-    const boundary = boundaryMode || "midnight";
+    const boundary = boundaryMode || "sunset";
     const sunset   = manualSunset || "18:00";
     const key      = cacheKey(year, tz, boundary, sunset);
 

@@ -46,7 +46,7 @@ test("today's shelf turns by the real Pattern Day, from the one authority", () =
   assert.ok(shop.includes("shop-todays-shelf.js"), "the shelf script is loaded");
   assert.match(shelfJs, /PatternCalendar/);
   assert.match(shelfJs, /fromCivilDate/);
-  assert.match(shelfJs, /boundaryMode: "midnight"/);
+  assert.match(shelfJs, /boundaryMode: "sunset"/);
   for (const road of ["#pattern-calendar", "#tensor-bands", "companions.html#spark-stall", "fourthwall.com/products/"]) {
     assert.ok(shelfJs.includes(road), `the rotation reaches: ${road}`);
   }
@@ -80,7 +80,7 @@ test("footer truths name who fulfills what, and the promise closes the page", ()
   assert.ok(truths.includes("codexofrealityshop@gmail.com"), "the support email stands in the truths");
 });
 
-test("the day greets the buyer, read by the local-midnight law", () => {
+test("the day greets the buyer, read by the local-sunset law", () => {
   assert.ok(shop.includes('id="shop-day-line"'), "the day line stands at the hero's head");
   assert.match(shelfJs, /Pattern Day " \+ summary\.dayOfPatternYear/);
   assert.match(shelfJs, /Moon " \+ summary\.moon/);

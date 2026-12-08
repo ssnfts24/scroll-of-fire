@@ -155,7 +155,7 @@
 
   function run(input) {
     const timeZone = input.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-    const boundaryMode = ["midnight", "sunset", "manual"].includes(input.boundaryMode) ? input.boundaryMode : "midnight";
+    const boundaryMode = ["midnight", "sunset", "manual"].includes(input.boundaryMode) ? input.boundaryMode : "sunset";
     const sunsetTime = input.sunsetTime || "18:00";
 
     if (!globalThis.PatternCalendar) {

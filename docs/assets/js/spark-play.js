@@ -482,11 +482,11 @@
       let timeZone = "UTC";
       try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
       if (window.SOFTemporalCursor && typeof window.SOFTemporalCursor.resolvePosition === "function") {
-        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "midnight" });
+        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "sunset" });
         if (pos && Number.isFinite(pos.dayOfPatternYear)) return pos.dayOfPatternYear;
       }
       if (window.PatternCalendar) {
-        const pos = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
+        const pos = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" });
         if (pos && Number.isFinite(pos.dayOfPatternYear)) return pos.dayOfPatternYear;
       }
     } catch {

@@ -1,6 +1,6 @@
 /* The 13 Moons, redone (Dec 6, 2026). The page is static-first: every
    fact stands in the HTML. This script only does the living parts:
-   read today from PatternCalendar at local midnight, light today's
+   read today from PatternCalendar at local sunset, light today's
    Moon on the wheel, the strip, and its section, light today's dot,
    and fill each Moon's civil span for the current Pattern year from
    the calendar's own anchor. It touches nothing else on the page. */
@@ -35,7 +35,7 @@
     var now = new Date();
     var todayISO = localISO(now);
     var r;
-    try { r = PC.fromCivilDate({ date: todayISO, timeZone: tz }); } catch (e) { return; }
+    try { r = PC.fromCivilDate({ date: now.getTime(), timeZone: tz }); } catch (e) { return; }
     if (!r) return;
 
     var line = document.querySelector("[data-today-line]");

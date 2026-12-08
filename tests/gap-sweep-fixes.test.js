@@ -89,5 +89,5 @@ test("13 Moons: the day leads, and the page's terms are plain (Dec 6, 2026 redo)
   assert.ok(!html.includes("Living Calendar Mode:"), "no configuration note stands on the page");
   assert.ok(!html.includes("dayTellingPanel"), "the retired telling panel does not stand");
   assert.ok(html.includes("Day Out of Time"), "the outside days are named in plain words");
-  assert.ok(html.includes("local midnight"), "the day boundary is stated in plain words");
+  assert.ok(html.includes("local sunset"), "the day boundary is stated in plain words");
 });
