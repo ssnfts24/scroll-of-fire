@@ -251,6 +251,55 @@
     };
     const todayCore = globalThis.GenesisOracleSignature.coreSignature(todayPosition, todayCivilParts);
 
+    /* The Grand 13 positions (Build 5, Dec 8, 2026): derived
+     * from the same PatternCalendar reckoning above — the
+     * birth year's Elder Turn and year-within-turn, the
+     * keeper's current Elder Turn position, a personal Elder
+     * Turn reading re-anchored at the birth year, and, ONLY
+     * where a birth time is given, the Day Turn hour of birth
+     * with its ruled name. The hour is read from the birth
+     * wall time in the reading's own timezone and boundary,
+     * through the site's Grand13 derivation over the one
+     * authority. No name is asked for any of this. */
+    let grand13 = null;
+    if (globalThis.Grand13) {
+      const g = globalThis.Grand13;
+      const birthElder = g.elderTurnForYear(mapped.patternYear);
+      const currentElder = g.elderTurnForYear(today.patternYear);
+      let birthDayTurn = null;
+      if (timeKnown) {
+        const turn = g.dayTurnForWallTime(input.birthDate, input.birthTime, {
+          timeZone, boundaryMode, sunsetTime
+        });
+        if (turn) {
+          birthDayTurn = {
+            hour: turn.hour,
+            hourName: turn.hourName,
+            shortForm: turn.shortForm,
+            effectiveDate: turn.effectiveDate
+          };
+        }
+      }
+      grand13 = {
+        birth: {
+          patternYear: mapped.patternYear,
+          elderTurn: birthElder.elderTurn,
+          yearWithinTurn: birthElder.yearWithinTurn,
+          bandLabel: birthElder.bandLabel,
+          standsOutsideCount: !mapped.insideCountedYear
+        },
+        current: {
+          patternYear: today.patternYear,
+          elderTurn: currentElder.elderTurn,
+          yearWithinTurn: currentElder.yearWithinTurn,
+          bandLabel: currentElder.bandLabel,
+          standsOutsideCount: !today.insideCountedYear
+        },
+        personal: g.personalElderTurn(mapped.patternYear, today.patternYear),
+        birthDayTurn
+      };
+    }
+
     const mirrorReading = buildMirrorReading({
       input,
       birthPattern: patternPosition,
@@ -329,6 +378,7 @@
       birthTimeLayer,
       relationships,
       reading,
+      grand13,
       quickSeal: reading.quickSeal,
       currentDayTransit,
       dailyMirror: mirrorReading,

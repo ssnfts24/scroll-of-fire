@@ -230,6 +230,7 @@
         explanation: sentenceForm(core.element.explanation)
       } : null
     };
+    if (result.grand13) profile.grand13 = result.grand13;
     var todayGate = result.dailyMirror && result.dailyMirror.dailyGate;
     if (input.birthDate && pos.dayOfPatternYear && todayGate && todayGate.civilDate) {
       var life = lifeFacts(input.birthDate, pos.dayOfPatternYear, todayGate.civilDate, input.timeZone || "UTC");
