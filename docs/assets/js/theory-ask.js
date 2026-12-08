@@ -92,7 +92,16 @@
     const figure = el("div", "theory-ask-figure");
     const art = el("div", "theory-ask-art");
     try {
-      art.innerHTML = Core.renderSVG(teacher.companion, { stage: 0 });
+      /* The widened birth profile, worn at this seat (Dec 7,
+       * 2026, the Oracle standard), when the birth module
+       * stands on the page; without it, the drawing stands
+       * exactly as it did before the widening. */
+      var birth = null;
+      try {
+        birth = window.SparkBirth && window.SparkBirth.birthFor
+          ? window.SparkBirth.birthFor(teacher.companion.seed, Core) : null;
+      } catch (e2) { birth = null; }
+      art.innerHTML = Core.renderSVG(teacher.companion, { stage: 0, birth: birth });
     } catch (e) { /* the words still teach without the drawing */ }
     figure.appendChild(art);
     figure.appendChild(el("p", "theory-ask-name", teacher.name));

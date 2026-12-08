@@ -94,14 +94,14 @@ test("the tap: a crew or cast tap offers no act on another Spark — the work is
 });
 
 test("the tap: a visitor's card lights their days; the word waits on the Circle road, said plainly", () => {
-  const noRoad = Tap.optionsFor({ context: "visitor", hasWordRoad: false, lit: false, name: "Siram" });
+  const noRoad = Tap.optionsFor({ context: "visitor", hasWordRoad: false, lit: false, name: "Raan" });
   assert.deepEqual(ids(noRoad), ["light"]);
   assert.match(noRoad.note, /Circle weave/);
-  const road = Tap.optionsFor({ context: "visitor", hasWordRoad: true, lit: false, name: "Siram" });
+  const road = Tap.optionsFor({ context: "visitor", hasWordRoad: true, lit: false, name: "Raan" });
   assert.deepEqual(ids(road), ["light", "word"]);
   assert.equal(road.note, null);
-  assert.equal(road.options[1].label, "Carry a word to Siram");
-  const lit = Tap.optionsFor({ context: "visitor", hasWordRoad: false, lit: true, name: "Siram" });
+  assert.equal(road.options[1].label, "Carry a word to Raan");
+  const lit = Tap.optionsFor({ context: "visitor", hasWordRoad: false, lit: true, name: "Raan" });
   assert.equal(lit.options[0].label, "Let their days rest");
 });
 
@@ -112,7 +112,7 @@ test("the tap: no context ever offers more than five options", () => {
     { context: "hearth", dayWorldOpen: false },
     { context: "crew" },
     { context: "cast" },
-    { context: "visitor", hasWordRoad: true, lit: false, name: "Siram" },
+    { context: "visitor", hasWordRoad: true, lit: false, name: "Raan" },
     { context: "unknown" },
   ];
   for (const ctx of contexts) {

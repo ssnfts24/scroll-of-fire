@@ -552,7 +552,7 @@
    * plays and wins game teammates, the game crew replaces the
    * sample crew post by post, or is added alongside, as you
    * play. The cast is the standing six of PR #413, grown by
-   * the stall's own road — six fixed sample seeds, one per
+   * the stall's own road — five fixed sample seeds, one per standing kind,
    * kind, through the same SparkCompanion.generate — so the
    * room's cast is the stall's cast, the same for every
    * visitor. A sample is an example, framed plainly as one in
@@ -560,7 +560,16 @@
    * never stands in the keeper's Spark's seat, and is never
    * written to any record — the cast lives in memory only. */
 
-  const SAMPLE_KIND_IDS = Object.freeze(["fire", "water", "shadow", "air", "earth", "light"]);
+  /* The cast's kinds, Siram's chair removed (Dec 7, 2026,
+   * the purpose ruling): five members, kind indices
+   * [0, 1, 2, 4, 5] — the indices do not move, so Galiri
+   * stays the Earth sample and Raan the Light. With five
+   * at work and seven posts, the last posts in fill order
+   * (the porthole, the day desk) stand empty until a
+   * keeper's crew member takes them — closed plainly, in
+   * the room's own replacement manner. */
+  const SAMPLE_KIND_INDICES = Object.freeze([0, 1, 2, 4, 5]);
+  const SAMPLE_KIND_IDS = Object.freeze(["fire", "water", "shadow", "earth", "light"]);
   const SAMPLE_KIND_NAMES = Object.freeze({
     fire: "Fire", water: "Water", shadow: "Shadow",
     air: "Air", earth: "Earth", light: "Light",
@@ -584,13 +593,14 @@
   function sampleCastFor(core) {
     if (!core || typeof core.generate !== "function") return Object.freeze([]);
     const out = [];
-    for (let k = 0; k < SAMPLE_KIND_IDS.length; k++) {
+    for (let i = 0; i < SAMPLE_KIND_INDICES.length; i++) {
+      const k = SAMPLE_KIND_INDICES[i];
       try {
         const companion = core.generate(sampleSeedFor(core, k));
         if (companion && companion.name) {
           out.push(Object.freeze({
             name: String(companion.name),
-            kind: String(companion.kind || SAMPLE_KIND_IDS[k]),
+            kind: String(companion.kind || SAMPLE_KIND_IDS[i]),
           }));
         }
       } catch { /* that kind sits this showing out — the stall's own manner */ }
@@ -1286,7 +1296,7 @@
     if (Core && state.cast.length) {
       for (let k = 0; k < state.cast.length; k++) {
         try {
-          const companion = Core.generate(sampleSeedFor(Core, k));
+          const companion = Core.generate(sampleSeedFor(Core, SAMPLE_KIND_INDICES[k]));
           if (companion) state.castCompanions.set(state.cast[k].name, companion);
         } catch { /* that member is named in words, not drawn */ }
       }
@@ -1835,8 +1845,18 @@
     const Core = state.doors.core || root.SparkCompanion || null;
     if (!Core || typeof Core.renderSVG !== "function" || !companion) return null;
     let svg = "";
+    /* The widened birth profile, worn here too (Dec 7, 2026,
+     * the Oracle standard): the true face is the seed-born
+     * face with its birth profile handed in, when the birth
+     * module stands on the page. Without it, the drawing
+     * stands exactly as it did before the widening. */
+    let birth = null;
     try {
-      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0 }) || "");
+      birth = root.SparkBirth && typeof root.SparkBirth.birthFor === "function"
+        ? root.SparkBirth.birthFor(companion.seed, Core) : null;
+    } catch { birth = null; }
+    try {
+      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0, birth }) || "");
     } catch { return null; }
     const open = svg.indexOf(">");
     const close = svg.lastIndexOf("</svg>");

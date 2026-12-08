@@ -62,8 +62,21 @@
       }
     } catch (e) { keeper = null; }
 
+    /* The widened birth profile, worn at this seat (Dec 7,
+     * 2026, the Oracle standard), when the birth module
+     * stands on the page; without it, opts carry no profile
+     * and the drawing stands exactly as it did before. */
+    function birthOf(companion) {
+      try {
+        return window.SparkBirth && window.SparkBirth.birthFor
+          ? window.SparkBirth.birthFor(companion.seed, Core) : null;
+      } catch (e) { return null; }
+    }
+
     if (keeper) {
       var opts = { stage: 0 };
+      var keeperBirth = birthOf(keeper.companion);
+      if (keeperBirth) opts.birth = keeperBirth;
       try {
         var rev = Core.revealsFor
           ? Core.revealsFor({ record: keeper.record, companion: keeper.companion })
@@ -85,7 +98,10 @@
         : "spark1-1-1-0-sample0";
       var sample = Core.generate(seed);
       if (!sample) return;
-      art.innerHTML = Core.renderSVG(sample, { stage: 0 });
+      var sampleOpts = { stage: 0 };
+      var sampleBirth = birthOf(sample);
+      if (sampleBirth) sampleOpts.birth = sampleBirth;
+      art.innerHTML = Core.renderSVG(sample, sampleOpts);
       baseCaption = "A sample Spark — an example only, never any"
         + " keeper's Spark — shows the goods the way your own"
         + " Spark would wear them.";

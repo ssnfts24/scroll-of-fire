@@ -2082,11 +2082,11 @@
   /* The starter crew, grown the stall's own way (the same
    * fixed sample seeds sphere-hearth-centre.js grows its
    * cast from — one per kind, in memory only, never the
-   * keeper's Spark): Kalo, Nan, Seor, Siram, Galiri, Raan. */
+   * keeper's Spark): Kalo, Nan, Seor, Galiri, Raan — five since Dec 7, 2026 (Siram off the cast, kind indices unmoved). */
   function sampleCrewNames() {
     const names = [];
     try {
-      for (let k = 0; k < 6; k++) {
+      for (const k of [0, 1, 2, 4, 5]) {
         const seed = Core.makeSeed({ moon: 1, patternDay: 1, kindIndex: k, nonce: "sample" + k });
         const cast = Core.generate(seed);
         if (cast && cast.name) names.push(cast.name);
