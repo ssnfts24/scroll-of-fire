@@ -56,19 +56,19 @@ export const WARDROBE = [
    2026); a kept style from the old set is carried onto this
    roster by the app's migration, never read here. */
 export const DRESS_STYLES = [
-  { id: "plain-keeper", name: "The Plain Keeper", meaning: "Nothing around it: the code, whole and quiet." },
-  { id: "ringed-eye", name: "The Ringed Eye", meaning: "A ring around the code, and the eye at its heart." },
-  { id: "moons-arc", name: "The Moons' Arc", meaning: "Thirteen moons in an arc over the code: the year the house keeps." },
-  { id: "seed-of-life", name: "The Seed of Life", meaning: "Six circles around one: the seed inside the flower, the oldest geometry the house draws." },
-  { id: "flower-road", name: "The Flower Road", meaning: "The flower geometry carried at the corners of the road." },
-  { id: "hearth-fire", name: "The Hearth Fire", meaning: "Flames at the corners: the fire at the centre of the house." },
-  { id: "the-gate", name: "The Gate", meaning: "Two posts standing at the sides: the gate a buyer passes through to pay." },
-  { id: "standing-stone", name: "The Standing Stone", meaning: "A plain square frame, standing like a stone at the road's edge." },
-  { id: "river-wave", name: "The River Wave", meaning: "A wave along the foot: water under the code, the road that carries it." },
-  { id: "moss-ring", name: "The Moss Ring", meaning: "Concentric rings in moss green: the quiet ring, with nothing at its centre." },
-  { id: "ember-dots", name: "The Ember Dots", meaning: "A line of embers along the border, and the flame at the centre." },
-  { id: "star-motes", name: "The Star Motes", meaning: "Stars scattered at the border, and one star at the centre." },
-  { id: "deep-mirror", name: "The Deep Mirror", meaning: "Rings within rings in deep blue, and the eye at the centre: the mirror that remembers." },
+  { id: "plain-keeper", name: "The Plain Keeper", meaning: "The code bare and honest, nothing between the buyer and the road." },
+  { id: "ringed-eye", name: "The Ringed Eye", meaning: "The ringed sphere and its open eye, the house's own seeing mark." },
+  { id: "moons-arc", name: "The Moons Arc", meaning: "Thirteen Moons in their arc over the year, the Gate standing at the top." },
+  { id: "seed-of-life", name: "The Seed of Life", meaning: "One circle becoming many, the seed every pattern in the house grows from." },
+  { id: "flower-road", name: "The Flower Road", meaning: "The flower the seed opens into, geometry that carries life along the road." },
+  { id: "hearth-fire", name: "The Hearth Fire", meaning: "The Hearth at the centre of the house, where every table gathers." },
+  { id: "the-gate", name: "The Gate", meaning: "The Year Gate, the door every road on this table passes through." },
+  { id: "standing-stone", name: "The Standing Stone", meaning: "Stone set true and square, the witness that does not move." },
+  { id: "river-wave", name: "The River Wave", meaning: "The River of Signs, flowing where it is sent and read at a glance." },
+  { id: "moss-ring", name: "The Moss Ring", meaning: "The green ring of living things, patient and returning every year." },
+  { id: "ember-dots", name: "The Ember Dots", meaning: "Embers carried one by one, each a small fire kept alight." },
+  { id: "star-motes", name: "The Star Motes", meaning: "Star Remembrance, the motes that gather round a standing light." },
+  { id: "deep-mirror", name: "The Deep Mirror", meaning: "Deep Mirror, the still water that shows a face back to itself." },
 ];
 
 export function colorwayById(id) {
