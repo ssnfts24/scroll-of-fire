@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-label="Artifact plate: the record cube held in the ring">
+<title>Artifact plate: the record cube held in the ring</title>
+<rect width="1100" height="640" rx="18" fill="#05070d"/>
+<circle cx="550" cy="290" r="212" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.55"/>
+<line x1="550" y1="290" x2="699.9" y2="439.9" stroke="#c9a227" stroke-width="1.2" opacity="0.55"/>
+<line x1="550" y1="290" x2="400.1" y2="439.9" stroke="#c9a227" stroke-width="1.2" opacity="0.55"/>
+<line x1="550" y1="290" x2="400.1" y2="140.1" stroke="#c9a227" stroke-width="1.2" opacity="0.55"/>
+<line x1="550" y1="290" x2="699.9" y2="140.1" stroke="#c9a227" stroke-width="1.2" opacity="0.55"/>
+<g stroke="#8fd0ff" stroke-width="2.6" fill="none" stroke-linejoin="round">
+<line x1="669.0" y1="194.8" x2="586.4" y2="253.0"/>
+<line x1="669.0" y1="194.8" x2="669.0" y2="358.0"/>
+<line x1="669.0" y1="194.8" x2="513.6" y2="163.8"/>
+<line x1="586.4" y1="253.0" x2="586.4" y2="416.2"/>
+<line x1="586.4" y1="253.0" x2="431.0" y2="222.0"/>
+<line x1="669.0" y1="358.0" x2="586.4" y2="416.2"/>
+<line x1="669.0" y1="358.0" x2="513.6" y2="327.0"/>
+<line x1="586.4" y1="416.2" x2="431.0" y2="385.2"/>
+<line x1="513.6" y1="163.8" x2="431.0" y2="222.0"/>
+<line x1="513.6" y1="163.8" x2="513.6" y2="327.0"/>
+<line x1="431.0" y1="222.0" x2="431.0" y2="385.2"/>
+<line x1="513.6" y1="327.0" x2="431.0" y2="385.2"/>
+</g>
+<circle cx="669.0" cy="194.8" r="2.6" fill="#8fd0ff"/>
+<circle cx="586.4" cy="253.0" r="2.6" fill="#8fd0ff"/>
+<circle cx="669.0" cy="358.0" r="2.6" fill="#8fd0ff"/>
+<circle cx="586.4" cy="416.2" r="2.6" fill="#8fd0ff"/>
+<circle cx="513.6" cy="163.8" r="2.6" fill="#8fd0ff"/>
+<circle cx="431.0" cy="222.0" r="2.6" fill="#8fd0ff"/>
+<circle cx="513.6" cy="327.0" r="2.6" fill="#8fd0ff"/>
+<circle cx="431.0" cy="385.2" r="2.6" fill="#8fd0ff"/>
+<text x="550" y="556" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#c9a227" text-anchor="middle" font-weight="normal">The Artifact</text>
+<text x="550" y="590" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#b9b09a" text-anchor="middle" font-weight="normal">making, meaning, memory and stewardship, held visible</text>
+</svg>
