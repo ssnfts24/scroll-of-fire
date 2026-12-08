@@ -690,6 +690,37 @@ test("no R1.7 protected file is touched by this branch", () => {
     "docs/assets/js/sphere-discord-activity.js"
   );
   /*
+   * Grand 13 declaration (Dec 8, 2026 — Build 5, Aaron's
+   * Grand 13 ruling of Dec 7, 2026: "Build it all in anywhere
+   * applicable"). This change set declares itself by carrying
+   * its signature test (tests/grand13-turns.test.js, which
+   * lives outside the protected directories and pins the
+   * Elder Turn grouping and the Sunset-Standard Day Turn
+   * division), and its declared set names exactly the two
+   * protected paths it touches:
+   *   - docs/assets/js/calendar/grand13-turns.js — a NEW file:
+   *     a pure derivation layer over PatternCalendar (the one
+   *     authority). It edits no existing calendar file; the
+   *     authority's arithmetic is untouched.
+   *   - docs/living-time-sphere.html — changed by exactly
+   *     three insertions: one stylesheet link, the derivation
+   *     layer's script tag beside pattern-calendar.js, and
+   *     the seat module's script tag beside the app-mode tag.
+   * The seats themselves (sphere-grand13.js, sphere-grand13
+   * .css) live outside the protected directories. No geometry,
+   * rendering, camera, motion, selection, or label file is
+   * touched, and every pre-existing seat on the page is
+   * byte-identical. Every other protected path still fails
+   * this test loudly.
+   */
+  const grand13DeclaredProtected = new Set([
+    "docs/assets/js/calendar/grand13-turns.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesGrand13 = changed.has(
+    "tests/grand13-turns.test.js"
+  );
+  /*
    * Mobile stage declaration (Nov 24, 2026 — Aaron's named
    * release of this one piece, Dashboard #57, in his own
    * words: "Release the Sphere stage piece"; the same family
@@ -2265,7 +2296,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesDaysVisibility && daysVisibilityDeclaredProtected.has(file)) ||
         (carriesLeapSeam && leapSeamDeclaredProtected.has(file)) ||
         (carriesSunsetStandard && sunsetStandardDeclaredProtected.has(file)) ||
-        (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
+        (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)) ||
+        (carriesGrand13 && grand13DeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
