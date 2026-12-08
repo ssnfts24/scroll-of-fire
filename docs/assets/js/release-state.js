@@ -2,16 +2,16 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Spark. Living Day v62.",
+    "currentLine": "The current app is Spark. Living Day v62.5.",
     "download": {
       "line": "The file offered for download on the App page is v60, the merged test build of December 5, 2026 (APK, 89.3 MB). It is not the current build; the record names both so no page has to choose between them silently.",
       "version": "v60"
     },
     "name": "Spark. Living Day",
-    "nameVersion": "Spark. Living Day v62",
-    "source": "Aaron's standing word for this pass (Dec 7, 2026): the app truth is Spark. Living Day v62. The download file and its seal stand on docs/app.html as published.",
+    "nameVersion": "Spark. Living Day v62.5",
+    "source": "Aaron's standing word for this pass (Dec 7, 2026) named the app truth Spark. Living Day v62; at this record's landing (Dec 7, 2026) the delivered build on Aaron's phone is v62.5, and the record names it (v62.6 in flight, not delivered, so not named). The download file and its seal stand on docs/app.html as published.",
     "status": "current build",
-    "version": "v62"
+    "version": "v62.5"
   },
   "accounts": {
     "line": "Accounts are open.",
