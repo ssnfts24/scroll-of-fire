@@ -109,7 +109,7 @@
         const c = calendar.fromCivilDate({
           date: instant instanceof Date ? instant : new Date(instant),
           timeZone,
-          boundaryMode: "midnight",
+          boundaryMode: "sunset",
           sunsetTime: "18:00"
         });
         const anchorYear = c.anchorDate ? c.anchorDate.getUTCFullYear() : null;

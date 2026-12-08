@@ -86,15 +86,16 @@
   function nowIso() { return new Date().toISOString(); }
 
   /* Today's Pattern stamp, from the one calendar
-   * authority, read at local midnight (the standing
-   * ruling). Null when the authority is not standing. */
+   * authority, read at local sunset (the standing
+   * ruling, Dec 7, 2026). Null when the authority is
+   * not standing. */
   function todayStamp() {
     try {
       var pc = window.PatternCalendar;
       if (!pc || typeof pc.fromCivilDate !== "function") return null;
       var tz = undefined;
       try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { tz = undefined; }
-      var s = pc.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "midnight" });
+      var s = pc.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
       if (!s || !Number.isInteger(s.dayOfPatternYear)) return null;
       return {
         pd: s.dayOfPatternYear, moon: s.moon || null, day: s.day || null,

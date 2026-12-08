@@ -21,7 +21,7 @@ const LENS = {
     { words: "a hawk over the field", patternDay: 200, moon: 8, moonDay: 4, moonName: "Deep Mirror" }
   ],
   carries: { lines: ["The Wayfarer's Lantern — earned", "Tensor Band — bought"] },
-  crew: { lines: [], samples: ["Kalo", "Nan", "Seor", "Siram", "Galiri", "Raan"] },
+  crew: { lines: [], samples: ["Kalo", "Nan", "Seor", "Galiri", "Raan"] },
   self: { name: "Luor", kindName: "Light", stageName: "Kindled", metText: "in Deep Mirror — Moon 8, Pattern Day 217" }
 };
 const ask = (q, lens) => Observations.answer(q, lens || LENS);
@@ -82,7 +82,7 @@ test("carry: no whole record on the device is answered without guessing", () => 
 test("crew: the sample cast is framed as samples, never as the keeper's Spark", () => {
   const a = ask("who works the hearth");
   assert.equal(a.kind, "crew");
-  assert.match(a.text, /Kalo, Nan, Seor, Siram, Galiri, Raan/);
+  assert.match(a.text, /Kalo, Nan, Seor, Galiri, Raan/);
   assert.match(a.text, /sample cast, framed plainly as samples, never as your Spark/);
   assert.match(a.text, /the lectern, the log desk/, "the room's stations are named from the room's own truth");
 });

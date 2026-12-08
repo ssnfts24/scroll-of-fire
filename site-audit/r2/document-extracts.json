@@ -712,6 +712,48 @@
       "sha256": "0add574a759721530dc3b9e2451178f556be7274c13571b9d51f1c3f74b72e47",
       "status": "parser-unavailable"
     },
+    "docs/papers/01-spatt.pdf": {
+      "bytes": 26676,
+      "format": "pdf",
+      "sha256": "dcd239034b218dec9f8edd2c6015ebb8b881f92106e938c5c382e43e85641271",
+      "status": "parser-unavailable"
+    },
+    "docs/papers/02-the-spark.pdf": {
+      "bytes": 25746,
+      "format": "pdf",
+      "sha256": "ce3624a48b28de0c4b9a11a39bba9fa31efb2738b233f227a3f0ef2ee957abbe",
+      "status": "parser-unavailable"
+    },
+    "docs/papers/03-living-day.pdf": {
+      "bytes": 22608,
+      "format": "pdf",
+      "sha256": "166b3492a3e723e5a9800692e6a6694cade899b53807f5cf9ab8c3655a42d491",
+      "status": "parser-unavailable"
+    },
+    "docs/papers/04-wake-the-world.pdf": {
+      "bytes": 22886,
+      "format": "pdf",
+      "sha256": "bca46329d6de7fe76547b8b3a4cc22faeb048c68ab950f02baa7e2237b04b7b6",
+      "status": "parser-unavailable"
+    },
+    "docs/papers/05-living-sphere-and-pattern-calendar.pdf": {
+      "bytes": 23150,
+      "format": "pdf",
+      "sha256": "0acf0c0a4455e2aae4e3ce3ef16cb3cd5b315eb854a231d8bd24f48bfdbf8fba",
+      "status": "parser-unavailable"
+    },
+    "docs/papers/06-the-common-hearth.pdf": {
+      "bytes": 23029,
+      "format": "pdf",
+      "sha256": "ab33cf856b346213f34911413563404a86f9b4b131217bba573b643d97ef927e",
+      "status": "parser-unavailable"
+    },
+    "docs/papers/07-codex-pay.pdf": {
+      "bytes": 23178,
+      "format": "pdf",
+      "sha256": "2806838d0902a68fd0e91890dc85bb69c65cd0facf095aa47c30893fbe97b618",
+      "status": "parser-unavailable"
+    },
     "docs/robots.txt": {
       "bytes": 906,
       "characters": 896,
