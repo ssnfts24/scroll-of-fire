@@ -53,7 +53,7 @@
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
         const iso = todayISOInZone(timeZone);
         if (iso) {
-          summary = calendar.fromCivilDate({ date: iso, timeZone, boundaryMode: "midnight" });
+          summary = calendar.fromCivilDate({ date: now.getTime(), timeZone, boundaryMode: "sunset" });
         }
       }
     } catch (error) { summary = null; }

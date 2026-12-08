@@ -582,7 +582,6 @@ const CAST_FIXTURE = [
   { name: "Kalo", kind: "fire" },
   { name: "Nan", kind: "water" },
   { name: "Seor", kind: "shadow" },
-  { name: "Siram", kind: "air" },
   { name: "Galiri", kind: "earth" },
   { name: "Raan", kind: "light" },
 ];
@@ -607,7 +606,7 @@ function loadCompanionCore() {
   return context.SparkCompanion;
 }
 
-test("cast: the room's cast is the stall's cast — the six fixed seeds, grown the same road", () => {
+test("cast: the room's cast is the stall's cast — the five fixed seeds, grown the same road (Siram off, Dec 7, 2026)", () => {
   const Core = loadCompanionCore();
   assert.ok(Core && Core.generate && Core.makeSeed, "companion core loads");
   const cast = centre.sampleCastFor(Core);
@@ -617,11 +616,10 @@ test("cast: the room's cast is the stall's cast — the six fixed seeds, grown t
       ["Kalo", "fire"],
       ["Nan", "water"],
       ["Seor", "shadow"],
-      ["Siram", "air"],
       ["Galiri", "earth"],
       ["Raan", "light"],
     ],
-    "six samples, one per kind, the same names the stall grows from the same seeds"
+    "five samples, one per standing kind, the same names the stall grows from the same seeds — kind indices unmoved"
   );
   assert.deepEqual([...centre.sampleCastFor(null)], [], "no core, no cast — never invented");
   assert.deepEqual([...centre.sampleCastFor({})], [], "a core without generate grows no cast");
@@ -633,11 +631,11 @@ test("cast: an empty record — the full cast at work alone, no borrowed Spark",
   });
   assert.equal(room.hasSpark, false, "no record, no keeper's Spark — the cast never borrows the seat");
   assert.deepEqual([...room.crew], [], "no record crew stands");
-  assert.equal(room.cast.length, 6, "the full cast at work");
+  assert.equal(room.cast.length, 5, "the full cast at work — five since Siram came off");
   assert.deepEqual(
     room.cast.map((c) => c.post),
-    ["fire", "lectern", "years", "planters", "practice", "porthole"],
-    "the posts fill in their order"
+    ["fire", "lectern", "years", "planters", "practice"],
+    "the posts fill in their order; the porthole and the day desk stand empty until a crew member takes them"
   );
   assert.equal(room.cast.find((c) => c.post === "fire").name, "Kalo",
     "the Fire sample tends the fire while no Ember stands");
@@ -658,10 +656,12 @@ test("cast: the replacement rule — the game crew takes its posts back, post by
   assert.equal(ember.station, "fire", "the Ember holds the fire");
   assert.ok(!withEmber.cast.some((c) => c.post === "fire"),
     "NO sample stands at the fire while the Ember holds it");
-  assert.equal(withEmber.cast.length, 6,
-    "the stepped-back hand takes the room's last empty post — the day desk gains its keeper");
-  assert.equal(withEmber.cast.find((c) => c.post === "day-desk").name, "Raan",
-    "the Light sample keeps the day desk once the fire is the Ember's");
+  assert.equal(withEmber.cast.length, 5,
+    "the stepped-back hand takes the next empty post — the porthole gains its keeper, and the day desk stands empty");
+  assert.equal(withEmber.cast.find((c) => c.post === "porthole").name, "Raan",
+    "the Light sample keeps the porthole once the fire is the Ember's");
+  assert.ok(!withEmber.cast.some((c) => c.post === "day-desk"),
+    "the day desk stands empty until a keeper's crew member takes it — closed plainly");
 
   const fullCrew = centre.roomContentsFor({
     sparkRecord: { seed, daysSeen: [] },

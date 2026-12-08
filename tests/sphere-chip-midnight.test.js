@@ -39,6 +39,19 @@
  * These tests run the REAL calendar and cursor under the
  * pinned clock and call the today functions extracted,
  * unmodified, from the shipped files.
+ *
+ * Sunset standard re-cut (Dec 7, 2026 — Aaron's ruling,
+ * 18:04 PST: "Make sunset the standard everywhere"): the
+ * Nov 26, 2026 midnight reading above is superseded. The
+ * day now turns at sunset, so at the same pinned evening
+ * the page's day is the day born at that evening's sunset:
+ * Pattern Day 225, Moon 9 Day 1 — the reading the chip had
+ * named all along. The companion layer now sets the
+ * arrival URL's `boundary` reading to sunset where the URL
+ * names none, and every Sphere-side copy of "today" is
+ * pinned to the device's zone at a sunset boundary. The
+ * explicit-midnight road still stands where a call names
+ * it (the first test below keeps it as a witness).
  */
 
 const assert = require("node:assert/strict");
@@ -125,14 +138,14 @@ test("before / after at the pinned evening: the sunset road names 225, the midni
     "SOFTemporalCursor.resolvePosition(new Date(), { timeZone: 'America/Los_Angeles', boundaryMode: 'sunset' })",
     world
   );
-  assert.equal(sunset.dayOfPatternYear, 225, "the chip's old reading: sunset rolls the day forward");
+  assert.equal(sunset.dayOfPatternYear, 225, "the ruled reading since Dec 7, 2026: sunset rolls the day forward");
   assert.equal(sunset.moon, 9);
   assert.equal(sunset.day, 1);
   const midnight = vm.runInContext(
     "SOFTemporalCursor.resolvePosition(new Date(), { timeZone: 'America/Los_Angeles', boundaryMode: 'midnight' })",
     world
   );
-  assert.equal(midnight.dayOfPatternYear, 224, "the ruled reading: the day turns at midnight");
+  assert.equal(midnight.dayOfPatternYear, 224, "the superseded Nov 26, 2026 reading, preserved where a call names it: the day turns at midnight");
   assert.equal(midnight.moon, 8);
   assert.equal(midnight.day, 28);
 });
@@ -147,12 +160,12 @@ test("sphere-spark.js: the Spark's stamp and summary name the page's day at the 
     extractFunction(src, "todaySummary")
   ].join("\n");
   const stamp = vm.runInContext(`${helpers}\npatternStamp(globalThis, new Date())`, world);
-  assert.equal(stamp.patternDay, 224, "the stamp's Pattern Day matches the page");
-  assert.equal(stamp.moon, 8);
-  assert.equal(stamp.day, 28);
+  assert.equal(stamp.patternDay, 225, "the stamp's Pattern Day matches the page");
+  assert.equal(stamp.moon, 9);
+  assert.equal(stamp.day, 1);
   assert.equal(stamp.civilDate, "2026-11-26");
   const summary = vm.runInContext(`${helpers}\ntodaySummary()`, world);
-  assert.equal(summary.dayOfPatternYear, 224, "the summary's day matches the page");
+  assert.equal(summary.dayOfPatternYear, 225, "the summary's day matches the page");
 });
 
 test("sphere-spark-schedule.js: todayCivil is the local civil date at the pinned evening", () => {
@@ -165,7 +178,7 @@ test("sphere-spark-schedule.js: todayCivil is the local civil date at the pinned
   assert.equal(civilLater, "2026-11-27", "the day still turns at the local midnight — a boundary, not a freeze");
 });
 
-test("the companion layer's boundary setting: midnight where the URL names none, untouched where it names one", () => {
+test("the companion layer's boundary setting: sunset where the URL names none, untouched where it names one", () => {
   const src = read("docs/assets/js/sphere-companion-layer.js");
   const start = src.indexOf("const arrival = new URL(location.href);");
   assert.ok(start >= 0, "the boundary setting stands in the companion layer");
@@ -190,9 +203,9 @@ test("the companion layer's boundary setting: midnight where the URL names none,
 
   const bare = run("https://codexofreality.org/living-time-sphere.html");
   assert.equal(bare.length, 1, "a bare arrival is given the standing reading");
-  assert.ok(bare[0].includes("boundary=midnight"), "the reading set is midnight");
+  assert.ok(bare[0].includes("boundary=sunset"), "the reading set is sunset");
 
-  const named = run("https://codexofreality.org/living-time-sphere.html?boundary=sunset");
+  const named = run("https://codexofreality.org/living-time-sphere.html?boundary=midnight");
   assert.equal(named.length, 0, "a URL that names a boundary keeps its own word");
 });
 
@@ -210,7 +223,7 @@ test("no Sphere-side copy resolves today unpinned any more", () => {
   const dayWorld = read("docs/assets/js/sphere-day-world.js");
   assert.ok(!dayWorld.includes("fromCivilDate({ date: new Date() })"), "sphere-day-world.js: no bare today call");
   for (const [name, src] of [["sphere-spark.js", spark], ["sphere-spark-schedule.js", schedule], ["sphere-spark-inhabitant.js", inhabitant], ["sphere-day-world.js", dayWorld]]) {
-    assert.ok(src.includes('boundaryMode: "midnight"'), `${name}: the midnight boundary is named`);
+    assert.ok(src.includes('boundaryMode: "sunset"'), `${name}: the sunset boundary is named`);
     assert.ok(src.includes("resolvedOptions().timeZone"), `${name}: the device's zone is read`);
   }
 });

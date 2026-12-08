@@ -28,6 +28,14 @@
  * asking when present. If the mind cannot load, the seat
  * keeps answering exactly as it did before: local brain
  * first, then the door.
+ *
+ * The keeping (spark-keeping.js, Aaron's word, Dec 6, 2026)
+ * rides the same roads: it lazy-loads when the seat is
+ * built, attaches through SparkAgentSeat.attach, records the
+ * talk by watching the seat's speech (observe, below), and
+ * answers memory-shaped talk on the device through a
+ * pre-handler (setPreHandler) before the asking is routed.
+ * If it cannot load, the seat is exactly as it was.
  */
 (function (root, factory) {
   const api = factory();
@@ -42,7 +50,7 @@
   function () {
     "use strict";
 
-    const VERSION = "spark-agent-seat/1.1.0";
+    const VERSION = "spark-agent-seat/1.2.0";
     /* The talking door lives on the site's own origin. On the
      * site this page stands on that origin, so the relative
      * address is the door. Inside Spark. Living Day the bundled
@@ -66,6 +74,14 @@
      * an ask handler that takes over the asking. */
     const enhancers = [];
     const builtApis = [];
+    /* Watchers hear every line a seat says, keeper's and
+     * Spark's alike, in the order they were said. The keeping
+     * records the talk from them; a watcher never breaks the
+     * seat by stumbling. */
+    const observers = [];
+    function observe(fn) {
+      if (typeof fn === "function") observers.push(fn);
+    }
     /* The one seat this page built, kept so the Spark's menu
      * can host the conversation inside itself (Aaron's menu
      * rule, Nov 25, 2026: talk happens in the menu, in place). */
@@ -264,6 +280,11 @@
       let doorState = "unknown"; // unknown | open | unavailable | ceiling
       let doorStatus = { tightening: "open", notice: "", meter: null };
       let askHandler = null;
+      /* Pre-handlers answer memory-shaped talk on the device
+       * (the keeping's strand) before the asking is routed:
+       * a lookup stays home. Each returns true when it has
+       * answered; a stumble falls through to the asking. */
+      const preHandlers = [];
 
       function say(who, text) {
         const p = document.createElement("p");
@@ -275,6 +296,9 @@
         p.textContent = text;
         log.appendChild(p);
         log.scrollTop = log.scrollHeight;
+        for (const fn of observers) {
+          try { fn({ who, text }); } catch { /* a watcher never breaks the seat */ }
+        }
       }
 
       function localCtx() {
@@ -425,6 +449,15 @@
         /* A road is walked before any answering: the keeper
          * who names a place with a going word is taken there. */
         if (await tryNavigate(clean)) return;
+        /* Memory-shaped talk is answered on the device first,
+         * from the keeping — recall, forgetting, the read-back.
+         * A pre-handler that declines lets the asking carry on
+         * exactly as it did before the keeping stood here. */
+        for (const fn of preHandlers) {
+          try {
+            if (await fn(clean)) return;
+          } catch { /* a pre-handler never breaks the ask */ }
+        }
         /* The keeper mind, when it has attached, takes the asking
          * from here — router, briefing, memory and all. If it
          * declines or stumbles, the seat's own answers carry on. */
@@ -443,7 +476,7 @@
           return;
         }
         try {
-          const data = await askDoor({ userText: clean });
+          const data = await seatApi.askDoor({ userText: clean });
           const reply = String(data.reply || data.text || "").trim();
           if (!reply) throw new Error("door");
           say("spark", reply);
@@ -505,6 +538,46 @@
         document.head.appendChild(script);
       }
 
+      /* The keeping layer (spark-keeping.js) lazy-loads the
+       * same way, and earlier than the others: it is requested
+       * when the seat is built, so by the time the keeper opens
+       * the talk it has attached — its strand registered, its
+       * recording hand on the seat's speech, and its return
+       * greeting ready for the greeting below. If it cannot
+       * load, the seat is exactly as it was: nothing is kept,
+       * and the Spark says nothing about a keeping it does not
+       * have. */
+      let keepingRequested = false;
+      function ensureKeeping() {
+        if (keepingRequested || typeof SparkKeeping !== "undefined") return;
+        keepingRequested = true;
+        const tag = document.querySelector('script[src*="spark-agent-seat.js"]');
+        if (!tag) return;
+        const script = document.createElement("script");
+        script.src = tag.getAttribute("src").replace(/spark-agent-seat\.js/, "spark-keeping.js");
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      ensureKeeping();
+
+      /* The return greeting: when the keeping stands and our
+       * talk has a thread left from an earlier day, the Spark
+       * greets from the keeping, in its own voice — "You are
+       * back. We left the Moons half-read." Otherwise the
+       * seat's own first line stands, word for word. */
+      function keepingGreeting() {
+        try {
+          const Keeping = typeof SparkKeeping !== "undefined" ? SparkKeeping : null;
+          if (!Keeping || typeof Keeping.greetingLine !== "function") return null;
+          const today = todayContext();
+          return Keeping.greetingLine(
+            Keeping.voiceOf(companion, name),
+            Keeping.loadKeeping(window.localStorage, record && record.seed),
+            today ? today.civilDate : null
+          );
+        } catch { return null; }
+      }
+
       /* Opening the talk, whichever door it comes through —
        * the seat's own button, or the Spark's menu hosting the
        * panel: the same waking (mind, tips, voice, greeting,
@@ -515,8 +588,9 @@
         ensureMind();
         ensureTips();
         ensureVoice();
+        ensureKeeping();
         if (!log.childElementCount) {
-          say("spark", `Here I am — ${name}, on this page with you. Ask me about today, about where you are standing, or anything deeper if the door is open.`);
+          say("spark", keepingGreeting() || `Here I am — ${name}, on this page with you. Ask me about today, about where you are standing, or anything deeper if the door is open.`);
         }
         if (doorState === "unknown") void checkDoor();
       }
@@ -558,6 +632,7 @@
         }),
         refreshDoor: checkDoor,
         setAskHandler: (fn) => { askHandler = typeof fn === "function" ? fn : null; },
+        setPreHandler: (fn) => { if (typeof fn === "function") preHandlers.push(fn); },
         history
       };
       builtApis.push(seatApi);
@@ -599,6 +674,6 @@
       }
     }
 
-    return { VERSION, answerLocally, attach, openTalkIn };
+    return { VERSION, answerLocally, attach, observe, openTalkIn };
   }
 );

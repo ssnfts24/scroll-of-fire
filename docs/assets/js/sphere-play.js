@@ -232,7 +232,7 @@
         // zone, the midnight boundary — a bare call would stamp
         // the quest with the UTC day (Aaron's ruling, Nov 26, 2026).
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-        const conv = window.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "midnight" });
+        const conv = window.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "sunset" });
         if (conv?.civilDate) return conv.civilDate;
       } catch { /* fall through */ }
       return new Date().toISOString().slice(0, 10);
@@ -394,7 +394,7 @@
         const repository = resolver ? await resolver() : null;
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
         const conversion = window.PatternCalendar?.fromCivilDate
-          ? window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" })
+          ? window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" })
           : null;
         const record = repository && conversion
           ? PQ.buildAnswerCardRecord(
@@ -518,7 +518,7 @@
       const PC = window.PatternCalendar;
       if (!PC?.fromCivilDate) return null;
       const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-      const today = PC.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
+      const today = PC.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" });
       const todayPd = today?.dayOfPatternYear || 218;
       let pd = todayPd + 20 + Math.floor(Math.random() * 120);
       if (pd > 364) pd -= 364;

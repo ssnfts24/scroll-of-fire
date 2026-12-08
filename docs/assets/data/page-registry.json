@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 225,
+    "pages": 226,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 11
+      "Products": 12
     }
   },
   "pages": [
@@ -422,7 +422,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5299bfc5df47",
+      "content_version": "sha256:7db3542b5749",
       "maintenance_status": "active"
     },
     {
@@ -687,6 +687,7 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
         "start.html",
@@ -725,7 +726,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e2a4615c9c42",
+      "content_version": "sha256:e6cfd0c4f993",
       "maintenance_status": "active"
     },
     {
@@ -864,7 +865,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:572fd1260657",
+      "content_version": "sha256:496e9e18fd3b",
       "maintenance_status": "active"
     },
     {
@@ -949,7 +950,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5fa41d399b33",
+      "content_version": "sha256:d95217fc9ad5",
       "maintenance_status": "active"
     },
     {
@@ -1108,6 +1109,7 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/about.html",
         "theory.html",
         "witness-world.html",
         "witness.html",
@@ -1122,7 +1124,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68931c93b5ba",
+      "content_version": "sha256:336337979749",
       "maintenance_status": "active"
     },
     {
@@ -1559,6 +1561,7 @@
         "search.html",
         "shop.html",
         "spark-echo.html",
+        "spatt/about.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -1584,7 +1587,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9d93dc5a19d1",
+      "content_version": "sha256:8fb6c373ce15",
       "maintenance_status": "active"
     },
     {
@@ -1616,7 +1619,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:07031a5662a0",
+      "content_version": "sha256:5bb14d2f6481",
       "maintenance_status": "active"
     },
     {
@@ -1940,7 +1943,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3f9cd5d2784e",
+      "content_version": "sha256:138c780d468e",
       "maintenance_status": "active"
     },
     {
@@ -11128,6 +11131,9 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/about.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -11144,7 +11150,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f69b1d88491d",
+      "content_version": "sha256:44cac6c20784",
       "maintenance_status": "active"
     },
     {
@@ -11189,6 +11195,39 @@
       "maintenance_status": "active"
     },
     {
+      "id": "spatt-about",
+      "path": "spatt/about.html",
+      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Raise your hand for the founding circle.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/spatt/about.html",
+      "parent": "spatt/index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:f720731f71eb",
+      "maintenance_status": "active"
+    },
+    {
       "id": "spatt-hosted-shops",
       "path": "spatt/index.html",
       "title": "Hosted Shops · SPATT · Codex of Reality",
@@ -11217,7 +11256,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c39e02eef952",
+      "content_version": "sha256:e197b3164ac2",
       "maintenance_status": "active"
     },
     {
@@ -11250,7 +11289,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:659856a87f58",
+      "content_version": "sha256:7e2a88605b4f",
       "maintenance_status": "active"
     },
     {
@@ -11269,6 +11308,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "spatt/about.html",
         "spatt/index.html",
         "witness-world.html",
         "witness.html"
@@ -11282,7 +11322,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bad3546d3025",
+      "content_version": "sha256:c643b22a756c",
       "maintenance_status": "active"
     },
     {
@@ -13263,7 +13303,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:116f660054f3",
+      "content_version": "sha256:5cd75083b345",
       "maintenance_status": "active"
     },
     {

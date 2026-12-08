@@ -209,7 +209,7 @@
 
     const livePattern = snap.pattern || {};
     const timeZone = snap.timeZone || timezone() || "UTC";
-    const boundaryMode = snap.boundaryMode || "midnight";
+    const boundaryMode = snap.boundaryMode || "sunset";
     const sunsetTime = snap.sunsetTime || snap.sunset || "18:00";
 
     let mapped = null;

@@ -785,7 +785,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 79,
+   "outTotal": 80,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -1423,14 +1423,14 @@
      "area": "artifacts"
     },
     {
-     "path": "how-buying-works.html",
-     "title": "How Buying Works · The Stall",
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
     },
     {
-     "path": "your-circle.html",
-     "title": "Your Circle · Codex of Reality",
-     "area": "living-time"
+     "path": "how-buying-works.html",
+     "title": "How Buying Works · The Stall",
+     "area": "artifacts"
     }
    ],
    "in": [
@@ -1450,7 +1450,7 @@
      "area": "artifacts"
     }
    ],
-   "outTotal": 20,
+   "outTotal": 21,
    "inTotal": 3
   },
   "garden.html": {
@@ -2061,6 +2061,11 @@
      "area": "systems"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -2084,11 +2089,6 @@
      "path": "garden.html",
      "title": "The Pattern Garden · the Garden · Remnant Lab",
      "area": "systems"
-    },
-    {
-     "path": "equinox-passage.html",
-     "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
     }
    ],
    "in": [
@@ -2113,6 +2113,11 @@
      "area": "living-time"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "start.html",
      "title": "Start Here · Redirect",
      "area": "codex"
@@ -2133,8 +2138,8 @@
      "area": "codex"
     }
    ],
-   "outTotal": 60,
-   "inTotal": 8
+   "outTotal": 61,
+   "inTotal": 9
   },
   "install.html": {
    "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
@@ -18041,6 +18046,21 @@
    "area": "artifacts",
    "out": [
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "how-buying-works.html",
      "title": "How Buying Works · The Stall",
      "area": "artifacts"
@@ -18108,6 +18128,11 @@
      "area": "scroll-scripture"
     },
     {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "how-buying-works.html",
      "title": "How Buying Works · The Stall",
      "area": "artifacts"
@@ -18120,6 +18145,11 @@
     {
      "path": "pay.html",
      "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
     },
     {
@@ -18136,15 +18166,10 @@
      "path": "episodes.html",
      "title": "The Episode Library · Codex of Reality",
      "area": "living-time"
-    },
-    {
-     "path": "theory.html",
-     "title": "Theory Hub · Codex of Reality",
-     "area": "evidence"
     }
    ],
-   "outTotal": 7,
-   "inTotal": 13
+   "outTotal": 10,
+   "inTotal": 15
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -18191,6 +18216,56 @@
    "outTotal": 5,
    "inTotal": 2
   },
+  "spatt/about.html": {
+   "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    }
+   ],
+   "outTotal": 3,
+   "inTotal": 5
+  },
   "spatt/index.html": {
    "title": "Hosted Shops · SPATT · Codex of Reality",
    "area": "artifacts",
@@ -18199,6 +18274,11 @@
      "path": "spatt/rules.html",
      "title": "House Rules for Hosted Shops · Codex of Reality",
      "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
    "in": [
@@ -18206,10 +18286,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
-   "outTotal": 1,
-   "inTotal": 1
+   "outTotal": 2,
+   "inTotal": 2
   },
   "spatt/keeper.html": {
    "title": "The Gate's Log · Keeper Readout · Codex of Reality",
@@ -18228,7 +18313,13 @@
   "spatt/rules.html": {
    "title": "House Rules for Hosted Shops · Codex of Reality",
    "area": "artifacts",
-   "out": [],
+   "out": [
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
    "in": [
     {
      "path": "codex-atlas.html",
@@ -18241,13 +18332,23 @@
      "area": "artifacts"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "spatt/keeper.html",
      "title": "The Gate's Log · Keeper Readout · Codex of Reality",
      "area": "codex"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
-   "outTotal": 0,
-   "inTotal": 3
+   "outTotal": 1,
+   "inTotal": 5
   },
   "start.html": {
    "title": "Start Here · Redirect",
