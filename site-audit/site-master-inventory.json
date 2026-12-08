@@ -890,7 +890,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (350 files)",
+      "title": "docs/assets/js (351 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -958,7 +958,7 @@
     },
     {
       "id": "docs-assets:data",
-      "title": "docs/data (6 files)",
+      "title": "docs/data (7 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -15128,7 +15128,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (42 files)",
+      "title": "scripts/ (43 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15196,7 +15196,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (402 files)",
+      "title": "tests/ (403 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
