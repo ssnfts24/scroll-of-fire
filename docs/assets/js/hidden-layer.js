@@ -501,7 +501,7 @@
         /* keep UTC */
       }
       try {
-        return calendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
+        return calendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" });
       } catch {
         return null;
       }

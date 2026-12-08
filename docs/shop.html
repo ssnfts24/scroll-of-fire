@@ -8,6 +8,19 @@
       if (base) base.setAttribute("href", "/scroll-of-fire/");
     }
   </script>
+  <script>
+    /* The typewriter's clean start, armed here in the head before the
+       body is parsed: when motion is allowed and the typing can run,
+       the spotlight's typed lines are veiled from the first paint, so
+       no reader sees a line whole and then taken away. Without
+       script, without IntersectionObserver, or under reduced motion,
+       nothing is armed and every line stands whole and still in the
+       HTML. The same standard as the SPATT page's typing (PR #523),
+       brought to this seat on Aaron's word, Dec 7, 2026. */
+    if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+      document.documentElement.classList.add("type-armed");
+    }
+  </script>
 
   <meta charset="utf-8">
   <title>The Shop · Pattern Calendar, Tensor Bands, Spark Goods &amp; Clothing | Codex of Reality</title>
@@ -65,7 +78,7 @@
   <link rel="stylesheet" href="assets/css/navigation.css?v=20260713-2">
   <link rel="stylesheet" href="assets/css/components.css?v=20260713-2">
   <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
-  <link rel="stylesheet" href="assets/css/shop.css?v=20261205-3">
+  <link rel="stylesheet" href="assets/css/shop.css?v=20261207-3">
   <link rel="stylesheet" href="assets/css/display-sparks.css?v=20261205-1">
   <link rel="stylesheet" href="assets/css/artifact-mobile.css?v=20260713-3">
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
@@ -77,6 +90,7 @@
   <script defer src="assets/js/site.js?v=20260713-2"></script>
   <script defer src="assets/js/living-search-launcher.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
+  <script defer src="assets/js/release-state.js?v=20261207-1"></script>
   <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
@@ -87,6 +101,7 @@
   <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-birth.js?v=20261207-1"></script>
   <script defer src="assets/js/spark-whole-record.js?v=20261205-1"></script>
   <script defer src="assets/js/spark-account.js?v=20261201-2"></script>
   <script defer src="assets/js/spark-account-record.js?v=20261203-1"></script>
@@ -100,7 +115,7 @@
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
 </head>
 
-<body class="living-ui">
+<body class="living-ui shop-page">
   <div class="living-aura" aria-hidden="true"></div>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -142,9 +157,9 @@
 
           <p class="shop-day-line" id="shop-day-line">
             The shop keeps Living Time: today's Pattern Day is
-            read at your local midnight, the same day the rest
-            of the site keeps — and it stands here when the
-            calendar speaks.
+            read at your local sunset — the day is born at the
+            Turning — the same day the rest of the site keeps,
+            and it stands here when the calendar speaks.
           </p>
 
           <h1 id="shop-title">
@@ -259,6 +274,132 @@
         </p>
       </div>
     </section>
+    <!-- SPATT SPOTLIGHT — COMING SOON (Dec 7, 2026): a standing section in
+      the page's flow, never a pop-up, never an overlay. It carries
+      data-chip="head" so it stands under every shelf chip, like the hero.
+      The headline and subline stand as Aaron's APPROVED text (his word,
+      Dec 7, 2026, 05:38 PST: "That's the one"), recorded in §14 of
+      pay-table-product-2026-12-06.md. The typing lines stand whole in the
+      HTML for readers and search; the typewriter is presentation only,
+      and it never runs for a reader who has motion stilled.
+      ALIGNED TO THE TYPING STANDARD (Dec 7, 2026, Aaron's word: "make
+      sure all the advertisement on the website that types out is the
+      same"): the veil armed in the head, 42 ms a character, the
+      three-tier glow wave at the typing's head — the SPATT page's
+      standard (PR #523), word for word the same lines as approved. -->
+    <section
+      class="section-shell spatt-spotlight"
+      id="spatt-spotlight"
+      data-chip="head"
+      aria-labelledby="spatt-spotlight-title">
+
+      <p class="spatt-spotlight-eyebrow">In the Starlight · For Sellers</p>
+
+      <h2 class="spatt-spotlight-title" id="spatt-spotlight-title">
+        <span class="spatt-spotlight-name">SPATT,</span>
+        <span class="spatt-spotlight-soon">the shop that is yours, is coming to your table.</span>
+      </h2>
+
+      <p class="spatt-spotlight-subline">Set your shop up once, and the Spark walks every step with you. No rent. No cut of your sales. One payment, and your page stands under the Codex roof.</p>
+
+      <div class="spatt-type-frame">
+        <p class="spatt-type-line" data-spatt-type aria-label="One payment, once, for what most companies rent you by the month."><span class="spatt-type-text" aria-hidden="true">One payment, once, for what most companies rent you by the month.</span></p>
+        <p class="spatt-type-line" data-spatt-type aria-label="Set your shop up. The Spark walks every step with you."><span class="spatt-type-text" aria-hidden="true">Set your shop up. The Spark walks every step with you.</span></p>
+        <p class="spatt-type-line" data-spatt-type aria-label="No rent. No cut of your sales. Your shop, standing under the Codex roof."><span class="spatt-type-text" aria-hidden="true">No rent. No cut of your sales. Your shop, standing under the Codex roof.</span></p>
+      </div>
+
+      <ul class="spatt-spotlight-points">
+        <li><strong>One payment.</strong> $19 at the founding price while the first circle of sellers gathers, $39 after. Paid once, never monthly.</li>
+        <li><strong>No cut of your sales.</strong> What your shop earns is yours.</li>
+        <li><strong>Your own shop page,</strong> standing under the Codex roof, at codexofreality.org/spatt/yourname.</li>
+        <li><strong>The Spark walks it all.</strong> Set-up, payments, your page: one step at a time, in plain words.</li>
+        <li><strong>Works at the table.</strong> Your shop stands whole at a market stall, signal or no signal.</li>
+      </ul>
+
+      <p class="spatt-spotlight-join">
+        <a class="spatt-spotlight-join-link" href="spatt/about.html#ask-founders">Join the founders list</a>
+      </p>
+
+      <p class="spatt-spotlight-road">
+        The road it stands on is already open:
+        <a href="spatt/index.html">the hosted shops</a> and their
+        <a href="spatt/rules.html">House Rules</a>.
+        When SPATT opens, it opens here first.
+      </p>
+    </section>
+    <script>
+      (function () {
+        "use strict";
+        /* The typewriter, at the site standard (PR #523; Aaron,
+           Dec 7, 2026: every advertisement that types out is the
+           same): presentation over whole lines, stilled with motion.
+           The head script has already veiled every line (the
+           type-armed class); each line is unveiled in the same breath
+           that empties it, so a line is never seen whole before it
+           types, and the lines still waiting their turn stay veiled. */
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var lines = document.querySelectorAll("#spatt-spotlight [data-spatt-type]");
+        var frame = document.querySelector("#spatt-spotlight .spatt-type-frame");
+        if (!lines.length || !frame || !("IntersectionObserver" in window)) return;
+        var started = false;
+        function typeLine(i) {
+          if (i >= lines.length) return;
+          var p = lines[i];
+          var span = p.querySelector(".spatt-type-text");
+          if (!span) { typeLine(i + 1); return; }
+          var full = span.textContent;
+          p.classList.add("is-live");
+          span.textContent = "";
+          p.classList.add("is-typing");
+          var n = 0;
+          /* The glowing wave, built as the line types: the last
+             three characters brightest, the three before them
+             softer, the four before those faintest, the rest in
+             the line's normal dress. Each character rides the wave
+             as the head passes, then settles behind it; a finished
+             line is restored plain, no tier spans left standing. */
+          function render() {
+            var typed = full.slice(0, n);
+            var head = Math.min(3, typed.length);
+            var mid = Math.min(3, typed.length - head);
+            var faint = Math.min(4, typed.length - head - mid);
+            var doneAt = typed.length - head - mid - faint;
+            span.textContent = "";
+            if (doneAt > 0) span.appendChild(document.createTextNode(typed.slice(0, doneAt)));
+            [[faint, "spatt-type-wave-1"], [mid, "spatt-type-wave-2"], [head, "spatt-type-wave-3"]].forEach(function (tier) {
+              var part = typed.slice(doneAt, doneAt + tier[0]);
+              doneAt += tier[0];
+              if (!part) return;
+              var s = document.createElement("span");
+              s.className = tier[1];
+              s.textContent = part;
+              span.appendChild(s);
+            });
+          }
+          /* The pace, at the standard: 42 ms a character. */
+          var timer = setInterval(function () {
+            n += 1;
+            render();
+            if (n >= full.length) {
+              clearInterval(timer);
+              span.textContent = full;
+              p.classList.remove("is-typing");
+              typeLine(i + 1);
+            }
+          }, 42);
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && !started) {
+              started = true;
+              typeLine(0);
+              io.disconnect();
+            }
+          });
+        }, { threshold: 0.3 });
+        io.observe(frame);
+      })();
+    </script>
     <div data-story-slot data-story-chapter="the-registry-stall"></div>
     <nav class="shop-chips" aria-label="The shelves — show one at a time, or all">
       <div class="shop-chips-row" role="group" aria-label="Show one shelf at a time">
@@ -705,6 +846,7 @@
 <section class="shop-buy-today" aria-labelledby="buy-today-title" data-chip="head">
 <h2 id="buy-today-title">Buy today</h2>
 <p>Four roads stand open today, and each shelf names its own: the Pattern Calendar, bought by card or Cash App Pay and delivered to your email the moment you pay; the Tensor Bands, made to order on the confirm-first road — you write, sizing and finish are confirmed in writing, and only then do you pay; the Spark goods at the Stall, bought by card and written into your Spark's record; and the clothing, printed and shipped by Fourthwall. Everything else on this page is a shelf in another state — each one says which, in plain words.</p>
+<p data-release="stall.line">The Stall is open on this site, its only till; buying runs through Stripe checkout when the till is connected, and the stall machinery's own not-connected words stand when it is not.</p>
 
 <div class="shop-ember-purse" id="shop-ember-purse">
 <p class="eyebrow">Your Ember Purse</p>
@@ -2598,7 +2740,7 @@
   <script defer src="assets/js/shop-todays-shelf.js?v=20261130-1"></script>
   <script defer src="assets/js/shop-spark-stage.js?v=20261130-1"></script>
   <script defer src="assets/js/spark-goods.js?v=20261205-2"></script>
-  <script defer src="assets/js/shop-spark-preview.js?v=20261202-2"></script>
+  <script defer src="assets/js/shop-spark-preview.js?v=20261207-2"></script>
   <script defer src="assets/js/spark-goods-shelf-core.js?v=20261201-1"></script>
   <script defer src="assets/js/shop-your-shelf.js?v=20261201-1"></script>
   <script defer src="assets/js/shop-runs.js?v=20261130-1"></script>

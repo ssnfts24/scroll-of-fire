@@ -10,7 +10,7 @@
     year:         2026,
     compareYear:  2025,
     timeZone:     "America/Los_Angeles",
-    boundaryMode: "midnight",
+    boundaryMode: "sunset",
     manualSunset: "18:00",
     mode:         "ledger"
   };

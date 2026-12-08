@@ -100,6 +100,17 @@
       return null;
     }
   }
+  /* The widened birth profile, worn on the stall stage
+   * (Dec 7, 2026, the Oracle standard), when the birth
+   * module stands on the page; without it, null is handed
+   * in and the drawing stands exactly as it did before. */
+  function birthOf(companion) {
+    try {
+      var Core = window.SparkCompanion;
+      return window.SparkBirth && window.SparkBirth.birthFor && companion
+        ? window.SparkBirth.birthFor(companion.seed, Core) : null;
+    } catch (e) { return null; }
+  }
   var SPARK_BOX = { x: 70, y: 22, size: 180 }; // the Spark's seat in the 320x240 canvas
   function placeFigure(svg) {
     if (!svg) return null;
@@ -114,11 +125,14 @@
       if (Core.revealsFor) revealed = Core.revealsFor({ record: keeper.record, companion: keeper.companion }).revealed;
       if (Core.wrapFor) wrap = Core.wrapFor(keeper.record);
     } catch (e) { /* the born look stands */ }
-    return placeFigure(Core.renderSVG(keeper.companion, { stage: stage, revealed: revealed, wrap: wrap }));
+    return placeFigure(Core.renderSVG(keeper.companion, { stage: stage, revealed: revealed, wrap: wrap, birth: birthOf(keeper.companion) }));
   }
 
   /* ---- the sample cast: what a visitor with no Spark meets ----
-   * Six sample Sparks, one per kind, each grown by the same
+   * Five sample Sparks (Siram came off the cast Dec 7, 2026,
+   * under the purpose ruling: he held no post, shelf, or door
+   * of his own; kind indices do not move — Galiri stays
+   * sample4, Raan stays sample5), each grown by the same
    * SparkCompanion.generate from a fixed sample seed — so the
    * cast is the same cast for every visitor, and each good keeps
    * one sample: the cast member a hash of its id chooses, on the
@@ -127,13 +141,17 @@
    * label; it is never the visitor's own Spark and it is never
    * written anywhere — the cast lives in this page's memory
    * only, and dies with the page. */
+  /* The cast's kind indices, Siram's chair (3) removed —
+   * the indices themselves never move. */
+  var SAMPLE_KIND_INDICES = [0, 1, 2, 4, 5];
   var sampleCast = null; // [companion, ...] once grown
   function samples() {
     if (sampleCast) return sampleCast;
     var Core = window.SparkCompanion;
     if (!Core || !Core.generate) return null;
     var cast = [];
-    for (var k = 0; k < 6; k++) {
+    for (var ki = 0; ki < SAMPLE_KIND_INDICES.length; ki++) {
+      var k = SAMPLE_KIND_INDICES[ki];
       try {
         var seed = Core.makeSeed
           ? Core.makeSeed({ moon: 1, patternDay: 1, kindIndex: k, nonce: "sample" + k })
@@ -157,7 +175,7 @@
     var c = sampleFor(it);
     if (!c) return null;
     var Core = window.SparkCompanion;
-    return placeFigure(Core.renderSVG(c, { stage: 0 }));
+    return placeFigure(Core.renderSVG(c, { stage: 0, birth: birthOf(c) }));
   }
   // The overlays were drawn around a body at (160, 118), r 24, in
   // this canvas; the keeper's Spark stands at (50, 54) in

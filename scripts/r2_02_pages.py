@@ -176,9 +176,9 @@ def render_all(OUT, emit_text, books_meta, chapters, manifest, remnant, curated,
                 nxt = "../exodus/01.html"
             chips = "".join(f'<a href="{c:02d}.html"{" aria-current=page" if c == ci else ""}>{c}</a>' for c in range(1, n + 1))
             pn = ('<nav class="pn" aria-label="Chapter navigation">' + (f'<a rel="prev" href="{prev}">← Previous chapter</a>' if prev else "<span></span>") + (f'<a rel="next" href="{nxt}">Next chapter →</a>' if nxt else "<span></span>") + "</nav>")
-            marks = {"genesis": ("genesis-mark", "The Genesis mark: a seed splitting open with a small flame and seven rays, in gold on dark stone."), "exodus": ("exodus-mark", "The Exodus mark: stepping stones crossing wavy water toward a rising sun disc, in gold on dark stone.")}
-            mark_file, mark_alt = marks[slug]
-            mark_html = f'<img class="sf-book-mark" src="../../assets/img/scripture/{mark_file}.webp" alt="{mark_alt}" width="960" height="1280" loading="lazy" decoding="async">'
+            marks = {"genesis": ("genesis-mark", "The Genesis mark: a seed splitting open with a small flame and seven rays, in gold on dark stone.", 705, 710), "exodus": ("exodus-mark", "The Exodus mark: stepping stones crossing wavy water toward a rising sun disc, in gold on dark stone.", 705, 711)}
+            mark_file, mark_alt, mark_w, mark_h = marks[slug]
+            mark_html = f'<img class="sf-book-mark" src="../../assets/img/scripture/{mark_file}.webp" alt="{mark_alt}" width="{mark_w}" height="{mark_h}" loading="lazy" decoding="async">'
             body = "".join(verse_block(v, remnant[o].get(v["id"]), ctx_by_verse, trad_by_verse) for v in vs)
             page = head(f"{bm['name']} {ci} — Scripture · Scroll of Fire", f"{bm['name']} chapter {ci}: Hebrew (WLC), English (WEB), word study, context and the Scroll's own commentary kept separate.", "../", f"scripture/{slug}/{ci:02d}.html")
             page += f"""<body class="sf-chapter living-ui" data-book="{o}" data-chapter="{ci}" data-chapters="{n}" data-base="../">
@@ -304,15 +304,15 @@ Your browser does not support the video element. The same tour is written out ac
 <section aria-labelledby="lemma-standing">
 <h2 id="lemma-standing">The standing word studies</h2>
 <p>A lemma is a word's dictionary form — the headword every occurrence of it gathers under. The detailed lemma records on this page are drawn live from the lexicon data when JavaScript runs. The Codex's fullest lemma studies stand here permanently, with or without JavaScript:</p>
-<ul>
-<li><a href="word-studies/adam.html">אָדָם — Adam</a>: man, humankind. Genesis 1–5 worked sense by sense.</li>
-<li><a href="word-studies/adamah.html">אֲדָמָה — Adamah</a>: ground, land. The curse-and-lifting arc, Genesis 3 to 8.</li>
-<li><a href="word-studies/enosh.html">אֱנוֹשׁ — Enosh</a>: man as mortal.</li>
-<li><a href="word-studies/ruach.html">רוּחַ — Ruach</a>: wind, breath, spirit; the Genesis 1:2 dispute laid out.</li>
-<li><a href="word-studies/nephesh.html">נֶפֶשׁ — Nephesh</a>: life, being, self.</li>
-<li><a href="word-studies/or.html">אוֹר — Or</a>: light; day-one light against day-four luminaries.</li>
-<li><a href="word-studies/shem.html">שֵׁם — Shem</a>: name, reputation, the Name.</li>
-<li><a href="word-studies/davar.html">דָּבָר — Davar</a>: word, thing, matter; the Ten Words and the word that does not return empty.</li>
+<ul class="standing-words">
+<li><a href="word-studies/adam.html"><span class="hebrew" lang="he" dir="rtl">אָדָם</span> — Adam</a>: man, humankind. Genesis 1–5 worked sense by sense.</li>
+<li><a href="word-studies/adamah.html"><span class="hebrew" lang="he" dir="rtl">אֲדָמָה</span> — Adamah</a>: ground, land. The curse-and-lifting arc, Genesis 3 to 8.</li>
+<li><a href="word-studies/enosh.html"><span class="hebrew" lang="he" dir="rtl">אֱנוֹשׁ</span> — Enosh</a>: man as mortal.</li>
+<li><a href="word-studies/ruach.html"><span class="hebrew" lang="he" dir="rtl">רוּחַ</span> — Ruach</a>: wind, breath, spirit; the Genesis 1:2 dispute laid out.</li>
+<li><a href="word-studies/nephesh.html"><span class="hebrew" lang="he" dir="rtl">נֶפֶשׁ</span> — Nephesh</a>: life, being, self.</li>
+<li><a href="word-studies/or.html"><span class="hebrew" lang="he" dir="rtl">אוֹר</span> — Or</a>: light; day-one light against day-four luminaries.</li>
+<li><a href="word-studies/shem.html"><span class="hebrew" lang="he" dir="rtl">שֵׁם</span> — Shem</a>: name, reputation, the Name.</li>
+<li><a href="word-studies/davar.html"><span class="hebrew" lang="he" dir="rtl">דָּבָר</span> — Davar</a>: word, thing, matter; the Ten Words and the word that does not return empty.</li>
 </ul>
 <p>For any other word: the <a href="../scroll/lexicon.html">Lexicon</a> searches 911 Hebrew forms, and every chapter page carries a static word-by-word table with the lemma id and morphology of every verse — open a chapter from the <a href="index.html">Scripture home page</a> and scroll to its table.</p>
 </section>

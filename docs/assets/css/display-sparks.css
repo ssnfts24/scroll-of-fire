@@ -31,6 +31,13 @@
   color: inherit; font: inherit; font-size: 0.9rem; cursor: pointer;
 }
 .ds-answer { margin-top: 0.45rem; font-size: 0.92rem; }
+/* The Oracle standard at these seats (Dec 7, 2026): the
+   seat's own seed-born face stands where the shared orb
+   stood, at the orb's size, and the composed greeting
+   opens the seat above the room line. */
+.ds-orb.ds-face svg { width: 38px; height: 38px; }
+.ds-greeting-box { font-size: 0.92rem; }
+.ds-greeting { margin: 0.45rem 0 0; }
 .ds-line { margin: 0.25rem 0; }
 .ds-part { margin: 0.45rem 0 0.1rem; font-weight: 600; }
 .ds-list { margin: 0.2rem 0 0.3rem; padding-left: 1.1rem; }

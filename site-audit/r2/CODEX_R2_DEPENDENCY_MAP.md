@@ -26,11 +26,13 @@
 | `r2:inventory` | `node scripts/build-r2-inventory.mjs` |
 | `r2:inventory:check` | `node scripts/build-r2-inventory.mjs --check` |
 | `r2:inventory:check:branch` | `node scripts/build-r2-inventory.mjs --check=branch` |
-| `site:seal` | `npm run site:catalog && npm run search:index && python3 scripts/r2-extract-documents.py && npm run r2:inventory` |
-| `validate` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit` |
+| `site:seal` | `npm run release:state && npm run site:catalog && npm run search:index && python3 scripts/r2-extract-documents.py && npm run r2:inventory` |
+| `validate` | `npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit` |
 | `validate:landing` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit` |
 | `spark:knowledge` | `node scripts/build-spark-knowledge.mjs` |
 | `spark:knowledge:check` | `node scripts/build-spark-knowledge.mjs --check` |
+| `release:state` | `node scripts/build-release-state.mjs` |
+| `release:state:check` | `node scripts/build-release-state.mjs --check` |
 
 ## Workflows
 
@@ -80,6 +82,7 @@
 | `scripts/build-one-word-data.py` | `docs/assets/data/one-word-words.json`, `docs/scripture/data/lemma-index.json`, `docs/scripture/lemma.html`, `docs/scripture/data/manifest.json` |
 | `scripts/build-page-registry.mjs` | `docs/assets/data/page-registry.json`, `site-audit/site-master-inventory.json`, `docs/assets/data/link-graph.json` |
 | `scripts/build-r2-inventory.mjs` | `site-audit/r2/document-extracts.json`, `docs/scroll/archive/Full_Scroll_Unsealed.txt`, `docs/development/TEMPORAL-AUTHORITY-CONTRACT.md`, `site-audit/r2/CODEX_R2_RESOURCE_REGISTRY.json` |
+| `scripts/build-release-state.mjs` | `docs/data/release-state.json` |
 | `scripts/build-salmon-bonneville.py` | `docs/assets/data/sphere-test-salmon-bonneville.json` |
 | `scripts/build-scroll-editorial.mjs` | `docs/scroll/data/editorial-edition.json`, `docs/scroll/evidence/claim-register.json`, `docs/scroll/evidence/register.md` |
 | `scripts/build-scroll-library.mjs` | `docs/scroll/data/library.json`, `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
@@ -108,12 +111,12 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 203 |
-| `docs/assets/css/spark-companion.css` | 201 |
-| `docs/assets/css/living-ui.css` | 166 |
+| `docs/assets/css/site-mobile.css` | 204 |
+| `docs/assets/css/spark-companion.css` | 202 |
+| `docs/assets/css/living-ui.css` | 167 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/animations.css` | 98 |
-| `docs/assets/css/spark-agent-seat.css` | 89 |
+| `docs/assets/css/animations.css` | 99 |
+| `docs/assets/css/spark-agent-seat.css` | 90 |
 | `docs/assets/css/codex.css` | 77 |
 | `docs/assets/css/navigation.css` | 64 |
 | `docs/assets/css/social-bridge.css` | 58 |
@@ -123,18 +126,18 @@
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 205 |
-| `docs/assets/js/spark-presence.js` | 199 |
-| `docs/assets/js/site.js` | 179 |
-| `docs/assets/js/living-ui.js` | 166 |
+| `docs/assets/js/spark-companion.js` | 206 |
+| `docs/assets/js/spark-presence.js` | 200 |
+| `docs/assets/js/site.js` | 180 |
+| `docs/assets/js/living-ui.js` | 167 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/motion.js` | 97 |
-| `docs/assets/js/spark-relations.js` | 94 |
-| `docs/assets/js/spark-agent-seat.js` | 89 |
+| `docs/assets/js/motion.js` | 98 |
+| `docs/assets/js/spark-relations.js` | 95 |
+| `docs/assets/js/spark-agent-seat.js` | 90 |
 | `docs/assets/js/spark-3d.js` | 71 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 62 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 62 |
-| `docs/assets/js/calendar/pattern-calendar-format.js` | 62 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 63 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 63 |
+| `docs/assets/js/calendar/pattern-calendar-format.js` | 63 |
 
 ## Protected systems (do not modify)
 
