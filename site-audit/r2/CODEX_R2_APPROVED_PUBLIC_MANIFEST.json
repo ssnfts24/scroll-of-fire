@@ -929,7 +929,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "aa4afac620e8d76fea01f8e278fb9afe2fd7fb3958d627ce33c24f4e20e11541",
+      "sha256": "d0d96e8708d5a78a18d5fb149307b48a6be38767abc924f82c195afde38d4deb",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -6575,13 +6575,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "1b086e45c1b7e2205c4c8d64714825c912ca7fd1bf681962b763a4dbcdcde010",
+      "sha256": "540e618d82efedb9d1919a0b09e385729745b953d9da9287ddd3ddd9ec6cbfe6",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "f933c7127a43ee6addd6de193398dc2a3745f6b8a6b94f9cd84cb0448f1d8a79",
+      "sha256": "b31f15df998d3892b5369da9314a9ba11b9bf6ebe9398c6df46fec66683987a5",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6641,13 +6641,13 @@
     },
     {
       "path": "docs/claims-atlas.html",
-      "sha256": "bd030f6afe4e5601ca723a5bbcef161490b4952f59c19d2f6224eb84b2267c13",
+      "sha256": "b389aedb9c780ea53968b426b8d56a768eb00c3016a76fc4976420402e4bb3aa",
       "publicUrl": "https://codexofreality.org/claims-atlas.html",
       "status": "operational"
     },
     {
       "path": "docs/codex-atlas.html",
-      "sha256": "e6cfd0c4f993d9e420a96b1b585e2fbdde3df01ad1212191ec328c75f8b6dcc9",
+      "sha256": "dd20d3bfb6059dd309aee191fd838dba86937f556001b7293d54a383edcef39e",
       "publicUrl": "https://codexofreality.org/codex-atlas.html",
       "status": "operational"
     },
@@ -6773,7 +6773,7 @@
     },
     {
       "path": "docs/glossary.html",
-      "sha256": "6cd5002ecbcebd494754ace708cae4a01cfe672bde6839aa1a670feab9dd7f63",
+      "sha256": "d88d4bf27466a626f5be8613cf944a3c1107a5e1f76111744e1577b6950c7578",
       "publicUrl": "https://codexofreality.org/glossary.html",
       "status": "operational"
     },
