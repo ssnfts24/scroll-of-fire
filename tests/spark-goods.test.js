@@ -115,15 +115,15 @@ test("the fences stand in the data", () => {
   assert.match(all, /Earned goods are never sold/);
 });
 
-test("the page carries the stall, the dark till, and no checkout anywhere", () => {
+test("the page carries the stall and the open till, and the shelf script holds no checkout", () => {
   const html = fs.readFileSync(path.join(root, "docs/companions.html"), "utf8");
   assert.match(html, /id="spark-stall"/);
-  assert.match(html, /The till is not open/);
+  assert.match(html, /The till is open/);
   assert.match(html, /spark-goods\.js/);
   assert.match(html, /spark-goods\.css/);
   const js = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
   for (const banned of ["stripe", "checkout", "addToCart", "buyNow", "payment"])
-    assert.ok(!js.toLowerCase().includes(banned), "till must stay dark: found " + banned);
+    assert.ok(!js.toLowerCase().includes(banned), "checkout lives in spark-stall-checkout.js, not the shelf script: found " + banned);
 });
 
 test("the stage can dress the Spark: many goods are stageable", () => {
