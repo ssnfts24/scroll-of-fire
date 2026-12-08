@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 529,
-    "publicHtmlPages": 222,
-    "catalogEntries": 86,
+    "resources": 534,
+    "publicHtmlPages": 226,
+    "catalogEntries": 89,
     "issueCounts": {
-      "no-global-navigation": 87,
+      "no-global-navigation": 90,
       "deployed-but-unlinked": 66,
-      "unreachable-from-homepage": 3,
+      "unreachable-from-homepage": 4,
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 2,
-      "not-linked-directly-from-homepage": 13,
+      "not-linked-directly-from-homepage": 15,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -228,7 +228,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
@@ -500,6 +500,9 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "spatt/about.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -582,7 +585,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -712,7 +715,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 198,
+        "inboundPages": 202,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -759,7 +762,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 39,
+        "inboundPages": 38,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -802,7 +805,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (132 files)",
+      "title": "docs/assets/css (133 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -870,7 +873,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (327 files)",
+      "title": "docs/assets/img (379 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -887,7 +890,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (350 files)",
+      "title": "docs/assets/js (352 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -955,7 +958,7 @@
     },
     {
       "id": "docs-assets:data",
-      "title": "docs/data (6 files)",
+      "title": "docs/data (7 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -996,6 +999,23 @@
       "relatedProjects": [],
       "sourcePath": "docs/manifest.webmanifest",
       "publicUrl": "https://codexofreality.org/manifest.webmanifest",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
+      "id": "docs-assets:papers",
+      "title": "docs/papers (7 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers",
+      "publicUrl": "https://codexofreality.org/papers",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -2380,6 +2400,7 @@
         "search.html",
         "shop.html",
         "spark-echo.html",
+        "spatt/about.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -2405,7 +2426,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 202,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -11997,6 +12018,45 @@
       ]
     },
     {
+      "id": "docs:spatt/keeper.html",
+      "title": "The Gate's Log · Keeper Readout · Codex of Reality",
+      "description": "The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/spatt/keeper.html",
+      "publicUrl": "https://codexofreality.org/spatt/keeper.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/keeper.html",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "spatt/keeper.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
+      ]
+    },
+    {
       "id": "docs:specifications/alignment-ledger-v1.md",
       "title": "specifications/alignment-ledger-v1.md",
       "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
@@ -12095,7 +12155,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 52,
+        "inboundPages": 51,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13185,7 +13245,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13240,7 +13300,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13339,7 +13399,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
@@ -13386,7 +13446,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 46,
+        "inboundPages": 45,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13430,6 +13490,7 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/about.html",
         "theory.html",
         "witness-world.html",
         "witness.html",
@@ -13502,7 +13563,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 47,
+        "inboundPages": 46,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13809,7 +13870,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13963,7 +14024,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 50,
+        "inboundPages": 49,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14121,7 +14182,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 70,
+        "inboundPages": 69,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14169,7 +14230,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14214,7 +14275,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 38,
+        "inboundPages": 37,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14367,8 +14428,8 @@
     },
     {
       "id": "moons",
-      "title": "Remnant 13 Moons · Living Calendar | Scroll of Fire",
-      "description": "A living 13×28 Remnant calendar with midnight day boundaries, Shabbat alignment, moon phase, prophetic mirror readings, daily witness logs, astrology mirror, planetary alignments, field layers, pattern tracking, Codex seals, and Scroll of Fire coherence tools.",
+      "title": "The 13 Moons · The Pattern Calendar | Codex of Reality",
+      "description": "The thirteen Moons of the Pattern Calendar: thirteen Moons of twenty-eight days make 364 counted days, the Day Out of Time and the Deep Time Day stand outside the count, and every year opens at the Year Gate on April 17.",
       "category": "Calendar",
       "area": "living-time",
       "relatedProjects": [
@@ -14381,27 +14442,14 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
-        "alignment-ledger.html",
-        "codex-guide.html",
         "companions.html",
-        "covenant-caravan.html",
         "downloads.html",
-        "equinox-passage.html",
-        "ethics.html",
-        "garden.html",
         "genesis-oracle.html",
-        "guide.html",
-        "hub.html",
         "index.html",
-        "ledger.html",
         "living-time-sphere.html",
         "provenance.html",
         "read-your-own-day.html",
         "shop.html",
-        "start.html",
-        "systems/frequencies.html",
-        "teach.html",
-        "theory.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -14414,7 +14462,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 201,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14558,7 +14606,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15046,7 +15094,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (49 files)",
+      "title": "netlify/ (57 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15080,7 +15128,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (42 files)",
+      "title": "scripts/ (43 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15148,7 +15196,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (400 files)",
+      "title": "tests/ (404 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19658,6 +19706,9 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/about.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -19674,7 +19725,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 199,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19818,6 +19869,132 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "spatt-about",
+      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Raise your hand for the founding circle.",
+      "category": "Guide",
+      "area": "artifacts",
+      "relatedProjects": [
+        "spatt-hosted-shops",
+        "spatt-house-rules"
+      ],
+      "sourcePath": "docs/spatt/about.html",
+      "publicUrl": "https://codexofreality.org/spatt/about.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/about.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "spatt/about.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation"
+      ]
+    },
+    {
+      "id": "spatt-hosted-shops",
+      "title": "Hosted Shops · SPATT · Codex of Reality",
+      "description": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules.",
+      "category": "Shops",
+      "area": "artifacts",
+      "relatedProjects": [
+        "pay-in-person",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/spatt/index.html",
+      "publicUrl": "https://codexofreality.org/spatt/index.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/index.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "spatt/index.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "spatt-house-rules",
+      "title": "House Rules for Hosted Shops · Codex of Reality",
+      "description": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the seller's own-ground freedom.",
+      "category": "Guide",
+      "area": "artifacts",
+      "relatedProjects": [
+        "spatt-hosted-shops"
+      ],
+      "sourcePath": "docs/spatt/rules.html",
+      "publicUrl": "https://codexofreality.org/spatt/rules.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/about.html",
+        "spatt/index.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/rules.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "spatt/rules.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -20297,7 +20474,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 84,
+        "inboundPages": 83,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -20810,7 +20987,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

@@ -218,7 +218,7 @@
         Intl.DateTimeFormat().resolvedOptions().timeZone ||
         'UTC',
 
-      boundary: options.boundary || 'midnight',
+      boundary: options.boundary || 'sunset',
 
       gregorian,
 

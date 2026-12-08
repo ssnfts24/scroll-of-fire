@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>The Gate's Log · Keeper Readout · Codex of Reality</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://codexofreality.org/spatt/keeper.html">
+  <style>
+    body { margin: 0; background: #05070d; color: #e8e2d0; font-family: Georgia, 'Times New Roman', serif; }
+    main { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1 { color: #c9a24b; font-weight: 400; font-size: 2rem; margin: 0 0 .5rem; }
+    h2 { color: #c9a24b; font-weight: 400; font-size: 1.3rem; margin: 2rem 0 .5rem; }
+    p, li { line-height: 1.6; }
+    a { color: #c9a24b; }
+    .fine { color: #9a917c; font-size: .95rem; }
+    input, button { font: inherit; }
+    input[type="password"], input[type="text"] { background: #0d0f14; color: #e8e2d0; border: 1px solid #2a2f3a; border-radius: 8px; padding: .55rem .8rem; width: 100%; box-sizing: border-box; margin: .3rem 0 .8rem; }
+    button { background: #0d0f14; color: #c9a24b; border: 1px solid #c9a24b; border-radius: 8px; padding: .55rem 1rem; cursor: pointer; margin: 0 .5rem .5rem 0; }
+    button:hover { background: #1a1408; }
+    .entry { border: 1px solid #2a2f3a; border-radius: 12px; padding: .8rem 1.1rem; margin: 0 0 .7rem; background: #0d0f14; }
+    .entry .kind { color: #c9a24b; }
+    .entry .when { color: #9a917c; font-size: .9rem; }
+    .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+    .row > div { flex: 1 1 12rem; }
+    #out { white-space: pre-wrap; }
+  </style>
+  <link rel="stylesheet" href="../assets/css/living-ui.css">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="stylesheet" href="../assets/css/site-mobile.css?v=20261124-1">
+  <link rel="stylesheet" href="../assets/css/animations.css?v=20261205-motion1">
+  <script defer src="../assets/js/motion.js?v=20261205-motion1"></script>
+  <link rel="stylesheet" href="../assets/css/spark-companion.css?v=20261126-5">
+  <script defer src="../assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="../assets/js/spark-relations.js?v=20261122-1"></script>
+  <script defer src="../assets/js/spark-presence.js?v=20261126-8"></script>
+  <link rel="stylesheet" href="../assets/css/spark-agent-seat.css?v=20261120-2">
+  <script defer src="../assets/js/spark-agent-seat.js?v=20261120-2"></script>
+    <script defer src="../assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
+  <script defer src="../assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
+  <script defer src="../assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
+  <script defer src="../assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
+  <script defer src="../assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="../assets/js/site.js"></script>
+  <script defer src="../assets/js/living-ui.js?v=20261117-1"></script>
+</head>
+<body class="living-ui">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="living-nav travel-bar" data-living-nav data-travel-bar>
+    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
+      <a class="living-nav-brand" href="../index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+      <ul class="living-nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../living-time-sphere.html">Sphere</a></li>
+        <li><a href="../companions.html">Companions</a></li>
+        <li><a href="../moons.html">13 Moons</a></li>
+        <li><a href="../downloads.html">Library</a></li>
+        <li><a href="../witness-world.html">Witness World</a></li>
+        <li><a href="../shop.html">Shop</a></li>
+        <li><a href="../witness.html">Witness</a></li>
+        <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+<main id="main">
+  <h1>The Gate's Log</h1>
+  <p>The Gate Spark keeps a log of every decision at the hosted gate: names claimed and refused, pages stood and held, releases, and unpublishings, in order, with the rule named where a rule spoke. This readout answers only to the house key. The key is typed here, held in this page's memory alone, and never kept.</p>
+  <label for="houseKey">House key</label>
+  <input type="password" id="houseKey" autocomplete="off" placeholder="The house key">
+  <div>
+    <button id="readLogBtn" type="button">Read the log</button>
+    <button id="readFoundingBtn" type="button">Read the founding list</button>
+  </div>
+  <p id="out" class="fine"></p>
+  <div id="logBox"></div>
+
+  <h2>The founding list</h2>
+  <p>SPATT's wait list, the founding hand-raises from the app's page: a name and an email each, held by the house, never sold, never shared. It answers to the same house key, typed above.</p>
+  <div><button id="readWaitlistBtn" type="button">Read the founding list</button></div>
+  <p id="wlOut" class="fine"></p>
+  <div id="wlBox"></div>
+
+  <h2>Aaron's hand</h2>
+  <p>Unpublish a standing shop at once, or release a held page by your word. Both stand in the log.</p>
+  <div class="row">
+    <div><label for="handSlug">Shop name (its address name)</label><input type="text" id="handSlug" placeholder="for example: martas-pottery"></div>
+  </div>
+  <div>
+    <button id="unpublishBtn" type="button">Unpublish this shop</button>
+    <button id="releaseBtn" type="button">Release its held page</button>
+  </div>
+
+  <h2>The founding list</h2>
+  <p>Add a shop by its address name, or by its key fingerprint (the first ten characters of its publish key's hash, as the log shows them).</p>
+  <div class="row">
+    <div><label for="foundName">Shop name</label><input type="text" id="foundName" placeholder="for example: martas-pottery"></div>
+    <div><label for="foundFp">Key fingerprint</label><input type="text" id="foundFp" placeholder="ten characters"></div>
+  </div>
+  <div><button id="foundAddBtn" type="button">Add to the founding list</button></div>
+
+  <p class="fine"><a href="/spatt/">See the shops that stand</a> · <a href="/spatt/rules.html">The House Rules</a></p>
+</main>
+<script>
+  (function () {
+    var FN = '/.netlify/functions/spatt-host';
+    function key() { return document.getElementById('houseKey').value || ''; }
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function say(t) { document.getElementById('out').textContent = t; }
+    function call(body) {
+      return fetch(FN, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Spatt-House-Key': key() },
+        body: JSON.stringify(body)
+      }).then(function (r) { return r.json(); });
+    }
+    document.getElementById('readLogBtn').addEventListener('click', function () {
+      say('Reading…');
+      call({ action: 'log' }).then(function (d) {
+        if (!d.ok) { say(d.words || d.error || 'The readout did not answer. Check the house key.'); return; }
+        say('Rules: ' + d.rulesVersion + '. ' + d.log.length + ' decision(s), oldest first.');
+        document.getElementById('logBox').innerHTML = d.log.map(function (e) {
+          return '<div class="entry"><span class="kind">' + esc(e.kind) + '</span> '
+            + (e.slug ? '<strong>' + esc(e.slug) + '</strong> ' : '')
+            + '<span class="when">' + esc(e.at) + '</span><br>' + esc(e.detail) + '</div>';
+        }).join('') || '<p class="fine">The log is empty.</p>';
+      }).catch(function () { say('The readout did not answer.'); });
+    });
+    document.getElementById('readWaitlistBtn').addEventListener('click', function () {
+      var out = document.getElementById('wlOut');
+      out.textContent = 'Reading…';
+      fetch('/.netlify/functions/spatt-waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Spatt-House-Key': key() },
+        body: JSON.stringify({ action: 'list' })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (!d.ok) { out.textContent = d.words || d.error || 'The list did not answer. Check the house key.'; return; }
+        out.textContent = d.count + ' founding hand(s) raised.';
+        document.getElementById('wlBox').innerHTML = d.list.map(function (e) {
+          return '<div class="entry"><strong>' + esc(e.name) + '</strong> · ' + esc(e.email) + '<br><span class="when">' + esc(e.at) + '</span></div>';
+        }).join('') || '<p class="fine">No hand raised yet.</p>';
+      }).catch(function () { out.textContent = 'The list did not answer.'; });
+    });
+    document.getElementById('readFoundingBtn').addEventListener('click', function () {
+      call({ action: 'founding-list' }).then(function (d) {
+        if (!d.ok) { say(d.words || d.error || 'The readout did not answer. Check the house key.'); return; }
+        say('Founding list: ' + (d.founding.length ? d.founding.map(function (e) { return (e.name || '') + (e.fingerprint ? ' (fingerprint ' + e.fingerprint + ')' : ''); }).join('; ') : 'empty. No shop may publish yet.'));
+      }).catch(function () { say('The readout did not answer.'); });
+    });
+    document.getElementById('unpublishBtn').addEventListener('click', function () {
+      var slug = document.getElementById('handSlug').value.trim();
+      if (!slug) { say('Name the shop first.'); return; }
+      call({ action: 'keeper-unpublish', slug: slug }).then(function (d) { say(d.words || d.error || 'Done.'); }).catch(function () { say('The readout did not answer.'); });
+    });
+    document.getElementById('releaseBtn').addEventListener('click', function () {
+      var slug = document.getElementById('handSlug').value.trim();
+      if (!slug) { say('Name the shop first.'); return; }
+      call({ action: 'release', slug: slug }).then(function (d) { say(d.words || d.error || 'Done.'); }).catch(function () { say('The readout did not answer.'); });
+    });
+    document.getElementById('foundAddBtn').addEventListener('click', function () {
+      var body = { action: 'founding-add' };
+      var n = document.getElementById('foundName').value.trim();
+      var f = document.getElementById('foundFp').value.trim();
+      if (n) body.name = n;
+      if (f) body.fingerprint = f;
+      call(body).then(function (d) { say(d.ok ? 'Added. The founding list now holds ' + d.founding.length + ' entr' + (d.founding.length === 1 ? 'y' : 'ies') + '.' : (d.words || d.error || 'Not added.')); }).catch(function () { say('The readout did not answer.'); });
+    });
+  })();
+</script>
+</body>
+</html>

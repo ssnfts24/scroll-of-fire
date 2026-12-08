@@ -99,3 +99,4 @@ table{border-collapse:collapse}.sf-about td,.sf-about th{border:1px solid var(--
 .recall-q{margin:.45rem 0}
 .recall-q summary{cursor:pointer;font-weight:600}
 .recall-q p{margin:.35rem 0 .2rem}
+.sf-book-mark{display:block;width:76px;height:auto;margin:.35rem 0 .15rem;border-radius:8px}

@@ -1,0 +1,84 @@
+"use strict";
+/*
+ * The hosted-shop gate (Dec 6, 2026): the receiving function
+ * for SPATT's hosted road. The app sends a claim, a publish,
+ * a status ask, or an unpublish, carrying the shop's publish
+ * key in the x-spatt-key header; the key is hashed the moment
+ * it arrives and only the hash is ever kept (see
+ * lib/spatt-host-core.mjs). Aaron's hand (the log readout,
+ * unpublish, release of a hold, the founding list) answers
+ * only to the house key in the x-spatt-house-key header,
+ * against SPATT_HOUSE_KEY, failing closed, in the house
+ * manner of spark-house.mjs.
+ *
+ * Storage: the Netlify Blobs store "spatt-hosted" (the same
+ * road the marks feed keeps). The gate's logic stands whole in
+ * the core module, which the site tests and the app's local
+ * proof server run unchanged.
+ *
+ * CORS: the app is a WebView over a file:// page, so its
+ * publishes arrive cross-origin with no Origin to trust; the
+ * publish key is the credential, and the door is open to any
+ * origin carrying it. The keeper actions answer only to the
+ * house key regardless of origin.
+ */
+
+import { getStore } from "@netlify/blobs";
+import { handleSpatt } from "./lib/spatt-host-core.mjs";
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, X-Spatt-Key, X-Spatt-House-Key",
+  "Access-Control-Max-Age": "86400",
+};
+
+function json(status, obj) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...CORS },
+  });
+}
+
+function blobsStore() {
+  const store = getStore({ name: "spatt-hosted", consistency: "strong" });
+  return {
+    async getText(key) { return await store.get(key, { type: "text" }); },
+    async setText(key, value) { await store.set(key, String(value)); },
+    async getJSON(key) { return await store.get(key, { type: "json" }); },
+    async setJSON(key, value) { await store.setJSON(key, value); },
+  };
+}
+
+export default async function handler(req) {
+  if (req.method === "OPTIONS") return new Response("", { status: 204, headers: CORS });
+  if (req.method !== "GET" && req.method !== "POST") return json(405, { ok: false, error: "method not allowed" });
+
+  const url = new URL(req.url);
+  let body = {};
+  if (req.method === "POST") {
+    body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") return json(400, { ok: false, error: "the request body must be a JSON object" });
+  }
+  const action = String(body.action || url.searchParams.get("action") || "");
+
+  const keeperAction = ["log", "keeper-unpublish", "release", "founding-add", "founding-list"].includes(action);
+  let houseKeyOk = false;
+  if (keeperAction) {
+    const expected = process.env.SPATT_HOUSE_KEY;
+    if (!expected) return json(503, { ok: false, error: "the gate's readout is not switched on yet" });
+    houseKeyOk = req.headers.get("x-spatt-house-key") === expected;
+  }
+
+  if (body.key == null) {
+    const k = req.headers.get("x-spatt-key");
+    if (k) body = { ...body, key: k };
+  }
+
+  try {
+    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString() });
+    return json(out.status, out.json);
+  } catch (err) {
+    return json(500, { ok: false, error: "the gate stumbled; nothing was changed" });
+  }
+}

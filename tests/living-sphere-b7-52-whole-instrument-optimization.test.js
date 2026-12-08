@@ -88,20 +88,20 @@ test('B7.52 standalone deferred tools yield around active camera input', () => {
   assert.match(sphere, /scheduler\?\.yield/);
 });
 
-test('B7.52 Moons page does not parse unused WebGL stack for its SVG ambient card', () => {
+test('B7.52 Moons page parses no Sphere stack at all (Dec 6, 2026 redo)', () => {
+  /* The redo retired the SVG ambient card whole: the page parses
+     neither the WebGL stack (the old pin's forbidden list) nor the
+     SVG ambient stack it once required. */
   const moons = read('docs/moons.html');
-  assert.match(moons, /B7\.52 AMBIENT FAST PATH/);
   for (const forbidden of [
     'living-time-sphere-renderer-3d.js', 'living-time-sphere-camera.js',
     'living-time-sphere-animation.js', 'living-time-sphere-effects.js',
     'living-time-sphere-label-manager.js', 'living-time-sphere-temporal-strata.js',
-    'life-atlas-record-sphere-extension.js'
-  ]) assert.doesNotMatch(moons, new RegExp(forbidden.replaceAll('.', '\\.')));
-  for (const required of [
+    'life-atlas-record-sphere-extension.js',
     'living-time-sphere-model.js', 'living-time-sphere-layout.js',
     'living-time-sphere-renderer-svg.js', 'living-time-sphere-live-data.js',
     'living-time-sphere-mount.js', 'living-time-sphere-today.js'
-  ]) assert.match(moons, new RegExp(required.replaceAll('.', '\\.')));
+  ]) assert.doesNotMatch(moons, new RegExp(forbidden.replaceAll('.', '\\.')));
 });
 
 test('B7.52 coarse-pointer CSS removes expensive blur and defers below-fold panel paint', () => {
@@ -188,7 +188,10 @@ test('B7.52 cache identity reaches CSS, renderer and service worker', () => {
   const sw = read('docs/service-worker.js');
   const version = read('docs/assets/js/moons-version.js');
   assert.match(sphere, /living-time-sphere\.css\?v=20260819-b752/);
-  assert.match(moons, /living-time-sphere\.css\?v=20260819-b752/);
+  /* Dec 6, 2026 redo: Moons carries no Sphere CSS identity — the
+     page is not a Sphere surface; the identity lives on the Sphere
+     page and in the service worker. */
+  assert.doesNotMatch(moons, /living-time-sphere\.css/);
   assert.match(sphere, /living-time-sphere-renderer-3d\.js\?v=20260819-b752(?:1|2|3)?/);
   assert.match(sphere, /living-time-sphere-ui\.js\?v=20260819-b752/);
   assert.match(sw, /moons-version\.js\?v=20260819-b752/);

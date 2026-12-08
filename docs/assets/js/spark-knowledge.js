@@ -542,6 +542,30 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "spatt/about.html",
+   "name": "SPATT · Spark, Pay at the Table · Codex of Reality",
+   "about": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation.",
+   "domain": "Products"
+  },
+  {
+   "path": "spatt/index.html",
+   "name": "Hosted Shops · SPATT · Codex of Reality",
+   "about": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rule…",
+   "domain": "Products"
+  },
+  {
+   "path": "spatt/keeper.html",
+   "name": "The Gate's Log · Keeper Readout · Codex of Reality",
+   "about": "The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.",
+   "domain": "Products"
+  },
+  {
+   "path": "spatt/rules.html",
+   "name": "House Rules for Hosted Shops · Codex of Reality",
+   "about": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the sel…",
+   "domain": "Products"
+  },
+  {
    "path": "systems/archive.html",
    "name": "Interactive Archive",
    "about": "Filter and open every Scroll: Start, Guide, Theory, Manifest, Ethics, Ledger, Moons, Oracle, Systems, and more.",
@@ -851,7 +875,7 @@ window.SparkKnowledge = {
     "the calendar"
    ],
    "line": "Living Time is the calendar the Codex keeps: 13 Moons of 28 days — 364 days — plus a Day Out of Time that belongs to no Moon. Every day carries a Pattern Day number.",
-   "more": "The day turns at local midnight, everywhere. The Sphere shows the whole year at once; the Moons page tells today in plain words.",
+   "more": "The day turns at sunset, everywhere — the new day is born at the Turning, when the sun goes down. The Sphere shows the whole year at once; the Moons page tells today in plain words.",
    "href": "moons.html",
    "label": "See the Moons"
   },

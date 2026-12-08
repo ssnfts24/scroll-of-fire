@@ -33,7 +33,23 @@
  *    and no storage write of any kind happens on this road;
  *  - the record 362 road still stands: the shared core's
  *    attachGood writes a bought good onto the shelf as
- *    purchased, the way "Put on my Spark" writes it.
+ *    purchased, the way "Put on my Spark" writes it;
+ *  - the good's own view (Dec 7, 2026, Aaron's phone
+ *    report: "digital items I cannot select. It selects
+ *    the whole box"): NO click listener stands on a card
+ *    — a tap on the card's body selects and changes
+ *    nothing. Each good carries two named controls: the
+ *    preview button (which also brings the panel into
+ *    view, so its answer is seen on a phone) and "View
+ *    the good", which opens the good's own view — the
+ *    good worn in full, the stall's price line with its
+ *    Embers price where the catalogue carries one, and
+ *    the road to take it at the Stall. A good with no
+ *    Embers price says so, on its card (no Embers line)
+ *    and in its view ("no Embers price"). The view opens
+ *    and closes (button, backdrop, Escape) with no
+ *    storage write of any kind — the Update Gate is
+ *    re-pinned over the whole new interaction set.
  */
 
 import { test } from "node:test";
@@ -66,6 +82,7 @@ const lantern = byId("the-wayfarers-lantern");
 const pouch = byId("the-seed-pouch");
 const stormWrap = byId("the-storm-wrap");
 const comet = byId("comet-tail");
+const ribbon = byId("the-long-ribbon");
 
 /* ---------------- the fake DOM ---------------- */
 
@@ -109,6 +126,8 @@ class El {
   click() {
     (this._listeners.click || []).forEach((fn) => fn({ target: this }));
   }
+  focus() { this.focused = true; }
+  scrollIntoView() { this.scrolledIntoView = true; }
   _matchesSimple(sel) {
     if (sel.startsWith(".")) return this._classes.has(sel.slice(1));
     return this.tagName === sel.toUpperCase();
@@ -172,6 +191,7 @@ async function runShop(storage, opts) {
   const cards = {
     lantern: goodCard(lantern.id, false),
     wrap: goodCard(stormWrap.id, false),
+    ribbon: goodCard(ribbon.id, false),
     pouchRow: goodCard(pouch.id, true),
     cometRow: goodCard(comet.id, true),
   };
@@ -181,6 +201,7 @@ async function runShop(storage, opts) {
   list.appendChild(cards.cometRow);
   section.appendChild(cards.lantern);
   section.appendChild(cards.wrap);
+  section.appendChild(cards.ribbon);
   section.appendChild(list);
 
   const byIdMap = {
@@ -191,12 +212,16 @@ async function runShop(storage, opts) {
     "shop-preview-reset": reset,
     "spark-goods-shelf": section,
   };
+  const docListeners = {};
   const document = {
     readyState: "complete",
+    body: new El("body"),
     getElementById: (id) => byIdMap[id] || null,
     createElement: (tag) => new El(tag),
     createTextNode: (text) => String(text),
-    addEventListener: () => {},
+    addEventListener: (type, fn) => {
+      (docListeners[type] = docListeners[type] || []).push(fn);
+    },
   };
   const fetch = async (url) => {
     if (url === "assets/data/spark-goods.json") {
@@ -222,8 +247,12 @@ async function runShop(storage, opts) {
   }
   vm.runInNewContext(previewSource, sandbox);
   for (let i = 0; i < 30; i++) await new Promise((r) => setTimeout(r, 0));
-  return { local, window, panel, art, title, line, reset, section, cards };
+  return { local, window, panel, art, title, line, reset, section, cards, document, docListeners };
 }
+
+/* The two named controls a good carries (Dec 7, 2026). */
+const previewBtn = (card) => card.querySelector(".good-preview-btn");
+const viewBtn = (card) => card.querySelector(".good-view-btn");
 
 /* Plant a keeper: a real companion record, a real goods
  * shelf carrying two bought goods, and a real Whole
@@ -322,21 +351,23 @@ test("a keeper meets their own Spark, wearing what it carries", async () => {
   assert.deepEqual(storage.writes, [], "no write on load");
 });
 
-test("tapping a good previews it on the Spark; the reset returns to what it wears", async () => {
+test("the preview button previews the good on the Spark; the reset returns to what it wears", async () => {
   const { storage } = plantKeeper();
-  const { art, line, reset, cards } = await runShop(storage);
-  cards.wrap.click();
+  const { art, line, reset, cards, panel } = await runShop(storage);
+  previewBtn(cards.wrap).click();
   assert.match(line.textContent, new RegExp("Seeing " + stormWrap.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   assert.ok(art.innerHTML.includes('fill="#e8a33d"'), "the storm wrap's petals ring the Spark");
   assert.ok(art.innerHTML.includes('x="228"'), "what it carries still stands");
   assert.equal(cards.wrap.classList.contains("previewing"), true,
-    "the tapped card is marked as the one being seen");
+    "the previewed card is marked as the one being seen");
+  assert.equal(panel.scrolledIntoView, true,
+    "the panel is brought into view, so the tap's answer is seen on a phone");
   assert.equal(reset.hidden, false);
-  cards.cometRow.click();
+  previewBtn(cards.cometRow).click();
   assert.match(line.textContent, /Comet Tail/);
   assert.ok(art.innerHTML.includes("M128 118 L34 96"), "the comet trail is drawn");
   assert.equal(cards.wrap.classList.contains("previewing"), false,
-    "the mark moves to the newly tapped good");
+    "the mark moves to the newly previewed good");
   reset.click();
   assert.match(line.textContent, /wearing what it carries/);
   assert.ok(art.innerHTML.includes("q10 14 24 0"), "the carried pouch stands again");
@@ -345,11 +376,94 @@ test("tapping a good previews it on the Spark; the reset returns to what it wear
   assert.deepEqual(storage.writes, [], "no write through any preview");
 });
 
-test("every shelf good becomes tappable, full cards and compact rows alike", async () => {
+test("every shelf good carries its two named controls, full cards and compact rows alike", async () => {
   const { storage } = plantKeeper();
   const { section } = await runShop(storage);
-  const buttons = section.querySelectorAll(".good-preview-btn");
-  assert.equal(buttons.length, 4, "one preview button per good in the harness shelf");
+  assert.equal(section.querySelectorAll(".good-preview-btn").length, 5,
+    "one preview button per good in the harness shelf");
+  assert.equal(section.querySelectorAll(".good-view-btn").length, 5,
+    "one view button per good in the harness shelf");
+});
+
+/* ---------------- the whole box is not a tap target ---------------- */
+
+test("a tap on the card's body selects nothing and changes nothing (Dec 7, 2026)", async () => {
+  const { storage } = plantKeeper();
+  const { art, line, cards, panel, section } = await runShop(storage);
+  const baseLine = line.textContent;
+  const baseArt = art.innerHTML;
+  cards.wrap.click();
+  cards.lantern.click();
+  cards.pouchRow.click();
+  cards.cometRow.click();
+  assert.equal(line.textContent, baseLine, "the panel's words do not move");
+  assert.equal(art.innerHTML, baseArt, "the figure does not move");
+  assert.equal(panel.scrolledIntoView, undefined, "the panel is not summoned");
+  assert.equal(section.querySelectorAll(".previewing").length, 0,
+    "no card is marked as selected");
+  assert.deepEqual(storage.writes, [], "no write");
+});
+
+/* ---------------- the good's own view ---------------- */
+
+test("the good's own view: the good worn in full, its price and Embers line, and the road to the Stall", async () => {
+  const { storage } = plantKeeper();
+  const { section, cards, document } = await runShop(storage);
+  const view = document.body.querySelector(".shop-good-view");
+  assert.ok(view, "the view stands built on the body");
+  assert.equal(view.hidden, true, "and stands closed until it is opened");
+  viewBtn(cards.lantern).click();
+  assert.equal(view.hidden, false, "the view button opens it");
+  assert.equal(document.body.classList.contains("shop-good-view-open"), true,
+    "the body carries the open mark the seat-yield rule answers");
+  assert.equal(view.querySelector(".shop-good-view-name").textContent, lantern.name);
+  const price = view.querySelector(".shop-good-view-price").textContent;
+  assert.match(price, /Keeper · \$7 catalogue · or 63 Embers/,
+    "the stall's price line, with the good's Embers price: " + price);
+  const art = view.querySelector(".shop-good-view-art");
+  assert.ok(art.innerHTML.includes("<svg"), "the figure stands in the view");
+  assert.ok(art.innerHTML.includes('x="228"'), "the good itself is drawn on the Spark");
+  const link = view.querySelector(".shop-good-view-link");
+  assert.equal(link.href, "companions.html#spark-stall",
+    "the road to take it stands in the view");
+  assert.equal(link.hidden, false);
+  view.querySelector(".shop-good-view-close").click();
+  assert.equal(view.hidden, true, "the Close button closes it");
+  assert.equal(document.body.classList.contains("shop-good-view-open"), false,
+    "the open mark leaves with it");
+  assert.deepEqual(storage.writes, [], "no write through the view");
+});
+
+test("a good with no Embers price carries no Embers line, and its view says so", async () => {
+  const { storage } = plantKeeper();
+  const { section, cards, document } = await runShop(storage);
+  assert.equal(cards.ribbon.querySelector(".good-ember-line"), null,
+    "the Long Ribbon (an edition, no Embers price) carries no Embers line");
+  assert.ok(cards.lantern.querySelector(".good-ember-line"),
+    "the lantern carries its Embers line");
+  assert.equal(cards.lantern.querySelector(".good-ember-line").textContent,
+    "or 63 Embers at the Stall");
+  viewBtn(cards.ribbon).click();
+  const view = document.body.querySelector(".shop-good-view");
+  assert.equal(view.hidden, false);
+  assert.match(view.querySelector(".shop-good-view-price").textContent,
+    /no Embers price/, "the view names the standing plainly");
+  assert.equal(view.querySelector(".shop-good-view-link").hidden, false,
+    "the dollar road to the Stall still stands");
+});
+
+test("Escape closes the good's view; a tap on the backdrop closes it too", async () => {
+  const { storage } = plantKeeper();
+  const { section, cards, docListeners, document } = await runShop(storage);
+  const view = document.body.querySelector(".shop-good-view");
+  viewBtn(cards.lantern).click();
+  assert.equal(view.hidden, false);
+  (docListeners.keydown || []).forEach((fn) => fn({ key: "Escape" }));
+  assert.equal(view.hidden, true, "Escape closes it");
+  viewBtn(cards.lantern).click();
+  assert.equal(view.hidden, false);
+  view.click();
+  assert.equal(view.hidden, true, "a tap on the backdrop itself closes it");
 });
 
 /* ------------- the account-seated keeper ------------- */
@@ -402,9 +516,9 @@ test("UPDATE GATE, account-seated state: previews add no write and the seated re
   const writesAfterSeating = storage.writes.length;
   assert.ok(writesAfterSeating > 0,
     "the seating writes are the dealer's own (the account road's act)");
-  cards.wrap.click();
-  cards.cometRow.click();
-  cards.lantern.click();
+  previewBtn(cards.wrap).click();
+  previewBtn(cards.cometRow).click();
+  previewBtn(cards.lantern).click();
   reset.click();
   assert.equal(storage.writes.length, writesAfterSeating,
     "no further write of any kind through the preview interactions");
@@ -424,14 +538,23 @@ test("SPARK UPDATE GATE: the planted Whole Record comes out byte-identical throu
     whole: storage.map.get(WHOLE_KEY),
   };
   assert.equal(before.whole, wholeText, "the planted Whole Record stands as composed");
-  const { reset, cards } = await runShop(storage);
-  cards.wrap.click();
-  cards.cometRow.click();
-  cards.lantern.click();
-  cards.pouchRow.click();
+  const { reset, cards, section, document } = await runShop(storage);
+  previewBtn(cards.wrap).click();
+  previewBtn(cards.cometRow).click();
+  previewBtn(cards.lantern).click();
+  previewBtn(cards.pouchRow).click();
   reset.click();
-  cards.wrap.click();
+  previewBtn(cards.wrap).click();
   reset.click();
+  cards.wrap.click(); // the card's body: no act stands there anymore
+  const view = document.body.querySelector(".shop-good-view");
+  viewBtn(cards.lantern).click();
+  assert.equal(view.hidden, false, "the good's view opens inside the Gate set");
+  view.querySelector(".shop-good-view-close").click();
+  assert.equal(view.hidden, true);
+  viewBtn(cards.ribbon).click();
+  view.click(); // the backdrop closes it
+  assert.equal(view.hidden, true);
   assert.deepEqual(storage.writes, [],
     "no storage write of any kind through the whole interaction set");
   assert.equal(storage.map.get(RECORD_KEY), before.record,
@@ -466,7 +589,7 @@ test("a visitor with no record meets the sample cast, framed by name", async () 
    * identity in silence. */
   const lanternSample = window.SparkStallStage.sampleFor(lantern);
   assert.ok(lanternSample && lanternSample.name, "the cast member has a name");
-  cards.lantern.click();
+  previewBtn(cards.lantern).click();
   assert.equal(title.textContent, lanternSample.name + ", a sample Spark");
   assert.ok(line.textContent.includes(
     "on " + lanternSample.name + ", a sample Spark, an example only"));

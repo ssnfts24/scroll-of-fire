@@ -165,7 +165,7 @@
         const conversion = calendar.fromCivilDate({
           date: instant instanceof Date ? instant : new Date(instant),
           timeZone,
-          boundaryMode: options.boundaryMode || "midnight",
+          boundaryMode: options.boundaryMode || "sunset",
           sunsetTime: options.sunsetTime || "18:00"
         });
 

@@ -433,11 +433,13 @@ test("pages carry the practice-loop wiring", () => {
   /* The Lab guardrails stay: stop rule language intact. */
   assert.match(teach, /always bounded by the stop rule/);
 
+  /* The 13 Moons page carried the practice loop until the Dec 6,
+     2026 redo retired its record layer whole: the teaching page
+     holds no manifest surface now. */
   const moons = fs.readFileSync(path.join(DOCS, "moons.html"), "utf8");
-  assert.match(moons, /data-manifest-today/);
-  assert.match(moons, /teach\.html#manifest/);
-  assert.match(moons, /manifest-practice\.js/);
-  assert.match(moons, /manifest-practice\.css/);
+  assert.doesNotMatch(moons, /data-manifest-today/);
+  assert.doesNotMatch(moons, /manifest-practice\.js/);
+  assert.doesNotMatch(moons, /manifest-practice\.css/);
 
   const index = fs.readFileSync(path.join(DOCS, "index.html"), "utf8");
   // The homepage's road to the practice runs through the

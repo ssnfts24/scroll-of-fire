@@ -113,14 +113,15 @@ test(
 
 
 test(
-  'B7.58.1 cache-busts the shared Sphere CSS on all three surfaces',
+  'B7.58.1 cache-busts the shared Sphere CSS on the Sphere surfaces; Moons carries none (Dec 6, 2026 redo)',
   () => {
-    for (const html of [sphere, moons, home]) {
+    for (const html of [sphere, home]) {
       assert.match(
         html,
         /living-time-sphere\.css\?[^"' ]+&p=20260820-b7581-labelglass/
       );
     }
+    assert.doesNotMatch(moons, /living-time-sphere\.css/);
 
     assert.match(
       sw,
