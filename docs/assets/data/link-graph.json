@@ -30,6 +30,11 @@
    ],
    "in": [
     {
+     "path": "theory/thirteen-moons.html",
+     "title": "13 Moons Theory · Codex of Reality",
+     "area": "evidence"
+    },
+    {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
@@ -45,6 +50,11 @@
      "area": "archive"
     },
     {
+     "path": "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
+     "title": "Remnant Whitepaper · Redirect",
+     "area": "codex"
+    },
+    {
      "path": "codex-white-paper.html",
      "title": "The Codex of Reality and the Living Sphere · A White Paper",
      "area": "living-time"
@@ -56,7 +66,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 5
+   "inTotal": 7
   },
   "404.html": {
    "title": "404 · Broken Gate",
@@ -2668,6 +2678,11 @@
      "area": "codex"
     },
     {
+     "path": "theory/thirteen-moons.html",
+     "title": "13 Moons Theory · Codex of Reality",
+     "area": "evidence"
+    },
+    {
      "path": "404.html",
      "title": "404 · Broken Gate",
      "area": "codex"
@@ -2726,15 +2741,10 @@
      "path": "pattern-breaker.html",
      "title": "Pattern Breaker · the Daily Puzzle",
      "area": "living-time"
-    },
-    {
-     "path": "read-your-own-day.html",
-     "title": "Read Your Own Day · the Spark teaches you your day",
-     "area": "living-time"
     }
    ],
    "outTotal": 5,
-   "inTotal": 19
+   "inTotal": 20
   },
   "offline.html": {
    "title": "13 Moons · Offline",
@@ -17507,6 +17517,11 @@
      "path": "codex-white-paper.html",
      "title": "The Codex of Reality and the Living Sphere · A White Paper",
      "area": "living-time"
+    },
+    {
+     "path": "13-moon-whitepaper.html",
+     "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
     }
    ],
    "in": [
@@ -17531,7 +17546,7 @@
      "area": "evidence"
     }
    ],
-   "outTotal": 1,
+   "outTotal": 2,
    "inTotal": 4
   },
   "scroll/atlas.html": {
@@ -19488,7 +19503,18 @@
   "theory/thirteen-moons.html": {
    "title": "13 Moons Theory · Codex of Reality",
    "area": "evidence",
-   "out": [],
+   "out": [
+    {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
+     "area": "living-time"
+    },
+    {
+     "path": "13-moon-whitepaper.html",
+     "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    }
+   ],
    "in": [
     {
      "path": "codex-atlas.html",
@@ -19506,7 +19532,7 @@
      "area": "evidence"
     }
    ],
-   "outTotal": 0,
+   "outTotal": 2,
    "inTotal": 3
   },
   "theory/unified-field.html": {

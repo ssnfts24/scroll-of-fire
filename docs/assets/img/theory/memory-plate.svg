@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-label="Memory plate: the dodecahedron, the storehouse solid">
+<title>Memory plate: the dodecahedron, the storehouse solid</title>
+<rect width="1100" height="640" rx="18" fill="#05070d"/>
+<circle cx="550" cy="290" r="212" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.55"/>
+<g stroke="#b7a6ff" stroke-width="2.6" fill="none" stroke-linejoin="round">
+<line x1="650.3" y1="209.7" x2="606.3" y2="207.8"/>
+<line x1="650.3" y1="209.7" x2="590.5" y2="186.8"/>
+<line x1="650.3" y1="209.7" x2="677.5" y2="295.9"/>
+<line x1="580.7" y1="258.8" x2="590.5" y2="186.8"/>
+<line x1="580.7" y1="258.8" x2="493.7" y2="287.2"/>
+<line x1="580.7" y1="258.8" x2="634.4" y2="326.3"/>
+<line x1="650.3" y1="347.3" x2="677.5" y2="295.9"/>
+<line x1="650.3" y1="347.3" x2="590.5" y2="409.3"/>
+<line x1="650.3" y1="347.3" x2="606.3" y2="292.8"/>
+<line x1="580.7" y1="396.3" x2="590.5" y2="409.3"/>
+<line x1="580.7" y1="396.3" x2="634.4" y2="326.3"/>
+<line x1="580.7" y1="396.3" x2="493.7" y2="372.2"/>
+<line x1="519.3" y1="183.7" x2="606.3" y2="207.8"/>
+<line x1="519.3" y1="183.7" x2="509.5" y2="170.7"/>
+<line x1="519.3" y1="183.7" x2="465.6" y2="253.7"/>
+<line x1="449.7" y1="232.7" x2="493.7" y2="287.2"/>
+<line x1="449.7" y1="232.7" x2="509.5" y2="170.7"/>
+<line x1="449.7" y1="232.7" x2="422.5" y2="284.1"/>
+<line x1="519.3" y1="321.2" x2="606.3" y2="292.8"/>
+<line x1="519.3" y1="321.2" x2="465.6" y2="253.7"/>
+<line x1="519.3" y1="321.2" x2="509.5" y2="393.2"/>
+<line x1="449.7" y1="370.3" x2="493.7" y2="372.2"/>
+<line x1="449.7" y1="370.3" x2="509.5" y2="393.2"/>
+<line x1="449.7" y1="370.3" x2="422.5" y2="284.1"/>
+<line x1="606.3" y1="207.8" x2="606.3" y2="292.8"/>
+<line x1="590.5" y1="186.8" x2="509.5" y2="170.7"/>
+<line x1="677.5" y1="295.9" x2="634.4" y2="326.3"/>
+<line x1="493.7" y1="287.2" x2="493.7" y2="372.2"/>
+<line x1="590.5" y1="409.3" x2="509.5" y2="393.2"/>
+<line x1="465.6" y1="253.7" x2="422.5" y2="284.1"/>
+</g>
+<circle cx="650.3" cy="209.7" r="2.6" fill="#b7a6ff"/>
+<circle cx="580.7" cy="258.8" r="2.6" fill="#b7a6ff"/>
+<circle cx="650.3" cy="347.3" r="2.6" fill="#b7a6ff"/>
+<circle cx="580.7" cy="396.3" r="2.6" fill="#b7a6ff"/>
+<circle cx="519.3" cy="183.7" r="2.6" fill="#b7a6ff"/>
+<circle cx="449.7" cy="232.7" r="2.6" fill="#b7a6ff"/>
+<circle cx="519.3" cy="321.2" r="2.6" fill="#b7a6ff"/>
+<circle cx="449.7" cy="370.3" r="2.6" fill="#b7a6ff"/>
+<circle cx="606.3" cy="207.8" r="2.6" fill="#b7a6ff"/>
+<circle cx="590.5" cy="186.8" r="2.6" fill="#b7a6ff"/>
+<circle cx="677.5" cy="295.9" r="2.6" fill="#b7a6ff"/>
+<circle cx="493.7" cy="287.2" r="2.6" fill="#b7a6ff"/>
+<circle cx="590.5" cy="409.3" r="2.6" fill="#b7a6ff"/>
+<circle cx="634.4" cy="326.3" r="2.6" fill="#b7a6ff"/>
+<circle cx="606.3" cy="292.8" r="2.6" fill="#b7a6ff"/>
+<circle cx="509.5" cy="170.7" r="2.6" fill="#b7a6ff"/>
+<circle cx="465.6" cy="253.7" r="2.6" fill="#b7a6ff"/>
+<circle cx="493.7" cy="372.2" r="2.6" fill="#b7a6ff"/>
+<circle cx="509.5" cy="393.2" r="2.6" fill="#b7a6ff"/>
+<circle cx="422.5" cy="284.1" r="2.6" fill="#b7a6ff"/>
+<text x="550" y="556" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#b7a6ff" text-anchor="middle" font-weight="normal">Memory · Dodecahedron</text>
+<text x="550" y="590" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#b9b09a" text-anchor="middle" font-weight="normal">the storehouse: what is kept, kept whole</text>
+</svg>
