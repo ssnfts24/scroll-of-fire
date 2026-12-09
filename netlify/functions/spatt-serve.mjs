@@ -16,7 +16,7 @@
  */
 
 import { getStore } from "@netlify/blobs";
-import { serveShop, serveCard, NOT_FOUND_HTML } from "./lib/spatt-host-core.mjs";
+import { serveShop, serveCard, serveNameFromUrl, NOT_FOUND_HTML } from "./lib/spatt-host-core.mjs";
 
 const SHOP_CSP = [
   "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation",
@@ -30,7 +30,12 @@ const SHOP_CSP = [
 
 export default async function handler(req) {
   const url = new URL(req.url);
-  const name = url.searchParams.get("name") || "";
+  /* The name is read by the core's one reader: the rewrite
+     that carries the public address here does not deliver
+     the name its target query names (see serveNameFromUrl),
+     so the name is taken from the query when it stands
+     there and from the /spatt/ path when it does not. */
+  const { slug: name, view } = serveNameFromUrl(req.url);
   const store = getStore({ name: "spatt-hosted", consistency: "strong" });
   const wrap = {
     async getText(key) { return await store.get(key, { type: "text" }); },
@@ -39,7 +44,7 @@ export default async function handler(req) {
     async setJSON(key, value) { await store.setJSON(key, value); },
   };
   try {
-    if (url.searchParams.get("view") === "card") {
+    if (view === "card") {
       const card = await serveCard(wrap, name);
       if (card.status === 200 && card.svg) {
         return new Response(card.svg, {
