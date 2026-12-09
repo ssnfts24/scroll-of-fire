@@ -58,7 +58,11 @@ const git = (a, opts = {}) => {
   return out ? out.toString("utf8") : ""; // stdio:"inherit" returns null
 };
 const gitOk = a => { try { git(a, { stdio: "pipe" }); return true; } catch { return false; } };
-const run = (cmd, a) => { console.log(`\n$ ${cmd} ${a.join(" ")}`); execFileSync(cmd, a, { cwd: root, stdio: "inherit", maxBuffer: 1 << 28 }); };
+const run = (cmd, a) => {
+  console.log(`\n$ ${cmd} ${a.join(" ")}`);
+  try { execFileSync(cmd, a, { cwd: root, stdio: "inherit", maxBuffer: 1 << 28 }); }
+  catch { stop(`"${cmd} ${a.join(" ")}" failed (its output stands above). The prepared line is left in place for inspection; nothing was merged or pushed.`); }
+};
 const stop = msg => { console.error(`\nland-one-push STOPPED: ${msg}`); process.exit(1); };
 
 // --- remote: default to the clone's live remote (the house's is "github") ---
