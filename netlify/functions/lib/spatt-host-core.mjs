@@ -42,12 +42,12 @@ import {
   RESERVED_NAMES, PROHIBITED,
 } from "./spatt-rules.mjs";
 import {
-  COLORWAYS, WARDROBE, DRESS_STYLES,
-  colorwayById, wardrobeById, dressById, paletteFor,
+  COLORWAYS, WARDROBE, DRESS_STYLES, THEMES,
+  colorwayById, wardrobeById, dressById, paletteFor, themeById,
 } from "./spatt-dress.mjs";
 
 export { RULES_VERSION, GOVERNOR, RESERVED_NAMES, PROHIBITED };
-export { COLORWAYS, WARDROBE, DRESS_STYLES };
+export { COLORWAYS, WARDROBE, DRESS_STYLES, THEMES };
 
 const LOG_CAP = 500;
 const PAGE_CAP = 2_500_000; /* the seller's page, banner and all */
@@ -93,8 +93,16 @@ export const FIND_TRIGGER = 8;
    style, seat, the seat's engine with the buyer mind at
    parity, and the house foot — lands just under it; a
    real generator page nets less, because the template
-   removes the old furniture as it builds. */
-export const DRESS_BUDGET = 26000;
+   removes the old furniture as it builds. Wave two
+   (Dec 9, 2026) grew the number by measurement, in the
+   open, the same way: the plain dressed serve nets
+   34,277 on the bare page, and the whole two-wave
+   catalogue standing at once (the showcase's measure:
+   every piece's markup, bands and motes, the tone and
+   breath engines, the test line) nets 36,808 — the
+   worst case this budget now stands above, with the
+   tests pinning both measures. */
+export const DRESS_BUDGET = 38500;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
 
@@ -120,6 +128,10 @@ export const OPENINGS = [
   { id: "first-light", name: "First Light" },
   { id: "heralds-arrival", name: "The Herald's Arrival" },
   { id: "the-turning", name: "The Turning" },
+  /* wave two (Dec 9, 2026): the composed entrance — the
+     header settles, the goods arrive in order, and only
+     then does the Spark greet, the way a market opens. */
+  { id: "the-market-opens", name: "The Market Opens" },
 ];
 export const DRESSING = [
   { id: "settling-shelves", name: "Settling Shelves" },
@@ -127,9 +139,96 @@ export const DRESSING = [
   { id: "living-border", name: "Living Border" },
   { id: "spark-at-leisure", name: "The Spark at Leisure" },
   { id: "moonlight", name: "Moonlight", windowed: true },
+  /* ---- wave two (Dec 9, 2026): the expansion Aaron
+     asked for from his own page — a good amount of
+     animations, and new kinds beyond animation. The
+     fences above stand over every piece whole. A piece
+     with a `kind` competes for one seat of that kind:
+     the record's own choice names the stage; the first
+     standing theme dresses the page; seat dresses and
+     the rest wear together. ---- */
+  /* entrance and idle life for the page's parts */
+  { id: "header-settling", name: "The Header Settles" },
+  { id: "goods-arriving", name: "The Goods Arrive" },
+  { id: "spark-at-work", name: "The Spark at Work" },
+  /* the page's light follows the Day Turn's breathing —
+     the wash reads the visitor's own clock in the
+     house's broad watches (the Turning, the Deep, the
+     Light); the record carries no sunset, so the piece
+     claims the visitor's day, never the shop's Pattern
+     hour, and says so in the build record. */
+  { id: "the-days-breath", name: "The Day's Breath" },
+  /* weather, only where the record honestly carries it:
+     this piece renders nothing at all unless the shop's
+     keeping carries a sky word from the closed
+     vocabulary the reader holds (rain, snow, sun, storm,
+     still) — the seller's own word about their sky,
+     never a fetched forecast, never an invented one. */
+  { id: "the-sellers-sky", name: "The Seller's Sky" },
+  /* the ceremonies: each stands only while the record
+     carries its occasion — a good marked new, the
+     seller's own sale words. No record, no ceremony:
+     the gate invents neither a new good nor a sale. */
+  { id: "new-at-the-table", name: "New at the Table" },
+  { id: "sale-day", name: "Sale Day" },
+  /* the Moon family: one windowed piece per Moon, each
+     carrying its Moon in the catalogue as Moonlight
+     carries its in the record. The window law governs
+     their selling, as it governs Moonlight's; what was
+     bought stays carried. */
+  { id: "seed-flame", name: "Seed Flame", windowed: true, moon: "Seed Flame" },
+  { id: "root-waters", name: "Root Waters", windowed: true, moon: "Root Waters" },
+  { id: "breath-gate", name: "Breath Gate", windowed: true, moon: "Breath Gate" },
+  { id: "stone-witness", name: "Stone Witness", windowed: true, moon: "Stone Witness" },
+  { id: "living-word", name: "Living Word", windowed: true, moon: "Living Word" },
+  { id: "fire-trial", name: "Fire Trial", windowed: true, moon: "Fire Trial" },
+  { id: "crown-balance", name: "Crown Balance", windowed: true, moon: "Crown Balance" },
+  { id: "deep-mirror", name: "Deep Mirror", windowed: true, moon: "Deep Mirror" },
+  { id: "return-path", name: "Return Path", windowed: true, moon: "Return Path" },
+  { id: "builders-hand", name: "Builder's Hand", windowed: true, moon: "Builder's Hand" },
+  { id: "star-remembrance", name: "Star Remembrance", windowed: true, moon: "Star Remembrance" },
+  { id: "river-of-signs", name: "River of Signs", windowed: true, moon: "River of Signs" },
+  { id: "completion-seal", name: "Completion Seal", windowed: true, moon: "Completion Seal" },
+  /* the new kinds beyond animation */
+  { id: "lit-stage", name: "The Lit Stage", kind: "stage" },
+  { id: "market-stall", name: "The Market Stall", kind: "stage" },
+  { id: "night-market", name: "The Night Market Dress", kind: "theme" },
+  { id: "first-light-dress", name: "The First Light Dress", kind: "theme" },
+  { id: "lantern-seat", name: "The Lantern Seat", kind: "seat" },
+  { id: "garland-seat", name: "The Garland Seat", kind: "seat" },
+  { id: "the-page-tone", name: "The Page Tone", kind: "tone" },
 ];
 export function openingById(id) { return OPENINGS.find((o) => o.id === id) || null; }
 export function dressingById(id) { return DRESSING.find((d) => d.id === id) || null; }
+
+/* Page goods: what a shop can own that its page never
+   wears. The printed table card is the first: the shop's
+   card for a physical market table, composed from the
+   shop's own face and fulfilled by the print road. It
+   stands in the owned list with its origin, like any
+   piece; the active list can never name it (the reader
+   drops it there), because a printed card is a thing in
+   the hand, not a dress on a page. Its try-on road is
+   the preview clone's: the keeper sees the composed
+   card, print-ready, before they buy. */
+export const PAGE_GOODS = [
+  { id: "table-card", name: "The Printed Table Card" },
+];
+export function pageGoodById(id) { return PAGE_GOODS.find((g) => g.id === id) || null; }
+
+/* The Page Tone's voices: one tone per wardrobe family,
+   each drawn from the thirteen Moon tones that stand in
+   the house's record (Seed Flame 144, Root Waters 432,
+   Breath Gate 369, Stone Witness 174, Living Word 528,
+   Fire Trial 417, Crown Balance 963, Deep Mirror 396,
+   Return Path 285, Builder's Hand 741, Star Remembrance
+   852, River of Signs 639, Completion Seal 111). The
+   chime sounds the family's tone and its fifth above,
+   softly, and only ever at the visitor's own choosing. */
+export const FAMILY_TONES = {
+  "ringed": 396, "hearth": 528, "thirteen-moons": 639,
+  "seed-flower": 432, "the-gate": 741, "the-wave": 285,
+};
 
 /* ---------- the publish key: hashed at rest, always ---------- */
 
@@ -247,7 +346,12 @@ function dressingList(v) {
     const s = String(id || "").trim().toLowerCase();
     if (s && dressingById(s) && !out.includes(s)) out.push(s);
   }
-  return out.slice(0, 12);
+  /* the cap is a fence against a runaway record, sized
+     to the catalogue: wave one held five pieces and the
+     cap was twelve; wave two holds twenty-seven, and
+     the cap stands at thirty-two so the whole catalogue
+     can stand at once, as the showcase does. */
+  return out.slice(0, 32);
 }
 /* What a shop owns, each piece with its origin in the
    record's own order (earned above gifted above
@@ -264,13 +368,18 @@ function dressingOwnedList(v) {
   const out = [];
   for (const e of raw) {
     const id = String((e && typeof e === "object" ? e.id : e) || "").trim().toLowerCase();
-    if (!id || !dressingById(id) || out.some((o) => o.id === id)) continue;
+    /* a page good (the printed table card) can be owned
+       though the page never wears it; the active list's
+       own reader still drops it there. */
+    if (!id || (!dressingById(id) && !pageGoodById(id)) || out.some((o) => o.id === id)) continue;
     const origin = e && typeof e === "object" && DRESSING_ORIGINS.includes(e.origin) ? e.origin : "purchased";
     const entry = { id, origin };
     if (e && typeof e === "object" && e.moon) entry.moon = String(e.moon).slice(0, 40);
     out.push(entry);
   }
-  return out.slice(0, 24);
+  /* sized to the catalogue, as the active list's cap
+     is: the whole of both waves, plus the page goods. */
+  return out.slice(0, 40);
 }
 function strList(v, capEach, capN) {
   const out = [];
@@ -329,6 +438,18 @@ export function normalizeFields(fields) {
     dressing: [],
     opening: openingById(str(f.opening, 40)) ? str(f.opening, 40) : "",
     seatPlace: f.seatPlace === "head" ? "head" : "table",
+    /* wave two's gained surfaces (Dec 9, 2026): the
+       seller's sky, in a closed vocabulary — a word
+       outside the five is not read, so the Seller's Sky
+       piece can only ever wear weather the record
+       honestly carries; the seller's sale words, their
+       own line, screened like every other line on the
+       page; and the goods stage's choice, which stands
+       only over a stage piece the shop owns (checked
+       below, where the owned list stands). */
+    sky: ["rain", "snow", "sun", "storm", "still"].includes(str(f.sky, 12).toLowerCase()) ? str(f.sky, 12).toLowerCase() : "",
+    saleLine: str(f.saleLine, 200),
+    stage: "",
     goods: [],
   };
   /* a family's dress stands in for a dress field the phone
@@ -340,6 +461,13 @@ export function normalizeFields(fields) {
   /* the active dressing is the keeper's selection, and a
      selection stands only over what the shop owns */
   keeping.dressing = dressingList(f.dressing).filter((id) => keeping.dressingOwned.some((o) => o.id === id));
+  /* the stage's choice likewise: a stage piece named but
+     not owned does not stand; where the record names
+     none, the serve road stands the first active stage
+     piece the shop owns, and says so in the open. */
+  const stageId = str(f.stage, 40).toLowerCase();
+  const stagePiece = dressingById(stageId);
+  if (stagePiece && stagePiece.kind === "stage" && keeping.dressingOwned.some((o) => o.id === stageId)) keeping.stage = stageId;
   keeping.shelves = strList(f.shelves, 80, 24);
   const goods = Array.isArray(f.goods) ? f.goods : [];
   for (const g of goods.slice(0, 60)) {
@@ -358,6 +486,12 @@ export function normalizeFields(fields) {
       postage: str(g.postage, 24),
       handover: str(g.handover || g.handoverKind || g.handed, 60),
       availability: str(g.availability || g.stockWords, 40),
+      /* the new-good mark, the ceremony's occasion: the
+         app marks a good new in the seller's own words
+         for it (a flag, or the word "new"); anything
+         else is not a mark, and no good is new here that
+         its record did not say was. */
+      fresh: g.fresh === true || g.mark === "new" || g.fresh === "new",
       choices,
     });
   }
@@ -384,6 +518,7 @@ export function screenPage(fields) {
   if (k.greeting) spots.push(["the greeting", k.greeting]);
   if (k.line) spots.push(["the shop's line", k.line]);
   if (k.seasonLine) spots.push(["the season line", k.seasonLine]);
+  if (k.saleLine) spots.push(["the sale line", k.saleLine]);
   if (k.seller) spots.push(["the seller's name", k.seller]);
   k.findMe.forEach((l) => spots.push(["a where-to-find-me line", l]));
   for (const s of k.shelves) spots.push(["a shelf's name", s]);
@@ -617,6 +752,7 @@ export function buyerKnowledge(keeping) {
     goods: (k.goods || []).map((g) => ({
       name: g.name, line: g.line, price: g.price, postage: g.postage,
       handover: g.handover, availability: g.availability, shelf: g.shelf,
+      fresh: !!g.fresh,
       choices: (g.choices || []).map((c) => ({ name: c.name, price: c.price })),
     })),
   };
@@ -914,9 +1050,83 @@ body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracer
 @keyframes gateSheen{0%{transform:translateX(-110%)}55%,100%{transform:translateX(230%)}}
 body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart{animation:gateDrawIn 2.2s ease both}
 @keyframes gateDrawIn{from{opacity:0;transform:scaleX(.93)}to{opacity:1;transform:none}}
+/* ---- wave two (Dec 9, 2026): every rule below is
+   transform or opacity, like the wave before it; the
+   reduced-motion block at the foot rests them all. ---- */
+.gate-wash{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45;background:radial-gradient(ellipse at 50% -10%,${pal.accent}1f,transparent 55%);transition:opacity 2.4s ease}
+.gate-wash[data-phase="golden"]{opacity:.7;background:radial-gradient(ellipse at 72% 0%,${pal.accent}2e,transparent 52%)}
+.gate-wash[data-phase="turning"]{opacity:.5;background:radial-gradient(ellipse at 50% -16%,${pal.accent}24,transparent 50%)}
+.gate-wash[data-phase="deep"]{opacity:.2}
+.gate-wash[data-phase="firstlight"]{opacity:.6;background:radial-gradient(ellipse at 30% 0%,${pal.accent}29,transparent 52%)}
+body.dress-breath-gate .gate-wash{animation:gateSwell 9s ease-in-out infinite}
+@keyframes gateSwell{0%,100%{opacity:.26}50%{opacity:.62}}
+body.dress-header-settling h1.shopname{animation:gateSettle .7s cubic-bezier(.3,.7,.3,1) both}
+body.dress-header-settling .greetline{animation:gateSettle .7s cubic-bezier(.3,.7,.3,1) .14s both}
+body.dress-header-settling .bannerart,body.dress-header-settling .gate-tracery{animation:gateSettle .8s cubic-bezier(.3,.7,.3,1) .26s both}
+body.dress-header-settling .gate-seat{animation:gateSettle .8s cubic-bezier(.3,.7,.3,1) .4s both}
+@keyframes gateSettle{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}
+body.dress-goods-arriving .wcard{animation:gateArrive .65s cubic-bezier(.3,.7,.3,1) both}
+body.dress-goods-arriving .wcard:nth-child(2){animation-delay:.09s}
+body.dress-goods-arriving .wcard:nth-child(3){animation-delay:.18s}
+body.dress-goods-arriving .wcard:nth-child(4){animation-delay:.27s}
+body.dress-goods-arriving .wcard:nth-child(5){animation-delay:.36s}
+body.dress-goods-arriving .wcard:nth-child(6){animation-delay:.45s}
+body.dress-goods-arriving .wcard:nth-child(7){animation-delay:.54s}
+body.dress-goods-arriving .wcard:nth-child(8){animation-delay:.63s}
+@keyframes gateArrive{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+body.dress-spark-at-work #gateOrb .gate-face svg{animation:gateWorkBreath 7s ease-in-out infinite}
+@keyframes gateWorkBreath{0%,100%{transform:scale(1)}38%{transform:scale(1.05)}52%{transform:scale(1.015)}64%{transform:scale(1.045)}}
+body.gate-pool-on.dress-spark-at-work #gateOrb{animation:gateNod .8s ease both}
+@keyframes gateNod{0%{transform:translateY(0)}35%{transform:translateY(4px)}100%{transform:translateY(0)}}
+.gate-mote.rise{top:auto;bottom:-8px;background:${pal.accent};animation-name:gateRiseMote}
+@keyframes gateRiseMote{0%{transform:translateY(0);opacity:0}14%{opacity:.8}86%{opacity:.55}100%{transform:translateY(-6.2rem);opacity:0}}
+.gate-mote.rain{width:2px!important;height:11px!important;border-radius:2px;background:${pal.accent};opacity:0;animation-name:gateRain;animation-timing-function:linear}
+@keyframes gateRain{0%{transform:translateY(-4px);opacity:0}18%{opacity:.55}90%{opacity:.4}100%{transform:translateY(6rem);opacity:0}}
+.gate-mote.twinkle{animation-name:gateTwinkle;animation-timing-function:ease-in-out}
+@keyframes gateTwinkle{0%,100%{transform:none;opacity:.12}50%{transform:scale(1.5);opacity:.95}}
+.gate-moonband.band-root-waters{background:radial-gradient(ellipse at 50% 115%,${pal.accent}38,transparent 62%),linear-gradient(180deg,${pal.card2},${pal.card})}
+.gate-moonband.band-deep-mirror{background:radial-gradient(ellipse at 50% -30%,rgba(245,238,218,.20),transparent 60%),linear-gradient(180deg,${pal.card},${pal.card2})}
+.gate-moonband.band-star-remembrance{background:radial-gradient(ellipse at 24% 22%,rgba(245,238,218,.16),transparent 50%),linear-gradient(180deg,${pal.card2},${pal.card})}
+.gate-stones{display:flex;gap:.5rem;justify-content:center;margin:.3rem 0 .1rem}
+.gate-stones span{width:9px;height:9px;border-radius:50%;background:${pal.line};animation:gateStoneIn .8s ease both}
+.gate-stones span:nth-child(odd){background:${pal.accent}}
+.gate-stones span:nth-child(2){animation-delay:.07s}.gate-stones span:nth-child(3){animation-delay:.14s}.gate-stones span:nth-child(4){animation-delay:.21s}.gate-stones span:nth-child(5){animation-delay:.28s}.gate-stones span:nth-child(6){animation-delay:.35s}.gate-stones span:nth-child(7){animation-delay:.42s}.gate-stones span:nth-child(8){animation-delay:.49s}.gate-stones span:nth-child(9){animation-delay:.56s}
+@keyframes gateStoneIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gate-sealring{float:right;width:52px;height:52px;margin:.2rem 0 .4rem .8rem;border:2.5px solid ${pal.accent};border-radius:50%;position:relative;animation:gateSealIn 1.1s cubic-bezier(.3,.7,.3,1) both}
+.gate-sealring::after{content:"";position:absolute;inset:6px;border:1.4px solid ${pal.accent};border-radius:50%;opacity:.65}
+@keyframes gateSealIn{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:none}}
+.gate-leveline{height:2px;background:${pal.accent};margin:.45rem 0 .2rem;transform-origin:left center;animation:gateLevel 1.4s cubic-bezier(.4,0,.2,1) both}
+@keyframes gateLevel{from{transform:scaleX(0);opacity:.4}to{transform:scaleX(1);opacity:1}}
+.gate-newband,.gate-saleband{position:relative;overflow:hidden;border:1px solid ${pal.accent};border-radius:14px;padding:.6rem .9rem;margin:.55rem 0;background:${pal.card2};color:${pal.text};line-height:1.5}
+.gate-newband::after,.gate-saleband::after{content:"";position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,transparent,${pal.accent}30,transparent);animation:gateSheen 6.5s ease-in-out infinite;pointer-events:none}
+.gate-newband b,.gate-saleband b{color:${pal.accent};font-weight:600}
+body.stage-lit-stage #stage{position:relative;padding:.4rem .4rem .9rem;border-radius:20px;background:radial-gradient(ellipse at 50% 0%,${pal.accent}24,transparent 65%)}
+body.stage-lit-stage .wcard.on{box-shadow:0 0 0 2px ${pal.accent},0 18px 40px rgba(0,0,0,.4)}
+.gate-awning{margin:.4rem 0 -.2rem;border-radius:14px 14px 0 0;overflow:hidden;border:1px solid ${pal.line};border-bottom:0;background:${pal.card2}}
+.gate-awning svg{display:block;width:100%;height:2.2rem}
+body.stage-market-stall .wcard{border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+body.dress-lantern-seat #gateOrb::after{content:"";position:absolute;left:50%;bottom:-13px;width:15px;height:15px;margin-left:-7.5px;border-radius:50%;background:radial-gradient(circle,${pal.accent} 0%,${pal.accent}66 45%,transparent 72%);animation:gateLantern 3.4s ease-in-out infinite}
+@keyframes gateLantern{0%,100%{opacity:.65;transform:scale(1)}50%{opacity:1;transform:scale(1.18)}}
+body.dress-garland-seat .gate-seat::before{content:"";display:block;height:12px;margin:-.35rem 0 .55rem;border-radius:6px;background:radial-gradient(circle at 6px 6px,${pal.accent} 2.6px,transparent 3.4px) 0 0/26px 12px repeat-x;opacity:.85}
+.gate-tonerow{margin-top:.55rem}
+.gate-tonerow button{background:transparent;color:${pal.accent};border:1px solid ${pal.line};border-radius:999px;padding:.42rem .85rem;font:inherit;font-size:.93rem;cursor:pointer}
+.gate-tonerow button.on{border-color:${pal.accent};background:${pal.card2}}
+body.dress-living-word .greetline{animation:gateWordGleam 6s ease-in-out infinite}
+@keyframes gateWordGleam{0%,100%{opacity:1}50%{opacity:.78}}
+body.dress-stone-witness h1.shopname{animation:gateSettle 1s cubic-bezier(.2,.8,.3,1) both}
+body.dress-builders-hand .gate-tracery svg,body.dress-builders-hand .bannerart{animation:gateDrawIn 3.2s ease both}
+body.dress-river-of-signs .gate-tracery{position:relative;overflow:hidden}
+body.dress-river-of-signs .gate-tracery::after{content:"";position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(100deg,transparent,${pal.accent}38,transparent);animation:gateSheen 5.5s ease-in-out infinite;pointer-events:none}
+body.opening-the-market-opens h1.shopname{animation:gateSettle .7s cubic-bezier(.3,.7,.3,1) both}
+body.opening-the-market-opens .wcard{animation:gateArrive .65s cubic-bezier(.3,.7,.3,1) both}
+body.opening-the-market-opens .wcard:nth-child(2){animation-delay:.35s}
+body.opening-the-market-opens .wcard:nth-child(3){animation-delay:.55s}
+body.opening-the-market-opens .wcard:nth-child(4){animation-delay:.75s}
+body.opening-the-market-opens .wcard:nth-child(5){animation-delay:.95s}
+body.opening-the-market-opens .wcard:nth-child(6){animation-delay:1.15s}
 @media (prefers-reduced-motion: reduce){
 #gateOrb{transition:none}
-#gateOrb .gate-face svg,#gateOrb::before,body.gate-dressed .wcard,.gate-mote,body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracery::after,body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart{animation:none}
+#gateOrb .gate-face svg,#gateOrb::before,#gateOrb::after,body.gate-dressed .wcard,.gate-mote,.gate-wash,body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracery::after,body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart,body.dress-header-settling h1.shopname,body.dress-header-settling .greetline,body.dress-header-settling .bannerart,body.dress-header-settling .gate-tracery,body.dress-header-settling .gate-seat,.gate-stones span,.gate-sealring,.gate-leveline,.gate-newband::after,.gate-saleband::after,body.dress-living-word .greetline,body.dress-stone-witness h1.shopname,body.dress-builders-hand .gate-tracery svg,body.dress-builders-hand .bannerart,body.dress-river-of-signs .gate-tracery::after,body.opening-the-market-opens h1.shopname,body.opening-the-market-opens .wcard,body.gate-pool-on.dress-spark-at-work #gateOrb{animation:none}
 }`;
 }
 
@@ -926,7 +1136,7 @@ body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart{anima
    pool it speaks from. The face is the page's own true
    drawing where the page carries one, and the canonical
    ringed orb where it does not. */
-function gateSeatHtml({ face, name, role, orgLine, chips }) {
+function gateSeatHtml({ face, name, role, orgLine, chips, tone }) {
   const chipHtml = chips.map(([q, label]) =>
     '<button type="button" class="gate-chip" data-gate-ask="' + htmlEsc(q) + '">' + htmlEsc(label) + "</button>").join("");
   return '<section class="gate-seat" id="gateSeat">'
@@ -941,6 +1151,7 @@ function gateSeatHtml({ face, name, role, orgLine, chips }) {
     + '<div class="gate-askrow"><input id="gateAskInput" type="text" placeholder="Ask about this shop" autocomplete="off">'
     + '<button id="gateAskBtn" type="button">Ask</button></div>'
     + '<div class="gate-walkrow"><button id="gateWalkBtn" type="button">Walk me through it</button></div>'
+    + (tone ? '<div class="gate-tonerow"><button id="gateToneBtn" type="button">Hear the page tone</button></div>' : "")
     + "</section>"
     + '<div id="gatePool" role="dialog" aria-label="' + htmlEsc(name) + ' speaks">'
     + '<p class="gate-pname">' + htmlEsc(name) + '</p><p id="gatePoolLine"></p>'
@@ -979,7 +1190,7 @@ function dressEngineSource(cfg) {
     "if(abtn&&inp){abtn.addEventListener('click',function(){ask(inp.value);});inp.addEventListener('keydown',function(e){if(e.key==='Enter')ask(inp.value);});}",
     "document.querySelectorAll('[data-gate-ask]').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-gate-ask'));});});",
     "function goodLine(g){return g.name+(g.price?', '+g.price:'')+'.'+(g.line?' '+g.line:'')+(g.handover?' Handed over: '+g.handover+'.':'');}",
-    "function buildWalk(){var stops=[{el:document.getElementById('gateSeat'),line:G.greet}];(K.goods||[]).forEach(function(g){stops.push({el:cardOf(g.name),line:goodLine(g)});});var s=document.querySelector('.gate-seller');if(s)stops.push({el:s,line:'Every good says how it reaches you, on its card. That is the whole walk. Ask me anything, or tap a good and begin.'});return stops;}",
+    "function buildWalk(){var stops=[{el:document.getElementById('gateSeat'),line:G.greet}];var fresh=[],rest=[];(K.goods||[]).forEach(function(g){(g.fresh?fresh:rest).push(g);});fresh.concat(rest).forEach(function(g){stops.push({el:cardOf(g.name),line:(g.fresh?'New at the table: ':'')+goodLine(g)});});var s=document.querySelector('.gate-seller');if(s)stops.push({el:s,line:'Every good says how it reaches you, on its card. That is the whole walk. Ask me anything, or tap a good and begin.'});return stops;}",
     "function wNext(){if(!walk)return;wi++;if(wi>=walk.length){say('That is the whole walk. I am here whenever you tap me.');walk=null;wi=-1;setTimeout(goHome,900);return;}var st=walk[wi];if(st.el)st.el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){if(st.el)travelTo(st.el);say(st.line);poolNear();},reduced?0:430);}",
     "var wbtn=document.getElementById('gateWalkBtn');if(wbtn)wbtn.addEventListener('click',function(){mark();openPool();walk=buildWalk();wi=-1;wNext();});",
     "var nbtn=document.getElementById('gateNextBtn');if(nbtn)nbtn.addEventListener('click',function(){if(walk)wNext();});",
@@ -989,9 +1200,29 @@ function dressEngineSource(cfg) {
     "function openAct(){if(!orb)return;dockOrb();if(reduced)return;",
     "if(G.opening==='heralds-arrival'){orb.style.transition='none';orb.style.position='fixed';orb.style.left=Math.max(8,(innerWidth-76)/2)+'px';orb.style.top='64px';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.greet);},800);},300);return;}",
     "if(G.opening==='the-turning'){var s=document.getElementById('gateSeat');if(s)travelTo(s);setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.season||G.greet);},820);},1600);return;}",
+    "if(G.opening==='the-market-opens'){orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},1750);return;}",
     "orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},720);}",
     "if(document.readyState==='complete')openAct();else window.addEventListener('load',openAct);",
     "if(G.leisure&&!reduced){setInterval(function(){if(document.visibilityState!=='visible')return;if(pool&&pool.classList.contains('on'))return;if(Date.now()-lastTouch<12000)return;var cards=document.querySelectorAll('.wcard');if(!cards.length)return;var c=cards[Math.floor(Math.random()*cards.length)];c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);},430);setTimeout(goHome,3600);},16000);}",
+    /* The Day's Breath: the wash reads the visitor's own
+       clock in the house's broad watches and wears the
+       phase's light; it re-reads every ten minutes. It
+       claims the visitor's day only — the record carries
+       no sunset, and the piece never names a Pattern
+       hour. Reduced motion: the wash stands still in the
+       phase's light, and does not move. */
+    (cfg.G && cfg.G.breath ? "if(G.breath){var wash=document.getElementById('gateWash');var setPhase=function(){if(!wash)return;var h=new Date().getHours();var p=h>=6&&h<17?'light':h>=17&&h<19?'golden':h>=19&&h<21?'turning':h>=21||h<5?'deep':'firstlight';wash.setAttribute('data-phase',p);};setPhase();setInterval(setPhase,600000);}" : ""),
+    /* The Page Tone: sound only at the visitor's own
+       choosing. The button sounds the chime; a remembered
+       choice (kept on the visitor's own device) lights
+       the button and lets the chime sound at their first
+       touch on a later visit — never before a touch,
+       never on a first visit unchosen. */
+    (cfg.G && cfg.G.tone ? "if(G.tone){var tbtn=document.getElementById('gateToneBtn');var tkey='gate-tone:'+G.tone.slug;var tchosen=false;try{tchosen=localStorage.getItem(tkey)==='on';}catch(e){}" : ""),
+    (cfg.G && cfg.G.tone ? "var tctx=null;function chime(){try{if(!tctx)tctx=new (window.AudioContext||window.webkitAudioContext)();if(tctx.state==='suspended')tctx.resume();var t0=tctx.currentTime;[[G.tone.hz,0],[G.tone.hz*1.5,.55]].forEach(function(n){var osc=tctx.createOscillator(),g=tctx.createGain();osc.type='sine';osc.frequency.value=n[0];g.gain.setValueAtTime(0,t0+n[1]);g.gain.linearRampToValueAtTime(.07,t0+n[1]+.08);g.gain.exponentialRampToValueAtTime(.0001,t0+n[1]+2.4);osc.connect(g);g.connect(tctx.destination);osc.start(t0+n[1]);osc.stop(t0+n[1]+2.5);});}catch(e){}}" : ""),
+    (cfg.G && cfg.G.tone ? "function toneState(){if(tbtn)tbtn.textContent=tchosen?'The page tone is on':'Hear the page tone';if(tbtn)tbtn.classList.toggle('on',tchosen);}" : ""),
+    (cfg.G && cfg.G.tone ? "if(tbtn){tbtn.addEventListener('click',function(){tchosen=!tchosen;try{localStorage.setItem(tkey,tchosen?'on':'off');}catch(e){}toneState();if(tchosen)chime();});toneState();}" : ""),
+    (cfg.G && cfg.G.tone ? "if(tchosen){var tfired=false;document.addEventListener('pointerdown',function(){if(tfired)return;tfired=true;chime();},{once:true});}}" : ""),
   ].join("\n");
 }
 
@@ -1006,7 +1237,7 @@ function dressEngineSource(cfg) {
 export function dressShopPage(html, rec, slug, opts) {
   const o = opts || {};
   const k = (rec && rec.keeping) || normalizeFields(rec && rec.fields);
-  const { palette: pal, family: fam } = paletteFor(k);
+  const { palette: palOwn, family: fam } = paletteFor(k);
   let dressing = Array.isArray(k.dressing) ? k.dressing.slice() : [];
   let opening = k.opening || "first-light";
   if (o.showcase) {
@@ -1017,6 +1248,37 @@ export function dressShopPage(html, rec, slug, opts) {
     if (openingById(o.previewPiece)) opening = o.previewPiece;
     else if (dressingById(o.previewPiece) && !dressing.includes(o.previewPiece)) dressing.push(o.previewPiece);
   }
+  /* wave two's seats of a kind (Dec 9, 2026). A theme
+     dresses the whole page: the first standing theme
+     brings the light, and the family's own shapes and
+     lettering stand under it. The showcase does NOT
+     stand a theme — Aaron's bench keeps his own dress,
+     and a theme is tried on by the preview road like
+     any piece. The stage: the record's own choice where
+     it stands, else the first active stage piece. The
+     tone and the breath are engine facts, read here. */
+  const themeId = o.showcase ? "" : (dressing.find((id) => { const d = dressingById(id); return d && d.kind === "theme"; }) || "");
+  const theme = themeId ? themeById(themeId) : null;
+  const pal = theme ? { ...theme } : palOwn;
+  const stageId = k.stage || dressing.find((id) => { const d = dressingById(id); return d && d.kind === "stage"; }) || "";
+  const toneStands = dressing.includes("the-page-tone");
+  const breathStands = dressing.includes("the-days-breath") || dressing.includes("breath-gate");
+  /* the ceremonies' and the sky's demo marks: on the
+     test roads only (the showcase, or a preview of one
+     of those pieces), where the record carries no
+     occasion of its own, the render borrows a plainly
+     test one — a rain sky, the first good marked new,
+     a sale line in the house's own words naming itself
+     a placeholder. Serve-time only; the record is
+     never touched, and the plain address borrows
+     nothing. */
+  const demoing = !!o.showcase || ["the-sellers-sky", "new-at-the-table", "sale-day"].includes(o.previewPiece || "");
+  const ek = demoing ? {
+    ...k,
+    sky: k.sky || "rain",
+    saleLine: k.saleLine || "Sale day at this table. On a bought page, the keeper's own sale words stand here.",
+    goods: (k.goods || []).map((g, i) => (i === 0 && !(k.goods || []).some((x) => x.fresh) ? { ...g, fresh: true } : g)),
+  } : k;
   let page = injectCardMeta(String(html || ""), k, slug);
   if (o.previewPiece) {
     page = page.replace(/<head[^>]*>/i, (m) => m + '<meta name="robots" content="noindex, nofollow">');
@@ -1076,7 +1338,7 @@ export function dressShopPage(html, rec, slug, opts) {
     for (const g of (k.goods || []).slice(0, 2)) if (g.name) chips.push(["Tell me about " + g.name, "About " + g.name]);
     const cr = k.contactRoad || { kind: "", value: "" };
     if (cr.value || cr.kind === "none") chips.push(["How do I contact the seller?", "Contact"]);
-    seatHtml = gateSeatHtml({ face, name: seatName, role, orgLine, chips });
+    seatHtml = gateSeatHtml({ face, name: seatName, role, orgLine, chips, tone: toneStands });
   }
   /* place the seat: at the old seat's place, or above
      the goods where the seller's order says head; a floor
@@ -1105,28 +1367,93 @@ export function dressShopPage(html, rec, slug, opts) {
     page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + '<p class="gate-season">' + htmlEsc(k.seasonLine) + "</p>");
   }
   /* the family's tracery, where the border pieces stand
-     and the page carries no banner of its own */
+     and the page carries no banner of its own (wave two:
+     the Builder's Hand and the River of Signs dress the
+     tracery too, so it stands for them as well) */
   const tracery = tracerySvg(fam, pal);
-  if (tracery && (dressing.includes("living-border") || opening === "the-turning") && !/class="bannerart"/.test(page)) {
+  if (tracery && (dressing.includes("living-border") || dressing.includes("builders-hand") || dressing.includes("river-of-signs") || opening === "the-turning") && !/class="bannerart"/.test(page)) {
     page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + '<div class="gate-tracery" aria-hidden="true">' + tracery + "</div>");
   }
-  /* Moonlight's band, in the header and nowhere else */
-  if (dressing.includes("moonlight")) {
+  /* the header band, in the header and nowhere else:
+     Moonlight's band, grown in wave two into the band
+     the Moon family and the Seller's Sky share. Each
+     standing band piece lends its class; the motes are
+     drawn per kind — Moonlight's pale fall, the flame
+     Moons' rising embers, Star Remembrance's twinkles,
+     the sky's snow or rain where the record carries a
+     sky. Root Waters and Deep Mirror wear the band
+     bare: a gleam and a stillness, no motes. */
+  const sky = ek.sky || "";
+  const bandPieces = ["moonlight", "seed-flame", "fire-trial", "root-waters", "deep-mirror", "star-remembrance"]
+    .filter((id) => dressing.includes(id));
+  if (dressing.includes("the-sellers-sky") && sky) bandPieces.push("the-sellers-sky");
+  if (bandPieces.length) {
     let motes = "";
-    for (let i = 0; i < 10; i++) {
+    const mote = (cls, i, extra) => {
       const left = ((i * 37) % 92) + 3;
       const size = 3 + (i % 3);
       const dur = 7 + (i % 5) * 2;
       const delay = (i % 6) * 1.7;
-      motes += '<span class="gate-mote" style="left:' + left + "%;width:" + size + "px;height:" + size + "px;animation-duration:" + dur + "s;animation-delay:" + delay + 's"></span>';
+      return '<span class="gate-mote ' + cls + '" style="left:' + left + "%;width:" + size + "px;height:" + size + "px;animation-duration:" + dur + "s;animation-delay:" + delay + "s" + (extra || "") + '"></span>';
+    };
+    for (let i = 0; i < 10; i++) {
+      if (dressing.includes("moonlight")) motes += mote("", i);
+      if (dressing.includes("seed-flame") || dressing.includes("fire-trial")) motes += mote("rise", i + 3);
+      if (dressing.includes("star-remembrance")) motes += mote("twinkle", i + 5, ";top:" + (8 + (i % 4) * 16) + "%");
+      if (dressing.includes("the-sellers-sky") && sky === "snow") motes += mote("", i + 7);
+      if (dressing.includes("the-sellers-sky") && sky === "rain") motes += mote("rain", i + 2);
     }
-    const band = '<div class="gate-moonband" aria-hidden="true">' + motes + "</div>";
+    const band = '<div class="gate-moonband ' + bandPieces.map((id) => "band-" + id).join(" ") + '" aria-hidden="true">' + motes + "</div>";
     if (/<h1 class="shopname">[\s\S]*?<\/h1>/.test(page)) page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + band);
     else if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + band);
   }
+  /* the Return Path's stones, laid one by one under the
+     name; the Completion Seal's ring, settling at the
+     name's side; the Crown Balance's level line, drawn
+     level under the name. Each stands only with its
+     piece, in the header, over nothing. */
+  const afterName = (frag) => {
+    if (/<h1 class="shopname">[\s\S]*?<\/h1>/.test(page)) page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + frag);
+    else if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + frag);
+  };
+  if (dressing.includes("return-path")) {
+    let stones = "";
+    for (let i = 0; i < 9; i++) stones += "<span></span>";
+    afterName('<div class="gate-stones" aria-hidden="true">' + stones + "</div>");
+  }
+  if (dressing.includes("crown-balance")) afterName('<div class="gate-leveline" aria-hidden="true"></div>');
+  if (dressing.includes("completion-seal")) afterName('<div class="gate-sealring" aria-hidden="true"></div>');
+  /* the ceremonies, each standing only on its occasion
+     in the record (the demo roads borrow one, plainly
+     test, as the head of this function records): the
+     new goods named in a band under the name, and the
+     seller's own sale words in theirs. */
+  const freshGoods = (ek.goods || []).filter((g) => g.fresh && g.name);
+  if (dressing.includes("new-at-the-table") && freshGoods.length) {
+    afterName('<div class="gate-newband"><b>New at the table:</b> ' + freshGoods.map((g) => htmlEsc(g.name)).join(", ") + ".</div>");
+  }
+  if (dressing.includes("sale-day") && ek.saleLine) {
+    afterName('<div class="gate-saleband"><b>Sale day.</b> ' + htmlEsc(ek.saleLine) + "</div>");
+  }
+  /* the Day's Breath wash, a fixed light over the page
+     and under nothing it could cover: it stands behind
+     the page's own ground (z-index under the content's
+     flow, pointer-events none), and the engine phases
+     it. Breath Gate wears the same wash, swelling. */
+  if (breathStands) {
+    const wash = '<div class="gate-wash" id="gateWash" aria-hidden="true"></div>';
+    if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + wash);
+    else if (/<body[^>]*>/.test(page)) page = page.replace(/<body[^>]*>/, (m) => m + wash);
+    else page = wash + page;
+  }
+  /* the Market Stall's awning over the goods stage, in
+     the family's own geometry */
+  if (stageId === "market-stall" && tracery && /<div id="stage">/.test(page)) {
+    page = page.replace(/<div id="stage">/, '<div class="gate-awning" aria-hidden="true">' + tracery + "</div>" + '<div id="stage">');
+  }
   /* the test lines, plainly test, at the page's head */
   let testLine = "";
-  if (o.showcase) testLine = '<div class="gate-testline">Test dressing: every animation in the catalogue stands on this page for the keeper&rsquo;s eye. None of it is bought, and nothing is kept: take the word off the address and it is gone.</div>';
+  if (o.showcase) testLine = '<div class="gate-testline">Test dressing: the whole catalogue, both waves, stands on this page for the keeper&rsquo;s eye. None of it is bought, and nothing is kept: take the word off the address and it is gone.</div>';
   else if (o.previewPiece) testLine = '<div class="gate-testline">A private preview: this is a clone of the shop&rsquo;s own page with one piece tried on. It is not public, not listed, and not the shop&rsquo;s address.</div>';
   if (testLine) {
     if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + testLine);
@@ -1135,6 +1462,7 @@ export function dressShopPage(html, rec, slug, opts) {
   }
   /* the body's classes carry the dressing */
   const classes = ["gate-dressed", "opening-" + opening].concat(dressing.map((d) => "dress-" + d));
+  if (stageId) classes.push("stage-" + stageId);
   if (/<body[^>]*>/.test(page)) {
     page = page.replace(/<body([^>]*)>/, (m, attrs) => {
       if (/class="[^"]*"/.test(attrs)) return "<body" + attrs.replace(/class="([^"]*)"/, 'class="$1 ' + classes.join(" ") + '"') + ">";
@@ -1148,7 +1476,7 @@ export function dressShopPage(html, rec, slug, opts) {
   else page = style + page;
   /* the house foot — the frame's own, byte for byte —
      and the seat's engine beside the report's wiring */
-  const K = buyerKnowledge(k);
+  const K = buyerKnowledge(ek);
   const greet = k.greeting || ("Hello, and welcome to " + (k.display || "this shop") + ". Ask me anything about this table.");
   const foot = '<div id="gateFrame" style="max-width:44rem;margin:2.2rem auto 0;padding:1.1rem 1.25rem 1.4rem;border-top:1px solid #3a3222;font-family:Georgia,serif;color:#e8e2d0;background:#0d0f14">'
     + trustLinesHtml(k, rec && rec.publishedAt)
@@ -1156,11 +1484,60 @@ export function dressShopPage(html, rec, slug, opts) {
     + "</div>"
     + "<script>(function(){"
     + reportScriptSource(slug)
-    + (seatStands ? dressEngineSource({ K, G: { greet, season: k.seasonLine || "", opening, leisure: dressing.includes("spark-at-leisure") } }) : "")
+    + (seatStands ? dressEngineSource({ K, G: { greet, season: k.seasonLine || "", opening, leisure: dressing.includes("spark-at-leisure"), breath: dressing.includes("the-days-breath"), tone: toneStands ? { hz: FAMILY_TONES[k.wardrobe] || 396, slug } : null } }) : "")
     + "})();</script>";
   if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, foot + "</body>");
   else page = page + foot;
   return page;
+}
+
+/* ---------- the printed table card (Dec 9, 2026) ---------- */
+
+/*
+ * The Printed Table Card, designed in the wave-two
+ * build: a shop's card for a physical market table,
+ * composed from the shop's own keeping — its drawn face
+ * (the share card's drawing, in its own dress), its
+ * name, its one line, its Spark's name, and its address
+ * in plain type a customer can type. The scannable code
+ * a table needs is the shop's own QR dress, composed by
+ * the keeper's app where the codes live; the print road
+ * fulfils the physical card from this composition. What
+ * stands here is the card's face and its try-on: the
+ * preview road serves this page, keyed and unlisted
+ * like every clone, so a keeper sees the exact card
+ * before they buy it. It carries no trust lines and no
+ * report road — those belong to shop pages, and a card
+ * on a table is not one.
+ */
+export function tableCardHtml(keeping, slug) {
+  const k = keeping || {};
+  const { palette: pal } = paletteFor(k);
+  const name = k.display || slug || "A hosted shop";
+  const address = "codexofreality.org/spatt/" + (slug || "");
+  return "<!DOCTYPE html>\n"
+    + '<html lang="en"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<meta name="robots" content="noindex, nofollow">'
+    + "<title>" + htmlEsc(name) + " — the printed table card</title>"
+    + "<style>body{margin:0;background:#101010;color:" + pal.text + ";font-family:Georgia,serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:1.2rem;box-sizing:border-box}"
+    + "main{max-width:34rem;text-align:center}"
+    + ".card{background:" + pal.bg + ";border:1px solid " + pal.line + ";border-radius:18px;padding:1.1rem 1.1rem 1.3rem}"
+    + ".card svg{width:100%;height:auto;display:block;border-radius:10px}"
+    + "h1{font-weight:400;font-size:1.5rem;margin:.9rem 0 .3rem}"
+    + ".line{color:" + pal.muted + ";line-height:1.55;margin:.2rem 0}"
+    + ".addr{color:" + pal.accent + ";font-size:1.08rem;letter-spacing:.02em;margin:.7rem 0 .2rem}"
+    + ".note{color:#9a917c;font-size:.92rem;line-height:1.55;margin-top:1rem}"
+    + "@media print{body{background:#fff;padding:0}.note{display:none}}</style></head>"
+    + "<body><main>"
+    + '<div class="card">' + shareCardSVG(k, slug)
+    + "<h1>" + htmlEsc(name) + "</h1>"
+    + (k.line ? '<p class="line">' + htmlEsc(k.line) + "</p>" : "")
+    + (k.sparkName ? '<p class="line">Kept at the table by ' + htmlEsc(k.sparkName) + ", its Shop Spark.</p>" : "")
+    + '<p class="addr">' + htmlEsc(address) + "</p>"
+    + "</div>"
+    + '<p class="note">A private preview of the printed table card: this is the card&rsquo;s face, print-ready. The printed card itself is fulfilled by the print road, with the shop&rsquo;s own code dress composed by its keeper&rsquo;s app.</p>'
+    + "</main></body></html>";
 }
 
 /* ---------- the preview clone: try it on (Dec 8, 2026) ---------- */
@@ -1197,10 +1574,23 @@ function tokenStands(given, want) {
 export async function servePreview(store, slugRaw, pieceRaw, token) {
   const slug = cleanSlug(slugRaw || "");
   const piece = String(pieceRaw || "");
-  if (!slug || (!openingById(piece) && !dressingById(piece))) return { status: 404, html: null };
+  if (!slug || (!openingById(piece) && !dressingById(piece) && !pageGoodById(piece))) return { status: 404, html: null };
   const rec = await store.getJSON("shop:" + slug);
   if (!rec || !rec.standing || !rec.keyHash) return { status: 404, html: null };
   if (!tokenStands(token, previewTokenFor(rec.keyHash, slug, piece))) return { status: 404, html: null };
+  /* a page good's try-on is its own composed face, not
+     the shop page dressed: the printed table card,
+     print-ready, drawn from the shop's keeping alone. */
+  if (pageGoodById(piece)) {
+    const keeping = rec.keeping || {
+      display: rec.display || "", sparkName: rec.sparkName || "", line: rec.line || "",
+      greeting: "", seller: rec.seller || "", wardrobe: "", accent: "", colorway: "", dress: "",
+      findMe: [], contactRoad: { kind: "", value: "" }, sparkResting: false, shelves: [], goods: [],
+      seasonLine: "", dressingOwned: [], dressing: [], opening: "", seatPlace: "table",
+      sky: "", saleLine: "", stage: "",
+    };
+    return { status: 200, html: tableCardHtml(keeping, slug) };
+  }
   const html = await store.getText("page:" + slug);
   if (!html) return { status: 404, html: null };
   const keeping = rec.keeping || {
