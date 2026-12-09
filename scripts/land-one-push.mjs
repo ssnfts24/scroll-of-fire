@@ -53,7 +53,10 @@ for (let i = 0; i < args.length; i++) {
 }
 if (!branches.length) { console.error("land-one-push: at least one --branch is required."); process.exit(2); }
 
-const git = (a, opts = {}) => execFileSync("git", a, { cwd: root, maxBuffer: 1 << 26, ...opts }).toString("utf8");
+const git = (a, opts = {}) => {
+  const out = execFileSync("git", a, { cwd: root, maxBuffer: 1 << 26, ...opts });
+  return out ? out.toString("utf8") : ""; // stdio:"inherit" returns null
+};
 const gitOk = a => { try { git(a, { stdio: "pipe" }); return true; } catch { return false; } };
 const run = (cmd, a) => { console.log(`\n$ ${cmd} ${a.join(" ")}`); execFileSync(cmd, a, { cwd: root, stdio: "inherit", maxBuffer: 1 << 28 }); };
 const stop = msg => { console.error(`\nland-one-push STOPPED: ${msg}`); process.exit(1); };
