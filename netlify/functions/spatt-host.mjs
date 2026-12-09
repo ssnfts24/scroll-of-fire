@@ -51,7 +51,7 @@ function blobsStore() {
 }
 
 export default async function handler(req) {
-  if (req.method === "OPTIONS") return new Response("", { status: 204, headers: CORS });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "GET" && req.method !== "POST") return json(405, { ok: false, error: "method not allowed" });
 
   const url = new URL(req.url);
