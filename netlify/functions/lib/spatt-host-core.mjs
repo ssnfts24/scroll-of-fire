@@ -835,6 +835,39 @@ export async function handleSpatt(store, action, body, ctx) {
   return { status: 400, json: { ok: false, code: "action", words: "That is not a road the gate keeps." } };
 }
 
+/* The serve road's name, read from the request as it
+   truly arrives (Dec 8, 2026 — the seam Aaron's first
+   standing shop exposed): the public address
+   /spatt/<name> rewrites to the serve function, but the
+   name written into the rewrite's target query does NOT
+   reach the function — the request the function receives
+   carries the visitor's own address and the visitor's own
+   query, nothing the rewrite added. Proven live both ways
+   on the first standing shop: the bare public address
+   answered the not-found page while the same address
+   carrying ?name= by hand, and the function's own address
+   with ?name=, both served the page whole. So the name is
+   read from whichever place truly carries it: the query
+   first (the function's own address, and any hand-carried
+   name), then the /spatt/ path itself (the public address
+   as the rewrite delivers it). The card's shape is read
+   the same way: ?view=card, or the card.svg the address
+   ends in. */
+export function serveNameFromUrl(rawUrl) {
+  let url;
+  try { url = new URL(rawUrl || ""); } catch { return { slug: "", view: "" }; }
+  let slug = url.searchParams.get("name") || "";
+  let view = url.searchParams.get("view") || "";
+  if (!slug) {
+    const m = /^\/spatt\/([^/]+?)(\/card\.svg)?\/?$/.exec(url.pathname || "");
+    if (m) {
+      slug = m[1];
+      if (m[2] && !view) view = "card";
+    }
+  }
+  return { slug, view };
+}
+
 /* The serve road: the stored page, framed by the house
    (the trust lines, the report thread, the card's meta, and
    the buyer Spark's floor where it stands), or a plain
