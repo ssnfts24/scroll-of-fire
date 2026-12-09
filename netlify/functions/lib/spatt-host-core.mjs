@@ -36,7 +36,7 @@
  * Every decision is written to the log with its rule.
  */
 
-import { createHash } from "node:crypto";
+import { createHash, timingSafeEqual } from "node:crypto";
 import {
   RULES_VERSION, GOVERNOR, NAME_SHAPE, NAME_MIN, NAME_MAX,
   RESERVED_NAMES, PROHIBITED,
@@ -70,6 +70,66 @@ const PAGE_CAP = 2_500_000; /* the seller's page, banner and all */
 export const FRAME_BUDGET = 6000;
 export const FLOOR_BUDGET = 8000;
 export const FIND_TRIGGER = 8;
+
+/* The dressed road's budget (Dec 8, 2026, the hosted-page
+   rebuild): a shop whose keeping stands is no longer served
+   its stored page with a foot appended — the serve road
+   recomposes the page (the new template: a professional
+   re-skin in the shop's own palette, the living Spark seat,
+   the short seller line, the house foot). What it may weigh
+   is therefore measured NET, against the stored page it
+   recomposes: the template removes the old seat card, the
+   shopfront box, the duplicated keeper's-seat words, the
+   machinery paragraphs, and the maker's colophon, and adds
+   its own style, seat, and engine. DRESS_BUDGET caps that
+   net addition. It is a larger number than the frame's
+   because the dressed road carries a whole page's dress,
+   where the frame carries a foot; it stands here named,
+   in the open, rather than the frame's number silently
+   breaking — the same honesty this file kept when the
+   floor's budget was named beside the frame's. Measured
+   on the bare-page worst case (a page of a hundred bytes,
+   where the template removes nothing), the whole dress —
+   style, seat, the seat's engine with the buyer mind at
+   parity, and the house foot — lands just under it; a
+   real generator page nets less, because the template
+   removes the old furniture as it builds. */
+export const DRESS_BUDGET = 26000;
+
+/* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
+
+/*
+ * The dressing a hosted page can wear: openings and
+ * animations, designed as goods (the build record carries
+ * the proposed prices for Aaron's eye; this module carries
+ * only the vocabulary — an id stands on a page only because
+ * this catalogue holds it, exactly as a wardrobe family
+ * stands only because the dress roster holds it).
+ *
+ * The fences, standing over every piece: cosmetic only,
+ * never advantage, never a price or a promise; a piece
+ * never covers the goods or the trust block; the trust
+ * block and the report road render identical, bought or
+ * not; every motion rests under prefers-reduced-motion;
+ * every animation is transform or opacity, so the page
+ * stays fast on a mid phone. Moonlight is Moon-windowed
+ * under the standing window law: it is sold only while
+ * its Moon stands, and what was bought stays carried.
+ */
+export const OPENINGS = [
+  { id: "first-light", name: "First Light" },
+  { id: "heralds-arrival", name: "The Herald's Arrival" },
+  { id: "the-turning", name: "The Turning" },
+];
+export const DRESSING = [
+  { id: "settling-shelves", name: "Settling Shelves" },
+  { id: "travelling-light", name: "The Travelling Light" },
+  { id: "living-border", name: "Living Border" },
+  { id: "spark-at-leisure", name: "The Spark at Leisure" },
+  { id: "moonlight", name: "Moonlight", windowed: true },
+];
+export function openingById(id) { return OPENINGS.find((o) => o.id === id) || null; }
+export function dressingById(id) { return DRESSING.find((d) => d.id === id) || null; }
 
 /* ---------- the publish key: hashed at rest, always ---------- */
 
@@ -176,6 +236,42 @@ export function screenName({ slug, display, taken, foundingNames }) {
  * wardrobe is read as a roster id or not at all).
  */
 function str(v, cap) { return typeof v === "string" ? v.slice(0, cap || 300) : ""; }
+/* The dressing a record claims, read only against the
+   catalogue: an id the catalogue does not hold is dropped,
+   as an unknown wardrobe is dropped. Accepts the list as
+   the app sends it (an array) or as words. */
+function dressingList(v) {
+  const raw = Array.isArray(v) ? v : (typeof v === "string" ? v.split(/[\s,]+/) : []);
+  const out = [];
+  for (const id of raw) {
+    const s = String(id || "").trim().toLowerCase();
+    if (s && dressingById(s) && !out.includes(s)) out.push(s);
+  }
+  return out.slice(0, 12);
+}
+/* What a shop owns, each piece with its origin in the
+   record's own order (earned above gifted above
+   purchased, and a house-given piece named as given).
+   An entry is a bare id (the buying road's own shape:
+   bought) or {id, origin, moon} — a windowed piece
+   carries the Moon it was bought in, named in its
+   lineage, as the window law requires. An origin word
+   outside the vocabulary is not read; the piece stands
+   as purchased, the road it almost certainly rode. */
+const DRESSING_ORIGINS = ["earned", "gifted", "purchased", "given"];
+function dressingOwnedList(v) {
+  const raw = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const e of raw) {
+    const id = String((e && typeof e === "object" ? e.id : e) || "").trim().toLowerCase();
+    if (!id || !dressingById(id) || out.some((o) => o.id === id)) continue;
+    const origin = e && typeof e === "object" && DRESSING_ORIGINS.includes(e.origin) ? e.origin : "purchased";
+    const entry = { id, origin };
+    if (e && typeof e === "object" && e.moon) entry.moon = String(e.moon).slice(0, 40);
+    out.push(entry);
+  }
+  return out.slice(0, 24);
+}
 function strList(v, capEach, capN) {
   const out = [];
   const push = (s) => { const t = str(s, capEach || 200).trim(); if (t) out.push(t); };
@@ -212,6 +308,27 @@ export function normalizeFields(fields) {
     findMe: strList(f.findMe || f.findme || f.whereToFindMe, 200, 12),
     contactRoad,
     sparkResting: f.spark === "rest" || f.spark === false || f.sparkResting === true,
+    /* the rebuild's gained surfaces (Dec 8, 2026): the
+       season line the app has sent all along and the gate
+       dropped until now; the page's opening; where the
+       seat stands — the seller's own section order; and
+       the dressing, in the record's own two shapes: what
+       the shop OWNS (each piece with its origin — bought
+       pieces ride the buying road Aaron designed: the
+       Spark presents, the keeper tries a piece on a
+       private clone, buys, and the piece attaches here)
+       and what stands ACTIVE on the page (the keeper's
+       own select and unselect, from their hand, in the
+       app). A piece renders only when it is owned AND
+       active: the gate reads both lists against the
+       catalogue, and an active id the shop does not own
+       is dropped here, at the one reader, so no page can
+       wear what its record does not hold. */
+    seasonLine: str(f.seasonLine, 200),
+    dressingOwned: dressingOwnedList(f.dressingOwned),
+    dressing: [],
+    opening: openingById(str(f.opening, 40)) ? str(f.opening, 40) : "",
+    seatPlace: f.seatPlace === "head" ? "head" : "table",
     goods: [],
   };
   /* a family's dress stands in for a dress field the phone
@@ -220,6 +337,9 @@ export function normalizeFields(fields) {
     const fam = wardrobeById(keeping.wardrobe);
     if (fam && dressById(fam.dress)) keeping.dress = fam.dress;
   }
+  /* the active dressing is the keeper's selection, and a
+     selection stands only over what the shop owns */
+  keeping.dressing = dressingList(f.dressing).filter((id) => keeping.dressingOwned.some((o) => o.id === id));
   keeping.shelves = strList(f.shelves, 80, 24);
   const goods = Array.isArray(f.goods) ? f.goods : [];
   for (const g of goods.slice(0, 60)) {
@@ -263,6 +383,7 @@ export function screenPage(fields) {
   if (k.display) spots.push(["the shop's name", k.display]);
   if (k.greeting) spots.push(["the greeting", k.greeting]);
   if (k.line) spots.push(["the shop's line", k.line]);
+  if (k.seasonLine) spots.push(["the season line", k.seasonLine]);
   if (k.seller) spots.push(["the seller's name", k.seller]);
   k.findMe.forEach((l) => spots.push(["a where-to-find-me line", l]));
   for (const s of k.shelves) spots.push(["a shelf's name", s]);
@@ -462,10 +583,10 @@ export function buyerAnswerSource() {
     "  var cr = K.contactRoad || { kind: '', value: '' };",
     "  if (has('how many', 'how much stock', 'exact number', 'exactly how many')) return 'This page does not state an exact count, and I answer only from what stands here. For a count, ' + (cr.value ? 'ask the seller by the road they left.' : 'ask the seller in person.');",
     "  if (has('contact', 'email', 'reach', 'phone', 'get in touch', 'write to', 'message the seller')) {",
-    "    if (cr.kind === 'email' && cr.value) return 'The seller\\'s chosen road: write to ' + cr.value + '. I present exactly the road the seller put in, nothing else.';",
-    "    if (cr.kind === 'link' && cr.value) return 'The seller\\'s chosen road stands here: ' + cr.value + '. I present exactly the road the seller put in, nothing else.';",
-    "    if (cr.kind === 'none') return 'This seller takes questions in person, at the table.' + (K.findMe && K.findMe.length ? ' Where to find them, in their words: ' + K.findMe.join(' ') : '') + ' No email or link stands for them here, because they did not put one in.';",
-    "    return 'The seller has not left a contact road on this page. They are right here at the table; ask them in person.';",
+    "    if (cr.kind === 'email' && cr.value) return 'Write to ' + cr.value + '.';",
+    "    if (cr.kind === 'link' && cr.value) return 'Reach the seller here: ' + cr.value + '.';",
+    "    if (cr.kind === 'none') return 'This seller takes questions in person, at the table.' + (K.findMe && K.findMe.length ? ' Where to find them, in their words: ' + K.findMe.join(' ') : '');",
+    "    return 'The seller left no contact on this page. Ask at the table, in person.';",
     "  }",
     "  if (has('order', 'wrong', 'refund', 'dispute', 'never arrived', 'broken', 'complaint')) return 'I am this shop\\'s face, not the payment company, so I will answer honestly: an order that went wrong on a payment road is settled on that provider\\'s own road, where the payment stands recorded. For the shop itself: ' + (cr.value ? 'the seller\\'s road stands on this page: ' + cr.value + '.' : cr.kind === 'none' ? 'this seller takes questions in person.' : 'the seller is at the table.') + ' A complaint about this page itself can go to the house through the Report this shop thread at the foot of this page.';",
     "  if (has('where', 'find you', 'find them', 'market', 'when are', 'days', 'located', 'directions')) return K.findMe && K.findMe.length ? ('Where to find ' + (K.shop || 'this shop') + ', in the seller\\'s own words: ' + K.findMe.join(' ')) : 'The seller has not stated where to find them beyond this page. Ask at the table, or use the contact road on this page.';",
@@ -474,6 +595,7 @@ export function buyerAnswerSource() {
     "  if (has('what do you sell', 'what is here', 'what have you', 'show me', 'what do you have')) return (K.shop || 'This shop') + ' sells: ' + goods.map(function (x) { return x.name; }).join('; ') + '. Ask me about any one of them.';",
     "  if (has('do you have', 'do you sell', 'have you got')) return 'What stands on this page is: ' + goods.map(function (x) { return x.name; }).join('; ') + '. If a thing is not in that list, it does not stand here, and I will not invent it.';",
     "  if (has('sold out', 'in stock', 'left')) { if (g) return g.availability ? (g.name + ': ' + g.availability + ', as the page shows.') : 'The page does not mark ' + g.name + ' sold out; what stands here is what the seller published.'; var marked = goods.filter(function (x) { return x.availability; }).map(function (x) { return x.name + ' (' + x.availability + ')'; }).join('; '); return 'The page marks these plainly: ' + (marked || 'nothing is marked sold out or few left') + '.'; }",
+    "  if (has('pay', 'checkout', 'venmo', 'paypal', 'cash app')) return 'Pay on ' + (g ? g.name + '\\u2019s' : 'the good\\u2019s') + ' own card: its buttons and codes carry you to the seller\\u2019s own account with that service, and the money lands straight there.';",
     "  if (has('hello', 'hey', ' hi ')) return 'Hello, and welcome to ' + (K.shop || 'this shop') + '. Ask me what things cost, what is in them, or how to reach the seller.';",
     "  if (g) return describe(g);",
     "  return 'I answer only from this page: what ' + goods.map(function (x) { return x.name; }).join(', ') + ' cost, what is in them, and how to pay. For anything past that, ' + (cr.value ? 'reach the seller by the road they left on this page.' : 'the seller is right here at the table.');",
@@ -519,29 +641,57 @@ const ORB_SVG = '<svg viewBox="0 0 72 72" width="62" height="62" aria-hidden="tr
  * reader also honours a resting word in the fields whenever
  * the phone sends one.
  */
+/* The frame's pieces, shared by the frame road and the
+   dressed road (below), so the house's foot — the trust
+   lines, the kept line, the report thread — is built in
+   ONE place and can never drift between the two roads.
+   The strings are the frame's own, unchanged. */
+function shopCardMeta(k, slug) {
+  return '<meta property="og:title" content="' + htmlEsc(k.display || slug) + '">'
+    + '<meta property="og:description" content="' + htmlEsc(k.line || k.greeting || "A hosted shop, standing under the Codex roof.") + '">'
+    + '<meta property="og:type" content="website">'
+    + '<meta property="og:url" content="https://codexofreality.org/spatt/' + slug + '">'
+    + '<meta property="og:image" content="https://codexofreality.org/spatt/' + slug + '/card.svg">'
+    + '<meta name="twitter:card" content="summary_large_image">';
+}
+function injectCardMeta(page, k, slug) {
+  if (/property=["']og:image["']/i.test(page)) return page;
+  const meta = shopCardMeta(k, slug);
+  if (/<\/head>/i.test(page)) return page.replace(/<\/head>/i, meta + "</head>");
+  if (/<head[^>]*>/i.test(page)) return page.replace(/<head[^>]*>/i, (m) => m + meta);
+  return meta + page;
+}
+function trustLinesHtml(k, publishedAt) {
+  return '<p style="margin:.2rem 0 .45rem;line-height:1.55">' + htmlEsc(TRUST_LINE_MONEY) + "</p>"
+    + '<p style="margin:.2rem 0 .45rem;line-height:1.55;color:#b8ab90">' + htmlEsc(trustLineKept(k, publishedAt)) + "</p>";
+}
+function reportThreadHtml() {
+  return '<details style="margin-top:1rem"><summary style="cursor:pointer;color:#c9a24b">Report this shop</summary>'
+    + '<form id="gateReportForm" style="margin-top:.6rem"><label for="gateReportText" style="display:block;margin-bottom:.4rem;line-height:1.5">' + htmlEsc(REPORT_ASK) + "</label>"
+    + '<textarea id="gateReportText" rows="3" maxlength="1000" style="width:100%;box-sizing:border-box;background:#171410;color:#f5efe2;border:1px solid #3a3222;border-radius:8px;padding:.55rem .7rem;font:inherit"></textarea>'
+    + '<button type="submit" style="margin-top:.5rem;background:#0d0f14;color:#c9a24b;border:1px solid #c9a24b;border-radius:8px;padding:.5rem 1rem;font:inherit;cursor:pointer">Send the report</button>'
+    + '<p id="gateReportNote" hidden style="margin:.6rem 0 0;line-height:1.5"></p></form></details>'
+    + '<p style="margin:1rem 0 0;color:#9a917c;font-size:.92rem">Standing under the Codex roof &middot; <a href="/spatt/rules.html" style="color:#c9a24b">House Rules</a> &middot; <a href="/spatt/" style="color:#c9a24b">All hosted shops</a></p>';
+}
+function reportScriptSource(slug) {
+  return "var slug=" + JSON.stringify(slug) + ";"
+    + "var form=document.getElementById('gateReportForm');"
+    + "if(form){form.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('gateReportText').value.trim();var note=document.getElementById('gateReportNote');"
+    + "if(t.length<3){note.hidden=false;note.textContent='Say a little more, so the house can read it plainly.';return;}"
+    + "fetch('/.netlify/functions/spatt-host',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'report',slug:slug,text:t})}).then(function(r){return r.json();}).then(function(d){note.hidden=false;note.textContent=d&&d.words?d.words:'The report did not land. Try again in a moment.';if(d&&d.ok){form.reset();}}).catch(function(){note.hidden=false;note.textContent='The report did not land. Try again in a moment.';});});}";
+}
+
 export function frameShopPage(html, rec, slug) {
   const page = String(html || "");
   const k = (rec && rec.keeping) || normalizeFields(rec && rec.fields);
   const K = buyerKnowledge(k);
   const out = [];
-  let framed = page;
-  if (!/property=["']og:image["']/i.test(page)) {
-    const meta = '<meta property="og:title" content="' + htmlEsc(k.display || slug) + '">'
-      + '<meta property="og:description" content="' + htmlEsc(k.line || k.greeting || "A hosted shop, standing under the Codex roof.") + '">'
-      + '<meta property="og:type" content="website">'
-      + '<meta property="og:url" content="https://codexofreality.org/spatt/' + slug + '">'
-      + '<meta property="og:image" content="https://codexofreality.org/spatt/' + slug + '/card.svg">'
-      + '<meta name="twitter:card" content="summary_large_image">';
-    if (/<\/head>/i.test(framed)) framed = framed.replace(/<\/head>/i, meta + "</head>");
-    else if (/<head[^>]*>/i.test(framed)) framed = framed.replace(/<head[^>]*>/i, (m) => m + meta);
-    else framed = meta + framed;
-  }
+  let framed = injectCardMeta(page, k, slug);
   const hasSeat = /id=["']wSeat["']/.test(page);
   const hasMachinery = /sfAnswerText|id=["']sfInput["']/.test(page);
   const floorSpark = !hasSeat && !hasMachinery && !k.sparkResting && !!k.sparkName;
   out.push('<div id="gateFrame" style="max-width:44rem;margin:2.2rem auto 0;padding:1.1rem 1.25rem 1.4rem;border-top:1px solid #3a3222;font-family:Georgia,serif;color:#e8e2d0;background:#0d0f14">');
-  out.push('<p style="margin:.2rem 0 .45rem;line-height:1.55">' + htmlEsc(TRUST_LINE_MONEY) + "</p>");
-  out.push('<p style="margin:.2rem 0 .45rem;line-height:1.55;color:#b8ab90">' + htmlEsc(trustLineKept(k, rec && rec.publishedAt)) + "</p>");
+  out.push(trustLinesHtml(k, rec && rec.publishedAt));
   if (floorSpark) {
     out.push('<div id="gateSeat" style="display:flex;gap:.9rem;align-items:flex-start;margin:1rem 0;padding:1rem;border:1px solid #3a3222;border-radius:12px">'
       + "<div>" + ORB_SVG + '<p style="margin:.3rem 0 0;text-align:center;color:#c9a24b;font-size:.85rem">' + htmlEsc(k.sparkName) + "</p></div>"
@@ -552,19 +702,10 @@ export function frameShopPage(html, rec, slug) {
       + '<div id="gateAnswerBox" hidden style="margin-top:.7rem"><p id="gateAnswerText" style="margin:0;line-height:1.55"></p></div>'
       + "</div></div>");
   }
-  out.push('<details style="margin-top:1rem"><summary style="cursor:pointer;color:#c9a24b">Report this shop</summary>'
-    + '<form id="gateReportForm" style="margin-top:.6rem"><label for="gateReportText" style="display:block;margin-bottom:.4rem;line-height:1.5">' + htmlEsc(REPORT_ASK) + "</label>"
-    + '<textarea id="gateReportText" rows="3" maxlength="1000" style="width:100%;box-sizing:border-box;background:#171410;color:#f5efe2;border:1px solid #3a3222;border-radius:8px;padding:.55rem .7rem;font:inherit"></textarea>'
-    + '<button type="submit" style="margin-top:.5rem;background:#0d0f14;color:#c9a24b;border:1px solid #c9a24b;border-radius:8px;padding:.5rem 1rem;font:inherit;cursor:pointer">Send the report</button>'
-    + '<p id="gateReportNote" hidden style="margin:.6rem 0 0;line-height:1.5"></p></form></details>');
-  out.push('<p style="margin:1rem 0 0;color:#9a917c;font-size:.92rem">Standing under the Codex roof &middot; <a href="/spatt/rules.html" style="color:#c9a24b">House Rules</a> &middot; <a href="/spatt/" style="color:#c9a24b">All hosted shops</a></p>');
+  out.push(reportThreadHtml());
   out.push("</div>");
   out.push("<script>(function(){"
-    + "var slug=" + JSON.stringify(slug) + ";"
-    + "var form=document.getElementById('gateReportForm');"
-    + "if(form){form.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('gateReportText').value.trim();var note=document.getElementById('gateReportNote');"
-    + "if(t.length<3){note.hidden=false;note.textContent='Say a little more, so the house can read it plainly.';return;}"
-    + "fetch('/.netlify/functions/spatt-host',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'report',slug:slug,text:t})}).then(function(r){return r.json();}).then(function(d){note.hidden=false;note.textContent=d&&d.words?d.words:'The report did not land. Try again in a moment.';if(d&&d.ok){form.reset();}}).catch(function(){note.hidden=false;note.textContent='The report did not land. Try again in a moment.';});});}"
+    + reportScriptSource(slug)
     + (floorSpark
       ? "var K=" + JSON.stringify(K) + ";" + buyerAnswerSource()
         + "var btn=document.getElementById('gateAskBtn'),inp=document.getElementById('gateAskInput');"
@@ -576,6 +717,499 @@ export function frameShopPage(html, rec, slug) {
   if (/<\/body>/i.test(framed)) framed = framed.replace(/<\/body>/i, foot + "</body>");
   else framed = framed + foot;
   return framed;
+}
+
+/* ---------- the dressed road: the hosted page, rebuilt
+   (Dec 8, 2026, Aaron's verdict on his own phone) ---------- */
+
+/*
+ * Aaron's findings, in his words: the Spark on his shop
+ * page "is not the actual spark moving around the page
+ * like all of the other site"; the page "goes into
+ * irrelevant information about the other spark" — twice,
+ * the seat card's purpose paragraph and the keeper's-seat
+ * box saying the same org chart over again — with
+ * machinery paragraphs about payments and stock below;
+ * and the page "needs a massive improvement... highly
+ * professional looking yet customizable."
+ *
+ * So a shop whose keeping stands is served RECOMPOSED:
+ * the serve road lifts the page the seller's phone made
+ * apart at its own seams and rebuilds it in the one
+ * template every hosted shop shares. What is the seller's
+ * own stands whole: the goods stage and all its selling
+ * machinery (cards, pay buttons, codes, choices,
+ * pictures), the banner, the find-me and contact lines,
+ * the greeting — and the Spark's TRUE FACE, drawn
+ * phone-side from the true record and lifted from the
+ * page's own seat, never redrawn or invented at the gate.
+ * What comes off is the house's old furniture: the static
+ * seat card, the shopfront box it duplicated, the
+ * keeper's-seat explainer, the seller block's machinery
+ * paragraphs (its name and contact lines are carried into
+ * the template's short seller line), the old pool, and
+ * the maker's colophon the frame's foot replaces.
+ *
+ * What the template puts in their place: a professional
+ * re-skin in the shop's own palette (the wardrobe family,
+ * its colorway, the seller's accent from the family's
+ * proven set — the dress roster's law, no freeform
+ * styling), and the LIVING SEAT: the lead Spark docked at
+ * its seat with the site's own life — it breathes, it
+ * undocks and travels to the good it speaks of, its pool
+ * opens beside it over the dimming cloth, and it answers
+ * from the published keeping through the same buyer mind
+ * the frame's floor carries. The keeper's own Spark leads
+ * where the page seats it; the Shop Spark serves where it
+ * is the seat the record holds (the floor, on a page with
+ * no seat of its own). A rested Spark stays rested. The
+ * two-Spark org chart stands AT MOST ONCE, as one short
+ * line in the seat. The house foot is the frame's own,
+ * built by the same helpers: the trust lines byte-
+ * identical on every page, bought dressing or none.
+ *
+ * Nothing here writes to the store: the recomposition is
+ * serve-time only, from the standing record, and the
+ * seller's stored page is never altered.
+ */
+
+/* One balanced <div> block, lifted from a page by the
+   marker that opens it: the app generator's blocks are
+   the seams this road works at, named as the frame has
+   always named them (wSeat, sfInput). */
+function extractDiv(html, startRe) {
+  const m = startRe.exec(html);
+  if (!m) return null;
+  const start = m.index;
+  const tagRe = /<div\b[^>]*>|<\/div>/gi;
+  tagRe.lastIndex = start;
+  let depth = 0;
+  let t;
+  while ((t = tagRe.exec(html))) {
+    if (t[0].charAt(1) === "/") {
+      depth--;
+      if (depth === 0) return { start, end: tagRe.lastIndex, text: html.slice(start, tagRe.lastIndex) };
+    } else depth++;
+  }
+  return null;
+}
+function stripTags(s) {
+  return String(s == null ? "" : s).replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+}
+/* The seller block's machinery paragraphs, by their
+   openings in both of the page's languages: the words
+   that explain the house's plumbing to a buyer. The
+   seller's name and their own contact lines are NOT
+   machinery and are carried over. */
+const MACHINERY_HEADS = [
+  "Payments go straight to", "This page takes no money itself",
+  "Los pagos van directo a", "Esta página no cobra nada",
+];
+function sellerCarryOf(blockText) {
+  const nm = /<div class="sname">([\s\S]*?)<\/div>/.exec(blockText);
+  const lines = [];
+  for (const p of blockText.matchAll(/<p>([\s\S]*?)<\/p>/g)) {
+    const words = stripTags(p[1]);
+    if (words && !MACHINERY_HEADS.some((h) => words.startsWith(h))) lines.push(words);
+  }
+  return { name: nm ? stripTags(nm[1]) : "", lines };
+}
+
+/* The wardrobe family's border tracery as a strip, the
+   share card's geometry at strip height: the frame the
+   Living Border breathes along, and the Turning draws in. */
+function tracerySvg(fam, pal) {
+  if (!fam) return "";
+  const a = pal.accent;
+  let inner = "";
+  if (fam.border === "moons") {
+    for (let i = 0; i < 13; i++) { const x = 90 + i * 85; inner += '<circle cx="' + x + '" cy="60" r="17" fill="none" stroke="' + a + '" stroke-width="3"/><circle cx="' + x + '" cy="60" r="5" fill="' + a + '"/>'; }
+  } else if (fam.border === "flame") {
+    for (let i = 0; i < 9; i++) { const x = 110 + i * 122; inner += '<path d="M' + x + ' 86 q 10 -34 0 -52 q -12 20 -4 30 q -10 -6 -8 -18 q -14 22 2 40 z" fill="' + a + '" opacity="0.9"/>'; }
+  } else if (fam.border === "flower") {
+    for (let i = 0; i < 7; i++) { const x = 120 + i * 160; inner += '<circle cx="' + (x - 16) + '" cy="60" r="17" fill="none" stroke="' + a + '" stroke-width="2.6"/><circle cx="' + (x + 16) + '" cy="60" r="17" fill="none" stroke="' + a + '" stroke-width="2.6"/>'; }
+  } else if (fam.border === "gate") {
+    inner = '<rect x="70" y="22" width="14" height="76" fill="' + a + '"/><rect x="1116" y="22" width="14" height="76" fill="' + a + '"/><rect x="70" y="22" width="1060" height="10" fill="' + a + '"/>';
+  } else if (fam.border === "wave") {
+    inner = '<path d="M0 84 q 75 -30 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0" fill="none" stroke="' + a + '" stroke-width="4"/>';
+  } else {
+    for (let i = 0; i < 7; i++) { const x = 110 + i * 163; inner += '<circle cx="' + x + '" cy="60" r="19" fill="none" stroke="' + a + '" stroke-width="3"/><circle cx="' + x + '" cy="60" r="5" fill="' + a + '"/>'; }
+  }
+  return '<svg viewBox="0 0 1200 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">' + inner + "</svg>";
+}
+
+/* The template's dress: one frame every shop shares,
+   worn in the shop's own palette. Phone-first; the goods
+   keep the generator's own stage behaviour (one card at
+   a time, or all under See all) under a stronger skin. */
+function dressCss(pal, fam) {
+  const font = fam ? fam.font : "Georgia, 'Times New Roman', serif";
+  return `
+body.gate-dressed{margin:0;background:${pal.bg};color:${pal.text};font-family:${font};-webkit-font-smoothing:antialiased}
+body.gate-dressed main{max-width:44rem;margin:0 auto;padding:1.1rem 1.05rem 0;box-sizing:border-box}
+body.gate-dressed h1.shopname{font-size:2.05rem;font-weight:400;line-height:1.15;margin:.35rem 0 .25rem;color:${pal.text}}
+body.gate-dressed .greetline{font-size:1.13rem;line-height:1.52;margin:.3rem 0 .55rem}
+body.gate-dressed .findme{color:${pal.muted};line-height:1.55;margin:.3rem 0}
+body.gate-dressed a.contactroad{color:${pal.accent};line-height:1.5}
+body.gate-dressed .gate-season{color:${pal.accent};font-size:1.02rem;margin:.25rem 0 .35rem}
+body.gate-dressed .bannerart svg,body.gate-dressed .tablelogo img{max-width:100%;height:auto}
+body.gate-dressed .shelfhead{color:${pal.accent};letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;margin:1.25rem 0 .15rem}
+body.gate-dressed .wcard{background:${pal.card};border:1px solid ${pal.line};border-radius:18px;padding:1rem 1.05rem;margin:.75rem 0;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+body.gate-dressed .pill{background:${pal.card2};color:${pal.text};border:1px solid ${pal.line};border-radius:999px;padding:.45rem .85rem;font:inherit;cursor:pointer}
+body.gate-dressed .pill.on{background:${pal.accent};color:${pal.accentInk};border-color:${pal.accent}}
+body.gate-dressed .btn{background:${pal.accent};color:${pal.accentInk};border:0;border-radius:10px;padding:.62rem 1rem;font:inherit;cursor:pointer}
+body.gate-dressed .navbtn{background:${pal.card2};color:${pal.accent};border:1px solid ${pal.line};border-radius:999px;width:2.6rem;height:2.6rem;font-size:1.25rem;cursor:pointer}
+body.gate-dressed .navrow{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin:.75rem 0 .25rem}
+body.gate-dressed .posmark{color:${pal.muted}}
+.gate-tracery{margin:.35rem 0 .15rem;opacity:.92}
+.gate-tracery svg{display:block;width:100%;height:2.7rem}
+.gate-testline{padding:.72rem 1.05rem;background:#241a05;color:#e8dcc0;font-family:Georgia,serif;font-size:.93rem;line-height:1.55;border-bottom:1px solid #3a3222}
+.gate-seat{position:relative;background:${pal.card};border:1px solid ${pal.line};border-radius:20px;padding:1.05rem 1.1rem;margin:1.1rem 0;box-shadow:0 12px 34px rgba(0,0,0,.3)}
+.gate-seat-head{display:flex;gap:.95rem;align-items:flex-start}
+.gate-dock{flex:0 0 76px;width:76px;height:92px;position:relative}
+#gateOrb{position:absolute;width:76px;text-align:center;cursor:pointer;z-index:30;transition:left .72s cubic-bezier(.45,.05,.35,1),top .72s cubic-bezier(.45,.05,.35,1),transform .8s ease,opacity .8s ease}
+#gateOrb .gate-face{display:block}
+#gateOrb .gate-face svg{width:72px;height:72px;display:block;margin:0 auto;animation:gateBreath 5.2s ease-in-out infinite;transform-origin:50% 55%}
+#gateOrb.travelling .gate-face svg{width:46px;height:46px;transition:width .5s ease,height .5s ease}
+#gateOrb .gate-name{display:block;font-size:.72rem;color:${pal.accent};margin-top:.15rem;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+#gateOrb::before{content:"";position:absolute;inset:-16px -12px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,${pal.accent}33,transparent 70%);animation:gateGlow 5.2s ease-in-out infinite}
+@keyframes gateBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes gateGlow{0%,100%{opacity:.4}50%{opacity:.9}}
+.gate-seat h2{margin:.05rem 0 .3rem;font-size:1.3rem;font-weight:400;line-height:1.25}
+.gate-seat h2 .gate-role{display:block;font-size:.87rem;color:${pal.accent};letter-spacing:.03em;margin-top:.18rem}
+.gate-org{margin:.15rem 0 .35rem;color:${pal.muted};font-size:.95rem;line-height:1.45}
+.gate-askline{margin:.15rem 0 0;font-size:1rem;line-height:1.5}
+.gate-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.85rem 0 .6rem}
+.gate-chip{background:${pal.card2};border:1px solid ${pal.line};color:${pal.text};border-radius:999px;padding:.45rem .85rem;font:inherit;font-size:.95rem;cursor:pointer}
+.gate-askrow{display:flex;gap:.5rem}
+.gate-askrow input{flex:1;min-width:0;background:${pal.bg};color:${pal.text};border:1px solid ${pal.line};border-radius:10px;padding:.6rem .7rem;font:inherit}
+.gate-askrow button{background:${pal.accent};color:${pal.accentInk};border:0;border-radius:10px;padding:.6rem .95rem;font:inherit;cursor:pointer}
+.gate-walkrow{margin-top:.55rem}
+.gate-walkrow button{background:transparent;color:${pal.accent};border:1px solid ${pal.accent};border-radius:10px;padding:.5rem .9rem;font:inherit;cursor:pointer}
+#gatePool{position:fixed;z-index:31;box-sizing:border-box;width:min(320px,calc(100vw - 24px));padding:1rem 1.1rem;display:none;max-height:68vh;border-radius:26px;background:rgba(16,13,9,.74);backdrop-filter:blur(12px) brightness(.6);-webkit-backdrop-filter:blur(12px) brightness(.6);color:#f5efe2;font-family:${font}}
+#gatePool.on{display:flex;flex-direction:column}
+#gatePool::before{content:"";position:absolute;inset:-14px -18px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.92),rgba(0,0,0,.8) 55%,transparent 82%)}
+#gatePool .gate-pname{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:${pal.accent};margin:0 0 .25rem;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+#gatePoolLine{margin:0 0 .6rem;font-size:1rem;line-height:1.52;overflow-y:auto;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-poolrow{display:flex;gap:.5rem}
+.gate-poolrow button{flex:1;background:rgba(23,20,16,.8);color:#f5efe2;border:1px solid ${pal.line};border-radius:10px;padding:.55rem .8rem;font:inherit;cursor:pointer}
+.gate-poolrow button.gold{background:${pal.accent};color:${pal.accentInk};border-color:${pal.accent}}
+body.gate-pool-on::after{content:"";position:fixed;inset:0;background:rgba(5,4,3,.58);z-index:29}
+.gate-seller{border-top:1px solid ${pal.line};margin-top:1.25rem;padding-top:.95rem;text-align:center}
+.gate-seller .sname{font-size:1.16rem;color:${pal.accent}}
+.gate-seller p{margin:.3rem 0;color:${pal.muted};line-height:1.55}
+.gate-moonband{position:relative;height:5.4rem;border-radius:16px;margin:.55rem 0;background:radial-gradient(ellipse at 78% 18%,rgba(245,238,218,.34),transparent 55%),linear-gradient(180deg,${pal.card2},${pal.card});overflow:hidden;border:1px solid ${pal.line}}
+.gate-mote{position:absolute;top:-8px;border-radius:50%;background:#f5eeda;opacity:0;animation-name:gateFall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes gateFall{0%{transform:translateY(0);opacity:0}12%{opacity:.85}88%{opacity:.7}100%{transform:translateY(6.2rem);opacity:0}}
+body.dress-settling-shelves .wcard{animation:gateRise .55s cubic-bezier(.3,.7,.3,1) both}
+body.dress-settling-shelves .wcard:nth-child(2){animation-delay:.05s}
+body.dress-settling-shelves .wcard:nth-child(3){animation-delay:.1s}
+body.dress-settling-shelves .wcard:nth-child(4){animation-delay:.15s}
+body.dress-settling-shelves .wcard:nth-child(5){animation-delay:.2s}
+body.dress-settling-shelves .wcard:nth-child(6){animation-delay:.25s}
+@keyframes gateRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+body.dress-travelling-light #gateOrb.travelling::after{content:"";position:absolute;inset:-26px -34px;z-index:-2;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,${pal.accent}55,transparent 65%);filter:blur(6px)}
+body.dress-living-border .bannerart,body.dress-living-border .gate-tracery{position:relative;overflow:hidden}
+body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracery::after{content:"";position:absolute;top:0;bottom:0;width:45%;background:linear-gradient(100deg,transparent,${pal.accent}2e,transparent);animation:gateSheen 7.5s ease-in-out infinite;pointer-events:none}
+@keyframes gateSheen{0%{transform:translateX(-110%)}55%,100%{transform:translateX(230%)}}
+body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart{animation:gateDrawIn 2.2s ease both}
+@keyframes gateDrawIn{from{opacity:0;transform:scaleX(.93)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){
+#gateOrb{transition:none}
+#gateOrb .gate-face svg,#gateOrb::before,body.gate-dressed .wcard,.gate-mote,body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracery::after,body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart{animation:none}
+}`;
+}
+
+/* The living seat's markup: the Spark docked at its
+   seat, its name and its one role line, the org chart in
+   at most one short line, the chips and the Ask, and the
+   pool it speaks from. The face is the page's own true
+   drawing where the page carries one, and the canonical
+   ringed orb where it does not. */
+function gateSeatHtml({ face, name, role, orgLine, chips }) {
+  const chipHtml = chips.map(([q, label]) =>
+    '<button type="button" class="gate-chip" data-gate-ask="' + htmlEsc(q) + '">' + htmlEsc(label) + "</button>").join("");
+  return '<section class="gate-seat" id="gateSeat">'
+    + '<div class="gate-seat-head"><span class="gate-dock" id="gateDock"></span>'
+    + '<div id="gateOrb" role="button" tabindex="0" aria-label="' + htmlEsc(name) + ': tap to talk">'
+    + '<span class="gate-face">' + (face || ORB_SVG) + '</span><span class="gate-name">' + htmlEsc(name) + "</span></div>"
+    + '<div class="gate-seat-words"><h2>' + htmlEsc(name) + '<span class="gate-role">' + htmlEsc(role) + "</span></h2>"
+    + (orgLine ? '<p class="gate-org">' + htmlEsc(orgLine) + "</p>" : "")
+    + '<p class="gate-askline">Ask me what this shop has, what things cost, or how to reach the seller.</p>'
+    + "</div></div>"
+    + '<div class="gate-chips">' + chipHtml + "</div>"
+    + '<div class="gate-askrow"><input id="gateAskInput" type="text" placeholder="Ask about this shop" autocomplete="off">'
+    + '<button id="gateAskBtn" type="button">Ask</button></div>'
+    + '<div class="gate-walkrow"><button id="gateWalkBtn" type="button">Walk me through it</button></div>'
+    + "</section>"
+    + '<div id="gatePool" role="dialog" aria-label="' + htmlEsc(name) + ' speaks">'
+    + '<p class="gate-pname">' + htmlEsc(name) + '</p><p id="gatePoolLine"></p>'
+    + '<div class="gate-poolrow"><button id="gateNextBtn" type="button" class="gold">Next</button>'
+    + '<button id="gateRestBtn" type="button">Rest now</button></div></div>';
+}
+
+/* The seat's engine, as a function string in the frame's
+   manner: it docks the Spark, walks it to what it speaks
+   of, opens the pool beside it, runs the page's opening,
+   and — where the Spark at Leisure stands — lets the
+   seated Spark drift to a good now and then while the
+   buyer is quiet. Every motion rests under reduced
+   motion. It answers only through gateAnswer, from K. */
+function dressEngineSource(cfg) {
+  return [
+    "var K=" + JSON.stringify(cfg.K) + ",G=" + JSON.stringify(cfg.G) + ";",
+    buyerAnswerSource(),
+    "var orb=document.getElementById('gateOrb'),dock=document.getElementById('gateDock'),pool=document.getElementById('gatePool'),pline=document.getElementById('gatePoolLine');",
+    "var reduced=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);",
+    "var travelling=false,lastTouch=Date.now(),walk=null,wi=-1;",
+    "function mark(){lastTouch=Date.now();}",
+    "['pointerdown','keydown','input'].forEach(function(ev){document.addEventListener(ev,mark,{passive:true});});",
+    "function dockOrb(){if(!orb||!dock)return;orb.style.transition='none';orb.style.position='absolute';orb.style.left=dock.offsetLeft+'px';orb.style.top=dock.offsetTop+'px';orb.style.transform='';orb.style.opacity='';orb.classList.remove('travelling');void orb.offsetWidth;orb.style.transition='';}",
+    "function undock(){if(!orb||travelling)return;var r=orb.getBoundingClientRect();orb.style.transition='none';orb.style.position='fixed';orb.style.left=r.left+'px';orb.style.top=r.top+'px';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;}",
+    "function goHome(){if(!orb||!travelling)return;var d=dock.getBoundingClientRect();orb.style.left=d.left+'px';orb.style.top=d.top+'px';setTimeout(function(){travelling=false;dockOrb();},reduced?0:740);}",
+    "function travelTo(el){if(!el||reduced)return;undock();var r=el.getBoundingClientRect();var x=Math.max(6,Math.min(innerWidth-82,r.left+8));var y=Math.max(40,r.top-54);orb.style.left=x+'px';orb.style.top=y+'px';setTimeout(poolNear,90);}",
+    "function poolNear(){if(!pool||!orb)return;var r=orb.getBoundingClientRect();var pw=Math.min(320,innerWidth-24);var x=r.left>innerWidth/2?r.left-pw-4:r.right+8;x=Math.max(8,Math.min(innerWidth-pw-8,x));var y=Math.max(34,Math.min(innerHeight-300,r.top-12));pool.style.left=x+'px';pool.style.top=y+'px';}",
+    "function say(t){if(pline)pline.textContent=t;}",
+    "function openPool(){if(!pool)return;pool.classList.add('on');document.body.classList.add('gate-pool-on');poolNear();}",
+    "function closePool(){if(pool)pool.classList.remove('on');document.body.classList.remove('gate-pool-on');walk=null;wi=-1;goHome();}",
+    "function goodOf(q){var ql=' '+String(q||'').toLowerCase()+' ',g=null;(K.goods||[]).forEach(function(x){if(x.name&&ql.indexOf(x.name.toLowerCase())>=0&&(!g||x.name.length>g.name.length))g=x;});return g;}",
+    "function cardOf(name){var cards=document.querySelectorAll('.wcard');for(var i=0;i<cards.length;i++){if(cards[i].textContent&&cards[i].textContent.indexOf(name)>=0)return cards[i];}return cards.length?cards[0]:null;}",
+    "function ask(q){q=String(q||'').trim();if(!q)return;mark();var a=gateAnswer(q,K);var g=goodOf(q);openPool();if(g&&!reduced){var c=cardOf(g.name);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);say(a);poolNear();},430);return;}}say(a);poolNear();}",
+    "var inp=document.getElementById('gateAskInput'),abtn=document.getElementById('gateAskBtn');",
+    "if(abtn&&inp){abtn.addEventListener('click',function(){ask(inp.value);});inp.addEventListener('keydown',function(e){if(e.key==='Enter')ask(inp.value);});}",
+    "document.querySelectorAll('[data-gate-ask]').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-gate-ask'));});});",
+    "function goodLine(g){return g.name+(g.price?', '+g.price:'')+'.'+(g.line?' '+g.line:'')+(g.handover?' Handed over: '+g.handover+'.':'');}",
+    "function buildWalk(){var stops=[{el:document.getElementById('gateSeat'),line:G.greet}];(K.goods||[]).forEach(function(g){stops.push({el:cardOf(g.name),line:goodLine(g)});});var s=document.querySelector('.gate-seller');if(s)stops.push({el:s,line:'Every good says how it reaches you, on its card. That is the whole walk. Ask me anything, or tap a good and begin.'});return stops;}",
+    "function wNext(){if(!walk)return;wi++;if(wi>=walk.length){say('That is the whole walk. I am here whenever you tap me.');walk=null;wi=-1;setTimeout(goHome,900);return;}var st=walk[wi];if(st.el)st.el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){if(st.el)travelTo(st.el);say(st.line);poolNear();},reduced?0:430);}",
+    "var wbtn=document.getElementById('gateWalkBtn');if(wbtn)wbtn.addEventListener('click',function(){mark();openPool();walk=buildWalk();wi=-1;wNext();});",
+    "var nbtn=document.getElementById('gateNextBtn');if(nbtn)nbtn.addEventListener('click',function(){if(walk)wNext();});",
+    "var rbtn=document.getElementById('gateRestBtn');if(rbtn)rbtn.addEventListener('click',closePool);",
+    "if(orb){orb.addEventListener('click',function(){if(pool&&pool.classList.contains('on'))closePool();else{openPool();say(G.greet);}});orb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();orb.click();}});}",
+    "window.addEventListener('resize',function(){if(!travelling)dockOrb();});",
+    "function openAct(){if(!orb)return;dockOrb();if(reduced)return;",
+    "if(G.opening==='heralds-arrival'){orb.style.transition='none';orb.style.position='fixed';orb.style.left=Math.max(8,(innerWidth-76)/2)+'px';orb.style.top='64px';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.greet);},800);},300);return;}",
+    "if(G.opening==='the-turning'){var s=document.getElementById('gateSeat');if(s)travelTo(s);setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.season||G.greet);},820);},1600);return;}",
+    "orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},720);}",
+    "if(document.readyState==='complete')openAct();else window.addEventListener('load',openAct);",
+    "if(G.leisure&&!reduced){setInterval(function(){if(document.visibilityState!=='visible')return;if(pool&&pool.classList.contains('on'))return;if(Date.now()-lastTouch<12000)return;var cards=document.querySelectorAll('.wcard');if(!cards.length)return;var c=cards[Math.floor(Math.random()*cards.length)];c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);},430);setTimeout(goHome,3600);},16000);}",
+  ].join("\n");
+}
+
+/*
+ * The recomposition itself. opts: { showcase } stands
+ * the whole catalogue on the page, serve-time only, as
+ * the test bench (Aaron's eye, on his own page);
+ * { previewPiece } stands one piece, the try-it-on
+ * clone's shape. Neither writes anything, neither is
+ * kept: the record gains nothing it did not buy.
+ */
+export function dressShopPage(html, rec, slug, opts) {
+  const o = opts || {};
+  const k = (rec && rec.keeping) || normalizeFields(rec && rec.fields);
+  const { palette: pal, family: fam } = paletteFor(k);
+  let dressing = Array.isArray(k.dressing) ? k.dressing.slice() : [];
+  let opening = k.opening || "first-light";
+  if (o.showcase) {
+    dressing = DRESSING.map((d) => d.id);
+    opening = "the-turning";
+  }
+  if (o.previewPiece) {
+    if (openingById(o.previewPiece)) opening = o.previewPiece;
+    else if (dressingById(o.previewPiece) && !dressing.includes(o.previewPiece)) dressing.push(o.previewPiece);
+  }
+  let page = injectCardMeta(String(html || ""), k, slug);
+  if (o.previewPiece) {
+    page = page.replace(/<head[^>]*>/i, (m) => m + '<meta name="robots" content="noindex, nofollow">');
+  }
+
+  /* lift the page's own seat: the true face, the lead's
+     name, and whether the keeper's own Spark leads */
+  const seatBlock = extractDiv(page, /<div class="sparkseat" id="wSeat">/);
+  let face = "";
+  let leadName = "";
+  let keeperLed = false;
+  if (seatBlock) {
+    const f = /<span class="wface">([\s\S]*?)<\/span>/.exec(seatBlock.text);
+    const n = /<span class="wname">([\s\S]*?)<\/span>/.exec(seatBlock.text);
+    const h = /<h3>([\s\S]*?)<\/h3>/.exec(seatBlock.text);
+    face = f ? f[1] : "";
+    leadName = n ? stripTags(n[1]) : "";
+    keeperLed = /keeper’s own Spark|keeper's own Spark|de quien guarda/.test(h ? stripTags(h[1]) : "");
+    page = page.slice(0, seatBlock.start) + "\u0001GATESEAT\u0001" + page.slice(seatBlock.end);
+  }
+  /* the seller block: its name and contact lines are
+     carried; its machinery paragraphs come off with it */
+  const sellerBlock = extractDiv(page, /<div class="sellerblock">/);
+  let carry = { name: "", lines: [] };
+  if (sellerBlock) {
+    carry = sellerCarryOf(sellerBlock.text);
+    page = page.slice(0, sellerBlock.start) + "\u0001GATESELLER\u0001" + page.slice(sellerBlock.end);
+  }
+  /* the duplicated furniture comes off */
+  for (const re of [/<div class="askbox">/, /<div class="seatwords">/, /<div id="wPool">/]) {
+    const b = extractDiv(page, re);
+    if (b) page = page.slice(0, b.start) + page.slice(b.end);
+  }
+  page = page.replace(/<p class="fineprint">[\s\S]*?<\/p>/, "");
+
+  /* the seat that stands: the page's lead where it seats
+     one; the record's Shop Spark as the floor where the
+     page carries no seat and no stage of its own; and no
+     seat at all where the seller rested the Spark — a
+     generator page with its goods stage standing but no
+     seat cut its Spark, and the fields' resting word
+     rules over everything. */
+  const hasStage = /id="stage"/.test(page);
+  const rested = !!k.sparkResting || (!seatBlock && hasStage);
+  const seatName = leadName || k.sparkName || "";
+  const seatStands = !rested && !!seatName;
+  let seatHtml = "";
+  if (seatStands) {
+    const shopName = k.display || slug;
+    const role = leadName && keeperLed
+      ? "the keeper's own Spark of " + shopName
+      : "Shop Spark of " + shopName;
+    const orgLine = leadName && keeperLed && k.sparkName && k.sparkName !== leadName
+      ? leadName + " leads this table; " + k.sparkName + " keeps the shop."
+      : "";
+    const chips = [["What do you sell?", "What do you sell?"], ["How do I pay?", "How do I pay?"]];
+    for (const g of (k.goods || []).slice(0, 2)) if (g.name) chips.push(["Tell me about " + g.name, "About " + g.name]);
+    const cr = k.contactRoad || { kind: "", value: "" };
+    if (cr.value || cr.kind === "none") chips.push(["How do I contact the seller?", "Contact"]);
+    seatHtml = gateSeatHtml({ face, name: seatName, role, orgLine, chips });
+  }
+  /* place the seat: at the old seat's place, or above
+     the goods where the seller's order says head; a floor
+     seat stands at the foot of the table */
+  if (page.includes("\u0001GATESEAT\u0001")) {
+    if (seatStands && k.seatPlace === "head" && /<div id="stage">/.test(page)) {
+      page = page.replace("\u0001GATESEAT\u0001", "");
+      page = page.replace(/<div id="stage">/, seatHtml + '<div id="stage">');
+    } else {
+      page = page.replace("\u0001GATESEAT\u0001", seatHtml);
+    }
+  } else if (seatStands) {
+    if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, seatHtml + "</main>");
+    else if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, seatHtml + "</body>");
+    else page = page + seatHtml;
+  }
+  /* the seller's short line where their block stood */
+  const sellerName = carry.name || k.seller || "";
+  const sellerHtml = sellerName || carry.lines.length
+    ? '<div class="gate-seller">' + (sellerName ? '<div class="sname">' + htmlEsc(sellerName) + "</div>" : "")
+      + carry.lines.map((l) => "<p>" + htmlEsc(l) + "</p>").join("") + "</div>"
+    : "";
+  page = page.replace("\u0001GATESELLER\u0001", sellerHtml);
+  /* the season line the gate dropped until now */
+  if (k.seasonLine && !page.includes(k.seasonLine)) {
+    page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + '<p class="gate-season">' + htmlEsc(k.seasonLine) + "</p>");
+  }
+  /* the family's tracery, where the border pieces stand
+     and the page carries no banner of its own */
+  const tracery = tracerySvg(fam, pal);
+  if (tracery && (dressing.includes("living-border") || opening === "the-turning") && !/class="bannerart"/.test(page)) {
+    page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + '<div class="gate-tracery" aria-hidden="true">' + tracery + "</div>");
+  }
+  /* Moonlight's band, in the header and nowhere else */
+  if (dressing.includes("moonlight")) {
+    let motes = "";
+    for (let i = 0; i < 10; i++) {
+      const left = ((i * 37) % 92) + 3;
+      const size = 3 + (i % 3);
+      const dur = 7 + (i % 5) * 2;
+      const delay = (i % 6) * 1.7;
+      motes += '<span class="gate-mote" style="left:' + left + "%;width:" + size + "px;height:" + size + "px;animation-duration:" + dur + "s;animation-delay:" + delay + 's"></span>';
+    }
+    const band = '<div class="gate-moonband" aria-hidden="true">' + motes + "</div>";
+    if (/<h1 class="shopname">[\s\S]*?<\/h1>/.test(page)) page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + band);
+    else if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + band);
+  }
+  /* the test lines, plainly test, at the page's head */
+  let testLine = "";
+  if (o.showcase) testLine = '<div class="gate-testline">Test dressing: every animation in the catalogue stands on this page for the keeper&rsquo;s eye. None of it is bought, and nothing is kept: take the word off the address and it is gone.</div>';
+  else if (o.previewPiece) testLine = '<div class="gate-testline">A private preview: this is a clone of the shop&rsquo;s own page with one piece tried on. It is not public, not listed, and not the shop&rsquo;s address.</div>';
+  if (testLine) {
+    if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + testLine);
+    else if (/<body[^>]*>/.test(page)) page = page.replace(/<body[^>]*>/, (m) => m + testLine);
+    else page = testLine + page;
+  }
+  /* the body's classes carry the dressing */
+  const classes = ["gate-dressed", "opening-" + opening].concat(dressing.map((d) => "dress-" + d));
+  if (/<body[^>]*>/.test(page)) {
+    page = page.replace(/<body([^>]*)>/, (m, attrs) => {
+      if (/class="[^"]*"/.test(attrs)) return "<body" + attrs.replace(/class="([^"]*)"/, 'class="$1 ' + classes.join(" ") + '"') + ">";
+      return "<body" + attrs + ' class="' + classes.join(" ") + '">';
+    });
+  }
+  /* the template's dress, in the head */
+  const style = '<style id="gateDress">' + dressCss(pal, fam) + "</style>";
+  if (/<\/head>/i.test(page)) page = page.replace(/<\/head>/i, style + "</head>");
+  else if (/<body[^>]*>/.test(page)) page = page.replace(/<body[^>]*>/, (m) => m + style);
+  else page = style + page;
+  /* the house foot — the frame's own, byte for byte —
+     and the seat's engine beside the report's wiring */
+  const K = buyerKnowledge(k);
+  const greet = k.greeting || ("Hello, and welcome to " + (k.display || "this shop") + ". Ask me anything about this table.");
+  const foot = '<div id="gateFrame" style="max-width:44rem;margin:2.2rem auto 0;padding:1.1rem 1.25rem 1.4rem;border-top:1px solid #3a3222;font-family:Georgia,serif;color:#e8e2d0;background:#0d0f14">'
+    + trustLinesHtml(k, rec && rec.publishedAt)
+    + reportThreadHtml()
+    + "</div>"
+    + "<script>(function(){"
+    + reportScriptSource(slug)
+    + (seatStands ? dressEngineSource({ K, G: { greet, season: k.seasonLine || "", opening, leisure: dressing.includes("spark-at-leisure") } }) : "")
+    + "})();</script>";
+  if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, foot + "</body>");
+  else page = page + foot;
+  return page;
+}
+
+/* ---------- the preview clone: try it on (Dec 8, 2026) ---------- */
+
+/*
+ * The buying road Aaron designed: the keeper taps the
+ * shop icon in the app, the Spark shows the dressing
+ * with its prices, and at a piece the Spark asks "Would
+ * you like to try it on?" — and pulls up a clone of the
+ * keeper's own shop page with the piece standing on it.
+ * This road serves that clone. Its fences: the clone is
+ * NOT public — unlisted (it stands in no directory and
+ * no record), unindexed (the page carries noindex and
+ * the response repeats it), and reachable only by the
+ * keeper's own keyed link: the token is a hash of the
+ * shop's key hash, its name, and the piece, so the link
+ * can be minted only from the keeper's own record (the
+ * app holds the key; the gate holds only its hash) and
+ * can never be enumerated — a wrong token answers the
+ * plain not-found, indistinguishable from no shop. The
+ * clone is rendered serve-time from the standing page;
+ * nothing is stored, and buying is the only road that
+ * ever writes a piece into a record.
+ */
+export function previewTokenFor(keyHash, slug, piece) {
+  return createHash("sha256").update(String(keyHash || "") + ":preview:" + slug + ":" + piece, "utf8").digest("hex");
+}
+function tokenStands(given, want) {
+  if (!given || typeof given !== "string" || given.length !== want.length) return false;
+  try {
+    return timingSafeEqual(Buffer.from(given, "utf8"), Buffer.from(want, "utf8"));
+  } catch { return false; }
+}
+export async function servePreview(store, slugRaw, pieceRaw, token) {
+  const slug = cleanSlug(slugRaw || "");
+  const piece = String(pieceRaw || "");
+  if (!slug || (!openingById(piece) && !dressingById(piece))) return { status: 404, html: null };
+  const rec = await store.getJSON("shop:" + slug);
+  if (!rec || !rec.standing || !rec.keyHash) return { status: 404, html: null };
+  if (!tokenStands(token, previewTokenFor(rec.keyHash, slug, piece))) return { status: 404, html: null };
+  const html = await store.getText("page:" + slug);
+  if (!html) return { status: 404, html: null };
+  const keeping = rec.keeping || {
+    display: rec.display || "", sparkName: rec.sparkName || "", line: rec.line || "",
+    greeting: "", seller: rec.seller || "", wardrobe: "", accent: "", colorway: "", dress: "",
+    findMe: [], contactRoad: { kind: "", value: "" }, sparkResting: false, shelves: [], goods: [],
+    seasonLine: "", dressingOwned: [], dressing: [], opening: "", seatPlace: "table",
+  };
+  return { status: 200, html: dressShopPage(html, { keeping, publishedAt: rec.publishedAt }, slug, { previewPiece: piece }) };
 }
 
 /* ---------- the log ---------- */
@@ -856,6 +1490,10 @@ export async function handleSpatt(store, action, body, ctx) {
 export function serveNameFromUrl(rawUrl) {
   let url;
   try { url = new URL(rawUrl || ""); } catch { return { slug: "", view: "" }; }
+  /* the preview clone's address stands apart on its
+     face: /spatt/<name>/preview/<piece>?t=<token> */
+  const pm = /^\/spatt\/([^/]+)\/preview\/([^/]+)\/?$/.exec(url.pathname || "");
+  if (pm) return { slug: pm[1], view: "preview", piece: pm[2], token: url.searchParams.get("t") || "" };
   let slug = url.searchParams.get("name") || "";
   let view = url.searchParams.get("view") || "";
   if (!slug) {
@@ -868,20 +1506,31 @@ export function serveNameFromUrl(rawUrl) {
   return { slug, view };
 }
 
-/* The serve road: the stored page, framed by the house
-   (the trust lines, the report thread, the card's meta, and
-   the buyer Spark's floor where it stands), or a plain
-   not-found. A record from before the keeping was kept
-   (a v9 publish) is framed from the record's own name,
-   Spark, and line, which the gate has always held. */
-export async function serveShop(store, slugRaw) {
+/* The serve road: a shop whose keeping stands is served
+   recomposed in the new template (the dressed road:
+   dressShopPage), or, with ?view=showcase, wearing the
+   whole catalogue as the test bench; a record from
+   before the keeping was kept (a v9 publish) is served
+   its stored page framed by the house (the trust lines,
+   the report thread, the card's meta, and the buyer
+   Spark's floor where it stands), from the record's own
+   name, Spark, and line, which the gate has always
+   held. An unknown or unpublished name: a plain
+   not-found. */
+export async function serveShop(store, slugRaw, opts) {
   const slug = cleanSlug(slugRaw || "");
   if (!slug) return { status: 404, html: null };
   const rec = await store.getJSON("shop:" + slug);
   if (!rec || !rec.standing) return { status: 404, html: null };
   const html = await store.getText("page:" + slug);
   if (!html) return { status: 404, html: null };
-  const keeping = rec.keeping || {
+  /* a shop whose keeping stands is served recomposed in
+     the new template; a record from before the keeping
+     was kept (a v9 publish) keeps the frame road whole */
+  if (rec.keeping) {
+    return { status: 200, html: dressShopPage(html, { keeping: rec.keeping, publishedAt: rec.publishedAt }, slug, opts) };
+  }
+  const keeping = {
     display: rec.display || "", sparkName: rec.sparkName || "", line: rec.line || "",
     greeting: "", seller: rec.seller || "", wardrobe: "", accent: "", colorway: "", dress: "",
     findMe: [], contactRoad: { kind: "", value: "" }, sparkResting: false, shelves: [], goods: [],

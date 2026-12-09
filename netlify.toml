@@ -109,6 +109,15 @@
   to = "/.netlify/functions/spatt-serve?name=:name&view=card"
   status = 200
 
+# The preview clone (Dec 8, 2026): /spatt/<name>/preview/<piece>
+# serves the keeper's private try-it-on clone, by way of the same
+# function; the name, the piece, and the keeper's token are read
+# from the address itself, as the shop road reads its name.
+[[redirects]]
+  from = "/spatt/:name/preview/:piece"
+  to = "/.netlify/functions/spatt-serve"
+  status = 200
+
 [[redirects]]
   from = "/spatt/:name"
   to = "/.netlify/functions/spatt-serve?name=:name"

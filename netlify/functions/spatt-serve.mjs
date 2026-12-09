@@ -1,9 +1,12 @@
 "use strict";
 /*
  * The serve road for hosted shops (Dec 6, 2026): /spatt/<name>
- * rewrites here (netlify.toml), and the stored page the
- * seller's phone sent is returned as it stands. An unknown or
- * unpublished name returns a plain in-house not-found.
+ * rewrites here (netlify.toml), and the shop is served as the
+ * core shapes it — recomposed in the new template where the
+ * shop's keeping stands (Dec 8, 2026), the stored page framed
+ * where it does not, and the keeper's private preview clone
+ * at /spatt/<name>/preview/<piece>. An unknown or unpublished
+ * name returns a plain in-house not-found.
  *
  * The page is the seller's own HTML, so it is served under its
  * own Content-Security-Policy, set here in the response: the
@@ -16,7 +19,7 @@
  */
 
 import { getStore } from "@netlify/blobs";
-import { serveShop, serveCard, serveNameFromUrl, NOT_FOUND_HTML } from "./lib/spatt-host-core.mjs";
+import { serveShop, serveCard, servePreview, serveNameFromUrl, NOT_FOUND_HTML } from "./lib/spatt-host-core.mjs";
 
 const SHOP_CSP = [
   "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation",
@@ -35,7 +38,7 @@ export default async function handler(req) {
      the name its target query names (see serveNameFromUrl),
      so the name is taken from the query when it stands
      there and from the /spatt/ path when it does not. */
-  const { slug: name, view } = serveNameFromUrl(req.url);
+  const { slug: name, view, piece, token } = serveNameFromUrl(req.url);
   const store = getStore({ name: "spatt-hosted", consistency: "strong" });
   const wrap = {
     async getText(key) { return await store.get(key, { type: "text" }); },
@@ -61,7 +64,29 @@ export default async function handler(req) {
         headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
       });
     }
-    const out = await serveShop(wrap, name);
+    if (view === "preview") {
+      /* the try-it-on clone: private, unindexed, never
+         cached, and a refused token answers the plain
+         not-found like any address with no shop */
+      const prev = await servePreview(wrap, name, piece, token);
+      if (prev.status === 200 && prev.html) {
+        return new Response(prev.html, {
+          status: 200,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "Content-Security-Policy": SHOP_CSP,
+            "Cache-Control": "no-store",
+            "X-Robots-Tag": "noindex, nofollow",
+            "X-Content-Type-Options": "nosniff",
+          },
+        });
+      }
+      return new Response(NOT_FOUND_HTML, {
+        status: 404,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" },
+      });
+    }
+    const out = await serveShop(wrap, name, view === "showcase" ? { showcase: true } : undefined);
     if (out.status === 200 && out.html) {
       return new Response(out.html, {
         status: 200,
