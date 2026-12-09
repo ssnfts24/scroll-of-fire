@@ -721,6 +721,37 @@ test("no R1.7 protected file is touched by this branch", () => {
     "tests/grand13-turns.test.js"
   );
   /*
+   * Open Commons declaration (Dec 8, 2026 — Aaron's adoption
+   * of the Open Commons design paper: "Adopt the paper and
+   * ideas. We will set up the server."). This change set
+   * declares itself by carrying its signature test
+   * (tests/open-commons.test.js, which lives outside the
+   * protected directories and pins the commons core: the
+   * thirteen marks, the cast labelled as Sparks, the Count's
+   * choices, the closed protocol and its fence), and its
+   * declared set names exactly one protected path:
+   *   - docs/living-time-sphere.html — changed by exactly
+   *     three insertions: one stylesheet link in the head
+   *     beside the Grand 13 seat's, and two script tags
+   *     beside sphere-grand13.js (the commons core and the
+   *     layer), the layer's room address standing empty
+   *     until the deploy step on Aaron's own Cloudflare
+   *     account sets it.
+   * The layer itself (sphere-commons.js, sphere-commons
+   * -core.js, sphere-commons.css) lives outside the
+   * protected directories, registers one extension-host
+   * stage ("open-commons") in the marks layer's manner, and
+   * touches no geometry, rendering, camera, motion,
+   * selection, or label file. Every other protected path
+   * still fails this test loudly.
+   */
+  const openCommonsDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesOpenCommons = changed.has(
+    "tests/open-commons.test.js"
+  );
+  /*
    * Mobile stage declaration (Nov 24, 2026 — Aaron's named
    * release of this one piece, Dashboard #57, in his own
    * words: "Release the Sphere stage piece"; the same family
@@ -2297,7 +2328,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLeapSeam && leapSeamDeclaredProtected.has(file)) ||
         (carriesSunsetStandard && sunsetStandardDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)) ||
-        (carriesGrand13 && grand13DeclaredProtected.has(file)),
+        (carriesGrand13 && grand13DeclaredProtected.has(file)) ||
+        (carriesOpenCommons && openCommonsDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
