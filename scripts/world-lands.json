@@ -84,7 +84,8 @@
         "aiyanas-world",
         "card-album",
         "spark-echo",
-        "your-circle"
+        "your-circle",
+        "start-here"
       ],
       "id": "clearing",
       "name": "The Clearing",
@@ -206,7 +207,8 @@
         "theory-thirteen-moons",
         "theory-living-technology",
         "theory-artifact",
-        "theory-bibliography"
+        "theory-bibliography",
+        "living-horizon"
       ],
       "id": "high-library",
       "name": "The High Library",

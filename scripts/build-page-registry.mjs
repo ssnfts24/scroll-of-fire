@@ -80,7 +80,7 @@ const DOMAIN_RULES = [
     "claims-atlas.html", "hub.html", "ethics.html", "methods.html", "witness-method.html",
     "provenance.html", "lab.html",
     "systems/archive.html", "systems/frequencies.html",
-    "systems/t-7.html", "systems/witness.html",
+    "systems/t-7.html", "systems/witness.html", "living-horizon.html",
   ].includes(p), "Research"],
   [p => [
     "living-time-sphere.html", "moons.html", "equinox-passage.html",

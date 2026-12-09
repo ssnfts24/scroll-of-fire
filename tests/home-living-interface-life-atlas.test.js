@@ -128,17 +128,10 @@ test(
 );
 
 test(
-  "future records are described as temporal future not prediction",
+  "the door makes no record claims — the record stands in its rooms (M10/M14)",
   () => {
-    assert.match(
-      HTML,
-      /Future/
-    );
-
-    assert.doesNotMatch(
-      JS,
-      /predict|prediction|will happen/i
-    );
+    assert.ok(!HTML.includes("home-context-surface"), "no record surface on the door");
+    assert.ok(!/prediction/i.test(HTML), "no prediction language on the door");
   }
 );
 
@@ -163,26 +156,9 @@ test(
 );
 
 test(
-  "homepage displays past selected and future record states",
+  "the door displays the one live day, read from the calendar (M10)",
   () => {
-    assert.match(
-      HTML,
-      /data-home-atlas-state="past"/
-    );
-
-    assert.match(
-      HTML,
-      /data-home-atlas-state="selected"/
-    );
-
-    assert.match(
-      HTML,
-      /data-home-atlas-state="future"/
-    );
-
-    assert.match(
-      CSS,
-      /data-temporal-state="selected"/
-    );
+    assert.match(HTML, /data-ambient-coordinate/, "the live coordinate stands");
+    assert.ok(!HTML.includes("home-temporal-selection"), "no selected-coordinate surface on the door");
   }
 );

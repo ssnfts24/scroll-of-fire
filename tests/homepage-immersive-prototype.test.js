@@ -24,10 +24,14 @@ const CSS = read("docs/assets/css/homepage-sphere.css");
 const JS = read("docs/assets/js/homepage-sphere.js");
 
 test("the hero offers an intentional way in and a clean way back", () => {
-  assert.match(HTML, /data-hs-activate[^>]*>Explore the Sphere</);
-  assert.match(HTML, /data-hs-release[^>]*>Done — back to the page</);
-  assert.match(HTML, /data-hs-context/);
-  assert.match(HTML, /<a data-hs-door[^>]*href="\.\/living-time-sphere\.html">Enter the Observatory</);
+  /* The hero stands on Start Here now (front-page redesign, M1);
+   * its contract — way in, way back, the Observatory door —
+   * stands there whole. */
+  const start = read("docs/start.html");
+  assert.match(start, /data-hs-activate[^>]*>Explore the Sphere</);
+  assert.match(start, /data-hs-release[^>]*>Done — back to the page</);
+  assert.match(start, /data-hs-context/);
+  assert.match(start, /<a data-hs-door[^>]*href="\.\/living-time-sphere\.html">Enter the Observatory</);
 });
 
 test("ambient mode keeps the stage pointer-transparent; interactive hands it back", () => {

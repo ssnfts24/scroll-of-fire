@@ -1,0 +1,1225 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="sof home-page carrier-432" data-carriers="432,528,369,144,963">
+<head>
+
+  <base href="./">
+  <script>
+    if (location.hostname === "ssnfts24.github.io") {
+      const base = document.querySelector("base");
+      if (base) base.setAttribute("href", "/scroll-of-fire/");
+    }
+  </script>
+  <script>
+    /* Discord Activity entry (Dec 4, 2026): Discord launches
+       an Activity at the application's mapped root — this
+       page — inside its sandboxed iframe, carrying launch
+       params (frame_id, instance_id, platform). When those
+       exact params are present, hand the visit straight to
+       the Living Time Sphere, the Activity this house
+       launches; the params ride along so the Sphere's own
+       Discord bridge can complete the Embedded App SDK
+       handshake there. No ordinary visit carries these
+       params, so the open web never takes this path. */
+    try {
+      var sofDiscordLaunch = new URLSearchParams(location.search);
+      if (sofDiscordLaunch.has("frame_id")
+          && sofDiscordLaunch.has("instance_id")
+          && sofDiscordLaunch.has("platform")) {
+        location.replace(
+          "living-time-sphere.html" + location.search + location.hash
+        );
+      }
+    } catch (e) { /* the homepage stands */ }
+  </script>
+
+  <meta charset="utf-8">
+  <title>The Living Horizon — the Full Vision · Codex of Reality</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.">
+  <meta name="keywords" content="Codex of Reality, Scroll of Fire, Covenant Caravan, Remnant 13 Moons, 13 Moons calendar, Frequency Governance, Living Technology, artifact registry, copper artifacts, Genesis Oracle, witness ledger, Aaron Paul Laird, Scribe of Circuits">
+  <meta name="author" content="Aaron Paul Laird">
+  <meta name="creator" content="Aaron Paul Laird">
+  <meta name="publisher" content="Scroll of Fire">
+  <meta name="application-name" content="Codex of Reality">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+  <link rel="canonical" href="https://codexofreality.org/">
+  <link rel="alternate" href="https://codexofreality.org/" hreflang="en-us">
+  <link rel="alternate" href="https://codexofreality.org/" hreflang="x-default">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Codex of Reality">
+  <meta property="og:title" content="Codex of Reality · Scroll of Fire">
+  <meta property="og:description" content="Enter the Living Sphere, where the Remnant 13 Moons calendar is made visible. Meet the Spark, watch the Episode Library, and walk the Pattern Garden, the Genesis Oracle, the Living Technology archive, and the daily witness practice.">
+  <meta property="og:url" content="https://codexofreality.org/">
+  <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
+  <meta property="og:image:secure_url" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Codex of Reality">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Codex of Reality · Scroll of Fire">
+  <meta name="twitter:description" content="A living codex of the Living Sphere, the 13 Moons calendar, the Spark, witnessed story, and handcrafted artifacts.">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Codex of Reality">
+
+  <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
+  <!-- iOS launch images (one-PR redesign, Nov 24, 2026): the site's
+       dark ground with its centred mark, one per current iPhone
+       geometry, so an installed launch is never a white screen.
+       Generated from the manifest icon; regenerate when it changes. -->
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="preload" href="assets/css/codex.css?v=20260715-10" as="style">
+  <link rel="stylesheet" href="assets/css/codex.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/navigation.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/site-atlas.css?v=20261102-1">
+  <link rel="stylesheet" href="assets/css/components.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
+  <link rel="stylesheet" href="assets/css/home.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/artifact-mobile.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/themes.moons.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/living-day.css?v=1">
+  <link rel="stylesheet" href="assets/css/presence.css?v=20261118-lw1">
+  <link rel="stylesheet" href="assets/css/codex-memory.css?v=1">
+  <link rel="stylesheet" href="assets/css/share-day.css?v=1">
+  <link rel="stylesheet" href="assets/css/living-time-app-enhancements.css?v=20260730-1">
+  <link rel="stylesheet" href="assets/css/performance-runtime.css?v=20260731-1">
+  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
+  <link rel="stylesheet" href="assets/css/account-door.css?v=20261129-2">
+  <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/social-bridge.css">
+  <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b743&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified">
+  <link rel="stylesheet" href="assets/css/ambient-door.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/home-living-look.css?v=20261125-1">
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"WebSite",
+        "@id":"https://codexofreality.org/#website",
+        "name":"Codex of Reality",
+        "alternateName":["Scroll of Fire","Scroll of Fire · Codex of Reality"],
+        "url":"https://codexofreality.org/",
+        "description":"A living digital codex for the Remnant 13 Moons calendar, Frequency Governance, witness practice, Genesis Oracle, Covenant Caravan, Living Technology, and the Artifact Registry.",
+        "inLanguage":"en-US",
+        "image":"https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg",
+        "creator":{"@id":"https://codexofreality.org/#aaron-paul-laird"},
+        "publisher":{"@id":"https://codexofreality.org/#organization"},
+        "potentialAction":{
+          "@type":"SearchAction",
+          "target":{
+            "@type":"EntryPoint",
+            "urlTemplate":"https://codexofreality.org/search.html?q={search_term_string}"
+          },
+          "query-input":"required name=search_term_string"
+        }
+      },
+      {
+        "@type":"Person",
+        "@id":"https://codexofreality.org/#aaron-paul-laird",
+        "name":"Aaron Paul Laird",
+        "alternateName":["Scribe of Circuits","Aaron Laird","Aharon Ben Or"],
+        "url":"https://codexofreality.org/",
+        "knowsAbout":[
+          "Scroll of Fire",
+          "Codex of Reality",
+          "Covenant Caravan",
+          "Remnant 13 Moons calendar",
+          "Frequency Governance",
+          "Living Technology",
+          "symbolic systems",
+          "daily witness logging",
+          "artifact registry",
+          "handcrafted copper artifacts"
+        ]
+      },
+      {
+        "@type":"Organization",
+        "@id":"https://codexofreality.org/#organization",
+        "name":"Scroll of Fire",
+        "alternateName":"Codex of Reality",
+        "url":"https://codexofreality.org/",
+        "logo":"https://codexofreality.org/assets/img/shared/branding/favicon.png",
+        "founder":{"@id":"https://codexofreality.org/#aaron-paul-laird"}
+      },
+      {
+        "@type":"WebPage",
+        "@id":"https://codexofreality.org/#webpage",
+        "url":"https://codexofreality.org/",
+        "name":"Codex of Reality · Scroll of Fire",
+        "headline":"Scroll of Fire · Codex of Reality",
+        "description":"The main gateway to the Remnant 13 Moons calendar, Covenant Caravan, Frequency Governance, Genesis Oracle, witness ledger, Living Technology, and Artifact Registry.",
+        "isPartOf":{"@id":"https://codexofreality.org/#website"},
+        "creator":{"@id":"https://codexofreality.org/#aaron-paul-laird"},
+        "publisher":{"@id":"https://codexofreality.org/#organization"},
+        "primaryImageOfPage":{"@type":"ImageObject","url":"https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg","width":1200,"height":630},
+        "inLanguage":"en-US"
+      },
+      {
+        "@type":"ItemList",
+        "@id":"https://codexofreality.org/#navigation",
+        "name":"Codex of Reality Main Navigation",
+        "itemListElement":[
+          {"@type":"SiteNavigationElement","position":1,"name":"Today · 13 Moons","url":"https://codexofreality.org/moons.html"},
+          {"@type":"SiteNavigationElement","position":2,"name":"Today · Witness Ledger","url":"https://codexofreality.org/ledger.html"},
+          {"@type":"SiteNavigationElement","position":3,"name":"Explore · Theory","url":"https://codexofreality.org/theory.html"},
+          {"@type":"SiteNavigationElement","position":4,"name":"Explore · Genesis Oracle","url":"https://codexofreality.org/genesis-oracle.html"},
+          {"@type":"SiteNavigationElement","position":5,"name":"Explore · Glossary","url":"https://codexofreality.org/glossary.html"},
+          {"@type":"SiteNavigationElement","position":6,"name":"Build · Frequency Governance","url":"https://codexofreality.org/systems/frequencies.html"},
+          {"@type":"SiteNavigationElement","position":7,"name":"Build · T-7 Conduit","url":"https://codexofreality.org/systems/t-7.html"},
+          {"@type":"SiteNavigationElement","position":8,"name":"Artifacts · Artifact Registry","url":"https://codexofreality.org/shop.html"},
+          {"@type":"SiteNavigationElement","position":9,"name":"About · Start Here","url":"https://codexofreality.org/start.html"},
+          {"@type":"SiteNavigationElement","position":10,"name":"About · Covenant Caravan","url":"https://codexofreality.org/covenant-caravan.html"}
+        ]
+      }
+    ]
+  }
+  </script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/living-search-launcher.js"></script>
+  <script defer src="assets/js/performance-runtime.js?v=20260731-1"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-3"></script>
+  <script defer src="assets/js/release-state.js?v=20261207-1"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-3"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-3"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-3"></script>
+  <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-3"></script>
+  <script defer src="assets/js/codex-cards.js?v=20261201-cards2"></script>
+  <script defer src="assets/js/codex-cards-layer.js?v=20261201-cards2"></script>
+  <script defer src="assets/js/home-telling.js?v=20261118-1"></script>
+  <script defer src="assets/js/ambient-door.js?v=20261119-1"></script>
+  
+  <script defer src="assets/js/sphere/living-time-sphere-calendar-geometry.js?v=20260819-b727&r=20260820-b7584-rootrail&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified"></script>
+  <script defer src="assets/js/calendar-cor.js"></script>
+  <script defer src="assets/js/codex-state.js"></script>
+  <script defer src="assets/js/codex-memory.js"></script>
+  <script defer src="assets/js/living-codex.js"></script>
+  <script defer src="assets/js/share/remnant-share-url.js?v=20260722-3"></script>
+  <script defer src="assets/js/share/remnant-share-image.js?v=20260722-3"></script>
+  <script defer src="assets/js/share/remnant-share.js?v=20260722-3"></script>
+  <script defer src="assets/js/share-day.js"></script>
+  <script defer src="assets/js/codex-witness.js"></script>
+  <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
+  <script defer src="assets/js/environment/environment-state.js?v=20260731-2"></script>
+  <script defer src="assets/js/environment/providers/open-meteo-forecast.js?v=20260731-1"></script>
+  <script defer src="assets/js/environment/open-meteo-adapter.js?v=20260731-1"></script>
+  <script defer src="assets/js/environment/location-command.js?v=20260731-1"></script>
+  <script>
+    window.__homeSphereBoot = {
+      mode: "IntersectionObserver",
+      mount: "LivingTimeSphere.mount"
+    };
+    document.addEventListener("DOMContentLoaded", function () {
+      window.HomeObservatoryInstrument?.bootstrap?.();
+      window.HomeLivingInterface?.bootstrap?.();
+    });
+  </script>
+  <!-- Homepage Observatory: a sphere-first, progressive 3D instrument. -->
+
+
+  <!-- Mobile/flow repair: prevent Participation Vision from occupying invisible space -->
+
+
+
+  <style id="spatt-home-ad-v20261207">
+    /* The SPATT small ad (Dec 7, 2026): the spotlight's small sibling.
+       One compact band under the hero in the starlight dress — night
+       ground, house gold, the ringed mark drawn in SVG — carrying only
+       Aaron's approved words and one road onward to the SPATT page.
+       It stands in the page's flow: no pop-up, no overlay. */
+    .spatt-ad-band{max-width:880px;padding-top:.4rem;padding-bottom:.4rem}
+    .spatt-ad-link{display:flex;align-items:center;gap:1rem;
+      padding:.95rem 1.15rem;border:1px solid rgba(201,162,75,.55);border-radius:.9rem;
+      background-color:#101736;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 24%, rgba(255,246,220,.9) 50%, transparent 51%),
+        radial-gradient(1px 1px at 34% 74%, rgba(255,246,220,.5) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 58% 16%, rgba(243,201,122,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 82% 66%, rgba(255,246,220,.55) 50%, transparent 51%),
+        radial-gradient(ellipse 90% 70% at 50% 0%, rgba(64,86,178,.35), transparent 70%);
+      color:#eef0ff;text-decoration:none}
+    .spatt-ad-link:hover,.spatt-ad-link:focus-visible{border-color:var(--gold,#f3c97a)}
+    .spatt-ad-mark{flex:0 0 auto}
+    .spatt-ad-text{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+    .spatt-ad-text strong{font-size:1.08rem;line-height:1.3;color:var(--gold,#f3c97a)}
+    .spatt-ad-text span{opacity:.88;font-size:.94rem;line-height:1.45;color:#dfe4ff}
+    .spatt-ad-arrow{margin-left:auto;font-size:1.25rem;color:var(--gold,#f3c97a);flex:0 0 auto}
+  </style>
+
+  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+  <link rel="stylesheet" href="assets/css/spark-app-bridge.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/home-ambient-life.css?v=20261120-1">
+  <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-3d.js?v=20261119-1"></script>
+  <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
+  <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-whole-record.js?v=20261205-1"></script>
+  <script defer src="assets/js/home-ambient-life.js?v=20261120-1"></script>
+  <link rel="stylesheet" href="assets/css/story-layer.css?v=20261120-1">
+  <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
+  <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
+  <script defer src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
+  <link rel="stylesheet" href="assets/css/spark-birthday-scroll.css?v=20261205-1">
+  <script defer src="assets/js/spark-birthday-core.js?v=20261202-1"></script>
+  <script defer src="assets/js/spark-birthday-scroll.js?v=20261205-1"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+
+  <style id="front-door-v20261208">
+    .front-door-header{display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;padding:.8rem 1.1rem;border-bottom:1px solid rgba(201,162,75,.35)}
+    .front-door-brand{display:flex;align-items:center;gap:.55rem;color:inherit;
+      text-decoration:none;font-weight:600;letter-spacing:.02em}
+    .front-door-mark{color:var(--gold,#f3c97a);font-size:1.3rem;line-height:1}
+    .front-door-account{color:var(--gold,#f3c97a);text-decoration:none;font-weight:600}
+    .front-door-account:hover,.front-door-account:focus-visible{text-decoration:underline}
+    .front-breath{font-size:1.12rem;line-height:1.65;max-width:38rem}
+    .front-roads{list-style:none;margin:1.2rem 0 0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+    .front-road{display:flex;flex-direction:column;gap:.15rem;width:100%;text-align:left;
+      padding:.95rem 1.1rem;border:1px solid rgba(201,162,75,.45);border-radius:.9rem;
+      background:rgba(16,23,54,.55);color:inherit;text-decoration:none;cursor:pointer;
+      font:inherit}
+    .front-road:hover,.front-road:focus-visible{border-color:var(--gold,#f3c97a)}
+    .front-road-name{font-size:1.08rem;font-weight:700;color:var(--gold,#f3c97a)}
+    .front-road-line{opacity:.88;line-height:1.45}
+    .front-keeper p,.front-app p,.front-account-line p{line-height:1.55}
+  </style>
+
+  <style id="participation-vision-styles-v20260729">
+    .participation-vision::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at 50% 0%,rgba(255,154,72,.12),transparent 34rem),radial-gradient(circle at 8% 42%,rgba(111,173,255,.08),transparent 28rem),radial-gradient(circle at 92% 72%,rgba(190,120,255,.07),transparent 30rem)}
+    .participation-hero{max-width:960px;margin:0 auto 3rem;text-align:center}.participation-kicker{display:inline-flex;align-items:center;gap:.65rem;margin-bottom:1rem;padding:.55rem .9rem;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.035);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.participation-kicker::before{content:"Ξ";color:#ff9f59}.participation-title{max-width:930px;margin:0 auto;font-size:clamp(2.2rem,6vw,5.4rem);line-height:.97;letter-spacing:-.045em;text-wrap:balance}.participation-title span{display:block;margin-top:.18em;color:#ffad70}.participation-lead{max-width:800px;margin:1.5rem auto 0;font-size:clamp(1.05rem,2vw,1.32rem);line-height:1.75;color:rgba(255,255,255,.79)}
+    .participation-declaration{max-width:940px;margin:2.5rem auto 0;padding:clamp(1.4rem,4vw,2.5rem);border:1px solid rgba(255,166,96,.25);border-radius:1.5rem;background:linear-gradient(145deg,rgba(255,150,72,.1),rgba(255,255,255,.025));box-shadow:0 22px 70px rgba(0,0,0,.25)}.participation-declaration p{margin:0;font-size:clamp(1.15rem,2.4vw,1.55rem);line-height:1.7}.participation-declaration strong{color:#ffc28f}
+    .participation-process{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.65rem;margin:3rem 0 4rem}.participation-process-step{position:relative;min-height:110px;padding:1rem .8rem;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:rgba(255,255,255,.025);text-align:center}.participation-process-step b{display:grid;place-items:center;width:2rem;height:2rem;margin:0 auto .65rem;border-radius:50%;background:rgba(255,156,82,.14);color:#ffb276;font-size:.8rem}.participation-process-step strong,.participation-process-step span{display:block}.participation-process-step span{margin-top:.25rem;color:rgba(255,255,255,.57);font-size:.75rem;line-height:1.4}
+    .participation-article{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,2fr);gap:clamp(1.5rem,5vw,4.5rem)}.participation-rail{position:sticky;top:7rem;padding:1.3rem;border:1px solid rgba(255,255,255,.1);border-radius:1.25rem;background:rgba(5,7,13,.82);backdrop-filter:blur(14px)}.participation-rail p{margin:0 0 1rem;color:rgba(255,255,255,.58);font-size:.75rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.participation-rail ol{display:grid;gap:.7rem;margin:0;padding:0;list-style:none;counter-reset:pnav}.participation-rail li{counter-increment:pnav}.participation-rail a{display:grid;grid-template-columns:1.8rem 1fr;gap:.4rem;color:rgba(255,255,255,.68);font-size:.82rem;text-decoration:none}.participation-rail a::before{content:counter(pnav,decimal-leading-zero);color:#ffad70;font-size:.68rem;font-weight:800}
+    .participation-chapters{display:grid;gap:1.2rem}.participation-chapter{scroll-margin-top:7rem;padding:clamp(1.35rem,4vw,2.4rem);border:1px solid rgba(255,255,255,.095);border-radius:1.4rem;background:linear-gradient(145deg,rgba(255,255,255,.038),rgba(255,255,255,.014))}.participation-chapter-heading{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;margin-bottom:1.2rem}.participation-number{display:grid;place-items:center;width:3rem;height:3rem;border:1px solid rgba(255,169,103,.27);border-radius:1rem;background:rgba(255,153,76,.095);color:#ffb276;font-size:.78rem;font-weight:800}.participation-chapter h3{margin:0;font-size:clamp(1.35rem,3vw,2rem)}.participation-chapter-subtitle{margin:.4rem 0 0;color:rgba(255,255,255,.54);font-size:.88rem}.participation-chapter p{margin:0 0 1rem;color:rgba(255,255,255,.76);line-height:1.78}.participation-chapter-emphasis{padding:1rem 1.1rem;border-left:3px solid rgba(255,166,96,.8);background:rgba(255,151,73,.055);color:rgba(255,255,255,.9)!important}
+    .participation-outcome{margin-top:4rem;padding:clamp(1.7rem,5vw,3.5rem);border:1px solid rgba(255,173,112,.25);border-radius:1.6rem;background:radial-gradient(circle at 50% 0%,rgba(255,160,88,.13),transparent 65%),rgba(255,255,255,.025);text-align:center}.participation-outcome h3{max-width:820px;margin:0 auto 1.2rem;font-size:clamp(1.8rem,4vw,3.2rem)}.participation-outcome>p{max-width:830px;margin:0 auto;color:rgba(255,255,255,.74);line-height:1.75}.participation-outcome-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.85rem;margin-top:2rem}.participation-outcome-card{padding:1.2rem .85rem;border:1px solid rgba(255,255,255,.1);border-radius:1rem;background:rgba(0,0,0,.16)}.participation-outcome-card strong,.participation-outcome-card span{display:block}.participation-outcome-card strong{color:#ffc18e}.participation-outcome-card span{margin-top:.35rem;color:rgba(255,255,255,.59);font-size:.82rem}.participation-final-word{max-width:900px;margin:3rem auto 0;text-align:center}.participation-final-word p{margin:0;font-size:clamp(1.22rem,3vw,1.8rem);line-height:1.55}.participation-final-word strong{color:#ffb67e}.participation-actions{justify-content:center;margin-top:2rem}
+    @media(max-width:980px){.participation-process{grid-template-columns:repeat(4,minmax(0,1fr))}.participation-article{grid-template-columns:1fr}.participation-rail{position:static}.participation-rail ol{grid-template-columns:repeat(2,minmax(0,1fr))}.participation-outcome-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.participation-process{grid-template-columns:repeat(2,minmax(0,1fr))}.participation-process-step:last-child{grid-column:1/-1}.participation-rail{display:none}.participation-chapter-heading{grid-template-columns:1fr}.participation-outcome-grid{grid-template-columns:1fr}}
+  </style>
+  <style id="homepage-participation-flow-fix-v20260818">
+    /*
+     * Participation is a real content section between Core Gates and
+     * Governing Documents. Never allow animation/runtime state to leave
+     * the section invisible while it continues occupying document flow.
+     */
+    .home-page .participation-vision {
+      position: relative !important;
+      display: block !important;
+      width: min(1180px, calc(100% - 2rem)) !important;
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      margin-inline: auto !important;
+      overflow: visible !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+      content-visibility: visible !important;
+    }
+
+    .home-page .participation-vision-inner,
+    .home-page .participation-hero,
+    .home-page .participation-process,
+    .home-page .participation-article,
+    .home-page .participation-chapters,
+    .home-page .participation-chapter,
+    .home-page .participation-outcome,
+    .home-page .participation-final-word {
+      height: auto !important;
+      min-height: 0 !important;
+      max-height: none !important;
+      opacity: 1 !important;
+      visibility: visible !important;
+      transform: none !important;
+    }
+
+    /*
+     * Keep the intentional compact mobile layout.
+     * The navigation rail can disappear, but the actual chapters cannot.
+     */
+    @media (max-width: 620px) {
+      .home-page .participation-vision {
+        width: min(100% - .75rem, 1180px) !important;
+        padding-block: 2.7rem !important;
+      }
+
+      .home-page .participation-rail {
+        display: none !important;
+      }
+
+      .home-page .participation-chapters,
+      .home-page .participation-chapter,
+      .home-page .participation-outcome,
+      .home-page .participation-final-word {
+        display: block;
+      }
+
+      .home-page .participation-chapter + .participation-chapter {
+        margin-top: 1.2rem;
+      }
+
+      .home-page .participation-outcome,
+      .home-page .participation-final-word {
+        margin-top: 2rem;
+      }
+    }
+
+    /*
+     * Governing Documents follows Participation naturally.
+     * No viewport-sized spacer or artificial offset.
+     */
+    .home-page #participation + .section-shell {
+      margin-top: 0 !important;
+    }
+  </style>
+  <style id="homepage-finish-folds-v20261120">
+    /* The finished home page (Nov 20, 2026): plain surface first, depth
+       one tap deeper. A fold is a native details element; its summary is
+       the one clear tap. Nothing inside a fold is removed — it waits. */
+    .home-fold{margin:1.5rem 0 0;border:1px solid rgba(255,255,255,.12);border-radius:1.1rem;background:rgba(255,255,255,.025);text-align:left}
+    .home-fold>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;padding:1rem 1.2rem;cursor:pointer;list-style:none}
+    .home-fold>summary::-webkit-details-marker{display:none}
+    .home-fold>summary::after{content:"▾";margin-left:auto;color:#ffad70;font-size:1rem;line-height:1}
+    .home-fold[open]>summary::after{content:"▴"}
+    .home-fold-title{font-weight:700;color:rgba(255,255,255,.92)}
+    .home-fold-note{color:rgba(255,255,255,.55);font-size:.85rem}
+    .home-fold>summary:hover .home-fold-title{color:#ffc28f}
+    .front-door-featured-fold>section{padding:0 1.2rem 1.2rem}
+    .participation-more{max-width:1180px;margin:0 auto}
+    .participation-more .participation-article{padding:0 1.2rem 1.2rem}
+    .caravan-path-fold .caravan-path{padding:0 1.2rem 1.2rem}
+    .memory-controls-fold{margin-top:1.25rem}
+    .memory-controls-fold .codex-memory-controls{padding:0 1.2rem 1.2rem}
+  </style></head>
+
+<body class="living-ui">
+  <div class="living-aura" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="living-nav travel-bar" data-living-nav data-travel-bar>
+    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
+      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+      <ul class="living-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="living-time-sphere.html">Sphere</a></li>
+        <li><a href="companions.html">Companions</a></li>
+        <li><a href="moons.html">13 Moons</a></li>
+        <li><a href="downloads.html">Library</a></li>
+        <li><a href="witness-world.html">Witness World</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="witness.html">Witness</a></li>
+        <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="account-door-strip">
+    <a class="account-door-link" href="account.html">Your Account</a>
+
+  <div class="account-door-strip">
+    <a class="account-door-link" href="account.html">Your Account</a>
+    <span class="account-door-note">One account for the site and the app — what your Spark carries follows you.</span>
+  </div>
+
+  <main id="main">
+<section
+      class="section-shell participation-vision"
+      id="participation"
+      aria-labelledby="participation-title">
+
+      <div class="participation-vision-inner">
+
+        <header class="participation-hero">
+          <p class="participation-kicker">The Greater Possibility</p>
+
+          <h1 class="participation-title" id="participation-title">
+            How Do You Change the World?
+            <span>Through Participation.</span>
+          </h1>
+
+          <p class="participation-lead">
+            At its fullest expression, the Codex of Reality is more than a book,
+            website, philosophy, calendar, archive, or collection of tools. It is
+            a process through which people can observe reality together, preserve
+            what they experience, recognize larger patterns, coordinate meaningful
+            action, and participate consciously in the systems shaping everyday life.
+          </p>
+
+          <div class="participation-declaration">
+            <p>
+              The deepest transformation begins when people stop experiencing reality
+              only through institutions, platforms, authorities, and inherited systems,
+              and begin becoming <strong>active witnesses, builders, keepers, and
+              participants within reality itself.</strong>
+            </p>
+          </div>
+        </header>
+
+        <div class="participation-process" aria-label="The Codex participation cycle">
+          <div class="participation-process-step">
+            <b>01</b>
+            <strong>Observe</strong>
+            <span>See what is actually happening.</span>
+          </div>
+
+          <div class="participation-process-step">
+            <b>02</b>
+            <strong>Record</strong>
+            <span>Preserve the witness and its context.</span>
+          </div>
+
+          <div class="participation-process-step">
+            <b>03</b>
+            <strong>Connect</strong>
+            <span>Relate observations across people and time.</span>
+          </div>
+
+          <div class="participation-process-step">
+            <b>04</b>
+            <strong>Interpret</strong>
+            <span>Find meaning, relationships, and patterns.</span>
+          </div>
+
+          <div class="participation-process-step">
+            <b>05</b>
+            <strong>Build</strong>
+            <span>Turn understanding into living systems.</span>
+          </div>
+
+          <div class="participation-process-step">
+            <b>06</b>
+            <strong>Correct</strong>
+            <span>Respond to consequences and new knowledge.</span>
+          </div>
+
+          <div class="participation-process-step">
+            <b>07</b>
+            <strong>Return</strong>
+            <span>Begin the next cycle with memory.</span>
+          </div>
+        </div>
+
+        <details class="home-fold participation-more">
+          <summary><span class="home-fold-title">Read the full vision: The Living Horizon</span><span class="home-fold-note">Eleven chapters, one tap deeper</span></summary>
+
+        <div class="participation-article">
+
+          <aside class="participation-rail" aria-label="Participation vision sections">
+            <p>The Living Horizon</p>
+
+            <ol>
+              <li><a href="#participation-witness">Collective Witness</a></li>
+              <li><a href="#participation-truth">A Living Relationship With Truth</a></li>
+              <li><a href="#participation-time">Living Time</a></li>
+              <li><a href="#participation-governance">Visible Governance</a></li>
+              <li><a href="#participation-education">Participatory Education</a></li>
+              <li><a href="#participation-technology">Living Technology</a></li>
+              <li><a href="#participation-economy">Contribution and Stewardship</a></li>
+              <li><a href="#participation-nodes">Community Nodes</a></li>
+              <li><a href="#participation-conflict">Conflict and Restoration</a></li>
+              <li><a href="#participation-patterns">Civilizational Pattern Recognition</a></li>
+              <li><a href="#participation-purpose">A Shared Human Purpose</a></li>
+            </ol>
+          </aside>
+
+          <div class="participation-chapters">
+
+            <article
+              class="participation-chapter"
+              id="participation-witness"
+              aria-labelledby="participation-witness-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">01</span>
+
+                <div>
+                  <h3 id="participation-witness-title">
+                    A Collective Witness Network
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Humanity creates a shared memory of lived reality.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                The Witness Ledger could become a distributed human observation
+                network through which participants record environmental conditions,
+                personal experiences, community events, intentions, outcomes,
+                inventions, failures, astronomical conditions, institutional actions,
+                and repeating patterns.
+              </p>
+
+              <p>
+                Each record could remain connected to its time, place, source,
+                conditions, method, and surrounding context. Individual observations
+                would not remain isolated stories. They could become part of a larger
+                field of comparison across communities, regions, generations, and
+                systems.
+              </p>
+
+              <p>
+                Patterns normally divided between scientific databases, private
+                platforms, government reports, family memories, local knowledge, and
+                personal experience could begin to appear within one connected
+                architecture.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Society would gain a collective memory belonging not only to the
+                institutions recording history, but also to the people living it.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-truth"
+              aria-labelledby="participation-truth-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">02</span>
+
+                <div>
+                  <h3 id="participation-truth-title">
+                    A Living Relationship With Truth
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Experience, interpretation, measurement, and meaning become visible
+                    without being collapsed into one another.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                The Codex could provide a common structure for holding personal
+                experience, intuition, spiritual interpretation, symbolic meaning,
+                physical measurement, historical evidence, and collective observation
+                within the same conversation.
+              </p>
+
+              <p>
+                A person could distinguish between what was directly observed, what
+                was personally experienced, what was interpreted, what could be
+                measured, what could be repeated, and what remained unknown.
+              </p>
+
+              <p>
+                This would allow people to explore mystery without surrendering
+                discernment. It would allow meaningful experimentation without first
+                requiring permission from an institution. It would allow different
+                methods of knowing to remain distinct while still contributing to a
+                greater field of understanding.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Truth would become less of a possession used to defeat others and more
+                of a shared process for increasing coherence.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-time"
+              aria-labelledby="participation-time-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">03</span>
+
+                <div>
+                  <h3 id="participation-time-title">
+                    Living Time Replacing Mechanical Time
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Time becomes a relationship between pattern, nature, memory,
+                    preparation, action, and return.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                The 13 Moons Remnant Living Time Observatory could reconnect daily
+                schedules with solar movement, lunar conditions, seasons, ecology,
+                sleep, recovery, family rhythm, creativity, preparation, completion,
+                rest, and reflection.
+              </p>
+
+              <p>
+                Schools could organize learning around cycles of exploration,
+                formation, demonstration, witness, and return. Workplaces could
+                recognize human capacity, recovery, and seasonal conditions rather
+                than treating every hour as an identical unit of production.
+              </p>
+
+              <p>
+                Communities could coordinate planting, repair, celebration, public
+                service, preparation, maintenance, rest, and decision-making through
+                shared visible cycles.
+              </p>
+
+              <p>
+                Conventional dates could continue to locate events while Living Time
+                answers a deeper set of questions: Where are we within the pattern?
+                What is forming? What requires attention? What must be completed? What
+                should be witnessed before the next cycle begins?
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Time would stop feeling only like a line carrying humanity toward
+                exhaustion. It would become a structure for orientation and return.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-governance"
+              aria-labelledby="participation-governance-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">04</span>
+
+                <div>
+                  <h3 id="participation-governance-title">
+                    Governance Through Visible Consequences
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Decisions remain connected to their promises, effects, corrections,
+                    and long-term outcomes.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                Every major policy, institution, project, and public commitment could
+                be connected to its stated intention, expected effect, responsible
+                participants, resources, milestones, public observations, unintended
+                consequences, and future review.
+              </p>
+
+              <p>
+                Political promises would no longer disappear into election cycles.
+                Public decisions would remain alive as traceable processes. Official
+                reporting could be viewed alongside community witness, material
+                consequences, ecological effects, spending, displacement, and lived
+                experience.
+              </p>
+
+              <p>
+                Leadership would become visible through a repeating process:
+                intention, implementation, consequence, witness, correction, and
+                return.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Governance would become memory-centered: a society capable of
+                remembering what was promised, what was done, what happened, and what
+                must change.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-education"
+              aria-labelledby="participation-education-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">05</span>
+
+                <div>
+                  <h3 id="participation-education-title">
+                    Education Becoming Participation in Reality
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Learners become observers, creators, builders, and contributors.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                Children could participate directly in measuring local water, soil,
+                weather, seasonal changes, community conditions, astronomical events,
+                language patterns, historical memory, and the effects of shared
+                decisions.
+              </p>
+
+              <p>
+                Students would not only read scientific conclusions. They would
+                contribute observations. They would not only memorize history. They
+                would learn how history is preserved, distorted, forgotten, corrected,
+                and passed forward.
+              </p>
+
+              <p>
+                Learning records could demonstrate curiosity, reliability, craft,
+                service, practical ability, collaboration, invention, and the capacity
+                to complete meaningful work.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Education would become preparation for conscious participation in
+                civilization rather than preparation only for placement within its
+                existing institutions.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-technology"
+              aria-labelledby="participation-technology-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">06</span>
+
+                <div>
+                  <h3 id="participation-technology-title">
+                    Living Technology Serving Human Coherence
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Technology strengthens attention, agency, memory, creativity, and
+                    collective understanding.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                Most digital systems are designed to capture attention, predict
+                behavior, increase consumption, and centralize control. Living
+                Technology could be designed to preserve memory, deepen attention,
+                increase agency, support local resilience, strengthen discernment, and
+                reveal the consequences of collective action.
+              </p>
+
+              <p>
+                Artificial intelligence could help translate between personal witness,
+                scientific research, community conditions, historical patterns,
+                ecological signals, public decisions, and emerging possibilities.
+              </p>
+
+              <p>
+                Instead of merely generating more information, technology could help
+                people identify what is missing, which voices are absent, where records
+                contradict one another, which patterns are repeating, and which
+                interventions are creating meaningful change.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Technology would become a visible instrument of collective reflection
+                rather than an invisible system directing human behavior.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-economy"
+              aria-labelledby="participation-economy-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">07</span>
+
+                <div>
+                  <h3 id="participation-economy-title">
+                    An Economy of Contribution and Stewardship
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Value becomes visible beyond price, extraction, and ownership.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                Raising children, caring for elders, restoring ecosystems, mentoring
+                young people, preserving knowledge, maintaining community resources,
+                preventing conflict, creating open systems, repairing tools, and
+                recording local conditions all produce real value.
+              </p>
+
+              <p>
+                A Codex-based contribution system could preserve records of skill,
+                service, stewardship, reliability, repair, teaching, invention, and
+                community impact.
+              </p>
+
+              <p>
+                Artifact registries could preserve the origin, materials, maker,
+                meaning, repair history, ownership passage, and future return of
+                physical objects. Consumption could gradually become a relationship
+                between makers, materials, users, communities, and the living systems
+                from which resources came.
+              </p>
+
+              <p>
+                Wealth could be recognized through access to shelter, water, food,
+                knowledge, tools, trusted relationships, healthy time, practical skill,
+                creative freedom, ecological stability, and the capacity to help
+                others.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                The economy would begin moving from extraction and disposal toward
+                contribution, reciprocity, repair, and continuity.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-nodes"
+              aria-labelledby="participation-nodes-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">08</span>
+
+                <div>
+                  <h3 id="participation-nodes-title">
+                    Communities Becoming Living Nodes
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    The Codex takes physical form through connected places of learning,
+                    witness, craft, refuge, and exchange.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                Local Codex nodes could combine learning spaces, witness archives,
+                workshops, gardens, kitchens, tool libraries, communication systems,
+                temporary refuge, mediation spaces, ecological monitoring, artifact
+                registries, and community councils.
+              </p>
+
+              <p>
+                Each node could respond to its own place while remaining connected
+                through a shared grammar of observation, documentation, ethics,
+                participation, correction, and return.
+              </p>
+
+              <p>
+                One region might specialize in water restoration. Another might
+                preserve seeds and agricultural knowledge. Others could develop mobile
+                shelter, family support, medicine, mechanical repair, cultural memory,
+                energy systems, teaching networks, or long-distance caravan routes.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Civilization could become a network of distinct but interoperable
+                communities instead of isolated individuals dependent entirely on
+                distant systems.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-conflict"
+              aria-labelledby="participation-conflict-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">09</span>
+
+                <div>
+                  <h3 id="participation-conflict-title">
+                    Conflict Becoming a Process of Reconstruction
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Disputes are examined through records, patterns, effects,
+                    responsibilities, and paths of repair.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                Conflict systems often reward selective storytelling. Each side builds
+                a version of events designed to defeat the other. A witness-centered
+                process could instead reconstruct what each participant observed, what
+                was communicated, what agreements existed, what actions followed, who
+                was affected, and what patterns preceded the conflict.
+              </p>
+
+              <p>
+                The purpose would not always be agreement. It would be sufficient
+                coherence to protect people, establish a usable record, identify
+                repeating patterns, require correction, restore what can be restored,
+                and prevent recurrence.
+              </p>
+
+              <p>
+                This process could influence families, schools, workplaces,
+                communities, courts, governments, and international relationships.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Justice would become the work of protection, accurate memory,
+                responsibility, correction, restoration, and prevention.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-patterns"
+              aria-labelledby="participation-patterns-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">10</span>
+
+                <div>
+                  <h3 id="participation-patterns-title">
+                    Humanity Becoming Conscious of Its Own Patterns
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Civilization gains the ability to observe itself across scales.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                Humanity already generates immense amounts of information, but that
+                information is divided between governments, companies, scientific
+                fields, institutions, cultures, platforms, communities, and personal
+                memory.
+              </p>
+
+              <p>
+                The Codex could provide connective tissue between those layers. Society
+                could begin observing how inner states become language, how language
+                shapes relationships, how relationships form institutions, how
+                institutions shape environments, and how environments influence
+                consciousness in return.
+              </p>
+
+              <p>
+                When destructive cycles become visible early enough, communities can
+                intervene before those cycles become permanent structures. When
+                beneficial patterns emerge, they can be strengthened, adapted, and
+                shared.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Collective intelligence would not require everyone to think the same
+                way. It would require humanity to learn through its differences without
+                losing sight of the larger pattern.
+              </p>
+            </article>
+
+            <article
+              class="participation-chapter"
+              id="participation-purpose"
+              aria-labelledby="participation-purpose-title">
+
+              <header class="participation-chapter-heading">
+                <span class="participation-number" aria-hidden="true">11</span>
+
+                <div>
+                  <h3 id="participation-purpose-title">
+                    A Civilization Capable of Remembering Why It Exists
+                  </h3>
+
+                  <p class="participation-chapter-subtitle">
+                    Purpose emerges through participation rather than being imposed
+                    from above.
+                  </p>
+                </div>
+              </header>
+
+              <p>
+                The deepest crisis of modern civilization may not be a lack of
+                information, intelligence, technology, or resources. It may be the
+                absence of a shared process through which meaning and responsibility
+                can be carried together.
+              </p>
+
+              <p>
+                The Codex could help humanity recognize a shared work: protecting the
+                conditions that allow life to continue, preserving memory, reducing
+                unnecessary suffering, increasing meaningful freedom, developing
+                wisdom, creating beauty, expanding knowledge, and passing a more
+                coherent world to those who follow.
+              </p>
+
+              <p>
+                The system would not assign every person the same purpose. It would
+                create conditions through which different callings, abilities,
+                cultures, and forms of knowledge could contribute to collective
+                continuity.
+              </p>
+
+              <p class="participation-chapter-emphasis">
+                Individual purpose would no longer need to disappear into the system.
+                It could become a living contribution to the whole.
+              </p>
+            </article>
+
+          </div>
+        </div>
+        </details>
+
+        <section class="participation-outcome" aria-labelledby="participation-outcome-title">
+          <p class="eyebrow">The Highest Realization</p>
+
+          <h3 id="participation-outcome-title">
+            The Codex becomes ordinary because participation becomes part of everyday life.
+          </h3>
+
+          <p>
+            At its fullest expression, people would not need to constantly announce
+            that they were using the Codex. Its processes would be present wherever
+            people observe carefully, preserve memory, make agreements visible,
+            recognize patterns, build useful systems, correct harmful outcomes, and
+            return to the next cycle with greater understanding.
+          </p>
+
+          <div class="participation-outcome-grid">
+            <div class="participation-outcome-card">
+              <strong>Observe Itself</strong>
+              <span>Society sees its conditions, patterns, and consequences.</span>
+            </div>
+
+            <div class="participation-outcome-card">
+              <strong>Remember Itself</strong>
+              <span>Witness and history remain connected across generations.</span>
+            </div>
+
+            <div class="participation-outcome-card">
+              <strong>Correct Itself</strong>
+              <span>Systems respond visibly to failure, harm, and new understanding.</span>
+            </div>
+
+            <div class="participation-outcome-card">
+              <strong>Consciously Become</strong>
+              <span>People participate directly in shaping what comes next.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="participation-final-word">
+          <p>
+            The ultimate possibility is a society that can
+            <strong>observe itself, remember itself, correct itself, and consciously
+            participate in its own becoming.</strong>
+          </p>
+
+          <div class="hero-actions participation-actions">
+            <a class="btn primary" href="./start.html#first-visit">Begin Participating</a>
+            <a class="btn" href="./ledger.html">Record a Witness</a>
+            <a class="btn" href="./theory.html">Explore the Framework</a>
+            <a class="btn" href="./scroll-of-fire-codex-of-reality-remnant-whitepaper.html">
+              Read the Whitepaper
+            </a>
+          </div>
+        </div>
+
+      </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer site directory" class="footer-directory">
+      <div class="footer-col">
+        <strong>Today</strong>
+        <a href="./living-time-sphere.html">The Sphere</a>
+        <a href="./moons.html">13 Moons</a>
+        <a href="./episodes.html">Episodes</a>
+        <a href="./ledger.html">Witness Ledger</a>
+        <a href="./hub.html">Year Map</a>
+      </div>
+      <div class="footer-col">
+        <strong>Explore</strong>
+        <a href="./theory.html">Theory</a>
+        <a href="./theory/canon.html">Canon</a>
+        <a href="./genesis-oracle.html">Genesis Oracle</a>
+        <a href="./glossary.html">Glossary</a>
+        <a href="./systems/archive.html">Systems Archive</a>
+      </div>
+      <div class="footer-col">
+        <strong>Build</strong>
+        <a href="./systems/frequencies.html">Frequency Governance</a>
+        <a href="./systems/t-7.html">T-7 Conduit</a>
+        <a href="./systems/recoder.html">Reality Recoder</a>
+        <a href="./systems/mind-renewal.html">Mind Renewal</a>
+        <a href="./lab.html">Remnant Lab</a>
+        <a href="./invoke.html">Invoke</a>
+        <a href="./systems/witness.html">Witness System</a>
+      </div>
+      <div class="footer-col">
+        <strong>Artifacts</strong>
+        <a href="./everything.html">Everything</a>
+        <a href="./shop.html">Artifact Registry</a>
+        <a href="./card-album.html">The Card Album</a>
+        <a href="./your-circle.html">Your Circle</a>
+        <a href="./companions.html#spark-stall">The Stall</a>
+        <a href="./account.html">Your Account</a>
+        <a href="./circle.html">Covenant Circle</a>
+      </div>
+      <div class="footer-col">
+        <strong>About</strong>
+        <a href="./start.html#first-visit">Start Here</a>
+        <a href="./covenant-caravan.html">Covenant Caravan</a>
+        <a href="./teach.html">Manifest</a>
+        <a href="./ethics.html">Ethics</a>
+        <a href="./app.html">Downloads</a>
+        <a href="./about-aaron.html">About Aaron</a>
+        <a href="./aiyanas-world.html">Aiyana's World</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </nav>
+    <p>© <span id="year">2026</span> Aaron Paul Laird — Scroll of Fire · Codex of Reality · Scribe of Circuits</p>
+  </footer>
+
+
+  <script defer src="assets/js/living-time-app-enhancements.js?v=20260730-1"></script>
+  <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
+  <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
+  <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
+  <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+  <script defer src="assets/js/living-trail.js?v=20261120-1"></script>
+  <script defer src="assets/js/story-layer.js?v=20261120-1"></script>
+  <script defer src="assets/js/year-thread.js?v=20261120-1"></script>
+  <!-- Guidance at the front door (Q-03): the Life Atlas record
+       layer and the shared guidance module, the same stack the
+       13 Moons page carries. Records stay on the visitor's device. -->
+  <script defer src="assets/js/life-atlas/life-atlas-schema.js?v=20260817-1"></script>
+  <script defer src="assets/js/life-atlas/life-atlas-repository.js?v=20260819-b750"></script>
+  <script defer src="assets/js/life-atlas/life-atlas-indexeddb.js?v=20260819-b750"></script>
+  <script defer src="assets/js/life-atlas/record-helpers.js?v=20261119-1"></script>
+  <script defer src="assets/js/day-notes.js?v=20261118-lw1"></script>
+  <script defer src="assets/js/presence-guidance.js?v=20261118-lw1"></script>
+  <!-- Living Look (preview): the front door's own layer — runs last,
+       after the canonical calendar, Codex Memory and the Moon's
+       tint have had their say. Presentation only; writes nothing. -->
+  <script defer src="assets/js/home-living-look.js?v=20261125-1"></script>
+  <!-- The Birthday Spark's scroll moment (Dec 5, 2026): a little
+       way down the page the Spark comes out partying at its corner
+       seat beside one line, and as the visitor keeps scrolling it
+       goes away. Once per page load. The drawing and the timing
+       live in spark-birthday-scroll.js; the figure is the party
+       page's own greeter, grown by the one hat road. -->
+  <div id="birthdaySparkMoment" class="bday-scroll" hidden>
+    <a class="bday-scroll-offer" href="./birthday.html" aria-label="Send a birthday party">
+      <span class="bday-scroll-host">
+        <span id="birthdaySparkConfetti" class="bday-scroll-confetti" aria-hidden="true"></span>
+        <span id="birthdaySparkFigure" class="bday-scroll-figure" role="img" aria-label="The Birthday Spark, wearing a party hat"></span>
+      </span>
+      <span class="bday-scroll-line">Send a birthday party</span>
+    </a>
+  </div>
+</body>
+</html>

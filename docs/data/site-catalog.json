@@ -1564,6 +1564,39 @@
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "start-here",
+      "title": "Start Here",
+      "description": "What the Codex is, and the guided road in — the newcomer's first visit, whole.",
+      "area": "living-time",
+      "category": "Practice",
+      "resourceType": "page",
+      "status": "live",
+      "path": "start.html",
+      "url": "https://codexofreality.org/start.html",
+      "related": [
+        "moons",
+        "living-time-sphere"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "living-horizon",
+      "title": "The Living Horizon",
+      "description": "The full vision of the Codex of Reality, in eleven chapters.",
+      "area": "evidence",
+      "category": "Vision",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "living-horizon.html",
+      "url": "https://codexofreality.org/living-horizon.html",
+      "related": [
+        "theory-hub"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
     }
   ]
 }

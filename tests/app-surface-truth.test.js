@@ -29,6 +29,10 @@ const apkMb = (statSync(new URL(`../${APK}`, import.meta.url)).size / 1048576)
   .toFixed(2);
 
 const index = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
+/* Front-page redesign (Dec 8, 2026), M12: the long app section
+ * left the homepage for the App page, its own room — the three
+ * tests below read the section where it now stands. */
+const appPage = readFileSync(new URL("../docs/app.html", import.meta.url), "utf8");
 const downloads = readFileSync(
   new URL("../docs/downloads.html", import.meta.url), "utf8");
 
@@ -41,8 +45,8 @@ test("the served APK's seal is the seal the Downloads page prints", () => {
     "the row's size must be the served file's true size");
 });
 
-test("the homepage names the same build the file is", () => {
-  const section = index.match(
+test("the App page names the same build the file is", () => {
+  const section = appPage.match(
     /id="living-phone-app"[\s\S]{0,4000}/);
   assert.ok(section, "the homepage carries the app section");
   assert.ok(section[0].includes("version 1.0.1"),
@@ -52,7 +56,7 @@ test("the homepage names the same build the file is", () => {
 });
 
 test("the dead claims stay dead", () => {
-  const section = index.match(
+  const section = appPage.match(
     /id="living-phone-app"[\s\S]{0,4000}/)[0];
   for (const stale of [
     "0.3.0", "coming soon", "Coming soon",
@@ -71,8 +75,8 @@ test("the dead claims stay dead", () => {
  * rebuilt Living Day, in the maker's hands, small circle first,
  * and its release gate — not this page — decides when a
  * download stands here. */
-test("the homepage offers no archived build as the current app", () => {
-  const section = index.match(
+test("the App page offers no archived build as the current app", () => {
+  const section = appPage.match(
     /id="living-phone-app"[\s\S]{0,4000}/)[0];
   assert.ok(!section.includes("Living-Phone-App.apk?raw=1"),
     "no public download of the archived build stands on the front door");
@@ -169,23 +173,29 @@ test("the theory doorway merges hold: stubs redirect and the folds stand whole",
     "Frequency Governance must stand in the Sound Observatory");
 });
 
-test("the home merges hold: start and witness-world redirect, their folds stand", () => {
+test("the home roads hold: Start Here stands as its own page again, witness-world still redirects", () => {
+  /* Front-page redesign (Dec 8, 2026), M1: the Nov 24 fold-in's
+   * form is reversed on Aaron's review — Start Here is a room off
+   * the one door again, carrying the first-visit flow whole; the
+   * front door carries only its one-line invitation (the Story
+   * road). The witness-world fold stands untouched. */
   const readDoc = (rel) =>
     readFileSync(new URL(`../docs/${rel}`, import.meta.url), "utf8");
   const start = readDoc("start.html");
-  assert.match(start, /http-equiv="refresh"/, "start.html must stay a redirect stub");
-  assert.ok(start.includes("index.html#first-visit"), "start.html must point at the first-visit fold");
+  assert.ok(!/http-equiv="refresh"/.test(start), "start.html stands as a real page again");
+  assert.ok(start.includes('id="first-visit"'), "the first-visit flow stands on Start Here");
+  assert.ok(start.includes("The 60-Second Entry"), "the 60-Second Entry stands in the flow");
+  assert.ok(start.includes('data-story-chapter="the-signpost-meadow"'),
+    "the Signpost Meadow's slot stands in the flow");
   const world = readDoc("witness-world.html");
-  assert.match(world, /http-equiv="refresh"/, "witness-world.html must stay a redirect stub");
-  assert.ok(world.includes("witness.html#witness-world"), "witness-world.html must point at the hall");
+  assert.match(world, /http-equiv="refresh"/, "witness-world.html stays a redirect stub");
+  assert.ok(world.includes("witness.html#witness-world"), "witness-world.html points at the hall");
   const index = readDoc("index.html");
-  assert.ok(index.includes('id="first-visit"'), "the first-visit flow must stand on the front door");
-  assert.ok(index.includes("The 60-Second Entry"), "the 60-Second Entry must stand in the fold");
-  assert.ok(index.includes('data-story-chapter="the-signpost-meadow"'),
-    "the Signpost Meadow's slot must stand in the fold");
+  assert.ok(!index.includes('id="first-visit"'), "the flow no longer stands on the front door");
+  assert.match(index, /<a class="front-road" href=".\/start.html">/, "the Story road invites in");
   const witness = readDoc("witness.html");
-  assert.ok(witness.includes('id="ww-canvas"'), "the hall's canvas must stand on the Witness page");
-  assert.ok(witness.includes("The Long Line"), "the hall's rooms must stand on the Witness page");
+  assert.ok(witness.includes('id="ww-canvas"'), "the hall's canvas stands on the Witness page");
+  assert.ok(witness.includes("The Long Line"), "the hall's rooms stand on the Witness page");
 });
 
 test("the Remnant fold holds: the founding paper stands whole in the white paper", () => {

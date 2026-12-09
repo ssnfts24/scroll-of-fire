@@ -54,96 +54,28 @@ const SW =
   );
 
 test(
-  "homepage exposes one unified Living Home root around canonical Sphere",
+  "the front door carries no miniature instrument — the canonical Sphere stands in its room (M10)",
   () => {
-    assert.match(
-      HTML,
-      /data-home-sphere-root[^>]*data-home-live-root|data-home-live-root[^>]*data-home-sphere-root/
-    );
-
-    assert.equal(
-      (
-        HTML.match(
-          /data-home-live-root/g
-        )
-        || []
-      ).length,
-      1
-    );
+    assert.ok(!HTML.includes("data-home-live-root"), "no home instrument root on the slim door");
+    const sphere = read("docs/living-time-sphere.html");
+    assert.match(sphere, /assets\/js\/sphere\/living-time-sphere-model\.js/, "the canonical instrument stands on the Sphere page");
+    assert.match(HTML, /<a class="front-road" href="\.\/living-time-sphere\.html\?view=today&amp;marker=today&amp;source=home">/, "the See Today road leads to it");
   }
 );
 
 test(
-  "Living Home exposes current temporal command surface",
+  "the door's temporal surface is the one live day line (M10)",
   () => {
-    assert.match(
-      HTML,
-      /class="home-temporal-console"/
-    );
-
-    assert.match(
-      HTML,
-      /id="home-live-clock"/
-    );
-
-    assert.match(
-      HTML,
-      /id="home-live-pattern"/
-    );
-
-    assert.match(
-      HTML,
-      /id="home-live-gate"/
-    );
-
-    assert.match(
-      HTML,
-      /id="home-live-lunar"/
-    );
-
-    assert.match(
-      HTML,
-      /id="home-live-boundary"/
-    );
+    assert.match(HTML, /data-ambient-coordinate/, "the day line reads live from the calendar");
+    assert.ok(!HTML.includes("home-temporal-console"), "no temporal console on the door");
   }
 );
 
 test(
-  "homepage exposes projection dock without duplicating temporal authority",
+  "no projection dock on the door — one temporal authority, in its room (M10)",
   () => {
-    assert.match(
-      HTML,
-      /class="home-projection-dock"/
-    );
-
-    for (
-      const label
-      of [
-        "Calendar",
-        "Sphere",
-        "Timeline",
-        "Atlas",
-        "Ledger",
-        "Network"
-      ]
-    ) {
-      assert.match(
-        HTML,
-        new RegExp(
-          `>${label}<`
-        )
-      );
-    }
-
-    assert.match(
-      JS,
-      /LivingTimeSphereLiveData/
-    );
-
-    assert.doesNotMatch(
-      JS,
-      /dayOfPatternYear\s*=\s*/
-    );
+    assert.ok(!HTML.includes("home-projection-dock"), "no projection dock on the slim door");
+    assert.match(HTML, /data-ambient-pattern/, "the day line is the door's only temporal telling");
   }
 );
 
@@ -223,27 +155,10 @@ test(
 );
 
 test(
-  "Living Home assets load after core homepage styles and sphere controller",
+  "the home instrument's assets no longer load at the door (M10)",
   () => {
-    assert.ok(
-      HTML.indexOf(
-        "assets/css/home.css"
-      )
-      <
-      HTML.indexOf(
-        "assets/css/home-living-interface.css"
-      )
-    );
-
-    assert.ok(
-      HTML.indexOf(
-        "assets/js/home-observatory-instrument.js"
-      )
-      <
-      HTML.indexOf(
-        "assets/js/home-living-interface.js"
-      )
-    );
+    assert.ok(!HTML.includes("home-observatory-instrument.js"), "the observatory engine does not load on the slim door");
+    assert.ok(!HTML.includes("home-living-interface.css"), "the observatory sheet does not load on the slim door");
   }
 );
 

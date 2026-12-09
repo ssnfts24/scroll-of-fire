@@ -39,7 +39,6 @@ const EXCLUDED = [
   "birthday.html",
   // Page programme (Nov 24, 2026): start.html and witness-world.html
   // folded into the front door and the Witness page; redirect stubs.
-  "start.html",
   "witness-world.html",
   // Page programme (Nov 24, 2026): the Remnant Whitepaper folded into
   // the Codex White Paper as Part II; a redirect stub now.
@@ -61,8 +60,7 @@ test("the exclusion list is exactly the protected + utility pages", () => {
     "caravan.html",
     "aiyana-dashboard.html",
     "birthday.html",
-    "start.html",
-    "witness-world.html",
+      "witness-world.html",
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html"
   ]);
   for (const name of EXCLUDED) {

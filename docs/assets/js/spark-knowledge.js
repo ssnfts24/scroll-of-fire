@@ -347,6 +347,12 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
+   "path": "living-horizon.html",
+   "name": "The Living Horizon — the Full Vision · Codex of Reality",
+   "about": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion,…",
+   "domain": "Research"
+  },
+  {
    "path": "living-time-sphere.html",
    "name": "the Sphere",
    "about": "The whole year turning in one instrument, every day real, with the Hearth at its centre.",
@@ -564,6 +570,12 @@ window.SparkKnowledge = {
    "name": "House Rules for Hosted Shops · Codex of Reality",
    "about": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the sel…",
    "domain": "Products"
+  },
+  {
+   "path": "start.html",
+   "name": "Start Here — the Story and the Guided Road In · Codex of Reality",
+   "about": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion,…",
+   "domain": "Observatory"
   },
   {
    "path": "systems/archive.html",
