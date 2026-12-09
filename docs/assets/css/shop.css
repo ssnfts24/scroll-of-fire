@@ -730,6 +730,12 @@
   letter-spacing:.02em;
 }
 
+.catalogue-line{
+  margin:0 0 .6rem;
+  font-size:.85rem;
+  opacity:.85;
+}
+
 .catalogue-list{
   list-style:none;
   margin:0 0 .6rem;
