@@ -935,7 +935,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "0846e48f03b5a5c58adf36d6563f4c20aa63a1f9028d67cd7a8db4cf2df561fa",
+      "sha256": "ba6004437ec4b84fb903d3d7b6bfb3a6351558f7cdbbfdf7adc927d4eb731e98",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
