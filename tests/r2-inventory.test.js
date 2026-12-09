@@ -15,12 +15,18 @@ const VOCAB = new Set(registry.statusVocabulary);
 const sha = f => crypto.createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex");
 
 // Seals at landing (foundation F6 — SEALS-AT-LANDING-PLAN.md): the committed seals
-// describe the tree at the last landing — the "seal commit", the newest commit that
-// touched the registry. Files changed since then are this branch's work and are
-// pending re-seal: their seal entries are checked for internal consistency, not
-// against disk. Files the branch did NOT touch stay fully disk-checked, and
-// protected files (frozen archive, ledger, public Scroll copy) are disk-checked
-// always — no branch may move them behind a pending re-seal.
+// describe the tree at the newest seal commit — the newest commit that touched
+// the registry. Two lawful states: main's landing seal, carried untouched during
+// development (files changed since it are this branch's work, pending re-seal:
+// their seal entries are checked for internal consistency, not against disk), or
+// a fresh pre-seal the one-push landing driver made on the branch's final shape
+// (nothing changed since it, so every entry below is disk-checked at full
+// strength — the pre-seal's freshness is proven, not trusted). Files the branch
+// did NOT touch stay fully disk-checked, and protected files (frozen archive,
+// ledger, public Scroll copy) are disk-checked always — no branch may move them
+// behind a pending re-seal. A branch-carried seal gone stale is failed by the
+// branch seal check (scripts/build-r2-inventory.mjs --check=branch), which owns
+// the recomputation this file does not repeat.
 const PROTECTED_PATH = /^(archive\/|Full_Scroll_Unsealed$|7_Ledger_and_Documentation\/|docs\/scroll\/archive\/)/;
 const SEAL_OUTPUTS = ["CODEX_R2_RESOURCE_REGISTRY.json", "CODEX_R2_APPROVED_PUBLIC_MANIFEST.json", "CODEX_R2_MASTER_INVENTORY.md", "CODEX_R2_DUPLICATE_MAP.md", "CODEX_R2_PUBLICATION_REVIEW.md", "CODEX_R2_DEPENDENCY_MAP.md", "CODEX_R2_KNOWN_DEFECTS.md", "scripture-preliminary-scan.json", "document-extracts.json"];
 let sealCommit = null;
@@ -131,14 +137,16 @@ test("approved-public manifest contains only approved, hashed, deployed files", 
   for (const d of approved.needsDecision) assert.ok(!approvedPaths.has(d.path), d.path);
 });
 
-test("committed seals are main's landing seal, untouched by this branch", () => {
+test("committed seals are a lawful seal for this branch, untouched since the seal commit", () => {
   assert.equal(registry.integrityProof.allMatch, true);
   if (!sealCommit) return; // no git history in this checkout: nothing further can be proven here
-  // The seal commit must be an ancestor of HEAD: the seals on any branch are
-  // main's seals, carried — never a branch's own regeneration.
+  // The seal commit must be an ancestor of HEAD, and no seal output may have
+  // changed after it: the seals are either main's landing seal, carried, or
+  // the landing driver's pre-seal, committed last on the branch's final shape
+  // (SEALS-AT-LANDING-PLAN.md). Anything else is a hand-moved seal.
   execFileSync("git", ["merge-base", "--is-ancestor", sealCommit, "HEAD"], { cwd: root });
   for (const name of SEAL_OUTPUTS) {
-    assert.ok(!changedSinceSeal.has("site-audit/r2/" + name), `${name} changed since the landing seal — branches do not carry seals (SEALS-AT-LANDING-PLAN.md)`);
+    assert.ok(!changedSinceSeal.has("site-audit/r2/" + name), `${name} changed since the newest seal commit — seal files move only in a landing seal or the driver's pre-seal (SEALS-AT-LANDING-PLAN.md)`);
   }
 });
 
