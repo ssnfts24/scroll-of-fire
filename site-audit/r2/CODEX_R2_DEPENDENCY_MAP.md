@@ -111,12 +111,12 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 206 |
-| `docs/assets/css/spark-companion.css` | 204 |
-| `docs/assets/css/living-ui.css` | 169 |
+| `docs/assets/css/site-mobile.css` | 204 |
+| `docs/assets/css/spark-companion.css` | 202 |
+| `docs/assets/css/living-ui.css` | 167 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/animations.css` | 101 |
-| `docs/assets/css/spark-agent-seat.css` | 92 |
+| `docs/assets/css/animations.css` | 99 |
+| `docs/assets/css/spark-agent-seat.css` | 90 |
 | `docs/assets/css/codex.css` | 77 |
 | `docs/assets/css/navigation.css` | 64 |
 | `docs/assets/css/social-bridge.css` | 58 |
@@ -126,18 +126,18 @@
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 208 |
-| `docs/assets/js/spark-presence.js` | 202 |
-| `docs/assets/js/site.js` | 182 |
-| `docs/assets/js/living-ui.js` | 169 |
+| `docs/assets/js/spark-companion.js` | 206 |
+| `docs/assets/js/spark-presence.js` | 200 |
+| `docs/assets/js/site.js` | 180 |
+| `docs/assets/js/living-ui.js` | 167 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/motion.js` | 100 |
-| `docs/assets/js/spark-relations.js` | 97 |
-| `docs/assets/js/spark-agent-seat.js` | 92 |
+| `docs/assets/js/motion.js` | 98 |
+| `docs/assets/js/spark-relations.js` | 95 |
+| `docs/assets/js/spark-agent-seat.js` | 90 |
 | `docs/assets/js/spark-3d.js` | 71 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 65 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 65 |
-| `docs/assets/js/calendar/pattern-calendar-format.js` | 65 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 63 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 63 |
+| `docs/assets/js/calendar/pattern-calendar-format.js` | 63 |
 
 ## Protected systems (do not modify)
 
