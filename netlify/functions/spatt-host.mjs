@@ -31,9 +31,16 @@
  * publish key is the credential, and the door is open to any
  * origin carrying it. The keeper actions answer only to the
  * house key regardless of origin.
+ *
+ * The own-name roads (Dec 9, 2026): the keeper writes their
+ * shop's own domain name down (name-set), the gate checks
+ * its pointing (name-check, by the resolver below), and
+ * the keeper reads their Month's Telling (telling) — all
+ * under the shop's own publish key, like every road here.
  */
 
 import { getStore } from "@netlify/blobs";
+import { resolveCname, resolve4 } from "node:dns/promises";
 import { handleSpatt } from "./lib/spatt-host-core.mjs";
 import { MAILER_SECRET_HEADER, SUGGESTION_PURPOSE } from "./lib/accounts-mailer-core.mjs";
 
@@ -81,6 +88,19 @@ async function deliverSuggestion({ email, shop, text }) {
   } catch { return { ok: false, reason: "mailer-unreachable" }; }
 }
 
+/* The pointing check's resolver (Dec 9, 2026): the
+ * platform's own DNS, handed to the core, which holds no
+ * network of its own. A name the resolver cannot answer
+ * reads as an empty answer — the core's check never
+ * guesses a name true. */
+async function resolveName(name, type) {
+  try {
+    if (type === "CNAME") return await resolveCname(name);
+    if (type === "A") return await resolve4(name);
+  } catch { return []; }
+  return [];
+}
+
 export default async function handler(req) {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "GET" && req.method !== "POST") return json(405, { ok: false, error: "method not allowed" });
@@ -107,7 +127,7 @@ export default async function handler(req) {
   }
 
   try {
-    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString(), deliverSuggestion });
+    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString(), deliverSuggestion, resolveName });
     return json(out.status, out.json);
   } catch (err) {
     return json(500, { ok: false, error: "the gate stumbled; nothing was changed" });

@@ -118,6 +118,28 @@
   to = "/.netlify/functions/spatt-serve"
   status = 200
 
+# The Longer Table (Dec 9, 2026): the shop's own pages —
+# its story, its gallery, its market days — stand at
+# their own paths under the shop's address, by way of
+# the same function; the name and the page kind are read
+# from the address itself, as the preview road reads its
+# piece. A kind the shop's record does not hold answers
+# the function's plain not-found.
+[[redirects]]
+  from = "/spatt/:name/story"
+  to = "/.netlify/functions/spatt-serve"
+  status = 200
+
+[[redirects]]
+  from = "/spatt/:name/gallery"
+  to = "/.netlify/functions/spatt-serve"
+  status = 200
+
+[[redirects]]
+  from = "/spatt/:name/days"
+  to = "/.netlify/functions/spatt-serve"
+  status = 200
+
 [[redirects]]
   from = "/spatt/:name"
   to = "/.netlify/functions/spatt-serve?name=:name"
