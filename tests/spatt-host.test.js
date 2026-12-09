@@ -269,10 +269,15 @@ test("the site pages stand: directory, rules confirmed, keeper readout", () => {
   assert.match(dir, /Hosted Shops/);
   assert.match(dir, /spatt-host\?action=directory/);
   const rules = read("docs/spatt/rules.html");
-  assert.match(rules, /Rules version: 1, Dec 8, 2026/);
+  assert.match(rules, /Rules version: 2, Dec 8, 2026/);
   assert.doesNotMatch(rules, /class="draft"/);
   assert.match(rules, /Your own ground/);
-  assert.match(rules, /founding circle first/);
+  /* Re-pinned under Aaron's Dec 8, 2026 ruling ("Whoever has
+     the app paid for it"): the founding staging is out of the
+     rules, and the page now says so plainly. */
+  assert.match(rules, /Whoever holds the SPATT app may stand here/);
+  assert.match(rules, /whoever has the app paid for it/);
+  assert.doesNotMatch(rules, /founding circle/);
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /X-Spatt-House-Key/);
   assert.match(keeper, /founding-add/);
