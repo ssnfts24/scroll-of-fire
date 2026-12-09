@@ -455,7 +455,7 @@
     },
     {
       "path": "docs/assets/css/shop.css",
-      "sha256": "2d6fcd21b4e32292b6ec1096393b3c3bc68b226aeffffdde75f18dbeedbe4aea",
+      "sha256": "391dd24e6900264cdeddb9537d34e41b53ffe442a61a1102adbe8e7371cba68c",
       "publicUrl": "https://codexofreality.org/assets/css/shop.css",
       "status": "operational"
     },
@@ -521,7 +521,7 @@
     },
     {
       "path": "docs/assets/css/spark-goods.css",
-      "sha256": "f6599147a99a288b54de4ef44a71d7aec4f4d732b64c1b08bee277d4162f59d1",
+      "sha256": "7de8bf3c059d4487fcb677571be39e65a71261ad11e7fe221f5acb809e8c4a96",
       "publicUrl": "https://codexofreality.org/assets/css/spark-goods.css",
       "status": "operational"
     },
@@ -941,7 +941,7 @@
     },
     {
       "path": "docs/assets/data/spark-goods.json",
-      "sha256": "4c5b75fd5f47aea288fcbc30504bc2f2b12c22a99470f2a6bac9aaf7ad85e623",
+      "sha256": "b0285a38edb1349845372139b58b6bc12cb359a11e6973be2969c3a3296d0c6f",
       "publicUrl": "https://codexofreality.org/assets/data/spark-goods.json",
       "status": "operational"
     },
@@ -3701,7 +3701,7 @@
     },
     {
       "path": "docs/assets/js/display-sparks-rooms.js",
-      "sha256": "e2d117eda5710648203f265723fd9c26b1512f325e0803ef8826f735954b31a2",
+      "sha256": "8d95f113fd538f92c0f9ea3f532f05c0421a8a9d7f03ec36ffe28c7b66e40799",
       "publicUrl": "https://codexofreality.org/assets/js/display-sparks-rooms.js",
       "status": "operational"
     },
@@ -4511,7 +4511,7 @@
     },
     {
       "path": "docs/assets/js/shop-ember.js",
-      "sha256": "74752170855b7df2bdf2796bad132a89c465f94723d4ef9a4138f6c55b28ebd2",
+      "sha256": "5809cbe799857dbf606639696efe4782dab93f5a5dd336f626ec95257e589b0b",
       "publicUrl": "https://codexofreality.org/assets/js/shop-ember.js",
       "status": "operational"
     },
@@ -4523,7 +4523,7 @@
     },
     {
       "path": "docs/assets/js/shop-spark-preview.js",
-      "sha256": "ef6cecfd474f5f3cf338129ad6799383d5dd9406582ede01a93ceb5b81921926",
+      "sha256": "0ad4d9915113781632d25d52092b72372c8c2a1c4f49f6105c7b16d9a29b7d61",
       "publicUrl": "https://codexofreality.org/assets/js/shop-spark-preview.js",
       "status": "operational"
     },
@@ -4709,7 +4709,7 @@
     },
     {
       "path": "docs/assets/js/spark-goods.js",
-      "sha256": "3a5222bcbdcbfb86016e2e2be3a18a68c19844be8d65a804519b57dd20386491",
+      "sha256": "0b268cc504734c89d5d1bef06b68c124256714a479055129a7d7bd33078bed59",
       "publicUrl": "https://codexofreality.org/assets/js/spark-goods.js",
       "status": "operational"
     },
@@ -4799,7 +4799,7 @@
     },
     {
       "path": "docs/assets/js/spark-stall-checkout.js",
-      "sha256": "16b0aea2417cfca49ef06cdf2a020e0c4b10643dd9ef34d04a028bc98a8a78d4",
+      "sha256": "0edad996048b9c439d530ece317d79c45312ae79fde5a6d90f8f5c192835912e",
       "publicUrl": "https://codexofreality.org/assets/js/spark-stall-checkout.js",
       "status": "operational"
     },
@@ -6653,13 +6653,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "2b57547cfaf5b7f0a84f65a2168e15448c920a33762dfe945b0941c7acb8b45c",
+      "sha256": "fafd699cb453581a201a82ea9e8a8aaf63355a58498ab848639d59c3be6c5048",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "16e057743b413c640d4c44ade442a300c221c110bb6db2b8d8c7388ad86919e6",
+      "sha256": "34970e7b280b84c743a594c53072ee099d1488098f111791188892a0a9242f69",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -6749,7 +6749,7 @@
     },
     {
       "path": "docs/companions.html",
-      "sha256": "c311684f81bd741115c8d1f72d0f5a15f539680daddf26aa21783ca1234fb7fd",
+      "sha256": "9c283d51fc7db5fe2ed987260ba52bf812bbd92eea3c9fd1245e6de6bc1aeebb",
       "publicUrl": "https://codexofreality.org/companions.html",
       "status": "operational"
     },
@@ -13415,7 +13415,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "077edd3147ee6aff685a67a432a200cf8e328cab84f6f0b17fe7653d0ca03e75",
+      "sha256": "8d699b04ebda9ad7de125dbeea47d2b1c272a6d36aa80d19789a4fa1ce2cfd44",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },

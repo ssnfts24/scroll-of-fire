@@ -389,19 +389,129 @@
     }
   }
 
+  /* ---- the Ember discount table (Dec 8, 2026, the remodel) ----
+   * The browser mirror of netlify/functions/lib/stall-discount-
+   * core.mjs, and the two must move together: one parity (each
+   * Ember takes 10 cents off), and a floor per digital price —
+   * the largest price ending in .99 at or under 30% of list,
+   * never under $0.99. Aaron's anchor falls out of the rule:
+   * a $7 good floors at $1.99. Ember is a discount, never a
+   * price; no line anywhere offers a good for Embers alone.
+   * These helpers only print what the till will do — the
+   * discount itself settles server-side, against the account's
+   * stored record, when the keeper buys. */
+  var CENTS_PER_EMBER = 10;
+  function digitalFloorCents(priceCents) {
+    priceCents = Math.floor(Number(priceCents) || 0);
+    if (priceCents <= 99) return priceCents;
+    var cap = Math.floor(priceCents * 0.30);
+    if (cap < 99) return 99;
+    return Math.floor((cap - 99) / 100) * 100 + 99;
+  }
+  function embersToFloor(priceCents) {
+    priceCents = Math.floor(Number(priceCents) || 0);
+    var due = digitalFloorCents(priceCents);
+    if (due >= priceCents) return 0;
+    return Math.floor((priceCents - due) / CENTS_PER_EMBER);
+  }
+  function stallQuote(balance, priceCents) {
+    balance = Math.floor(Number(balance) || 0);
+    priceCents = Math.floor(Number(priceCents) || 0);
+    if (balance <= 0 || priceCents <= 0) {
+      return { embers: 0, discountCents: 0, dueCents: priceCents };
+    }
+    var toFloor = embersToFloor(priceCents);
+    if (toFloor < 1) return { embers: 0, discountCents: 0, dueCents: priceCents };
+    if (balance >= toFloor) {
+      var floor = digitalFloorCents(priceCents);
+      return { embers: toFloor, discountCents: priceCents - floor, dueCents: floor };
+    }
+    return {
+      embers: balance,
+      discountCents: balance * CENTS_PER_EMBER,
+      dueCents: priceCents - balance * CENTS_PER_EMBER
+    };
+  }
+  function moneyCents(cents) { return "$" + (cents / 100).toFixed(2); }
+
+  /* The keeper's purse as this device reads it — the Whole
+   * Record engine's own mirror door, the shop purse's read
+   * (shop-ember.js): a damaged seal reads as no purse, never
+   * as a number. Read at render and refreshed by the till
+   * when the mirror moves; the account's stored record is
+   * the balance the till itself settles against. */
+  var purseBalance = null;
+  function readPurseBalance() {
+    try {
+      var Whole = window.SparkWholeRecord;
+      var Core = window.SparkCompanion;
+      if (Whole && Core && typeof Whole.refreshEmberMirror === "function") {
+        var out = Whole.refreshEmberMirror(window.localStorage, Core);
+        if (out && out.refused) return null;
+        if (out && typeof out.balance === "number") return out.balance;
+      }
+      var raw = window.localStorage.getItem("sof.spark.embers.v1");
+      if (raw) {
+        var mirror = JSON.parse(raw);
+        if (mirror && typeof mirror.balance === "number") return mirror.balance;
+      }
+    } catch (e) { /* the purse lives in the record, nowhere else */ }
+    return null;
+  }
+  /* The tile's purse line, in the remodel's shape: the price
+   * after discount first, the Ember cost named. A purse that
+   * reaches the floor names the floor; a smaller purse names
+   * itself. No purse, or a purse that cannot touch the good,
+   * prints nothing. */
+  function tileEmberLine(it) {
+    if (!it || typeof it.price !== "number" || !(it.price > 0)) return "";
+    if (purseBalance == null || purseBalance <= 0) return "";
+    var priceCents = Math.round(it.price * 100);
+    var q = stallQuote(purseBalance, priceCents);
+    if (!q.embers) return "";
+    if (q.embers >= embersToFloor(priceCents)) {
+      return "With Embers: " + moneyCents(q.dueCents) + " (" + q.embers + " Embers)";
+    }
+    return "With your " + q.embers + " Embers: " + moneyCents(q.dueCents);
+  }
+  function refreshEmberLines() {
+    purseBalance = readPurseBalance();
+    if (!listEl) return;
+    listEl.querySelectorAll("[data-tile]").forEach(function (tile) {
+      var it = itemsById[tile.getAttribute("data-tile")];
+      var line = it ? tileEmberLine(it) : "";
+      var span = tile.querySelector(".stall-tile-embers");
+      if (line && !span) {
+        span = document.createElement("span");
+        span.className = "stall-tile-embers";
+        var price = tile.querySelector(".stall-tile-price");
+        if (price && price.nextSibling) {
+          price.parentNode.insertBefore(span, price.nextSibling);
+        } else if (price) {
+          price.parentNode.appendChild(span);
+        } else {
+          tile.appendChild(span);
+        }
+      }
+      if (span) {
+        if (line) { span.textContent = line; span.hidden = false; }
+        else span.hidden = true;
+      }
+    });
+  }
+
   /* ---- prices and stamps, as the catalogue carries them ---- */
   function priceLine(it) {
     if (it.rarity && it.rarity.type === "earned-only") return "Earned, never sold — no price, ever.";
     var p = it.band + " · $" + it.price + " catalogue";
-    if (it.embers) p += " · or " + it.embers + " Embers";
-    else p += " · no Embers price";
+    var priceCents = Math.round(it.price * 100);
+    var floor = digitalFloorCents(priceCents);
+    if (floor < priceCents) p += " · with Embers, as low as " + moneyCents(floor);
     return p;
   }
   function tilePrice(it) {
     if (it.rarity && it.rarity.type === "earned-only") return "Earned, never sold";
-    var p = it.band + " · $" + it.price;
-    if (it.embers) p += " · " + it.embers + " Embers";
-    return p;
+    return it.band + " · $" + it.price;
   }
   function tileStamp(it) {
     var r = it.rarity || {};
@@ -578,6 +688,7 @@
     itemsById = {};
     data.items.forEach(function (it) { itemsById[it.id] = it; });
     keeper = readKeeper();
+    purseBalance = readPurseBalance();
 
     /* The stage opens on the record's truth (Dec 5, 2026):
      * a keeper's stage shows what their Spark actually
@@ -624,6 +735,7 @@
           '<span class="stall-tile-art">' + figureSVG([it], keeper ? it.name + ", shown on " + keeper.name : it.name + ", shown on a sample Spark", it) + "</span>" +
           '<span class="stall-tile-name">' + it.name + "</span>" +
           '<span class="stall-tile-price">' + tilePrice(it) + "</span>" +
+          (tileEmberLine(it) ? '<span class="stall-tile-embers">' + tileEmberLine(it) + "</span>" : "") +
           (it.does ? '<span class="stall-tile-does">' + it.does + "</span>" : "") +
           (stamp ? '<span class="stall-tile-stamp">' + stamp + "</span>" : "") +
           (it.category === "game" ? '<span class="stall-tile-game">SPARK!</span>' : "") +
@@ -680,7 +792,17 @@
     itemsByIds: function (ids) {
       return (ids || []).map(function (id) { return itemsById[id]; })
         .filter(Boolean);
-    }
+    },
+    /* The Ember discount table, shared with the shop's
+     * preview (Dec 8, 2026): the floor a good's price
+     * falls to, so every surface quotes the one table
+     * the till settles. */
+    digitalFloorCents: digitalFloorCents,
+    embersToFloor: embersToFloor,
+    /* The till calls this when the purse mirror moves,
+     * so the tiles' "With Embers" lines answer the
+     * purse that stands now. */
+    refreshEmberLines: refreshEmberLines
   };
 
   /* ---- the stall's own boot: only where the stall stands ---- */

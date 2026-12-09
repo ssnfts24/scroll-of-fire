@@ -17,6 +17,16 @@
  * disagree, the order is refused by name below: the
  * catalogue is the truth, Stripe's echo must match it.
  *
+ * THE EMBER DISCOUNT SEAT (Dec 8, 2026, the remodel):
+ * a basket whose Ember discount was settled against
+ * the keeper's account record before the session
+ * opened (lib/stall-discount-core.mjs composes it;
+ * the function drives it) opens with the reduced
+ * amounts, the discount carried in metadata. The
+ * resolver checks a paid total against the discounted
+ * sum, every line re-derived from the catalogue and
+ * the discount table — never trusted from metadata.
+ *
  * THE TILL STAYS DARK UNTIL AARON CONNECTS STRIPE.
  * This code holds no key: it reads STRIPE_SECRET_KEY
  * and STRIPE_WEBHOOK_SECRET from the environment,
@@ -50,6 +60,7 @@ import {
   NOT_CONNECTED_WORDS, PREVIEW_WORDS, STRIPE_ENV, deployContext,
   verifyWebhook,
 } from "./stripe-core.mjs";
+import { validateDiscountLine } from "./stall-discount-core.mjs";
 
 export { NOT_CONNECTED_WORDS, PREVIEW_WORDS, verifyWebhook };
 
@@ -111,6 +122,23 @@ function refusalFor(item) {
   return null;
 }
 
+/** The basket's catalogue rows, in basket order, or
+ *  the first refusal the catalogue names. The Ember
+ *  composition (stall.mjs, over stall-discount-core)
+ *  plans against these rows, so the discount is
+ *  quoted from the same rows the session charges. */
+export function sellableRows(catalogue, ids) {
+  const rows = [];
+  for (const id of Array.isArray(ids) ? ids : []) {
+    const row = catalogueItem(catalogue, id);
+    const refusal = refusalFor(row);
+    if (refusal) return { ok: false, reason: refusal };
+    rows.push(row);
+  }
+  if (!rows.length) return { ok: false, reason: "item-unknown" };
+  return { ok: true, rows };
+}
+
 const REFUSAL_WORDS = {
   "item-unknown":
     "That good is not in the catalogue, so it cannot be bought here.",
@@ -138,7 +166,7 @@ function refuseItem(reason) {
  * is not a plain id string is dropped; an empty list
  * is refused by the caller as an unknown good.
  */
-function resolveItemIds({ item, items }) {
+export function resolveItemIds({ item, items }) {
   const raw = Array.isArray(items) && items.length
     ? items : (item != null ? [item] : []);
   const seen = new Set();
@@ -187,6 +215,56 @@ function itemIdsFromMetadata(md) {
   return typeof md.item === "string" && md.item ? [md.item] : [];
 }
 
+/* The Ember discount's seat in the metadata (Dec 8,
+ * 2026, the remodel): when a basket's discount was
+ * settled against the keeper's record before the
+ * session opened, each discounted good rides as one
+ * entry "id:dueCents:embers" — what the keeper
+ * actually pays for it, and the Embers that stand
+ * spent for it — chunked under the same cap law as
+ * the item list, under metadata[ember], [ember2], …,
+ * with the claim's tag at metadata[emberTag]. The
+ * resolver below re-derives every entry from the
+ * catalogue and the discount table alone; the
+ * metadata is a claim to be checked, never a truth
+ * to be trusted. */
+function chunkStrings(entries) {
+  const chunks = [];
+  let cur = "";
+  for (const entry of entries) {
+    const next = cur ? cur + "," + entry : entry;
+    if (next.length > METADATA_CHUNK && cur) {
+      chunks.push(cur);
+      cur = entry;
+    } else {
+      cur = next;
+    }
+  }
+  if (cur) chunks.push(cur);
+  return chunks;
+}
+
+function emberLinesFromMetadata(md) {
+  const chunks = [];
+  if (typeof md.ember === "string" && md.ember) chunks.push(md.ember);
+  for (let i = 2; typeof md["ember" + i] === "string" && md["ember" + i]; i++) {
+    chunks.push(md["ember" + i]);
+  }
+  const lines = new Map();
+  if (!chunks.length) return lines;
+  for (const entry of chunks.join(",").split(",").filter(Boolean)) {
+    const parts = entry.split(":");
+    if (parts.length !== 3) continue;
+    const dueCents = Number(parts[1]);
+    const embers = Number(parts[2]);
+    if (!parts[0] || !Number.isInteger(dueCents) || !Number.isInteger(embers)) {
+      continue;
+    }
+    lines.set(parts[0], { dueCents, embers });
+  }
+  return lines;
+}
+
 /**
  * The exact form a stall Checkout Session is created
  * with — a pure function of the catalogue rows, so a
@@ -212,6 +290,7 @@ function itemIdsFromMetadata(md) {
  */
 export function buildSessionForm({
   catalogue, item, items, passport, account, successUrl, cancelUrl,
+  discount,
 }) {
   const ids = resolveItemIds({ item, items });
   if (!ids.length) return refuseItem("item-unknown");
@@ -222,16 +301,36 @@ export function buildSessionForm({
     if (refusal) return refuseItem(refusal);
     rows.push(row);
   }
+  /* The Ember discount seat (Dec 8, 2026): a plan
+   * composed and settled before the session (the
+   * composition lives in stall-discount-core, driven
+   * by the function). A plan line is honored only
+   * when the discount table itself validates it
+   * against the catalogue row — a line the table
+   * would never quote is dropped here and the good
+   * charges its full price, so this form can never
+   * carry a discount deeper than the law. */
+  const planById = new Map();
+  if (discount && Array.isArray(discount.plan)) {
+    for (const line of discount.plan) {
+      if (!line || typeof line.id !== "string") continue;
+      const row = rows.find((r) => r.id === line.id);
+      if (row && validateDiscountLine(Math.round(row.price * 100), line)) {
+        planById.set(line.id, line);
+      }
+    }
+  }
   const form = new URLSearchParams();
   form.set("mode", "payment");
   form.set("allowed_payment_method_types[0]", "card");
   form.set("allowed_payment_method_types[1]", "cashapp");
   form.set("managed_payments[enabled]", "false");
   rows.forEach((row, i) => {
+    const line = planById.get(row.id);
     form.set(`line_items[${i}][price_data][currency]`, "usd");
     form.set(`line_items[${i}][price_data][product_data][name]`, row.name);
     form.set(`line_items[${i}][price_data][unit_amount]`,
-      String(Math.round(row.price * 100)));
+      String(line ? line.dueCents : Math.round(row.price * 100)));
     form.set(`line_items[${i}][quantity]`, "1");
   });
   form.set("success_url", successUrl);
@@ -240,6 +339,19 @@ export function buildSessionForm({
   if (rows.length > 1) {
     chunkItemIds(rows.map((row) => row.id)).forEach((chunk, i) => {
       form.set(i === 0 ? "metadata[items]" : `metadata[items${i + 1}]`, chunk);
+    });
+  }
+  if (planById.size
+      && discount && typeof discount.emberTag === "string"
+      && /^[a-z0-9]{4,12}$/.test(discount.emberTag)) {
+    form.set("metadata[emberTag]", discount.emberTag);
+    const entries = rows.filter((row) => planById.has(row.id))
+      .map((row) => {
+        const line = planById.get(row.id);
+        return `${row.id}:${line.dueCents}:${line.embers}`;
+      });
+    chunkStrings(entries).forEach((chunk, i) => {
+      form.set(i === 0 ? "metadata[ember]" : `metadata[ember${i + 1}]`, chunk);
     });
   }
   if (typeof passport === "string" && /^SPK1-[A-Z0-9-]{4,64}$/.test(passport)) {
@@ -269,7 +381,7 @@ export function buildSessionForm({
  */
 export async function createStallCheckout({
   env, transport, catalogue, item, items, passport, account,
-  successUrl, cancelUrl, siteOrigin,
+  successUrl, cancelUrl, siteOrigin, discount,
 }) {
   const config = stallConfig(env, catalogue);
   if (config.preview) {
@@ -278,6 +390,7 @@ export async function createStallCheckout({
   if (!config.connected) return refuse("stripe-not-connected");
   const built = buildSessionForm({
     catalogue, item, items, passport, account, successUrl, cancelUrl,
+    discount,
   });
   if (!built.ok) return built;
   const origin = siteOrigin || "https://codexofreality.org";
@@ -351,8 +464,29 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
     if (refusalFor(row)) return { ok: false, reason: "order-shape-incomplete" };
     rows.push(row);
   }
-  const totalCents = rows.reduce(
-    (sum, row) => sum + Math.round(row.price * 100), 0);
+  /* The Ember teaching (Dec 8, 2026): a session that
+   * carries Ember lines is checked against the
+   * DISCOUNTED total — each line re-derived from the
+   * catalogue and the discount table alone. A line
+   * naming a good outside the basket, or a due the
+   * table would never quote (below the floor, or a
+   * partial that is not price minus Embers at
+   * parity), refuses the order in the same named
+   * family as any other wrong total: a forged deeper
+   * discount records nothing. */
+  const emberLines = emberLinesFromMetadata(md);
+  let emberTotal = 0;
+  for (const [id, line] of emberLines) {
+    const row = rows.find((r) => r.id === id);
+    if (!row || !validateDiscountLine(Math.round(row.price * 100), line)) {
+      return { ok: false, reason: "order-amount-mismatch" };
+    }
+    emberTotal += line.embers;
+  }
+  const totalCents = rows.reduce((sum, row) => {
+    const line = emberLines.get(row.id);
+    return sum + (line ? line.dueCents : Math.round(row.price * 100));
+  }, 0);
   if (session.currency !== "usd" || session.amount_total !== totalCents) {
     return { ok: false, reason: "order-amount-mismatch" };
   }
@@ -364,7 +498,17 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
     order: {
       item: rows[0].id,
       name: rows[0].name,
-      items: rows.map((row) => ({ id: row.id, name: row.name })),
+      items: rows.map((row) => {
+        const line = emberLines.get(row.id);
+        if (!line) return { id: row.id, name: row.name };
+        const priceCents = Math.round(row.price * 100);
+        return {
+          id: row.id, name: row.name,
+          embers: line.embers,
+          discountCents: priceCents - line.dueCents,
+          dueCents: line.dueCents,
+        };
+      }),
       passport: typeof md.passport === "string" ? md.passport : "",
       accountId: typeof md.account === "string" ? md.account : "",
       how: "stripe-checkout",
@@ -373,6 +517,10 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
       sessionId: session.id || "",
       amountTotalCents: session.amount_total,
       currency: session.currency,
+      ...(emberLines.size ? {
+        emberTag: typeof md.emberTag === "string" ? md.emberTag : "",
+        emberTotal,
+      } : {}),
     },
   };
 }

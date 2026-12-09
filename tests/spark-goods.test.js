@@ -50,17 +50,26 @@ test("every item is a real catalogue entry", () => {
   }
 });
 
-test("band prices are the set bands; Heirloom carries no Embers price", () => {
+test("band prices are the set bands; no good carries an Embers price", () => {
   const price = { Pocket: 2, Keeper: 7, Heirloom: 19 };
-  /* Ember prices as Aaron ruled them Dec 1, 2026 (the Ember
-   * economy paper §3): parity 10 Embers to the dollar, Ember
-   * payment a tenth under — Pocket 18, Keeper 63. Dollar
-   * prices untouched; Heirloom carries no Embers price. */
-  const embers = { Pocket: 18, Keeper: 63, Heirloom: null };
+  /* Re-pinned Dec 8, 2026 (the Ember remodel): the Dec 1
+   * full Ember prices (Pocket 18, Keeper 63) are
+   * superseded — Ember is a discount, never a price, so
+   * no band and no item carries an `embers` price at
+   * all. The bands note carries the discount table
+   * instead: the floors the ruling's rule derives. */
+  for (const band of Object.keys(price)) {
+    assert.strictEqual(data.bands[band].price, price[band], band);
+    assert.ok(!("embers" in data.bands[band]), band + " carries no Embers price");
+  }
+  assert.match(data.bands.note, /Ember is a discount, never a price/);
+  assert.match(data.bands.note, /Pocket goods to \$0\.99 \(10 Embers\)/);
+  assert.match(data.bands.note, /Keeper goods to \$1\.99 \(50 Embers\)/);
+  assert.match(data.bands.note, /Heirloom goods to \$4\.99 \(140 Embers\)/);
   for (const it of items) {
     if (!it.band) continue; // earned-only
     assert.strictEqual(it.price, price[it.band], it.name);
-    assert.strictEqual(it.embers, embers[it.band], it.name);
+    assert.ok(!("embers" in it), it.name + " carries no Embers price");
   }
 });
 
@@ -70,7 +79,7 @@ test("the earned-only tier is visibly distinct: no band, no price, marked earned
   for (const it of earned) {
     assert.strictEqual(it.band, null);
     assert.strictEqual(it.price, null);
-    assert.strictEqual(it.embers, null);
+    assert.ok(!("embers" in it), "no Embers price stands on an earned good");
     assert.match(it.rarity.note, /Earned, never sold/);
   }
 });
