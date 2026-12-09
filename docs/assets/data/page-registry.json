@@ -2127,8 +2127,8 @@
     {
       "id": "privacy-policy",
       "path": "privacy-policy.html",
-      "title": "Privacy Policy · Spark. Living Day | Codex of Reality",
-      "description": "Privacy policy for Spark. Living Day, the Codex of Reality companion app: the app keeps your record on your phone and cannot send it anywhere. No account, no server, no analytics.",
+      "title": "Privacy Policy · Codex of Reality",
+      "description": "Privacy policy for the Codex of Reality site, its account door, its hosted shops, and its apps: what each part holds, what it never holds, and what you can do about it.",
       "primary_domain": "Tools",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/privacy-policy.html",
@@ -2142,6 +2142,7 @@
         "moons.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/rules.html",
         "start.html",
         "theory.html",
         "witness-world.html",
@@ -2156,7 +2157,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9b1adc1b75cb",
+      "content_version": "sha256:2a626bea8808",
       "maintenance_status": "active"
     },
     {
@@ -11323,7 +11324,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c643b22a756c",
+      "content_version": "sha256:d4b370976e0f",
       "maintenance_status": "active"
     },
     {

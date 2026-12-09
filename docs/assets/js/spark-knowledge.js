@@ -429,8 +429,8 @@ window.SparkKnowledge = {
   },
   {
    "path": "privacy-policy.html",
-   "name": "Privacy Policy · Spark. Living Day",
-   "about": "Privacy policy for Spark.",
+   "name": "Privacy Policy · Codex of Reality",
+   "about": "Privacy policy for the Codex of Reality site, its account door, its hosted shops, and its apps: what each part holds, what it never holds, and what y…",
    "domain": "Tools"
   },
   {

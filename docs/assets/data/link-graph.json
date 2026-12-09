@@ -2966,9 +2966,15 @@
    "inTotal": 8
   },
   "privacy-policy.html": {
-   "title": "Privacy Policy · Spark. Living Day",
+   "title": "Privacy Policy · Codex of Reality",
    "area": "codex",
-   "out": [],
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
    "in": [
     {
      "path": "index.html",
@@ -2976,7 +2982,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 0,
+   "outTotal": 1,
    "inTotal": 1
   },
   "provenance.html": {
@@ -18347,6 +18353,11 @@
      "area": "artifacts"
     },
     {
+     "path": "privacy-policy.html",
+     "title": "Privacy Policy · Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "spatt/about.html",
      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
@@ -18363,7 +18374,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 5
+   "inTotal": 6
   },
   "start.html": {
    "title": "Start Here · Redirect",

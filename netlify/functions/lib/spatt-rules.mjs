@@ -7,8 +7,9 @@
  * screens every claimed name and every published page against
  * these rules. The words were drafted for Aaron's exact-text
  * approval (~/workspace/your_files/
- * spatt-house-rules-draft-2026-12-06.md, marked DRAFT there);
- * this module is the machine-readable form of that draft.
+ * spatt-house-rules-draft-2026-12-06.md) and stand confirmed
+ * as drafted by his word on Dec 8, 2026; this module is the
+ * machine-readable form of them.
  *
  * The machinery treats this list as replaceable data: when
  * Aaron amends the rules, the amended list drops in here (and
@@ -16,7 +17,7 @@
  * gate itself. Bump RULES_VERSION when the list changes.
  */
 
-export const RULES_VERSION = "draft 1, Dec 6, 2026";
+export const RULES_VERSION = "1, Dec 8, 2026";
 
 /* The gate Spark's office, stated once, spoken wherever the
    gate speaks: a screen and a voice, never a censor of the
