@@ -534,18 +534,17 @@ test("Homepage: 3D renderer JS not in critical load path", () => {
   assert.ok(html.includes("IntersectionObserver"), "homepage must use IntersectionObserver for lazy init");
 });
 
-test("Homepage: observatory section exists with expected elements", () => {
+test("the front door: the Sphere deep link stands as the first road; the observatory lives on the Sphere page", () => {
+  /* M10 (front-page redesign): the homepage observatory section
+   * retired; the Sphere page carries the instrument whole. */
   const html = read("docs/index.html");
-  assert.ok(html.includes("home-sphere-observatory"),     "observatory section ID present");
+  assert.ok(!html.includes("home-sphere-observatory"), "no observatory section on the door");
   assert.ok(
-    html.includes('id="home-sphere-today-open-link"'),
-    "canonical Sphere deep link present"
+    html.includes('href="./living-time-sphere.html?view=today&amp;marker=today&amp;source=home"'),
+    "canonical Sphere deep link present as the See Today road"
   );
-  assert.ok(html.includes("home-sphere-today-preview"),   "preview element present");
-  assert.ok(html.includes("home-sphere-today-open-link"), "open link element present");
-  assert.ok(html.includes("data-sphere-mode=\"pattern\""),  "interactive pattern mode present");
-  assert.ok(html.includes("data-home-sphere-reset"),  "homepage reset control present");
-  assert.ok(html.includes("home-sphere-today-witness"),   "witness summary present");
+  const sphere = read("docs/living-time-sphere.html");
+  assert.ok(sphere.includes('id="sphere-boot-choreography"'), "the observatory instrument stands on the Sphere page");
 });
 
 test("Homepage: shared mount initializer is used", () => {

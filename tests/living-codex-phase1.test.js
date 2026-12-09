@@ -133,36 +133,39 @@ test("codex-state.js is loaded before living-codex.js in index.html", () => {
 });
 
 test("index.html has living day panel HTML", () => {
+  /* The Living Day panel is homepage furniture by standing law
+   * (the travel-bar pins it to the homepage alone); the redesign
+   * kept it — the shell stands under the slim header. */
   const html = read("docs/index.html");
   assert.ok(html.includes("data-living-day-panel"), "living day panel missing");
   assert.ok(html.includes("data-living-day-toggle"), "living day toggle missing");
   assert.ok(html.includes("data-living-day-content"), "living day content missing");
 });
 
-test("index.html has calendar summary elements", () => {
-  const html = read("docs/index.html");
+test("moons.html has calendar summary elements", () => {
+  const html = read("docs/moons.html");
   assert.ok(html.includes("data-codex-calendar-summary"), "calendar summary missing");
   assert.ok(html.includes("data-codex-moon-label"), "moon label missing");
   assert.ok(html.includes("data-codex-year-label"), "year label missing");
   assert.ok(html.includes("data-codex-week-gate"), "week gate missing");
 });
 
-test("index.html has shabbat and movement rows", () => {
-  const html = read("docs/index.html");
+test("moons.html has shabbat and movement rows", () => {
+  const html = read("docs/moons.html");
   assert.ok(html.includes("data-codex-shabbat-row"), "shabbat row missing");
   assert.ok(html.includes("data-codex-movement-row"), "movement row missing");
   assert.ok(html.includes("data-codex-daily-movement"), "daily movement span missing");
 });
 
-test("index.html has suggested gate section", () => {
-  const html = read("docs/index.html");
+test("moons.html has suggested gate section", () => {
+  const html = read("docs/moons.html");
   assert.ok(html.includes("data-codex-suggested"), "suggested gate section missing");
   assert.ok(html.includes("data-codex-suggested-link"), "suggested link missing");
   assert.ok(html.includes("data-codex-freq-row"), "freq row missing");
 });
 
-test("index.html has gate and frequency action buttons", () => {
-  const html = read("docs/index.html");
+test("moons.html has gate and frequency action buttons", () => {
+  const html = read("docs/moons.html");
   assert.ok(html.includes("data-codex-gate-btn"), "gate button missing");
   assert.ok(html.includes("data-codex-freq-btn"), "frequency button missing");
 });

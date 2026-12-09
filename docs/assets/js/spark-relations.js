@@ -181,12 +181,12 @@
           "label": "Living Time Sphere"
         },
         {
-          "href": "companions.html",
-          "label": "Companions"
+          "href": "shop.html",
+          "label": "the Shop"
         },
         {
-          "href": "ledger.html",
-          "label": "Witness Ledger"
+          "href": "app.html",
+          "label": "Spark. Living Day — Download the App"
         }
       ],
       "lab.html": [
@@ -281,8 +281,20 @@
       ],
       "start.html": [
         {
-          "href": "index.html",
-          "label": "the Front Door"
+          "href": "moons.html",
+          "label": "the 13 Moons page"
+        },
+        {
+          "href": "living-time-sphere.html",
+          "label": "Living Time Sphere"
+        },
+        {
+          "href": "ledger.html",
+          "label": "Witness Ledger"
+        },
+        {
+          "href": "covenant-caravan.html",
+          "label": "The Covenant Caravan"
         }
       ],
       "teach.html": [

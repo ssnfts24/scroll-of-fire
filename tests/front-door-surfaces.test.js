@@ -38,25 +38,27 @@ const SPHERE_HTML = read("docs/living-time-sphere.html");
 const SHARE_JS = read("docs/assets/js/front-door-share.js");
 
 function frontDoorSection() {
-  // The menu section is the door's heir: its roads above, its
-  // promises and honest notes at its foot.
-  const start = HTML.indexOf('id="site-menu"');
-  assert.ok(start >= 0, "the governing menu stands on the homepage");
+  // Front-page redesign (Dec 8, 2026): the menu is spoken by the
+  // Spark now; its printed heir at the door's foot is the
+  // promises block, standing verbatim where the roads end.
+  const start = HTML.indexOf('class="front-door-promises"');
+  assert.ok(start >= 0, "the promises stand on the homepage");
   const end = HTML.indexOf("</section>", start);
-  assert.ok(end > start, "the menu section ends");
+  assert.ok(end > start, "the promises section ends");
   return HTML.slice(start, end);
 }
 
 test("the sorting's three hungers land on their first gifts from the menu", () => {
+  /* The menu is spoken now (front-page redesign, Dec 8, 2026):
+   * the Spark's Doors carry the same roads — the Sphere for the
+   * curious, the Pattern Garden for the gardening, Companions
+   * for those with children. */
+  const presence = read("docs/assets/js/spark-presence.js");
+  assert.ok(presence.includes('["Today on the Sphere", "living-time-sphere.html"'), "the Sphere stands in the Day group");
+  assert.ok(presence.includes('["The Pattern Garden", "garden.html"'), "the Garden stands in the Deep group");
+  assert.ok(presence.includes('["Companions", "companions.html"'), "Companions stands in the House group");
   const section = frontDoorSection();
-  // Curious -> the Sphere; Gardening -> the Pattern Garden;
-  // With children -> Companions. The menu names the rooms
-  // themselves now; the roads are the same roads.
-  assert.match(section, /<a href="living-time-sphere\.html">The Sphere<\/a>/);
-  assert.match(section, /<a href="garden\.html">The Pattern Garden<\/a>/);
-  assert.match(section, /<a href="companions\.html">Companions<\/a>/);
-  // The children's door carries its fence in its own words.
-  assert.match(section, /Nothing a child types ever leaves the device/);
+  assert.match(section, /Nothing a child types ever leaves the device/, "the children's fence stands at the door's foot");
 });
 
 test("place honesty: the farm edge is stated and the sky is offered instead", () => {
@@ -121,12 +123,13 @@ test("the share never reaches the network — nothing uploads", () => {
     "front-door-share.js contains no network call");
 });
 
-test("the growth record carries the surfaces, and the homepage mirrors it", () => {
+test("the growth record carries the surfaces, and the Timeline mirrors it", () => {
+  /* M14 (front-page redesign): both growth records left the
+   * homepage for the Timeline, where the record renders whole. */
   const updates = JSON.parse(read("docs/assets/data/codex-updates.json"));
-  assert.equal(updates[0].date, "2026-12-01");
-  assert.equal(updates[0].title, "The account holds the Spark");
-  assert.equal(updates[1].title, "What you buy reaches your Spark", "the purchases entry stands under the account entry");
-  assert.equal(updates[2].title, "Everything, through one door", "the one-door entry stands under the purchases entry");
-  const mirror = HTML.match(/data-le-growth[\s\S]*?<li><time datetime="2026-12-01">2026-12-01<\/time> <a href="\.\/shop\.html">The Pattern Calendar's third edition<\/a><\/li>/);
-  assert.ok(mirror, "the homepage activity panel mirrors the newest entries (the calendar-edition entry stands fourth in the mirror, as the acting-Spark entry aged off at the account landing, as entries before it aged in their turn)");
+  assert.ok(updates.length > 100, "the growth record stands whole");
+  const timeline = read("docs/timeline.html");
+  assert.match(timeline, /data-timeline-growth/, "the Timeline carries the growth lane");
+  const tjs = read("docs/assets/js/timeline.js");
+  assert.match(tjs, /codex-updates\.json/, "the lane renders the record itself");
 });

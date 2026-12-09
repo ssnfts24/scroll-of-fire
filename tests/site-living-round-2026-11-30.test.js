@@ -73,8 +73,10 @@ test("copy: the downloads archive no longer says accounts are coming", () => {
   assert.ok(frag.includes("accounts are open at the door"), "the true words stand in its place");
 });
 
-test("copy: the homepage privacy line is scoped to the local record it names", () => {
-  const html = read("docs/index.html");
+test("copy: the Ledger's privacy line is scoped to the local record it names", () => {
+  /* The Local Witness Record panel stands on the Ledger now
+   * (front-page redesign, M15) — the scoped line stands there. */
+  const html = read("docs/ledger.html");
   assert.ok(!html.includes("All Codex data stays in this browser"), "the blanket reading is gone");
   assert.ok(
     html.includes("This record, your witness entries, readings, and notes, stays in this browser"),
@@ -103,18 +105,22 @@ test("Sphere: the fallback warning keeps its recovery pair, and every control st
   }
 });
 
-test("homepage: one day door stands under Today and before the archive", () => {
+test("homepage: the roads stand under Today — See Today first, the Ledger one line away", () => {
+  /* M21 (front-page redesign): the printed four-step block
+   * retired; its steps are doors now. See Today is the first
+   * road under the day band; the Ledger stands in the keeper's
+   * strip; the intention stands with today on the Moons page. */
   const html = read("docs/index.html");
   const today = html.indexOf('id="ambient-door"');
-  const door = html.indexOf("data-day-door");
-  const archive = html.indexOf("home-recent");
-  assert.ok(today > -1 && door > today, "the door stands under the Today panel");
-  assert.ok(archive > door, "the archive follows after the loop is offered");
-  const doorHtml = html.slice(door, door + 2400);
-  assert.ok(doorHtml.includes("living-time-sphere.html?view=today"), "step one: see today in the Sphere");
-  assert.ok(doorHtml.includes('href="#day-loop"'), "the intention and the week's path are offered on this page");
-  assert.ok(doorHtml.includes('href="./ledger.html"'), "step three: write one true line in the Ledger");
-  assert.ok(html.includes('id="day-loop"'), "the day loop's home on the page carries its anchor");
+  const roads = html.indexOf('class="front-roads"');
+  assert.ok(today > -1 && roads > today, "the roads stand under the Today panel");
+  const roadsHtml = html.slice(roads, roads + 2400);
+  assert.ok(roadsHtml.includes('href="./living-time-sphere.html?view=today&amp;marker=today&amp;source=home"'), "step one: see today in the Sphere");
+  assert.ok(roadsHtml.includes('href="./start.html"'), "the guided road in stands among the roads");
+  const keeper = html.slice(html.indexOf('class="section-shell front-keeper"'));
+  assert.ok(keeper.includes('href="./ledger.html"'), "step three: write one true line in the Ledger");
+  const moons = read("docs/moons.html");
+  assert.ok(moons.includes("data-codex-intention-row"), "step two: the intention stands with today on the Moons page");
 });
 
 test("the week's summary speaks in gentle words — presence only, never absence", () => {

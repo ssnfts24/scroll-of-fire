@@ -1,34 +1,891 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" class="sof home-page carrier-432" data-carriers="432,528,369,144,963">
 <head>
+
+  <base href="./">
+  <script>
+    if (location.hostname === "ssnfts24.github.io") {
+      const base = document.querySelector("base");
+      if (base) base.setAttribute("href", "/scroll-of-fire/");
+    }
+  </script>
+  <script>
+    /* Discord Activity entry (Dec 4, 2026): Discord launches
+       an Activity at the application's mapped root — this
+       page — inside its sandboxed iframe, carrying launch
+       params (frame_id, instance_id, platform). When those
+       exact params are present, hand the visit straight to
+       the Living Time Sphere, the Activity this house
+       launches; the params ride along so the Sphere's own
+       Discord bridge can complete the Embedded App SDK
+       handshake there. No ordinary visit carries these
+       params, so the open web never takes this path. */
+    try {
+      var sofDiscordLaunch = new URLSearchParams(location.search);
+      if (sofDiscordLaunch.has("frame_id")
+          && sofDiscordLaunch.has("instance_id")
+          && sofDiscordLaunch.has("platform")) {
+        location.replace(
+          "living-time-sphere.html" + location.search + location.hash
+        );
+      }
+    } catch (e) { /* the homepage stands */ }
+  </script>
+
   <meta charset="utf-8">
-  <title>Start Here · Redirect</title>
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#05070d">
-  <meta name="description" content="Compatibility route forwarding visitors to the front door, where the three-minute start now stands as its first-visit flow.">
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://codexofreality.org/index.html">
-  <meta http-equiv="refresh" content="0; url=index.html#first-visit">
-  <script>location.replace("index.html#first-visit" + location.search);</script>
-  <link rel="stylesheet" href="assets/css/navigation.css">
+  <title>Start Here — the Story and the Guided Road In · Codex of Reality</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.">
+  <meta name="keywords" content="Codex of Reality, Scroll of Fire, Covenant Caravan, Remnant 13 Moons, 13 Moons calendar, Frequency Governance, Living Technology, artifact registry, copper artifacts, Genesis Oracle, witness ledger, Aaron Paul Laird, Scribe of Circuits">
+  <meta name="author" content="Aaron Paul Laird">
+  <meta name="creator" content="Aaron Paul Laird">
+  <meta name="publisher" content="Scroll of Fire">
+  <meta name="application-name" content="Codex of Reality">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+  <link rel="canonical" href="https://codexofreality.org/">
+  <link rel="alternate" href="https://codexofreality.org/" hreflang="en-us">
+  <link rel="alternate" href="https://codexofreality.org/" hreflang="x-default">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Codex of Reality">
+  <meta property="og:title" content="Codex of Reality · Scroll of Fire">
+  <meta property="og:description" content="Enter the Living Sphere, where the Remnant 13 Moons calendar is made visible. Meet the Spark, watch the Episode Library, and walk the Pattern Garden, the Genesis Oracle, the Living Technology archive, and the daily witness practice.">
+  <meta property="og:url" content="https://codexofreality.org/">
+  <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
+  <meta property="og:image:secure_url" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Codex of Reality">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Codex of Reality · Scroll of Fire">
+  <meta name="twitter:description" content="A living codex of the Living Sphere, the 13 Moons calendar, the Spark, witnessed story, and handcrafted artifacts.">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
+  <meta name="twitter:image:alt" content="Codex of Reality">
+
+  <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
+  <!-- iOS launch images (one-PR redesign, Nov 24, 2026): the site's
+       dark ground with its centred mark, one per current iPhone
+       geometry, so an installed launch is never a white screen.
+       Generated from the manifest icon; regenerate when it changes. -->
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="assets/img/app/startup-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="preload" href="assets/css/codex.css?v=20260715-10" as="style">
+  <link rel="stylesheet" href="assets/css/codex.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/navigation.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/site-atlas.css?v=20261102-1">
+  <link rel="stylesheet" href="assets/css/components.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
+  <link rel="stylesheet" href="assets/css/home.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/artifact-mobile.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/themes.moons.css?v=20260715-10">
+  <link rel="stylesheet" href="assets/css/living-day.css?v=1">
+  <link rel="stylesheet" href="assets/css/presence.css?v=20261118-lw1">
+  <link rel="stylesheet" href="assets/css/codex-memory.css?v=1">
+  <link rel="stylesheet" href="assets/css/share-day.css?v=1">
+  <link rel="stylesheet" href="assets/css/living-time-app-enhancements.css?v=20260730-1">
+  <link rel="stylesheet" href="assets/css/performance-runtime.css?v=20260731-1">
+  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
+  <link rel="stylesheet" href="assets/css/account-door.css?v=20261129-2">
+  <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/social-bridge.css">
+  <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b743&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified">
+  <link rel="stylesheet" href="assets/css/homepage-sphere.css?v=20261129-captionbelow">
+  <link rel="stylesheet" href="assets/css/ambient-door.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/home-living-look.css?v=20261125-1">
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@graph":[
+      {
+        "@type":"WebSite",
+        "@id":"https://codexofreality.org/#website",
+        "name":"Codex of Reality",
+        "alternateName":["Scroll of Fire","Scroll of Fire · Codex of Reality"],
+        "url":"https://codexofreality.org/",
+        "description":"A living digital codex for the Remnant 13 Moons calendar, Frequency Governance, witness practice, Genesis Oracle, Covenant Caravan, Living Technology, and the Artifact Registry.",
+        "inLanguage":"en-US",
+        "image":"https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg",
+        "creator":{"@id":"https://codexofreality.org/#aaron-paul-laird"},
+        "publisher":{"@id":"https://codexofreality.org/#organization"},
+        "potentialAction":{
+          "@type":"SearchAction",
+          "target":{
+            "@type":"EntryPoint",
+            "urlTemplate":"https://codexofreality.org/search.html?q={search_term_string}"
+          },
+          "query-input":"required name=search_term_string"
+        }
+      },
+      {
+        "@type":"Person",
+        "@id":"https://codexofreality.org/#aaron-paul-laird",
+        "name":"Aaron Paul Laird",
+        "alternateName":["Scribe of Circuits","Aaron Laird","Aharon Ben Or"],
+        "url":"https://codexofreality.org/",
+        "knowsAbout":[
+          "Scroll of Fire",
+          "Codex of Reality",
+          "Covenant Caravan",
+          "Remnant 13 Moons calendar",
+          "Frequency Governance",
+          "Living Technology",
+          "symbolic systems",
+          "daily witness logging",
+          "artifact registry",
+          "handcrafted copper artifacts"
+        ]
+      },
+      {
+        "@type":"Organization",
+        "@id":"https://codexofreality.org/#organization",
+        "name":"Scroll of Fire",
+        "alternateName":"Codex of Reality",
+        "url":"https://codexofreality.org/",
+        "logo":"https://codexofreality.org/assets/img/shared/branding/favicon.png",
+        "founder":{"@id":"https://codexofreality.org/#aaron-paul-laird"}
+      },
+      {
+        "@type":"WebPage",
+        "@id":"https://codexofreality.org/#webpage",
+        "url":"https://codexofreality.org/",
+        "name":"Codex of Reality · Scroll of Fire",
+        "headline":"Scroll of Fire · Codex of Reality",
+        "description":"The main gateway to the Remnant 13 Moons calendar, Covenant Caravan, Frequency Governance, Genesis Oracle, witness ledger, Living Technology, and Artifact Registry.",
+        "isPartOf":{"@id":"https://codexofreality.org/#website"},
+        "creator":{"@id":"https://codexofreality.org/#aaron-paul-laird"},
+        "publisher":{"@id":"https://codexofreality.org/#organization"},
+        "primaryImageOfPage":{"@type":"ImageObject","url":"https://codexofreality.org/assets/img/shared/social/codex-og-cover.jpg","width":1200,"height":630},
+        "inLanguage":"en-US"
+      },
+      {
+        "@type":"ItemList",
+        "@id":"https://codexofreality.org/#navigation",
+        "name":"Codex of Reality Main Navigation",
+        "itemListElement":[
+          {"@type":"SiteNavigationElement","position":1,"name":"Today · 13 Moons","url":"https://codexofreality.org/moons.html"},
+          {"@type":"SiteNavigationElement","position":2,"name":"Today · Witness Ledger","url":"https://codexofreality.org/ledger.html"},
+          {"@type":"SiteNavigationElement","position":3,"name":"Explore · Theory","url":"https://codexofreality.org/theory.html"},
+          {"@type":"SiteNavigationElement","position":4,"name":"Explore · Genesis Oracle","url":"https://codexofreality.org/genesis-oracle.html"},
+          {"@type":"SiteNavigationElement","position":5,"name":"Explore · Glossary","url":"https://codexofreality.org/glossary.html"},
+          {"@type":"SiteNavigationElement","position":6,"name":"Build · Frequency Governance","url":"https://codexofreality.org/systems/frequencies.html"},
+          {"@type":"SiteNavigationElement","position":7,"name":"Build · T-7 Conduit","url":"https://codexofreality.org/systems/t-7.html"},
+          {"@type":"SiteNavigationElement","position":8,"name":"Artifacts · Artifact Registry","url":"https://codexofreality.org/shop.html"},
+          {"@type":"SiteNavigationElement","position":9,"name":"About · Start Here","url":"https://codexofreality.org/start.html"},
+          {"@type":"SiteNavigationElement","position":10,"name":"About · Covenant Caravan","url":"https://codexofreality.org/covenant-caravan.html"}
+        ]
+      }
+    ]
+  }
+  </script>
   <script defer src="assets/js/site.js"></script>
-<meta property="og:title" content="Start Here · Redirect">
-<meta property="og:description" content="Compatibility route forwarding visitors to the front door, where the three-minute start now stands as its first-visit flow.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://codexofreality.org/index.html">
-<meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Start Here · Redirect">
-<meta name="twitter:description" content="Compatibility route forwarding visitors to the front door, where the three-minute start now stands as its first-visit flow.">
-<meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-master-1200x630.jpg">
-<link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
-<link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
-</head>
-<body>
+  <script defer src="assets/js/living-search-launcher.js"></script>
+  <script defer src="assets/js/performance-runtime.js?v=20260731-1"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-3"></script>
+  <script defer src="assets/js/release-state.js?v=20261207-1"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-3"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-3"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-3"></script>
+  <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-3"></script>
+  <script defer src="assets/js/codex-cards.js?v=20261201-cards2"></script>
+  <script defer src="assets/js/codex-cards-layer.js?v=20261201-cards2"></script>
+  <script defer src="assets/js/home-telling.js?v=20261118-1"></script>
+  <script defer src="assets/js/ambient-door.js?v=20261119-1"></script>
+  <script defer src="assets/js/living-witness.js?v=20261117-1"></script>
+  <script defer src="assets/js/sphere/living-time-sphere-calendar-geometry.js?v=20260819-b727&r=20260820-b7584-rootrail&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified"></script>
+  <script defer src="assets/js/homepage-sphere.js?v=20261122-proto1"></script>
+  <script defer src="assets/js/calendar-cor.js"></script>
+  <script defer src="assets/js/codex-state.js"></script>
+  <script defer src="assets/js/codex-memory.js"></script>
+  <script defer src="assets/js/living-codex.js"></script>
+  <script defer src="assets/js/share/remnant-share-url.js?v=20260722-3"></script>
+  <script defer src="assets/js/share/remnant-share-image.js?v=20260722-3"></script>
+  <script defer src="assets/js/share/remnant-share.js?v=20260722-3"></script>
+  <script defer src="assets/js/share-day.js"></script>
+  <script defer src="assets/js/codex-witness.js"></script>
+  <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
+  <script defer src="assets/js/environment/environment-state.js?v=20260731-2"></script>
+  <script defer src="assets/js/environment/providers/open-meteo-forecast.js?v=20260731-1"></script>
+  <script defer src="assets/js/environment/open-meteo-adapter.js?v=20260731-1"></script>
+  <script defer src="assets/js/environment/location-command.js?v=20260731-1"></script>
+  <script>
+    window.__homeSphereBoot = {
+      mode: "IntersectionObserver",
+      mount: "LivingTimeSphere.mount"
+    };
+    document.addEventListener("DOMContentLoaded", function () {
+      window.HomeObservatoryInstrument?.bootstrap?.();
+      window.HomeLivingInterface?.bootstrap?.();
+    });
+  </script>
+  <!-- Homepage Observatory: a sphere-first, progressive 3D instrument. -->
+
+
+  <!-- Mobile/flow repair: prevent Participation Vision from occupying invisible space -->
+
+
+
+  <style id="spatt-home-ad-v20261207">
+    /* The SPATT small ad (Dec 7, 2026): the spotlight's small sibling.
+       One compact band under the hero in the starlight dress — night
+       ground, house gold, the ringed mark drawn in SVG — carrying only
+       Aaron's approved words and one road onward to the SPATT page.
+       It stands in the page's flow: no pop-up, no overlay. */
+    .spatt-ad-band{max-width:880px;padding-top:.4rem;padding-bottom:.4rem}
+    .spatt-ad-link{display:flex;align-items:center;gap:1rem;
+      padding:.95rem 1.15rem;border:1px solid rgba(201,162,75,.55);border-radius:.9rem;
+      background-color:#101736;
+      background-image:
+        radial-gradient(1.5px 1.5px at 14% 24%, rgba(255,246,220,.9) 50%, transparent 51%),
+        radial-gradient(1px 1px at 34% 74%, rgba(255,246,220,.5) 50%, transparent 51%),
+        radial-gradient(1.5px 1.5px at 58% 16%, rgba(243,201,122,.8) 50%, transparent 51%),
+        radial-gradient(1px 1px at 82% 66%, rgba(255,246,220,.55) 50%, transparent 51%),
+        radial-gradient(ellipse 90% 70% at 50% 0%, rgba(64,86,178,.35), transparent 70%);
+      color:#eef0ff;text-decoration:none}
+    .spatt-ad-link:hover,.spatt-ad-link:focus-visible{border-color:var(--gold,#f3c97a)}
+    .spatt-ad-mark{flex:0 0 auto}
+    .spatt-ad-text{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+    .spatt-ad-text strong{font-size:1.08rem;line-height:1.3;color:var(--gold,#f3c97a)}
+    .spatt-ad-text span{opacity:.88;font-size:.94rem;line-height:1.45;color:#dfe4ff}
+    .spatt-ad-arrow{margin-left:auto;font-size:1.25rem;color:var(--gold,#f3c97a);flex:0 0 auto}
+  </style>
+
+  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+  <link rel="stylesheet" href="assets/css/spark-app-bridge.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/home-ambient-life.css?v=20261120-1">
+  <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-3d.js?v=20261119-1"></script>
+  <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
+  <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-whole-record.js?v=20261205-1"></script>
+  <script defer src="assets/js/home-ambient-life.js?v=20261120-1"></script>
+  <link rel="stylesheet" href="assets/css/story-layer.css?v=20261120-1">
+  <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
+  <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
+  <script defer src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
+  <link rel="stylesheet" href="assets/css/spark-birthday-scroll.css?v=20261205-1">
+  <script defer src="assets/js/spark-birthday-core.js?v=20261202-1"></script>
+  <script defer src="assets/js/spark-birthday-scroll.js?v=20261205-1"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+
+  <style id="front-door-v20261208">
+    .front-door-header{display:flex;align-items:center;justify-content:space-between;
+      gap:1rem;padding:.8rem 1.1rem;border-bottom:1px solid rgba(201,162,75,.35)}
+    .front-door-brand{display:flex;align-items:center;gap:.55rem;color:inherit;
+      text-decoration:none;font-weight:600;letter-spacing:.02em}
+    .front-door-mark{color:var(--gold,#f3c97a);font-size:1.3rem;line-height:1}
+    .front-door-account{color:var(--gold,#f3c97a);text-decoration:none;font-weight:600}
+    .front-door-account:hover,.front-door-account:focus-visible{text-decoration:underline}
+    .front-breath{font-size:1.12rem;line-height:1.65;max-width:38rem}
+    .front-roads{list-style:none;margin:1.2rem 0 0;padding:0;display:flex;flex-direction:column;gap:.7rem}
+    .front-road{display:flex;flex-direction:column;gap:.15rem;width:100%;text-align:left;
+      padding:.95rem 1.1rem;border:1px solid rgba(201,162,75,.45);border-radius:.9rem;
+      background:rgba(16,23,54,.55);color:inherit;text-decoration:none;cursor:pointer;
+      font:inherit}
+    .front-road:hover,.front-road:focus-visible{border-color:var(--gold,#f3c97a)}
+    .front-road-name{font-size:1.08rem;font-weight:700;color:var(--gold,#f3c97a)}
+    .front-road-line{opacity:.88;line-height:1.45}
+    .front-keeper p,.front-app p,.front-account-line p{line-height:1.55}
+  </style>
+
+  <style id="homepage-finish-folds-v20261120">
+    /* The finished home page (Nov 20, 2026): plain surface first, depth
+       one tap deeper. A fold is a native details element; its summary is
+       the one clear tap. Nothing inside a fold is removed — it waits. */
+    .home-fold{margin:1.5rem 0 0;border:1px solid rgba(255,255,255,.12);border-radius:1.1rem;background:rgba(255,255,255,.025);text-align:left}
+    .home-fold>summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;padding:1rem 1.2rem;cursor:pointer;list-style:none}
+    .home-fold>summary::-webkit-details-marker{display:none}
+    .home-fold>summary::after{content:"▾";margin-left:auto;color:#ffad70;font-size:1rem;line-height:1}
+    .home-fold[open]>summary::after{content:"▴"}
+    .home-fold-title{font-weight:700;color:rgba(255,255,255,.92)}
+    .home-fold-note{color:rgba(255,255,255,.55);font-size:.85rem}
+    .home-fold>summary:hover .home-fold-title{color:#ffc28f}
+    .front-door-featured-fold>section{padding:0 1.2rem 1.2rem}
+    .participation-more{max-width:1180px;margin:0 auto}
+    .participation-more .participation-article{padding:0 1.2rem 1.2rem}
+    .caravan-path-fold .caravan-path{padding:0 1.2rem 1.2rem}
+    .memory-controls-fold{margin-top:1.25rem}
+    .memory-controls-fold .codex-memory-controls{padding:0 1.2rem 1.2rem}
+  </style></head>
+
+<body class="living-ui">
+  <div class="living-aura" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="living-nav travel-bar" data-living-nav data-travel-bar>
+    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
+      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+      <ul class="living-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="living-time-sphere.html">Sphere</a></li>
+        <li><a href="companions.html">Companions</a></li>
+        <li><a href="moons.html">13 Moons</a></li>
+        <li><a href="downloads.html">Library</a></li>
+        <li><a href="witness-world.html">Witness World</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="witness.html">Witness</a></li>
+        <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="account-door-strip">
+    <a class="account-door-link" href="account.html">Your Account</a>
+
+  <div class="account-door-strip">
+    <a class="account-door-link" href="account.html">Your Account</a>
+    <span class="account-door-note">One account for the site and the app — what your Spark carries follows you.</span>
+  </div>
+
   <main id="main">
-    <h1>Start Here</h1>
-    <p>Redirecting to <a href="index.html#first-visit">the first-visit path on the front door</a>…</p>
+    <section class="section-shell start-hero" aria-labelledby="home-title">
+      <div class="home-hero-grid">
+        <div class="hero-copy-stack">
+          <p class="eyebrow" data-home-eyebrow>New here? Start in 3 minutes.</p>
+          <h1 id="home-title">Scroll of Fire is a daily practice and living archive.</h1>
+    <span class="codex-status" data-status="live">Live</span>
+          <p class="hero-line" data-home-guidance>Understand the system fast, then choose your next step.</p>
+          <p class="hero-copy">
+            Use this site to run a short daily reflection, track what you notice, and
+            explore the deeper theory, tools, and handcrafted artifacts behind the work.
+          </p>
+
+          <div class="living-witness" data-living-witness>
+            <p class="living-witness-kicker" aria-hidden="true">Witness lines from the work</p>
+            <div class="living-witness-stage">
+              <p class="living-witness-line is-active" data-source="docs/start.html">The Scroll does not begin with belief.</p>
+              <p class="living-witness-line" data-source="docs/start.html">Begin by becoming present enough to notice what is already here.</p>
+              <p class="living-witness-line" data-source="docs/teach.html">Use the ledger as a witness, not proof.</p>
+              <p class="living-witness-line" data-source="docs/teach.html">Return to observation over assumption.</p>
+              <p class="living-witness-line" data-source="docs/guide.html">Not every seed opens the same day.</p>
+              <p class="living-witness-line" data-source="docs/about-aaron.html">A structure either holds or reveals where it does not.</p>
+              <p class="living-witness-line" data-source="docs/start.html">The Codex is not finished because the witness is still alive.</p>
+            </div>
+          </div>
+
+          <div class="hero-seal-row" aria-label="Core systems">
+            <span class="hero-seal"><strong>☾</strong> 13 Moons</span>
+            <span class="hero-seal"><strong>963</strong> Frequency</span>
+            <span class="hero-seal"><strong>☲</strong> Artifacts</span>
+            <span class="hero-seal"><strong>☷</strong> Caravan</span>
+            <span class="hero-seal"><strong>Ξ</strong> Witness</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="#first-visit" data-home-action>Start Here</a>
+            <a class="btn" href="./moons.html">Open 13 Moons</a>
+            <a class="btn" href="./ledger.html">Open Ledger</a>
+            <button type="button" class="btn spark-intro-show" id="spark-intro-show" hidden>Show me the Spark</button>
+          </div>
+
+          <div class="notice-band">
+            <strong data-home-signal>Quick path</strong>
+            <span data-home-notice>Start Here → 13 Moons → Ledger → Theory.</span>
+          </div>
+
+          <p class="hero-secondary-links">
+            <span>Also explore:</span>
+            <a href="./covenant-caravan.html">Covenant Caravan</a>
+            <span aria-hidden="true">·</span>
+            <a href="./shop.html">Artifact Registry</a>
+            <span aria-hidden="true">·</span>
+            <a href="./systems/frequencies.html">Frequencies</a>
+          </p>
+        </div>
+
+        <aside class="hero-image-card" aria-label="The Living Time Sphere, live in the hero" data-homepage-sphere>
+          <div class="hero-image-frame homepage-sphere-frame">
+            <img
+              data-hs-fallback
+              src="assets/img/home/hero/home-codex-living-system-exact-13-final.webp"
+              alt="The Codex of Reality — a living system map of 13 moons, frequency governance, artifacts, covenant caravan, and witness practice"
+              width="2048"
+              height="1152"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high">
+            <div
+              class="homepage-sphere-stage"
+              data-hs-stage
+              role="img"
+              tabindex="0"
+              aria-label="The Living Time Sphere — thirteen Moons and 364 days, with today shown in gold. Drag or use the arrow keys to turn it."
+              hidden></div>
+            <p class="homepage-sphere-hint" data-hs-hint hidden>Drag to turn</p>
+          </div>
+
+          <div class="hero-image-caption">
+            <p class="eyebrow">Living Time Sphere</p>
+            <strong data-hs-coordinate>13 Moons · 364 days · one living year</strong>
+            <p>
+              The Sphere itself, turning quietly — the same calendar the
+              Observatory keeps. Today rides in gold.
+            </p>
+            <p class="homepage-sphere-context" data-hs-context hidden></p>
+            <div class="homepage-sphere-controls">
+              <button class="hs-btn hs-btn--primary" type="button" data-hs-activate hidden>Explore the Sphere</button>
+              <button class="hs-btn" type="button" data-hs-toggle aria-pressed="false" hidden>Pause rotation</button>
+              <button class="hs-btn" type="button" data-hs-today hidden>Today</button>
+              <button class="hs-btn" type="button" data-hs-release hidden>Done — back to the page</button>
+              <a data-hs-door class="hs-btn hs-btn--primary" href="./living-time-sphere.html">Enter the Observatory</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-shell start-spine" aria-labelledby="start-spine-title">
+      <p class="eyebrow">The Path — the Story's Table of Contents</p>
+      <h2 id="start-spine-title">Witness · Encode · Resonate · Integrate · Illuminate</h2>
+      <p>Five words hold the whole path: see the day as it is, write it truly, let it answer, bring it together, and let it light the next step. Each word's full telling stands in its own room, one step from here — ask the Spark, and it will take you.</p>
+    </section>
+    <section class="section-shell start-film" aria-label="The house film">
+      <figure class="ambient-film">
+                <video controls preload="none" playsinline
+                       poster="assets/media/codex-cartoon-clip-poster.webp"
+                       src="assets/media/codex-cartoon-clip.mp4"
+                       aria-label="A short cartoon film: the Living Time Sphere turning in warm wood and brass, and a Spark of light coming to meet its keeper"></video>
+                <figcaption>The Sphere and the Spark, as the Codex dreams them. Tap to play — the words are spoken only when you ask for them.</figcaption>
+              </figure>
+    </section>
+
+    <section class="section-shell" id="first-visit" aria-labelledby="first-visit-title">
+      <p class="eyebrow">First visit</p>
+      <h2 id="first-visit-title">New here? Start in under three minutes.</h2>
+      <p>
+        This path stood at its own page (start.html) until November 24, 2026,
+        a second front door beside this one. It stands here now, whole, as
+        the front door's own first-visit flow, and the old page redirects here.
+      </p>
+<section class="section-shell" id="start-explainer">
+      <div class="section-heading">
+        <p class="eyebrow">Watch · The Explainer</p>
+        <h3>New here? Start in under three minutes.</h3>
+        <p>
+          A short spoken tour of the Start page: what the Codex is for, the sixty-second first practice, and the order the doors open in. Press play, run the practice, and choose your first gate.
+        </p>
+      </div>
+
+      <video controls preload="none" width="1280" height="720"
+        style="width:100%;height:auto;display:block"
+        src="assets/media/start-explainer.mp4" poster="assets/media/start-explainer-poster.webp"
+        aria-label="Video: the Start Here page, explained in plain words">
+        Your browser does not support the video element. The same tour is
+        written out across this page.
+      </video>
+    </section>
+<section class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">What This Site Is</p>
+        <h3>What This Site Is For</h3>
+        <p>
+          The Codex of Reality is a growing framework:
+          daily mirror readings, symbolic systems, handcrafted artifacts, frequency tools,
+          living technology, field notes, and real-world practice.
+        </p>
+        <p>
+          The framework in one line, in the public rendering the theory
+          page uses: Reality as Resonance, Intention, Light, Consciousness,
+          and Source.
+        </p>
+        <p>It is especially useful for people who want a repeatable daily practice, a place to record what they observe, and a structured way to connect reflection to action.</p>
+      </div>
+
+      <div class="grid cards-grid">
+        <article class="card nav-card">
+          <strong>☾ Rhythm</strong>
+          <span>The Remnant 13 Moons calendar gives the work a daily cadence.</span>
+        </article>
+
+        <article class="card nav-card">
+          <strong>☲ Witness</strong>
+          <span>The Ledger turns experience into record instead of letting it vanish.</span>
+        </article>
+
+        <article class="card nav-card">
+          <strong>⚒ Craft</strong>
+          <span>The Artifact Registry documents copper, stone, tools, and living work.</span>
+        </article>
+
+        <article class="card nav-card">
+          <strong>Ξ System</strong>
+          <span>The Hub connects the symbolic, practical, technological, and reflective systems.</span>
+        </article>
+      </div>
+    </section>
+<section class="section-shell split" id="first-practice">
+      <article class="card glow">
+        <p class="eyebrow">The First Practice</p>
+        <h3>The 60-Second Entry</h3>
+        <p>
+          Do not begin by trying to understand everything. Begin by becoming present enough
+          to notice what is already here.
+        </p>
+
+        <ol class="clean-list">
+          <li><strong>Observe:</strong> Look at the room, the body, the pressure, the thought, the repeated signal.</li>
+          <li><strong>Breathe:</strong> Inhale 3, hold 6, release 9. Let the body settle before interpretation.</li>
+          <li><strong>Name:</strong> Give today one clean word. Not a paragraph. One word.</li>
+          <li><strong>Record:</strong> Write the word, the date, the feeling, and the next true step.</li>
+          <li><strong>Return:</strong> Do one practical action that brings order.</li>
+        </ol>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="ledger.html">Record Witness</a>
+          <a class="btn" href="moons.html">Check Today’s Mirror</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">The First Question</p>
+        <h3>What is asking for your attention?</h3>
+        <p>
+          The Scroll does not begin with belief. It begins with observation.
+          What repeated? What pulled your attention? What needs to be finished?
+          What needs to be guarded? What needs to be written before it is explained?
+        </p>
+
+        <p class="equation">Signal → Breath → Witness → Action → Return</p>
+
+        <p>
+          That is the first gate. Not prediction. Not panic. Not performance.
+          Just clean attention followed by a clean step.
+        </p>
+      </article>
+    </section>
+<section class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Quick Start</p>
+        <h3>Use the Codex in This Order</h3>
+        <p>
+          If this is your first time here, follow this path. Each gate opens the next one.
+        </p>
+      </div>
+
+      <div class="grid cards-grid">
+        <a class="card nav-card" href="start.html">
+          <strong>1 · Start</strong>
+          <span>Begin clean. Run the 60-second practice and get oriented.</span>
+        </a>
+
+        <a class="card nav-card" href="moons.html">
+          <strong>2 · 13 Moons</strong>
+          <span>Read the Daily Mirror and locate the current moon gate.</span>
+        </a>
+
+        <a class="card nav-card" href="ledger.html">
+          <strong>3 · Ledger</strong>
+          <span>Record the witness so the signal becomes trackable.</span>
+        </a>
+
+        <a class="card nav-card" href="theory.html">
+          <strong>4 · Theory</strong>
+          <span>Study the Codex equation, operators, and symbolic structure.</span>
+        </a>
+
+        <a class="card nav-card" href="hub.html">
+          <strong>5 · Systems Hub</strong>
+          <span>Explore the connected systems: witness, recoder, frequency, and archive.</span>
+        </a>
+
+        <a class="card nav-card" href="shop.html">
+          <strong>6 · Artifacts</strong>
+          <span>See where the Scroll becomes physical through copper, stone, and craft.</span>
+        </a>
+      </div>
+    </section>
+<section class="section-shell split">
+      <article class="card">
+        <p class="eyebrow">Daily Gate</p>
+        <h3>Start With the 13 Moons</h3>
+        <p>
+          The 13 Moons page is the daily rhythm engine of the Codex.
+          It gives each day a mirror: moon phase, symbolic tone, witness questions,
+          and a closing seal.
+        </p>
+        <p>
+          Use it as a reflective practice, not as something to obey blindly.
+          The mirror is useful when it helps you slow down, notice clearly, and act with intention.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="moons.html">Open 13 Moons</a>
+        </div>
+        <p>
+          New to Living Time? <a href="read-your-own-day.html">Read Your Own Day</a>,
+          a short guided practice where the Spark teaches you to find your Moon
+          and Pattern Day, see your day on the Sphere, and witness it.
+        </p>
+      </article>
+
+      <article class="card glow">
+        <p class="eyebrow">Field Rule</p>
+        <h3>The Mirror Does Not Replace Judgment</h3>
+        <p>
+          The Codex is a tool for attention, pattern, language, memory, and practice.
+          It should make you more grounded, not less.
+        </p>
+        <ol class="clean-list">
+          <li>If something creates panic, pause.</li>
+          <li>If a decision affects safety, children, money, health, law, or shelter, slow down.</li>
+          <li>If the body is exhausted, rest before interpreting.</li>
+          <li>If the signal is unclear, record it without forcing meaning.</li>
+        </ol>
+      </article>
+    </section>
+<section class="section-shell">
+      <div class="section-heading">
+        <p class="eyebrow">Choose Your Doorway</p>
+        <h3>Where Do You Want to Enter?</h3>
+      </div>
+
+      <div class="grid cards-grid">
+        <a class="card nav-card" href="systems/frequencies.html">
+          <strong>Frequency Tools</strong>
+          <span>Carrier tones, resonance practice, structured listening, and visual field work.</span>
+        </a>
+
+        <a class="card nav-card" href="covenant-caravan.html">
+          <strong>Covenant Caravan</strong>
+          <span>Resilience, craft, family culture, movement, portable economy, and road systems.</span>
+        </a>
+
+        <a class="card nav-card" href="genesis-oracle.html">
+          <strong>Genesis Oracle</strong>
+          <span>A symbolic mirror for language, questions, timing, and reflection.</span>
+        </a>
+
+        <a class="card nav-card" href="theory.html">
+          <strong>Codex Theory</strong>
+          <span>The deeper framework behind energy, information, intention, memory, flow, and consciousness.</span>
+        </a>
+
+        <a class="card nav-card" href="shop.html">
+          <strong>Artifact Registry</strong>
+          <span>Handcrafted copper artifacts, living technology pieces, valuations, and archive records.</span>
+        </a>
+
+        <a class="card nav-card" href="downloads.html">
+          <strong>Downloads</strong>
+          <span>Documents, scrolls, references, printable tools, and archive material.</span>
+        </a>
+      </div>
+    </section>
+<section class="section-shell split">
+      <article class="card glow">
+        <p class="eyebrow">For Builders</p>
+        <h3>If You Create, Start Here</h3>
+        <p>
+          The Scroll of Fire is not only read. It is built.
+          If you write, forge, code, repair, teach, travel, photograph, document,
+          or make things with your hands, you are already near the center of this work.
+        </p>
+        <p>
+          Start by recording one project as a living witness:
+          what it is, why it matters, what materials it uses, what failed,
+          what improved, and what the next version needs.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="shop.html">View Artifact Registry</a>
+          <a class="btn" href="ledger.html">Record a Build Note</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">For Seekers</p>
+        <h3>If You Are Looking for Meaning, Start Here</h3>
+        <p>
+          Do not rush to believe everything. Do not rush to reject everything.
+          Stand in the middle long enough to observe.
+        </p>
+        <p>
+          Ask what repeats. Ask what strengthens character.
+          Ask what makes you more honest, more capable, more present,
+          and more responsible.
+        </p>
+
+        <p class="equation">Meaning must become practice.</p>
+      </article>
+    </section>
+<section class="section-shell" aria-labelledby="witness-template-door-title">
+      <p class="eyebrow">Quick Witness Template</p>
+      <h2 id="witness-template-door-title">The template stands where it is used</h2>
+      <p>The Quick Witness Template stands in the <a href="./ledger.html">Witness Ledger</a>, at the place where a witness line is written.</p>
+    </section>
+<section class="section-shell">
+      <div class="codex-seal">
+        <p class="eyebrow">Closing Gate</p>
+        <h3>Begin Clean. Witness Clearly. Build What Remains.</h3>
+        <p>
+          The Codex is not finished because the witness is still alive.
+          Every day adds another line. Every artifact adds another record.
+          Every return strengthens the path.
+        </p>
+
+        <p class="equation">☲ Observe · Breathe · Align · Return</p>
+
+        <div class="hero-actions" style="justify-content:center">
+          <a class="btn primary" href="moons.html">Enter Today’s Mirror</a>
+          <a class="btn" href="./">Return Home</a>
+        </div>
+      </div>
+    </section>
+      <div data-story-slot data-story-chapter="the-signpost-meadow"></div>
+    </section>
+
+    <section class="section-shell" aria-labelledby="exercise-title">
+      <div class="exercise-grid">
+        <article class="exercise-card">
+          <p class="eyebrow">Visual Manifestation</p>
+          <h2 id="exercise-title">60-Second Codex Entry</h2>
+          <p>Use the moving field as a simple mirror. Let the page slow the room before choosing where to go next.</p>
+
+          <div class="breath-sequence">
+            <div class="breath-step"><strong>Inhale 4</strong><span>Gather attention.</span></div>
+            <div class="breath-step"><strong>Hold 2</strong><span>Name the pattern.</span></div>
+            <div class="breath-step"><strong>Exhale 6</strong><span>Release static.</span></div>
+            <div class="breath-step"><strong>Return</strong><span>Move with clarity.</span></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn primary" href="./teach.html">Open Teach — the Manifest Practice</a>
+            <a class="btn" href="./ledger.html">Record Witness</a>
+          </div>
+        </article>
+
+        <div class="exercise-canvas-wrap" aria-label="Animated Codex breath field">
+          <canvas id="codexExerciseCanvas" width="900" height="520" aria-hidden="true"></canvas>
+          <noscript><p>Enable JavaScript to view the animated Codex breath field.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-shell" aria-labelledby="witness-title">
+      <div class="section-heading">
+        <p class="eyebrow">Witness Path</p>
+        <h2 id="witness-title">The Daily Return</h2>
+      </div>
+
+      <figure class="section-visual">
+        <img
+          src="assets/img/home/sections/home-daily-return.webp"
+          alt="The Daily Return — observe, name, and return through the daily witness practice"
+          width="2048"
+          height="1152"
+          loading="lazy"
+          decoding="async">
+      </figure>
+
+      <div class="witness-grid">
+        <article class="witness-card"><strong>Observe</strong><p>Look at what is happening before rushing to name it.</p></article>
+        <article class="witness-card"><strong>Name</strong><p>Give the pattern a clean word, symbol, moon marker, or ledger note.</p></article>
+        <article class="witness-card"><strong>Return</strong><p>Breathe, record, act, and bring the body back into the present field.</p></article>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer site directory" class="footer-directory">
+      <div class="footer-col">
+        <strong>Today</strong>
+        <a href="./living-time-sphere.html">The Sphere</a>
+        <a href="./moons.html">13 Moons</a>
+        <a href="./episodes.html">Episodes</a>
+        <a href="./ledger.html">Witness Ledger</a>
+        <a href="./hub.html">Year Map</a>
+      </div>
+      <div class="footer-col">
+        <strong>Explore</strong>
+        <a href="./theory.html">Theory</a>
+        <a href="./theory/canon.html">Canon</a>
+        <a href="./genesis-oracle.html">Genesis Oracle</a>
+        <a href="./glossary.html">Glossary</a>
+        <a href="./systems/archive.html">Systems Archive</a>
+      </div>
+      <div class="footer-col">
+        <strong>Build</strong>
+        <a href="./systems/frequencies.html">Frequency Governance</a>
+        <a href="./systems/t-7.html">T-7 Conduit</a>
+        <a href="./systems/recoder.html">Reality Recoder</a>
+        <a href="./systems/mind-renewal.html">Mind Renewal</a>
+        <a href="./lab.html">Remnant Lab</a>
+        <a href="./invoke.html">Invoke</a>
+        <a href="./systems/witness.html">Witness System</a>
+      </div>
+      <div class="footer-col">
+        <strong>Artifacts</strong>
+        <a href="./everything.html">Everything</a>
+        <a href="./shop.html">Artifact Registry</a>
+        <a href="./card-album.html">The Card Album</a>
+        <a href="./your-circle.html">Your Circle</a>
+        <a href="./companions.html#spark-stall">The Stall</a>
+        <a href="./account.html">Your Account</a>
+        <a href="./circle.html">Covenant Circle</a>
+      </div>
+      <div class="footer-col">
+        <strong>About</strong>
+        <a href="#first-visit">Start Here</a>
+        <a href="./covenant-caravan.html">Covenant Caravan</a>
+        <a href="./teach.html">Manifest</a>
+        <a href="./ethics.html">Ethics</a>
+        <a href="./app.html">Downloads</a>
+        <a href="./about-aaron.html">About Aaron</a>
+        <a href="./aiyanas-world.html">Aiyana's World</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+    </nav>
+    <p>© <span id="year">2026</span> Aaron Paul Laird — Scroll of Fire · Codex of Reality · Scribe of Circuits</p>
+  </footer>
+
+
+  <script defer src="assets/js/living-time-app-enhancements.js?v=20260730-1"></script>
+  <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
+  <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
+  <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
+  <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+  <script defer src="assets/js/living-trail.js?v=20261120-1"></script>
+  <script defer src="assets/js/story-layer.js?v=20261120-1"></script>
+  <script defer src="assets/js/year-thread.js?v=20261120-1"></script>
+  <!-- Guidance at the front door (Q-03): the Life Atlas record
+       layer and the shared guidance module, the same stack the
+       13 Moons page carries. Records stay on the visitor's device. -->
+  <script defer src="assets/js/life-atlas/life-atlas-schema.js?v=20260817-1"></script>
+  <script defer src="assets/js/life-atlas/life-atlas-repository.js?v=20260819-b750"></script>
+  <script defer src="assets/js/life-atlas/life-atlas-indexeddb.js?v=20260819-b750"></script>
+  <script defer src="assets/js/life-atlas/record-helpers.js?v=20261119-1"></script>
+  <script defer src="assets/js/day-notes.js?v=20261118-lw1"></script>
+  <script defer src="assets/js/presence-guidance.js?v=20261118-lw1"></script>
+  <!-- Living Look (preview): the front door's own layer — runs last,
+       after the canonical calendar, Codex Memory and the Moon's
+       tint have had their say. Presentation only; writes nothing. -->
+  <script defer src="assets/js/home-living-look.js?v=20261125-1"></script>
+  <!-- The Birthday Spark's scroll moment (Dec 5, 2026): a little
+       way down the page the Spark comes out partying at its corner
+       seat beside one line, and as the visitor keeps scrolling it
+       goes away. Once per page load. The drawing and the timing
+       live in spark-birthday-scroll.js; the figure is the party
+       page's own greeter, grown by the one hat road. -->
+  <div id="birthdaySparkMoment" class="bday-scroll" hidden>
+    <a class="bday-scroll-offer" href="./birthday.html" aria-label="Send a birthday party">
+      <span class="bday-scroll-host">
+        <span id="birthdaySparkConfetti" class="bday-scroll-confetti" aria-hidden="true"></span>
+        <span id="birthdaySparkFigure" class="bday-scroll-figure" role="img" aria-label="The Birthday Spark, wearing a party hat"></span>
+      </span>
+      <span class="bday-scroll-line">Send a birthday party</span>
+    </a>
+  </div>
 </body>
 </html>

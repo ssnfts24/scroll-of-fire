@@ -653,7 +653,10 @@
      * talk; nothing is yanked away mid-use. */
     function refreshPanel() {
       if (bubble.hasAttribute("hidden")) return;
-      if (panelState === "record") showRecord(false);
+      if (panelState === "record") {
+        if (doorsOpen) showDoors();
+        else showRecord(false);
+      }
     }
 
     /* ---- the panel (v9 — the makeover, Aaron, Dec 12, 2026) ----
@@ -683,6 +686,9 @@
     const talkEl = host.querySelector(".spark-panel-talk");
     const choicesEl = host.querySelector(".spark-panel-choices");
     let panelState = "closed";
+    /* Whether the record shape currently shows the Doors
+     * (the Spark-led menu) rather than the record itself. */
+    let doorsOpen = false;
     let growthShown = false;
     /* The one door the day itself offers — their question's
      * door, or the trail's next step — computed when the
@@ -806,6 +812,7 @@
         closeBubble();
         intro.ask();
       }));
+      out.push(choiceBtn("The Whole House", "Every door of the house, in four companies — tap one and I'll take you.", () => showDoors(), "spark-panel-choice-doors"));
       out.push(choiceBtn("About me", "Who I am, and how we stand.", () => showRecord(true)));
       out.push(choiceBtn("Hear my voice", "One line, spoken aloud, in the voice my seed grew.", () => {
         const growth = Core.livingVoiceGrowthFor
@@ -1343,12 +1350,100 @@
     /* The record state: their facts, drawn whole, and the
      * one way back to the conversation. */
     function showRecord(announce = true) {
+      doorsOpen = false;
       if (announce) answerInBody();
       showPanel("record", {
         line: beatLine("record"),
         buildRows: (el) => buildRecordRows(el, getRecord(), companion, today)
       });
     }
+    /* The Doors — the Spark-led menu (front-page redesign,
+     * Dec 8, 2026; Aaron's ruling, same day: the Spark pops up
+     * the menu, explains anything on it, and takes you there).
+     * The four groupings stand as Aaron ruled them on the voice
+     * call (Dec 8, 2026, 17:21 PST): the Day, the Making, the
+     * Deep, the House. Each door is spoken in one plain line —
+     * what the door IS, never its furniture's name — and one
+     * tap travels. The menu stands in the record's shape, the
+     * makeover's third panel shape: the groupings as rows, each
+     * door a link in its group's company, and the one way back
+     * to the conversation. Questions about any door ride the
+     * talk, whose ground is the site's real pages and the
+     * carried shelves; where that ground runs out, the Spark
+     * says so in the house's don't-know manner. The commons
+     * room inside the Sphere is not spoken as a door until the
+     * room stands (the redesign paper §6) — the Sphere door
+     * names the Hearth at its heart, which stands today. The
+     * Support door carries the Codex's own handle (Aaron's
+     * word, Dec 12, 2026: the support road carries the Codex
+     * handles, never his personal one). */
+    const DOOR_GROUPS = [
+      { name: "The Day", line: "The Day — the living day, first. Today on the Sphere, the calendar that tells it, and the Ledger where your own days are written.",
+        doors: [
+          ["Today on the Sphere", "living-time-sphere.html", "The Sphere, open on your day, with the Hearth at its heart."],
+          ["The 13 Moons calendar", "moons.html", "The year of thirteen Moons, and today inside it."],
+          ["The Witness Ledger", "ledger.html", "Where your own witness lines stand, in this browser."]
+        ] },
+      { name: "The Making", line: "The Making — what the house makes and sells, and the road the makers travel.",
+        doors: [
+          ["The Shop", "shop.html", "Calendars, decks, and things made by hand."],
+          ["The Artifact Registry", "shop.html", "The made pieces — tensor bands, engraved stones, copper work — standing at the Shop."],
+          ["The Covenant Caravan", "covenant-caravan.html", "The road of resilience: sovereignty, in plain words."],
+          ["Downloads", "downloads.html", "The app and the game, each one tap from its file."]
+        ] },
+      { name: "The Deep", line: "The Deep — the story, the library, and the roots of the work.",
+        doors: [
+          ["The Story and Start Here", "start.html", "What the Codex is, and the guided road in."],
+          ["The Scroll Library", "scroll/", "The writings, shelf by shelf."],
+          ["The Theory", "theory.html", "The framework and the Equation, in full."],
+          ["The Hebrew Lexicon", "scroll/lexicon.html", "The words and their roots."],
+          ["The White Papers", "codex-white-paper.html", "The governing papers of the house."],
+          ["The Atlas", "codex-atlas.html", "The house pictured as a whole."],
+          ["The Map", "map.html", "Every door there is, on one page."],
+          ["The Genesis Oracle", "genesis-oracle.html", "The oracle of beginnings."],
+          ["The Frequencies", "systems/frequencies.html", "The tones of the Moons and the days."],
+          ["The Pattern Garden", "garden.html", "The garden of the year, bed by bed."]
+        ] },
+      { name: "The House", line: "The House — your place in it, and the house's own record.",
+        doors: [
+          ["Companions", "companions.html", "Meet the Spark, and bring yours home."],
+          ["Your Account", "account.html", "One account for the site and the app; what your Spark carries follows you."],
+          ["Support", "https://cash.app/$CodexOfReality", "Support the work directly."],
+          ["The Witness page", "witness.html", "Witness's own page, in its own voice."],
+          ["The Timeline", "timeline.html", "The house's growth, dated and kept."]
+        ] }
+    ];
+    function buildDoorRows(container) {
+      container.innerHTML = "";
+      for (const g of DOOR_GROUPS) {
+        const head = document.createElement("p");
+        head.className = "spark-panel-row spark-panel-door-group";
+        head.textContent = g.line;
+        container.appendChild(head);
+        for (const d of g.doors) {
+          const a = document.createElement("a");
+          a.className = "spark-panel-door";
+          a.href = doorHref(d[1]);
+          const name = document.createElement("strong");
+          name.textContent = d[0];
+          a.appendChild(name);
+          a.appendChild(document.createTextNode(` — ${d[2]}`));
+          container.appendChild(a);
+        }
+      }
+    }
+    function showDoors(line) {
+      doorsOpen = true;
+      showPanel("record", {
+        line: line != null ? line : "Here are the doors, as I keep them. Ask me where anything is, or what any door holds — or tap one, and I'll take you.",
+        buildRows: buildDoorRows
+      });
+    }
+    /* The front page's Whole House road asks for the menu:
+     * the conversation opens on the Doors. Where no Spark
+     * stands, the hook is absent and the road falls back to
+     * the Traveller's Map, honestly (home-living-look). */
+    window.SparkDoorsMenu = { open: () => { openConvo(); showDoors(); } };
     let convoStarted = false;
     function startConvo() {
       convoStarted = true;
