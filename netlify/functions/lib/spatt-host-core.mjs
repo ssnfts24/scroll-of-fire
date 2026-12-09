@@ -699,6 +699,42 @@ export function normalizeFields(fields) {
   return keeping;
 }
 
+/* ---------- the kept fields, read back to their keeper ----------
+ * (Dec 9, 2026, the v10.7 companion: the app's dressing
+ * fields.) A publish replaces the keeping whole — the
+ * keeping is whatever the last publish sent — so the fields
+ * a publish does not carry are cleared by it. The dressing
+ * family (what the shop owns and wears, its opening, its
+ * seat place, its sky and sale words, its stage, its own
+ * colours, and the Longer Table's story, gallery, and
+ * market days) can be set gate-side, where the phone cannot
+ * see it; the app's next publish would then clear it
+ * silently. The status road therefore answers its own
+ * key-verified holder with those fields, read verbatim from
+ * the keeping that stands, so the phone can learn them,
+ * show them, and carry them back in every publish — what
+ * the keeping holds comes back whole. The shape is the
+ * fields shape: normalizeFields reads a kept block it is
+ * handed back to the identical keeping, because every value
+ * in it already passed the one reader once. Nothing here is
+ * buyer-facing: status is key-gated like publish itself. */
+export function keptFieldsOf(keeping) {
+  if (!keeping || typeof keeping !== "object") return null;
+  return JSON.parse(JSON.stringify({
+    dressingOwned: keeping.dressingOwned || [],
+    dressing: keeping.dressing || [],
+    opening: keeping.opening || "",
+    seatPlace: keeping.seatPlace || "table",
+    sky: keeping.sky || "",
+    saleLine: keeping.saleLine || "",
+    stage: keeping.stage || "",
+    ownColours: keeping.ownColours || null,
+    story: keeping.story || { title: "", words: "" },
+    gallery: keeping.gallery || [],
+    marketDays: keeping.marketDays || [],
+  }));
+}
+
 /* ---------- the page screen ---------- */
 
 /*
@@ -2304,7 +2340,7 @@ export async function handleSpatt(store, action, body, ctx) {
     const rec = await store.getJSON("shop:" + slug);
     if (!rec) return { status: 200, json: { ok: true, claimed: false, standing: false, held: null, words: "No shop stands under that name yet." } };
     if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name." } };
-    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, ownName: rec.ownName ? { name: rec.ownName.name, state: rec.ownName.state, words: nameStateWords(rec.ownName) } : null, words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
+    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, ownName: rec.ownName ? { name: rec.ownName.name, state: rec.ownName.state, words: nameStateWords(rec.ownName) } : null, kept: keptFieldsOf(rec.keeping), words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
   }
 
   if (action === "unpublish") {
