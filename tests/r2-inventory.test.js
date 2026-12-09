@@ -86,6 +86,29 @@ test("every file in the registry exists, is hashed, and is classified", () => {
   assert.equal(new Set(ids).size, ids.length, "resource IDs are unique");
 });
 
+test("cloudflare worker files are classified as development-only tooling by the builder's rules", () => {
+  // The registry above is the landing seal; the stage-two worker files join it
+  // at this branch's landing. Until then their classification lives in the
+  // builder's RULES — read the rules out of the builder and hold every tracked
+  // cloudflare/ file against the first rule that matches it, as the builder does.
+  const builder = fs.readFileSync(path.join(root, "scripts/build-r2-inventory.mjs"), "utf8");
+  const rules = [];
+  for (const line of builder.split("\n")) {
+    const m = line.match(/^\s*\[\/((?:\\.|[^\/\\])+)\/([a-z]*), \{ group: "([^"]+)"[^}]*eligibility: "([^"]+)"/);
+    if (m) rules.push({ re: new RegExp(m[1], m[2]), group: m[3], eligibility: m[4] });
+  }
+  assert.ok(rules.length > 30, "classification rules were read from the inventory builder");
+  const workerFiles = execFileSync("git", ["ls-files", "-z", "--cached", "--", "cloudflare"], { cwd: root }).toString("utf8").split("\0").filter(Boolean);
+  assert.ok(workerFiles.length >= 3, "the stage-two worker files are tracked");
+  for (const f of workerFiles) {
+    const rule = rules.find(r => r.re.test(f));
+    assert.ok(rule, `${f} matches no classification rule`);
+    assert.equal(rule.group, "tooling", f);
+    assert.equal(rule.eligibility, "development-only", f);
+    assert.ok(!f.startsWith("docs/"), `${f} must never be a deployed page`);
+  }
+});
+
 test("registry hashes match files on disk (protected and document files)", () => {
   const sample = registry.resources.filter(r => /^(archive\/|Full_Scroll_Unsealed$|7_Ledger)/.test(r.path) || r.extract);
   assert.ok(sample.length > 60);
