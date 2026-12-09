@@ -161,7 +161,7 @@
     },
     {
       "path": "docs/assets/css/display-sparks.css",
-      "sha256": "b8b54e0ebab5a25836d576ebdff20ffc9d02eb29f5f3290e12f26e99b7a2fe47",
+      "sha256": "856729cb8f70a18ef9bfa34de521705b473be44f3c36f957d71ad45e88fdcbaa",
       "publicUrl": "https://codexofreality.org/assets/css/display-sparks.css",
       "status": "operational"
     },
@@ -3707,7 +3707,7 @@
     },
     {
       "path": "docs/assets/js/display-sparks.js",
-      "sha256": "3adafa6e2db256698d0f689e282f9f87d49d8922221aa6a39865bfb9cbecc1f2",
+      "sha256": "8354e4cd19572fa649aa555597f51572e218ef6020168223247165cee5d81c2c",
       "publicUrl": "https://codexofreality.org/assets/js/display-sparks.js",
       "status": "operational"
     },
@@ -5119,6 +5119,18 @@
       "path": "docs/assets/js/sphere-sky-phase.js",
       "sha256": "72e981ea181f93fe382e7a65b4bbd688a811f1da77c5ecc2c388e252e94c4e4a",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-sky-phase.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/sphere-spark-guide-core.js",
+      "sha256": "3ac637cd60b1e552cc7cca066387d281e22e2c704fe634a94e3d092d4b0aae26",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-spark-guide-core.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/sphere-spark-guide.js",
+      "sha256": "3f16776d477c90e3d071be28c6cec36ac2b22057cafa8f4c4c2a758ea7f6faf7",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-spark-guide.js",
       "status": "operational"
     },
     {
