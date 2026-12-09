@@ -108,6 +108,7 @@
 | `scripts/scroll_signal.py` | — |
 | `scripts/spark-birth-audit.mjs` | — |
 | `scripts/validate-codex-data.js` | `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json`, `docs/assets/data/field-notes.json`, `docs/assets/data/artifacts.json` |
+| `scripts/witnessed-shelf.mjs` | — |
 
 ## Most widely shared runtime assets across deployed pages
 
