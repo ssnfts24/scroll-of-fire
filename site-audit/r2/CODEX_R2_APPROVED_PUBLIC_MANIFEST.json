@@ -5596,12 +5596,6 @@
       "status": "operational"
     },
     {
-      "path": "docs/assets/media/codex-vision-trailer-v2.mp4",
-      "sha256": "151a6502afccf834657aa38eb4631e36231949fa6cb1f3baf8d9cfc4b5e8dcc0",
-      "publicUrl": "https://codexofreality.org/assets/media/codex-vision-trailer-v2.mp4",
-      "status": "operational"
-    },
-    {
       "path": "docs/assets/media/codex-vision-trailer-v3-poster.webp",
       "sha256": "c6fc37f82f8616a5d94510bb827102f29b669bc53d5ef3d25d9e8158839305ef",
       "publicUrl": "https://codexofreality.org/assets/media/codex-vision-trailer-v3-poster.webp",
