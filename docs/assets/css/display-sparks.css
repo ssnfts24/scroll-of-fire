@@ -36,6 +36,15 @@
    stood, at the orb's size, and the composed greeting
    opens the seat above the room line. */
 .ds-orb.ds-face svg { width: 38px; height: 38px; }
+/* The Digital Pass (Dec 9, 2026): the seat's figure sheds
+   the site's silhouette aura — the presence art's two layers
+   at the same values — on both roads into the orb, the true
+   face and the seedless being alike. */
+.ds-orb svg {
+  filter:
+    drop-shadow(0 0 6px rgba(255, 226, 160, 0.45))
+    drop-shadow(0 0 16px rgba(240, 190, 90, 0.28));
+}
 .ds-greeting-box { font-size: 0.92rem; }
 .ds-greeting { margin: 0.45rem 0 0; }
 .ds-line { margin: 0.25rem 0; }

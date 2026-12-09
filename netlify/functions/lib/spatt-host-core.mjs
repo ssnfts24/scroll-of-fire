@@ -118,8 +118,13 @@ export const FIND_TRIGGER = 8;
    catalogue, the Longer Table's roads, the Month's
    Telling standing as a sample, and the Quiet Roof
    proposal's note — nets 39,413, the worst case this
-   number now stands above. */
-export const DRESS_BUDGET = 41500;
+   number now stands above. The Digital Pass (Dec 9, 2026)
+   grew it again the same way, by measurement: the gate's
+   face now carries the site's silhouette aura (the two
+   drop-shadow layers the presence art carries), and the
+   whole catalogue standing at once nets 41,578 — the
+   worst case this number now stands above. */
+export const DRESS_BUDGET = 41600;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
 
@@ -1306,7 +1311,7 @@ body.gate-dressed .posmark{color:${pal.muted}}
 .gate-dock{flex:0 0 76px;width:76px;height:92px;position:relative}
 #gateOrb{position:absolute;width:76px;text-align:center;cursor:pointer;z-index:30;transition:left .72s cubic-bezier(.45,.05,.35,1),top .72s cubic-bezier(.45,.05,.35,1),transform .8s ease,opacity .8s ease}
 #gateOrb .gate-face{display:block}
-#gateOrb .gate-face svg{width:72px;height:72px;display:block;margin:0 auto;animation:gateBreath 5.2s ease-in-out infinite;transform-origin:50% 55%}
+#gateOrb .gate-face svg{width:72px;height:72px;display:block;margin:0 auto;animation:gateBreath 5.2s ease-in-out infinite;transform-origin:50% 55%;filter:drop-shadow(0 0 6px rgba(255,226,160,.45)) drop-shadow(0 0 16px rgba(240,190,90,.28))}
 #gateOrb.travelling .gate-face svg{width:46px;height:46px;transition:width .5s ease,height .5s ease}
 #gateOrb .gate-name{display:block;font-size:.72rem;color:${pal.accent};margin-top:.15rem;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 #gateOrb::before{content:"";position:absolute;inset:-16px -12px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,${pal.accent}33,transparent 70%);animation:gateGlow 5.2s ease-in-out infinite}

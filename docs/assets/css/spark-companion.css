@@ -1110,6 +1110,17 @@ a.spark-button {
   height: auto;
 }
 
+/* The Digital Pass (Dec 9, 2026): the big and preview
+ * figures shed the presence art's silhouette aura, same two
+ * layers and values. The .has-3d road hides the drawing;
+ * the room's light carries that figure. */
+.spark-preview-art svg,
+.spark-big-art svg {
+  filter:
+    drop-shadow(0 0 6px rgba(255, 226, 160, 0.45))
+    drop-shadow(0 0 16px rgba(240, 190, 90, 0.28));
+}
+
 .spark-big-art svg {
   animation: spark-bob 6s ease-in-out infinite;
 }
