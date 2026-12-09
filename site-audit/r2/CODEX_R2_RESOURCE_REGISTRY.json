@@ -3,10 +3,10 @@
   "purpose": "Development-only registry of every tracked or intended repository file. Not a publication list.",
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
-    "files": 3135,
-    "bytes": 1414311424,
+    "files": 3137,
+    "bytes": 1414336692,
     "byGroup": {
-      "tooling": 538,
+      "tooling": 540,
       "manuscript": 17,
       "unlabelled-image": 21,
       "witness-record": 20,
@@ -35,7 +35,7 @@
       "scripture-source": 15
     },
     "byPublicationEligibility": {
-      "development-only": 582,
+      "development-only": 584,
       "pending-publication-review": 43,
       "restricted-review": 182,
       "protected-immutable": 21,
@@ -43,7 +43,7 @@
       "approved-public": 2289
     },
     "byExamination": {
-      "inventoried-only": 2957,
+      "inventoried-only": 2959,
       "parser-unavailable": 28,
       "text-extracted": 39,
       "archive-listed": 2,
@@ -63976,6 +63976,30 @@
       "nextAction": "Keep green. The provider key lives in the host's environment settings, never in the repo."
     },
     {
+      "id": "r2:netlify-functions-lib-stall-discount-core-mjs-28cc3d",
+      "path": "netlify/functions/lib/stall-discount-core.mjs",
+      "title": "stall-discount-core.mjs",
+      "format": "mjs",
+      "bytes": 11171,
+      "sha256": "c5c0727e10dca7e3e3c316c417b115de54ffc6b74fd932a2f17ad68af8cf8b05",
+      "group": "tooling",
+      "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green. The provider key lives in the host's environment settings, never in the repo."
+    },
+    {
       "id": "r2:netlify-functions-lib-stripe-core-mjs-e68b18",
       "path": "netlify/functions/lib/stripe-core.mjs",
       "title": "stripe-core.mjs",
@@ -65569,7 +65593,7 @@
       "title": "downloads-reconciliation.json",
       "format": "json",
       "bytes": 5608,
-      "sha256": "f3663d64fe9c18992c50e52d636c154df790720a29411382552c96cadb840ffc",
+      "sha256": "c700f5e7d073bfaf017dd7fdbd14bfd90260db8b59e91dcf82485c2070cb7cce",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -65857,7 +65881,7 @@
       "title": "site-master-inventory.json",
       "format": "json",
       "bytes": 770479,
-      "sha256": "3cc182f8c3083207e4fa19a4a2862dfae00fbcc6f092e7fcff4c6afd8b538f12",
+      "sha256": "acac8c29957537c9b6064924363614668f1adb155b20a4abe600ada0a9e24a6e",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -75554,6 +75578,30 @@
       "format": "js",
       "bytes": 34239,
       "sha256": "06bd65799d16f3bb5d27d8086883a92b8f34e2878c478b5bfdf8231f92966b50",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
+      "id": "r2:tests-stall-discount-test-js-4532a9",
+      "path": "tests/stall-discount.test.js",
+      "title": "stall-discount.test.js",
+      "format": "js",
+      "bytes": 14097,
+      "sha256": "929cc49d7598e44d86746a385ab9b701d1f607d136e54c6a21db5f81281ffef5",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
