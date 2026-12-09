@@ -11200,7 +11200,7 @@
       "id": "spatt-about",
       "path": "spatt/about.html",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Raise your hand for the founding circle.",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Whoever holds the app may stand a shop here.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/spatt/about.html",
@@ -11226,7 +11226,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f720731f71eb",
+      "content_version": "sha256:0be7b69d9ee8",
       "maintenance_status": "active"
     },
     {
