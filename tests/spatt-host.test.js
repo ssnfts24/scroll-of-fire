@@ -241,12 +241,13 @@ test("the founding list also admits by key fingerprint", async () => {
   assert.equal(r.json.ok, true, r.json.words);
 });
 
-test("the site pages stand: directory, rules in draft, keeper readout", () => {
+test("the site pages stand: directory, rules confirmed, keeper readout", () => {
   const dir = read("docs/spatt/index.html");
   assert.match(dir, /Hosted Shops/);
   assert.match(dir, /spatt-host\?action=directory/);
   const rules = read("docs/spatt/rules.html");
-  assert.match(rules, /Draft/);
+  assert.match(rules, /Rules version: 1, Dec 8, 2026/);
+  assert.doesNotMatch(rules, /class="draft"/);
   assert.match(rules, /Your own ground/);
   assert.match(rules, /founding circle first/);
   const keeper = read("docs/spatt/keeper.html");

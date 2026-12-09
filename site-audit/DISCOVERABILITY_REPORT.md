@@ -487,7 +487,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `spatt/about.html` | 1 | 1 | no | yes | 5 |
 | `spatt/index.html` | 2 | 2 | no | yes | 5 |
 | `spatt/keeper.html` | — | — | no | no | 0 |
-| `spatt/rules.html` | 2 | 2 | no | yes | 5 |
+| `spatt/rules.html` | 2 | 2 | no | yes | 6 |
 | `start.html` | 1 | 1 | yes | no | 51 |
 | `systems/archive.html` | 1 | 1 | yes | yes | 8 |
 | `systems/frequencies.html` | 1 | 1 | yes | yes | 46 |
