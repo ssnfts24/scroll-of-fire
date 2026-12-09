@@ -278,6 +278,18 @@ test("the site pages stand: directory, rules confirmed, keeper readout", () => {
   assert.match(rules, /Whoever holds the SPATT app may stand here/);
   assert.match(rules, /whoever has the app paid for it/);
   assert.doesNotMatch(rules, /founding circle/);
+  /* The same ruling swept off the about page (Dec 8, 2026,
+     after Aaron's screenshot caught its link preview still
+     promising the founding circle): no staging language in
+     the page or its preview words, while the founding list's
+     own road — the form and its button — stands untouched. */
+  const about = read("docs/spatt/about.html");
+  assert.match(about, /Whoever holds the app may stand a shop here/);
+  assert.doesNotMatch(about, /founding circle/);
+  assert.doesNotMatch(about, /[Rr]aise your hand/);
+  assert.doesNotMatch(about, /first circle/);
+  assert.doesNotMatch(about, /admitted by name\. Leave/);
+  assert.match(about, /Put me on the founding list/);
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /X-Spatt-House-Key/);
   assert.match(keeper, /founding-add/);
