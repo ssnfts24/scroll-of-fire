@@ -379,6 +379,32 @@
                 " yours: written into your Spark's record as purchased, " +
                 "brass tag and all, and they travel with your Spark.");
             }
+            /* The Ember discount settles (Dec 7, 2026):
+             * the paid order names it, and now — the
+             * goods written — its spend stands in the
+             * record's ledger as one event, through the
+             * record's own settlement door. The door is
+             * idempotent: a re-opened return never spends
+             * twice. It settles BEFORE the carry push, so
+             * the spend travels with the goods. */
+            if (order.emberDiscount && order.emberDiscount.embers > 0
+                && writtenIds[order.emberDiscount.good]) {
+              try {
+                var Whole2 = wholeRecord();
+                var Core2 = companionCore();
+                if (Whole2 && Core2
+                    && typeof Whole2.appendEmberSpend === "function"
+                    && Whole2.readStored(window.localStorage)) {
+                  Whole2.appendEmberSpend(window.localStorage, Core2,
+                    order.emberDiscount.embers, {
+                      day: order.emberDiscount.day,
+                      tag: order.emberDiscount.tag,
+                    });
+                }
+              } catch (e) { /* the goods stand; the spend is the door's to refuse */ }
+              try { window.sessionStorage.removeItem(HANDOFF_KEY); }
+              catch (e) { /* a courtesy clearing */ }
+            }
             /* Account-Carried Travel (§5.1 item 4): if the
              * keeper is signed in and has said yes to
              * carrying, the account takes the new goods to
@@ -437,9 +463,76 @@
           "buy; nothing is sold to a child. Earned goods are never " +
           "sold, at any price.";
       }
-      withCatalogue(function () { standStore(); });
+      withCatalogue(function () { applyHandoff(); standStore(); });
     })
     .catch(function () { /* the printed standing stands */ });
+
+  /* ---- the game's hand-off (Dec 7, 2026 — the
+   * shelf's door): the game sends its keeper here with
+   * ?stall=<good>&embers=<whole Embers> — the good
+   * stands in the basket in dollars, and the Embers
+   * stand against it as a discount at the till (the
+   * standing parity, capped at half its price, settled
+   * as one spend event in the record when the paid
+   * order is read back). The offer is kept in
+   * sessionStorage so a page reload before buying does
+   * not quietly drop it; it dies with the session. */
+  var HANDOFF_KEY = "sof.spark.handoff.v1";
+  function readHandoff() {
+    var h = null;
+    var fromUrl = params.get("stall");
+    if (fromUrl) {
+      h = {
+        good: fromUrl,
+        embers: Math.max(0, Math.floor(Number(params.get("embers")) || 0)),
+      };
+      try { window.sessionStorage.setItem(HANDOFF_KEY, JSON.stringify(h)); }
+      catch (e) { /* the offer stands for this page only */ }
+    } else {
+      try {
+        var raw = window.sessionStorage.getItem(HANDOFF_KEY);
+        if (raw) h = JSON.parse(raw);
+      } catch (e) { /* no offer stands */ }
+    }
+    if (!h || typeof h.good !== "string" || !h.good) return null;
+    return h;
+  }
+  function applyHandoff() {
+    var h = readHandoff();
+    if (!h) return;
+    var row = catalogueById[h.good];
+    if (!row || typeof row.price !== "number" || !(row.price > 0)) return;
+    if (row.rarity && row.rarity.type === "earned-only") return;
+    if (ownedIds()[h.good]) return;
+    var basket = readBasket();
+    if (!basketEntry(basket, h.good)) {
+      basket.push({ id: h.good, currency: "usd" });
+      writeBasket(basket);
+    }
+  }
+  /* The discount the buy tap carries, or null: the
+   * hand-off's Embers, clamped to the purse the page
+   * can read and to the good's own cap — the stall
+   * core validates it whole again on its own ground. */
+  function handoffDiscount(basket) {
+    var h = readHandoff();
+    if (!h || !(h.embers > 0)) return null;
+    if (!basketEntry(basket, h.good)) return null;
+    var entry = basketEntry(basket, h.good);
+    if (entry.currency !== "usd") return null;
+    var row = catalogueById[h.good];
+    if (!row || typeof row.price !== "number") return null;
+    var cap = Math.floor(Math.round(row.price * 100) / 2 / 10);
+    var embers = Math.min(h.embers, cap, emberBalance());
+    if (!(embers >= 1)) return null;
+    var tag = (Math.random().toString(36).slice(2, 8) +
+      Math.random().toString(36).slice(2, 6)).slice(0, 10);
+    var day = todayPattern().patternDay;
+    return {
+      good: h.good, embers: embers, tag: tag,
+      day: typeof day === "number" ? day : 0,
+    };
+  }
 
   /* ==================================================================
    * The store: buy states on the cards and the detail
@@ -572,6 +665,26 @@
     }
     html += "<strong>Basket</strong> — " + t.count +
       (t.count === 1 ? " good" : " goods") + " · " + totalsWords(t) + ".";
+    /* The hand-off's Embers, spoken before any buying:
+     * what stands against the good, and what it takes
+     * off — the same numbers the till will settle. */
+    var hd = readHandoff();
+    if (hd && hd.embers > 0 && basketEntry(basket, hd.good)) {
+      var hdRow = catalogueById[hd.good];
+      var hdEntry = basketEntry(basket, hd.good);
+      if (hdRow && hdEntry.currency === "usd"
+          && typeof hdRow.price === "number") {
+        var hdCap = Math.floor(Math.round(hdRow.price * 100) / 2 / 10);
+        var hdEmbers = Math.min(hd.embers, hdCap, balance);
+        if (hdEmbers >= 1) {
+          html += '<p class="stall-basket-embers">' + hdEmbers +
+            (hdEmbers === 1 ? " Ember" : " Embers") + " stand against " +
+            esc(hdRow.name) + " — $" + (hdEmbers / 10).toFixed(2) +
+            " off at the till, settled in your record when the " +
+            "order is read back.</p>";
+        }
+      }
+    }
     html += '<div class="stall-basket-actions">' +
       '<button type="button" class="stall-mini-btn" data-basket-toggle>' +
       (basketOpen ? "Hide the basket" : "See the basket") + "</button>" +
@@ -695,6 +808,13 @@
     }
     standBar(settledWords + "Opening secure checkout…");
     syncBuyRowsOnly();
+    /* The game's hand-off discount (Dec 7, 2026):
+     * when the door's Embers stand against a good in
+     * this basket, they ride the checkout — the stall
+     * core validates them whole and the paid order
+     * carries them back, where the spend is settled
+     * into the record (see the return above). */
+    var discount = handoffDiscount(basket);
     fetch("/.netlify/functions/stall", {
       method: "POST",
       headers: { "content-type": "application/json" },
@@ -703,6 +823,7 @@
         items: basket.map(function (e) { return e.id; }),
         passport: keeperPassport(),
         session: keeperSession(),
+        emberDiscount: discount,
         successUrl: window.location.origin +
           "/companions.html?order=placed&session_id={CHECKOUT_SESSION_ID}",
         cancelUrl: window.location.origin +

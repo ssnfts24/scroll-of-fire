@@ -120,6 +120,12 @@ const REFUSAL_WORDS = {
   "item-has-no-price":
     "That good carries no price in the catalogue, so the till " +
     "cannot sell it.",
+  "ember-discount-shape":
+    "That Ember discount does not stand in the ledger's own shape, " +
+    "so the till cannot carry it.",
+  "ember-discount-over-cap":
+    "A discount never passes half a good's price — the Embers " +
+    "offered pass the cap for that good.",
 };
 
 function refuse(reason) {
@@ -210,8 +216,46 @@ function itemIdsFromMetadata(md) {
  * any single-good reader keeps working) and the full
  * list chunked beside it, as above.
  */
+/* THE EMBER DISCOUNT (Dec 7, 2026 — the game's
+ * shelf's door): a keeper arriving from the game (or
+ * choosing at the stall) may put whole Embers against
+ * ONE good in the basket, at the standing parity
+ * (10 Embers = $1, one whole Ember = 10 cents),
+ * capped at half that good's price — the economy's
+ * own cap, enforced here as everywhere. The discount
+ * is validated into a plain shape or refused by name:
+ * the good must stand in the basket, the tag must be
+ * a ledger tag, and the cents must be the Embers'
+ * own. The spend itself is NOT settled here: it
+ * stands in the order, and the keeper's page appends
+ * it to the record's ledger when the paid order is
+ * read back — a session abandoned at Stripe spends
+ * nothing. */
+export function emberDiscountFor(catalogue, ids, discount) {
+  if (!discount) return { ok: true, discount: null };
+  const embers = Math.floor(Number(discount.embers) || 0);
+  const tag = typeof discount.tag === "string" ? discount.tag : "";
+  const day = Number.isInteger(discount.day) && discount.day >= 0 && discount.day <= 364
+    ? discount.day : -1;
+  const goodId = typeof discount.good === "string" ? discount.good : "";
+  if (!(embers >= 1) || !/^[a-z0-9]{4,12}$/.test(tag) || day < 0
+      || !ids.includes(goodId)) {
+    return refuseItem("ember-discount-shape");
+  }
+  const row = catalogueItem(catalogue, goodId);
+  if (!row) return refuseItem("ember-discount-shape");
+  const capCents = Math.floor(Math.round(row.price * 100) / 2);
+  const discountCents = embers * 10;
+  if (discountCents > capCents) return refuseItem("ember-discount-over-cap");
+  return {
+    ok: true,
+    discount: { good: goodId, embers, discountCents, tag, day },
+  };
+}
+
 export function buildSessionForm({
   catalogue, item, items, passport, account, successUrl, cancelUrl,
+  emberDiscount,
 }) {
   const ids = resolveItemIds({ item, items });
   if (!ids.length) return refuseItem("item-unknown");
@@ -222,6 +266,9 @@ export function buildSessionForm({
     if (refusal) return refuseItem(refusal);
     rows.push(row);
   }
+  const priced = emberDiscountFor(catalogue, ids, emberDiscount);
+  if (!priced.ok) return priced;
+  const discount = priced.discount;
   const form = new URLSearchParams();
   form.set("mode", "payment");
   form.set("allowed_payment_method_types[0]", "card");
@@ -230,10 +277,17 @@ export function buildSessionForm({
   rows.forEach((row, i) => {
     form.set(`line_items[${i}][price_data][currency]`, "usd");
     form.set(`line_items[${i}][price_data][product_data][name]`, row.name);
-    form.set(`line_items[${i}][price_data][unit_amount]`,
-      String(Math.round(row.price * 100)));
+    let unit = Math.round(row.price * 100);
+    if (discount && discount.good === row.id) unit -= discount.discountCents;
+    form.set(`line_items[${i}][price_data][unit_amount]`, String(unit));
     form.set(`line_items[${i}][quantity]`, "1");
   });
+  if (discount) {
+    form.set("metadata[ember_good]", discount.good);
+    form.set("metadata[ember_discount_cents]", String(discount.discountCents));
+    form.set("metadata[ember_tag]", discount.tag);
+    form.set("metadata[ember_day]", String(discount.day));
+  }
   form.set("success_url", successUrl);
   form.set("cancel_url", cancelUrl);
   form.set("metadata[item]", rows[0].id);
@@ -269,7 +323,7 @@ export function buildSessionForm({
  */
 export async function createStallCheckout({
   env, transport, catalogue, item, items, passport, account,
-  successUrl, cancelUrl, siteOrigin,
+  successUrl, cancelUrl, siteOrigin, emberDiscount,
 }) {
   const config = stallConfig(env, catalogue);
   if (config.preview) {
@@ -278,6 +332,7 @@ export async function createStallCheckout({
   if (!config.connected) return refuse("stripe-not-connected");
   const built = buildSessionForm({
     catalogue, item, items, passport, account, successUrl, cancelUrl,
+    emberDiscount,
   });
   if (!built.ok) return built;
   const origin = siteOrigin || "https://codexofreality.org";
@@ -353,7 +408,34 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
   }
   const totalCents = rows.reduce(
     (sum, row) => sum + Math.round(row.price * 100), 0);
-  if (session.currency !== "usd" || session.amount_total !== totalCents) {
+  /* The Ember discount, read back: the session's own
+   * metadata names it, and the amount check counts it
+   * — a discount that does not stand in the standing
+   * shape (its good in the basket, its cents the
+   * Embers' own at the parity, under the good's cap,
+   * its tag a ledger tag) makes the order refuse like
+   * any other mismatch. */
+  let emberDiscount = null;
+  let discountCents = 0;
+  if (typeof md.ember_good === "string" && md.ember_good) {
+    const goodRow = rows.find((row) => row.id === md.ember_good);
+    const cents = Math.floor(Number(md.ember_discount_cents) || 0);
+    const tag = typeof md.ember_tag === "string" ? md.ember_tag : "";
+    const day = Number.isInteger(Number(md.ember_day))
+      && Number(md.ember_day) >= 0 && Number(md.ember_day) <= 364
+      ? Number(md.ember_day) : -1;
+    const cap = goodRow ? Math.floor(Math.round(goodRow.price * 100) / 2) : 0;
+    if (!goodRow || !(cents >= 10) || cents % 10 !== 0 || cents > cap
+        || !/^[a-z0-9]{4,12}$/.test(tag) || day < 0) {
+      return { ok: false, reason: "order-amount-mismatch" };
+    }
+    discountCents = cents;
+    emberDiscount = {
+      good: md.ember_good, embers: cents / 10, discountCents: cents, tag, day,
+    };
+  }
+  if (session.currency !== "usd"
+      || session.amount_total !== totalCents - discountCents) {
     return { ok: false, reason: "order-amount-mismatch" };
   }
   const methods = session.payment_method_types || [];
@@ -373,6 +455,7 @@ export function orderFromStallCheckoutCompleted(event, catalogue, atIso) {
       sessionId: session.id || "",
       amountTotalCents: session.amount_total,
       currency: session.currency,
+      ...(emberDiscount ? { emberDiscount } : {}),
     },
   };
 }

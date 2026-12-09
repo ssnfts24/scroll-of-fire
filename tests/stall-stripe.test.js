@@ -8,8 +8,9 @@
  *
  * the till is DARK and refuses plainly while Aaron
  * has not connected Stripe; the probe reports the
- * catalogue's own shape (67 goods, 65 the road may
- * sell); a session payload is built for EVERY priced
+ * catalogue's own shape (70 goods, 68 the road may
+ * sell — 70 since the game's three purchasable pieces
+ * were taken up, Dec 7, 2026); a session payload is built for EVERY priced
  * good in the book and every amount matches the
  * catalogue's own price, in cents, with the good's
  * own name as the product name; the two earned goods
@@ -105,11 +106,15 @@ function completedEvent(item, amountCents, extra = {}) {
   };
 }
 
-test("the catalogue stands as the price book: 67 goods, 65 sellable, 2 earned", () => {
-  assert.equal(catalogue.items.length, 67);
+test("the catalogue stands as the price book: 70 goods, 68 sellable, 2 earned", () => {
+  /* 70 since Dec 7, 2026: the game's three purchasable
+   * wardrobe pieces (comet-crest, prism-trail,
+   * aurora-glow) taken up under their own ids, at the
+   * game's own prices — the shelf's door build. */
+  assert.equal(catalogue.items.length, 70);
   const config = stallConfig({}, catalogue);
-  assert.equal(config.catalogueSize, 67);
-  assert.equal(config.sellable, 65);
+  assert.equal(config.catalogueSize, 70);
+  assert.equal(config.sellable, 68);
   const earned = catalogue.items.filter(
     (it) => it.rarity && it.rarity.type === "earned-only");
   assert.equal(earned.length, 2);
@@ -199,7 +204,53 @@ test("a session payload is built for every priced good, amounts exact", () => {
     assert.equal(form.get("metadata[passport]"), "SPK1-8-217-1-IUEBK69Z-SELOR-8I");
     built++;
   }
-  assert.equal(built, 65);
+  assert.equal(built, 68);
+});
+
+test("the Ember discount: validated whole, carried in metadata, counted at the order (Dec 7, 2026)", () => {
+  /* The game's shelf's door: whole Embers against one
+   * good, at the parity, capped at half its price. */
+  const built = buildSessionForm({
+    catalogue, item: "the-long-ribbon",
+    passport: "SPK1-8-217-1-IUEBK69Z-SELOR-8I", ...OK_URLS,
+    emberDiscount: { good: "the-long-ribbon", embers: 95, tag: "doortest1", day: 92 },
+  });
+  assert.equal(built.ok, true);
+  const form = new URLSearchParams(built.form.toString());
+  assert.equal(form.get("line_items[0][price_data][unit_amount]"), String(1900 - 950),
+    "the line carries the price less the discount — $9.50 for 95 Embers against the $19 good");
+  assert.equal(form.get("metadata[ember_discount_cents]"), "950");
+  assert.equal(form.get("metadata[ember_tag]"), "doortest1");
+  /* over the cap refuses by name */
+  const over = buildSessionForm({
+    catalogue, item: "the-long-ribbon", ...OK_URLS,
+    emberDiscount: { good: "the-long-ribbon", embers: 96, tag: "doortest1", day: 92 },
+  });
+  assert.equal(over.ok, false);
+  assert.equal(over.reason, "ember-discount-over-cap");
+  /* a good outside the basket refuses by name */
+  const stray = buildSessionForm({
+    catalogue, item: "the-long-ribbon", ...OK_URLS,
+    emberDiscount: { good: "the-storm-wrap", embers: 5, tag: "doortest1", day: 92 },
+  });
+  assert.equal(stray.ok, false);
+  assert.equal(stray.reason, "ember-discount-shape");
+  /* the paid order counts the discount — and a
+   * session whose total forgets it records nothing */
+  const ev = completedEvent("the-long-ribbon", 950, {});
+  ev.data.object.metadata = {
+    item: "the-long-ribbon",
+    ember_good: "the-long-ribbon", ember_discount_cents: "950",
+    ember_tag: "doortest1", ember_day: "92",
+  };
+  const out = orderFromStallCheckoutCompleted(ev, catalogue, "2026-12-07T00:00:00Z");
+  assert.equal(out.ok, true);
+  assert.deepEqual(out.order.emberDiscount,
+    { good: "the-long-ribbon", embers: 95, discountCents: 950, tag: "doortest1", day: 92 });
+  const forgot = completedEvent("the-long-ribbon", 1900, {});
+  forgot.data.object.metadata = { ...ev.data.object.metadata };
+  assert.equal(orderFromStallCheckoutCompleted(forgot, catalogue, "2026-12-07T00:00:00Z").ok,
+    false, "a total that forgets the discount is a mismatch, and records nothing");
 });
 
 test("the earned goods and unknown goods are refused by name at checkout", async () => {

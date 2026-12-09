@@ -271,6 +271,10 @@ export default async function handler(req) {
       account: accountId,
       successUrl: body.successUrl, cancelUrl: body.cancelUrl,
       siteOrigin: origin,
+      // the Ember discount (Dec 7, 2026): the page may
+      // offer one good's discount — the core validates
+      // it whole (shape, cap, the basket) or refuses
+      emberDiscount: body.emberDiscount || null,
     });
     return json(session, session.ok ? 200 : 400);
   }

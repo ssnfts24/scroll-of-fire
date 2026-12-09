@@ -350,17 +350,22 @@ export function appendEmberSpendToRecordText(engine, text, { day, tag, amount } 
   if (!rec || !rec.passportCode) return { ok: false, reason: "spark-record-shape" };
   if (rec.sealState === "damaged") return { ok: false, reason: "spark-record-damaged" };
   const raw = `s${d}-${tag}:${n}`;
+  // the ledger counts tenths (the port's conversion,
+  // Dec 7, 2026); this door's amounts and answers stay
+  // in whole Embers — the spend event's own shape —
+  // with the refusals read from the tenths truth
   const balance = Whole.emberBalance(rec.embers);
+  const whole = Math.trunc(balance / 10);
   if ((rec.embers || []).includes(raw)) {
-    return { ok: true, already: true, balance, raw, text };
+    return { ok: true, already: true, balance: whole, raw, text };
   }
-  if (balance < 0) return { ok: false, reason: "debt", balance };
-  if (n > balance) return { ok: false, reason: "shortfall", balance };
+  if (balance < 0) return { ok: false, reason: "debt", balance: whole };
+  if (n * 10 > balance) return { ok: false, reason: "shortfall", balance: whole };
   const standing = Whole.withSeal(
     { ...rec, embers: Whole.unionEmbers(rec.embers, [raw]) }, Core);
   const next = Whole.emberBalance(standing.embers);
   return {
-    ok: true, already: false, balance: next, raw,
+    ok: true, already: false, balance: Math.trunc(next / 10), raw,
     text: Whole.compose(standing, Core), passport: rec.passportCode,
   };
 }
@@ -369,7 +374,12 @@ export function appendEmberSpendToRecordText(engine, text, { day, tag, amount } 
  * The stored record's Ember balance, read the one way
  * (Dec 5, 2026): parse, refuse a damaged seal whole,
  * and compute the sum from the ledger. Returns
- * { ok, balance } or a named refusal.
+ * { ok, balance } or a named refusal. The ledger
+ * counts tenths; the balance answered here is in
+ * WHOLE Embers (the spendable whole part) — the
+ * discount road's standing unit — while a purse in
+ * debt by any tenth answers with its whole part and
+ * the spend doors refuse on the tenths truth.
  */
 export function emberBalanceOfRecordText(engine, text) {
   const { Core, Whole } = engine;
@@ -381,5 +391,5 @@ export function emberBalanceOfRecordText(engine, text) {
   }
   if (!rec || !rec.passportCode) return { ok: false, reason: "spark-record-shape" };
   if (rec.sealState === "damaged") return { ok: false, reason: "spark-record-damaged" };
-  return { ok: true, balance: Whole.emberBalance(rec.embers), passport: rec.passportCode };
+  return { ok: true, balance: Math.trunc(Whole.emberBalance(rec.embers) / 10), passport: rec.passportCode };
 }
