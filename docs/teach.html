@@ -630,6 +630,8 @@
   <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/grand13-turns.js?v=20261208-1"></script>
+  <script defer src="assets/js/visual-field-day.js?v=20261209-vfd1"></script>
   <script defer src="assets/js/calendar-cor.js"></script>
   <script defer src="assets/js/living-codex.js"></script>
   <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
@@ -836,12 +838,18 @@
                 <span class="chip" id="hudXi">Ξ: —</span>
               </div>
               <div class="lab-row">
+                <span class="chip" id="hudDay">Day: —</span>
+              </div>
+              <div class="lab-row">
+                <button class="chip" id="todayBtn" type="button">Today</button>
                 <button class="chip" id="seedBtn" type="button">Seed</button>
                 <button class="chip" id="clearBtn" type="button">Clear</button>
                 <button class="chip" id="dlTrace" type="button">PNG</button>
               </div>
             </div>
           </div>
+
+          <p class="hint">The field opens on the day's own seed, drawn from today's Pattern coordinate, with the Moon's tone standing at the carrier — the same day opens the same field for every keeper. Seed wanders; Today returns to the day. The seed names which field opens; it measures nothing about the day.</p>
 
           <div class="control-grid">
             <label class="span-3">Visual mode
@@ -1986,6 +1994,29 @@
       window.__sofManifestSeed = () => seed;
       let phi = 0;
 
+      /* The Living Seed (visual-field-day.js, Dec 9, 2026): the field
+         opens born of the day. The day's spec — Pattern coordinate,
+         Moon tone, Day Turn hour, and the seed derived from them —
+         is read once the calendar stack stands (deferred scripts
+         land before DOMContentLoaded), and the seal path reads it
+         back through this getter, beside the seed above. */
+      let daySpec = null;
+      window.__sofVisualFieldDay = () =>
+        daySpec ? { ...daySpec, seedIsDaySeed: daySpec.seed === seed } : null;
+
+      function applyDayField(announce) {
+        const api = window.CodexVisualFieldDay;
+        if (!api || typeof api.specForNow !== "function") return;
+        const spec = api.specForNow();
+        if (!spec) return;
+        daySpec = spec;
+        if (typeof spec.seed === "number") seed = spec.seed;
+        if (typeof spec.toneHz === "number") setFrequencyOnly(spec.toneHz);
+        const chip = $("#hudDay");
+        if (chip) chip.textContent = api.chipText(spec);
+        if (announce) toast("Today's field — " + api.chipText(spec));
+      }
+
       function fitCanvas() {
         if (!canvas || !ctx) return;
         const rect = canvas.getBoundingClientRect();
@@ -2243,6 +2274,12 @@
       draw();
 
       on($("#clearBtn"), "click", () => ctx && ctx.clearRect(0, 0, canvas.width, canvas.height));
+      on($("#todayBtn"), "click", () => applyDayField(true));
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => applyDayField(false), { once: true });
+      } else {
+        applyDayField(false);
+      }
       on($("#seedBtn"), "click", () => { seed = Math.random() * 10000; toast("Seeded"); });
       on($("#newSeed"), "click", () => { seed = Math.random() * 10000; toast("New seed"); });
 
@@ -3012,7 +3049,7 @@
   <script src="assets/js/life-atlas/life-atlas-indexeddb.js?v=20260819-b750"></script>
   <script src="assets/js/life-atlas/life-atlas-runtime.js?v=20260819-b750"></script>
   <script src="assets/js/life-atlas/record-helpers.js?v=20261119-1"></script>
-  <script src="assets/js/manifest-practice.js?v=20261125-te1"></script>
+  <script src="assets/js/manifest-practice.js?v=20261209-mp2"></script>
   <script src="assets/js/manifest-spark.js?v=20261125-te1"></script>
   <script src="assets/js/manifest-sitting.js?v=20261205-ms1"></script>
   <script src="assets/js/instrument-viz.js?v=20261205-iv1"></script>

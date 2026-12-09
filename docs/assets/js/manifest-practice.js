@@ -30,10 +30,11 @@
  * Records are browser-local like every Life Atlas record, and they ride
  * the existing Atlas export/backup (repository export/import) unchanged.
  *
- * The pure functions (buildSessionRecord, isPracticeSession,
- * markedPatternDays, summarizeMoon, temporalFromConversion) carry no DOM
- * or storage dependency and are unit-tested in
- * tests/manifest-practice.test.js.
+ * The pure functions (buildSessionRecord, buildDayFieldBlock,
+ * isPracticeSession, markedPatternDays, summarizeMoon,
+ * temporalFromConversion) carry no DOM or storage dependency and
+ * are unit-tested in tests/manifest-practice.test.js and
+ * tests/visual-field-day.test.js.
  */
 (function (root, factory) {
   const api = factory();
@@ -237,6 +238,43 @@
     }
 
     /**
+     * Clean the Living Seed block for the seal (visual-field-day.js,
+     * Dec 9, 2026): the day coordinate the field opened on, the
+     * Moon's tone that stood at the carrier, the Day Turn hour, and
+     * whether the sealed seed is the day's own seed — so a sealed
+     * field can be re-opened exactly, and the journal (slice two)
+     * can say which fields were the day's and which were wandered.
+     * Observed values only: a spec the page never produced stays
+     * null, and seedOrigin names the derivation honestly — "day"
+     * (the counted day's seed), "turning" (the Day Out of Time's),
+     * or "keeper" (the keeper wandered off the day's seed).
+     */
+    function buildDayFieldBlock(input) {
+      if (!input || typeof input !== "object") return null;
+
+      const bounded = (value, min, max) => {
+        const n = finiteOrNull(value);
+        return n === null ? null : Math.max(min, Math.min(max, Math.floor(n)));
+      };
+
+      const origin = input.seedIsDaySeed === true
+        ? (input.seedOrigin === "turning" ? "turning" : "day")
+        : "keeper";
+
+      return {
+        seedOrigin: origin,
+        anchorYear: bounded(input.anchorYear, 1, 9999),
+        patternDay: bounded(input.patternDay, 1, 364),
+        moon: bounded(input.moon, 1, 13),
+        moonDay: bounded(input.moonDay, 1, 28),
+        moonName: cleanNullable(input.moonName, 80),
+        toneHz: bounded(input.toneHz, 20, 2200),
+        dayTurnHour: bounded(input.dayTurnHour, 1, 13),
+        dayTurnHourName: cleanNullable(input.dayTurnHourName, 40)
+      };
+    }
+
+    /**
      * Build the (pre-normalization) LifeRecord input for a sealed
      * session. The canonical schema normalizes and validates this when
      * the repository stores it; unknown types are impossible here by
@@ -324,6 +362,8 @@
 
             visualMode,
             seed: finiteOrNull(input.seed),
+
+            dayField: buildDayFieldBlock(input.dayField),
 
             breathPattern: cleanNullable(input.breathPattern, 80),
 
@@ -492,6 +532,22 @@
         seed = null;
       }
 
+      /* The Living Seed's day spec (visual-field-day.js, read
+         through the page's getter): the day coordinate the field
+         opened on, and whether the live seed is still the day's
+         seed. Absent when the day field never stood — the block
+         then stays null rather than invented. */
+      let dayField = null;
+
+      try {
+        if (typeof window !== "undefined" &&
+            typeof window.__sofVisualFieldDay === "function") {
+          dayField = window.__sofVisualFieldDay();
+        }
+      } catch {
+        dayField = null;
+      }
+
       /* The Spark-led sitting's own state (manifest-spark.js): the
          real session clock and the settle/echo observations. Absent
          when the sitting was never begun — duration and the spark
@@ -520,6 +576,7 @@
             }
           : null,
         seed,
+        dayField,
         breathPattern: breathPat
           ? cleanText(
               breathPat.options?.[breathPat.selectedIndex]?.textContent || breathPat.value,
@@ -919,6 +976,7 @@
 
       buildSessionRecord,
       buildSparkBlock,
+      buildDayFieldBlock,
       isPracticeSession,
       sessionKindOf,
       markedPatternDays,
