@@ -762,7 +762,7 @@
         these two tags and the version bumps on the assets this
         build touches, nothing else. Declared in
         tests/sphere-symbols.test.js. -->
-   <script data-sphere-late data-src="assets/js/sphere-symbols.js?v=20261206-1"></script>
+   <script data-sphere-late data-src="assets/js/sphere-symbols.js?v=20261209-1"></script>
    <script defer>
      document.addEventListener("DOMContentLoaded", () => {
        const container = document.getElementById("sphere-container");
@@ -787,7 +787,7 @@
    </script>
   <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
   <link data-sphere-late-css data-href="assets/css/sphere-live-play.css?v=20261206-1">
-  <link data-sphere-late-css data-href="assets/css/sphere-symbols.css?v=20261206-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-symbols.css?v=20261209-1">
   <style id="sphere-page-order">
     /* Sphere page reorganization (Nov 29, 2026) — the doors
        row's own styling. Page CSS only; no instrument stylesheet
@@ -2264,18 +2264,27 @@
       <!-- 11. The standing Sphere demo (declared release, Dec 5, 2026:
            page furniture only, below the instrument; the instrument's
            markup, scripts, and behaviour are untouched. Declared in
-           the protection test as the Sphere demo seat.) -->
+           the protection test as the Sphere demo seat. Swapped
+           Dec 9, 2026 on Aaron's word — "the YouTube replacing the
+           videos… as the YouTube videos come out, we will update
+           the videos": the seat now carries the film's YouTube
+           embed (its premiere stands at youtu.be/5L-Wd7YRPJw for
+           the Dec 15 demo moment), in the same place and size the
+           local player stood; the web encode has left the tree,
+           and the master stands untouched in the archive.) -->
       <section aria-labelledby="sphereDemoHeading">
         <h2 id="sphereDemoHeading">The Sphere, in motion</h2>
         <p>One short film: the Sphere turning, two days chosen, the Hearth at its centre, and a day set down in the calendar.</p>
-        <video controls preload="none" playsinline width="1280" height="800"
-          style="width:100%;height:auto;display:block"
-          poster="assets/media/sphere-demo-poster.webp"
-          src="assets/media/sphere-demo.mp4"
-          aria-label="Video: the Living Time Sphere demo, a short flight through the Sphere">
-          Your browser does not support the video element. The instrument
-          above is the Sphere itself, live on this page.
-        </video>
+        <iframe width="1280" height="800"
+          style="width:100%;height:auto;aspect-ratio:1280/800;display:block;border:0"
+          src="https://www.youtube-nocookie.com/embed/5L-Wd7YRPJw"
+          loading="lazy"
+          title="Video: the Living Time Sphere demo, a short flight through the Sphere"
+          allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin">
+          The instrument above is the Sphere itself, live on this page.
+        </iframe>
       </section>
 
     </main>
