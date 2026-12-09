@@ -24,6 +24,15 @@
  *                duplicate fence and day fence read it; the
  *                governor's log carries the same sending in
  *                words
+ *   hostnames    the own-name map (Dec 9, 2026): {domain:
+ *                slug} — a shop's own name, written by the
+ *                name roads and read by the serve road when
+ *                a request arrives on that name
+ *   visits:<slug>  the visit counter (Dec 9, 2026): {total,
+ *                months: {"YYYY-MM": n}} — a plain count of
+ *                the shop front's serves, for the keeper's
+ *                telling. Counts only: no visitor is named,
+ *                followed, or remembered, ever
  *   log          the governor's log, in order, capped
  *   founding     the founding list: [{name} or {fingerprint}]
  *
@@ -101,8 +110,16 @@ export const FIND_TRIGGER = 8;
    every piece's markup, bands and motes, the tone and
    breath engines, the test line) nets 36,808 — the
    worst case this budget now stands above, with the
-   tests pinning both measures. */
-export const DRESS_BUDGET = 38500;
+   tests pinning both measures. The own-name build
+   (Dec 9, 2026) grew it again the same way, by
+   measurement: the plain dressed serve nets 35,656
+   (the Longer Table's dress rules ride every dressed
+   page), and the showcase — the whole two-wave
+   catalogue, the Longer Table's roads, the Month's
+   Telling standing as a sample, and the Quiet Roof
+   proposal's note — nets 39,413, the worst case this
+   number now stands above. */
+export const DRESS_BUDGET = 41500;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
 
@@ -311,6 +328,122 @@ export function screenName({ slug, display, taken, foundingNames }) {
   return { ok: true, words: "The name " + s + " stands: it is yours while your shop stands. Your address is codexofreality.org/spatt/" + s + "." };
 }
 
+/* ---------- their own name: the domain a shop brings
+   (Dec 9, 2026, the own-name build, stage one) ---------- */
+
+/*
+ * A shop may bring its own domain name, and its page
+ * answers on it. The name lives on the shop's RECORD
+ * (rec.ownName), never in the published keeping, so a
+ * republish can never clear it; the map that answers it
+ * stands in the `hostnames` keeping, name → slug.
+ *
+ * The name walks three states, and the gate's words keep
+ * them distinct, because a name that points is not yet a
+ * name that answers:
+ *   named    — the keeper wrote it down. Nothing answers.
+ *   pointing — the gate's own DNS check found the name
+ *              pointing at the house's door, as the
+ *              instructions said. The pointing is proven;
+ *              the answering waits on the house setting
+ *              the name on its serving road.
+ *   live     — the serve road has truly answered a
+ *              request on the name (proven on test hosts
+ *              in this build; across the public internet
+ *              it waits on the house's Cloudflare sitting,
+ *              the same one the Commons waits on).
+ *
+ * The pointing target for stage one is the house's own
+ * door, named once here: a seller's name points at
+ * codexofreality.org (a CNAME for a name with a word in
+ * front of it, an ALIAS or ANAME at a bare name, as the
+ * records below word it). When the Cloudflare seam
+ * stands (stage one of the domain paper's sequence,
+ * waiting on Aaron's sitting), the names point at the
+ * fallback hostname instead — this one constant changes,
+ * and nothing else in the road does.
+ */
+export const NAME_TARGET = "codexofreality.org";
+
+/* A domain, read generously and shaped strictly: a
+   pasted address ("https://www.mariasbakery.com/") reads
+   as the name it carries; the name itself must shape as
+   labels of small letters, numbers, and hyphens, at
+   least two labels deep, with a lettered ending. */
+export function cleanDomain(v) {
+  let s = String(v || "").trim().toLowerCase();
+  s = s.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").split(/[/?#]/)[0];
+  s = s.replace(/:\d+$/, "").replace(/\.$/, "");
+  if (!s || s.length > 253) return null;
+  const labels = s.split(".");
+  if (labels.length < 2) return null;
+  for (const l of labels) {
+    if (!l || l.length > 63 || !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?$/.test(l)) return null;
+  }
+  if (!/^[a-z]{2,}$/.test(labels[labels.length - 1])) return null;
+  return s;
+}
+
+/*
+ * The domain screen, in screenName's shape: the house's
+ * own names are refused (they are the house's to give,
+ * not a seller's to bring), and the prohibited words are
+ * read over the name's words as over a shop's name.
+ * Taken is the handler's to say, from the map.
+ */
+export function screenDomain(domain) {
+  const d = String(domain || "");
+  if (d === NAME_TARGET || d.endsWith("." + NAME_TARGET)) {
+    return {
+      ok: false, code: "house",
+      words: "That name is the house's own: a name under codexofreality.org is the house's to give, not a name a shop brings. Bring a name that is your shop's own — one you hold at a registrar — and it can stand here.",
+    };
+  }
+  for (const cat of PROHIBITED) {
+    const hit = firstHit(d.replace(/[.-]/g, " "), cat.terms);
+    if (hit) {
+      return {
+        ok: false, code: "prohibited", rule: cat.rule, term: hit,
+        words: "That name cannot stand under the Codex roof: " + cat.line + " (" + cat.rule + " of the House Rules). Choose a name that is your shop's own.",
+      };
+    }
+  }
+  return { ok: true, words: "The name " + d + " can stand." };
+}
+
+/*
+ * The exact records the keeper sets where their name is
+ * kept, in the registrar's common shape. A name with a
+ * word in front (www, shop) points by one CNAME. A bare
+ * name cannot CNAME at its root — the world's rule, not
+ * the house's — so it points by ALIAS or ANAME where the
+ * registrar offers one, and its www points by CNAME
+ * either way; the served address is the www name, and
+ * the bare name's own redirect is stage one's named
+ * rough edge (the domain paper, Part Two §3).
+ */
+export function dnsRecordsFor(domain) {
+  const d = String(domain || "");
+  const labels = d.split(".");
+  if (labels.length >= 3) {
+    return [{ type: "CNAME", host: labels[0], name: d, value: NAME_TARGET }];
+  }
+  return [
+    { type: "ALIAS", host: "@", name: d, value: NAME_TARGET },
+    { type: "CNAME", host: "www", name: "www." + d, value: NAME_TARGET },
+  ];
+}
+
+/* The keeper-facing sentence for a name's state, shared
+   by the name roads, the status road, and the telling,
+   so the gate never tells the story two ways. */
+export function nameStateWords(own) {
+  if (!own || !own.name) return "";
+  if (own.state === "live") return "Your page answers on your own name, " + own.name + ".";
+  if (own.state === "pointing") return "Your own name, " + own.name + ", points true — the gate has checked its pointing. It answers with your page when the house sets the name on the serving road, and your Spark will tell you the day it stands.";
+  return "Your own name, " + own.name + ", is written down, and waits for its pointing: set the records your Spark gave you where your name is kept, and then ask for a check.";
+}
+
 /* ---------- the published keeping, normalized (v10) ---------- */
 
 /*
@@ -381,6 +514,38 @@ function dressingOwnedList(v) {
      is: the whole of both waves, plus the page goods. */
   return out.slice(0, 40);
 }
+/* The Longer Table's gained surfaces (Dec 9, 2026, the
+   own-name build; the design paper's Part One §2): the
+   gallery's pieces and the market-days rows, read in the
+   one reader like everything else the keeping holds. A
+   gallery picture rides the keeping as a data image the
+   seller's phone composed — image shapes only, capped,
+   and anything else is not read; a picture in any other
+   shape (a road, a file, a stranger's address) never
+   stands on a hosted page. The caps are fences against
+   a runaway record, in dressingList's manner. */
+function galleryList(v) {
+  const raw = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const e of raw) {
+    if (!e || typeof e !== "object") continue;
+    const pic = typeof e.pic === "string" && e.pic.length <= 120000 && /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(e.pic) ? e.pic : "";
+    const piece = { title: str(e.title, 120), line: str(e.line, 300), pic };
+    if (piece.title || piece.line || piece.pic) out.push(piece);
+  }
+  return out.slice(0, 8);
+}
+function marketDaysList(v) {
+  const raw = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const e of raw) {
+    if (!e || typeof e !== "object") continue;
+    const row = { market: str(e.market, 120), town: str(e.town, 120), days: str(e.days, 120), hours: str(e.hours, 80) };
+    if (row.market || row.days) out.push(row);
+  }
+  return out.slice(0, 12);
+}
+
 function strList(v, capEach, capN) {
   const out = [];
   const push = (s) => { const t = str(s, capEach || 200).trim(); if (t) out.push(t); };
@@ -404,14 +569,36 @@ export function normalizeFields(fields) {
      that names a family is read as that family too */
   const wardrobeRaw = str(f.wardrobe, 40) || (wardrobeById(str(f.dress, 40)) ? str(f.dress, 40) : "");
   const wardrobe = wardrobeRaw;
+  /* their own colours, drawn from their own picture
+     (Dec 9, 2026; the design paper's Part One §3): the
+     phone samples the seller's own banner or mark and
+     proposes the closest family pairing and accent from
+     what it finds, and the keeper says yes. What stands
+     here is that pairing — a family the roster holds and
+     an accent from that family's proven set, read under
+     the same law as every colour on the page (the line
+     is law: no freeform styling, drawn or not) — with
+     its origin kept in the record. Where it stands, it
+     governs: the keeping's wardrobe and accent ARE the
+     drawn pairing, so every reader downstream (the
+     palette, the tones, the tracery) wears the drawn
+     colours with no second road. */
+  const ocRaw = f.ownColours && typeof f.ownColours === "object" ? f.ownColours : null;
+  let ownColours = null;
+  if (ocRaw) {
+    const fam = wardrobeById(str(ocRaw.family, 40));
+    const acc = str(ocRaw.accent, 12);
+    if (fam && fam.accents.includes(acc)) ownColours = { family: fam.id, accent: acc };
+  }
   const keeping = {
     display: str(f.display, 80),
     greeting: str(f.greeting, 300),
     sparkName: str(f.sparkName, 60),
     line: str(f.line, 140),
     seller: str(f.seller || f.sellerName, 80),
-    wardrobe: wardrobeById(wardrobe) ? wardrobe : "",
-    accent: str(f.accent, 12),
+    wardrobe: ownColours ? ownColours.family : (wardrobeById(wardrobe) ? wardrobe : ""),
+    accent: ownColours ? ownColours.accent : str(f.accent, 12),
+    ownColours,
     colorway: colorwayById(str(f.colorway, 40)) ? str(f.colorway, 40) : "",
     dress: dressById(str(f.dress, 40)) ? str(f.dress, 40) : "",
     findMe: strList(f.findMe || f.findme || f.whereToFindMe, 200, 12),
@@ -450,6 +637,20 @@ export function normalizeFields(fields) {
     sky: ["rain", "snow", "sun", "storm", "still"].includes(str(f.sky, 12).toLowerCase()) ? str(f.sky, 12).toLowerCase() : "",
     saleLine: str(f.saleLine, 200),
     stage: "",
+    /* the Longer Table (Dec 9, 2026): the seller's story
+       in their own words, the gallery's pieces, and the
+       market-days rows. Extra pages carry the seller's
+       words and pictures only — no checkout, no goods
+       capacity, no selling machinery stands on them,
+       because function is never a purchasable kind (the
+       design paper, Part One §2). A kind the record does
+       not hold is a plain not-found on its path. */
+    story: {
+      title: str(f.story && typeof f.story === "object" ? f.story.title : "", 120),
+      words: str(f.story && typeof f.story === "object" ? (f.story.words != null ? f.story.words : f.story.text) : (typeof f.story === "string" ? f.story : f.storyText), 4000),
+    },
+    gallery: galleryList(f.gallery),
+    marketDays: marketDaysList(f.marketDays),
     goods: [],
   };
   /* a family's dress stands in for a dress field the phone
@@ -520,6 +721,20 @@ export function screenPage(fields) {
   if (k.seasonLine) spots.push(["the season line", k.seasonLine]);
   if (k.saleLine) spots.push(["the sale line", k.saleLine]);
   if (k.seller) spots.push(["the seller's name", k.seller]);
+  if (k.story) {
+    if (k.story.title) spots.push(["the story's title", k.story.title]);
+    if (k.story.words) spots.push(["the story", k.story.words]);
+  }
+  for (const p of k.gallery || []) {
+    if (p.title) spots.push(["a gallery piece's title", p.title]);
+    if (p.line) spots.push(["a gallery piece's line", p.line]);
+  }
+  for (const d of k.marketDays || []) {
+    if (d.market) spots.push(["a market's name", d.market]);
+    if (d.town) spots.push(["a market's town", d.town]);
+    if (d.days) spots.push(["a market's days", d.days]);
+    if (d.hours) spots.push(["a market's hours", d.hours]);
+  }
   k.findMe.forEach((l) => spots.push(["a where-to-find-me line", l]));
   for (const s of k.shelves) spots.push(["a shelf's name", s]);
   if (k.wardrobe) {
@@ -801,13 +1016,24 @@ function trustLinesHtml(k, publishedAt) {
   return '<p style="margin:.2rem 0 .45rem;line-height:1.55">' + htmlEsc(TRUST_LINE_MONEY) + "</p>"
     + '<p style="margin:.2rem 0 .45rem;line-height:1.55;color:#b8ab90">' + htmlEsc(trustLineKept(k, publishedAt)) + "</p>";
 }
-function reportThreadHtml() {
+/* The report thread and the roof line, built apart
+   since Dec 9, 2026, so the Quiet Roof (below) can set
+   the house's mark small WITHOUT touching the report
+   road: reportThreadHtml composes them exactly as it
+   always has, byte for byte, and the dressed tests pin
+   the whole foot unchanged. */
+function reportFormHtml() {
   return '<details style="margin-top:1rem"><summary style="cursor:pointer;color:#c9a24b">Report this shop</summary>'
     + '<form id="gateReportForm" style="margin-top:.6rem"><label for="gateReportText" style="display:block;margin-bottom:.4rem;line-height:1.5">' + htmlEsc(REPORT_ASK) + "</label>"
     + '<textarea id="gateReportText" rows="3" maxlength="1000" style="width:100%;box-sizing:border-box;background:#171410;color:#f5efe2;border:1px solid #3a3222;border-radius:8px;padding:.55rem .7rem;font:inherit"></textarea>'
     + '<button type="submit" style="margin-top:.5rem;background:#0d0f14;color:#c9a24b;border:1px solid #c9a24b;border-radius:8px;padding:.5rem 1rem;font:inherit;cursor:pointer">Send the report</button>'
-    + '<p id="gateReportNote" hidden style="margin:.6rem 0 0;line-height:1.5"></p></form></details>'
-    + '<p style="margin:1rem 0 0;color:#9a917c;font-size:.92rem">Standing under the Codex roof &middot; <a href="/spatt/rules.html" style="color:#c9a24b">House Rules</a> &middot; <a href="/spatt/" style="color:#c9a24b">All hosted shops</a></p>';
+    + '<p id="gateReportNote" hidden style="margin:.6rem 0 0;line-height:1.5"></p></form></details>';
+}
+function roofLineHtml() {
+  return '<p style="margin:1rem 0 0;color:#9a917c;font-size:.92rem">Standing under the Codex roof &middot; <a href="/spatt/rules.html" style="color:#c9a24b">House Rules</a> &middot; <a href="/spatt/" style="color:#c9a24b">All hosted shops</a></p>';
+}
+function reportThreadHtml() {
+  return reportFormHtml() + roofLineHtml();
 }
 function reportScriptSource(slug) {
   return "var slug=" + JSON.stringify(slug) + ";"
@@ -1124,6 +1350,29 @@ body.opening-the-market-opens .wcard:nth-child(3){animation-delay:.55s}
 body.opening-the-market-opens .wcard:nth-child(4){animation-delay:.75s}
 body.opening-the-market-opens .wcard:nth-child(5){animation-delay:.95s}
 body.opening-the-market-opens .wcard:nth-child(6){animation-delay:1.15s}
+/* ---- the own-name wave (Dec 9, 2026): the Longer
+   Table's roads and pages, and the Month's Telling's
+   sample block. Still rules of dress only; nothing
+   here moves. ---- */
+.gate-pages{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.3rem 0 .3rem}
+.gate-page-link{background:${pal.card2};color:${pal.accent};border:1px solid ${pal.line};border-radius:999px;padding:.5rem .95rem;font-size:.98rem;text-decoration:none}
+.gate-back{margin:.2rem 0 .6rem}
+.gate-back a{color:${pal.accent};text-decoration:none}
+.gate-kindhead{font-weight:400;font-size:1.45rem;line-height:1.25;margin:.4rem 0 .6rem;color:${pal.text}}
+.gate-story-p{line-height:1.65;margin:.55rem 0;font-size:1.05rem}
+.gate-piece{margin:1.1rem 0}
+.gate-piece img{max-width:100%;height:auto;border-radius:14px;border:1px solid ${pal.line};display:block}
+.gate-piece h3{font-weight:400;font-size:1.2rem;margin:.6rem 0 .25rem}
+.gate-piece p{color:${pal.muted};line-height:1.55;margin:.2rem 0}
+.gate-dayrow{border-top:1px solid ${pal.line};padding:.7rem 0}
+.gate-dayrow .mname{font-size:1.12rem;color:${pal.text}}
+.gate-dayrow .mdays{color:${pal.accent}}
+.gate-dayrow p{margin:.18rem 0;color:${pal.muted};line-height:1.5}
+.gate-next{display:inline-block;background:${pal.accent};color:${pal.accentInk};border-radius:999px;padding:.12rem .6rem;font-size:.8rem;margin-bottom:.3rem}
+.gate-telling{background:${pal.card};border:1px solid ${pal.line};border-radius:18px;padding:1rem 1.1rem;margin:1.2rem 0}
+.gate-telling h2{margin:.1rem 0 .45rem;font-size:1.25rem;font-weight:400}
+.gate-telling p{margin:.35rem 0;line-height:1.55}
+.gate-telling .gate-tell-note{color:${pal.muted};font-size:.94rem}
 @media (prefers-reduced-motion: reduce){
 #gateOrb{transition:none}
 #gateOrb .gate-face svg,#gateOrb::before,#gateOrb::after,body.gate-dressed .wcard,.gate-mote,.gate-wash,body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracery::after,body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart,body.dress-header-settling h1.shopname,body.dress-header-settling .greetline,body.dress-header-settling .bannerart,body.dress-header-settling .gate-tracery,body.dress-header-settling .gate-seat,.gate-stones span,.gate-sealring,.gate-leveline,.gate-newband::after,.gate-saleband::after,body.dress-living-word .greetline,body.dress-stone-witness h1.shopname,body.dress-builders-hand .gate-tracery svg,body.dress-builders-hand .bannerart,body.dress-river-of-signs .gate-tracery::after,body.opening-the-market-opens h1.shopname,body.opening-the-market-opens .wcard,body.gate-pool-on.dress-spark-at-work #gateOrb{animation:none}
@@ -1453,7 +1702,16 @@ export function dressShopPage(html, rec, slug, opts) {
   }
   /* the test lines, plainly test, at the page's head */
   let testLine = "";
-  if (o.showcase) testLine = '<div class="gate-testline">Test dressing: the whole catalogue, both waves, stands on this page for the keeper&rsquo;s eye. None of it is bought, and nothing is kept: take the word off the address and it is gone.</div>';
+  if (o.showcase) testLine = '<div class="gate-testline">Test dressing: the whole catalogue, both waves, stands on this page for the keeper&rsquo;s eye. None of it is bought, and nothing is kept: take the word off the address and it is gone.</div>'
+    /* the Quiet Roof stands on the bench as what it is:
+       a proposal for Aaron's word (the design paper,
+       Part One §6). It renders on the showcase only —
+       no record field can switch it, and the plain
+       address never wears it — and what it quiets is
+       only the house foot's dress: the trust lines and
+       the report road stand word for word inside it,
+       as the foot below shows. */
+    + '<div class="gate-testline">A proposal stands on this bench, for Aaron&rsquo;s word: the Quiet Roof. At this page&rsquo;s foot the house&rsquo;s mark is set small, and the trust lines stand above it word for word. Nothing on a live page changes unless he rules it.</div>';
   else if (o.previewPiece) testLine = '<div class="gate-testline">A private preview: this is a clone of the shop&rsquo;s own page with one piece tried on. It is not public, not listed, and not the shop&rsquo;s address.</div>';
   if (testLine) {
     if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + testLine);
@@ -1474,13 +1732,51 @@ export function dressShopPage(html, rec, slug, opts) {
   if (/<\/head>/i.test(page)) page = page.replace(/<\/head>/i, style + "</head>");
   else if (/<body[^>]*>/.test(page)) page = page.replace(/<body[^>]*>/, (m) => m + style);
   else page = style + page;
+  /* the Longer Table's roads, standing at the foot of
+     the table: a link to each page kind the record holds
+     (on the bench, to each kind's sample). The links are
+     built from the road the page was reached by — the
+     house path, or the shop's own name, where the base
+     is the name itself and the kinds stand at its root. */
+  const heldKinds = o.showcase ? PAGE_KINDS.map((p) => p.id) : kindsHeld(k);
+  if (heldKinds.length) {
+    const base = o.base != null ? String(o.base) : "/spatt/" + slug;
+    const suffix = o.showcase ? "?view=showcase" : "";
+    const nav = '<nav class="gate-pages">' + heldKinds.map((kd) => '<a class="gate-page-link" href="' + htmlEsc(base + "/" + kd + suffix) + '">' + htmlEsc(kindLabel(kd)) + "</a>").join("") + "</nav>";
+    if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, nav + "</main>");
+    else if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, nav + "</body>");
+    else page = page + nav;
+  }
+  /* the Month's Telling, as a sample on the bench: the
+     serve road composes it from the shop's own record
+     and the gate's log and hands the lines in (this
+     recomposition stays pure); it stands on the
+     showcase only, labelled a sample, and no live page
+     carries it — the keeper reads their telling in the
+     app, by the telling road. */
+  if (o.showcase && Array.isArray(o.tellingLines) && o.tellingLines.length) {
+    const block = '<section class="gate-telling"><h2>The Month&rsquo;s Telling</h2>'
+      + '<p class="gate-tell-note">A sample of the keeper&rsquo;s report, composed from this shop&rsquo;s own record and the gate&rsquo;s log, standing here for the keeper&rsquo;s eye. The keeper reads theirs in the app.</p>'
+      + o.tellingLines.map((l) => "<p>" + htmlEsc(l) + "</p>").join("") + "</section>";
+    if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, block + "</main>");
+    else if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, block + "</body>");
+    else page = page + block;
+  }
   /* the house foot — the frame's own, byte for byte —
-     and the seat's engine beside the report's wiring */
+     and the seat's engine beside the report's wiring.
+     On the bench only, the foot wears the Quiet Roof
+     proposal: the trust lines and the report form stand
+     exactly as they stand in the plain foot, and only
+     the roof line gives way to the house's name set
+     small. The plain address never wears it. */
   const K = buyerKnowledge(ek);
   const greet = k.greeting || ("Hello, and welcome to " + (k.display || "this shop") + ". Ask me anything about this table.");
+  const footInner = o.showcase
+    ? trustLinesHtml(k, rec && rec.publishedAt) + reportFormHtml()
+      + '<p style="margin:1rem 0 0;color:#9a917c;font-size:.8rem">A hosted shop, standing under the Codex roof.</p>'
+    : trustLinesHtml(k, rec && rec.publishedAt) + reportThreadHtml();
   const foot = '<div id="gateFrame" style="max-width:44rem;margin:2.2rem auto 0;padding:1.1rem 1.25rem 1.4rem;border-top:1px solid #3a3222;font-family:Georgia,serif;color:#e8e2d0;background:#0d0f14">'
-    + trustLinesHtml(k, rec && rec.publishedAt)
-    + reportThreadHtml()
+    + footInner
     + "</div>"
     + "<script>(function(){"
     + reportScriptSource(slug)
@@ -1489,6 +1785,190 @@ export function dressShopPage(html, rec, slug, opts) {
   if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, foot + "</body>");
   else page = page + foot;
   return page;
+}
+
+/* ---------- the Longer Table: the shop's own pages
+   (Dec 9, 2026, the own-name build) ---------- */
+
+/*
+ * More of a site than one page (the design paper, Part
+ * One §2): the seller's story, their gallery, and their
+ * market days, each at its own path under the shop's
+ * address — and at the same paths on the shop's own
+ * name, when it has one. The pages are recomposed at
+ * serve time from the published keeping, in the same
+ * dress the shop front wears, and they carry the same
+ * house foot: the two trust lines byte-identical and
+ * the report road whole, because a hosted page is a
+ * hosted page wherever it stands. They carry the
+ * seller's words and pictures only — no checkout, no
+ * goods, no selling machinery stands on them; the
+ * selling stands on the shop front, exactly as before.
+ * A kind the record does not hold is a plain not-found,
+ * fenced at the serve road like the dressing is fenced
+ * at the reader.
+ */
+export const PAGE_KINDS = [
+  { id: "story", label: "The seller's story" },
+  { id: "gallery", label: "The gallery" },
+  { id: "days", label: "Market days" },
+];
+export function kindById(id) { return PAGE_KINDS.find((p) => p.id === id) || null; }
+export function kindLabel(id) { const p = kindById(id); return p ? p.label : ""; }
+export function kindsHeld(keeping) {
+  const k = keeping || {};
+  const out = [];
+  if (k.story && k.story.words) out.push("story");
+  if (Array.isArray(k.gallery) && k.gallery.length) out.push("gallery");
+  if (Array.isArray(k.marketDays) && k.marketDays.length) out.push("days");
+  return out;
+}
+
+/* The bench's sample contents: on the showcase, a kind
+   the record does not hold stands with these, plainly
+   samples in the house's own words — the demo marks'
+   discipline from wave two, carried to the page kinds.
+   Serve-time only; the record is never touched, and
+   the plain address borrows nothing. */
+const SAMPLE_STORY = {
+  title: "A sample story",
+  words: "This is a sample story, standing on the keeper's bench so the keeper can see the page's shape.\n\nOn a standing page, the seller's own words stand here — who they are, how the work began — written with their Spark's help, and never for them.",
+};
+const SAMPLE_GALLERY = [
+  { title: "A sample piece", line: "On a standing page, the seller's own work stands here, one piece at a time, with their line about it and nothing else crowding it.", pic: "" },
+];
+const SAMPLE_DAYS = [
+  { market: "The Saturday market", town: "Your town", days: "Saturdays", hours: "9 in the morning to 2" },
+];
+
+export function kindPageHtml(kind, keeping, rec, slug, opts) {
+  const o = opts || {};
+  const k = keeping || {};
+  const { palette: pal, family: fam } = paletteFor(k);
+  const base = o.base != null ? String(o.base) : "/spatt/" + slug;
+  const suffix = o.showcase ? "?view=showcase" : "";
+  const shopName = k.display || slug;
+  const held = kindsHeld(k);
+  const sample = !!o.showcase && !held.includes(kind);
+  let body = "";
+  if (kind === "story") {
+    const story = sample ? SAMPLE_STORY : (k.story || { title: "", words: "" });
+    const paras = String(story.words || "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+    body = '<h2 class="gate-kindhead">' + htmlEsc(story.title || "Our story") + "</h2>"
+      + paras.map((p) => '<p class="gate-story-p">' + htmlEsc(p) + "</p>").join("");
+  } else if (kind === "gallery") {
+    const pieces = sample ? SAMPLE_GALLERY : (k.gallery || []);
+    body = '<h2 class="gate-kindhead">The gallery</h2>'
+      + pieces.map((p) => '<figure class="gate-piece">'
+        + (p.pic ? '<img src="' + p.pic + '" alt="' + htmlEsc(p.title || "a piece of the seller's work") + '">' : "")
+        + "<figcaption>" + (p.title ? "<h3>" + htmlEsc(p.title) + "</h3>" : "") + (p.line ? "<p>" + htmlEsc(p.line) + "</p>" : "") + "</figcaption></figure>").join("");
+  } else if (kind === "days") {
+    const rows = sample ? SAMPLE_DAYS : (k.marketDays || []);
+    body = '<h2 class="gate-kindhead">Market days</h2>'
+      + rows.map((d, i) => '<div class="gate-dayrow">'
+        + (i === 0 ? '<span class="gate-next">Next</span>' : "")
+        + '<div><span class="mname">' + htmlEsc(d.market || "The market") + "</span>"
+        + (d.town ? ' <span style="color:' + pal.muted + '">&middot; ' + htmlEsc(d.town) + "</span>" : "") + "</div>"
+        + '<p><span class="mdays">' + htmlEsc(d.days || "") + "</span>" + (d.hours ? " &middot; " + htmlEsc(d.hours) : "") + "</p></div>").join("");
+  }
+  const others = PAGE_KINDS.map((p) => p.id).filter((id) => id !== kind && (o.showcase || held.includes(id)));
+  const nav = '<nav class="gate-pages"><a class="gate-page-link" href="' + htmlEsc(base + "/" + suffix) + '">The shop front</a>'
+    + others.map((id) => '<a class="gate-page-link" href="' + htmlEsc(base + "/" + id + suffix) + '">' + htmlEsc(kindLabel(id)) + "</a>").join("") + "</nav>";
+  const testLine = o.showcase
+    ? '<div class="gate-testline">A test page: this page kind stands on the keeper&rsquo;s bench' + (sample ? ", with sample words where the record holds none of its own yet" : "") + ". Nothing here is kept: take the word off the address and it is gone.</div>"
+    : "";
+  const foot = '<div id="gateFrame" style="max-width:44rem;margin:2.2rem auto 0;padding:1.1rem 1.25rem 1.4rem;border-top:1px solid #3a3222;font-family:Georgia,serif;color:#e8e2d0;background:#0d0f14">'
+    + trustLinesHtml(k, rec && rec.publishedAt)
+    + reportThreadHtml()
+    + "</div>"
+    + "<script>(function(){" + reportScriptSource(slug) + "})();</script>";
+  return "<!DOCTYPE html>\n"
+    + '<html lang="en"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + (o.showcase ? '<meta name="robots" content="noindex, nofollow">' : "")
+    + "<title>" + htmlEsc(shopName) + " — " + htmlEsc(kindLabel(kind)) + "</title>"
+    + '<style id="gateDress">' + dressCss(pal, fam) + "</style></head>"
+    + '<body class="gate-dressed"><main>'
+    + testLine
+    + '<h1 class="shopname">' + htmlEsc(shopName) + "</h1>"
+    + '<p class="gate-back"><a href="' + htmlEsc(base + "/" + suffix) + '">&larr; ' + htmlEsc(shopName) + "&rsquo;s table</a></p>"
+    + body
+    + nav
+    + "</main>"
+    + foot
+    + "</body></html>";
+}
+
+export async function servePageKind(store, slugRaw, kindRaw, opts) {
+  const slug = cleanSlug(slugRaw || "");
+  if (!slug || !kindById(kindRaw)) return { status: 404, html: null };
+  const rec = await store.getJSON("shop:" + slug);
+  if (!rec || !rec.standing || !rec.keeping) return { status: 404, html: null };
+  const o = opts || {};
+  if (!o.showcase && !kindsHeld(rec.keeping).includes(kindRaw)) return { status: 404, html: null };
+  return { status: 200, html: kindPageHtml(kindRaw, rec.keeping, rec, slug, o) };
+}
+
+/* ---------- the Month's Telling: the keeper's report
+   (Dec 9, 2026, the own-name build) ---------- */
+
+/*
+ * Once a month the seller's Spark tells them plainly
+ * how their page stood (the design paper, Part One §5).
+ * This is the gate's half: the telling composed from
+ * what the gate truly holds — the shop's record, the
+ * visit counter, and the governor's log — in plain
+ * lines the app speaks in the Spark's voice. Its
+ * honesty fences stand in the lines themselves:
+ * visits are the plain counter's, counts only; a sale
+ * is never claimed (the house never touches the money,
+ * so the telling speaks only of the seller's own book);
+ * and what visitors asked is never told, because the
+ * page keeps no record of questions — that keeping is
+ * off by design, and whether it ever exists is Aaron's
+ * call, not this build's.
+ */
+export async function keeperTelling(store, slugRaw) {
+  const slug = cleanSlug(slugRaw || "");
+  if (!slug) return { ok: false, slug: "", lines: [], words: "" };
+  const rec = await store.getJSON("shop:" + slug);
+  if (!rec) return { ok: false, slug, lines: [], words: "" };
+  const k = rec.keeping || null;
+  const visits = (await store.getJSON("visits:" + slug)) || { total: 0, months: {} };
+  const log = (await store.getJSON("log")) || [];
+  const ym = new Date().toISOString().slice(0, 7);
+  const monthVisits = (visits.months && visits.months[ym]) || 0;
+  const reports = log.filter((e) => e && e.slug === slug && e.kind === "reported" && String(e.at || "").startsWith(ym)).length;
+  const lines = [];
+  if (rec.standing && rec.publishedAt) lines.push("Your page has stood since " + keptDateWords(rec.publishedAt) + ".");
+  else lines.push("Your name stands; no page stands at it yet.");
+  if (!visits.total) lines.push("No visits stand counted yet. The gate counts your page's visits plainly — a number, and nothing about the visitor — and the counting stands from now forward.");
+  else lines.push("Your page's front was visited " + visits.total + (visits.total === 1 ? " time" : " times") + " since the counting began, " + monthVisits + " of them this month.");
+  if (k) lines.push((k.goods || []).length + ((k.goods || []).length === 1 ? " good stands" : " goods stand") + " on your table.");
+  if (rec.ownName && rec.ownName.name) lines.push(nameStateWords(rec.ownName));
+  if (reports) lines.push(reports + (reports === 1 ? " report" : " reports") + " about your page reached the house this month. Aaron reads them in the gate's log; nothing a report says stands on your page.");
+  lines.push("Your page keeps no record of what visitors ask — that keeping is off — so this telling speaks only from what stands here and in your own book.");
+  lines.push("What sold stands in your own book, in the app. The house never touches your money, so this telling claims no sale it cannot see.");
+  return { ok: true, slug, lines, words: lines.join(" ") };
+}
+
+/* The plain counter, kept at the serve road: a front
+   serve counts once; the showcase and the preview
+   never count (the keeper's own eye is not a visit),
+   and a stumbled counter never breaks a serve. The
+   months are pruned to the last thirteen, the year's
+   turn of tellings. */
+async function countVisit(store, slug) {
+  try {
+    const v = (await store.getJSON("visits:" + slug)) || { total: 0, months: {} };
+    const ym = new Date().toISOString().slice(0, 7);
+    v.total = (v.total || 0) + 1;
+    v.months = v.months || {};
+    v.months[ym] = (v.months[ym] || 0) + 1;
+    const keys = Object.keys(v.months).sort();
+    while (keys.length > 13) delete v.months[keys.shift()];
+    await store.setJSON("visits:" + slug, v);
+  } catch { /* a count is a courtesy, never a gate */ }
 }
 
 /* ---------- the printed table card (Dec 9, 2026) ---------- */
@@ -1608,6 +2088,34 @@ export function logLine(at, kind, slug, detail) {
   return { at, kind, slug: slug || "", detail: String(detail || "").slice(0, 400) };
 }
 
+/*
+ * The pointing check: does the name point where the
+ * instructions said? The resolver is injected by the
+ * function (ctx.resolveName, wired to the platform's
+ * DNS), in the house's manner — the core holds no
+ * network of its own, and the tests run the same check
+ * against a double. A name points when its CNAME chain
+ * names the house's door, or when its addresses are the
+ * door's own addresses (the bare name's ALIAS road,
+ * which resolves as the target's addresses). Anything
+ * the resolver cannot answer reads as not pointing —
+ * the check never guesses a name true.
+ */
+export async function checkNamePointing(resolveName, domain) {
+  if (typeof resolveName !== "function" || !domain) return { pointing: false, via: "" };
+  const norm = (s) => String(s || "").toLowerCase().replace(/\.$/, "");
+  try {
+    const cnames = (await resolveName(domain, "CNAME")) || [];
+    if (cnames.some((c) => norm(c) === NAME_TARGET)) return { pointing: true, via: "cname" };
+    const mine = (await resolveName(domain, "A")) || [];
+    if (mine.length) {
+      const doors = (await resolveName(NAME_TARGET, "A")) || [];
+      if (mine.some((a) => doors.includes(a))) return { pointing: true, via: "address" };
+    }
+  } catch { return { pointing: false, via: "" }; }
+  return { pointing: false, via: "" };
+}
+
 /* ---------- the handler ---------- */
 
 /*
@@ -1633,6 +2141,7 @@ export async function handleSpatt(store, action, body, ctx) {
     await store.setJSON("log", log.slice(-LOG_CAP));
   }
   async function readFounding() { return (await store.getJSON("founding")) || []; }
+  async function readHostnames() { return (await store.getJSON("hostnames")) || {}; }
 
   if (action === "directory") {
     const names = (await store.getJSON("names")) || [];
@@ -1669,7 +2178,7 @@ export async function handleSpatt(store, action, body, ctx) {
     return { status: 200, json: { ok: true, code: "reported", words: REPORT_THANKS } };
   }
 
-  if (action === "claim" || action === "publish" || action === "status" || action === "unpublish" || action === "suggest") {
+  if (action === "claim" || action === "publish" || action === "status" || action === "unpublish" || action === "suggest" || action === "name-set" || action === "name-check" || action === "name-clear" || action === "telling") {
     if (!keyHash) return { status: 401, json: { ok: false, code: "no-key", words: "This road needs the shop's publish key. It was born with your shop and stands in your shop record in the app." } };
     if (!slug) return { status: 400, json: { ok: false, code: "shape", words: screenName({ slug: String(b.slug || b.name || "") }).words } };
   }
@@ -1695,6 +2204,11 @@ export async function handleSpatt(store, action, body, ctx) {
       slug, display: String(b.display || "").slice(0, 80), sparkName: String(b.sparkName || "").slice(0, 60),
       line: String(b.line || "").slice(0, 140), seller: String(b.seller || "").slice(0, 80), keyHash, claimedAt: at,
       standing: false, held: null, publishedAt: null, keeping: null, card: null,
+      /* the shop's own name (Dec 9, 2026): {name, road,
+         state, setAt, checkedAt, pointedAt, liveAt} —
+         on the record, never in the keeping, so no
+         republish can clear it */
+      ownName: null,
     };
     await store.setJSON("shop:" + slug, rec);
     if (!names.includes(slug)) { names.push(slug); await store.setJSON("names", names); }
@@ -1751,7 +2265,7 @@ export async function handleSpatt(store, action, body, ctx) {
     const rec = await store.getJSON("shop:" + slug);
     if (!rec) return { status: 200, json: { ok: true, claimed: false, standing: false, held: null, words: "No shop stands under that name yet." } };
     if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name." } };
-    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
+    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, ownName: rec.ownName ? { name: rec.ownName.name, state: rec.ownName.state, words: nameStateWords(rec.ownName) } : null, words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
   }
 
   if (action === "unpublish") {
@@ -1806,6 +2320,97 @@ export async function handleSpatt(store, action, body, ctx) {
     await store.setJSON("suggestions:" + slug, sent.slice(-50));
     await writeLog(logLine(at, "suggested", slug, "suggestion to " + email + ": " + flat(text).slice(0, 300)));
     return { status: 200, json: { ok: true, code: "suggested", to: email, words: "Your suggestion is on its way to " + email + ", your shop's email. It stands in the gate's log: what was suggested, when, and where it went." } };
+  }
+
+  /*
+   * The own-name roads (Dec 9, 2026): the keeper writes
+   * their shop's own domain name down, the gate checks
+   * its pointing when asked, and the keeper can take it
+   * off again. The seller's walk in the app rides these
+   * three: the Spark asks for the name (name-set, which
+   * answers with the exact records to set), the keeper
+   * sets them where the name is kept, and the Spark
+   * checks until it answers (name-check). Every step is
+   * the shop's own publish key, every decision is
+   * logged, and the name lives on the record — a
+   * republish never touches it.
+   */
+  if (action === "name-set" || action === "name-check" || action === "name-clear") {
+    const rec = await store.getJSON("shop:" + slug);
+    if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet. Claim the name first, in My online shop." } };
+    if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name. Nothing changed." } };
+
+    if (action === "name-clear") {
+      if (!rec.ownName) return { status: 200, json: { ok: true, code: "no-name", words: "No own name stands written for this shop." } };
+      const map = await readHostnames();
+      if (map[rec.ownName.name] === slug) { delete map[rec.ownName.name]; await store.setJSON("hostnames", map); }
+      const gone = rec.ownName.name;
+      rec.ownName = null;
+      await store.setJSON("shop:" + slug, rec);
+      await writeLog(logLine(at, "name-cleared", slug, "the own name " + gone + " was taken off by the keeper"));
+      return { status: 200, json: { ok: true, code: "cleared", words: "The name " + gone + " is taken off your shop. Your page keeps its house address, codexofreality.org/spatt/" + slug + ", as it always has." } };
+    }
+
+    if (action === "name-set") {
+      const domain = cleanDomain(b.domain);
+      if (!domain) return { status: 400, json: { ok: false, code: "shape", words: "That does not read as a domain name yet. A name reads like mariasbakery.com, or www.mariasbakery.com — small letters, its dots in their places, and a lettered ending. Shape it so, and say it again." } };
+      const verdict = screenDomain(domain);
+      if (!verdict.ok) {
+        await writeLog(logLine(at, "name-refused", slug, verdict.code + " (" + domain + ")"));
+        return { status: 200, json: { ok: false, code: verdict.code, rule: verdict.rule || null, words: verdict.words } };
+      }
+      const map = await readHostnames();
+      if (map[domain] && map[domain] !== slug) {
+        await writeLog(logLine(at, "name-refused", slug, "taken (" + domain + ")"));
+        return { status: 200, json: { ok: false, code: "taken", words: "That name already stands over another shop's door here. A name can stand over one door only; if it is truly yours, write to the house and Aaron will read it in the gate's log." } };
+      }
+      if (rec.ownName && rec.ownName.name !== domain && map[rec.ownName.name] === slug) {
+        delete map[rec.ownName.name];
+      }
+      rec.ownName = { name: domain, road: "brought", state: "named", setAt: at, checkedAt: null, pointedAt: null, liveAt: null };
+      map[domain] = slug;
+      await store.setJSON("hostnames", map);
+      await store.setJSON("shop:" + slug, rec);
+      await writeLog(logLine(at, "name-set", slug, "the own name " + domain + " was written down"));
+      return { status: 200, json: { ok: true, code: "named", domain, records: dnsRecordsFor(domain), words: "Your name is written down: " + domain + ". It is not answering yet — a name answers when it points at the house's door. Where your name is kept, set the records your Spark shows you, one at a time; then ask for a check, and the gate will look until it points true." } };
+    }
+
+    /* name-check */
+    if (!rec.ownName) return { status: 200, json: { ok: false, code: "no-name", words: "No own name stands written for this shop yet. Write the name down first, and the gate will check its pointing." } };
+    const resolveName = ctx && typeof ctx.resolveName === "function" ? ctx.resolveName : null;
+    if (!resolveName) return { status: 503, json: { ok: false, code: "no-resolver", words: "The name-checking road is not standing just now. Your name stands written; ask again in a little while." } };
+    const own = rec.ownName;
+    const { pointing, via } = await checkNamePointing(resolveName, own.name);
+    own.checkedAt = at;
+    if (pointing && own.state === "named") {
+      own.state = "pointing";
+      own.pointedAt = at;
+      await store.setJSON("shop:" + slug, rec);
+      await writeLog(logLine(at, "name-pointing", slug, "the own name " + own.name + " points true (by " + (via === "cname" ? "its CNAME" : "its addresses") + ")"));
+      return { status: 200, json: { ok: true, code: "pointing", domain: own.name, state: own.state, words: "It points true. " + nameStateWords(own) } };
+    }
+    if (pointing) {
+      await store.setJSON("shop:" + slug, rec);
+      return { status: 200, json: { ok: true, code: own.state === "live" ? "live" : "pointing", domain: own.name, state: own.state, words: nameStateWords(own) } };
+    }
+    if (own.state !== "named") {
+      own.state = "named";
+      await store.setJSON("shop:" + slug, rec);
+      await writeLog(logLine(at, "name-unpointed", slug, "the own name " + own.name + " no longer points where the instructions said"));
+      return { status: 200, json: { ok: true, code: "unpointed", domain: own.name, state: own.state, records: dnsRecordsFor(own.name), words: "The name " + own.name + " no longer points where the instructions said, so it stands as written-down again. Check the records where your name is kept against the ones your Spark shows you, and ask for a check when they stand." } };
+    }
+    await store.setJSON("shop:" + slug, rec);
+    return { status: 200, json: { ok: true, code: "waiting", domain: own.name, state: own.state, records: dnsRecordsFor(own.name), words: "Not yet: " + own.name + " does not point at the house's door as the records ask. A pointing can take a little while to travel after it is set. If the records stand as your Spark showed them, wait, and ask again; if they do not, set them so." } };
+  }
+
+  /* The Month's Telling, fetched by the keeper's own
+     key: the gate's composition, spoken in the app. */
+  if (action === "telling") {
+    const rec = await store.getJSON("shop:" + slug);
+    if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet." } };
+    if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name." } };
+    const t = await keeperTelling(store, slug);
+    return { status: 200, json: { ok: true, code: "telling", lines: t.lines, words: t.words } };
   }
 
   /* Aaron's hand, behind the house key. */
@@ -1884,6 +2489,11 @@ export function serveNameFromUrl(rawUrl) {
      face: /spatt/<name>/preview/<piece>?t=<token> */
   const pm = /^\/spatt\/([^/]+)\/preview\/([^/]+)\/?$/.exec(url.pathname || "");
   if (pm) return { slug: pm[1], view: "preview", piece: pm[2], token: url.searchParams.get("t") || "" };
+  /* the Longer Table's addresses (Dec 9, 2026):
+     /spatt/<name>/story and its kin — the shop's own
+     pages, read from the path as the shop's name is */
+  const km = /^\/spatt\/([^/]+)\/(story|gallery|days)\/?$/.exec(url.pathname || "");
+  if (km) return { slug: km[1], view: url.searchParams.get("view") || "", kind: km[2] };
   let slug = url.searchParams.get("name") || "";
   let view = url.searchParams.get("view") || "";
   if (!slug) {
@@ -1914,11 +2524,24 @@ export async function serveShop(store, slugRaw, opts) {
   if (!rec || !rec.standing) return { status: 404, html: null };
   const html = await store.getText("page:" + slug);
   if (!html) return { status: 404, html: null };
+  /* a plain front serve counts as a visit for the
+     keeper's telling; the bench never counts (the
+     keeper's own eye is not a visit), and the counter
+     is a courtesy that never gates the serve */
+  if (!(opts && opts.showcase)) await countVisit(store, slug);
   /* a shop whose keeping stands is served recomposed in
      the new template; a record from before the keeping
      was kept (a v9 publish) keeps the frame road whole */
   if (rec.keeping) {
-    return { status: 200, html: dressShopPage(html, { keeping: rec.keeping, publishedAt: rec.publishedAt }, slug, opts) };
+    let o = opts;
+    if (o && o.showcase) {
+      /* the bench carries the Month's Telling as a
+         sample: composed here, where the store stands,
+         and handed into the pure recomposition */
+      const t = await keeperTelling(store, slug);
+      o = { ...o, tellingLines: t.lines };
+    }
+    return { status: 200, html: dressShopPage(html, { keeping: rec.keeping, publishedAt: rec.publishedAt }, slug, o) };
   }
   const keeping = {
     display: rec.display || "", sparkName: rec.sparkName || "", line: rec.line || "",
@@ -1944,6 +2567,85 @@ export async function serveCard(store, slugRaw) {
     findMe: [], contactRoad: { kind: "", value: "" }, sparkResting: false, shelves: [], goods: [],
   };
   return { status: 200, svg: shareCardSVG(keeping, slug) };
+}
+
+/* ---------- the serve road on their own name
+   (Dec 9, 2026, the own-name build, stage one) ---------- */
+
+/*
+ * When a request reaches the serve road on a name that
+ * is not the house's, the road answers the shop that
+ * name stands over: the front at the root, the Longer
+ * Table's pages at their paths, the card at /card.svg.
+ * The hostnames map is the only truth read; a name the
+ * map does not hold answers the plain not-found, and
+ * the house's own hosts never read the map at all (the
+ * house address keeps its own roads, untouched).
+ *
+ * The state's last step is proven here, not declared:
+ * the first time the road truly answers on a name whose
+ * pointing stands checked, the record's state turns
+ * live and the log carries the moment. Across the
+ * public internet, requests reach this road on a
+ * seller's name only when the name is set on the
+ * serving road — on Netlify, the alias the house adds
+ * by hand for the first handful of names; at scale, the
+ * Cloudflare seam (the domain paper, Part Two §3),
+ * which waits on Aaron's sitting. This build proves the
+ * road whole on test hosts and claims no live public
+ * name until one is proven on one.
+ */
+const HOUSE_HOST_SUFFIXES = [".netlify.app", ".netlify.com"];
+export function isHouseHost(host) {
+  const h = String(host || "").toLowerCase();
+  return h === NAME_TARGET || h.endsWith("." + NAME_TARGET)
+    || HOUSE_HOST_SUFFIXES.some((s) => h.endsWith(s))
+    || h === "localhost" || h.startsWith("127.") || h.startsWith("[::1]");
+}
+export function serveKindFromPath(pathname) {
+  const p = String(pathname || "");
+  if (p === "" || p === "/") return "";
+  const m = /^\/(story|gallery|days)\/?$/.exec(p);
+  if (m) return m[1];
+  if (/^\/card\.svg\/?$/.test(p)) return "card";
+  return null;
+}
+export async function serveShopByHost(store, hostRaw, pathname) {
+  const host = String(hostRaw || "").toLowerCase().replace(/\.$/, "").split(":")[0];
+  if (!host || isHouseHost(host)) return { status: 404, html: null };
+  const map = (await store.getJSON("hostnames")) || {};
+  const slug = map[host];
+  if (!slug) return { status: 404, html: null };
+  const rec = await store.getJSON("shop:" + slug);
+  if (!rec || !rec.standing) return { status: 404, html: null };
+  /* the road answers only on a VERIFIED name: one whose
+     pointing the gate's own check has proven (pointing,
+     or live from an earlier first answer). A name merely
+     written down answers nothing here — until it is
+     verified, the page answers at its house address, as
+     the charge rules. */
+  if (!rec.ownName || rec.ownName.name !== host || (rec.ownName.state !== "pointing" && rec.ownName.state !== "live")) {
+    return { status: 404, html: null };
+  }
+  const kind = serveKindFromPath(pathname);
+  if (kind === null) return { status: 404, html: null };
+  if (rec.ownName && rec.ownName.name === host && rec.ownName.state === "pointing") {
+    rec.ownName = { ...rec.ownName, state: "live", liveAt: new Date().toISOString() };
+    await store.setJSON("shop:" + slug, rec);
+    const log = (await store.getJSON("log")) || [];
+    log.push(logLine(rec.ownName.liveAt, "name-live", slug, "the name " + host + " answered with the shop's page for the first time"));
+    await store.setJSON("log", log.slice(-LOG_CAP));
+  }
+  if (kind === "card") {
+    const c = await serveCard(store, slug);
+    return { status: c.status, svg: c.svg || null, html: null, slug };
+  }
+  if (kind) {
+    const out = await servePageKind(store, slug, kind, { base: "" });
+    return { ...out, slug };
+  }
+  const out = await serveShop(store, slug, { base: "" });
+  return { ...out, slug };
 }
 
 export const NOT_FOUND_HTML = [
