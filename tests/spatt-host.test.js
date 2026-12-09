@@ -520,3 +520,58 @@ test("v10: the card road is wired before the shop road, and the keeper readout n
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /Buyer reports/);
 });
+
+/* ---------- the gate preflight (Dec 8, 2026): the app's
+   calls are not "simple requests" (a JSON content type and
+   the X-Spatt-Key header), so the WebView sends a CORS
+   preflight first and only sends the real call if the
+   preflight answers. The wrapper once answered the
+   preflight with new Response("", { status: 204 }): a 204
+   is a null-body status, the Response constructor throws,
+   and every app call died as a 502 before its POST was
+   sent — Aaron hit exactly this claiming his Codex of
+   Reality shop name, and the app spoke its offline words.
+   These tests run the wrapper's own handler so this class
+   can never ship green again. */
+
+const hostHandler = (await import("../netlify/functions/spatt-host.mjs")).default;
+
+test("the preflight answers 204 with the CORS headers standing, and never throws", async () => {
+  const req = new Request("https://codexofreality.org/.netlify/functions/spatt-host", {
+    method: "OPTIONS",
+    headers: {
+      Origin: "null",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type,x-spatt-key",
+    },
+  });
+  const res = await hostHandler(req);
+  assert.equal(res.status, 204);
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
+  assert.match(res.headers.get("access-control-allow-methods") || "", /OPTIONS/);
+  assert.match(res.headers.get("access-control-allow-headers") || "", /X-Spatt-Key/);
+  assert.equal(await res.text(), "", "a 204 carries no body");
+});
+
+test("the app's sequence stands end to end: preflight, then the claim-shaped road", async () => {
+  /* the preflight through the wrapper, as the WebView sends it */
+  const pre = await hostHandler(new Request("https://codexofreality.org/.netlify/functions/spatt-host", { method: "OPTIONS" }));
+  assert.equal(pre.status, 204);
+  /* then the calls themselves, through the core the wrapper
+     delegates to, against the store double: a founding word,
+     a claim in the app's shape, and the status ask the app
+     reads its answer from */
+  const store = createSpattDouble();
+  await core.handleSpatt(store, "founding-add", { name: "martas-pottery" }, CTX);
+  const claim = await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", sparkName: "Fael", line: "Clay goods.", key: KEY }, CTX);
+  assert.equal(claim.json.ok, true, claim.json.words);
+  const status = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY }, CTX);
+  assert.equal(status.json.ok, true);
+  assert.equal(status.json.claimed, true);
+});
+
+test("the wrapper's preflight is built on a null body (the shipped fault, pinned shut)", () => {
+  const host = read("netlify/functions/spatt-host.mjs");
+  assert.doesNotMatch(host, /new Response\("",\s*\{\s*status:\s*204/, "no 204 is ever built on a string body");
+  assert.match(host, /new Response\(null,\s*\{\s*status:\s*204/, "the preflight answers on a null body, as spark-agent.mjs does");
+});
