@@ -83,6 +83,7 @@
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b752&r=20260820-b758&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified&h=20261129-uncovered&s=20261127-stagefit&eq=20261203-1&dp=20261203-1">
   <link rel="stylesheet" href="assets/css/sphere-grand13.css?v=20261208-1">
+  <link rel="stylesheet" href="assets/css/sphere-commons.css?v=20261208-1">
   <link rel="stylesheet" href="assets/css/living-time-sphere-app.css?v=20261118-b761-fixes&pl=20261130-polish">
   <link rel="stylesheet" href="assets/css/sphere-app-mode.css?v=20261123-gated">
   <!-- Sphere page reorganization (Nov 29, 2026): room stylesheets
@@ -639,6 +640,23 @@
    <script defer src="assets/js/sphere-app-mode.js?v=20261129-stagecolumn"></script>
    <script defer src="assets/js/sphere-discord-activity.js?v=20261204-1"></script>
    <script defer src="assets/js/sphere-grand13.js?v=20261208-1"></script>
+  <!-- The Open Commons (Dec 8, 2026 — Aaron's adoption of the
+       Open Commons design paper; a named release in the marks
+       layer's manner): two defer scripts beside the Grand 13
+       seat — the commons' pure core, then the layer itself,
+       registering one extension-host stage ("open-commons")
+       that draws guest lights and the seed-Spark cast on the
+       Hearth floor, with a panel beside the canvas wrap. The
+       room's address rides the layer's own script tag
+       (data-room-url) and stands EMPTY until the deploy step
+       on Aaron's own Cloudflare account sets it: until then
+       the commons stands dark, honestly, and the Sphere
+       stands whole without it. No other line of this page
+       changes for it; the layer lives outside the protected
+       directories and touches no geometry, rendering, camera,
+       motion, selection, or label code. -->
+  <script defer src="assets/js/sphere-commons-core.js?v=20261208-1"></script>
+  <script defer src="assets/js/sphere-commons.js?v=20261208-1" data-room-url=""></script>
    <!-- Sphere deepening (overlay only): the Spark companion's
         presence and its Sphere layer. The Sphere engine is
         untouched; the Spark travels as its own layer over the page

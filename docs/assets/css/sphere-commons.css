@@ -1,0 +1,110 @@
+/* The Open Commons panel on the Living Time Sphere page
+   (Dec 8, 2026 — a named release in the marks layer's
+   manner, additive only). Styles ONLY the commons panel
+   stood by sphere-commons.js beside the Sphere's canvas
+   wrap: the room's standing lines, the door word, the
+   Count bench, and the thirteen mark buttons. No existing
+   Sphere rule is restated or overridden here. The flames
+   themselves are drawn in the scene by the extension and
+   take no styles from this sheet. */
+
+.sphere-commons {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.75rem auto;
+  padding: 0 0.5rem;
+}
+
+.sphere-commons-title {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sphere-commons-status,
+.sphere-commons-cast,
+.sphere-commons-board,
+.sphere-commons-rally,
+.sphere-commons-challenge,
+.sphere-commons-event {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.sphere-commons-event {
+  min-height: 1.35em;
+  font-style: italic;
+}
+
+.sphere-commons-door,
+.sphere-commons-bench {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin-top: 0.55rem;
+}
+
+.sphere-commons-word {
+  box-sizing: border-box;
+  flex: 1 1 14rem;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #8a6d1c;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+}
+
+.sphere-commons-btn {
+  box-sizing: border-box;
+  padding: 0.38rem 0.6rem;
+  border: 1px solid #8a6d1c;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.sphere-commons-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sphere-commons-run {
+  flex: 1 1 100%;
+}
+
+.sphere-commons-run-head {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.sphere-commons-option {
+  margin: 0 0.35rem 0.35rem 0;
+}
+
+.sphere-commons-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.sphere-commons-mark {
+  box-sizing: border-box;
+  padding: 0.28rem 0.45rem;
+  border: 1px solid #c9a227;
+  border-radius: 999px;
+  background: rgba(20, 24, 38, 0.06);
+  color: inherit;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
