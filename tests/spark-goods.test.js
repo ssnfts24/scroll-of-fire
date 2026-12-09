@@ -1,6 +1,6 @@
 /* The Spark Stall catalogue — the data is the stock, so the data
    is what gets tested: every designed good present, every fence
-   carried in the data itself, rarity honest, the till dark. */
+   carried in the data itself, rarity honest, the till open. */
 const { test } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
