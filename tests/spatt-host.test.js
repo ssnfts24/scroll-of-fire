@@ -426,20 +426,28 @@ test("v10: the served page carries the frame: trust lines, kept line, card meta,
   assert.ok(served.html.includes("Clay Mug, Clay Vase, Gift Card."), "the seller's page stands whole inside the frame");
 });
 
-test("v10: the lightness budget holds, in its two named parts", async () => {
+test("v10: the lightness budget holds, in its named parts", async () => {
   const store = await v10Store();
   const rec = await store.getJSON("shop:martas-pottery");
   /* the frame proper, on a page the generator made (its own
-     Spark standing): inside FRAME_BUDGET */
+     Spark standing): inside FRAME_BUDGET — the frame road
+     stands whole for records from before the keeping */
   const ownPage = '<html><head></head><body><div class="sparkseat" id="wSeat"></div><input id="sfInput"></body></html>';
   const ownFramed = core.frameShopPage(ownPage, rec, "martas-pottery");
   const frameAdded = ownFramed.length - ownPage.length;
   assert.ok(frameAdded > 0 && frameAdded <= core.FRAME_BUDGET, "the frame added " + frameAdded + " of " + core.FRAME_BUDGET + " bytes");
-  /* the floor, on a bare page: frame + floor, each inside
-     its named budget */
+  /* the frame's floor, on a bare page: frame + floor,
+     inside their named budgets, on the frame road itself */
+  const bareFramed = core.frameShopPage(V10PAGE, rec, "martas-pottery");
+  const floorTotal = bareFramed.length - V10PAGE.length;
+  assert.ok(floorTotal <= core.FRAME_BUDGET + core.FLOOR_BUDGET, "frame + floor added " + floorTotal + " of " + (core.FRAME_BUDGET + core.FLOOR_BUDGET) + " bytes");
+  /* the dressed road, which serves a kept shop now: the
+     whole template, measured NET against the stored page,
+     inside DRESS_BUDGET (the bare fixture is the worst
+     case — the template removes nothing from it) */
   const served = await core.serveShop(store, "martas-pottery");
-  const total = served.html.length - V10PAGE.length;
-  assert.ok(total <= core.FRAME_BUDGET + core.FLOOR_BUDGET, "frame + floor added " + total + " of " + (core.FRAME_BUDGET + core.FLOOR_BUDGET) + " bytes");
+  const net = served.html.length - V10PAGE.length;
+  assert.ok(net > 0 && net <= core.DRESS_BUDGET, "the dressed road added a net " + net + " of " + core.DRESS_BUDGET + " bytes");
 });
 
 test("v10: the buyer report road lands in the governor's log, fenced in the house manner", async () => {
