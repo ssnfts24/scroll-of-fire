@@ -16,6 +16,16 @@
  * the core module, which the site tests and the app's local
  * proof server run unchanged.
  *
+ * The suggestion road (Dec 8, 2026): the gate's one sending.
+ * When a shop's keeper approves a suggestion in the app, the
+ * core asks this function to deliver it — a POST to the
+ * house mailer (ACCOUNTS_EMAIL_WEBHOOK, the accounts door's
+ * own endpoint) with the suggestion purpose, proven by the
+ * shared mailer secret when one stands, exactly as the
+ * accounts seat's own deliveries are made. The destination
+ * never travels in the app's request: the core reads it
+ * from the gate's own keeping of the shop's record.
+ *
  * CORS: the app is a WebView over a file:// page, so its
  * publishes arrive cross-origin with no Origin to trust; the
  * publish key is the credential, and the door is open to any
@@ -25,6 +35,7 @@
 
 import { getStore } from "@netlify/blobs";
 import { handleSpatt } from "./lib/spatt-host-core.mjs";
+import { MAILER_SECRET_HEADER, SUGGESTION_PURPOSE } from "./lib/accounts-mailer-core.mjs";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -48,6 +59,26 @@ function blobsStore() {
     async getJSON(key) { return await store.get(key, { type: "json" }); },
     async setJSON(key, value) { await store.setJSON(key, value); },
   };
+}
+
+/* The suggestion delivery, mirroring the accounts seat's
+ * deliverMagicLink: a POST to the house mailer with the
+ * shared-secret header when the secret stands. Reports a
+ * named result, never throws — the core speaks the outcome
+ * to the keeper in plain words either way. */
+async function deliverSuggestion({ email, shop, text }) {
+  const webhook = process.env.ACCOUNTS_EMAIL_WEBHOOK;
+  if (!webhook) return { ok: false, reason: "no-mailer" };
+  const headers = { "Content-Type": "application/json" };
+  const webhookSecret = process.env.ACCOUNTS_EMAIL_WEBHOOK_SECRET;
+  if (webhookSecret) headers[MAILER_SECRET_HEADER] = webhookSecret;
+  try {
+    const res = await fetch(webhook, {
+      method: "POST", headers,
+      body: JSON.stringify({ email, shop, text, purpose: SUGGESTION_PURPOSE }),
+    });
+    return res.ok ? { ok: true } : { ok: false, reason: "mailer-refused" };
+  } catch { return { ok: false, reason: "mailer-unreachable" }; }
 }
 
 export default async function handler(req) {
@@ -76,7 +107,7 @@ export default async function handler(req) {
   }
 
   try {
-    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString() });
+    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString(), deliverSuggestion });
     return json(out.status, out.json);
   } catch (err) {
     return json(500, { ok: false, error: "the gate stumbled; nothing was changed" });
