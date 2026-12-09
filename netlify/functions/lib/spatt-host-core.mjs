@@ -28,9 +28,12 @@
  *   founding     the founding list: [{name} or {fingerprint}]
  *
  * The gate's decisions: a name screen at claiming, a page
- * screen at every publish, the founding gate at publish, and
- * Aaron's hand over all of it (unpublish, and release of a
- * hold). Every decision is written to the log with its rule.
+ * screen at every publish, and Aaron's hand over all of it
+ * (unpublish, and release of a hold). Publishing itself
+ * rests on the publish key and the page screen alone —
+ * whoever has the app paid for it (Aaron's ruling,
+ * Dec 8, 2026), so no founding staging holds a publish.
+ * Every decision is written to the log with its rule.
  */
 
 import { createHash } from "node:crypto";
@@ -300,6 +303,11 @@ export function screenPage(fields) {
 
 /* ---------- the founding list ---------- */
 
+/* foundingAdmits stands for the record and for any road
+ * that still asks it; the publish road no longer does
+ * (Aaron's ruling, Dec 8, 2026 — whoever has the app paid
+ * for it). foundingNames still serves the name screen at
+ * claiming, where Aaron's word excepts a name. */
 export function foundingAdmits(list, { slug, keyHash }) {
   if (!Array.isArray(list)) return false;
   return list.some((e) =>
@@ -674,11 +682,15 @@ export async function handleSpatt(store, action, body, ctx) {
     const rec = await store.getJSON("shop:" + slug);
     if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet. Claim the name first, in My online shop, and the gate will walk with you from there." } };
     if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name. Nothing was published." } };
-    const founding = await readFounding();
-    if (!foundingAdmits(founding, { slug, keyHash })) {
-      await writeLog(logLine(at, "publish-waiting", slug, "founding circle first"));
-      return { status: 200, json: { ok: false, code: "founding", words: "The hosted road is walking with the founding circle first: shops Aaron has named stand now, and the road opens wider when he says so. Your page is ready to send, and your own file road works today: the page your app makes stands anywhere you place it, under your own name. Nothing here is a judgment on your shop." } };
-    }
+    /* Whoever has the app paid for it (Aaron's ruling,
+       Dec 8, 2026): holding the app IS the standing, so no
+       founding staging stands in this road. The publish
+       decision rests on exactly two things — the shop's own
+       publish key, checked above, and the House Rules
+       verdict on the page, screened below. The founding
+       list keeps its other roads (the name screen's
+       exceptions at claiming, Aaron's hand over the list);
+       it is simply not read here. */
     const html = String(b.html || "");
     if (!html || html.length > PAGE_CAP) return { status: 400, json: { ok: false, code: "page", words: "The page did not arrive whole. Nothing was published; send it again." } };
     const verdict = screenPage(b.fields);
