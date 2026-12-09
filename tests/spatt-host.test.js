@@ -539,6 +539,34 @@ test("v10: the frame seats the buyer Spark only as the floor, and never over a r
   }
 });
 
+test("v10: where a page carries no face, the seedless being stands — never the ring emblem", async () => {
+  /* Aaron's ruling (Dec 9, 2026): the Spark's portrayal is
+     the seed-born being on every surface; the ring emblem
+     is launcher-icon language only. The gate's fallback
+     face was the second off-measure portrayal of that
+     species (the first was the site's, PR #550): a stored
+     page carrying no wface showed the emblem at its seat,
+     and the frame's floor seat showed it too. */
+  const src = read("netlify/functions/lib/spatt-host-core.mjs");
+  assert.ok(!src.includes("ORB_SVG"), "the emblem constant is gone from the source");
+  assert.ok(!src.includes('viewBox="0 0 72 72"'), "the emblem's drawing never returns");
+  const store = await v10Store();
+  const rec = await store.getJSON("shop:martas-pottery");
+  /* the dressed road: the bare fixture carries no wface,
+     so the being stands at the gate seat — glowfield,
+     flame wrap, and the one great eye */
+  const served = await core.serveShop(store, "martas-pottery");
+  assert.ok(served.html.includes("gateBeingGlow"), "the being's glowfield stands at the dressed seat");
+  assert.ok(served.html.includes("gateBeingLick"), "the being's flame wrap stands at the dressed seat");
+  assert.ok(served.html.includes("#0b0e18"), "the one great eye stands at the dressed seat");
+  /* the frame road: the floor seat carries the being too */
+  const bare = core.frameShopPage(V10PAGE, rec, "martas-pottery");
+  assert.ok(bare.includes("gateBeingGlow"), "the being stands at the frame's floor seat");
+  /* and the trust lines stand byte-identical on both roads */
+  assert.ok(served.html.includes(core.TRUST_LINE_MONEY));
+  assert.ok(bare.includes(core.TRUST_LINE_MONEY));
+});
+
 test("v10: multi-shop: one seller, several shops, the directory showing them as one seller's", async () => {
   const store = createSpattDouble();
   await core.handleSpatt(store, "founding-add", { name: "martas-pottery" }, CTX);

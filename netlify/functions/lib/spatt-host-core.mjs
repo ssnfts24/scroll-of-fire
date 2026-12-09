@@ -973,7 +973,46 @@ export function buyerKnowledge(keeping) {
   };
 }
 
-const ORB_SVG = '<svg viewBox="0 0 72 72" width="62" height="62" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#c9a24b" stroke-width="2.4"/><circle cx="36" cy="36" r="17" fill="none" stroke="#c9a24b" stroke-width="1.6" opacity="0.75"/><circle cx="36" cy="36" r="6.5" fill="#c9a24b"/><circle cx="36" cy="13" r="2.6" fill="#c9a24b"/></svg>';
+/* The face that stands where a page carries none of its
+   own: the seedless being, in the engine's grammar and
+   the house gold — the same construction the site's
+   fallback figure carries (PR #550): glowfield, flame
+   wrap, motes, speckled orb body at its born scale,
+   flame crest, and the one great eye. Aaron's ruling
+   (Dec 9, 2026): the Spark's portrayal is the seed-born
+   being on every surface; the ring emblem this replaced
+   is launcher-icon language only, and it never stands
+   as a Spark's person again. The being invents no
+   character and names no seat; a page's own true face,
+   where it carries one, always stands in its place.
+   Built compactly — one lick drawn once and stood nine
+   times — so the frame and dress budgets hold. */
+function seedlessBeingSvg() {
+  const body = "hsl(43 74% 58%)", glow = "hsl(43 85% 72%)", accent = "hsl(88 55% 58%)";
+  let licks = "";
+  for (let i = 0; i < 9; i++) {
+    const a = (i / 9) * Math.PI * 2, top = (Math.cos(a) + 1) / 2;
+    const s = ((8.5 + 7 * top) * 0.08).toFixed(2);
+    licks += '<use href="#gateBeingLick" transform="translate(' + (50 + Math.sin(a) * 32.5).toFixed(1) + " " + (52 - Math.cos(a) * 32.5 * 0.97).toFixed(1) + ") rotate(" + (a * 180 / Math.PI).toFixed(0) + ") scale(1 " + s + ')"' + (i % 3 === 2 ? ' fill="' + accent + '"' : "") + "/>";
+  }
+  const motePts = [[16.5, 30.5, 1.7], [84.2, 38.2, 1.3], [73.5, 78.6, 1.7], [24.8, 74.9, 1.3], [50.5, 8.9, 1.7]];
+  const motes = motePts.map((p, m) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"' + (m === 2 ? ' fill="' + accent + '"' : "") + "/>").join("");
+  const speckPts = [[38, 42, 2.2], [61, 38, 1.8], [66, 58, 2.4], [42, 66, 1.9], [55, 70, 1.6], [33, 55, 1.5]];
+  const speckles = speckPts.map((p) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>').join("");
+  return '<svg viewBox="0 0 100 100" width="62" height="62" aria-hidden="true">'
+    + '<defs><radialGradient id="gateBeingGlow"><stop offset="0" stop-color="' + glow + '" stop-opacity="0.16"/><stop offset="0.55" stop-color="' + glow + '" stop-opacity="0.07"/><stop offset="1" stop-color="' + glow + '" stop-opacity="0"/></radialGradient>'
+    + '<path id="gateBeingLick" d="M0 0C-4.4 -3.8 -2.4 -7.8 0 -10C2.4 -7.8 4.4 -3.8 0 0Z"/></defs>'
+    + '<circle cx="50" cy="52" r="47" fill="url(#gateBeingGlow)"/>'
+    + '<g fill="' + glow + '" opacity="0.9">' + licks + "</g>"
+    + '<g fill="' + glow + '" opacity="0.8">' + motes + "</g>"
+    + '<g transform="translate(50 54) scale(0.8) translate(-50 -54)">'
+    + '<circle cx="50" cy="54" r="28" fill="' + body + '"/>'
+    + '<g fill="' + glow + '" opacity="0.8">' + speckles + "</g>"
+    + '<path transform="translate(50 14) scale(0.65) translate(-50 -14)" opacity="0.7" d="M50 6Q56 16 52 24Q50 27 48 24Q44 15 50 6Z" fill="' + accent + '"/>'
+    + '<circle cx="50" cy="52" r="7" fill="#0b0e18"/><circle cx="50" cy="52" r="3.15" fill="' + glow + '"/><circle cx="52.1" cy="49.9" r="1.26" fill="#fff"/>'
+    + "</g></svg>";
+}
+const BEING_SVG = seedlessBeingSvg();
 
 /*
  * The frame the serve road wraps around a standing page:
@@ -1056,7 +1095,7 @@ export function frameShopPage(html, rec, slug) {
   out.push(trustLinesHtml(k, rec && rec.publishedAt));
   if (floorSpark) {
     out.push('<div id="gateSeat" style="display:flex;gap:.9rem;align-items:flex-start;margin:1rem 0;padding:1rem;border:1px solid #3a3222;border-radius:12px">'
-      + "<div>" + ORB_SVG + '<p style="margin:.3rem 0 0;text-align:center;color:#c9a24b;font-size:.85rem">' + htmlEsc(k.sparkName) + "</p></div>"
+      + "<div>" + BEING_SVG + '<p style="margin:.3rem 0 0;text-align:center;color:#c9a24b;font-size:.85rem">' + htmlEsc(k.sparkName) + "</p></div>"
       + '<div style="flex:1 1 14rem"><h3 style="margin:.1rem 0 .35rem;font-weight:400;color:#c9a24b">' + htmlEsc(k.sparkName) + ", Shop Spark of " + htmlEsc(k.display || slug) + "</h3>"
       + '<p style="margin:.2rem 0 .6rem;line-height:1.5">Ask me what this shop has, what things cost, or how to reach the seller. I answer from this page&rsquo;s own keeping, nothing else.</p>'
       + '<div style="display:flex;gap:.5rem"><input id="gateAskInput" type="text" placeholder="Ask about this shop" autocomplete="off" style="flex:1;background:#171410;color:#f5efe2;border:1px solid #3a3222;border-radius:8px;padding:.55rem .7rem;font:inherit">'
@@ -1383,15 +1422,15 @@ body.opening-the-market-opens .wcard:nth-child(6){animation-delay:1.15s}
    seat, its name and its one role line, the org chart in
    at most one short line, the chips and the Ask, and the
    pool it speaks from. The face is the page's own true
-   drawing where the page carries one, and the canonical
-   ringed orb where it does not. */
+   drawing where the page carries one, and the seedless
+   being where it does not. */
 function gateSeatHtml({ face, name, role, orgLine, chips, tone }) {
   const chipHtml = chips.map(([q, label]) =>
     '<button type="button" class="gate-chip" data-gate-ask="' + htmlEsc(q) + '">' + htmlEsc(label) + "</button>").join("");
   return '<section class="gate-seat" id="gateSeat">'
     + '<div class="gate-seat-head"><span class="gate-dock" id="gateDock"></span>'
     + '<div id="gateOrb" role="button" tabindex="0" aria-label="' + htmlEsc(name) + ': tap to talk">'
-    + '<span class="gate-face">' + (face || ORB_SVG) + '</span><span class="gate-name">' + htmlEsc(name) + "</span></div>"
+    + '<span class="gate-face">' + (face || BEING_SVG) + '</span><span class="gate-name">' + htmlEsc(name) + "</span></div>"
     + '<div class="gate-seat-words"><h2>' + htmlEsc(name) + '<span class="gate-role">' + htmlEsc(role) + "</span></h2>"
     + (orgLine ? '<p class="gate-org">' + htmlEsc(orgLine) + "</p>" : "")
     + '<p class="gate-askline">Ask me what this shop has, what things cost, or how to reach the seller.</p>'

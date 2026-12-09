@@ -96,6 +96,13 @@ test("the living seat renders: the true face, lifted and alive; no static portra
   assert.ok(h.includes('data-qr="https://pay.example/mug"'), "the good's pay road stands on its card");
 });
 
+test("a page carrying its own face keeps it: the seedless being never stands over a true face", async () => {
+  const store = await dressedStore();
+  const served = await core.serveShop(store, "martas-pottery");
+  assert.ok(served.html.includes('id="trueface"'), "the page's own face stands");
+  assert.ok(!served.html.includes("gateBeingGlow"), "the fallback being stands only where a page carries no face");
+});
+
 test("copy discipline: the org chart once at most, the machinery off, the seller carried", async () => {
   const store = await dressedStore();
   const h = (await core.serveShop(store, "martas-pottery")).html;
