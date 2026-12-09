@@ -6,12 +6,19 @@
  * all run the same gate.
  *
  * The keeping: a store with async getJSON/setJSON/getText/
- * setText over four keys in the "spatt-hosted" store:
+ * setText over keys in the "spatt-hosted" store:
  *   shop:<slug>  the shop record (never holds a raw key: the
- *                publish key is kept only as its SHA-256 hash)
+ *                publish key is kept only as its SHA-256 hash;
+ *                since v10 it also holds the published keeping
+ *                — the fields the phone sent, normalized — the
+ *                shop's generated share card, and its seller,
+ *                for the multi-shop directory)
  *   page:<slug>  the standing page's HTML, as the phone sent it
  *   held:<slug>  a held page's HTML, waiting on a fix or on
  *                Aaron's release
+ *   reports:<slug>  buyer reports' timestamps, the report
+ *                road's rate fence (the reports themselves
+ *                stand in the governor's log)
  *   log          the governor's log, in order, capped
  *   founding     the founding list: [{name} or {fingerprint}]
  *
@@ -26,11 +33,35 @@ import {
   RULES_VERSION, GOVERNOR, NAME_SHAPE, NAME_MIN, NAME_MAX,
   RESERVED_NAMES, PROHIBITED,
 } from "./spatt-rules.mjs";
+import {
+  COLORWAYS, WARDROBE, DRESS_STYLES,
+  colorwayById, wardrobeById, dressById, paletteFor,
+} from "./spatt-dress.mjs";
 
 export { RULES_VERSION, GOVERNOR, RESERVED_NAMES, PROHIBITED };
+export { COLORWAYS, WARDROBE, DRESS_STYLES };
 
 const LOG_CAP = 500;
 const PAGE_CAP = 2_500_000; /* the seller's page, banner and all */
+
+/* v10 standing numbers, named once. The lightness budget,
+   checked in the suite, because hosted pages must stay
+   light on cheap phones and slow connections, stands in two
+   named parts: FRAME_BUDGET caps what the house frame
+   (trust lines, the report thread, the card's meta) adds to
+   ANY served page; FLOOR_BUDGET caps what the buyer Spark's
+   floor adds on the rare page that carries no Spark of its
+   own (its seat and its answering mind — the same mind the
+   app's own pages carry at full size, and the parity law
+   forbids thinning the web side). The stopped run's single
+   6,000 figure was set for the frame before the buyer-
+   Spark floor was ruled into it; the two numbers stand
+   here rather than one silently broken one. And the
+   directory's find box wakes when this many shops stand
+   (a screenful). */
+export const FRAME_BUDGET = 6000;
+export const FLOOR_BUDGET = 8000;
+export const FIND_TRIGGER = 8;
 
 /* ---------- the publish key: hashed at rest, always ---------- */
 
@@ -113,25 +144,139 @@ export function screenName({ slug, display, taken, foundingNames }) {
   return { ok: true, words: "The name " + s + " stands: it is yours while your shop stands. Your address is codexofreality.org/spatt/" + s + "." };
 }
 
+/* ---------- the published keeping, normalized (v10) ---------- */
+
+/*
+ * The fields the phone sends have grown with the app: v9 sent
+ * {display, greeting, sparkName, line, goods[{name, line,
+ * caption}]}; v10 adds the wardrobe family, where-to-find-me,
+ * the contact road, and per-good shelves, choices, hand-over
+ * words, prices, and postage. The app's final key spellings
+ * were still settling when this build ran, so the gate reads
+ * generously: every known spelling of each surface is read
+ * here, in ONE reader, and the keeping that comes out is the
+ * only shape the rest of the gate (the screen, the share
+ * card, the frame, the buyer Spark) ever touches. If the
+ * app's final format names a surface differently, this reader
+ * is the one place to reconcile.
+ *
+ * What the keeping never holds: a raw publish key (it never
+ * arrives in fields), an exact private stock count (a good's
+ * count stays on the seller's side of the table; the keeping
+ * carries only the availability words the page itself shows,
+ * like "sold out"), and any seller-typed styling (the
+ * wardrobe is read as a roster id or not at all).
+ */
+function str(v, cap) { return typeof v === "string" ? v.slice(0, cap || 300) : ""; }
+function strList(v, capEach, capN) {
+  const out = [];
+  const push = (s) => { const t = str(s, capEach || 200).trim(); if (t) out.push(t); };
+  if (typeof v === "string") v.split(/\r?\n/).forEach(push);
+  else if (Array.isArray(v)) v.forEach(push);
+  return out.slice(0, capN || 12);
+}
+
+export function normalizeFields(fields) {
+  const f = fields && typeof fields === "object" ? fields : {};
+  const cr = f.contactRoad && typeof f.contactRoad === "object" ? f.contactRoad : null;
+  const contactRoad = {
+    kind: cr ? str(cr.kind, 12) : (typeof f.contactRoad === "string" ? str(f.contactRoad, 12) : str(f.contactKind, 12)),
+    value: cr ? str(cr.value, 300) : str(f.contactValue, 300),
+  };
+  if (!["email", "link", "none"].includes(contactRoad.kind)) contactRoad.kind = "";
+  if (contactRoad.kind === "none") contactRoad.value = "";
+  /* the wardrobe family and the codes' dress are read under
+     either spelling: several ids stand in both rosters (a
+     family and its dress share a name), so a dress-only field
+     that names a family is read as that family too */
+  const wardrobeRaw = str(f.wardrobe, 40) || (wardrobeById(str(f.dress, 40)) ? str(f.dress, 40) : "");
+  const wardrobe = wardrobeRaw;
+  const keeping = {
+    display: str(f.display, 80),
+    greeting: str(f.greeting, 300),
+    sparkName: str(f.sparkName, 60),
+    line: str(f.line, 140),
+    seller: str(f.seller || f.sellerName, 80),
+    wardrobe: wardrobeById(wardrobe) ? wardrobe : "",
+    accent: str(f.accent, 12),
+    colorway: colorwayById(str(f.colorway, 40)) ? str(f.colorway, 40) : "",
+    dress: dressById(str(f.dress, 40)) ? str(f.dress, 40) : "",
+    findMe: strList(f.findMe || f.findme || f.whereToFindMe, 200, 12),
+    contactRoad,
+    sparkResting: f.spark === "rest" || f.spark === false || f.sparkResting === true,
+    goods: [],
+  };
+  /* a family's dress stands in for a dress field the phone
+     did not send: one wardrobe, one source */
+  if (!keeping.dress && keeping.wardrobe) {
+    const fam = wardrobeById(keeping.wardrobe);
+    if (fam && dressById(fam.dress)) keeping.dress = fam.dress;
+  }
+  keeping.shelves = strList(f.shelves, 80, 24);
+  const goods = Array.isArray(f.goods) ? f.goods : [];
+  for (const g of goods.slice(0, 60)) {
+    if (!g || typeof g !== "object") continue;
+    const choices = [];
+    for (const c of (Array.isArray(g.choices) ? g.choices : []).slice(0, 24)) {
+      if (!c || typeof c !== "object") continue;
+      choices.push({ name: str(c.name, 80), price: str(c.price, 24) });
+    }
+    keeping.goods.push({
+      name: str(g.name, 120),
+      line: str(g.line, 300),
+      caption: str(g.caption, 200),
+      shelf: str(g.shelf, 80),
+      price: str(g.price, 24),
+      postage: str(g.postage, 24),
+      handover: str(g.handover || g.handoverKind || g.handed, 60),
+      availability: str(g.availability || g.stockWords, 40),
+      choices,
+    });
+  }
+  return keeping;
+}
+
 /* ---------- the page screen ---------- */
 
 /*
- * The page screen reads the fields the phone sends: the shop's
- * display name, its greeting, and each standing good's name,
- * line, and picture caption. Returns holds, each with the rule
+ * The page screen reads the published keeping: the shop's
+ * name, greeting, and one line; the seller's name (multi-
+ * shop); the where-to-find-me lines; and each standing good's
+ * name, line, picture caption, shelf, choice names, and
+ * hand-over words. The wardrobe is screened as the roster
+ * reads it: a known family's name and meaning are house
+ * words; an id the roster does not hold is screened as the
+ * plain string it is. Returns holds, each with the rule
  * named and the gate's plain words.
  */
 export function screenPage(fields) {
-  const f = fields || {};
+  const k = normalizeFields(fields);
   const spots = [];
-  if (f.display) spots.push(["the shop's name", String(f.display)]);
-  if (f.greeting) spots.push(["the greeting", String(f.greeting)]);
-  (Array.isArray(f.goods) ? f.goods : []).forEach((g) => {
-    const label = "the good \"" + String(g && g.name || "unnamed") + "\"";
-    if (g && g.name) spots.push([label, String(g.name)]);
-    if (g && g.line) spots.push([label, String(g.line)]);
-    if (g && g.caption) spots.push([label + "'s picture words", String(g.caption)]);
-  });
+  if (k.display) spots.push(["the shop's name", k.display]);
+  if (k.greeting) spots.push(["the greeting", k.greeting]);
+  if (k.line) spots.push(["the shop's line", k.line]);
+  if (k.seller) spots.push(["the seller's name", k.seller]);
+  k.findMe.forEach((l) => spots.push(["a where-to-find-me line", l]));
+  for (const s of k.shelves) spots.push(["a shelf's name", s]);
+  if (k.wardrobe) {
+    const fam = wardrobeById(k.wardrobe);
+    spots.push(["the wardrobe", fam ? fam.name + " " + fam.meaning : k.wardrobe]);
+  } else if (fields && fields.wardrobe) {
+    spots.push(["the wardrobe", String(fields.wardrobe)]);
+  }
+  if (k.dress) {
+    const d = dressById(k.dress);
+    spots.push(["the codes' dress", d ? d.name + " " + d.meaning : k.dress]);
+  }
+  for (const g of k.goods) {
+    const label = "the good \"" + (g.name || "unnamed") + "\"";
+    if (g.name) spots.push([label, g.name]);
+    if (g.line) spots.push([label, g.line]);
+    if (g.caption) spots.push([label + "'s picture words", g.caption]);
+    if (g.shelf) spots.push([label + "'s shelf", g.shelf]);
+    if (g.handover) spots.push([label + "'s hand-over words", g.handover]);
+    for (const c of g.choices) if (c.name) spots.push([label + "'s choice \"" + c.name + "\"", c.name]);
+  }
   const holds = [];
   for (const cat of PROHIBITED) {
     for (const [where, text] of spots) {
@@ -158,6 +303,266 @@ export function foundingAdmits(list, { slug, keyHash }) {
 }
 export function foundingNames(list) {
   return (Array.isArray(list) ? list : []).map((e) => e && e.name).filter(Boolean);
+}
+
+/* ---------- the share card (v10) ---------- */
+
+function xmlEsc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" }[c]));
+}
+function wrapWords(text, per) {
+  const words = String(text || "").split(/\s+/).filter(Boolean);
+  const lines = [];
+  let cur = "";
+  for (const w of words) {
+    if ((cur + " " + w).trim().length > per) { if (cur) lines.push(cur); cur = w; }
+    else cur = (cur + " " + w).trim();
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+/*
+ * A share card for every shop, drawn at publish from the
+ * page's own keeping: the shop's name, its Spark, its one
+ * line, in its own dress (the wardrobe family's ground and
+ * border geometry; the shop's colorway; the house's Black
+ * and Gold as the floor). Drawn as SVG, the format the gate
+ * can draw with no raster machinery; where a shop's keeping
+ * cannot draw a card, the serve road falls back to the
+ * house master card named in the frame's meta.
+ */
+export function shareCardSVG(keeping, slug) {
+  const k = keeping || {};
+  const { palette: pal, family: fam } = paletteFor(k);
+  const name = k.display || slug || "A hosted shop";
+  const line = k.line || k.greeting || "";
+  const spark = k.sparkName || "";
+  let border = "";
+  const a = pal.accent;
+  if (fam && fam.border === "moons") {
+    for (let i = 0; i < 13; i++) {
+      const x = 90 + i * 85;
+      border += '<circle cx="' + x + '" cy="70" r="17" fill="none" stroke="' + a + '" stroke-width="3"/><circle cx="' + x + '" cy="70" r="5" fill="' + a + '"/>';
+    }
+  } else if (fam && fam.border === "flame") {
+    for (let i = 0; i < 9; i++) {
+      const x = 110 + i * 122;
+      border += '<path d="M' + x + ' 96 q 10 -34 0 -52 q -12 20 -4 30 q -10 -6 -8 -18 q -14 22 2 40 z" fill="' + a + '" opacity="0.9"/>';
+    }
+  } else if (fam && fam.border === "flower") {
+    for (let i = 0; i < 7; i++) {
+      const x = 120 + i * 160;
+      border += '<circle cx="' + (x - 16) + '" cy="72" r="17" fill="none" stroke="' + a + '" stroke-width="2.6"/><circle cx="' + (x + 16) + '" cy="72" r="17" fill="none" stroke="' + a + '" stroke-width="2.6"/>';
+    }
+  } else if (fam && fam.border === "gate") {
+    border = '<rect x="70" y="34" width="14" height="76" fill="' + a + '"/><rect x="1116" y="34" width="14" height="76" fill="' + a + '"/><rect x="70" y="34" width="1060" height="10" fill="' + a + '"/>';
+  } else if (fam && fam.border === "wave") {
+    border = '<path d="M0 96 q 75 -30 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0 t 150 0" fill="none" stroke="' + a + '" stroke-width="4"/>';
+  } else {
+    for (let i = 0; i < 7; i++) {
+      const x = 110 + i * 163;
+      border += '<circle cx="' + x + '" cy="72" r="19" fill="none" stroke="' + a + '" stroke-width="3"/><circle cx="' + x + '" cy="72" r="5" fill="' + a + '"/>';
+    }
+  }
+  const nameLines = wrapWords(name, 26).slice(0, 2);
+  const lineLines = wrapWords(line, 52).slice(0, 2);
+  const nameSvg = nameLines.map((l, i) => '<text x="600" y="' + (268 + i * 78) + '" text-anchor="middle" font-family="Georgia, serif" font-size="72" fill="' + pal.text + '">' + xmlEsc(l) + "</text>").join("");
+  const lineSvg = lineLines.map((l, i) => '<text x="600" y="' + (440 + i * 40) + '" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="' + pal.muted + '">' + xmlEsc(l) + "</text>").join("");
+  const sparkSvg = spark ? '<text x="600" y="392" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="' + a + '">Kept by ' + xmlEsc(spark) + ", its Shop Spark</text>" : "";
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">'
+    + '<rect width="1200" height="630" fill="' + pal.bg + '"/>'
+    + '<rect x="18" y="18" width="1164" height="594" fill="' + pal.card + '" stroke="' + pal.line + '" stroke-width="2"/>'
+    + border
+    + nameSvg + sparkSvg + lineSvg
+    + '<text x="600" y="556" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="' + a + '">codexofreality.org/spatt/' + xmlEsc(slug || "") + "</text>"
+    + '<text x="600" y="592" text-anchor="middle" font-family="Georgia, serif" font-size="19" fill="' + pal.muted + '">A hosted shop, standing under the Codex roof</text>'
+    + "</svg>";
+}
+
+/* ---------- the serve frame: trust lines, the report
+   thread, and the buyer Spark's floor (v10) ---------- */
+
+/*
+ * The two trust lines, drafted for Aaron's exact-text
+ * approval (they stand as DRAFT in the record until his word
+ * replaces them; the frame speaks them as drafted):
+ *   1. "You pay the seller directly through their own link;
+ *      the Codex never touches your money."
+ *   2. "This page is kept by <Spark name>, last set right on
+ *      <date>."
+ * The report thread's words, likewise drafted: its summary
+ * reads "Report this shop"; its ask reads "Tell the house
+ * what is wrong, in your own words. Your report goes to the
+ * gate's log, where Aaron reads it; nothing you write stands
+ * on this page."; its thanks read "Your report stands with
+ * the house. Aaron reads the gate's log, and his hand can
+ * take a page down. Thank you for saying it plainly."
+ */
+export const TRUST_LINE_MONEY = "You pay the seller directly through their own link; the Codex never touches your money.";
+export const REPORT_ASK = "Tell the house what is wrong, in your own words. Your report goes to the gate's log, where Aaron reads it; nothing you write stands on this page.";
+export const REPORT_THANKS = "Your report stands with the house. Aaron reads the gate's log, and his hand can take a page down. Thank you for saying it plainly.";
+
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export function keptDateWords(iso) {
+  const d = new Date(iso || "");
+  if (isNaN(d.getTime())) return "";
+  return MONTHS[d.getUTCMonth()] + " " + d.getUTCDate() + ", " + d.getUTCFullYear();
+}
+export function trustLineKept(keeping, publishedAt) {
+  const spark = (keeping && keeping.sparkName) || "its Shop Spark";
+  const when = keptDateWords(publishedAt);
+  return "This page is kept by " + spark + ", last set right on " + (when || "the day it stood") + ".";
+}
+
+function htmlEsc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+/*
+ * The buyer Spark's answering mind, as a function string the
+ * frame carries. It answers ONLY from K, the published
+ * keeping the serve road hands it — the same record the page
+ * was generated from — and it is built to be read in tests
+ * as plainly as in the browser: gateAnswer(question, K)
+ * returns the words. It never invents stock, prices, or
+ * promises; an exact count is never in K to give; a contact
+ * stands only where the seller put one in.
+ */
+export function buyerAnswerSource() {
+  return [
+    "function gateAnswer(q, K) {",
+    "  var ql = ' ' + String(q || '').toLowerCase() + ' ';",
+    "  var goods = K.goods || [], g = null;",
+    "  goods.forEach(function (x) { if (x.name && ql.indexOf(x.name.toLowerCase()) >= 0 && (!g || x.name.length > g.name.length)) g = x; });",
+    "  function has() { for (var i = 0; i < arguments.length; i++) if (ql.indexOf(arguments[i]) >= 0) return true; return false; }",
+    "  function priceWords(x) {",
+    "    var out = x.price || '';",
+    "    if (x.choices && x.choices.length) out += (out ? '. Its choices: ' : 'Its choices: ') + x.choices.map(function (c) { return c.name + (c.price ? ', ' + c.price : ''); }).join('; ');",
+    "    if (x.postage) out += (out ? '. ' : '') + 'Postage ' + x.postage + ' by post.';",
+    "    return out;",
+    "  }",
+    "  function describe(x) {",
+    "    var p = priceWords(x);",
+    "    return x.name + ': ' + (x.line || 'the seller has not written a line about it yet.') + (x.handover ? ' Handed over: ' + x.handover + '.' : '') + (x.availability ? ' ' + x.availability + '.' : '') + (p ? ' It stands at ' + p + (p.endsWith('.') ? '' : '.') : ' Ask at the table for its price.');",
+    "  }",
+    "  var cr = K.contactRoad || { kind: '', value: '' };",
+    "  if (has('how many', 'how much stock', 'exact number', 'exactly how many')) return 'This page does not state an exact count, and I answer only from what stands here. For a count, ' + (cr.value ? 'ask the seller by the road they left.' : 'ask the seller in person.');",
+    "  if (has('contact', 'email', 'reach', 'phone', 'get in touch', 'write to', 'message the seller')) {",
+    "    if (cr.kind === 'email' && cr.value) return 'The seller\\'s chosen road: write to ' + cr.value + '. I present exactly the road the seller put in, nothing else.';",
+    "    if (cr.kind === 'link' && cr.value) return 'The seller\\'s chosen road stands here: ' + cr.value + '. I present exactly the road the seller put in, nothing else.';",
+    "    if (cr.kind === 'none') return 'This seller takes questions in person, at the table.' + (K.findMe && K.findMe.length ? ' Where to find them, in their words: ' + K.findMe.join(' ') : '') + ' No email or link stands for them here, because they did not put one in.';",
+    "    return 'The seller has not left a contact road on this page. They are right here at the table; ask them in person.';",
+    "  }",
+    "  if (has('order', 'wrong', 'refund', 'dispute', 'never arrived', 'broken', 'complaint')) return 'I am this shop\\'s face, not the payment company, so I will answer honestly: an order that went wrong on a payment road is settled on that provider\\'s own road, where the payment stands recorded. For the shop itself: ' + (cr.value ? 'the seller\\'s road stands on this page: ' + cr.value + '.' : cr.kind === 'none' ? 'this seller takes questions in person.' : 'the seller is at the table.') + ' A complaint about this page itself can go to the house through the Report this shop thread at the foot of this page.';",
+    "  if (has('where', 'find you', 'find them', 'market', 'when are', 'days', 'located', 'directions')) return K.findMe && K.findMe.length ? ('Where to find ' + (K.shop || 'this shop') + ', in the seller\\'s own words: ' + K.findMe.join(' ')) : 'The seller has not stated where to find them beyond this page. Ask at the table, or use the contact road on this page.';",
+    "  if (has('shelf', 'shelves', 'section', 'sections', 'group')) { var sh = []; goods.forEach(function (x) { if (x.shelf && sh.indexOf(x.shelf) < 0) sh.push(x.shelf); }); return sh.length ? ('This shop stands on shelves: ' + sh.map(function (nm) { return nm + ' (' + goods.filter(function (x) { return x.shelf === nm; }).map(function (x) { return x.name; }).join(', ') + ')'; }).join('; ') + '.') : 'This shop\\'s goods stand in one row; the seller has not named shelves.'; }",
+    "  if (has('how much', 'price', 'cost', 'much is', 'much does')) { if (g) { var p2 = priceWords(g); return p2 ? (g.name + ' stands at ' + p2 + (p2.endsWith('.') ? '' : '.')) : ('Ask at the table for the price of ' + g.name + '.'); } return 'Here is the whole table: ' + goods.map(function (x) { var pp = priceWords(x); return x.name + (pp ? ', ' + pp : ''); }).join('; ') + '.'; }",
+    "  if (has('what do you sell', 'what is here', 'what have you', 'show me', 'what do you have')) return (K.shop || 'This shop') + ' sells: ' + goods.map(function (x) { return x.name; }).join('; ') + '. Ask me about any one of them.';",
+    "  if (has('do you have', 'do you sell', 'have you got')) return 'What stands on this page is: ' + goods.map(function (x) { return x.name; }).join('; ') + '. If a thing is not in that list, it does not stand here, and I will not invent it.';",
+    "  if (has('sold out', 'in stock', 'left')) { if (g) return g.availability ? (g.name + ': ' + g.availability + ', as the page shows.') : 'The page does not mark ' + g.name + ' sold out; what stands here is what the seller published.'; var marked = goods.filter(function (x) { return x.availability; }).map(function (x) { return x.name + ' (' + x.availability + ')'; }).join('; '); return 'The page marks these plainly: ' + (marked || 'nothing is marked sold out or few left') + '.'; }",
+    "  if (has('hello', 'hey', ' hi ')) return 'Hello, and welcome to ' + (K.shop || 'this shop') + '. Ask me what things cost, what is in them, or how to reach the seller.';",
+    "  if (g) return describe(g);",
+    "  return 'I answer only from this page: what ' + goods.map(function (x) { return x.name; }).join(', ') + ' cost, what is in them, and how to pay. For anything past that, ' + (cr.value ? 'reach the seller by the road they left on this page.' : 'the seller is right here at the table.');",
+    "}",
+  ].join("\n");
+}
+
+/* The knowledge the frame hands the buyer Spark: the
+   published keeping, cut to what a buyer may be told. No
+   counts, no key, nothing behind the table. */
+export function buyerKnowledge(keeping) {
+  const k = keeping || {};
+  return {
+    shop: k.display || "",
+    spark: k.sparkName || "",
+    line: k.line || "",
+    findMe: Array.isArray(k.findMe) ? k.findMe : [],
+    contactRoad: k.contactRoad || { kind: "", value: "" },
+    goods: (k.goods || []).map((g) => ({
+      name: g.name, line: g.line, price: g.price, postage: g.postage,
+      handover: g.handover, availability: g.availability, shelf: g.shelf,
+      choices: (g.choices || []).map((c) => ({ name: c.name, price: c.price })),
+    })),
+  };
+}
+
+const ORB_SVG = '<svg viewBox="0 0 72 72" width="62" height="62" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#c9a24b" stroke-width="2.4"/><circle cx="36" cy="36" r="17" fill="none" stroke="#c9a24b" stroke-width="1.6" opacity="0.75"/><circle cx="36" cy="36" r="6.5" fill="#c9a24b"/><circle cx="36" cy="13" r="2.6" fill="#c9a24b"/></svg>';
+
+/*
+ * The frame the serve road wraps around a standing page:
+ * the card's meta in the head (unless the page already
+ * carries its own), and at the foot the two trust lines,
+ * the buyer Spark's seat where it stands as the floor, and
+ * the report thread. The frame is the house's, in the
+ * house's plain dress; it never alters the seller's page
+ * itself, and it stays inside FRAME_BUDGET.
+ *
+ * The buyer Spark's seat stands from the frame ONLY where
+ * the page carries neither its own seat nor its own
+ * shopfront answering machinery: a page the app's generator
+ * made already seats its Spark (or rests it, by the seller's
+ * own choice, and a rest is never overridden), and the gate
+ * reader also honours a resting word in the fields whenever
+ * the phone sends one.
+ */
+export function frameShopPage(html, rec, slug) {
+  const page = String(html || "");
+  const k = (rec && rec.keeping) || normalizeFields(rec && rec.fields);
+  const K = buyerKnowledge(k);
+  const out = [];
+  let framed = page;
+  if (!/property=["']og:image["']/i.test(page)) {
+    const meta = '<meta property="og:title" content="' + htmlEsc(k.display || slug) + '">'
+      + '<meta property="og:description" content="' + htmlEsc(k.line || k.greeting || "A hosted shop, standing under the Codex roof.") + '">'
+      + '<meta property="og:type" content="website">'
+      + '<meta property="og:url" content="https://codexofreality.org/spatt/' + slug + '">'
+      + '<meta property="og:image" content="https://codexofreality.org/spatt/' + slug + '/card.svg">'
+      + '<meta name="twitter:card" content="summary_large_image">';
+    if (/<\/head>/i.test(framed)) framed = framed.replace(/<\/head>/i, meta + "</head>");
+    else if (/<head[^>]*>/i.test(framed)) framed = framed.replace(/<head[^>]*>/i, (m) => m + meta);
+    else framed = meta + framed;
+  }
+  const hasSeat = /id=["']wSeat["']/.test(page);
+  const hasMachinery = /sfAnswerText|id=["']sfInput["']/.test(page);
+  const floorSpark = !hasSeat && !hasMachinery && !k.sparkResting && !!k.sparkName;
+  out.push('<div id="gateFrame" style="max-width:44rem;margin:2.2rem auto 0;padding:1.1rem 1.25rem 1.4rem;border-top:1px solid #3a3222;font-family:Georgia,serif;color:#e8e2d0;background:#0d0f14">');
+  out.push('<p style="margin:.2rem 0 .45rem;line-height:1.55">' + htmlEsc(TRUST_LINE_MONEY) + "</p>");
+  out.push('<p style="margin:.2rem 0 .45rem;line-height:1.55;color:#b8ab90">' + htmlEsc(trustLineKept(k, rec && rec.publishedAt)) + "</p>");
+  if (floorSpark) {
+    out.push('<div id="gateSeat" style="display:flex;gap:.9rem;align-items:flex-start;margin:1rem 0;padding:1rem;border:1px solid #3a3222;border-radius:12px">'
+      + "<div>" + ORB_SVG + '<p style="margin:.3rem 0 0;text-align:center;color:#c9a24b;font-size:.85rem">' + htmlEsc(k.sparkName) + "</p></div>"
+      + '<div style="flex:1 1 14rem"><h3 style="margin:.1rem 0 .35rem;font-weight:400;color:#c9a24b">' + htmlEsc(k.sparkName) + ", Shop Spark of " + htmlEsc(k.display || slug) + "</h3>"
+      + '<p style="margin:.2rem 0 .6rem;line-height:1.5">Ask me what this shop has, what things cost, or how to reach the seller. I answer from this page&rsquo;s own keeping, nothing else.</p>'
+      + '<div style="display:flex;gap:.5rem"><input id="gateAskInput" type="text" placeholder="Ask about this shop" autocomplete="off" style="flex:1;background:#171410;color:#f5efe2;border:1px solid #3a3222;border-radius:8px;padding:.55rem .7rem;font:inherit">'
+      + '<button id="gateAskBtn" type="button" style="background:#c9a24b;color:#171204;border:0;border-radius:8px;padding:.55rem 1rem;font:inherit;cursor:pointer">Ask</button></div>'
+      + '<div id="gateAnswerBox" hidden style="margin-top:.7rem"><p id="gateAnswerText" style="margin:0;line-height:1.55"></p></div>'
+      + "</div></div>");
+  }
+  out.push('<details style="margin-top:1rem"><summary style="cursor:pointer;color:#c9a24b">Report this shop</summary>'
+    + '<form id="gateReportForm" style="margin-top:.6rem"><label for="gateReportText" style="display:block;margin-bottom:.4rem;line-height:1.5">' + htmlEsc(REPORT_ASK) + "</label>"
+    + '<textarea id="gateReportText" rows="3" maxlength="1000" style="width:100%;box-sizing:border-box;background:#171410;color:#f5efe2;border:1px solid #3a3222;border-radius:8px;padding:.55rem .7rem;font:inherit"></textarea>'
+    + '<button type="submit" style="margin-top:.5rem;background:#0d0f14;color:#c9a24b;border:1px solid #c9a24b;border-radius:8px;padding:.5rem 1rem;font:inherit;cursor:pointer">Send the report</button>'
+    + '<p id="gateReportNote" hidden style="margin:.6rem 0 0;line-height:1.5"></p></form></details>');
+  out.push('<p style="margin:1rem 0 0;color:#9a917c;font-size:.92rem">Standing under the Codex roof &middot; <a href="/spatt/rules.html" style="color:#c9a24b">House Rules</a> &middot; <a href="/spatt/" style="color:#c9a24b">All hosted shops</a></p>');
+  out.push("</div>");
+  out.push("<script>(function(){"
+    + "var slug=" + JSON.stringify(slug) + ";"
+    + "var form=document.getElementById('gateReportForm');"
+    + "if(form){form.addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('gateReportText').value.trim();var note=document.getElementById('gateReportNote');"
+    + "if(t.length<3){note.hidden=false;note.textContent='Say a little more, so the house can read it plainly.';return;}"
+    + "fetch('/.netlify/functions/spatt-host',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'report',slug:slug,text:t})}).then(function(r){return r.json();}).then(function(d){note.hidden=false;note.textContent=d&&d.words?d.words:'The report did not land. Try again in a moment.';if(d&&d.ok){form.reset();}}).catch(function(){note.hidden=false;note.textContent='The report did not land. Try again in a moment.';});});}"
+    + (floorSpark
+      ? "var K=" + JSON.stringify(K) + ";" + buyerAnswerSource()
+        + "var btn=document.getElementById('gateAskBtn'),inp=document.getElementById('gateAskInput');"
+        + "function ask(){var q=inp.value.trim();if(!q)return;var box=document.getElementById('gateAnswerBox');document.getElementById('gateAnswerText').textContent=gateAnswer(q,K);box.hidden=false;}"
+        + "if(btn&&inp){btn.addEventListener('click',ask);inp.addEventListener('keydown',function(e){if(e.key==='Enter')ask();});}"
+      : "")
+    + "})();</script>");
+  const foot = out.join("");
+  if (/<\/body>/i.test(framed)) framed = framed.replace(/<\/body>/i, foot + "</body>");
+  else framed = framed + foot;
+  return framed;
 }
 
 /* ---------- the log ---------- */
@@ -194,9 +599,34 @@ export async function handleSpatt(store, action, body, ctx) {
     const out = [];
     for (const s of names) {
       const rec = await store.getJSON("shop:" + s);
-      if (rec && rec.standing) out.push({ name: rec.slug, shop: rec.display || rec.slug, spark: rec.sparkName || "", line: rec.line || "" });
+      if (rec && rec.standing) out.push({ name: rec.slug, shop: rec.display || rec.slug, spark: rec.sparkName || "", line: rec.line || "", seller: rec.seller || "" });
     }
     return { status: 200, json: { ok: true, governor: GOVERNOR, rulesVersion: RULES_VERSION, shops: out } };
+  }
+
+  /*
+   * The buyer report road (v10): one plain thread on every
+   * hosted page, no account, no email, nothing shown back
+   * publicly. The report lands in the governor's log beside
+   * the holds, where Aaron's readout reads it and his
+   * unpublish hand can act on it. Fenced in the house manner:
+   * a standing shop only, a plain length, and a rate fence
+   * per shop (five reports in a rolling hour; past that the
+   * road itself says to wait).
+   */
+  if (action === "report") {
+    if (!slug) return { status: 400, json: { ok: false, code: "shape", words: "Name the shop the report is about." } };
+    const rec = await store.getJSON("shop:" + slug);
+    if (!rec || !rec.standing) return { status: 404, json: { ok: false, code: "nostand", words: "No shop stands at that address, so there is nothing to report." } };
+    const text = String(b.text || "").trim();
+    if (text.length < 3 || text.length > 1000) return { status: 400, json: { ok: false, code: "words", words: "A report is a few plain words about what is wrong: at least a short sentence, at most a page." } };
+    const nowMs = Date.parse(at) || Date.now();
+    const fence = ((await store.getJSON("reports:" + slug)) || []).filter((t) => nowMs - t < 3_600_000);
+    if (fence.length >= 5) return { status: 429, json: { ok: false, code: "often", words: "The house has this shop's reports in hand just now. Aaron reads the gate's log; give it a little time, and say it again if it still stands." } };
+    fence.push(nowMs);
+    await store.setJSON("reports:" + slug, fence.slice(-50));
+    await writeLog(logLine(at, "reported", slug, "buyer report: " + text.replace(/\s+/g, " ").slice(0, 300)));
+    return { status: 200, json: { ok: true, code: "reported", words: REPORT_THANKS } };
   }
 
   if (action === "claim" || action === "publish" || action === "status" || action === "unpublish") {
@@ -223,8 +653,8 @@ export async function handleSpatt(store, action, body, ctx) {
     }
     const rec = {
       slug, display: String(b.display || "").slice(0, 80), sparkName: String(b.sparkName || "").slice(0, 60),
-      line: String(b.line || "").slice(0, 140), keyHash, claimedAt: at,
-      standing: false, held: null, publishedAt: null,
+      line: String(b.line || "").slice(0, 140), seller: String(b.seller || "").slice(0, 80), keyHash, claimedAt: at,
+      standing: false, held: null, publishedAt: null, keeping: null, card: null,
     };
     await store.setJSON("shop:" + slug, rec);
     if (!names.includes(slug)) { names.push(slug); await store.setJSON("names", names); }
@@ -247,6 +677,7 @@ export async function handleSpatt(store, action, body, ctx) {
     if (!verdict.ok) {
       await store.setText("held:" + slug, html);
       rec.held = { at, holds: verdict.holds };
+      rec.heldFields = b.fields || null;
       rec.display = String((b.fields && b.fields.display) || rec.display || "").slice(0, 80);
       await store.setJSON("shop:" + slug, rec);
       await writeLog(logLine(at, "held", slug, verdict.holds.map((h) => h.rule + ": " + h.term + " in " + h.where).join("; ")));
@@ -256,10 +687,17 @@ export async function handleSpatt(store, action, body, ctx) {
     await store.setText("held:" + slug, "");
     rec.standing = true;
     rec.held = null;
+    rec.heldFields = null;
     rec.publishedAt = at;
     rec.display = String((b.fields && b.fields.display) || rec.display || "").slice(0, 80);
     rec.sparkName = String((b.fields && b.fields.sparkName) || rec.sparkName || "").slice(0, 60);
     rec.line = String((b.fields && b.fields.line) || rec.line || "").slice(0, 140);
+    /* v10: the published keeping stands with the record —
+       the frame, the share card, and the buyer Spark all
+       read from it, and from nothing else */
+    rec.keeping = normalizeFields(b.fields);
+    if (rec.keeping.seller) rec.seller = rec.keeping.seller;
+    rec.card = shareCardSVG(rec.keeping, slug);
     await store.setJSON("shop:" + slug, rec);
     await writeLog(logLine(at, "stood", slug, "published whole; the page screen passed"));
     return { status: 200, json: { ok: true, code: "stood", slug, words: "Your shop stands: codexofreality.org/spatt/" + slug + ". The Gate Spark read the page against the House Rules (" + RULES_VERSION + ") and it stands whole." } };
@@ -319,6 +757,12 @@ export async function handleSpatt(store, action, body, ctx) {
       rec.standing = true;
       rec.held = null;
       rec.publishedAt = at;
+      if (rec.heldFields) {
+        rec.keeping = normalizeFields(rec.heldFields);
+        if (rec.keeping.seller) rec.seller = rec.keeping.seller;
+        rec.card = shareCardSVG(rec.keeping, slug);
+        rec.heldFields = null;
+      }
       await store.setJSON("shop:" + slug, rec);
       await writeLog(logLine(at, "released", slug, "Aaron's word overrode the hold (" + rules + ")"));
       return { status: 200, json: { ok: true, words: slug + " stands, by Aaron's word. The hold (" + rules + ") is released and the release stands in the log." } };
@@ -328,7 +772,12 @@ export async function handleSpatt(store, action, body, ctx) {
   return { status: 400, json: { ok: false, code: "action", words: "That is not a road the gate keeps." } };
 }
 
-/* The serve road: the stored page, or a plain not-found. */
+/* The serve road: the stored page, framed by the house
+   (the trust lines, the report thread, the card's meta, and
+   the buyer Spark's floor where it stands), or a plain
+   not-found. A record from before the keeping was kept
+   (a v9 publish) is framed from the record's own name,
+   Spark, and line, which the gate has always held. */
 export async function serveShop(store, slugRaw) {
   const slug = cleanSlug(slugRaw || "");
   if (!slug) return { status: 404, html: null };
@@ -336,7 +785,30 @@ export async function serveShop(store, slugRaw) {
   if (!rec || !rec.standing) return { status: 404, html: null };
   const html = await store.getText("page:" + slug);
   if (!html) return { status: 404, html: null };
-  return { status: 200, html };
+  const keeping = rec.keeping || {
+    display: rec.display || "", sparkName: rec.sparkName || "", line: rec.line || "",
+    greeting: "", seller: rec.seller || "", wardrobe: "", accent: "", colorway: "", dress: "",
+    findMe: [], contactRoad: { kind: "", value: "" }, sparkResting: false, shelves: [], goods: [],
+  };
+  return { status: 200, html: frameShopPage(html, { keeping, publishedAt: rec.publishedAt }, slug) };
+}
+
+/* The card road: the shop's share card, drawn at publish
+   and kept with the record; a record whose card was never
+   drawn (it stood before cards) has one drawn from its
+   keeping on the way out. */
+export async function serveCard(store, slugRaw) {
+  const slug = cleanSlug(slugRaw || "");
+  if (!slug) return { status: 404, svg: null };
+  const rec = await store.getJSON("shop:" + slug);
+  if (!rec || !rec.standing) return { status: 404, svg: null };
+  if (rec.card) return { status: 200, svg: rec.card };
+  const keeping = rec.keeping || {
+    display: rec.display || "", sparkName: rec.sparkName || "", line: rec.line || "",
+    greeting: "", seller: rec.seller || "", wardrobe: "", accent: "", colorway: "", dress: "",
+    findMe: [], contactRoad: { kind: "", value: "" }, sparkResting: false, shelves: [], goods: [],
+  };
+  return { status: 200, svg: shareCardSVG(keeping, slug) };
 }
 
 export const NOT_FOUND_HTML = [
