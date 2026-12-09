@@ -21,7 +21,10 @@
  *            delivery, Nov 30, 2026), or {email,
  *            subject, text, unsubscribeLink, purpose}
  *            for the Sunday Letter itself (the letter's
- *            own scheduled send, Dec 1, 2026):
+ *            own scheduled send, Dec 1, 2026), or
+ *            {email, shop, text, purpose} for a SPATT
+ *            shop suggestion (the hosted-shop gate's
+ *            keeper-approved sending, Dec 8, 2026):
  *            validated against the fences in
  *            lib/accounts-mailer-core.mjs (named purposes
  *            only, the link fenced to the site's own
@@ -48,11 +51,13 @@ import {
   CALENDAR_PURPOSE,
   MAILER_SECRET_HEADER,
   RESET_PURPOSE,
+  SUGGESTION_PURPOSE,
   SUNDAY_PURPOSE,
   SUNDAY_SEND_PURPOSE,
   composeCalendarMessage,
   composeResetMessage,
   composeSigninMessage,
+  composeSuggestionMessage,
   composeSundayLetterMessage,
   composeSundaySendMessage,
   deliverMail,
@@ -91,8 +96,8 @@ export default async function handler(request) {
       transport: configured ? transport.kind : "unconfigured",
       note: "This endpoint carries the door's named-purpose mail — "
         + "sign-in links, password reset codes, the Pattern "
-        + "Calendar's download links, and the Sunday Letter — "
-        + "and nothing else.",
+        + "Calendar's download links, the Sunday Letter, and "
+        + "SPATT shop suggestions — and nothing else.",
     });
   }
   if (request.method !== "POST") return json(405, { ok: false, reason: "method" });
@@ -121,7 +126,9 @@ export default async function handler(request) {
         ? composeSundaySendMessage
         : delivery.purpose === SUNDAY_PURPOSE
           ? composeSundayLetterMessage
-          : composeSigninMessage;
+          : delivery.purpose === SUGGESTION_PURPOSE
+            ? composeSuggestionMessage
+            : composeSigninMessage;
   const message = compose(delivery, {
     from: transport.from || "the Codex door (test double)",
   });

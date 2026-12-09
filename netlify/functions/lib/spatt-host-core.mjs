@@ -19,13 +19,21 @@
  *   reports:<slug>  buyer reports' timestamps, the report
  *                road's rate fence (the reports themselves
  *                stand in the governor's log)
+ *   suggestions:<slug>  the shop's sent suggestions:
+ *                [{at, to, text}] — the suggestion road's
+ *                duplicate fence and day fence read it; the
+ *                governor's log carries the same sending in
+ *                words
  *   log          the governor's log, in order, capped
  *   founding     the founding list: [{name} or {fingerprint}]
  *
  * The gate's decisions: a name screen at claiming, a page
- * screen at every publish, the founding gate at publish, and
- * Aaron's hand over all of it (unpublish, and release of a
- * hold). Every decision is written to the log with its rule.
+ * screen at every publish, and Aaron's hand over all of it
+ * (unpublish, and release of a hold). Publishing itself
+ * rests on the publish key and the page screen alone —
+ * whoever has the app paid for it (Aaron's ruling,
+ * Dec 8, 2026), so no founding staging holds a publish.
+ * Every decision is written to the log with its rule.
  */
 
 import { createHash } from "node:crypto";
@@ -295,6 +303,11 @@ export function screenPage(fields) {
 
 /* ---------- the founding list ---------- */
 
+/* foundingAdmits stands for the record and for any road
+ * that still asks it; the publish road no longer does
+ * (Aaron's ruling, Dec 8, 2026 — whoever has the app paid
+ * for it). foundingNames still serves the name screen at
+ * claiming, where Aaron's word excepts a name. */
 export function foundingAdmits(list, { slug, keyHash }) {
   if (!Array.isArray(list)) return false;
   return list.some((e) =>
@@ -574,7 +587,10 @@ export function logLine(at, kind, slug, detail) {
 /* ---------- the handler ---------- */
 
 /*
- * One handler for every road. ctx: { houseKeyOk, at }.
+ * One handler for every road. ctx: { houseKeyOk, at,
+ * deliverSuggestion } — the last only for the suggestion
+ * road, injected by the function (the core holds no mail
+ * transport of its own).
  * Returns { status, json }. The function wraps it with the
  * Blobs store; tests and the proof server wrap it with the
  * double. Nothing here ever sees a raw key except long enough
@@ -629,7 +645,7 @@ export async function handleSpatt(store, action, body, ctx) {
     return { status: 200, json: { ok: true, code: "reported", words: REPORT_THANKS } };
   }
 
-  if (action === "claim" || action === "publish" || action === "status" || action === "unpublish") {
+  if (action === "claim" || action === "publish" || action === "status" || action === "unpublish" || action === "suggest") {
     if (!keyHash) return { status: 401, json: { ok: false, code: "no-key", words: "This road needs the shop's publish key. It was born with your shop and stands in your shop record in the app." } };
     if (!slug) return { status: 400, json: { ok: false, code: "shape", words: screenName({ slug: String(b.slug || b.name || "") }).words } };
   }
@@ -666,11 +682,15 @@ export async function handleSpatt(store, action, body, ctx) {
     const rec = await store.getJSON("shop:" + slug);
     if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet. Claim the name first, in My online shop, and the gate will walk with you from there." } };
     if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name. Nothing was published." } };
-    const founding = await readFounding();
-    if (!foundingAdmits(founding, { slug, keyHash })) {
-      await writeLog(logLine(at, "publish-waiting", slug, "founding circle first"));
-      return { status: 200, json: { ok: false, code: "founding", words: "The hosted road is walking with the founding circle first: shops Aaron has named stand now, and the road opens wider when he says so. Your page is ready to send, and your own file road works today: the page your app makes stands anywhere you place it, under your own name. Nothing here is a judgment on your shop." } };
-    }
+    /* Whoever has the app paid for it (Aaron's ruling,
+       Dec 8, 2026): holding the app IS the standing, so no
+       founding staging stands in this road. The publish
+       decision rests on exactly two things — the shop's own
+       publish key, checked above, and the House Rules
+       verdict on the page, screened below. The founding
+       list keeps its other roads (the name screen's
+       exceptions at claiming, Aaron's hand over the list);
+       it is simply not read here. */
     const html = String(b.html || "");
     if (!html || html.length > PAGE_CAP) return { status: 400, json: { ok: false, code: "page", words: "The page did not arrive whole. Nothing was published; send it again." } };
     const verdict = screenPage(b.fields);
@@ -719,6 +739,49 @@ export async function handleSpatt(store, action, body, ctx) {
     await store.setText("page:" + slug, "");
     await writeLog(logLine(at, "unpublished", slug, "by the seller"));
     return { status: 200, json: { ok: true, code: "unpublished", words: "Your shop no longer stands at codexofreality.org/spatt/" + slug + ". The name stays yours; publish again whenever you are ready." } };
+  }
+
+  /*
+   * The suggestion road (v10.3, Dec 8, 2026): the shop's
+   * Spark composed an improvement suggestion from the
+   * shop's own record, the keeper read it in the app and
+   * pressed send — this action is that sending, and it is
+   * the only mail the gate ever sends. The destination is
+   * read ONLY from the gate's own keeping of the shop's
+   * record (the contact road the shop published); no field
+   * of the request can name one. The fences: the shop's
+   * own publish key, words of a plain length, the same
+   * words never twice, five sendings in a day at the most
+   * — and every sending, and every failure of the mail
+   * road, written to the governor's log. Delivery itself
+   * is injected (ctx.deliverSuggestion), riding the
+   * standing mailer road; the gate holds no transport.
+   */
+  if (action === "suggest") {
+    const rec = await store.getJSON("shop:" + slug);
+    if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet. Claim the name first, in My online shop." } };
+    if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name. Nothing was sent." } };
+    const text = String(b.text || "").trim();
+    if (text.length < 10 || text.length > 1200) return { status: 400, json: { ok: false, code: "words", words: "A suggestion is a few plain words: at least a short sentence, at most a page (1,200 characters)." } };
+    const road = (rec.keeping && rec.keeping.contactRoad) || { kind: "", value: "" };
+    const email = road.kind === "email" ? String(road.value || "").trim() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { status: 200, json: { ok: false, code: "no-email", words: "No email stands in your shop's keeping at the gate, so there is nowhere true for a suggestion to go. The suggestion travels to the email standing as your shop's contact road; set one in the app and publish, and this road opens." } };
+    const sent = (await store.getJSON("suggestions:" + slug)) || [];
+    const flat = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    if (sent.some((e) => e && flat(e.text) === flat(text))) return { status: 200, json: { ok: false, code: "already-sent", to: email, words: "That suggestion already travelled to " + email + ", and the gate keeps what it has sent: the same words never go twice." } };
+    const nowMs = Date.parse(at) || Date.now();
+    const recent = sent.filter((e) => e && nowMs - (Date.parse(e.at) || 0) < 86_400_000);
+    if (recent.length >= 5) return { status: 429, json: { ok: false, code: "often", words: "Five suggestions have travelled to your shop's email in the last day, and a suggestion is an occasion, not a drip. The next one can go tomorrow." } };
+    const deliver = ctx && typeof ctx.deliverSuggestion === "function" ? ctx.deliverSuggestion : null;
+    const delivery = deliver ? await deliver({ email, shop: rec.display || (rec.keeping && rec.keeping.display) || slug, text }) : { ok: false, reason: "no-mailer" };
+    if (!delivery || !delivery.ok) {
+      await writeLog(logLine(at, "suggest-failed", slug, "the mail road refused: " + ((delivery && delivery.reason) || "no-mailer")));
+      return { status: 503, json: { ok: false, code: "mailer", words: "The suggestion did not travel: the house's mail road is not standing just now. Nothing was sent, and your suggestion stands in the app to try again." } };
+    }
+    sent.push({ at, to: email, text });
+    await store.setJSON("suggestions:" + slug, sent.slice(-50));
+    await writeLog(logLine(at, "suggested", slug, "suggestion to " + email + ": " + flat(text).slice(0, 300)));
+    return { status: 200, json: { ok: true, code: "suggested", to: email, words: "Your suggestion is on its way to " + email + ", your shop's email. It stands in the gate's log: what was suggested, when, and where it went." } };
   }
 
   /* Aaron's hand, behind the house key. */

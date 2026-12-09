@@ -9,8 +9,11 @@
  *    the rules) and pages (the House Rules data) at the gate;
  *  - a tripped rule HELDS the page, with the rule named and
  *    the own-ground freedom spoken; a fix and republish stands;
- *  - the founding circle walks first: no founding entry, no
- *    publish, with the governor's plain answer;
+ *  - whoever has the app paid for it (Aaron's ruling,
+ *    Dec 8, 2026): holding the app IS the standing, so no
+ *    founding staging holds a publish — the publish decision
+ *    is the shop's own key and the House Rules verdict on
+ *    the page, and nothing else;
  *  - Aaron's hand: the log in order behind the house key, an
  *    unpublish at once, and his word releasing a hold;
  *  - the directory carries name, Spark, and one line only:
@@ -106,19 +109,25 @@ test("Aaron's founding word excepts a name from the reserved refusal", async () 
   assert.equal(r.json.ok, true, r.json.words);
 });
 
-test("the founding gate: a non-founding publish gets the governor's plain answer", async () => {
+test("whoever has the app paid for it: a key-holding shop publishes with no founding state anywhere", async () => {
+  /* Aaron's ruling (Dec 8, 2026) re-pins the old founding
+     gate test: the founding hold on publishing is gone.
+     This store holds NO founding list at all — no entry,
+     no circle state — and the publish still stands, on
+     the key and the clean rules verdict alone. */
   const store = createSpattDouble();
   await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", key: KEY }, CTX);
+  assert.equal(await store.getJSON("founding"), null, "no founding state stands in this store");
   const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
-  assert.equal(r.json.ok, false);
-  assert.equal(r.json.code, "founding");
-  assert.match(r.json.words, /founding circle first/);
-  assert.match(r.json.words, /your own file road works today/);
+  assert.equal(r.json.ok, true, r.json.words);
+  assert.equal(r.json.code, "stood");
   const served = await core.serveShop(store, "martas-pottery");
-  assert.equal(served.status, 404);
+  assert.equal(served.status, 200);
+  const log = await store.getJSON("log");
+  assert.ok(!log.some((e) => e.kind === "publish-waiting"), "no founding hold stands in the log");
 });
 
-test("a clean founding publish stands and reads back at its address", async () => {
+test("a clean publish stands and reads back at its address", async () => {
   const store = await claimedStore();
   const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
   assert.equal(r.json.ok, true, r.json.words);
@@ -135,7 +144,12 @@ test("a clean founding publish stands and reads back at its address", async () =
 });
 
 test("a prohibited good is held with the rule named; a fix and republish stands", async () => {
-  const store = await claimedStore();
+  /* On a bare store, under the Dec 8, 2026 ruling: the
+     House Rules verdict is the publish road's only screen
+     besides the key, and it still holds. */
+  const store = createSpattDouble();
+  const claim = await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", sparkName: "Fael", line: "Clay goods.", key: KEY }, CTX);
+  assert.equal(claim.json.ok, true, claim.json.words);
   const bad = { ...CLEAN, goods: [{ name: "Marijuana Gummies", line: "A sweet bite.", caption: "" }] };
   const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: "<html>bad</html>", fields: bad, key: KEY }, CTX);
   assert.equal(r.json.ok, false);
@@ -233,12 +247,21 @@ test("the seller's own unpublish, and a wrong key refused", async () => {
   assert.equal((await core.serveShop(store, "martas-pottery")).status, 404);
 });
 
-test("the founding list also admits by key fingerprint", async () => {
+test("the founding list keeps its own roads, and publish no longer reads it", async () => {
+  /* Re-pinned under the Dec 8, 2026 ruling: this test once
+     proved the list admitted a publish by fingerprint. The
+     list road itself still stands (Aaron's hand adds, the
+     readout lists) — but a shop the list does NOT name now
+     publishes just the same, because publish never reads
+     the list. */
   const store = createSpattDouble();
   await core.handleSpatt(store, "founding-add", { fingerprint: core.fingerprintOf(KEY) }, CTX);
-  await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", key: KEY }, CTX);
-  const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
+  const list = await core.handleSpatt(store, "founding-list", {}, CTX);
+  assert.equal(list.json.founding.length, 1);
+  await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", key: KEY2 }, CTX);
+  const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY2 }, CTX);
   assert.equal(r.json.ok, true, r.json.words);
+  assert.equal(r.json.code, "stood");
 });
 
 test("the site pages stand: directory, rules confirmed, keeper readout", () => {
