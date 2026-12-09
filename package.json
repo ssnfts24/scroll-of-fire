@@ -27,6 +27,7 @@
     "r2:inventory:check": "node scripts/build-r2-inventory.mjs --check",
     "r2:inventory:check:branch": "node scripts/build-r2-inventory.mjs --check=branch",
     "site:seal": "npm run release:state && npm run site:catalog && npm run search:index && python3 scripts/r2-extract-documents.py && npm run r2:inventory",
+    "land:one-push": "node scripts/land-one-push.mjs",
     "validate": "npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit",
     "validate:landing": "npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit",
     "spark:knowledge": "node scripts/build-spark-knowledge.mjs",
