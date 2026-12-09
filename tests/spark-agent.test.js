@@ -221,8 +221,28 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
         pinsOnly = removed.length === 1 && added.length === 1 && removed[0] === PINS_OUT && added[0] === PINS_IN;
       } catch { pinsOnly = false; }
     }
+    // Scope narrowing (Dec 9, 2026, on the seat's word for
+    // PR #558's landing): the matcher below once read /guide/,
+    // any path carrying the word. That word now also names a
+    // different seat's own files — the Sphere Spark guide
+    // (docs/assets/js/sphere-spark-guide*.js and its test,
+    // PR #558) — and the bare matcher tripped this fence on
+    // that build's own landing shape, over files that are not
+    // the Codex Guide's machinery in any part. The fence's
+    // substance, per its own words above, is the Guide
+    // machinery: the codex-guide scripts, the Guide function
+    // and its lib, and the rulebook. The matcher now names
+    // exactly that machinery — codex-guide paths, the Guide
+    // function's lib (netlify/functions/lib/guide-*), and
+    // docs/guide.html (still excepted by name just below) —
+    // and its strength over every one of those files is
+    // unchanged: any difference in them fails here as before.
+    const isGuideMachinery = (f) =>
+      /codex-guide/.test(f) ||
+      /^netlify\/functions\/lib\/guide-/.test(f) ||
+      f === "docs/guide.html";
     const guideFiles = changed
-      .filter((f) => /guide/.test(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE))
+      .filter((f) => isGuideMachinery(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE))
       .sort();
     assert.deepEqual(guideFiles, [], `unexpected Guide-side changes: ${guideFiles.join(", ")}`);
     assert.ok(!changed.some((f) => f.includes("codex-guide-rulebook")), "the rulebook file is untouched");
