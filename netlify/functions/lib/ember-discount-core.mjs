@@ -2,9 +2,12 @@
  * The Ember discount road (Dec 5, 2026) — the law.
  *
  * Aaron's ruling the same day: Embers are discount
- * credit — 10 Embers = $1, capped at half an item's
- * price, spent through the #E: ledger, earned never
- * bought. The game's economy build named the seam
+ * credit — 10 Embers = $1, spent through the #E:
+ * ledger, earned never bought. The cap on a made
+ * thing is Aaron's phone ruling of Dec 8, 2026 (the
+ * Ember remodel): $5 off at most, never the half
+ * price the Dec 5 cap allowed — the $14-off-a-shirt
+ * line he struck. The game's economy build named the seam
  * honestly (buying runs through the C.O.R. Account
  * shop; no checkout was faked), and Aaron then tested
  * the shop and found no discount standing. This module
@@ -98,15 +101,27 @@ export const EMBER_CATALOGUE = Object.freeze({
 
 export const EMBER_CENTS_PER_EMBER = 10; /* 10 Embers = $1 */
 
+/* The most Ember ever takes off a made thing: $5.00
+ * (Aaron's phone ruling, Dec 8, 2026 — the Ember
+ * remodel). The parity stands (10 Embers = $1); the
+ * Dec 5 half-price cap is superseded — it was the
+ * arithmetic that offered $14 off a $28 shirt. */
+export const EMBER_PHYSICAL_CAP_CENTS = 500;
+
 /* The discount a purse carries against a price: the
- * purse's whole dollar value, capped at half the
- * price, in whole Embers. Pure; the one arithmetic
- * every surface quotes. */
+ * purse's whole dollar value at parity, capped at
+ * half the price AND at the $5 physical cap, in whole
+ * Embers. Pure; the one arithmetic every surface
+ * quotes. On every good the Fourthwall shelf carries
+ * (the cheapest is $18), the $5 cap is the one that
+ * binds: 50 Embers, $5 off, the rest due. */
 export function emberQuote(balance, priceCents) {
   const bal = Math.floor(Number(balance) || 0);
   const price = Math.floor(Number(priceCents) || 0);
   if (bal <= 0 || price <= 0) return { embers: 0, discountCents: 0, dueCents: price };
-  const capEmbers = Math.floor(price / 2 / EMBER_CENTS_PER_EMBER);
+  const capEmbers = Math.min(
+    Math.floor(price / 2 / EMBER_CENTS_PER_EMBER),
+    Math.floor(EMBER_PHYSICAL_CAP_CENTS / EMBER_CENTS_PER_EMBER));
   const embers = Math.min(bal, capEmbers);
   const discountCents = embers * EMBER_CENTS_PER_EMBER;
   return { embers, discountCents, dueCents: price - discountCents };

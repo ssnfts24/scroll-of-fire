@@ -40,6 +40,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "downloads.html",
      "title": "Downloads & Integrity",
      "area": "archive"
@@ -61,7 +66,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 6
+   "inTotal": 7
   },
   "404.html": {
    "title": "404 · Broken Gate",
@@ -118,8 +123,8 @@
     },
     {
      "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
+     "title": "Start Here · Redirect",
+     "area": "codex"
     },
     {
      "path": "moons.html",
@@ -164,13 +169,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
     }
    ],
    "outTotal": 12,
-   "inTotal": 2
+   "inTotal": 3
   },
   "about-aaron.html": {
    "title": "Aaron Paul Laird | Author, Craftsman and Systems Builder",
@@ -254,13 +264,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
     }
    ],
    "outTotal": 15,
-   "inTotal": 2
+   "inTotal": 3
   },
   "account.html": {
    "title": "Your Account",
@@ -307,9 +322,15 @@
      "area": "living-time"
     }
    ],
-   "in": [],
+   "in": [
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
    "outTotal": 1,
-   "inTotal": 0
+   "inTotal": 1
   },
   "aiyanas-world.html": {
    "title": "Aiyana's World · Codex of Reality",
@@ -343,6 +364,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
@@ -359,7 +385,7 @@
     }
    ],
    "outTotal": 3,
-   "inTotal": 5
+   "inTotal": 6
   },
   "alignment-ledger.html": {
    "title": "Alignment Ledger · The 13 Moons Remnant Living Time Observatory",
@@ -378,6 +404,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "equinox-passage.html",
      "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
@@ -389,7 +420,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 3
+   "inTotal": 4
   },
   "app.html": {
    "title": "Downloads · the App and the Game · Codex of Reality",
@@ -473,9 +504,15 @@
      "area": "artifacts"
     }
    ],
-   "in": [],
+   "in": [
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
    "outTotal": 1,
-   "inTotal": 0
+   "inTotal": 1
   },
   "card-album.html": {
    "title": "The Card Album · Codex of Reality",
@@ -488,13 +525,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
     }
    ],
    "outTotal": 0,
-   "inTotal": 2
+   "inTotal": 3
   },
   "circle.html": {
    "title": "Circle Sync",
@@ -538,6 +580,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -554,7 +601,7 @@
     }
    ],
    "outTotal": 6,
-   "inTotal": 4
+   "inTotal": 5
   },
   "claims-atlas.html": {
    "title": "Documentation Hub",
@@ -603,6 +650,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "timeline.html",
      "title": "Historical Timeline",
      "area": "evidence"
@@ -629,7 +681,7 @@
     }
    ],
    "outTotal": 7,
-   "inTotal": 6
+   "inTotal": 7
   },
   "codex-atlas.html": {
    "title": "Codex Atlas",
@@ -708,6 +760,11 @@
    ],
    "in": [
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
@@ -738,8 +795,8 @@
      "area": "archive"
     }
    ],
-   "outTotal": 82,
-   "inTotal": 6
+   "outTotal": 80,
+   "inTotal": 7
   },
   "codex-guide.html": {
    "title": "The Guide · Ask the Record",
@@ -768,13 +825,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "search.html",
      "title": "Search",
      "area": "archive"
     }
    ],
    "outTotal": 3,
-   "inTotal": 2
+   "inTotal": 3
   },
   "codex-white-paper.html": {
    "title": "The Codex of Reality and the Living Sphere · A White Paper",
@@ -813,6 +875,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "downloads.html",
      "title": "Downloads & Integrity",
      "area": "archive"
@@ -834,7 +901,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 6
+   "inTotal": 7
   },
   "common-hearth.html": {
    "title": "The Common Hearth · Codex of Reality",
@@ -861,10 +928,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     }
    ],
    "outTotal": 3,
-   "inTotal": 1
+   "inTotal": 2
   },
   "companions.html": {
    "title": "Companions",
@@ -906,6 +978,11 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     },
     {
      "path": "app.html",
@@ -959,7 +1036,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 12
+   "inTotal": 13
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -1008,6 +1085,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "caravan.html",
      "title": "Covenant Caravan · Redirect",
      "area": "codex"
@@ -1016,11 +1098,6 @@
      "path": "teach.html",
      "title": "Manifest · Remnant Visual Exercise",
      "area": "systems"
-    },
-    {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
     },
     {
      "path": "theory.html",
@@ -1098,6 +1175,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "app.html",
      "title": "Downloads · the App and the Game · Codex of Reality",
      "area": "systems"
@@ -1106,11 +1188,6 @@
      "path": "install.html",
      "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
     }
    ],
    "outTotal": 10,
@@ -1143,6 +1220,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -1159,7 +1241,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 5
+   "inTotal": 6
   },
   "equinox-passage.html": {
    "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
@@ -1188,6 +1270,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
@@ -1204,7 +1291,7 @@
     }
    ],
    "outTotal": 3,
-   "inTotal": 4
+   "inTotal": 5
   },
   "ethics.html": {
    "title": "Ethics & Coherence Law",
@@ -1236,6 +1323,11 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     },
     {
      "path": "theory/ethics.html",
@@ -1271,11 +1363,6 @@
      "path": "theory.html",
      "title": "Theory Hub · Codex of Reality",
      "area": "evidence"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
     }
    ],
    "outTotal": 3,
@@ -1363,13 +1450,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
    "outTotal": 21,
-   "inTotal": 2
+   "inTotal": 3
   },
   "garden.html": {
    "title": "The Pattern Garden · the Garden · Remnant Lab",
@@ -1408,6 +1500,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -1424,7 +1521,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 5
+   "inTotal": 6
   },
   "genesis-5-timeline.html": {
    "title": "Walking the Long Line · Genesis 5",
@@ -1468,13 +1565,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "scripture/index.html",
      "title": "Genesis & Exodus Scripture",
      "area": "scroll-scripture"
     }
    ],
    "outTotal": 6,
-   "inTotal": 2
+   "inTotal": 3
   },
   "genesis-oracle.html": {
    "title": "The Genesis Oracle · Seal of Becoming",
@@ -1508,6 +1610,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
@@ -1521,11 +1628,6 @@
      "path": "teach.html",
      "title": "Manifest · Remnant Visual Exercise",
      "area": "systems"
-    },
-    {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
     },
     {
      "path": "moons.html",
@@ -1592,8 +1694,8 @@
     },
     {
      "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
+     "title": "Start Here · Redirect",
+     "area": "codex"
     },
     {
      "path": "invoke.html",
@@ -1623,6 +1725,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "scroll/lexicon.html",
      "title": "Hebrew lexicon",
      "area": "scroll-scripture"
@@ -1646,11 +1753,6 @@
      "path": "glyphs.html",
      "title": "Voice-Glyph Synth",
      "area": "systems"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
     }
    ],
    "outTotal": 34,
@@ -1673,6 +1775,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
@@ -1684,7 +1791,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 3
+   "inTotal": 4
   },
   "guide.html": {
    "title": "Practice Playbook — Practice That Sticks",
@@ -1703,6 +1810,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
@@ -1719,7 +1831,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 4
+   "inTotal": 5
   },
   "hadley/index.html": {
    "title": "Happy Birthday, Hadley! · Codex of Reality",
@@ -1751,6 +1863,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
@@ -1772,7 +1889,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 5
+   "inTotal": 6
   },
   "hub.html": {
    "title": "Systems Hub",
@@ -1886,11 +2003,6 @@
      "area": "archive"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
@@ -1909,15 +2021,10 @@
      "path": "theory.html",
      "title": "Theory Hub · Codex of Reality",
      "area": "evidence"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
     }
    ],
    "outTotal": 13,
-   "inTotal": 14
+   "inTotal": 12
   },
   "index.html": {
    "title": "Codex of Reality",
@@ -1934,24 +2041,9 @@
      "area": "living-time"
     },
     {
-     "path": "shop.html",
-     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
-     "area": "artifacts"
-    },
-    {
-     "path": "app.html",
-     "title": "Downloads · the App and the Game · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
+     "path": "companions.html",
+     "title": "Companions",
      "area": "living-time"
-    },
-    {
-     "path": "map.html",
-     "title": "The Traveller's Map · Codex of Reality",
-     "area": "systems"
     },
     {
      "path": "ledger.html",
@@ -1959,13 +2051,23 @@
      "area": "living-time"
     },
     {
-     "path": "read-your-own-day.html",
-     "title": "Read Your Own Day · the Spark teaches you your day",
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "path": "covenant-caravan.html",
+     "title": "The Covenant Caravan",
+     "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
+     "path": "systems/frequencies.html",
+     "title": "Frequency Governance",
      "area": "systems"
     },
     {
@@ -1974,9 +2076,29 @@
      "area": "artifacts"
     },
     {
-     "path": "account.html",
-     "title": "Your Account",
-     "area": "codex"
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "read-your-own-day.html",
+     "title": "Read Your Own Day · the Spark teaches you your day",
+     "area": "living-time"
+    },
+    {
+     "path": "practices.html",
+     "title": "Practices · the Exercises Wing · Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "one-word.html",
+     "title": "One Word a Day · a Hebrew word for your Pattern Day",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "garden.html",
+     "title": "The Pattern Garden · the Garden · Remnant Lab",
+     "area": "systems"
     }
    ],
    "in": [
@@ -2006,6 +2128,11 @@
      "area": "artifacts"
     },
     {
+     "path": "start.html",
+     "title": "Start Here · Redirect",
+     "area": "codex"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
@@ -2021,8 +2148,8 @@
      "area": "codex"
     }
    ],
-   "outTotal": 11,
-   "inTotal": 8
+   "outTotal": 61,
+   "inTotal": 9
   },
   "install.html": {
    "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
@@ -2046,6 +2173,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "app.html",
      "title": "Downloads · the App and the Game · Codex of Reality",
      "area": "systems"
@@ -2057,7 +2189,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 3
+   "inTotal": 4
   },
   "invoke.html": {
    "title": "Invocation Lab",
@@ -2076,6 +2208,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
@@ -2087,7 +2224,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 3
+   "inTotal": 4
   },
   "lab.html": {
    "title": "Remnant Lab",
@@ -2161,6 +2298,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
@@ -2182,31 +2324,16 @@
     }
    ],
    "outTotal": 12,
-   "inTotal": 5
+   "inTotal": 6
   },
   "ledger.html": {
    "title": "Witness Ledger",
    "area": "living-time",
    "out": [
     {
-     "path": "hub.html",
-     "title": "Systems Hub",
-     "area": "systems"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
-    },
-    {
-     "path": "glossary.html",
-     "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
-     "area": "scroll-scripture"
-    },
-    {
-     "path": "ethics.html",
-     "title": "Ethics & Coherence Law",
-     "area": "evidence"
     }
    ],
    "in": [
@@ -2276,48 +2403,13 @@
      "area": "systems"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
+     "path": "hub.html",
+     "title": "Systems Hub",
+     "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 23
-  },
-  "living-horizon.html": {
-   "title": "The Living Horizon — the Full Vision · Codex of Reality",
-   "area": "evidence",
-   "out": [
-    {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
-    },
-    {
-     "path": "theory.html",
-     "title": "Theory Hub · Codex of Reality",
-     "area": "evidence"
-    },
-    {
-     "path": "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-     "title": "Remnant Whitepaper · Redirect",
-     "area": "codex"
-    }
-   ],
-   "in": [
-    {
-     "path": "codex-atlas.html",
-     "title": "Codex Atlas",
-     "area": "archive"
-    }
-   ],
-   "outTotal": 4,
-   "inTotal": 1
+   "outTotal": 1,
+   "inTotal": 20
   },
   "living-time-sphere.html": {
    "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
@@ -2416,13 +2508,13 @@
      "area": "living-time"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
    "outTotal": 5,
-   "inTotal": 23
+   "inTotal": 22
   },
   "map.html": {
    "title": "The Traveller's Map · Codex of Reality",
@@ -2496,6 +2588,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "codex-white-paper.html",
      "title": "The Codex of Reality and the Living Sphere · A White Paper",
      "area": "living-time"
@@ -2507,7 +2604,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 3
+   "inTotal": 4
   },
   "micro.html": {
    "title": "⏳ 90-Second Micro-Run",
@@ -2526,6 +2623,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "practices.html",
      "title": "Practices · the Exercises Wing · Remnant Lab",
      "area": "systems"
@@ -2537,22 +2639,12 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 3
+   "inTotal": 4
   },
   "moons.html": {
    "title": "The 13 Moons · The Pattern Calendar",
    "area": "living-time",
    "out": [
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
-    },
-    {
-     "path": "systems/frequencies.html",
-     "title": "Frequency Governance",
-     "area": "systems"
-    },
     {
      "path": "living-time-sphere.html",
      "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
@@ -2611,6 +2703,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
@@ -2644,14 +2741,9 @@
      "path": "pattern-breaker.html",
      "title": "Pattern Breaker · the Daily Puzzle",
      "area": "living-time"
-    },
-    {
-     "path": "read-your-own-day.html",
-     "title": "Read Your Own Day · the Spark teaches you your day",
-     "area": "living-time"
     }
    ],
-   "outTotal": 7,
+   "outTotal": 5,
    "inTotal": 20
   },
   "offline.html": {
@@ -2695,13 +2787,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
     }
    ],
    "outTotal": 3,
-   "inTotal": 2
+   "inTotal": 3
   },
   "pattern-breaker.html": {
    "title": "Pattern Breaker · the Daily Puzzle",
@@ -2835,6 +2932,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -2861,15 +2963,27 @@
     }
    ],
    "outTotal": 10,
-   "inTotal": 7
+   "inTotal": 8
   },
   "privacy-policy.html": {
-   "title": "Privacy Policy · Spark. Living Day",
+   "title": "Privacy Policy · Codex of Reality",
    "area": "codex",
-   "out": [],
-   "in": [],
-   "outTotal": 0,
-   "inTotal": 0
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
+   "outTotal": 1,
+   "inTotal": 1
   },
   "provenance.html": {
    "title": "Where Every Number Comes From",
@@ -2893,6 +3007,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "methods.html",
      "title": "How the Sphere Knows · Methods",
      "area": "evidence"
@@ -2909,7 +3028,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 4
+   "inTotal": 5
   },
   "read-your-own-day.html": {
    "title": "Read Your Own Day · the Spark teaches you your day",
@@ -2958,18 +3077,13 @@
      "area": "living-time"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
      "path": "moons.html",
      "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
    "outTotal": 5,
-   "inTotal": 5
+   "inTotal": 4
   },
   "scripture/about.html": {
    "title": "Sources, licences and limits · Scripture",
@@ -17423,14 +17537,14 @@
      "area": "artifacts"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "13-moon-whitepaper.html",
      "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
-    },
-    {
-     "path": "living-horizon.html",
-     "title": "The Living Horizon — the Full Vision · Codex of Reality",
-     "area": "evidence"
     },
     {
      "path": "theory.html",
@@ -17600,6 +17714,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
@@ -17616,7 +17735,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 4
+   "inTotal": 5
   },
   "scroll/index.html": {
    "title": "Scroll of Fire · Unsealed Library",
@@ -17740,6 +17859,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "glossary.html",
      "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
      "area": "scroll-scripture"
@@ -17766,7 +17890,7 @@
     }
    ],
    "outTotal": 1,
-   "inTotal": 6
+   "inTotal": 7
   },
   "scroll/reader.html": {
    "title": "Reading the Scroll · Unsealed Library",
@@ -17875,6 +17999,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
@@ -17896,7 +18025,7 @@
     }
    ],
    "outTotal": 6,
-   "inTotal": 6
+   "inTotal": 7
   },
   "sending-test.html": {
    "title": "The Sending Test · Remnant Lab",
@@ -18045,11 +18174,6 @@
      "area": "artifacts"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
      "path": "moons.html",
      "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
@@ -18058,10 +18182,15 @@
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
+    },
+    {
+     "path": "episodes.html",
+     "title": "The Episode Library · Codex of Reality",
+     "area": "living-time"
     }
    ],
    "outTotal": 10,
-   "inTotal": 16
+   "inTotal": 15
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -18098,10 +18227,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     }
    ],
    "outTotal": 5,
-   "inTotal": 1
+   "inTotal": 2
   },
   "spatt/about.html": {
    "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
@@ -18197,6 +18331,20 @@
    "outTotal": 1,
    "inTotal": 0
   },
+  "spatt/publish.html": {
+   "title": "The Keeper's Publish Page · Codex Of Reality",
+   "area": "codex",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [],
+   "outTotal": 1,
+   "inTotal": 0
+  },
   "spatt/rules.html": {
    "title": "House Rules for Hosted Shops · Codex of Reality",
    "area": "artifacts",
@@ -18219,6 +18367,11 @@
      "area": "artifacts"
     },
     {
+     "path": "privacy-policy.html",
+     "title": "Privacy Policy · Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "spatt/about.html",
      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
@@ -18229,77 +18382,27 @@
      "area": "codex"
     },
     {
+     "path": "spatt/publish.html",
+     "title": "The Keeper's Publish Page · Codex Of Reality",
+     "area": "codex"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
    "outTotal": 1,
-   "inTotal": 5
+   "inTotal": 7
   },
   "start.html": {
-   "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-   "area": "living-time",
+   "title": "Start Here · Redirect",
+   "area": "codex",
    "out": [
     {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
-     "area": "living-time"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
-    },
-    {
-     "path": "covenant-caravan.html",
-     "title": "The Covenant Caravan",
-     "area": "artifacts"
-    },
-    {
-     "path": "shop.html",
-     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
-     "area": "artifacts"
-    },
-    {
-     "path": "systems/frequencies.html",
-     "title": "Frequency Governance",
-     "area": "systems"
-    },
-    {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "theory.html",
-     "title": "Theory Hub · Codex of Reality",
-     "area": "evidence"
-    },
-    {
-     "path": "hub.html",
-     "title": "Systems Hub",
-     "area": "systems"
-    },
-    {
-     "path": "read-your-own-day.html",
-     "title": "Read Your Own Day · the Spark teaches you your day",
-     "area": "living-time"
-    },
-    {
-     "path": "genesis-oracle.html",
-     "title": "The Genesis Oracle · Seal of Becoming",
-     "area": "scroll-scripture"
-    },
-    {
-     "path": "downloads.html",
-     "title": "Downloads & Integrity",
-     "area": "archive"
-    },
-    {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     }
    ],
    "in": [
@@ -18312,11 +18415,6 @@
      "path": "about-aaron.html",
      "title": "Aaron Paul Laird | Author, Craftsman and Systems Builder",
      "area": "artifacts"
-    },
-    {
-     "path": "codex-atlas.html",
-     "title": "Codex Atlas",
-     "area": "archive"
     },
     {
      "path": "index.html",
@@ -18334,18 +18432,13 @@
      "area": "systems"
     },
     {
-     "path": "living-horizon.html",
-     "title": "The Living Horizon — the Full Vision · Codex of Reality",
-     "area": "evidence"
-    },
-    {
      "path": "theory.html",
      "title": "Theory Hub · Codex of Reality",
      "area": "evidence"
     }
    ],
-   "outTotal": 12,
-   "inTotal": 8
+   "outTotal": 1,
+   "inTotal": 6
   },
   "systems/archive.html": {
    "title": "Interactive Archive",
@@ -18423,6 +18516,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "theory/frequency-governance.html",
      "title": "Frequency Governance · Redirect",
      "area": "codex"
@@ -18443,19 +18541,9 @@
      "area": "living-time"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
      "path": "hub.html",
      "title": "Systems Hub",
      "area": "systems"
-    },
-    {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
-     "area": "living-time"
     },
     {
      "path": "theory.html",
@@ -18464,7 +18552,7 @@
     }
    ],
    "outTotal": 0,
-   "inTotal": 11
+   "inTotal": 10
   },
   "systems/mind-renewal.html": {
    "title": "Mind-Renewal Protocol",
@@ -18564,8 +18652,8 @@
    "out": [
     {
      "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
+     "title": "Start Here · Redirect",
+     "area": "codex"
     },
     {
      "path": "moons.html",
@@ -18660,11 +18748,6 @@
      "area": "systems"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
      "path": "hub.html",
      "title": "Systems Hub",
      "area": "systems"
@@ -18681,7 +18764,7 @@
     }
    ],
    "outTotal": 10,
-   "inTotal": 13
+   "inTotal": 12
   },
   "theory.html": {
    "title": "Theory Hub · Codex of Reality",
@@ -18724,8 +18807,8 @@
     },
     {
      "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
+     "title": "Start Here · Redirect",
+     "area": "codex"
     },
     {
      "path": "theory/equations/eq00.html",
@@ -18780,6 +18863,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -18805,11 +18893,6 @@
      "area": "evidence"
     },
     {
-     "path": "start.html",
-     "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
      "path": "hub.html",
      "title": "Systems Hub",
      "area": "systems"
@@ -18820,18 +18903,13 @@
      "area": "living-time"
     },
     {
-     "path": "living-horizon.html",
-     "title": "The Living Horizon — the Full Vision · Codex of Reality",
-     "area": "evidence"
-    },
-    {
      "path": "witness.html",
      "title": "Witness",
      "area": "artifacts"
     }
    ],
    "outTotal": 47,
-   "inTotal": 14
+   "inTotal": 13
   },
   "theory/artifact-theory.html": {
    "title": "Artifact Theory · Codex of Reality",
@@ -19558,6 +19636,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
@@ -19569,7 +19652,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 3
+   "inTotal": 4
   },
   "witness-method.html": {
    "title": "The Witness Method · How to Check a Claim",
@@ -19603,13 +19686,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
     }
    ],
    "outTotal": 4,
-   "inTotal": 2
+   "inTotal": 3
   },
   "witness-world.html": {
    "title": "The Witness World · Redirect",
@@ -19621,9 +19709,15 @@
      "area": "artifacts"
     }
    ],
-   "in": [],
+   "in": [
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
    "outTotal": 1,
-   "inTotal": 0
+   "inTotal": 1
   },
   "witness.html": {
    "title": "Witness",
@@ -19662,6 +19756,11 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -19678,7 +19777,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 4
+   "inTotal": 5
   },
   "your-circle.html": {
    "title": "Your Circle · Codex of Reality",
@@ -19702,13 +19801,18 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
     }
    ],
    "outTotal": 1,
-   "inTotal": 3
+   "inTotal": 4
   }
  }
 }

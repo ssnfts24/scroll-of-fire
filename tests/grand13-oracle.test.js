@@ -114,12 +114,20 @@ test("the Sphere Grand 13 seat: band grouping is the Elder Turn arithmetic", () 
   assert.equal(band14.years[12], 26);
 });
 
-test("the Sphere page carries the Grand 13 seats and the §6 section does NOT ride", () => {
+test("the Sphere page carries the Grand 13 seats and the §6 section rides on the Moons page", () => {
   const html = read("docs/living-time-sphere.html");
   assert.ok(html.includes("calendar/grand13-turns.js"), "the derivation layer loads on the Sphere page");
   assert.ok(html.includes("sphere-grand13.js"), "the seat module loads on the Sphere page");
   assert.ok(html.includes("sphere-grand13.css"), "the seat stylesheet loads on the Sphere page");
+  /* §6 was held out of PR #530 pending Aaron's exact-text approval.
+     Aaron approved the §6 redraft as drafted on Dec 8, 2026, 17:21 PST;
+     the section now rides on the calendar/13 Moons page in the approved
+     words, and this pin guards the approved text standing there. */
   const moons = read("docs/moons.html");
-  assert.ok(!moons.includes("The Grand 13"),
-    "§6 hold: no Grand 13 section is built on the calendar/13 Moons pages without exact-text approval");
+  assert.ok(moons.includes("The Grand 13"),
+    "§6 approved (Aaron, Dec 8, 2026, 17:21 PST): the Grand 13 section stands on the calendar/13 Moons page");
+  assert.ok(moons.includes("The Pattern calendar keeps one count at three sizes, and the same count climbs past them."),
+    "§6 approved text: the section opens with the approved line");
+  assert.ok(moons.includes("Thirteen Ages make the <strong>Deep Turn</strong>, 28,561 years"),
+    "§6 approved text: the ladder climbs to the Deep Turn in the approved words");
 });

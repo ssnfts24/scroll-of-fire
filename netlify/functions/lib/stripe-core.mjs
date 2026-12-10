@@ -314,3 +314,179 @@ export function grantFromCheckoutCompleted(event, atIso) {
   grant.revokedAt = "";
   return { ok: true, grant };
 }
+
+/* ================= the deep tiers (SPEC S0 §1.2–§1.3) =================
+ *
+ * The deep mind's two paid tiers, sold as Stripe
+ * subscriptions and granted only by the verified
+ * webhook (deep.mjs's own secret — one secret per
+ * function, the standing law). The price ids are
+ * environment facts (STRIPE_PRICE_DEEP /
+ * STRIPE_PRICE_DEEPEST): the products stand in Aaron's
+ * catalogue (verified from Stripe's side at build
+ * time); the ids are plugged into Netlify beside the
+ * key, by Aaron's hand, never guessed in code. */
+
+export const DEEP_WEBHOOK_SECRET_ENV = "STRIPE_DEEP_WEBHOOK_SECRET";
+
+export const DEEP_TIER_PRICE_ENVS = {
+  deep: "STRIPE_PRICE_DEEP",
+  deepest: "STRIPE_PRICE_DEEPEST",
+};
+
+/* The deep road's connectedness, in stripeConfig's own
+ * shape: `charging` lights only when the WHOLE road
+ * stands — the secret key, both deep prices, and the
+ * deep door's own webhook secret — and `darkReason`
+ * names the first missing piece in the spec's plug-in
+ * order. */
+export function deepStripeConfig(env = process.env) {
+  const base = stripeConfig(env, DEEP_WEBHOOK_SECRET_ENV);
+  const present = (name) =>
+    typeof env[name] === "string" && env[name].length > 0;
+  const prices = {
+    deep: present(DEEP_TIER_PRICE_ENVS.deep),
+    deepest: present(DEEP_TIER_PRICE_ENVS.deepest),
+  };
+  const charging = !base.preview && base.connected && base.webhook
+    && prices.deep && prices.deepest;
+  const darkReason = charging ? null
+    : base.preview ? "preview-context"
+    : !base.connected ? "stripe-not-connected"
+    : !prices.deep ? "price-deep-not-set"
+    : !prices.deepest ? "price-deepest-not-set"
+    : "stripe-webhook-not-set";
+  return {
+    connected: base.connected, webhook: base.webhook, prices,
+    charging, darkReason, context: base.context, preview: base.preview,
+  };
+}
+
+/* Which deep tier a Stripe price id is, if any — the
+ * webhook road's one mapping from Stripe's facts to
+ * the house's tiers. */
+export function tierForPrice(env, priceId) {
+  if (typeof priceId !== "string" || !priceId) return null;
+  if (env[DEEP_TIER_PRICE_ENVS.deep]
+      && priceId === env[DEEP_TIER_PRICE_ENVS.deep]) return "deep";
+  if (env[DEEP_TIER_PRICE_ENVS.deepest]
+      && priceId === env[DEEP_TIER_PRICE_ENVS.deepest]) return "deepest";
+  return null;
+}
+
+/**
+ * Creates a Stripe Checkout session for a deep tier —
+ * a subscription, through the injected transport, on
+ * createCheckoutSession's own discipline and refusal
+ * order: preview, not connected, a tier never sold, a
+ * price Aaron has not set, the door's own webhook
+ * secret unset (a paid tier whose grant cannot arrive
+ * verified is not a road). One checkout, both methods
+ * (the rails law). The session carries the account in
+ * its own metadata AND in the subscription's, so the
+ * grant's account is resolved from Stripe's facts,
+ * never from a typed email.
+ */
+export async function createDeepCheckoutSession({
+  env, transport, accountId, tier, successUrl, cancelUrl,
+}) {
+  const config = deepStripeConfig(env);
+  if (config.preview) {
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
+  if (!config.connected) return refuse("stripe-not-connected");
+  if (!(tier in DEEP_TIER_PRICE_ENVS)) {
+    return { ok: false, reason: "tier-never-sold",
+      words: "That tier is not sold on this door: the floor simply " +
+        "stands, and an own-key Spark runs on the keeper's own " +
+        "account, not through us." };
+  }
+  if (!config.prices[tier]) {
+    return { ok: false, reason: "stripe-price-not-set",
+      words: "No price is set for that tier. Prices are Aaron's " +
+        "calls, set in his own Stripe when he connects it." };
+  }
+  if (!config.webhook) {
+    return { ok: false, reason: "stripe-webhook-not-set",
+      words: "Stripe is connected, but the door's own webhook " +
+        "secret is not set, so a paid tier's grant could not " +
+        "arrive verified. The till stays dark until it is." };
+  }
+  if (!accountId || typeof accountId !== "string") {
+    return { ok: false, reason: "account-required" };
+  }
+  const form = new URLSearchParams();
+  form.set("mode", "subscription");
+  form.set("allowed_payment_method_types[0]", "card");
+  form.set("allowed_payment_method_types[1]", "cashapp");
+  form.set("managed_payments[enabled]", "false");
+  form.set("line_items[0][price]", env[DEEP_TIER_PRICE_ENVS[tier]]);
+  form.set("line_items[0][quantity]", "1");
+  form.set("success_url", successUrl);
+  form.set("cancel_url", cancelUrl);
+  form.set("metadata[accountId]", accountId);
+  form.set("metadata[tier]", tier);
+  form.set("metadata[purpose]", "sparkfellow-deep");
+  form.set("subscription_data[metadata][accountId]", accountId);
+  form.set("subscription_data[metadata][tier]", tier);
+  const res = await transport("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${env[STRIPE_ENV.secretKey]}`,
+      "content-type": "application/x-www-form-urlencoded",
+    },
+    body: form.toString(),
+  });
+  if (!res || res.status !== 200 || !res.json || !res.json.url) {
+    return { ok: false, reason: "stripe-session-failed",
+      words: "Stripe did not open a checkout. Nothing was charged." };
+  }
+  return { ok: true, url: res.json.url, sessionId: res.json.id };
+}
+
+/**
+ * Reads one subscription back from Stripe — the
+ * webhook road's whole-write discipline: an event's
+ * payload is a signal, and the standing is rewritten
+ * from the subscription's own facts (status, price,
+ * period end), so a replayed or partial delivery
+ * converges on Stripe's truth instead of compounding.
+ * Returns null when Stripe cannot be read; the caller
+ * grants nothing on an unreadable subscription.
+ */
+export async function fetchSubscription({ env, transport, subscriptionId }) {
+  const config = deepStripeConfig(env);
+  if (!config.connected || typeof subscriptionId !== "string"
+      || !subscriptionId) {
+    return null;
+  }
+  let res;
+  try {
+    res = await transport(
+      `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(subscriptionId)}`,
+      {
+        method: "GET",
+        headers: { authorization: `Bearer ${env[STRIPE_ENV.secretKey]}` },
+      });
+  } catch {
+    return null;
+  }
+  const sub = res && res.json;
+  if (!res || res.status !== 200 || !sub || typeof sub.id !== "string") {
+    return null;
+  }
+  const item = sub.items && Array.isArray(sub.items.data)
+    ? sub.items.data[0] : null;
+  const priceId = item && item.price && typeof item.price.id === "string"
+    ? item.price.id : null;
+  return {
+    id: sub.id,
+    customer: typeof sub.customer === "string" ? sub.customer : null,
+    status: typeof sub.status === "string" ? sub.status : null,
+    priceId,
+    currentPeriodEnd: typeof sub.current_period_end === "number"
+      ? new Date(sub.current_period_end * 1000).toISOString() : null,
+    metadata: sub.metadata && typeof sub.metadata === "object"
+      ? sub.metadata : {},
+  };
+}

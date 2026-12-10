@@ -23,7 +23,7 @@ Read the Scroll, search its text, study Hebrew roots and follow Genesis 1–50.
 - **Exodus Restored** — Source only; Root-level restored Exodus text, published through the Downloads catalog.
 - **Walking the Long Line — Genesis 5** — Live; Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.
 
-### Living Time and Observatory (17 catalog entries)
+### Living Time and Observatory (16 catalog entries)
 
 The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 
@@ -43,7 +43,6 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **The Episode Library** — Live; Every film of the Traveller's Road gathered in one room and playable where it stands: the vision trailer as its opening feature, the episodes in walking order or by land and series, a keeper's place kept on their own device by the same watch record the story's pages keep, and the planned and scripted episodes shown honestly apart.
 - **Aiyana's World** — Live; Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad — all kept only on the visitor's own device — and a story corner where additions wait for her yes before they can appear.
 - **Everything — One Door** — Live; Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.
-- **Start Here** — Live; What the Codex is, and the guided road in — the newcomer's first visit, whole.
 
 ### Systems and Living Technology (20 catalog entries)
 
@@ -70,7 +69,7 @@ Practice tools, frequency systems and the Codex hub for building.
 - **The Common Hearth** — Live; The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.
 - **The Traveller's Map** — Live; The whole site drawn as the lands of one road: every place pictured by its cartoon scene, the Traveller's Road story in walking order with found chapters stamped by their Pattern day, the Year Thread showing today's place in the year and the keeper's trail, and the pages still waiting for their chapters named honestly.
 
-### Evidence and Research (23 catalog entries)
+### Evidence and Research (22 catalog entries)
 
 Theory chapters, the claim register and the editorial evidence edition.
 
@@ -96,7 +95,6 @@ Theory chapters, the claim register and the editorial evidence edition.
 - **Historical timeline** — Live; Two dated records, kept separate: the publication dates of the sources cited in the claim register, each entry linking to its claim in the Evidence Edition, and the Codex's own growth record.
 - **Where Every Number Comes From** — Live; The receipt shelf for the Sphere: every dataset it shows, with its publisher, span, read date, and honest gaps.
 - **How the Sphere Knows — Methods** — Live; How the Sphere and the Pattern Calendar compute what they claim, in plain words — and the evidence labels the whole site uses, explained once.
-- **The Living Horizon** — Live; The full vision of the Codex of Reality, in eleven chapters.
 
 ### Artifacts and Creative Works (11 catalog entries)
 
@@ -128,8 +126,8 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Repository and deployed-content coverage
 
 - Public HTML pages inspected: **227**.
-- Total master-inventory records: **535**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **91**; only explicitly curated entries appear on the Atlas.
+- Total master-inventory records: **536**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **89**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -148,6 +146,6 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 - HTML pages: 227
 - Numbered archive file: 141
 - Numbered archive folder: 7
-- Repository folder: 10
+- Repository folder: 11
 - Repository root file: 58
 - Static assets: 25

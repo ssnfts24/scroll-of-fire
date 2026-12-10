@@ -308,6 +308,15 @@ export default async function handler(request) {
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });
 
+  if (action === "whoami") {
+    /* SPEC S0 (Dec 8, 2026): the caller's own identity
+     * answer — which account am I, from the verified
+     * session alone (the account id never comes from
+     * the body, Safety §1), so a client holding only a
+     * session can name the account it is signed into
+     * before it asks the deep door anything. */
+    return json(200, { ok: true, accountId: account.id, email: account.email });
+  }
   if (action === "set-password") {
     const result = await setPassword(store, account, { password: body.password }, nowMs);
     return json(result.ok ? 200 : 400, result);

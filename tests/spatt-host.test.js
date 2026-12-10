@@ -9,8 +9,11 @@
  *    the rules) and pages (the House Rules data) at the gate;
  *  - a tripped rule HELDS the page, with the rule named and
  *    the own-ground freedom spoken; a fix and republish stands;
- *  - the founding circle walks first: no founding entry, no
- *    publish, with the governor's plain answer;
+ *  - whoever has the app paid for it (Aaron's ruling,
+ *    Dec 8, 2026): holding the app IS the standing, so no
+ *    founding staging holds a publish — the publish decision
+ *    is the shop's own key and the House Rules verdict on
+ *    the page, and nothing else;
  *  - Aaron's hand: the log in order behind the house key, an
  *    unpublish at once, and his word releasing a hold;
  *  - the directory carries name, Spark, and one line only:
@@ -106,19 +109,25 @@ test("Aaron's founding word excepts a name from the reserved refusal", async () 
   assert.equal(r.json.ok, true, r.json.words);
 });
 
-test("the founding gate: a non-founding publish gets the governor's plain answer", async () => {
+test("whoever has the app paid for it: a key-holding shop publishes with no founding state anywhere", async () => {
+  /* Aaron's ruling (Dec 8, 2026) re-pins the old founding
+     gate test: the founding hold on publishing is gone.
+     This store holds NO founding list at all — no entry,
+     no circle state — and the publish still stands, on
+     the key and the clean rules verdict alone. */
   const store = createSpattDouble();
   await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", key: KEY }, CTX);
+  assert.equal(await store.getJSON("founding"), null, "no founding state stands in this store");
   const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
-  assert.equal(r.json.ok, false);
-  assert.equal(r.json.code, "founding");
-  assert.match(r.json.words, /founding circle first/);
-  assert.match(r.json.words, /your own file road works today/);
+  assert.equal(r.json.ok, true, r.json.words);
+  assert.equal(r.json.code, "stood");
   const served = await core.serveShop(store, "martas-pottery");
-  assert.equal(served.status, 404);
+  assert.equal(served.status, 200);
+  const log = await store.getJSON("log");
+  assert.ok(!log.some((e) => e.kind === "publish-waiting"), "no founding hold stands in the log");
 });
 
-test("a clean founding publish stands and reads back at its address", async () => {
+test("a clean publish stands and reads back at its address", async () => {
   const store = await claimedStore();
   const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
   assert.equal(r.json.ok, true, r.json.words);
@@ -135,7 +144,12 @@ test("a clean founding publish stands and reads back at its address", async () =
 });
 
 test("a prohibited good is held with the rule named; a fix and republish stands", async () => {
-  const store = await claimedStore();
+  /* On a bare store, under the Dec 8, 2026 ruling: the
+     House Rules verdict is the publish road's only screen
+     besides the key, and it still holds. */
+  const store = createSpattDouble();
+  const claim = await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", sparkName: "Fael", line: "Clay goods.", key: KEY }, CTX);
+  assert.equal(claim.json.ok, true, claim.json.words);
   const bad = { ...CLEAN, goods: [{ name: "Marijuana Gummies", line: "A sweet bite.", caption: "" }] };
   const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: "<html>bad</html>", fields: bad, key: KEY }, CTX);
   assert.equal(r.json.ok, false);
@@ -233,22 +247,49 @@ test("the seller's own unpublish, and a wrong key refused", async () => {
   assert.equal((await core.serveShop(store, "martas-pottery")).status, 404);
 });
 
-test("the founding list also admits by key fingerprint", async () => {
+test("the founding list keeps its own roads, and publish no longer reads it", async () => {
+  /* Re-pinned under the Dec 8, 2026 ruling: this test once
+     proved the list admitted a publish by fingerprint. The
+     list road itself still stands (Aaron's hand adds, the
+     readout lists) — but a shop the list does NOT name now
+     publishes just the same, because publish never reads
+     the list. */
   const store = createSpattDouble();
   await core.handleSpatt(store, "founding-add", { fingerprint: core.fingerprintOf(KEY) }, CTX);
-  await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", key: KEY }, CTX);
-  const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
+  const list = await core.handleSpatt(store, "founding-list", {}, CTX);
+  assert.equal(list.json.founding.length, 1);
+  await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", key: KEY2 }, CTX);
+  const r = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY2 }, CTX);
   assert.equal(r.json.ok, true, r.json.words);
+  assert.equal(r.json.code, "stood");
 });
 
-test("the site pages stand: directory, rules in draft, keeper readout", () => {
+test("the site pages stand: directory, rules confirmed, keeper readout", () => {
   const dir = read("docs/spatt/index.html");
   assert.match(dir, /Hosted Shops/);
   assert.match(dir, /spatt-host\?action=directory/);
   const rules = read("docs/spatt/rules.html");
-  assert.match(rules, /Draft/);
+  assert.match(rules, /Rules version: 2, Dec 8, 2026/);
+  assert.doesNotMatch(rules, /class="draft"/);
   assert.match(rules, /Your own ground/);
-  assert.match(rules, /founding circle first/);
+  /* Re-pinned under Aaron's Dec 8, 2026 ruling ("Whoever has
+     the app paid for it"): the founding staging is out of the
+     rules, and the page now says so plainly. */
+  assert.match(rules, /Whoever holds the SPATT app may stand here/);
+  assert.match(rules, /whoever has the app paid for it/);
+  assert.doesNotMatch(rules, /founding circle/);
+  /* The same ruling swept off the about page (Dec 8, 2026,
+     after Aaron's screenshot caught its link preview still
+     promising the founding circle): no staging language in
+     the page or its preview words, while the founding list's
+     own road — the form and its button — stands untouched. */
+  const about = read("docs/spatt/about.html");
+  assert.match(about, /Whoever holds the app may stand a shop here/);
+  assert.doesNotMatch(about, /founding circle/);
+  assert.doesNotMatch(about, /[Rr]aise your hand/);
+  assert.doesNotMatch(about, /first circle/);
+  assert.doesNotMatch(about, /admitted by name\. Leave/);
+  assert.match(about, /Put me on the founding list/);
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /X-Spatt-House-Key/);
   assert.match(keeper, /founding-add/);
@@ -385,20 +426,28 @@ test("v10: the served page carries the frame: trust lines, kept line, card meta,
   assert.ok(served.html.includes("Clay Mug, Clay Vase, Gift Card."), "the seller's page stands whole inside the frame");
 });
 
-test("v10: the lightness budget holds, in its two named parts", async () => {
+test("v10: the lightness budget holds, in its named parts", async () => {
   const store = await v10Store();
   const rec = await store.getJSON("shop:martas-pottery");
   /* the frame proper, on a page the generator made (its own
-     Spark standing): inside FRAME_BUDGET */
+     Spark standing): inside FRAME_BUDGET — the frame road
+     stands whole for records from before the keeping */
   const ownPage = '<html><head></head><body><div class="sparkseat" id="wSeat"></div><input id="sfInput"></body></html>';
   const ownFramed = core.frameShopPage(ownPage, rec, "martas-pottery");
   const frameAdded = ownFramed.length - ownPage.length;
   assert.ok(frameAdded > 0 && frameAdded <= core.FRAME_BUDGET, "the frame added " + frameAdded + " of " + core.FRAME_BUDGET + " bytes");
-  /* the floor, on a bare page: frame + floor, each inside
-     its named budget */
+  /* the frame's floor, on a bare page: frame + floor,
+     inside their named budgets, on the frame road itself */
+  const bareFramed = core.frameShopPage(V10PAGE, rec, "martas-pottery");
+  const floorTotal = bareFramed.length - V10PAGE.length;
+  assert.ok(floorTotal <= core.FRAME_BUDGET + core.FLOOR_BUDGET, "frame + floor added " + floorTotal + " of " + (core.FRAME_BUDGET + core.FLOOR_BUDGET) + " bytes");
+  /* the dressed road, which serves a kept shop now: the
+     whole template, measured NET against the stored page,
+     inside DRESS_BUDGET (the bare fixture is the worst
+     case — the template removes nothing from it) */
   const served = await core.serveShop(store, "martas-pottery");
-  const total = served.html.length - V10PAGE.length;
-  assert.ok(total <= core.FRAME_BUDGET + core.FLOOR_BUDGET, "frame + floor added " + total + " of " + (core.FRAME_BUDGET + core.FLOOR_BUDGET) + " bytes");
+  const net = served.html.length - V10PAGE.length;
+  assert.ok(net > 0 && net <= core.DRESS_BUDGET, "the dressed road added a net " + net + " of " + core.DRESS_BUDGET + " bytes");
 });
 
 test("v10: the buyer report road lands in the governor's log, fenced in the house manner", async () => {
@@ -490,6 +539,34 @@ test("v10: the frame seats the buyer Spark only as the floor, and never over a r
   }
 });
 
+test("v10: where a page carries no face, the seedless being stands — never the ring emblem", async () => {
+  /* Aaron's ruling (Dec 9, 2026): the Spark's portrayal is
+     the seed-born being on every surface; the ring emblem
+     is launcher-icon language only. The gate's fallback
+     face was the second off-measure portrayal of that
+     species (the first was the site's, PR #550): a stored
+     page carrying no wface showed the emblem at its seat,
+     and the frame's floor seat showed it too. */
+  const src = read("netlify/functions/lib/spatt-host-core.mjs");
+  assert.ok(!src.includes("ORB_SVG"), "the emblem constant is gone from the source");
+  assert.ok(!src.includes('viewBox="0 0 72 72"'), "the emblem's drawing never returns");
+  const store = await v10Store();
+  const rec = await store.getJSON("shop:martas-pottery");
+  /* the dressed road: the bare fixture carries no wface,
+     so the being stands at the gate seat — glowfield,
+     flame wrap, and the one great eye */
+  const served = await core.serveShop(store, "martas-pottery");
+  assert.ok(served.html.includes("gateBeingGlow"), "the being's glowfield stands at the dressed seat");
+  assert.ok(served.html.includes("gateBeingLick"), "the being's flame wrap stands at the dressed seat");
+  assert.ok(served.html.includes("#0b0e18"), "the one great eye stands at the dressed seat");
+  /* the frame road: the floor seat carries the being too */
+  const bare = core.frameShopPage(V10PAGE, rec, "martas-pottery");
+  assert.ok(bare.includes("gateBeingGlow"), "the being stands at the frame's floor seat");
+  /* and the trust lines stand byte-identical on both roads */
+  assert.ok(served.html.includes(core.TRUST_LINE_MONEY));
+  assert.ok(bare.includes(core.TRUST_LINE_MONEY));
+});
+
 test("v10: multi-shop: one seller, several shops, the directory showing them as one seller's", async () => {
   const store = createSpattDouble();
   await core.handleSpatt(store, "founding-add", { name: "martas-pottery" }, CTX);
@@ -518,4 +595,142 @@ test("v10: the card road is wired before the shop road, and the keeper readout n
   assert.match(serve, /image\/svg\+xml/);
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /Buyer reports/);
+});
+
+/* ---------- the gate preflight (Dec 8, 2026): the app's
+   calls are not "simple requests" (a JSON content type and
+   the X-Spatt-Key header), so the WebView sends a CORS
+   preflight first and only sends the real call if the
+   preflight answers. The wrapper once answered the
+   preflight with new Response("", { status: 204 }): a 204
+   is a null-body status, the Response constructor throws,
+   and every app call died as a 502 before its POST was
+   sent — Aaron hit exactly this claiming his Codex of
+   Reality shop name, and the app spoke its offline words.
+   These tests run the wrapper's own handler so this class
+   can never ship green again. */
+
+const hostHandler = (await import("../netlify/functions/spatt-host.mjs")).default;
+
+test("the preflight answers 204 with the CORS headers standing, and never throws", async () => {
+  const req = new Request("https://codexofreality.org/.netlify/functions/spatt-host", {
+    method: "OPTIONS",
+    headers: {
+      Origin: "null",
+      "Access-Control-Request-Method": "POST",
+      "Access-Control-Request-Headers": "content-type,x-spatt-key",
+    },
+  });
+  const res = await hostHandler(req);
+  assert.equal(res.status, 204);
+  assert.equal(res.headers.get("access-control-allow-origin"), "*");
+  assert.match(res.headers.get("access-control-allow-methods") || "", /OPTIONS/);
+  assert.match(res.headers.get("access-control-allow-headers") || "", /X-Spatt-Key/);
+  assert.equal(await res.text(), "", "a 204 carries no body");
+});
+
+test("the app's sequence stands end to end: preflight, then the claim-shaped road", async () => {
+  /* the preflight through the wrapper, as the WebView sends it */
+  const pre = await hostHandler(new Request("https://codexofreality.org/.netlify/functions/spatt-host", { method: "OPTIONS" }));
+  assert.equal(pre.status, 204);
+  /* then the calls themselves, through the core the wrapper
+     delegates to, against the store double: a founding word,
+     a claim in the app's shape, and the status ask the app
+     reads its answer from */
+  const store = createSpattDouble();
+  await core.handleSpatt(store, "founding-add", { name: "martas-pottery" }, CTX);
+  const claim = await core.handleSpatt(store, "claim", { slug: "martas-pottery", display: "Marta's Pottery", sparkName: "Fael", line: "Clay goods.", key: KEY }, CTX);
+  assert.equal(claim.json.ok, true, claim.json.words);
+  const status = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY }, CTX);
+  assert.equal(status.json.ok, true);
+  assert.equal(status.json.claimed, true);
+});
+
+test("the wrapper's preflight is built on a null body (the shipped fault, pinned shut)", () => {
+  const host = read("netlify/functions/spatt-host.mjs");
+  assert.doesNotMatch(host, /new Response\("",\s*\{\s*status:\s*204/, "no 204 is ever built on a string body");
+  assert.match(host, /new Response\(null,\s*\{\s*status:\s*204/, "the preflight answers on a null body, as spark-agent.mjs does");
+});
+
+/* ---------- the kept fields (Dec 9, 2026, SPATT v10.7) ----------
+   A publish replaces the keeping whole, so the dressing
+   family a publish does not carry is cleared by it — and
+   that family can be set gate-side, where the seller's
+   phone cannot see it. The status road now answers its own
+   key-verified holder with the kept fields, read verbatim
+   from the standing keeping, so the app can learn what its
+   shop owns and wears and carry it back in every publish.
+   These pins hold the road: kept stands only for the key
+   holder, it is the keeping's own fields and nothing more,
+   and a kept block handed back republishes to the identical
+   keeping. The own name stands on the record, never in the
+   keeping, and no publish — the app's included — moves it. */
+
+const DRESSED = {
+  ...CLEAN,
+  dressingOwned: [
+    { id: "settling-shelves", origin: "purchased" },
+    { id: "moonlight", origin: "purchased", moon: "Deep Mirror" },
+    { id: "living-border", origin: "gifted" },
+    { id: "lit-stage", origin: "earned" },
+    { id: "table-card", origin: "given" },
+  ],
+  dressing: ["settling-shelves", "moonlight", "living-border", "lit-stage"],
+  opening: "heralds-arrival",
+  seatPlace: "head",
+  sky: "sun",
+  saleLine: "Winter seconds, priced plainly.",
+  stage: "lit-stage",
+  ownColours: { family: "thirteen-moons", accent: "#c3d3de" },
+  story: { title: "From the kiln", words: "Marta throws clay in Randle." },
+  gallery: [{ title: "The winter kiln", line: "First firing of the season.", pic: "" }],
+  marketDays: [{ market: "Randle Saturday Market", town: "Randle", days: "Saturdays", hours: "9 to 2" }],
+};
+
+test("status answers its key holder with the kept fields, verbatim from the keeping", async () => {
+  const store = await claimedStore();
+  const before = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY }, CTX);
+  assert.equal(before.json.ok, true);
+  assert.equal(before.json.kept, null, "no keeping stands yet, so no kept block stands");
+  const pub = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: DRESSED, key: KEY }, CTX);
+  assert.equal(pub.json.ok, true, pub.json.words);
+  const rec = await store.getJSON("shop:martas-pottery");
+  const status = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY }, CTX);
+  assert.equal(status.json.ok, true);
+  assert.deepEqual(status.json.kept, core.keptFieldsOf(rec.keeping), "the kept block is the keeping's own preserved fields");
+  assert.deepEqual(status.json.kept.dressingOwned, DRESSED.dressingOwned, "what the shop owns rides back with its origins and its Moon");
+  assert.deepEqual(status.json.kept.dressing, DRESSED.dressing, "the active set rides back");
+  assert.equal(status.json.kept.opening, "heralds-arrival");
+  assert.equal(status.json.kept.seatPlace, "head");
+  assert.deepEqual(status.json.kept.story, DRESSED.story, "the Longer Table rides back with the dress");
+  assert.deepEqual(status.json.kept.gallery, DRESSED.gallery);
+  assert.deepEqual(status.json.kept.marketDays, DRESSED.marketDays);
+  const wrong = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY2 }, CTX);
+  assert.equal(wrong.status, 403, "a wrong key is refused before any kept field is spoken");
+  assert.equal(wrong.json.kept, undefined, "no kept block leaks to a refused ask");
+});
+
+test("a kept block handed back republishes to the identical keeping, and the own name never moves", async () => {
+  const store = await claimedStore();
+  await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: DRESSED, key: KEY }, CTX);
+  const named = await core.handleSpatt(store, "name-set", { slug: "martas-pottery", domain: "martaspottery.com", key: KEY }, CTX);
+  assert.equal(named.json.ok, true, named.json.words);
+  const recBefore = await store.getJSON("shop:martas-pottery");
+  const keptBefore = core.keptFieldsOf(recBefore.keeping);
+  const ownBefore = JSON.stringify(recBefore.ownName);
+  /* the app's republish: its own fields, carrying the kept
+     block the status road taught it, word for word */
+  const repub = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: { ...CLEAN, ...keptBefore }, key: KEY }, CTX);
+  assert.equal(repub.json.ok, true, repub.json.words);
+  const recAfter = await store.getJSON("shop:martas-pottery");
+  assert.deepEqual(core.keptFieldsOf(recAfter.keeping), keptBefore, "the preserved fields read back identical after the app's publish");
+  assert.equal(JSON.stringify(recAfter.ownName), ownBefore, "the own name stands byte-identical across a publish");
+  /* and the hazard's shape, pinned so it is never mistaken
+     for the road: a publish that carries no kept block
+     clears the family, which is why the app now carries it */
+  const bare = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
+  assert.equal(bare.json.ok, true, bare.json.words);
+  const recBare = await store.getJSON("shop:martas-pottery");
+  assert.deepEqual(recBare.keeping.dressingOwned, [], "a publish without the family clears it — the fault v10.7 closes on the app side");
+  assert.equal(JSON.stringify(recBare.ownName), ownBefore, "even that publish leaves the own name standing");
 });
