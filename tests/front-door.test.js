@@ -37,12 +37,12 @@ test("the front door: the today band stands whole, the only telling of today", (
   assert.ok(!index.includes('id="day-loop"'), "the live grid left (M11/M13/M15 ride it out)");
 });
 
-test("the front door: the seat, the breath (the paper's draft words), and the five roads", () => {
+test("the front door: the seat, the held breath, and the five roads", () => {
   const index = read("docs/index.html");
   assert.match(index, /id="spark-intro-show"/, "the keeper's Show-me act stands at the seat");
   assert.ok(
-    index.includes("The Codex of Reality: a calendar that turns at sunset, a Spark who keeps your days beside you, and a house of work made by hand. Start with today."),
-    "the one breath stands as drafted in the paper (§3.4, Aaron's exact-text word still owed)"
+    !index.includes("a calendar that turns at sunset, a Spark who keeps your days beside you"),
+    "the one breath is HELD: the paper's draft words (§3.4) never received Aaron's exact-text approval, so they do not stand on the live page; the breath seats when he gives his words"
   );
   for (const [name, href] of [
     ["The Shop", "./shop.html"],
