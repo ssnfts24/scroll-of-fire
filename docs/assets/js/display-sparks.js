@@ -660,6 +660,37 @@
       failLine: "My mind would not open just now. The Sphere around you keeps the reckoning itself.",
       today: todaySummary
     });
+
+    loadGuide();
+  }
+
+  /* The guide (Dec 9, 2026, Aaron's direction): the Sphere
+   * seat's Spark also WALKS a visitor through the Sphere —
+   * brings them to a day and shows it, and sets things with
+   * the keeper. The build stands in its own two files and is
+   * loaded only here, only on this page, after the seat
+   * itself stands; it drives the Sphere's standing public
+   * roads only and touches nothing of the instrument. */
+  var guideLoaded = false;
+  function loadGuide() {
+    if (guideLoaded) return;
+    guideLoaded = true;
+    // The Spark Everywhere (Dec 9, 2026): the Number Witness
+    // matching core loads first — the guide's numerology
+    // faculty rides it, exactly as the app reads a number.
+    var numScript = document.createElement("script");
+    numScript.src = "assets/js/sphere-number-witness-core.js?v=20261209-1";
+    numScript.onload = function () {
+      var coreScript = document.createElement("script");
+      coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-2";
+      coreScript.onload = function () {
+        var layerScript = document.createElement("script");
+        layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-2";
+        document.head.appendChild(layerScript);
+      };
+      document.head.appendChild(coreScript);
+    };
+    document.head.appendChild(numScript);
   }
 
   /* ------------------------------------------- Lost Spark */

@@ -54,6 +54,10 @@ import {
   COLORWAYS, WARDROBE, DRESS_STYLES, THEMES,
   colorwayById, wardrobeById, dressById, paletteFor, themeById,
 } from "./spatt-dress.mjs";
+import {
+  patternReading, windowOpen, attachMoonFor, priceIdFor,
+  createPieceCheckoutSession,
+} from "./spatt-charge-core.mjs";
 
 export { RULES_VERSION, GOVERNOR, RESERVED_NAMES, PROHIBITED };
 export { COLORWAYS, WARDROBE, DRESS_STYLES, THEMES };
@@ -118,8 +122,16 @@ export const FIND_TRIGGER = 8;
    catalogue, the Longer Table's roads, the Month's
    Telling standing as a sample, and the Quiet Roof
    proposal's note — nets 39,413, the worst case this
-   number now stands above. */
-export const DRESS_BUDGET = 41500;
+   number now stands above. The purchasables build
+   (Dec 9, 2026) grew it again the same way, by
+   measurement, in the open: the pages upgrade puts a
+   visible keyboard focus on every dressed page (the
+   dress stylesheet's :focus-visible rule), and the
+   plain dressed serve now nets 37,829 on the bare page
+   while the whole catalogue standing at once nets
+   41,564 — the worst case this number now stands
+   above. */
+export const DRESS_BUDGET = 43500;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
 
@@ -232,6 +244,100 @@ export const PAGE_GOODS = [
   { id: "table-card", name: "The Printed Table Card" },
 ];
 export function pageGoodById(id) { return PAGE_GOODS.find((g) => g.id === id) || null; }
+
+/* App dressing (Dec 9, 2026, the purchasables build):
+   the animations a shop can own that dress the APP,
+   never the page — the Spark's arrivals and celebrations,
+   table motions, opening flourishes inside SPATT itself.
+   They stand in the one catalogue beside the page pieces
+   (one reader, one owned list), under the same fences:
+   cosmetic only, one plain sentence each (PIECE_LINES
+   below), reduced-motion honoured, and nothing bought
+   ever covering a function or a trust surface. The
+   page's active-dressing reader never sees these ids —
+   a page cannot wear an app motion — while the owned
+   list accepts them, and the keeping's own appDressing
+   list names which stand in the app. Their prices are
+   proposals for Aaron's word, like every figure here:
+   The Grand Arrival $7, The Spark's Flourish $7, the
+   three small motions $2. */
+export const APP_DRESSING = [
+  { id: "the-grand-arrival", name: "The Grand Arrival" },
+  { id: "the-sparks-flourish", name: "The Spark's Flourish" },
+  { id: "the-table-breathes", name: "The Table Breathes" },
+  { id: "the-coins-turn", name: "The Coin's Turn" },
+  { id: "the-turning-table", name: "The Turning Table" },
+];
+export function appDressingById(id) { return APP_DRESSING.find((d) => d.id === id) || null; }
+
+/* Any piece the catalogue holds, of any kind, by id. */
+export function pieceById(id) {
+  return openingById(id) || dressingById(id) || pageGoodById(id) || appDressingById(id) || null;
+}
+export function pieceSide(id) {
+  if (appDressingById(id)) return "app";
+  if (openingById(id) || dressingById(id) || pageGoodById(id)) return "page";
+  return "";
+}
+
+/* The one plain sentence for every purchasable piece
+ * (Aaron's coherence rule: a piece whose sentence does
+ * not explain it does not ship). The page pieces' lines
+ * are the two waves' own presentation lines, carried
+ * verbatim from their build records (wave one's record
+ * §5, wave two's §3 — the lines the Spark speaks when
+ * it offers the catalogue); each Moon piece carries the
+ * wave's one Moon line with its own Moon named. The app
+ * pieces' lines are their design sentences, from the
+ * purchasables checkpoint. First Light's line names
+ * what it is: the opening every page is born with,
+ * never sold. */
+const MOON_LINE = (moon) => "While " + moon + " stands, this piece dresses your page in " + moon + "'s own way. What you buy stays yours when the Moon turns.";
+export const PIECE_LINES = {
+  "first-light": "Your Spark rises at its seat and speaks your greeting — the opening every page is born with, and never sold.",
+  "heralds-arrival": "I come in from the top of the page and settle at my seat before I greet.",
+  "the-turning": "I walk the whole page as it opens, and speak your season line.",
+  "the-market-opens": "Your Spark's light rises like a stall light at opening, then it greets your buyer.",
+  "settling-shelves": "Your goods rise and settle into place when the page opens.",
+  "travelling-light": "A soft light moves along the page's edge as a visitor scrolls.",
+  "living-border": "A drawn border in your family's shapes grows around your banner.",
+  "spark-at-leisure": "I drift a little at my seat while the page stands quiet.",
+  "moonlight": "In its Moon, a band of moonlight stands under your shop's name.",
+  "header-settling": "Your shop's name and greeting settle into place when the page opens.",
+  "goods-arriving": "Your goods rise and settle onto the page one by one.",
+  "spark-at-work": "While your Spark speaks, its light breathes and it nods at its work.",
+  "the-days-breath": "Your page's light follows the visitor's day, morning to deep night.",
+  "the-sellers-sky": "Weather over your page, in your own word: rain, snow, sun, storm, or still.",
+  "new-at-the-table": "When you mark a good new, your page says so, and your Spark walks to it first.",
+  "sale-day": "On a sale day, your own sale words stand in a band under your shop's name.",
+  "seed-flame": MOON_LINE("Seed Flame"),
+  "root-waters": MOON_LINE("Root Waters"),
+  "breath-gate": MOON_LINE("Breath Gate"),
+  "stone-witness": MOON_LINE("Stone Witness"),
+  "living-word": MOON_LINE("Living Word"),
+  "fire-trial": MOON_LINE("Fire Trial"),
+  "crown-balance": MOON_LINE("Crown Balance"),
+  "deep-mirror": MOON_LINE("Deep Mirror"),
+  "return-path": MOON_LINE("Return Path"),
+  "builders-hand": MOON_LINE("Builder's Hand"),
+  "star-remembrance": MOON_LINE("Star Remembrance"),
+  "river-of-signs": MOON_LINE("River of Signs"),
+  "completion-seal": MOON_LINE("Completion Seal"),
+  "lit-stage": "Your goods stand on a lit stage, under a soft spotlight.",
+  "market-stall": "An awning in your family's pattern rises over your goods.",
+  "night-market": "Your whole page dressed for a night market.",
+  "first-light-dress": "Your whole page dressed in first light. Your family's pattern and lettering stand under it.",
+  "lantern-seat": "Your Spark's seat wears a lantern light.",
+  "garland-seat": "Your Spark's seat wears a garland of your family's pattern.",
+  "the-page-tone": "A soft chime in your family's tone when a visitor chooses to hear it. It never sounds unchosen.",
+  "table-card": "Your shop's card for a real market table: its face, its name, and its address, print-ready.",
+  "the-grand-arrival": "When your app opens, your Spark crosses the table and settles at its seat before it speaks.",
+  "the-sparks-flourish": "When your Spark comes up to show you something, it rises and circles once, then speaks.",
+  "the-table-breathes": "Each time you come back to your table, its cards rise and settle softly into place.",
+  "the-coins-turn": "When you mark a good sold, a small turn of gold light marks the moment on your table.",
+  "the-turning-table": "At the Turning, your table's light warms to gold for a breath as the day turns.",
+};
+export function pieceLineFor(id) { return PIECE_LINES[id] || ""; }
 
 /* The Page Tone's voices: one tone per wardrobe family,
    each drawn from the thirteen Moon tones that stand in
@@ -503,16 +609,35 @@ function dressingOwnedList(v) {
     const id = String((e && typeof e === "object" ? e.id : e) || "").trim().toLowerCase();
     /* a page good (the printed table card) can be owned
        though the page never wears it; the active list's
-       own reader still drops it there. */
-    if (!id || (!dressingById(id) && !pageGoodById(id)) || out.some((o) => o.id === id)) continue;
+       own reader still drops it there. An app piece can
+       be owned the same way (the purchasables build):
+       the owned list is the catalogue's one ledger, and
+       each side's active reader fences its own kind. */
+    if (!id || (!dressingById(id) && !pageGoodById(id) && !appDressingById(id)) || out.some((o) => o.id === id)) continue;
     const origin = e && typeof e === "object" && DRESSING_ORIGINS.includes(e.origin) ? e.origin : "purchased";
     const entry = { id, origin };
     if (e && typeof e === "object" && e.moon) entry.moon = String(e.moon).slice(0, 40);
     out.push(entry);
   }
   /* sized to the catalogue, as the active list's cap
-     is: the whole of both waves, plus the page goods. */
-  return out.slice(0, 40);
+     is: the whole of both waves, plus the page goods —
+     and, since the purchasables build, the five app
+     pieces and the openings a shop's record can name,
+     so the whole catalogue can stand in one ledger. */
+  return out.slice(0, 48);
+}
+/* The app pieces standing in the app, read only against
+   the app catalogue: an id the page wears is not read
+   here, exactly as the page's reader does not read
+   these. */
+function appDressingList(v) {
+  const raw = Array.isArray(v) ? v : (typeof v === "string" ? v.split(/[\s,]+/) : []);
+  const out = [];
+  for (const id of raw) {
+    const s = String(id || "").trim().toLowerCase();
+    if (s && appDressingById(s) && !out.includes(s)) out.push(s);
+  }
+  return out.slice(0, 5);
 }
 /* The Longer Table's gained surfaces (Dec 9, 2026, the
    own-name build; the design paper's Part One §2): the
@@ -623,6 +748,11 @@ export function normalizeFields(fields) {
     seasonLine: str(f.seasonLine, 200),
     dressingOwned: dressingOwnedList(f.dressingOwned),
     dressing: [],
+    /* the app pieces standing in the app (the
+       purchasables build): the keeping's own list for
+       the app's side of the catalogue, fenced by
+       ownership below exactly as the page's is. */
+    appDressing: [],
     opening: openingById(str(f.opening, 40)) ? str(f.opening, 40) : "",
     seatPlace: f.seatPlace === "head" ? "head" : "table",
     /* wave two's gained surfaces (Dec 9, 2026): the
@@ -662,6 +792,9 @@ export function normalizeFields(fields) {
   /* the active dressing is the keeper's selection, and a
      selection stands only over what the shop owns */
   keeping.dressing = dressingList(f.dressing).filter((id) => keeping.dressingOwned.some((o) => o.id === id));
+  /* the app's standing pieces likewise: a selection
+     stands only over what the shop owns */
+  keeping.appDressing = appDressingList(f.appDressing).filter((id) => keeping.dressingOwned.some((o) => o.id === id));
   /* the stage's choice likewise: a stage piece named but
      not owned does not stand; where the record names
      none, the serve road stands the first active stage
@@ -697,6 +830,43 @@ export function normalizeFields(fields) {
     });
   }
   return keeping;
+}
+
+/* ---------- the kept fields, read back to their keeper ----------
+ * (Dec 9, 2026, the v10.7 companion: the app's dressing
+ * fields.) A publish replaces the keeping whole — the
+ * keeping is whatever the last publish sent — so the fields
+ * a publish does not carry are cleared by it. The dressing
+ * family (what the shop owns and wears, its opening, its
+ * seat place, its sky and sale words, its stage, its own
+ * colours, and the Longer Table's story, gallery, and
+ * market days) can be set gate-side, where the phone cannot
+ * see it; the app's next publish would then clear it
+ * silently. The status road therefore answers its own
+ * key-verified holder with those fields, read verbatim from
+ * the keeping that stands, so the phone can learn them,
+ * show them, and carry them back in every publish — what
+ * the keeping holds comes back whole. The shape is the
+ * fields shape: normalizeFields reads a kept block it is
+ * handed back to the identical keeping, because every value
+ * in it already passed the one reader once. Nothing here is
+ * buyer-facing: status is key-gated like publish itself. */
+export function keptFieldsOf(keeping) {
+  if (!keeping || typeof keeping !== "object") return null;
+  return JSON.parse(JSON.stringify({
+    dressingOwned: keeping.dressingOwned || [],
+    dressing: keeping.dressing || [],
+    appDressing: keeping.appDressing || [],
+    opening: keeping.opening || "",
+    seatPlace: keeping.seatPlace || "table",
+    sky: keeping.sky || "",
+    saleLine: keeping.saleLine || "",
+    stage: keeping.stage || "",
+    ownColours: keeping.ownColours || null,
+    story: keeping.story || { title: "", words: "" },
+    gallery: keeping.gallery || [],
+    marketDays: keeping.marketDays || [],
+  }));
 }
 
 /* ---------- the page screen ---------- */
@@ -1051,6 +1221,88 @@ function injectCardMeta(page, k, slug) {
   if (/<head[^>]*>/i.test(page)) return page.replace(/<head[^>]*>/i, (m) => m + meta);
   return meta + page;
 }
+/* ---------- the pages upgrade: pictures that land
+   softly (Dec 9, 2026, the purchasables build) ----------
+ * A hosted page's pictures are the seller's own, carried
+ * as data images the seller's phone composed. On the
+ * dressed road they now load lazy and carry their TRUE
+ * dimensions, read from the image bytes themselves —
+ * the PNG, JPEG, WebP, and GIF heads all name their
+ * size — so the page never jumps as a picture lands.
+ * A picture whose size cannot be read keeps the lazy
+ * loading and gains no invented numbers: this pass
+ * writes only what it can prove. */
+export function imageDimsOf(src) {
+  const m = /^data:image\/(png|jpeg|webp|gif);base64,([a-z0-9+/=]+)$/i.exec(String(src || ""));
+  if (!m) return null;
+  let buf;
+  try { buf = Buffer.from(m[2].slice(0, 65536), "base64"); } catch { return null; }
+  const kind = m[1].toLowerCase();
+  try {
+    if (kind === "png") {
+      if (buf.length < 24 || buf.readUInt32BE(0) !== 0x89504e47) return null;
+      const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
+      return w && h ? { w, h } : null;
+    }
+    if (kind === "gif") {
+      if (buf.length < 10) return null;
+      const w = buf.readUInt16LE(6), h = buf.readUInt16LE(8);
+      return w && h ? { w, h } : null;
+    }
+    if (kind === "webp") {
+      if (buf.length < 30 || buf.toString("ascii", 0, 4) !== "RIFF" || buf.toString("ascii", 8, 12) !== "WEBP") return null;
+      const chunk = buf.toString("ascii", 12, 16);
+      if (chunk === "VP8X") {
+        const w = (buf[24] | (buf[25] << 8) | (buf[26] << 16)) + 1;
+        const h = (buf[27] | (buf[28] << 8) | (buf[29] << 16)) + 1;
+        return { w, h };
+      }
+      if (chunk === "VP8L") {
+        const v = buf.readUInt32LE(21);
+        return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 };
+      }
+      if (chunk === "VP8 ") {
+        const w = buf.readUInt16LE(26) & 0x3fff, h = buf.readUInt16LE(28) & 0x3fff;
+        return w && h ? { w, h } : null;
+      }
+      return null;
+    }
+    /* jpeg: walk the segments to a start-of-frame */
+    if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+    let i = 2;
+    while (i + 9 < buf.length) {
+      if (buf[i] !== 0xff) return null;
+      const marker = buf[i + 1];
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        const h = buf.readUInt16BE(i + 5), w = buf.readUInt16BE(i + 7);
+        return w && h ? { w, h } : null;
+      }
+      const len = buf.readUInt16BE(i + 2);
+      if (len < 2) return null;
+      i += 2 + len;
+    }
+    return null;
+  } catch { return null; }
+}
+function pictureAttrs(src) {
+  const d = imageDimsOf(src);
+  return ' loading="lazy" decoding="async"' + (d ? ' width="' + d.w + '" height="' + d.h + '"' : "");
+}
+/* The goods-stage pictures on a dressed page gain the
+ * lazy landing and their true dimensions. Only the
+ * goods pictures (the generator's own class) are
+ * touched; the banner and the seat are the page's head
+ * and keep their own road. */
+export function lazyGoodsPictures(page) {
+  return String(page || "").replace(/<img\b[^>]*\bclass="[^"]*\bgood\b[^"]*"[^>]*>/gi, (tag) => {
+    if (/\bloading=/.test(tag)) return tag;
+    const src = /src="([^"]+)"/.exec(tag);
+    const attrs = ' loading="lazy" decoding="async"'
+      + (src ? (() => { const d = imageDimsOf(src[1]); return d ? ' width="' + d.w + '" height="' + d.h + '"' : ""; })() : "");
+    return tag.replace(/>$/, attrs + ">");
+  });
+}
+
 function trustLinesHtml(k, publishedAt) {
   return '<p style="margin:.2rem 0 .45rem;line-height:1.55">' + htmlEsc(TRUST_LINE_MONEY) + "</p>"
     + '<p style="margin:.2rem 0 .45rem;line-height:1.55;color:#b8ab90">' + htmlEsc(trustLineKept(k, publishedAt)) + "</p>";
@@ -1104,6 +1356,11 @@ export function frameShopPage(html, rec, slug) {
       + "</div></div>");
   }
   out.push(reportThreadHtml());
+  /* the pages upgrade (Dec 9, 2026): a keyboard's focus
+     stands visible on the frame's own controls, in the
+     house gold — the frame's one style, carried here so
+     bought dressing and none wear it alike. */
+  out.push('<style>#gateFrame :focus-visible{outline:2px solid #c9a24b;outline-offset:2px}</style>');
   out.push("</div>");
   out.push("<script>(function(){"
     + reportScriptSource(slug)
@@ -1264,6 +1521,7 @@ body.gate-dressed .navrow{display:flex;align-items:center;justify-content:space-
 body.gate-dressed .posmark{color:${pal.muted}}
 .gate-tracery{margin:.35rem 0 .15rem;opacity:.92}
 .gate-tracery svg{display:block;width:100%;height:2.7rem}
+body.gate-dressed :focus-visible{outline:2px solid ${pal.accent};outline-offset:2px}
 .gate-testline{padding:.72rem 1.05rem;background:#241a05;color:#e8dcc0;font-family:Georgia,serif;font-size:.93rem;line-height:1.55;border-bottom:1px solid #3a3222}
 .gate-seat{position:relative;background:${pal.card};border:1px solid ${pal.line};border-radius:20px;padding:1.05rem 1.1rem;margin:1.1rem 0;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .gate-seat-head{display:flex;gap:.95rem;align-items:flex-start}
@@ -1823,7 +2081,10 @@ export function dressShopPage(html, rec, slug, opts) {
     + "})();</script>";
   if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, foot + "</body>");
   else page = page + foot;
-  return page;
+  /* the pages upgrade: the goods pictures land softly —
+     lazy, with their true dimensions — on every dressed
+     serve, bought dressing or none. */
+  return lazyGoodsPictures(page);
 }
 
 /* ---------- the Longer Table: the shop's own pages
@@ -1899,7 +2160,7 @@ export function kindPageHtml(kind, keeping, rec, slug, opts) {
     const pieces = sample ? SAMPLE_GALLERY : (k.gallery || []);
     body = '<h2 class="gate-kindhead">The gallery</h2>'
       + pieces.map((p) => '<figure class="gate-piece">'
-        + (p.pic ? '<img src="' + p.pic + '" alt="' + htmlEsc(p.title || "a piece of the seller's work") + '">' : "")
+        + (p.pic ? '<img src="' + p.pic + '"' + pictureAttrs(p.pic) + ' alt="' + htmlEsc(p.title || "a piece of the seller's work") + '">' : "")
         + "<figcaption>" + (p.title ? "<h3>" + htmlEsc(p.title) + "</h3>" : "") + (p.line ? "<p>" + htmlEsc(p.line) + "</p>" : "") + "</figcaption></figure>").join("");
   } else if (kind === "days") {
     const rows = sample ? SAMPLE_DAYS : (k.marketDays || []);
@@ -2121,6 +2382,47 @@ export async function servePreview(store, slugRaw, pieceRaw, token) {
   return { status: 200, html: dressShopPage(html, { keeping, publishedAt: rec.publishedAt }, slug, { previewPiece: piece }) };
 }
 
+/* ---------- the buying road's write: a piece attaches
+   (Dec 9, 2026, the purchasables build) ----------
+ * The ONLY road that ever writes a purchased piece into
+ * a record, and it is called from exactly one place: the
+ * charge webhook, after a verified paid completion has
+ * resolved to this shop and this piece (the charge
+ * core's grantFromPieceCheckout). The piece stands in
+ * the owned list with origin purchased — earned and
+ * gifted keep their own origins in the same list, by
+ * the Whole Record's ordering — and a windowed piece
+ * carries the Moon standing at payment in its lineage.
+ * Idempotent by the list's own shape: a piece already
+ * owned is a no-op success, so a redelivered event
+ * changes nothing twice. The write rides the one reader
+ * (normalizeFields), so what stands is exactly what the
+ * gate would read. */
+export async function attachPurchasedPiece(store, slugRaw, pieceId, opts) {
+  const slug = cleanSlug(slugRaw || "");
+  const piece = pieceById(String(pieceId || "").trim().toLowerCase());
+  if (!slug || !piece) return { ok: false, reason: "unknown-piece" };
+  const rec = await store.getJSON("shop:" + slug);
+  if (!rec) return { ok: false, reason: "no-shop" };
+  const keeping = rec.keeping || normalizeFields({});
+  if ((keeping.dressingOwned || []).some((o) => o.id === piece.id)) {
+    return { ok: true, already: true };
+  }
+  const entry = { id: piece.id, origin: "purchased" };
+  const moon = opts && typeof opts.moon === "string" ? opts.moon : "";
+  if (moon) entry.moon = moon;
+  rec.keeping = normalizeFields({
+    ...keeping,
+    dressingOwned: [...(keeping.dressingOwned || []), entry],
+  });
+  await store.setJSON("shop:" + slug, rec);
+  const log = (await store.getJSON("log")) || [];
+  log.push(logLine((opts && opts.at) || new Date().toISOString(), "piece-purchased", slug,
+    piece.id + " attached with origin purchased" + (moon ? ", in " + moon : "")));
+  await store.setJSON("log", log.slice(-LOG_CAP));
+  return { ok: true, already: false };
+}
+
 /* ---------- the log ---------- */
 
 export function logLine(at, kind, slug, detail) {
@@ -2217,7 +2519,7 @@ export async function handleSpatt(store, action, body, ctx) {
     return { status: 200, json: { ok: true, code: "reported", words: REPORT_THANKS } };
   }
 
-  if (action === "claim" || action === "publish" || action === "status" || action === "unpublish" || action === "suggest" || action === "name-set" || action === "name-check" || action === "name-clear" || action === "telling") {
+  if (action === "claim" || action === "publish" || action === "status" || action === "unpublish" || action === "suggest" || action === "name-set" || action === "name-check" || action === "name-clear" || action === "telling" || action === "catalogue" || action === "dress-charge") {
     if (!keyHash) return { status: 401, json: { ok: false, code: "no-key", words: "This road needs the shop's publish key. It was born with your shop and stands in your shop record in the app." } };
     if (!slug) return { status: 400, json: { ok: false, code: "shape", words: screenName({ slug: String(b.slug || b.name || "") }).words } };
   }
@@ -2304,7 +2606,101 @@ export async function handleSpatt(store, action, body, ctx) {
     const rec = await store.getJSON("shop:" + slug);
     if (!rec) return { status: 200, json: { ok: true, claimed: false, standing: false, held: null, words: "No shop stands under that name yet." } };
     if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name." } };
-    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, ownName: rec.ownName ? { name: rec.ownName.name, state: rec.ownName.state, words: nameStateWords(rec.ownName) } : null, words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
+    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, ownName: rec.ownName ? { name: rec.ownName.name, state: rec.ownName.state, words: nameStateWords(rec.ownName) } : null, kept: keptFieldsOf(rec.keeping), words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
+  }
+
+  /*
+   * The catalogue answer (Dec 9, 2026, the purchasables
+   * build): every piece the catalogue holds — page and
+   * app in one answer, as they stand in one ledger —
+   * with its one plain sentence, its window state, what
+   * this shop owns and what stands, and whether the
+   * piece is priced. Priced reads only whether a price
+   * id for the piece stands in the gate's environment
+   * (SPATT_PIECE_PRICES, plugged in by Aaron's hand when
+   * he rules the prices): no price id and no amount ever
+   * travels in this answer — amounts are Aaron's, set in
+   * his own Stripe.
+   */
+  if (action === "catalogue") {
+    const rec = await store.getJSON("shop:" + slug);
+    if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet. Claim the name first, in My online shop, and the catalogue will open." } };
+    if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name." } };
+    const env = (ctx && ctx.env) || {};
+    const keeping = rec.keeping || normalizeFields({});
+    const ownedIds = new Set((keeping.dressingOwned || []).map((o) => o.id));
+    const atDate = new Date(at);
+    const shape = (p, kind, standing) => ({
+      id: p.id,
+      name: p.name,
+      side: pieceSide(p.id),
+      kind,
+      line: pieceLineFor(p.id),
+      window: p.windowed ? { moon: p.moon || null, open: windowOpen(p, atDate) } : null,
+      owned: p.id === "first-light" ? true : ownedIds.has(p.id),
+      standing: !!standing,
+      priced: !!priceIdFor(env, p.id),
+    });
+    const pieces = [
+      ...OPENINGS.map((o) => shape(o, "opening", (keeping.opening || "first-light") === o.id)),
+      ...DRESSING.map((d) => shape(d, d.kind || "dressing", (keeping.dressing || []).includes(d.id))),
+      ...PAGE_GOODS.map((g) => shape(g, "page-good", false)),
+      ...APP_DRESSING.map((d) => shape(d, "app", (keeping.appDressing || []).includes(d.id))),
+    ];
+    return { status: 200, json: { ok: true, code: "catalogue", pieces, words: "Every piece your page and your app can wear, with what you own and what stands. Trying a piece on costs nothing, and buying attaches it to your shop." } };
+  }
+
+  /*
+   * The charge road (Dec 9, 2026, the purchasables
+   * build): the keeper, in the app, says "I'll take it"
+   * — this action opens the Stripe checkout the piece
+   * attaches by. Its refusals stand in the design's
+   * order: a piece the catalogue does not hold; a piece
+   * the shop already owns; a named Moon's piece outside
+   * its Moon (the window law governs selling — what was
+   * bought stays carried); a piece not priced yet (no
+   * price id in SPATT_PIECE_PRICES — until Aaron rules
+   * the prices and plugs the ids in, this is the answer
+   * every live ask receives, by construction); Stripe
+   * dark. The session carries the shop and the piece in
+   * its metadata, and the piece attaches ONLY from the
+   * verified webhook — never from a return address.
+   */
+  if (action === "dress-charge") {
+    const rec = await store.getJSON("shop:" + slug);
+    if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet. Claim the name first, in My online shop." } };
+    if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name. Nothing was charged." } };
+    const piece = pieceById(String(b.piece || "").trim().toLowerCase());
+    if (!piece) return { status: 200, json: { ok: false, code: "unknown-piece", words: "That is not a piece the catalogue holds, so it cannot be bought." } };
+    const keeping = rec.keeping || normalizeFields({});
+    if (piece.id === "first-light") {
+      return { status: 200, json: { ok: false, code: "already-owned", words: "First Light stands on every page already — the opening a page is born with — and it is never sold." } };
+    }
+    if ((keeping.dressingOwned || []).some((o) => o.id === piece.id)) {
+      return { status: 200, json: { ok: false, code: "already-owned", words: piece.name + " already stands in your shop's keeping. A piece is bought once; from there it is yours to stand and rest as you choose." } };
+    }
+    if (piece.windowed && !windowOpen(piece, new Date(at))) {
+      return { status: 200, json: { ok: false, code: "outside-its-moon", words: piece.name + " is sold only while " + piece.moon + " stands, and that Moon is not standing now. What is bought in its Moon stays yours when the Moon turns." } };
+    }
+    const env = (ctx && ctx.env) || {};
+    if (!priceIdFor(env, piece.id)) {
+      return { status: 200, json: { ok: false, code: "not-priced", words: piece.name + " is not priced yet. Its price is Aaron's call, set in his own Stripe; until it stands there, the piece cannot be bought — and trying it on costs nothing." } };
+    }
+    const transport = ctx && typeof ctx.stripeTransport === "function" ? ctx.stripeTransport : null;
+    if (!transport) {
+      return { status: 200, json: { ok: false, code: "stripe-dark", words: "Charging is dark: Stripe is not connected. Aaron connects it himself, in his own name, when he chooses — until then no payment can be taken." } };
+    }
+    const base = (ctx && typeof ctx.baseUrl === "string" && ctx.baseUrl) || "https://codexofreality.org";
+    const session = await createPieceCheckoutSession({
+      env, transport, slug, piece,
+      successUrl: base + "/spatt/" + slug,
+      cancelUrl: base + "/spatt/" + slug,
+    });
+    if (!session.ok) {
+      return { status: 200, json: { ok: false, code: "stripe-dark", words: session.words || "Stripe did not open a checkout. Nothing was charged." } };
+    }
+    await writeLog(logLine(at, "piece-charge", slug, "a checkout opened for " + piece.id));
+    return { status: 200, json: { ok: true, code: "checkout", url: session.url, words: "Stripe holds the checkout for " + piece.name + ". When the payment stands, the piece attaches to your shop — your Spark will find it in your shop's dress and walk you to it." } };
   }
 
   if (action === "unpublish") {
