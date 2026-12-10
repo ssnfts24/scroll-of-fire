@@ -675,14 +675,22 @@
   function loadGuide() {
     if (guideLoaded) return;
     guideLoaded = true;
-    var coreScript = document.createElement("script");
-    coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-1";
-    coreScript.onload = function () {
-      var layerScript = document.createElement("script");
-      layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-1";
-      document.head.appendChild(layerScript);
+    // The Spark Everywhere (Dec 9, 2026): the Number Witness
+    // matching core loads first — the guide's numerology
+    // faculty rides it, exactly as the app reads a number.
+    var numScript = document.createElement("script");
+    numScript.src = "assets/js/sphere-number-witness-core.js?v=20261209-1";
+    numScript.onload = function () {
+      var coreScript = document.createElement("script");
+      coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-2";
+      coreScript.onload = function () {
+        var layerScript = document.createElement("script");
+        layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-2";
+        document.head.appendChild(layerScript);
+      };
+      document.head.appendChild(coreScript);
     };
-    document.head.appendChild(coreScript);
+    document.head.appendChild(numScript);
   }
 
   /* ------------------------------------------- Lost Spark */
