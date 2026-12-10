@@ -29,6 +29,25 @@
  * client's session — presence checked, value never read).
  * Visitors are guided, never given the adding road.
  *
+ * THE SPARK EVERYWHERE (Dec 9, 2026, Aaron's direction of
+ * 10:52): the guide also ENTERS NUMEROLOGY — a number asked
+ * plainly is read whole by the Number Witness matching core
+ * (sphere-number-witness-core.js, the app's own engine ported
+ * pure), each block labelled by kind, and the guide travels
+ * to the Pattern day the number names. And the keeper can
+ * ADD WHATEVER: "stand this on the Sphere: <words>" composes
+ * a keeper mark in the keeper-feed contract's exact shape
+ * (PR #556: color, day, image, topic, words), reads it back
+ * whole, and only on the keeper's yes keeps it — in the
+ * guide's local pending store, because the feed key
+ * SPHERE_KEEPER_KEY does not stand yet. The honest line
+ * rides with it: kept here until the keeper key stands —
+ * Living Day 62.14's discipline, on the web. That pending
+ * store is this layer's ONLY storage write; the session key
+ * is still presence-checked and never read out, and no Spark
+ * record is read for change, written, or moved (the Spark
+ * Update Gate, named).
+ *
  * Voice input stands only where the browser itself provides
  * it (SpeechRecognition) and is named as the browser's.
  * Without script this layer is simply absent and the page
@@ -40,6 +59,18 @@
 
   const Core = global.SphereSparkGuideCore || null;
   const Sched = () => global.SparkScheduleCore || null;
+  const Num = () => global.SphereNumberWitnessCore || null;
+
+  /* The Moon names belong to the Pattern authority alone
+   * (PatternCalendarData, read-only here) — the number core
+   * carries no table of its own. */
+  function moonNames() {
+    try {
+      const moons = global.PatternCalendarData && global.PatternCalendarData.moons;
+      if (Array.isArray(moons) && moons.length === 13) return moons.map((m) => (m ? m.name : null));
+    } catch { /* the reading names its Moons by number */ }
+    return null;
+  }
   const mount = document.getElementById("display-sphere-seat");
   if (!Core || !mount) return;
 
@@ -95,7 +126,7 @@
   const line = el("p", "sg-line");
   line.setAttribute("aria-live", "polite");
   line.textContent =
-    "Want me to take you somewhere? Name any day and I will bring you to it — and if you are the keeper, I can set things with you.";
+    "Want me to take you somewhere? Name any day and I will bring you to it — or give me a number and I will read its whole matching-up. And if you are the keeper, I can set things with you.";
   box.appendChild(line);
 
   const chips = el("div", "sg-chips");
@@ -106,7 +137,7 @@
   const form = el("form", "sg-form");
   const input = el("input");
   input.type = "text";
-  input.placeholder = "Show me Pattern Day 100…";
+  input.placeholder = "Show me Pattern Day 100 — or enter a number…";
   input.setAttribute("aria-label", "Ask the Sphere's Spark to take you somewhere");
   const goBtn = el("button", null, "Take me there");
   goBtn.type = "submit";
@@ -163,6 +194,13 @@
   card.appendChild(cardRow);
   box.appendChild(card);
 
+  // The numerology reading: the whole matching-up, block by
+  // block, each headed and labelled with its kind — standing
+  // in the seat under the guide's spoken summary.
+  const readingPanel = el("div", "sg-reading");
+  readingPanel.hidden = true;
+  box.appendChild(readingPanel);
+
   mount.appendChild(box);
 
   function say(text) { line.textContent = text; }
@@ -177,6 +215,7 @@
   chip("Show me today", "show me today");
   chip("The Day Out of Time", "take me to the day out of time");
   chip("What stands on this day?", "what stands on this day");
+  chip("What does 999 mean?", "what does 999 mean");
 
   /* ── Travel: the Spark brings you there ──────────────────── */
   function travelTo(stamp, lineText, open) {
@@ -249,8 +288,81 @@
     }
   }
 
-  yesBtn.addEventListener("click", () => { void settleYes(); });
+  /* ── Add whatever: the keeper's mark, kept pending ─────────
+   * The card serves both proposals; cardMode says which
+   * session the yes belongs to. A kept mark goes ONLY into
+   * the guide's local pending store — the keeper feed's key
+   * does not stand yet, and the mark says so. */
+  const markSession = Core.createMarkSession();
+  let cardMode = "plan";
+  let lastReading = null;
+
+  function loadPendingMarks() {
+    try {
+      const raw = global.localStorage.getItem(Core.PENDING_MARKS_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch { return []; }
+  }
+
+  function keepPendingMark(mark) {
+    const arr = loadPendingMarks();
+    arr.push(mark);
+    try {
+      global.localStorage.setItem(Core.PENDING_MARKS_KEY, JSON.stringify(arr));
+      return true;
+    } catch { return false; }
+  }
+
+  function settleMarkYes() {
+    const mark = markSession.confirm();
+    hideCard();
+    if (!mark) return;
+    if (keepPendingMark(mark)) {
+      say(Core.markKeptLine(mark));
+    } else {
+      say("This device would not keep it just now — nothing was kept. The words are still yours; say them again in a moment.");
+    }
+  }
+
+  function proposeMark(mark, ctx) {
+    const sched = Sched();
+    session.cancel();
+    markSession.propose(mark);
+    cardMode = "mark";
+    yesBtn.textContent = "Yes, keep it";
+    // The mark's day — today, by the standing reckoning — is
+    // put in front of the keeper first, as with a plan.
+    const stamp = sched.stampForCivil(ctx.todayCivil);
+    if (stamp) {
+      const rb = global.SphereRebuild;
+      if (rb && typeof rb.showDay === "function") {
+        try {
+          rb.showDay({
+            patternDay: stamp.patternDay,
+            moon: stamp.moon,
+            day: stamp.day,
+            civilDate: stamp.civilDate,
+          });
+        } catch { /* the read-back still stands */ }
+      }
+    }
+    cardText.textContent = Core.markReadBack(mark, sched, stamp);
+    card.hidden = false;
+    say("I have put today in front of you. Here is the whole of it — your yes keeps it, and nothing else does.");
+  }
+
+  yesBtn.addEventListener("click", () => {
+    if (cardMode === "mark") { settleMarkYes(); return; }
+    void settleYes();
+  });
   noBtn.addEventListener("click", () => {
+    if (cardMode === "mark") {
+      markSession.cancel();
+      hideCard();
+      say("Left unkept — nothing was kept.");
+      return;
+    }
     session.cancel();
     hideCard();
     say("Left unset — nothing was written.");
@@ -263,7 +375,10 @@
       return;
     }
     const proposal = intent.proposal;
+    markSession.cancel();
     session.propose(proposal);
+    cardMode = "plan";
+    yesBtn.textContent = "Yes, set it";
     // The day is selected on the Sphere FIRST, where the
     // keeper can see it, before anything is read back.
     const rb = global.SphereRebuild;
@@ -282,13 +397,60 @@
     say("I have put that day in front of you. Here is the whole of it — your yes sets it, and nothing else does.");
   }
 
+  /* ── Enter numerology: the whole matching-up, in the seat ── */
+  function renderReading(reading) {
+    readingPanel.textContent = "";
+    for (const block of reading.blocks || []) {
+      const wrap = el("div", "sg-block");
+      const head = el("div", "sg-block-head");
+      head.appendChild(el("span", "sg-block-title", block.heading));
+      head.appendChild(el("span", "sg-block-label", block.label));
+      wrap.appendChild(head);
+      wrap.appendChild(el("p", "sg-block-body", block.body));
+      readingPanel.appendChild(wrap);
+    }
+    readingPanel.hidden = !(reading.blocks && reading.blocks.length);
+  }
+
+  function settleNumber(intent) {
+    session.cancel(); markSession.cancel(); hideCard();
+    lastReading = intent.reading;
+    renderReading(intent.reading);
+    const summary = Core.numberSummary(intent.reading);
+    if (intent.stamp) {
+      travelTo(intent.stamp, summary, true);
+    } else {
+      say(summary);
+    }
+  }
+
   /* ── The ask ─────────────────────────────────────────────── */
   function ask(text) {
     const sched = Sched();
     const ctx = todayCtx();
     if (!sched || !ctx) { say("The reckoning is not standing just now — give the Sphere a moment and ask me again."); return; }
-    const intent = Core.parseGuideAsk(text, ctx, sched);
+    const intent = Core.parseGuideAsk(text, ctx, sched, Num(), moonNames());
+    if (intent.kind !== "number") readingPanel.hidden = true;
     switch (intent.kind) {
+      case "number":
+        settleNumber(intent);
+        break;
+      case "mark": {
+        if (!keeperStands()) { say(Core.SIGN_IN_LINE); break; }
+        if (intent.fromReading) {
+          if (!lastReading) {
+            say("Give me a number first — I will read it whole — and then say “stand it on the Sphere” and I will compose its mark for your yes.");
+            break;
+          }
+          const words = Core.markWordsForReading(lastReading, ctx.todayPatternDay);
+          const mark = Core.composeKeeperMark(words, intent.dayIndex);
+          if (!mark) { say("That reading did not compose into a mark."); break; }
+          proposeMark(mark, ctx);
+          break;
+        }
+        proposeMark(intent.mark, ctx);
+        break;
+      }
       case "travel":
         session.cancel(); hideCard();
         travelTo(intent.stamp, Core.travelLine(intent.stamp, sched), intent.open);

@@ -258,6 +258,7 @@ Everything under `docs/` is served by Netlify. These Markdown files are fetchabl
 
 - `.github`
 - `assets`
+- `cloudflare`
 - `netlify`
 - `project-files`
 - `scripts`
