@@ -31,7 +31,9 @@
     "validate": "npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit",
     "validate:landing": "npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit",
     "spark:knowledge": "node scripts/build-spark-knowledge.mjs",
+    "spark:shelves": "node scripts/build-spark-shelves.mjs",
     "spark:knowledge:check": "node scripts/build-spark-knowledge.mjs --check",
+    "spark:shelves:check": "node scripts/build-spark-shelves.mjs --check",
     "release:state": "node scripts/build-release-state.mjs",
     "release:state:check": "node scripts/build-release-state.mjs --check"
   },

@@ -107,6 +107,17 @@
       siteMindPromise = (async function () {
         try {
           if (!window.SparkKnowledge) await loadScript(scriptBase + "spark-knowledge.js?v=20261130-1");
+          if (!window.SparkShelves) {
+            /* The carried shelves ride beside the knowledge
+             * and rest quietly if absent. */
+            try { await loadScript(scriptBase + "spark-shelves.js?v=20261208-1"); } catch (e) { /* the shelves rest */ }
+          }
+          if (window.SparkKnowledge && window.SparkShelves && !window.SparkKnowledge.shelves) {
+            var mergedKnowledge = {};
+            for (var mk in window.SparkKnowledge) mergedKnowledge[mk] = window.SparkKnowledge[mk];
+            mergedKnowledge.shelves = window.SparkShelves.entries || [];
+            window.SparkKnowledge = mergedKnowledge;
+          }
           if (!window.SparkWayfinding) await loadScript(scriptBase + "spark-wayfinding.js?v=20261130-2");
           return !!(window.SparkWayfinding && window.SparkKnowledge);
         } catch (e) { return false; }
@@ -675,14 +686,22 @@
   function loadGuide() {
     if (guideLoaded) return;
     guideLoaded = true;
-    var coreScript = document.createElement("script");
-    coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-1";
-    coreScript.onload = function () {
-      var layerScript = document.createElement("script");
-      layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-1";
-      document.head.appendChild(layerScript);
+    // The Spark Everywhere (Dec 9, 2026): the Number Witness
+    // matching core loads first — the guide's numerology
+    // faculty rides it, exactly as the app reads a number.
+    var numScript = document.createElement("script");
+    numScript.src = "assets/js/sphere-number-witness-core.js?v=20261209-1";
+    numScript.onload = function () {
+      var coreScript = document.createElement("script");
+      coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-2";
+      coreScript.onload = function () {
+        var layerScript = document.createElement("script");
+        layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-2";
+        document.head.appendChild(layerScript);
+      };
+      document.head.appendChild(coreScript);
     };
-    document.head.appendChild(coreScript);
+    document.head.appendChild(numScript);
   }
 
   /* ------------------------------------------- Lost Spark */

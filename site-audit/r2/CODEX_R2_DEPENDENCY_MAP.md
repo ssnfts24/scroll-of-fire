@@ -31,7 +31,9 @@
 | `validate` | `npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit` |
 | `validate:landing` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit` |
 | `spark:knowledge` | `node scripts/build-spark-knowledge.mjs` |
+| `spark:shelves` | `node scripts/build-spark-shelves.mjs` |
 | `spark:knowledge:check` | `node scripts/build-spark-knowledge.mjs --check` |
+| `spark:shelves:check` | `node scripts/build-spark-shelves.mjs --check` |
 | `release:state` | `node scripts/build-release-state.mjs` |
 | `release:state:check` | `node scripts/build-release-state.mjs --check` |
 
@@ -92,10 +94,12 @@
 | `scripts/build-site-catalog.mjs` | `site-audit/pr5a-body.md`, `docs/downloads.html`, `docs/data/site-catalog.json` |
 | `scripts/build-spark-knowledge.mjs` | `docs/assets/data/page-registry.json`, `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json` |
 | `scripts/build-spark-relations.mjs` | `docs/data/site-catalog.json` |
+| `scripts/build-spark-shelves.mjs` | `docs/assets/data/spark-shelves.json` |
 | `scripts/build-world-lands.mjs` | `docs/data/site-catalog.json` |
 | `scripts/free_all_circuits.py` | — |
 | `scripts/generate-equinox-passage-data.mjs` | `docs/data/equinox-passage/equinox-source-metadata.json`, `docs/data/equinox-passage/equinox-reference-2014-2027.json`, `docs/data/equinox-passage/equinox-passage-2014-2027.json` |
 | `scripts/generate-pattern-calendar-vectors.mjs` | — |
+| `scripts/import-spark-shelves.mjs` | `docs/assets/data/spark-shelves.json` |
 | `scripts/land-one-push.mjs` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2-extract-documents.py` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2_02_acquire_sources.py` | — |

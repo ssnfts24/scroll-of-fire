@@ -27,7 +27,9 @@
  *     exactly once on the keeper's yes with the confirmed
  *     shape, and is not called at all on "Not yet".
  *  5. THE GATE. The guide reads and writes no Spark record:
- *     its only storage touch is the session-presence check.
+ *     its storage touches are the session-presence check and
+ *     (Spark Everywhere extension, Dec 9, 2026) the one
+ *     pending-marks store the keeper's marks wait in.
  */
 
 const test = require("node:test");
@@ -117,7 +119,17 @@ test("first law: the guide reaches for no protected internal and no Spark record
       "no protected module internal is named");
     assert.ok(!/living-time-sphere-/.test(src), "no protected file is loaded or addressed");
     assert.ok(!/SparkWholeRecord|STORAGE_KEY/.test(src), "no Spark record is read or carried");
-    assert.ok(!/setItem|removeItem/.test(src), "the guide writes no storage of its own");
+    assert.ok(!/removeItem/.test(src), "the guide removes no storage");
+  }
+  // The Spark Everywhere extension (Dec 9, 2026): the guide's
+  // ONE storage write is its local pending-marks store — the
+  // keeper marks kept on this device until the keeper key
+  // stands. The pure cores write nothing at all.
+  assert.ok(!/setItem/.test(core), "the guide core writes no storage");
+  const layerWrites = layer.match(/setItem\([^)]*\)/g) || [];
+  assert.ok(layerWrites.length >= 1, "the pending-marks keep stands in the layer");
+  for (const w of layerWrites) {
+    assert.match(w, /setItem\(Core\.PENDING_MARKS_KEY/, "the layer's only storage write is the pending-marks store");
   }
   // The only hands the layer holds are the standing public roads.
   assert.match(layer, /SphereRebuild/);

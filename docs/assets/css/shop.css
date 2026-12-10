@@ -1557,6 +1557,14 @@ body[data-chip-active]:not([data-chip-active="all"]) .shop-hero{ display:none; }
   box-shadow:inset 0 0 0 1px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
 }
 
+/* The garment shots (the six tees, the three hoodies) are
+   portrait photographs, 480 by about 560: the standing 16/10
+   frame cropped them to their dark middle band, collar and
+   hem cut off at the card's head (Aaron's phone, Dec 8, 2026).
+   The tall frame stands at their own shape, so the whole
+   garment stands in the card. */
+.merch-thumb--tall{ aspect-ratio:4/5; }
+
 /* The framed print reads as a framed print: a heavier dark mat
    inside its gold edge. */
 .merch-thumb--framed{
