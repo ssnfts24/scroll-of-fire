@@ -59,3 +59,39 @@
   border: 1px solid rgba(168, 110, 18, 0.55); text-decoration: none;
   font-size: 0.85rem;
 }
+/* The Sphere guide (Dec 9, 2026): the seat Spark's walking
+   hand on the Sphere page only. Big plain words and big tap
+   targets — a first-time visitor, a kid, a phone. The seat's
+   gold language, one step at a time. */
+.sg-guide { margin-top: 0.6rem; border-top: 1px solid rgba(168, 110, 18, 0.35); padding-top: 0.55rem; }
+.sg-line { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.45; }
+.sg-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.5rem; }
+.sg-chip {
+  padding: 0.5rem 0.75rem; border-radius: 999px; min-height: 44px;
+  border: 1px solid rgba(168, 110, 18, 0.55); background: transparent;
+  color: inherit; font: inherit; font-size: 0.95rem; cursor: pointer;
+}
+.sg-form { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.sg-form input {
+  flex: 1 1 12rem; min-width: 0; padding: 0.6rem 0.7rem; min-height: 44px;
+  border: 1px solid rgba(168, 110, 18, 0.5); border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; font-size: 1rem;
+}
+.sg-form button {
+  flex: 0 0 auto; padding: 0.6rem 0.9rem; border-radius: 8px; min-height: 44px;
+  border: 1px solid rgba(168, 110, 18, 0.6); background: rgba(242, 182, 60, 0.16);
+  color: inherit; font: inherit; font-size: 1rem; cursor: pointer;
+}
+.sg-voice-note { margin: 0.35rem 0 0; font-size: 0.8rem; opacity: 0.75; }
+.sg-card {
+  margin-top: 0.55rem; padding: 0.6rem 0.7rem; border-radius: 10px;
+  border: 1px solid rgba(168, 110, 18, 0.65); background: rgba(242, 182, 60, 0.1);
+}
+.sg-card-text { margin: 0 0 0.5rem; font-size: 1rem; line-height: 1.45; }
+.sg-card-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.sg-card-row button {
+  padding: 0.6rem 0.95rem; border-radius: 8px; min-height: 44px;
+  border: 1px solid rgba(168, 110, 18, 0.6); background: transparent;
+  color: inherit; font: inherit; font-size: 1rem; cursor: pointer;
+}
+.sg-card-row .sg-yes { background: rgba(242, 182, 60, 0.22); font-weight: 600; }

@@ -560,6 +560,12 @@ window.SparkKnowledge = {
    "domain": "Products"
   },
   {
+   "path": "spatt/publish.html",
+   "name": "The Keeper's Publish Page · Codex Of Reality",
+   "about": "The shop keeper firing page for the Codex Of Reality shop on SPATT: the prepared greeting, the 28 goods and the full dress, published in one motion u…",
+   "domain": "Products"
+  },
+  {
    "path": "spatt/rules.html",
    "name": "House Rules for Hosted Shops · Codex of Reality",
    "about": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the sel…",
