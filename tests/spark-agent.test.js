@@ -221,8 +221,51 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
         pinsOnly = removed.length === 1 && added.length === 1 && removed[0] === PINS_OUT && added[0] === PINS_IN;
       } catch { pinsOnly = false; }
     }
+    // Fourth named exception, the security hardening, by
+    // Aaron's word (the Dec 6, 2026 site security audit; the
+    // hardening run unlocked by his sentence of Dec 9, 2026,
+    // PR #563): netlify/functions/codex-guide.mjs — the Guide
+    // function itself — may differ ONLY by that hardening's
+    // shaping of its public state (the public GET state no
+    // longer carries the ceiling or the month's spend figures;
+    // the Guide's core, its rulebook, and its lib are untouched
+    // by that change, and the rulebook assertion below stands
+    // as-is). This is not a file exemption: the check below
+    // hashes the file as it stands and exempts it only when
+    // the bytes are exactly the hardened build's (commit
+    // d1e2c9ff on PR #563). Any other change to the file —
+    // one more line, a different line — fails here again.
+    const HARDENING_FILE = "netlify/functions/codex-guide.mjs";
+    const HARDENING_SHA256 = "2dc0f87bcefe0fdadb517f7298a9abc3e93cdf85cafbd2b3093375cd47393168";
+    let hardeningOnly = false;
+    if (changed.includes(HARDENING_FILE)) {
+      try {
+        const bytes = fs.readFileSync(path.join(root, HARDENING_FILE));
+        hardeningOnly = require("node:crypto").createHash("sha256").update(bytes).digest("hex") === HARDENING_SHA256;
+      } catch { hardeningOnly = false; }
+    }
+    // Scope narrowing (Dec 9, 2026, on the seat's word for
+    // PR #558's landing): the matcher below once read /guide/,
+    // any path carrying the word. That word now also names a
+    // different seat's own files — the Sphere Spark guide
+    // (docs/assets/js/sphere-spark-guide*.js and its test,
+    // PR #558) — and the bare matcher tripped this fence on
+    // that build's own landing shape, over files that are not
+    // the Codex Guide's machinery in any part. The fence's
+    // substance, per its own words above, is the Guide
+    // machinery: the codex-guide scripts, the Guide function
+    // and its lib, and the rulebook. The matcher now names
+    // exactly that machinery — codex-guide paths, the Guide
+    // function's lib (netlify/functions/lib/guide-*), and
+    // docs/guide.html (still excepted by name just below) —
+    // and its strength over every one of those files is
+    // unchanged: any difference in them fails here as before.
+    const isGuideMachinery = (f) =>
+      /codex-guide/.test(f) ||
+      /^netlify\/functions\/lib\/guide-/.test(f) ||
+      f === "docs/guide.html";
     const guideFiles = changed
-      .filter((f) => /guide/.test(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE))
+      .filter((f) => isGuideMachinery(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE) && !(hardeningOnly && f === HARDENING_FILE))
       .sort();
     assert.deepEqual(guideFiles, [], `unexpected Guide-side changes: ${guideFiles.join(", ")}`);
     assert.ok(!changed.some((f) => f.includes("codex-guide-rulebook")), "the rulebook file is untouched");

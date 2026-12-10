@@ -3,13 +3,13 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 534,
-    "publicHtmlPages": 226,
+    "resources": 536,
+    "publicHtmlPages": 227,
     "catalogEntries": 89,
     "issueCounts": {
       "no-global-navigation": 90,
       "deployed-but-unlinked": 66,
-      "unreachable-from-homepage": 4,
+      "unreachable-from-homepage": 5,
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 2,
       "not-linked-directly-from-homepage": 15,
@@ -715,7 +715,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 202,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -822,7 +822,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (16 files)",
+      "title": "docs/assets/data (15 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -890,7 +890,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (356 files)",
+      "title": "docs/assets/js (358 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -907,7 +907,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (188 files)",
+      "title": "docs/assets/media (186 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2426,7 +2426,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 206,
+        "inboundPages": 207,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2577,8 +2577,8 @@
     },
     {
       "id": "docs:privacy-policy.html",
-      "title": "Privacy Policy · Spark. Living Day | Codex of Reality",
-      "description": "Privacy policy for Spark. Living Day, the Codex of Reality companion app: the app keeps your record on your phone and cannot send it anywhere. No account, no server, no analytics.",
+      "title": "Privacy Policy · Codex of Reality",
+      "description": "Privacy policy for the Codex of Reality site, its account door, its hosted shops, and its apps: what each part holds, what it never holds, and what you can do about it.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -2595,6 +2595,7 @@
         "moons.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/rules.html",
         "start.html",
         "theory.html",
         "witness-world.html",
@@ -12058,6 +12059,45 @@
       ]
     },
     {
+      "id": "docs:spatt/publish.html",
+      "title": "The Keeper's Publish Page · Codex Of Reality",
+      "description": "The shop keeper firing page for the Codex Of Reality shop on SPATT: the prepared greeting, the 28 goods and the full dress, published in one motion under the shop publish key, typed here and never kept.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/spatt/publish.html",
+      "publicUrl": "https://codexofreality.org/spatt/publish.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/spatt/publish.html",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "spatt/publish.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
+      ]
+    },
+    {
       "id": "docs:specifications/alignment-ledger-v1.md",
       "title": "specifications/alignment-ledger-v1.md",
       "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
@@ -13246,7 +13286,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13301,7 +13341,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14231,7 +14271,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14463,7 +14503,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -15094,8 +15134,25 @@
       "issues": []
     },
     {
+      "id": "repo-folder:cloudflare",
+      "title": "cloudflare/ (3 files)",
+      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
+      "category": "Repository folder",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "cloudflare",
+      "publicUrl": null,
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "development-only",
+      "discoverability": null,
+      "issues": []
+    },
+    {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (58 files)",
+      "title": "netlify/ (72 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15197,7 +15254,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (408 files)",
+      "title": "tests/ (421 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19726,7 +19783,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19875,7 +19932,7 @@
     {
       "id": "spatt-about",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Raise your hand for the founding circle.",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Whoever holds the app may stand a shop here.",
       "category": "Guide",
       "area": "artifacts",
       "relatedProjects": [
@@ -19948,7 +20005,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -19990,7 +20047,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 5,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20989,7 +21046,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

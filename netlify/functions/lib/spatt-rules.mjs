@@ -7,16 +7,23 @@
  * screens every claimed name and every published page against
  * these rules. The words were drafted for Aaron's exact-text
  * approval (~/workspace/your_files/
- * spatt-house-rules-draft-2026-12-06.md, marked DRAFT there);
- * this module is the machine-readable form of that draft.
+ * spatt-house-rules-draft-2026-12-06.md) and stand confirmed
+ * as drafted by his word on Dec 8, 2026; this module is the
+ * machine-readable form of them.
  *
  * The machinery treats this list as replaceable data: when
  * Aaron amends the rules, the amended list drops in here (and
  * the short copy in the SPATT app) without a rebuild of the
  * gate itself. Bump RULES_VERSION when the list changes.
+ *
+ * Amendment, Aaron's word, Dec 8, 2026 (version 2): the
+ * founding staging is out. Whoever has the app paid for it;
+ * publish rests on the publish key and the rules' verdict
+ * alone. Only the "Who may stand" words changed; every other
+ * word of the confirmed rules stands as written.
  */
 
-export const RULES_VERSION = "draft 1, Dec 6, 2026";
+export const RULES_VERSION = "2, Dec 8, 2026";
 
 /* The gate Spark's office, stated once, spoken wherever the
    gate speaks: a screen and a voice, never a censor of the
@@ -90,7 +97,7 @@ export const PROHIBITED = [
    kept in the app. Same words, both surfaces. */
 export const RULES_SHORT = [
   "A hosted shop stands under the Codex of Reality's roof, at an address with the Codex's name in it. That name is lent, not given.",
-  "Who may stand: the founding circle first, sellers Aaron knows, added by his hand. The road opens wider when he says so.",
+  "Who may stand: whoever holds the SPATT app. Whoever has the app paid for it; a shop publishes on its publish key and the gate's reading of its name and page against these rules.",
   "What may be sold: goods that are yours to sell, described honestly, at the price shown.",
   "What may not be sold here: nothing illegal; no weapons; no drugs; nothing stolen or counterfeit; no adult goods; nothing that harms or deceives.",
   "Words and pictures speak truly: no page pretends to be another shop, the Codex, or a payment service, and pictures are the seller's own or the seller's to use.",

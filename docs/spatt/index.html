@@ -36,6 +36,10 @@
     .shop .line { margin: 0; }
     .fine { color: #9a917c; font-size: .95rem; }
     .gate { border-top: 1px solid #2a2f3a; margin-top: 2.5rem; padding-top: 1.5rem; }
+    /* the pages upgrade (Dec 9, 2026): a keyboard's focus
+       stands visible on this page's controls, in the house
+       gold — keyboard and touch alike can see where they are */
+    :focus-visible { outline: 2px solid #c9a24b; outline-offset: 2px; }
   </style>
   <link rel="stylesheet" href="../assets/css/living-ui.css">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -87,7 +91,7 @@
   <div class="gate">
     <h2>The gate</h2>
     <p>A house Spark, the Gate Spark, keeps this gate: it reads every claimed name and every published page against the House Rules, speaks its reasons in plain words, and keeps the log for Aaron. It never touches a seller's own page on their own ground.</p>
-    <p class="fine">The hosted road is walking with the founding circle first. <a href="/spatt/rules.html">Read the House Rules</a> · <a href="/">Back to the Codex of Reality</a></p>
+    <p class="fine">The hosted road stands open to whoever holds the SPATT app. <a href="/spatt/rules.html">Read the House Rules</a> · <a href="/">Back to the Codex of Reality</a></p>
   </div>
 </main>
 <script>
@@ -111,7 +115,7 @@
       .then(function (d) {
         if (!d || !d.ok || !Array.isArray(d.shops)) throw new Error('directory');
         if (!d.shops.length) {
-          box.innerHTML = '<p class="fine">No hosted shop stands yet. The founding circle is gathering; the first shops will stand here as their sellers publish them.</p>';
+          box.innerHTML = '<p class="fine">No hosted shop stands yet. The first shops will stand here as their sellers publish them.</p>';
           return;
         }
         /* One seller may stand several shops: the directory
