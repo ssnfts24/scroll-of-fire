@@ -1966,9 +1966,14 @@ test("no R1.7 protected file is touched by this branch", () => {
    * protected path: the Sphere page, changed by page furniture
    * only — one compact section at the foot of the page's main,
    * below the instrument: a heading, one line naming the film,
-   * and the player with its poster and preload="none", in the
-   * site's standing film pattern. The film and its poster
-   * stand in docs/assets/media/, outside the protected
+   * and the player. The player stood first as the local film
+   * with its poster and preload="none", in the site's standing
+   * film pattern; since Dec 9, 2026 (Aaron: "the YouTube
+   * replacing the videos… as the YouTube videos come out, we
+   * will update the videos") the seat carries the film's
+   * YouTube embed in the same place and size, loading lazy,
+   * and the web encode has left the tree. The poster stands
+   * in docs/assets/media/, outside the protected
    * directories. No geometry, rendering, camera, motion,
    * selection, label, calendar, service-worker, or version
    * file is touched, and the instrument's behaviour is

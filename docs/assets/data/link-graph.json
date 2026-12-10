@@ -18331,6 +18331,20 @@
    "outTotal": 1,
    "inTotal": 0
   },
+  "spatt/publish.html": {
+   "title": "The Keeper's Publish Page · Codex Of Reality",
+   "area": "codex",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [],
+   "outTotal": 1,
+   "inTotal": 0
+  },
   "spatt/rules.html": {
    "title": "House Rules for Hosted Shops · Codex of Reality",
    "area": "artifacts",
@@ -18368,13 +18382,18 @@
      "area": "codex"
     },
     {
+     "path": "spatt/publish.html",
+     "title": "The Keeper's Publish Page · Codex Of Reality",
+     "area": "codex"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
    "outTotal": 1,
-   "inTotal": 6
+   "inTotal": 7
   },
   "start.html": {
    "title": "Start Here · Redirect",
