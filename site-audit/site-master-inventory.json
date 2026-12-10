@@ -15135,7 +15135,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (62 files)",
+      "title": "netlify/ (63 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15237,7 +15237,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (416 files)",
+      "title": "tests/ (417 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
