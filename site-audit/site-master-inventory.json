@@ -3,16 +3,17 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 536,
-    "publicHtmlPages": 227,
-    "catalogEntries": 89,
+    "resources": 537,
+    "publicHtmlPages": 228,
+    "catalogEntries": 91,
     "issueCounts": {
-      "no-global-navigation": 90,
+      "no-global-navigation": 92,
+      "not-linked-directly-from-homepage": 42,
+      "reachable-only-through-atlas": 5,
       "deployed-but-unlinked": 66,
-      "unreachable-from-homepage": 5,
-      "compatibility-redirect-page": 8,
-      "reachable-only-through-atlas": 2,
-      "not-linked-directly-from-homepage": 15,
+      "unreachable-from-homepage": 8,
+      "compatibility-redirect-page": 7,
+      "not-in-sitemap": 2,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -56,14 +57,15 @@
         "path": "ab.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -111,7 +113,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -182,7 +184,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -225,14 +227,15 @@
         "path": "alignment-ledger.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -277,7 +280,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -326,7 +329,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -368,10 +371,10 @@
         "path": "scroll/editorial.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 114,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 113,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -416,14 +419,15 @@
         "path": "claims-atlas.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -477,6 +481,7 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "living-horizon.html",
         "living-time-sphere.html",
         "map.html",
         "methods.html",
@@ -536,14 +541,15 @@
         "path": "codex-atlas.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 118,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 117,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -582,14 +588,15 @@
         "path": "codex-guide.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -626,14 +633,15 @@
         "path": "codex-white-paper.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -668,14 +676,16 @@
         "path": "common-hearth.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 2,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -715,7 +725,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -762,7 +772,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 38,
+        "inboundPages": 40,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -1408,7 +1418,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -1433,13 +1443,15 @@
         "path": "aiyana-dashboard.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 1,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": []
+      "issues": [
+        "unreachable-from-homepage"
+      ]
     },
     {
       "id": "docs:assets/data/downloads-archive.html",
@@ -1463,8 +1475,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -2044,7 +2056,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2069,13 +2081,14 @@
         "path": "caravan.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 1,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
+        "unreachable-from-homepage",
         "compatibility-redirect-page"
       ]
     },
@@ -2347,59 +2360,29 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
-        "13-moon-whitepaper.html",
-        "ab.html",
         "about-aaron.html",
         "account.html",
-        "aiyana-dashboard.html",
         "aiyanas-world.html",
-        "alignment-ledger.html",
         "app.html",
         "birthday.html",
-        "caravan.html",
         "card-album.html",
         "circle.html",
-        "claims-atlas.html",
-        "codex-atlas.html",
-        "codex-guide.html",
-        "codex-white-paper.html",
-        "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
-        "downloads.html",
         "episodes.html",
-        "equinox-passage.html",
         "ethics.html",
         "everything.html",
-        "garden.html",
-        "genesis-5-timeline.html",
         "genesis-oracle.html",
         "glossary.html",
-        "glyphs.html",
-        "guide.html",
-        "how-buying-works.html",
         "hub.html",
-        "install.html",
         "invoke.html",
         "lab.html",
         "ledger.html",
         "living-time-sphere.html",
         "map.html",
-        "methods.html",
-        "micro.html",
         "moons.html",
-        "one-word.html",
-        "practices.html",
-        "privacy-policy.html",
-        "provenance.html",
         "read-your-own-day.html",
-        "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-        "scroll/editorial.html",
-        "scroll/index.html",
-        "scroll/lexicon.html",
-        "search.html",
         "shop.html",
-        "spark-echo.html",
         "spatt/about.html",
         "start.html",
         "systems/archive.html",
@@ -2411,10 +2394,6 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
-        "timeline.html",
-        "witness-method.html",
-        "witness-world.html",
-        "witness.html",
         "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/",
@@ -2426,7 +2405,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 207,
+        "inboundPages": 208,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2607,13 +2586,15 @@
         "path": "privacy-policy.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 1,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": []
+      "issues": [
+        "unreachable-from-homepage"
+      ]
     },
     {
       "id": "docs:reports/codex-advanced-rebuild-audit-2026-07-31.md",
@@ -2828,8 +2809,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 102,
         "pagesWithNavLinkToIt": 102
       },
@@ -6839,8 +6820,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 51,
         "pagesWithNavLinkToIt": 0
       },
@@ -11307,8 +11288,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
@@ -11361,8 +11342,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
@@ -11415,8 +11396,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
@@ -11468,8 +11449,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
@@ -11523,8 +11504,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11577,8 +11558,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11631,8 +11612,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
@@ -11685,8 +11666,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11738,8 +11719,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
@@ -11766,9 +11747,9 @@
         "path": "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 6,
         "pagesWithNavLinkToIt": 2
       },
@@ -11797,8 +11778,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11825,8 +11806,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11853,8 +11834,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11881,8 +11862,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11909,8 +11890,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11937,8 +11918,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11965,8 +11946,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11993,8 +11974,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -12171,36 +12152,6 @@
       "discoverability": null,
       "issues": [
         "deployed-but-unlinked"
-      ]
-    },
-    {
-      "id": "docs:start.html",
-      "title": "Start Here · Redirect",
-      "description": "Compatibility route forwarding visitors to the front door, where the three-minute start now stands as its first-visit flow.",
-      "category": "Utility",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "docs/start.html",
-      "publicUrl": "https://codexofreality.org/start.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "index.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/index.html",
-      "privacyEligibility": "utility",
-      "discoverability": {
-        "path": "start.html",
-        "inSitemap": false,
-        "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 51,
-        "pagesWithNavLinkToIt": 2
-      },
-      "issues": [
-        "compatibility-redirect-page"
       ]
     },
     {
@@ -13283,10 +13234,10 @@
         "path": "witness-world.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13338,14 +13289,15 @@
         "path": "downloads.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -13391,7 +13343,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13437,14 +13389,15 @@
         "path": "equinox-passage.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -13487,7 +13440,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 45,
+        "inboundPages": 47,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13546,7 +13499,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13604,7 +13557,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 46,
+        "inboundPages": 49,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13653,14 +13606,15 @@
         "path": "genesis-5-timeline.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -13699,7 +13653,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 42,
+        "inboundPages": 44,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13737,14 +13691,15 @@
         "path": "install.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -13814,7 +13769,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 12,
+        "inboundPages": 15,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13860,14 +13815,15 @@
         "path": "glyphs.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -13908,14 +13864,15 @@
         "path": "guide.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -13967,8 +13924,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 106,
         "pagesWithNavLinkToIt": 102
       },
@@ -14005,14 +13962,15 @@
         "path": "how-buying-works.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14065,7 +14023,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 49,
+        "inboundPages": 51,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14113,7 +14071,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14174,7 +14132,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 9,
+        "inboundPages": 11,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14201,11 +14159,13 @@
         "downloads.html",
         "ethics.html",
         "genesis-oracle.html",
+        "glossary.html",
         "hub.html",
         "index.html",
         "lab.html",
         "living-time-sphere.html",
         "moons.html",
+        "scroll/index.html",
         "shop.html",
         "start.html",
         "systems/frequencies.html",
@@ -14223,11 +14183,82 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 69,
+        "inboundPages": 72,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "living-horizon",
+      "title": "The Living Horizon — the Full Vision · Codex of Reality",
+      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
+      "category": "Vision",
+      "area": "evidence",
+      "relatedProjects": [
+        "theory-hub"
+      ],
+      "sourcePath": "docs/living-horizon.html",
+      "publicUrl": "https://codexofreality.org/living-horizon.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "about-aaron.html",
+        "account.html",
+        "aiyanas-world.html",
+        "app.html",
+        "birthday.html",
+        "card-album.html",
+        "circle.html",
+        "companions.html",
+        "covenant-caravan.html",
+        "downloads.html",
+        "episodes.html",
+        "ethics.html",
+        "everything.html",
+        "genesis-oracle.html",
+        "glossary.html",
+        "hub.html",
+        "index.html",
+        "invoke.html",
+        "lab.html",
+        "ledger.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
+        "shop.html",
+        "start.html",
+        "systems/archive.html",
+        "systems/frequencies.html",
+        "systems/mind-renewal.html",
+        "systems/recoder.html",
+        "systems/t-7.html",
+        "systems/witness.html",
+        "teach.html",
+        "theory.html",
+        "theory/canon.html",
+        "witness-world.html",
+        "witness.html",
+        "your-circle.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "living-horizon.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14271,7 +14302,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "inboundPages": 207,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14316,7 +14347,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 37,
+        "inboundPages": 39,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14363,14 +14394,15 @@
         "path": "methods.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14412,14 +14444,15 @@
         "path": "micro.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14460,7 +14493,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14487,10 +14520,12 @@
         "downloads.html",
         "genesis-oracle.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "provenance.html",
         "read-your-own-day.html",
         "shop.html",
+        "systems/frequencies.html",
         "witness-world.html",
         "witness.html"
       ],
@@ -14503,7 +14538,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 206,
+        "inboundPages": 208,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14552,14 +14587,15 @@
         "path": "one-word.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14593,7 +14629,7 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
+        "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
@@ -14644,14 +14680,15 @@
         "path": "garden.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14686,7 +14723,7 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
+        "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
@@ -14734,14 +14771,15 @@
         "path": "timeline.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14792,14 +14830,15 @@
         "path": "practices.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14843,14 +14882,15 @@
         "path": "provenance.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14896,7 +14936,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14942,7 +14982,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -15254,7 +15294,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (422 files)",
+      "title": "tests/ (423 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19537,10 +19577,10 @@
         "path": "scroll/lexicon.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 113,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 112,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -19594,9 +19634,9 @@
         "path": "scroll/index.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 121,
         "pagesWithNavLinkToIt": 105
       },
@@ -19636,8 +19676,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 10,
         "pagesWithNavLinkToIt": 0
       },
@@ -19783,7 +19823,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19828,14 +19868,15 @@
         "path": "search.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -19877,14 +19918,16 @@
         "path": "spark-echo.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 2,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -19922,7 +19965,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20056,6 +20099,75 @@
       ]
     },
     {
+      "id": "start-here",
+      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
+      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
+      "category": "Practice",
+      "area": "living-time",
+      "relatedProjects": [
+        "moons",
+        "living-time-sphere"
+      ],
+      "sourcePath": "docs/start.html",
+      "publicUrl": "https://codexofreality.org/start.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "about-aaron.html",
+        "account.html",
+        "aiyanas-world.html",
+        "app.html",
+        "birthday.html",
+        "card-album.html",
+        "circle.html",
+        "companions.html",
+        "covenant-caravan.html",
+        "downloads.html",
+        "episodes.html",
+        "ethics.html",
+        "everything.html",
+        "genesis-oracle.html",
+        "glossary.html",
+        "hub.html",
+        "index.html",
+        "invoke.html",
+        "lab.html",
+        "ledger.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "read-your-own-day.html",
+        "shop.html",
+        "systems/archive.html",
+        "systems/frequencies.html",
+        "systems/mind-renewal.html",
+        "systems/recoder.html",
+        "systems/t-7.html",
+        "systems/witness.html",
+        "teach.html",
+        "theory.html",
+        "theory/canon.html",
+        "witness-world.html",
+        "witness.html",
+        "your-circle.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "start.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 52,
+        "pagesWithNavLinkToIt": 2
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation"
+      ]
+    },
+    {
       "id": "systems-archive",
       "title": "Interactive Archive · Scroll of Fire",
       "description": "Filter and open every Scroll: Start, Guide, Theory, Manifest, Ethics, Ledger, Moons, Oracle, Systems, and more.",
@@ -20096,7 +20208,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 10,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20142,7 +20254,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20329,7 +20441,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 35,
+        "inboundPages": 37,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20532,7 +20644,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 83,
+        "inboundPages": 85,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -20997,14 +21109,15 @@
         "path": "13-moon-whitepaper.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 11,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 10,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -21043,14 +21156,15 @@
         "path": "witness.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -21094,14 +21208,15 @@
         "path": "witness-method.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -21143,7 +21258,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -21184,7 +21299,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
