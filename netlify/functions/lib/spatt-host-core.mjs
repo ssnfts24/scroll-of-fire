@@ -122,15 +122,17 @@ export const FIND_TRIGGER = 8;
    catalogue, the Longer Table's roads, the Month's
    Telling standing as a sample, and the Quiet Roof
    proposal's note — nets 39,413, the worst case this
-   number now stands above. The purchasables build
-   (Dec 9, 2026) grew it again the same way, by
-   measurement, in the open: the pages upgrade puts a
-   visible keyboard focus on every dressed page (the
-   dress stylesheet's :focus-visible rule), and the
-   plain dressed serve now nets 37,829 on the bare page
-   while the whole catalogue standing at once nets
-   41,564 — the worst case this number now stands
-   above. */
+   number now stands above. Two Dec 9, 2026 builds grew
+   it again the same way, by measurement, and this merge
+   carries both: the purchasables build's pages upgrade
+   (a visible keyboard focus on every dressed page — the
+   dress stylesheet's :focus-visible rule; the whole
+   catalogue standing at once nets 41,564) and the Digital
+   Pass (the gate's face now carries the site's silhouette
+   aura, the two drop-shadow layers the presence art
+   carries; the whole catalogue standing nets 41,578).
+   The budget stands above both measured worst cases,
+   with the headroom the two builds left it. */
 export const DRESS_BUDGET = 43500;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
@@ -1528,7 +1530,7 @@ body.gate-dressed :focus-visible{outline:2px solid ${pal.accent};outline-offset:
 .gate-dock{flex:0 0 76px;width:76px;height:92px;position:relative}
 #gateOrb{position:absolute;width:76px;text-align:center;cursor:pointer;z-index:30;transition:left .72s cubic-bezier(.45,.05,.35,1),top .72s cubic-bezier(.45,.05,.35,1),transform .8s ease,opacity .8s ease}
 #gateOrb .gate-face{display:block}
-#gateOrb .gate-face svg{width:72px;height:72px;display:block;margin:0 auto;animation:gateBreath 5.2s ease-in-out infinite;transform-origin:50% 55%}
+#gateOrb .gate-face svg{width:72px;height:72px;display:block;margin:0 auto;animation:gateBreath 5.2s ease-in-out infinite;transform-origin:50% 55%;filter:drop-shadow(0 0 6px rgba(255,226,160,.45)) drop-shadow(0 0 16px rgba(240,190,90,.28))}
 #gateOrb.travelling .gate-face svg{width:46px;height:46px;transition:width .5s ease,height .5s ease}
 #gateOrb .gate-name{display:block;font-size:.72rem;color:${pal.accent};margin-top:.15rem;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 #gateOrb::before{content:"";position:absolute;inset:-16px -12px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,${pal.accent}33,transparent 70%);animation:gateGlow 5.2s ease-in-out infinite}

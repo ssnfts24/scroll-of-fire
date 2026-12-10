@@ -808,6 +808,12 @@
   display:block;
   width:100%;
   height:auto;
+  /* The Digital Pass (Dec 9, 2026): the stage figure sheds
+     the site's silhouette aura — the presence art's two
+     layers at the same values. */
+  filter:
+    drop-shadow(0 0 6px rgba(255, 226, 160, 0.45))
+    drop-shadow(0 0 16px rgba(240, 190, 90, 0.28));
 }
 
 .shop-spark-caption{

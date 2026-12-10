@@ -127,6 +127,15 @@ html.sphere-rebuilt .spark-presence {
 }
 .sphere-spark-talk-art { width: 64px; height: 64px; flex: none; }
 .sphere-spark-talk-art svg { width: 100%; height: 100%; display: block; }
+/* The Digital Pass (Dec 9, 2026): the speaking figure
+   carries the site's silhouette aura — the presence art's
+   two layers at the same values. (The travelling figure's
+   own moon-hue shed, above, stands as it was.) */
+.sphere-spark-talk-art svg {
+  filter:
+    drop-shadow(0 0 6px rgba(255, 226, 160, 0.45))
+    drop-shadow(0 0 16px rgba(240, 190, 90, 0.28));
+}
 .sphere-spark-talk-title { margin: 0; font-size: 1.35rem; }
 .sphere-spark-talk-stage { margin: 0.2rem 0 0; color: #c9b18c; }
 /* The standing explanation stands last in the panel (Nov 26,
