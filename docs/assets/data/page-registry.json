@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 226,
+    "pages": 227,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 12
+      "Products": 13
     }
   },
   "pages": [
@@ -865,7 +865,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c311684f81bd",
+      "content_version": "sha256:9c283d51fc7d",
       "maintenance_status": "active"
     },
     {
@@ -1786,7 +1786,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0cdd5cb1ccfc",
+      "content_version": "sha256:96b642e0a39b",
       "maintenance_status": "r17-protected-terms"
     },
     {
@@ -11152,7 +11152,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:077edd3147ee",
+      "content_version": "sha256:e4a63d32e380",
       "maintenance_status": "active"
     },
     {
@@ -11258,7 +11258,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:91b257a40c38",
+      "content_version": "sha256:de00f68434d0",
       "maintenance_status": "active"
     },
     {
@@ -11292,6 +11292,39 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:1ecb1373cfdd",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "spatt-publish",
+      "path": "spatt/publish.html",
+      "title": "The Keeper's Publish Page · Codex Of Reality",
+      "description": "The shop keeper firing page for the Codex Of Reality shop on SPATT: the prepared greeting, the 28 goods and the full dress, published in one motion under the shop publish key, typed here and never kept.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/spatt/publish.html",
+      "parent": "spatt/index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "unlisted",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:434a79759846",
       "maintenance_status": "active"
     },
     {

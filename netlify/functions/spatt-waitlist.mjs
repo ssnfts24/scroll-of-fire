@@ -21,7 +21,22 @@
  */
 
 import { getStore } from "@netlify/blobs";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { handleWaitlist } from "./lib/spatt-waitlist-core.mjs";
+
+/* A constant-time key comparison (site security hardening,
+ * Dec 9, 2026), in the house manner of spark-house's
+ * houseKeyMatches: both sides are hashed first, so the
+ * digests compared are always the same length and neither
+ * timing nor length can worry the key out of the door a
+ * byte at a time. A missing key on either side never
+ * matches. */
+function keyMatches(offered, expected) {
+  if (!offered || !expected) return false;
+  const a = createHash("sha256").update(String(offered), "utf8").digest();
+  const b = createHash("sha256").update(String(expected), "utf8").digest();
+  return timingSafeEqual(a, b);
+}
 
 function json(status, obj) {
   return new Response(JSON.stringify(obj), {
@@ -58,7 +73,7 @@ export default async function handler(req) {
   if (action === "list") {
     const expected = process.env.SPATT_HOUSE_KEY;
     if (!expected) return json(503, { ok: false, error: "the list's readout is not switched on yet" });
-    houseKeyOk = req.headers.get("x-spatt-house-key") === expected;
+    houseKeyOk = keyMatches(req.headers.get("x-spatt-house-key"), expected);
   }
 
   const ip = req.headers.get("x-nf-client-connection-ip")

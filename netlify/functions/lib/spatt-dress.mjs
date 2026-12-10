@@ -71,6 +71,25 @@ export const DRESS_STYLES = [
   { id: "deep-mirror", name: "The Deep Mirror", meaning: "Deep Mirror, the still water that shows a face back to itself." },
 ];
 
+/* The theme dresses (Dec 9, 2026, the dressing catalogue's
+   second wave): a full second face for the page, worn over
+   the wardrobe family's own shapes — the family's tracery
+   and lettering stand; the theme brings the light. A theme
+   stands on a page only as a bought dressing piece (the
+   catalogue in spatt-host-core holds the ids and the
+   kinds); it is never a colorway a record can simply name,
+   so no page wears one it has not got. Two stand: the
+   Night Market, the page after dark with lantern light;
+   and the First Light, the page in daylight, the one pale
+   face in a dark-framed house. */
+export const THEMES = [
+  { id: "night-market", name: "The Night Market Dress", bg: "#070605", card: "#16110a", card2: "#20180e", accent: "#e8a33d", accentInk: "#1d1204", text: "#f7ecd8", muted: "#c2ab84", line: "#3d2f1a" },
+  { id: "first-light-dress", name: "The First Light Dress", bg: "#f3ecdb", card: "#fbf7ec", card2: "#efe5cd", accent: "#8a6414", accentInk: "#fff8e6", text: "#2b2113", muted: "#6f6046", line: "#d8c9a3" },
+];
+
+export function themeById(id) {
+  return THEMES.find((t) => t.id === id) || null;
+}
 export function colorwayById(id) {
   return COLORWAYS.find((c) => c.id === id) || null;
 }

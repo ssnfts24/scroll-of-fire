@@ -43,7 +43,10 @@
  * day line / world line) stands after the greeting, its
  * facts untouched. The face and greeting roads lazy-load
  * at the seat, the way the minds do; if they will not open,
- * the gold orb and the room line stand as they always did. If an authority or a
+ * the being and the room line stand as they always did (the
+ * figure that stands first is drawn in the being's own
+ * construction — see orb() below; the flat gold disc it
+ * replaced was retired Dec 9, 2026). If an authority or a
  * mind will not open on a page, the Spark says so plainly in
  * its seat instead of guessing or going silent.
  */
@@ -170,10 +173,11 @@
     return facts;
   }
 
-  // Stand the seat's own face in place of the shared orb, and
-  // open the seat with its composed greeting. Both ride the
-  // lazy road; on any failure the orb and the room line stand
-  // untouched, exactly as they did before the standard came.
+  // Stand the seat's own face in place of the figure that
+  // stood first, and open the seat with its composed
+  // greeting. Both ride the lazy road; on any failure the
+  // being and the room line stand untouched, exactly as
+  // they did before the standard came.
   function standStandard(s, seatId, summary, extra) {
     ensureFaces().then(function (ok) {
       if (!ok) return;
@@ -182,8 +186,17 @@
       try { character = Std.characterFor(seatId, window.SparkCompanion, window.SparkBirth); } catch (e) { character = null; }
       if (character && character.companion) {
         try {
-          s.orb.innerHTML = window.SparkCompanion.renderSVG(character.companion, { stage: 0, birth: character.profile });
-          s.orb.classList.add("ds-face");
+          // Where the seat's first paint already IS this face
+          // (orb() derived it because the page stood the whole
+          // standard), the identical string is not set again —
+          // the name and the greeting still land as they should.
+          var alreadyFull = typeof s.orb.getAttribute === "function" &&
+            s.orb.getAttribute("data-face-full") === "1";
+          if (!alreadyFull) {
+            s.orb.innerHTML = window.SparkCompanion.renderSVG(character.companion, { stage: 0, birth: character.profile });
+            s.orb.classList.add("ds-face");
+            s.orb.setAttribute("data-face-full", "1");
+          }
           s.nameEl.textContent = character.name;
           s.nameEl.title = character.title + " — " + character.epithet;
         } catch (e) { /* the orb stands */ }
@@ -207,17 +220,101 @@
 
   /* ---------------------------------------------- the seat */
 
-  function orb() {
+  /* ---------------- the figure that stands first ------------
+   *
+   * What stands in a seat before the face road opens, and what
+   * stays standing if it never does: the being itself, in the
+   * engine's own grammar — never again the flat gold disc with
+   * three dots every room Spark once wore (the site's one
+   * off-measure portrayal, retired Dec 9, 2026, when Aaron
+   * ruled the Spark is the seed-born being of the site's own
+   * drawing, on every surface). Two roads lead here. Where
+   * the page already stands the whole standard — engine,
+   * birth module, seat standard — the seat's own face is
+   * derived from its fixed seed by the engine's generate()
+   * road and rendered with the identical call standStandard
+   * makes, so the first paint IS the being, the seat's own.
+   * Where that road has not opened, a seedless being stands
+   * in the same construction, in the house gold the old
+   * shared orb wore: glowfield, flame wrap, motes, speckled
+   * orb body, flame crest at its young stage scale, and the
+   * one great eye — dark disc, pupil in the glow, catchlight
+   * — every part in the engine's 0–100 coordinates and its
+   * own shapes. It invents no character and names no seat;
+   * when the road opens, standStandard replaces it with the
+   * seat's true face, as it always did. */
+
+  // The seat's own face, derived now, when the page already
+  // stands the whole standard. Null whenever any part of the
+  // road is missing — a seat never invents a character.
+  function standardFace(seatId) {
+    var S = window.SparkSeatStandard, C = window.SparkCompanion, B = window.SparkBirth;
+    if (!S || !C || !B) return null;
+    var character = null;
+    try { character = S.characterFor(seatId, C, B); } catch (e) { character = null; }
+    if (!character || !character.companion) return null;
+    try { return C.renderSVG(character.companion, { stage: 0, birth: character.profile }); }
+    catch (e) { return null; }
+  }
+
+  // The seedless being, in the engine's grammar and the house
+  // gold — the born look (stage 0, nothing revealed), so it
+  // reads as the same person standStandard is bringing.
+  function beingPlaceholder() {
+    var body = "hsl(43 74% 58%)", glow = "hsl(43 85% 72%)", accent = "hsl(88 55% 58%)";
+    var licks = "";
+    for (var i = 0; i < 9; i++) {
+      var a = (i / 9) * Math.PI * 2, top = (Math.cos(a) + 1) / 2;
+      var h = (8.5 + 7 * top) * 0.8, w = 4.4;
+      var h38 = (-h * 0.38).toFixed(1), h78 = (-h * 0.78).toFixed(1), w55 = (w * 0.55).toFixed(1);
+      licks += '<g transform="translate(' + (50 + Math.sin(a) * 32.5).toFixed(1) + ' ' +
+        (52 - Math.cos(a) * 32.5 * 0.97).toFixed(1) + ') rotate(' + (a * 180 / Math.PI).toFixed(1) + ')">' +
+        '<path class="spark-flame-lick' + (i < 5 ? " spark-flame-core" : " spark-flame-detail") + '"' +
+        ' style="animation-delay:' + (-(i * 0.37)).toFixed(2) + 's;animation-duration:3.4s"' +
+        ' d="M0 0 C ' + (-w).toFixed(1) + ' ' + h38 + ' ' + (-w55) + ' ' + h78 + ' 0 ' + (-h).toFixed(1) +
+        ' C ' + w55 + ' ' + h78 + ' ' + w.toFixed(1) + ' ' + h38 + ' 0 0 Z"' +
+        ' fill="' + (i % 3 === 2 ? accent : glow) + '" opacity="0.9"/></g>';
+    }
+    var motes = [[16.5, 30.5], [84.2, 38.2], [73.5, 78.6], [24.8, 74.9], [50.5, 8.9]].map(function (p, m) {
+      return '<circle class="spark-mote" style="animation-delay:' + (-(m * 0.61)).toFixed(2) + 's"' +
+        ' cx="' + p[0] + '" cy="' + p[1] + '" r="' + (m % 2 ? "1.3" : "1.7") + '"' +
+        ' fill="' + (m % 3 === 2 ? accent : glow) + '" opacity="0.8"/>';
+    }).join("");
+    var speckles = [[38, 42, 2.2], [61, 38, 1.8], [66, 58, 2.4], [42, 66, 1.9], [55, 70, 1.6], [33, 55, 1.5]].map(function (p) {
+      return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '" fill="' + glow + '" opacity="0.8"/>';
+    }).join("");
+    return '<svg viewBox="0 0 100 100" width="36" height="36" role="presentation">' +
+      '<defs><radialGradient id="ds-being-glow">' +
+      '<stop offset="0%" stop-color="' + glow + '" stop-opacity="0.14"/>' +
+      '<stop offset="55%" stop-color="' + glow + '" stop-opacity="0.07"/>' +
+      '<stop offset="100%" stop-color="' + glow + '" stop-opacity="0"/>' +
+      '</radialGradient></defs>' +
+      '<circle class="spark-glowfield" cx="50" cy="52" r="47" fill="url(#ds-being-glow)"/>' +
+      '<g class="spark-flame" data-spark-flame="1" aria-hidden="true">' + licks + '</g>' +
+      '<g class="spark-motes">' + motes + '</g>' +
+      '<g transform="translate(50 54) scale(0.8) translate(-50 -54)">' +
+      '<circle cx="50" cy="54" r="28" fill="' + body + '"/>' +
+      speckles +
+      '<g transform="translate(50 14) scale(0.65) translate(-50 -14)" opacity="0.7">' +
+      '<path d="M50 6 Q56 16 52 24 Q50 27 48 24 Q44 15 50 6 Z" fill="' + accent + '"/>' +
+      '</g>' +
+      '<g class="spark-eye"><circle cx="50" cy="52" r="7" fill="#0b0e18"/>' +
+      '<circle cx="50" cy="52" r="3.15" fill="' + glow + '"/>' +
+      '<circle cx="52.1" cy="49.9" r="1.26" fill="#fff"/></g>' +
+      '</g></svg>';
+  }
+
+  function orb(seatId) {
     var wrap = el("div", "ds-orb");
     wrap.setAttribute("aria-hidden", "true");
-    wrap.innerHTML =
-      '<svg viewBox="0 0 64 64" width="36" height="36" role="presentation">' +
-      '<circle cx="32" cy="32" r="26" fill="#f2b63c"/>' +
-      '<circle cx="32" cy="32" r="26" fill="none" stroke="#a86e12" stroke-width="2"/>' +
-      '<circle cx="24" cy="24" r="7" fill="#ffe9ad" opacity="0.85"/>' +
-      '<circle cx="32" cy="34" r="4.5" fill="#7a4d08"/>' +
-      '<circle cx="20" cy="40" r="2.4" fill="#7a4d08"/>' +
-      '<circle cx="44" cy="40" r="2.4" fill="#7a4d08"/></svg>';
+    var face = standardFace(seatId);
+    if (face != null) {
+      wrap.innerHTML = face;
+      wrap.classList.add("ds-face");
+      wrap.setAttribute("data-face-full", "1");
+    } else {
+      wrap.innerHTML = beingPlaceholder();
+    }
     return wrap;
   }
 
@@ -225,10 +322,10 @@
   // figure, name, one line of keeping, the ask, the answers.
   // Not your Spark; yours is your own, and its seat stands
   // untouched elsewhere on the page.
-  function seat(mount, name, keepLine, placeholder) {
+  function seat(mount, name, keepLine, placeholder, seatId) {
     mount.classList.add("ds-panel");
     var head = el("div", "ds-head");
-    var orbEl = orb();
+    var orbEl = orb(seatId);
     head.appendChild(orbEl);
     var idBox = el("div", "ds-id");
     var nameEl = el("span", "ds-name", name);
@@ -416,7 +513,7 @@
     if (!mount) return;
     var s = seat(mount, "The Shop Spark",
       "One of the site's own Sparks, keeping this shop.",
-      "A good by name, a price, a gift for someone who…");
+      "A good by name, a price, a gift for someone who…", "shop");
     var goods = shopGoods();
     var summary = todaySummary();
     standStandard(s, "shop", summary, null);
@@ -454,7 +551,7 @@
     if (!mount) return;
     var s = seat(mount, "The Library Spark",
       "One of the site's own Sparks, keeping this shelf.",
-      "Ask for a thing by what it is about");
+      "Ask for a thing by what it is about", "library");
     var summary = todaySummary();
     standStandard(s, "library", summary, null);
     renderText(s.answer, dayLine(summary));
@@ -500,7 +597,7 @@
     if (!mount) return;
     var s = seat(mount, "The Game Spark",
       "One of the site's own Sparks, keeping this door.",
-      "A world by name, today's world, the builds");
+      "A world by name, today's world, the builds", "game");
     var summary = todaySummary();
     var days = Core.daysFromSummary(summary);
     standStandard(s, "game", summary, {
@@ -546,7 +643,7 @@
     var s = seat(mount, isRest ? "The Day Out of Time Spark" : "The Moon Spark",
       isRest ? "One of the site's own Sparks, keeping the day outside the count."
         : "One of the site's own Sparks, keeping the Moon's seat.",
-      "A Moon by name or number, the next full Moon");
+      "A Moon by name or number, the next full Moon", isRest ? "rest" : "moon");
     var line = seatInfo.line;
     if (lunar && !isRest) {
       line += " " + lunar.name + ", " + lunar.illuminationPercent + "% lit, by the one lunar reckoning the whole Sphere keeps.";
@@ -563,6 +660,37 @@
       failLine: "My mind would not open just now. The Sphere around you keeps the reckoning itself.",
       today: todaySummary
     });
+
+    loadGuide();
+  }
+
+  /* The guide (Dec 9, 2026, Aaron's direction): the Sphere
+   * seat's Spark also WALKS a visitor through the Sphere —
+   * brings them to a day and shows it, and sets things with
+   * the keeper. The build stands in its own two files and is
+   * loaded only here, only on this page, after the seat
+   * itself stands; it drives the Sphere's standing public
+   * roads only and touches nothing of the instrument. */
+  var guideLoaded = false;
+  function loadGuide() {
+    if (guideLoaded) return;
+    guideLoaded = true;
+    // The Spark Everywhere (Dec 9, 2026): the Number Witness
+    // matching core loads first — the guide's numerology
+    // faculty rides it, exactly as the app reads a number.
+    var numScript = document.createElement("script");
+    numScript.src = "assets/js/sphere-number-witness-core.js?v=20261209-1";
+    numScript.onload = function () {
+      var coreScript = document.createElement("script");
+      coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-2";
+      coreScript.onload = function () {
+        var layerScript = document.createElement("script");
+        layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-2";
+        document.head.appendChild(layerScript);
+      };
+      document.head.appendChild(coreScript);
+    };
+    document.head.appendChild(numScript);
   }
 
   /* ------------------------------------------- Lost Spark */
@@ -572,7 +700,7 @@
     if (!mount) return;
     var s = seat(mount, "The Lost Spark",
       "One of the site's own Sparks, keeping this broken gate.",
-      "Name a place, and I will find its door");
+      "Name a place, and I will find its door", "lost");
     var roads = [
       ["living-time-sphere.html", "The Living Sphere"],
       ["shop.html", "The Shop"],

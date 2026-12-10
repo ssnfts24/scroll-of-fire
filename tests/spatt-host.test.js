@@ -426,20 +426,28 @@ test("v10: the served page carries the frame: trust lines, kept line, card meta,
   assert.ok(served.html.includes("Clay Mug, Clay Vase, Gift Card."), "the seller's page stands whole inside the frame");
 });
 
-test("v10: the lightness budget holds, in its two named parts", async () => {
+test("v10: the lightness budget holds, in its named parts", async () => {
   const store = await v10Store();
   const rec = await store.getJSON("shop:martas-pottery");
   /* the frame proper, on a page the generator made (its own
-     Spark standing): inside FRAME_BUDGET */
+     Spark standing): inside FRAME_BUDGET — the frame road
+     stands whole for records from before the keeping */
   const ownPage = '<html><head></head><body><div class="sparkseat" id="wSeat"></div><input id="sfInput"></body></html>';
   const ownFramed = core.frameShopPage(ownPage, rec, "martas-pottery");
   const frameAdded = ownFramed.length - ownPage.length;
   assert.ok(frameAdded > 0 && frameAdded <= core.FRAME_BUDGET, "the frame added " + frameAdded + " of " + core.FRAME_BUDGET + " bytes");
-  /* the floor, on a bare page: frame + floor, each inside
-     its named budget */
+  /* the frame's floor, on a bare page: frame + floor,
+     inside their named budgets, on the frame road itself */
+  const bareFramed = core.frameShopPage(V10PAGE, rec, "martas-pottery");
+  const floorTotal = bareFramed.length - V10PAGE.length;
+  assert.ok(floorTotal <= core.FRAME_BUDGET + core.FLOOR_BUDGET, "frame + floor added " + floorTotal + " of " + (core.FRAME_BUDGET + core.FLOOR_BUDGET) + " bytes");
+  /* the dressed road, which serves a kept shop now: the
+     whole template, measured NET against the stored page,
+     inside DRESS_BUDGET (the bare fixture is the worst
+     case — the template removes nothing from it) */
   const served = await core.serveShop(store, "martas-pottery");
-  const total = served.html.length - V10PAGE.length;
-  assert.ok(total <= core.FRAME_BUDGET + core.FLOOR_BUDGET, "frame + floor added " + total + " of " + (core.FRAME_BUDGET + core.FLOOR_BUDGET) + " bytes");
+  const net = served.html.length - V10PAGE.length;
+  assert.ok(net > 0 && net <= core.DRESS_BUDGET, "the dressed road added a net " + net + " of " + core.DRESS_BUDGET + " bytes");
 });
 
 test("v10: the buyer report road lands in the governor's log, fenced in the house manner", async () => {
@@ -531,6 +539,34 @@ test("v10: the frame seats the buyer Spark only as the floor, and never over a r
   }
 });
 
+test("v10: where a page carries no face, the seedless being stands — never the ring emblem", async () => {
+  /* Aaron's ruling (Dec 9, 2026): the Spark's portrayal is
+     the seed-born being on every surface; the ring emblem
+     is launcher-icon language only. The gate's fallback
+     face was the second off-measure portrayal of that
+     species (the first was the site's, PR #550): a stored
+     page carrying no wface showed the emblem at its seat,
+     and the frame's floor seat showed it too. */
+  const src = read("netlify/functions/lib/spatt-host-core.mjs");
+  assert.ok(!src.includes("ORB_SVG"), "the emblem constant is gone from the source");
+  assert.ok(!src.includes('viewBox="0 0 72 72"'), "the emblem's drawing never returns");
+  const store = await v10Store();
+  const rec = await store.getJSON("shop:martas-pottery");
+  /* the dressed road: the bare fixture carries no wface,
+     so the being stands at the gate seat — glowfield,
+     flame wrap, and the one great eye */
+  const served = await core.serveShop(store, "martas-pottery");
+  assert.ok(served.html.includes("gateBeingGlow"), "the being's glowfield stands at the dressed seat");
+  assert.ok(served.html.includes("gateBeingLick"), "the being's flame wrap stands at the dressed seat");
+  assert.ok(served.html.includes("#0b0e18"), "the one great eye stands at the dressed seat");
+  /* the frame road: the floor seat carries the being too */
+  const bare = core.frameShopPage(V10PAGE, rec, "martas-pottery");
+  assert.ok(bare.includes("gateBeingGlow"), "the being stands at the frame's floor seat");
+  /* and the trust lines stand byte-identical on both roads */
+  assert.ok(served.html.includes(core.TRUST_LINE_MONEY));
+  assert.ok(bare.includes(core.TRUST_LINE_MONEY));
+});
+
 test("v10: multi-shop: one seller, several shops, the directory showing them as one seller's", async () => {
   const store = createSpattDouble();
   await core.handleSpatt(store, "founding-add", { name: "martas-pottery" }, CTX);
@@ -614,4 +650,87 @@ test("the wrapper's preflight is built on a null body (the shipped fault, pinned
   const host = read("netlify/functions/spatt-host.mjs");
   assert.doesNotMatch(host, /new Response\("",\s*\{\s*status:\s*204/, "no 204 is ever built on a string body");
   assert.match(host, /new Response\(null,\s*\{\s*status:\s*204/, "the preflight answers on a null body, as spark-agent.mjs does");
+});
+
+/* ---------- the kept fields (Dec 9, 2026, SPATT v10.7) ----------
+   A publish replaces the keeping whole, so the dressing
+   family a publish does not carry is cleared by it — and
+   that family can be set gate-side, where the seller's
+   phone cannot see it. The status road now answers its own
+   key-verified holder with the kept fields, read verbatim
+   from the standing keeping, so the app can learn what its
+   shop owns and wears and carry it back in every publish.
+   These pins hold the road: kept stands only for the key
+   holder, it is the keeping's own fields and nothing more,
+   and a kept block handed back republishes to the identical
+   keeping. The own name stands on the record, never in the
+   keeping, and no publish — the app's included — moves it. */
+
+const DRESSED = {
+  ...CLEAN,
+  dressingOwned: [
+    { id: "settling-shelves", origin: "purchased" },
+    { id: "moonlight", origin: "purchased", moon: "Deep Mirror" },
+    { id: "living-border", origin: "gifted" },
+    { id: "lit-stage", origin: "earned" },
+    { id: "table-card", origin: "given" },
+  ],
+  dressing: ["settling-shelves", "moonlight", "living-border", "lit-stage"],
+  opening: "heralds-arrival",
+  seatPlace: "head",
+  sky: "sun",
+  saleLine: "Winter seconds, priced plainly.",
+  stage: "lit-stage",
+  ownColours: { family: "thirteen-moons", accent: "#c3d3de" },
+  story: { title: "From the kiln", words: "Marta throws clay in Randle." },
+  gallery: [{ title: "The winter kiln", line: "First firing of the season.", pic: "" }],
+  marketDays: [{ market: "Randle Saturday Market", town: "Randle", days: "Saturdays", hours: "9 to 2" }],
+};
+
+test("status answers its key holder with the kept fields, verbatim from the keeping", async () => {
+  const store = await claimedStore();
+  const before = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY }, CTX);
+  assert.equal(before.json.ok, true);
+  assert.equal(before.json.kept, null, "no keeping stands yet, so no kept block stands");
+  const pub = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: DRESSED, key: KEY }, CTX);
+  assert.equal(pub.json.ok, true, pub.json.words);
+  const rec = await store.getJSON("shop:martas-pottery");
+  const status = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY }, CTX);
+  assert.equal(status.json.ok, true);
+  assert.deepEqual(status.json.kept, core.keptFieldsOf(rec.keeping), "the kept block is the keeping's own preserved fields");
+  assert.deepEqual(status.json.kept.dressingOwned, DRESSED.dressingOwned, "what the shop owns rides back with its origins and its Moon");
+  assert.deepEqual(status.json.kept.dressing, DRESSED.dressing, "the active set rides back");
+  assert.equal(status.json.kept.opening, "heralds-arrival");
+  assert.equal(status.json.kept.seatPlace, "head");
+  assert.deepEqual(status.json.kept.story, DRESSED.story, "the Longer Table rides back with the dress");
+  assert.deepEqual(status.json.kept.gallery, DRESSED.gallery);
+  assert.deepEqual(status.json.kept.marketDays, DRESSED.marketDays);
+  const wrong = await core.handleSpatt(store, "status", { slug: "martas-pottery", key: KEY2 }, CTX);
+  assert.equal(wrong.status, 403, "a wrong key is refused before any kept field is spoken");
+  assert.equal(wrong.json.kept, undefined, "no kept block leaks to a refused ask");
+});
+
+test("a kept block handed back republishes to the identical keeping, and the own name never moves", async () => {
+  const store = await claimedStore();
+  await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: DRESSED, key: KEY }, CTX);
+  const named = await core.handleSpatt(store, "name-set", { slug: "martas-pottery", domain: "martaspottery.com", key: KEY }, CTX);
+  assert.equal(named.json.ok, true, named.json.words);
+  const recBefore = await store.getJSON("shop:martas-pottery");
+  const keptBefore = core.keptFieldsOf(recBefore.keeping);
+  const ownBefore = JSON.stringify(recBefore.ownName);
+  /* the app's republish: its own fields, carrying the kept
+     block the status road taught it, word for word */
+  const repub = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: { ...CLEAN, ...keptBefore }, key: KEY }, CTX);
+  assert.equal(repub.json.ok, true, repub.json.words);
+  const recAfter = await store.getJSON("shop:martas-pottery");
+  assert.deepEqual(core.keptFieldsOf(recAfter.keeping), keptBefore, "the preserved fields read back identical after the app's publish");
+  assert.equal(JSON.stringify(recAfter.ownName), ownBefore, "the own name stands byte-identical across a publish");
+  /* and the hazard's shape, pinned so it is never mistaken
+     for the road: a publish that carries no kept block
+     clears the family, which is why the app now carries it */
+  const bare = await core.handleSpatt(store, "publish", { slug: "martas-pottery", html: PAGE, fields: CLEAN, key: KEY }, CTX);
+  assert.equal(bare.json.ok, true, bare.json.words);
+  const recBare = await store.getJSON("shop:martas-pottery");
+  assert.deepEqual(recBare.keeping.dressingOwned, [], "a publish without the family clears it — the fault v10.7 closes on the app side");
+  assert.equal(JSON.stringify(recBare.ownName), ownBefore, "even that publish leaves the own name standing");
 });

@@ -284,10 +284,13 @@
 
 .sphere-symbols-film .sphere-symbols-card-title { margin-bottom: 0.55rem; }
 
-.sphere-symbols-film video {
+.sphere-symbols-film video,
+.sphere-symbols-film iframe {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1280 / 800;
+  border: 0;
   border-radius: 8px;
 }
 

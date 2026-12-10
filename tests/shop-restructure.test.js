@@ -102,7 +102,7 @@ test("the display Shop Spark's seat stands at the head of the goods, and the kee
 test("the Ember purse stands in the Buy-today room and in the sticky bar", () => {
   assert.match(shop, /id="shop-ember-purse"/);
   assert.match(shop, /id="shop-ember-chip"/);
-  assert.match(shop, /10 Embers\s+take \$1 off a Fourthwall good, up to half its price/);
+  assert.match(shop, /10 Embers\s+take \$1 off a Fourthwall good, up to \$5 off/);
   assert.match(shop, /assets\/js\/shop-ember\.js/);
   assert.match(shop, /assets\/js\/shop-app\.js/);
 });
