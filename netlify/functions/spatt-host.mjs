@@ -73,6 +73,27 @@ function json(status, obj) {
   });
 }
 
+/* The charge road's Stripe transport (Dec 9, 2026, the
+   purchasables build): a fetch shaped as the Stripe
+   cores expect — the cores stay transport-blind, and
+   the tests drive the same shape with a double. */
+async function fetchTransport(url, init) {
+  const res = await fetch(url, init);
+  let body = null;
+  try { body = await res.json(); } catch { /* a non-JSON answer reads as no session */ }
+  return { status: res.status, json: body };
+}
+
+/* The public base a checkout returns to: the site's
+   own URL when set, else the request's own host. */
+function publicBase(req) {
+  const site = process.env.SITE_URL ? String(process.env.SITE_URL).replace(/\/+$/, "") : "";
+  if (site) return site;
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const proto = req.headers.get("x-forwarded-proto") || "https";
+  return host ? proto + "://" + host : "https://codexofreality.org";
+}
+
 function blobsStore() {
   const store = getStore({ name: "spatt-hosted", consistency: "strong" });
   return {
@@ -142,7 +163,7 @@ export default async function handler(req) {
   }
 
   try {
-    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString(), deliverSuggestion, resolveName });
+    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString(), deliverSuggestion, resolveName, env: process.env, stripeTransport: fetchTransport, baseUrl: publicBase(req) });
     return json(out.status, out.json);
   } catch (err) {
     return json(500, { ok: false, error: "the gate stumbled; nothing was changed" });
