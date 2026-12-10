@@ -946,6 +946,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/data/spark-shelves.json",
+      "sha256": "a2daa743da0949fb61795412d0b7136084f1b0511b303fa8a015f0b609f06676",
+      "publicUrl": "https://codexofreality.org/assets/data/spark-shelves.json",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/data/sphere-test-kyoto-blossom.json",
       "sha256": "2580f2105246964370f960391535ffeed0ed71fe1d09e0bd2b52572dc3c58594",
       "publicUrl": "https://codexofreality.org/assets/data/sphere-test-kyoto-blossom.json",
@@ -3707,7 +3713,7 @@
     },
     {
       "path": "docs/assets/js/display-sparks.js",
-      "sha256": "445fe72afe92881006e4c944bc1d029f2f6bdac7f1532becc424df597eb6fe06",
+      "sha256": "4cc3ede58bcfe7fb5a55d97de0bf33fd061d02e80f2717f5aa139f295436145a",
       "publicUrl": "https://codexofreality.org/assets/js/display-sparks.js",
       "status": "operational"
     },
@@ -4625,7 +4631,7 @@
     },
     {
       "path": "docs/assets/js/spark-agent-seat.js",
-      "sha256": "b926a98fd853be96d8974d4bbcac6960b5160edc587b30871e82c24409a7544d",
+      "sha256": "956104d5237e759f7abb89fcfc7c0b9e1bc986d153b859ed38ccc5bc5cca56d9",
       "publicUrl": "https://codexofreality.org/assets/js/spark-agent-seat.js",
       "status": "operational"
     },
@@ -4721,7 +4727,7 @@
     },
     {
       "path": "docs/assets/js/spark-intro.js",
-      "sha256": "08caecfcc5cd92941213959b42a90de45078c24cea6cf51f1cbc25626c19b4cf",
+      "sha256": "348c0a2c0e1842c6bad0ec6870117aa1b459ea5df46bd931e7746f8fcf44bc5a",
       "publicUrl": "https://codexofreality.org/assets/js/spark-intro.js",
       "status": "operational"
     },
@@ -4798,6 +4804,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/spark-shelves.js",
+      "sha256": "02ece9bff438068ab0d494940c7ac84de7b5c8a0d33cfb293b11e818403770c3",
+      "publicUrl": "https://codexofreality.org/assets/js/spark-shelves.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/spark-stall-checkout.js",
       "sha256": "0edad996048b9c439d530ece317d79c45312ae79fde5a6d90f8f5c192835912e",
       "publicUrl": "https://codexofreality.org/assets/js/spark-stall-checkout.js",
@@ -4823,7 +4835,7 @@
     },
     {
       "path": "docs/assets/js/spark-wayfinding.js",
-      "sha256": "41c3c72e36e2dcdd7598c7a3228239e2ba01598851e83bfaf1ea472d98bc7e12",
+      "sha256": "8b2dd690480a0d6f38dd6c0fc5d0ebb66007c50cb6e346035b0be9b2b7bbfa1a",
       "publicUrl": "https://codexofreality.org/assets/js/spark-wayfinding.js",
       "status": "operational"
     },
