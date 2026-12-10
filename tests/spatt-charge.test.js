@@ -124,8 +124,8 @@ test("the catalogue: every piece, one plain sentence each, and no price ever tra
   const r = await core.handleSpatt(store, "catalogue", { slug: "martas-pottery", key: KEY }, chargeCtx(AT_MOON9, {}, null));
   assert.equal(r.json.ok, true, r.json.words);
   const pieces = r.json.pieces;
-  assert.equal(pieces.length, 42, "4 openings + 32 dressing + 1 page good + 5 app pieces");
-  assert.equal(new Set(pieces.map((p) => p.id)).size, 42, "no piece stands twice");
+  assert.equal(pieces.length, 72, "4 openings + 62 dressing + 1 page good + 5 app pieces (the second purchasables wave grew the dressing from 32 to 62, Dec 9, 2026)");
+  assert.equal(new Set(pieces.map((p) => p.id)).size, 72, "no piece stands twice");
   for (const p of pieces) {
     assert.ok(typeof p.line === "string" && p.line.length > 10, p.id + " carries its one plain sentence");
     assert.ok(p.side === "page" || p.side === "app", p.id + " names its side");

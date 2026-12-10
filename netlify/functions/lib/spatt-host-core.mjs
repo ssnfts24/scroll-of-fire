@@ -52,11 +52,11 @@ import {
 } from "./spatt-rules.mjs";
 import {
   COLORWAYS, WARDROBE, DRESS_STYLES, THEMES,
-  colorwayById, wardrobeById, dressById, paletteFor, themeById,
+  colorwayById, wardrobeById, dressById, paletteFor, themeById, colourwayPieceById,
 } from "./spatt-dress.mjs";
 import {
   patternReading, windowOpen, attachMoonFor, priceIdFor,
-  createPieceCheckoutSession,
+  createPieceCheckoutSession, outsideWindowWords,
 } from "./spatt-charge-core.mjs";
 
 export { RULES_VERSION, GOVERNOR, RESERVED_NAMES, PROHIBITED };
@@ -130,8 +130,15 @@ export const FIND_TRIGGER = 8;
    plain dressed serve now nets 37,829 on the bare page
    while the whole catalogue standing at once nets
    41,564 — the worst case this number now stands
-   above. */
-export const DRESS_BUDGET = 43500;
+   above. The second purchasables wave (Dec 9, 2026)
+   grew it again the same way, by measurement, in the
+   open: thirty more pieces stand in the catalogue, the
+   dress stylesheet carries their rules on every dressed
+   page, and the plain dressed serve now nets 43,154 on
+   the bare page while the whole seventy-two-piece
+   catalogue standing at once nets 48,933 — the worst
+   case this number now stands above. */
+export const DRESS_BUDGET = 52500;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
 
@@ -226,6 +233,85 @@ export const DRESSING = [
   { id: "lantern-seat", name: "The Lantern Seat", kind: "seat" },
   { id: "garland-seat", name: "The Garland Seat", kind: "seat" },
   { id: "the-page-tone", name: "The Page Tone", kind: "tone" },
+  /* ---- the second purchasables wave (Dec 9, 2026;
+     Frieze's design paper; every price RULED by Aaron
+     the same evening — "Okay. Go for that. I approve
+     all of it."). Thirty pieces in five families, under
+     the fences above whole: buy once, own forever,
+     select and unselect forever, never sold twice to
+     its owner; useful or beautiful, never advantage;
+     the trust block and the report road identical
+     bought or not. ---- */
+  /* family 1: the app five's page-side kin — the same
+     motions, standing on the page, named as a pair
+     with their app twins wherever the catalogue speaks */
+  { id: "grand-arrival-page", name: "The Grand Arrival (page)" },
+  { id: "sparks-page-flourish", name: "The Spark's Page Flourish" },
+  { id: "page-breathes", name: "The Page Breathes" },
+  { id: "gold-turn", name: "The Gold Turn" },
+  { id: "turning-page", name: "The Turning Page" },
+  /* family 2: design pieces. A colourway (kind
+     "colourway") re-colours the page's accents over its
+     own palette and stands only on an unthemed page —
+     while a theme stands, the colourway rests. A frame
+     (kind "frame") stands around the page or grows its
+     tracery through it. A layout (kind "layout")
+     rearranges how the page's parts stand — the first
+     standing layout governs; the goods, their prices,
+     and the trust lines never move in meaning. */
+  { id: "ember-colourway", name: "The Ember Colourway", kind: "colourway" },
+  { id: "riverlight-colourway", name: "The Riverlight Colourway", kind: "colourway" },
+  { id: "deep-field-colourway", name: "The Deep Field Colourway", kind: "colourway" },
+  { id: "carved-frame", name: "The Carved Frame", kind: "frame" },
+  { id: "full-tracery", name: "The Full Tracery", kind: "frame" },
+  { id: "long-table", name: "The Long Table", kind: "layout" },
+  { id: "market-rows", name: "The Market Rows", kind: "layout" },
+  { id: "story-first", name: "The Story First", kind: "layout" },
+  /* family 3: the practical pieces (kind "kept") —
+     each stands on the owner's page only, carries only
+     the owner's own words and facts from the keeping
+     (their gallery, their market days, their approved
+     testimonials, their questions and answers), and
+     gives no standing anywhere else. SPATT still never
+     touches a buyer's money on any of them: every road
+     ends at the seller's own pay road, as the free page
+     does. A kept piece whose keeping carries nothing
+     renders nothing — the gate invents no content. */
+  { id: "gallery-wall", name: "The Gallery Wall", kind: "kept" },
+  { id: "hours-booking", name: "The Hours and Booking Block", kind: "kept" },
+  { id: "gift-road", name: "The Gift Road", kind: "kept" },
+  { id: "testimonials-wall", name: "The Testimonials Wall", kind: "kept" },
+  { id: "questions-fold", name: "The Questions Fold", kind: "kept" },
+  { id: "letter-list", name: "The Letter List", kind: "kept" },
+  /* family 4: the seat's wardrobe and ground — clothes
+     and ground for the keeper's own Spark at its seat,
+     never a different Spark and never a face change.
+     Dresses compose: one dress, one ground, one canopy
+     may stand together; the seat kinds wear together
+     as the wave-two seats do. */
+  { id: "travelling-cloak", name: "The Travelling Cloak", kind: "seat" },
+  { id: "makers-apron", name: "The Maker's Apron", kind: "seat" },
+  { id: "canopy-seat", name: "The Canopy Seat", kind: "seat" },
+  { id: "stone-stage", name: "The Stone Stage", kind: "seat" },
+  { id: "crowned-seat", name: "The Crowned Seat", kind: "seat" },
+  /* family 5: the seasonal and Moon-windowed pieces
+     (seasonal: true) — the window law governs the
+     whole family, selling AND standing: a piece sells
+     only while its window stands, is owned forever
+     once bought, and stands on the page only while
+     its window stands. (Whether an owned windowed
+     piece should also wake outside its window is
+     Moonlight's standing open call, Aaron's alone;
+     until he rules, window-only standing stands.)
+     Windows are named in the Pattern reckoning the
+     charge core keeps: a named Moon, a range of Moons,
+     every Moon, or the Day Out of Time alone. */
+  { id: "first-fire", name: "The First Fire", kind: "seasonal", seasonal: true, windowed: true, moon: "Seed Flame" },
+  { id: "long-light", name: "The Long Light", kind: "seasonal", seasonal: true, windowed: true, moons: ["Stone Witness", "Living Word"] },
+  { id: "harvest-band", name: "The Harvest Band", kind: "seasonal", seasonal: true, windowed: true, moons: ["Deep Mirror", "Return Path"] },
+  { id: "deep-hearth", name: "The Deep Hearth", kind: "seasonal", seasonal: true, windowed: true, moons: ["Star Remembrance", "River of Signs"] },
+  { id: "day-out-of-time-dress", name: "The Day Out of Time Dress", kind: "seasonal", seasonal: true, windowed: true, outOfTime: true },
+  { id: "turning-year-band", name: "The Turning Year Band", kind: "seasonal", seasonal: true, windowed: true, moons: ["Seed Flame", "Root Waters", "Breath Gate", "Stone Witness", "Living Word", "Fire Trial", "Crown Balance", "Deep Mirror", "Return Path", "Builder's Hand", "Star Remembrance", "River of Signs", "Completion Seal"] },
 ];
 export function openingById(id) { return OPENINGS.find((o) => o.id === id) || null; }
 export function dressingById(id) { return DRESSING.find((d) => d.id === id) || null; }
@@ -257,10 +343,14 @@ export function pageGoodById(id) { return PAGE_GOODS.find((g) => g.id === id) ||
    page's active-dressing reader never sees these ids —
    a page cannot wear an app motion — while the owned
    list accepts them, and the keeping's own appDressing
-   list names which stand in the app. Their prices are
-   proposals for Aaron's word, like every figure here:
-   The Grand Arrival $7, The Spark's Flourish $7, the
-   three small motions $2. */
+   list names which stand in the app. Their prices were
+   proposals until Aaron ruled every figure in both
+   waves on Dec 9, 2026: The Grand Arrival $7, The
+   Spark's Flourish $7, the three small motions $2 —
+   ruled, as the whole catalogue's prices are ruled.
+   (The ruled list prices stand server-side in the
+   charge core, for the Ember law; no amount ever
+   travels in the catalogue answer.) */
 export const APP_DRESSING = [
   { id: "the-grand-arrival", name: "The Grand Arrival" },
   { id: "the-sparks-flourish", name: "The Spark's Flourish" },
@@ -336,6 +426,40 @@ export const PIECE_LINES = {
   "the-table-breathes": "Each time you come back to your table, its cards rise and settle softly into place.",
   "the-coins-turn": "When you mark a good sold, a small turn of gold light marks the moment on your table.",
   "the-turning-table": "At the Turning, your table's light warms to gold for a breath as the day turns.",
+  /* the second purchasables wave (Dec 9, 2026): each
+     line is the design paper's own sentence for the
+     piece, carried verbatim — the sentence the Spark
+     speaks when it presents the piece. */
+  "grand-arrival-page": "Your Spark crosses your page and settles at its seat before it greets your buyer.",
+  "sparks-page-flourish": "When your Spark rises to speak on your page, it circles once in its own light, then speaks.",
+  "page-breathes": "When a buyer comes back to your page, the whole page breathes once, softly, as it takes its seat.",
+  "gold-turn": "When you mark a good sold in your app, your page turns a small coin of gold light beside that good the next time it opens.",
+  "turning-page": "In the turning watch of the visitor's day, your page's light warms to gold for a breath.",
+  "ember-colourway": "Your page's accents, rules, and lit places take a warm ember colour, under your family's own pattern.",
+  "riverlight-colourway": "Your page's accents, rules, and lit places take a cool river colour, under your family's own pattern.",
+  "deep-field-colourway": "Your page's accents, rules, and lit places take a deep field green, under your family's own pattern.",
+  "carved-frame": "A carved-look frame in your family's geometry stands around your whole page.",
+  "full-tracery": "Your family's tracery grows around every part of your page, head, goods, and foot, drawn whole.",
+  "long-table": "Your goods stand in one long table down the page, each with its story standing beside it.",
+  "market-rows": "Your goods stand in rows across the page, the way stalls stand at a fair.",
+  "story-first": "Your shop's own story stands first on your page, and your goods follow after it.",
+  "gallery-wall": "A wall on your page where your shop's pictures stand together, each with its own name under it.",
+  "hours-booking": "Your open hours and how to book you stand in one plain block on your page, in your own words.",
+  "gift-road": "A buyer can choose one of your goods for someone else and leave a short note with it, paying you the same direct way as always.",
+  "testimonials-wall": "Words your buyers leave for you stand on a wall on your page, each one shown only after you say yes to it.",
+  "questions-fold": "The questions your buyers ask most stand folded on your page, each one opening to your own answer.",
+  "letter-list": "A buyer can leave their address on your page to hear from your shop by letter, and the list belongs to you alone.",
+  "travelling-cloak": "Your Spark wears a travelling cloak at its seat on your page, in your family's colours.",
+  "makers-apron": "Your Spark wears a maker's apron at its seat, the dress of a shop that makes its own goods.",
+  "canopy-seat": "A small canopy in your family's pattern stands over your Spark's seat on your page.",
+  "stone-stage": "Your Spark's seat stands on a low stage of laid stones on your page.",
+  "crowned-seat": "Your Spark's seat stands crowned with your family's tracery, drawn whole around it.",
+  "first-fire": "While the Year Gate stands, a first fire burns small at your page's head.",
+  "long-light": "While the long days stand, your page's head carries the long light, bright and late.",
+  "harvest-band": "While the harvest stands, a band of gathered gold stands under your shop's name.",
+  "deep-hearth": "While the deep of the year stands, a hearth glow keeps at your page's head through the dark.",
+  "day-out-of-time-dress": "On the Day Out of Time alone, your page stands outside the count, dressed in stillness and one ring of light.",
+  "turning-year-band": "While any Moon turns, a thin band at your page's head turns with it, one step for each day of the Moon.",
 };
 export function pieceLineFor(id) { return PIECE_LINES[id] || ""; }
 
@@ -589,8 +713,12 @@ function dressingList(v) {
      to the catalogue: wave one held five pieces and the
      cap was twelve; wave two holds twenty-seven, and
      the cap stands at thirty-two so the whole catalogue
-     can stand at once, as the showcase does. */
-  return out.slice(0, 32);
+     can stand at once, as the showcase does. The
+     second purchasables wave (Dec 9, 2026) grows the
+     dressing catalogue to sixty-two, and the cap grows
+     with it, in the open, to sixty-eight — the whole
+     catalogue standing at once, with room. */
+  return out.slice(0, 68);
 }
 /* What a shop owns, each piece with its origin in the
    record's own order (earned above gifted above
@@ -612,8 +740,20 @@ function dressingOwnedList(v) {
        own reader still drops it there. An app piece can
        be owned the same way (the purchasables build):
        the owned list is the catalogue's one ledger, and
-       each side's active reader fences its own kind. */
-    if (!id || (!dressingById(id) && !pageGoodById(id) && !appDressingById(id)) || out.some((o) => o.id === id)) continue;
+       each side's active reader fences its own kind. An
+       opening can be owned the same way — the Herald's
+       Arrival, the Market Opens, and the Turning are
+       purchasable goods, and a bought opening must
+       persist in the ledger or the charge road could
+       sell it twice and the webhook's attach would
+       vanish at this reader. (The comment above this
+       reader claimed the openings stood here from the
+       purchasables build; the code did not read them
+       until the second purchasables wave, Dec 9, 2026,
+       when the caps test caught the gap. First Light
+       stands in the ledger only if a record names it;
+       the charge road never sells it.) */
+    if (!id || (!dressingById(id) && !pageGoodById(id) && !appDressingById(id) && !openingById(id)) || out.some((o) => o.id === id)) continue;
     const origin = e && typeof e === "object" && DRESSING_ORIGINS.includes(e.origin) ? e.origin : "purchased";
     const entry = { id, origin };
     if (e && typeof e === "object" && e.moon) entry.moon = String(e.moon).slice(0, 40);
@@ -623,8 +763,12 @@ function dressingOwnedList(v) {
      is: the whole of both waves, plus the page goods —
      and, since the purchasables build, the five app
      pieces and the openings a shop's record can name,
-     so the whole catalogue can stand in one ledger. */
-  return out.slice(0, 48);
+     so the whole catalogue can stand in one ledger.
+     The second purchasables wave (Dec 9, 2026) grows
+     the whole catalogue to seventy-two pieces, and
+     the cap grows with it, in the open, to eighty —
+     the whole catalogue in one ledger, with room. */
+  return out.slice(0, 80);
 }
 /* The app pieces standing in the app, read only against
    the app catalogue: an id the page wears is not read
@@ -667,6 +811,47 @@ function marketDaysList(v) {
     if (!e || typeof e !== "object") continue;
     const row = { market: str(e.market, 120), town: str(e.town, 120), days: str(e.days, 120), hours: str(e.hours, 80) };
     if (row.market || row.days) out.push(row);
+  }
+  return out.slice(0, 12);
+}
+/* The practical family's kept content (Dec 9, 2026,
+   the second purchasables wave): the testimonials a
+   keeper has said yes to, and the questions a keeper
+   answers in their own words. The reader IS the
+   fence for the wall: a testimonial stands in the
+   keeping only with the keeper's own yes on it
+   (ok: true, set by the keeper's hand in the app) —
+   an entry without the yes is not read at all, so
+   nothing a stranger writes can stand on a page
+   unbidden, ever. A question stands only with its
+   answer: a question the keeper has not answered is
+   not read, so the fold never shows a question the
+   page cannot answer. */
+function testimonialsList(v) {
+  const raw = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const e of raw) {
+    if (!e || typeof e !== "object") continue;
+    if (e.ok !== true) continue;
+    /* the admitted entry carries its yes with it
+       (ok: true, in the keeping's own shape): the kept
+       block is handed back as the next publish's
+       fields, and an approval the shape dropped would
+       be an approval the round trip lost — the v10.7
+       lesson, learned again on this family's first
+       day and pinned by the Gate case in its battery. */
+    const t = { name: str(e.name, 80), words: str(e.words || e.text, 300), ok: true };
+    if (t.words) out.push(t);
+  }
+  return out.slice(0, 12);
+}
+function questionsList(v) {
+  const raw = Array.isArray(v) ? v : [];
+  const out = [];
+  for (const e of raw) {
+    if (!e || typeof e !== "object") continue;
+    const qa = { q: str(e.q || e.question, 200), a: str(e.a || e.answer, 600) };
+    if (qa.q && qa.a) out.push(qa);
   }
   return out.slice(0, 12);
 }
@@ -781,6 +966,13 @@ export function normalizeFields(fields) {
     },
     gallery: galleryList(f.gallery),
     marketDays: marketDaysList(f.marketDays),
+    /* the practical family's own kept content (Dec 9,
+       2026, the second purchasables wave): the
+       testimonials the keeper approved and the
+       questions the keeper answered, read under the
+       fences at their readers. */
+    testimonials: testimonialsList(f.testimonials),
+    questions: questionsList(f.questions),
     goods: [],
   };
   /* a family's dress stands in for a dress field the phone
@@ -866,6 +1058,8 @@ export function keptFieldsOf(keeping) {
     story: keeping.story || { title: "", words: "" },
     gallery: keeping.gallery || [],
     marketDays: keeping.marketDays || [],
+    testimonials: keeping.testimonials || [],
+    questions: keeping.questions || [],
   }));
 }
 
@@ -904,6 +1098,17 @@ export function screenPage(fields) {
     if (d.town) spots.push(["a market's town", d.town]);
     if (d.days) spots.push(["a market's days", d.days]);
     if (d.hours) spots.push(["a market's hours", d.hours]);
+  }
+  /* the practical family's kept words stand on the
+     page, so they stand under the screen like every
+     other word the page carries (Dec 9, 2026) */
+  for (const t of k.testimonials || []) {
+    if (t.name) spots.push(["a testimonial's name", t.name]);
+    if (t.words) spots.push(["a testimonial", t.words]);
+  }
+  for (const qa of k.questions || []) {
+    if (qa.q) spots.push(["a standing question", qa.q]);
+    if (qa.a) spots.push(["a standing answer", qa.a]);
   }
   k.findMe.forEach((l) => spots.push(["a where-to-find-me line", l]));
   for (const s of k.shelves) spots.push(["a shelf's name", s]);
@@ -1670,9 +1875,51 @@ body.opening-the-market-opens .wcard:nth-child(6){animation-delay:1.15s}
 .gate-telling h2{margin:.1rem 0 .45rem;font-size:1.25rem;font-weight:400}
 .gate-telling p{margin:.35rem 0;line-height:1.55}
 .gate-telling .gate-tell-note{color:${pal.muted};font-size:.94rem}
+/* ---- the second purchasables wave (Dec 9, 2026):
+   the app five's page kin, the design pieces, the
+   practical family's sections, the seat's wardrobe,
+   and the seasonal faces. Still transform or opacity
+   only, and the reduced-motion block below rests them
+   all. ---- */
+#gateOrb.gate-flourish{animation:gateCircle 1.15s ease-in-out 1}
+@keyframes gateCircle{0%{transform:none}25%{transform:translate(9px,-9px)}50%{transform:translate(0,-15px)}75%{transform:translate(-9px,-9px)}100%{transform:none}}
+body.gate-breathe-once main{animation:gateBreathOnce 3.4s ease-in-out 1}
+@keyframes gateBreathOnce{0%,100%{transform:none}50%{transform:scale(1.008)}}
+.gate-goldcoin{display:inline-block;width:15px;height:15px;margin-left:.45rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7e08a,${pal.accent} 60%,#8a6414);vertical-align:baseline;animation:gateCoinIn 1.2s ease both}
+@keyframes gateCoinIn{from{opacity:0;transform:rotateY(90deg)}to{opacity:1;transform:none}}
+.gate-wash[data-phase="turninggold"]{opacity:.7;background:radial-gradient(ellipse at 50% -10%,${pal.accent}38,transparent 55%);animation:gateSwell 6s ease-in-out 3}
+.gate-wash[data-phase="rest"]{opacity:0}
+body.dress-carved-frame main{border:3px double ${pal.line};outline:1px solid ${pal.accent};outline-offset:6px;border-radius:6px;box-shadow:inset 0 0 0 6px ${pal.card}}
+body.dress-market-rows #stage{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+body.dress-market-rows #stage .wcard{margin:0}
+.gate-storyfirst{margin:.8rem 0 1rem;border-left:3px solid ${pal.accent};padding:.2rem 0 .2rem 1rem}
+.gate-storyfirst h2{font-weight:400;font-size:1.35rem;margin:.1rem 0 .4rem;color:${pal.text}}
+.gate-keptwall,.gate-keptblock{margin:1.2rem 0}
+.gate-quote{margin:.7rem 0;padding:.7rem 1rem;border-left:3px solid ${pal.accent};background:${pal.card};border-radius:0 14px 14px 0}
+.gate-quote p{margin:.15rem 0;line-height:1.55}
+.gate-quote cite{color:${pal.muted};font-style:normal;font-size:.93rem}
+.gate-fold{border:1px solid ${pal.line};border-radius:12px;padding:.55rem .9rem;margin:.5rem 0;background:${pal.card}}
+.gate-fold summary{cursor:pointer;color:${pal.text}}
+.gate-fold p{color:${pal.muted};line-height:1.55;margin:.45rem 0 .2rem}
+body.dress-travelling-cloak .gate-dock::before{content:"";position:absolute;left:50%;top:4px;width:90px;height:106px;margin-left:-45px;border-radius:46px 46px 60px 60px;background:linear-gradient(180deg,${pal.accent}2e,${pal.card2});border:1px solid ${pal.line};z-index:-1}
+body.dress-makers-apron .gate-dock::after{content:"";position:absolute;left:50%;bottom:-4px;width:44px;height:40px;margin-left:-22px;border-radius:5px 5px 12px 12px;background:${pal.card2};border:1px solid ${pal.accent};border-top:5px solid ${pal.accent};opacity:.95}
+body.dress-canopy-seat .gate-seat::after{content:"";position:absolute;top:-9px;left:6%;right:6%;height:16px;border-radius:50%;background:radial-gradient(circle at 8px 8px,${pal.accent} 3px,transparent 4.2px) 0 0/28px 16px repeat-x;opacity:.9;pointer-events:none}
+body.dress-stone-stage .gate-seat{background-image:radial-gradient(circle at 12px 14px,${pal.line} 2.2px,transparent 3px),radial-gradient(circle at 38px 30px,${pal.line} 1.8px,transparent 2.6px);background-size:52px 44px;box-shadow:0 18px 0 -6px ${pal.card2},0 22px 34px rgba(0,0,0,.3)}
+.gate-crown{margin:.4rem 0 -.3rem;opacity:.95}
+.gate-crown svg{display:block;width:100%;height:2.4rem}
+.gate-firstfire{display:flex;justify-content:center;margin:.3rem 0 .1rem}
+.gate-firstfire span{width:13px;height:19px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 78%,#f7e08a 0%,${pal.accent} 55%,#b3541e 100%);animation:gateFlame 2.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes gateFlame{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.12,1.2) rotate(2deg)}}
+.gate-longlight{height:3.2rem;border-radius:14px;margin:.5rem 0;background:radial-gradient(ellipse at 50% -30%,rgba(247,224,138,.5),transparent 65%),linear-gradient(180deg,${pal.card2},${pal.card});border:1px solid ${pal.line}}
+.gate-harvestband{height:1.15rem;border-radius:999px;margin:.5rem 0;background:repeating-linear-gradient(115deg,${pal.accent} 0 14px,#8a6414 14px 20px,${pal.accent} 20px 34px);opacity:.85}
+.gate-deephearth{height:3.4rem;border-radius:14px;margin:.5rem 0;background:radial-gradient(ellipse at 50% 115%,rgba(224,120,64,.5),transparent 62%),linear-gradient(180deg,${pal.card},${pal.card2});border:1px solid ${pal.line}}
+.gate-yearband{display:flex;gap:3px;justify-content:center;margin:.45rem 0 .15rem;flex-wrap:wrap}
+.gate-yearband span{width:7px;height:7px;border-radius:50%;background:${pal.line}}
+.gate-yearband span.on{background:${pal.accent};box-shadow:0 0 7px ${pal.accent}}
+body.dress-day-out-of-time-dress #gateOrb .gate-face svg{animation:none}
 @media (prefers-reduced-motion: reduce){
 #gateOrb{transition:none}
-#gateOrb .gate-face svg,#gateOrb::before,#gateOrb::after,body.gate-dressed .wcard,.gate-mote,.gate-wash,body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracery::after,body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart,body.dress-header-settling h1.shopname,body.dress-header-settling .greetline,body.dress-header-settling .bannerart,body.dress-header-settling .gate-tracery,body.dress-header-settling .gate-seat,.gate-stones span,.gate-sealring,.gate-leveline,.gate-newband::after,.gate-saleband::after,body.dress-living-word .greetline,body.dress-stone-witness h1.shopname,body.dress-builders-hand .gate-tracery svg,body.dress-builders-hand .bannerart,body.dress-river-of-signs .gate-tracery::after,body.opening-the-market-opens h1.shopname,body.opening-the-market-opens .wcard,body.gate-pool-on.dress-spark-at-work #gateOrb{animation:none}
+#gateOrb .gate-face svg,#gateOrb::before,#gateOrb::after,body.gate-dressed .wcard,.gate-mote,.gate-wash,body.dress-living-border .bannerart::after,body.dress-living-border .gate-tracery::after,body.opening-the-turning .gate-tracery,body.opening-the-turning .bannerart,body.dress-header-settling h1.shopname,body.dress-header-settling .greetline,body.dress-header-settling .bannerart,body.dress-header-settling .gate-tracery,body.dress-header-settling .gate-seat,.gate-stones span,.gate-sealring,.gate-leveline,.gate-newband::after,.gate-saleband::after,body.dress-living-word .greetline,body.dress-stone-witness h1.shopname,body.dress-builders-hand .gate-tracery svg,body.dress-builders-hand .bannerart,body.dress-river-of-signs .gate-tracery::after,body.opening-the-market-opens h1.shopname,body.opening-the-market-opens .wcard,body.gate-pool-on.dress-spark-at-work #gateOrb,#gateOrb.gate-flourish,body.gate-breathe-once main,.gate-goldcoin,.gate-firstfire span{animation:none}
 }`;
 }
 
@@ -1727,7 +1974,7 @@ function dressEngineSource(cfg) {
     "function travelTo(el){if(!el||reduced)return;undock();var r=el.getBoundingClientRect();var x=Math.max(6,Math.min(innerWidth-82,r.left+8));var y=Math.max(40,r.top-54);orb.style.left=x+'px';orb.style.top=y+'px';setTimeout(poolNear,90);}",
     "function poolNear(){if(!pool||!orb)return;var r=orb.getBoundingClientRect();var pw=Math.min(320,innerWidth-24);var x=r.left>innerWidth/2?r.left-pw-4:r.right+8;x=Math.max(8,Math.min(innerWidth-pw-8,x));var y=Math.max(34,Math.min(innerHeight-300,r.top-12));pool.style.left=x+'px';pool.style.top=y+'px';}",
     "function say(t){if(pline)pline.textContent=t;}",
-    "function openPool(){if(!pool)return;pool.classList.add('on');document.body.classList.add('gate-pool-on');poolNear();}",
+    "function openPool(){if(!pool)return;pool.classList.add('on');document.body.classList.add('gate-pool-on');poolNear();if(G.flourishPage&&orb&&!reduced){orb.classList.remove('gate-flourish');void orb.offsetWidth;orb.classList.add('gate-flourish');}}",
     "function closePool(){if(pool)pool.classList.remove('on');document.body.classList.remove('gate-pool-on');walk=null;wi=-1;goHome();}",
     "function goodOf(q){var ql=' '+String(q||'').toLowerCase()+' ',g=null;(K.goods||[]).forEach(function(x){if(x.name&&ql.indexOf(x.name.toLowerCase())>=0&&(!g||x.name.length>g.name.length))g=x;});return g;}",
     "function cardOf(name){var cards=document.querySelectorAll('.wcard');for(var i=0;i<cards.length;i++){if(cards[i].textContent&&cards[i].textContent.indexOf(name)>=0)return cards[i];}return cards.length?cards[0]:null;}",
@@ -1747,6 +1994,11 @@ function dressEngineSource(cfg) {
     "if(G.opening==='heralds-arrival'){orb.style.transition='none';orb.style.position='fixed';orb.style.left=Math.max(8,(innerWidth-76)/2)+'px';orb.style.top='64px';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.greet);},800);},300);return;}",
     "if(G.opening==='the-turning'){var s=document.getElementById('gateSeat');if(s)travelTo(s);setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.season||G.greet);},820);},1600);return;}",
     "if(G.opening==='the-market-opens'){orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},1750);return;}",
+    /* The Grand Arrival (page) (the second purchasables
+       wave): the Spark enters from the page's edge and
+       crosses the whole page to its seat before it
+       greets — the Herald's road, walked the long way. */
+    "if(G.arrivalPage){orb.style.transition='none';orb.style.position='fixed';orb.style.left='6px';orb.style.top='38vh';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.greet);},820);},450);return;}",
     "orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},720);}",
     "if(document.readyState==='complete')openAct();else window.addEventListener('load',openAct);",
     "if(G.leisure&&!reduced){setInterval(function(){if(document.visibilityState!=='visible')return;if(pool&&pool.classList.contains('on'))return;if(Date.now()-lastTouch<12000)return;var cards=document.querySelectorAll('.wcard');if(!cards.length)return;var c=cards[Math.floor(Math.random()*cards.length)];c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);},430);setTimeout(goHome,3600);},16000);}",
@@ -1758,6 +2010,21 @@ function dressEngineSource(cfg) {
        hour. Reduced motion: the wash stands still in the
        phase's light, and does not move. */
     (cfg.G && cfg.G.breath ? "if(G.breath){var wash=document.getElementById('gateWash');var setPhase=function(){if(!wash)return;var h=new Date().getHours();var p=h>=6&&h<17?'light':h>=17&&h<19?'golden':h>=19&&h<21?'turning':h>=21||h<5?'deep':'firstlight';wash.setAttribute('data-phase',p);};setPhase();setInterval(setPhase,600000);}" : ""),
+    /* The Turning Page (the second purchasables wave):
+       the same wash, lit gold for a breath only in the
+       turning watch of the visitor's day (the broad
+       evening watch, as the Breath names it) and dark
+       at rest the rest of the day. Where the Day's
+       Breath also stands, the Breath's fuller phasing
+       governs and this block is not written. */
+    (cfg.G && cfg.G.turningPage && !cfg.G.breath ? "if(G.turningPage){var twash=document.getElementById('gateWash');var tPhase=function(){if(!twash)return;var h=new Date().getHours();twash.setAttribute('data-phase',h>=19&&h<21?'turninggold':'rest');};tPhase();setInterval(tPhase,600000);}" : ""),
+    /* The Page Breathes (the second purchasables wave):
+       on a buyer's return visit — a visit their own
+       device remembers, in the Page Tone's manner — the
+       page breathes once as it takes its seat. A first
+       visit only leaves the mark. Reduced motion: no
+       breath, ever. */
+    (cfg.G && cfg.G.breathesPage ? "if(G.breathesPage){var bseen=false;try{bseen=!!localStorage.getItem('gate-visit:'+G.slug);localStorage.setItem('gate-visit:'+G.slug,'1');}catch(e){}if(bseen&&!reduced)document.body.classList.add('gate-breathe-once');}" : ""),
     /* The Page Tone: sound only at the visitor's own
        choosing. The button sounds the chime; a remembered
        choice (kept on the visitor's own device) lights
@@ -1794,6 +2061,24 @@ export function dressShopPage(html, rec, slug, opts) {
     if (openingById(o.previewPiece)) opening = o.previewPiece;
     else if (dressingById(o.previewPiece) && !dressing.includes(o.previewPiece)) dressing.push(o.previewPiece);
   }
+  /* the seasonal family's standing law (Dec 9, 2026,
+     the second purchasables wave): a seasonal piece
+     stands on the page only while its window stands,
+     so on the plain serve a piece whose window is shut
+     rests, owned and carried but not standing. The
+     bench and the try-on clone stand a piece for the
+     keeper's eye regardless — the bench is a bench,
+     and a try-on is a try-on — and the record is never
+     touched either way. The reckoning is the charge
+     core's own, read at serve time. */
+  const atDate = new Date(o.at || Date.now());
+  const reading = patternReading(atDate);
+  if (!o.showcase) {
+    dressing = dressing.filter((id) => {
+      const d = dressingById(id);
+      return !(d && d.seasonal) || id === o.previewPiece || windowOpen(d, atDate);
+    });
+  }
   /* wave two's seats of a kind (Dec 9, 2026). A theme
      dresses the whole page: the first standing theme
      brings the light, and the family's own shapes and
@@ -1805,10 +2090,25 @@ export function dressShopPage(html, rec, slug, opts) {
      tone and the breath are engine facts, read here. */
   const themeId = o.showcase ? "" : (dressing.find((id) => { const d = dressingById(id); return d && d.kind === "theme"; }) || "");
   const theme = themeId ? themeById(themeId) : null;
-  const pal = theme ? { ...theme } : palOwn;
+  /* a colourway (the second purchasables wave) moves
+     the page's accent, its ink, and its line over the
+     page's own palette — never its words or grounds —
+     and stands only on an unthemed page: while a theme
+     stands, the colourway rests. Like the theme, it is
+     tried on by the preview road, not stood on the
+     bench, so Aaron's bench keeps his own colours. */
+  const colourwayId = (o.showcase || themeId) ? "" : (dressing.find((id) => { const d = dressingById(id); return d && d.kind === "colourway"; }) || "");
+  const cw = colourwayId ? colourwayPieceById(colourwayId) : null;
+  const pal = theme ? { ...theme } : (cw ? { ...palOwn, accent: cw.accent, accentInk: cw.accentInk, line: cw.line } : palOwn);
+  /* a layout (the second purchasables wave): the first
+     standing layout governs how the page's parts stand;
+     the rest rest. The goods, their prices, and the
+     trust lines never move in meaning. */
+  const layoutId = dressing.find((id) => { const d = dressingById(id); return d && d.kind === "layout"; }) || "";
   const stageId = k.stage || dressing.find((id) => { const d = dressingById(id); return d && d.kind === "stage"; }) || "";
   const toneStands = dressing.includes("the-page-tone");
   const breathStands = dressing.includes("the-days-breath") || dressing.includes("breath-gate");
+  const turningPageStands = dressing.includes("turning-page");
   /* the ceremonies' and the sky's demo marks: on the
      test roads only (the showcase, or a preview of one
      of those pieces), where the record carries no
@@ -1818,12 +2118,21 @@ export function dressShopPage(html, rec, slug, opts) {
      a placeholder. Serve-time only; the record is
      never touched, and the plain address borrows
      nothing. */
-  const demoing = !!o.showcase || ["the-sellers-sky", "new-at-the-table", "sale-day"].includes(o.previewPiece || "");
+  const demoing = !!o.showcase || ["the-sellers-sky", "new-at-the-table", "sale-day", "gold-turn"].includes(o.previewPiece || "");
+  const anySold = (k.goods || []).some((g) => /sold/i.test(g.availability || ""));
   const ek = demoing ? {
     ...k,
     sky: k.sky || "rain",
     saleLine: k.saleLine || "Sale day at this table. On a bought page, the keeper's own sale words stand here.",
-    goods: (k.goods || []).map((g, i) => (i === 0 && !(k.goods || []).some((x) => x.fresh) ? { ...g, fresh: true } : g)),
+    goods: (k.goods || []).map((g, i) => {
+      let x = i === 0 && !(k.goods || []).some((y) => y.fresh) ? { ...g, fresh: true } : g;
+      /* the Gold Turn's demo mark, borrowed the same
+         way: on the test roads, where no good carries
+         the seller's own sold mark, the first good
+         borrows one, plainly test, serve-time only */
+      if (i === 0 && !anySold && (o.showcase || o.previewPiece === "gold-turn")) x = { ...x, availability: "Sold" };
+      return x;
+    }),
   } : k;
   let page = injectCardMeta(String(html || ""), k, slug);
   if (o.previewPiece) {
@@ -1917,8 +2226,22 @@ export function dressShopPage(html, rec, slug, opts) {
      the Builder's Hand and the River of Signs dress the
      tracery too, so it stands for them as well) */
   const tracery = tracerySvg(fam, pal);
-  if (tracery && (dressing.includes("living-border") || dressing.includes("builders-hand") || dressing.includes("river-of-signs") || opening === "the-turning") && !/class="bannerart"/.test(page)) {
+  if (tracery && (dressing.includes("living-border") || dressing.includes("builders-hand") || dressing.includes("river-of-signs") || dressing.includes("full-tracery") || opening === "the-turning") && !/class="bannerart"/.test(page)) {
     page = page.replace(/(<h1 class="shopname">[\s\S]*?<\/h1>)/, "$1" + '<div class="gate-tracery" aria-hidden="true">' + tracery + "</div>");
+  }
+  /* the Full Tracery (the second purchasables wave):
+     the family's tracery grows around every part of
+     the page — the head (above), the goods, and the
+     foot — drawn whole, over nothing it could cover. */
+  if (tracery && dressing.includes("full-tracery")) {
+    if (/<div id="stage">/.test(page)) page = page.replace(/<div id="stage">/, '<div class="gate-tracery" aria-hidden="true">' + tracery + "</div>" + '<div id="stage">');
+    if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, '<div class="gate-tracery" aria-hidden="true">' + tracery + "</div></main>");
+  }
+  /* the Crowned Seat: the family's tracery drawn whole
+     around the Spark's seat, standing over the seat
+     and over nothing else. */
+  if (tracery && dressing.includes("crowned-seat") && page.includes('<section class="gate-seat"')) {
+    page = page.replace(/<section class="gate-seat"/, '<div class="gate-crown" aria-hidden="true">' + tracery + '</div><section class="gate-seat"');
   }
   /* the header band, in the header and nowhere else:
      Moonlight's band, grown in wave two into the band
@@ -1981,12 +2304,52 @@ export function dressShopPage(html, rec, slug, opts) {
   if (dressing.includes("sale-day") && ek.saleLine) {
     afterName('<div class="gate-saleband"><b>Sale day.</b> ' + htmlEsc(ek.saleLine) + "</div>");
   }
+  /* the Gold Turn (the second purchasables wave): a
+     small coin of gold light beside each good the
+     record itself marks sold — the seller's own sold
+     words in the good's availability, read as they
+     stand; no mark in the record, no coin on the page.
+     (The test roads borrow a mark, plainly test, as
+     the ceremonies do.) */
+  if (dressing.includes("gold-turn")) {
+    for (const g of (ek.goods || [])) {
+      if (!g.name || !/sold/i.test(g.availability || "")) continue;
+      const raw = "<h3>" + g.name + "</h3>";
+      const needle = page.includes(raw) ? raw : "<h3>" + htmlEsc(g.name) + "</h3>";
+      if (page.includes(needle)) page = page.replace(needle, needle + '<span class="gate-goldcoin" aria-hidden="true"></span>');
+    }
+  }
+  /* the seasonal family's faces (the second
+     purchasables wave), each standing at the page's
+     head in its window — the filter above has already
+     rested the closed windows on the plain serve, and
+     the bench stands them all for the keeper's eye:
+     the First Fire's small flame, the Long Light's
+     bright band, the Harvest Band under the name, the
+     Deep Hearth's glow, the Turning Year Band's steps
+     (one for each day of the Moon, the standing day
+     lit), and the Day Out of Time's one ring of light,
+     wearing the Completion Seal's own ring. */
+  if (dressing.includes("first-fire")) afterName('<div class="gate-firstfire" aria-hidden="true"><span></span></div>');
+  if (dressing.includes("long-light")) afterName('<div class="gate-longlight" aria-hidden="true"></div>');
+  if (dressing.includes("harvest-band")) afterName('<div class="gate-harvestband" aria-hidden="true"></div>');
+  if (dressing.includes("deep-hearth")) afterName('<div class="gate-deephearth" aria-hidden="true"></div>');
+  if (dressing.includes("turning-year-band")) {
+    let steps = "";
+    for (let i = 1; i <= 28; i++) steps += "<span" + (reading.moonDay === i ? ' class="on"' : "") + "></span>";
+    afterName('<div class="gate-yearband" aria-hidden="true">' + steps + "</div>");
+  }
+  if (dressing.includes("day-out-of-time-dress")) afterName('<div class="gate-sealring" aria-hidden="true"></div>');
   /* the Day's Breath wash, a fixed light over the page
      and under nothing it could cover: it stands behind
      the page's own ground (z-index under the content's
      flow, pointer-events none), and the engine phases
-     it. Breath Gate wears the same wash, swelling. */
-  if (breathStands) {
+     it. Breath Gate wears the same wash, swelling. The
+     Turning Page (the second purchasables wave) wears
+     the same wash for its one watch: the engine lights
+     it gold only in the turning watch of the visitor's
+     day, and it rests dark the rest of the day. */
+  if (breathStands || turningPageStands) {
     const wash = '<div class="gate-wash" id="gateWash" aria-hidden="true"></div>';
     if (/<main[^>]*>/.test(page)) page = page.replace(/<main[^>]*>/, (m) => m + wash);
     else if (/<body[^>]*>/.test(page)) page = page.replace(/<body[^>]*>/, (m) => m + wash);
@@ -1999,7 +2362,7 @@ export function dressShopPage(html, rec, slug, opts) {
   }
   /* the test lines, plainly test, at the page's head */
   let testLine = "";
-  if (o.showcase) testLine = '<div class="gate-testline">Test dressing: the whole catalogue, both waves, stands on this page for the keeper&rsquo;s eye. None of it is bought, and nothing is kept: take the word off the address and it is gone.</div>'
+  if (o.showcase) testLine = '<div class="gate-testline">Test dressing: the whole catalogue, both waves and both purchasables waves, stands on this page for the keeper&rsquo;s eye. None of it is bought, and nothing is kept: take the word off the address and it is gone.</div>'
     /* the Quiet Roof stands on the bench as what it is:
        a proposal for Aaron's word (the design paper,
        Part One §6). It renders on the showcase only —
@@ -2029,6 +2392,83 @@ export function dressShopPage(html, rec, slug, opts) {
   if (/<\/head>/i.test(page)) page = page.replace(/<\/head>/i, style + "</head>");
   else if (/<body[^>]*>/.test(page)) page = page.replace(/<body[^>]*>/, (m) => m + style);
   else page = style + page;
+  /* the Story First layout (the second purchasables
+     wave): where it is the standing layout and the
+     record carries the shop's own story, the story
+     stands first on the page and the goods follow
+     after it. No story in the record, no block: the
+     gate invents no story. */
+  if (layoutId === "story-first" && k.story && k.story.words) {
+    const paras = k.story.words.split(/\r?\n+/).map((s) => s.trim()).filter(Boolean).slice(0, 3);
+    if (paras.length) {
+      const block = '<section class="gate-storyfirst">'
+        + (k.story.title ? "<h2>" + htmlEsc(k.story.title) + "</h2>" : "")
+        + paras.map((p) => '<p class="gate-story-p">' + htmlEsc(p) + "</p>").join("") + "</section>";
+      if (/<div id="stage">/.test(page)) page = page.replace(/<div id="stage">/, block + '<div id="stage">');
+      else if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, block + "</main>");
+      else page = page + block;
+    }
+  }
+  /* the practical family (the second purchasables
+     wave): a section on the shop's own front for each
+     standing kept piece, built only from the keeper's
+     own kept content, under the family's fences — the
+     owner's page only, the owner's own words and
+     facts, no standing anywhere else, and every road
+     ending at the seller's own pay road, exactly as
+     the free page's do. A piece whose keeping carries
+     nothing renders nothing. The trust block and the
+     report road below are untouched by any of it:
+     identical bought or not, as they stand on every
+     dressed page. */
+  const keptSections = [];
+  if (dressing.includes("gallery-wall") && (k.gallery || []).length) {
+    const figs = k.gallery.map((p) => '<figure class="gate-piece">'
+      + (p.pic ? '<img src="' + p.pic + '" alt="' + htmlEsc(p.title || "a picture from the shop") + '">' : "")
+      + (p.title ? "<figcaption><h3>" + htmlEsc(p.title) + "</h3>" + (p.line ? "<p>" + htmlEsc(p.line) + "</p>" : "") + "</figcaption>" : "")
+      + "</figure>").join("");
+    keptSections.push('<section class="gate-keptwall"><h2 class="gate-kindhead">The gallery wall</h2>' + figs + "</section>");
+  }
+  if (dressing.includes("hours-booking") && ((k.marketDays || []).length || (k.contactRoad && k.contactRoad.value))) {
+    const rows = (k.marketDays || []).map((d) => '<div class="gate-dayrow"><span class="mname">' + htmlEsc(d.market || "At the market") + "</span>"
+      + (d.days ? ' <span class="mdays">' + htmlEsc(d.days) + "</span>" : "")
+      + ((d.hours || d.town) ? "<p>" + htmlEsc([d.hours, d.town].filter(Boolean).join(" · ")) + "</p>" : "") + "</div>").join("");
+    const cr = k.contactRoad || { kind: "", value: "" };
+    let book = "";
+    if (cr.kind === "email" && cr.value) book = '<p>To book, write to <a class="contactroad" href="mailto:' + htmlEsc(cr.value) + '">' + htmlEsc(cr.value) + "</a>.</p>";
+    else if (cr.kind === "link" && /^https?:\/\//i.test(cr.value || "")) book = '<p>To book, use the seller&rsquo;s own road: <a class="contactroad" href="' + htmlEsc(cr.value) + '">' + htmlEsc(cr.value) + "</a>.</p>";
+    else if (cr.value) book = "<p>To book, reach the seller at " + htmlEsc(cr.value) + ".</p>";
+    keptSections.push('<section class="gate-keptblock"><h2 class="gate-kindhead">Hours and booking</h2>' + rows + book + "</section>");
+  }
+  if (dressing.includes("gift-road") && (k.goods || []).length) {
+    keptSections.push('<section class="gate-keptblock"><h2 class="gate-kindhead">Buying for someone else</h2>'
+      + "<p>Choose any good on this page for someone else, pay the seller the same direct way as always, and leave your short note with your payment, or by the seller&rsquo;s contact road where one stands. The good reaches them the way its own card says.</p></section>");
+  }
+  if (dressing.includes("testimonials-wall") && (k.testimonials || []).length) {
+    const quotes = k.testimonials.map((t) => '<blockquote class="gate-quote"><p>' + htmlEsc(t.words) + "</p>"
+      + (t.name ? "<cite>" + htmlEsc(t.name) + "</cite>" : "") + "</blockquote>").join("");
+    keptSections.push('<section class="gate-keptwall"><h2 class="gate-kindhead">Words from buyers</h2>' + quotes + "</section>");
+  }
+  if (dressing.includes("questions-fold") && (k.questions || []).length) {
+    const folds = k.questions.map((qa) => '<details class="gate-fold"><summary>' + htmlEsc(qa.q) + "</summary><p>" + htmlEsc(qa.a) + "</p></details>").join("");
+    keptSections.push('<section class="gate-keptblock"><h2 class="gate-kindhead">Questions buyers ask</h2>' + folds + "</section>");
+  }
+  if (dressing.includes("letter-list")) {
+    const cr = k.contactRoad || { kind: "", value: "" };
+    if (cr.kind === "email" && cr.value) {
+      keptSections.push('<section class="gate-keptblock"><h2 class="gate-kindhead">Hear from this shop by letter</h2>'
+        + '<p>Leave your address with the seller at <a class="contactroad" href="mailto:' + htmlEsc(cr.value) + '">' + htmlEsc(cr.value) + "</a>, and the list belongs to the seller alone: the house never reads it, sells it, shares it, or mails from it.</p></section>");
+    } else if ((k.findMe || []).length) {
+      keptSections.push('<section class="gate-keptblock"><h2 class="gate-kindhead">Hear from this shop by letter</h2>'
+        + "<p>The seller keeps a letter list of their own and takes addresses where you find them: " + k.findMe.map((l) => htmlEsc(l)).join(" ") + "</p></section>");
+    }
+  }
+  if (keptSections.length) {
+    const joined = keptSections.join("");
+    if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, joined + "</main>");
+    else if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, joined + "</body>");
+    else page = page + joined;
+  }
   /* the Longer Table's roads, standing at the foot of
      the table: a link to each page kind the record holds
      (on the bench, to each kind's sample). The links are
@@ -2077,7 +2517,7 @@ export function dressShopPage(html, rec, slug, opts) {
     + "</div>"
     + "<script>(function(){"
     + reportScriptSource(slug)
-    + (seatStands ? dressEngineSource({ K, G: { greet, season: k.seasonLine || "", opening, leisure: dressing.includes("spark-at-leisure"), breath: dressing.includes("the-days-breath"), tone: toneStands ? { hz: FAMILY_TONES[k.wardrobe] || 396, slug } : null } }) : "")
+    + (seatStands ? dressEngineSource({ K, G: { greet, season: k.seasonLine || "", opening, slug, leisure: dressing.includes("spark-at-leisure"), breath: dressing.includes("the-days-breath"), tone: toneStands ? { hz: FAMILY_TONES[k.wardrobe] || 396, slug } : null, arrivalPage: dressing.includes("grand-arrival-page"), flourishPage: dressing.includes("sparks-page-flourish"), breathesPage: dressing.includes("page-breathes"), turningPage: turningPageStands } }) : "")
     + "})();</script>";
   if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, foot + "</body>");
   else page = page + foot;
@@ -2636,7 +3076,19 @@ export async function handleSpatt(store, action, body, ctx) {
       side: pieceSide(p.id),
       kind,
       line: pieceLineFor(p.id),
-      window: p.windowed ? { moon: p.moon || null, open: windowOpen(p, atDate) } : null,
+      /* the window's shape: a named Moon rides as
+         `moon`, as it always has; the second wave's
+         wider windows add their own facts only when
+         they stand — a range of Moons as `moons`, the
+         Day Out of Time as `outOfTime` — so a wave-one
+         piece's window reads exactly as it read before
+         this wave stood. */
+      window: p.windowed ? {
+        moon: p.moon || null,
+        ...(Array.isArray(p.moons) && p.moons.length ? { moons: p.moons.slice() } : {}),
+        ...(p.outOfTime ? { outOfTime: true } : {}),
+        open: windowOpen(p, atDate),
+      } : null,
       owned: p.id === "first-light" ? true : ownedIds.has(p.id),
       standing: !!standing,
       priced: !!priceIdFor(env, p.id),
@@ -2680,7 +3132,7 @@ export async function handleSpatt(store, action, body, ctx) {
       return { status: 200, json: { ok: false, code: "already-owned", words: piece.name + " already stands in your shop's keeping. A piece is bought once; from there it is yours to stand and rest as you choose." } };
     }
     if (piece.windowed && !windowOpen(piece, new Date(at))) {
-      return { status: 200, json: { ok: false, code: "outside-its-moon", words: piece.name + " is sold only while " + piece.moon + " stands, and that Moon is not standing now. What is bought in its Moon stays yours when the Moon turns." } };
+      return { status: 200, json: { ok: false, code: "outside-its-moon", words: outsideWindowWords(piece) } };
     }
     const env = (ctx && ctx.env) || {};
     if (!priceIdFor(env, piece.id)) {

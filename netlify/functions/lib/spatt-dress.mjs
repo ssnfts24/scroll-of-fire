@@ -87,6 +87,28 @@ export const THEMES = [
   { id: "first-light-dress", name: "The First Light Dress", bg: "#f3ecdb", card: "#fbf7ec", card2: "#efe5cd", accent: "#8a6414", accentInk: "#fff8e6", text: "#2b2113", muted: "#6f6046", line: "#d8c9a3" },
 ];
 
+/* The purchasable colourways (Dec 9, 2026, the second
+   purchasables wave, prices RULED the same evening):
+   a page's accents re-coloured, lighter than a theme —
+   a colourway moves the accent, its ink, and the line
+   colour only, over the page's own palette, so the
+   page's words and grounds (and their measured
+   contrast) never move. A colourway stands only on an
+   unthemed page: while a theme stands, the colourway
+   rests, and the dress view says so plainly. Like the
+   themes, a colourway stands only as a bought dressing
+   piece — the catalogue in spatt-host-core holds the
+   ids — never as a colour a record can simply name. */
+export const COLOURWAY_PIECES = [
+  { id: "ember-colourway", name: "The Ember Colourway", accent: "#e07840", accentInk: "#1d1004", line: "#4a3421" },
+  { id: "riverlight-colourway", name: "The Riverlight Colourway", accent: "#9fd8e8", accentInk: "#0d1a24", line: "#33544e" },
+  { id: "deep-field-colourway", name: "The Deep Field Colourway", accent: "#b7dd8e", accentInk: "#14240c", line: "#33543d" },
+];
+
+export function colourwayPieceById(id) {
+  return COLOURWAY_PIECES.find((c) => c.id === id) || null;
+}
+
 export function themeById(id) {
   return THEMES.find((t) => t.id === id) || null;
 }

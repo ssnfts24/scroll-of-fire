@@ -74,11 +74,16 @@ test("wave2: the catalogue carries the whole second wave, each piece named and k
   assert.equal(core.dressingById("market-stall").kind, "stage");
   assert.equal(core.dressingById("lantern-seat").kind, "seat");
   assert.equal(core.dressingById("the-page-tone").kind, "tone");
-  /* the Moon family: thirteen windowed pieces, each carrying its Moon */
-  const moons = core.DRESSING.filter((d) => d.moon);
+  /* the Moon family: thirteen windowed pieces, each carrying its Moon.
+     (The second purchasables wave's First Fire also carries Seed Flame
+     as its window; it is a seasonal piece, not a Moon-family piece, so
+     the family is counted on its own ids, as it stood.) */
+  const MOON_FAMILY = ["seed-flame", "root-waters", "breath-gate", "stone-witness", "living-word", "fire-trial", "crown-balance", "deep-mirror", "return-path", "builders-hand", "star-remembrance", "river-of-signs", "completion-seal"];
+  const moons = core.DRESSING.filter((d) => MOON_FAMILY.includes(d.id));
   assert.equal(moons.length, 13, "thirteen Moon pieces");
   assert.deepEqual(moons.map((d) => d.moon), ["Seed Flame", "Root Waters", "Breath Gate", "Stone Witness", "Living Word", "Fire Trial", "Crown Balance", "Deep Mirror", "Return Path", "Builder's Hand", "Star Remembrance", "River of Signs", "Completion Seal"]);
   assert.ok(moons.every((d) => d.windowed === true), "every Moon piece is windowed");
+  assert.equal(core.dressingById("first-fire").moon, "Seed Flame", "the First Fire's window is the Year Gate's Moon");
   /* the printed table card is a page good: ownable, never wearable */
   assert.equal(core.pageGoodById("table-card").name, "The Printed Table Card");
   assert.ok(!core.dressingById("table-card"), "a page good is not dressing");

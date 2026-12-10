@@ -87,19 +87,62 @@ export function patternReading(instant) {
  * and on the Day Out of Time, which stands in no Moon,
  * the named pieces rest and Moonlight still stands:
  * the law names Moons, and the Day Out of Time is
- * outside the count it names. */
+ * outside the count it names.
+ *
+ * The second purchasables wave (Dec 9, 2026) widens
+ * the window shapes, and this one reader reads them
+ * all: a range of Moons (a piece carrying `moons`
+ * sells while any of them stands — the Turning Year
+ * Band carries all thirteen, so it sells in any Moon
+ * and rests on the Day Out of Time), and the Day Out
+ * of Time alone (a piece carrying `outOfTime` sells
+ * only while that day stands). The same reader
+ * governs standing for the seasonal family: a piece
+ * stands on the page only while its window stands. */
 export function windowOpen(piece, instant) {
   if (!piece || !piece.windowed) return true;
+  const reading = patternReading(instant);
+  if (piece.outOfTime) return reading.outOfTime === true;
+  if (Array.isArray(piece.moons) && piece.moons.length) {
+    return reading.moon !== null && piece.moons.includes(reading.moon);
+  }
   if (!piece.moon) return true;
-  return patternReading(instant).moon === piece.moon;
+  return reading.moon === piece.moon;
+}
+
+/* The window's name, for the charge road's plain
+ * refusal: the Moon, the Moons, or the Day. */
+export function windowName(piece) {
+  if (!piece) return "";
+  if (piece.outOfTime) return "the Day Out of Time";
+  if (Array.isArray(piece.moons) && piece.moons.length) {
+    if (piece.moons.length >= 13) return "any Moon";
+    return piece.moons.join(" or ");
+  }
+  return piece.moon || "";
+}
+
+/* The charge road's refusal clause for a windowed
+ * piece outside its window, whole: named for the
+ * window the piece carries. */
+export function outsideWindowWords(piece) {
+  const name = (piece && piece.name) || "That piece";
+  if (piece && piece.outOfTime) {
+    return name + " is sold only on the Day Out of Time, and that day is not standing now. What is bought on its day stays yours when the year turns.";
+  }
+  return name + " is sold only while " + windowName(piece) + " stands, and that Moon is not standing now. What is bought in its Moon stays yours when the Moon turns.";
 }
 
 /* The Moon a windowed piece's attach records: the Moon
  * standing at payment, named in its lineage (the window
  * law). Moonlight carries no named Moon in the
  * catalogue, so its attach records the Moon standing at
- * payment as its own; on the Day Out of Time no Moon
- * stands, and the attach records none. */
+ * payment as its own; a range piece (the second wave's
+ * seasonal family) likewise records the Moon standing
+ * at payment, the one of its range that stood; on the
+ * Day Out of Time no Moon stands, and the attach
+ * records none — the Day Out of Time Dress's lineage
+ * carries no Moon, because its day stands in none. */
 export function attachMoonFor(piece, instant) {
   if (!piece || !piece.windowed) return "";
   if (piece.moon) return piece.moon;
@@ -127,6 +170,104 @@ export function piecePrices(env) {
 
 export function priceIdFor(env, pieceId) {
   return piecePrices(env)[String(pieceId || "").trim().toLowerCase()] || "";
+}
+
+/* ---------- the ruled list prices, and the Ember law ----------
+ *
+ * RULED (Aaron, Dec 9, 2026, ~18:50 PST, on the voice
+ * call, the full list for both waves read aloud):
+ * "Okay. Go for that. I approve all of it." Every
+ * figure below is therefore a ruled price, no longer
+ * a proposal. The map stands server-side only, for
+ * the Ember law below: no amount ever travels in the
+ * catalogue answer (amounts are Aaron's, set in his
+ * own Stripe), and the charge itself rides the Stripe
+ * price id from SPATT_PIECE_PRICES, as it always has.
+ * First Light stands at 0 because it is never sold —
+ * the charge road refuses it as already-owned before
+ * any price is read. The Printed Table Card's figure
+ * is the composed card's $7; its printed copies ride
+ * the print road at cost-plus, a figure Aaron has NOT
+ * ruled, and no code here pretends otherwise. */
+export const PIECE_LIST_CENTS = Object.freeze({
+  "first-light": 0,
+  "heralds-arrival": 700, "the-market-opens": 700, "the-turning": 1900,
+  "settling-shelves": 200, "travelling-light": 200, "living-border": 700,
+  "spark-at-leisure": 700, "moonlight": 200,
+  "header-settling": 200, "goods-arriving": 200, "spark-at-work": 700,
+  "the-days-breath": 700, "the-sellers-sky": 700,
+  "new-at-the-table": 200, "sale-day": 200,
+  "seed-flame": 200, "root-waters": 200, "breath-gate": 200,
+  "stone-witness": 200, "living-word": 200, "fire-trial": 200,
+  "crown-balance": 200, "deep-mirror": 200, "return-path": 200,
+  "builders-hand": 200, "star-remembrance": 200, "river-of-signs": 200,
+  "completion-seal": 200,
+  "lit-stage": 700, "market-stall": 700,
+  "night-market": 1900, "first-light-dress": 1900,
+  "lantern-seat": 700, "garland-seat": 700, "the-page-tone": 700,
+  "table-card": 700,
+  "the-grand-arrival": 700, "the-sparks-flourish": 700,
+  "the-table-breathes": 200, "the-coins-turn": 200, "the-turning-table": 200,
+  /* the second purchasables wave, at its paper prices */
+  "grand-arrival-page": 700, "sparks-page-flourish": 700,
+  "page-breathes": 200, "gold-turn": 200, "turning-page": 200,
+  "ember-colourway": 700, "riverlight-colourway": 700, "deep-field-colourway": 700,
+  "carved-frame": 700, "full-tracery": 1900,
+  "long-table": 700, "market-rows": 700, "story-first": 700,
+  "gallery-wall": 700, "hours-booking": 700, "gift-road": 700,
+  "testimonials-wall": 700, "questions-fold": 200, "letter-list": 700,
+  "travelling-cloak": 700, "makers-apron": 700, "canopy-seat": 700,
+  "stone-stage": 700, "crowned-seat": 1900,
+  "first-fire": 200, "long-light": 200, "harvest-band": 200,
+  "deep-hearth": 200, "day-out-of-time-dress": 200, "turning-year-band": 700,
+});
+
+export function listCentsFor(pieceId) {
+  const v = PIECE_LIST_CENTS[String(pieceId || "").trim().toLowerCase()];
+  return typeof v === "number" ? v : null;
+}
+
+/* THE EMBER LAW, as ruled (Dec 8, 2026, the Ember
+ * remodel; the wave-2 paper's statement of it): Ember
+ * is a discount, never a price, and never a full
+ * price. Each Ember takes 10¢ off, at parity, until
+ * the class floor: a $2 piece floors at $0.99 (a purse
+ * of 10 Embers reaches the floor), a $7 piece at
+ * $1.99 (50 Embers), a $19 piece at $4.99 (140
+ * Embers) — the last Ember of a full purse takes the
+ * final cent to the floor. Nothing is ever free by
+ * Ember, and Ember is earned, never bought. This
+ * function is the law as code, proven by the battery;
+ * it computes what a keeper's purse may take off a
+ * piece's ruled list price. Applying it at a live
+ * checkout rides the till-lighting step (the price
+ * ids are Aaron's to plug in), exactly as the charge
+ * itself does — until then it stands ready and
+ * proven, and no answer anywhere shows a discount
+ * that has not been computed by this law. */
+export const EMBER_DIGITAL_TABLE = Object.freeze({
+  200: Object.freeze({ floorCents: 99, maxEmbers: 10 }),
+  700: Object.freeze({ floorCents: 199, maxEmbers: 50 }),
+  1900: Object.freeze({ floorCents: 499, maxEmbers: 140 }),
+});
+
+export function emberDiscount(listCents, embers) {
+  const none = { discountCents: 0, dueCents: listCents, embersSpent: 0 };
+  const terms = EMBER_DIGITAL_TABLE[listCents];
+  if (!terms) return none;
+  const purse = Math.max(0, Math.floor(Number(embers) || 0));
+  if (!purse) return none;
+  const spent = Math.min(purse, terms.maxEmbers);
+  const discountCents = spent >= terms.maxEmbers
+    ? listCents - terms.floorCents
+    : spent * 10;
+  return { discountCents, dueCents: listCents - discountCents, embersSpent: spent };
+}
+
+export function emberDiscountForPiece(pieceId, embers) {
+  const list = listCentsFor(pieceId);
+  if (list === null || list === 0) return { discountCents: 0, dueCents: list, embersSpent: 0 };
+  return emberDiscount(list, embers);
 }
 
 /* ---------- the checkout session ---------- */
