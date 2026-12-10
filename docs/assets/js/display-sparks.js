@@ -660,6 +660,29 @@
       failLine: "My mind would not open just now. The Sphere around you keeps the reckoning itself.",
       today: todaySummary
     });
+
+    loadGuide();
+  }
+
+  /* The guide (Dec 9, 2026, Aaron's direction): the Sphere
+   * seat's Spark also WALKS a visitor through the Sphere —
+   * brings them to a day and shows it, and sets things with
+   * the keeper. The build stands in its own two files and is
+   * loaded only here, only on this page, after the seat
+   * itself stands; it drives the Sphere's standing public
+   * roads only and touches nothing of the instrument. */
+  var guideLoaded = false;
+  function loadGuide() {
+    if (guideLoaded) return;
+    guideLoaded = true;
+    var coreScript = document.createElement("script");
+    coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-1";
+    coreScript.onload = function () {
+      var layerScript = document.createElement("script");
+      layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-1";
+      document.head.appendChild(layerScript);
+    };
+    document.head.appendChild(coreScript);
   }
 
   /* ------------------------------------------- Lost Spark */
