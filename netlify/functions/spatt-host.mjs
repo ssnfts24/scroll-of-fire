@@ -40,6 +40,7 @@
  */
 
 import { getStore } from "@netlify/blobs";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { resolveCname, resolve4 } from "node:dns/promises";
 import { handleSpatt } from "./lib/spatt-host-core.mjs";
 import { MAILER_SECRET_HEADER, SUGGESTION_PURPOSE } from "./lib/accounts-mailer-core.mjs";
@@ -50,6 +51,20 @@ const CORS = {
   "Access-Control-Allow-Headers": "Content-Type, X-Spatt-Key, X-Spatt-House-Key",
   "Access-Control-Max-Age": "86400",
 };
+
+/* A constant-time key comparison (site security hardening,
+ * Dec 9, 2026), in the house manner of spark-house's
+ * houseKeyMatches: both sides are hashed first, so the
+ * digests compared are always the same length and neither
+ * timing nor length can worry the key out of the door a
+ * byte at a time. A missing key on either side never
+ * matches. */
+function keyMatches(offered, expected) {
+  if (!offered || !expected) return false;
+  const a = createHash("sha256").update(String(offered), "utf8").digest();
+  const b = createHash("sha256").update(String(expected), "utf8").digest();
+  return timingSafeEqual(a, b);
+}
 
 function json(status, obj) {
   return new Response(JSON.stringify(obj), {
@@ -118,7 +133,7 @@ export default async function handler(req) {
   if (keeperAction) {
     const expected = process.env.SPATT_HOUSE_KEY;
     if (!expected) return json(503, { ok: false, error: "the gate's readout is not switched on yet" });
-    houseKeyOk = req.headers.get("x-spatt-house-key") === expected;
+    houseKeyOk = keyMatches(req.headers.get("x-spatt-house-key"), expected);
   }
 
   if (body.key == null) {

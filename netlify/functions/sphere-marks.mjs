@@ -66,6 +66,8 @@
  *         keeper feed, or a plainly empty one
  */
 
+import { createHash, timingSafeEqual } from "node:crypto";
+
 const TOPIC_CAP = 140;
 const WORDS_CAP = 2000;
 const IMAGE_CAP = 200;
@@ -84,6 +86,20 @@ function json(body, status) {
 
 function emptyFeed(reason) {
   return { writtenAt: null, marks: [], note: reason };
+}
+
+/* A constant-time key comparison (site security hardening,
+ * Dec 9, 2026), in the house manner of spark-house's
+ * houseKeyMatches: both sides are hashed first, so the
+ * digests compared are always the same length and neither
+ * timing nor length can worry the key out of the door a
+ * byte at a time. A missing key on either side never
+ * matches. */
+function keyMatches(offered, expected) {
+  if (!offered || !expected) return false;
+  const a = createHash("sha256").update(String(offered), "utf8").digest();
+  const b = createHash("sha256").update(String(expected), "utf8").digest();
+  return timingSafeEqual(a, b);
 }
 
 /* The feed's shape, enforced on the way in. Returns the
@@ -173,7 +189,7 @@ async function keeperRoad(req) {
     return json({ ok: false, error: "The keeper key is not set on this host." }, 503);
   }
   const offered = (req.headers.get("x-sphere-marks-key") || "").trim();
-  if (!offered || offered !== expected) {
+  if (!keyMatches(offered, expected)) {
     return json({ ok: false, error: "The keeper key did not match." }, 403);
   }
   if (req.method === "GET") {
@@ -227,7 +243,7 @@ export default async function handler(req) {
         return json({ ok: false, error: "The feed key is not set on this host." }, 503);
       }
       const offered = (req.headers.get("x-sphere-marks-key") || "").trim();
-      if (!offered || offered !== expected) {
+      if (!keyMatches(offered, expected)) {
         return json({ ok: false, error: "The feed key did not match." }, 403);
       }
       let payload;
