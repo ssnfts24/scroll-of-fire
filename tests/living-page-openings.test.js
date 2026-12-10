@@ -55,7 +55,6 @@ const EXCLUDED = [
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
   // Page programme (Nov 24, 2026): start.html and witness-world.html
   // folded into the front door and the Witness page; redirect stubs now.
-  "start.html",
   "witness-world.html",
   // Page programme (Nov 24, 2026): the theory doorway merges folded
   // these four pages into their practical homes; they are now

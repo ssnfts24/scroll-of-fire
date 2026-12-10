@@ -343,7 +343,7 @@
     {
       "n": 8,
       "id": "the-signpost-meadow",
-      "page": "index.html",
+      "page": "start.html",
       "place": "Start Here",
       "title": "The Signpost Meadow",
       "beat": "Past the crossroads, a meadow of signposts shows the Traveller the short road and the long one.",
@@ -929,6 +929,9 @@
     },
     {
       "page": "invoke.html"
+    },
+    {
+      "page": "living-horizon.html"
     },
     {
       "page": "map.html"

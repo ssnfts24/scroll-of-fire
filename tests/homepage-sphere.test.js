@@ -43,42 +43,48 @@ test("homepage sphere assets exist", () => {
   assert.ok(fs.existsSync(path.join(root, "docs/assets/css/homepage-sphere.css")));
 });
 
-test("homepage sphere assets are referenced only by the homepage", () => {
+test("homepage sphere assets are referenced only by Start Here, where the hero stands", () => {
+  /* Front-page redesign (Dec 8, 2026), M1: the hero — and its
+   * Sphere stage — stands on Start Here now; the assets follow
+   * the stage, and no other page borrows them. */
   const referencing = htmlFiles(path.join(root, "docs"))
     .filter((file) => fs.readFileSync(file, "utf8").includes("homepage-sphere"))
     .map((file) => path.relative(root, file));
-  assert.deepEqual(referencing, ["docs/index.html"]);
+  assert.deepEqual(referencing, ["docs/start.html"]);
 });
 
-test("homepage loads the assets after PatternCalendar and the calendar geometry", () => {
-  assert.match(HTML, /<link rel="stylesheet" href="assets\/css\/homepage-sphere\.css\?v=[^"]+">/);
-  assert.match(HTML, /<script defer src="assets\/js\/homepage-sphere\.js\?v=[^"]+"><\/script>/);
-  const calendarAt = HTML.indexOf("assets/js/calendar/pattern-calendar.js");
-  const geometryAt = HTML.indexOf("assets/js/sphere/living-time-sphere-calendar-geometry.js");
-  const heroAt = HTML.indexOf("assets/js/homepage-sphere.js");
+test("Start Here loads the assets after PatternCalendar and the calendar geometry", () => {
+  const start = fs.readFileSync(path.join(root, "docs/start.html"), "utf8");
+  assert.match(start, /<link rel="stylesheet" href="assets\/css\/homepage-sphere\.css\?v=[^"]+">/);
+  assert.match(start, /<script defer src="assets\/js\/homepage-sphere\.js\?v=[^"]+"><\/script>/);
+  const calendarAt = start.indexOf("assets/js/calendar/pattern-calendar.js");
+  const geometryAt = start.indexOf("assets/js/sphere/living-time-sphere-calendar-geometry.js");
+  const heroAt = start.indexOf("assets/js/homepage-sphere.js");
   assert.ok(calendarAt > -1 && heroAt > calendarAt, "homepage-sphere.js must load after pattern-calendar.js");
   assert.ok(geometryAt > -1 && heroAt > geometryAt, "homepage-sphere.js must load after the calendar geometry module");
 });
 
 test("hero carries the sphere stage, the static fallback art, and only the easy controls", () => {
-  assert.match(HTML, /data-homepage-sphere/);
-  assert.match(HTML, /data-hs-stage/);
-  assert.match(HTML, /role="img"/);
-  assert.match(HTML, /data-hs-fallback/);
+  const start = fs.readFileSync(path.join(root, "docs/start.html"), "utf8");
+  assert.match(start, /data-homepage-sphere/);
+  assert.match(start, /data-hs-stage/);
+  assert.match(start, /role="img"/);
+  assert.match(start, /data-hs-fallback/);
   assert.ok(
-    HTML.includes("assets/img/home/hero/home-codex-living-system-exact-13-final.webp"),
+    start.includes("assets/img/home/hero/home-codex-living-system-exact-13-final.webp"),
     "the existing static hero art remains as the fallback"
   );
-  assert.match(HTML, /data-hs-toggle[^>]*>Pause rotation</);
-  assert.match(HTML, /data-hs-today[^>]*>Today</);
-  assert.match(HTML, /href="\.\/living-time-sphere\.html">Enter the Observatory</);
+  assert.match(start, /data-hs-toggle[^>]*>Pause rotation</);
+  assert.match(start, /data-hs-today[^>]*>Today</);
+  assert.match(start, /href="\.\/living-time-sphere\.html">Enter the Observatory</);
 });
 
 test("the guided hero survives: witness line and hero links intact", () => {
-  assert.match(HTML, /data-living-witness/);
-  assert.match(HTML, /<p class="living-witness-line is-active" data-source="docs\/index\.html">The Scroll does not begin with belief\.<\/p>/);
+  const start = fs.readFileSync(path.join(root, "docs/start.html"), "utf8");
+  assert.match(start, /data-living-witness/);
+  assert.match(start, /<p class="living-witness-line is-active" data-source="docs\/start\.html">The Scroll does not begin with belief\.<\/p>/);
   for (const href of ["#first-visit", "./moons.html", "./ledger.html", "./covenant-caravan.html", "./shop.html"]) {
-    assert.ok(HTML.includes(`href="${href}"`), `hero link ${href} must survive`);
+    assert.ok(start.includes(`href="${href}"`), `hero link ${href} must survive`);
   }
 });
 

@@ -70,7 +70,10 @@ test("the store is preserved: keys untouched, module whole, export road wired", 
 test("nothing still points at the dead anchor", () => {
   const home = read("docs/index.html");
   assert.equal(home.includes("#observatory-console"), false, "the homepage no longer links to the console");
-  assert.ok(home.includes("living-time-sphere.html#sphere-day-archive"), "the homepage links to the day-room block");
+  assert.equal(home.includes("living-time-sphere.html#sphere-day-archive"), false, "the slim door carries no observatory deep link — its road opens the Sphere on Today");
+  assert.match(home, /living-time-sphere\.html\?view=today&amp;marker=today&amp;source=home/, "the homepage's Sphere road opens the day room on Today");
+  const sphere = read("docs/living-time-sphere.html");
+  assert.ok(sphere.includes('id="sphere-day-archive"'), "the day-room block stands on the Sphere page");
   const homeInterface = read("docs/assets/js/home-living-interface.js");
   assert.equal(homeInterface.includes('"observatory-console"'), false, "the home projections no longer target the console");
 });

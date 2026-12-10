@@ -54,6 +54,11 @@
           "id": "your-circle",
           "title": "Your Circle",
           "path": "your-circle.html"
+        },
+        {
+          "id": "start-here",
+          "title": "Start Here",
+          "path": "start.html"
         }
       ]
     },
@@ -328,6 +333,11 @@
           "id": "theory-bibliography",
           "title": "Bibliography",
           "path": "theory/bibliography.html"
+        },
+        {
+          "id": "living-horizon",
+          "title": "The Living Horizon",
+          "path": "living-horizon.html"
         }
       ]
     },

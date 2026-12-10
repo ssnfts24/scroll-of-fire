@@ -104,7 +104,6 @@
     "theory/glossary.html": "Redirect to glossary.html",
     "theory/witness.html": "Redirect to witness.html",
     "theory/frequency-governance.html": "Redirect to systems/frequencies.html",
-    "start.html": "Redirect to index.html",
     "witness-world.html": "Redirect to witness.html",
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html": "Redirect to codex-white-paper.html",
     "assets/data/downloads-archive.html": "Data fragment — the downloads seal archive, fetched by the Library door on open (Batch E4); not a standalone page",
@@ -1424,6 +1423,35 @@
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "start-here",
+      "title": "Start Here",
+      "description": "What the Codex is, and the guided road in — the newcomer's first visit, whole.",
+      "area": "living-time",
+      "category": "Practice",
+      "resourceType": "page",
+      "status": "live",
+      "path": "start.html",
+      "related": [
+        "moons",
+        "living-time-sphere"
+      ],
+      "featured": false
+    },
+    {
+      "id": "living-horizon",
+      "title": "The Living Horizon",
+      "description": "The full vision of the Codex of Reality, in eleven chapters.",
+      "area": "evidence",
+      "category": "Vision",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "living-horizon.html",
+      "related": [
+        "theory-hub"
+      ],
+      "featured": false
     }
   ]
 }

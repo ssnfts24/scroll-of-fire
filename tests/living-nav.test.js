@@ -31,6 +31,12 @@ const docsDir = path.join(root, "docs");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
 const EXCLUDED = new Set([
+  // Front-page redesign (Dec 8, 2026): the front door's header
+  // slimmed to one line — the house sigil and Your Account — and
+  // the menu moved into the Spark's seat (the paper §3.1/§4).
+  // The homepage carries no travel bar by design now; every
+  // other content page keeps the one nav whole.
+  "index.html",
   "living-time-sphere.html",
   "404.html",
   "offline.html",
@@ -58,9 +64,11 @@ const EXCLUDED = new Set([
   "theory/glossary.html",
   "theory/witness.html",
   "theory/frequency-governance.html",
-  // Page programme (Nov 24, 2026): start.html and witness-world.html
-  // folded into the front door and the Witness page; redirect stubs now.
-  "start.html",
+  // Page programme (Nov 24, 2026): witness-world.html folded into
+  // the Witness page; a redirect stub now. start.html stood in
+  // this list until the front-page redesign (Dec 8, 2026, M1)
+  // stood it up as its own page again — it is a content page
+  // below, carrying the one nav like every content page.
   "witness-world.html",
   // Page programme (Nov 24, 2026): the Remnant Whitepaper folded into
   // the Codex White Paper as Part II; a redirect stub now.
@@ -331,7 +339,9 @@ function renderedText(html) {
 }
 
 function witnessLines() {
-  const html = read("docs/index.html");
+  /* The hero — and its witness block — stands on Start Here
+   * since the front-page redesign (M1, Dec 8, 2026). */
+  const html = read("docs/start.html");
   const block = html.match(/<div class="living-witness" data-living-witness>([\s\S]*?)<\/div>\s*<\/div>/);
   assert.ok(block, "homepage carries the witness block");
   const lines = [];
@@ -348,7 +358,7 @@ test("the homepage witness block stands statically: first line active, nothing h
   assert.ok(lines.length >= 5, `expected at least 5 witness lines, got ${lines.length}`);
   assert.match(lines[0].classes, /\bis-active\b/, "the first line is active in the static markup");
   assert.equal(lines.filter((l) => /\bis-active\b/.test(l.classes)).length, 1, "exactly one active line");
-  const html = read("docs/index.html");
+  const html = read("docs/start.html");
   const lineTags = html.match(/<p class="living-witness-line[^>]*>/g) || [];
   assert.equal(lineTags.length, lines.length, "line tags found");
   for (const tag of lineTags) {
@@ -369,10 +379,10 @@ test("every witness line is verbatim from the site page it names", () => {
 });
 
 test("the rotation script is calm, pausable, and reduced-motion safe", () => {
-  const html = read("docs/index.html");
-  assert.equal((html.match(/living-witness\.js/g) || []).length, 1, "witness script wired once, homepage only");
+  const html = read("docs/start.html");
+  assert.equal((html.match(/living-witness\.js/g) || []).length, 1, "witness script wired once, on Start Here");
   for (const rel of contentPages) {
-    if (rel === "index.html") continue;
+    if (rel === "start.html") continue;
     assert.ok(!read(`docs/${rel}`).includes("living-witness.js"), `${rel} must not load the witness script`);
   }
   const js = read("docs/assets/js/living-witness.js");

@@ -55,6 +55,8 @@
   <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
   <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
   <script defer src="assets/js/spark-app-bridge.js?v=20261124-1"></script>
+  <script defer src="assets/js/codex-state.js"></script>
+  <script defer src="assets/js/living-codex.js"></script>
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
   <script defer src="assets/js/codex-cards.js"></script>
   <script defer src="assets/js/codex-cards-layer.js"></script>
@@ -462,6 +464,82 @@
       <p class="moon-days-note">Twenty-eight days: four weeks of seven. The lit dot is today, when this is your Moon.</p>
     </section>
     </div>
+
+    <section class="room moons-embassy" aria-label="The calendar's embassy">
+      <p>Track rhythm through the Remnant 13 Moons calendar, moon phase, symbolic day reading, and seasonal witness practice.</p>
+      <p>The daily rhythm engine: moon, element, witness, calendar, mirror, and return.</p>
+    </section>
+
+    <section class="room today-in-the-codex" aria-label="Today in the Codex">
+      <article class="card today-codex-panel" id="today-panel">
+        <p class="eyebrow">Today in the Codex</p>
+        <h2 class="pulse-active" data-codex-today-title>Today in the Codex</h2>
+        <p class="today-codex-meta" data-codex-today-layer>Open today's moon, breathe once, and record what changed.</p>
+
+        <!-- The site's memory, speaking at the front door (Q-03):
+             the same counted guidance lines as the 13 Moons Day
+             Notes panel, from the visitor's own on-device record.
+             The note offer names the Day Notes panel's home. -->
+        <div class="presence-guidance presence-guidance--card" data-presence-guidance data-guidance-note-href="moons.html#day-notes" hidden></div>
+
+        <!-- Living Day calendar summary — shown when JS computes moon state -->
+        <div class="codex-calendar-summary" data-codex-calendar-summary hidden>
+          <p class="codex-moon-label" data-codex-moon-label></p>
+          <p class="codex-year-label" data-codex-year-label></p>
+          <p class="codex-gate-label" data-codex-week-gate></p>
+        </div>
+
+        <!-- Intention Selector — Phase 2 -->
+        <div class="codex-intention-row" data-codex-intention-row aria-label="Daily intention">
+          <p class="codex-intention-label">Today's Intention</p>
+          <div class="codex-intention-current" data-codex-intention-display hidden>
+            <span>Intention:</span>
+            <span class="intention-value" data-codex-intention-value></span>
+            <span class="intention-prior" data-codex-intention-prior hidden>(prior day)</span>
+            <button class="codex-intention-clear" type="button" data-codex-intention-clear aria-label="Clear intention">✕</button>
+          </div>
+          <ul class="codex-intention-picker" role="group" aria-label="Select your intention for today" data-codex-intention-picker>
+            <li><button type="button" data-intention="ground" aria-pressed="false">Ground</button></li>
+            <li><button type="button" data-intention="understand" aria-pressed="false">Understand</button></li>
+            <li><button type="button" data-intention="build" aria-pressed="false">Build</button></li>
+            <li><button type="button" data-intention="restore" aria-pressed="false">Restore</button></li>
+            <li><button type="button" data-intention="speak" aria-pressed="false">Speak</button></li>
+            <li><button type="button" data-intention="witness" aria-pressed="false">Witness</button></li>
+            <li><button type="button" data-intention="prepare" aria-pressed="false">Prepare</button></li>
+            <li><button type="button" data-intention="rest" aria-pressed="false">Rest</button></li>
+            <li><button type="button" data-intention="return" aria-pressed="false">Return</button></li>
+            <li><button type="button" data-intention="complete" aria-pressed="false">Complete</button></li>
+          </ul>
+        </div>
+
+        <div class="today-codex-stack">
+          <p><strong>Moon phase:</strong> <span data-codex-today-phase>Visible in the 13 Moons gate.</span></p>
+          <p data-codex-shabbat-row hidden><strong>Day state:</strong> <span data-codex-shabbat-label></span></p>
+          <p data-codex-movement-row hidden><strong>Today's movement:</strong> <span data-codex-daily-movement></span></p>
+          <p><strong>Witness prompt:</strong> <span data-codex-today-prompt>Notice what is moving that you have not yet named.</span></p>
+          <p><strong>Breathing pattern:</strong> <span data-codex-today-breath>Inhale 4 · Hold 2 · Exhale 6 · Return</span></p>
+          <p><strong>Direct action:</strong> <span data-codex-today-action>Open today's cycle and preserve the witness.</span></p>
+        </div>
+
+        <!-- Suggested gate and frequency — shown when state is available -->
+        <div class="codex-suggested" data-codex-suggested hidden>
+          <p class="codex-suggested-gate"><strong>Suggested gate:</strong>
+            <a href="./moons.html" data-codex-suggested-link>Open 13 Moons</a>
+          </p>
+          <p class="codex-suggested-freq" data-codex-freq-row hidden>
+            <strong>Suggested field:</strong> <span data-codex-suggested-freq></span>
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="./moons.html" data-codex-open-today>Open Today</a>
+          <button class="btn" type="button" data-share-day-open data-share-source="homepage">Share Today</button>
+          <a class="btn" href="./ledger.html" data-codex-record-witness>Record Witness</a>
+          <a class="btn" href="./moons.html" data-codex-gate-btn hidden>Follow Suggested Gate</a>
+          <a class="btn" href="./systems/frequencies.html" data-codex-freq-btn hidden>Start Suggested Frequency</a>
+        </div>
+      </article>
+    </section>
 
     <section class="doors-room" aria-label="Doors onward">
       <h2 class="room-title">Go On From Here</h2>

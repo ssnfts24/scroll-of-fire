@@ -1172,6 +1172,83 @@
         }
       });
     }
+
+    /* The Doors — the Spark-led menu (front-page redesign,
+     * Dec 8, 2026; Aaron's ruling, same day: the Spark pops up
+     * the menu, explains anything on it, and takes you there).
+     * The four groupings stand as Aaron ruled them on the voice
+     * call (Dec 8, 2026, 17:21 PST): the Day, the Making, the
+     * Deep, the House. Each door is spoken in one plain line —
+     * what the door IS, never its furniture's name — and one tap
+     * travels. Questions about any door ride the Ask and the
+     * seat, whose ground is the site's real pages and the
+     * carried shelves; where that ground runs out, the Spark
+     * says so in the house's don't-know manner. The commons
+     * room inside the Sphere is not spoken as a door until the
+     * room stands (the redesign paper §6) — the Sphere door
+     * names the Hearth at its heart, which stands today. */
+    const DOOR_GROUPS = [
+      { name: "The Day", line: "The Day — the living day, first. Today on the Sphere, the calendar that tells it, and the Ledger where your own days are written.",
+        doors: [
+          ["Today on the Sphere", "living-time-sphere.html", "The Sphere, open on your day, with the Hearth at its heart."],
+          ["The 13 Moons calendar", "moons.html", "The year of thirteen Moons, and today inside it."],
+          ["The Witness Ledger", "ledger.html", "Where your own witness lines stand, in this browser."]
+        ] },
+      { name: "The Making", line: "The Making — what the house makes and sells, and the road the makers travel.",
+        doors: [
+          ["The Shop", "shop.html", "Calendars, decks, and things made by hand."],
+          ["The Artifact Registry", "shop.html", "The made pieces — tensor bands, engraved stones, copper work — standing at the Shop."],
+          ["The Covenant Caravan", "covenant-caravan.html", "The road of resilience: sovereignty, in plain words."],
+          ["Downloads", "downloads.html", "The app and the game, each one tap from its file."]
+        ] },
+      { name: "The Deep", line: "The Deep — the story, the library, and the roots of the work.",
+        doors: [
+          ["The Story and Start Here", "start.html", "What the Codex is, and the guided road in."],
+          ["The Scroll Library", "scroll/", "The writings, shelf by shelf."],
+          ["The Theory", "theory.html", "The framework and the Equation, in full."],
+          ["The Hebrew Lexicon", "scroll/lexicon.html", "The words and their roots."],
+          ["The White Papers", "codex-white-paper.html", "The governing papers of the house."],
+          ["The Atlas", "codex-atlas.html", "The house pictured as a whole."],
+          ["The Map", "map.html", "Every door there is, on one page."],
+          ["The Genesis Oracle", "genesis-oracle.html", "The oracle of beginnings."],
+          ["The Frequencies", "systems/frequencies.html", "The tones of the Moons and the days."],
+          ["The Pattern Garden", "garden.html", "The garden of the year, bed by bed."]
+        ] },
+      { name: "The House", line: "The House — your place in it, and the house's own record.",
+        doors: [
+          ["Companions", "companions.html", "Meet the Spark, and bring yours home."],
+          ["Your Account", "account.html", "One account for the site and the app; what your Spark carries follows you."],
+          ["Support", "https://cash.app/$AaronLaird7", "Support the work directly."],
+          ["The Witness page", "witness.html", "Witness's own page, in its own voice."],
+          ["The Timeline", "timeline.html", "The house's growth, dated and kept."]
+        ] }
+    ];
+    function showDoors(line) {
+      setPanel("doors", {
+        line: line != null ? line : "Here are the doors, as I keep them. Ask me where anything is, or what any door holds — or tap one, and I'll take you.",
+        bubbles: [
+          ...DOOR_GROUPS.map((g) => bubbleBtn(g.name, "⌂", () => showDoorGroup(g), "spark-panel-doors-group")),
+          backBtn()
+        ]
+      });
+    }
+    function showDoorGroup(group) {
+      setPanel("doors-group", {
+        line: group.line,
+        rows: group.doors.map((d) => ({ text: `${d[0]} — ${d[2]}` })),
+        bubbles: [
+          ...group.doors.map((d) => bubbleBtn(d[0], "→", () => { window.location.href = doorHref(d[1]); }, "spark-panel-door")),
+          bubbleBtn("All the doors", "⌂", () => showDoors()),
+          backBtn()
+        ]
+      });
+    }
+    /* The front page's Whole House road asks for the menu at
+     * its full spread: the panel opens on the Doors. Where no
+     * Spark stands, the hook is absent and the road falls back
+     * to the Traveller's Map, honestly. */
+    window.SparkDoorsMenu = { open: () => { openConvo(); showDoors(); } };
+
     function showHome(line, opts = {}) {
       const bubbles = [];
       const oneThing = oneThingBubble();
@@ -1184,6 +1261,7 @@
         bubbleBtn("Game", "♪", doEcho),
         bubbleBtn("Today", "☉", doToday),
         bubbleBtn("Guide", "➤", () => doAround(), "spark-guide-around"),
+        bubbleBtn("Doors", "⌂", () => showDoors(), "spark-panel-doors"),
         bubbleBtn("Look next", "◎", doLookNext),
         bubbleBtn("More", "+", showMore)
       );

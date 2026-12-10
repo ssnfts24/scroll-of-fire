@@ -138,11 +138,102 @@
       </video>
     </section>
     <div data-story-slot data-story-chapter="the-second-book"></div>
-      <section class="section-shell" aria-label="Where to next">
+            <!-- Enhanced Continue Your Path panel — Phase 2 -->
+      <article class="card continue-path-panel continue-path-panel--phase2" data-codex-continue-panel hidden aria-labelledby="continue-path-heading">
+        <button class="codex-resume-dismiss" type="button" data-codex-resume-dismiss aria-label="Dismiss this panel for today">Dismiss</button>
+        <p class="eyebrow">Continue Your Path</p>
+        <h2 id="continue-path-heading" data-codex-last-gate-title>Welcome back.</h2>
+        <p class="today-codex-meta" data-codex-last-gate-time>Stored locally in this browser.</p>
+
+        <!-- What changed since last visit — Phase 2 -->
+        <div class="codex-since-visit" data-codex-since-visit hidden>
+          <p class="codex-since-visit-label" aria-live="polite">Since Your Last Visit</p>
+          <ul class="codex-since-visit-list" data-codex-since-visit-list></ul>
+        </div>
+
+        <!-- Unfinished practice — Phase 2 -->
+        <div data-codex-practice-row hidden>
+          <p class="codex-continue-meta">
+            <strong>Unfinished practice:</strong> <span data-codex-practice-title></span>
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#" data-codex-practice-continue>Continue Practice</a>
+            <button class="btn" type="button" data-codex-practice-complete>Mark Complete</button>
+            <button class="btn" type="button" data-codex-practice-dismiss>Dismiss</button>
+          </div>
+        </div>
+
+        <div class="hero-actions" data-codex-continue-actions>
+          <a class="btn primary" href="./hub.html" data-codex-return-link>Return</a>
+          <a class="btn" href="./scroll/" data-codex-scroll-resume hidden>Continue reading</a>
+          <a class="btn" href="./ledger.html">Open Witness Ledger</a>
+          <button class="btn" type="button" data-codex-clear-path>Start a New Path</button>
+        </div>
+
+        <!-- 7-day path summary — Phase 2 -->
+        <div class="codex-seven-day" data-codex-seven-day hidden aria-label="Seven-day path summary">
+          <p class="codex-seven-day-label">7-Day Path</p>
+          <div class="codex-seven-day-markers" data-codex-seven-day-markers role="img" aria-label="Seven day markers"></div>
+          <p class="codex-seven-day-alt" data-codex-seven-day-alt aria-live="polite"></p>
+        </div>
+
+        <p class="codex-privacy-note">Codex Memory is stored in this browser. It is used to continue your path and is not a user account. No account is required.</p>
+      </article>
+
+      <noscript>
+        <article class="card continue-path-panel continue-path-panel--fallback">
+
+<section class="section-shell" aria-label="Where to next">
       <p class="eyebrow">Where to Next</p>
       <h2>Keep Exploring</h2>
       <p><a class="text-link" href="./lab.html">Remnant Lab →</a></p>
     </section>
+<section class="section-shell">
+      <article class="card">
+        <p class="eyebrow">Quick Witness Template</p>
+        <h3>Copy This Into the Ledger</h3>
+
+        <pre class="equation" style="white-space:pre-wrap;text-align:left;overflow:auto;">
+Date:
+Moon / Day:
+Visible Moon:
+One Word:
+Repeated Signal:
+Body Signal:
+Pressure:
+Clean Action:
+What I am sealing:
+What I am opening:
+Notes:
+        </pre>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="ledger.html">Open Ledger</a>
+          <a class="btn" href="glossary.html">Glossary</a>
+          <a class="btn" href="ethics.html">Ethics</a>
+        </div>
+      </article>
+    </section>
+
+        <!-- Phase 2 Memory Controls -->
+        <details class="home-fold memory-controls-fold">
+          <summary><span class="home-fold-title">Memory controls</span><span class="home-fold-note">View, export, import, or clear this browser's Codex memory</span></summary>
+        <div class="codex-memory-controls" data-codex-memory-controls>
+          <p class="codex-memory-controls-heading">Codex Memory — Phase 2</p>
+          <p class="codex-memory-controls-desc">Codex Memory is stored in this browser. It is used to continue your path and is not a user account. No remote data is stored.</p>
+          <div class="codex-memory-controls-actions">
+            <button class="codex-memory-btn" type="button" data-memory-view>View Memory</button>
+            <button class="codex-memory-btn" type="button" data-memory-export>Export Memory</button>
+            <button class="codex-memory-btn" type="button" data-memory-import>Import Memory</button>
+            <input type="file" accept="application/json" hidden data-memory-import-file>
+            <button class="codex-memory-btn" type="button" data-memory-clear-intention>Clear Intention</button>
+            <button class="codex-memory-btn" type="button" data-memory-clear-practice>Clear Practice</button>
+            <button class="codex-memory-btn codex-memory-btn--danger" type="button" data-memory-reset>Reset Phase 2 Memory</button>
+          </div>
+          <div class="codex-memory-status" data-codex-memory-status aria-live="polite" aria-label="Codex Memory contents"></div>
+        </div>
+        </details>
+        <p class="codex-privacy-note codex-privacy-note--record">This record, your witness entries, readings, and notes, stays in this browser. No account is needed for it. Clearing browser storage removes it.</p>
   </main>
 
   <footer class="site-footer">

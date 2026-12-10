@@ -15,18 +15,14 @@ const HTML = read("docs/index.html");
 const CSS = read("docs/assets/css/living-entry.css");
 const JS = read("docs/assets/js/home-telling.js");
 
-test("the day's telling block stands in the living activity panel", () => {
-  const panelAt = HTML.indexOf('id="living-activity"');
-  const tellingAt = HTML.indexOf("data-home-telling");
-  const sphereAt = HTML.indexOf('id="home-sphere-observatory"');
-  assert.ok(tellingAt > panelAt, "telling sits inside the activity panel");
-  assert.ok(tellingAt < sphereAt, "telling precedes the sphere observatory");
-  assert.match(HTML, /data-home-telling-main/);
-  assert.match(HTML, /data-home-telling-practice/);
-  // The panel's growth-mirror test counts every <li> in this slice:
-  // the telling must speak in paragraphs, never list items.
-  const block = HTML.slice(tellingAt, HTML.indexOf('class="le-act-grid"', tellingAt));
-  assert.ok(!block.includes("<li"), "telling block must not contain <li> elements");
+test("the day's telling stands in the day band — the page's only telling", () => {
+  /* Front-page redesign (Dec 8, 2026): today is told once on the
+   * door, in the day band (the redesign paper §3.2). The activity
+   * panel's telling retired with the panel (M10/M14). */
+  assert.match(HTML, /data-ambient-telling/);
+  assert.match(HTML, /data-ambient-practice/);
+  assert.ok(!HTML.includes('id="living-activity"'), "the activity panel left the homepage");
+  assert.ok(!HTML.includes("data-home-telling"), "the second telling is gone");
 });
 
 test("home-telling.js loads after the canonical calendar and data", () => {
@@ -67,35 +63,11 @@ test("fixture: the calendar computes the 2026-11-18 telling; the static copy sta
   assert.equal(mapped.moon, 8);
   assert.equal(mapped.day, 20);
   assert.equal(mapped.dayOfPatternYear, 216);
-
-  const soften = (s) => {
-    const t = String(s).trim().replace(/\.$/, "");
-    return t.charAt(0).toLowerCase() + t.slice(1);
-  };
-  const moon = data.moons[mapped.moon - 1];
-  const archetype = data.dayArchetypes[mapped.day - 1];
-  const gate = data.weekGates[Math.ceil(mapped.day / 7) - 1];
-  const expectedMain =
-    "Day " + mapped.day + " of the " + moon.name + " moon · Pattern Day " +
-    mapped.dayOfPatternYear + " of 364. " + gate[0] + ": " + soften(gate[1]) +
-    ". The day's name is " + archetype[0] + " — " + soften(archetype[1]) + ".";
-  const softenSentences = (text) => soften(
-    String(text).trim().replace(/\.\s+(\S)/g, (m, ch) => "; " + ch.toLowerCase())
-  );
-  const expectedPractice =
-    "The moon's practice: " + softenSentences(moon.practice) + ".";
-
-  // The strings above are what home-telling.js will speak for that
-  // date — the fixture pins the computation. The static copy must NOT
-  // carry them: a sealed day in static HTML is false on every other
-  // day (Aaron's rule: everything shown must be real information), so
-  // the static block stays date-neutral and the script fills it live.
-  const tellingAt = HTML.indexOf("data-home-telling");
-  const block = HTML.slice(tellingAt, HTML.indexOf('class="le-act-grid"', tellingAt));
-  assert.ok(!block.includes(expectedMain),
-    "static telling must not seal a specific day: " + expectedMain);
-  assert.ok(!block.includes(expectedPractice),
-    "static practice must not seal a specific moon: " + expectedPractice);
+  // The static day band must NOT seal the computed day: a sealed
+  // day in static HTML is false on every other day (Aaron's rule).
+  const bandAt = HTML.indexOf('id="ambient-door"');
+  const block = HTML.slice(bandAt, HTML.indexOf('id="bring-your-spark"'));
+  assert.ok(!block.includes("Pattern Day 216 of 364"), "static band must not seal a specific day");
   assert.match(block, /read live by the calendar engine/);
 });
 
@@ -103,15 +75,20 @@ test("the tidy: duplicated door-card sections are gone, their lines re-homed", (
   assert.ok(!HTML.includes('id="what-title"'), "What You Can Do Here cards removed");
   assert.ok(!HTML.includes('id="core-title"'), "Main Systems card grid removed");
   assert.ok(!HTML.includes('aria-label="Signal summary"'), "signal strip removed");
-  // Sentences the day's teaching rotation draws from must still stand
-  // verbatim on the page (see living-entry.test.js TEACHINGS).
+  // Sentences the day's teaching rotation draws from stand
+  // verbatim in their subjects' rooms (front-page redesign:
+  // the Moons embassy lines on moons.html, M6; the Registry
+  // line at the Shop, M7).
+  const moons = read("docs/moons.html");
   for (const line of [
     "Track rhythm through the Remnant 13 Moons calendar, moon phase, symbolic day reading, and seasonal witness practice.",
-    "The daily rhythm engine: moon, element, witness, calendar, mirror, and return.",
-    "Explore handcrafted copper, stone, glass, and Living Technology pieces entered into the Artifact Registry."
+    "The daily rhythm engine: moon, element, witness, calendar, mirror, and return."
   ]) {
-    assert.ok(HTML.includes(line), "teaching line must survive the tidy: " + line);
+    assert.ok(moons.includes(line), "teaching line must survive in its room: " + line);
   }
+  const shop = read("docs/shop.html");
+  assert.ok(shop.includes("Explore handcrafted copper, stone, glass, and Living Technology pieces entered into the Artifact Registry."),
+    "the Registry teaching line stands at the Shop");
 });
 
 test("telling styles breathe only when motion is welcome", () => {

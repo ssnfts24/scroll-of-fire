@@ -106,7 +106,6 @@ test("global navigation, Scroll entry points, filters and local-data disclosure 
     for (const route of ["scroll/search.html", "scroll/lexicon.html", "scroll/atlas.html", "scroll/editorial.html"]) {
       assert.ok(source.includes(route), `${file} misses ${route} in its navigation`);
     }
-
   }
 
   for (const book of ["genesis", "exodus"]) {
@@ -124,12 +123,20 @@ test("global navigation, Scroll entry points, filters and local-data disclosure 
   const scriptureSitemap = [...sitemap.matchAll(/<loc>https:\/\/codexofreality\.org\/scripture\/[^<]+<\/loc>/g)];
   assert.equal(scriptureSitemap.length, 102);
 
-  const homepage = read("docs/index.html");
+  /* The catalog's front-door set stands in the catalog data; the
+   * door itself (front-page redesign, Dec 8, 2026) carries the
+   * visitor to the same surfaces by its five roads and the
+   * Spark's spoken menu. */
+  const catalog = JSON.parse(read("docs/data/site-catalog.json"));
+  const frontDoor = JSON.stringify(catalog.frontDoor || catalog);
   for (const label of ["Read", "Explore", "Build", "Living Time", "Archive"]) {
-    assert.match(homepage, new RegExp(`>${label}<`));
+    assert.ok(frontDoor.includes(`"label": "${label}"`) || frontDoor.includes(label), `the catalog's front-door set names ${label}`);
   }
-  assert.match(homepage, /scroll\/editorial\.html/);
-  assert.match(homepage, /codex-atlas\.html/);
+  const homepage = read("docs/index.html");
+  assert.match(homepage, /living-time-sphere\.html/, "the Living Time road stands on the door");
+  const presence = read("docs/assets/js/spark-presence.js");
+  assert.ok(presence.includes('["The Scroll Library", "scroll/"'), "the Scroll Library is a spoken door");
+  assert.ok(presence.includes('["The Atlas", "codex-atlas.html"'), "the Atlas is a spoken door");
 
   const atlas = read("docs/codex-atlas.html");
   for (const field of ["category", "type", "status", "area"]) {
@@ -159,11 +166,12 @@ test("recent activity includes the reviewed October and November library release
   assert.ok(newer.some(item => item.date === "2026-11-01" && item.url === "./scroll/editorial.html"));
   assert.ok(newer.some(item => item.title.includes("Hebrew lexicon") && item.url === "./scroll/search.html"));
   assert.ok(newer.some(item => item.title.includes("archival edition")));
+  /* The Recent additions left the homepage for the Timeline
+   * (front-page redesign, M14); the record above is still
+   * their source, and the Timeline's lane renders it. */
+  const timeline = read("docs/timeline.html");
+  assert.match(timeline, /data-timeline-growth/, "the growth lane stands on the Timeline");
   const homepage = read("docs/index.html");
-  // The Recent additions stand hand-written on the homepage now
-  // (the generated front-door block is gone — Aaron's declutter,
-  // Nov 29, 2026); the record above is still their source.
-  assert.match(homepage, /id="home-recent-title">Recent additions/);
   assert.ok(!homepage.includes("site-catalog:front-door"), "no generated front door on the homepage");
 });
 
