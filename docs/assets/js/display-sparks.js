@@ -107,6 +107,17 @@
       siteMindPromise = (async function () {
         try {
           if (!window.SparkKnowledge) await loadScript(scriptBase + "spark-knowledge.js?v=20261130-1");
+          if (!window.SparkShelves) {
+            /* The carried shelves ride beside the knowledge
+             * and rest quietly if absent. */
+            try { await loadScript(scriptBase + "spark-shelves.js?v=20261208-1"); } catch (e) { /* the shelves rest */ }
+          }
+          if (window.SparkKnowledge && window.SparkShelves && !window.SparkKnowledge.shelves) {
+            var mergedKnowledge = {};
+            for (var mk in window.SparkKnowledge) mergedKnowledge[mk] = window.SparkKnowledge[mk];
+            mergedKnowledge.shelves = window.SparkShelves.entries || [];
+            window.SparkKnowledge = mergedKnowledge;
+          }
           if (!window.SparkWayfinding) await loadScript(scriptBase + "spark-wayfinding.js?v=20261130-2");
           return !!(window.SparkWayfinding && window.SparkKnowledge);
         } catch (e) { return false; }
