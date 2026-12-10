@@ -8,7 +8,7 @@
   },
   "current": {
     "files": 196,
-    "sizeMB": 233.49
+    "sizeMB": 233.5
   },
   "counts": {
     "added": 28,
@@ -129,5 +129,5 @@
       "currentSha256": "1556cf30e9a0336c05288f6aae896571ec5bb4c86865d12b9ddc003732be13a0"
     }
   ],
-  "outsideSnapshotScope": 79
+  "outsideSnapshotScope": 82
 }

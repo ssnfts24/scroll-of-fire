@@ -83,6 +83,14 @@ export async function createAtlasStore() {
   const resetGuards = db.collection("reset_guards");
   const sparkRecords = db.collection("spark_records");
   const restingSparkRecords = db.collection("spark_records_resting");
+  /* SPEC S0 (Dec 8, 2026): the deep mind's standing and
+   * meter, and the media foundation's job table and
+   * keepings — same shapes as the double store, per
+   * account, deleted with the account. */
+  const deepStanding = db.collection("deep_standing");
+  const deepMeter = db.collection("deep_meter");
+  const mediaJobs = db.collection("media_jobs");
+  const keepings = db.collection("keepings");
 
   return {
     kind: "atlas",
@@ -275,6 +283,91 @@ export async function createAtlasStore() {
       const docs = await agentTrail.find({ accountId }).toArray();
       return docs.map((d) => d.line);
     },
+    /* ---- SPEC S0: the deep standing — one document per
+     * account, rewritten whole from Stripe's facts or the
+     * keeper's own declaration (spec §1.2) ---- */
+    async getDeepStanding(accountId) {
+      const doc = await deepStanding.findOne({ _id: accountId });
+      if (!doc) return null;
+      const { _id, ...rest } = doc;
+      return { accountId: _id, ...rest };
+    },
+    async putDeepStanding(doc) {
+      const { accountId, ...fields } = doc;
+      await deepStanding.updateOne(
+        { _id: accountId }, { $set: fields }, { upsert: true });
+    },
+    async getDeepStandingBySubscription(subscriptionId) {
+      const doc = await deepStanding.findOne({ stripeSubscriptionId: subscriptionId });
+      if (!doc) return null;
+      const { _id, ...rest } = doc;
+      return { accountId: _id, ...rest };
+    },
+    async getDeepStandingByCustomer(customerId) {
+      const doc = await deepStanding.findOne({ stripeCustomerId: customerId });
+      if (!doc) return null;
+      const { _id, ...rest } = doc;
+      return { accountId: _id, ...rest };
+    },
+    /* ---- SPEC S0: the meter — one document per account
+     * holding both ledgers, rewritten whole (§1.4) ---- */
+    async getDeepMeter(accountId) {
+      const doc = await deepMeter.findOne({ _id: accountId });
+      if (!doc) return null;
+      const { _id, ...rest } = doc;
+      return { accountId: _id, ...rest };
+    },
+    async putDeepMeter(doc) {
+      const { accountId, ...fields } = doc;
+      await deepMeter.updateOne(
+        { _id: accountId }, { $set: fields }, { upsert: true });
+    },
+    /* ---- SPEC S0: the media job table and the keepings
+     * (§3) — jobs rewritten whole at every state change;
+     * keepings are metadata beside the Spark's record,
+     * never inside it ---- */
+    async putMediaJob(job) {
+      const { _id, ...fields } = job;
+      await mediaJobs.updateOne(
+        { _id }, { $set: fields }, { upsert: true });
+    },
+    async getMediaJob(jobId) {
+      const doc = await mediaJobs.findOne({ _id: jobId });
+      if (!doc) return null;
+      const { _id, ...rest } = doc;
+      return { _id, ...rest };
+    },
+    async listMediaJobs() {
+      const docs = await mediaJobs.find({}).toArray();
+      return docs.map((doc) => {
+        const { _id, ...rest } = doc;
+        return { _id, ...rest };
+      });
+    },
+    async putKeeping(keeping) {
+      await keepings.updateOne(
+        { _id: keeping.accountId + "|" + keeping.keepingId },
+        { $set: {
+          accountId: keeping.accountId, keepingId: keeping.keepingId,
+          kind: keeping.kind, resultRef: keeping.resultRef,
+          createdAt: keeping.createdAt,
+        } },
+        { upsert: true });
+    },
+    async getKeeping(accountId, keepingId) {
+      const doc = await keepings.findOne(
+        { _id: accountId + "|" + keepingId });
+      if (!doc) return null;
+      const { _id, ...rest } = doc;
+      return rest;
+    },
+    async listKeepings(accountId) {
+      const docs = await keepings.find({ accountId }).toArray();
+      return docs.map((doc) => {
+        const { _id, ...rest } = doc;
+        return rest;
+      });
+    },
     async deleteAccountData(accountId, email) {
       const a = await accounts.deleteOne({ _id: accountId });
       const m = await magic.deleteMany({ email });
@@ -287,6 +380,10 @@ export async function createAtlasStore() {
       await agentTrail.deleteMany({ accountId });
       await sparkRecords.deleteOne({ _id: accountId });
       await restingSparkRecords.deleteMany({ accountId });
+      await deepStanding.deleteOne({ _id: accountId });
+      await deepMeter.deleteOne({ _id: accountId });
+      await mediaJobs.deleteMany({ accountId });
+      await keepings.deleteMany({ accountId });
       return {
         accounts: a.deletedCount,
         magicTokens: m.deletedCount,

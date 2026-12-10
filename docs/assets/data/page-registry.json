@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 226,
+    "pages": 227,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 12
+      "Products": 13
     }
   },
   "pages": [
@@ -865,7 +865,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9c283d51fc7d",
+      "content_version": "sha256:c311684f81bd",
       "maintenance_status": "active"
     },
     {
@@ -1786,7 +1786,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0cdd5cb1ccfc",
+      "content_version": "sha256:96b642e0a39b",
       "maintenance_status": "r17-protected-terms"
     },
     {
@@ -1943,7 +1943,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:138c780d468e",
+      "content_version": "sha256:a87b5e6093cb",
       "maintenance_status": "active"
     },
     {
@@ -2127,8 +2127,8 @@
     {
       "id": "privacy-policy",
       "path": "privacy-policy.html",
-      "title": "Privacy Policy · Spark. Living Day | Codex of Reality",
-      "description": "Privacy policy for Spark. Living Day, the Codex of Reality companion app: the app keeps your record on your phone and cannot send it anywhere. No account, no server, no analytics.",
+      "title": "Privacy Policy · Codex of Reality",
+      "description": "Privacy policy for the Codex of Reality site, its account door, its hosted shops, and its apps: what each part holds, what it never holds, and what you can do about it.",
       "primary_domain": "Tools",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/privacy-policy.html",
@@ -2142,6 +2142,7 @@
         "moons.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/rules.html",
         "start.html",
         "theory.html",
         "witness-world.html",
@@ -2156,7 +2157,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9b1adc1b75cb",
+      "content_version": "sha256:2a626bea8808",
       "maintenance_status": "active"
     },
     {
@@ -11151,7 +11152,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8d699b04ebda",
+      "content_version": "sha256:4652fa55eba6",
       "maintenance_status": "active"
     },
     {
@@ -11199,7 +11200,7 @@
       "id": "spatt-about",
       "path": "spatt/about.html",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Raise your hand for the founding circle.",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Whoever holds the app may stand a shop here.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/spatt/about.html",
@@ -11225,7 +11226,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f720731f71eb",
+      "content_version": "sha256:0be7b69d9ee8",
       "maintenance_status": "active"
     },
     {
@@ -11257,7 +11258,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:eab47e3ee8e4",
+      "content_version": "sha256:91b257a40c38",
       "maintenance_status": "active"
     },
     {
@@ -11294,6 +11295,39 @@
       "maintenance_status": "active"
     },
     {
+      "id": "spatt-publish",
+      "path": "spatt/publish.html",
+      "title": "The Keeper's Publish Page · Codex Of Reality",
+      "description": "The shop keeper firing page for the Codex Of Reality shop on SPATT: the prepared greeting, the 28 goods and the full dress, published in one motion under the shop publish key, typed here and never kept.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/spatt/publish.html",
+      "parent": "spatt/index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "unlisted",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:434a79759846",
+      "maintenance_status": "active"
+    },
+    {
       "id": "spatt-house-rules",
       "path": "spatt/rules.html",
       "title": "House Rules for Hosted Shops · Codex of Reality",
@@ -11323,7 +11357,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c643b22a756c",
+      "content_version": "sha256:10f163560925",
       "maintenance_status": "active"
     },
     {

@@ -16,15 +16,33 @@
  * the core module, which the site tests and the app's local
  * proof server run unchanged.
  *
+ * The suggestion road (Dec 8, 2026): the gate's one sending.
+ * When a shop's keeper approves a suggestion in the app, the
+ * core asks this function to deliver it — a POST to the
+ * house mailer (ACCOUNTS_EMAIL_WEBHOOK, the accounts door's
+ * own endpoint) with the suggestion purpose, proven by the
+ * shared mailer secret when one stands, exactly as the
+ * accounts seat's own deliveries are made. The destination
+ * never travels in the app's request: the core reads it
+ * from the gate's own keeping of the shop's record.
+ *
  * CORS: the app is a WebView over a file:// page, so its
  * publishes arrive cross-origin with no Origin to trust; the
  * publish key is the credential, and the door is open to any
  * origin carrying it. The keeper actions answer only to the
  * house key regardless of origin.
+ *
+ * The own-name roads (Dec 9, 2026): the keeper writes their
+ * shop's own domain name down (name-set), the gate checks
+ * its pointing (name-check, by the resolver below), and
+ * the keeper reads their Month's Telling (telling) — all
+ * under the shop's own publish key, like every road here.
  */
 
 import { getStore } from "@netlify/blobs";
+import { resolveCname, resolve4 } from "node:dns/promises";
 import { handleSpatt } from "./lib/spatt-host-core.mjs";
+import { MAILER_SECRET_HEADER, SUGGESTION_PURPOSE } from "./lib/accounts-mailer-core.mjs";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -50,8 +68,41 @@ function blobsStore() {
   };
 }
 
+/* The suggestion delivery, mirroring the accounts seat's
+ * deliverMagicLink: a POST to the house mailer with the
+ * shared-secret header when the secret stands. Reports a
+ * named result, never throws — the core speaks the outcome
+ * to the keeper in plain words either way. */
+async function deliverSuggestion({ email, shop, text }) {
+  const webhook = process.env.ACCOUNTS_EMAIL_WEBHOOK;
+  if (!webhook) return { ok: false, reason: "no-mailer" };
+  const headers = { "Content-Type": "application/json" };
+  const webhookSecret = process.env.ACCOUNTS_EMAIL_WEBHOOK_SECRET;
+  if (webhookSecret) headers[MAILER_SECRET_HEADER] = webhookSecret;
+  try {
+    const res = await fetch(webhook, {
+      method: "POST", headers,
+      body: JSON.stringify({ email, shop, text, purpose: SUGGESTION_PURPOSE }),
+    });
+    return res.ok ? { ok: true } : { ok: false, reason: "mailer-refused" };
+  } catch { return { ok: false, reason: "mailer-unreachable" }; }
+}
+
+/* The pointing check's resolver (Dec 9, 2026): the
+ * platform's own DNS, handed to the core, which holds no
+ * network of its own. A name the resolver cannot answer
+ * reads as an empty answer — the core's check never
+ * guesses a name true. */
+async function resolveName(name, type) {
+  try {
+    if (type === "CNAME") return await resolveCname(name);
+    if (type === "A") return await resolve4(name);
+  } catch { return []; }
+  return [];
+}
+
 export default async function handler(req) {
-  if (req.method === "OPTIONS") return new Response("", { status: 204, headers: CORS });
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "GET" && req.method !== "POST") return json(405, { ok: false, error: "method not allowed" });
 
   const url = new URL(req.url);
@@ -76,7 +127,7 @@ export default async function handler(req) {
   }
 
   try {
-    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString() });
+    const out = await handleSpatt(blobsStore(), action, body, { houseKeyOk, at: new Date().toISOString(), deliverSuggestion, resolveName });
     return json(out.status, out.json);
   } catch (err) {
     return json(500, { ok: false, error: "the gate stumbled; nothing was changed" });
