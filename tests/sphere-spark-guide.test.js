@@ -92,7 +92,7 @@ const PROTECTED_BASE = {
   "docs/assets/js/calendar/temporal-coordinate-engine.js": "f003322f999930aea34a9df8a60aa40d2865ff8e14b2794e8df095f61d1d39f7",
   "docs/assets/js/calendar/temporal-coordinate-ui.js": "7d90f5c02319bb247cf40b37f2d5c015b13e98280cba06b9df760a8949db9c84",
   "docs/assets/js/calendar/temporal-cursor-controller.js": "c73f89134e096ebcd02a9d709fcf38e3244d050282c25e348ef781ea0b2d86df",
-  "docs/living-time-sphere.html": "96b642e0a39be94324197e1beb2dbf6ab7374b2edca88591eeec9df5bfcbd7b6",
+  "docs/living-time-sphere.html": "96de53a1fb16a2173297e3cb9ebc949e70bd7f1cb7c64ab92213b0428cd6529a",
   "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",
