@@ -219,6 +219,26 @@
       return { goods, cards, honours, wardrobe, teamCount: team.length };
     }
 
+    /* The picture for a carried thing (Dec 11, 2026,
+     * Aaron's word on the account screenshots: "these
+     * should all have images so someone can visually see
+     * everything they have in their accounts"). The one
+     * manifest — assets/data/pictured-inventory.json —
+     * maps every id a Whole Record can carry (#C cards,
+     * #G goods, #H honours, #W wardrobe) to its image;
+     * this pattern is its fail-soft shadow, so a tile is
+     * pictured even before the manifest lands: the
+     * registry cards carry their painted faces under
+     * assets/img/cards/, the First Card and everything
+     * else its drawn tile under assets/img/inventory/.
+     * Pure, so the proofs can pin it. */
+    function pictureForId(id) {
+      if (!id) return "";
+      if (id === "first-card") return "assets/img/inventory/first-card.svg";
+      if (/^(moon|word|kind|land)-/.test(id)) return `assets/img/cards/${id}.jpg`;
+      return `assets/img/inventory/${id}.svg`;
+    }
+
     const api = {
       VERSION,
       WARDROBE_NAMES,
@@ -231,6 +251,7 @@
       sparkView,
       cardNameFor,
       carriesView,
+      pictureForId,
     };
 
     /* ---------------- browser wiring ---------------- */
@@ -294,6 +315,39 @@
             return catalogueById;
           })
           .catch(() => { catalogueById = {}; return catalogueById; });
+      }
+
+      /* The pictured-inventory manifest: id → image, the
+       * same set Sparkfellow's record faces and SPATT's
+       * dressing views consume. Fail-soft like the
+       * catalogue: a missing manifest leaves the pattern
+       * road (pictureForId) standing, never a bare tile. */
+      let inventoryById = null;
+      function loadInventory() {
+        if (inventoryById || typeof root.fetch !== "function") {
+          return Promise.resolve(inventoryById);
+        }
+        return root.fetch("assets/data/pictured-inventory.json")
+          .then((res) => (res && res.ok ? res.json() : null))
+          .then((data) => {
+            const list = data && Array.isArray(data.items) ? data.items : [];
+            inventoryById = {};
+            for (const row of list) {
+              if (row && row.id && row.image) inventoryById[row.id] = row.image;
+            }
+            return inventoryById;
+          })
+          .catch(() => { inventoryById = {}; return inventoryById; });
+      }
+      function pictureFor(id) {
+        return (inventoryById && inventoryById[id]) || pictureForId(id);
+      }
+      function pictureImg(id, name, cls) {
+        const img = make("img", cls);
+        img.setAttribute("src", pictureFor(id));
+        img.setAttribute("alt", name);
+        img.setAttribute("loading", "lazy");
+        return img;
       }
 
       function paintSpark(rec, parsed, spark) {
@@ -397,6 +451,7 @@
           const grid = make("div", "acct-home-goods");
           for (const good of view.goods) {
             const tile = make("div", "acct-home-good");
+            tile.appendChild(pictureImg(good.id, good.name, "acct-home-good-img"));
             tile.appendChild(make("p", "acct-home-good-name", good.name));
             if (good.does) tile.appendChild(make("p", "acct-home-good-does", good.does));
             if (good.originWord) {
@@ -411,6 +466,7 @@
           const row = make("div", "acct-home-cards");
           for (const card of view.cards) {
             const plate = make("div", card.first ? "acct-home-card is-first" : "acct-home-card");
+            plate.appendChild(pictureImg(card.id, card.name, "acct-home-card-img"));
             plate.appendChild(make("p", "acct-home-card-name", card.name));
             if (card.originWord) {
               plate.appendChild(make("p", "acct-home-chip", card.originWord));
@@ -429,17 +485,22 @@
           const row = make("div", "acct-home-honours");
           for (const honour of view.honours) {
             const chip = make("span", "acct-home-honour");
-            chip.appendChild(make("span", "acct-home-honour-mark", "✦"));
+            chip.appendChild(pictureImg(honour.id, honour.name, "acct-home-honour-img"));
             chip.appendChild(make("span", "", honour.name));
             row.appendChild(chip);
           }
           box.appendChild(row);
         }
         if (view.wardrobe.length) {
-          const worn = view.wardrobe
-            .map((w) => `${w.slotName}: ${w.name}`).join(" · ");
           box.appendChild(make("h4", "acct-home-sub", "Worn now"));
-          box.appendChild(make("p", "fine", worn));
+          const wornRow = make("div", "acct-home-worn");
+          for (const w of view.wardrobe) {
+            const piece = make("span", "acct-home-worn-piece");
+            piece.appendChild(pictureImg(w.id, w.name, "acct-home-worn-img"));
+            piece.appendChild(make("span", "", `${w.slotName}: ${w.name}`));
+            wornRow.appendChild(piece);
+          }
+          box.appendChild(wornRow);
         }
         if (view.teamCount) {
           box.appendChild(make("h4", "acct-home-sub", "The crew"));
@@ -486,7 +547,7 @@
         }
         paintSpark(rec, parsed, spark);
         paintWallet(rec);
-        loadCatalogue().then(() => paintCarries(rec));
+        loadCatalogue().then(() => loadInventory()).then(() => paintCarries(rec));
         paintPassport(rec);
       }
 

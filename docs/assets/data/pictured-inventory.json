@@ -1,0 +1,1635 @@
+{
+ "manifest": "Pictured Inventory — one picture per carried thing",
+ "version": "pictured-inventory/1.0.0",
+ "law": "Every item a Whole Record can carry (#C cards, #G goods, #H honours, #W wardrobe) maps to exactly one image. Consumers: the site account page, Sparkfellow record faces, SPATT dressing views — same ids, same images.",
+ "sources": {
+  "cards": "docs/assets/js/codex-cards.js REGISTRY (40) + FIRST_CARD (codex-cards.js §First Card)",
+  "goods": "docs/assets/data/spark-goods.json items (67), order pinned by docs/assets/js/spark-whole-record.js GOODS",
+  "honours": "docs/assets/js/spark-whole-record.js HONOURS (6 of the 13 wardrobe ids)",
+  "wardrobe": "docs/assets/js/spark-whole-record.js WARDROBE_SLOT/WARDROBE_NAME (13)"
+ },
+ "items": [
+  {
+   "id": "first-card",
+   "kind": "card",
+   "name": "The First Card",
+   "image": "assets/img/inventory/first-card.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-01",
+   "kind": "card",
+   "name": "Seed Flame — Moon Card",
+   "image": "assets/img/cards/moon-01.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-02",
+   "kind": "card",
+   "name": "Root Waters — Moon Card",
+   "image": "assets/img/cards/moon-02.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-03",
+   "kind": "card",
+   "name": "Breath Gate — Moon Card",
+   "image": "assets/img/cards/moon-03.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-04",
+   "kind": "card",
+   "name": "Stone Witness — Moon Card",
+   "image": "assets/img/cards/moon-04.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-05",
+   "kind": "card",
+   "name": "Living Word — Moon Card",
+   "image": "assets/img/cards/moon-05.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-06",
+   "kind": "card",
+   "name": "Fire Trial — Moon Card",
+   "image": "assets/img/cards/moon-06.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-07",
+   "kind": "card",
+   "name": "Crown Balance — Moon Card",
+   "image": "assets/img/cards/moon-07.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-08",
+   "kind": "card",
+   "name": "Deep Mirror — Moon Card",
+   "image": "assets/img/cards/moon-08.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-09",
+   "kind": "card",
+   "name": "Return Path — Moon Card",
+   "image": "assets/img/cards/moon-09.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-10",
+   "kind": "card",
+   "name": "Builder’s Hand — Moon Card",
+   "image": "assets/img/cards/moon-10.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-11",
+   "kind": "card",
+   "name": "Star Remembrance — Moon Card",
+   "image": "assets/img/cards/moon-11.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-12",
+   "kind": "card",
+   "name": "River of Signs — Moon Card",
+   "image": "assets/img/cards/moon-12.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-13",
+   "kind": "card",
+   "name": "Completion Seal — Moon Card",
+   "image": "assets/img/cards/moon-13.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-or",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "אוֹר · or — light",
+   "image": "assets/img/cards/word-or.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-adam",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "אָדָם · adam — man, humankind",
+   "image": "assets/img/cards/word-adam.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-adamah",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "אֲדָמָה · adamah — ground, land",
+   "image": "assets/img/cards/word-adamah.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-enosh",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "אֱנוֹשׁ · enosh — man as mortal",
+   "image": "assets/img/cards/word-enosh.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-ruach",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "רוּחַ · ruach — wind, breath, spirit",
+   "image": "assets/img/cards/word-ruach.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-nephesh",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "נֶפֶשׁ · nephesh — life, being, self",
+   "image": "assets/img/cards/word-nephesh.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-shem",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "שֵׁם · shem — name, reputation",
+   "image": "assets/img/cards/word-shem.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "word-davar",
+   "kind": "card",
+   "name": "A Word Card",
+   "displayName": "דָּבָר · davar — word, thing, matter",
+   "image": "assets/img/cards/word-davar.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "kind-fire",
+   "kind": "card",
+   "name": "Fire",
+   "image": "assets/img/cards/kind-fire.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "kind-water",
+   "kind": "card",
+   "name": "Water",
+   "image": "assets/img/cards/kind-water.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "kind-shadow",
+   "kind": "card",
+   "name": "Shadow",
+   "image": "assets/img/cards/kind-shadow.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "kind-air",
+   "kind": "card",
+   "name": "Air",
+   "image": "assets/img/cards/kind-air.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "kind-earth",
+   "kind": "card",
+   "name": "Earth",
+   "image": "assets/img/cards/kind-earth.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "kind-light",
+   "kind": "card",
+   "name": "Light",
+   "image": "assets/img/cards/kind-light.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-gate",
+   "kind": "card",
+   "name": "The World Gate",
+   "image": "assets/img/cards/land-gate.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-desk",
+   "kind": "card",
+   "name": "The Desk at the Crossroads",
+   "image": "assets/img/cards/land-desk.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-word-hoard",
+   "kind": "card",
+   "name": "The Word-Hoard",
+   "image": "assets/img/cards/land-word-hoard.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-registry",
+   "kind": "card",
+   "name": "The Registry & Storehouse",
+   "image": "assets/img/cards/land-registry.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-practice-yard",
+   "kind": "card",
+   "name": "The Practice Yard",
+   "image": "assets/img/cards/land-practice-yard.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-proving-grounds",
+   "kind": "card",
+   "name": "The Proving Grounds",
+   "image": "assets/img/cards/land-proving-grounds.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-wheel",
+   "kind": "card",
+   "name": "The Wheel",
+   "image": "assets/img/cards/land-wheel.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-sound-observatory",
+   "kind": "card",
+   "name": "The Sound Observatory",
+   "image": "assets/img/cards/land-sound-observatory.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-clearing",
+   "kind": "card",
+   "name": "The Clearing",
+   "image": "assets/img/cards/land-clearing.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-roundhouse",
+   "kind": "card",
+   "name": "The Roundhouse",
+   "image": "assets/img/cards/land-roundhouse.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-lore-halls",
+   "kind": "card",
+   "name": "The Lore Halls",
+   "image": "assets/img/cards/land-lore-halls.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-garden",
+   "kind": "card",
+   "name": "The Garden of Thirteen Beds",
+   "image": "assets/img/cards/land-garden.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "land-high-library",
+   "kind": "card",
+   "name": "The High Library",
+   "image": "assets/img/cards/land-high-library.jpg",
+   "art": "painted",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "the-wayfarers-lantern",
+   "kind": "good",
+   "name": "The Wayfarer's Lantern",
+   "category": "carried",
+   "stage": "lantern",
+   "image": "assets/img/inventory/the-wayfarers-lantern.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-seed-pouch",
+   "kind": "good",
+   "name": "The Seed Pouch",
+   "category": "carried",
+   "stage": "pouch",
+   "image": "assets/img/inventory/the-seed-pouch.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-scroll-case",
+   "kind": "good",
+   "name": "The Scroll-Case",
+   "category": "carried",
+   "stage": "scrollcase",
+   "image": "assets/img/inventory/the-scroll-case.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-travellers-satchel",
+   "kind": "good",
+   "name": "The Traveller's Satchel",
+   "category": "carried",
+   "stage": "satchel",
+   "image": "assets/img/inventory/the-travellers-satchel.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-astrolabe-charm",
+   "kind": "good",
+   "name": "The Astrolabe Charm",
+   "category": "carried",
+   "stage": "astrolabe",
+   "image": "assets/img/inventory/the-astrolabe-charm.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-north-bead",
+   "kind": "good",
+   "name": "The North Bead",
+   "category": "carried",
+   "stage": "bead",
+   "image": "assets/img/inventory/the-north-bead.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-key-of-the-thirteenth-door",
+   "kind": "good",
+   "name": "The Key of the Thirteenth Door",
+   "category": "carried",
+   "stage": "key",
+   "image": "assets/img/inventory/the-key-of-the-thirteenth-door.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-kind-scarf",
+   "kind": "good",
+   "name": "The Kind Scarf",
+   "category": "worn",
+   "stage": "scarf",
+   "image": "assets/img/inventory/the-kind-scarf.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-moon-phase-band",
+   "kind": "good",
+   "name": "The Moon-Phase Band",
+   "category": "worn",
+   "stage": "moonband",
+   "image": "assets/img/inventory/the-moon-phase-band.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-cloak-clasp-of-the-road",
+   "kind": "good",
+   "name": "The Cloak-Clasp of the Road",
+   "category": "worn",
+   "stage": "clasp",
+   "image": "assets/img/inventory/the-cloak-clasp-of-the-road.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-ember-circlet",
+   "kind": "good",
+   "name": "The Ember Circlet",
+   "category": "worn",
+   "stage": "circlet",
+   "image": "assets/img/inventory/the-ember-circlet.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-ribbon-of-the-day-out-of-time",
+   "kind": "good",
+   "name": "The Ribbon of the Day Out of Time",
+   "category": "worn",
+   "stage": "ribbon",
+   "image": "assets/img/inventory/the-ribbon-of-the-day-out-of-time.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-veil-of-quiet-hours",
+   "kind": "good",
+   "name": "The Veil of Quiet Hours",
+   "category": "worn",
+   "stage": "veil",
+   "image": "assets/img/inventory/the-veil-of-quiet-hours.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "petal-drift",
+   "kind": "good",
+   "name": "Petal Drift",
+   "category": "trails",
+   "stage": "petals",
+   "image": "assets/img/inventory/petal-drift.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "ember-motes",
+   "kind": "good",
+   "name": "Ember Motes",
+   "category": "trails",
+   "stage": "motes",
+   "image": "assets/img/inventory/ember-motes.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "ripple-step",
+   "kind": "good",
+   "name": "Ripple-Step",
+   "category": "trails",
+   "stage": "ripple",
+   "image": "assets/img/inventory/ripple-step.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "season-motes",
+   "kind": "good",
+   "name": "Season Motes",
+   "category": "trails",
+   "stage": "seasonmotes",
+   "image": "assets/img/inventory/season-motes.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-long-ribbon",
+   "kind": "good",
+   "name": "The Long Ribbon",
+   "category": "trails",
+   "stage": "longribbon",
+   "image": "assets/img/inventory/the-long-ribbon.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "comet-tail",
+   "kind": "good",
+   "name": "Comet Tail",
+   "category": "trails",
+   "stage": "comet",
+   "image": "assets/img/inventory/comet-tail.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "firefly-scatter",
+   "kind": "good",
+   "name": "Firefly Scatter",
+   "category": "trails",
+   "stage": "fireflies",
+   "image": "assets/img/inventory/firefly-scatter.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "moonlit-wake",
+   "kind": "good",
+   "name": "Moonlit Wake",
+   "category": "trails",
+   "stage": "wake",
+   "image": "assets/img/inventory/moonlit-wake.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-hearth-wrap",
+   "kind": "good",
+   "name": "The Hearth Wrap",
+   "category": "wraps",
+   "stage": "wrap-hearth",
+   "image": "assets/img/inventory/the-hearth-wrap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-storm-wrap",
+   "kind": "good",
+   "name": "The Storm Wrap",
+   "category": "wraps",
+   "stage": "wrap-storm",
+   "image": "assets/img/inventory/the-storm-wrap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-petal-wrap",
+   "kind": "good",
+   "name": "The Petal Wrap",
+   "category": "wraps",
+   "stage": "wrap-petal",
+   "image": "assets/img/inventory/the-petal-wrap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-return-path-wrap",
+   "kind": "good",
+   "name": "The Return-Path Wrap",
+   "category": "wraps",
+   "stage": "wrap-spiral",
+   "image": "assets/img/inventory/the-return-path-wrap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "brightenings---the-first-set",
+   "kind": "good",
+   "name": "Brightenings — The First Set",
+   "category": "expressions",
+   "stage": "expr-brighten",
+   "image": "assets/img/inventory/brightenings---the-first-set.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-startle-set",
+   "kind": "good",
+   "name": "The Startle Set",
+   "category": "expressions",
+   "stage": "expr-startle",
+   "image": "assets/img/inventory/the-startle-set.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-celebration-set",
+   "kind": "good",
+   "name": "The Celebration Set",
+   "category": "expressions",
+   "stage": "expr-celebrate",
+   "image": "assets/img/inventory/the-celebration-set.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "quiet-manners",
+   "kind": "good",
+   "name": "Quiet Manners",
+   "category": "expressions",
+   "stage": "expr-quiet",
+   "image": "assets/img/inventory/quiet-manners.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "your-spark-in-stickers",
+   "kind": "good",
+   "name": "Your Spark, In Stickers",
+   "category": "stickers",
+   "stage": "sheet-faces",
+   "image": "assets/img/inventory/your-spark-in-stickers.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "codex-glyph-stickers",
+   "kind": "good",
+   "name": "Codex Glyph Stickers",
+   "category": "stickers",
+   "stage": "sheet-glyphs",
+   "image": "assets/img/inventory/codex-glyph-stickers.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "moons-and-days-stickers",
+   "kind": "good",
+   "name": "Moons & Days Stickers",
+   "category": "stickers",
+   "stage": "sheet-moons",
+   "image": "assets/img/inventory/moons-and-days-stickers.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-road-stickers",
+   "kind": "good",
+   "name": "The Road Stickers",
+   "category": "stickers",
+   "stage": "sheet-road",
+   "image": "assets/img/inventory/the-road-stickers.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "sparklight-emoji",
+   "kind": "good",
+   "name": "Sparklight Emoji",
+   "category": "stickers",
+   "stage": "sheet-sparklight",
+   "image": "assets/img/inventory/sparklight-emoji.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "observatory-night",
+   "kind": "good",
+   "name": "Observatory Night",
+   "category": "themes",
+   "stage": "ground-observatory",
+   "image": "assets/img/inventory/observatory-night.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "garden-morning",
+   "kind": "good",
+   "name": "Garden Morning",
+   "category": "themes",
+   "stage": "ground-garden",
+   "image": "assets/img/inventory/garden-morning.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "hearth-evening",
+   "kind": "good",
+   "name": "Hearth Evening",
+   "category": "themes",
+   "stage": "ground-hearth",
+   "image": "assets/img/inventory/hearth-evening.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "first-light",
+   "kind": "good",
+   "name": "First Light",
+   "category": "themes",
+   "stage": "ground-firstlight",
+   "image": "assets/img/inventory/first-light.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "moon-of-the-return-path",
+   "kind": "good",
+   "name": "Moon of the Return Path",
+   "category": "themes",
+   "stage": "ground-returnpath",
+   "image": "assets/img/inventory/moon-of-the-return-path.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-keepers-bench",
+   "kind": "good",
+   "name": "The Keeper's Bench",
+   "category": "home",
+   "stage": "piece-bench",
+   "image": "assets/img/inventory/the-keepers-bench.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-reading-stone",
+   "kind": "good",
+   "name": "The Reading Stone",
+   "category": "home",
+   "stage": "piece-stone",
+   "image": "assets/img/inventory/the-reading-stone.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-resting-hammock",
+   "kind": "good",
+   "name": "The Resting Hammock",
+   "category": "home",
+   "stage": "piece-hammock",
+   "image": "assets/img/inventory/the-resting-hammock.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-clearing-lamp",
+   "kind": "good",
+   "name": "The Clearing Lamp",
+   "category": "home",
+   "stage": "piece-lamp",
+   "image": "assets/img/inventory/the-clearing-lamp.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-path-lanterns-set-of-three",
+   "kind": "good",
+   "name": "The Path Lanterns (set of three)",
+   "category": "home",
+   "stage": "piece-lanterns3",
+   "image": "assets/img/inventory/the-path-lanterns-set-of-three.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-hearth-ring",
+   "kind": "good",
+   "name": "The Hearth Ring",
+   "category": "home",
+   "stage": "piece-hearthring",
+   "image": "assets/img/inventory/the-hearth-ring.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "path-stones-set-of-seven",
+   "kind": "good",
+   "name": "Path Stones (set of seven)",
+   "category": "home",
+   "stage": "piece-pathstones",
+   "image": "assets/img/inventory/path-stones-set-of-seven.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-garden-gate",
+   "kind": "good",
+   "name": "The Garden Gate",
+   "category": "home",
+   "stage": "piece-gate",
+   "image": "assets/img/inventory/the-garden-gate.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-stepping-bridge",
+   "kind": "good",
+   "name": "The Stepping Bridge",
+   "category": "home",
+   "stage": "piece-bridge",
+   "image": "assets/img/inventory/the-stepping-bridge.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-round-fountain",
+   "kind": "good",
+   "name": "The Round Fountain",
+   "category": "home",
+   "stage": "piece-fountain",
+   "image": "assets/img/inventory/the-round-fountain.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-rain-barrel-and-dipper",
+   "kind": "good",
+   "name": "The Rain Barrel & Dipper",
+   "category": "home",
+   "stage": "piece-barrel",
+   "image": "assets/img/inventory/the-rain-barrel-and-dipper.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-young-orchard-tree",
+   "kind": "good",
+   "name": "The Young Orchard Tree",
+   "category": "home",
+   "stage": "piece-tree",
+   "image": "assets/img/inventory/the-young-orchard-tree.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-vine-pergola",
+   "kind": "good",
+   "name": "The Vine Pergola",
+   "category": "home",
+   "stage": "piece-pergola",
+   "image": "assets/img/inventory/the-vine-pergola.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-threshold-stone",
+   "kind": "good",
+   "name": "The Threshold Stone",
+   "category": "home",
+   "stage": "piece-threshold",
+   "image": "assets/img/inventory/the-threshold-stone.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-token-shelf",
+   "kind": "good",
+   "name": "The Token Shelf",
+   "category": "home",
+   "stage": "piece-tokenshelf",
+   "image": "assets/img/inventory/the-token-shelf.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-hum-rail",
+   "kind": "good",
+   "name": "The Hum Rail",
+   "category": "home",
+   "stage": "piece-humrail",
+   "image": "assets/img/inventory/the-hum-rail.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-chronicle-shelf",
+   "kind": "good",
+   "name": "The Chronicle Shelf",
+   "category": "home",
+   "stage": "piece-chronicle",
+   "image": "assets/img/inventory/the-chronicle-shelf.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "comet-trail---spark!",
+   "kind": "good",
+   "name": "Comet Trail — SPARK!",
+   "category": "game",
+   "stage": "comet",
+   "image": "assets/img/inventory/comet-trail---spark!.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-wake-wrap---spark!",
+   "kind": "good",
+   "name": "The Wake Wrap — SPARK!",
+   "category": "game",
+   "stage": "wrap-hearth",
+   "image": "assets/img/inventory/the-wake-wrap---spark!.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "game-expressions---spark!",
+   "kind": "good",
+   "name": "Game Expressions — SPARK!",
+   "category": "game",
+   "stage": "expr-game",
+   "image": "assets/img/inventory/game-expressions---spark!.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "floating-isles-theme---spark!",
+   "kind": "good",
+   "name": "Floating Isles Theme — SPARK!",
+   "category": "game",
+   "stage": "ground-isles",
+   "image": "assets/img/inventory/floating-isles-theme---spark!.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "victory-brightening---spark!",
+   "kind": "good",
+   "name": "Victory Brightening — SPARK!",
+   "category": "game",
+   "stage": "expr-victory",
+   "image": "assets/img/inventory/victory-brightening---spark!.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "chime-set---the-moon-tones",
+   "kind": "good",
+   "name": "Chime Set — The Moon Tones",
+   "category": "sound",
+   "stage": "sound-moon",
+   "image": "assets/img/inventory/chime-set---the-moon-tones.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "chime-set---hearth-and-copper",
+   "kind": "good",
+   "name": "Chime Set — Hearth & Copper",
+   "category": "sound",
+   "stage": "sound-copper",
+   "image": "assets/img/inventory/chime-set---hearth-and-copper.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-arrival-bell",
+   "kind": "good",
+   "name": "The Arrival Bell",
+   "category": "sound",
+   "stage": "sound-bell",
+   "image": "assets/img/inventory/the-arrival-bell.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-whistle-call",
+   "kind": "good",
+   "name": "The Whistle Call",
+   "category": "sound",
+   "stage": "sound-whistle",
+   "image": "assets/img/inventory/the-whistle-call.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "episode-hums---the-first-shelf",
+   "kind": "good",
+   "name": "Episode Hums — The First Shelf",
+   "category": "sound",
+   "stage": "sound-episode",
+   "image": "assets/img/inventory/episode-hums---the-first-shelf.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "the-moon-hum-repertoire",
+   "kind": "good",
+   "name": "The Moon Hum Repertoire",
+   "category": "sound",
+   "stage": "sound-moonhum",
+   "image": "assets/img/inventory/the-moon-hum-repertoire.svg",
+   "art": "drawn",
+   "originKinds": [
+    "purchased",
+    "earned",
+    "gifted"
+   ]
+  },
+  {
+   "id": "ember-cap",
+   "kind": "honour",
+   "name": "Ember Cap",
+   "slot": "hat",
+   "image": "assets/img/inventory/ember-cap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "moon-circlet",
+   "kind": "wardrobe",
+   "name": "Moon Circlet",
+   "slot": "hat",
+   "image": "assets/img/inventory/moon-circlet.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "star-crown",
+   "kind": "honour",
+   "name": "Star Crown",
+   "slot": "hat",
+   "image": "assets/img/inventory/star-crown.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "comet-crest",
+   "kind": "wardrobe",
+   "name": "Comet Crest",
+   "slot": "hat",
+   "image": "assets/img/inventory/comet-crest.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "dawn-wrap",
+   "kind": "honour",
+   "name": "Dawn Wrap",
+   "slot": "wrap",
+   "image": "assets/img/inventory/dawn-wrap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "river-wrap",
+   "kind": "honour",
+   "name": "River Wrap",
+   "slot": "wrap",
+   "image": "assets/img/inventory/river-wrap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "storm-wrap",
+   "kind": "wardrobe",
+   "name": "Storm Wrap",
+   "slot": "wrap",
+   "image": "assets/img/inventory/storm-wrap.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "petal-trail",
+   "kind": "wardrobe",
+   "name": "Petal Trail",
+   "slot": "trail",
+   "image": "assets/img/inventory/petal-trail.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "comet-trail",
+   "kind": "wardrobe",
+   "name": "Comet Trail",
+   "slot": "trail",
+   "image": "assets/img/inventory/comet-trail.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "prism-trail",
+   "kind": "wardrobe",
+   "name": "Prism Trail",
+   "slot": "trail",
+   "image": "assets/img/inventory/prism-trail.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "candle-glow",
+   "kind": "honour",
+   "name": "Candle Glow",
+   "slot": "glow",
+   "image": "assets/img/inventory/candle-glow.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "hearth-glow",
+   "kind": "honour",
+   "name": "Hearth Glow",
+   "slot": "glow",
+   "image": "assets/img/inventory/hearth-glow.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  },
+  {
+   "id": "aurora-glow",
+   "kind": "wardrobe",
+   "name": "Aurora Glow",
+   "slot": "glow",
+   "image": "assets/img/inventory/aurora-glow.svg",
+   "art": "drawn",
+   "originKinds": [
+    "earned"
+   ]
+  }
+ ],
+ "meaning": {
+  "first-card": "A gold core (the Spark met) inside one tilted orbit ring (the meeting itself) among counted stars — the card of the meeting, drawn from the evidence face.",
+  "moon-01": "Moon 1 of 13, Seed Flame: Unify Purpose — the painted house card face for that Moon.",
+  "moon-02": "Moon 2 of 13, Root Waters: Polarize Challenge — the painted house card face for that Moon.",
+  "moon-03": "Moon 3 of 13, Breath Gate: Activate Service — the painted house card face for that Moon.",
+  "moon-04": "Moon 4 of 13, Stone Witness: Define Form — the painted house card face for that Moon.",
+  "moon-05": "Moon 5 of 13, Living Word: Empower Radiance — the painted house card face for that Moon.",
+  "moon-06": "Moon 6 of 13, Fire Trial: Organize Equality — the painted house card face for that Moon.",
+  "moon-07": "Moon 7 of 13, Crown Balance: Channel Inspiration — the painted house card face for that Moon.",
+  "moon-08": "Moon 8 of 13, Deep Mirror: Harmonize Integrity — the painted house card face for that Moon.",
+  "moon-09": "Moon 9 of 13, Return Path: Pulse Intention — the painted house card face for that Moon.",
+  "moon-10": "Moon 10 of 13, Builder’s Hand: Perfect Manifestation — the painted house card face for that Moon.",
+  "moon-11": "Moon 11 of 13, Star Remembrance: Dissolve Release — the painted house card face for that Moon.",
+  "moon-12": "Moon 12 of 13, River of Signs: Dedicate Cooperation — the painted house card face for that Moon.",
+  "moon-13": "Moon 13 of 13, Completion Seal: Endure Presence — the painted house card face for that Moon.",
+  "word-or": "The studied word or (light) — its painted face carries the word itself as the picture's meaning.",
+  "word-adam": "The studied word adam (man, humankind) — its painted face carries the word itself as the picture's meaning.",
+  "word-adamah": "The studied word adamah (ground, land) — its painted face carries the word itself as the picture's meaning.",
+  "word-enosh": "The studied word enosh (man as mortal) — its painted face carries the word itself as the picture's meaning.",
+  "word-ruach": "The studied word ruach (wind, breath, spirit) — its painted face carries the word itself as the picture's meaning.",
+  "word-nephesh": "The studied word nephesh (life, being, self) — its painted face carries the word itself as the picture's meaning.",
+  "word-shem": "The studied word shem (name, reputation) — its painted face carries the word itself as the picture's meaning.",
+  "word-davar": "The studied word davar (word, thing, matter) — its painted face carries the word itself as the picture's meaning.",
+  "kind-fire": "The Fire kind, bold — the painted face in that kind's own colours.",
+  "kind-water": "The Water kind, gentle — the painted face in that kind's own colours.",
+  "kind-shadow": "The Shadow kind, quiet — the painted face in that kind's own colours.",
+  "kind-air": "The Air kind, curious — the painted face in that kind's own colours.",
+  "kind-earth": "The Earth kind, steady — the painted face in that kind's own colours.",
+  "kind-light": "The Light kind, bright — the painted face in that kind's own colours.",
+  "land-gate": "The land The World Gate — its painted face shows the place itself.",
+  "land-desk": "The land The Desk at the Crossroads — its painted face shows the place itself.",
+  "land-word-hoard": "The land The Word-Hoard — its painted face shows the place itself.",
+  "land-registry": "The land The Registry & Storehouse — its painted face shows the place itself.",
+  "land-practice-yard": "The land The Practice Yard — its painted face shows the place itself.",
+  "land-proving-grounds": "The land The Proving Grounds — its painted face shows the place itself.",
+  "land-wheel": "The land The Wheel — its painted face shows the place itself.",
+  "land-sound-observatory": "The land The Sound Observatory — its painted face shows the place itself.",
+  "land-clearing": "The land The Clearing — its painted face shows the place itself.",
+  "land-roundhouse": "The land The Roundhouse — its painted face shows the place itself.",
+  "land-lore-halls": "The land The Lore Halls — its painted face shows the place itself.",
+  "land-garden": "The land The Garden of Thirteen Beds — its painted face shows the place itself.",
+  "land-high-library": "The land The High Library — its painted face shows the place itself.",
+  "the-wayfarers-lantern": "It says this Spark travels. For the keeper it is a promise kept in sight: the light goes with you, on the road and in the dark hours alike.",
+  "the-seed-pouch": "A pouch is potential you can carry. It suits a Spark whose keeper is planting things — gardens, plans, beginnings — and wants the future riding close.",
+  "the-scroll-case": "For Sparks who travel with words — the writings, the record, the letter not yet sent. It marks the Spark as a carrier of the Codex, not just a light.",
+  "the-travellers-satchel": "The general carrier — where the day's small things go. Keepers who live out of a bag themselves tend to choose it for their Spark.",
+  "the-astrolabe-charm": "For the keeper who looks up. It ties the Spark to the Observatory and the calendar in the sky: this Spark navigates by the same lights its keeper studies.",
+  "the-north-bead": "A bead is a kept direction. It suits a quiet Spark and a keeper who wants one true thing rather than many bright ones.",
+  "the-key-of-the-thirteenth-door": "Twelve moons make the year; the thirteenth door is the one outside the count. The key is for keepers who love the Day Out of Time and everything that stands outside the pattern.",
+  "the-kind-scarf": "Warmth, given. Keepers choose it to say the Spark is cared for, not just carried — the closest thing the stall has to a gift from the keeper's own hands.",
+  "the-moon-phase-band": "The calendar, worn. Today's moon stands lit, so the band tells the keeper where the year stands at a glance — the Spark carries the count of days on its body.",
+  "the-cloak-clasp-of-the-road": "A clasp holds a cloak closed against the weather. On a Spark it marks the road kept: this one goes out in all seasons and comes home.",
+  "the-ember-circlet": "The circlet is the stall's quiet crown — not rule, but regard. It suits a Spark that has been with its keeper a long while and is honoured for it.",
+  "the-ribbon-of-the-day-out-of-time": "It is worn for the Day Out of Time — the day outside the moons that closes the year. Keepers tie it on when the year turns, and some never take it off.",
+  "the-veil-of-quiet-hours": "For the quiet hours — grief, rest, deep night, prayer. It lets a Spark be present without being bright, and tells the keeper it is all right to dim.",
+  "petal-drift": "Beauty that follows. Keepers choose it for Sparks who live in gardens and gentle rooms — the trail of a Spark that moves like something blossoming passed by.",
+  "ember-motes": "The first trail most keepers choose: it makes the Spark's path visible, a small history of where it has been in the room, written in warm dust.",
+  "ripple-step": "For calm Sparks and calm keepers. It makes movement itself gentle — every step the Spark takes is answered by the ground, once, and let go.",
+  "season-motes": "It ties the Spark to the turning year outside the window — spring green, harvest gold, first-snow pale — so the room and the Spark keep the same season.",
+  "the-long-ribbon": "The grand trail of the shelf. It suits a Spark that ranges far — across the Sphere, through the rooms — and a keeper who wants that ranging seen.",
+  "comet-tail": "Speed, made visible and honest: the tail tells the truth about how fast the Spark is actually going, and keepers who love the road choose it for travelling.",
+  "firefly-scatter": "Company. The fireflies make a resting Spark feel attended rather than idle — the good for a keeper who talks to their Spark in the evening.",
+  "moonlit-wake": "For night travel and quiet rooms. Where the comet tail is speed, the wake is peace — the sign of a Spark that passed gently and left the water calm.",
+  "the-hearth-wrap": "Home, worn. Keepers choose it for the evening and for Sparks who keep the house — the flame turned inward, tending rather than travelling.",
+  "the-storm-wrap": "For Sparks who like weather, and keepers who do too. It is the wrap of bold days — launches, journeys, arguments with the sky.",
+  "the-petal-wrap": "The kind wrap — chosen for young Sparks, resting Sparks, and keepers who simply like their light soft. It is the Pocket band's small tenderness.",
+  "the-return-path-wrap": "Moon 9 is the Return Path, the moon of coming back. The wrap marks a Spark that has made the turn with its keeper and is walking the road home.",
+  "brightenings---the-first-set": "Nothing is worn — the Spark is the good. These are its faces of light, the way a person's face changes when they greet you, delight in something, or finish well.",
+  "the-startle-set": "A Spark that can be startled is a Spark that feels alive in the room. The set keeps surprises kind: startle, look back, recover — never fear, and never a sound above its settings.",
+  "the-celebration-set": "When something is truly finished — a day witnessed, an episode watched through — the Spark may rise, ring its light once, and settle. This set dresses that moment.",
+  "quiet-manners": "For the hours that ask for less — late nights, sick rooms, grief, study. It teaches the Spark to be company without demand.",
+  "your-spark-in-stickers": "It carries your Spark into your messages, so the face that lives in the Codex can answer in an ordinary chat. No other keeper's pack is the same, because no other Spark is.",
+  "codex-glyph-stickers": "For keepers who write about the work: the marks let a message carry the Codex's grammar without a paragraph of explanation.",
+  "moons-and-days-stickers": "For marking days in messages — answering 'when?' with a moon instead of a date, the way the Codex counts.",
+  "the-road-stickers": "For messages about journeys, arrivals, and setting out. Keepers who send people off, or welcome them home, keep this sheet close.",
+  "sparklight-emoji": "The lightest good on the shelf — small signs for quick messages, for keepers who want the Codex's light inside an ordinary conversation.",
+  "observatory-night": "A theme is not worn — it is the light the Spark stands in. This one puts your Spark under the same sky the Sphere turns in, so its home ground feels like the Observatory floor.",
+  "garden-morning": "Morning is the Codex's first hour — the gate at first light. This theme gives the Spark a ground that is always just beginning, for keepers who do their best work early.",
+  "hearth-evening": "The counterpart to Garden Morning — the ground at the day's end, for keepers whose Codex hours come after dark and lamplight.",
+  "first-light": "It says the day is always beginning. Keepers set it when they want the ground itself to carry the first movement of the work — light, arriving — and to meet their Spark in the morning of the world every time.",
+  "moon-of-the-return-path": "It grounds the Spark in the moon of coming home. Keepers set it for the moon of return and let it retire with the moon, the way the season itself retires.",
+  "the-keepers-bench": "Every ground needs a place to sit down in it. The bench is where the keeper's Spark rests at eye level — the seat from which the whole ground is surveyed.",
+  "the-reading-stone": "The Pocket band's seat — for the keeper whose Spark keeps them company over a text. It marks the corner of the ground where reading happens.",
+  "the-resting-hammock": "Rest, given a place. The hammock says this ground is not only for work — the Spark's home keeps a corner where nothing is achieved on purpose.",
+  "the-clearing-lamp": "The ground's evening piece — the lamp the Spark's home gathers around when the light goes. Keepers with the Hearth Evening theme choose it as that theme's furniture.",
+  "the-path-lanterns-set-of-three": "They light the way between the ground's places — gate to bench, bench to hearth — so the Spark's home has a road of its own, lit like the great road.",
+  "the-hearth-ring": "The hearth is the ground's heart: where the keeper's Spark warms itself and where the ground's evenings gather. It pictures a flame; the Spark brings the real one.",
+  "path-stones-set-of-seven": "A path is a decision kept. The stones give the Spark's ground a walked way — the route between its places, made permanent one stone at a time.",
+  "the-garden-gate": "A gate is a threshold with manners: it says this ground is tended, and entering is an act, not a drift. For keepers whose Spark keeps a garden, it is the garden's door.",
+  "the-stepping-bridge": "Every ground has one awkward crossing. The bridge dignifies it — the Spark's home keeps a proper way over, built once and used daily.",
+  "the-round-fountain": "A fountain is water kept for looking at. It is the ground's ornament and its clock: the slow circling marks time the way the moons mark the year.",
+  "the-rain-barrel-and-dipper": "The homestead piece — kept water, honestly come by. For keepers whose ground is a working ground, it says this place provides.",
+  "the-young-orchard-tree": "A tree is a long promise. Planting one on the Spark's ground says the keeper means to stay — orchards are not planted by people who are leaving.",
+  "the-vine-pergola": "Shade with architecture. The pergola is where the ground's keeper sits in summer, and the Spark keeps the shade with them.",
+  "the-threshold-stone": "The first thing a visitor meets and the last thing the keeper crosses. It carries the road's spiral at the door of the home ground: the road ends here, and begins here.",
+  "the-token-shelf": "This is the shelf the stall is proudest to sell, because it sells nothing to put on it. It gives earned things a place of honour in the Spark's room.",
+  "the-hum-rail": "A place for the earned sounds. Each bell on the rail is a hum the Spark actually learned — from an episode watched together, a moon kept — hung where it can be seen.",
+  "the-chronicle-shelf": "The chronicle is the keeper's year with the Spark, day by day. Its shelf gives that book a home in the Spark's room, spine out, growing by one day at a time.",
+  "comet-trail---spark!": "Inside the game, this is how your Spark's speed shows on the road. It is the same good as the site's Comet Tail, dressed for the game's sky.",
+  "the-wake-wrap---spark!": "Inside SPARK! it wraps your Spark for the run: cosmetic only, because the road is exactly as hard, and exactly as fair, wrapped or not.",
+  "game-expressions---spark!": "Inside SPARK!, your Spark's face is its commentary. This set dresses those moments; the celebration is the game's, and this is only its wardrobe.",
+  "floating-isles-theme---spark!": "It themes the game's worlds for your Spark's runs — a look only. No level changes by a hair; the road is exactly as hard, and exactly as fair.",
+  "victory-brightening---spark!": "The Awakening is the game's great moment. This good dresses it: when the Heart wakes, your Spark rises in light of its own.",
+  "chime-set---the-moon-tones": "Sound is the good you cannot see, so the stall draws it: a ring of tone-motes around the flame, one for each moon, so a keeper can look at what the set sounds like.",
+  "chime-set---hearth-and-copper": "Copper for everyone: a keeper who wants their Spark to sound like the house at evening chooses it, whatever the Spark's kind.",
+  "the-arrival-bell": "The smallest sound good: a knock at the door of the room, in sound's language. Keepers who share a room with others choose it — the Spark announces itself, politely, once.",
+  "the-whistle-call": "It says your Spark has a voice of arrival. A keeper hears the call and knows who is there, the way you know a person's step in the hall: the call is a name, said in sound.",
+  "episode-hums---the-first-shelf": "Earned, never sold. This shelf exists only because keeper and Spark sat together through the episodes; the hums are the memory of that, kept as sound.",
+  "the-moon-hum-repertoire": "Earned, never sold: thirteen hums for thirteen moons, gathered one per moon at the pace of real days. It is the sound of a whole year kept in company.",
+  "ember-cap": "Ember Cap (hat) drawn as itself — the honour earned by waking shown in its own shape and colours.",
+  "moon-circlet": "Moon Circlet (hat) drawn as itself — the wardrobe piece shown in its own shape and colours.",
+  "star-crown": "Star Crown (hat) drawn as itself — the honour earned by waking shown in its own shape and colours.",
+  "comet-crest": "Comet Crest (hat) drawn as itself — the wardrobe piece shown in its own shape and colours.",
+  "dawn-wrap": "Dawn Wrap (wrap) drawn as itself — the honour earned by waking shown in its own shape and colours.",
+  "river-wrap": "River Wrap (wrap) drawn as itself — the honour earned by waking shown in its own shape and colours.",
+  "storm-wrap": "Storm Wrap (wrap) drawn as itself — the wardrobe piece shown in its own shape and colours.",
+  "petal-trail": "Petal Trail (trail) drawn as itself — the wardrobe piece shown in its own shape and colours.",
+  "comet-trail": "Comet Trail (trail) drawn as itself — the wardrobe piece shown in its own shape and colours.",
+  "prism-trail": "Prism Trail (trail) drawn as itself — the wardrobe piece shown in its own shape and colours.",
+  "candle-glow": "Candle Glow (glow) drawn as itself — the honour earned by waking shown in its own shape and colours.",
+  "hearth-glow": "Hearth Glow (glow) drawn as itself — the honour earned by waking shown in its own shape and colours.",
+  "aurora-glow": "Aurora Glow (glow) drawn as itself — the wardrobe piece shown in its own shape and colours."
+ }
+}
