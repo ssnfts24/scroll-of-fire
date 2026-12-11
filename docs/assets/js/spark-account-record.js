@@ -80,11 +80,11 @@
   function (root) {
     "use strict";
 
-    const VERSION = "spark-account-record/1.1.0";
+    const VERSION = "spark-account-record/1.2.0";
     const RELOAD_FLAG = "sof.account.record.restored-reload";
     const SEAT_KEY = "sof.account.seat.v1";
 
-    const state = { status: "idle", appliedStored: false };
+    const state = { status: "idle", appliedStored: false, pending: 0, settled: 0 };
 
     function storage() {
       try { return root.localStorage || null; } catch (e) { return null; }
@@ -246,9 +246,41 @@
     }
 
     /* The sign-in sync described in the header. Safe to
-     * call any number of times. */
+     * call any number of times. Every call is TRACKED
+     * (Dec 11, 2026): `ready` names the latest sync, the
+     * state counts pending and settled, and each start
+     * and settle is announced ("sof:spark-record-sync")
+     * — before this, the account home subscribed once to
+     * the load-time sync, which had settled "signed-out"
+     * before sign-in ever happened, and the sign-in
+     * sync's landing reached no painter: the home stood
+     * empty until a manual reload. */
     function syncNow() {
-      return syncNowRoad(false);
+      return track(syncNowRoad(false));
+    }
+
+    function announce(phase) {
+      try {
+        if (typeof root.dispatchEvent === "function" && root.CustomEvent) {
+          root.dispatchEvent(new root.CustomEvent("sof:spark-record-sync", {
+            detail: { phase, status: state.status },
+          }));
+        }
+      } catch (e) { /* an announcement is a courtesy, never a gate */ }
+    }
+
+    function track(promise) {
+      state.pending += 1;
+      announce("start");
+      ready = promise.then(function (result) {
+        state.pending -= 1;
+        state.settled += 1;
+        paintNote();
+        if (result && result.restored) maybeReloadAfterRestore();
+        announce("settled");
+        return result;
+      });
+      return ready;
     }
 
     function syncNowRoad(afterSeat) {
@@ -428,12 +460,7 @@
 
     let ready = Promise.resolve({ ok: false, reason: "not-started" });
     function start() {
-      ready = syncNow().then(function (result) {
-        paintNote();
-        if (result && result.restored) maybeReloadAfterRestore();
-        return result;
-      });
-      return ready;
+      return syncNow();
     }
 
     /* The browser bootstrap. In Node (the proofs)
@@ -455,7 +482,14 @@
       noteSeat,
       start,
       get ready() { return ready; },
-      state() { return { status: state.status, appliedStored: state.appliedStored }; },
+      state() {
+        return {
+          status: state.status,
+          appliedStored: state.appliedStored,
+          pending: state.pending > 0,
+          settled: state.settled,
+        };
+      },
     };
   }
 );
