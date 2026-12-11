@@ -33,6 +33,13 @@
  * their pure cores and their live hooks) and assembles the
  * visualization's snapshot.
  *
+ * Aaron, Dec 9, 2026: the Sitting was removed from teach.html.
+ * The room stands there now on the Sphere and the Echo alone —
+ * a page with no work panel is a standing shape of this module,
+ * and every panel road in the browser layer is guarded on the
+ * panel's presence. The Governed Session's seat on
+ * systems/frequencies.html is unchanged.
+ *
  * The pure functions (modesFor, offersFor, soundingSummary) carry
  * no DOM dependency and are unit-tested in
  * tests/instrument-face.test.js.
@@ -115,9 +122,14 @@
       const sitPanel = document.getElementById("msitPanel");
       const sesPanel = document.getElementById("fsesPanel");
       const workPanel = sitPanel || sesPanel;
-      if (!workPanel) return;
-
-      const pageKind = sitPanel ? "teach" : "freq";
+      /* A page may stand with no work panel at all (Aaron, Dec 9,
+         2026: the Sitting was removed from teach.html, and its room
+         stands on the Sphere and the Echo alone). Every panel road
+         below is guarded on the panel's presence; with the sitting
+         module unloaded, the sitting reads return empty by
+         construction. The Governed Session's page is known by its
+         standing panel, exactly as before. */
+      const pageKind = sesPanel ? "freq" : "teach";
       const Sitting = globalThis.CodexManifestSitting;
       const Governed = globalThis.CodexFrequencySession;
 
@@ -309,7 +321,9 @@
               ? "The Sitting · sealed and witnessed"
               : `The Sitting · ${Sitting?.STEPS?.[live.stepIndex]?.factor || "The Seal"} — step ${Math.min(live.stepIndex + 1, 6)} of 6`;
           } else {
-            where = "The Sphere stands ready. Begin the Sitting when you are.";
+            where = workPanel
+              ? "The Sphere stands ready. Begin the Sitting when you are."
+              : "The Sphere stands ready.";
           }
         } else {
           const { session, live } = readGoverned();
@@ -386,10 +400,12 @@
       }
 
       function openRoom() {
-        if (!panelHome) {
-          panelHome = { parent: workPanel.parentElement, next: workPanel.nextSibling };
+        if (workPanel) {
+          if (!panelHome) {
+            panelHome = { parent: workPanel.parentElement, next: workPanel.nextSibling };
+          }
+          els.workSlot?.appendChild(workPanel);
         }
-        els.workSlot?.appendChild(workPanel);
         openedWithDraft = draftStanding();
         stage.hidden = false;
         document.body.classList.add("face-open");
@@ -422,14 +438,14 @@
         }
         window.clearInterval(pollTimer);
         if (viz) viz.stop();
-        if (panelHome?.parent) {
+        if (workPanel && panelHome?.parent) {
           panelHome.parent.insertBefore(workPanel, panelHome.next);
         }
         stage.hidden = true;
         document.body.classList.remove("face-open");
         els.openBtn?.setAttribute("aria-expanded", "false");
         refreshDoor();
-        workPanel.scrollIntoView({ block: "start" });
+        if (workPanel) workPanel.scrollIntoView({ block: "start" });
       }
 
       function refreshDoor() {
@@ -441,7 +457,9 @@
           els.openBtn.textContent = "Open the instrument and continue";
         } else {
           els.doorLine.textContent = pageKind === "teach"
-            ? "One screen, no scrolling. The Sphere stands in the room, the Spark leads the Sitting at it, and the Echo Duet is there whenever you want it."
+            ? (workPanel
+              ? "One screen, no scrolling. The Sphere stands in the room, the Spark leads the Sitting at it, and the Echo Duet is there whenever you want it."
+              : "One screen, no scrolling. The Sphere stands in the room, and the Echo Duet is there whenever you want it.")
             : "One screen, no scrolling. The Sphere stands in the room, the governed tones sound against it, and the Echo Duet is there whenever you want it.";
           els.openBtn.textContent = "Open the instrument";
         }

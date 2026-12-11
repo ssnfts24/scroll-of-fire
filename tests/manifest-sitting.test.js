@@ -1,9 +1,12 @@
 "use strict";
 
 /**
- * The Sitting — the led session at the heart of teach.html
+ * The Sitting — the led session built for teach.html
  * (Aaron, Dec 5, 2026: the manifestation page gets a massive
- * upgrade; "utmost useful"). The sitting walks the Living
+ * upgrade; "utmost useful"). Removed from teach.html by Aaron's
+ * word on Dec 9, 2026; the module and these tests stand whole,
+ * its carriage on the page does not (see the removal pin at the
+ * foot of this file). The sitting walks the Living
  * Equation's five factors as five working steps, the Spark leads,
  * and the seal rides the standing Life Atlas road.
  *
@@ -172,18 +175,24 @@ test("stepLine names the factor and the act, and the seal at the end", () => {
 
 /* ------------------------------ page wiring ------------------------------ */
 
-test("teach.html carries the Sitting panel, its controls, and the module", () => {
+test("teach.html no longer carries the Sitting (Aaron, Dec 9, 2026)", () => {
+  /* Aaron's word, Dec 9, 2026: "Remove this off the visualizations
+     page" — the Sitting's seat on teach.html (the Remnant Visual
+     Exercise page) is removed: no panel, no controls, no module
+     load. The module itself stands untouched in the tree, proven
+     by every test in this file; only its carriage on the page is
+     gone, and this pin keeps it gone until Aaron's word seats it
+     again. */
   for (const id of [
     "msitPanel", "msitResume", "msitDoor", "msitIntention", "msitLength",
     "msitBegin", "msitFlow", "msitSparkLine", "msitProgress", "msitStep",
     "msitBack", "msitNext", "msitStop", "msitStatus"
   ]) {
-    assert.ok(teachHtml.includes(`id="${id}"`), `teach.html is missing #${id}`);
+    assert.ok(!teachHtml.includes(`id="${id}"`), `teach.html carries #${id} again`);
   }
-  assert.ok(teachHtml.includes("assets/js/manifest-sitting.js"), "the sitting module is wired");
   assert.ok(
-    teachHtml.indexOf('id="msitPanel"') < teachHtml.indexOf("Remnant — Visual Field"),
-    "the Sitting stands before the console it leads"
+    !teachHtml.includes("assets/js/manifest-sitting.js"),
+    "the sitting module is not wired on teach.html"
   );
 });
 
