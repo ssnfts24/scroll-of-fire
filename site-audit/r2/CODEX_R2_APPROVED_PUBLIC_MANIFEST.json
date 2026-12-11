@@ -4804,6 +4804,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/spark-shared-mind.js",
+      "sha256": "c18087a9bac01afc2888378ef5e5eab4537eb3647bd2f4cd859a091e83636d2d",
+      "publicUrl": "https://codexofreality.org/assets/js/spark-shared-mind.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/spark-shelves.js",
       "sha256": "02ece9bff438068ab0d494940c7ac84de7b5c8a0d33cfb293b11e818403770c3",
       "publicUrl": "https://codexofreality.org/assets/js/spark-shelves.js",
