@@ -219,6 +219,24 @@
       return { goods, cards, honours, wardrobe, teamCount: team.length };
     }
 
+    /* Which face the home paints, given whether a
+     * record stands here and where the dealer's sync
+     * stands. Pure, so the proofs can pin it. "waiting"
+     * is the honest middle state (Dec 11, 2026): while
+     * the record is still travelling, an unloaded seat
+     * is NOT an empty seat and an uncounted purse is
+     * NOT 0 Embers; only a settled sync (or no dealer,
+     * the fail-soft road) may say the device holds
+     * nothing. sync = { present, pending, settled,
+     * sessionHeld }. */
+    function paintMode(hasRecord, sync) {
+      if (hasRecord) return "record";
+      if (!sync || !sync.present) return "settled";
+      if (sync.pending) return "waiting";
+      if (sync.sessionHeld && !sync.settled) return "waiting";
+      return "settled";
+    }
+
     const api = {
       VERSION,
       WARDROBE_NAMES,
@@ -231,6 +249,7 @@
       sparkView,
       cardNameFor,
       carriesView,
+      paintMode,
     };
 
     /* ---------------- browser wiring ---------------- */
@@ -467,6 +486,63 @@
         }
       }
 
+      /* The dealer's sync standing, in paintMode's
+       * shape. Fail-soft: a missing module reads as no
+       * dealer at all. */
+      function syncStanding() {
+        const dealer = root.SparkAccountRecord;
+        if (!dealer || typeof dealer.state !== "function") {
+          return { present: false, pending: false, settled: 0, sessionHeld: false };
+        }
+        let st = null;
+        try { st = dealer.state(); } catch (e) { st = null; }
+        if (!st) return { present: false, pending: false, settled: 0, sessionHeld: false };
+        let sessionHeld = false;
+        try {
+          const acct = root.SparkAccount;
+          sessionHeld = Boolean(acct && typeof acct.session === "function" && acct.session());
+        } catch (e) { sessionHeld = false; }
+        return {
+          present: true,
+          pending: Boolean(st.pending),
+          settled: st.settled || 0,
+          sessionHeld,
+        };
+      }
+
+      /* The waiting face: the seat reads as loading,
+       * the wallet as counting — never an empty seat,
+       * never a 0 balance; the carries and passport
+       * rooms rest at their plain lines, claiming no
+       * "nothing here" while the truth still travels. */
+      function paintWaiting() {
+        const sparkBox = el("acct-home-spark-body");
+        if (sparkBox) {
+          sparkBox.textContent = "";
+          sparkBox.appendChild(make("p", "fine",
+            "Your Spark is on its way — your record is still " +
+            "travelling to this device."));
+        }
+        const balEl = el("acct-wallet-balance");
+        if (balEl) balEl.textContent = "…";
+        const walletBox = el("acct-home-wallet-body");
+        if (walletBox) {
+          walletBox.textContent = "";
+          walletBox.appendChild(make("p", "fine",
+            "Counting your Embers — your ledger is still travelling."));
+        }
+        const carriesBox = el("acct-home-carries-body");
+        if (carriesBox) {
+          carriesBox.textContent = "";
+          carriesBox.appendChild(make("p", "fine",
+            "Everything your Spark carries stands here."));
+        }
+        const codeEl = el("acct-home-passport-code");
+        if (codeEl) codeEl.textContent = "";
+        const sumEl = el("acct-home-passport-summary");
+        if (sumEl) sumEl.textContent = "";
+      }
+
       function render() {
         const home = el("acct-home");
         if (!home) return;
@@ -476,6 +552,10 @@
         try {
           rec = Whole && Core ? Whole.refreshStored(root.localStorage, Core) : null;
         } catch (e) { rec = null; }
+        if (paintMode(Boolean(rec), syncStanding()) === "waiting") {
+          paintWaiting();
+          return;
+        }
         const spark = standingSpark();
         let parsed = null;
         if (rec && rec.passportCode && Core) {
@@ -498,6 +578,15 @@
         const dealer = root.SparkAccountRecord;
         if (dealer && dealer.ready && typeof dealer.ready.then === "function") {
           dealer.ready.then(() => render()).catch(() => {});
+        }
+        /* And whenever a sync starts or settles — above
+         * all the sync a sign-in kicks, whose record the
+         * load-time paint could not wait for (Dec 11,
+         * 2026: the first-load face stood empty until a
+         * reload, because nothing repainted when the
+         * record landed). */
+        if (typeof root.addEventListener === "function") {
+          root.addEventListener("sof:spark-record-sync", () => render());
         }
         /* And whenever the signed-in face itself is shown
          * anew (a sign-in on this page), paint fresh. */

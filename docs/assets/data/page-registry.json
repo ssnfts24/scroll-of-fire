@@ -232,7 +232,7 @@
       "id": "account",
       "path": "account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries, sealed means it cannot read it.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -265,7 +265,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ad8b51c819fa",
+      "content_version": "sha256:564067ccdd39",
       "maintenance_status": "active"
     },
     {
@@ -865,7 +865,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9c283d51fc7d",
+      "content_version": "sha256:4c2d8beb8fcd",
       "maintenance_status": "active"
     },
     {
@@ -11152,7 +11152,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e4a63d32e380",
+      "content_version": "sha256:165f48df1233",
       "maintenance_status": "active"
     },
     {

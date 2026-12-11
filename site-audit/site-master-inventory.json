@@ -3,7 +3,7 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 536,
+    "resources": 535,
     "publicHtmlPages": 227,
     "catalogEntries": 89,
     "issueCounts": {
@@ -13,7 +13,7 @@
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 2,
       "not-linked-directly-from-homepage": 15,
-      "not-published-in-catalog": 30,
+      "not-published-in-catalog": 29,
       "unnamed-image-needs-descriptive-title": 21
     }
   },
@@ -907,7 +907,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (186 files)",
+      "title": "docs/assets/media (176 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1372,7 +1372,7 @@
     {
       "id": "docs:account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries, sealed means it cannot read it.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -15152,7 +15152,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (72 files)",
+      "title": "netlify/ (74 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -18485,25 +18485,6 @@
       "area": null,
       "relatedProjects": [],
       "sourcePath": "CITATION.cff",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": null,
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": [
-        "not-published-in-catalog"
-      ]
-    },
-    {
-      "id": "repo:CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
-      "title": "CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
-      "description": "Root-level ZIP archive package. Not approved for the public catalog; review before adding a site entry.",
-      "category": "Repository root file",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
       "publicUrl": null,
       "publicationStatus": "source-only",
       "lastVerifiedSourceRevision": "548e858",
