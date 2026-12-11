@@ -36,6 +36,7 @@
 | `spark:shelves:check` | `node scripts/build-spark-shelves.mjs --check` |
 | `release:state` | `node scripts/build-release-state.mjs` |
 | `release:state:check` | `node scripts/build-release-state.mjs --check` |
+| `spark:shared-mind:check` | `node scripts/build-shared-mind.mjs --check` |
 
 ## Workflows
 
@@ -91,6 +92,7 @@
 | `scripts/build-scroll-library.mjs` | `docs/scroll/data/library.json`, `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
 | `scripts/build-scroll-search.mjs` | — |
 | `scripts/build-search-index.mjs` | `docs/data/site-catalog.json`, `docs/scroll/data/library.json`, `docs/scroll/data/reader-segments.json`, `docs/scroll/search/lexicon/lexicon-index.json`, `docs/scroll/evidence/claim-register.json` |
+| `scripts/build-shared-mind.mjs` | — |
 | `scripts/build-site-catalog.mjs` | `site-audit/pr5a-body.md`, `docs/downloads.html`, `docs/data/site-catalog.json` |
 | `scripts/build-spark-knowledge.mjs` | `docs/assets/data/page-registry.json`, `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json` |
 | `scripts/build-spark-relations.mjs` | `docs/data/site-catalog.json` |
@@ -119,7 +121,7 @@
 | Stylesheet | Pages |
 | --- | --- |
 | `docs/assets/css/site-mobile.css` | 205 |
-| `docs/assets/css/spark-companion.css` | 203 |
+| `docs/assets/css/spark-companion.css` | 204 |
 | `docs/assets/css/living-ui.css` | 168 |
 | `docs/scripture/assets/scripture.css` | 102 |
 | `docs/assets/css/animations.css` | 100 |
@@ -133,8 +135,8 @@
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 207 |
-| `docs/assets/js/spark-presence.js` | 201 |
+| `docs/assets/js/spark-companion.js` | 208 |
+| `docs/assets/js/spark-presence.js` | 202 |
 | `docs/assets/js/site.js` | 181 |
 | `docs/assets/js/living-ui.js` | 168 |
 | `docs/scripture/assets/scripture.js` | 102 |

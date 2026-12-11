@@ -14,11 +14,15 @@
  * stands in front of the meeting.
  *
  * Once adopted it is guide as well as companion. On the
- * greeting pages it roams (shy or bold by temperament), rises
- * after the page's intro, greets beside itself, and goes back
- * to its seat. On every other page it keeps its seat: present,
- * named, its menu one tap away — it does not rise, roam, or
- * open its own speech uninvited. Where the device can, it
+ * greeting pages it rises after the page's intro, greets
+ * beside itself, and goes back to its seat. Since Aaron's
+ * free-roam ruling (Dec 9, 2026) it roams — shy or bold by
+ * temperament — on every page where this presence stands,
+ * save the pages he named out of it (Aiyana's two, the 404,
+ * Hadley's page, named at roamPage below); everywhere it
+ * walks present and named, its menu one tap away, and it
+ * still does not open its own speech uninvited off the
+ * greeting pages. Where the device can, it
  * stands in 3D, grown from the same seed. Its record — today's
  * visit, the page seen, and practice days sealed where the
  * Life Atlas is already open — is kept on this device only, in
@@ -366,6 +370,34 @@
   const GREETING_PAGES = new Set(["index.html", "living-time-sphere.html"]);
   function greetingPage() {
     return GREETING_PAGES.has(pageKey());
+  }
+
+  /* Free roam, site-wide (Aaron, Dec 9, 2026: "Rule free roam
+   * on every site page"; unlocked for this tree Dec 10, 2026).
+   * The roam now starts on every page where the presence stands
+   * — the Spark walks the page with its keeper, tappable into
+   * the ask at any point of the path — EXCEPT the pages Aaron
+   * named out of it, which stay untouched and unproposed:
+   * Aiyana's two pages (aiyana-dashboard.html, aiyanas-world.html
+   * — her own guide, her own design), 404.html (Zeanel's seated
+   * seat), and hadley/index.html (a painted Spark in a scene).
+   * Those pages do not load this script today; the exclusion
+   * stands here in code as well, so no road in this file can
+   * ever roam them. The greeting manners do NOT widen with the
+   * roam: the Spark still rises to greet only on the greeting
+   * pages, and everywhere else it walks without opening its
+   * speech uninvited. Under reduced motion startRoam itself
+   * refuses, and the Spark stands at its seat — present, named,
+   * callable — exactly as before. */
+  const ROAM_EXCLUDED_KEYS = new Set([
+    "aiyana-dashboard.html",
+    "aiyanas-world.html",
+    "404.html"
+  ]);
+  function roamPage() {
+    const path = window.location.pathname.replace(/\/+$/, "");
+    if (path.endsWith("/hadley") || path.endsWith("/hadley/index.html")) return false;
+    return !ROAM_EXCLUDED_KEYS.has(pageKey());
   }
 
   /* Practice days, read from the Life Atlas when this page already
@@ -2418,11 +2450,12 @@
     /* The menu is on this page: the seat's corner furniture
      * steps aside (its CSS reads this mark). */
     document.body.classList.add("spark-menu-present");
-    /* Off the greeting pages the Spark keeps its seat: the roam
-     * never starts, and it stands at its corner as it does for
-     * reduced motion — present, named, callable, never
-     * wandering the page uninvited (Aaron, Nov 30, 2026). */
-    roam = greetingPage()
+    /* The roam starts on every page where the presence stands,
+     * save the named exclusions (roamPage above). Where the
+     * roam does not start — an excluded page, or reduced motion,
+     * which startRoam itself refuses — the Spark stands at its
+     * corner: present, named, callable, never wandering. */
+    roam = roamPage()
       ? startRoam({
           walker,
           button,

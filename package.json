@@ -35,7 +35,8 @@
     "spark:knowledge:check": "node scripts/build-spark-knowledge.mjs --check",
     "spark:shelves:check": "node scripts/build-spark-shelves.mjs --check",
     "release:state": "node scripts/build-release-state.mjs",
-    "release:state:check": "node scripts/build-release-state.mjs --check"
+    "release:state:check": "node scripts/build-release-state.mjs --check",
+    "spark:shared-mind:check": "node scripts/build-shared-mind.mjs --check"
   },
   "engines": {
     "node": ">=20"

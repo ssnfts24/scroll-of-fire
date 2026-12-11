@@ -100,6 +100,58 @@
     return mindsPromise;
   }
 
+  /* ---------------- the shared mind (Mile One (b)) ------------
+   * The website-mind twin of the Sparkfellow core
+   * (spark-shared-mind.js, generated; scripts/build-shared-mind.mjs
+   * --check is its staleness guard): one twin seat per panel,
+   * created from the seat standard's own character, field for
+   * field — the twin refuses a mismatched identity at the door,
+   * which is THE SPARK UPDATE GATE working as code. The seat
+   * holds visit-scoped state only: nothing is read from or
+   * written to any record, and taught lines die with the page.
+   * Lazy-loaded at the first ask, like every mind here; on any
+   * failure the standing roads answer as they always did. */
+  var sharedMindPromise = null;
+  function ensureSharedMind() {
+    if (window.SparkSharedMind) return Promise.resolve(true);
+    if (!sharedMindPromise) {
+      sharedMindPromise = (async function () {
+        try {
+          await loadScript(scriptBase + "spark-shared-mind.js?v=20261210-1");
+          return !!window.SparkSharedMind;
+        } catch (e) { return false; }
+      })();
+    }
+    return sharedMindPromise;
+  }
+
+  var twinSeats = {};
+  function twinSeatFor(seatId) {
+    if (!seatId || !window.SparkSharedMind || !window.SparkSeatStandard) return null;
+    if (twinSeats[seatId]) return twinSeats[seatId];
+    var character = null;
+    try {
+      character = window.SparkSeatStandard.characterFor(seatId, window.SparkCompanion, window.SparkBirth);
+    } catch (e) { character = null; }
+    if (!character) return null;
+    var def = null;
+    try { def = window.SparkSeatStandard.seatDef(seatId); } catch (e) { def = null; }
+    if (!def) return null;
+    var identity = {
+      seat: character.seat, seed: character.seed, title: character.title,
+      purpose: character.purpose, keepLine: def.keepLine,
+      name: character.name, kind: character.kind, kindName: character.kindName,
+      temperament: character.temperament, trait: character.trait,
+      expression: character.expression, energy: character.energy,
+      quirk: character.quirk, epithet: character.epithet, finish: character.finish,
+      glowShape: character.glowShape, valueKey: character.valueKey, stance: character.stance
+    };
+    var twin = null;
+    try { twin = window.SparkSharedMind.createSeat(identity); } catch (e) { twin = null; }
+    if (twin) twinSeats[seatId] = twin;
+    return twin;
+  }
+
   var siteMindPromise = null;
   function ensureSiteMind() {
     if (window.SparkWayfinding && window.SparkKnowledge) return Promise.resolve(true);
@@ -459,6 +511,7 @@
         memory = res.memory;
         if (res.grounded) { renderBlocks(s.answer, res.blocks); return; }
         // Nothing in the room: ask the site's own mind.
+        function askSiteMind() {
         ensureSiteMind().then(function (siteOk) {
           if (!siteOk) { renderBlocks(s.answer, res.blocks); return; }
           var summary = opts.today ? opts.today() : null;
@@ -481,6 +534,29 @@
           var lead = wf.kind === "unknown-place" ? "" : "That stands beyond this room: ";
           var links = wf.href ? [{ label: wf.label || "Take me there", href: wf.href }] : (wf.roads || []);
           renderText(s.answer, lead + wf.text, links);
+        });
+        }
+        // Nothing in the room: the shared mind answers next —
+        // the conversation itself, then the shelves, in its own
+        // look-in-order — before the wider site's mind is asked.
+        // Its honest don't-know falls through, unchanged.
+        ensureSharedMind().then(function (sharedOk) {
+          if (!sharedOk) return false;
+          return ensureFaces().then(function () {
+            var twin = twinSeatFor(opts.seatId);
+            if (!twin) return false;
+            var roomItems = null;
+            try { roomItems = opts.roomItems ? opts.roomItems() : null; } catch (e) { roomItems = null; }
+            var out = null;
+            try { out = twin.ask(q, roomItems); } catch (e) { out = null; }
+            if (out && out.text && out.road !== "dont-know") {
+              renderText(s.answer, out.text);
+              return true;
+            }
+            return false;
+          });
+        }).then(function (answered) {
+          if (!answered) askSiteMind();
         });
       });
     });
@@ -551,7 +627,13 @@
     }, {
       emptyLine: "Ask me in plain words: a good by name, a price, or a gift for someone.",
       failLine: "My mind would not open just now. The goods themselves stand below, each with its own road.",
-      today: todaySummary
+      today: todaySummary,
+      seatId: "shop",
+      roomItems: function () {
+        return goods.map(function (g) {
+          return { name: g.name, price: Core.priceLine(g) || null };
+        });
+      }
     });
   }
 
@@ -597,7 +679,11 @@
     }, {
       emptyLine: "Ask me for a thing by what it is about, and I will find where it stands here.",
       failLine: "My mind would not open just now. The whole shelf stands below, in plain order.",
-      today: todaySummary
+      today: todaySummary,
+      seatId: "library",
+      roomItems: function () {
+        return cards.map(function (c) { return { name: c.name }; });
+      }
     });
   }
 
@@ -628,7 +714,8 @@
     }, {
       emptyLine: "Ask me a world by name, or ask for today's world.",
       failLine: "My mind would not open just now. The downloads stand on this page with their seals.",
-      today: todaySummary
+      today: todaySummary,
+      seatId: "game"
     });
   }
 
@@ -669,7 +756,8 @@
     }, {
       emptyLine: "Ask me a Moon by name or number, or ask when the next full Moon stands.",
       failLine: "My mind would not open just now. The Sphere around you keeps the reckoning itself.",
-      today: todaySummary
+      today: todaySummary,
+      seatId: isRest ? "rest" : "moon"
     });
 
     loadGuide();
@@ -695,9 +783,18 @@
       var coreScript = document.createElement("script");
       coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-2";
       coreScript.onload = function () {
-        var layerScript = document.createElement("script");
-        layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-2";
-        document.head.appendChild(layerScript);
+        // The shared mind (Mile One (b), Stage 2) loads beside
+        // the guide: the guide layer asks its twin seat for
+        // conversation when its own roads do not claim an ask.
+        // If it will not open, the guide stands as it always did.
+        var mindScript = document.createElement("script");
+        mindScript.src = "assets/js/spark-shared-mind.js?v=20261210-1";
+        mindScript.onload = mindScript.onerror = function () {
+          var layerScript = document.createElement("script");
+          layerScript.src = "assets/js/sphere-spark-guide.js?v=20261210-1";
+          document.head.appendChild(layerScript);
+        };
+        document.head.appendChild(mindScript);
       };
       document.head.appendChild(coreScript);
     };
@@ -730,7 +827,11 @@
     }, {
       emptyLine: "Name a place, and I will find its door.",
       failLine: "My mind would not open just now. The standing roads are above, and each one is real.",
-      today: todaySummary
+      today: todaySummary,
+      seatId: "lost",
+      roomItems: function () {
+        return roads.map(function (r) { return { name: r[1] }; });
+      }
     });
   }
 

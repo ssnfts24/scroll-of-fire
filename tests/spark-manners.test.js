@@ -41,9 +41,11 @@ test("the meeting stands only on the greeting pages; elsewhere the Spark waits a
   );
 });
 
-test("off the greeting pages the adopted Spark keeps its seat: no roam, no self-opening greeting", () => {
+test("off the greeting pages the Spark does not open its own greeting; the roam now walks every standing page (free roam, Aaron, Dec 9, 2026)", () => {
   const presence = read("docs/assets/js/spark-presence.js");
-  assert.ok(presence.includes("roam = greetingPage()"), "the roam starts only where a greeting belongs");
+  assert.ok(presence.includes("roam = roamPage()"), "the roam starts wherever the presence stands, save the named exclusions");
+  assert.ok(presence.includes("ROAM_EXCLUDED_KEYS"), "the excluded pages are named in code: Aiyana's two and the 404");
+  assert.ok(presence.includes('path.endsWith("/hadley/index.html")'), "Hadley's page is named out of the roam by its full path");
   const gateAt = presence.indexOf("if ((arrival || growthLine) && !menuPopped()) {");
   const greetAt = presence.indexOf("if (greetingPage()) {", gateAt);
   const openAt = presence.indexOf("openConvo();", gateAt);

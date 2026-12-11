@@ -283,9 +283,16 @@ test("the presence follows the visitor, and never enters protected ground", () =
   ]) {
     assert.ok(read(`docs/${page}`).includes("spark-presence.js"), `${page} carries the presence`);
   }
-  for (const page of ["404.html", "offline.html"]) {
+  for (const page of ["404.html"]) {
     assert.ok(!read(`docs/${page}`).includes("spark-presence"), `${page} stays untouched`);
   }
+  /* offline.html gained its Spark in the free-roam build
+   * (Dec 10, 2026): the recovery page is a real standing page,
+   * and its Spark rides the same presence roads — the scripts
+   * are runtime-cached by the service worker after any standing
+   * page's visit; the service worker itself is hash-pinned
+   * protected ground and was not touched for this. */
+  assert.ok(read("docs/offline.html").includes("spark-presence.js"), "offline.html carries the presence");
   /* The Sphere page is the one exception Aaron himself directed
    * (Nov 18, 2026): Nori comes ON the Sphere as their own overlay
    * layer — the presence scripts plus the sphere companion layer —

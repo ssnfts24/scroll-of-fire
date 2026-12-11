@@ -424,6 +424,34 @@
     }
   }
 
+  /* ── The shared mind (Mile One (b), Stage 2) ─────────────────
+   * The website-mind twin stands beside the guide: asks the
+   * guide's own roads do not claim fall to the twin seat for
+   * conversation — the seat that stands (Rolior's Moon seat;
+   * Eliri's rest seat on the Day Out of Time, patternDay 365).
+   * The twin holds visit-scoped state only and reads no record;
+   * its honest don't-know leaves the guide's standing lines
+   * exactly as they were. Travel and adding never ride the
+   * twin: the first law above does not move — standing roads
+   * only, a write only through the keeper's confirmed proposal
+   * on the standing session. Absent the twin (its script did
+   * not load), the guide stands as it always did. */
+  let twinSeat = null;
+  let twinSeatId = null;
+  function twinAsk(text, ctx) {
+    const Twin = global.SparkSharedMind || null;
+    if (!Twin) return null;
+    const id = ctx && ctx.todayPatternDay === 365 ? "rest" : "moon";
+    try {
+      if (!twinSeat || twinSeatId !== id) {
+        twinSeat = Twin.createSeat(Twin.seatIdentity(id));
+        twinSeatId = id;
+      }
+      const out = twinSeat.ask(text);
+      return out && out.text && out.road !== "dont-know" ? out.text : null;
+    } catch { return null; }
+  }
+
   /* ── The ask ─────────────────────────────────────────────── */
   function ask(text) {
     const sched = Sched();
@@ -478,13 +506,13 @@
         say(intent.message);
         break;
       case "not-guide":
-        say(Core.NOT_GUIDE_LINE);
+        say(twinAsk(text, ctx) || Core.NOT_GUIDE_LINE);
         break;
       case "help":
         say(Core.HELP_LINE);
         break;
       default:
-        say(Core.UNKNOWN_LINE);
+        say(twinAsk(text, ctx) || Core.UNKNOWN_LINE);
     }
   }
 
