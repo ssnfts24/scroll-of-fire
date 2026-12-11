@@ -1,0 +1,22 @@
+# The Worker at the seam — SPATT own-name (stage two)
+#
+# Copy this file to wrangler.toml in Aaron's sitting and
+# fill the two marked values BY HIS HAND, one at a time.
+# Nothing in this file is a secret: the KV namespace id
+# is an address, not a key. The API token never stands
+# in any file — it lives in Netlify's environment and in
+# the Cloudflare account's own keeping.
+
+name = "spatt-hostname-worker"
+main = "worker.mjs"
+compatibility_date = "2026-12-09"
+
+# The hostname -> shop keeping. The attach road on the
+# Netlify side writes it (CLOUDFLARE_KV_NAMESPACE_ID
+# names this same namespace there); this Worker only
+# reads it.
+[[kv_namespaces]]
+binding = "HOSTNAMES"
+# FILL IN THE SITTING: the namespace's id, from the
+# Cloudflare account (Workers & Pages -> KV).
+id = "<the hostnames namespace id>"

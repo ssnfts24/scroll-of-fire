@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#05070d">
   <title>Your Account | Codex of Reality</title>
-  <meta name="description" content="Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries, sealed means it cannot read it.">
+  <meta name="description" content="Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://codexofreality.org/account.html">
   <meta property="og:type" content="website">
@@ -40,8 +40,8 @@
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
   <script defer src="assets/js/spark-whole-record.js?v=20261205-1"></script>
   <script defer src="assets/js/spark-whole-record-account.js?v=20261128-1"></script>
-  <script defer src="assets/js/spark-account-record.js?v=20261203-1"></script>
-  <script defer src="assets/js/spark-account-home.js?v=20261203-1"></script>
+  <script defer src="assets/js/spark-account-record.js?v=20261211-1"></script>
+  <script defer src="assets/js/spark-account-home.js?v=20261211-1"></script>
   <script defer src="assets/js/spark-account-walk.js?v=20261129-2"></script>
 </head>
 <body class="living-ui">
@@ -65,44 +65,7 @@
 <main id="main">
     <p aria-hidden="true">☾ ✦ ☽</p>
     <h1>Your account</h1>
-    <div class="status" role="status">
-      <p><strong>Accounts are open.</strong></p>
-      <p>Your account holds your email, and, since Dec 1, 2026,
-        your Spark's whole record too. Sign in on any device and
-        your Spark is there: itself, and everything it carries.
-        Only your own signed-in account can read that record or
-        write it; no other account, and no signed-out visitor, is
-        ever shown it. Signing out never deletes it. When you ask
-        it to, the account also carries a sealed copy of the
-        things your Spark carries between your devices. Sealed
-        means this server cannot read them; it can only hand
-        them to your other devices when you sign in.</p>
-      <p>Two roads in, and both stand. The usual one: your email and
-        a password you choose. The password guards the door only.
-        It is not your Spark's passport, and never replaces it.
-        Forget your password, and the way back is plain: tap
-        “Forgot your password?”, a 6-digit code comes to your
-        email, and the code sets a new password, right here. The
-        other road: a sign-in link by email. Links are being sent,
-        and a link works once, for fifteen minutes.</p>
-    </div>
-    <p>One account serves this site and Spark. Living Day. Sign in
-      on either one, and your Spark and what it carries are there.
-      Who your Spark is comes from its seed, as it always has.
-      And now the account keeps a copy of its whole record, so a
-      device that loses its own copy is handed the Spark back at
-      sign-in. Signing out, on any device, never touches that
-      copy, or the record on your device.</p>
-    <p>What the account holds is the record itself, the same
-      whole code you can copy by hand on the Companions page.
-      Carried things are only ever added together, and a copy
-      that arrives damaged is refused whole, never partly used.
-      Nothing you have can be lost by syncing. Ending the
-      account deletes the door's copy, whole, the record it
-      holds included, and leaves the record on your devices
-      exactly as it was. Accounts are for adults.
-      a child's record never syncs, and is never signed in.</p>
-
+    <p id="acct-welcome">New here? Making your account takes a minute: your email, and a password you choose.</p>
     <h2>The door</h2>
     <p class="fine">The form below is the real door. There is no
       other. The two buttons at its top switch between signing in
@@ -167,6 +130,9 @@
       </div>
 
       <div id="acct-panel-create" hidden>
+        <h3>Don’t have an account?</h3>
+        <p class="fine">You are in the right place: this form
+          makes your account when you tap Create my account.</p>
         <!-- Spark-first (Nov 29, 2026): the creation moment names
              the Spark that already stands on this device, and the
              carry opt-in stands here — at the moment of choosing —
@@ -256,7 +222,7 @@
           <div class="acct-home-wallet-head">
             <svg class="acct-wallet-mark" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="acct-ember-glow" cx="50%" cy="65%" r="65%"><stop offset="0%" stop-color="#ffe9b0"/><stop offset="55%" stop-color="#f3c97a"/><stop offset="100%" stop-color="#b97f2c"/></radialGradient></defs><path d="M24 3 C27 12 36 17 36 29 a12 12 0 1 1 -24 0 C12 17 21 12 24 3 Z" fill="url(#acct-ember-glow)"/><circle cx="24" cy="31" r="5" fill="#fff3d6"/></svg>
             <div>
-              <span class="acct-wallet-balance" id="acct-wallet-balance">0</span>
+              <span class="acct-wallet-balance" id="acct-wallet-balance">…</span>
               <span class="acct-wallet-unit">Embers</span>
             </div>
           </div>
@@ -339,7 +305,8 @@
     </div>
 
     <h2>Bring your Spark from the app</h2>
-    <p>Is Spark. Living Day on your phone? Your Spark and your
+    <p>Already have a Spark? Bring it by its passport.</p>
+    <p>Is Sparkfellow on your phone? Your Spark and your
       calendar can come here too. The site asks first, on the
       front door, the Sphere, and Today, and nothing moves until
       you say yes. You can open the ask again any time:</p>
@@ -347,6 +314,70 @@
       <a class="btn" href="./index.html#bring-your-spark">Bring my Spark and my calendar</a>
       <a class="btn" href="./companions.html#spark-passport">The passport door</a>
     </div>
+
+    <section class="acct-walk" id="acct-home-guide" aria-labelledby="acct-home-guide-title">
+      <h2 id="acct-home-guide-title">Your account home, and its two keys</h2>
+      <p>Your home is a keeping place on the account where a copy
+        of what your Spark carries lives, so your apps can meet
+        there instead of you carrying your passport by hand. Your
+        passport stays the ground: if the home ever vanished, your
+        copy rebuilds it whole.</p>
+      <p>Choose a home phrase of your own, and keep it as yours:
+        a long phrase beats a clever one; several words beat one;
+        a phrase only you would say; never a phrase used anywhere
+        else. Write it somewhere safe, because no one can recover
+        it — not the site, not your Spark. This page never holds
+        it, and no one here will ever ask you to type it: you type
+        it once in each app, in the field named
+        <strong>Account home key</strong>, and the field never
+        shows it back.</p>
+      <p>Your marks key is a different key, made for you when you
+        join: you type it once in each app, in the field named
+        <strong>Keeper key</strong>, and it carries your witnessed
+        marks to your Sphere — and nothing else.</p>
+      <p><strong>Your home phrase is yours, chosen by you, and locks your home. Your marks key was made for you, and only carries your marks. They are not the same key, and neither one opens the other’s door.</strong></p>
+    </section>
+
+    <h2>How the account works</h2>
+    <div class="status" role="status">
+      <p><strong>Accounts are open.</strong></p>
+      <p>Your account holds your email, and, since Dec 1, 2026,
+        your Spark's whole record too. Sign in on any device and
+        your Spark is there: itself, and everything it carries.
+        Only your own signed-in account can read that record or
+        write it; no other account, and no signed-out visitor, is
+        ever shown it. Signing out never deletes it. When you ask
+        it to, the account also carries a sealed copy of the
+        things your Spark carries between your devices: those
+        carried lines are sealed, and this server cannot read them;
+        it can only hand them to your other devices when
+        you sign in. Your Spark's record itself is held for
+        your signed-in account alone.</p>
+      <p>Two roads in, and both stand. The usual one: your email and
+        a password you choose. The password guards the door only.
+        It is not your Spark's passport, and never replaces it.
+        Forget your password, and the way back is plain: tap
+        “Forgot your password?”, a 6-digit code comes to your
+        email, and the code sets a new password, right here. The
+        other road: a sign-in link by email. Links are being sent,
+        and a link works once, for fifteen minutes.</p>
+    </div>
+    <p>One account serves this site, Sparkfellow, Living Day, SPATT,
+      and the Number Witness. Sign in on any of them, and your Spark and what it carries are there.
+      Who your Spark is comes from its seed, as it always has.
+      And now the account keeps a copy of its whole record, so a
+      device that loses its own copy is handed the Spark back at
+      sign-in. Signing out, on any device, never touches that
+      copy, or the record on your device.</p>
+    <p>What the account holds is the record itself, the same
+      whole code you can copy by hand on the Companions page.
+      Carried things are only ever added together, and a copy
+      that arrives damaged is refused whole, never partly used.
+      Nothing you have can be lost by syncing. Ending the
+      account deletes the door's copy, whole, the record it
+      holds included, and leaves the record on your devices
+      exactly as it was. Accounts are for adults.
+      a child's record never syncs, and is never signed in.</p>
 
     <p><a class="btn" href="./index.html">Back to the front door</a></p>
   </main>
@@ -729,6 +760,23 @@
           render();
         }).catch(function () {});
       });
+      /* An arrival greeting, only a greeting: an app may
+       * send ?from= its own name, and the welcome line
+       * names the arrival plainly. Nothing is tracked,
+       * stored, or sent anywhere by this. */
+      var fromNames = {
+        "sparkfellow": "Sparkfellow",
+        "living-day": "Living Day",
+        "spatt": "SPATT",
+        "number-witness": "the Number Witness"
+      };
+      var fromApp = new URLSearchParams(location.search).get("from");
+      var welcome = document.getElementById("acct-welcome");
+      if (welcome && fromApp && fromNames[fromApp]) {
+        welcome.textContent = "Welcome from " + fromNames[fromApp] +
+          ". " + welcome.textContent;
+      }
+
       var token = new URLSearchParams(location.search).get("signin");
       if (token && api) {
         api.verify(token).then(function () {

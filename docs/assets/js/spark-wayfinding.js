@@ -23,6 +23,11 @@
  *              each carrying its availability honestly.
  *   moons    — a named or numbered Moon, and where it lives.
  *   newest   — the growth record's head, for "what's new".
+ *   shelves  — the carried shelves (knowledge fill, Dec 7,
+ *              2026): labelled, sourced items the Spark
+ *              carries, handed in as knowledge.shelves;
+ *              they answer only what the places, topics,
+ *              and Moons above do not ground.
  *
  * The shapes of an answer:
  *   { kind: "journey", text, href, label, arriveLine, lead }
@@ -211,6 +216,133 @@
       }
     }
     return best;
+  }
+
+  /* ---- the carried shelves ----
+   * The shelves the Spark carries (knowledge fill, Dec 7,
+   * 2026): public-safe items imported from Sparkfellow's
+   * seat, handed in as knowledge.shelves by the browser
+   * layers (window.SparkShelves.entries, loaded beside
+   * spark-knowledge.js). The labelling law rides with every
+   * answer: the item's label and source stand in the
+   * answer's first line, so lore and fiction never stand
+   * where a fact stands. Story-labelled items (FICTION,
+   * LORE-TRADITION) answer only when they are NAMED — by
+   * one of their own keys, or by their title's words in a
+   * story-shaped ask — never as the answer to a plain
+   * question they happen to share words with. */
+  const STORY_LABELS = new Set(["FICTION", "LORE-TRADITION"]);
+  const STORY_ASK = /\b(story|stories|tale|tales|fable|fables|poem|poetry|read me)\b/;
+
+  function distinctive(text) {
+    const out = new Set();
+    for (const w of wordsOf(text)) {
+      if (w.length >= 4 && !STOP_WORDS.has(w)) out.add(w);
+    }
+    return out;
+  }
+
+  function titleTokens(entry) {
+    return distinctive(entry.title);
+  }
+  function bodyTokens(entry) {
+    return distinctive((entry.line || "") + " " + (entry.more || ""));
+  }
+
+  /* Key matches only: the question names an item by one of
+   * its own phrases. This is the ground the word-match
+   * arbitration in answer() trusts over a single-name-word
+   * place. */
+  function findShelfKey(normText, knowledge) {
+    const entries = (knowledge && knowledge.shelves) || [];
+    let keyBest = null;
+    for (const entry of entries) {
+      for (const key of entry.keys || []) {
+        if (hasPhrase(normText, key)) {
+          if (!keyBest || key.length > keyBest.via.length) keyBest = { entry, via: key };
+        }
+      }
+    }
+    return keyBest;
+  }
+
+  function findShelf(normText, knowledge) {
+    const entries = (knowledge && knowledge.shelves) || [];
+    if (!entries.length) return null;
+    const storyAsk = STORY_ASK.test(normText);
+
+    /* Keys first — the phrases a visitor would say, the
+     * longest winning, as with topics. A key hit names its
+     * item, so story-labelled items answer here: they were
+     * asked for by name. */
+    const keyBest = findShelfKey(normText, knowledge);
+    if (keyBest) return keyBest;
+
+    /* The token road: distinctive words of the question,
+     * covered by the item's title and telling. Judged, not
+     * tripped — a scatter of common words through a long body
+     * is no match: a body-only hit must cover the question
+     * whole, and only in words few items carry (a word every
+     * shelf uses — "passport" across the Codex items — proves
+     * nothing, and a secret-shaped ask is refused by the same
+     * rule, not by a special case). */
+    const q = distinctive(normText);
+    if (!q.size) return null;
+    const df = new Map();
+    for (const entry of entries) {
+      const all = new Set([...titleTokens(entry), ...bodyTokens(entry)]);
+      for (const tok of all) df.set(tok, (df.get(tok) || 0) + 1);
+    }
+    /* Rare means carried by a handful of items at most —
+     * the Hearthkeeper shelf's rarity weight in this core's
+     * plainer dress (its idf bar, over a corpus this size,
+     * lands at the same handful). */
+    const rareBar = 3;
+    const rare = (tok) => (df.get(tok) || 0) <= rareBar;
+    let best = null;
+    for (const entry of entries) {
+      const tt = titleTokens(entry);
+      const bt = bodyTokens(entry);
+      let covered = 0;
+      let titleHits = 0;
+      const coveredTokens = [];
+      for (const tok of q) {
+        if (tt.has(tok)) { covered++; titleHits++; coveredTokens.push(tok); }
+        else if (bt.has(tok)) { covered++; coveredTokens.push(tok); }
+      }
+      if (!covered) continue;
+      const story = STORY_LABELS.has(entry.label);
+      let ok = false;
+      if (q.size === 1) {
+        /* One distinctive word: it must stand in the title —
+         * the item was named by it. */
+        ok = titleHits === 1;
+      } else if (story) {
+        /* A story answers a plain question only when named
+         * into it: two of its title's words in the ask, or a
+         * story-shaped ask carrying one. */
+        ok = titleHits >= 2 || (storyAsk && titleHits >= 1);
+      } else {
+        ok = covered >= 2 && (titleHits >= 1
+          || (covered === q.size && coveredTokens.every(rare)));
+      }
+      if (!ok) continue;
+      const score = covered + 2 * titleHits;
+      if (!best || score > best.score) best = { entry, via: null, score };
+    }
+    return best;
+  }
+
+  function shelfAnswer(hit) {
+    const e = hit.entry;
+    return {
+      kind: "topic",
+      text: `From the carried shelves — ${e.title} (${e.label}; ${e.source}): ${e.line}`,
+      more: e.more || null,
+      href: null,
+      label: null,
+      shelf: e.id
+    };
   }
 
   /* ---- moons ---- */
@@ -481,6 +613,19 @@
         return { kind: "topic", text: t.line, more: t.more || null, href: t.href || null, label: t.label || null, topic: t };
       }
     }
+    /* The word-match arbitration for the carried shelves,
+     * beside the topic arbitration above that distrusts the
+     * same ground ("a page that merely HOLDS the word is not
+     * the thing meant"): when a place was found by a single
+     * name word only, the intent is not "go", and a shelf
+     * item is NAMED by the question (a key hit), the shelf
+     * answers. Alias and full-name place matches always win;
+     * a go intent always wins; a topic that won its
+     * arbitration has already returned above this slot. */
+    if (found && found.viaKind === "word" && intent !== "go") {
+      const shelfKeyHit = findShelfKey(normText, knowledge);
+      if (shelfKeyHit) return shelfAnswer(shelfKeyHit);
+    }
     if (found) {
       return placeAnswer(found, intent, ctx.here, knowledge);
     }
@@ -488,6 +633,14 @@
       const t = topicHit.topic;
       return { kind: "topic", text: t.line, more: t.more || null, href: t.href || null, label: t.label || null, topic: t };
     }
+
+    /* The shelves' fall-through: places, topics, and Moons
+     * keep their precedence — the reviewed lines stand
+     * first; the shelves answer what none of them ground,
+     * and the fall-through to the keeper-record core
+     * (spark-answers.js) still stands last. */
+    const shelfHit = findShelf(normText, knowledge);
+    if (shelfHit) return shelfAnswer(shelfHit);
 
     /* A place was sought and none matched: say so plainly,
      * and offer the nearest known places as roads. */
@@ -510,5 +663,5 @@
     return null;
   }
 
-  return { normalize, intentOf, findPlace, findTopic, findMoon, nearestPlaces, answer, nextQuestions, firstOffers, tourStops };
+  return { normalize, intentOf, findPlace, findTopic, findShelf, findShelfKey, findMoon, nearestPlaces, answer, nextQuestions, firstOffers, tourStops };
 });

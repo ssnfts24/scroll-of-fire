@@ -677,7 +677,7 @@ test("the shelf stands in the Your Spark room, and the Carrying room points to i
   // Re-pinned Dec 3, 2026 (hearth-life build): the dealer's
   // restore return now leaves the Hearth its welcome mark, so
   // its cache stamp moves to 20261203-1.
-  assert.ok(html.includes("spark-account-record.js?v=20261203-1"),
+  assert.ok(html.includes("spark-account-record.js?v=20261211-1"),
     "the account-record dealer stands on the Companions page");
 });
 
@@ -687,7 +687,7 @@ test("the account page names the Spark consequence of ending the account, and lo
     "ending the account names the stored Spark record before it runs (Safety §5)");
   assert.ok(html.includes('id="spark-account-record-note"'),
     "the dealer's plain-words note has a seat on the account page");
-  assert.ok(html.includes("spark-account-record.js?v=20261203-1"));
+  assert.ok(html.includes("spark-account-record.js?v=20261211-1"));
   assert.ok(!html.includes("The account never holds who your Spark is"),
     "the old law's copy is gone from the account page");
 });

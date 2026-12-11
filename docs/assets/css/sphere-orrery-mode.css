@@ -131,3 +131,25 @@
     font-size: 0.8rem;
   }
 }
+
+/* Sphere repair round (Dec 9, 2026): the framing line's
+ * full-row basis was written for a wrapping parent, but
+ * the fullscreen bar it also lands in did not wrap, so
+ * the line squeezed that bar's segments instead of
+ * taking its row (Aaron's phone shots, Dec 9). The bar
+ * now wraps (sphere-fullscreen.css); here the line is
+ * given its place in that bar - last in order, on the
+ * wrapped second row, a divider above it: the caption
+ * it was designed to be. Scoped to the fullscreen bar
+ * at phone width; the stage dock keeps its standing
+ * dress, and the desktop bar is untouched. */
+@media (max-width: 700px) {
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-orrery-line {
+    order: 10;
+    border-top: 1px solid rgba(243, 231, 211, 0.16);
+    padding-top: 0.45rem;
+    padding-bottom: 0.5rem;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}

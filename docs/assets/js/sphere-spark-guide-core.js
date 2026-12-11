@@ -44,6 +44,147 @@
 
   const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
+  /* ── ENTER NUMEROLOGY (Dec 9, 2026, the Spark Everywhere) ──
+   * A number asked plainly — "enter 614", "what does 2223.45
+   * mean", or the number standing alone — is read by the
+   * Number Witness matching core (passed in as `num`, the
+   * same engine the app runs). The reading rides back whole;
+   * where the number names a Pattern day, the intent carries
+   * that day's stamp so the layer can travel there on the
+   * guide's standing roads. Detection is narrow on purpose:
+   * an explicit numerology framing, or an ask that is only a
+   * number — day phrases and schedule words keep their own
+   * roads and are never swallowed. */
+  function numberToken(text) {
+    const m = /\$?\d[\d,]*\.?\d*/.exec(String(text || ""));
+    return m ? m[0] : null;
+  }
+
+  function parseNumberAsk(text, ctx, sched, num, moonNames) {
+    const raw = String(text || "").trim();
+    if (!raw || !num || typeof num.read !== "function") return null;
+    const lower = raw.toLowerCase();
+    const framed = /\bnumerology\b/i.test(raw)
+      || /^enter\s+/i.test(raw)
+      || /\bwhat does\b[\s\S]*\bmean\b/i.test(raw)
+      || /\bread (the )?(number|it)\b/i.test(raw);
+    const bare = /^\$?\d[\d,]*\.?\d*$/.test(raw.replace(/\s+/g, ""));
+    if (!framed && !bare) return null;
+    const token = numberToken(raw);
+    if (!token) return null;
+    const reading = num.read(token, moonNames);
+    if (!reading || !reading.valid) return null;
+    let stamp = null;
+    if (reading.patternDay >= 1 && sched && ctx) {
+      const hit = sched.parseDayPhrase(`pattern day ${reading.patternDay}`, ctx);
+      if (hit && hit.stamp) stamp = hit.stamp;
+    }
+    return { kind: "number", reading, stamp };
+  }
+
+  /* The guide's spoken summary of a reading — built only
+   * from the reading's own computed ground. */
+  function numberSummary(reading) {
+    if (!reading || !reading.valid) return "That did not read as a number.";
+    let s = `${reading.canonical} — every digit added: ${reading.chainText}. It walks down to ${reading.root}.`;
+    if (reading.patternDay >= 1) {
+      s += ` Its whole part lands on Pattern Day ${reading.patternDay} — Moon ${reading.patternMoon}${reading.patternMoonName ? `, ${reading.patternMoonName},` : ""} day ${reading.patternMoonDay} — and I have brought you there.`;
+    }
+    if (reading.witnessedEntry) {
+      s += ` And it already stands on the witnessed shelf: ${reading.witnessedEntry}. The whole matching-up stands below.`;
+    } else {
+      s += " The whole matching-up stands below.";
+    }
+    return s;
+  }
+
+  /* ── ADD WHATEVER: the keeper's saying or mark ─────────────
+   * "stand this on the Sphere: <words>" composes a keeper
+   * mark in the keeper-feed contract's exact shape (PR #556:
+   * keys color, day, image, topic, words — nothing else).
+   * day is the Pattern day INDEX: whole days from the anchor
+   * 2026-04-17, so Pattern Day 237 = index 236 — the standing
+   * reckoning the marks road has always used. The mark is
+   * read back whole and kept only on the keeper's yes, in
+   * the guide's local pending store (PENDING_MARKS_KEY):
+   * the feed key SPHERE_KEEPER_KEY does not stand yet, so
+   * the honest line rides with every kept mark. */
+  const MARK_COLOR = "#FFD35C";
+  const PENDING_MARKS_KEY = "sof.sphere-guide.pending-marks.v1";
+  const MARK_PENDING_LINE = "kept here until the keeper key stands";
+
+  function dayIndexForCtx(ctx) {
+    if (!ctx || !Number.isFinite(ctx.todayPatternDay)) return null;
+    return ctx.todayPatternDay - 1;
+  }
+
+  /* The app's own discipline: the keeper's words ride
+   * verbatim (capped at the contract's 2000); the topic is
+   * the words' first line (capped at 140). */
+  function composeKeeperMark(words, dayIndex) {
+    const w = String(words || "").trim().slice(0, 2000);
+    if (!w || !Number.isFinite(dayIndex)) return null;
+    let topic = w.split("\n")[0].trim().slice(0, 140);
+    if (!topic) topic = w.slice(0, 140);
+    return { color: MARK_COLOR, day: dayIndex, image: "", topic, words: w };
+  }
+
+  /* "stand it on the Sphere" after a number reading: the
+   * mark's words are the app's composed sentence when the
+   * keeper gives none of their own. */
+  function markWordsForReading(reading, todayPatternDay) {
+    if (!reading || !reading.valid) return "";
+    return `Witnessed: ${reading.canonical} — walks down to ${reading.root}, read on Pattern Day ${todayPatternDay}.`;
+  }
+
+  function parseStandAsk(text, ctx) {
+    const raw = String(text || "").trim();
+    const m = /^stand\s+(this|it|that)\s+on\s+the\s+sphere\b\s*:?\s*/i.exec(raw);
+    if (!m) return null;
+    const words = raw.slice(m[0].length).trim();
+    const dayIndex = dayIndexForCtx(ctx);
+    if (dayIndex == null) return { kind: "invalid", message: "I could not reckon today just now — the mark needs its day." };
+    if (words) {
+      const mark = composeKeeperMark(words, dayIndex);
+      return mark ? { kind: "mark", mark } : { kind: "invalid", message: "Those words did not compose into a mark." };
+    }
+    // No words of their own: the mark rides the last number
+    // reading, which the layer holds.
+    return { kind: "mark", fromReading: true, dayIndex };
+  }
+
+  function markReadBack(mark, sched, stamp) {
+    const when = stamp ? sched.restateDay(stamp) : `Pattern day index ${mark.day}`;
+    return `Here is the whole of it — a keeper mark for ${when}: “${mark.words}” It will stand in the keeper feed's exact shape (colour ${mark.color}, day ${mark.day}). Shall I keep it? It is ${MARK_PENDING_LINE} — kept on this device, in the guide's keeping, and pushed when the road opens. Nothing is kept until you say yes.`;
+  }
+
+  function markKeptLine(mark) {
+    return `Kept — “${mark.topic}” now stands in the guide's keeping on this device, ${MARK_PENDING_LINE}. When the keeper key stands, the marks kept here will be pushed to the Sphere.`;
+  }
+
+  /* The mark session: the same discipline as the plan
+   * session — the composed mark leaves only through
+   * confirm(), exactly once. */
+  function createMarkSession() {
+    let standing = null;
+    return {
+      state() { return standing ? "proposed" : "idle"; },
+      proposal() { return standing; },
+      propose(mark) { standing = mark || null; return standing; },
+      confirm() {
+        if (!standing) return null;
+        const m = standing;
+        standing = null;
+        return m;
+      },
+      cancel() {
+        const had = Boolean(standing);
+        standing = null;
+        return had;
+      },
+    };
+  }
+
   /* ── The adding parse ──────────────────────────────────────
    * "add food bank every Friday", "schedule market day on
    * Moon 10 day 5". The recurrence words are lifted out first
@@ -96,7 +237,7 @@
   /* ── The guide's reading of any ask ────────────────────────
    * ctx: { todayCivil, todayPatternDay, todayAnchorYear }.
    * Returns one intent; the layer performs it. */
-  function parseGuideAsk(text, ctx, sched) {
+  function parseGuideAsk(text, ctx, sched, num, moonNames) {
     const raw = String(text || "").trim().replace(/\s+/g, " ");
     if (!raw || !ctx || !ctx.todayCivil || !sched) return { kind: "unknown" };
     const lower = raw.toLowerCase();
@@ -107,6 +248,19 @@
       || /\bwhat('s| is) on this day\b/i.test(raw)) {
       return { kind: "describe" };
     }
+
+    // Add whatever: "stand this on the Sphere: <words>" —
+    // the keeper's saying or witnessed moment, composed as a
+    // keeper mark. Checked before the schedule verbs: these
+    // words are the keeper's, not a plan's.
+    const stand = parseStandAsk(raw, ctx);
+    if (stand) return stand;
+
+    // Enter numerology: a number asked plainly is read whole
+    // by the Number Witness core, before the adding verbs —
+    // "enter 614" is a reading, never a plan.
+    const number = parseNumberAsk(raw, ctx, sched, num, moonNames);
+    if (number) return number;
 
     // When does Moon N begin — a travel AND an answer.
     const moonBegin = /\bwhen does moon\s+(\d{1,2})\s+(begin|start)\b/i.exec(raw);
@@ -206,7 +360,7 @@
     "Adding is the keeper's road — sign in to your account on the site, and then I can set things with you. Until then, I can take you to any day and show you what stands there.";
 
   const HELP_LINE =
-    "I can take you to any day — say “show me Pattern Day 100”, “take me to the Day Out of Time”, or “when does Moon 10 begin”. Ask “what stands on this day” and I will tell you. If you are the keeper and signed in, I can also set things: “add food bank every Friday”.";
+    "I can take you to any day — say “show me Pattern Day 100”, “take me to the Day Out of Time”, or “when does Moon 10 begin”. Ask “what stands on this day” and I will tell you. Give me a number — “enter 999” or “what does 2223.45 mean” — and I will read its whole matching-up and bring you to the Pattern day it names. If you are the keeper and signed in, I can also set things: “add food bank every Friday”, or stand a saying on the Sphere: “stand this on the Sphere: your words”.";
 
   const UNKNOWN_LINE =
     "I did not catch that. Name a day and I will take you there — a Pattern Day, a Moon and day, a weekday, or a date. Or ask me what stands on this day.";
@@ -260,6 +414,17 @@
     sessionStands,
     parseGuideAsk,
     parseAddAsk,
+    parseNumberAsk,
+    numberSummary,
+    parseStandAsk,
+    composeKeeperMark,
+    markWordsForReading,
+    markReadBack,
+    markKeptLine,
+    createMarkSession,
+    MARK_COLOR,
+    PENDING_MARKS_KEY,
+    MARK_PENDING_LINE,
     travelLine,
     moonBeginLine,
     describeLine,

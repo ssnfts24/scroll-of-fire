@@ -121,6 +121,17 @@
   bottom: 0.6rem;
 }
 
+/* Sphere repair round (Dec 9, 2026): at phone width the gate
+ * seat stands where the day chip and the centre doors crowd
+ * the stage's foot (Aaron's phone shots, Dec 9). The seat
+ * lifts one band at this width; the Hearth edge marker takes
+ * the same lift in sphere-hearth-centre.css. */
+@media (max-width: 560px) {
+  .sphere-symbols-gate-seat {
+    bottom: 4.6rem;
+  }
+}
+
 /* The quest mark stands in the play bar, beside Games (§3.11)
  * — in the bar's own column, not on the layer. */
 .sphere-play-bar .sphere-symbols-quest-seat {
@@ -452,6 +463,15 @@ html.living-time-sphere-page .sphere-play-pad.sphere-play-pad-lit {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+/* Sphere repair round (Dec 9, 2026): this rule sets the enter
+ * door's display at ID strength, which outranks the hidden
+ * flag's UA dress and the class guard in
+ * sphere-hearth-centre.css, so the door kept standing during
+ * a centre visit. At this seat the flag decides. */
+#hearth-centre-enter[hidden] {
+  display: none;
 }
 
 /* ── The Moon medallion's tap (§3.8): the disc takes taps so
