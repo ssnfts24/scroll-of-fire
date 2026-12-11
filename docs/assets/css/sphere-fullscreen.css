@@ -132,11 +132,57 @@ html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-men
 @media (max-width: 700px) {
   html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-controls {
     flex: 1 1 100%;
+    flex-wrap: wrap;
+    /* The pill radius (999px) rounds the bar by half its
+     * height; once the bar stands two rows tall the curve
+     * cuts the end segments' words and the framing line's
+     * lower lines at both ends (the bar clips to its
+     * radius). A plain rounded corner at this width keeps
+     * every word inside the bar's straight sides. */
+    border-radius: 26px;
   }
   html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn {
+    flex: 1 1 auto;
     white-space: nowrap;
     padding-left: 0.3rem;
     padding-right: 0.3rem;
+  }
+  /* Sphere repair round (Dec 9, 2026): in Orrery the bar
+   * gains two more children, the Orrery toggle and the
+   * Sound pill, plus the framing line beneath them. As
+   * content-sized pills in a nowrap bar they crowded the
+   * segments below their words, and the nowrap labels
+   * spilled onto their neighbours (Aaron's phone shots,
+   * Dec 9). At this width the bar wraps, the toggle and
+   * the Sound pill stand as segments like the rest, each
+   * sized to its own word and sharing the row's slack, a
+   * divider at each seam, their pill dress laid down, and
+   * the tabs' lead marks are laid down too, so the six
+   * words fit the row whole. The framing line takes the
+   * wrapped second row; its order and divider stand in
+   * sphere-orrery-mode.css. */
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-orrery-toggle,
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-orrery-soundbtn {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0.3rem 0.15rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 0.92rem;
+    white-space: nowrap;
+  }
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-mode-btn + .sphere-orrery-toggle,
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-orrery-toggle + .sphere-orrery-soundbtn {
+    border-left: 1px solid rgba(243, 231, 211, 0.16);
+  }
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-orrery-toggle.is-active {
+    background: rgba(251, 191, 36, 0.22);
+    color: #fff6dd;
+  }
+  html.living-time-sphere-page.sphere-fullscreen body:not(.sphere-app) .sphere-rebuild-dock .sphere-sym-tab-mark {
+    display: none;
   }
 }
 /* The Spark's tray, seated in this flex dress (the armillary

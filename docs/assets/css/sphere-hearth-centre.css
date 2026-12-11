@@ -35,6 +35,19 @@ html.hearth-centre-active [data-inhabitant-driven="1"] {
   letter-spacing: 0.02em;
   cursor: pointer;
   backdrop-filter: blur(3px);
+  white-space: nowrap;
+}
+
+/* Sphere repair round (Dec 9, 2026): the module swaps the two
+ * doors with the hidden flag (setCentreUi), but the standing
+ * display rules outrank the flag's own UA dress, so the enter
+ * door kept standing beside the leave door during a centre
+ * visit, clipped at the stage's edge (Aaron's phone shots,
+ * Dec 9). The flag decides: a hidden door does not stand.
+ * The enter door's own ID rule in sphere-symbols.css carries
+ * the stronger seat, and its guard stands there. */
+.hearth-centre-btn[hidden] {
+  display: none;
 }
 
 .hearth-centre-btn:hover,
@@ -144,4 +157,19 @@ html.hearth-centre-active [data-inhabitant-driven="1"] {
     inset 0 1px 0 rgba(255, 240, 205, 0.32),
     0 0 12px rgba(255, 190, 80, 0.14),
     0 3px 10px rgba(0, 0, 0, 0.30);
+}
+
+/* Sphere repair round (Dec 9, 2026): at phone width the edge
+ * marker, clamped to the stage's lower-left corner by the
+ * module, lands on the symbols gate seat where the stage's
+ * own controls live on, over the leave pill and the day chip
+ * (Aaron's phone shots, Dec 9). The marker lifts one band at
+ * this width. The lift rides the CSS translate property, which
+ * composes with the transform the module writes, so the edge
+ * logic and the tap are untouched; the gate seat takes the
+ * same lift in sphere-symbols.css. */
+@media (max-width: 560px) {
+  .hearth-centre-marker {
+    translate: 0 -3.6rem;
+  }
 }
