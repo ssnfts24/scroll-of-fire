@@ -40,10 +40,24 @@
    the site's silhouette aura — the presence art's two layers
    at the same values — on both roads into the orb, the true
    face and the seedless being alike. */
+/* Liveliness at the seats (Aaron, Dec 11, 2026): the flying
+ * Spark's life is the standard everywhere a Spark shows.
+ * A seat's figure breathes — a slow rise and settle in its
+ * own light — never a still picture in a card. Reduced
+ * motion rests it, as everywhere in the house. */
 .ds-orb svg {
+  animation: ds-breathe 3.6s ease-in-out infinite;
+  transform-origin: 50% 62%;
   filter:
     drop-shadow(0 0 6px rgba(255, 226, 160, 0.45))
     drop-shadow(0 0 16px rgba(240, 190, 90, 0.28));
+}
+@keyframes ds-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-orb svg { animation: none; }
 }
 .ds-greeting-box { font-size: 0.92rem; }
 .ds-greeting { margin: 0.45rem 0 0; }

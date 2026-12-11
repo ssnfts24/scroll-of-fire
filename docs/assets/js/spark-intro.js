@@ -226,6 +226,23 @@
     } catch { /* the words are on screen regardless */ }
   }
 
+  /* Plain speech (Aaron, Dec 11, 2026, carried into the makeover's
+   * intro by the #569 re-strike): the Spark talks like a person, a
+   * human assistant, and nothing that looks like AI stands in
+   * his lines — above all the em dash. Every line the Ask face
+   * shows or speaks passes through here: an em dash becomes a
+   * comma's pause or a sentence's end, and the words stand as
+   * a person would say them. */
+  function plainSpeech(text) {
+    if (typeof text !== "string") return text;
+    return text
+      .replace(/\s+—\s+/g, ", ")
+      .replace(/—/g, ", ")
+      .replace(/,\s*,/g, ",")
+      .replace(/,\s*([.!?])/g, "$1")
+      .replace(/\s{2,}/g, " ");
+  }
+
   function stopSpeaking() {
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch { /* rests */ }
   }
@@ -2639,7 +2656,7 @@
       if (!stop) return;
       writeTour({ ...tour, idx: nextIdx, at: Date.now() });
       const last = nextIdx === tour.stops.length - 1;
-      const line = stop.line + (last
+      const line = plainSpeech(stop.line) + (last
         ? " That's the whole place — when you're ready, open Ask and I'll take you back to where we started."
         : " When you're ready, open Ask and tap “Go on” — or end the journey there.");
       leaveArrival(stop.path, line);
@@ -2795,8 +2812,8 @@
         add("Tell me more", () => {
           if (over) return;
           armRest();
-          roam.textEl.textContent = extra.more;
-          speak(companion, extra.more);
+          roam.textEl.textContent = plainSpeech(extra.more);
+          speak(companion, plainSpeech(extra.more));
           showChoices({ roads });
         });
       }
@@ -2938,7 +2955,7 @@
           a.next = window.SparkWayfinding.nextQuestions(window.SparkKnowledge, subject);
         }
       }
-      roam.textEl.textContent = a.text;
+      roam.textEl.textContent = plainSpeech(a.text);
       roam.hintEl.textContent = a.unknown
         ? "Try it in other words — or tap one of these."
         : "Ask me another — or tap me, and I'll go home.";
@@ -2964,7 +2981,7 @@
         pinToView();
         pinWatch();
       });
-      speak(companion, a.text);
+      speak(companion, plainSpeech(a.text));
     }
 
     /* The asking never fails silently (Aaron's report, Dec 5,

@@ -374,7 +374,7 @@ test("garden.html loads the canonical converter, the Atlas stack, and the garden
   /* The honest label: the replacement is named. */
   assert.match(html, /replaces Shroom Search/);
   /* Exactly one unified living nav, like every content page. */
-  assert.equal((html.match(/data-living-nav/g) || []).length, 1);
+  assert.equal((html.match(/data-living-nav(?=[\s>])/g) || []).length, 1);
 });
 
 test("the Lab bench grid doors into the garden, and the catalog knows the page", () => {

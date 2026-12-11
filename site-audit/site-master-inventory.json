@@ -3,17 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 542,
-    "publicHtmlPages": 232,
-    "catalogEntries": 95,
+    "resources": 536,
+    "publicHtmlPages": 227,
+    "catalogEntries": 89,
     "issueCounts": {
-      "no-global-navigation": 96,
-      "not-linked-directly-from-homepage": 43,
+      "no-global-navigation": 90,
       "deployed-but-unlinked": 66,
-      "unreachable-from-homepage": 9,
-      "compatibility-redirect-page": 7,
-      "reachable-only-through-atlas": 5,
-      "not-in-sitemap": 2,
+      "unreachable-from-homepage": 5,
+      "compatibility-redirect-page": 8,
+      "reachable-only-through-atlas": 2,
+      "not-linked-directly-from-homepage": 15,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -33,6 +32,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -56,15 +56,14 @@
         "path": "ab.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -79,6 +78,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
@@ -111,7 +111,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -136,6 +136,7 @@
       "relatedPages": [
         "13-moon-whitepaper.html",
         "about-aaron.html",
+        "account.html",
         "circle.html",
         "codex-atlas.html",
         "companions.html",
@@ -181,7 +182,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -200,6 +201,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -223,15 +225,14 @@
         "path": "alignment-ledger.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -249,6 +250,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -275,7 +277,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -296,6 +298,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -323,7 +326,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 9,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -344,6 +347,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -364,10 +368,10 @@
         "path": "scroll/editorial.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 113,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 114,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -387,6 +391,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -411,15 +416,14 @@
         "path": "claims-atlas.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -444,6 +448,7 @@
         "13-moon-whitepaper.html",
         "ab.html",
         "about-aaron.html",
+        "account.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
         "app.html",
@@ -466,7 +471,6 @@
         "glossary.html",
         "glyphs.html",
         "guide.html",
-        "hearthmind-engine.html",
         "how-buying-works.html",
         "hub.html",
         "index.html",
@@ -474,15 +478,12 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
-        "list.html",
-        "living-horizon.html",
         "living-time-sphere.html",
         "map.html",
         "methods.html",
         "micro.html",
         "moons.html",
         "one-word.html",
-        "papers.html",
         "pattern-breaker.html",
         "pay.html",
         "practices.html",
@@ -500,7 +501,6 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
-        "sparkept.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -536,15 +536,14 @@
         "path": "codex-atlas.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 117,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 118,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -562,6 +561,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -582,15 +582,14 @@
         "path": "codex-guide.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -609,6 +608,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -626,15 +626,14 @@
         "path": "codex-white-paper.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 7,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -653,6 +652,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "app.html",
         "companions.html",
         "downloads.html",
@@ -668,15 +668,14 @@
         "path": "common-hearth.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -715,7 +714,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 209,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -736,6 +735,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -761,7 +761,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 40,
+        "inboundPages": 38,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -804,7 +804,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (136 files)",
+      "title": "docs/assets/css (134 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -821,7 +821,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (17 files)",
+      "title": "docs/assets/data (16 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -872,7 +872,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (421 files)",
+      "title": "docs/assets/img (389 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -889,7 +889,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (373 files)",
+      "title": "docs/assets/js (361 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -906,7 +906,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (188 files)",
+      "title": "docs/assets/media (186 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -930,23 +930,6 @@
       "relatedProjects": [],
       "sourcePath": "docs/assets/search",
       "publicUrl": "https://codexofreality.org/assets/search",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "supporting-asset",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "docs-assets:assets/search-packed",
-      "title": "docs/assets/search-packed (5 files)",
-      "description": "Static assets, data and generated artifacts served from docs/.",
-      "category": "Static assets",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "docs/assets/search-packed",
-      "publicUrl": "https://codexofreality.org/assets/search-packed",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -1388,7 +1371,7 @@
     {
       "id": "docs:account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries, sealed means it cannot read it.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -1423,7 +1406,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 203,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -1448,15 +1431,13 @@
         "path": "aiyana-dashboard.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "unreachable-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "docs:assets/data/downloads-archive.html",
@@ -1480,8 +1461,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -2061,7 +2042,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 3,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2086,14 +2067,13 @@
         "path": "caravan.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "unreachable-from-homepage",
         "compatibility-redirect-page"
       ]
     },
@@ -2365,32 +2345,59 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "13-moon-whitepaper.html",
+        "ab.html",
         "about-aaron.html",
         "account.html",
+        "aiyana-dashboard.html",
         "aiyanas-world.html",
+        "alignment-ledger.html",
         "app.html",
         "birthday.html",
+        "caravan.html",
         "card-album.html",
         "circle.html",
+        "claims-atlas.html",
+        "codex-atlas.html",
+        "codex-guide.html",
+        "codex-white-paper.html",
+        "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
+        "downloads.html",
         "episodes.html",
+        "equinox-passage.html",
         "ethics.html",
         "everything.html",
+        "garden.html",
+        "genesis-5-timeline.html",
         "genesis-oracle.html",
         "glossary.html",
+        "glyphs.html",
+        "guide.html",
+        "how-buying-works.html",
         "hub.html",
         "install.html",
         "invoke.html",
         "lab.html",
         "ledger.html",
-        "list.html",
         "living-time-sphere.html",
         "map.html",
+        "methods.html",
+        "micro.html",
         "moons.html",
+        "one-word.html",
+        "practices.html",
+        "privacy-policy.html",
+        "provenance.html",
         "read-your-own-day.html",
+        "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
+        "scroll/editorial.html",
+        "scroll/index.html",
+        "scroll/lexicon.html",
+        "search.html",
         "shop.html",
-        "sparkept.html",
+        "spark-echo.html",
         "spatt/about.html",
         "start.html",
         "systems/archive.html",
@@ -2402,6 +2409,10 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
+        "timeline.html",
+        "witness-method.html",
+        "witness-world.html",
+        "witness.html",
         "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/",
@@ -2413,7 +2424,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 212,
+        "inboundPages": 207,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2574,6 +2585,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "hub.html",
@@ -2593,15 +2605,13 @@
         "path": "privacy-policy.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
-      "issues": [
-        "unreachable-from-homepage"
-      ]
+      "issues": []
     },
     {
       "id": "docs:reports/codex-advanced-rebuild-audit-2026-07-31.md",
@@ -2790,6 +2800,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2815,8 +2826,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 102,
         "pagesWithNavLinkToIt": 102
       },
@@ -2838,6 +2849,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2926,6 +2938,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3013,6 +3026,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3100,6 +3114,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3187,6 +3202,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3274,6 +3290,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3361,6 +3378,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3448,6 +3466,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3535,6 +3554,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3622,6 +3642,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3709,6 +3730,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3796,6 +3818,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3883,6 +3906,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3970,6 +3994,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4057,6 +4082,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4144,6 +4170,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4231,6 +4258,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4318,6 +4346,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4405,6 +4434,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4492,6 +4522,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4579,6 +4610,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4666,6 +4698,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4753,6 +4786,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4840,6 +4874,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4927,6 +4962,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5014,6 +5050,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5101,6 +5138,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5188,6 +5226,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5275,6 +5314,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5362,6 +5402,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5449,6 +5490,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5536,6 +5578,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5623,6 +5666,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5710,6 +5754,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5797,6 +5842,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5884,6 +5930,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5971,6 +6018,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6058,6 +6106,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6145,6 +6194,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6232,6 +6282,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6319,6 +6370,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6416,6 +6468,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6513,6 +6566,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6610,6 +6664,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6707,6 +6762,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6781,8 +6837,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 51,
         "pagesWithNavLinkToIt": 0
       },
@@ -6804,6 +6860,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6901,6 +6958,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6998,6 +7056,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7095,6 +7154,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7192,6 +7252,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7289,6 +7350,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7386,6 +7448,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7483,6 +7546,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7580,6 +7644,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7677,6 +7742,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7774,6 +7840,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7871,6 +7938,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7968,6 +8036,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8065,6 +8134,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8162,6 +8232,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8259,6 +8330,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8356,6 +8428,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8453,6 +8526,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8550,6 +8624,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8647,6 +8722,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8744,6 +8820,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8841,6 +8918,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8938,6 +9016,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9035,6 +9114,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9132,6 +9212,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9229,6 +9310,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9326,6 +9408,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9423,6 +9506,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9520,6 +9604,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9617,6 +9702,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9714,6 +9800,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9811,6 +9898,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9908,6 +9996,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10005,6 +10094,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10102,6 +10192,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10199,6 +10290,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10296,6 +10388,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10393,6 +10486,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10490,6 +10584,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10587,6 +10682,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10684,6 +10780,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10781,6 +10878,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10878,6 +10976,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10975,6 +11074,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11072,6 +11172,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11169,6 +11270,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11203,8 +11305,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
@@ -11226,6 +11328,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11256,8 +11359,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
@@ -11279,6 +11382,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11309,8 +11413,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
@@ -11332,6 +11436,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11361,8 +11466,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
@@ -11384,6 +11489,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11415,8 +11521,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11438,6 +11544,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11468,8 +11575,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11491,6 +11598,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11521,8 +11629,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
@@ -11544,6 +11652,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11574,8 +11683,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11597,6 +11706,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11626,8 +11736,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
@@ -11654,9 +11764,9 @@
         "path": "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 6,
         "pagesWithNavLinkToIt": 2
       },
@@ -11685,8 +11795,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11713,8 +11823,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11741,8 +11851,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11769,8 +11879,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11797,8 +11907,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11825,8 +11935,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11853,8 +11963,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11881,8 +11991,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -11919,6 +12029,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11957,6 +12068,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12060,6 +12172,36 @@
       ]
     },
     {
+      "id": "docs:start.html",
+      "title": "Start Here · Redirect",
+      "description": "Compatibility route forwarding visitors to the front door, where the three-minute start now stands as its first-visit flow.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/start.html",
+      "publicUrl": "https://codexofreality.org/start.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "index.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/index.html",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "start.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 51,
+        "pagesWithNavLinkToIt": 2
+      },
+      "issues": [
+        "compatibility-redirect-page"
+      ]
+    },
+    {
       "id": "docs:theory/equations/eq01.html",
       "title": "Equation 1 · Source &amp; Operators | Codex of Reality",
       "description": "Equation 1 of the Codex of Reality: Source, supply, and the Living Operators of Intention, Language, Coherence, and Source. Includes terms, scope, examples, failure modes, ethics, and Canon connections.",
@@ -12073,6 +12215,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12124,6 +12267,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12176,6 +12320,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12228,6 +12373,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12280,6 +12426,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12332,6 +12479,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12383,6 +12531,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12437,6 +12586,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12485,6 +12635,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12533,6 +12684,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12584,6 +12736,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12635,6 +12788,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12687,6 +12841,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12739,6 +12894,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12790,6 +12946,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12841,6 +12998,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12892,6 +13050,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12943,6 +13102,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -13121,14 +13281,13 @@
         "path": "witness-world.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": null,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "unreachable-from-homepage",
         "compatibility-redirect-page"
       ]
     },
@@ -13148,6 +13307,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "assets/data/downloads-archive.html",
         "codex-atlas.html",
         "codex-white-paper.html",
@@ -13176,15 +13336,14 @@
         "path": "downloads.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 210,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13203,6 +13362,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13229,7 +13389,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13250,6 +13410,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "alignment-ledger.html",
         "companions.html",
         "covenant-caravan.html",
@@ -13274,15 +13435,14 @@
         "path": "equinox-passage.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 1
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13297,6 +13457,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13324,7 +13485,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 47,
+        "inboundPages": 45,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13361,7 +13522,6 @@
         "how-buying-works.html",
         "index.html",
         "ledger.html",
-        "list.html",
         "living-time-sphere.html",
         "moons.html",
         "practices.html",
@@ -13369,7 +13529,6 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
-        "sparkept.html",
         "spatt/about.html",
         "theory.html",
         "witness.html",
@@ -13384,7 +13543,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13405,6 +13564,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -13441,7 +13601,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 49,
+        "inboundPages": 46,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13463,6 +13623,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13489,15 +13650,14 @@
         "path": "genesis-5-timeline.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13514,6 +13674,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -13535,7 +13696,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 44,
+        "inboundPages": 42,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13557,6 +13718,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "app.html",
         "companions.html",
         "downloads.html",
@@ -13575,7 +13737,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13596,6 +13758,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
@@ -13648,7 +13811,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 16,
+        "inboundPages": 12,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13669,6 +13832,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13693,15 +13857,14 @@
         "path": "glyphs.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13718,6 +13881,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13741,57 +13905,14 @@
         "path": "guide.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
-      ]
-    },
-    {
-      "id": "hearthmind-engine",
-      "title": "The Hearthmind Engine Experiment · Codex of Reality",
-      "description": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole library at once. The experiment of the Shorthand Office and the Hearthside School, told plainly, with its sealed public record hashed on GitHub and the class itself live on the page.",
-      "category": "Systems",
-      "area": "systems",
-      "relatedProjects": [
-        "sparkept",
-        "companions",
-        "get-the-app"
-      ],
-      "sourcePath": "docs/hearthmind-engine.html",
-      "publicUrl": "https://codexofreality.org/hearthmind-engine.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "companions.html",
-        "downloads.html",
-        "index.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "shop.html",
-        "witness.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/hearthmind-engine.html",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "hearthmind-engine.html",
-        "inSitemap": true,
-        "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
-        "pagesWithNavLinkToIt": 0
-      },
-      "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13809,6 +13930,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -13842,8 +13964,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 106,
         "pagesWithNavLinkToIt": 102
       },
@@ -13879,15 +14001,14 @@
         "path": "how-buying-works.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -13905,6 +14026,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
@@ -13939,7 +14061,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 51,
+        "inboundPages": 49,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -13960,6 +14082,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13986,7 +14109,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14012,6 +14135,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "ab.html",
+        "account.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
@@ -14046,7 +14170,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 11,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14068,18 +14192,17 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
         "ethics.html",
         "genesis-oracle.html",
-        "glossary.html",
         "hub.html",
         "index.html",
         "lab.html",
         "living-time-sphere.html",
         "moons.html",
-        "scroll/index.html",
         "shop.html",
         "start.html",
         "systems/frequencies.html",
@@ -14096,81 +14219,11 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 72,
+        "inboundPages": 69,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
         "no-global-navigation"
-      ]
-    },
-    {
-      "id": "living-horizon",
-      "title": "The Living Horizon — the Full Vision · Codex of Reality",
-      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
-      "category": "Vision",
-      "area": "evidence",
-      "relatedProjects": [
-        "theory-hub"
-      ],
-      "sourcePath": "docs/living-horizon.html",
-      "publicUrl": "https://codexofreality.org/living-horizon.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "about-aaron.html",
-        "account.html",
-        "aiyanas-world.html",
-        "app.html",
-        "birthday.html",
-        "card-album.html",
-        "circle.html",
-        "companions.html",
-        "covenant-caravan.html",
-        "downloads.html",
-        "episodes.html",
-        "ethics.html",
-        "everything.html",
-        "genesis-oracle.html",
-        "glossary.html",
-        "hub.html",
-        "index.html",
-        "invoke.html",
-        "lab.html",
-        "ledger.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-        "shop.html",
-        "start.html",
-        "systems/archive.html",
-        "systems/frequencies.html",
-        "systems/mind-renewal.html",
-        "systems/recoder.html",
-        "systems/t-7.html",
-        "systems/witness.html",
-        "teach.html",
-        "theory.html",
-        "theory/canon.html",
-        "witness.html",
-        "your-circle.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "living-horizon.html",
-        "inSitemap": false,
-        "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
-        "pagesWithNavLinkToIt": 0
-      },
-      "issues": [
-        "not-in-sitemap",
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14214,7 +14267,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 211,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14233,6 +14286,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14258,7 +14312,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 39,
+        "inboundPages": 37,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14280,6 +14334,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14304,15 +14359,14 @@
         "path": "methods.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14329,6 +14383,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14353,15 +14408,14 @@
         "path": "micro.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14378,6 +14432,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -14401,7 +14456,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 9,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -14424,16 +14479,15 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
         "index.html",
-        "ledger.html",
         "living-time-sphere.html",
         "provenance.html",
         "read-your-own-day.html",
         "shop.html",
-        "systems/frequencies.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/moons.html",
@@ -14445,7 +14499,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 212,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14467,6 +14521,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14493,15 +14548,14 @@
         "path": "one-word.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14519,6 +14573,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -14534,7 +14589,7 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
+        "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": null,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
@@ -14559,6 +14614,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14584,15 +14640,14 @@
         "path": "garden.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14610,6 +14665,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "how-buying-works.html",
@@ -14627,12 +14683,13 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
+        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -14652,6 +14709,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "companions.html",
         "downloads.html",
@@ -14672,15 +14730,14 @@
         "path": "timeline.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 3,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14699,6 +14756,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14730,15 +14788,14 @@
         "path": "practices.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14757,6 +14814,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14781,15 +14839,14 @@
         "path": "provenance.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14807,6 +14864,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14834,7 +14892,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14855,6 +14913,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -14879,7 +14938,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -15089,7 +15148,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (82 files)",
+      "title": "netlify/ (72 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15123,7 +15182,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (51 files)",
+      "title": "scripts/ (48 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15191,7 +15250,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (448 files)",
+      "title": "tests/ (423 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19271,6 +19330,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19408,6 +19468,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19451,6 +19512,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19471,10 +19533,10 @@
         "path": "scroll/lexicon.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 112,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 113,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -19498,6 +19560,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19527,10 +19590,10 @@
         "path": "scroll/index.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 122,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 121,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -19549,6 +19612,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19568,8 +19632,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 10,
         "pagesWithNavLinkToIt": 0
       },
@@ -19590,6 +19654,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19633,6 +19698,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -19681,6 +19747,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -19692,7 +19759,6 @@
         "hub.html",
         "index.html",
         "ledger.html",
-        "list.html",
         "living-time-sphere.html",
         "moons.html",
         "spatt/about.html",
@@ -19713,7 +19779,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 210,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19734,6 +19800,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "codex-guide.html",
@@ -19757,15 +19824,14 @@
         "path": "search.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 6,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -19782,6 +19848,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -19806,16 +19873,14 @@
         "path": "spark-echo.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -19834,6 +19899,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -19841,53 +19907,12 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "sparkept.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/app.html",
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "app.html",
-        "inSitemap": true,
-        "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
-        "pagesWithNavLinkToIt": 0
-      },
-      "issues": [
-        "no-global-navigation"
-      ]
-    },
-    {
-      "id": "sparkept",
-      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
-      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. Monday, Sparkept opens: thirteen testers wanted, and the app is free to them.",
-      "category": "App",
-      "area": "systems",
-      "relatedProjects": [
-        "spark-living-day-app",
-        "get-the-app",
-        "spatt-about"
-      ],
-      "sourcePath": "docs/sparkept.html",
-      "publicUrl": "https://codexofreality.org/sparkept.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "companions.html",
-        "downloads.html",
-        "index.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "shop.html",
-        "witness.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/sparkept.html",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "sparkept.html",
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": true,
@@ -19903,7 +19928,7 @@
     {
       "id": "spatt-about",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. The first thirteen to sign up are the testers; then the founding price; then the standard price. Whoever holds the app may stand a shop here.",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Whoever holds the app may stand a shop here.",
       "category": "Guide",
       "area": "artifacts",
       "relatedProjects": [
@@ -19915,13 +19940,13 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "sparkept.html",
         "spatt/index.html",
         "spatt/rules.html",
         "witness.html"
@@ -19957,6 +19982,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -19997,6 +20023,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20025,74 +20052,6 @@
       ]
     },
     {
-      "id": "start-here",
-      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
-      "category": "Practice",
-      "area": "living-time",
-      "relatedProjects": [
-        "moons",
-        "living-time-sphere"
-      ],
-      "sourcePath": "docs/start.html",
-      "publicUrl": "https://codexofreality.org/start.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "about-aaron.html",
-        "account.html",
-        "aiyanas-world.html",
-        "app.html",
-        "birthday.html",
-        "card-album.html",
-        "circle.html",
-        "companions.html",
-        "covenant-caravan.html",
-        "downloads.html",
-        "episodes.html",
-        "ethics.html",
-        "everything.html",
-        "genesis-oracle.html",
-        "glossary.html",
-        "hub.html",
-        "index.html",
-        "invoke.html",
-        "lab.html",
-        "ledger.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "read-your-own-day.html",
-        "shop.html",
-        "systems/archive.html",
-        "systems/frequencies.html",
-        "systems/mind-renewal.html",
-        "systems/recoder.html",
-        "systems/t-7.html",
-        "systems/witness.html",
-        "teach.html",
-        "theory.html",
-        "theory/canon.html",
-        "witness.html",
-        "your-circle.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "start.html",
-        "inSitemap": false,
-        "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 52,
-        "pagesWithNavLinkToIt": 2
-      },
-      "issues": [
-        "not-in-sitemap",
-        "no-global-navigation"
-      ]
-    },
-    {
       "id": "systems-archive",
       "title": "Interactive Archive · Scroll of Fire",
       "description": "Filter and open every Scroll: Start, Guide, Theory, Manifest, Ethics, Ledger, Moons, Oracle, Systems, and more.",
@@ -20106,6 +20065,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
@@ -20132,7 +20092,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 10,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20153,6 +20113,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -20177,54 +20138,8 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 2
-      },
-      "issues": [
-        "no-global-navigation"
-      ]
-    },
-    {
-      "id": "the-clear-list",
-      "title": "The Clear List · Codex of Reality",
-      "description": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checked before it was wired.",
-      "category": "Guide",
-      "area": "artifacts",
-      "relatedProjects": [
-        "shop",
-        "pay-in-person",
-        "spark-living-day-app"
-      ],
-      "sourcePath": "docs/list.html",
-      "publicUrl": "https://codexofreality.org/list.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "app.html",
-        "common-hearth.html",
-        "companions.html",
-        "downloads.html",
-        "everything.html",
-        "how-buying-works.html",
-        "index.html",
-        "install.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "pay.html",
-        "shop.html",
-        "witness.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/list.html",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "list.html",
-        "inSitemap": true,
-        "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
-        "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation"
@@ -20244,6 +20159,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20298,6 +20214,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20356,6 +20273,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20407,7 +20325,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 37,
+        "inboundPages": 35,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20428,6 +20346,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20491,6 +20410,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20546,6 +20466,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
@@ -20607,7 +20528,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 85,
+        "inboundPages": 83,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -20628,6 +20549,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20682,6 +20604,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20740,6 +20663,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20780,6 +20704,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20826,6 +20751,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20870,6 +20796,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -20925,6 +20852,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -20989,23 +20917,19 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "aiyanas-world.html",
-        "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
         "episodes.html",
         "ethics.html",
-        "garden.html",
         "genesis-oracle.html",
-        "glossary.html",
         "hub.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
-        "practices.html",
-        "scroll/index.html",
         "shop.html",
         "start.html",
         "systems/frequencies.html",
@@ -21030,49 +20954,6 @@
       ]
     },
     {
-      "id": "white-papers",
-      "title": "The White Papers · Codex of Reality",
-      "description": "The white papers of the Codex of Reality: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each paper stands here as a download with its SHA-256 seal printed beside it.",
-      "category": "Whitepaper",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads",
-        "codex-white-paper",
-        "spatt-hosted-shops",
-        "common-hearth"
-      ],
-      "sourcePath": "docs/papers.html",
-      "publicUrl": "https://codexofreality.org/papers.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "companions.html",
-        "downloads.html",
-        "index.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "shop.html",
-        "witness.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/papers.html",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "papers.html",
-        "inSitemap": true,
-        "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
-        "pagesWithNavLinkToIt": 0
-      },
-      "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
-      ]
-    },
-    {
       "id": "whitepaper-13-moons",
       "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
       "description": "The official rollout whitepaper for The 13 Moons Remnant Living Time Observatory: the phased plan for the Pattern Calendar, Equinox Passage, Alignment Ledger, Witness System, Codex Theory integration, research tools, PWA, API, and Living Time Commons.",
@@ -21086,6 +20967,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -21111,15 +20993,14 @@
         "path": "13-moon-whitepaper.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 10,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 11,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -21137,6 +21018,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "hub.html",
@@ -21157,15 +21039,14 @@
         "path": "witness.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 210,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -21183,6 +21064,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
@@ -21208,15 +21090,14 @@
         "path": "witness-method.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -21233,6 +21114,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -21257,7 +21139,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -21297,7 +21179,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

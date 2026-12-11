@@ -407,7 +407,7 @@ test("practices.html loads the canonical converter, the Atlas stack, and the win
   }
 
   /* Exactly one unified living nav, like every content page. */
-  assert.equal((html.match(/data-living-nav/g) || []).length, 1);
+  assert.equal((html.match(/data-living-nav(?=[\s>])/g) || []).length, 1);
 });
 
 test("the Lab and the Garden door into the wing, and the catalog knows the page", () => {

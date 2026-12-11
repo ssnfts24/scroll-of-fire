@@ -105,22 +105,68 @@
 
   /* ----------------------- the character ----------------------- */
 
-  /* A seat's character, derived from its fixed seed by the
-   * estate's own roads: the companion the core grows, wearing
-   * the widened birth profile (temperament, temper, quirk,
-   * epithet, finish). Pure: the same seat settles the same
-   * character on any device, forever. Null when the roads
-   * will not open — a seat never invents a character. */
-  function characterFor(seatId, core, birth) {
+  /* The standing value lists for the visible traits, copied
+   * exactly from the estate's own sources (spark-companion.js:
+   * FORMS, CRESTS, EYES, MARKINGS, PATTERN_STYLES, CREST_STYLES,
+   * TRAIL_STYLES, GAITS; spark-birth.js: GLOW_SHAPES, STANCES,
+   * FINISHES). They are used only as fallbacks: when the core /
+   * birth module handed in exports its own lists, those lists
+   * win, so the pass can never drift from the estate's lists
+   * while the real modules stand. */
+  var FALLBACK_LISTS = {
+    forms: ["orb", "comet", "sprout", "shard", "wave", "moth"],
+    crests: ["none", "flame", "leaf", "halo", "curl"],
+    eyes: ["round", "half", "bright"],
+    markings: ["rings", "speckles", "seam", "stripes", "stars"],
+    patterns: ["speckles", "bands", "belly", "none"],
+    crestStyles: ["tuft", "horns", "fin", "halo", "leaf", "plain"],
+    trails: ["wisp", "ribbon", "sparkles", "none"],
+    gaits: ["stroll", "drift", "hop"],
+    glowShapes: ["halo", "rays", "pool", "shimmer"],
+    stances: ["upright", "leaning", "low", "reaching"],
+    finishes: ["bright", "matte", "misted"]
+  };
+
+  function listFrom(exported, fallback) {
+    return Array.isArray(exported) && exported.length ? exported.slice() : fallback.slice();
+  }
+
+  /* Clone helpers: the distinction pass adjusts COPIES only.
+   * The objects generate()/birthFor() return are never mutated,
+   * so no adjustment can leak across seats or into a keeper's
+   * own Spark (whose derivation this file never touches). */
+  function cloneCompanion(c) {
+    if (!c) return c;
+    var out = {};
+    for (var k in c) out[k] = c[k];
+    if (c.markings) { out.markings = {}; for (var m in c.markings) out.markings[m] = c.markings[m]; }
+    if (c.details) { out.details = {}; for (var d in c.details) out.details[d] = c.details[d]; }
+    if (c.shape) { out.shape = {}; for (var s in c.shape) out.shape[s] = c.shape[s]; }
+    if (c.palette) { out.palette = {}; for (var p in c.palette) out.palette[p] = c.palette[p]; }
+    return out;
+  }
+  function cloneProfile(p) {
+    if (!p) return p;
+    var out = {};
+    for (var k in p) out[k] = p[k];
+    ["bearing", "harmony", "temper", "casting", "growth"].forEach(function (key) {
+      if (p[key]) { out[key] = {}; for (var j in p[key]) out[key][j] = p[key][j]; }
+    });
+    return out;
+  }
+
+  /* One seat's raw character, exactly as its fixed seed grows
+   * it, before the distinction pass. */
+  function rawCharacterFor(seatId, Core, Birth) {
     var def = SEATS[seatId];
     if (!def) return null;
-    var Core = core || DefaultCore;
-    var Birth = birth || DefaultBirth;
     if (!Core || typeof Core.generate !== "function") return null;
     var companion = Core.generate(def.seed);
     if (!companion) return null;
     var profile = Birth && typeof Birth.birthFor === "function"
       ? Birth.birthFor(def.seed, Core) : null;
+    companion = cloneCompanion(companion);
+    profile = cloneProfile(profile);
     return {
       seat: seatId,
       seed: def.seed,
@@ -142,6 +188,140 @@
       companion: companion,
       profile: profile
     };
+  }
+
+  /* The visible fields the distinction pass makes pairwise
+   * distinct across the cast, each with its standing list and
+   * its read/write roads. Writes land on the character's cloned
+   * companion AND, for the birth-derived fields, on the cloned
+   * profile at the exact places renderSVG reads
+   * (profile.harmony.glowShape, profile.bearing.stance,
+   * profile.finish) as well as the character's top-level
+   * copies, so every consumer sees the same distinguished
+   * values. Identity fields — name, kind/kindName, temperament,
+   * trait, epithet, quirk, expression, energy, palette/hue,
+   * seed — are never written here. */
+  function visibleFields(Core, Birth) {
+    return [
+      { id: "form",
+        list: listFrom(Core && Core.FORMS, FALLBACK_LISTS.forms),
+        get: function (c) { return c.companion && c.companion.form; },
+        set: function (c, v) { if (c.companion) c.companion.form = v; } },
+      { id: "crest",
+        list: listFrom(Core && Core.CRESTS, FALLBACK_LISTS.crests),
+        get: function (c) { return c.companion && c.companion.crest; },
+        set: function (c, v) { if (c.companion) c.companion.crest = v; } },
+      { id: "eye",
+        list: listFrom(Core && Core.EYES, FALLBACK_LISTS.eyes),
+        get: function (c) { return c.companion && c.companion.eye; },
+        set: function (c, v) { if (c.companion) c.companion.eye = v; } },
+      { id: "markingsStyle",
+        list: listFrom(Core && Core.MARKINGS, FALLBACK_LISTS.markings),
+        get: function (c) { return c.companion && c.companion.markings && c.companion.markings.style; },
+        set: function (c, v) { if (c.companion && c.companion.markings) c.companion.markings.style = v; } },
+      { id: "pattern",
+        list: listFrom(Core && Core.PATTERN_STYLES, FALLBACK_LISTS.patterns),
+        get: function (c) { return c.companion && c.companion.details && c.companion.details.pattern; },
+        set: function (c, v) { if (c.companion && c.companion.details) c.companion.details.pattern = v; } },
+      { id: "crestStyle",
+        list: listFrom(Core && Core.CREST_STYLES, FALLBACK_LISTS.crestStyles),
+        get: function (c) { return c.companion && c.companion.details && c.companion.details.crestStyle; },
+        set: function (c, v) { if (c.companion && c.companion.details) c.companion.details.crestStyle = v; } },
+      { id: "trail",
+        list: listFrom(Core && Core.TRAIL_STYLES, FALLBACK_LISTS.trails),
+        get: function (c) { return c.companion && c.companion.details && c.companion.details.trail; },
+        set: function (c, v) { if (c.companion && c.companion.details) c.companion.details.trail = v; } },
+      { id: "gait",
+        list: listFrom(Core && Core.GAITS, FALLBACK_LISTS.gaits),
+        get: function (c) { return c.companion && c.companion.shape && c.companion.shape.gait; },
+        set: function (c, v) { if (c.companion && c.companion.shape) c.companion.shape.gait = v; } },
+      { id: "glowShape",
+        list: listFrom(Birth && Birth.GLOW_SHAPES, FALLBACK_LISTS.glowShapes),
+        get: function (c) { return c.glowShape; },
+        set: function (c, v) {
+          c.glowShape = v;
+          if (c.profile && c.profile.harmony) c.profile.harmony.glowShape = v;
+        } },
+      { id: "stance",
+        list: listFrom(Birth && Birth.STANCES, FALLBACK_LISTS.stances),
+        get: function (c) { return c.stance; },
+        set: function (c, v) {
+          c.stance = v;
+          if (c.profile && c.profile.bearing) c.profile.bearing.stance = v;
+        } },
+      { id: "finish",
+        list: listFrom(Birth && Birth.FINISHES, FALLBACK_LISTS.finishes),
+        get: function (c) { return c.finish; },
+        set: function (c, v) {
+          c.finish = v;
+          if (c.profile) c.profile.finish = v;
+        } }
+    ];
+  }
+
+  /* The distinction pass (Aaron, Dec 11, 2026: "All the sparks
+   * should have the digital uniqueness aspect and upgrade the
+   * uniqueness... no two may read as recolours of one another").
+   * Pure and deterministic: seats are taken in SEAT_IDS order;
+   * for each visible field, a value already taken by an earlier
+   * seat advances to the next value in that field's own standing
+   * list (cycling, skipping values already taken) until it is
+   * distinct. Where a list holds fewer values than seats, the
+   * cast reaches that list's maximum distinct count and later
+   * seats keep their seed-born value — nothing is invented
+   * outside the standing lists. */
+  function distinguishCast(characters, Core, Birth) {
+    var fields = visibleFields(Core, Birth);
+    fields.forEach(function (field) {
+      var taken = {};
+      characters.forEach(function (c) {
+        if (!c) return;
+        var value = field.get(c);
+        if (value == null) return;
+        if (!taken[value]) { taken[value] = true; return; }
+        var idx = field.list.indexOf(value);
+        if (idx < 0) return;
+        for (var step = 1; step < field.list.length; step++) {
+          var next = field.list[(idx + step) % field.list.length];
+          if (!taken[next]) {
+            field.set(c, next);
+            taken[next] = true;
+            return;
+          }
+        }
+        /* List exhausted: keep the seed-born value (maximum
+         * distinctness this list allows). */
+      });
+    });
+    return characters;
+  }
+
+  /* The whole cast, distinguished. Recomputed on each call —
+   * cheap and pure, so no memo can go stale across different
+   * core/birth modules handed in by different consumers. */
+  function castFor(Core, Birth) {
+    var characters = SEAT_IDS.map(function (id) { return rawCharacterFor(id, Core, Birth); });
+    return distinguishCast(characters, Core, Birth);
+  }
+
+  /* A seat's character, derived from its fixed seed by the
+   * estate's own roads: the companion the core grows, wearing
+   * the widened birth profile (temperament, temper, quirk,
+   * epithet, finish), then passed through the distinction pass
+   * above so the cast's visible traits never collide beyond
+   * what a field's standing list allows. Pure: the same seat
+   * settles the same character on any device, forever. Null
+   * when the roads will not open — a seat never invents a
+   * character. */
+  function characterFor(seatId, core, birth) {
+    var def = SEATS[seatId];
+    if (!def) return null;
+    var Core = core || DefaultCore;
+    var Birth = birth || DefaultBirth;
+    if (!Core || typeof Core.generate !== "function") return null;
+    var cast = castFor(Core, Birth);
+    var idx = SEAT_IDS.indexOf(seatId);
+    return idx >= 0 ? cast[idx] : null;
   }
 
   /* --------------------- the greeting pools -------------------- */
