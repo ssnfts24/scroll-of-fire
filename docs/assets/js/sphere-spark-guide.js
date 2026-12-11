@@ -120,6 +120,79 @@
     } catch { return false; }
   }
 
+  /* ── The shared-mind twin (Stage 2, Dec 11, 2026) ─────────
+   * The Guide answers through the shared mind's conversation
+   * roads (spark-shared-mind.js, struck from the Sparkfellow
+   * core): the fence stands at this door first, and where the
+   * Guide's own parse used to end at its not-caught line, the
+   * conversation roads now carry the talk (greeting, teaching,
+   * correction, what the talk itself holds). The Guide's
+   * standing roads keep their order and their law: travel is
+   * read-only, and a write still leaves only through the
+   * core's confirm(). The twin's state is this page's memory
+   * only. If the twin will not open, the Guide answers exactly
+   * as it did before it came. */
+  let twinPromise = null;
+  function ensureTwin() {
+    if (global.SparkSharedMind) return Promise.resolve(true);
+    if (!twinPromise) {
+      twinPromise = new Promise((resolve) => {
+        try {
+          const head = document.head || document.documentElement;
+          if (!head || typeof head.appendChild !== "function") { resolve(false); return; }
+          const t = document.createElement("script");
+          t.src = "assets/js/spark-shared-mind.js?v=20261211-1";
+          t.onload = () => resolve(!!global.SparkSharedMind);
+          t.onerror = () => resolve(false);
+          head.appendChild(t);
+        } catch { resolve(false); }
+      });
+    }
+    return twinPromise;
+  }
+  void ensureTwin();
+
+  let twinSession = null;
+  function guideTwinSession() {
+    if (twinSession) return twinSession;
+    const Twin = global.SparkSharedMind;
+    let profile = { seat: "guide", name: "The Sphere's guide Spark", title: "", purpose: "", keepLine: "", temperament: "", epithet: "" };
+    try {
+      const Std = global.SparkSeatStandard;
+      if (Std && global.SparkCompanion && global.SparkBirth) {
+        const stamp = selectedStamp();
+        const seatId = stamp && stamp.patternDay === 365 ? "rest" : "moon";
+        const character = Std.characterFor(seatId, global.SparkCompanion, global.SparkBirth);
+        if (character) {
+          const def = Std.seatDef(seatId);
+          profile = {
+            seat: seatId, name: character.name,
+            title: def ? def.title : "", purpose: def ? def.purpose : "",
+            keepLine: def ? def.keepLine : "",
+            temperament: character.temperament || "", epithet: character.epithet || "",
+          };
+        }
+      }
+    } catch { /* the plain profile stands */ }
+    twinSession = Twin.createSession(profile);
+    return twinSession;
+  }
+
+  /* The conversation roads, where the Guide's own parse holds
+   * nothing: returns the twin's line, or null to fall back to
+   * the Guide's standing lines. */
+  function twinConversationLine(text, ctx) {
+    const Twin = global.SparkSharedMind;
+    if (!Twin) return null;
+    try {
+      const r = Twin.guideAsk(guideTwinSession(), text, {
+        facts: { patternLine: `Today is Pattern Day ${ctx.todayPatternDay}.` },
+      });
+      if (r && r.handled && !r.passSite && r.text) return r.text;
+    } catch { /* the Guide's own lines stand */ }
+    return null;
+  }
+
   /* ── The guide's furniture ───────────────────────────────── */
   const box = el("div", "sg-guide");
   box.setAttribute("aria-label", "Walk the Sphere with its Spark");
@@ -429,6 +502,14 @@
     const sched = Sched();
     const ctx = todayCtx();
     if (!sched || !ctx) { say("The reckoning is not standing just now — give the Sphere a moment and ask me again."); return; }
+    /* The fence stands at this door first: a secret-shaped
+     * turn meets the shared mind's refusal and reaches no
+     * proposal road. */
+    const Twin = global.SparkSharedMind;
+    if (Twin && Twin.fenceTurn(text)) {
+      const fr = Twin.guideAsk(guideTwinSession(), text);
+      if (fr && fr.text) { say(fr.text); return; }
+    }
     const intent = Core.parseGuideAsk(text, ctx, sched, Num(), moonNames());
     if (intent.kind !== "number") readingPanel.hidden = true;
     switch (intent.kind) {
@@ -480,11 +561,15 @@
       case "not-guide":
         say(Core.NOT_GUIDE_LINE);
         break;
-      case "help":
-        say(Core.HELP_LINE);
+      case "help": {
+        const helpLine = twinConversationLine(text, ctx);
+        say(helpLine || Core.HELP_LINE);
         break;
-      default:
-        say(Core.UNKNOWN_LINE);
+      }
+      default: {
+        const line = twinConversationLine(text, ctx);
+        say(line || Core.UNKNOWN_LINE);
+      }
     }
   }
 

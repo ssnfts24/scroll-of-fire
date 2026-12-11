@@ -126,6 +126,58 @@
     return siteMindPromise;
   }
 
+  /* ------------------- the shared-mind twin ----------------
+   *
+   * Stage 1 of the same-mind road (Dec 11, 2026, Aaron's
+   * approval): the seats answer through the shared-mind twin
+   * (spark-shared-mind.js, struck from the Sparkfellow core by
+   * scripts/build-shared-mind.mjs), lazy-loaded at the first
+   * ask like the room minds. The twin carries the conversation
+   * roads (the fence, teaching, correction, what the talk
+   * itself holds, the social roads, follow-ups) and reads the
+   * room's own knowledge as content handed in at ask time:
+   * the room mind still does the room's matching, and its
+   * blocks come back untouched. The seat's seed-born profile
+   * is an INPUT to the twin, derived by the seat standard and
+   * never stored or altered by it. Twin state is visit-scoped
+   * page memory, gone with the page, like the greeting state.
+   * If the twin will not open, the seats answer exactly as
+   * they did before it came. */
+
+  var twinPromise = null;
+  function ensureSharedMind() {
+    if (window.SparkSharedMind) return Promise.resolve(true);
+    if (!twinPromise) {
+      twinPromise = (async function () {
+        try {
+          await loadScript(scriptBase + "spark-shared-mind.js?v=20261211-1");
+          return !!window.SparkSharedMind;
+        } catch (e) { return false; }
+      })();
+    }
+    return twinPromise;
+  }
+
+  var twinSessions = {};
+
+  function twinProfile(seatId, fallbackName) {
+    var Std = window.SparkSeatStandard;
+    if (Std && window.SparkCompanion && window.SparkBirth) {
+      var character = null;
+      try { character = Std.characterFor(seatId, window.SparkCompanion, window.SparkBirth); } catch (e) { character = null; }
+      if (character) {
+        var def = Std.seatDef(seatId);
+        return {
+          seat: seatId, name: character.name,
+          title: def ? def.title : "", purpose: def ? def.purpose : "",
+          keepLine: def ? def.keepLine : "",
+          temperament: character.temperament, epithet: character.epithet
+        };
+      }
+    }
+    return { seat: seatId, name: fallbackName || "", title: "", purpose: "", keepLine: "", temperament: "", epithet: "" };
+  }
+
   /* --------------------- the standard: face + greeting */
 
   var facesPromise = null;
@@ -431,9 +483,12 @@
     return p.slice(p.lastIndexOf("/") + 1) || "index.html";
   }
 
-  // Wire a seat to its room: the room mind first, from the
-  // room's own keeping; the site's real ask mind when the
-  // room grounds nothing and the wider site may hold it.
+  // Wire a seat to its room: the shared-mind twin first (its
+  // conversation roads, with the room mind read as content),
+  // the site's real ask mind when nothing grounds and the
+  // wider site may hold it. If the twin will not open, the
+  // seat answers through the room mind exactly as it did
+  // before the twin came.
   function wireAsk(s, getKb, opts) {
     var memory = {};
     var wfLast = null;
@@ -455,35 +510,79 @@
           renderText(s.answer, opts.failLine);
           return;
         }
-        var res = window.DisplaySparksMind.answer(kb, q, memory);
-        memory = res.memory;
-        if (res.grounded) { renderBlocks(s.answer, res.blocks); return; }
-        // Nothing in the room: ask the site's own mind.
-        ensureSiteMind().then(function (siteOk) {
-          if (!siteOk) { renderBlocks(s.answer, res.blocks); return; }
-          var summary = opts.today ? opts.today() : null;
-          var wf = null;
-          try {
-            wf = window.SparkWayfinding.answer(q, window.SparkKnowledge, {
-              here: herePath(),
-              today: summary && typeof summary.moon === "number"
-                ? { moon: summary.moon, moonName: summary.moonName } : null,
-              last: wfLast
-            });
-          } catch (e) { wf = null; }
-          if (!wf || (wf.kind === "unknown-place" && !kb.useSiteUnknown)) {
-            renderBlocks(s.answer, res.blocks);
-            return;
-          }
-          var intent = window.SparkWayfinding.intentOf(window.SparkWayfinding.normalize(q));
-          if (wf.place) wfLast = { subject: { type: "place", path: wf.place.path }, intent: intent };
-          else if (wf.topic) wfLast = { subject: { type: "topic", id: wf.topic.id }, intent: intent };
-          var lead = wf.kind === "unknown-place" ? "" : "That stands beyond this room: ";
-          var links = wf.href ? [{ label: wf.label || "Take me there", href: wf.href }] : (wf.roads || []);
-          renderText(s.answer, lead + wf.text, links);
+        ensureSharedMind().then(function (twinOk) {
+          if (twinOk && opts.seatId) twinAsk(q);
+          else legacyAsk(q);
         });
       });
     });
+
+    function twinAsk(q) {
+      ensureFaces().then(function () {
+        var Twin = window.SparkSharedMind;
+        var session = twinSessions[opts.seatId];
+        if (!session) {
+          session = Twin.createSession(twinProfile(opts.seatId, opts.seatName));
+          twinSessions[opts.seatId] = session;
+        }
+        var summary = opts.today ? opts.today() : null;
+        var res = null;
+        try {
+          res = Twin.ask(session, q, {
+            facts: { patternLine: summary ? dayLine(summary) : null },
+            roomAnswer: function (qq, mem) {
+              return window.DisplaySparksMind.answer(kb, qq, mem || {});
+            }
+          });
+        } catch (e) { res = null; }
+        if (!res || !res.handled) { legacyAsk(q); return; }
+        if (!res.passSite) {
+          if (res.blocks) renderBlocks(s.answer, res.blocks);
+          else renderText(s.answer, res.text);
+          return;
+        }
+        // Nothing grounded: the wider site may still hold it.
+        siteFallback(q, function () {
+          if (res.fallbackBlocks) renderBlocks(s.answer, res.fallbackBlocks);
+          else if (res.text) renderText(s.answer, res.text);
+          else renderText(s.answer, opts.failLine);
+        });
+      });
+    }
+
+    function legacyAsk(q) {
+      var res = window.DisplaySparksMind.answer(kb, q, memory);
+      memory = res.memory;
+      if (res.grounded) { renderBlocks(s.answer, res.blocks); return; }
+      // Nothing in the room: ask the site's own mind.
+      siteFallback(q, function () { renderBlocks(s.answer, res.blocks); });
+    }
+
+    function siteFallback(q, renderMiss) {
+      ensureSiteMind().then(function (siteOk) {
+        if (!siteOk) { renderMiss(); return; }
+        var summary = opts.today ? opts.today() : null;
+        var wf = null;
+        try {
+          wf = window.SparkWayfinding.answer(q, window.SparkKnowledge, {
+            here: herePath(),
+            today: summary && typeof summary.moon === "number"
+              ? { moon: summary.moon, moonName: summary.moonName } : null,
+            last: wfLast
+          });
+        } catch (e) { wf = null; }
+        if (!wf || (wf.kind === "unknown-place" && !kb.useSiteUnknown)) {
+          renderMiss();
+          return;
+        }
+        var intent = window.SparkWayfinding.intentOf(window.SparkWayfinding.normalize(q));
+        if (wf.place) wfLast = { subject: { type: "place", path: wf.place.path }, intent: intent };
+        else if (wf.topic) wfLast = { subject: { type: "topic", id: wf.topic.id }, intent: intent };
+        var lead = wf.kind === "unknown-place" ? "" : "That stands beyond this room: ";
+        var links = wf.href ? [{ label: wf.label || "Take me there", href: wf.href }] : (wf.roads || []);
+        renderText(s.answer, lead + wf.text, links);
+      });
+    }
   }
 
   /* -------------------------------------------- the day */
@@ -549,6 +648,7 @@
     wireAsk(s, function (Mind, Rooms) {
       return Rooms.buildShopKb(Mind, Core, goods, featured);
     }, {
+      seatId: "shop", seatName: "The Shop Spark",
       emptyLine: "Ask me in plain words: a good by name, a price, or a gift for someone.",
       failLine: "My mind would not open just now. The goods themselves stand below, each with its own road.",
       today: todaySummary
@@ -595,6 +695,7 @@
     wireAsk(s, function (Mind, Rooms) {
       return Rooms.buildLibraryKb(Mind, cards, archiveHref);
     }, {
+      seatId: "library", seatName: "The Library Spark",
       emptyLine: "Ask me for a thing by what it is about, and I will find where it stands here.",
       failLine: "My mind would not open just now. The whole shelf stands below, in plain order.",
       today: todaySummary
@@ -626,6 +727,7 @@
     wireAsk(s, function (Mind, Rooms) {
       return Rooms.buildGameKb(Core, { summary: summary, days: days, todayPos: todayPos });
     }, {
+      seatId: "game", seatName: "The Game Spark",
       emptyLine: "Ask me a world by name, or ask for today's world.",
       failLine: "My mind would not open just now. The downloads stand on this page with their seals.",
       today: todaySummary
@@ -667,6 +769,7 @@
     wireAsk(s, function (Mind, Rooms) {
       return Rooms.buildSphereKb({ summary: summary, lunar: lunar, dayLine: dayLine, shortDate: shortDate });
     }, {
+      seatId: isRest ? "rest" : "moon", seatName: isRest ? "The Day Out of Time Spark" : "The Moon Spark",
       emptyLine: "Ask me a Moon by name or number, or ask when the next full Moon stands.",
       failLine: "My mind would not open just now. The Sphere around you keeps the reckoning itself.",
       today: todaySummary
@@ -696,7 +799,7 @@
       coreScript.src = "assets/js/sphere-spark-guide-core.js?v=20261209-2";
       coreScript.onload = function () {
         var layerScript = document.createElement("script");
-        layerScript.src = "assets/js/sphere-spark-guide.js?v=20261209-2";
+        layerScript.src = "assets/js/sphere-spark-guide.js?v=20261211-1";
         document.head.appendChild(layerScript);
       };
       document.head.appendChild(coreScript);
@@ -728,6 +831,7 @@
     wireAsk(s, function (Mind, Rooms) {
       return Rooms.buildLostKb(roadLinks);
     }, {
+      seatId: "lost", seatName: "The Lost Spark",
       emptyLine: "Name a place, and I will find its door.",
       failLine: "My mind would not open just now. The standing roads are above, and each one is real.",
       today: todaySummary
