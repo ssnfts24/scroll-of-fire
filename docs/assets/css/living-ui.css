@@ -278,6 +278,72 @@ body.living-ui main > section.lui-reveal-pending {
   color: var(--lnav-gold);
 }
 
+/* Your Account: always visible, never inside the collapsible list
+ * (Aaron, Dec 11, 2026) — gold, standing in the bar beside the
+ * brand and the toggle. */
+.living-nav-account {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.78rem;
+  min-height: 44px;
+  margin-left: auto;
+  color: var(--lnav-gold);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+.living-nav-account:hover,
+.living-nav-account:focus-visible {
+  color: var(--lnav-gold);
+  text-shadow: 0 0 14px rgba(243, 201, 122, 0.35);
+}
+
+/* The menu toggle: the House-Mark hearth-wheel button. Without JS
+ * it is inert and the links simply show; living-nav.js adds
+ * .is-collapsible to the bar, which is what hides the list. */
+.living-nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  min-height: 44px;
+  padding: 0.35rem;
+  margin-left: 0.25rem;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--lnav-gold);
+  cursor: pointer;
+}
+.living-nav-toggle:hover,
+.living-nav-toggle:focus-visible {
+  border-color: var(--lnav-hairline);
+  background: rgba(243, 201, 122, 0.08);
+}
+.living-nav-toggle-mark {
+  display: block;
+}
+
+/* Collapse rule (JS-armed only): the list rests hidden until the
+ * toggle opens it, then wraps whole under the bar. */
+.living-nav.is-collapsible .living-nav-links {
+  display: none;
+}
+.living-nav.is-collapsible.is-open .living-nav-links {
+  display: flex;
+  order: 3;
+  flex: 1 1 100%;
+  margin-left: 0;
+  overflow-x: visible;
+  flex-wrap: wrap;
+}
+.living-nav.is-collapsible .living-nav-inner {
+  flex-wrap: wrap;
+}
+
 .living-nav a:focus-visible {
   outline: 2px solid var(--lnav-gold);
   outline-offset: -2px;

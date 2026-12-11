@@ -242,7 +242,7 @@ test("the ask layer assembles its snapshot from the real records — and writes 
   assert.match(intro, /keeperKeyForSeed/, "under the keeper's own key");
   assert.match(intro, /SparkLean\.createLean/, "the walks come from the lean's counted record");
   assert.match(intro, /function startAsk/, "the asking has its own door");
-  assert.match(intro, /spark-ask-launcher/, "the ✦ Ask button stands in every room the Spark walks");
+  assert.match(intro, /closest\("\.spark-presence-button"\)/, "the keeper's own Spark is the ✦ Ask door in every room it walks (Aaron, Dec 11, 2026)");
   assert.match(intro, /ask: startAsk/, "the asking is callable");
   assert.ok(!/setItem\(Core\.STORAGE_KEY/.test(intro), "the asking never writes the Spark record");
 });
@@ -259,7 +259,7 @@ test("the doorstep prefers the state-named step, under the lean's own marks", ()
 
 test("the loaders carry the pass, so no phone serves the cached one", () => {
   const presence = fs.readFileSync(path.join(root, "docs/assets/js/spark-presence.js"), "utf8");
-  assert.ok(presence.includes("spark-intro.js?v=20261202-walk"));
-  assert.ok(presence.includes("spark-intro.css?v=20261126-7"));
+  assert.ok(presence.includes("spark-intro.js?v=20261211-1"));
+  assert.ok(presence.includes("spark-intro.css?v=20261211-1"));
   assert.ok(presence.includes("spark-living.js?v=20261126-8"));
 });

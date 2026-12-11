@@ -81,5 +81,9 @@ test("the callable seat stands everywhere the presence stands: Ask and Tour are 
   const presence = read("docs/assets/js/spark-presence.js");
   assert.ok(presence.includes('bubbleBtn("Talk", "?", doTalk, "spark-panel-talk-btn")'), "the menu's Talk stands as before");
   const intro = read("docs/assets/js/spark-intro.js");
-  assert.ok(intro.includes("renderLauncher();"), "the launcher — Ask and Tour, the keeper's own tap — still renders for a keeper on every page");
+  /* Aaron, Dec 11, 2026: the launcher dock is retired — Ask
+   * and Tour stand behind the keeper's own tap on their
+   * Spark, on every page the presence walks. */
+  assert.ok(intro.includes('closest(".spark-presence-button")'), "the keeper's tap on their Spark is the road to Ask and Tour on every page");
+  assert.ok(intro.includes('add("✦ Tour", () => {'), "the Tour stands inside the chat the tap opens");
 });

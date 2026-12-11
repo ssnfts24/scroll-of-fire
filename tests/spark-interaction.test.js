@@ -51,8 +51,13 @@ test("the mechanics: a tap on the Spark goes on, the count is spoken, the page s
 });
 
 test("what the Spark can do is plain, and only promised where it exists", () => {
-  assert.match(INTRO, /btn\.textContent = "✦ Tour"/);
-  assert.match(INTRO, /askBtn\.textContent = "✦ Ask"/);
+  /* Aaron, Dec 11, 2026: the ✦ Tour and ✦ Ask buttons are
+   * retired — what the Spark can do stands as choices inside
+   * the chat his own tap opens. */
+  assert.match(INTRO, /add\("✦ Tour", \(\) => \{/,
+    "the Tour stands as a choice inside the chat");
+  assert.match(INTRO, /closest\("\.spark-presence-button"\)/,
+    "and the Ask is the Spark himself, tapped");
   assert.match(INTRO, /if \(!readRecord\(\)\) return;/,
     "the doors stand only where a Spark stands to lead and to answer");
   assert.match(read("account.html"), /Walk me through it/,

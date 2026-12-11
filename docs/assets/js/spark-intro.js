@@ -70,6 +70,16 @@
  * Sphere room and Companions. Everywhere else the Spark does
  * not rise to offer at all; the walk stays one tap away in
  * the launcher, the keeper's own act.
+ *
+ * And Dec 11, 2026 — the dock is retired and the Spark
+ * himself is the road: "The ask and tour buttons should
+ * work by clicking your spark. Then your spark can just
+ * come up to the screen bigger with its chat type box. With
+ * a tour option and then can just talk to him like normal."
+ * A keeper's tap on their Spark opens the Ask chat in its
+ * grand stand, the Tour standing inside it; and his lines
+ * there talk like a human assistant, with no em dash or
+ * other AI tell in them (plainSpeech, below).
  */
 (function () {
   if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -222,6 +232,22 @@
       u.rate = profile.rate;
       window.speechSynthesis.speak(u);
     } catch { /* the words are on screen regardless */ }
+  }
+
+  /* Aaron's speech law (Dec 11, 2026): the Spark talks like a
+   * human assistant, and nothing that looks like AI stands in
+   * his lines — above all the em dash. Every line the Ask face
+   * shows or speaks passes through here: an em dash becomes a
+   * comma's pause or a sentence's end, and the words stand as
+   * a person would say them. */
+  function plainSpeech(text) {
+    if (typeof text !== "string") return text;
+    return text
+      .replace(/\s+—\s+/g, ", ")
+      .replace(/—/g, ", ")
+      .replace(/,\s*,/g, ",")
+      .replace(/,\s*([.!?])/g, "$1")
+      .replace(/\s{2,}/g, " ");
   }
 
   function stopSpeaking() {
@@ -2380,6 +2406,10 @@
   }
 
   let askStarting = false;
+  /* The one tap the click-the-Spark road lets through to the
+   * presence's own menu: the chat's "Play and care" choice
+   * raises this flag for the length of its synthetic tap. */
+  let passPresenceClick = false;
 
   async function startAsk() {
     if (askStarting || document.querySelector(".spark-roam")) return;
@@ -2410,12 +2440,15 @@
     const roam = createRoamer(record, companion, keeperFigure(record, companion), (r) => {
       r.whoEl.textContent = name;
       r.textEl.textContent =
-        "Ask me about your own world — the day, your cards, the days you've sealed. " +
-        "Or name any place here — Aiyana's room, the Stall, the Sphere — and I'll take you to it. " +
-        "And when I don't know, I'll say so.";
-      r.hintEl.textContent = "Tap a question — or write your own on the line.";
+        "Ask me about your own world. The day, your cards, the days you have sealed. " +
+        "Or name any place here, like Aiyana's room, the Stall, or the Sphere, and I will take you to it. " +
+        "And when I do not know, I will say so.";
+      r.hintEl.textContent = "Tap a question, or write your own on the line.";
     });
     roam.el.classList.add("is-ask");
+    /* Aaron (Dec 11, 2026): tapped, the Spark comes up to the
+     * screen bigger, with its chat box — the grand stand. */
+    roam.el.classList.add("is-grand");
 
     /* The line to type on, under the offered questions —
      * a keeper has to type somewhere, as with the naming. */
@@ -2635,9 +2668,9 @@
       if (!stop) return;
       writeTour({ ...tour, idx: nextIdx, at: Date.now() });
       const last = nextIdx === tour.stops.length - 1;
-      const line = stop.line + (last
-        ? " That's the whole place — when you're ready, open Ask and I'll take you back to where we started."
-        : " When you're ready, open Ask and tap “Go on” — or end the journey there.");
+      const line = plainSpeech(stop.line) + (last
+        ? " That is the whole place. Tap me when you are ready, and I will take you back to where we started."
+        : " When you are ready, tap me and choose Go on, or end the journey there.");
       leaveArrival(stop.path, line);
       window.location.href = rootHref(stop.path);
     }
@@ -2652,7 +2685,7 @@
       const nextIdx = idx + 1;
       if (nextIdx >= paths.length) { goTourStop(tour, 0); return; }
       roam.textEl.textContent =
-        "Come — I'll show you the whole place, a few stops. Leave it whenever you like; it ends where we started.";
+        "Come with me. I will show you the whole place, a few stops at a time. Leave it whenever you like. It ends where we started.";
       speak(companion, roam.textEl.textContent);
       window.setTimeout(() => { if (!over) goTourStop(tour, nextIdx); }, 1600);
     }
@@ -2723,6 +2756,25 @@
       };
       const tour = readTour();
       if (tour) addTourChoices(add, tour);
+      /* Aaron (Dec 11, 2026): the Tour stands inside the chat
+       * face — one tap from asking, the Spark walks this room
+       * with the keeper, the standing Spark-led way. */
+      if (!tour) {
+        add("✦ Tour", () => {
+          end();
+          if (pageKey() === "index.html") startQuickTour();
+          else startPageTour();
+        }, true);
+        /* The care menu's road is not lost: it stands here as
+         * one of the chat's own choices, and the presence's
+         * own tap answers it (the one pass the click road
+         * below lets through). */
+        add("Play and care", () => {
+          end();
+          const b = document.querySelector(".spark-presence-button");
+          if (b) { passPresenceClick = true; b.click(); passPresenceClick = false; }
+        });
+      }
       /* The walk's roads: a named segment runs alone, and the
        * picker names the unseen parts as tappable words. */
       if (extra && extra.walkSegment) {
@@ -2764,7 +2816,7 @@
       add("What should I do next?", () => ask("next"));
       if (!tour) add("Show me the whole place", () => startTour());
       add("Take me somewhere…", () => {
-        input.placeholder = "Name a place — Aiyana's room, the Stall, the Sphere…";
+        input.placeholder = "Name a place: Aiyana's room, the Stall, the Sphere…";
         input.focus();
       });
       /* Kind failure: when nothing could be grounded, the
@@ -2772,7 +2824,7 @@
        * other words, with the line held open. */
       if (extra && extra.unknown) {
         add("Ask in other words", () => {
-          input.placeholder = "Try it another way — a place, a day, what you carry…";
+          input.placeholder = "Try it another way: a place, a day, what you carry…";
           input.focus();
         });
       }
@@ -2791,8 +2843,8 @@
         add("Tell me more", () => {
           if (over) return;
           armRest();
-          roam.textEl.textContent = extra.more;
-          speak(companion, extra.more);
+          roam.textEl.textContent = plainSpeech(extra.more);
+          speak(companion, plainSpeech(extra.more));
           showChoices({ roads });
         });
       }
@@ -2934,10 +2986,10 @@
           a.next = window.SparkWayfinding.nextQuestions(window.SparkKnowledge, subject);
         }
       }
-      roam.textEl.textContent = a.text;
+      roam.textEl.textContent = plainSpeech(a.text);
       roam.hintEl.textContent = a.unknown
-        ? "Try it in other words — or tap one of these."
-        : "Ask me another — or tap me, and I'll go home.";
+        ? "Try it in other words, or tap one of these."
+        : "Ask me another, or tap me and I will go home.";
       showChoices(a);
       if (a.lead && a.href) {
         window.setTimeout(() => {
@@ -2960,7 +3012,7 @@
         pinToView();
         pinWatch();
       });
-      speak(companion, a.text);
+      speak(companion, plainSpeech(a.text));
     }
 
     /* The asking never fails silently (Aaron's report, Dec 5,
@@ -2974,9 +3026,9 @@
       } catch {
         if (over) return;
         roam.textEl.textContent =
-          "Something in me stumbled over that one, and I'd rather say so than leave you silence. " +
-          "I can still take you to a place by name, and answer about your day, your cards, and the days you've sealed — or tap one of these.";
-        roam.hintEl.textContent = "Tap a question — or write it in other words.";
+          "Something in me stumbled over that one, and I would rather say so than leave you silence. " +
+          "I can still take you to a place by name, and answer about your day, your cards, and the days you have sealed. Or tap one of these.";
+        roam.hintEl.textContent = "Tap a question, or write it in other words.";
         showChoices({ unknown: true });
       }
     }
@@ -3021,79 +3073,37 @@
     }, 60);
   }
 
-  /* ============ THE LAUNCHER DOCK ============
-   * The standing way back in: the Tour and Ask doors stand
-   * in one slim dock at the bottom-right corner of every
-   * room the Spark walks, for keepers only. On the first
-   * page Tour calls the quick tour; elsewhere it calls that
-   * room's guided tour.
+  /* ============ CLICK THE SPARK (Dec 11, 2026) ============
+   * Aaron's word: "The ask and tour buttons should work by
+   * clicking your spark. Then your spark can just come up to
+   * the screen bigger with its chat type box. With a tour
+   * option and then can just talk to him like normal."
    *
-   * The dock (Aaron, Nov 28, 2026): the two doors used to
-   * float as separate translucent pills, and on his phone —
-   * at his font scale — they lay across the page's own
-   * words (his screenshot: the pills over Luor's facts, and
-   * a sound pill over a line at the bottom). Now they stand
-   * together on one opaque tray in the corner: nothing
-   * shows through it, and the body carries clearance at
-   * least the tray's height (the corner-clearance law, in
-   * the styles), so the page's last words can always scroll
-   * fully clear of it. */
-  /* The first page's path rail owns the bottom of the screen
-   * on small screens (pass 8 — Aaron's phone: the Tour button
-   * stood wholly underneath the rail, and the Ask button sat
-   * on the doorstep's own "Not now"). The dock rises by the
-   * rail's own measure, the way the presence lifts its
-   * furniture; where no rail stands, the stylesheet's measure
-   * stands untouched. */
-  function railLift() {
-    try {
-      const rail = document.querySelector(".le-rail");
-      if (!rail) return 0;
-      const rect = rail.getBoundingClientRect();
-      const atBottom = Math.abs(rect.bottom - window.innerHeight) <= 2;
-      return atBottom && rect.height > 0 ? Math.ceil(rect.height) + 8 : 0;
-    } catch { return 0; }
-  }
-
-  function liftLaunchers() {
-    const lift = railLift();
-    const dock = document.querySelector(".spark-launcher-dock");
-    if (dock) dock.style.bottom = lift > 0 ? `${lift}px` : "";
-  }
-
-  function renderLauncher() {
-    if (document.querySelector(".spark-launcher-dock")) return;
+   * The floating Tour/Ask dock is retired: on his phone the
+   * pills still lay across the page's own words, and a door
+   * that crowds the page is the wrong door. The Spark
+   * himself is the road now. A keeper's tap on their Spark
+   * (the presence's own button) opens the Ask chat in its
+   * grand stand, with the Tour standing inside it. The tap
+   * is caught on the way down (capture), before the
+   * presence's own menu answers it — for a keeper, the chat
+   * is the tap's meaning. A visitor with no Spark keeps the
+   * presence's roads untouched, and while the presence's
+   * own panel stands open its tap still closes it. */
+  document.addEventListener("click", (e) => {
+    if (passPresenceClick) return;
+    if (!e.target || typeof e.target.closest !== "function") return;
+    const btn = e.target.closest(".spark-presence-button");
+    if (!btn) return;
     if (!readRecord()) return;
-    const dock = document.createElement("div");
-    dock.className = "spark-launcher-dock";
-    dock.setAttribute("role", "group");
-    dock.setAttribute("aria-label", "Your Spark's doors");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "spark-tour-launcher";
-    btn.textContent = "✦ Tour";
-    btn.setAttribute("aria-label", "A guided tour of this room, led by your Spark");
-    btn.addEventListener("click", () => {
-      dismissOffer();
-      if (pageKey() === "index.html") startQuickTour();
-      else startPageTour();
-    });
-    dock.appendChild(btn);
-    const askBtn = document.createElement("button");
-    askBtn.type = "button";
-    askBtn.className = "spark-ask-launcher";
-    askBtn.textContent = "✦ Ask";
-    askBtn.setAttribute("aria-label", "Ask your Spark about your own world");
-    askBtn.addEventListener("click", () => {
-      dismissOffer();
-      startAsk();
-    });
-    dock.appendChild(askBtn);
-    document.body.appendChild(dock);
-    document.body.classList.add("spark-launchers-on");
-    liftLaunchers();
-    window.addEventListener("resize", liftLaunchers);
-  }
+    if (document.querySelector(".spark-roam")) return;
+    const bubble = document.querySelector(".spark-presence-bubble");
+    if (bubble && !bubble.hidden) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dismissOffer();
+    startAsk();
+  }, true);
 
   /* No Spark yet: every road in this module leads back to
    * the meeting — adoption first, always. If the meeting is
@@ -3121,7 +3131,6 @@
       if (record) {
         window.clearInterval(timer);
         dismissOffer();
-        renderLauncher();
         window.setTimeout(() => offerIntroTour(record), 1200);
         return;
       }
@@ -3146,7 +3155,6 @@
       watchForAdoption();
       return;
     }
-    renderLauncher();
     if (pageKey() === "index.html") {
       /* A keeper on the first page who has not yet walked the
        * introductory is offered it — once — by their own Spark. */

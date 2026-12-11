@@ -460,6 +460,16 @@ body.spark-launchers-on .spark-walker {
 .spark-roam.is-ask .spark-roam-choice.is-go {
   font-weight: 700;
 }
+/* The grand stand (Dec 11, 2026): tapped, the Spark comes up
+ * to the screen bigger with its chat box — the figure stands
+ * larger and the speech widens to a real conversation's
+ * measure, on desktop and phone alike. */
+.spark-roam.is-grand .spark-roam-art svg {
+  width: 128px;
+}
+.spark-roam.is-grand .spark-roam-speech {
+  max-width: min(440px, calc(100vw - 20px));
+}
 .spark-ask-bar {
   display: flex;
   gap: 8px;

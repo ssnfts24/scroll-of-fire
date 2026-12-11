@@ -190,7 +190,7 @@
         try {
           if (!window.SparkCompanion) await loadScript(scriptBase + "spark-companion.js?v=20261126-8");
           if (!window.SparkBirth) await loadScript(scriptBase + "spark-birth.js?v=20261207-1");
-          if (!window.SparkSeatStandard) await loadScript(scriptBase + "spark-seat-standard.js?v=20261207-1");
+          if (!window.SparkSeatStandard) await loadScript(scriptBase + "spark-seat-standard.js?v=20261211-1");
           if (!window.SparkGreetingCore) await loadScript(scriptBase + "oracle/spark-greeting-core.js?v=20261207-1");
           return !!(window.SparkSeatStandard && window.SparkBirth && window.SparkGreetingCore && window.SparkCompanion);
         } catch (e) { return false; }

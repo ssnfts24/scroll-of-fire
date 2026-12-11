@@ -7,7 +7,7 @@
  *   1. ensures the shared living layer stylesheet (living-ui.css) is
  *      referenced exactly once — the nav's styles live there;
  *   2. inserts the one travel bar (Home · Sphere · Companions ·
- *      13 Moons · Library · Witness World · Shop · Witness,
+ *      13 Moons · Library · Shop · Witness,
  *      current room marked, plus the external Support door last) immediately after the page's skip
  *      link, or right after <body> when the page has no skip link.
  *      Pages that already carry the nav get their emitted block
@@ -67,7 +67,15 @@ const EXCLUDED = new Set([
   // page — tests/living-nav.test.js has always expected it
   // excluded; the stamper now agrees (one-PR redesign,
   // Nov 24, 2026; apply-site-mobile.mjs carries the twin fix).
-  "account.html"
+  "account.html",
+  // No-nav utility pages the suite has always held nav-free
+  // (Dec 11, 2026: the menu restamp added the bar to these
+  // four before the mismatch was named — the stamper now
+  // agrees with the suite, as it learned to for account.html).
+  "aiyana-dashboard.html",
+  "birthday.html",
+  "hadley/index.html",
+  "assets/data/downloads-archive.html"
 ]);
 
 /* The main rooms, in travel order (Aaron's one-travel-bar direction,
@@ -85,7 +93,6 @@ const AREAS = [
   /* The Library room is Downloads: the shelf of files a visitor can
    * take with them. */
   { id: "library", label: "Library", target: "downloads.html" },
-  { id: "witness-world", label: "Witness World", target: "witness-world.html" },
   { id: "shop", label: "Shop", target: "shop.html" },
   /* Witness's own page (Aaron's grant, Nov 18, 2026): the last room,
    * standing just before the Support door. */
@@ -96,6 +103,15 @@ const AREAS = [
  * Not an area — it is never the current page and never resolves to a
  * local file. Aaron's Cash App, decided Nov 17, 2026. */
 const SUPPORT = { label: "Support", href: "https://cash.app/$AaronLaird7" };
+
+const ACCOUNT = { label: "Your Account", target: "account.html" };
+const NAV_JS_TARGET = "assets/js/living-nav.js";
+const NAV_JS_VERSION = "20261211-1";
+/* House-Mark toggle: a gold hearth-wheel — outer ring, four spokes,
+ * heart-flame at the centre — drawn in gold line-work, never the
+ * stock hamburger rows (Aaron, Dec 11, 2026). */
+const TOGGLE_MARK = '<svg class="living-nav-toggle-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="#f3c97a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="3.4"/><path d="M16 3v6.5M16 22.5V29M3 16h6.5M22.5 16H29"/><path d="M16 19.2c-1.9-2.1-1.9-4.4 0-6.5 1.9 2.1 1.9 4.4 0 6.5Z"/></svg>';
+const TOGGLE_BUTTON = `<button type="button" class="living-nav-toggle" data-living-nav-toggle aria-expanded="false" aria-label="Open the menu">${TOGGLE_MARK}</button>`;
 
 const LAYER_CSS_TARGET = "assets/css/living-ui.css";
 
@@ -148,7 +164,6 @@ function currentAreaFor(rel) {
   if (rel === "companions.html") return "companions";
   if (rel === "moons.html") return "moons";
   if (rel === "downloads.html") return "library";
-  if (rel === "witness-world.html") return "witness-world";
   if (rel === "shop.html") return "shop";
   if (rel === "witness.html") return "witness";
   return null;
@@ -156,6 +171,7 @@ function currentAreaFor(rel) {
 
 function buildNav(baseDir, currentArea) {
   const home = relativeHref(baseDir, "index.html");
+  const account = relativeHref(baseDir, ACCOUNT.target);
   const items = AREAS.map((area) => {
     const href = relativeHref(baseDir, area.target);
     const current =
@@ -169,13 +185,25 @@ function buildNav(baseDir, currentArea) {
     `  <div class="living-nav travel-bar" data-living-nav data-travel-bar>`,
     `    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">`,
     `      <a class="living-nav-brand" href="${home}"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>`,
-    `      <ul class="living-nav-links">`,
+    `      <a class="living-nav-account" href="${account}">${ACCOUNT.label}</a>`,
+    `      ${TOGGLE_BUTTON}`,
+    `      <ul class="living-nav-links" data-living-nav-links>`,
     items,
     support,
     `      </ul>`,
     `    </nav>`,
     `  </div>`
   ].join("\n");
+}
+
+function ensureNavScript(html, baseDir) {
+  if (/assets\/js\/living-nav\.js/.test(html)) return { html, added: false };
+  const src = relativeHref(baseDir, NAV_JS_TARGET) + `?v=${NAV_JS_VERSION}`;
+  const tag = `<script defer src="${src}"></script>`;
+  if (/<\/body>/i.test(html)) {
+    return { html: html.replace(/<\/body>/i, () => `  ${tag}\n</body>`), added: true };
+  }
+  return { html: html + "\n" + tag + "\n", added: true };
 }
 
 /* Pages whose nav is emitted by their own generator (see header). */
@@ -262,6 +290,11 @@ for (const full of [...walk(docsDir)].sort()) {
       html = next;
       changes.push("nav refreshed");
     }
+    const scripted = ensureNavScript(html, baseDir);
+    if (scripted.added) {
+      html = scripted.html;
+      changes.push("nav-script");
+    }
     if (changes.length && !dryRun) fs.writeFileSync(full, html);
     report.push({
       rel,
@@ -300,6 +333,12 @@ for (const full of [...walk(docsDir)].sort()) {
     html = html.replace(/<body\b[^>]*>/i, (bodyTag) => bodyTag + "\n" + nav);
   }
   changes.push("nav");
+
+  const scriptedNew = ensureNavScript(html, baseDir);
+  if (scriptedNew.added) {
+    html = scriptedNew.html;
+    changes.push("nav-script");
+  }
 
   if (!dryRun) fs.writeFileSync(full, html);
   report.push({

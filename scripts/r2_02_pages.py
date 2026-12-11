@@ -87,7 +87,7 @@ def living_nav(base):
     # page. The Scripture reader is a deep shelf, not a main room, so no
     # room is marked current here. Emitted by the generator so the
     # deterministic build keeps it; never hand-edit the generated pages.
-    return f"""<div class="living-nav travel-bar" data-living-nav data-travel-bar><nav class="living-nav-inner" aria-label="Travel bar — main rooms"><a class="living-nav-brand" href="{base}../index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a><ul class="living-nav-links"><li><a href="{base}../index.html">Home</a></li><li><a href="{base}../living-time-sphere.html">Sphere</a></li><li><a href="{base}../companions.html">Companions</a></li><li><a href="{base}../moons.html">13 Moons</a></li><li><a href="{base}../downloads.html">Library</a></li><li><a href="{base}../witness-world.html">Witness World</a></li><li><a href="{base}../shop.html">Shop</a></li><li><a href="{base}../witness.html">Witness</a></li><li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li></ul></nav></div>
+    return f"""<div class="living-nav travel-bar" data-living-nav data-travel-bar><nav class="living-nav-inner" aria-label="Travel bar — main rooms"><a class="living-nav-brand" href="{base}../index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a><a class="living-nav-account" href="{base}../account.html">Your Account</a><button type="button" class="living-nav-toggle" data-living-nav-toggle aria-expanded="false" aria-label="Open the menu"><svg class="living-nav-toggle-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="#f3c97a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="3.4"/><path d="M16 3v6.5M16 22.5V29M3 16h6.5M22.5 16H29"/><path d="M16 19.2c-1.9-2.1-1.9-4.4 0-6.5 1.9 2.1 1.9 4.4 0 6.5Z"/></svg></button><ul class="living-nav-links" data-living-nav-links><li><a href="{base}../index.html">Home</a></li><li><a href="{base}../living-time-sphere.html">Sphere</a></li><li><a href="{base}../companions.html">Companions</a></li><li><a href="{base}../moons.html">13 Moons</a></li><li><a href="{base}../downloads.html">Library</a></li><li><a href="{base}../shop.html">Shop</a></li><li><a href="{base}../witness.html">Witness</a></li><li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li></ul></nav></div>
 """
 
 
@@ -102,6 +102,7 @@ def masthead(base):
 
 FOOT = """<footer class="sf-foot"><p>Hebrew: Westminster Leningrad Codex via the Open Scriptures Hebrew Bible. Lemma and morphology: OSHB, CC BY 4.0. Lexicon: Brown–Driver–Briggs (1906) as digitised by OSHB. English: World English Bible (public domain). Interpretive layers are drafts and are labelled. <a href="{b}about.html">Sources, licences and limits</a>.</p><p>Reading position and preferences are stored only in this browser (localStorage); nothing is sent anywhere.</p></footer>
 <script defer src="{b}../assets/js/living-ui.js?v=20261117-1"></script>
+<script defer src="{b}../assets/js/living-nav.js?v=20261211-1"></script>
 """
 
 

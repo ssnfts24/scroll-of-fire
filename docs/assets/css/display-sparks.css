@@ -36,6 +36,22 @@
    stood, at the orb's size, and the composed greeting
    opens the seat above the room line. */
 .ds-orb.ds-face svg { width: 38px; height: 38px; }
+/* Liveliness at the seats (Aaron, Dec 11, 2026): the flying
+ * Spark's life is the standard everywhere a Spark shows.
+ * A seat's figure breathes — a slow rise and settle in its
+ * own light — never a still picture in a card. Reduced
+ * motion rests it, as everywhere in the house. */
+.ds-orb svg {
+  animation: ds-breathe 3.6s ease-in-out infinite;
+  transform-origin: 50% 62%;
+}
+@keyframes ds-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2px) scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-orb svg { animation: none; }
+}
 .ds-greeting-box { font-size: 0.92rem; }
 .ds-greeting { margin: 0.45rem 0 0; }
 .ds-line { margin: 0.25rem 0; }

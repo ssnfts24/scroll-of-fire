@@ -2,7 +2,7 @@
  * Living nav + homepage activity (part 2 of the living site update).
  *
  * The one travel bar: every content page carries one slim travel bar
- * (Home · Sphere · Companions · 13 Moons · Library · Witness World · Shop · Witness) with
+ * (Home · Sphere · Companions · 13 Moons · Library · Shop · Witness) with
  * the current room marked, plus one external Support door last
  * (Aaron's Cash App, decided Nov 17, 2026 — never a local target,
  * never the current area), and Home resolves to the site homepage
@@ -85,7 +85,6 @@ const AREAS = [
   { id: "companions", label: "Companions", target: "companions.html" },
   { id: "moons", label: "13 Moons", target: "moons.html" },
   { id: "library", label: "Library", target: "downloads.html" },
-  { id: "witness-world", label: "Witness World", target: "witness-world.html" },
   { id: "shop", label: "Shop", target: "shop.html" },
   { id: "witness", label: "Witness", target: "witness.html" }
 ];
@@ -151,7 +150,8 @@ function navAnchors(block) {
       isCurrentClass: /\bclass="[^"]*\bis-current\b/.test(attrs),
       target: (attrs.match(/\btarget="([^"]*)"/) || [])[1] || null,
       rel: (attrs.match(/\brel="([^"]*)"/) || [])[1] || "",
-      supportClass: /\bclass="[^"]*\bliving-nav-support\b/.test(attrs)
+      supportClass: /\bclass="[^"]*\bliving-nav-support\b/.test(attrs),
+      accountClass: /\bclass="[^"]*\bliving-nav-account\b/.test(attrs)
     });
   }
   return anchors;
@@ -162,7 +162,6 @@ function areaOf(rel) {
   if (rel === "companions.html") return "companions";
   if (rel === "moons.html") return "moons";
   if (rel === "downloads.html") return "library";
-  if (rel === "witness-world.html") return "witness-world";
   if (rel === "shop.html") return "shop";
   if (rel === "witness.html") return "witness";
   return null;
@@ -176,16 +175,19 @@ test("the census is the whole site, not a sample", () => {
 test("every content page carries exactly one unified living nav", () => {
   for (const rel of contentPages) {
     const html = read(`docs/${rel}`);
-    assert.equal((html.match(/data-living-nav/g) || []).length, 1, `${rel}: nav count`);
+    assert.equal((html.match(/data-living-nav(?=[\s>])/g) || []).length, 1, `${rel}: nav count (bar marker only; toggle/list markers share the prefix)`);
     assert.equal((html.match(/data-travel-bar/g) || []).length, 1, `${rel}: travel bar count`);
     const block = navBlock(html);
     assert.ok(block, `${rel}: nav block present`);
     const anchors = navAnchors(block);
-    assert.equal(anchors.length, AREAS.length + 2, `${rel}: brand + ${AREAS.length} area links + Support`);
+    assert.equal(anchors.length, AREAS.length + 3, `${rel}: brand + account + ${AREAS.length} area links + Support`);
     assert.equal(anchors[0].text, "Codex of Reality", `${rel}: brand label`);
     assert.equal(resolveHref(rel, html, anchors[0].href), "index.html", `${rel}: brand goes home`);
+    assert.equal(anchors[1].text, "Your Account", `${rel}: account link label`);
+    assert.ok(anchors[1].accountClass, `${rel}: account link carries its class`);
+    assert.equal(resolveHref(rel, html, anchors[1].href), "account.html", `${rel}: account link resolves to account.html`);
     AREAS.forEach((area, i) => {
-      const anchor = anchors[i + 1];
+      const anchor = anchors[i + 2];
       assert.equal(anchor.text, area.label, `${rel}: link ${i + 1} label`);
       assert.equal(
         resolveHref(rel, html, anchor.href),
@@ -193,7 +195,7 @@ test("every content page carries exactly one unified living nav", () => {
         `${rel}: ${area.label} link target`
       );
     });
-    const support = anchors[AREAS.length + 1];
+    const support = anchors[AREAS.length + 2];
     assert.equal(support.text, SUPPORT.label, `${rel}: Support door is last`);
     assert.equal(support.href, SUPPORT.href, `${rel}: Support door target`);
     assert.equal(support.target, "_blank", `${rel}: Support door opens externally`);
@@ -216,11 +218,21 @@ test("the Support door and the travel rooms are emitted by all three nav emissio
     "scripts/build-scroll-library.mjs",
     "scripts/r2_02_pages.py"
   ]) {
-    assert.ok(read(source).includes(SUPPORT.href), `${source} emits the Support door`);
-    assert.ok(read(source).includes("data-travel-bar"), `${source} emits the travel bar`);
-    assert.ok(read(source).includes("Witness World"), `${source} emits the Witness World room`);
-    assert.ok(read(source).includes("witness-world.html"), `${source} links the Witness World room`);
-    assert.ok(read(source).includes("13 Moons"), `${source} emits the 13 Moons room`);
+    const src = read(source);
+    assert.ok(src.includes(SUPPORT.href), `${source} emits the Support door`);
+    assert.ok(src.includes("data-travel-bar"), `${source} emits the travel bar`);
+    assert.ok(src.includes("living-nav-account"), `${source} emits the account link`);
+    assert.ok(src.includes("Your Account"), `${source} emits the account label`);
+    assert.ok(src.includes("account.html"), `${source} links the account page`);
+    assert.ok(src.includes("living-nav-toggle"), `${source} emits the toggle`);
+    assert.ok(src.includes("data-living-nav-links"), `${source} emits the collapsible list marker`);
+    assert.ok(src.includes("living-nav.js"), `${source} emits the living-nav script`);
+    // Scoped to the nav emission: Witness World is off the top menu
+    // (Aaron, Dec 11, 2026); other mentions elsewhere do not count.
+    assert.ok(!src.includes('label: "Witness World"'), `${source} does not list Witness World as a nav area`);
+    assert.ok(!src.includes('>Witness World<'), `${source} nav emission does not carry a Witness World link`);
+    assert.ok(!src.includes('"Witness World"'), `${source} does not emit Witness World as a nav item`);
+    assert.ok(src.includes("13 Moons"), `${source} emits the 13 Moons room`);
     assert.ok(read(source).includes("moons.html"), `${source} links the 13 Moons room`);
   }
   const css = read("docs/assets/css/living-ui.css");
@@ -262,6 +274,35 @@ test("the current area is marked exactly where the page belongs", () => {
       assert.ok(marked[0].isCurrentClass, `${rel}: current link carries .is-current`);
     }
   }
+});
+
+test("the toggle, the collapsible list and the always-visible account link stand on every content page", () => {
+  for (const rel of contentPages) {
+    const html = read(`docs/${rel}`);
+    const block = navBlock(html);
+    assert.ok(block, `${rel}: nav block present`);
+    assert.match(block, /<button[^>]*class="living-nav-toggle"[^>]*data-living-nav-toggle[^>]*aria-expanded="false"[^>]*aria-label="Open the menu"/, `${rel}: toggle button with aria-expanded=false`);
+    assert.ok(block.includes("living-nav-toggle-mark"), `${rel}: toggle carries the House-Mark svg`);
+    assert.match(block, /<ul class="living-nav-links" data-living-nav-links>/, `${rel}: list carries data-living-nav-links`);
+    assert.ok(!block.includes("Witness World"), `${rel}: Witness World is off the top menu`);
+    const ulStart = block.indexOf("<ul");
+    const accountAt = block.indexOf("living-nav-account");
+    assert.ok(accountAt !== -1 && accountAt < ulStart, `${rel}: account link stands outside the collapsible list`);
+    const anchors = navAnchors(block);
+    const account = anchors.find((a) => a.accountClass);
+    assert.ok(account, `${rel}: account anchor present`);
+    assert.equal(resolveHref(rel, html, account.href), "account.html", `${rel}: account resolves to account.html`);
+    assert.equal((html.match(/living-nav\.js/g) || []).length, 1, `${rel}: living-nav.js exactly once`);
+  }
+  const js = read("docs/assets/js/living-nav.js");
+  assert.match(js, /is-collapsible/, "living-nav.js arms the collapsible state");
+  assert.match(js, /is-open/, "living-nav.js toggles the open state");
+  assert.match(js, /aria-expanded/, "living-nav.js updates aria-expanded");
+  const css = read("docs/assets/css/living-ui.css");
+  assert.match(css, /\.living-nav\.is-collapsible \.living-nav-links\s*\{[^}]*display:\s*none/, "collapsed list hides only when JS-armed");
+  assert.match(css, /\.living-nav\.is-collapsible\.is-open \.living-nav-links\s*\{[^}]*display:\s*flex/, "open list shows as flex");
+  assert.match(css, /\.living-nav-account\s*\{/, "account link is styled");
+  assert.match(css, /\.living-nav-toggle\s*\{/, "toggle is styled");
 });
 
 test("every content page loads the living layer stylesheet exactly once", () => {

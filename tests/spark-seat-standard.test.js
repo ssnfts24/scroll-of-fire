@@ -45,9 +45,9 @@ const Hearth = (() => {
  * written. */
 const EXPECTED = {
   shop:    { name: "Pyven",  kindName: "Fire",   temperament: "bold",   epithet: "the Low-Lantern Listener", glowShape: "rays",    valueKey: "bright" },
-  library: { name: "Selan",  kindName: "Water",  temperament: "gentle", epithet: "the Long-Echo Witness",    glowShape: "rays",    valueKey: "deep" },
-  game:    { name: "Vem",    kindName: "Shadow", temperament: "quiet",  epithet: "the First-Rain Mender",    glowShape: "rays",    valueKey: "mid" },
-  lost:    { name: "Zeanel", kindName: "Air",    temperament: "curious", epithet: "the Star Witness",        glowShape: "shimmer", valueKey: "deep" },
+  library: { name: "Selan",  kindName: "Water",  temperament: "gentle", epithet: "the Long-Echo Witness",    glowShape: "pool",    valueKey: "deep" },
+  game:    { name: "Vem",    kindName: "Shadow", temperament: "quiet",  epithet: "the First-Rain Mender",    glowShape: "shimmer", valueKey: "mid" },
+  lost:    { name: "Zeanel", kindName: "Air",    temperament: "curious", epithet: "the Star Witness",        glowShape: "halo",    valueKey: "deep" },
   moon:    { name: "Rolior", kindName: "Earth",  temperament: "steady", epithet: "the Ember Listener",       glowShape: "pool",    valueKey: "bright" },
   rest:    { name: "Eliri",  kindName: "Light",  temperament: "bright", epithet: "the Ember Kindler",        glowShape: "rays",    valueKey: "mid", stance: "upright" }
 };

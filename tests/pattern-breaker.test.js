@@ -125,7 +125,7 @@ test("the page carries the living layer once, the calendar, and the puzzle", () 
   const html = read("docs/pattern-breaker.html");
   assert.equal((html.match(/assets\/js\/living-ui\.js/g) || []).length, 1, "living-ui.js exactly once");
   assert.equal((html.match(/assets\/css\/living-ui\.css/g) || []).length, 1, "living-ui.css exactly once");
-  assert.equal((html.match(/data-living-nav/g) || []).length, 1, "one travel bar");
+  assert.equal((html.match(/data-living-nav(?=[\s>])/g) || []).length, 1, "one travel bar");
   assert.ok(html.includes("assets/css/codex.css"), "the one token sheet");
   assert.ok(html.includes("assets/css/pattern-breaker.css"), "the puzzle's own sheet");
   assert.ok(html.includes("assets/js/pattern-breaker.js"), "the puzzle's script");

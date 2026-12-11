@@ -314,6 +314,31 @@
             fig.setAttribute("role", "img");
             fig.setAttribute("aria-label", `${view.name}, a ${view.kindName} Spark`);
             box.appendChild(fig);
+            /* Aaron, Dec 11, 2026: the keeper's Spark has
+             * evolved past the flat disc this card used to
+             * show. Where the device can grow his 3D body, it
+             * stands here in the drawing's place — the same
+             * mount the flying Spark wears. The body rides in
+             * lazily, only when a Spark stands here to wear
+             * it, so the page's first load grows by nothing.
+             * Where it cannot be grown, the drawing stands,
+             * honestly, as it always did. */
+            const growBody = () => {
+              if (!(root.Spark3D && typeof root.Spark3D.mount === "function")) return;
+              try {
+                const ctrl3d = root.Spark3D.mount(fig, spark.companion, { stage: 0, px: 132 });
+                if (ctrl3d) fig.classList.add("has-3d");
+              } catch (e) { /* the drawing stands */ }
+            };
+            if (root.Spark3D) growBody();
+            else {
+              try {
+                const s3d = doc.createElement("script");
+                s3d.src = "assets/js/spark-3d.js?v=20261119-1";
+                s3d.onload = growBody;
+                doc.head.appendChild(s3d);
+              } catch (e) { /* the drawing stands */ }
+            }
           } catch (e) { /* no figure rather than a broken one */ }
         }
         let shownName = view.name;

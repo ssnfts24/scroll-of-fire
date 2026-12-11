@@ -42,7 +42,7 @@ test("the account home stands inside the signed-in block, before the settings", 
     "acct-home-spark-body", "acct-home-wallet-body", "acct-home-carries-body"]) {
     assert.ok(signedIn.includes(`id="${id}"`), `the room stands: ${id}`);
   }
-  assert.ok(page.includes("spark-account-home.js?v=20261203-1"),
+  assert.ok(page.includes("spark-account-home.js?v=20261211-1"),
     "the home's painter is loaded");
   assert.ok(page.includes("account-home.css?v=20261203-1"),
     "the home's dress is loaded");

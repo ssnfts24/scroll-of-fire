@@ -3864,9 +3864,9 @@
     const base = scriptBase();
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = base.replace(/js\/$/, "css/") + "spark-intro.css?v=20261126-7";
+    css.href = base.replace(/js\/$/, "css/") + "spark-intro.css?v=20261211-1";
     document.head.appendChild(css);
-    loadScript(base + "spark-intro.js?v=20261202-walk")
+    loadScript(base + "spark-intro.js?v=20261211-1")
       .catch(() => { /* the tour rests */ });
   }
 

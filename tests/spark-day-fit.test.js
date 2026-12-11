@@ -218,15 +218,14 @@ test("the living layer stands the doorstep clear of the rail and of the Spark's 
   assert.match(js, /chip\.style\.maxWidth/, "the invitation narrows to the seat's clear side");
 });
 
-test("the Tour and Ask dock rises clear of the first page's rail, by its own measure", () => {
+test("the dock is retired: no rail measure is kept for doors that no longer stand (Aaron, Dec 11, 2026)", () => {
   const js = read("docs/assets/js/spark-intro.js");
-  assert.match(js, /function railLift\(\)/);
-  assert.match(js, /function liftLaunchers\(\)/);
-  /* the doors stand in one dock now (Aaron, Nov 28, 2026);
-   * the dock itself rises by the rail's measure */
-  assert.match(js, /spark-launcher-dock/);
-  assert.match(js, /dock\.style\.bottom = lift > 0/);
-  assert.match(js, /addEventListener\("resize", liftLaunchers\)/);
+  /* The Nov 28 dock rose by the rail's measure; Aaron's
+   * Dec 11, 2026 word retired the dock whole — the Spark
+   * himself is the road, and no rail measure remains. */
+  assert.ok(!/function railLift\(\)/.test(js), "the rail measure is gone with the dock");
+  assert.ok(!/function liftLaunchers\(\)/.test(js), "nothing lifts doors that no longer stand");
+  assert.ok(!/spark-launcher-dock/.test(js), "no dock is built on any page");
 });
 
 test("while the Sphere's demonstration owns the stage, the Spark's buttons rest", () => {

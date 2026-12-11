@@ -236,7 +236,7 @@ const shelfIndex = shelves.map(shelf => {
 function livingNav(area) {
   const link = (href, label, key) =>
     `<a${key === area ? ' class="is-current" aria-current="page"' : ""} href="${href}">${label}</a>`;
-  return `<div class="living-nav travel-bar" data-living-nav data-travel-bar><nav class="living-nav-inner" aria-label="Travel bar — main rooms"><a class="living-nav-brand" href="../index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a><ul class="living-nav-links"><li>${link("../index.html", "Home", "home")}</li><li>${link("../living-time-sphere.html", "Sphere", "sphere")}</li><li>${link("../companions.html", "Companions", "companions")}</li><li>${link("../moons.html", "13 Moons", "moons")}</li><li>${link("../downloads.html", "Library", "library")}</li><li>${link("../witness-world.html", "Witness World", "witness-world")}</li><li>${link("../shop.html", "Shop", "shop")}</li><li>${link("../witness.html", "Witness", "witness")}</li><li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li></ul></nav></div>`;
+  return `<div class="living-nav travel-bar" data-living-nav data-travel-bar><nav class="living-nav-inner" aria-label="Travel bar — main rooms"><a class="living-nav-brand" href="../index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a><a class="living-nav-account" href="../account.html">Your Account</a><button type="button" class="living-nav-toggle" data-living-nav-toggle aria-expanded="false" aria-label="Open the menu"><svg class="living-nav-toggle-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="#f3c97a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="3.4"/><path d="M16 3v6.5M16 22.5V29M3 16h6.5M22.5 16H29"/><path d="M16 19.2c-1.9-2.1-1.9-4.4 0-6.5 1.9 2.1 1.9 4.4 0 6.5Z"/></svg></button><ul class="living-nav-links" data-living-nav-links><li>${link("../index.html", "Home", "home")}</li><li>${link("../living-time-sphere.html", "Sphere", "sphere")}</li><li>${link("../companions.html", "Companions", "companions")}</li><li>${link("../moons.html", "13 Moons", "moons")}</li><li>${link("../downloads.html", "Library", "library")}</li><li>${link("../shop.html", "Shop", "shop")}</li><li>${link("../witness.html", "Witness", "witness")}</li><li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li></ul></nav></div>`;
 }
 
 const homepage = `<!doctype html>
@@ -384,6 +384,7 @@ ${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Scroll of
   </main>
   <footer class="library-footer"><a class="wordmark" href="./"><span class="wordmark-mark" aria-hidden="true">✦</span><span><strong>SCROLL OF FIRE</strong><small>UNSEALED LIBRARY</small></span></a><p>Original words · Clear provenance · Whole archive</p><a href="archive/Full_Scroll_Unsealed.txt">Read the preserved source ↗</a></footer>
   <script defer src="../assets/js/living-ui.js?v=20261117-1"></script>
+  <script defer src="../assets/js/living-nav.js?v=20261211-1"></script>
   <!-- Living Look: runs last, after the canonical calendar and the
        reader's own library.js have had their say. -->
   <script defer src="assets/living-look-library.js"></script>
@@ -466,6 +467,7 @@ ${breadcrumbLd([["Codex of Reality", "https://codexofreality.org/"], ["Unsealed 
   <footer class="reader-footer"><p>Words are presented as preserved. Contextual grouping does not independently verify historical or scientific claims.</p><a href="archive/edition.json">Edition ${escapeHtml(edition.editionVersion)} provenance ↗</a></footer>
   <script defer src="../assets/js/read-aloud.js"></script>
   <script defer src="../assets/js/living-ui.js?v=20261117-1"></script>
+  <script defer src="../assets/js/living-nav.js?v=20261211-1"></script>
 </body>
 </html>
 `;
@@ -528,6 +530,7 @@ ${body}
   </main>
   <footer class="reader-footer"><p>Search and references are generated from the frozen manuscript, edition ${escapeHtml(edition.editionVersion)}. Matches show where words appear; they do not verify claims.</p><a href="archive/edition.json">Edition provenance ↗</a></footer>
   <script defer src="../assets/js/living-ui.js?v=20261117-1"></script>
+  <script defer src="../assets/js/living-nav.js?v=20261211-1"></script>
 </body>
 </html>
 `;

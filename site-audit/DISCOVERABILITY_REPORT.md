@@ -316,7 +316,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `404.html` | — | — | no | no | 0 |
 | `ab.html` | 1 | 1 | no | yes | 3 |
 | `about-aaron.html` | 1 | 1 | yes | yes | 5 |
-| `account.html` | 1 | 1 | no | no | 5 |
+| `account.html` | 1 | 1 | no | no | 203 |
 | `aiyana-dashboard.html` | 1 | 1 | no | no | 1 |
 | `aiyanas-world.html` | 1 | 1 | no | yes | 6 |
 | `alignment-ledger.html` | 1 | 1 | yes | yes | 4 |
@@ -536,6 +536,6 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `theory/witness.html` | 2 | 2 | no | no | 13 |
 | `timeline.html` | 1 | 1 | no | yes | 4 |
 | `witness-method.html` | 1 | 1 | no | yes | 3 |
-| `witness-world.html` | 1 | 1 | no | no | 204 |
+| `witness-world.html` | 1 | 1 | no | no | 1 |
 | `witness.html` | 1 | 1 | no | yes | 205 |
 | `your-circle.html` | 1 | 1 | no | yes | 4 |

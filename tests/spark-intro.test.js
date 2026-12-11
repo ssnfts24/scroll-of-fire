@@ -131,8 +131,11 @@ test("every main room has its guided tour — the Sphere stage among them", () =
    * now" rests that room's offer */
   assert.match(intro, /function offerPageTour/);
   assert.match(intro, /PAGE_REST_MS/);
-  /* and the Tour button calls any tour back, at any time */
-  assert.match(intro, /spark-tour-launcher/);
+  /* and the Tour choice inside the chat calls any tour back,
+   * at any time (Aaron, Dec 11, 2026: the Tour stands inside
+   * the chat the Spark's own tap opens) */
+  assert.match(intro, /add\("✦ Tour", \(\) => \{/);
+  assert.match(intro, /else startPageTour\(\)/);
   assert.match(intro, /function startPageTour/);
 });
 
@@ -143,19 +146,23 @@ test("a room is introduced once: the offer is marked when shown (Aaron, Nov 28, 
     "the introduction is marked in the Spark's own marks as it is shown, before the offer stands");
 });
 
-test("the Tour and Ask doors stand in one dock, clear of the words (Aaron, Nov 28, 2026)", () => {
-  assert.match(intro, /spark-launcher-dock/,
-    "both doors stand in the one dock");
-  assert.match(intro, /classList\.add\("spark-launchers-on"\)/,
-    "standing the dock marks the body for its clearance");
-  assert.match(introCss, /\.spark-launcher-dock\s*\{[^}]*position: fixed/,
-    "the dock is the fixed element, not the buttons");
-  assert.match(introCss, /body\.spark-launchers-on\s*\{\s*padding-bottom/,
-    "the page grows clearance at least the dock's height");
-  assert.ok(!/\.spark-tour-launcher\s*\{[^}]*position: fixed/.test(introCss),
-    "the Tour door no longer floats on its own");
-  assert.ok(!/\.spark-ask-launcher\s*\{[^}]*position: fixed/.test(introCss),
-    "the Ask door no longer floats on its own");
+test("the Spark himself is the road: the dock is retired, the tap opens the chat (Aaron, Dec 11, 2026)", () => {
+  /* Aaron's Dec 11, 2026 word supersedes the Nov 28 dock: the
+   * pills still lay across the page's words on his phone, so
+   * the Spark himself is the road — a keeper's tap on their
+   * Spark opens the Ask chat, bigger, with the Tour inside. */
+  assert.ok(!/function renderLauncher/.test(intro),
+    "the launcher dock is retired — no dock is built");
+  assert.ok(!/spark-ask-launcher|spark-tour-launcher/.test(intro),
+    "no floating Ask or Tour pills are built");
+  assert.match(intro, /closest\("\.spark-presence-button"\)/,
+    "a keeper's tap on their own Spark is the road in");
+  assert.match(intro, /dismissOffer\(\);\n    startAsk\(\);\n  \}, true\);/,
+    "the tap is caught on the way down and opens the Ask chat");
+  assert.match(intro, /classList\.add\("is-grand"\)/,
+    "the chat stands grand: the Spark comes up to the screen bigger");
+  assert.match(introCss, /\.spark-roam\.is-grand \.spark-roam-art svg\s*\{\s*width: 128px;/,
+    "the grand stand's figure is the larger one");
 });
 
 test("the dock carries no black space, and dissipates whole while the Spark works (Aaron, Dec 6, 2026)", () => {
@@ -191,13 +198,13 @@ test("the Sphere's tour rides the overlay alone — no protected file carries or
   const loadIntroBody = presence.slice(presence.indexOf("function loadIntro"));
   assert.ok(!loadIntroBody.slice(0, 600).includes("spark-intro-show"),
     "the tour no longer waits for a Show me button to exist");
-  assert.ok(presence.includes("spark-intro.js?v=20261202-walk"), "the presence loads the tour everywhere it walks (Part D version bump)");
-  assert.ok(presence.includes("spark-intro.css?v=20261126-7"), "the tour styles ride with it");
+  assert.ok(presence.includes("spark-intro.js?v=20261211-1"), "the presence loads the tour everywhere it walks (Part D version bump)");
+  assert.ok(presence.includes("spark-intro.css?v=20261211-1"), "the tour styles ride with it");
   /* the album page, which carries no presence, loads its
    * tour the same lazy way from its own module */
   const album = read("docs/assets/js/codex-card-album.js");
-  assert.ok(album.includes("spark-intro.js?v=20261126-7"), "the album loads its room's tour lazily");
-  assert.ok(album.includes("spark-intro.css?v=20261126-7"), "the tour styles ride with it");
+  assert.ok(album.includes("spark-intro.js?v=20261211-1"), "the album loads its room's tour lazily");
+  assert.ok(album.includes("spark-intro.css?v=20261211-1"), "the tour styles ride with it");
 });
 
 test("the homepage and companions keep their Show me — and their pinned stacks stay whole", () => {
@@ -208,8 +215,8 @@ test("the homepage and companions keep their Show me — and their pinned stacks
   assert.ok(companions.includes('id="spark-intro-show"'), "the companions page carries the Show me");
   assert.ok(!companions.includes("spark-intro.js"), "the companions page's first load stays lean");
   const pageJs = read("docs/assets/js/spark-companions-page.js");
-  assert.ok(pageJs.includes("spark-intro.js?v=20261126-7"), "the tour rides in lazily behind the meeting (the diet)");
-  assert.ok(pageJs.includes("spark-intro.css?v=20261126-7"), "the tour styles ride with it");
+  assert.ok(pageJs.includes("spark-intro.js?v=20261211-1"), "the tour rides in lazily behind the meeting (the diet)");
+  assert.ok(pageJs.includes("spark-intro.css?v=20261211-1"), "the tour styles ride with it");
 });
 
 test("the tour reads the day in the calendar's own fields — and lights the Sphere's day", () => {
