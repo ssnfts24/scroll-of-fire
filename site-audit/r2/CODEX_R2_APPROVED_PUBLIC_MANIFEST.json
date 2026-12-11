@@ -5,31 +5,31 @@
   "approved": [
     {
       "path": "docs/13-moon-whitepaper.html",
-      "sha256": "d230015eab0aba64bbcf4bf78c7cd00f10ef04820c3ea1891ef3e33f41aecb6c",
+      "sha256": "c5e44843ef6dbd157811efcc409d5576ffbb00442b869c37b89f1168d8175cc7",
       "publicUrl": "https://codexofreality.org/13-moon-whitepaper.html",
       "status": "operational"
     },
     {
       "path": "docs/404.html",
-      "sha256": "28362399106bfd2fd73e94f076606cbd38c22a74ff6acc6d5b8285786e8463da",
+      "sha256": "abc9df921afaf36978b93ffb3ae72f12e42c3328ebbcf733dc78cb21320c4116",
       "publicUrl": "https://codexofreality.org/404.html",
       "status": "operational"
     },
     {
       "path": "docs/ab.html",
-      "sha256": "5d5198d0ef53841e384901e5a8a1e5bc36eb8ab18eb2b09503346fec54b9446b",
+      "sha256": "c6ce22833ddbd222bcf853040e55c9a30a124b5ccd8cb47b75a920c153e27e40",
       "publicUrl": "https://codexofreality.org/ab.html",
       "status": "operational"
     },
     {
       "path": "docs/about-aaron.html",
-      "sha256": "20bcaa0842ce894c6f9d436d4fbcabbaa0f3095b6757e06cffd9db55ca7d88e2",
+      "sha256": "b0f9842e2dbe69519605fa1fa78859d2970325a08b99f3db8862c3703af9fa44",
       "publicUrl": "https://codexofreality.org/about-aaron.html",
       "status": "operational"
     },
     {
       "path": "docs/account.html",
-      "sha256": "ad8b51c819fa0450060efb82402277011df330fa5cf600f7053e0236aac89794",
+      "sha256": "286afeeef8f3a9987781aa2a776322aa1db8215762cf01592ed532db05de3ca5",
       "publicUrl": "https://codexofreality.org/account.html",
       "status": "operational"
     },
@@ -41,19 +41,19 @@
     },
     {
       "path": "docs/aiyanas-world.html",
-      "sha256": "7b2b99342762e5c6223978e8d8ad623a99e3bdd76eb5cd87f625ef29b56bb577",
+      "sha256": "556763fdacb9c9857789d07afc499da1dff2028915a3b38db2b1b78dc66a313d",
       "publicUrl": "https://codexofreality.org/aiyanas-world.html",
       "status": "operational"
     },
     {
       "path": "docs/alignment-ledger.html",
-      "sha256": "055ec7171a1d240d2f024211d485798d2ad5d429ada9f3dd4b86799815feaff3",
+      "sha256": "a24bf33a4525fe7bc1ea2895c3914f3c9318d7cf88a192aca4f3ea9e3cb68693",
       "publicUrl": "https://codexofreality.org/alignment-ledger.html",
       "status": "operational"
     },
     {
       "path": "docs/app.html",
-      "sha256": "7db3542b5749935b46433fb351f9f8913900c4c1a99e886c681530bf303107b2",
+      "sha256": "1903c12f9d779dca617cd15accbd5ddb6123433ddcd87b13710e6e88c2181658",
       "publicUrl": "https://codexofreality.org/app.html",
       "status": "operational"
     },
@@ -161,7 +161,7 @@
     },
     {
       "path": "docs/assets/css/display-sparks.css",
-      "sha256": "808bc437edf12e3ca5bb5c1c1df2c27f39a6c87a64997b3de460ba8333dee611",
+      "sha256": "4328c4116dba5c33794f48fe37d6437343e380276bf6f519456cf907eec041d8",
       "publicUrl": "https://codexofreality.org/assets/css/display-sparks.css",
       "status": "operational"
     },
@@ -341,7 +341,7 @@
     },
     {
       "path": "docs/assets/css/living-ui.css",
-      "sha256": "2ca80201fc1ec523b51f726d7565b0427d689ea3d8badaef44534945c066bb18",
+      "sha256": "92472521cda8363cd7b43f88869c612685df767abcc1641f42e0e2374d3e0f68",
       "publicUrl": "https://codexofreality.org/assets/css/living-ui.css",
       "status": "operational"
     },
@@ -509,7 +509,7 @@
     },
     {
       "path": "docs/assets/css/spark-companion.css",
-      "sha256": "c9e76d49664ebf1f13f844c77036a7a565b1d6e515e79f3ebf55a32fea5aafa1",
+      "sha256": "d28571669718f6493530421d78974d7ca101b33de387ad62b2e99b3e91207943",
       "publicUrl": "https://codexofreality.org/assets/css/spark-companion.css",
       "status": "operational"
     },
@@ -533,7 +533,7 @@
     },
     {
       "path": "docs/assets/css/spark-intro.css",
-      "sha256": "f90e27aeaa89138afae4878bcd6c536785b098069e5bdd3fa05cb6c0cc3451c8",
+      "sha256": "f1ce39d2bfbf4fa90673f0f10c4def5c2c5e1e4ac27ea60bdc9abf3360cbfd42",
       "publicUrl": "https://codexofreality.org/assets/css/spark-intro.css",
       "status": "operational"
     },
@@ -935,7 +935,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "be4eaf6093f4b23e7af68a1a0f1268a1543b03f2a9cd31247722582307a05c7f",
+      "sha256": "932815adae199aed5a1447a12d459300ac3d135e120b830c3538906be3304d4e",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -3623,7 +3623,7 @@
     },
     {
       "path": "docs/assets/js/codex-card-album.js",
-      "sha256": "845fd47f97bfe2c86f67c8413976e79ef3fbd529267202cb4744fdeafa265c85",
+      "sha256": "f9ce87bdade237d10f05bc9a4a52ec592c05245308f33b424395e942d972e8c3",
       "publicUrl": "https://codexofreality.org/assets/js/codex-card-album.js",
       "status": "operational"
     },
@@ -3713,7 +3713,7 @@
     },
     {
       "path": "docs/assets/js/display-sparks.js",
-      "sha256": "82149b81398861219f07554300a10a1564610daf98d8435dd00ab90317715b2e",
+      "sha256": "720a61d54b8cd98726a06e5ff968136dc988ce459bf94e4ed9cfa48a7f2e22dc",
       "publicUrl": "https://codexofreality.org/assets/js/display-sparks.js",
       "status": "operational"
     },
@@ -4117,6 +4117,12 @@
       "path": "docs/assets/js/living-moon-theme.js",
       "sha256": "6efc355df56faa8f6e03a04fd44bd13a22febe47d8e7b158105526b9b6a5f110",
       "publicUrl": "https://codexofreality.org/assets/js/living-moon-theme.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/living-nav.js",
+      "sha256": "48e1d08d34ad66da28f82f6de3d613736f47919f82b9dc780977ca86239020c7",
+      "publicUrl": "https://codexofreality.org/assets/js/living-nav.js",
       "status": "operational"
     },
     {
@@ -4583,7 +4589,7 @@
     },
     {
       "path": "docs/assets/js/spark-account-home.js",
-      "sha256": "1bf77c4441e71df40679dbc9a51c7075e4d3932d9adfd3db87fc78192ffb9877",
+      "sha256": "0d4396b443e25c45c98284428af1847ebe309258951b184f839014a76721ea6f",
       "publicUrl": "https://codexofreality.org/assets/js/spark-account-home.js",
       "status": "operational"
     },
@@ -4685,7 +4691,7 @@
     },
     {
       "path": "docs/assets/js/spark-companions-page.js",
-      "sha256": "c66bf4cd7bbd595b5f1090cd81921cdf1450c856ebc8ddc9ace5d1c2ed67d2f1",
+      "sha256": "37040af07b96f59140588caad30075249b79d5dec2637287c9f60ba351a4b89e",
       "publicUrl": "https://codexofreality.org/assets/js/spark-companions-page.js",
       "status": "operational"
     },
@@ -4727,7 +4733,7 @@
     },
     {
       "path": "docs/assets/js/spark-intro.js",
-      "sha256": "348c0a2c0e1842c6bad0ec6870117aa1b459ea5df46bd931e7746f8fcf44bc5a",
+      "sha256": "08a8aeebde5483caa4b61cc16df4a4b993b3823bf6186d5f13eda8eddb19963f",
       "publicUrl": "https://codexofreality.org/assets/js/spark-intro.js",
       "status": "operational"
     },
@@ -4781,7 +4787,7 @@
     },
     {
       "path": "docs/assets/js/spark-presence.js",
-      "sha256": "cde90088a6fbdf3111408a7438ad39a2643d2800207ca71cb57dc7099c4d73c3",
+      "sha256": "54ff3db5ca339b3c5911eb17ebb39091335e1184ae05d70270729d52ecd535fb",
       "publicUrl": "https://codexofreality.org/assets/js/spark-presence.js",
       "status": "operational"
     },
@@ -4799,7 +4805,7 @@
     },
     {
       "path": "docs/assets/js/spark-seat-standard.js",
-      "sha256": "aad4197f7f4c394ea46bfce70799a61a4aa6532931860acffe513c98760383a2",
+      "sha256": "a0306366604c08c8152e42d520daaea15b2281a4f9aecf1fa2396bc7b21ed684",
       "publicUrl": "https://codexofreality.org/assets/js/spark-seat-standard.js",
       "status": "operational"
     },
@@ -6731,55 +6737,55 @@
     },
     {
       "path": "docs/card-album.html",
-      "sha256": "11496209d5fdb47bcdd78d2e827810e068f17889c484776ab999cc0957f1afe6",
+      "sha256": "391deb03bfae6da4b919afd2f5e5fd4abe2f672bb90631344fd76217a09c264b",
       "publicUrl": "https://codexofreality.org/card-album.html",
       "status": "operational"
     },
     {
       "path": "docs/circle.html",
-      "sha256": "2d6922f7131a601c75dde350881e0317eba9ad54d342be6bfdb02f0262c5307e",
+      "sha256": "ccbe99442d3cb673e6c792132f5841db1346dee3b8413b8359056f5afe275146",
       "publicUrl": "https://codexofreality.org/circle.html",
       "status": "operational"
     },
     {
       "path": "docs/claims-atlas.html",
-      "sha256": "b389aedb9c780ea53968b426b8d56a768eb00c3016a76fc4976420402e4bb3aa",
+      "sha256": "01f51728d09c1201c9c4d7e9864a3c2989372cdba52783edfa9f564fd83f4cb8",
       "publicUrl": "https://codexofreality.org/claims-atlas.html",
       "status": "operational"
     },
     {
       "path": "docs/codex-atlas.html",
-      "sha256": "dd20d3bfb6059dd309aee191fd838dba86937f556001b7293d54a383edcef39e",
+      "sha256": "278fd18e52d23b074e66804ce56458f0b1317c2d7eabe66d5820ce7b65a7f602",
       "publicUrl": "https://codexofreality.org/codex-atlas.html",
       "status": "operational"
     },
     {
       "path": "docs/codex-guide.html",
-      "sha256": "d8945315c982c46a1e4bf82f75e4533c687c599b1158cb6434097b36564d31af",
+      "sha256": "58e72076512fc648299695e677bdd92adb7e6a962fadaf1b5f71fbde229889c1",
       "publicUrl": "https://codexofreality.org/codex-guide.html",
       "status": "operational"
     },
     {
       "path": "docs/codex-white-paper.html",
-      "sha256": "b6b02a6076086070059189b408cccd8886dee4e70276a6aa064de5d4c1262430",
+      "sha256": "314f0f6bbf50cae01e605e06cb6beee53fa025a3d39140a5d1ee4d5e1c9420e2",
       "publicUrl": "https://codexofreality.org/codex-white-paper.html",
       "status": "operational"
     },
     {
       "path": "docs/common-hearth.html",
-      "sha256": "90e784c36d70c015fe2e7a4052ffc855bd563ebcb1551c3ee520bcba0228aa6a",
+      "sha256": "1ca47a16e6418dc3947d0083a20333754bf87aecfea9413309ac61b71dfc91dc",
       "publicUrl": "https://codexofreality.org/common-hearth.html",
       "status": "operational"
     },
     {
       "path": "docs/companions.html",
-      "sha256": "9c283d51fc7db5fe2ed987260ba52bf812bbd92eea3c9fd1245e6de6bc1aeebb",
+      "sha256": "6a23c2099884ee58da29727684029b6bfbfff5d897a31d1a547d8ce4d6a50fb7",
       "publicUrl": "https://codexofreality.org/companions.html",
       "status": "operational"
     },
     {
       "path": "docs/covenant-caravan.html",
-      "sha256": "d3fa78d54bdc0fcb4c0a857dbe4880a8c0ac33a6c2852969f532b49ca83fa79a",
+      "sha256": "32b5022ac5e4420dbc849efa32777057c77becdeec06cc105ef49a3f55c1da89",
       "publicUrl": "https://codexofreality.org/covenant-caravan.html",
       "status": "operational"
     },
@@ -6827,67 +6833,67 @@
     },
     {
       "path": "docs/downloads.html",
-      "sha256": "d95217fc9ad5512cae0712cd17e858f654763d3adfb059bdf7fbcf37045dd1e3",
+      "sha256": "fcf07a764f46db9225bc9834a8495f217cc7356504dd39693aea6fbdca75811e",
       "publicUrl": "https://codexofreality.org/downloads.html",
       "status": "operational"
     },
     {
       "path": "docs/episodes.html",
-      "sha256": "0a42f1b056e48615f59344ef4670c0cfc26aae3c486546bfb0c0d908746328f2",
+      "sha256": "78ddfa5482055019ed48fe115d9f430a1ed56573de2a48fd7837b7757545736c",
       "publicUrl": "https://codexofreality.org/episodes.html",
       "status": "operational"
     },
     {
       "path": "docs/equinox-passage.html",
-      "sha256": "38a1420e184909bea13d018ff728a32418c892d7ad877110fa720f6c43bd04ce",
+      "sha256": "6b304e56879757c328efb5e49a0cc6b540f30772608d24fce13d9952405a652b",
       "publicUrl": "https://codexofreality.org/equinox-passage.html",
       "status": "operational"
     },
     {
       "path": "docs/ethics.html",
-      "sha256": "071bfa3ca5193fa2a23fce743388358119971da2db64dc4903f39e44bfdeac73",
+      "sha256": "c9b1a27403d2fa5107a0a0c858621adf2e0f8ae232d4b110480c9eb06f6f0cd1",
       "publicUrl": "https://codexofreality.org/ethics.html",
       "status": "operational"
     },
     {
       "path": "docs/everything.html",
-      "sha256": "3363379797498e7979ca64ed413d2a77282ce550b2993a8a2bdc41fe32cc4132",
+      "sha256": "bd4a86d0ff957752e3bc3a88b137b3066e72eca87c754638592fc513a08267ef",
       "publicUrl": "https://codexofreality.org/everything.html",
       "status": "operational"
     },
     {
       "path": "docs/garden.html",
-      "sha256": "9cc118b9989c553e1e7e3f23a645a5e4ca4113d4ab213bba876690549e23da6f",
+      "sha256": "603437527ef5dc96ff40f813e8cc0555e98d6f893313bf6ada5a3a33fab92994",
       "publicUrl": "https://codexofreality.org/garden.html",
       "status": "operational"
     },
     {
       "path": "docs/genesis-5-timeline.html",
-      "sha256": "5df6f9b8185609f25b148526a2dd2483470937195cb6deae8ca98b305c6aad20",
+      "sha256": "533c248f51f7df32ef620195f2d690d537af6702f217b2230d47f0d049ef20f5",
       "publicUrl": "https://codexofreality.org/genesis-5-timeline.html",
       "status": "operational"
     },
     {
       "path": "docs/genesis-oracle.html",
-      "sha256": "b21bc14c558ee91d0f9d3d05eb59fbe5e30813e4ba6724cb33ed9b0704525c5b",
+      "sha256": "97d732151556575201f4d4d7f827b5ccfc8acba4b8cc05b0a714fd0649efda52",
       "publicUrl": "https://codexofreality.org/genesis-oracle.html",
       "status": "operational"
     },
     {
       "path": "docs/glossary.html",
-      "sha256": "d88d4bf27466a626f5be8613cf944a3c1107a5e1f76111744e1577b6950c7578",
+      "sha256": "63493cbdddc4ecc1472bbb340ae9100f36fb070f79f7450476d0256e8ad485ff",
       "publicUrl": "https://codexofreality.org/glossary.html",
       "status": "operational"
     },
     {
       "path": "docs/glyphs.html",
-      "sha256": "900376e19b2d5b36b5e1b3e28f5a592cb88d41b9cace244ade8868dd30b465e4",
+      "sha256": "3620daf8dd6047b8b09d0abc046da361e0a838708ddc8d725f9469544d057caa",
       "publicUrl": "https://codexofreality.org/glyphs.html",
       "status": "operational"
     },
     {
       "path": "docs/guide.html",
-      "sha256": "595b56f81b93354c98e3ce7e0e4c63ec795730e931429b0a32d98678c68f2b32",
+      "sha256": "e81fbb2633df7f5d9a3580dfebe91e0e5df5ea8ffaa3a45975c13258d1fcf785",
       "publicUrl": "https://codexofreality.org/guide.html",
       "status": "operational"
     },
@@ -6899,43 +6905,43 @@
     },
     {
       "path": "docs/how-buying-works.html",
-      "sha256": "032b69b18408035dbb11b5eaa7b6bddac2dd5023af3c5633dba87a418e163694",
+      "sha256": "9cd490242e465fe9ade43518793322206bb0d4a1b35a635ea87a927888874157",
       "publicUrl": "https://codexofreality.org/how-buying-works.html",
       "status": "operational"
     },
     {
       "path": "docs/hub.html",
-      "sha256": "1a7468ce3d6ae2feff8c8fbf3529f732af2b7321bf2235129906c8f146932d50",
+      "sha256": "88419f5a961a97140548685c2d83507e396a9533b55e1535c7cab2ed7c91564c",
       "publicUrl": "https://codexofreality.org/hub.html",
       "status": "operational"
     },
     {
       "path": "docs/index.html",
-      "sha256": "8fb6c373ce15198c433c6a0af6eef46a33cab976226a86f901b2d117507a539c",
+      "sha256": "c2a50233f4b6144f4cb16fd73a56cf7fc03b7e2c7dcf72f2165b7ec51f3593b9",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
     {
       "path": "docs/install.html",
-      "sha256": "5bb14d2f6481289717c4b1ddedb89c31727dd4ab32b445dc72f7658ac5a949fc",
+      "sha256": "ae9ce94aff5de003b8e0260951e5810068c5c8cf6f63253541e37b607e7420f3",
       "publicUrl": "https://codexofreality.org/install.html",
       "status": "operational"
     },
     {
       "path": "docs/invoke.html",
-      "sha256": "f9d9e98c0f170d57762f0336c829984c5f89a54bec03a480819fba978f504eab",
+      "sha256": "5c1f2da293c1d571bbe8b83dab439973813e962133340b0d1bd27ee04e1e46b7",
       "publicUrl": "https://codexofreality.org/invoke.html",
       "status": "operational"
     },
     {
       "path": "docs/lab.html",
-      "sha256": "389a6b2e10b329bb0a09ee2f4b322a60caf350858b12e09912acafa6b5c541e4",
+      "sha256": "1e29cfdbb34f4bf49055be22f6be117d9a7b3d27e6c80ce2c10e12f89eba765b",
       "publicUrl": "https://codexofreality.org/lab.html",
       "status": "operational"
     },
     {
       "path": "docs/ledger.html",
-      "sha256": "ce048045367081371d59bb6f81adbc936c14dcc8986f8866b10a31542e77bf2d",
+      "sha256": "56f44bff690f1f38cd3714b21c01d4c482866eac8a5e6fae6fda6693a1777444",
       "publicUrl": "https://codexofreality.org/ledger.html",
       "status": "operational"
     },
@@ -6947,25 +6953,25 @@
     },
     {
       "path": "docs/map.html",
-      "sha256": "b52459e3092f49671d7347788107ef2e848b5bafdd8bcec46e1a7669bace96a3",
+      "sha256": "7d9e40d4e415fd420e6324de2699b451ade38f6a2fff841068e0625961df6c32",
       "publicUrl": "https://codexofreality.org/map.html",
       "status": "operational"
     },
     {
       "path": "docs/methods.html",
-      "sha256": "e6c7eb12053251f10e64718d881bedf25de17263ce44d36b17ca5ce85bec986a",
+      "sha256": "9afd11318704b6d0ee07a1323e999644b0e87bf443284dff217edaba96b86d2c",
       "publicUrl": "https://codexofreality.org/methods.html",
       "status": "operational"
     },
     {
       "path": "docs/micro.html",
-      "sha256": "dffb9b328bf284792b0aa020f6416a85e0159a804d33a1d77fc59518d7be52b7",
+      "sha256": "eade552f14e917f19f4ebb3d7540687cf872ca294eabbbefaf017690e4f3579c",
       "publicUrl": "https://codexofreality.org/micro.html",
       "status": "operational"
     },
     {
       "path": "docs/moons.html",
-      "sha256": "a87b5e6093cb0f4aea40cd7f040ecf8c0a4769782358d01d6ec6c89fd7b99428",
+      "sha256": "4986563ab1ca6d0fb097fb248841d56a71feb2ad4509473bcd763c215feb2a72",
       "publicUrl": "https://codexofreality.org/moons.html",
       "status": "operational"
     },
@@ -6977,49 +6983,49 @@
     },
     {
       "path": "docs/one-word.html",
-      "sha256": "606059cba0c68956bfd72b04a38db92110f1c702c2654d3a374f97a03127c7b0",
+      "sha256": "49fbd02a2a5d5fdf89ef51dd31657bf2f2e75eeccfc93139e372dca5e86cf168",
       "publicUrl": "https://codexofreality.org/one-word.html",
       "status": "operational"
     },
     {
       "path": "docs/pattern-breaker.html",
-      "sha256": "c42ea1cc187f530c9dd0a6d6fce0295872049c5a06dee2be5fdc8fb29fe6dcb9",
+      "sha256": "4266b12b3a4088c0db78f7641c8db431e9ebe2fbb3f666d60bfb6a1a66694b73",
       "publicUrl": "https://codexofreality.org/pattern-breaker.html",
       "status": "operational"
     },
     {
       "path": "docs/pay.html",
-      "sha256": "46b8856eb81976a468e0ceedac7a7a767bde0cabc0f2deaddc82015a8e3ed25a",
+      "sha256": "894059143599f9cffed2751f464cd653e808c32f28016b7e1743ccc5930b6115",
       "publicUrl": "https://codexofreality.org/pay.html",
       "status": "operational"
     },
     {
       "path": "docs/practices.html",
-      "sha256": "09159cc68ae9b6d15bf84fa0081829f25919d24b60d32cee328c26983facacff",
+      "sha256": "f52f070d6e5da29215e24f2ff27bb20cd089589cddae1eab75f62af661178241",
       "publicUrl": "https://codexofreality.org/practices.html",
       "status": "operational"
     },
     {
       "path": "docs/privacy-policy.html",
-      "sha256": "2a626bea8808de4afe43c6476cf2c3f8e1a87a02f20dc6933e0e1923b5c52769",
+      "sha256": "ce4eb9595bd96e70c49d7d3f164b12a70157dccdf40f92470ee36451d7decd3c",
       "publicUrl": "https://codexofreality.org/privacy-policy.html",
       "status": "operational"
     },
     {
       "path": "docs/provenance.html",
-      "sha256": "9d8526d19499dde60885407da301612ce41169c13239661b1d1cc8767c35dc12",
+      "sha256": "88137b9dd7f8c9c2d66d8bc60fbe9bf47733c00f3eb258bdd041cc12c8d5a737",
       "publicUrl": "https://codexofreality.org/provenance.html",
       "status": "operational"
     },
     {
       "path": "docs/read-your-own-day.html",
-      "sha256": "0e9e40f1c40732778d1e3419ff7f81abc09ac46fee1959eed0908ebf7958616a",
+      "sha256": "2e55664f95c4f04fdadfc6f13e94b2360285469986b72ede26d74e2a1a61c84e",
       "publicUrl": "https://codexofreality.org/read-your-own-day.html",
       "status": "operational"
     },
     {
       "path": "docs/scripture/about.html",
-      "sha256": "a1c56b7fb89cb5b546255056de8ade547eaeead8d849d2f33552fed7471664ff",
+      "sha256": "6890cada2dfbb227b778677505e0ed357eb8599520ff32b7dd481374b7400649",
       "publicUrl": "https://codexofreality.org/scripture/about.html",
       "status": "partially-reviewed"
     },
@@ -7793,607 +7799,607 @@
     },
     {
       "path": "docs/scripture/exodus/01.html",
-      "sha256": "e154380cdaeb573134bd44bf74d0c143bb3bab7bc43db1ea86c7bc7c168e4225",
+      "sha256": "b2298a6a292e84babdc246c8c1102e163083f673fc63fc2c16c68b2933679c84",
       "publicUrl": "https://codexofreality.org/scripture/exodus/01.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/02.html",
-      "sha256": "c1d750cfb90e77838b5aecc5f2f3bc4a49ac5855b3121ad5a7505223a11be862",
+      "sha256": "eee9e92fb19348c879aa89006cac20c5679f0635b36775def89044a64ed955d9",
       "publicUrl": "https://codexofreality.org/scripture/exodus/02.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/03.html",
-      "sha256": "714b83a83fcb03ad7c611da1ec14086bfc260d9257bf195a631135758f506a01",
+      "sha256": "c1c247a7a95d4e015bf275eaaa3b9904585aa56e27c9cfdddeacd0bd13b04721",
       "publicUrl": "https://codexofreality.org/scripture/exodus/03.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/04.html",
-      "sha256": "03c79854f3858d731103a2406fc48bd7a8c9ede7a8947f24ddbc5811200a41a3",
+      "sha256": "566eb062f5816768e9eb1489132f414a049940feb4a91ce067b03c60ebab879b",
       "publicUrl": "https://codexofreality.org/scripture/exodus/04.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/05.html",
-      "sha256": "31bc2b47a3cdc10de6762f0232546d9d183f7babb601a604ba5341f13cc7ab98",
+      "sha256": "e99630b53ebddca3c41085f5e320b6a1023377d3da982ba04a27bd24fd07b1e6",
       "publicUrl": "https://codexofreality.org/scripture/exodus/05.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/06.html",
-      "sha256": "0bee81df5f7a1ae3a1aa091e079170ee6b1891f89f800c4350c729b5c7e7132d",
+      "sha256": "4ae7d89ee1b56dec194f2b2d904e04c60943380855ca7cc3b88dec8c693f14ae",
       "publicUrl": "https://codexofreality.org/scripture/exodus/06.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/07.html",
-      "sha256": "a27b4b8d2c76fc58662e731ad9971ba2d690ce9f76e2c7d7a06a8926433b9a67",
+      "sha256": "89f21db9558fdff99cfe48b248321e5c2f2b198fff648e771062ee7d796742ec",
       "publicUrl": "https://codexofreality.org/scripture/exodus/07.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/08.html",
-      "sha256": "4c84dfe7776f725c15641738f18005ad489fa6c8a4e7772379b2bb25aaafb055",
+      "sha256": "c51ac004cc0830b2ca9f453a8221a662c8c27700860cfb35d8fbd3a4a421e720",
       "publicUrl": "https://codexofreality.org/scripture/exodus/08.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/09.html",
-      "sha256": "a47035ee94c4727973379c74cf171cacec65bdc6f615a8f4610ed1e3114f02d8",
+      "sha256": "9b9bf78970db2a2a3c76a65d4b3a05a986d464100a148a91c094974c183ea455",
       "publicUrl": "https://codexofreality.org/scripture/exodus/09.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/10.html",
-      "sha256": "34191c430707e201e9310a6eea4f08d5735a23fc5945dd2619145239ab8b261c",
+      "sha256": "5c2996964522c4911f75d52f456a46c1f707a343838838ed33afd8dd4b26b20f",
       "publicUrl": "https://codexofreality.org/scripture/exodus/10.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/11.html",
-      "sha256": "eaa68bd2c82194af08ee46fb339dfb994429a2fdc0b5bc30c78f699361ebe69c",
+      "sha256": "fbb85fcbc111a5b4ebb64fd33384793ea758d665198d62db12fbd4935ae50ba9",
       "publicUrl": "https://codexofreality.org/scripture/exodus/11.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/12.html",
-      "sha256": "d4790a0252556fc0359c2ccf42e8387d844f0d07f2f4ec826007d1907e0d8fb3",
+      "sha256": "5da1dea04f1eff0819788a0de28139d206baf20bccca8c063a11bdb1c3da47c9",
       "publicUrl": "https://codexofreality.org/scripture/exodus/12.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/13.html",
-      "sha256": "674af90076b7618e04c4ce7a1232cf1eb3bf6a2ef3f236acf56266c1b449a041",
+      "sha256": "8403e4e5df4407004861f622936252cb89cc10528342973e7b2f2d66f3bad4f4",
       "publicUrl": "https://codexofreality.org/scripture/exodus/13.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/14.html",
-      "sha256": "07ab281b3d7bc59dddc99be37aaace3641fa9a4de5e0a1cee06afb3b33e406ae",
+      "sha256": "69bb269d1736c9217af30d8451ed8d77c2b1f4b259ba04286ccf65cb8e8fb594",
       "publicUrl": "https://codexofreality.org/scripture/exodus/14.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/15.html",
-      "sha256": "920fd3c1291e9ee7245c76858ef2a69c6bf90b6cbb921e37ca78fd0092b9bb30",
+      "sha256": "b483e161e09841e0b3e113a658f63ccb5e70fd5456c0b4092b766f4f6dddf66c",
       "publicUrl": "https://codexofreality.org/scripture/exodus/15.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/16.html",
-      "sha256": "03fb334ccdbe572b456b46eeb3fc03b2cb30473427d7414d35fcf9dc71255257",
+      "sha256": "d112b290f9601b99339361d75a2e802639be31936c6c3d3222db97da41887bf9",
       "publicUrl": "https://codexofreality.org/scripture/exodus/16.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/17.html",
-      "sha256": "940aae0369b6902fc750cb7fdf8ff640b45013860284648d13a4fde9178f2ef1",
+      "sha256": "9bbdc7d0a9879691b815c87033b3e79e69508166cb8ba4c0feacb2bab114ead7",
       "publicUrl": "https://codexofreality.org/scripture/exodus/17.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/18.html",
-      "sha256": "e314babca573072d3d85f737c1d9073587d26c522e6c1780be7081339016ad3c",
+      "sha256": "11989aa8f4ce7f48828e83e595beb430a7724fed7d636ff2400885a80b87ac54",
       "publicUrl": "https://codexofreality.org/scripture/exodus/18.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/19.html",
-      "sha256": "840b8bf6bdaf71bded4af49611ef2895e363e0face87a7960fd30f28703a205e",
+      "sha256": "2ab115987cf9d8994c620b6be352c3e32cbc573a06f70f52410f66fdd84f6f51",
       "publicUrl": "https://codexofreality.org/scripture/exodus/19.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/20.html",
-      "sha256": "87bfe0d205f7964f1bc32fe1e451684751e96b67f7993203c21a673ddaebf8b3",
+      "sha256": "51afff1ab6b43e23e056ffe5588530647bf9728dc8b36e2b64c10056ce673e0c",
       "publicUrl": "https://codexofreality.org/scripture/exodus/20.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/21.html",
-      "sha256": "7be9dafe8264d3c847bab7923244176eca2043ff5adca61a5a7511623f9a14e0",
+      "sha256": "887bd918a01f2b1a62f0d104e5ce1b2fae0e554b520d48590435954e688a9b6c",
       "publicUrl": "https://codexofreality.org/scripture/exodus/21.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/22.html",
-      "sha256": "84fde12d4b3879a7a93c8b2dc47a22b108348a5e87326329bab54f8d59f36ec9",
+      "sha256": "136a47255301c29a736820c36ea92224c4d536a4b9f034048574aaa7f25760f6",
       "publicUrl": "https://codexofreality.org/scripture/exodus/22.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/23.html",
-      "sha256": "132c05c26e274d11d54fec3f9fb409a558123e1e51789b48862466446b909c7c",
+      "sha256": "f9810bb0661b87e8ac6d2d2b68571990c3f56a60f4fb90d901cfe722b4dacf92",
       "publicUrl": "https://codexofreality.org/scripture/exodus/23.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/24.html",
-      "sha256": "f02444a3fe124b8c386264a29f6e3c04faf5dae3e61ba875c9267a5913e85219",
+      "sha256": "cfea200e4f4730232c8b7add7a916b75b7f9fade10474813f9220a8878bf9814",
       "publicUrl": "https://codexofreality.org/scripture/exodus/24.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/25.html",
-      "sha256": "97556c2c4d9a20d8a141f3f10b49d148a619ad96d898686c74fdd0d429d8af4b",
+      "sha256": "97be841c78e208b6c5c5cb397dd63989d1ea6b67e7e5b9cd3063a38326c96331",
       "publicUrl": "https://codexofreality.org/scripture/exodus/25.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/26.html",
-      "sha256": "76217a3516b6e43541434bdd6b47e3c1321f95aeac100794d9e705f6cdfecfdd",
+      "sha256": "64a69bc44ae38427afb62fcb93077557b33602793fb6fe670bbce9a518202c9c",
       "publicUrl": "https://codexofreality.org/scripture/exodus/26.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/27.html",
-      "sha256": "1156ab651c3ecd3414741856464ffe2a3a2a306e7fd3c107ed443375b3260fbe",
+      "sha256": "2925d8570c159145107b9c0ebea25ed0593e750fb10097e1eeda79bd9934f3d4",
       "publicUrl": "https://codexofreality.org/scripture/exodus/27.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/28.html",
-      "sha256": "d4f8a120dbf2be148631a274af3d399e4d173caf0635909ea25a19d310c9b54b",
+      "sha256": "25883d0af8f0e5fe7c44a020aeed37a6c605b35d5c9653f8249c076a69e5d328",
       "publicUrl": "https://codexofreality.org/scripture/exodus/28.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/29.html",
-      "sha256": "99a09e0dac460cc4466ad767df629bff25773cb863fff5ea7024c61b5c3f7abf",
+      "sha256": "91f04c85e3e7c8918dac6e735efc8849f58689d7e87e987b26b7e547e52cd214",
       "publicUrl": "https://codexofreality.org/scripture/exodus/29.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/30.html",
-      "sha256": "c9b0922e7c3d85a0b2a06c853d8723ace569f6781b71dca3b777675e8b2669f4",
+      "sha256": "2766684d9f81822fcc5c0156b7b1f520c6fb68d6541d8398a6cedd93f96cc12a",
       "publicUrl": "https://codexofreality.org/scripture/exodus/30.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/31.html",
-      "sha256": "385290799c90d9ab9d8e9d1840fa88648f703ceee0ef79c4709e735fa046c42b",
+      "sha256": "75cf3d21da725a938b96a81a2b8a8dd5d3696152059ff5cf1e2b94cf3943516e",
       "publicUrl": "https://codexofreality.org/scripture/exodus/31.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/32.html",
-      "sha256": "fda21114bdf2b0d2ece5201f627c135228ad1873bedd4377de1300bc8211bc90",
+      "sha256": "203c492119aba23291d3cd7c985c406891479791281d6e2a06ef5bfd84106281",
       "publicUrl": "https://codexofreality.org/scripture/exodus/32.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/33.html",
-      "sha256": "5ed392f47bf29cf3681a5ea3e8f570d382529bed8cdfbbecfeef29f5b83ab8fa",
+      "sha256": "f6c15878f6dd5b0851435b9056861aaf0aefc26c36f1a6a0c082c2a69e381b84",
       "publicUrl": "https://codexofreality.org/scripture/exodus/33.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/34.html",
-      "sha256": "2730412a583219c296d1465e2ac8dd401d919fe33e3365ca28256f68eaab121b",
+      "sha256": "a68d41c97d1c7977d7e836b171dd2163aa994159aca012e687b59e88d2efb90c",
       "publicUrl": "https://codexofreality.org/scripture/exodus/34.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/35.html",
-      "sha256": "d4820d6a65351f60a3ea02127e0d267b226fb84ff230af573421c9fddb6bb7c9",
+      "sha256": "72ca0aa4e7a61f16892abf2b552fcf67aa3e0acff84b98f5c64ef4a5c9e90070",
       "publicUrl": "https://codexofreality.org/scripture/exodus/35.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/36.html",
-      "sha256": "c6bc7552c9c1ce3937fb6637e02aa41060e91c34a584f89e44070c15e69d0f79",
+      "sha256": "c55f5e42d21a40a46427ec11dc54e7fd6c27c97fc94044fb63467983a19a4a36",
       "publicUrl": "https://codexofreality.org/scripture/exodus/36.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/37.html",
-      "sha256": "afe8dafb2beb376ba17301f536850745f38cf16c70cb75a41967df94459cac62",
+      "sha256": "af29bd871ef464958a7c5b2ae9f5c9bbcfedcf32f5e926716546cc5707a8ea53",
       "publicUrl": "https://codexofreality.org/scripture/exodus/37.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/38.html",
-      "sha256": "a0a6b2270ad34b9a5b5b8bd7fe563e912f2cd04e05d18179850a729e1631fa78",
+      "sha256": "60f6ab6b3a6f6ef9a0e9b30ebf1a4e68d72868e55fb31f5a435e72067bd3eccf",
       "publicUrl": "https://codexofreality.org/scripture/exodus/38.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/39.html",
-      "sha256": "9b297fccad020693c8d4a08166146076510ee63a179dbab4fe93a011c2ded49f",
+      "sha256": "57df4b84e08aaa63a9737d424ae9e80fd0d88496977f6957fe05a1df2f734330",
       "publicUrl": "https://codexofreality.org/scripture/exodus/39.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/exodus/40.html",
-      "sha256": "acfa06223d1657e554d05c668a6b551748fc4d18e39f6f55e3da392aacd58db4",
+      "sha256": "e2720b9a246a0bfb4df5752ff9d8afdd96eb5f96a49abef012f1fd8ff9094da4",
       "publicUrl": "https://codexofreality.org/scripture/exodus/40.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/01.html",
-      "sha256": "028d1c9f5344aaba1131e6046724657931d430804c33e1f3d5b51b960fc94273",
+      "sha256": "13b3ad105c754a8945efe2ca9e9a2a103ba22e0b685767c64693b5fa2687b3b6",
       "publicUrl": "https://codexofreality.org/scripture/genesis/01.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/02.html",
-      "sha256": "5bd17a23f3b1768d1d845df3be9b49de1198454f75afdb66217b7f0e4e871f32",
+      "sha256": "d06c449953f77fd0c37ba46e176763eff47cde792466d30bbe062bd78a582830",
       "publicUrl": "https://codexofreality.org/scripture/genesis/02.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/03.html",
-      "sha256": "3621d2025ab3218a1856d043650559bd1fe89b295dcb8218784e34697810ff50",
+      "sha256": "e69f15a27f4ab7e4d3d429cd52e84baf1b088a0f26b6a02451d6c1a6d5326bab",
       "publicUrl": "https://codexofreality.org/scripture/genesis/03.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/04.html",
-      "sha256": "0b519efed91f2cda114ab4284bcf5ce70c3ad471b7cade1365b191e4354e3a82",
+      "sha256": "2be03cff955f15a078d86d7759c93657b1f5acd96ed5bf34ef6dc09ffe9def0a",
       "publicUrl": "https://codexofreality.org/scripture/genesis/04.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/05.html",
-      "sha256": "b2240c9954aa87248bf671393698c87b763a9997a379f326da90ee6e14951daf",
+      "sha256": "c2b48693cb03607b5519490fcdbd8e771fdabd9140952a45777004df1d2ef14f",
       "publicUrl": "https://codexofreality.org/scripture/genesis/05.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/06.html",
-      "sha256": "4dc2a1006a9a56afba13912e8518726f6310d73c10a973470aa3cfa689044801",
+      "sha256": "84644681261a3ba54d9c776ed70622d0d4e16a1c15e8562225337a7d6aa4a025",
       "publicUrl": "https://codexofreality.org/scripture/genesis/06.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/07.html",
-      "sha256": "4aed0251350e653c1b01565dd9285afe5e4d68bfff09fc141d96ea4ed45122f3",
+      "sha256": "9589b517303123650ff64868cf9ae0dd70520914d79ca13b22a1193952a66765",
       "publicUrl": "https://codexofreality.org/scripture/genesis/07.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/08.html",
-      "sha256": "4fca86a9dff9f4af98e18e566ff09218c824753f859b19fbdef1eec3e6f383a3",
+      "sha256": "cfa50569f4175b7946535d6f79542150a05cb3cf8eaeffed9635068785a80566",
       "publicUrl": "https://codexofreality.org/scripture/genesis/08.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/09.html",
-      "sha256": "c4f77e9f035c9969be0147d78a39e28121c764be83d5d3cadfdb23af42e6146d",
+      "sha256": "639b90e7d2db24a2d893f29f80062112cfeccc73d3e8cab276a9ebdf2fc2a3a2",
       "publicUrl": "https://codexofreality.org/scripture/genesis/09.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/10.html",
-      "sha256": "b5f5d750e167c6fee0febda366253eb477baf3ea3455898ea2bc7798096f8fa8",
+      "sha256": "69ed14c83ef496a30fced64bca6f9cde0355992cc340a9aab5921c83582b13ff",
       "publicUrl": "https://codexofreality.org/scripture/genesis/10.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/11.html",
-      "sha256": "dc031e3cb705257a51b5717c8a21f5d7fb2bc213e8f87df7919981d165606a3f",
+      "sha256": "483a05303d96d23ea2c4b4be53b1afccdbfc2388cd9c1d7f06847f922043b23e",
       "publicUrl": "https://codexofreality.org/scripture/genesis/11.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/12.html",
-      "sha256": "acff7f0d36f1752ac387e2feba799790df42fe0e9bb6c5b07aaf45eba5618db0",
+      "sha256": "3af7843ee0b9e2bafadd361c64e6c40f89fe9c2545b100f6b2e2db13952bb5a7",
       "publicUrl": "https://codexofreality.org/scripture/genesis/12.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/13.html",
-      "sha256": "ece2cdb25436ebb35a54cd20e1cfe7ce175a423814f31b246a093eca9a77a2e3",
+      "sha256": "2b3de911c3bd553eba73d4ba54819c067e5fabc7b65abb6373636048d6e4ece3",
       "publicUrl": "https://codexofreality.org/scripture/genesis/13.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/14.html",
-      "sha256": "2034f30f0ce513d8023531a8c1832f024708f8527b69bf70f6d79c6e4dce1bc4",
+      "sha256": "54c327f564fda4feb9abdd472b97bfd2bab38e1da27c9028d14362052a2653eb",
       "publicUrl": "https://codexofreality.org/scripture/genesis/14.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/15.html",
-      "sha256": "7b8bbbb2a0a4ce4f2baec8f27ad08b2847f3966a968a873afb158aac0d50d1ee",
+      "sha256": "c8f330a96f06eaeff72d2aa932eb5d6351b5a600debf9650822015b03aa71dce",
       "publicUrl": "https://codexofreality.org/scripture/genesis/15.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/16.html",
-      "sha256": "8912c80b058e23861074e6de383d2a5728e06ba5285d6710bbef212de9778b59",
+      "sha256": "e7c8d8e000c7167c7912b0f2e7c963cf5ce1b29abbd9e8546abf7221756c7777",
       "publicUrl": "https://codexofreality.org/scripture/genesis/16.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/17.html",
-      "sha256": "025f375219e5073ab2c03ad184c82982b9e3e9d524f9c7c3e07aab553b06b26b",
+      "sha256": "b3cddc16d9c11cd65c02ffbb6adb8ad58650a6a8945a3efee90cf2ab3958d785",
       "publicUrl": "https://codexofreality.org/scripture/genesis/17.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/18.html",
-      "sha256": "fba12ad9b8d50dc8c9cf7f4445f4603b192ab4bd1591d872a8023b3b53cfa2db",
+      "sha256": "a0a3c0b155613596a91175096823563044fb8c14b077236adf5ad7ba2336f563",
       "publicUrl": "https://codexofreality.org/scripture/genesis/18.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/19.html",
-      "sha256": "7decfa58fdf5e9ef19e899df8183835748b0757216c9faa2f88c9fbc2ef087a0",
+      "sha256": "3692fa9467e093c82eabba67e7bf4c13fec72707964a8b4f4e4bb38f9abf6d3f",
       "publicUrl": "https://codexofreality.org/scripture/genesis/19.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/20.html",
-      "sha256": "850e8827aee43520c6e356f6b0b09f404d29040841ca80dcc990b965f54bb17c",
+      "sha256": "b0790d84299062eaca2fac7226bf351440096a3dd43a2f88fb6a701f3f6b96d4",
       "publicUrl": "https://codexofreality.org/scripture/genesis/20.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/21.html",
-      "sha256": "7f52a595f85b2aeb5e1525a69384c74e56eb8318c9a47c129b04d85ac00c11b6",
+      "sha256": "b0db8d5fa54b4c7db651dddd4b05b6649269362e23dff77ae6f34b2d195f1b4d",
       "publicUrl": "https://codexofreality.org/scripture/genesis/21.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/22.html",
-      "sha256": "33cc85b20a9621a17cfb7d5672d8d1fbaa6edbdd18768457d3c0455fa91bfd34",
+      "sha256": "120f15e36b89d46757f92114344e0bab002f8dc2e5062ad0a3a616a8542bbd97",
       "publicUrl": "https://codexofreality.org/scripture/genesis/22.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/23.html",
-      "sha256": "c6644b16f40d9206e1ee33e434d09dbd22ecb1f6bb74e40d5a0008b4e5ace277",
+      "sha256": "7db611b99a204a2af4a42b3326d2c191b2420559cd6f760c6fb490ec4d09e155",
       "publicUrl": "https://codexofreality.org/scripture/genesis/23.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/24.html",
-      "sha256": "a917bc0c88a43e7561272da7adedc963d55cbbee63b70d56b5e0f5ff8f400954",
+      "sha256": "0f0b042e03001c4a762ebc0574c31e050303e026a564652a083b2d375ea06b85",
       "publicUrl": "https://codexofreality.org/scripture/genesis/24.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/25.html",
-      "sha256": "0bfd3915bf8a10a43771f85b885556a308ac5fdd4e716339c3bd28cfe11499b6",
+      "sha256": "f263e513feb57f9a958ff8519f283951bc1cac4b722e3cbada022b3fbd01296d",
       "publicUrl": "https://codexofreality.org/scripture/genesis/25.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/26.html",
-      "sha256": "8f59197b53e21fb3995d9985c6ea0477ddd7a5be78df279401f80f635a9a1b5d",
+      "sha256": "2678accb0dc73763e021bd42c8084bd1946e5bda22d8404bb39d4ff91774da30",
       "publicUrl": "https://codexofreality.org/scripture/genesis/26.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/27.html",
-      "sha256": "64368ff9ac04052f20d6ae78f0c06f31ffe72ecdca3f7baeb8c086fd082fe298",
+      "sha256": "7776a043a0f2b768407a1b8f6b8787c64d3eb42cc9029f15975cf58645d1ad34",
       "publicUrl": "https://codexofreality.org/scripture/genesis/27.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/28.html",
-      "sha256": "08fb139d106b7e452f2ba0fcbf31af200a223b6b6f836085ad0cd211b1da08e9",
+      "sha256": "2b7a21d534085e97a854aa1e34dfcd734ebf8a34cc02de65e7e5f9e617793dda",
       "publicUrl": "https://codexofreality.org/scripture/genesis/28.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/29.html",
-      "sha256": "2678639d4256032948f79f011fd9738b6063dfd8cf8966ae82880c1387581175",
+      "sha256": "013d5c4530dbcabfe2426cfd6f6d130d9aa96f866d181e0d7ea89aa8b6dad996",
       "publicUrl": "https://codexofreality.org/scripture/genesis/29.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/30.html",
-      "sha256": "50db8cd17d11bf8d1f1631b6e6efa32dd0cdc9d01d72fbe164c0d50438a346d1",
+      "sha256": "ea9a7edd658744ad5510908478dc0ee8b82a70e91a5b7fdc0cce400f8423b9d7",
       "publicUrl": "https://codexofreality.org/scripture/genesis/30.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/31.html",
-      "sha256": "331de095f71100732150e2aedf5072900bc455dbcb5416a16cbf2d36a9400615",
+      "sha256": "68caf5de719ec03a44616cd052912bbf367e98d95452d6442cb35331019f1608",
       "publicUrl": "https://codexofreality.org/scripture/genesis/31.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/32.html",
-      "sha256": "cd36a06e7617498549e5ef7513faa38fed8455c869008f9b570cb29a608325b9",
+      "sha256": "f6c06929d2b3b761774895e766253795724a6d07585c7537501657e8a66d8ed6",
       "publicUrl": "https://codexofreality.org/scripture/genesis/32.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/33.html",
-      "sha256": "6b49d31042beb970a4dd74fa8cc8edd5861f272cbe9bb00153b2b78d6a2c590f",
+      "sha256": "dd198cc2c4fbd9274a24b9666a4be2dd40b654de6dfc37b93cd3ac4dc8fbade3",
       "publicUrl": "https://codexofreality.org/scripture/genesis/33.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/34.html",
-      "sha256": "f58a5fa939e1edf5b88a7bbf7d8081730a8cc4c9a9dd85127c2ca01de10d9697",
+      "sha256": "c944f256327b2b22c494f3fd796bfd6edd5aead01bfee61c57809f414cc17962",
       "publicUrl": "https://codexofreality.org/scripture/genesis/34.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/35.html",
-      "sha256": "4381cb824340b842807ea9fe25aae6dd279fb7e641045f85bfd2278bfb674606",
+      "sha256": "920262c280327189eac38da11b7f81a53116551aa7252e21996127f086417df0",
       "publicUrl": "https://codexofreality.org/scripture/genesis/35.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/36.html",
-      "sha256": "09b500e3ca850183e724976dc4af53ea2085c91ccf9e0b3cb041b08b037399bf",
+      "sha256": "a7fb462e6e73a71743e06d1b0a4a8fc7ea11c68344984ba8fa2a75a06c34b52d",
       "publicUrl": "https://codexofreality.org/scripture/genesis/36.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/37.html",
-      "sha256": "8a317c701c9b7d0f6436371fe104cc85ca609296acb5fb91e19742d64b18aab1",
+      "sha256": "e3d4d817b8d4293eb34984de81973de7e0d2b04c075202f16f428c4a00bbe567",
       "publicUrl": "https://codexofreality.org/scripture/genesis/37.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/38.html",
-      "sha256": "a4ef51ef5de3e6701b365caa4efcb49b0c4c26c9843d8c37606aa7227a60e5f1",
+      "sha256": "dbeb4f4ba2b7e23d3eb93a8c426651f2ebb951cc2034f9762d3a6db18385045f",
       "publicUrl": "https://codexofreality.org/scripture/genesis/38.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/39.html",
-      "sha256": "873f0df1e75b5505c3c436e2321509a5a16bb9d1851fdb2bc84f1f1c40893572",
+      "sha256": "4002ca4fde006fde56006065e2b8085ef56444742c0db78ac085a57a680fceb4",
       "publicUrl": "https://codexofreality.org/scripture/genesis/39.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/40.html",
-      "sha256": "d68e39b4d28d7875a4955ab681fd3019a64a5ecb2cf73c9bf365f47ad05e89d3",
+      "sha256": "7f4c61dae42152a93987c47df93da9249b201e345b21193272f580988b16fc32",
       "publicUrl": "https://codexofreality.org/scripture/genesis/40.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/41.html",
-      "sha256": "8c261cf47f146db03b724278625454516554f38ae11d35474a2c11953c84739b",
+      "sha256": "fa1b070a0f9c056692b8a9cf6fd924e03718baf16eb2ab0ed446749ea9d1ef59",
       "publicUrl": "https://codexofreality.org/scripture/genesis/41.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/42.html",
-      "sha256": "12a8b5b0f49d8923edfd3ef5d5051615640c467fbe9a71741a2a09d29b3e4224",
+      "sha256": "3ffd656b9cdb3b09965ed5a0cf777df26148014ed7899daaadca7edcd907f7d8",
       "publicUrl": "https://codexofreality.org/scripture/genesis/42.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/43.html",
-      "sha256": "13ed449b37f7dba800f53722d98f5ba8a70d634a89aed49e87a8aad9f8bd5e8e",
+      "sha256": "26bb386a0165ee0d77b5a5cbbacc2f7210579f630b2f7df62c546fea0e9197d4",
       "publicUrl": "https://codexofreality.org/scripture/genesis/43.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/44.html",
-      "sha256": "2191aa2031dd5e162feec3f420cc92319963950bff4db0e8cc67350ee6effd9f",
+      "sha256": "07838907a2a77642530d90d27d2ec2882379994b4141afdad5c9a55efe43c519",
       "publicUrl": "https://codexofreality.org/scripture/genesis/44.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/45.html",
-      "sha256": "ba7ade94c9cbfed23c05a554ff6200791a922f3b2c9c77ca4a3062a16b8b041e",
+      "sha256": "af97b31788de34fadf20bbc785df24cfcff700fb52926b46a588167f3da088ef",
       "publicUrl": "https://codexofreality.org/scripture/genesis/45.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/46.html",
-      "sha256": "d9b9153f4a5da2373e6520dffb8d5acc243e532ccc9c6eb32a927010a6e117c6",
+      "sha256": "261e52c06451c7aa391f7f4c98e6dbb1ada3f98a04bc70ecca6b7eefa38ff0d1",
       "publicUrl": "https://codexofreality.org/scripture/genesis/46.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/47.html",
-      "sha256": "a033c3f66ad56db9a41899643bf7cc59e4df6e9e91f1302bf941ffd00ed740f6",
+      "sha256": "433311f1c0aea9f355b1c98fc33780a535b62e4d7d21b73c5a045e03d48e1801",
       "publicUrl": "https://codexofreality.org/scripture/genesis/47.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/48.html",
-      "sha256": "5af9667ea9279ca4ae74d918ecfbbf8fb55a9e0d983bc063eb9b578bebb2f5dd",
+      "sha256": "9a0cab1d7b0d0c08f7189a1045cb2717ff755e90b3a7102d908fb7dc19b86a69",
       "publicUrl": "https://codexofreality.org/scripture/genesis/48.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/49.html",
-      "sha256": "c80d579142a023419e96ffa77ac52a542f19d9985d833edc67fe248aff6cf973",
+      "sha256": "fa16f6229e958f4fd74af29ddd5f9bfe2d794e84a984f133d567c2e463f155bd",
       "publicUrl": "https://codexofreality.org/scripture/genesis/49.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/genesis/50.html",
-      "sha256": "f25cffdadefe0f8f5b5ade1d9c5f12674883d753ac3f5928ff9e2390410e1d31",
+      "sha256": "d04d57c588c16dba89725ccb581389df6eb33f2eee68794921af47ea873c3c32",
       "publicUrl": "https://codexofreality.org/scripture/genesis/50.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/index.html",
-      "sha256": "2a5e72c6a030f942866f3fe0f7ec78264995d1b783800646fecb172939df7ad7",
+      "sha256": "c3c33f01de4314c6bf2d4d2f15c8a556de4e6b248f679b5ff1a2cf51ed83989c",
       "publicUrl": "https://codexofreality.org/scripture/",
       "status": "operational"
     },
     {
       "path": "docs/scripture/lemma.html",
-      "sha256": "fee88eb4e765dd7d196d4753a2b45b96bd616bf844bbb8bd4f079b9c7bd30bb4",
+      "sha256": "8e0e4614e4974c1e08374cc75622ae95cdb1ddddb0d239dc240c073309861c67",
       "publicUrl": "https://codexofreality.org/scripture/lemma.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/adam.html",
-      "sha256": "5864ecefaa48a73dabf2fdf431110f2cd96a4e0aadac6d3ee1ca99fed7d171c3",
+      "sha256": "3cb002edd34cfdee2675f8ee6028a7ed26eab486af4a2742a4967fb3a0b93d08",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/adam.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/adamah.html",
-      "sha256": "7e7bb858be582528c3455726e5aa2727c0bf1e71907011dd10c81d50b608c437",
+      "sha256": "f0a6d1b121101db3a5adfabef6fd1c3707379156aeb7c60b6e670e762379ba0e",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/adamah.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/davar.html",
-      "sha256": "c2044bdfd44003191a6a83c7b11bda7946b14e8f88029f067834e18a6d6dcfbc",
+      "sha256": "9416cf5b03ded7d9f1d88e1a0ba9daba01252408083eac9a5967704bdd9b712d",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/davar.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/enosh.html",
-      "sha256": "3682dcd14ade9a19ebf5553c7f17e3e5e46f0beaebef561d145ffe25747840fa",
+      "sha256": "9e709a859f30bb0b064d2199683ea300ff79ad8868c6f311ab4f36c404ae5204",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/enosh.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/index.html",
-      "sha256": "71469f091f90dbe5b3acf739e1131edcef2a1345caa313cff1561fadde1aaaed",
+      "sha256": "0839554a284fd2a941a54dacca7bb38198f2945423227592a4fe094c580494ea",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/",
       "status": "operational"
     },
     {
       "path": "docs/scripture/word-studies/nephesh.html",
-      "sha256": "38a263dc00721d2caa6f5dd311c3e210c31c65439dff3bbe0b435da75e97ac2f",
+      "sha256": "c2c0b85b5d8546bcb10f3fc5b520c2f56422d08eed18e262892f34fb96dda074",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/nephesh.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/or.html",
-      "sha256": "31631a9bc7bbaee54999c8957a8f8ce460931e99ea0b7d6badb637f2f20dc0cb",
+      "sha256": "861d2cc4a7afabe0ca82679b8b171bf230258735b7071b59682aece3862b8ab3",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/or.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/ruach.html",
-      "sha256": "0ec42d1d50247d9bcb8b7df30a06f797c1059aaa9421bdafd8b56f7cd1d67c22",
+      "sha256": "7b0964154305216f3bc187fdb652a4cbdcf92de9542cb35b4782f87dca26c4da",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/ruach.html",
       "status": "partially-reviewed"
     },
     {
       "path": "docs/scripture/word-studies/shem.html",
-      "sha256": "abb74cb04c512de1ae563d96761072c5d3ac0074a0b6358ebc9e4782e736ec63",
+      "sha256": "0e5e8d5756bb0b052c006b0a54440827ce4a7178bbda66986092b85a91db3f61",
       "publicUrl": "https://codexofreality.org/scripture/word-studies/shem.html",
       "status": "partially-reviewed"
     },
@@ -8501,7 +8507,7 @@
     },
     {
       "path": "docs/scroll/atlas.html",
-      "sha256": "b36474a913dc85785e10085d98e56ce0846d7f4775e0c27b08b8fb272a95847d",
+      "sha256": "1136b2c271251477c5ce37169258b04809017b784a3399cc7e7cbbcfe1c9fade",
       "publicUrl": "https://codexofreality.org/scroll/atlas.html",
       "status": "operational"
     },
@@ -8573,7 +8579,7 @@
     },
     {
       "path": "docs/scroll/editorial.html",
-      "sha256": "bb10791c4d9280435a64c6afdb04b14a9fe4758fa15ea1075f7e1736a3637e8d",
+      "sha256": "d2f7c0b6510e9b2b8297506b1fa9ede6c843cf422baf9269bd0a4de9118cdb16",
       "publicUrl": "https://codexofreality.org/scroll/editorial.html",
       "status": "operational"
     },
@@ -8591,25 +8597,25 @@
     },
     {
       "path": "docs/scroll/index.html",
-      "sha256": "90d2f5f45501312732bdc27a1593172c5f5ee05b6332b314ef85e16da9f004c2",
+      "sha256": "d2508885d81532131bcfeabc9f9dba784aa7dc020abcbba9ec6fce10f3d42f05",
       "publicUrl": "https://codexofreality.org/scroll/",
       "status": "operational"
     },
     {
       "path": "docs/scroll/lexicon.html",
-      "sha256": "75ced317a0261cbe8e422e8cc02f879e212b3f084100faf93451fbb33bc0a409",
+      "sha256": "b78be4f8492dffb64c83e7b8e1cd7cfe69bf0c84d3e13dffbec5efc2460ad45d",
       "publicUrl": "https://codexofreality.org/scroll/lexicon.html",
       "status": "operational"
     },
     {
       "path": "docs/scroll/reader.html",
-      "sha256": "f86307d013681170a0c1d38a414c09c956319f49a707bcb78d7f50f600871322",
+      "sha256": "fa357222220f7b47154fe12159a553b02c0dbc6429877d569a7f8d19c7446d48",
       "publicUrl": "https://codexofreality.org/scroll/reader.html",
       "status": "operational"
     },
     {
       "path": "docs/scroll/search.html",
-      "sha256": "d5e9bb958200eeb4785d24d16fb7e894917d2346f5e3b4494fb872d3b1c13d8a",
+      "sha256": "4566d248c8887140a092f6db3fb84401d2e860868402719cd0a648b2257b6573",
       "publicUrl": "https://codexofreality.org/scroll/search.html",
       "status": "operational"
     },
@@ -13427,55 +13433,55 @@
     },
     {
       "path": "docs/search.html",
-      "sha256": "1b98986686c886aa7d24bca46571d7e1fe1e0abf88ffde48a61f41f9c3a089b3",
+      "sha256": "ce54da3e4fe843408e32bd2dcc9fba870918c8e4445cef7e610b43a7c17a82d1",
       "publicUrl": "https://codexofreality.org/search.html",
       "status": "operational"
     },
     {
       "path": "docs/sending-test.html",
-      "sha256": "138bc648dad6b0b1f044730996b740a91d7b42fab68eb74dcdd582dbe3a0eca0",
+      "sha256": "5246ff647a0c3aae07f1723e3390c370c17125995cb306fbc2354f4a7bb6ebba",
       "publicUrl": "https://codexofreality.org/sending-test.html",
       "status": "operational"
     },
     {
       "path": "docs/shop.html",
-      "sha256": "e4a63d32e38074ce0682a5a479ecd866ab04ff59c2f6581cade5493fa9042b22",
+      "sha256": "3bcea2cc4857907cff5a717b133790663df3690bdbcbe76927ec06888df9b123",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
     {
       "path": "docs/spark-echo.html",
-      "sha256": "3cc64c9223a37489c5fb0affb8b2d908c78a5b963115fed746eedf0bcc490ca7",
+      "sha256": "a43d1614eb89e11466da0aff1278a79b4eff2e9c8aaaa272e5af7803d401363e",
       "publicUrl": "https://codexofreality.org/spark-echo.html",
       "status": "operational"
     },
     {
       "path": "docs/spatt/about.html",
-      "sha256": "0be7b69d9ee8404a68b973d4e451c839ab335678f632be128893313da2a922ea",
+      "sha256": "1a2d72e42b659a6716797fb6ee34fe7f0a475df25c0452852fc5e3858eed5596",
       "publicUrl": "https://codexofreality.org/spatt/about.html",
       "status": "operational"
     },
     {
       "path": "docs/spatt/index.html",
-      "sha256": "de00f68434d0e229de896bcb1cbc60a219c147964f57528b26fc058da89dffa1",
+      "sha256": "c6a48439178d8e5fbe70f25221058807ca3462d43d361d0058a950911beaa5eb",
       "publicUrl": "https://codexofreality.org/spatt/",
       "status": "operational"
     },
     {
       "path": "docs/spatt/keeper.html",
-      "sha256": "1ecb1373cfdd2eec0fbf554c06d6e9caffb1cf143e886073fc01735a68df0db1",
+      "sha256": "149dfa15b55abf556b10b8200a48f5d9179b54d9229ba782715020d0c286b45a",
       "publicUrl": "https://codexofreality.org/spatt/keeper.html",
       "status": "operational"
     },
     {
       "path": "docs/spatt/publish.html",
-      "sha256": "434a7975984628775de44ed5aeeb1492aa70d013035cdf1fb1bc2937296b7e95",
+      "sha256": "d569e4f123cb9413cbcb9daa9727ff4c3d859815d848c250b5f171c41098e659",
       "publicUrl": "https://codexofreality.org/spatt/publish.html",
       "status": "operational"
     },
     {
       "path": "docs/spatt/rules.html",
-      "sha256": "10f163560925c47c6b15d66770d1f041df387cf9e2367de4eb70ebdb5c4dcc04",
+      "sha256": "0995781976f4bd1a0d77eb4973e4200dae94f030e6a877b89fe641639961a685",
       "publicUrl": "https://codexofreality.org/spatt/rules.html",
       "status": "operational"
     },
@@ -13487,187 +13493,187 @@
     },
     {
       "path": "docs/systems/archive.html",
-      "sha256": "25ff4bd42259596ebeb38308722c103a63efd554e1ea57ef1531bb8f0364eeec",
+      "sha256": "9baafb3cbba8b7027e3ba876667d23a21de28c45576356bed50e69ce71843e25",
       "publicUrl": "https://codexofreality.org/systems/archive.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/frequencies.html",
-      "sha256": "6d5de9f05045fa5389db1ffcb46a27cad328870cf0e0e69a91bf01872d96873f",
+      "sha256": "552be0f6de80a8b2adb44cd375cd310a62277f970d586f5901930d0de3ad8b67",
       "publicUrl": "https://codexofreality.org/systems/frequencies.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/mind-renewal.html",
-      "sha256": "454c04262d20f745bbc43ad48022648b7038b76f61526c83bd4ade7d84208015",
+      "sha256": "bcaaa07ab4cb34ab13f1157407d90854a728a7954d8a98dd3b5482c48cb029c6",
       "publicUrl": "https://codexofreality.org/systems/mind-renewal.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/recoder.html",
-      "sha256": "326422ad30d16b44ba44efdffa205e3f8bca62c88bf522d588a9dec1e563ced1",
+      "sha256": "95aab03926e0ff7497a9636a1230dbd767a235a31313615d103640a71299a864",
       "publicUrl": "https://codexofreality.org/systems/recoder.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/t-7.html",
-      "sha256": "a1dfcc728b1bc0f4ecade133188166ac2f260076306c6a8df9ab6c1a6b09e702",
+      "sha256": "4642737b4361538ce084c0c78449db8e11be7183585dc27503a08a7cbb28f8e7",
       "publicUrl": "https://codexofreality.org/systems/t-7.html",
       "status": "operational"
     },
     {
       "path": "docs/systems/witness.html",
-      "sha256": "f4db30ea66d013fbd77987644109f40305a1fdc98df916968a3db138e5e93d71",
+      "sha256": "2620794546483432b347eb94d9b16678c227d7c7cf924170530dc0a641210548",
       "publicUrl": "https://codexofreality.org/systems/witness.html",
       "status": "operational"
     },
     {
       "path": "docs/teach.html",
-      "sha256": "c573961d5b01878f389c9854978a676a466bd6f9d0335a313dc658e2500ea6cc",
+      "sha256": "156ff4286d8c49ba3a81907267b9dc6c904258e4ea5fc48caecd8c08509f82cc",
       "publicUrl": "https://codexofreality.org/teach.html",
       "status": "operational"
     },
     {
       "path": "docs/theory.html",
-      "sha256": "55aa5c1920825e69b7410004a8c1976e6caf5880020a351804289f4d7870d5c0",
+      "sha256": "a04925b7a7f619d52e6943de74995f6fb2994988dfd4b756cb692da0025a4e6c",
       "publicUrl": "https://codexofreality.org/theory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/artifact-theory.html",
-      "sha256": "08cc20908164c1256fa161a6c70c64a44071ded7e32768449849a1921d6ba6bf",
+      "sha256": "8b5e30b991932eba68f01684a9139d31834abe2ad90f62da0ec7b249baa71555",
       "publicUrl": "https://codexofreality.org/theory/artifact-theory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/bibliography.html",
-      "sha256": "6ad63a4595b38ec7a3ef4cda31f78b03db2d29c17a171253f10064d342fb9e14",
+      "sha256": "ac8ad90222cb1324fd6421bf1ef80a2794c018d928d19d554aa934d037bfd020",
       "publicUrl": "https://codexofreality.org/theory/bibliography.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/canon.html",
-      "sha256": "d1c2244cdac2519c7c08080b39f1bb423bc78cd9c157481053795bf4c1c67647",
+      "sha256": "cc9b02c50b1a3e70581443fc625fee9e41305a67b9a79672bfe9129c40fd2d40",
       "publicUrl": "https://codexofreality.org/theory/canon.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/delta-framework.html",
-      "sha256": "fccc4c0237c982ef21c92895a4f6ed4d12b5262f28204fa9c8100d4f39d6a1b4",
+      "sha256": "4c042ec33d21955469cfec314630a2fae5d1cb7d8c722b023a8545720d9eefb3",
       "publicUrl": "https://codexofreality.org/theory/delta-framework.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/equations/eq00.html",
-      "sha256": "962579b90d976b6fe90aec3b7d2a677eb5e0336360ef5bb20d4175162be639bb",
+      "sha256": "5dcb280c859cb04cc7e37dfbfd2e54baf3545758d37aefb87901a398fbac6a4e",
       "publicUrl": "https://codexofreality.org/theory/equations/eq00.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/equations/eq01.html",
-      "sha256": "ea906fa78d2fbde1d40b44bda3fdad2b57ee4b62226b819b4820b07181d9e50f",
+      "sha256": "4c591bf697b196436fb083ffaebc08b321341c5ea874904bf1f080e98a23bde3",
       "publicUrl": "https://codexofreality.org/theory/equations/eq01.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq02.html",
-      "sha256": "564e9bc30fdd746f4aaf522a246d763b6e7f39c091e2059a8942732e5c1dcb06",
+      "sha256": "eaf946995fb915a08f0b14552801b09379e994ab2d4f51b4e23ae77cc3fddac8",
       "publicUrl": "https://codexofreality.org/theory/equations/eq02.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq03.html",
-      "sha256": "75e78832ec8fca73ded546c6cf7440c221818beab07679271ad219ba6fd52730",
+      "sha256": "1d2a636c9a8fc0c47c886ac23224eb1cbb993c1c4eba80348c094b93604bc66f",
       "publicUrl": "https://codexofreality.org/theory/equations/eq03.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq04.html",
-      "sha256": "b7177c1780dc1a20cad9ddc685a187f5c9182a34c0db4a6de2023f07e9e87984",
+      "sha256": "acb53f84107863dc7c3cd61a99ba979d2249b0a8fd63774c1ba78fc7737519ad",
       "publicUrl": "https://codexofreality.org/theory/equations/eq04.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq04b.html",
-      "sha256": "494b0adbb0c05ac5054a7315f0ac4c87b735dba6978149b9e9a7f7ed191684f4",
+      "sha256": "3d3e0e144590c9bbcb3bcbc69f37159ce2c4888f8c470e11dd54cf13af206012",
       "publicUrl": "https://codexofreality.org/theory/equations/eq04b.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq05.html",
-      "sha256": "3912f107a03e9b3b3165e75a6db1dad08c3971a0ce11cc58beb77be58075fd9b",
+      "sha256": "f634e9d02f1ef58c3bf8f2179760798d45ae7c1790afee7f99b699ccfaafecdc",
       "publicUrl": "https://codexofreality.org/theory/equations/eq05.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq06.html",
-      "sha256": "a01a52e152513535248489876756ee0579975b740b93f525bf5f5657092884a2",
+      "sha256": "ee6147f5768e5b2055dfe9f92a07444ecbc2403702952540628fa616e237de92",
       "publicUrl": "https://codexofreality.org/theory/equations/eq06.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq07.html",
-      "sha256": "d1a9acc84b0bf6a28fc885f251b0e6ff16bb316132b67b77b4d61f457a008b4c",
+      "sha256": "ebbea2c44cf6915f59430294e5dfe35b07b556df4f6c5f60e172c106aad8dfd6",
       "publicUrl": "https://codexofreality.org/theory/equations/eq07.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq08.html",
-      "sha256": "56a191c0926cfdb063fde4ed6163210479271de23f0ba66abef04b46376de6cd",
+      "sha256": "8a5a88f0a215ac307363f957c2fdc9bdbb402b41c9e93d01d46ab0fcc47a4e0e",
       "publicUrl": "https://codexofreality.org/theory/equations/eq08.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq09.html",
-      "sha256": "78537bdac3b7dfbe28ff30e3a66a754b852a130366a49c749e2c2351c9c0ac79",
+      "sha256": "18a5ea21776b0fc9d1ecc1e519740de7cdeb41eade999bb84e1ef0a99c386248",
       "publicUrl": "https://codexofreality.org/theory/equations/eq09.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq10.html",
-      "sha256": "c191be19b937f54039f15ed3732f95aa7e83af749e54fcd762ce9a8010c2e9c9",
+      "sha256": "9c7dce95885f458d51f12f37daefffc4159368ac4ef9593ffcce913c7648653f",
       "publicUrl": "https://codexofreality.org/theory/equations/eq10.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq11.html",
-      "sha256": "1c28700db1c3cfa2aa25a2b36efdec31cf366b7fc649ca768a201d9fbcc34a34",
+      "sha256": "3ea809094f26f1c5a8baeb67eff505a23210db41273ed98b810591452d94fc48",
       "publicUrl": "https://codexofreality.org/theory/equations/eq11.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq12.html",
-      "sha256": "3ebdafd8976831c1c7082ad9fd1497b2b94098627ced4abc106f7a7ffd45c824",
+      "sha256": "8b5b2e73283873f1deef50af3860040e5bd7f6ebeca4807ac5c0363351848e12",
       "publicUrl": "https://codexofreality.org/theory/equations/eq12.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq13.html",
-      "sha256": "1a5536b8005778e4dcb82f7b615cade429b0df177cd401bd69b33cc9fe2cfd46",
+      "sha256": "661f19059529205b9633430b52af0be531e7600c76d2b8af32ec0aade79c398f",
       "publicUrl": "https://codexofreality.org/theory/equations/eq13.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq14.html",
-      "sha256": "f6678de791a08e183ca41a1807530045884af0ca558f12aa512fc6aef9c9602f",
+      "sha256": "fc49e17e397b0fcf69f319044980ef78cfb833fff30d7dc41ddad45112d6a34a",
       "publicUrl": "https://codexofreality.org/theory/equations/eq14.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq15.html",
-      "sha256": "1efcdd1d0a0e961eec8da5d701099835d6641f091c93a6645ae12e27a8131af2",
+      "sha256": "7842438f8ed07b28ae0e0544f218ee46e800995fa50070809329a55b0e3c4000",
       "publicUrl": "https://codexofreality.org/theory/equations/eq15.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq16.html",
-      "sha256": "bec7ccea67270cd1b30e32c7c7436b0b009d6d33b24ffdd46df9e3ecf15d459e",
+      "sha256": "71a73ac6e37decdc7a23e23286c71afa3747e7a9ce0db9de61a78f40a0116873",
       "publicUrl": "https://codexofreality.org/theory/equations/eq16.html",
       "status": "unverified"
     },
     {
       "path": "docs/theory/equations/eq17.html",
-      "sha256": "be746f3822c39efbe1434214dbdaa326c23d999cb88a7aeada6999cef6b81980",
+      "sha256": "f0c1fc092ea3ec7d510cc66996a1b98bddad6e399523ebe33133fb18a049b82f",
       "publicUrl": "https://codexofreality.org/theory/equations/eq17.html",
       "status": "unverified"
     },
@@ -13691,43 +13697,43 @@
     },
     {
       "path": "docs/theory/living-technology.html",
-      "sha256": "559e14c6dd36cd2667f6c28c13fc00a699325a2f2d2c61b153e19e5fa8b8525c",
+      "sha256": "313342c7613a368ee374294ae8f108bca67b78b0893c93ec0def8193d18994db",
       "publicUrl": "https://codexofreality.org/theory/living-technology.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/master-equation.html",
-      "sha256": "e1c64ae968b0b0703e65939bf8651b78a91f561b4874e0f263fee88e5d4baab9",
+      "sha256": "2f1323b5bbf1e65e1bf1ea7cf0031be508b766dd3cd6c69ec50762693ef32c58",
       "publicUrl": "https://codexofreality.org/theory/master-equation.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/memory.html",
-      "sha256": "1328a2d27d87dc7e6d4ad21d06d0cea86bf97c645414f34cca654806e0d40269",
+      "sha256": "5182d96d1086582aef424b03d08b011122e6c72b7e5ab9eb91ac3321da26c9a8",
       "publicUrl": "https://codexofreality.org/theory/memory.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/notation.html",
-      "sha256": "c5913f33efef9c83480e90f404021570a54edd2f951902c9865e34529348e819",
+      "sha256": "af3843c9533fcbb10b5eeac903f8ed651cea29d5256c8402925262278b7352b4",
       "publicUrl": "https://codexofreality.org/theory/notation.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/operators.html",
-      "sha256": "75daec4811347a36dc383bfef932436faded1a99353554c3c9d154f7946d7b77",
+      "sha256": "2045ec3d4b52a202e0f960043cde31318586bf799bb68cc29dd8259cd32c403a",
       "publicUrl": "https://codexofreality.org/theory/operators.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/thirteen-moons.html",
-      "sha256": "72c7c34d024e60093789dc59dca3b2e2daa158e2f6a5884ad172566c9f28e520",
+      "sha256": "d95b4c2184d4f62b1a16c753ad77154a9a369b7a610e5cf5466803ae690b0fcb",
       "publicUrl": "https://codexofreality.org/theory/thirteen-moons.html",
       "status": "operational"
     },
     {
       "path": "docs/theory/unified-field.html",
-      "sha256": "8cbed585a1cad1c9c4ef7ef294235cc58fe837857ce12aefcd9a9479c49eb704",
+      "sha256": "10e63486ae566302b5e6d67237b11542afe2932ba2c913c41c337544aefbcfce",
       "publicUrl": "https://codexofreality.org/theory/unified-field.html",
       "status": "operational"
     },
@@ -13739,13 +13745,13 @@
     },
     {
       "path": "docs/timeline.html",
-      "sha256": "1d04656ddf7462336c2bb6cc014ff390244088b037954ce4e9651bcb3e2a43ee",
+      "sha256": "05512d8befad5312b63a0eff1ca186fa7aa6d64f44f8dcc9fa8521248169f342",
       "publicUrl": "https://codexofreality.org/timeline.html",
       "status": "operational"
     },
     {
       "path": "docs/witness-method.html",
-      "sha256": "b4924f6fc5a1032798ee342ce050c62ba170720d81aaeb6f8699ae767f772f72",
+      "sha256": "41115f5c66173cdb8a805ace839808c643c277417ab11c9a78c2932a6a0f9911",
       "publicUrl": "https://codexofreality.org/witness-method.html",
       "status": "operational"
     },
@@ -13757,13 +13763,13 @@
     },
     {
       "path": "docs/witness.html",
-      "sha256": "5cd75083b345a6b229aea531c83168dbf40aa5fd8d7b3bc2e883d15689ffdd82",
+      "sha256": "304e6949aae147f8cfa9c12e376e9cea91d8aef0b594a9d48a66cab2a158e22b",
       "publicUrl": "https://codexofreality.org/witness.html",
       "status": "operational"
     },
     {
       "path": "docs/your-circle.html",
-      "sha256": "ae2d2e59908fc43351b78b6213e3a126245762dbede9ecac1f41c934704b6ae0",
+      "sha256": "ba24605eabb6ad712ad122101062248fa368ccb507937050f9883ab1c333c91e",
       "publicUrl": "https://codexofreality.org/your-circle.html",
       "status": "operational"
     }
