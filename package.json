@@ -32,6 +32,8 @@
     "validate:landing": "npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit",
     "spark:knowledge": "node scripts/build-spark-knowledge.mjs",
     "spark:shelves": "node scripts/build-spark-shelves.mjs",
+    "spark:mind": "node scripts/build-shared-mind.mjs",
+    "spark:mind:check": "node scripts/build-shared-mind.mjs --check",
     "spark:knowledge:check": "node scripts/build-spark-knowledge.mjs --check",
     "spark:shelves:check": "node scripts/build-spark-shelves.mjs --check",
     "release:state": "node scripts/build-release-state.mjs",
