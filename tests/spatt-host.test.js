@@ -197,7 +197,7 @@ test("Aaron's hand: unpublish at once, and his word releases a hold", async () =
 
 test("the keeper roads refuse without the house key", async () => {
   const store = await claimedStore();
-  for (const action of ["log", "keeper-unpublish", "release", "founding-add", "founding-list"]) {
+  for (const action of ["log", "keeper-unpublish", "release", "founding-add", "founding-list", "rebind"]) {
     const r = await core.handleSpatt(store, action, { slug: "martas-pottery", name: "x-shop" }, NOKEY);
     assert.equal(r.status, 401, action);
   }

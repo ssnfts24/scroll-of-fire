@@ -2849,7 +2849,7 @@ export async function handleSpatt(store, action, body, ctx) {
   }
 
   /* Aaron's hand, behind the house key. */
-  if (action === "log" || action === "keeper-unpublish" || action === "release" || action === "founding-add" || action === "founding-list") {
+  if (action === "log" || action === "keeper-unpublish" || action === "release" || action === "founding-add" || action === "founding-list" || action === "rebind") {
     if (!ctx || !ctx.houseKeyOk) return { status: 401, json: { ok: false, code: "house-key", words: "This readout answers only to the house key." } };
     if (action === "log") return { status: 200, json: { ok: true, governor: GOVERNOR, rulesVersion: RULES_VERSION, log: await readLog() } };
     if (action === "founding-list") return { status: 200, json: { ok: true, founding: await readFounding() } };
@@ -2867,6 +2867,27 @@ export async function handleSpatt(store, action, body, ctx) {
     if (!slug) return { status: 400, json: { ok: false, words: "Name the shop." } };
     const rec = await store.getJSON("shop:" + slug);
     if (!rec) return { status: 200, json: { ok: false, words: "No shop stands under that name." } };
+    /* The keeper re-bind (Dec 12, 2026, Aaron's word on his
+       refused press): a shop's keeper can hold a new publish
+       key — born when the app's record was rebuilt without
+       its bond — while the gate still knows the old one, and
+       every press with the new key is rightly refused. This
+       road, Aaron's hand only, binds the standing record to
+       the new key: the record's key mark (keyHash) is the
+       ONLY thing that moves — the shop's standing, keeping,
+       page, name and history stand untouched, and the old
+       key publishes no more. No other road can move a key
+       mark: a claim under a different key is still refused
+       as taken, and every keeper road still checks the
+       standing mark first. */
+    if (action === "rebind") {
+      if (!keyHash) return { status: 400, json: { ok: false, code: "no-key", words: "Name the shop's new publish key — the one the keeper's app now holds. Nothing changed." } };
+      if (rec.keyHash === keyHash) return { status: 200, json: { ok: true, code: "already", words: slug + " already stands bound to that key. Nothing changed." } };
+      rec.keyHash = keyHash;
+      await store.setJSON("shop:" + slug, rec);
+      await writeLog(logLine(at, "rebound", slug, "bound to a new key by Aaron's hand (fingerprint " + keyHash.slice(0, 10) + ")"));
+      return { status: 200, json: { ok: true, code: "rebound", words: slug + " is bound to the new key. The keeper's new key now publishes at this name; the old key no longer does." } };
+    }
     if (action === "keeper-unpublish") {
       rec.standing = false;
       await store.setJSON("shop:" + slug, rec);
