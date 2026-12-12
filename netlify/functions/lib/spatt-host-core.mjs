@@ -46,6 +46,7 @@
  */
 
 import { createHash, timingSafeEqual } from "node:crypto";
+import { unpackPublishPack } from "./tinymark-pack.mjs";
 import {
   RULES_VERSION, GOVERNOR, NAME_SHAPE, NAME_MIN, NAME_MAX,
   RESERVED_NAMES, PROHIBITED,
@@ -2581,7 +2582,22 @@ export async function handleSpatt(store, action, body, ctx) {
        list keeps its other roads (the name screen's
        exceptions at claiming, Aaron's hand over the list);
        it is simply not read here. */
-    const html = String(b.html || "");
+    /* The packed road (v10.25, Aaron's word, Dec 12, 2026:
+       "Use our new language to fix this"): the app may send
+       the page packed in the tiny-mark form instead of plain.
+       The pack is verified whole (stamp, rebuilt dictionary,
+       CRC) and unpacked here, and every standing check below
+       runs on the unpacked page exactly as it runs on a plain
+       one — the cap included. A pack that does not check out
+       is refused whole and nothing is held or published. The
+       served page is the unpacked page, byte for byte what
+       the app composed. */
+    let html = String(b.html || "");
+    if (!html && b.htmlPacked !== undefined) {
+      const un = unpackPublishPack(b.htmlPacked);
+      if (!un.ok) return { status: 400, json: { ok: false, code: "packed", words: un.words } };
+      html = un.html;
+    }
     if (!html || html.length > PAGE_CAP) return { status: 400, json: { ok: false, code: "page", words: "The page did not arrive whole. Nothing was published; send it again." } };
     const verdict = screenPage(b.fields);
     if (!verdict.ok) {
