@@ -6,7 +6,8 @@
  * key in the x-spatt-key header; the key is hashed the moment
  * it arrives and only the hash is ever kept (see
  * lib/spatt-host-core.mjs). Aaron's hand (the log readout,
- * unpublish, release of a hold, the founding list) answers
+ * unpublish, release of a hold, the founding list, and a
+ * shop's re-bind to a new publish key) answers
  * only to the house key in the x-spatt-house-key header,
  * against SPATT_HOUSE_KEY, failing closed, in the house
  * manner of spark-house.mjs.
@@ -149,7 +150,7 @@ export default async function handler(req) {
   }
   const action = String(body.action || url.searchParams.get("action") || "");
 
-  const keeperAction = ["log", "keeper-unpublish", "release", "founding-add", "founding-list"].includes(action);
+  const keeperAction = ["log", "keeper-unpublish", "release", "founding-add", "founding-list", "rebind"].includes(action);
   let houseKeyOk = false;
   if (keeperAction) {
     const expected = process.env.SPATT_HOUSE_KEY;
