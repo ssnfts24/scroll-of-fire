@@ -6,7 +6,7 @@
     "404.html": 139000,
     "ab.html": 638000,
     "about-aaron.html": 760000,
-    "account.html": 462000,
+    "account.html": 493295,
     "aiyana-dashboard.html": 399000,
     "aiyanas-world.html": 409000,
     "alignment-ledger.html": 903100,
@@ -54,7 +54,7 @@
     "provenance.html": 730112,
     "read-your-own-day.html": 672768,
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html": 688128,
-    "search.html": 673000,
+    "search.html": 674168,
     "sending-test.html": 733000,
     "shop.html": 1250600,
     "spatt/about.html": 538000,
@@ -111,5 +111,10 @@
     "witness.html": 865000,
     "your-circle.html": 658800,
     "common-hearth.html": 599000
-  }
+  },
+  "assetCaps": {
+    "assets/data/spark-library.tmk": 500000
+  },
+  "assetNote": "Asset budgets (seat decision, Dec 12, 2026, outside-in-the-new-language §3): the whole packed library rides the account home's mind store as a budgeted artefact. The store stands at 479,576 B all-in (dictionary counted inside the packed file); its budget is 500,000 B, headroom 20,424 B, about one growth step. account.html's own page cap rose by exactly the measured growth of its counted js/css weight (31,295 B: the tiny-mark decode adapter, its account load script, and their script tags), from 462,000 to 493,295; no other page's cap changed. tests/tinymark-stores.test.js asserts the store stands under its asset budget and that its dictionary stamp verifies.",
+  "searchPackedNote": "Search packed road (Workstream 4, Dec 12, 2026, outside-in-the-new-language §4): search.html's cap rose by exactly the measured growth of its counted js weight (1,168 B: the packed-road hook in living-search.js, which loads living-search-packed.js on first use), from 673,000 to 674,168; no other page's cap changed. The growth buys the packed index road: the shards search.html fetches at query time fall from 3,330,855 B plain to 2,097,399 B on the packed road (dictionary counted once, claims plain), proven identical in results by tests/living-search-packed.test.js."
 }

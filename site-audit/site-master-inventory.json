@@ -3,7 +3,7 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 535,
+    "resources": 537,
     "publicHtmlPages": 227,
     "catalogEntries": 89,
     "issueCounts": {
@@ -13,7 +13,7 @@
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 2,
       "not-linked-directly-from-homepage": 15,
-      "not-published-in-catalog": 29,
+      "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
   },
@@ -822,7 +822,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (16 files)",
+      "title": "docs/assets/data (17 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -890,7 +890,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (359 files)",
+      "title": "docs/assets/js (365 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -907,7 +907,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (176 files)",
+      "title": "docs/assets/media (186 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -931,6 +931,23 @@
       "relatedProjects": [],
       "sourcePath": "docs/assets/search",
       "publicUrl": "https://codexofreality.org/assets/search",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
+      "id": "docs-assets:assets/search-packed",
+      "title": "docs/assets/search-packed (5 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/assets/search-packed",
+      "publicUrl": "https://codexofreality.org/assets/search-packed",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -15186,7 +15203,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (47 files)",
+      "title": "scripts/ (49 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15254,7 +15271,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (422 files)",
+      "title": "tests/ (425 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -18485,6 +18502,25 @@
       "area": null,
       "relatedProjects": [],
       "sourcePath": "CITATION.cff",
+      "publicUrl": null,
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": null,
+      "privacyEligibility": "development-only",
+      "discoverability": null,
+      "issues": [
+        "not-published-in-catalog"
+      ]
+    },
+    {
+      "id": "repo:CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
+      "title": "CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
+      "description": "Root-level ZIP archive package. Not approved for the public catalog; review before adding a site entry.",
+      "category": "Repository root file",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
       "publicUrl": null,
       "publicationStatus": "source-only",
       "lastVerifiedSourceRevision": "548e858",
