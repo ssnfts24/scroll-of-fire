@@ -3,7 +3,7 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 535,
+    "resources": 536,
     "publicHtmlPages": 227,
     "catalogEntries": 89,
     "issueCounts": {
@@ -13,7 +13,7 @@
       "compatibility-redirect-page": 8,
       "reachable-only-through-atlas": 2,
       "not-linked-directly-from-homepage": 15,
-      "not-published-in-catalog": 29,
+      "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
   },
@@ -47,7 +47,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/ab.html",
@@ -99,7 +98,6 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/about-aaron.html",
@@ -170,7 +168,6 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/aiyanas-world.html",
@@ -216,7 +213,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/alignment-ledger.html",
@@ -265,7 +261,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/card-album.html",
@@ -313,7 +308,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -359,7 +353,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scroll/editorial.html",
@@ -407,7 +400,6 @@
         "theory.html",
         "timeline.html",
         "witness-method.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/claims-atlas.html",
@@ -526,7 +518,6 @@
         "theory/unified-field.html",
         "timeline.html",
         "witness-method.html",
-        "witness-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -573,7 +564,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/codex-guide.html",
@@ -617,7 +607,6 @@
         "provenance.html",
         "shop.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/codex-white-paper.html",
@@ -659,7 +648,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/common-hearth.html",
@@ -703,7 +691,6 @@
         "moons.html",
         "shop.html",
         "teach.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/companions.html",
@@ -750,7 +737,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/covenant-caravan.html",
@@ -907,7 +893,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (176 files)",
+      "title": "docs/assets/media (186 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1396,7 +1382,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/account.html",
@@ -2598,7 +2583,6 @@
         "spatt/rules.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/privacy-policy.html",
@@ -2818,7 +2802,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/about.html",
@@ -2907,7 +2890,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/01.html",
@@ -2995,7 +2977,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/02.html",
@@ -3083,7 +3064,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/03.html",
@@ -3171,7 +3151,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/04.html",
@@ -3259,7 +3238,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/05.html",
@@ -3347,7 +3325,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/06.html",
@@ -3435,7 +3412,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/07.html",
@@ -3523,7 +3499,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/08.html",
@@ -3611,7 +3586,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/09.html",
@@ -3699,7 +3673,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/10.html",
@@ -3787,7 +3760,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/11.html",
@@ -3875,7 +3847,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/12.html",
@@ -3963,7 +3934,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/13.html",
@@ -4051,7 +4021,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/14.html",
@@ -4139,7 +4108,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/15.html",
@@ -4227,7 +4195,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/16.html",
@@ -4315,7 +4282,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/17.html",
@@ -4403,7 +4369,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/18.html",
@@ -4491,7 +4456,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/19.html",
@@ -4579,7 +4543,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/20.html",
@@ -4667,7 +4630,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/21.html",
@@ -4755,7 +4717,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/22.html",
@@ -4843,7 +4804,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/23.html",
@@ -4931,7 +4891,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/24.html",
@@ -5019,7 +4978,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/25.html",
@@ -5107,7 +5065,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/26.html",
@@ -5195,7 +5152,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/27.html",
@@ -5283,7 +5239,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/28.html",
@@ -5371,7 +5326,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/29.html",
@@ -5459,7 +5413,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/30.html",
@@ -5547,7 +5500,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/31.html",
@@ -5635,7 +5587,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/32.html",
@@ -5723,7 +5674,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/33.html",
@@ -5811,7 +5761,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/34.html",
@@ -5899,7 +5848,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/35.html",
@@ -5987,7 +5935,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/36.html",
@@ -6075,7 +6022,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/37.html",
@@ -6163,7 +6109,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/38.html",
@@ -6251,7 +6196,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/39.html",
@@ -6339,7 +6283,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/exodus/40.html",
@@ -6437,7 +6380,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/01.html",
@@ -6535,7 +6477,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/02.html",
@@ -6633,7 +6574,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/03.html",
@@ -6731,7 +6671,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/04.html",
@@ -6829,7 +6768,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/05.html",
@@ -6927,7 +6865,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/06.html",
@@ -7025,7 +6962,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/07.html",
@@ -7123,7 +7059,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/08.html",
@@ -7221,7 +7156,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/09.html",
@@ -7319,7 +7253,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/10.html",
@@ -7417,7 +7350,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/11.html",
@@ -7515,7 +7447,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/12.html",
@@ -7613,7 +7544,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/13.html",
@@ -7711,7 +7641,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/14.html",
@@ -7809,7 +7738,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/15.html",
@@ -7907,7 +7835,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/16.html",
@@ -8005,7 +7932,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/17.html",
@@ -8103,7 +8029,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/18.html",
@@ -8201,7 +8126,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/19.html",
@@ -8299,7 +8223,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/20.html",
@@ -8397,7 +8320,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/21.html",
@@ -8495,7 +8417,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/22.html",
@@ -8593,7 +8514,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/23.html",
@@ -8691,7 +8611,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/24.html",
@@ -8789,7 +8708,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/25.html",
@@ -8887,7 +8805,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/26.html",
@@ -8985,7 +8902,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/27.html",
@@ -9083,7 +8999,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/28.html",
@@ -9181,7 +9096,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/29.html",
@@ -9279,7 +9193,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/30.html",
@@ -9377,7 +9290,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/31.html",
@@ -9475,7 +9387,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/32.html",
@@ -9573,7 +9484,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/33.html",
@@ -9671,7 +9581,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/34.html",
@@ -9769,7 +9678,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/35.html",
@@ -9867,7 +9775,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/36.html",
@@ -9965,7 +9872,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/37.html",
@@ -10063,7 +9969,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/38.html",
@@ -10161,7 +10066,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/39.html",
@@ -10259,7 +10163,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/40.html",
@@ -10357,7 +10260,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/41.html",
@@ -10455,7 +10357,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/42.html",
@@ -10553,7 +10454,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/43.html",
@@ -10651,7 +10551,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/44.html",
@@ -10749,7 +10648,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/45.html",
@@ -10847,7 +10745,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/46.html",
@@ -10945,7 +10842,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/47.html",
@@ -11043,7 +10939,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/48.html",
@@ -11141,7 +11036,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/49.html",
@@ -11239,7 +11133,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/genesis/50.html",
@@ -11297,7 +11190,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/lemma.html",
@@ -11351,7 +11243,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/adam.html",
@@ -11405,7 +11296,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/adamah.html",
@@ -11458,7 +11348,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/davar.html",
@@ -11513,7 +11402,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/enosh.html",
@@ -11567,7 +11455,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/nephesh.html",
@@ -11621,7 +11508,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/or.html",
@@ -11675,7 +11561,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/ruach.html",
@@ -11728,7 +11613,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/shem.html",
@@ -12039,7 +11923,6 @@
         "shop.html",
         "spatt/index.html",
         "spatt/rules.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spatt/keeper.html",
@@ -12078,7 +11961,6 @@
         "shop.html",
         "spatt/index.html",
         "spatt/rules.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spatt/publish.html",
@@ -12236,7 +12118,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/operators.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq01.html",
@@ -12289,7 +12170,6 @@
         "theory/memory.html",
         "theory/notation.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq02.html",
@@ -12342,7 +12222,6 @@
         "theory/frequency-governance.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq03.html",
@@ -12395,7 +12274,6 @@
         "theory/ethics.html",
         "theory/frequency-governance.html",
         "theory/glossary.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq04.html",
@@ -12448,7 +12326,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq04b.html",
@@ -12500,7 +12377,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/memory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq05.html",
@@ -12555,7 +12431,6 @@
         "theory/frequency-governance.html",
         "theory/glossary.html",
         "theory/living-technology.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq06.html",
@@ -12604,7 +12479,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq07.html",
@@ -12653,7 +12527,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq08.html",
@@ -12705,7 +12578,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq09.html",
@@ -12757,7 +12629,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq10.html",
@@ -12810,7 +12681,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq11.html",
@@ -12863,7 +12733,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq12.html",
@@ -12915,7 +12784,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq13.html",
@@ -12967,7 +12835,6 @@
         "theory/glossary.html",
         "theory/memory.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq14.html",
@@ -13019,7 +12886,6 @@
         "theory/glossary.html",
         "theory/memory.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq15.html",
@@ -13071,7 +12937,6 @@
         "theory/glossary.html",
         "theory/memory.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq16.html",
@@ -13124,7 +12989,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/operators.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq17.html",
@@ -13286,7 +13150,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -13329,7 +13193,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/downloads.html",
@@ -13379,7 +13242,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/episodes.html",
@@ -13428,7 +13290,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/equinox-passage.html",
@@ -13475,7 +13336,6 @@
         "theory.html",
         "theory/equations/eq09.html",
         "theory/memory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/ethics.html",
@@ -13533,7 +13393,6 @@
         "shop.html",
         "spatt/about.html",
         "theory.html",
-        "witness-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -13592,7 +13451,6 @@
         "theory/living-technology.html",
         "theory/operators.html",
         "theory/thirteen-moons.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/systems/frequencies.html",
@@ -13644,7 +13502,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/genesis-5-timeline.html",
@@ -13687,7 +13544,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/genesis-oracle.html",
@@ -13728,7 +13584,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/install.html",
@@ -13802,7 +13657,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/glossary.html",
@@ -13851,7 +13705,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/glyphs.html",
@@ -13899,7 +13752,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/guide.html",
@@ -13957,7 +13809,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/word-studies/index.html",
@@ -13996,7 +13847,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/how-buying-works.html",
@@ -14053,7 +13903,6 @@
         "systems/witness.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/hub.html",
@@ -14101,7 +13950,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/invoke.html",
@@ -14162,7 +14010,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/lab.html",
@@ -14211,7 +14058,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/ledger.html",
@@ -14304,7 +14150,6 @@
         "start.html",
         "systems/frequencies.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/teach.html",
@@ -14354,7 +14199,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/methods.html",
@@ -14403,7 +14247,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/micro.html",
@@ -14448,7 +14291,6 @@
         "start.html",
         "systems/frequencies.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/systems/mind-renewal.html",
@@ -14491,7 +14333,6 @@
         "provenance.html",
         "read-your-own-day.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/moons.html",
@@ -14543,7 +14384,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/one-word.html",
@@ -14583,7 +14423,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/pattern-breaker.html",
@@ -14635,7 +14474,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/garden.html",
@@ -14676,7 +14514,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/pay.html",
@@ -14725,7 +14562,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/timeline.html",
@@ -14783,7 +14619,6 @@
         "systems/mind-renewal.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/practices.html",
@@ -14834,7 +14669,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/provenance.html",
@@ -14884,7 +14718,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/read-your-own-day.html",
@@ -14930,7 +14763,6 @@
         "systems/frequencies.html",
         "systems/mind-renewal.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/systems/recoder.html",
@@ -15254,7 +15086,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (422 files)",
+      "title": "tests/ (424 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -18497,6 +18329,25 @@
       ]
     },
     {
+      "id": "repo:CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
+      "title": "CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
+      "description": "Root-level ZIP archive package. Not approved for the public catalog; review before adding a site entry.",
+      "category": "Repository root file",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "CODEX-FINAL-UPLOAD-PART-01-OF-06.zip",
+      "publicUrl": null,
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": null,
+      "privacyEligibility": "development-only",
+      "discoverability": null,
+      "issues": [
+        "not-published-in-catalog"
+      ]
+    },
+    {
       "id": "repo:CODEX-LIFE-ATLAS-ARCHITECTURE.md",
       "title": "CODEX-LIFE-ATLAS-ARCHITECTURE.md",
       "description": "Root-level Markdown publication or project document. Not approved for the public catalog; review before adding a site entry.",
@@ -19422,7 +19273,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scripture/index.html",
@@ -19465,7 +19315,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scroll/atlas.html",
@@ -19509,7 +19358,6 @@
         "scroll/index.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scroll/lexicon.html",
@@ -19566,7 +19414,6 @@
         "scroll/reader.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scroll/index.html",
@@ -19607,7 +19454,6 @@
         "scroll/index.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scroll/reader.html",
@@ -19651,7 +19497,6 @@
         "scroll/index.html",
         "scroll/lexicon.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/scroll/search.html",
@@ -19698,7 +19543,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/sending-test.html",
@@ -19752,7 +19596,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/shop.html",
@@ -19800,7 +19643,6 @@
         "start.html",
         "systems/archive.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/search.html",
@@ -19849,7 +19691,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spark-echo.html",
@@ -19891,7 +19732,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/app.html",
@@ -19933,7 +19773,6 @@
         "shop.html",
         "spatt/index.html",
         "spatt/rules.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spatt/about.html",
@@ -19974,7 +19813,6 @@
         "moons.html",
         "shop.html",
         "spatt/rules.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spatt/index.html",
@@ -20016,7 +19854,6 @@
         "shop.html",
         "spatt/about.html",
         "spatt/index.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spatt/rules.html",
@@ -20065,7 +19902,6 @@
         "start.html",
         "systems/frequencies.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/systems/archive.html",
@@ -20111,7 +19947,6 @@
         "systems/frequencies.html",
         "systems/recoder.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/systems/t-7.html",
@@ -20165,7 +20000,6 @@
         "theory/living-technology.html",
         "theory/memory.html",
         "theory/thirteen-moons.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/artifact-theory.html",
@@ -20224,7 +20058,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/bibliography.html",
@@ -20298,7 +20131,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/canon.html",
@@ -20361,7 +20193,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/delta-framework.html",
@@ -20416,7 +20247,6 @@
         "theory/master-equation.html",
         "theory/notation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/equations/eq00.html",
@@ -20501,7 +20331,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory.html",
@@ -20555,7 +20384,6 @@
         "theory/operators.html",
         "theory/thirteen-moons.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/living-technology.html",
@@ -20614,7 +20442,6 @@
         "theory/operators.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/master-equation.html",
@@ -20657,7 +20484,6 @@
         "theory.html",
         "theory/equations/eq16.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/memory.html",
@@ -20702,7 +20528,6 @@
         "theory/glossary.html",
         "theory/master-equation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/notation.html",
@@ -20746,7 +20571,6 @@
         "theory/delta-framework.html",
         "theory/equations/eq01.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/operators.html",
@@ -20803,7 +20627,6 @@
         "theory/living-technology.html",
         "theory/memory.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/thirteen-moons.html",
@@ -20868,7 +20691,6 @@
         "theory/operators.html",
         "theory/thirteen-moons.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/theory/unified-field.html",
@@ -20919,7 +20741,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/map.html",
@@ -20969,7 +20790,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/13-moon-whitepaper.html",
@@ -21015,8 +20835,7 @@
         "theory.html",
         "theory/equations/eq02.html",
         "theory/memory.html",
-        "theory/operators.html",
-        "witness-world.html"
+        "theory/operators.html"
       ],
       "canonicalUrl": "https://codexofreality.org/witness.html",
       "privacyEligibility": "approved-public",
@@ -21066,7 +20885,6 @@
         "teach.html",
         "theory.html",
         "timeline.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/witness-method.html",
@@ -21112,7 +20930,6 @@
         "start.html",
         "systems/frequencies.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/systems/witness.html",
@@ -21153,7 +20970,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/your-circle.html",
