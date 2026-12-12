@@ -64,6 +64,39 @@
  *         -> stores the keeper feed
  *   GET   ?feed=keeper with the keeper key -> the stored
  *         keeper feed, or a plainly empty one
+ *
+ * THE PACKED READ (Dec 12, 2026, the outside shaping,
+ * Workstream 2). Either road's GET gains a packed form,
+ * ?format=packed, riding beside the plain read: no format
+ * parameter is the plain JSON read above, behaviour
+ * unchanged, and the canonical stored record stays plain
+ * JSON exactly as today. POST never packs; the parameter
+ * is a read's shape only. A format value this bridge does
+ * not carry is refused whole (400), in the house shapes.
+ *
+ * The packed form is the tiny-mark language's TEXT form
+ * (the bench proof of Dec 12, 2026, Load 2, whose lawful
+ * shape it follows): one framing header line carrying the
+ * dictionary stamp (aab97673), the road, the feed's written
+ * time byte-exact, and a CRC-32 check of the store text
+ * under it; then the marks as tiny records, two per mark:
+ * a prose record (topic as the title stream, and for the
+ * keeper the words as the body stream, judged canonically
+ * like all library prose) and a data record whose D: block
+ * carries the reference line (day, colour, and for the
+ * keeper the image) whole and byte-exact. The encoder is
+ * lib/sphere-marks-tinymark.mjs, a port of the office's
+ * codec proven byte-identical against it; the client
+ * decoder stands alone as docs/assets/js/sphere-marks-
+ * packed.js, stamp-verified, refusing whole on any
+ * mismatch. It is deliberately the text form, not the
+ * TMPK binary pack: the reasoning stands in the lib
+ * module's own header. The response carries content type
+ * text/plain; charset=utf-8 and the header
+ * x-sphere-marks-format: tinymark-text tm-1. Key
+ * discipline is untouched: the keeper packed read is
+ * keyed exactly as the plain keeper read, wrong key 403,
+ * no host key 503, before any packing happens.
  */
 
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -177,10 +210,37 @@ async function openStore() {
   return blobs.getStore({ name: "sphere-marks", consistency: "strong" });
 }
 
+/* The packed read's answer: the feed encoded in the tiny
+ * text form by the lib encoder (loaded on this road only,
+ * so the plain roads never pay for the dictionary). The
+ * stored record is untouched; this is a wire shape. */
+async function packed(feed, road) {
+  const { encodeFeedPacked } = await import(
+    "./lib/sphere-marks-tinymark.mjs");
+  return new Response(encodeFeedPacked(feed, road), {
+    status: 200,
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "x-sphere-marks-format": "tinymark-text tm-1"
+    }
+  });
+}
+
+/* A format parameter this bridge does not carry refuses
+ * the read whole, before the store is touched. No format
+ * parameter at all is the plain read, exactly as before. */
+function formatRefused(format) {
+  if (format === null || format === "packed") return null;
+  return json(
+    { ok: false, error: "That format is not a format this bridge carries." },
+    400);
+}
+
 /* The keeper road: both directions keyed, under the
  * keeper key only. The same header carries it; the value
  * is the keeper's, and the house's key does not match it. */
-async function keeperRoad(req) {
+async function keeperRoad(req, format) {
   if (req.method !== "GET" && req.method !== "POST") {
     return json({ ok: false, error: "Method not allowed." }, 405);
   }
@@ -193,13 +253,21 @@ async function keeperRoad(req) {
     return json({ ok: false, error: "The keeper key did not match." }, 403);
   }
   if (req.method === "GET") {
+    const refused = formatRefused(format);
+    if (refused) return refused;
+    let feed = null;
     try {
       const store = await openStore();
-      const feed = await store.get("keeper-feed", { type: "json" });
-      if (feed && Array.isArray(feed.marks)) return json(feed);
+      const stored = await store.get("keeper-feed", { type: "json" });
+      if (stored && Array.isArray(stored.marks)) feed = stored;
     } catch {
       /* the store being unreachable reads as never written */
     }
+    if (format === "packed") {
+      return packed(
+        feed || { writtenAt: null, marks: [] }, "keeper");
+    }
+    if (feed) return json(feed);
     return json(emptyFeed("No keeper marks have been written yet."));
   }
   let payload;
@@ -219,21 +287,30 @@ async function keeperRoad(req) {
 
 export default async function handler(req) {
   try {
-    const feedParam = new URL(req.url).searchParams.get("feed");
+    const params = new URL(req.url).searchParams;
+    const feedParam = params.get("feed");
+    const format = params.get("format");
     if (feedParam !== null && feedParam !== "keeper") {
       return json({ ok: false, error: "That feed is not a feed this bridge carries." }, 400);
     }
     if (feedParam === "keeper") {
-      return await keeperRoad(req);
+      return await keeperRoad(req, format);
     }
     if (req.method === "GET") {
+      const refused = formatRefused(format);
+      if (refused) return refused;
+      let feed = null;
       try {
         const store = await openStore();
-        const feed = await store.get("house-feed", { type: "json" });
-        if (feed && Array.isArray(feed.marks)) return json(feed);
+        const stored = await store.get("house-feed", { type: "json" });
+        if (stored && Array.isArray(stored.marks)) feed = stored;
       } catch {
         /* the store being unreachable reads as never written */
       }
+      if (format === "packed") {
+        return packed(feed || { writtenAt: null, marks: [] }, "house");
+      }
+      if (feed) return json(feed);
       return json(emptyFeed("No marks feed has been written yet."));
     }
 
