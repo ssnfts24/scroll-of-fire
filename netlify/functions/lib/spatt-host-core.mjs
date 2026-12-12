@@ -2541,10 +2541,20 @@ export async function handleSpatt(store, action, body, ctx) {
       await writeLog(logLine(at, "claim-refused", slug, verdict.code + (verdict.rule ? " (" + verdict.rule + ")" : "")));
       return { status: 200, json: { ok: false, code: verdict.code, rule: verdict.rule || null, words: verdict.words } };
     }
+    const claimingAccount = (ctx && ctx.account) || null;
     const rec = {
       slug, display: String(b.display || "").slice(0, 80), sparkName: String(b.sparkName || "").slice(0, 60),
       line: String(b.line || "").slice(0, 140), seller: String(b.seller || "").slice(0, 80), keyHash, claimedAt: at,
       standing: false, held: null, publishedAt: null, keeping: null, card: null,
+      /* the account tie (Dec 12, 2026, v10.25): the
+         keeper's Codex account, when one rides the claim —
+         a claim made signed in is born tied, and the tie
+         is what the account re-bind road (below) proves
+         against. No session, no tie: the fields stand
+         empty, never invented. */
+      accountId: claimingAccount ? claimingAccount.id : null,
+      accountEmail: claimingAccount ? String(claimingAccount.email || "").slice(0, 120) : null,
+      accountBoundAt: claimingAccount ? at : null,
       /* the shop's own name (Dec 9, 2026): {name, road,
          state, setAt, checkedAt, pointedAt, liveAt} —
          on the record, never in the keeping, so no
@@ -2554,6 +2564,7 @@ export async function handleSpatt(store, action, body, ctx) {
     await store.setJSON("shop:" + slug, rec);
     if (!names.includes(slug)) { names.push(slug); await store.setJSON("names", names); }
     await writeLog(logLine(at, "claimed", slug, "claimed by the shop's key " + keyHash.slice(0, 10)));
+    if (claimingAccount) await writeLog(logLine(at, "account-tied", slug, "born tied to the keeper's Codex account at its claim"));
     return { status: 200, json: { ok: true, code: "claimed", slug, words: verdict.words } };
   }
 
@@ -2606,7 +2617,7 @@ export async function handleSpatt(store, action, body, ctx) {
     const rec = await store.getJSON("shop:" + slug);
     if (!rec) return { status: 200, json: { ok: true, claimed: false, standing: false, held: null, words: "No shop stands under that name yet." } };
     if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name." } };
-    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, ownName: rec.ownName ? { name: rec.ownName.name, state: rec.ownName.state, words: nameStateWords(rec.ownName) } : null, kept: keptFieldsOf(rec.keeping), words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
+    return { status: 200, json: { ok: true, claimed: true, standing: !!rec.standing, held: rec.held || null, publishedAt: rec.publishedAt || null, ownName: rec.ownName ? { name: rec.ownName.name, state: rec.ownName.state, words: nameStateWords(rec.ownName) } : null, account: { bound: !!rec.accountId, email: rec.accountId ? (rec.accountEmail || null) : null }, kept: keptFieldsOf(rec.keeping), words: rec.held ? rec.held.holds[0].words : (rec.standing ? "Your shop stands at codexofreality.org/spatt/" + slug + "." : "Your name stands; no page stands at it yet.") } };
   }
 
   /*
@@ -2846,6 +2857,66 @@ export async function handleSpatt(store, action, body, ctx) {
     if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name." } };
     const t = await keeperTelling(store, slug);
     return { status: 200, json: { ok: true, code: "telling", lines: t.lines, words: t.words } };
+  }
+
+  /*
+   * The account tie and the account re-bind (Dec 12, 2026,
+   * v10.25 — Aaron's word on the house-key road: "No one's
+   * going to be able to understand this or be able to
+   * figure out where to get their house key"). The proof
+   * is the keeper's Codex account session, resolved by the
+   * wrapper from the body's session through accounts-core
+   * and handed in as ctx.account — the same shape as the
+   * DNS resolver this core already receives, and the same
+   * session deep, circles and maker stand behind. (The
+   * home key was weighed and refused: one shared phrase,
+   * naming no keeper and tying no shop.)
+   *
+   * bind-account ties a shop to the signed-in account,
+   * proven by the shop's CURRENT publish key — a keeper
+   * ties their shop while its key still works. A shop
+   * tied to a different account refuses plainly, and no
+   * road here can move a tie; Aaron's hand is the only
+   * one over it.
+   *
+   * rebind-account is the recovery: the session and the
+   * standing tie are the proof, so the keeper's NEW key —
+   * the one their phone now holds — is named in the body
+   * and the record's key mark is the only thing that
+   * moves, exactly as on Aaron's re-bind road. An untied
+   * shop cannot be recovered this way, and the answer
+   * says so plainly: the tie must be made while a key
+   * still works, or Aaron's hand re-binds it once.
+   */
+  if (action === "bind-account" || action === "rebind-account") {
+    const account = (ctx && ctx.account) || null;
+    if (!account || !account.id) return { status: 401, json: { ok: false, code: "no-account", words: "Sign in to your Codex account first, and the gate can work by your account." } };
+    if (!slug) return { status: 400, json: { ok: false, code: "shape", words: "Name the shop." } };
+    const rec = await store.getJSON("shop:" + slug);
+    if (!rec) return { status: 200, json: { ok: false, code: "unclaimed", words: "No shop stands under that name yet. Claim the name first, in My online shop." } };
+    if (rec.accountId && rec.accountId !== account.id) {
+      await writeLog(logLine(at, "account-tie-refused", slug, "the shop stands tied to a different account"));
+      return { status: 403, json: { ok: false, code: "tied-elsewhere", words: "This shop is already tied to a different Codex account. The gate cannot move the tie; Aaron's hand can." } };
+    }
+    if (action === "bind-account") {
+      if (!keyHash) return { status: 401, json: { ok: false, code: "no-key", words: "This road needs the shop's publish key. It was born with your shop and stands in your shop record in the app." } };
+      if (rec.keyHash !== keyHash) return { status: 403, json: { ok: false, code: "not-yours", words: "That publish key does not belong to the shop at this name. The tie was not made." } };
+      if (rec.accountId === account.id) return { status: 200, json: { ok: true, code: "already", slug, account: { bound: true, email: rec.accountEmail || account.email || null }, words: "Your shop already stands tied to your account." } };
+      rec.accountId = account.id;
+      rec.accountEmail = String(account.email || "").slice(0, 120);
+      rec.accountBoundAt = at;
+      await store.setJSON("shop:" + slug, rec);
+      await writeLog(logLine(at, "account-tied", slug, "tied to the keeper's Codex account, proven by the shop's standing key"));
+      return { status: 200, json: { ok: true, code: "tied", slug, account: { bound: true, email: rec.accountEmail }, words: "Your shop is tied to your account now. From here on, your account sign-in is a proof this shop is yours." } };
+    }
+    /* rebind-account */
+    if (!rec.accountId) return { status: 200, json: { ok: false, code: "untied", words: "This shop is not tied to an account yet, so the account road cannot re-bind it. Tie the shop first, while its key still works — or Aaron's hand can re-bind it once, and the tie can be made right after." } };
+    if (!keyHash) return { status: 400, json: { ok: false, code: "no-key", words: "Name the shop's new publish key — the one this phone now holds. Nothing changed." } };
+    if (rec.keyHash === keyHash) return { status: 200, json: { ok: true, code: "already", slug, words: slug + " already stands bound to that key. Nothing changed." } };
+    rec.keyHash = keyHash;
+    await store.setJSON("shop:" + slug, rec);
+    await writeLog(logLine(at, "rebound-account", slug, "bound to a new key by the keeper's account (fingerprint " + keyHash.slice(0, 10) + ")"));
+    return { status: 200, json: { ok: true, code: "rebound", slug, words: slug + " is bound to this phone's key, by your account. The new key now publishes at this name; the old key no longer does." } };
   }
 
   /* Aaron's hand, behind the house key. */
