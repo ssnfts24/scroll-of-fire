@@ -114,7 +114,16 @@ const PROTECTED_BASE = {
   // to the page's late set, in their original order, under
   // a standing comment that names the move and the Equation
   // view's named exception. No content or control moved.
-  "docs/living-time-sphere.html": "ea7c80c340582f4e7a5305038cbbbf914b9d916b9450b029cf0b8d867d91be71",
+  // Re-pinned again in the open, Dec 12, 2026 (the Digital
+  // Pass landing, PR #561, on Aaron's word given with the
+  // stop in view: "Let's merge all else we need to."):
+  // exactly two lines — the cache marks on the
+  // display-sparks.css link (?v=20261205-1 → ?v=20261209-1)
+  // and the sphere-spark.css late link (?v=20261124-2 →
+  // ?v=20261209-1), so the Digital Pass round's refreshed
+  // seat-light styles reach returning visitors. No content,
+  // geometry, or control moved; the diff is two lines.
+  "docs/living-time-sphere.html": "ca4d0a487f17497067532f16f7aa72a8bc0b247214c83cbf4c6be428de6497fc",
   "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",

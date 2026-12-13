@@ -146,7 +146,12 @@ export const FIND_TRIGGER = 8;
    quiet roam — the plain dressed serve now nets 43,299
    on the bare page and the whole catalogue standing at
    once nets 47,034, the worst case this number now
-   stands above. */
+   stands above. The Digital Pass build (Dec 9, 2026)
+   rides inside the same budget: its gate face carries
+   the site's silhouette aura (the two drop-shadow
+   layers the presence art carries), which measured
+   41,578 against the whole catalogue in its own round,
+   under the number that now stands. */
 export const DRESS_BUDGET = 48000;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
@@ -1604,7 +1609,7 @@ body.gate-dressed :focus-visible{outline:2px solid ${pal.accent};outline-offset:
 .gate-dock{flex:0 0 76px;width:76px;height:92px;position:relative}
 #gateOrb{position:absolute;width:76px;text-align:center;cursor:pointer;z-index:30;transition:left .72s cubic-bezier(.45,.05,.35,1),top .72s cubic-bezier(.45,.05,.35,1),transform .8s ease,opacity .8s ease}
 #gateOrb .gate-face{display:block}
-#gateOrb .gate-face svg{width:72px;height:72px;display:block;margin:0 auto;animation:gateBreath 5.2s ease-in-out infinite;transform-origin:50% 55%}
+#gateOrb .gate-face svg{width:72px;height:72px;display:block;margin:0 auto;animation:gateBreath 5.2s ease-in-out infinite;transform-origin:50% 55%;filter:drop-shadow(0 0 6px rgba(255,226,160,.45)) drop-shadow(0 0 16px rgba(240,190,90,.28))}
 #gateOrb.travelling .gate-face svg{width:46px;height:46px;transition:width .5s ease,height .5s ease}
 #gateOrb .gate-name{display:block;font-size:.72rem;color:${pal.accent};margin-top:.15rem;text-shadow:0 1px 5px rgba(0,0,0,.9)}
 #gateOrb::before{content:"";position:absolute;inset:-16px -12px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,${pal.accent}33,transparent 70%);animation:gateGlow 5.2s ease-in-out infinite}
