@@ -13171,7 +13171,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 2,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20058,7 +20058,6 @@
         "moons.html",
         "pay.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/list.html",

@@ -1747,7 +1747,6 @@
         "moons.html",
         "pay.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1759,7 +1758,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ad50c69c9827",
+      "content_version": "sha256:2b1c7ea51138",
       "maintenance_status": "active"
     },
     {
