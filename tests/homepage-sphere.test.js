@@ -2244,6 +2244,35 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSunsetStandard = changed.has(
     "tests/sunset-standard.test.js"
   );
+  /*
+   * The bigger step declaration (Dec 12, 2026 — Aaron,
+   * answering the Hearth round's report, which named these
+   * two moves and held them for his word: "Do whatever is
+   * best."). This change set declares itself by carrying its
+   * signature file
+   * (tests/sphere-bigger-step-2026-12-12.test.js, outside
+   * the protected directories), and its declared set names
+   * exactly two protected paths: the materials (ONE
+   * constant — globeHeight 0.115 → 0.17, the taller pin, so
+   * the Hearth's fire stands in the open band beneath the
+   * lifted globe; the pin, the collar, and the globe all
+   * derive from that constant) and the Sphere page (tag
+   * sequencing only: the crossings reckoning and the
+   * layered years move from the boot set to the page's own
+   * late set, in their original order, so the far-view
+   * weight lands after the first frame; the Equation view
+   * stays at boot as the centre's standing dress). No
+   * renderer, camera, motion, selection, label, calendar,
+   * service-worker, or version file is touched. Every
+   * other protected path still fails this test loudly.
+   */
+  const biggerStepDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-materials.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesBiggerStep = changed.has(
+    "tests/sphere-bigger-step-2026-12-12.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2302,7 +2331,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesLeapSeam && leapSeamDeclaredProtected.has(file)) ||
         (carriesSunsetStandard && sunsetStandardDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)) ||
-        (carriesGrand13 && grand13DeclaredProtected.has(file)),
+        (carriesGrand13 && grand13DeclaredProtected.has(file)) ||
+        (carriesBiggerStep && biggerStepDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

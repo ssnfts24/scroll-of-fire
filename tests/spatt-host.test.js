@@ -295,7 +295,16 @@ test("the site pages stand: directory, rules confirmed, keeper readout", () => {
      road is the same list, and its button now speaks the
      sign-up. The Dec 8 pin above ("Put me on the founding
      list") stood until this word replaced it. */
-  assert.match(about, /Sign me up/);
+  /* Re-pinned again under Aaron's Dec 12, 2026 ruling
+     (18:19 PST — the "Become a tester" button): the sign-up
+     form gives way to the claim — a button, an email, a
+     seat — and when the thirteen seats stand filled, the
+     button's place reads "Closed". The "Sign me up" pin
+     above stood from the earlier Dec 12 ruling until this
+     word replaced it. */
+  assert.match(about, /Become a tester/);
+  assert.match(about, /Claim my seat/);
+  assert.doesNotMatch(about, /Sign me up/);
   assert.match(about, /The first thirteen are the testers/);
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /X-Spatt-House-Key/);
