@@ -833,6 +833,25 @@ test("heart: the fire stands outside the globe — the Dec 12, 2026 repair pin",
   }
   assert.ok(/const flameCount = 13;/.test(src),
     "thirteen flames stand in the ring, one for each Moon");
+  // The taller pin (Dec 12, 2026, the bigger step): the guard
+  // is re-derived against the pin's height, not only the
+  // globe's radius. The globe rides at globeHeight; its
+  // underside stands globeHeight − globeRadius above the
+  // plate. That open band must be at least a full flame tall
+  // — the cone's own height, read from the hearth source —
+  // so the whole flame stands in the open beneath the ball,
+  // ringing the pin, and none of it is hidden behind the
+  // globe's curve. Lower the pin back and this pin fails:
+  // at the old 0.115 the band was 0.035 against a 0.085
+  // flame, which is the buried fire Aaron photographed.
+  const height = /globeHeight:\s*([0-9.]+)/.exec(mat);
+  assert.ok(height, "the globe's height stands in the materials");
+  const globeHeight = Number(height[1]);
+  const cone = /new THREE\.ConeGeometry\(([0-9.]+), ([0-9.]+), 5\)/.exec(src);
+  assert.ok(cone, "the flame cone stands in the hearth source");
+  const flameHeight = Number(cone[2]);
+  assert.ok(globeHeight - globeRadius >= flameHeight,
+    "the open band beneath the lifted globe is at least a full flame tall");
 });
 
 /* ── The Hearth's life (Dec 3, 2026): the rota, the welcome,
