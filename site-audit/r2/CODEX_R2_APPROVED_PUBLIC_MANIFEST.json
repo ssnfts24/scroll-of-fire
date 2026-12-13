@@ -947,13 +947,13 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "b00f4d3115e30513ee6e48000eb3e9fa608857fe3194821caca73b0dd4008f66",
+      "sha256": "fed078251c7d1124a7d56114eff8494122fe28ad77da732eee87c6997de91384",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/data/spark-goods.json",
-      "sha256": "17e81fbec6e8dcb0aebe95e4232311a555c83b46e306c1b3b305c61fda319b3e",
+      "sha256": "4a866efac8947f21447af6cc3026458c42613677a28d0eabf5f7eef69e1bd44f",
       "publicUrl": "https://codexofreality.org/assets/data/spark-goods.json",
       "status": "operational"
     },
@@ -2866,6 +2866,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/img/shop/goods/aurora-glow.svg",
+      "sha256": "b3cf7c790e320fa719cc29bdcd8ac3ae2df602554e2ae0a7215f2cf2fd6e4904",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/aurora-glow.svg",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/img/shop/goods/brightenings---the-first-set.svg",
       "sha256": "0f0285ce3dab209e3d6534ad84f618d9a4b514ab67096d548fd6fdcbe3be4fb4",
       "publicUrl": "https://codexofreality.org/assets/img/shop/goods/brightenings---the-first-set.svg",
@@ -2887,6 +2893,12 @@
       "path": "docs/assets/img/shop/goods/codex-glyph-stickers.svg",
       "sha256": "6fb4e94c8c959982124312da9ff3d80bd4c5e5c08e1cda2cee866ffd853a2163",
       "publicUrl": "https://codexofreality.org/assets/img/shop/goods/codex-glyph-stickers.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/comet-crest.svg",
+      "sha256": "1c32d5ff26bcb65ed6ce9b8bfc634494b23c7b79091b04e0b42514f69f6982eb",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/comet-crest.svg",
       "status": "operational"
     },
     {
@@ -2983,6 +2995,12 @@
       "path": "docs/assets/img/shop/goods/petal-drift.svg",
       "sha256": "3b54b29b4eb968471f7d5c0874018e01bb28a098025b75deca0394f6edb28ff4",
       "publicUrl": "https://codexofreality.org/assets/img/shop/goods/petal-drift.svg",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/img/shop/goods/prism-trail.svg",
+      "sha256": "774e9fade1a72ec49fd3c82fa3dd8376cb45c469666287511b0fe8831e175081",
+      "publicUrl": "https://codexofreality.org/assets/img/shop/goods/prism-trail.svg",
       "status": "operational"
     },
     {
@@ -4727,7 +4745,7 @@
     },
     {
       "path": "docs/assets/js/spark-account-home.js",
-      "sha256": "257c90784933b091e5c9e8e97c607e2b097981b8addc990b13459e1579d9bdb5",
+      "sha256": "a01dc60ebe4e57f0b4870b3f08e141b3182a0f7d455a9dfb7b32c44cee5fe01e",
       "publicUrl": "https://codexofreality.org/assets/js/spark-account-home.js",
       "status": "operational"
     },
@@ -5015,7 +5033,7 @@
     },
     {
       "path": "docs/assets/js/spark-whole-record.js",
-      "sha256": "6dc890f70c2a8686d82efa65b1206f501f4345779678734056c8a4c98a4ef784",
+      "sha256": "6b7ff34fa1725e1463e6323261c0fa991461aea5d11984d3b92003959b35a5f0",
       "publicUrl": "https://codexofreality.org/assets/js/spark-whole-record.js",
       "status": "operational"
     },
@@ -5039,7 +5057,7 @@
     },
     {
       "path": "docs/assets/js/sphere-accretion.js",
-      "sha256": "f9b11d19e5acda4b58e18af6484236d7491ca78346a8b192e4cdafcdf0d1ebf3",
+      "sha256": "aa056940b5445fd63e6d22d422c9ac91e0f4e229582050717535bb0d9586f5bd",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-accretion.js",
       "status": "operational"
     },
@@ -6929,13 +6947,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "656deef829e8a9406214062e17424497825278fd2fa7cb9e52ea92d836a53b50",
+      "sha256": "0370916893395c27fca602c18d29c1e9a32f4fdf385a6b6167aec71e56b831a6",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "add64f8547a381e50f3bc721e7ba8bd7359fd3d5cd096bd4e20e3b1e91a593d7",
+      "sha256": "ecd9359a066e9fdf0f57eb56a587b0a16fc5159dc7354875c2b3242df7f9d8a8",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -13703,7 +13721,7 @@
     },
     {
       "path": "docs/shop.html",
-      "sha256": "736d25e38bb0ebbb76901071a9e43bfc7621f87c4e7b20981797a4ae399d45a6",
+      "sha256": "d9380d3567ad30f3dd169ff9d0db14acc5a10f8b712aa671a859f00175686cbc",
       "publicUrl": "https://codexofreality.org/shop.html",
       "status": "operational"
     },
