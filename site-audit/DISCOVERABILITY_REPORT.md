@@ -542,6 +542,6 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `theory/witness.html` | 2 | 2 | no | no | 13 |
 | `timeline.html` | 1 | 1 | no | yes | 4 |
 | `witness-method.html` | 1 | 1 | no | yes | 3 |
-| `witness-world.html` | 1 | 1 | no | no | 2 |
+| `witness-world.html` | 1 | 1 | no | no | 1 |
 | `witness.html` | 1 | 1 | no | yes | 207 |
 | `your-circle.html` | 1 | 1 | no | yes | 4 |

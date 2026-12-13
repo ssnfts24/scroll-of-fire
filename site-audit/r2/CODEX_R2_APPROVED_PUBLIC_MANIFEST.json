@@ -941,7 +941,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "bfff4a2de288b95f4785ad9aa1a21d4d48a90dfebb01e5f6572ba506e3f18310",
+      "sha256": "b37688a44a3cedd95099d867703c50969d9864b0fe1168f845e44d7c3e514715",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -7217,7 +7217,7 @@
     },
     {
       "path": "docs/papers.html",
-      "sha256": "75c134313cfba9348817d05d698e037daa49065590c700c22a5e9286ee6e0f87",
+      "sha256": "d586a5349dea14a5b7984affd4a01f48ce9ed778d46fa85c1373f81abf84a527",
       "publicUrl": "https://codexofreality.org/papers.html",
       "status": "operational"
     },

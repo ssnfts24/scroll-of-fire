@@ -13170,7 +13170,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 2,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20850,7 +20850,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/papers.html",
