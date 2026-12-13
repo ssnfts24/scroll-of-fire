@@ -1552,6 +1552,7 @@
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
+        "downloads.html",
         "episodes.html",
         "ethics.html",
         "everything.html",
@@ -1580,6 +1581,7 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
+        "witness.html",
         "your-circle.html"
       ],
       "search_keywords": "unsourced",
@@ -1591,7 +1593,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9ec39ce8d286",
+      "content_version": "sha256:9fe7940ed64d",
       "maintenance_status": "active"
     },
     {

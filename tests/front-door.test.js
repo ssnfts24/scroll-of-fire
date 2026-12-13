@@ -16,12 +16,22 @@ const repoRoot = path.resolve(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(repoRoot, rel), "utf8");
 const exists = (rel) => fs.existsSync(path.join(repoRoot, rel));
 
-test("the front door: a slim one-line header, no strip, no rail", () => {
+test("the front door: the one travel bar and its menu opener stand; the slim header is retired", () => {
+  /* Re-pinned in the open, Dec 13, 2026: this test pinned the
+   * Dec 8, 2026 slim-door design (a one-line header, no travel
+   * bar). Aaron's report of Dec 13, 2026 — the front page has
+   * no symbol to open the menu while every other page carries
+   * one — retired that design by his word. The front page now
+   * carries the same travel bar and menu opener as every other
+   * page, and the duplicated slim header element is gone (its
+   * brand and account stand in the bar, same positions). */
   const index = read("docs/index.html");
-  assert.match(index, /<header class="front-door-header">/, "the slim header stands");
-  assert.match(index, /front-door-account" href="account.html">Your Account/, "Your Account at the right");
-  assert.ok(!index.includes("data-travel-bar"), "the link strip retires from the front page");
-  assert.ok(!index.includes("living-nav-links"), "no nine-door strip");
+  assert.ok(index.includes("data-living-nav"), "the travel bar stands on the front page");
+  assert.ok(index.includes("data-travel-bar"), "the bar carries its travel-bar mark");
+  assert.ok(index.includes("data-living-nav-toggle"), "the menu opener stands");
+  assert.ok(index.includes("living-nav-links"), "the menu links stand");
+  assert.match(index, /living-nav-account" href="account.html">Your Account/, "Your Account at the right, in the bar");
+  assert.ok(!index.includes('<header class="front-door-header">'), "the duplicated slim header is retired");
   assert.ok(!index.includes('class="le-rail"'), "the path rail retires with the spine (M22)");
   assert.ok(index.includes("living-signal-shell"), "the Living Day shell stands — homepage-only furniture by standing law");
   assert.ok(!index.includes("witness-world.html"), "Witness World is not a door here (Aaron's Dec 8 drop order)");
