@@ -92,6 +92,7 @@
       font: inherit; cursor: pointer; width: 100%; }
     .ask button:hover { background: #dbb65e; }
     .ask button[disabled] { opacity: .6; cursor: wait; }
+    .wl-form { margin-top: 1rem; }
     .wl-say { margin: .9rem 0 0; }
     .wl-say.is-error { color: #e0a08a; }
     .wl-say.is-joined { color: #c9a24b; font-size: 1.08rem; }
@@ -208,16 +209,15 @@
   <section class="ask" aria-labelledby="ask-first">
     <span class="jstar" aria-hidden="true"></span>
     <h2 id="ask-first">The first thirteen are the testers</h2>
-    <p>SPATT opens in its order. First the testers: the first thirteen sellers to sign up hold the tester seats, and a tester's founding standing is given, not sold. Then the founding price, $19 once. Then the standard price, $39. Leave your name and your email, and your place in that order is kept.</p>
-    <form class="wl-form" novalidate>
-      <label for="wl1-name">Your name, or the name you sell under</label>
-      <input type="text" id="wl1-name" name="name" autocomplete="name" maxlength="80">
+    <p>SPATT opens in its order. First the testers: the first thirteen sellers to sign up hold the tester seats, and a tester's founding standing is given, not sold. Then the founding price, $19 once. Then the standard price, $39. Leave your email, and your place in that order is kept.</p>
+    <button type="button" class="wl-open" aria-expanded="false">Become a tester</button>
+    <form class="wl-form" novalidate hidden>
       <label for="wl1-email">Your email</label>
       <input type="email" id="wl1-email" name="email" autocomplete="email" maxlength="254">
       <div class="door-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="door" tabindex="-1" autocomplete="off"></label></div>
-      <button type="submit">Sign me up</button>
-      <p class="wl-say fine" role="status"></p>
+      <button type="submit">Claim my seat</button>
     </form>
+    <p class="wl-say fine" role="status"></p>
     <p class="small">One letter when your step opens. Nothing else. The list is held by the house and read by Aaron alone. It is never sold and never shared.</p>
     <p class="wl-standing fine" role="status">The tester seats stand at the head of the list: the first thirteen to sign up hold them.</p>
   </section>
@@ -266,15 +266,14 @@
     <span class="jstar" aria-hidden="true"></span>
     <h2 id="ask-founders">The order it opens</h2>
     <p>The first thirteen to sign up are the testers, and their founding standing is given, not sold. After them, the founding price of $19; the standard price is $39 after that. Whoever holds the app may stand a shop here.</p>
-    <form class="wl-form" novalidate>
-      <label for="wl2-name">Your name, or the name you sell under</label>
-      <input type="text" id="wl2-name" name="name" autocomplete="name" maxlength="80">
+    <button type="button" class="wl-open" aria-expanded="false">Become a tester</button>
+    <form class="wl-form" novalidate hidden>
       <label for="wl2-email">Your email</label>
       <input type="email" id="wl2-email" name="email" autocomplete="email" maxlength="254">
       <div class="door-field" aria-hidden="true"><label>Leave this field empty<input type="text" name="door" tabindex="-1" autocomplete="off"></label></div>
-      <button type="submit">Sign me up</button>
-      <p class="wl-say fine" role="status"></p>
+      <button type="submit">Claim my seat</button>
     </form>
+    <p class="wl-say fine" role="status"></p>
     <p class="small">One letter when your step opens. Nothing else. The list is held by the house and read by Aaron alone. It is never sold and never shared.</p>
     <p class="wl-standing fine" role="status">The tester seats stand at the head of the list: the first thirteen to sign up hold them.</p>
     <p class="fine">Know a seller who pays rent on their own shop? Send them this page: codexofreality.org/spatt/about.html</p>
@@ -484,6 +483,19 @@
         words = "Of the thirteen tester seats, " + s.joined + (s.joined === 1 ? " stands" : " stand") + " taken and " + s.testerSeatsLeft + " stand open.";
       }
       document.querySelectorAll(".wl-standing").forEach(function (el) { el.textContent = words; });
+      /* The claim button settles from the same count (Dec 12,
+         2026, 18:19 PST): when the seats stand filled, the
+         button's place reads "Closed" and no entry opens. If
+         the road does not answer, the button stands as
+         written and the road's own answer governs a claim —
+         the page never shows an open door the list has closed. */
+      if (s.testerSeatsLeft <= 0) {
+        document.querySelectorAll(".wl-open").forEach(function (btn) {
+          btn.textContent = "Closed";
+          btn.disabled = true;
+        });
+        document.querySelectorAll(".wl-form").forEach(function (f) { f.hidden = true; });
+      }
     };
     fetch("/.netlify/functions/spatt-waitlist", {
       method: "POST",
@@ -493,31 +505,50 @@
       if (d && d.ok) paintStanding(d.standing);
     }).catch(function () { /* the written line stands */ });
 
-    /* The founding list: both stands of the form run the one road. */
-    document.querySelectorAll(".wl-form").forEach(function (form) {
-      var say = form.querySelector(".wl-say");
-      var btn = form.querySelector("button[type=submit]");
+    /* The tester claim (Dec 12, 2026, 18:19 PST): both cards
+       run the one road. The "Become a tester" button opens
+       the email entry right there in the card — no page
+       change, no popup — and "Claim my seat" speaks to the
+       claim road, which answers with the taker's own place,
+       or with the closed words when the seats stand filled. */
+    document.querySelectorAll(".ask").forEach(function (card) {
+      var open = card.querySelector(".wl-open");
+      var form = card.querySelector(".wl-form");
+      var say = card.querySelector(".wl-say");
+      if (!open || !form || !say) return;
+      open.addEventListener("click", function () {
+        form.hidden = false;
+        open.hidden = true;
+        open.setAttribute("aria-expanded", "true");
+        var email = form.querySelector("input[name=email]");
+        if (email) email.focus();
+      });
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var name = form.querySelector("input[name=name]").value;
         var email = form.querySelector("input[name=email]").value;
         var door = form.querySelector("input[name=door]").value;
+        var btn = form.querySelector("button[type=submit]");
         say.className = "wl-say fine";
-        say.textContent = "Raising your hand…";
+        say.textContent = "Claiming your seat…";
         btn.disabled = true;
         fetch("/.netlify/functions/spatt-waitlist", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ action: "join", name: name, email: email, door: door })
+          body: JSON.stringify({ action: "claim", email: email, door: door })
         }).then(function (r) { return r.json(); }).then(function (d) {
           btn.disabled = false;
           if (d && d.ok) {
-            form.querySelectorAll("input, button, label").forEach(function (el) { el.style.display = "none"; });
+            form.hidden = true;
             say.className = "wl-say is-joined";
-            say.textContent = d.words || "You stand on the list.";
+            say.textContent = d.words || "You hold a tester seat.";
             paintStanding(d.standing);
-            var card = form.closest(".ask");
-            if (card) card.classList.add("is-lit");
+            card.classList.add("is-lit");
+          } else if (d && d.closed) {
+            form.hidden = true;
+            open.hidden = false;
+            say.className = "wl-say fine";
+            say.textContent = d.words;
+            paintStanding(d.standing);
           } else {
             say.className = "wl-say is-error";
             say.textContent = (d && d.words) || "The list did not answer just now. Nothing was stored; try once more in a moment.";

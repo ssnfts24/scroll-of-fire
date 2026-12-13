@@ -3,7 +3,12 @@
  * The SPATT founding wait list's function face (Dec 7, 2026).
  *
  * POST { action: "join", name, email, door } raises one
- * founding hand from SPATT's page. POST { action: "list" }
+ * founding hand from SPATT's page. POST { action: "claim",
+ * email, door } is the tester claim (Dec 12, 2026, 18:19
+ * PST): email only, the "Become a tester" button's road —
+ * it takes a seat while seats stand open and answers
+ * closed, storing nothing, when they stand filled.
+ * POST { action: "list" }
  * is Aaron's readout, answering only to the house key in
  * the x-spatt-house-key header against SPATT_HOUSE_KEY,
  * failing closed, in the house manner of spatt-host.mjs.
@@ -63,7 +68,7 @@ export default async function handler(req) {
     return json(200, {
       ok: true,
       seat: "spatt-waitlist",
-      words: "The sign-up list stands here. POST a name and an email to sign up: the first thirteen are the testers. The list itself is read only by Aaron, behind the house key, and is never sold or shared.",
+      words: "The sign-up list stands here. POST an email to claim a tester seat, or a name and an email to sign up: the first thirteen are the testers. The list itself is read only by Aaron, behind the house key, and is never sold or shared.",
     });
   }
   if (req.method !== "POST") return json(405, { ok: false, error: "method not allowed" });
