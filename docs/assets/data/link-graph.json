@@ -680,13 +680,18 @@
      "area": "systems"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
     }
    ],
    "outTotal": 7,
-   "inTotal": 7
+   "inTotal": 8
   },
   "codex-atlas.html": {
    "title": "Codex Atlas",
@@ -1523,10 +1528,15 @@
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
+    },
+    {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 4,
-   "inTotal": 6
+   "inTotal": 7
   },
   "genesis-5-timeline.html": {
    "title": "Walking the Long Line · Genesis 5",
@@ -1750,6 +1760,11 @@
      "area": "scroll-scripture"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "theory/glossary.html",
      "title": "Theory Glossary · Redirect",
      "area": "codex"
@@ -1761,7 +1776,7 @@
     }
    ],
    "outTotal": 34,
-   "inTotal": 7
+   "inTotal": 8
   },
   "glyphs.html": {
    "title": "Voice-Glyph Synth",
@@ -2018,6 +2033,11 @@
      "area": "artifacts"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
@@ -2029,7 +2049,7 @@
     }
    ],
    "outTotal": 13,
-   "inTotal": 12
+   "inTotal": 13
   },
   "index.html": {
    "title": "Codex of Reality",
@@ -2138,6 +2158,11 @@
      "area": "codex"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
@@ -2154,7 +2179,7 @@
     }
    ],
    "outTotal": 62,
-   "inTotal": 9
+   "inTotal": 10
   },
   "install.html": {
    "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
@@ -2536,14 +2561,64 @@
      "area": "living-time"
     },
     {
-     "path": "aiyanas-world.html",
-     "title": "Aiyana's World · Codex of Reality",
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
-     "path": "episodes.html",
-     "title": "The Episode Library · Codex of Reality",
-     "area": "living-time"
+     "path": "garden.html",
+     "title": "The Pattern Garden · the Garden · Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "practices.html",
+     "title": "Practices · the Exercises Wing · Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "witness.html",
+     "title": "Witness",
+     "area": "artifacts"
+    },
+    {
+     "path": "glossary.html",
+     "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "hub.html",
+     "title": "Systems Hub",
+     "area": "systems"
+    },
+    {
+     "path": "systems/frequencies.html",
+     "title": "Frequency Governance",
+     "area": "systems"
+    },
+    {
+     "path": "scroll/index.html",
+     "title": "Scroll of Fire · Unsealed Library",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "theory.html",
+     "title": "Theory Hub · Codex of Reality",
+     "area": "evidence"
+    },
+    {
+     "path": "claims-atlas.html",
+     "title": "Documentation Hub",
+     "area": "evidence"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     }
    ],
    "in": [
@@ -2568,7 +2643,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 4,
+   "outTotal": 16,
    "inTotal": 4
   },
   "methods.html": {
@@ -2749,7 +2824,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 20
+   "inTotal": 21
   },
   "offline.html": {
    "title": "13 Moons · Offline",
@@ -2965,10 +3040,15 @@
      "path": "garden.html",
      "title": "The Pattern Garden · the Garden · Remnant Lab",
      "area": "systems"
+    },
+    {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 10,
-   "inTotal": 8
+   "inTotal": 9
   },
   "privacy-policy.html": {
    "title": "Privacy Policy · Codex of Reality",
@@ -17842,10 +17922,15 @@
      "path": "scroll/search.html",
      "title": "Search the Scroll",
      "area": "scroll-scripture"
+    },
+    {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 14,
-   "inTotal": 5
+   "inTotal": 6
   },
   "scroll/lexicon.html": {
    "title": "Hebrew lexicon",
@@ -18195,7 +18280,7 @@
     }
    ],
    "outTotal": 10,
-   "inTotal": 15
+   "inTotal": 16
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -18590,13 +18675,18 @@
      "area": "systems"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "theory.html",
      "title": "Theory Hub · Codex of Reality",
      "area": "evidence"
     }
    ],
    "outTotal": 0,
-   "inTotal": 10
+   "inTotal": 11
   },
   "systems/mind-renewal.html": {
    "title": "Mind-Renewal Protocol",
@@ -18947,13 +19037,18 @@
      "area": "living-time"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness.html",
      "title": "Witness",
      "area": "artifacts"
     }
    ],
    "outTotal": 47,
-   "inTotal": 13
+   "inTotal": 14
   },
   "theory/artifact-theory.html": {
    "title": "Artifact Theory · Codex of Reality",
@@ -19810,6 +19905,11 @@
      "area": "living-time"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-world.html",
      "title": "The Witness World · Redirect",
      "area": "codex"
@@ -19821,7 +19921,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 5
+   "inTotal": 6
   },
   "your-circle.html": {
    "title": "Your Circle · Codex of Reality",
