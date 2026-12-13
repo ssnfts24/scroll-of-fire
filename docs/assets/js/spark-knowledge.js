@@ -282,6 +282,12 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "hearthmind-engine.html",
+   "name": "The Hearthmind Engine Experiment · Codex of Reality",
+   "about": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole library at once.",
+   "domain": "Spark"
+  },
+  {
    "path": "how-buying-works.html",
    "name": "How Buying Works · The Stall",
    "about": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to…",

@@ -490,6 +490,31 @@
   font-size: 0.88rem !important;
 }
 
+/* The Doors in the panel (the Spark-led menu, Dec 8, 2026,
+   standing in the record's shape since the re-strike): a
+   grouping's line, then its doors as links in its company. */
+.spark-panel-door-group {
+  margin-top: 10px !important;
+  color: var(--spark-dim);
+}
+
+.spark-panel-door {
+  display: block;
+  margin: 0 0 5px;
+  font-size: 0.88rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.spark-panel-door strong {
+  font-weight: 600;
+}
+
+.spark-panel-door:hover strong,
+.spark-panel-door:focus-visible strong {
+  text-decoration: underline;
+}
+
 /* The talk mount inside the panel (Aaron's menu rule). */
 .spark-panel-talk {
   margin: 2px 0 8px;

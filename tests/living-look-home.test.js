@@ -40,12 +40,17 @@ test("the real day stands whole on the face, from the canonical calendar only", 
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(js), "no tracking, no fetch");
 });
 
-test("one clear action: Enter the Sphere first, every door still working", () => {
-  assert.match(door, /class="btn primary" href="\.\/living-time-sphere\.html" data-ll-enter>Enter the Sphere/);
-  assert.match(door, /href="\.\/companions\.html"/, "Meet the Spark still stands");
-  assert.match(door, /href="#home-sphere-observatory"/, "Sit with the Sphere here still stands");
-  assert.ok(css.includes(".ambient-actions .btn.primary"), "the one action is styled first");
-  assert.ok(css.includes(".ambient-actions .btn:not(.primary)"), "the other doors stand by as quiet links");
+test("one clear action: See Today first, every door still working", () => {
+  /* Front-page redesign (Dec 8, 2026): the door's action row
+   * became the five roads — See Today stands first among them,
+   * and the Spark's seat stands on the same first screen. */
+  const html = fs.readFileSync(path.join(root, "docs/index.html"), "utf8");
+  const firstRoad = html.indexOf('<a class="front-road" href="./living-time-sphere.html?view=today&amp;marker=today&amp;source=home">');
+  assert.ok(firstRoad > -1, "See Today stands as the first road");
+  assert.ok(html.indexOf('<a class="front-road"') === firstRoad, "no road precedes it");
+  assert.match(html, /id="front-seat-title"/, "the Spark's seat stands on the first screen");
+  const css2 = fs.readFileSync(path.join(root, "docs/index.html"), "utf8");
+  assert.ok(css2.includes(".front-road-name"), "the roads are styled as the door's doors");
 });
 
 test("the Spark stands at its station, no bubble, and answers the touch", () => {

@@ -134,7 +134,22 @@
     action.addEventListener("blur", rest);
   }
 
+  /* The Whole House road (front-page redesign, Dec 8, 2026):
+   * it opens the Spark's Doors at their full spread where a
+   * Spark stands on this page; where none stands, the road
+   * falls back to the Traveller's Map, honestly. */
+  function wireDoors() {
+    const road = document.querySelector("[data-open-spark-doors]");
+    if (!road) return;
+    road.addEventListener("click", () => {
+      const menu = window.SparkDoorsMenu;
+      if (menu && typeof menu.open === "function") { menu.open(); return; }
+      window.location.href = "./map.html";
+    });
+  }
+
   fillDayLine();
   fillResume();
   wireSpark();
+  wireDoors();
 })();

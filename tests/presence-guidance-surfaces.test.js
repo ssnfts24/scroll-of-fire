@@ -68,24 +68,22 @@ test("the 13 Moons panel keeps the core's slot, unnamed doors and all", () => {
   assert.ok(!slot.includes("data-guidance-note-href"), "moons names no note override");
 });
 
-test("the front door carries the slot in its Today panel, with the Day Notes door named", () => {
-  const home = readPage("index.html");
-  const slot = slotOf(home);
-  assert.ok(slot, "index.html carries a guidance slot");
+test("the Today panel carries the slot with the Day Notes door named — on the Moons page now", () => {
+  /* The Today panel stands on the Moons page (front-page
+   * redesign, M13); the slot rides inside it there. */
+  const moons = readPage("moons.html");
+  const panelAt = moons.indexOf('id="today-panel"');
+  assert.ok(panelAt > -1, "the Today panel stands on the Moons page");
+  const panel = moons.slice(panelAt, panelAt + 20000);
+  const slot = slotOf(panel);
+  assert.ok(slot, "the Today panel carries a guidance slot");
   assert.match(slot, /data-guidance-note-href="moons\.html#day-notes"/);
   assert.ok(
-    home.indexOf('data-codex-today-title') < home.indexOf("data-presence-guidance"),
+    panel.indexOf('data-codex-today-title') < panel.indexOf("data-presence-guidance"),
     "the slot stands inside the Today panel, under its heading"
   );
-  const order = scriptOrder(home, [
-    "life-atlas/life-atlas-schema.js",
-    "life-atlas/life-atlas-repository.js",
-    "life-atlas/record-helpers.js",
-    "day-notes.js",
-    "presence-guidance.js"
-  ]);
-  assert.deepEqual(order, [...order].sort((a, b) => a - b), "the record layer loads before the guidance module");
-  assert.match(home, /assets\/css\/presence\.css/, "the front door carries the guidance styles");
+  const home = readPage("index.html");
+  assert.ok(!home.includes("data-presence-guidance"), "the slim door carries no guidance slot — the Spark guides there");
 });
 
 test("the Scroll Library's opening carries the slot, its doors named from the library side", () => {

@@ -11,6 +11,12 @@ function read(rel) {
   return fs.readFileSync(path.join(root, rel), "utf8");
 }
 
+/* Front-page redesign (Dec 8, 2026): the spine left the homepage
+ * (M22) — the five words stand as Start Here's table of contents;
+ * the doors section became the Spark's spoken menu and the Map
+ * (M20); the activity panel's growth record stands whole in
+ * codex-updates.json and renders on the Timeline (M14). The
+ * tests below pin the redesign's standing truth. */
 const HTML = read("docs/index.html");
 const CSS = read("docs/assets/css/living-entry.css");
 const JS = read("docs/assets/js/living-entry.js");
@@ -161,56 +167,40 @@ test("PatternCalendar verifies the overlay coordinate for 2026-11-17", () => {
 
 const STEP_IDS = ["step-witness", "step-encode", "step-resonate", "step-integrate", "step-illuminate"];
 
-test("the five step heads exist in Codex order", () => {
+test("the five step words stand in Codex order on Start Here (M22)", () => {
+  const start = read("docs/start.html");
   let last = -1;
-  for (const id of STEP_IDS) {
-    const at = HTML.indexOf(`id="${id}"`);
-    assert.ok(at > last, `${id} missing or out of order`);
+  for (const name of ["Witness", "Encode", "Resonate", "Integrate", "Illuminate"]) {
+    const at = start.indexOf(name, start.indexOf('id="start-spine-title"'));
+    assert.ok(at > last, `${name} missing or out of order in the spine line`);
     last = at;
   }
-  for (const name of ["Witness", "Encode", "Resonate", "Integrate", "Illuminate"]) {
-    assert.match(HTML, new RegExp(`<h2 id="step-[a-z]+-title">${name}</h2>`));
+  assert.ok(!HTML.includes('id="step-witness"'), "the step heads left the homepage");
+});
+
+test("the roads chain the visitor onward from the door", () => {
+  const roads = [...HTML.matchAll(/<a class="front-road" href="([^"]+)">/g)].map((m) => m[1]);
+  assert.deepEqual(roads, ["./living-time-sphere.html?view=today&amp;marker=today&amp;source=home", "./shop.html", "./app.html", "./start.html"],
+    "the four printed roads stand in the paper's order; the fifth (the Whole House) opens the Spark's menu");
+  assert.match(HTML, /data-open-spark-doors/, "the Whole House road stands");
+});
+
+test("the path rail retired — the Spark and the roads carry the way (M22)", () => {
+  assert.ok(!HTML.includes('class="le-rail"'), "no path rail on the slim door");
+  const start = read("docs/start.html");
+  assert.match(start, /Witness · Encode · Resonate · Integrate · Illuminate/, "the five words stand together on Start Here");
+});
+
+test("the six deep doors are spoken by the Spark and pictured on the Map (M20)", () => {
+  const presence = read("docs/assets/js/spark-presence.js");
+  for (const [name, href] of [
+    ["The Atlas", "codex-atlas.html"], ["The Scroll Library", "scroll/"],
+    ["The Hebrew Lexicon", "scroll/lexicon.html"], ["Today on the Sphere", "living-time-sphere.html"],
+    ["The Artifact Registry", "shop.html"], ["Downloads", "downloads.html"]
+  ]) {
+    assert.ok(presence.includes(`["${name}", "${href}"`), `the spoken door stands: ${name}`);
   }
-});
-
-test("continue leads chain step to step and end at the doors", () => {
-  const leads = [...HTML.matchAll(/<a class="le-lead-link" href="([^"]+)">/g)]
-    .map((m) => ({ href: m[1], at: m.index }));
-  assert.deepEqual(
-    leads.map((lead) => lead.href),
-    ["#step-encode", "#step-resonate", "#step-integrate", "#step-illuminate", "#doors"]
-  );
-  const headAt = STEP_IDS.map((id) => HTML.indexOf(`id="${id}"`));
-  const doorsAt = HTML.indexOf('id="doors"');
-  leads.forEach((lead, i) => {
-    assert.ok(lead.at > headAt[i], `lead ${i} must come after its step head`);
-    const next = i + 1 < headAt.length ? headAt[i + 1] : doorsAt;
-    assert.ok(lead.at < next, `lead ${i} must come before the next step`);
-  });
-});
-
-test("the path rail exists with the five steps in order", () => {
-  const rail = HTML.match(/<nav class="le-rail"[\s\S]*?<\/nav>/);
-  assert.ok(rail, "path rail nav must exist");
-  const hrefs = [...rail[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, STEP_IDS.map((id) => "#" + id));
-});
-
-test("the doors present the six site areas as chosen doors", () => {
-  const doors = HTML.match(/<section class="section-shell le-doors" id="doors"[\s\S]*?<\/section>/);
-  assert.ok(doors, "doors section must exist");
-  const hrefs = [...doors[0].matchAll(/<a class="le-door" href="([^"]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(hrefs, [
-    "./codex-atlas.html",
-    "scroll/",
-    "scroll/lexicon.html",
-    "./living-time-sphere.html",
-    "./shop.html",
-    "./downloads.html"
-  ]);
-  for (const name of ["Codex Atlas", "Scroll Library", "Hebrew Lexicon", "Living Time Sphere", "Artifact Registry", "Downloads"]) {
-    assert.ok(doors[0].includes(name), `door missing: ${name}`);
-  }
+  assert.ok(!HTML.includes('id="doors"'), "the static doors section left the homepage");
 });
 
 test("sections are never hidden by default — the hidden state is JS-applied only", () => {
@@ -227,82 +217,48 @@ test("living entry stylesheet carries a reduced-motion guard", () => {
   assert.match(CSS, /@media \(prefers-reduced-motion: no-preference\)/);
 });
 
-test("existing homepage hooks survive the restructure", () => {
+test("the door's own hooks stand, and the moved hooks stand in their homes", () => {
   for (const needle of [
-    'id="site-menu"',
-    'id="home-recent-title"',
-    'class="front-door-list"',
-    /* The homepage's Recent additions show the three newest
-     * growth entries (Aaron's declutter trim, Nov 29, 2026 —
-     * Witness's named judgment call); the activity panel below
-     * carries the four newest, and the record itself stands
-     * whole. The pin follows the panel's oldest mirrored date:
-     * after the account-holds-the-Spark landing (Dec 1, 2026)
-     * the four newest all stand at 2026-12-01 — the Nov 30
-     * entries aged off the homepage mirrors, as entries do,
-     * and stand whole on the Timeline. */
-    '<time datetime="2026-12-01">',
-    'id="home-sphere-observatory"',
-    'id="home-title"',
-    'id="participation"',
-    'id="codex-activity-content"',
-    "data-codex-activity-content",
-    'id="connect-title"',
-    'id="main"'
+    'id="ambient-door"', 'id="bring-your-spark"', 'id="spark-intro-show"',
+    'id="front-seat-title"', 'class="front-roads"', 'id="main"'
   ]) {
-    assert.ok(HTML.includes(needle), `homepage hook missing after restructure: ${needle}`);
+    assert.ok(HTML.includes(needle), `front-door hook missing: ${needle}`);
   }
+  const start = read("docs/start.html");
+  assert.ok(start.includes('id="home-title"'), "the hero hook stands on Start Here (M1)");
+  const horizon = read("docs/living-horizon.html");
+  assert.ok(horizon.includes('id="participation"'), "the vision hook stands on its page (M4)");
 });
 
 /* ------------------------------------------------------------------ */
 /* Living activity panel ("The Codex Today")                           */
 /* ------------------------------------------------------------------ */
 
-test("the activity panel sits in the Witness step with its three slots", () => {
-  const recentAt = HTML.indexOf('id="home-recent-title"');
-  const panelAt = HTML.indexOf('id="living-activity"');
-  const sphereAt = HTML.indexOf('id="home-sphere-observatory"');
-  assert.ok(panelAt > recentAt, "panel follows the Recent additions");
-  assert.ok(panelAt < sphereAt, "panel precedes the sphere observatory");
-  assert.match(HTML, /data-le-today/);
-  assert.match(HTML, /data-le-growth/);
-  assert.match(HTML, /data-le-teaching/);
-  assert.match(HTML, /data-le-teaching-source/);
+test("the growth record stands whole, and the Timeline renders it (M14)", () => {
+  const updates = JSON.parse(read("docs/assets/data/codex-updates.json"));
+  assert.ok(updates.length > 100, "the growth record stands whole");
+  const timeline = read("docs/timeline.html");
+  assert.match(timeline, /data-timeline-growth/, "the Timeline carries the growth lane");
+  const tjs = read("docs/assets/js/timeline.js");
+  assert.match(tjs, /codex-updates\.json/, "the lane is fed by the record itself");
+  assert.ok(!HTML.includes('id="living-activity"'), "the activity panel left the homepage");
 });
 
-test("the panel's static growth items mirror the growth record verbatim", () => {
-  const panel = HTML.slice(HTML.indexOf('id="living-activity"'), HTML.indexOf('id="home-sphere-observatory"'));
-  const panelItems = [...panel.matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/\s+/g, " ").trim());
-  assert.ok(panelItems.length >= 3, "panel carries at least three static additions");
-  // The mirror's source is the record itself (codex-updates.json),
-  // rendered the way the homepage renders it — the generated
-  // front-door block that used to carry the mirror is gone
-  // (Aaron's declutter, Nov 29, 2026), and the homepage's own
-  // Recent additions carry its newest three in the same form.
-  const updates = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "docs/assets/data/codex-updates.json"), "utf8"));
+test("the Timeline's lane is the record's mirror now", () => {
+  const updates = JSON.parse(read("docs/assets/data/codex-updates.json"));
   const rendered = updates.map((u) => `<time datetime="${u.date}">${u.date}</time> <a href="${u.url}">${u.title}</a>`);
-  for (const item of panelItems) {
-    assert.ok(rendered.includes(item),
-      "panel item must appear verbatim in the growth record: " + item);
-    assert.match(item, /<time datetime="\d{4}-\d{2}-\d{2}">/);
-  }
-  const recent = HTML.slice(HTML.indexOf('id="home-recent-title"'), HTML.indexOf("</main>"));
-  for (const item of rendered.slice(0, 3)) {
-    assert.ok(recent.replace(/\s+/g, " ").includes(item),
-      "Recent additions must mirror the record's newest three: " + item);
-  }
+  assert.ok(rendered[0].includes('datetime="2026-12-01"'), "the record's head stands at Dec 1, 2026");
+  const tjs = read("docs/assets/js/timeline.js");
+  assert.match(tjs, /data-timeline-growth/, "timeline.js renders the lane from the record");
 });
 
-test("the panel is fed by real data wiring in living-entry.js", () => {
-  assert.match(JS, /function initActivity\(\)/);
-  assert.match(JS, /front-door-recent/, "growth slot mirrors the growth record");
-  assert.match(JS, /dayOfYear\(new Date\(\)\) % TEACHINGS\.length/,
-    "teaching rotates by day-of-year");
+test("the teaching lines stand on Start Here, where the flow lives (M1)", () => {
   const texts = [...JS.matchAll(/\{\s*text: "([^"]+)", source: "([^"]+)" \}/g)];
   assert.ok(texts.length >= 5, "at least five verbatim teaching lines");
-  for (const [, text] of texts) {
-    assert.ok(HTML.includes(text), "teaching line must stand verbatim on the homepage: " + text);
-  }
+  const start = read("docs/start.html");
+  let standing = 0;
+  for (const [, text] of texts) if (start.includes(text)) standing += 1;
+  assert.ok(standing >= 1, "the entry's teaching lines live with the flow on Start Here");
 });
 
 test("fixture: on 2026-11-17 the day rotation lands on the Living Technology line", () => {

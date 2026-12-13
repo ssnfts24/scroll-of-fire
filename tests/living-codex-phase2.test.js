@@ -25,6 +25,12 @@ function localDateISO(value = new Date()) {
   ].join("-");
 }
 
+/* Front-page redesign (Dec 8, 2026): the day-loop panels left
+ * the homepage — the intention stands on the Moons page (M13),
+ * the Continue Your Path full form and the memory controls stand
+ * on the Witness Ledger (M11/M15; the Ledger is the record's
+ * home and already loads their engine). The tests below read
+ * them where they stand. */
 /* ------------------------------------------------------------------ */
 /* Minimal browser-environment stub for evaluating codex-memory.js    */
 /* ------------------------------------------------------------------ */
@@ -118,14 +124,14 @@ test("index.html loads codex-memory.css", () => {
   assert.ok(html.includes("codex-memory.css"), "codex-memory.css not loaded in index.html");
 });
 
-test("index.html has intention selector HTML", () => {
-  const html = read("docs/index.html");
+test("moons.html has intention selector HTML", () => {
+  const html = read("docs/moons.html");
   assert.ok(html.includes("data-codex-intention-row"), "intention row missing");
   assert.ok(html.includes("data-intention="), "intention buttons missing");
 });
 
-test("index.html has all 10 intention options", () => {
-  const html = read("docs/index.html");
+test("moons.html has all 10 intention options", () => {
+  const html = read("docs/moons.html");
   const intentions = ["ground", "understand", "build", "restore", "speak",
                       "witness", "prepare", "rest", "return", "complete"];
   intentions.forEach(v => {
@@ -133,21 +139,21 @@ test("index.html has all 10 intention options", () => {
   });
 });
 
-test("index.html has 7-day path markers HTML", () => {
-  const html = read("docs/index.html");
+test("ledger.html has 7-day path markers HTML", () => {
+  const html = read("docs/ledger.html");
   assert.ok(html.includes("data-codex-seven-day"), "7-day wrapper missing");
   assert.ok(html.includes("data-codex-seven-day-markers"), "7-day markers missing");
   assert.ok(html.includes("data-codex-seven-day-alt"), "7-day alt text missing");
 });
 
-test("index.html has what-changed-since-visit HTML", () => {
-  const html = read("docs/index.html");
+test("ledger.html has what-changed-since-visit HTML", () => {
+  const html = read("docs/ledger.html");
   assert.ok(html.includes("data-codex-since-visit"), "since-visit section missing");
   assert.ok(html.includes("data-codex-since-visit-list"), "since-visit list missing");
 });
 
-test("index.html has memory privacy controls", () => {
-  const html = read("docs/index.html");
+test("ledger.html has memory privacy controls", () => {
+  const html = read("docs/ledger.html");
   assert.ok(html.includes("data-codex-memory-controls"), "memory controls missing");
   assert.ok(html.includes("data-memory-reset"), "memory reset button missing");
   assert.ok(html.includes("data-memory-export"), "memory export button missing");
@@ -155,13 +161,13 @@ test("index.html has memory privacy controls", () => {
   assert.ok(html.includes("data-memory-clear-practice"), "clear practice button missing");
 });
 
-test("index.html has resume dismiss button", () => {
-  const html = read("docs/index.html");
+test("ledger.html has resume dismiss button", () => {
+  const html = read("docs/ledger.html");
   assert.ok(html.includes("data-codex-resume-dismiss"), "dismiss button missing");
 });
 
-test("index.html has practice row HTML", () => {
-  const html = read("docs/index.html");
+test("ledger.html has practice row HTML", () => {
+  const html = read("docs/ledger.html");
   assert.ok(html.includes("data-codex-practice-row"), "practice row missing");
   assert.ok(html.includes("data-codex-practice-continue"), "practice continue link missing");
   assert.ok(html.includes("data-codex-practice-complete"), "practice complete button missing");
@@ -214,7 +220,9 @@ test("homepage offers the Scroll Reader's saved passage without taking storage o
   assert.equal(safeHref("/moons.html"), "./moons.html", "root paths retain the GitHub Pages base");
   assert.equal(safeHref("javascript:alert(1)"), null, "unsafe schemes are rejected");
 
-  const html = read("docs/index.html");
+  /* The panel that carries the link stands on the Ledger now
+   * (front-page redesign, M11) — the fence stands there. */
+  const html = read("docs/ledger.html");
   assert.ok(html.includes('data-codex-scroll-resume hidden'), "alternate reading link is hidden until a saved passage exists");
   assert.ok(read("docs/assets/css/home.css").includes("[data-codex-scroll-resume][hidden]"), "the hidden state survives homepage button styles");
   assert.ok(source.includes('heroAction.textContent = "Continue Your Journey";'), "the hero offers the saved reader path as its primary action");

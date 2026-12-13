@@ -74,19 +74,16 @@ test("the fragments are marked as data, based at their host page, and deep links
 test("the homepage's script stack is deferred, in its own order", () => {
   const index = read("index.html");
   const tags = [...index.matchAll(/<script[^>]*src="[^"]+"[^>]*>/g)].map((m) => m[0]);
-  /* 55 on the combined tree (Dec 2, 2026): 53 with the Ember
-   * economy build (the Whole Record module joined the stack) plus
-   * the card find layer — codex-cards.js + codex-cards-layer.js —
-   * riding the homepage for the World Gate find. Counted on the
-   * merged tree during the entire-site fold. 57 from Dec 5, 2026:
-   * the Birthday Spark's scroll moment joined the stack —
-   * spark-birthday-core.js (the one hat road) and
-   * spark-birthday-scroll.js, riding beside the app bridge.
-   * 58 from Dec 7, 2026: release-state.js joined the stack — the
-   * reconciliation pass's extract, carrying the one release-state
-   * record (app version, accounts, Stall) onto the wired pages. */
-  assert.equal(tags.length, 58, "the stack is whole");
+  /* 55 on the front-page redesign tree (Dec 8, 2026): the slim
+   * door sheds the three scripts whose surfaces left it —
+   * homepage-sphere.js (the hero stands on Start Here),
+   * home-observatory-instrument.js and home-living-interface.js
+   * (the observatory and living interface stand in their rooms).
+   * The remaining stack is the door's whole deferred stack. */
+  assert.equal(tags.length, 55, "the slim door's stack is whole");
   assert.ok(tags.every((t) => /\bdefer\b/.test(t)), "every script in the stack defers");
+  const start = read("start.html");
+  assert.ok(start.includes("homepage-sphere.js"), "the hero's sphere script stands on Start Here");
 });
 
 test("moons: the astrology engine waits behind its own tab", () => {

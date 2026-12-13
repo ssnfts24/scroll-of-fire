@@ -16,17 +16,21 @@ function workspaceContext() {
   return context;
 }
 
-test("homepage is sphere-first while retaining the canonical deep link", () => {
+test("the front door is sphere-first by its road: the canonical deep link stands first", () => {
+  /* M10 (front-page redesign): the homepage observatory section
+   * retired to the Sphere itself; the door's first road IS the
+   * canonical deep link, and the instrument's full deck stands
+   * on the Sphere page, not the door. */
   const html = read("docs/index.html");
-  const section = html.slice(html.indexOf('id="home-sphere-observatory"'), html.indexOf("codex-live-grid"));
-  assert.ok(section.includes('id="home-sphere-today-preview"'));
-  assert.ok(section.includes('id="home-sphere-today-open-link"'));
+  assert.ok(!html.includes("home-sphere-observatory"), "no observatory section on the slim door");
   assert.match(
-    section,
-    /id="home-sphere-today-open-link"[^>]*href="\.\/living-time-sphere\.html\?view=today&amp;marker=today&amp;source=home"/
+    html,
+    /class="front-road" href="\.\/living-time-sphere\.html\?view=today&amp;marker=today&amp;source=home"/,
+    "the See Today road carries the canonical deep link"
   );
-  assert.equal(section.includes("data-location-use-device"), false, "homepage Sphere should not expose the location command deck");
-  assert.equal(section.includes('class="home-living-sphere__mode-controls"'), false, "homepage Sphere should not expose mode controls");
+  assert.equal(html.includes("data-location-use-device"), false, "the door exposes no location command deck");
+  const sphere = read("docs/living-time-sphere.html");
+  assert.ok(sphere.includes('id="sphere-boot-choreography"'), "the instrument stands on the Sphere page");
 });
 
 test("homepage lazy loader includes the complete 3D stack in authority order", () => {

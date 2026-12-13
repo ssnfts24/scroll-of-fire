@@ -37,32 +37,10 @@ const CSS =
   );
 
 test(
-  "Living Home exposes previous Today next and bounded Pattern scrubber",
+  "the door carries no scrubber — time travel stands in the Sphere room (M10)",
   () => {
-    assert.match(
-      HTML,
-      /data-home-time-shift="-1"/
-    );
-
-    assert.match(
-      HTML,
-      /data-home-time-today/
-    );
-
-    assert.match(
-      HTML,
-      /data-home-time-shift="1"/
-    );
-
-    assert.match(
-      HTML,
-      /data-home-pattern-scrubber/
-    );
-
-    assert.match(
-      HTML,
-      /max="364"/
-    );
+    assert.ok(!HTML.includes("home-pattern-day-scrubber"), "no scrubber on the slim door");
+    assert.match(HTML, /<a class="front-road" href="\.\/living-time-sphere\.html\?view=today&amp;marker=today&amp;source=home">/, "the road to the instrument stands");
   }
 );
 
@@ -112,36 +90,9 @@ test(
 );
 
 test(
-  "Living Home projection links inherit selected temporal coordinate",
+  "the door's one temporal link is the Sphere road itself (M10)",
   () => {
-    for (
-      const projection
-      of [
-        "calendar",
-        "sphere",
-        "timeline",
-        "atlas",
-        "ledger",
-        "network"
-      ]
-    ) {
-      assert.match(
-        HTML,
-        new RegExp(
-          `data-home-projection="${projection}"`
-        )
-      );
-    }
-
-    assert.match(
-      UI,
-      /updateProjectionLinks/
-    );
-
-    assert.match(
-      UI,
-      /day-\$\{selected\.selectedDay\}/
-    );
+    assert.ok(!HTML.includes("data-home-projection"), "no projection links on the door");
   }
 );
 
@@ -176,22 +127,10 @@ test(
 );
 
 test(
-  "context surface distinguishes coordinate depth and Life Atlas context",
+  "no context surface on the door — the day line only (M10)",
   () => {
-    assert.match(
-      HTML,
-      /home-context-coordinate/
-    );
-
-    assert.match(
-      HTML,
-      /home-context-depth/
-    );
-
-    assert.match(
-      HTML,
-      /home-context-records/
-    );
+    assert.ok(!HTML.includes("home-context-surface"), "no context surface on the slim door");
+    assert.match(HTML, /data-ambient-telling/, "the day's telling stands in the day band");
   }
 );
 
@@ -262,22 +201,9 @@ test(
 );
 
 test(
-  "renderer status pill sits below the stage disc, not over the day numerals",
+  "no renderer pill on the door (M10)",
   () => {
-    assert.match(
-      CSS,
-      /\.home-living-sphere__render-state \{\s*position: static;/
-    );
-
-    const viewportClose =
-      HTML.indexOf(
-        "</div>\n          <p class=\"home-living-sphere__render-state\""
-      );
-
-    assert.ok(
-      viewportClose >= 0,
-      "render-state pill must live outside the sphere viewport"
-    );
+    assert.ok(!HTML.includes("home-sphere-today-preview"), "no miniature stage on the door");
   }
 );
 
