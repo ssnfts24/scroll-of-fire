@@ -103,7 +103,7 @@ const AREAS = [
 /* One external door, always last in the bar: support for the work.
  * Not an area — it is never the current page and never resolves to a
  * local file. Aaron's Cash App, decided Nov 17, 2026. */
-const SUPPORT = { label: "Support", href: "https://cash.app/$AaronLaird7" };
+const SUPPORT = { label: "Support the Codex", href: "https://cash.app/$CodexOfReality" };
 
 const LAYER_CSS_TARGET = "assets/css/living-ui.css";
 

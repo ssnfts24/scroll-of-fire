@@ -39,21 +39,21 @@
   ],
   "counts": {
     "pages": 203,
-    "pagePassages": 1448,
+    "pagePassages": 1450,
     "scrollSections": 817,
     "scrollSegments": 1609,
     "scrolls": 2426,
     "atlas": 92,
     "lexicon": 911,
     "claims": 21,
-    "total": 4898
+    "total": 4900
   },
   "shards": {
     "pages": {
       "file": "pages.json",
-      "count": 1448,
-      "bytes": 1834542,
-      "sha256": "add64f8547a381e50f3bc721e7ba8bd7359fd3d5cd096bd4e20e3b1e91a593d7"
+      "count": 1450,
+      "bytes": 1836853,
+      "sha256": "d13b92b0d5f591c3ec3c05aa99adf16627d5a987824a36363dadc5597736c21f"
     },
     "scrolls": {
       "file": "scrolls.json",
