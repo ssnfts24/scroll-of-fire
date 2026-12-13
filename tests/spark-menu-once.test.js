@@ -44,14 +44,16 @@ test("Aaron's menu rule: after the once, the Spark's button says a tap opens its
   assert.ok(presence.includes('document.body.classList.add("spark-menu-present")'), "the presence marks the page as carrying the Spark's menu");
 });
 
-test("Aaron's menu rule: Talk stands in the menu, first among the fixed actions, and hosts the seat in place", () => {
+test("Aaron's menu rule: the talk stands in the conversation itself, and hosts the seat in place", () => {
   const presence = read("docs/assets/js/spark-presence.js");
-  const talkAt = presence.indexOf('bubbleBtn("Talk", "?", doTalk, "spark-panel-talk-btn")');
-  const playAt = presence.indexOf('bubbleBtn("Play", "▶", doPlay)');
-  assert.ok(talkAt > 0, "the menu holds a Talk action");
-  assert.ok(playAt > talkAt, "Talk stands before Play in the menu's order");
-  assert.ok(presence.includes("function doTalk()"), "the Talk state exists");
-  assert.ok(presence.includes("seat.openTalkIn(mount)"), "the Talk state hosts the seat's own surface in the panel");
+  /* The makeover (Aaron, Dec 12, 2026): there is no Talk
+   * box to tap first any more — the talk stands open in
+   * the conversation the moment the Spark is tapped, which
+   * is the menu rule's substance carried further: the seat
+   * is hosted in the panel, in place, from the first tap. */
+  assert.ok(!presence.includes('bubbleBtn("Talk"'), "no Talk box stands in front of the talk");
+  assert.ok(presence.includes("function ensureTalk()"), "the conversation mounts the talk as it opens");
+  assert.ok(presence.includes("seat.openTalkIn(talkEl)"), "the conversation hosts the seat's own surface in the panel");
   assert.ok(presence.includes("My talk seat is still waking on this page"), "a not-yet-woken seat is answered honestly, never faked");
 });
 

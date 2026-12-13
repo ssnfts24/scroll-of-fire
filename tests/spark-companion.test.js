@@ -615,7 +615,9 @@ test("the v2 life rides the presence: celebration, naming, panel, growth", () =>
     "spark-blink",
     "spark-glance",
     "spark-wiggle",
-    ".spark-panel-grid",
+    /* The makeover (Aaron, Dec 12, 2026): the bubble grid is
+     * gone; the conversation's choices carry the panel now. */
+    ".spark-panel-choices",
     ".spark-notice-kind"
   ]) {
     assert.ok(css.includes(hook), `the stylesheet carries ${hook}`);
@@ -885,11 +887,15 @@ test("v3 guide: doors come only from the page's own links; explanations from its
 
 test("v3 life rides the presence: care, chase, rest, trail, and a real guide", () => {
   const presence = read("docs/assets/js/spark-presence.js");
+  /* The makeover (Aaron, Dec 12, 2026): the Care bubbles, the
+   * Guide state, and the panel's trail list are gone — care is
+   * dealt by the hand itself (petting is counted where the
+   * hand does it), the trail's next step stands as the
+   * conversation's first choice, and the walks live in the
+   * intro module. What the presence still carries of the v3
+   * life is pinned here; the removed hooks are named in the
+   * makeover paper, not silently dropped. */
   for (const hook of [
-    "spark-care-kindle",
-    "spark-care-play",
-    "spark-care-rest",
-    "applyCare",
     "careStateFor",
     "trailFor",
     "recordTrailStep",
@@ -898,7 +904,12 @@ test("v3 life rides the presence: care, chase, rest, trail, and a real guide", (
     "is-resting",
     "is-napping",
     "perchTarget",
-    "ANTICS_CAP",
+    "ANTICS_CAP"
+  ]) {
+    assert.ok(presence.includes(hook), `the presence carries ${hook}`);
+  }
+  for (const gone of [
+    "spark-care-kindle",
     "pageLinks",
     "pageExplainSource",
     "doorsFor",
@@ -907,13 +918,15 @@ test("v3 life rides the presence: care, chase, rest, trail, and a real guide", (
     "spark-guide-around",
     "spark-guide-explain"
   ]) {
-    assert.ok(presence.includes(hook), `the presence carries ${hook}`);
+    assert.ok(!presence.includes(gone), `the makeover took ${gone} off the presence`);
   }
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(presence), "v3 sends nothing anywhere either");
   const css = read("docs/assets/css/spark-companion.css");
-  for (const hook of ["spark-kindling", "spark-playful", "spark-rest-breathe", ".spark-trail-steps", ".spark-guide-doors"]) {
+  for (const hook of ["spark-kindling", "spark-playful", "spark-rest-breathe"]) {
     assert.ok(css.includes(hook), `the stylesheet carries ${hook}`);
   }
+  assert.ok(!css.includes(".spark-trail-steps"), "the trail list styles went with the boxes");
+  assert.ok(!css.includes(".spark-guide-doors"), "the guide door styles went with the boxes");
   const blockStart = css.indexOf("prefers-reduced-motion");
   const reduced = css.slice(blockStart, blockStart + 2400);
   assert.ok(reduced.includes(".is-playful"), "reduced motion stills the chase-wait bounce");
@@ -943,10 +956,12 @@ test("v3 share card: the keeper's own panel facts, plainly a Codex Spark, made o
   });
   assert.match(doot.bornLine, /Day Out of Time/, "a Day Out of Time birth invents no moon");
   const presence = read("docs/assets/js/spark-presence.js");
-  assert.ok(presence.includes('bubbleBtn("Share"'), "the panel carries the share action as a bubble");
-  assert.ok(presence.includes("shareCardFor"), "the card's words come from the core");
-  assert.ok(presence.includes("toDataURL"), "the picture is drawn and downloaded locally");
-  assert.ok(presence.includes('a.download'), "as the keeper's own file");
+  /* The makeover (Aaron, Dec 12, 2026): the Share bubble is
+   * gone with the rest of the boxes — the card's words still
+   * come from the core (above), but no panel action draws or
+   * downloads the picture now. */
+  assert.ok(!presence.includes("shareCardFor"), "the panel no longer draws the share card");
+  assert.ok(!presence.includes("toDataURL"), "no picture is drawn from the panel");
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(presence), "sharing uploads nothing, posts nothing");
 });
 
@@ -983,24 +998,42 @@ test("v4 conversation voice: every beat, in every temperament, from the seed —
   );
 });
 
-test("v8 panel rides the presence: one line, big bubbles, states that swap — no thread", () => {
+test("v9 conversation rides the presence: one line, the talk standing open, plain choices — no boxes", () => {
   const presence = read("docs/assets/js/spark-presence.js");
+  /* The makeover (Aaron, Dec 12, 2026): the v8 bubble grid —
+   * Talk, Play, Care, Tricks, Game, Today, Guide, Look next,
+   * and the More grid — is rebuilt whole as one conversation.
+   * The hooks below are the conversation's own machinery;
+   * the removed states are asserted gone, in the open. */
   for (const hook of [
     "spark-panel",
     "spark-panel-line",
     "spark-panel-coord",
+    "spark-panel-talk",
+    "spark-panel-choices",
+    "showPanel",
+    "showConvo",
+    "showGreeting",
+    "showRecord",
+    "choiceBtn",
+    "renderChoices",
+    "convoChoices",
+    "ensureTalk",
+    "panelSay",
+    "convoLineFor",
+    "startConvo",
+    "openConvo",
+    "answerInBody"
+  ]) {
+    assert.ok(presence.includes(hook), `the presence carries ${hook}`);
+  }
+  for (const gone of [
     "spark-panel-grid",
     "spark-panel-bubble",
-    "setPanel",
-    "panelSay",
     "bubbleBtn",
     "showHome",
     "showMore",
     "showCare",
-    "convoLineFor",
-    "startConvo",
-    "openConvo",
-    "answerInBody",
     "doAround",
     "doExplain",
     "doLookNext",
@@ -1009,9 +1042,11 @@ test("v8 panel rides the presence: one line, big bubbles, states that swap — n
     "doRest",
     "doShare",
     "doTrail",
-    "doBye"
+    "doBye",
+    "doTalk",
+    "doVoiceRoom"
   ]) {
-    assert.ok(presence.includes(hook), `the presence carries ${hook}`);
+    assert.ok(!presence.includes(gone), `the makeover took ${gone} off the presence`);
   }
   /* The scrolling transcript is gone as the interaction
    * surface: no thread element, no echoed keeper lines, no
@@ -1021,12 +1056,14 @@ test("v8 panel rides the presence: one line, big bubbles, states that swap — n
   assert.ok(!presence.includes("scrollTop"), "nothing in the panel scrolls a transcript");
   const css = read("docs/assets/css/spark-companion.css");
   assert.ok(!css.includes(".spark-convo"), "no thread styles remain in the stylesheet");
-  assert.ok(css.includes(".spark-panel-grid"), "the bubble grid is styled");
-  assert.ok(css.includes(".spark-panel-bubble"), "the bubbles are styled");
-  const bubbleAt = css.indexOf(".spark-panel-bubble {");
-  const bubbleBlock = css.slice(bubbleAt, bubbleAt + 700);
-  const minHeight = /min-height:\s*(\d+)px/.exec(bubbleBlock);
-  assert.ok(minHeight && Number(minHeight[1]) >= 48, "a panel bubble is a thumb-sized target, 48px or more");
+  assert.ok(!css.includes(".spark-panel-grid"), "the bubble grid's styles went with it");
+  assert.ok(!css.includes(".spark-panel-bubble"), "the bubbles' styles went with them");
+  assert.ok(css.includes(".spark-panel-choices"), "the choices are styled");
+  assert.ok(css.includes(".spark-panel-choice"), "each choice is styled");
+  const choiceAt = css.indexOf(".spark-panel-choice {");
+  const choiceBlock = css.slice(choiceAt, choiceAt + 700);
+  const minHeight = /min-height:\s*(\d+)px/.exec(choiceBlock);
+  assert.ok(minHeight && Number(minHeight[1]) >= 48, "a choice is a thumb-sized target, 48px or more");
   const bubbleRule = /\.spark-presence-bubble\s*\{[^}]*\}/g;
   for (const rule of css.match(bubbleRule) || []) {
     assert.ok(!/overflow-y:\s*auto/.test(rule), "the panel bubble itself never scrolls");
@@ -1101,26 +1138,26 @@ test("v8 moon temper: their greeting and their light answer the moon they are un
   assert.ok(css.includes("--spark-moon-hue"), "their glow styles borrow the moon's hue");
 });
 
-test("v8 one thing and Look next: offers drawn only from what is real", () => {
+test("the day's door: the one offer drawn only from what is real", () => {
   const presence = read("docs/assets/js/spark-presence.js");
-  /* The day's one thing: the trail's next step, one bubble
-   * at the front of the home grid. */
-  const oneThingAt = presence.indexOf("function oneThingBubble()");
-  const oneThing = presence.slice(oneThingAt, oneThingAt + 700);
-  assert.ok(oneThing.includes("trailFor"), "the one thing is the trail's next step, from the record");
-  assert.ok(oneThing.includes("spark-panel-onething"), "it stands as its own wide bubble");
-  assert.ok(presence.includes('bubbleBtn("Look next"'), "the home grid carries Look next");
-  /* Look next, in order of trust: this page's own doors
-   * first, then the keeper's own left-off place, labeled
-   * theirs — and an honest line when nothing is real. */
-  const lookAt = presence.indexOf("function doLookNext()");
-  const look = presence.slice(lookAt, lookAt + 2400);
-  assert.ok(look.includes("doorsFor"), "first trust: the page's own doors");
-  assert.ok(look.includes("resumeFor"), "then the keeper's own record");
-  assert.ok(look.includes('"yours"'), "the keeper's own suggestion is labeled theirs");
-  assert.ok(look.includes("Another time"), "a way past it is always there");
-  assert.ok(look.includes("Nothing nearby"), "a page with nothing real gets an honest line, not an invention");
-  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(look), "suggestions fetch nothing");
+  /* The makeover (Aaron, Dec 12, 2026): the one-thing bubble
+   * and Look next are gone with the grid. The day's one
+   * offer survives as the conversation's first choice — the
+   * standing door — computed once as the conversation opens:
+   * their question's door when a question stands, else the
+   * trail's next step, drawn only from the record. */
+  const convoAt = presence.indexOf("function startConvo()");
+  const convo = presence.slice(convoAt, convoAt + 2600);
+  assert.ok(convo.includes("questionFor"), "their question stands first when the day holds one");
+  assert.ok(convo.includes("trailFor"), "else the one thing is the trail's next step, from the record");
+  assert.ok(convo.includes("standingDoor"), "the offer is kept as the conversation's standing door");
+  const choicesAt = presence.indexOf("function convoChoices()");
+  const choices = presence.slice(choicesAt, choicesAt + 1200);
+  assert.ok(choices.includes("standingDoor"), "the door stands first among the choices");
+  assert.ok(choices.includes("The one thing I would show you today."), "its purpose is stated in one plain line");
+  assert.ok(!presence.includes("doLookNext"), "Look next went with the boxes");
+  assert.ok(!presence.includes("oneThingBubble"), "the one-thing bubble went with the grid");
+  assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(convo), "the offer fetches nothing");
 });
 
 test("v9 voice box: the seed grows their voice — pitch, tract, breath, tempo, family", () => {
@@ -1301,9 +1338,12 @@ test("their doors open from inside a folder too (the /scroll/ broken gate)", () 
    * site's root, learned from this script's own address. */
   const presence = read("docs/assets/js/spark-presence.js");
   assert.ok(presence.includes("function doorHref"), "the glue carries the door resolver");
-  assert.ok(presence.includes('doorHref("moons.html")'), "their Today door is resolved");
+  /* The makeover (Aaron, Dec 12, 2026): the Today and Guide
+   * doors went with the boxes; the doors that remain — the
+   * day's question and the trail's step, the conversation's
+   * standing door — are resolved the same way. */
+  assert.ok(presence.includes("doorHref(question.href)"), "their question door is resolved");
   assert.ok(presence.includes("doorHref(step.href)"), "their trail doors are resolved");
-  assert.ok(presence.includes("doorHref(guide.href)"), "their guide doors are resolved");
 });
 
 test("the meeting stands above the chrome, and their light is styled to rest", () => {
@@ -1406,12 +1446,19 @@ test("v7 voice box rides the presence: generated, default quiet, mute-ruled, tap
   const presence = read("docs/assets/js/spark-presence.js");
   const core = read("docs/assets/js/spark-companion.js");
   for (const hook of [
-    "spark-presence-voice",
+    "spark-panel-choice-voice",
     "sof.spark.voice",
     "voiceBoxFor",
     "phraseFor",
     "singSyllable",
-    "stopVoice",
+    "stopVoice"
+  ]) {
+    assert.ok(presence.includes(hook), `the presence carries ${hook}`);
+  }
+  /* The makeover (Aaron, Dec 12, 2026): the Guide state's
+   * explain-more machinery went with the boxes — the page's
+   * own telling is the page's to carry now. */
+  for (const gone of [
     "doExplainMore",
     "moreChunksFor",
     "pageFollowingText",
@@ -1419,7 +1466,7 @@ test("v7 voice box rides the presence: generated, default quiet, mute-ruled, tap
     "dayTellingHeadline",
     "spark-guide-more"
   ]) {
-    assert.ok(presence.includes(hook), `the presence carries ${hook}`);
+    assert.ok(!presence.includes(gone), `the makeover took ${gone} off the presence`);
   }
   /* The device's robot voice is removed whole, not merely
    * unwired: no speech synthesis anywhere in their code, no
@@ -1692,20 +1739,13 @@ test("v6 play rides the presence: touch, tricks, echo, moods, celebration hooks"
     "is-poked",
     "doPet",
     "recordPlay",
-    "performTrick",
-    "doTricks",
+    "trickBody",
     "tricksFor",
     "learnedBetween",
     "markTricksKnown",
     "announceLearned",
     "announceLine",
-    "spark-echo-pads",
     "spark-panel-line",
-    "beginEchoRound",
-    "echoTap",
-    "echoWin",
-    "echoMiss",
-    "echoFor",
     "moodFor",
     "is-mood-",
     "daypartLineFor",
@@ -1725,7 +1765,6 @@ test("v6 play rides the presence: touch, tricks, echo, moods, celebration hooks"
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(presence), "play sends nothing anywhere either");
   const css = read("docs/assets/css/spark-companion.css");
   for (const hook of [
-    ".spark-echo-pad",
     ".is-leaping",
     ".is-pulsing",
     ".is-petted",
@@ -1738,14 +1777,18 @@ test("v6 play rides the presence: touch, tricks, echo, moods, celebration hooks"
   ]) {
     assert.ok(css.includes(hook), `the stylesheet carries ${hook}`);
   }
-  const padAt = css.indexOf(".spark-echo-pad {");
-  assert.ok(css.slice(padAt, padAt + 400).includes("min-height: 56px"), "an echo pad is a thumb-sized target");
+  /* The makeover (Aaron, Dec 12, 2026): the echo game and its
+   * pads went with the boxes — tricks are still learned by
+   * play and announced in the body, but no pad board stands. */
+  assert.ok(!css.includes(".spark-echo-pad"), "the echo pads' styles went with the game");
+  assert.ok(!presence.includes("performTrick"), "no trick is performed from a chip any more");
+  assert.ok(!presence.includes("doTricks"), "the Tricks state went with the boxes");
+  assert.ok(!presence.includes("beginEchoRound"), "the echo game went with the boxes");
   const v6At = css.indexOf("v6: touch, tricks");
   assert.ok(v6At > -1, "the v6 section is in the stylesheet");
   const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)", v6At), css.length);
   assert.ok(reduced.includes(".is-leaping"), "reduced motion stills the leap");
   assert.ok(reduced.includes(".is-petted"), "reduced motion stills the petting lean");
-  assert.ok(reduced.includes(".spark-echo-pad"), "reduced motion stills the pads' transitions");
 });
 
 test("no R1.7 protected file is touched by the Spark", () => {
@@ -2225,11 +2268,13 @@ test("v10 birth and life: the marks that are not draws", () => {
   );
 });
 
-test("v10 rarity rides the record, the panel, and the share card — clean, unpriced words", () => {
+test("v10 rarity rides the record and the panel — clean, unpriced words", () => {
   const presence = read("docs/assets/js/spark-presence.js");
   assert.ok(presence.includes("Standing:"), "their panel states their standing");
   assert.ok(presence.includes("data.rarity"), "from the panel's own counted rarity");
-  assert.ok(presence.includes("card.rarityLine"), "the share card draws their standing");
+  /* The makeover (Aaron, Dec 12, 2026): the share card went
+   * with the Share box; the rarity still rides the record. */
+  assert.ok(!presence.includes("card.rarityLine"), "no share card is drawn from the panel now");
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(presence), "the rarity sends nothing anywhere");
   const page = read("docs/assets/js/spark-companions-page.js");
   assert.ok(page.includes("spark-rarity") && page.includes("rarityFor"), "their home page states the count too");

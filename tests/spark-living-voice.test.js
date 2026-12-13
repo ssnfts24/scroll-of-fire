@@ -248,27 +248,29 @@ test("the presence carries the living voice — and no toggle remains", () => {
     "livingVoicePlanFor",
     "livingVoiceIdentityFor",
     "livingVoiceGrowthFor",
-    "livingCallFor",
-    "livingDayRemarkFor",
-    "doVoiceRoom",
     "doNameCall",
-    "doDayRemark",
-    "spark-voice-hear",
-    "spark-voice-day",
+    "spark-panel-choice-voice",
     "livingLegacyQuiet",
     "livingStill"
   ]) {
     assert.ok(presence.includes(hook), `the presence carries ${hook}`);
   }
-  /* The switches are gone from the panel's language: the More
-   * state offers a Voice room, not two toggles, and no toggle
-   * function survives anywhere in the file. */
+  /* The makeover (Aaron, Dec 12, 2026): the Voice room is
+   * gone with the boxes. Its real functions stand in the
+   * conversation itself: "Hear my voice" speaks one line
+   * aloud, and the quiet promise is kept or released as a
+   * choice there. The day remark's core still stands in the
+   * core; the room that spoke it from a box does not. */
+  assert.ok(!presence.includes("doVoiceRoom"), "the Voice room went with the boxes");
+  assert.ok(!presence.includes("doDayRemark"), "the day remark's box went with it");
+  assert.ok(presence.includes('"Hear my voice"'), "hearing their voice stands as a conversation choice");
+  assert.ok(presence.includes('"Release the quiet promise"'), "the promise's release stands in the conversation");
+  assert.ok(presence.includes('"Keep a quiet promise"'), "and its keeping stands beside it");
+  /* The switches are gone from the panel's language, and no
+   * toggle function survives anywhere in the file. */
   assert.ok(!presence.includes("toggleVoice"), "no voice toggle remains");
   assert.ok(!presence.includes("toggleSounds"), "no sounds toggle remains");
-  assert.ok(!presence.includes('bubbleBtn("Sounds"'), "the More state has no Sounds bubble");
-  const moreAt = presence.indexOf("function showMore(");
-  const more = presence.slice(moreAt, moreAt + 700);
-  assert.ok(more.includes('bubbleBtn("Voice", "◉", doVoiceRoom, "spark-presence-voice"'), "More opens the Voice room");
+  assert.ok(!presence.includes("showMore"), "the More state itself is gone");
   /* The interactions are wired at the hand: tap answers as a
    * tap, a stroke as a stroke, a hold as a name-call, a real
    * completion as a moment. */
