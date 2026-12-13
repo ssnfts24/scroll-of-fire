@@ -282,12 +282,6 @@ window.SparkKnowledge = {
    ]
   },
   {
-   "path": "hearthmind-engine.html",
-   "name": "The Hearthmind Engine Experiment · Codex of Reality",
-   "about": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole library at once.",
-   "domain": "Spark"
-  },
-  {
    "path": "how-buying-works.html",
    "name": "How Buying Works · The Stall",
    "about": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to…",
@@ -353,12 +347,6 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
-   "path": "list.html",
-   "name": "The Clear List · Codex of Reality",
-   "about": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checke…",
-   "domain": "Products"
-  },
-  {
    "path": "living-time-sphere.html",
    "name": "the Sphere",
    "about": "The whole year turning in one instrument, every day real, with the Hearth at its centre.",
@@ -414,12 +402,6 @@ window.SparkKnowledge = {
     "one word a day",
     "hebrew word"
    ]
-  },
-  {
-   "path": "papers.html",
-   "name": "The White Papers · Codex of Reality",
-   "about": "The white papers of the Codex of Reality: SPATT, the Spark, Spark.",
-   "domain": "Research"
   },
   {
    "path": "pattern-breaker.html",
@@ -558,12 +540,6 @@ window.SparkKnowledge = {
    "name": "Spark Echo · the Memory Game",
    "about": "Spark Echo: the Spark plays a sequence of lights, tones and words, and you play it back.",
    "domain": "Play"
-  },
-  {
-   "path": "sparkept.html",
-   "name": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
-   "about": "Other apps ask you to trust them with your keys.",
-   "domain": "Products"
   },
   {
    "path": "spatt/about.html",

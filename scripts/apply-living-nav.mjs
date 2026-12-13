@@ -60,14 +60,24 @@ const EXCLUDED = new Set([
   "theory/glossary.html",
   "theory/witness.html",
   "theory/frequency-governance.html",
-  "start.html",
+  // Front-page redesign (Dec 8, 2026): the slim front door
+  // carries no travel bar by design — its header is one line,
+  // and the menu rides the Spark's Doors there. The stamper
+  // agrees with the census in tests/living-nav.test.js, as
+  // the sets-agree law (Dec 12, 2026) requires; start.html
+  // and account.html are content pages and are stamped like
+  // every content page (the #569 re-strike composed the sets).
+  "index.html",
   "witness-world.html",
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-  // Gate G (G2): account.html is a self-contained utility
-  // page — tests/living-nav.test.js has always expected it
-  // excluded; the stamper now agrees (one-PR redesign,
-  // Nov 24, 2026; apply-site-mobile.mjs carries the twin fix).
-  "account.html",
+  "scroll/data/shelf-evidence.html",
+  "scroll/data/shelf-foundations.html",
+  "scroll/data/shelf-history.html",
+  "scroll/data/shelf-prophecy.html",
+  "scroll/data/shelf-reference.html",
+  "scroll/data/shelf-scripture.html",
+  "scroll/data/shelf-technology.html",
+  "scroll/data/shelf-witness.html",
   // No-nav utility pages (Dec 12, 2026): the stamper's set had
   // drifted from the census in tests/living-nav.test.js and a
   // run seated the travel bar on pages that carry none by

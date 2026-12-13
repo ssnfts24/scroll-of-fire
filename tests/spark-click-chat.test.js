@@ -21,39 +21,36 @@ const root = path.join(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 const intro = read("docs/assets/js/spark-intro.js");
 const introCss = read("docs/assets/css/spark-intro.css");
+const presence = read("docs/assets/js/spark-presence.js");
+
+/* RE-STRIKE NOTE (the #569 landing, Dec 13, 2026): this file was
+ * written on the Dec 11 branch against that day's click-capture
+ * machinery in the intro. The Dec 12 makeover (#582) rebuilt the
+ * shape before the branch landed: the tap road now stands in the
+ * presence itself (its own button opens the one conversation),
+ * the grand-stand chat gave way to the conversation's standing
+ * shape, and the Tour rides inside it as the "Show me around"
+ * choice. The first test below is re-pointed at the standing
+ * road; the grand-stand and ✦ Tour tests are retired with it —
+ * their law (tap the Spark to talk; the tour one tap inside)
+ * is pinned where the standing shape lives, in
+ * tests/spark-makeover-2026-12-12.test.js and
+ * tests/front-door.test.js. The speech-law tests below stand
+ * as written: plainSpeech was ported into the makeover's intro
+ * by this landing, and every Ask-face line was plained to meet
+ * the audit. */
 
 test("clicking the Spark himself opens the chat, on desktop and phone alike", () => {
-  /* One road, no width condition anywhere in it: the same
-   * capture listener answers at every screen size. */
-  assert.match(intro, /document\.addEventListener\("click", \(e\) => \{/);
-  assert.match(intro, /closest\("\.spark-presence-button"\)/,
-    "the tap lands on the Spark himself");
-  assert.match(intro, /\}, true\);/,
-    "the tap is caught on the way down, before the presence's own menu answers it");
-  assert.ok(!/innerWidth|matchMedia/.test(intro.slice(intro.indexOf("CLICK THE SPARK"))),
-    "the click road carries no width gate — it is one road at every size");
-  assert.match(intro, /if \(!readRecord\(\)\) return;/,
-    "a visitor with no Spark keeps the presence's own roads");
-  assert.match(intro, /const bubble = document\.querySelector\("\.spark-presence-bubble"\);/,
-    "while the presence's own panel stands open, its tap still closes it");
-});
-
-test("the chat stands grand: the Spark comes up bigger with his chat box", () => {
-  assert.match(intro, /roam\.el\.classList\.add\("is-grand"\)/);
-  assert.match(introCss, /\.spark-roam\.is-grand \.spark-roam-art svg\s*\{\s*width: 128px;/,
-    "the figure stands larger than the walking 76px");
-  assert.match(introCss, /\.spark-roam\.is-grand \.spark-roam-speech\s*\{\s*max-width: min\(440px, calc\(100vw - 20px\)\);/,
-    "the speech widens to a conversation's measure, inside the phone's glass");
-});
-
-test("the Tour stands inside the chat, one tap from asking", () => {
-  assert.match(intro, /add\("✦ Tour", \(\) => \{/);
-  assert.match(intro, /if \(pageKey\(\) === "index\.html"\) startQuickTour\(\);\n          else startPageTour\(\);/,
-    "the first page's quick tour, every other room's own tour");
-  assert.match(intro, /add\("Play and care", \(\) => \{/,
-    "the care menu's road stands in the chat too — nothing the tap used to reach is lost");
-  assert.match(intro, /passPresenceClick = true; b\.click\(\); passPresenceClick = false;/,
-    "the one pass the click road lets through is the chat's own choice");
+  /* One road, no width condition anywhere in it: the Spark's
+   * own button in the presence answers the tap at every size. */
+  assert.match(presence, /button\.addEventListener\("click", \(\) => \{/,
+    "the tap lands on the Spark himself, in his own seat");
+  const tapAt = presence.indexOf('button.addEventListener("click"');
+  const tapRoad = presence.slice(tapAt, tapAt + 1800);
+  assert.match(tapRoad, /openConvo\(\);/,
+    "the tap opens the one conversation");
+  assert.ok(!/innerWidth|matchMedia/.test(tapRoad),
+    "the tap road carries no width gate — it is one road at every size");
 });
 
 test("the dock is gone: no floating pills crowd the page's own words", () => {

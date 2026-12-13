@@ -28,18 +28,18 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 227,
+    "pages": 232,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
-      "Research": 49,
+      "Research": 51,
       "Living": 10,
-      "Spark": 5,
+      "Spark": 6,
       "Play": 3,
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 13
+      "Products": 15
     }
   },
   "pages": [
@@ -82,7 +82,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c5e44843ef6d",
+      "content_version": "sha256:82ebb123828b",
       "maintenance_status": "active"
     },
     {
@@ -139,7 +139,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:28362399106b",
+      "content_version": "sha256:389c851f8b0b",
       "maintenance_status": "active"
     },
     {
@@ -179,7 +179,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c6ce22833ddb",
+      "content_version": "sha256:a0a467e3c6bd",
       "maintenance_status": "active"
     },
     {
@@ -225,14 +225,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b0f9842e2dbe",
+      "content_version": "sha256:a22e39d818c7",
       "maintenance_status": "active"
     },
     {
       "id": "account",
       "path": "account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries, sealed means it cannot read it.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -264,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d37c1ddfb3e1",
+      "content_version": "sha256:3dd697d9e5db",
       "maintenance_status": "active"
     },
     {
@@ -280,7 +280,7 @@
         "aiyanas-world.html"
       ],
       "search_keywords": "unsourced",
-      "navigation_visibility": "linked",
+      "navigation_visibility": "unlisted",
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
       "temporal_context": "pattern-calendar",
@@ -288,7 +288,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4391689b66a3",
+      "content_version": "sha256:45b722a817ba",
       "maintenance_status": "active"
     },
     {
@@ -349,7 +349,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:556763fdacb9",
+      "content_version": "sha256:232d83924ee8",
       "maintenance_status": "excluded-aiyanas-own-design"
     },
     {
@@ -389,7 +389,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a24bf33a4525",
+      "content_version": "sha256:be670dc85fc3",
       "maintenance_status": "active"
     },
     {
@@ -410,6 +410,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -421,7 +422,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4a73da294fba",
+      "content_version": "sha256:20162a620f0e",
       "maintenance_status": "active"
     },
     {
@@ -470,7 +471,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f3570b81270e",
+      "content_version": "sha256:5c21b4becf98",
       "maintenance_status": "active"
     },
     {
@@ -486,7 +487,7 @@
         "covenant-caravan.html"
       ],
       "search_keywords": "unsourced",
-      "navigation_visibility": "linked",
+      "navigation_visibility": "unlisted",
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
       "temporal_context": "none",
@@ -534,7 +535,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:391deb03bfae",
+      "content_version": "sha256:cd26472e42ca",
       "maintenance_status": "active"
     },
     {
@@ -575,7 +576,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ccbe99442d3c",
+      "content_version": "sha256:ac09a855e738",
       "maintenance_status": "active"
     },
     {
@@ -618,7 +619,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:01f51728d09c",
+      "content_version": "sha256:bdc9a66a45c8",
       "maintenance_status": "active"
     },
     {
@@ -657,6 +658,7 @@
         "glossary.html",
         "glyphs.html",
         "guide.html",
+        "hearthmind-engine.html",
         "how-buying-works.html",
         "hub.html",
         "index.html",
@@ -664,12 +666,15 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "list.html",
+        "living-horizon.html",
         "living-time-sphere.html",
         "map.html",
         "methods.html",
         "micro.html",
         "moons.html",
         "one-word.html",
+        "papers.html",
         "pattern-breaker.html",
         "pay.html",
         "practices.html",
@@ -687,6 +692,7 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "sparkept.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -725,7 +731,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:278fd18e52d2",
+      "content_version": "sha256:fcd63c5436fb",
       "maintenance_status": "active"
     },
     {
@@ -762,7 +768,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:58e72076512f",
+      "content_version": "sha256:d368c8ae3f8c",
       "maintenance_status": "active"
     },
     {
@@ -797,7 +803,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:314f0f6bbf50",
+      "content_version": "sha256:8277d6e07c1e",
       "maintenance_status": "active"
     },
     {
@@ -829,7 +835,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1ca47a16e641",
+      "content_version": "sha256:b5cfb58ffab8",
       "maintenance_status": "active"
     },
     {
@@ -863,7 +869,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6a23c2099884",
+      "content_version": "sha256:998dc3bfe766",
       "maintenance_status": "active"
     },
     {
@@ -902,7 +908,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:32b5022ac5e4",
+      "content_version": "sha256:2e23fb9217aa",
       "maintenance_status": "active"
     },
     {
@@ -948,7 +954,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d18c912771dd",
+      "content_version": "sha256:90d2ea5fe1d7",
       "maintenance_status": "active"
     },
     {
@@ -988,7 +994,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:78ddfa548205",
+      "content_version": "sha256:691419c427d3",
       "maintenance_status": "active"
     },
     {
@@ -1032,7 +1038,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6b304e568797",
+      "content_version": "sha256:d81fe3d2b541",
       "maintenance_status": "active"
     },
     {
@@ -1073,7 +1079,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c9b1a27403d2",
+      "content_version": "sha256:f8bc75e492de",
       "maintenance_status": "active"
     },
     {
@@ -1100,6 +1106,7 @@
         "how-buying-works.html",
         "index.html",
         "ledger.html",
+        "list.html",
         "living-time-sphere.html",
         "moons.html",
         "practices.html",
@@ -1107,6 +1114,7 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "spatt/about.html",
         "theory.html",
         "witness.html",
@@ -1121,7 +1129,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bd4a86d0ff95",
+      "content_version": "sha256:c767614f4444",
       "maintenance_status": "active"
     },
     {
@@ -1163,7 +1171,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:603437527ef5",
+      "content_version": "sha256:390e11fe33df",
       "maintenance_status": "active"
     },
     {
@@ -1206,7 +1214,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:533c248f51f7",
+      "content_version": "sha256:264e23abe195",
       "maintenance_status": "active"
     },
     {
@@ -1241,7 +1249,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:97d732151556",
+      "content_version": "sha256:73fb3354b627",
       "maintenance_status": "active"
     },
     {
@@ -1307,7 +1315,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:63493cbdddc4",
+      "content_version": "sha256:8027e98249e9",
       "maintenance_status": "active"
     },
     {
@@ -1348,7 +1356,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3620daf8dd60",
+      "content_version": "sha256:b576052f1e98",
       "maintenance_status": "active"
     },
     {
@@ -1388,7 +1396,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e81fbb2633df",
+      "content_version": "sha256:84e2ea6f061c",
       "maintenance_status": "active"
     },
     {
@@ -1412,6 +1420,37 @@
       "mobile_behavior": "unsourced",
       "content_version": "sha256:e364806aefe6",
       "maintenance_status": "unlisted-gift-page"
+    },
+    {
+      "id": "hearthmind-engine",
+      "path": "hearthmind-engine.html",
+      "title": "The Hearthmind Engine Experiment · Codex of Reality",
+      "description": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole library at once. The experiment of the Shorthand Office and the Hearthside School, told plainly, with its sealed public record hashed on GitHub and the class itself live on the page.",
+      "primary_domain": "Spark",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/hearthmind-engine.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:91a1920eb6f6",
+      "maintenance_status": "active"
     },
     {
       "id": "how-buying-works",
@@ -1441,7 +1480,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9cd490242e46",
+      "content_version": "sha256:3eeaaf74f0b2",
       "maintenance_status": "active"
     },
     {
@@ -1491,7 +1530,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:88419f5a961a",
+      "content_version": "sha256:aed8e2cbdc69",
       "maintenance_status": "active"
     },
     {
@@ -1504,59 +1543,32 @@
       "canonical_url": "https://codexofreality.org/",
       "parent": null,
       "related_pages": [
-        "13-moon-whitepaper.html",
-        "ab.html",
         "about-aaron.html",
         "account.html",
-        "aiyana-dashboard.html",
         "aiyanas-world.html",
-        "alignment-ledger.html",
         "app.html",
         "birthday.html",
-        "caravan.html",
         "card-album.html",
         "circle.html",
-        "claims-atlas.html",
-        "codex-atlas.html",
-        "codex-guide.html",
-        "codex-white-paper.html",
-        "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
-        "downloads.html",
         "episodes.html",
-        "equinox-passage.html",
         "ethics.html",
         "everything.html",
-        "garden.html",
-        "genesis-5-timeline.html",
         "genesis-oracle.html",
         "glossary.html",
-        "glyphs.html",
-        "guide.html",
-        "how-buying-works.html",
         "hub.html",
         "install.html",
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "list.html",
         "living-time-sphere.html",
         "map.html",
-        "methods.html",
-        "micro.html",
         "moons.html",
-        "one-word.html",
-        "practices.html",
-        "privacy-policy.html",
-        "provenance.html",
         "read-your-own-day.html",
-        "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-        "scroll/editorial.html",
-        "scroll/index.html",
-        "scroll/lexicon.html",
-        "search.html",
         "shop.html",
-        "spark-echo.html",
+        "sparkept.html",
         "spatt/about.html",
         "start.html",
         "systems/archive.html",
@@ -1568,10 +1580,6 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
-        "timeline.html",
-        "witness-method.html",
-        "witness-world.html",
-        "witness.html",
         "your-circle.html"
       ],
       "search_keywords": "unsourced",
@@ -1583,7 +1591,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c2a50233f4b6",
+      "content_version": "sha256:9ec39ce8d286",
       "maintenance_status": "active"
     },
     {
@@ -1615,7 +1623,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ae9ce94aff5d",
+      "content_version": "sha256:1bbd21aa31cc",
       "maintenance_status": "active"
     },
     {
@@ -1655,7 +1663,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5c1f2da293c1",
+      "content_version": "sha256:714ec0b614ff",
       "maintenance_status": "active"
     },
     {
@@ -1704,7 +1712,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1e29cfdbb34f",
+      "content_version": "sha256:eaf588c727b9",
       "maintenance_status": "active"
     },
     {
@@ -1723,11 +1731,13 @@
         "downloads.html",
         "ethics.html",
         "genesis-oracle.html",
+        "glossary.html",
         "hub.html",
         "index.html",
         "lab.html",
         "living-time-sphere.html",
         "moons.html",
+        "scroll/index.html",
         "shop.html",
         "start.html",
         "systems/frequencies.html",
@@ -1744,7 +1754,103 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:56f44bff690f",
+      "content_version": "sha256:0df9248035e1",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "the-clear-list",
+      "path": "list.html",
+      "title": "The Clear List · Codex of Reality",
+      "description": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checked before it was wired.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/list.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "app.html",
+        "common-hearth.html",
+        "companions.html",
+        "downloads.html",
+        "everything.html",
+        "how-buying-works.html",
+        "index.html",
+        "install.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "pay.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:3cb2fc7dcdca",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "living-horizon",
+      "path": "living-horizon.html",
+      "title": "The Living Horizon — the Full Vision · Codex of Reality",
+      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
+      "primary_domain": "Research",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/",
+      "parent": "index.html",
+      "related_pages": [
+        "about-aaron.html",
+        "account.html",
+        "aiyanas-world.html",
+        "app.html",
+        "birthday.html",
+        "card-album.html",
+        "circle.html",
+        "companions.html",
+        "covenant-caravan.html",
+        "downloads.html",
+        "episodes.html",
+        "ethics.html",
+        "everything.html",
+        "genesis-oracle.html",
+        "glossary.html",
+        "hub.html",
+        "index.html",
+        "invoke.html",
+        "lab.html",
+        "ledger.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
+        "shop.html",
+        "start.html",
+        "systems/archive.html",
+        "systems/frequencies.html",
+        "systems/mind-renewal.html",
+        "systems/recoder.html",
+        "systems/t-7.html",
+        "systems/witness.html",
+        "teach.html",
+        "theory.html",
+        "theory/canon.html",
+        "witness.html",
+        "your-circle.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "linked",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:c3dc2519da44",
       "maintenance_status": "active"
     },
     {
@@ -1782,7 +1888,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:96b642e0a39b",
+      "content_version": "sha256:02a603fa7989",
       "maintenance_status": "r17-protected-terms"
     },
     {
@@ -1797,17 +1903,22 @@
       "related_pages": [
         "account.html",
         "aiyanas-world.html",
+        "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
         "episodes.html",
         "ethics.html",
+        "garden.html",
         "genesis-oracle.html",
+        "glossary.html",
         "hub.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "practices.html",
+        "scroll/index.html",
         "shop.html",
         "start.html",
         "systems/frequencies.html",
@@ -1824,7 +1935,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7d9e40d4e415",
+      "content_version": "sha256:e2e5da601b62",
       "maintenance_status": "active"
     },
     {
@@ -1865,7 +1976,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9afd11318704",
+      "content_version": "sha256:b2200d81033d",
       "maintenance_status": "active"
     },
     {
@@ -1906,7 +2017,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:eade552f14e9",
+      "content_version": "sha256:b13d82047db3",
       "maintenance_status": "active"
     },
     {
@@ -1924,10 +2035,12 @@
         "downloads.html",
         "genesis-oracle.html",
         "index.html",
+        "ledger.html",
         "living-time-sphere.html",
         "provenance.html",
         "read-your-own-day.html",
         "shop.html",
+        "systems/frequencies.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1939,7 +2052,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4986563ab1ca",
+      "content_version": "sha256:8a7569379428",
       "maintenance_status": "active"
     },
     {
@@ -1963,7 +2076,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:512db84a5942",
+      "content_version": "sha256:085aee75e32e",
       "maintenance_status": "active"
     },
     {
@@ -2006,7 +2119,38 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:49fbd02a2a5d",
+      "content_version": "sha256:56efb68b27bb",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "white-papers",
+      "path": "papers.html",
+      "title": "The White Papers · Codex of Reality",
+      "description": "The white papers of the Codex of Reality: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each paper stands here as a download with its SHA-256 seal printed beside it.",
+      "primary_domain": "Research",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/papers.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:4e554c2082f0",
       "maintenance_status": "active"
     },
     {
@@ -2037,7 +2181,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4266b12b3a40",
+      "content_version": "sha256:20dc1d7997ab",
       "maintenance_status": "active"
     },
     {
@@ -2069,7 +2213,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:894059143599",
+      "content_version": "sha256:331bc3effdc1",
       "maintenance_status": "active"
     },
     {
@@ -2117,7 +2261,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f52f070d6e5d",
+      "content_version": "sha256:847eca92fa3d",
       "maintenance_status": "active"
     },
     {
@@ -2153,7 +2297,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ce4eb9595bd9",
+      "content_version": "sha256:72600c32b93c",
       "maintenance_status": "active"
     },
     {
@@ -2194,7 +2338,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:88137b9dd7f8",
+      "content_version": "sha256:fefbd53939ea",
       "maintenance_status": "active"
     },
     {
@@ -2235,7 +2379,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2e55664f95c4",
+      "content_version": "sha256:d17892b8ad6b",
       "maintenance_status": "active"
     },
     {
@@ -2276,7 +2420,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6890cada2dfb",
+      "content_version": "sha256:6f16d6503b92",
       "maintenance_status": "active"
     },
     {
@@ -2357,7 +2501,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b2298a6a292e",
+      "content_version": "sha256:86e99c37698d",
       "maintenance_status": "active"
     },
     {
@@ -2437,7 +2581,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:eee9e92fb193",
+      "content_version": "sha256:345a4f3eba98",
       "maintenance_status": "active"
     },
     {
@@ -2517,7 +2661,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c1c247a7a95d",
+      "content_version": "sha256:cf012abd6487",
       "maintenance_status": "active"
     },
     {
@@ -2597,7 +2741,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:566eb062f581",
+      "content_version": "sha256:281deb5dd492",
       "maintenance_status": "active"
     },
     {
@@ -2677,7 +2821,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e99630b53ebd",
+      "content_version": "sha256:0e7110cda8e7",
       "maintenance_status": "active"
     },
     {
@@ -2757,7 +2901,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4ae7d89ee1b5",
+      "content_version": "sha256:869e418cea73",
       "maintenance_status": "active"
     },
     {
@@ -2837,7 +2981,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:89f21db9558f",
+      "content_version": "sha256:9ebb17279469",
       "maintenance_status": "active"
     },
     {
@@ -2917,7 +3061,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c51ac004cc08",
+      "content_version": "sha256:fb331e8038fb",
       "maintenance_status": "active"
     },
     {
@@ -2997,7 +3141,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9b9bf78970db",
+      "content_version": "sha256:ab86464f0f9d",
       "maintenance_status": "active"
     },
     {
@@ -3077,7 +3221,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5c2996964522",
+      "content_version": "sha256:2c90995fd38d",
       "maintenance_status": "active"
     },
     {
@@ -3157,7 +3301,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fbb85fcbc111",
+      "content_version": "sha256:423564c4eeec",
       "maintenance_status": "active"
     },
     {
@@ -3237,7 +3381,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5da1dea04f1e",
+      "content_version": "sha256:4fbd394a3344",
       "maintenance_status": "active"
     },
     {
@@ -3317,7 +3461,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8403e4e5df44",
+      "content_version": "sha256:ab96b1948687",
       "maintenance_status": "active"
     },
     {
@@ -3397,7 +3541,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:69bb269d1736",
+      "content_version": "sha256:7dbdce39f6db",
       "maintenance_status": "active"
     },
     {
@@ -3477,7 +3621,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b483e161e098",
+      "content_version": "sha256:26754a0a7b0a",
       "maintenance_status": "active"
     },
     {
@@ -3557,7 +3701,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d112b290f960",
+      "content_version": "sha256:8f66cae8d1c5",
       "maintenance_status": "active"
     },
     {
@@ -3637,7 +3781,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9bbdc7d0a987",
+      "content_version": "sha256:14117aedcb28",
       "maintenance_status": "active"
     },
     {
@@ -3717,7 +3861,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:11989aa8f4ce",
+      "content_version": "sha256:6d9984d00cf7",
       "maintenance_status": "active"
     },
     {
@@ -3797,7 +3941,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2ab115987cf9",
+      "content_version": "sha256:82adfac96570",
       "maintenance_status": "active"
     },
     {
@@ -3877,7 +4021,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:51afff1ab6b4",
+      "content_version": "sha256:447289dd051a",
       "maintenance_status": "active"
     },
     {
@@ -3957,7 +4101,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:887bd918a01f",
+      "content_version": "sha256:791d31f6bdca",
       "maintenance_status": "active"
     },
     {
@@ -4037,7 +4181,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:136a47255301",
+      "content_version": "sha256:db8858bce70b",
       "maintenance_status": "active"
     },
     {
@@ -4117,7 +4261,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f9810bb0661b",
+      "content_version": "sha256:476d2eb474c5",
       "maintenance_status": "active"
     },
     {
@@ -4197,7 +4341,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cfea200e4f47",
+      "content_version": "sha256:c7915442261d",
       "maintenance_status": "active"
     },
     {
@@ -4277,7 +4421,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:97be841c78e2",
+      "content_version": "sha256:096f53c5424d",
       "maintenance_status": "active"
     },
     {
@@ -4357,7 +4501,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:64a69bc44ae3",
+      "content_version": "sha256:4534743ac1f4",
       "maintenance_status": "active"
     },
     {
@@ -4437,7 +4581,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2925d8570c15",
+      "content_version": "sha256:99f06e0818cf",
       "maintenance_status": "active"
     },
     {
@@ -4517,7 +4661,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:25883d0af8f0",
+      "content_version": "sha256:4c9aa0cf6b0a",
       "maintenance_status": "active"
     },
     {
@@ -4597,7 +4741,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:91f04c85e3e7",
+      "content_version": "sha256:ad39f2a06433",
       "maintenance_status": "active"
     },
     {
@@ -4677,7 +4821,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2766684d9f81",
+      "content_version": "sha256:ae02100b8366",
       "maintenance_status": "active"
     },
     {
@@ -4757,7 +4901,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:75cf3d21da72",
+      "content_version": "sha256:e16a640af5f5",
       "maintenance_status": "active"
     },
     {
@@ -4837,7 +4981,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:203c492119ab",
+      "content_version": "sha256:7f9abffd3123",
       "maintenance_status": "active"
     },
     {
@@ -4917,7 +5061,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f6c15878f6dd",
+      "content_version": "sha256:656ff78e7c6e",
       "maintenance_status": "active"
     },
     {
@@ -4997,7 +5141,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a68d41c97d1c",
+      "content_version": "sha256:d25847749165",
       "maintenance_status": "active"
     },
     {
@@ -5077,7 +5221,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:72ca0aa4e7a6",
+      "content_version": "sha256:5f577e1426bb",
       "maintenance_status": "active"
     },
     {
@@ -5157,7 +5301,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c55f5e42d21a",
+      "content_version": "sha256:0e3ff3725a95",
       "maintenance_status": "active"
     },
     {
@@ -5237,7 +5381,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:af29bd871ef4",
+      "content_version": "sha256:3adb742c35ca",
       "maintenance_status": "active"
     },
     {
@@ -5317,7 +5461,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:60f6ab6b3a6f",
+      "content_version": "sha256:074d22992cf8",
       "maintenance_status": "active"
     },
     {
@@ -5397,7 +5541,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:57df4b84e08a",
+      "content_version": "sha256:dc6fbac5fcee",
       "maintenance_status": "active"
     },
     {
@@ -5477,7 +5621,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e2720b9a246a",
+      "content_version": "sha256:1eb78494ce94",
       "maintenance_status": "active"
     },
     {
@@ -5567,7 +5711,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:13b3ad105c75",
+      "content_version": "sha256:5c939ecf04e7",
       "maintenance_status": "active"
     },
     {
@@ -5657,7 +5801,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d06c449953f7",
+      "content_version": "sha256:36eb9c4e72ed",
       "maintenance_status": "active"
     },
     {
@@ -5747,7 +5891,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e69f15a27f4a",
+      "content_version": "sha256:d66d992b3d2c",
       "maintenance_status": "active"
     },
     {
@@ -5837,7 +5981,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2be03cff955f",
+      "content_version": "sha256:7203e1703a2b",
       "maintenance_status": "active"
     },
     {
@@ -5927,7 +6071,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c2b48693cb03",
+      "content_version": "sha256:72abc4c46cba",
       "maintenance_status": "active"
     },
     {
@@ -6017,7 +6161,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:84644681261a",
+      "content_version": "sha256:4854b2b149ee",
       "maintenance_status": "active"
     },
     {
@@ -6107,7 +6251,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9589b5173031",
+      "content_version": "sha256:855a79a80f16",
       "maintenance_status": "active"
     },
     {
@@ -6197,7 +6341,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cfa50569f417",
+      "content_version": "sha256:9ce1846c8795",
       "maintenance_status": "active"
     },
     {
@@ -6287,7 +6431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:639b90e7d2db",
+      "content_version": "sha256:e174834cee7c",
       "maintenance_status": "active"
     },
     {
@@ -6377,7 +6521,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:69ed14c83ef4",
+      "content_version": "sha256:527b1333f381",
       "maintenance_status": "active"
     },
     {
@@ -6467,7 +6611,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:483a05303d96",
+      "content_version": "sha256:bac41d722055",
       "maintenance_status": "active"
     },
     {
@@ -6557,7 +6701,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3af7843ee0b9",
+      "content_version": "sha256:4f446ff8c4f4",
       "maintenance_status": "active"
     },
     {
@@ -6647,7 +6791,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2b3de911c3bd",
+      "content_version": "sha256:73c30bb68ac6",
       "maintenance_status": "active"
     },
     {
@@ -6737,7 +6881,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:54c327f564fd",
+      "content_version": "sha256:cb0ad05c7161",
       "maintenance_status": "active"
     },
     {
@@ -6827,7 +6971,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c8f330a96f06",
+      "content_version": "sha256:abe381ca96c4",
       "maintenance_status": "active"
     },
     {
@@ -6917,7 +7061,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e7c8d8e000c7",
+      "content_version": "sha256:9c4c0977d306",
       "maintenance_status": "active"
     },
     {
@@ -7007,7 +7151,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b3cddc16d9c1",
+      "content_version": "sha256:33a538f269a0",
       "maintenance_status": "active"
     },
     {
@@ -7097,7 +7241,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a0a3c0b15561",
+      "content_version": "sha256:1d5fd640217b",
       "maintenance_status": "active"
     },
     {
@@ -7187,7 +7331,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3692fa9467e0",
+      "content_version": "sha256:fcd71d737c4e",
       "maintenance_status": "active"
     },
     {
@@ -7277,7 +7421,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b0790d842990",
+      "content_version": "sha256:84416e191bd9",
       "maintenance_status": "active"
     },
     {
@@ -7367,7 +7511,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b0db8d5fa54b",
+      "content_version": "sha256:b37877d6c501",
       "maintenance_status": "active"
     },
     {
@@ -7457,7 +7601,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:120f15e36b89",
+      "content_version": "sha256:8ae5eb2a0549",
       "maintenance_status": "active"
     },
     {
@@ -7547,7 +7691,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7db611b99a20",
+      "content_version": "sha256:065a27ebeb9d",
       "maintenance_status": "active"
     },
     {
@@ -7637,7 +7781,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0f0b042e0300",
+      "content_version": "sha256:891cda0b2b0a",
       "maintenance_status": "active"
     },
     {
@@ -7727,7 +7871,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f263e513feb5",
+      "content_version": "sha256:b1936372f6d5",
       "maintenance_status": "active"
     },
     {
@@ -7817,7 +7961,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2678accb0dc7",
+      "content_version": "sha256:be24505c634b",
       "maintenance_status": "active"
     },
     {
@@ -7907,7 +8051,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7776a043a0f2",
+      "content_version": "sha256:7d7fbbeb13c8",
       "maintenance_status": "active"
     },
     {
@@ -7997,7 +8141,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2b7a21d53408",
+      "content_version": "sha256:d553c9111744",
       "maintenance_status": "active"
     },
     {
@@ -8087,7 +8231,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:013d5c4530db",
+      "content_version": "sha256:f8ab8b0dcd76",
       "maintenance_status": "active"
     },
     {
@@ -8177,7 +8321,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea9a7edd6587",
+      "content_version": "sha256:ffe701c2a268",
       "maintenance_status": "active"
     },
     {
@@ -8267,7 +8411,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68caf5de719e",
+      "content_version": "sha256:4ac3bbd99cdb",
       "maintenance_status": "active"
     },
     {
@@ -8357,7 +8501,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f6c06929d2b3",
+      "content_version": "sha256:d57722516bc5",
       "maintenance_status": "active"
     },
     {
@@ -8447,7 +8591,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dd198cc2c4fb",
+      "content_version": "sha256:bbc64547738b",
       "maintenance_status": "active"
     },
     {
@@ -8537,7 +8681,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c944f256327b",
+      "content_version": "sha256:30d3fcccd00b",
       "maintenance_status": "active"
     },
     {
@@ -8627,7 +8771,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:920262c28032",
+      "content_version": "sha256:0273150fff02",
       "maintenance_status": "active"
     },
     {
@@ -8717,7 +8861,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a7fb462e6e73",
+      "content_version": "sha256:9a3220c296c4",
       "maintenance_status": "active"
     },
     {
@@ -8807,7 +8951,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e3d4d817b8d4",
+      "content_version": "sha256:888a8cc3fba1",
       "maintenance_status": "active"
     },
     {
@@ -8897,7 +9041,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dbeb4f4ba2b7",
+      "content_version": "sha256:52e93ca1bcfc",
       "maintenance_status": "active"
     },
     {
@@ -8987,7 +9131,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4002ca4fde00",
+      "content_version": "sha256:4869c11b106a",
       "maintenance_status": "active"
     },
     {
@@ -9077,7 +9221,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7f4c61dae421",
+      "content_version": "sha256:a5910c618e23",
       "maintenance_status": "active"
     },
     {
@@ -9167,7 +9311,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fa1b070a0f9c",
+      "content_version": "sha256:f4fa57b43f3e",
       "maintenance_status": "active"
     },
     {
@@ -9257,7 +9401,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3ffd656b9cdb",
+      "content_version": "sha256:a5d9e6a8338c",
       "maintenance_status": "active"
     },
     {
@@ -9347,7 +9491,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:26bb386a0165",
+      "content_version": "sha256:c35424b0f78e",
       "maintenance_status": "active"
     },
     {
@@ -9437,7 +9581,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:07838907a2a7",
+      "content_version": "sha256:40a478c93c64",
       "maintenance_status": "active"
     },
     {
@@ -9527,7 +9671,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:af97b31788de",
+      "content_version": "sha256:ab53db28431c",
       "maintenance_status": "active"
     },
     {
@@ -9617,7 +9761,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:261e52c06451",
+      "content_version": "sha256:a86169f8824a",
       "maintenance_status": "active"
     },
     {
@@ -9707,7 +9851,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:433311f1c0ae",
+      "content_version": "sha256:45babb612ed5",
       "maintenance_status": "active"
     },
     {
@@ -9797,7 +9941,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9a0cab1d7b0d",
+      "content_version": "sha256:55136bad7f18",
       "maintenance_status": "active"
     },
     {
@@ -9887,7 +10031,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fa16f6229e95",
+      "content_version": "sha256:a94bf825359e",
       "maintenance_status": "active"
     },
     {
@@ -9977,7 +10121,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d04d57c588c1",
+      "content_version": "sha256:d9166103be86",
       "maintenance_status": "active"
     },
     {
@@ -10109,7 +10253,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c3c33f01de43",
+      "content_version": "sha256:a235c51b8087",
       "maintenance_status": "active"
     },
     {
@@ -10159,7 +10303,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8e0e4614e497",
+      "content_version": "sha256:77d419264834",
       "maintenance_status": "active"
     },
     {
@@ -10205,7 +10349,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3cb002edd34c",
+      "content_version": "sha256:caa0bc7c8e21",
       "maintenance_status": "active"
     },
     {
@@ -10251,7 +10395,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f0a6d1b12110",
+      "content_version": "sha256:ccb9581e254d",
       "maintenance_status": "active"
     },
     {
@@ -10296,7 +10440,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9416cf5b03de",
+      "content_version": "sha256:1cb039361e25",
       "maintenance_status": "active"
     },
     {
@@ -10343,7 +10487,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9e709a859f30",
+      "content_version": "sha256:4467ba94029a",
       "maintenance_status": "active"
     },
     {
@@ -10392,7 +10536,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0839554a284f",
+      "content_version": "sha256:cd1be5bcfd74",
       "maintenance_status": "active"
     },
     {
@@ -10438,7 +10582,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c2c0b85b5d85",
+      "content_version": "sha256:06a891a0ae05",
       "maintenance_status": "active"
     },
     {
@@ -10484,7 +10628,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:861d2cc4a7af",
+      "content_version": "sha256:6fed27e9863e",
       "maintenance_status": "active"
     },
     {
@@ -10530,7 +10674,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7b0964154305",
+      "content_version": "sha256:211539a2fdfe",
       "maintenance_status": "active"
     },
     {
@@ -10575,7 +10719,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0e5e8d5756bb",
+      "content_version": "sha256:54e8e2a56897",
       "maintenance_status": "active"
     },
     {
@@ -10637,7 +10781,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea58720cc565",
+      "content_version": "sha256:dafec8646b8b",
       "maintenance_status": "active"
     },
     {
@@ -10866,7 +11010,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c43237b967a2",
+      "content_version": "sha256:8ca13dbcaaab",
       "maintenance_status": "active"
     },
     {
@@ -10914,7 +11058,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2fa3a3f755f9",
+      "content_version": "sha256:0cd0c4a994a5",
       "maintenance_status": "active"
     },
     {
@@ -10951,7 +11095,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d3e2c8c58938",
+      "content_version": "sha256:7668b7975e05",
       "maintenance_status": "active"
     },
     {
@@ -10986,7 +11130,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:86b195db76c7",
+      "content_version": "sha256:30f792a8cc13",
       "maintenance_status": "active"
     },
     {
@@ -11023,7 +11167,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8771466d8d70",
+      "content_version": "sha256:a09154fcab63",
       "maintenance_status": "active"
     },
     {
@@ -11063,7 +11207,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ce54da3e4fe8",
+      "content_version": "sha256:77df92a551ae",
       "maintenance_status": "active"
     },
     {
@@ -11103,7 +11247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5246ff647a0c",
+      "content_version": "sha256:590697b56f67",
       "maintenance_status": "test-page"
     },
     {
@@ -11128,6 +11272,7 @@
         "hub.html",
         "index.html",
         "ledger.html",
+        "list.html",
         "living-time-sphere.html",
         "moons.html",
         "spatt/about.html",
@@ -11148,7 +11293,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9cc1c3ebfbb7",
+      "content_version": "sha256:4cd6132f80e8",
       "maintenance_status": "active"
     },
     {
@@ -11189,14 +11334,45 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a43d1614eb89",
+      "content_version": "sha256:ce6e7dafa1dd",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "sparkept",
+      "path": "sparkept.html",
+      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. Monday, Sparkept opens: thirteen testers wanted, and the app is free to them.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/sparkept.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:5a92f169c8c5",
       "maintenance_status": "active"
     },
     {
       "id": "spatt-about",
       "path": "spatt/about.html",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Whoever holds the app may stand a shop here.",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. The first thirteen to sign up are the testers; then the founding price; then the standard price. Whoever holds the app may stand a shop here.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/spatt/about.html",
@@ -11209,6 +11385,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "spatt/index.html",
         "spatt/rules.html",
         "witness.html"
@@ -11222,7 +11399,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1a2d72e42b65",
+      "content_version": "sha256:65a9a7af12f3",
       "maintenance_status": "active"
     },
     {
@@ -11254,7 +11431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c6a48439178d",
+      "content_version": "sha256:dd2c81135924",
       "maintenance_status": "active"
     },
     {
@@ -11287,7 +11464,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:149dfa15b55a",
+      "content_version": "sha256:50f69a47b492",
       "maintenance_status": "active"
     },
     {
@@ -11320,7 +11497,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d569e4f123cb",
+      "content_version": "sha256:c9c7c4a76194",
       "maintenance_status": "active"
     },
     {
@@ -11353,31 +11530,65 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0995781976f4",
+      "content_version": "sha256:2cf93098a84c",
       "maintenance_status": "active"
     },
     {
-      "id": "start",
+      "id": "start-here",
       "path": "start.html",
-      "title": "Start Here · Redirect",
-      "description": "Compatibility route forwarding visitors to the front door, where the three-minute start now stands as its first-visit flow.",
+      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
+      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
       "primary_domain": "Observatory",
-      "page_type": "redirect",
-      "canonical_url": "https://codexofreality.org/index.html",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/",
       "parent": "index.html",
       "related_pages": [
-        "index.html"
+        "about-aaron.html",
+        "account.html",
+        "aiyanas-world.html",
+        "app.html",
+        "birthday.html",
+        "card-album.html",
+        "circle.html",
+        "companions.html",
+        "covenant-caravan.html",
+        "downloads.html",
+        "episodes.html",
+        "ethics.html",
+        "everything.html",
+        "genesis-oracle.html",
+        "glossary.html",
+        "hub.html",
+        "index.html",
+        "invoke.html",
+        "lab.html",
+        "ledger.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "read-your-own-day.html",
+        "shop.html",
+        "systems/archive.html",
+        "systems/frequencies.html",
+        "systems/mind-renewal.html",
+        "systems/recoder.html",
+        "systems/t-7.html",
+        "systems/witness.html",
+        "teach.html",
+        "theory.html",
+        "theory/canon.html",
+        "witness.html",
+        "your-circle.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "linked",
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
-      "temporal_context": "none",
+      "temporal_context": "pattern-calendar",
       "data_dependencies": [],
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:317f715ca0f4",
+      "content_version": "sha256:c4d2c9e8a714",
       "maintenance_status": "active"
     },
     {
@@ -11417,7 +11628,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9baafb3cbba8",
+      "content_version": "sha256:09d629877fab",
       "maintenance_status": "active"
     },
     {
@@ -11467,7 +11678,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:552be0f6de80",
+      "content_version": "sha256:6f7afdccd9ea",
       "maintenance_status": "active"
     },
     {
@@ -11505,7 +11716,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bcaaa07ab4cb",
+      "content_version": "sha256:208bd6cd8032",
       "maintenance_status": "active"
     },
     {
@@ -11543,7 +11754,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:95aab03926e0",
+      "content_version": "sha256:5693e361a3b0",
       "maintenance_status": "active"
     },
     {
@@ -11581,7 +11792,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4642737b4361",
+      "content_version": "sha256:5a9b79c2f58f",
       "maintenance_status": "active"
     },
     {
@@ -11619,7 +11830,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:262079454648",
+      "content_version": "sha256:a97404fa87aa",
       "maintenance_status": "active"
     },
     {
@@ -11658,7 +11869,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:156ff4286d8c",
+      "content_version": "sha256:16f190175c31",
       "maintenance_status": "active"
     },
     {
@@ -11734,7 +11945,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a04925b7a7f6",
+      "content_version": "sha256:82ecb80f1586",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11780,7 +11991,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8b5e30b99193",
+      "content_version": "sha256:e177ae5bc9d8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11830,7 +12041,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ac8ad90222cb",
+      "content_version": "sha256:ec1c542ec04f",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11895,7 +12106,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cc9b02c50b1a",
+      "content_version": "sha256:bdce68ea73dd",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11950,7 +12161,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4c042ec33d21",
+      "content_version": "sha256:baa32f191bc6",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11996,7 +12207,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5dcb280c859c",
+      "content_version": "sha256:397a9f8362ec",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12040,7 +12251,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4c591bf697b1",
+      "content_version": "sha256:b3c3b8740366",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12085,7 +12296,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:eaf946995fb9",
+      "content_version": "sha256:1d9ae42fc3ff",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12130,7 +12341,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1d2a636c9a8f",
+      "content_version": "sha256:ae225d31a62b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12175,7 +12386,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:acb53f841078",
+      "content_version": "sha256:e5fe44a97953",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12220,7 +12431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3d3e0e144590",
+      "content_version": "sha256:58bedc213ee8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12264,7 +12475,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f634e9d02f1e",
+      "content_version": "sha256:b58e008ea2d4",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12311,7 +12522,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ee6147f5768e",
+      "content_version": "sha256:97ac7d730239",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12352,7 +12563,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ebbea2c44cf6",
+      "content_version": "sha256:683d6ba661af",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12393,7 +12604,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8a5a88f0a215",
+      "content_version": "sha256:f3c2abc2503d",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12437,7 +12648,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:18a5ea21776b",
+      "content_version": "sha256:5484e12f1d95",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12481,7 +12692,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9c7dce95885f",
+      "content_version": "sha256:eb0fac4fb8ff",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12526,7 +12737,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3ea809094f26",
+      "content_version": "sha256:e8411f6e9e5e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12571,7 +12782,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8b5b2e732838",
+      "content_version": "sha256:77ea1ece7343",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12615,7 +12826,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:661f19059529",
+      "content_version": "sha256:9c847fbae544",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12659,7 +12870,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fc49e17e397b",
+      "content_version": "sha256:1b22d28a2fd4",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12703,7 +12914,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7842438f8ed0",
+      "content_version": "sha256:14bbfbac8221",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12747,7 +12958,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:71a73ac6e37d",
+      "content_version": "sha256:af291715fbd7",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12792,7 +13003,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f0c1fc092ea3",
+      "content_version": "sha256:a74f89e7979c",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12910,7 +13121,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:313342c7613a",
+      "content_version": "sha256:9bc1ebdeefbb",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12960,7 +13171,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2f1323b5bbf1",
+      "content_version": "sha256:677353cc0a1b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12994,7 +13205,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5182d96d1086",
+      "content_version": "sha256:62d8ddf13265",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13032,7 +13243,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:af3843c9533f",
+      "content_version": "sha256:524b1ee89604",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13067,7 +13278,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2045ec3d4b52",
+      "content_version": "sha256:2857af80574a",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13115,7 +13326,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d95b4c2184d4",
+      "content_version": "sha256:751091eb58a5",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13171,7 +13382,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:10e63486ae56",
+      "content_version": "sha256:ac35b011132f",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13232,7 +13443,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:05512d8befad",
+      "content_version": "sha256:6518ee301979",
       "maintenance_status": "active"
     },
     {
@@ -13274,7 +13485,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:41115f5c6617",
+      "content_version": "sha256:47892188a134",
       "maintenance_status": "active"
     },
     {
@@ -13290,7 +13501,7 @@
         "witness.html"
       ],
       "search_keywords": "unsourced",
-      "navigation_visibility": "linked",
+      "navigation_visibility": "unlisted",
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
       "temporal_context": "none",
@@ -13335,7 +13546,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:304e6949aae1",
+      "content_version": "sha256:e8558e2ebb1d",
       "maintenance_status": "active"
     },
     {
@@ -13366,7 +13577,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ba24605eabb6",
+      "content_version": "sha256:2f742e5bedff",
       "maintenance_status": "active"
     }
   ]
