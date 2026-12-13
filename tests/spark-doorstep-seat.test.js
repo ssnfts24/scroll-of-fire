@@ -55,8 +55,23 @@ test("the clearance is re-taken once the Spark settles — a bounded watch, not 
   assert.ok(block.includes("!chip.isConnected"), "the watch ends with the invitation");
 });
 
+test("the Card Album rests the doorstep and carries the shared Moon theme", () => {
+  const living = read("docs/assets/js/spark-living.js");
+  assert.ok(
+    living.includes('const DOORSTEP_REST_PAGES = new Set(["card-album.html"])'),
+    "the Card Album is named as a doorstep-rest page"
+  );
+  assert.ok(
+    living.includes("if (DOORSTEP_REST_PAGES.has(pageName())) return;"),
+    "the doorstep returns before it can stand on the Card Album"
+  );
+  const album = read("docs/card-album.html");
+  assert.equal((album.match(/living-moon-theme\.css/g) || []).length, 1, "the album carries the Moon theme sheet once");
+  assert.equal((album.match(/living-moon-theme\.js/g) || []).length, 1, "the album carries the Moon theme module once");
+});
+
 test("the changed living layer rides a fresh loader from the presence", () => {
   const presence = read("docs/assets/js/spark-presence.js");
-  assert.ok(presence.includes("spark-living.js?v=20261126-8"), "the lazy load names the new stamp");
-  assert.ok(!presence.includes("spark-living.js?v=20261126-7"), "the old stamp is gone");
+  assert.ok(presence.includes("spark-living.js?v=20261212-1"), "the lazy load names the new stamp");
+  assert.ok(!presence.includes("spark-living.js?v=20261126-8"), "the old stamp is gone");
 });

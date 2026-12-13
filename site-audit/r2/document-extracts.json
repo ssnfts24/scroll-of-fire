@@ -815,6 +815,20 @@
       "sha256": "c797d86899edee6a4b9057d8ae8afdf48231b55ed6d9b2d3a5e4bbcac62dff62",
       "status": "listed-only",
       "uncompressedBytes": 18370
+    },
+    "tests/fixtures/tinymark-python-pack.txt": {
+      "bytes": 189,
+      "characters": 183,
+      "excerpt": "<!doctype html> <html><head><title>Fixture Shop</title></head> <body><h1>Fixture Shop</h1> <p>Café — naïve, a keeper's own words.</p> <p>Second block stands apa",
+      "format": "txt",
+      "lines": 9,
+      "scripts": {
+        "greek": false,
+        "hebrew": false
+      },
+      "sha256": "0e8561e73970f1ac7a243170f8403126de12631f3ed23fd58eeb05ff46cd1d12",
+      "status": "text-extracted",
+      "words": 19
     }
   },
   "note": "Measured text statistics only; extraction is not editorial review.",

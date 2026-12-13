@@ -1,0 +1,126 @@
+/*
+ * The Visual Field, walked by the Spark — the walk's styles.
+ *
+ * Aaron's simplicity look (Dec 9, 2026): one thing on the stage
+ * at a time, the field at centre, the Spark beside it. The walk
+ * panel is a quiet card — the Spark's figure at the left, its
+ * line in big plain type beside it, three plain buttons. In walk
+ * mode the instrument's blocks fold; a step reveals only its own
+ * control, marked here by the vfw-step / vfw-target classes the
+ * layer works. Nothing in the full instrument is restyled: when
+ * the keeper takes the everything road, these rules let go.
+ */
+
+/* The fold's force: the page's own display rules for the
+   control grid outrank the hidden attribute, so on an article
+   where the walk stands, hidden means hidden. The layer only
+   ever hides the two instrument blocks and the carrier card,
+   and it unhides all three on the everything road. */
+.vfw-on [hidden] {
+  display: none !important;
+}
+
+/* The walk panel: figure beside speech, one stage at a time. */
+.vfw-panel {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+  margin: 1rem 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(243, 201, 122, 0.35);
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(16, 22, 44, 0.92), rgba(28, 20, 52, 0.92));
+}
+
+.vfw-figure {
+  flex: 0 0 76px;
+  width: 76px;
+  min-height: 76px;
+}
+
+.vfw-figure svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.vfw-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vfw-stepname {
+  margin: 0 0 0.3rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.vfw-line {
+  margin: 0 0 0.8rem;
+  font-size: 1.12rem;
+  line-height: 1.5;
+}
+
+.vfw-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.vfw-everything {
+  margin-left: auto;
+}
+
+/* The return bar in everything mode: one slim road back. */
+.vfw-return {
+  margin: 0 0 0.8rem;
+  text-align: right;
+}
+
+/* A step's block: everything folds but the step's own control. */
+.control-grid.vfw-step > :not(.vfw-target),
+.freq-panel.vfw-step > :not(.vfw-target) {
+  display: none !important;
+}
+
+/* Inside a revealed button row, only the step's buttons stand. */
+.vfw-btn-row > :not(.vfw-target-btn) {
+  display: none !important;
+}
+
+/* The travel: a soft arrival when the panel re-seats. Under
+   reduced motion the layer never smooth-scrolls, and this
+   easing stands down with it. */
+@keyframes vfw-arrive {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.vfw-panel {
+  animation: vfw-arrive 0.45s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vfw-panel {
+    animation: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .vfw-figure {
+    flex-basis: 60px;
+    width: 60px;
+    min-height: 60px;
+  }
+
+  .vfw-line {
+    font-size: 1.05rem;
+  }
+
+  .vfw-everything {
+    margin-left: 0;
+  }
+}

@@ -184,7 +184,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "1.4.0";
+  const VERSION = "1.5.0";
   const EXTENSION_ID = "hearth-centre";
 
   /* The instrument's own table (living-time-sphere-materials.js),
@@ -348,7 +348,12 @@
    * heart burns, and its embers rise, untended. Each mote
    * carries its angle around the flame, its radius, the phase
    * of its climb it starts at, its pace, and whether it burns
-   * gold. The climb itself is placed by the render hook. */
+   * gold. The climb itself is placed by the render hook.
+   * (Dec 12, 2026: the motes' radii moved out with the fire
+   * ring — 0.088–0.108, around the globe's base — so the whole
+   * climb stands in the open, beside the globe, never inside
+   * it. The seed still grows the same sky: angle, phase, pace,
+   * and gold are the seed's own, as before.) */
   const RISING_EMBER_COUNT = 18;
   function risingEmbersFor(seedText) {
     const rand = mulberry32(hashString(`rising-embers:${String(seedText || "hearth")}`));
@@ -356,7 +361,7 @@
     for (let i = 0; i < RISING_EMBER_COUNT; i++) {
       motes.push(Object.freeze({
         angle: rand() * Math.PI * 2,
-        radius: 0.008 + rand() * 0.03,
+        radius: 0.088 + rand() * 0.02,
         phase: rand(),
         speed: 0.05 + rand() * 0.05,
         gold: i % 5 === 4,
@@ -1651,26 +1656,42 @@
     const g = new THREE.Group();
     g.name = "hearth-centre-hearth";
     g.userData.hearthPick = { kind: "heart" };
-    // The stone ring around the pin's base.
+    // THE FIRE STANDS AROUND THE GLOBE (Dec 12, 2026 — Aaron:
+    // "The hearth is not properly showing... The hearth should
+    // always just stay visible"). The fire used to burn at the
+    // pin, in a cluster Ø ~0.06 under the centre globe: the
+    // globe (radius 0.08, its underside ~0.039 above the plate
+    // at the flame's radius) stood directly over it, so from
+    // every camera the eye met a plain dome and only the
+    // halo's spill showed around its base — the fire burned
+    // and could not be seen. The hearth now rings the globe's
+    // base on the plate: stone ring at 0.100, the ember bed an
+    // annulus (0.080–0.118) whose inner edge is the globe's own
+    // radius, the flames standing in it at 0.0965, the brass
+    // ring at 0.117. No part of the fire stands under the
+    // globe; the world-ball rests in a ring of fire at the
+    // centre, lit in every state, as the law has always said.
+    // The stone ring around the globe's base.
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.037, 0.0085, 8, 28),
+      new THREE.TorusGeometry(0.1, 0.01, 8, 40),
       lam(THREE, COLORS.stone, { roughness: 0.9, metalness: 0.05 })
     );
     ring.rotation.x = Math.PI / 2;
     ring.position.y = PLATE_Y + 0.002;
     g.add(ring);
     const brassRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.049, 0.0035, 6, 28),
+      new THREE.TorusGeometry(0.117, 0.004, 6, 40),
       lam(THREE, COLORS.brassDark, { metalness: 0.8, roughness: 0.4 })
     );
     brassRing.rotation.x = Math.PI / 2;
     brassRing.position.y = PLATE_Y + 0.001;
     g.add(brassRing);
-    // The ember bed inside the ring: the core's held glow,
-    // emissive only — the heart adds no light of its own.
+    // The ember bed, an annulus under the flames: the core's
+    // held glow, emissive only — the heart adds no light of
+    // its own.
     const bed = new THREE.Mesh(
-      new THREE.CircleGeometry(0.034, 24),
-      new THREE.MeshBasicMaterial({ color: COLORS.centerGlow, transparent: true, opacity: 0.85 })
+      new THREE.RingGeometry(0.08, 0.118, 40),
+      new THREE.MeshBasicMaterial({ color: COLORS.centerGlow, transparent: true, opacity: 0.85, side: THREE.DoubleSide })
     );
     bed.rotation.x = -Math.PI / 2;
     bed.position.y = PLATE_Y + 0.0015;
@@ -1690,8 +1711,12 @@
     // at 0.19 radius, inside the ember ring at 0.158) and
     // breathes with the heart in the render hook, so the fire
     // reads as a lit heart at every view and zoom stop.
+    // (Dec 12, 2026: the pool widens again, to Ø 0.28 — it now
+    // spills past the fire ring that stands around the globe's
+    // base, so the ring of fire stands in its own pool of
+    // light on the plate.)
     const halo = new THREE.Mesh(
-      new THREE.CircleGeometry(0.105, 28),
+      new THREE.CircleGeometry(0.14, 32),
       new THREE.MeshBasicMaterial({
         color: COLORS.centerGlow, transparent: true, opacity: 0.26,
         blending: THREE.AdditiveBlending, depthWrite: false
@@ -1701,11 +1726,15 @@
     halo.rotation.x = -Math.PI / 2;
     halo.position.y = PLATE_Y + 0.0008;
     g.add(halo);
-    // The flame: one instanced draw of small cones, shaped by
-    // the breath in the render hook.
-    const flameCount = 9;
+    // The flame: one instanced draw of cones, shaped by the
+    // breath in the render hook. Thirteen flames stand in the
+    // ring — one for each Moon the globe turns through — tall
+    // enough (0.085) to lick up the globe's curve from the
+    // plate and read as flames, not a rim of light, where
+    // every camera can see them burn.
+    const flameCount = 13;
     const flame = new THREE.InstancedMesh(
-      new THREE.ConeGeometry(0.006, 0.03, 5),
+      new THREE.ConeGeometry(0.011, 0.085, 5),
       new THREE.MeshBasicMaterial({ color: COLORS.centerGlow, transparent: true, opacity: 0.9 }),
       flameCount
     );
@@ -2261,7 +2290,10 @@
    * tied to the heart. It pulses gently in the render hook;
    * in the still mode and under the shed it holds steady. */
   function buildGoldThread(THREE, thread) {
-    const from = 0.052;
+    // From the fire's edge: since Dec 12, 2026 the fire rings
+    // the globe's base, its brass ring standing at 0.117 — the
+    // thread begins just outside it.
+    const from = 0.125;
     const to = PLATE_RADIUS;
     const mid = (from + to) / 2;
     const mesh = new THREE.Mesh(
@@ -2579,7 +2611,7 @@
         for (let i = 0; i < n; i++) {
           const angle = (i / n) * Math.PI * 2;
           const flicker = heartStill ? 1 : 0.82 + 0.3 * Math.sin(nowMs / 340 + i * 1.7) * breath + 0.18 * breath;
-          dummy.position.set(Math.sin(angle) * 0.024, PLATE_Y + 0.016, -Math.cos(angle) * 0.024);
+          dummy.position.set(Math.sin(angle) * 0.0965, PLATE_Y + 0.044, -Math.cos(angle) * 0.0965);
           dummy.scale.set(1, Math.max(0.4, flicker), 1);
           dummy.rotation.set(0, 0, 0);
           dummy.updateMatrix();

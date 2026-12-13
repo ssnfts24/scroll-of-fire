@@ -22,7 +22,7 @@ import {
 import { attachPurchasedPiece, pieceById } from "./lib/spatt-host-core.mjs";
 
 function blobsStore() {
-  const raw = getStore({ name: "spatt-shops", consistency: "strong" });
+  const raw = getStore({ name: "spatt-hosted", consistency: "strong" });
   return {
     async getJSON(key) {
       const v = await raw.get(key, { type: "json" });

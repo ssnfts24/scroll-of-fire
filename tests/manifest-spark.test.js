@@ -286,7 +286,10 @@ test("teach.html wires the Spark panel, the guide overlay, and the module", () =
   assert.match(teachHtml, /id="mpEchoPads"/);
   assert.match(teachHtml, /id="mpWitnessLine"/);
   assert.match(teachHtml, /assets\/js\/manifest-spark\.js\?v=20261125-te1/);
-  assert.match(teachHtml, /assets\/js\/manifest-practice\.js\?v=20261125-te1/);
+  /* The practice module's stamp moved to 20261209-mp2 with the
+     Living Seed's dayField block (visual-field-day, Dec 9, 2026);
+     the spark module's stamp stands where it was. */
+  assert.match(teachHtml, /assets\/js\/manifest-practice\.js\?v=20261209-mp2/);
 
   /* The console's field answers through the sitting's hooks. */
   assert.match(teachHtml, /window\.__sofManifestSettle\(\)/);
