@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 227,
+    "pages": 228,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 13
+      "Products": 14
     }
   },
   "pages": [
@@ -404,6 +404,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -415,7 +416,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0a6ab05ce745",
+      "content_version": "sha256:071400cdbab0",
       "maintenance_status": "active"
     },
     {
@@ -677,6 +678,7 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "sparkept.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -715,7 +717,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:550efc5b3cfb",
+      "content_version": "sha256:46731a42b9f8",
       "maintenance_status": "active"
     },
     {
@@ -1089,6 +1091,7 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "spatt/about.html",
         "theory.html",
         "witness.html",
@@ -1103,7 +1106,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:83d8529835d2",
+      "content_version": "sha256:ce3c7325b94f",
       "maintenance_status": "active"
     },
     {
@@ -1532,6 +1535,7 @@
         "search.html",
         "shop.html",
         "spark-echo.html",
+        "sparkept.html",
         "spatt/about.html",
         "start.html",
         "systems/archive.html",
@@ -1558,7 +1562,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0fd59fe6cd11",
+      "content_version": "sha256:838872c714a6",
       "maintenance_status": "active"
     },
     {
@@ -11041,6 +11045,36 @@
       "maintenance_status": "active"
     },
     {
+      "id": "sparkept",
+      "path": "sparkept.html",
+      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. Monday, Sparkept opens: thirteen testers wanted, and the app is free to them.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/sparkept.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:e6b0903272a2",
+      "maintenance_status": "active"
+    },
+    {
       "id": "spatt-about",
       "path": "spatt/about.html",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
@@ -11056,6 +11090,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "spatt/index.html",
         "spatt/rules.html",
         "witness.html"
@@ -11069,7 +11104,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1352297eca4a",
+      "content_version": "sha256:d174d19cc680",
       "maintenance_status": "active"
     },
     {

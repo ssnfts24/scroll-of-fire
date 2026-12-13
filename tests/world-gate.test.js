@@ -121,7 +121,13 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
    * standing beside the directory it speaks for, a record
    * shelf, not a country of the map — flat by design, its
    * reason stated in scripts/world-lands.json. */
-  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "how-buying-works", "methods", "pattern-breaker", "pay-in-person", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "spatt-about", "spatt-hosted-shops", "spatt-house-rules"]);
+  /* "sparkept" joined the flat set Dec 12, 2026 (the
+   * Sparkept page): the vault's own page — the tester-call
+   * film, the seven differences, and the tester call — a
+   * product door like the app's download door, not a
+   * country of the map — flat by design, its reason stated
+   * in scripts/world-lands.json. */
+  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "how-buying-works", "methods", "pattern-breaker", "pay-in-person", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "spatt-about", "spatt-hosted-shops", "spatt-house-rules"]);
   for (const f of LandsData.flat) assert.ok(f.reason && f.reason.length > 10, `${f.id}: flat by design, with its reason stated`);
   const landPages = LandsData.lands.flatMap(l => l.pages.map(p => p.id));
   for (const id of [...flatIds, "living-time-sphere", "covenant-caravan"]) {
