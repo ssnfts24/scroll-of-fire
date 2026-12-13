@@ -233,11 +233,13 @@ test("URL parsing restores supported state, falls back safely, and ignores malfo
   const parsed = context.ScrollOfFireEquinoxPassage.parseUrlState(context.location.href);
   assert.equal(parsed.selectedYear, 2026);
   assert.equal(parsed.timeZone, "UTC");
-  /* Midnight default re-pin (Dec 3, 2026): a malformed boundary falls
-   * back to AstronomyVersion.defaultBoundaryMode, which this build
-   * flips from "sunset" to "midnight" under Aaron's Nov 26, 2026
-   * ruling. Explicit boundary values in a URL parse exactly as before. */
-  assert.equal(parsed.boundaryMode, "midnight");
+  /* Sunset standard re-pin (Dec 7, 2026): a malformed boundary falls
+   * back to AstronomyVersion.defaultBoundaryMode, which stands at
+   * "sunset" under Aaron's Dec 7, 2026 ruling ("Make sunset the
+   * standard everywhere"), superseding the Dec 3, 2026 midnight
+   * default. Explicit boundary values in a URL parse exactly as
+   * before. */
+  assert.equal(parsed.boundaryMode, "sunset");
   assert.equal(parsed.manualSunset, "18:00");
   assert.equal(parsed.displayMode, "standard");
   assert.equal(parsed.datasetVersion, "equinox-passage/1.0.0");

@@ -15,7 +15,7 @@
  *
  *   - It reads through the projection road and nothing else:
  *     the faced day from the published Canonical Living State
- *     coordinate (the one temporal pipeline, local midnight);
+ *     coordinate (the one temporal pipeline, local sunset);
  *     the standing year from the cursor's own today resolution
  *     at a midnight boundary, the road the page's own panels
  *     use; the day-witness from the keeper's Spark record; the
@@ -99,7 +99,7 @@
       var timeZone = "UTC";
       try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
       try {
-        var pos = cursor.resolvePosition(new Date(), { timeZone: timeZone, boundaryMode: "midnight" });
+        var pos = cursor.resolvePosition(new Date(), { timeZone: timeZone, boundaryMode: "sunset" });
         if (pos) return pos;
       } catch { /* the faced day stands until today resolves */ }
     }

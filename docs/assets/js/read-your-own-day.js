@@ -197,7 +197,7 @@
       const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
       const iso = new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date());
       if (!iso) return null;
-      return calendar.fromCivilDate({ date: iso, timeZone, boundaryMode: "midnight" });
+      return calendar.fromCivilDate({ date: Date.now(), timeZone, boundaryMode: "sunset" });
     }
 
     function init() {

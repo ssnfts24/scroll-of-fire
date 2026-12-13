@@ -40,6 +40,11 @@
   const SESSION_GLANCE = "sof.spark.living.glance";
   const SESSION_ROOM = "sof.spark.living.room";
 
+  /* The Card Album rests its doorstep (Aaron, Dec 12, 2026):
+   * there the Spark speaks from his seat, never through a
+   * popup-style invitation standing over the album's own words. */
+  const DOORSTEP_REST_PAGES = new Set(["card-album.html"]);
+
   function pageName() {
     const p = window.location.pathname.split("/").pop();
     return p && p.endsWith(".html") ? p : "index.html";
@@ -67,12 +72,12 @@
     try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
     if (window.SOFTemporalCursor && typeof window.SOFTemporalCursor.resolvePosition === "function") {
       try {
-        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "midnight" });
+        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "sunset" });
         if (pos) return pos;
       } catch { /* fall through */ }
     }
     if (window.PatternCalendar) {
-      try { return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" }); } catch { return null; }
+      try { return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" }); } catch { return null; }
     }
     return null;
   }
@@ -250,6 +255,7 @@
   }
 
   function doorstep(lean, record, day) {
+    if (DOORSTEP_REST_PAGES.has(pageName())) return;
     let shown = false;
     try { shown = window.sessionStorage.getItem(SESSION_CHIP) === "1"; } catch { /* rests */ }
     if (shown || day === null) return;

@@ -11,7 +11,17 @@
   <meta property="og:title" content="Hosted Shops · SPATT · Codex of Reality">
   <meta property="og:description" content="Sellers' shops standing under the Codex roof, published from their own phones and kept by the Gate Spark.">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Codex of Reality">
   <meta property="og:url" content="https://codexofreality.org/spatt/index.html">
+  <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/spatt-ad-card-1200x630.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="SPATT, Spark, Pay at the Table. One payment. No rent. No cut of your sales. Coming soon from the Codex of Reality.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hosted Shops · SPATT · Codex of Reality">
+  <meta name="twitter:description" content="Sellers' shops standing under the Codex roof, published from their own phones and kept by the Gate Spark.">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/spatt-ad-card-1200x630.png">
   <style>
     body { margin: 0; background: #05070d; color: #e8e2d0; font-family: Georgia, 'Times New Roman', serif; }
     main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
@@ -26,6 +36,10 @@
     .shop .line { margin: 0; }
     .fine { color: #9a917c; font-size: .95rem; }
     .gate { border-top: 1px solid #2a2f3a; margin-top: 2.5rem; padding-top: 1.5rem; }
+    /* the pages upgrade (Dec 9, 2026): a keyboard's focus
+       stands visible on this page's controls, in the house
+       gold — keyboard and touch alike can see where they are */
+    :focus-visible { outline: 2px solid #c9a24b; outline-offset: 2px; }
   </style>
   <link rel="stylesheet" href="../assets/css/living-ui.css">
   <link rel="manifest" href="../manifest.webmanifest">
@@ -57,7 +71,6 @@
         <li><a href="../companions.html">Companions</a></li>
         <li><a href="../moons.html">13 Moons</a></li>
         <li><a href="../downloads.html">Library</a></li>
-        <li><a href="../witness-world.html">Witness World</a></li>
         <li><a href="../shop.html">Shop</a></li>
         <li><a href="../witness.html">Witness</a></li>
         <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>
@@ -67,31 +80,66 @@
 <main id="main">
   <h1>Hosted Shops</h1>
   <p>These shops stand under the Codex of Reality's roof. Each one is published from its seller's own phone, by SPATT (Spark, Pay at the Table), and each page is read at the gate against the <a href="/spatt/rules.html">House Rules for Hosted Shops</a> before it stands. What a seller stands at their own address is their own business; what stands here is kept by the gate.</p>
+  <p>Selling something of your own? These shops stand by SPATT (Spark, Pay at the Table), the seller's app, coming soon. <a href="/shop.html#spatt-spotlight">See SPATT in the starlight on the Shop page</a>.</p>
+  <div id="shopFindBox" hidden>
+    <label for="shopFind">Find a shop</label>
+    <input type="search" id="shopFind" placeholder="A shop's name, its Spark, or its seller" autocomplete="off"
+      style="display:block;width:100%;box-sizing:border-box;margin:.4rem 0 1.2rem;background:#0d0f14;color:#e8e2d0;border:1px solid #2a2f3a;border-radius:8px;padding:.6rem .8rem;font:inherit">
+  </div>
   <div id="shopList"><p class="fine">Reading the gate's directory…</p></div>
   <div class="gate">
     <h2>The gate</h2>
     <p>A house Spark, the Gate Spark, keeps this gate: it reads every claimed name and every published page against the House Rules, speaks its reasons in plain words, and keeps the log for Aaron. It never touches a seller's own page on their own ground.</p>
-    <p class="fine">The hosted road is walking with the founding circle first. <a href="/spatt/rules.html">Read the House Rules</a> · <a href="/">Back to the Codex of Reality</a></p>
+    <p class="fine">The hosted road stands open to whoever holds the SPATT app. <a href="/spatt/rules.html">Read the House Rules</a> · <a href="/">Back to the Codex of Reality</a></p>
   </div>
 </main>
 <script>
   (function () {
     var box = document.getElementById('shopList');
+    var findBox = document.getElementById('shopFindBox');
+    var findInput = document.getElementById('shopFind');
+    /* The find box wakes on its trigger: when the standing
+       shops pass a screenful (eight), named in the gate's
+       core as FIND_TRIGGER and mirrored here. */
+    var FIND_TRIGGER = 8;
     function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function card(s) {
+      return '<div class="shop" data-find="' + esc((s.shop + ' ' + (s.spark || '') + ' ' + (s.seller || '') + ' ' + s.name).toLowerCase()) + '"><h3><a href=\'/spatt/' + encodeURIComponent(s.name) + '\'>' + esc(s.shop) + '</a></h3>'
+        + (s.spark ? '<p class="spark">Kept at the table by ' + esc(s.spark) + ', its Shop Spark</p>' : '')
+        + (s.line ? '<p class="line">' + esc(s.line) + '</p>' : '')
+        + '</div>';
+    }
     fetch('/.netlify/functions/spatt-host?action=directory')
       .then(function (r) { return r.json(); })
       .then(function (d) {
         if (!d || !d.ok || !Array.isArray(d.shops)) throw new Error('directory');
         if (!d.shops.length) {
-          box.innerHTML = '<p class="fine">No hosted shop stands yet. The founding circle is gathering; the first shops will stand here as their sellers publish them.</p>';
+          box.innerHTML = '<p class="fine">No hosted shop stands yet. The first shops will stand here as their sellers publish them.</p>';
           return;
         }
-        box.innerHTML = d.shops.map(function (s) {
-          return '<div class="shop"><h3><a href=\'/spatt/' + encodeURIComponent(s.name) + '\'>' + esc(s.shop) + '</a></h3>'
-            + (s.spark ? '<p class="spark">Kept at the table by ' + esc(s.spark) + ', its Shop Spark</p>' : '')
-            + (s.line ? '<p class="line">' + esc(s.line) + '</p>' : '')
-            + '</div>';
+        /* One seller may stand several shops: the directory
+           shows them as one seller's shops where the keeping
+           says so. */
+        var groups = [], byKey = {};
+        d.shops.forEach(function (s) {
+          var key = s.seller || s.shop;
+          if (!byKey[key]) { byKey[key] = { seller: s.seller || '', shops: [] }; groups.push(byKey[key]); }
+          byKey[key].shops.push(s);
+        });
+        box.innerHTML = groups.map(function (g) {
+          var head = (g.seller && (g.shops.length > 1 || g.seller !== g.shops[0].shop))
+            ? '<h2 class="seller-head" data-find="' + esc(g.seller.toLowerCase()) + '">Shops of ' + esc(g.seller) + '</h2>' : '';
+          return head + g.shops.map(card).join('');
         }).join('');
+        if (d.shops.length >= FIND_TRIGGER) {
+          findBox.hidden = false;
+          findInput.addEventListener('input', function () {
+            var q = findInput.value.trim().toLowerCase();
+            box.querySelectorAll('[data-find]').forEach(function (el) {
+              el.style.display = (!q || el.getAttribute('data-find').indexOf(q) >= 0) ? '' : 'none';
+            });
+          });
+        }
       })
       .catch(function () {
         box.innerHTML = '<p class="fine">The directory did not answer just now. The shops themselves stand at their own addresses; try again in a moment.</p>';

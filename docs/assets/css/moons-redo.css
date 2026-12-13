@@ -69,6 +69,12 @@
 .shape-card h3 { font-family: var(--display); font-size: 1.12rem; margin: 0 0 0.6rem; }
 .shape-card p { color: var(--muted, #9aa4be); line-height: 1.65; margin: 0; }
 
+/* ---- the Grand 13 ---- */
+.grand13-room { margin: 3.5rem auto 0; max-width: 760px; }
+.grand13-room p { line-height: 1.7; margin: 0 auto 1.1rem; max-width: 62ch; }
+.grand13-room p:last-child { margin-bottom: 0; }
+.grand13-room strong { color: var(--gold, #c9a24b); font-weight: 700; }
+
 /* ---- the thirteen Moons ---- */
 .moons-list { margin-top: 1rem; }
 .moon-section { border-top: 1px solid rgba(201,162,75,0.4); padding: 2.75rem 0 2.5rem; --el: #c9a24b; }

@@ -91,11 +91,12 @@
   ],
   "utilityPages": {
     "404.html": "Error page",
-    "privacy-policy.html": "Privacy policy — Spark. Living Day",
+    "privacy-policy.html": "Privacy policy — Codex of Reality",
     "offline.html": "Offline recovery page",
     "account.html": "Account — one sign-in for the app and the site (Gate G, G2)",
     "aiyana-dashboard.html": "Aiyana's Story Door — her private story-approval panel (Nov 26, 2026); gated server-side, noindex, not a public page",
     "spatt/keeper.html": "The Gate Spark's log readout for hosted shops (Dec 6, 2026); behind the house key, noindex, not a public page",
+    "spatt/publish.html": "The keeper's own publish page for the Codex Of Reality shop (Dec 9, 2026); the prepared greeting, goods, and dress fired in one motion under the shop's own publish key, typed on the page and never kept; noindex, not a public page",
     "birthday.html": "The Birthday Spark — the party maker and the party page (Dec 2, 2026); unlisted and noindex by design, reached from the Companions seat or by a party link; the party travels in its link and nothing is stored",
     "hadley/index.html": "Hadley's birthday gift page (Dec 2, 2026) — a birthday clip and interactive card Aaron had made for his niece; unlisted by design, noindex, reachable only by its link, not a public page",
     "caravan.html": "Redirect to covenant-caravan.html",
@@ -1182,6 +1183,22 @@
       "featured": false
     },
     {
+      "id": "sparkept",
+      "title": "Sparkept — The Vault That Cannot Phone Home",
+      "description": "Sparkept, the Codex of Reality's password vault: it holds no internet permission at all, so it cannot phone home. The tester call film, the seven differences, the app's own faces, and the thirteen tester seats.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "sparkept.html",
+      "related": [
+        "spark-living-day-app",
+        "get-the-app",
+        "spatt-about"
+      ],
+      "featured": false
+    },
+    {
       "id": "pay-in-person",
       "title": "Pay at the Table",
       "description": "Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.",
@@ -1222,6 +1239,21 @@
       "path": "spatt/rules.html",
       "related": [
         "spatt-hosted-shops"
+      ],
+      "featured": false
+    },
+    {
+      "id": "spatt-about",
+      "title": "SPATT: Spark, Pay at the Table",
+      "description": "SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the sign-up list a seller raises a hand to: the first thirteen are the testers, then the founding price, then the standard. The app itself is fenced until its release; the page carries no download.",
+      "area": "artifacts",
+      "category": "Guide",
+      "resourceType": "page",
+      "status": "live",
+      "path": "spatt/about.html",
+      "related": [
+        "spatt-hosted-shops",
+        "spatt-house-rules"
       ],
       "featured": false
     },

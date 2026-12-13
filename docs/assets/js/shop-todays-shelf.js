@@ -6,7 +6,8 @@
  * real Pattern coordinate — Pattern Day N · Moon M,
  * Day D — read from the single temporal authority,
  * PatternCalendar.fromCivilDate, at the visitor's local
- * midnight, the site's standing day rule. The store
+ * sunset — the day is born at the Turning (Aaron's ruling,
+ * Dec 7, 2026), the site's standing day rule. The store
  * lives on the same clock as the rest of the site.
  *
  * One shelf is then featured for the day, chosen
@@ -72,7 +73,7 @@
         date: new Date(),
         timeZone: (window.Intl && Intl.DateTimeFormat()
           .resolvedOptions().timeZone) || "UTC",
-        boundaryMode: "midnight",
+        boundaryMode: "sunset",
       });
     } catch (err) {
       return; /* the printed fallbacks stand */
@@ -86,7 +87,7 @@
         dayLine.textContent = "Pattern Day " + summary.dayOfPatternYear
           + " · Moon " + summary.moon + ", Day " + summary.day
           + " — the shop keeps the same day as the rest of the"
-          + " site, read at your local midnight.";
+          + " site, read at your local sunset.";
       } else {
         dayLine.textContent = "Today is "
           + (summary.moonName || "a day outside the count")

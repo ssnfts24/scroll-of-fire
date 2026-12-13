@@ -1,0 +1,8 @@
+<!doctype html>
+<html><head><title>Fixture Shop</title></head>
+<body><h1>Fixture Shop</h1>
+<p>Café — naïve, a keeper's own words.</p>
+
+<p>Second block stands apart.</p>
+</body>
+</html>

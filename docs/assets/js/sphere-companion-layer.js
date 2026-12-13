@@ -50,20 +50,22 @@
    *      whole instrument stays in view.
    */
 
-  /* ── One day, midnight, everywhere (Aaron, Nov 26, 2026) ─────
-   * The house reads the day at local midnight — the page, the
-   * Spark, and now the Sphere too. The instrument takes its day
-   * boundary from the arrival URL's own `boundary` reading, and
-   * this layer stands early enough (it evaluates before the
-   * instrument mounts on DOMContentLoaded) to set the page's
-   * standing reading where the URL names none: midnight, so the
-   * chip, the strip and the Spark all name the same day. A URL
-   * that names a boundary itself — a shared view — keeps its
-   * own word; nothing here overrides a named reading. */
+  /* ── One day, sunset, everywhere (Aaron, Dec 7, 2026) ─────
+   * The house reads the day at local sunset — the day is born
+   * at the Turning — the page, the Spark, and the Sphere too.
+   * This supersedes the Nov 26, 2026 midnight reading. The
+   * instrument takes its day boundary from the arrival URL's
+   * own `boundary` reading, and this layer stands early enough
+   * (it evaluates before the instrument mounts on
+   * DOMContentLoaded) to set the page's standing reading where
+   * the URL names none: sunset, so the chip, the strip and the
+   * Spark all name the same day. A URL that names a boundary
+   * itself — a shared view — keeps its own word; nothing here
+   * overrides a named reading. */
   try {
     const arrival = new URL(location.href);
     if (!arrival.searchParams.has("boundary")) {
-      arrival.searchParams.set("boundary", "midnight");
+      arrival.searchParams.set("boundary", "sunset");
       history.replaceState(history.state, "", arrival.href);
     }
   } catch { /* the instrument keeps its own reading */ }

@@ -270,7 +270,7 @@
       if (!iso) iso = now.toISOString().slice(0, 10);
 
       try {
-        const mapped = calendar.fromCivilDate({ date: iso, timeZone: zone, boundaryMode: "midnight" });
+        const mapped = calendar.fromCivilDate({ date: now.getTime(), timeZone: zone, boundaryMode: "sunset" });
         if (!mapped) return null;
         return Object.freeze({
           insideCountedYear: Boolean(mapped.insideCountedYear),

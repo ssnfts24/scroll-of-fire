@@ -3,8 +3,11 @@
 // Usage: node scripts/build-r2-inventory.mjs [--check | --check=branch]
 // --check is the strict landing gate: committed seals must byte-match this tree.
 // --check=branch is the feature-branch gate (foundation F6, SEALS-AT-LANDING-PLAN.md):
-// committed seals must be main's valid, untouched landing seal; staleness against
-// the branch's own tree is reported as pending re-seal, not failed.
+// the committed seals must be in one of the two lawful states — main's valid,
+// untouched landing seal (staleness against the branch's own tree is reported as
+// pending re-seal, not failed), or a fresh branch pre-seal made by the one-push
+// landing driver on the branch's final shape (which must byte-match this tree;
+// a branch-carried seal that has gone stale fails, with the repair named).
 // Document statistics come from site-audit/r2/document-extracts.json (scripts/r2-extract-documents.py).
 // New files must be staged before generation; untracked workspace files are never inventory inputs.
 import crypto from "node:crypto";
@@ -71,6 +74,7 @@ const RULES = [
   [/^project-files\//, { group: "project-file", role: "Project planning bundle", eligibility: "development-only", status: "prototype", next: "Inspect archive contents." }],
   [/^assets\//, { group: "legacy-asset", role: "Root-level script outside the publish tree", eligibility: "development-only", status: "deprecated", next: "Confirm unused." }],
   [/^netlify\//, { group: "tooling", role: "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page", eligibility: "development-only", status: "operational", next: "Keep green. The provider key lives in the host's environment settings, never in the repo." }],
+  [/^cloudflare\//, { group: "tooling", role: "Cloudflare Worker — server code at the SPATT own-name seam, serving shops under their own names; deployed to the worker runtime, never published as a page", eligibility: "development-only", status: "operational", next: "Keep green. Account values live in the host's environment settings, never in the repo." }],
   [/^tests\//, { group: "tooling", role: "Automated test", eligibility: "development-only", status: "operational", next: "Keep green." }],
   [/^scripts\//, { group: "tooling", role: "Build or audit script", eligibility: "development-only", status: "operational", next: "Keep green." }],
   [/^site-audit\//, { group: "tooling", role: "Generated audit report", eligibility: "development-only", status: "operational", next: "Regenerate when sources change." }],
@@ -369,12 +373,12 @@ ${table(topShared("js").map(([k, v]) => ["`" + k + "`", v]), ["Script", "Pages"]
 
 ## Reproducible generation order
 
-Stage any intentional new files before generation. Feature branches never regenerate the seals: they run \`npm run validate\`, whose branch seal check reports staleness as pending re-seal. Seals regenerate exactly once at landing, on main:
+Stage any intentional new files before generation. Feature branches carry main's seals untouched during development: they run \`npm run validate\`, whose branch seal check reports staleness as pending re-seal. At landing, the one-push driver (SEALS-AT-LANDING-PLAN.md) regenerates the seals on the branch's final shape and commits them as a pre-seal, so the single merge push lands the sealed tree:
 
 \`\`\`sh
-npm run site:seal        # catalog -> search index -> document extract -> R2 inventory
-# commit the regenerated site-audit/r2/ files as the landing seal commit
-npm run validate:landing # strict: committed seals must byte-match the landed tree
+node scripts/land-one-push.mjs --branch <name> --push   # in the landing clone
+# inside: site:seal on the final shape -> pre-seal commit -> validate:landing
+# (strict: seals byte-match the tree) -> merge -> one push, tree-verified
 \`\`\`
 
 The two \`--check\` commands are read-only. Catalog scanning uses an OS temporary directory, and both inventories use only index-listed paths. Run checks after the full test suite: the Scroll reader reproducibility test rebuilds tracked \`docs/scroll/\` outputs, which the R2 registry hashes.
@@ -453,11 +457,15 @@ for (const [name, body] of Object.entries(outputs)) {
 }
 if (check && stale.length) { console.error("Stale R2 reports: " + stale.join(", ") + "\nRun: node scripts/build-r2-inventory.mjs"); process.exit(1); }
 if (branchCheck) {
-  // Branch mode (foundation F6 — SEALS-AT-LANDING-PLAN.md): the committed seals are
-  // main's landing seal. They must be a valid seal and untouched by this branch;
-  // staleness against this branch's own tree is reported, not failed — the seals are
-  // regenerated exactly once at landing (npm run site:seal). The content guards
-  // above (frozen hash proof, unclassified files) stay strict in every mode.
+  // Branch mode (foundation F6 — SEALS-AT-LANDING-PLAN.md): the committed seals
+  // stand in one of two lawful states. (1) Main's landing seal, carried untouched
+  // during development; staleness against this branch's own tree is reported, not
+  // failed — the seals are regenerated at landing. (2) A fresh pre-seal: the
+  // one-push landing driver regenerated the seals on this branch's final shape
+  // and committed them (scripts/land-one-push.mjs). A pre-seal is lawful only
+  // while it byte-matches the branch's tree; a branch-carried seal that has gone
+  // stale fails below, with the repair named. The content guards above (frozen
+  // hash proof, unclassified files) stay strict in every mode.
   const fail = msg => { console.error("Branch seal check FAILED: " + msg); process.exit(1); };
   let committed;
   try { committed = readJson(path.join(outDir, "CODEX_R2_RESOURCE_REGISTRY.json")); }
@@ -468,19 +476,25 @@ if (branchCheck) {
   try { sealCommit = git(["log", "-1", "--format=%H", "--", "site-audit/r2/CODEX_R2_RESOURCE_REGISTRY.json"]).trim(); } catch { /* handled below */ }
   if (!sealCommit) fail("no landing seal commit found in history for the registry.");
   try { execFileSync("git", ["merge-base", "--is-ancestor", sealCommit, "HEAD"], { cwd: root }); }
-  catch { fail(`committed seals come from ${sealCommit.slice(0, 10)}, which is not an ancestor of HEAD — a branch must carry main's seals untouched, never its own.`); }
+  catch { fail(`committed seals come from ${sealCommit.slice(0, 10)}, which is not an ancestor of HEAD — a branch must carry main's seals untouched, or a fresh pre-seal from the landing driver.`); }
   const changed = git(["diff", "--name-only", "-z", sealCommit, "--", "."]).split("\0").filter(Boolean);
   const sealTouched = changed.filter(p => SEAL_FILES.some(n => p === "site-audit/r2/" + n));
-  if (sealTouched.length) fail("this branch changes seal files (" + sealTouched.join(", ") + "). Branches no longer carry seals: revert them; seals regenerate once at landing (npm run site:seal).");
+  if (sealTouched.length) fail("this branch changes seal files (" + sealTouched.join(", ") + ") after the newest seal commit. Seal files move only in a landing seal or the landing driver's pre-seal: revert them, or re-run the landing preparation (node scripts/land-one-push.mjs).");
+  // Is the newest seal commit main's, or this branch's own pre-seal? A seal that
+  // stands on any main ref is main's. One that stands on no main ref is the
+  // branch's own — lawful only while fresh (the stale test below).
+  const mainRefs = ["main", "origin/main", "github/main", "landing/main"].filter(r => { try { execFileSync("git", ["rev-parse", "--verify", "--quiet", r], { cwd: root }); return true; } catch { return false; } });
+  const onMain = mainRefs.some(r => { try { execFileSync("git", ["merge-base", "--is-ancestor", sealCommit, r], { cwd: root }); return true; } catch { return false; } });
+  if (!onMain && stale.length) fail(`this branch carries its own pre-seal (commit ${sealCommit.slice(0, 10)}), which no longer matches its tree (stale: ${stale.join(", ")}). A branch-carried seal is lawful only fresh: re-run the landing preparation (node scripts/land-one-push.mjs) or revert the seal files to main's.`);
   if (!stale.length) {
-    console.log(`Branch seal check OK: committed seals already match this tree (${recs.length} files; hash proof OK).`);
+    console.log(`Branch seal check OK: committed seals already match this tree (${recs.length} files; hash proof OK)${onMain ? "" : " — a fresh pre-seal, ready for a one-push landing"}.`);
   } else {
     const before = new Map(committed.resources.map(r => [r.path, r.sha256]));
     const now = new Map(recs.map(r => [r.path, r.sha256]));
     const changedFiles = [...now.keys()].filter(p => before.has(p) && before.get(p) !== now.get(p));
     const addedFiles = [...now.keys()].filter(p => !before.has(p));
     const removedFiles = [...before.keys()].filter(p => !now.has(p));
-    console.log(`Branch seal check OK: committed seals are a valid landing seal, untouched by this branch. Pending re-seal at landing: ${changedFiles.length} changed, ${addedFiles.length} added, ${removedFiles.length} removed inventoried file(s); seal outputs to regenerate: ${stale.join(", ")}. Run npm run site:seal on main after this lands.`);
+    console.log(`Branch seal check OK: committed seals are a valid landing seal, untouched by this branch. Pending re-seal at landing: ${changedFiles.length} changed, ${addedFiles.length} added, ${removedFiles.length} removed inventoried file(s); seal outputs to regenerate: ${stale.join(", ")}. The landing driver regenerates them on the branch's final shape (node scripts/land-one-push.mjs).`);
   }
 } else {
   console.log(`${check ? "Checked" : "Wrote"} ${Object.keys(outputs).length} R2 outputs for ${recs.length} files; hash proof ${proofOk ? "OK" : "FAILED"}.`);

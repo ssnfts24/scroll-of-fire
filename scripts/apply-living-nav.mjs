@@ -7,7 +7,7 @@
  *   1. ensures the shared living layer stylesheet (living-ui.css) is
  *      referenced exactly once — the nav's styles live there;
  *   2. inserts the one travel bar (Home · Sphere · Companions ·
- *      13 Moons · Library · Witness World · Shop · Witness,
+ *      13 Moons · Library · Shop · Witness,
  *      current room marked, plus the external Support door last) immediately after the page's skip
  *      link, or right after <body> when the page has no skip link.
  *      Pages that already carry the nav get their emitted block
@@ -67,7 +67,16 @@ const EXCLUDED = new Set([
   // page — tests/living-nav.test.js has always expected it
   // excluded; the stamper now agrees (one-PR redesign,
   // Nov 24, 2026; apply-site-mobile.mjs carries the twin fix).
-  "account.html"
+  "account.html",
+  // No-nav utility pages (Dec 12, 2026): the stamper's set had
+  // drifted from the census in tests/living-nav.test.js and a
+  // run seated the travel bar on pages that carry none by
+  // design — Aiyana's Story Door, the Birthday Spark pages,
+  // and the downloads seal-archive fragment. The sets agree now.
+  "aiyana-dashboard.html",
+  "birthday.html",
+  "hadley/index.html",
+  "assets/data/downloads-archive.html"
 ]);
 
 /* The main rooms, in travel order (Aaron's one-travel-bar direction,
@@ -85,7 +94,6 @@ const AREAS = [
   /* The Library room is Downloads: the shelf of files a visitor can
    * take with them. */
   { id: "library", label: "Library", target: "downloads.html" },
-  { id: "witness-world", label: "Witness World", target: "witness-world.html" },
   { id: "shop", label: "Shop", target: "shop.html" },
   /* Witness's own page (Aaron's grant, Nov 18, 2026): the last room,
    * standing just before the Support door. */
@@ -148,7 +156,6 @@ function currentAreaFor(rel) {
   if (rel === "companions.html") return "companions";
   if (rel === "moons.html") return "moons";
   if (rel === "downloads.html") return "library";
-  if (rel === "witness-world.html") return "witness-world";
   if (rel === "shop.html") return "shop";
   if (rel === "witness.html") return "witness";
   return null;

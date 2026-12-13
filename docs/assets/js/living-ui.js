@@ -153,9 +153,9 @@
         const iso = lpoTodayISOInZone(timeZone);
         if (iso) {
           const mapped = calendar.fromCivilDate({
-            date: iso,
+            date: Date.now(),
             timeZone,
-            boundaryMode: "midnight"
+            boundaryMode: "sunset"
           });
           if (mapped && mapped.insideCountedYear) {
             coordinate =

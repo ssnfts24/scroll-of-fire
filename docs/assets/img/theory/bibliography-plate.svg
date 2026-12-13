@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="640" viewBox="0 0 1100 640" role="img" aria-label="Bibliography plate: the open book of sources">
+<title>Bibliography plate: the open book of sources</title>
+<rect width="1100" height="640" rx="18" fill="#05070d"/>
+<circle cx="550" cy="290" r="212" fill="none" stroke="#c9a227" stroke-width="1.6" opacity="0.55"/>
+<path d="M550 190 C 470 150, 380 150, 310 176 L 310 400 C 380 374, 470 374, 550 414 C 630 374, 720 374, 790 400 L 790 176 C 720 150, 630 150, 550 190 Z" fill="none" stroke="#c9a227" stroke-width="2.4"/>
+<line x1="550" y1="190" x2="550" y2="414" stroke="#c9a227" stroke-width="2"/>
+<line x1="348" y1="226" x2="512" y2="212" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<line x1="588" y1="212" x2="752" y2="226" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<line x1="348" y1="268" x2="512" y2="254" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<line x1="588" y1="254" x2="752" y2="268" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<line x1="348" y1="310" x2="512" y2="296" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<line x1="588" y1="296" x2="752" y2="310" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<line x1="348" y1="352" x2="512" y2="338" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<line x1="588" y1="338" x2="752" y2="352" stroke="#b9b09a" stroke-width="2" opacity="0.8"/>
+<text x="550" y="556" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#c9a227" text-anchor="middle" font-weight="normal">The Sources</text>
+<text x="550" y="590" font-family="Georgia, 'Times New Roman', serif" font-size="25" fill="#b9b09a" text-anchor="middle" font-weight="normal">inheritances and original contributions, kept visible</text>
+</svg>

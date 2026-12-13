@@ -102,8 +102,8 @@
     };
   }
 
-  function fromCivilDate({ date, timeZone = "UTC", boundaryMode = "midnight", sunsetTime = "18:00" } = {}) {
-    const normalizedMode = ["sunset", "manual", "midnight"].includes(boundaryMode) ? boundaryMode : "midnight";
+  function fromCivilDate({ date, timeZone = "UTC", boundaryMode = "sunset", sunsetTime = "18:00" } = {}) {
+    const normalizedMode = ["sunset", "manual", "midnight"].includes(boundaryMode) ? boundaryMode : "sunset";
     const now = PatternCalendarFormat.coerceDate(date);
     const boundary = PatternCalendarBoundary.resolveBoundary({
       now,

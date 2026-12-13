@@ -435,8 +435,8 @@ window.SparkKnowledge = {
   },
   {
    "path": "privacy-policy.html",
-   "name": "Privacy Policy · Spark. Living Day",
-   "about": "Privacy policy for Spark.",
+   "name": "Privacy Policy · Codex of Reality",
+   "about": "Privacy policy for the Codex of Reality site, its account door, its hosted shops, and its apps: what each part holds, what it never holds, and what y…",
    "domain": "Tools"
   },
   {
@@ -548,6 +548,18 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "sparkept.html",
+   "name": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+   "about": "Other apps ask you to trust them with your keys.",
+   "domain": "Products"
+  },
+  {
+   "path": "spatt/about.html",
+   "name": "SPATT · Spark, Pay at the Table · Codex of Reality",
+   "about": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation.",
+   "domain": "Products"
+  },
+  {
    "path": "spatt/index.html",
    "name": "Hosted Shops · SPATT · Codex of Reality",
    "about": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rule…",
@@ -557,6 +569,12 @@ window.SparkKnowledge = {
    "path": "spatt/keeper.html",
    "name": "The Gate's Log · Keeper Readout · Codex of Reality",
    "about": "The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.",
+   "domain": "Products"
+  },
+  {
+   "path": "spatt/publish.html",
+   "name": "The Keeper's Publish Page · Codex Of Reality",
+   "about": "The shop keeper firing page for the Codex Of Reality shop on SPATT: the prepared greeting, the 28 goods and the full dress, published in one motion u…",
    "domain": "Products"
   },
   {
@@ -875,7 +893,7 @@ window.SparkKnowledge = {
     "the calendar"
    ],
    "line": "Living Time is the calendar the Codex keeps: 13 Moons of 28 days — 364 days — plus a Day Out of Time that belongs to no Moon. Every day carries a Pattern Day number.",
-   "more": "The day turns at local midnight, everywhere. The Sphere shows the whole year at once; the Moons page tells today in plain words.",
+   "more": "The day turns at sunset, everywhere — the new day is born at the Turning, when the sun goes down. The Sphere shows the whole year at once; the Moons page tells today in plain words.",
    "href": "moons.html",
    "label": "See the Moons"
   },

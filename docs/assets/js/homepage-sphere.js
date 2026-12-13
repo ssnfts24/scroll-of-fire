@@ -112,9 +112,9 @@
       timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
     try {
       const mapped = calendar.fromCivilDate({
-        date: todayISOInZone(zone, now),
+        date: now.getTime(),
         timeZone: zone,
-        boundaryMode: "midnight"
+        boundaryMode: "sunset"
       });
       return mapped || null;
     } catch {
@@ -602,10 +602,12 @@
         mode: "today",
         state: {
           // The sphere's today must be the caption's today: the
-          // visitor's own timezone at the midnight boundary. (The
-          // stack's defaults are America/Los_Angeles and sunset.)
+          // visitor's own timezone at the sunset boundary — the
+          // day born at the Turning (Aaron's sunset standard,
+          // Dec 7, 2026). (The stack's default timezone is
+          // America/Los_Angeles.)
           timeZone: visitorTimeZone(),
-          boundaryMode: "midnight",
+          boundaryMode: "sunset",
           motionMode: "drift",
           moonLabelMode: "essential",
           dayLabelMode: "key",

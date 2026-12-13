@@ -9,8 +9,11 @@
  * fitting moments only, one at a time, a waved-away offer rests,
  * a played game rests the offers); the sounding summary in plain
  * words; and the page wiring pins (the door and the stage stand on
- * both pages, the stage starts hidden, the mode bar carries the
- * three modes and Leave, the face's scripts and stylesheet load).
+ * both pages, the stage starts hidden, the mode bar carries each
+ * page's modes and Leave, the face's scripts and stylesheet load).
+ * The Sitting's mode stood on teach.html until Aaron removed the
+ * Sitting from that page on Dec 9, 2026; its absence there is
+ * pinned below beside the Session's standing presence.
  */
 
 const test = require("node:test");
@@ -96,7 +99,6 @@ for (const [name, html] of [["teach.html", teachHtml], ["frequencies.html", freq
     assert.ok(html.includes('id="faceViz"'));
     assert.ok(html.includes('id="faceWorkSlot"'));
     assert.ok(html.includes('data-face-mode="sphere"'));
-    assert.ok(html.includes('data-face-mode="work"'));
     assert.ok(html.includes('data-face-mode="echo"'));
     assert.ok(html.includes("data-face-leave"));
     assert.ok(html.includes("assets/js/instrument-viz.js"));
@@ -106,6 +108,11 @@ for (const [name, html] of [["teach.html", teachHtml], ["frequencies.html", freq
 }
 
 test("the work modes are named for each page's own work", () => {
-  assert.ok(teachHtml.includes('data-face-mode="work" aria-pressed="false">Sitting<'));
   assert.ok(freqHtml.includes('data-face-mode="work" aria-pressed="false">Session<'));
+  /* teach.html's work mode was the Sitting. Aaron removed the
+     Sitting from teach.html on Dec 9, 2026 ("Remove this off the
+     visualizations page"), so the room there stands on the Sphere
+     and the Echo alone, with no work mode at all. */
+  assert.ok(!teachHtml.includes('data-face-mode="work"'), "teach.html carries no work mode");
+  assert.ok(!teachHtml.includes('id="msitPanel"'), "teach.html carries no Sitting panel");
 });

@@ -56,7 +56,7 @@ test("every mp4 video waits for a tap and shows a poster frame", () => {
       assert.ok(fs.existsSync(posterPath), `poster missing on disk: ${poster[1]}`);
     }
   }
-  assert.equal(seen, 77, "the 72 explainer and rap videos, the Spark demo film, the Ambient Door cartoon film, the vision trailer in the Episode Library, Hadley's birthday film on her gift page, and the standing Sphere demo film on the Sphere page are all covered");
+  assert.equal(seen, 77, "the 72 explainer and rap videos, the Spark demo film, the Ambient Door cartoon film, the vision trailer in the Episode Library, and Hadley's birthday film on her gift page are all covered — the standing Sphere demo film left this count on Dec 9, 2026, when its seat on the Sphere page became the film's YouTube embed (tests/sphere-demo-seat.test.js); the Sparkept tester-call film joined the count on Dec 12, 2026, standing on the Sparkept page with its poster, waiting for a tap like every other");
 });
 
 test("the homepage links the sphere stylesheet exactly once", () => {
@@ -89,5 +89,5 @@ test("13 Moons: the day leads, and the page's terms are plain (Dec 6, 2026 redo)
   assert.ok(!html.includes("Living Calendar Mode:"), "no configuration note stands on the page");
   assert.ok(!html.includes("dayTellingPanel"), "the retired telling panel does not stand");
   assert.ok(html.includes("Day Out of Time"), "the outside days are named in plain words");
-  assert.ok(html.includes("local midnight"), "the day boundary is stated in plain words");
+  assert.ok(html.includes("local sunset"), "the day boundary is stated in plain words");
 });

@@ -53,11 +53,13 @@
 //     stage and its hidden overflow clipped its controls. At
 //     phone widths the card is now the one scroll region.
 // And the card's day: it read the UTC day (a bare calendar
-// call) while the page read local midnight — Aaron's
+// call) while the page read the house day — Aaron's
 // screenshot showed the card naming Pattern Day 226 at
 // 21:07 PST on Pattern Day 225. Its call now carries the
-// device's zone and the midnight boundary, the house pattern
-// every other Sphere module already follows.
+// device's zone and the sunset boundary (the house day
+// since Aaron's Dec 7, 2026 sunset standard; local midnight
+// before it), the house pattern every other Sphere module
+// already follows.
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
@@ -93,10 +95,10 @@ test("the guide-bar reserve stands only while the bar stands in the stage column
   assert.match(body, /h > 0 \? `\$\{h \+ 14\}px` : ""/, "a hidden bar clears the reserve instead of leaving a stale one");
 });
 
-test("the demonstration card reads the house day — local midnight, the device's zone", () => {
+test("the demonstration card reads the house day — local sunset, the device's zone", () => {
   const opening = read("docs/assets/js/sphere-evolution-opening.js");
   assert.doesNotMatch(opening, /fromCivilDate\(\{ date: new Date\(\) \}\)/, "no bare UTC-day call remains in the opening");
-  assert.match(opening, /fromCivilDate\(\{ date: new Date\(\), timeZone, boundaryMode: "midnight" \}\)/, "the card's day call carries the zone and the midnight boundary");
+  assert.match(opening, /fromCivilDate\(\{ date: new Date\(\), timeZone, boundaryMode: "sunset" \}\)/, "the card's day call carries the zone and the sunset boundary");
   assert.match(opening, /Intl\.DateTimeFormat\(\)\.resolvedOptions\(\)\.timeZone/, "the zone is the device's own, as the page's cursor resolves it");
 });
 

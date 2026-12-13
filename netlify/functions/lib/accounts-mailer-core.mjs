@@ -22,10 +22,22 @@
  *   code from the accounts seat, and the Pattern
  *   Calendar's download link from the shop, and
  *   (since Dec 1, 2026) the Sunday Letter itself from
- *   the letter's own scheduled send — and
+ *   the letter's own scheduled send, and (since
+ *   Dec 8, 2026) a SPATT shop suggestion from the
+ *   hosted-shop gate — and
  *   anything else is refused by name. It is
  *   not a general mail relay, and it cannot be borrowed
  *   for any other sending.
+ * - THE SUGGESTION IS THE KEEPER'S OWN MAIL. A SPATT
+ *   shop suggestion is composed by the shop's Spark
+ *   from the shop's own record and sent only after the
+ *   shop's keeper read it and pressed send in the app;
+ *   the gate reads the destination from its own keeping
+ *   of the shop's record, never from the request. What
+ *   the mailer fences here: the shop's name is one
+ *   bounded line (no header rides on it), and the
+ *   suggestion text is bounded — the same discipline
+ *   as the Sunday Letter's subject and text.
  * - THE LINK IS FENCED. A sign-in delivery is accepted
  *   only when its link is an https URL on the site's own
  *   origin, on the account page, carrying a sign-in
@@ -73,6 +85,7 @@ export const RESET_PURPOSE = "codex-password-reset";
 export const CALENDAR_PURPOSE = "codex-calendar-delivery";
 export const SUNDAY_PURPOSE = "codex-sunday-letter-confirmation";
 export const SUNDAY_SEND_PURPOSE = "codex-sunday-letter";
+export const SUGGESTION_PURPOSE = "spatt-shop-suggestion";
 
 /* The download seat's path — the one address a
  * calendar delivery's link may name. */
@@ -167,6 +180,35 @@ export function validateDelivery(payload, { siteUrl } = {}) {
         ? { giftFrom: payload.giftFrom.toLowerCase() } : {}),
       ...(payload.calendarTitle
         ? { calendarTitle: payload.calendarTitle } : {}),
+    };
+  }
+  if (payload.purpose === SUGGESTION_PURPOSE) {
+    // A SPATT shop suggestion: an email (the shop's own,
+    // read by the gate from its keeping of the shop's
+    // record), the shop's name as one bounded line, and
+    // the suggestion text the keeper approved in the
+    // app. No link rides this purpose, and no field
+    // here can name a destination other than the email
+    // the gate itself supplied.
+    const email = typeof payload.email === "string" ? payload.email.trim() : "";
+    if (!EMAIL_SHAPE.test(email)) {
+      return { ok: false, reason: "email-shape" };
+    }
+    if (typeof payload.shop !== "string"
+        || payload.shop.trim().length === 0 || payload.shop.length > 80
+        || /[\r\n]/.test(payload.shop)) {
+      return { ok: false, reason: "shop-shape" };
+    }
+    if (typeof payload.text !== "string"
+        || payload.text.trim().length < 10 || payload.text.length > 1200) {
+      return { ok: false, reason: "text-shape" };
+    }
+    return {
+      ok: true,
+      email: email.toLowerCase(),
+      shop: payload.shop.trim(),
+      text: payload.text.trim(),
+      purpose: payload.purpose,
     };
   }
   if (payload.purpose === SUNDAY_SEND_PURPOSE) {
@@ -418,6 +460,36 @@ export function composeSundaySendMessage(delivery, { from }) {
       "",
       "To come off the list, one click:",
       delivery.unsubscribeLink,
+    ].join("\n"),
+  };
+}
+
+/* A SPATT shop suggestion, as sent: the keeper's
+ * approved words whole, under a subject that names the
+ * shop, with the mailer's own framing — who wrote it,
+ * on what ground, and by whose yes it travelled. The
+ * framing is composed here, not by the caller, so every
+ * suggestion carries it by construction. */
+export function composeSuggestionMessage(delivery, { from }) {
+  return {
+    from,
+    to: delivery.email,
+    subject: "A suggestion for " + delivery.shop + ", from its Shop Spark",
+    text: [
+      "Hello — this is a suggestion for " + delivery.shop + ",",
+      "written by its Shop Spark in SPATT and sent with its",
+      "keeper's approval.",
+      "",
+      delivery.text,
+      "",
+      "—",
+      "It was composed from the shop's own record in SPATT:",
+      "its goods, its page, and its roads as they stand. The",
+      "keeper read it and pressed send; nothing in SPATT",
+      "sends without that yes.",
+      "",
+      "If this address should not receive the shop's mail,",
+      "the keeper can change the shop's contact road in SPATT.",
     ].join("\n"),
   };
 }

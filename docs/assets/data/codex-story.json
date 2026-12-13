@@ -970,10 +970,19 @@
       "page": "spark-echo.html"
     },
     {
+      "page": "sparkept.html"
+    },
+    {
+      "page": "spatt/about.html"
+    },
+    {
       "page": "spatt/index.html"
     },
     {
       "page": "spatt/keeper.html"
+    },
+    {
+      "page": "spatt/publish.html"
     },
     {
       "page": "spatt/rules.html"
