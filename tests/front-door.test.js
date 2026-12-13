@@ -106,7 +106,15 @@ test("the Spark-led menu: the four ruled groupings, spoken at the Spark's panel"
   for (const group of ["The Day", "The Making", "The Deep", "The House"]) {
     assert.ok(presence.includes(`name: "${group}"`), `${group} stands as ruled`);
   }
-  assert.match(presence, /bubbleBtn\("Doors", "⌂", \(\) => showDoors\(\), "spark-panel-doors"\)/, "the Doors word stands on the panel home");
+  /* Revised at the re-strike (Dec 13, 2026), in the open: the
+   * Dec-8 pin named the Doors bubble on the old panel home —
+   * the panel Aaron's Dec-12 makeover removed whole. The
+   * menu's facts stand unchanged (the groupings as data, the
+   * hook, the spoken doors); their home is now the one
+   * conversation, as a choice that opens the Doors in the
+   * record's shape. */
+  assert.match(presence, /choiceBtn\("The Whole House", "Every door of the house, in four companies — tap one and I'll take you\.", \(\) => showDoors\(\), "spark-panel-choice-doors"\)/, "the Doors stand as a choice in the one conversation");
+  assert.match(presence, /function showDoors\(line\) \{/, "the menu opens from the choice");
   assert.match(presence, /window\.SparkDoorsMenu = \{ open:/, "the front page's road hook stands");
   /* Every spoken door's target stands on the site. */
   const doors = [...presence.matchAll(/\["[^"]+", "([a-z0-9./-]+(?:\.html|\/))", "/g)].map((m) => m[1]);
