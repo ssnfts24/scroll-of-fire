@@ -105,7 +105,7 @@ function travelBarBlock() {
   const items = areas
     .map(([href, label]) => `        <li><a href="${href}">${label}</a></li>`)
     .join("\n");
-  return `<div class="living-nav travel-bar" data-living-nav data-travel-bar>\n    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">\n      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>\n      <ul class="living-nav-links">\n${items}\n        <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>\n      </ul>\n    </nav>\n  </div>`;
+  return `<div class="living-nav travel-bar" data-living-nav data-travel-bar>\n    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">\n      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>\n      <ul class="living-nav-links">\n${items}\n        <li><a class="living-nav-support" href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Support the Codex</a></li>\n      </ul>\n    </nav>\n  </div>`;
 }
 
 const changed = [];
