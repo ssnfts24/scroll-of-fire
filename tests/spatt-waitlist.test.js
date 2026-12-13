@@ -14,6 +14,10 @@
  *    connection's address itself is never kept;
  *  - an address already standing is answered kindly and is
  *    never written twice.
+ * And (Dec 12, 2026): the first 13 to sign up are the
+ * testers — the public standing is counted from the list
+ * itself, a join answer speaks only the joiner's own place,
+ * and no public road ever carries a name or an address.
  */
 
 import { test } from "node:test";
@@ -119,4 +123,70 @@ test("unknown actions are refused plainly", async () => {
   const r = await core.handleWaitlist(store, "send-everyone-a-letter", {}, CTX);
   assert.equal(r.status, 400);
   assert.equal(r.json.ok, false);
+});
+
+/* The tester counting (Aaron, Dec 12, 2026): the first 13
+ * to sign up are the testers; the count a visitor sees is
+ * read from the list itself, and a join answer speaks only
+ * the joiner's own place. */
+
+test("the public standing counts the list itself, and carries no one", async () => {
+  const store = createWaitlistDouble();
+  const empty = await core.handleWaitlist(store, "standing", {}, NOKEY);
+  assert.equal(empty.status, 200);
+  assert.deepEqual(empty.json.standing, { joined: 0, testerSeats: 13, testerSeatsLeft: 13 });
+  await core.handleWaitlist(store, "join",
+    { name: "Marta Ellison", email: "marta@example.com" }, CTX);
+  const one = await core.handleWaitlist(store, "standing", {}, NOKEY);
+  assert.deepEqual(one.json.standing, { joined: 1, testerSeats: 13, testerSeatsLeft: 12 });
+  assert.equal(JSON.stringify(one.json).includes("marta@example.com"), false);
+  assert.equal(JSON.stringify(one.json).includes("Marta"), false);
+});
+
+test("the first thirteen hold tester seats; the fourteenth stands at the founding price", async () => {
+  const store = createWaitlistDouble();
+  let thirteenth, fourteenth;
+  for (let i = 1; i <= 14; i++) {
+    const r = await core.handleWaitlist(store, "join",
+      { name: "Seller " + i, email: "seller" + i + "@example.com" },
+      { houseKeyOk: true, at: AT, ip: "198.51.100." + i });
+    assert.equal(r.json.ok, true, "join " + i);
+    if (i === 13) thirteenth = r;
+    if (i === 14) fourteenth = r;
+  }
+  assert.equal(thirteenth.json.standing.place, 13);
+  assert.equal(thirteenth.json.standing.tester, true);
+  assert.equal(thirteenth.json.standing.testerSeatsLeft, 0);
+  assert.match(thirteenth.json.words, /tester seat/);
+  assert.match(thirteenth.json.words, /given, not sold/);
+  assert.equal(fourteenth.json.standing.place, 14);
+  assert.equal(fourteenth.json.standing.tester, false);
+  assert.match(fourteenth.json.words, /founding price of \$19/);
+  const standing = await core.handleWaitlist(store, "standing", {}, NOKEY);
+  assert.deepEqual(standing.json.standing, { joined: 14, testerSeats: 13, testerSeatsLeft: 0 });
+});
+
+test("an address already standing hears its own place, and no one else's", async () => {
+  const store = createWaitlistDouble();
+  await core.handleWaitlist(store, "join",
+    { name: "First", email: "first@example.com" }, CTX);
+  await core.handleWaitlist(store, "join",
+    { name: "Second", email: "second@example.com" },
+    { houseKeyOk: true, at: AT, ip: "198.51.100.9" });
+  const again = await core.handleWaitlist(store, "join",
+    { name: "First Again", email: "FIRST@example.com" }, CTX);
+  assert.equal(again.json.already, true);
+  assert.equal(again.json.standing.place, 1);
+  assert.equal(again.json.standing.tester, true);
+  assert.equal(JSON.stringify(again.json).includes("second@example.com"), false);
+});
+
+test("a fenced join takes no place and moves no count", async () => {
+  const store = createWaitlistDouble();
+  const r = await core.handleWaitlist(store, "join",
+    { name: "Bot", email: "bot@example.com", door: "spam" }, CTX);
+  assert.equal(r.json.fenced, true);
+  assert.equal(r.json.standing, undefined);
+  const standing = await core.handleWaitlist(store, "standing", {}, NOKEY);
+  assert.equal(standing.json.standing.joined, 0);
 });

@@ -14987,7 +14987,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (75 files)",
+      "title": "netlify/ (78 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15089,7 +15089,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (432 files)",
+      "title": "tests/ (434 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19797,7 +19797,7 @@
     {
       "id": "spatt-about",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Whoever holds the app may stand a shop here.",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. The first thirteen to sign up are the testers; then the founding price; then the standard price. Whoever holds the app may stand a shop here.",
       "category": "Guide",
       "area": "artifacts",
       "relatedProjects": [

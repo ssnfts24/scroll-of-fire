@@ -111,7 +111,7 @@ Artifact registry, covenant works, circles and author pages.
 - **Pay at the Table** — Live; Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.
 - **Hosted Shops** — Live; The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules: name, Shop Spark, and one line each, with no prices and no goods.
 - **House Rules for Hosted Shops** — Live; Short enough to read at a market stall: who may stand under the Codex roof, what may be sold there, the gate that reads each page, Aaron's hand, and the seller's own-ground freedom.
-- **SPATT: Spark, Pay at the Table** — Live; SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the founding list a seller raises a hand to. The app itself is fenced until its release; the page carries no download.
+- **SPATT: Spark, Pay at the Table** — Live; SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the sign-up list a seller raises a hand to: the first thirteen are the testers, then the founding price, then the standard. The app itself is fenced until its release; the page carries no download.
 
 ### Archive and Downloads (6 catalog entries)
 
