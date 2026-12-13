@@ -101,7 +101,7 @@
       }).join(", ") + ". Ask me by a family, a good's name, or a price.",
       links: [] });
     topics.push({ id: "ember", keys: ["ember", "embers", "discount"],
-      line: "Embers are discount credit here: 10 Embers take $1 off a Fourthwall good, up to half its price, and they are earned by living the days, never bought. Sign in with your C.O.R. Account and your purse stands on this page, with a one-use code for the good you choose, made at Fourthwall itself.",
+      line: "Embers are a discount here: 10 Embers take $1 off a Fourthwall good, up to $5 off, and they are earned by living the days, never bought. Sign in with your C.O.R. Account and your purse stands on this page, with a one-use code for the good you choose, made at Fourthwall itself.",
       links: [{ label: "How Buying Works", href: "how-buying-works.html" }] });
     topics.push({ id: "buying", keys: ["how does buying work", "how do i buy", "how buying works", "checkout"],
       line: "Each good's own road is its page at Fourthwall; buying stands there. The plain-words account of the whole road stands at How Buying Works.",

@@ -23,14 +23,25 @@
 | `pages:registry:check` | `node scripts/build-page-registry.mjs --check` |
 | `search:index` | `node scripts/build-search-index.mjs` |
 | `search:index:check` | `node scripts/build-search-index.mjs --check` |
+| `search:packed` | `node scripts/build-search-index-packed.mjs` |
+| `search:packed:check` | `node scripts/build-search-index-packed.mjs --check` |
 | `r2:inventory` | `node scripts/build-r2-inventory.mjs` |
 | `r2:inventory:check` | `node scripts/build-r2-inventory.mjs --check` |
 | `r2:inventory:check:branch` | `node scripts/build-r2-inventory.mjs --check=branch` |
-| `site:seal` | `npm run site:catalog && npm run search:index && python3 scripts/r2-extract-documents.py && npm run r2:inventory` |
-| `validate` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit` |
+| `site:seal` | `npm run release:state && npm run site:catalog && npm run search:index && python3 scripts/r2-extract-documents.py && npm run r2:inventory` |
+| `land:one-push` | `node scripts/land-one-push.mjs` |
+| `validate` | `npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit` |
 | `validate:landing` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit` |
+| `spark:mind` | `node scripts/build-shared-mind.mjs` |
+| `spark:mind:check` | `node scripts/build-shared-mind.mjs --check` |
+| `spark:tinymark` | `node scripts/build-tinymark-stores.mjs` |
+| `spark:tinymark:check` | `node scripts/build-tinymark-stores.mjs --check` |
 | `spark:knowledge` | `node scripts/build-spark-knowledge.mjs` |
+| `spark:shelves` | `node scripts/build-spark-shelves.mjs` |
 | `spark:knowledge:check` | `node scripts/build-spark-knowledge.mjs --check` |
+| `spark:shelves:check` | `node scripts/build-spark-shelves.mjs --check` |
+| `release:state` | `node scripts/build-release-state.mjs` |
+| `release:state:check` | `node scripts/build-release-state.mjs --check` |
 
 ## Workflows
 
@@ -80,18 +91,25 @@
 | `scripts/build-one-word-data.py` | `docs/assets/data/one-word-words.json`, `docs/scripture/data/lemma-index.json`, `docs/scripture/lemma.html`, `docs/scripture/data/manifest.json` |
 | `scripts/build-page-registry.mjs` | `docs/assets/data/page-registry.json`, `site-audit/site-master-inventory.json`, `docs/assets/data/link-graph.json` |
 | `scripts/build-r2-inventory.mjs` | `site-audit/r2/document-extracts.json`, `docs/scroll/archive/Full_Scroll_Unsealed.txt`, `docs/development/TEMPORAL-AUTHORITY-CONTRACT.md`, `site-audit/r2/CODEX_R2_RESOURCE_REGISTRY.json` |
+| `scripts/build-release-state.mjs` | `docs/data/release-state.json` |
 | `scripts/build-salmon-bonneville.py` | `docs/assets/data/sphere-test-salmon-bonneville.json` |
 | `scripts/build-scroll-editorial.mjs` | `docs/scroll/data/editorial-edition.json`, `docs/scroll/evidence/claim-register.json`, `docs/scroll/evidence/register.md` |
-| `scripts/build-scroll-library.mjs` | `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
+| `scripts/build-scroll-library.mjs` | `docs/scroll/data/library.json`, `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
 | `scripts/build-scroll-search.mjs` | — |
+| `scripts/build-search-index-packed.mjs` | — |
 | `scripts/build-search-index.mjs` | `docs/data/site-catalog.json`, `docs/scroll/data/library.json`, `docs/scroll/data/reader-segments.json`, `docs/scroll/search/lexicon/lexicon-index.json`, `docs/scroll/evidence/claim-register.json` |
+| `scripts/build-shared-mind.mjs` | — |
 | `scripts/build-site-catalog.mjs` | `site-audit/pr5a-body.md`, `docs/downloads.html`, `docs/data/site-catalog.json` |
 | `scripts/build-spark-knowledge.mjs` | `docs/assets/data/page-registry.json`, `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json` |
 | `scripts/build-spark-relations.mjs` | `docs/data/site-catalog.json` |
+| `scripts/build-spark-shelves.mjs` | `docs/assets/data/spark-shelves.json` |
+| `scripts/build-tinymark-stores.mjs` | — |
 | `scripts/build-world-lands.mjs` | `docs/data/site-catalog.json` |
 | `scripts/free_all_circuits.py` | — |
 | `scripts/generate-equinox-passage-data.mjs` | `docs/data/equinox-passage/equinox-source-metadata.json`, `docs/data/equinox-passage/equinox-reference-2014-2027.json`, `docs/data/equinox-passage/equinox-passage-2014-2027.json` |
 | `scripts/generate-pattern-calendar-vectors.mjs` | — |
+| `scripts/import-spark-shelves.mjs` | `docs/assets/data/spark-shelves.json` |
+| `scripts/land-one-push.mjs` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2-extract-documents.py` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2_02_acquire_sources.py` | — |
 | `scripts/r2_02_build.py` | `docs/scripture/data/lemma-index.json`, `docs/scripture/data/context.json`, `docs/scripture/data/manifest.json` |
@@ -103,38 +121,39 @@
 | `scripts/scroll_signal.py` | — |
 | `scripts/spark-birth-audit.mjs` | — |
 | `scripts/validate-codex-data.js` | `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json`, `docs/assets/data/field-notes.json`, `docs/assets/data/artifacts.json` |
+| `scripts/witnessed-shelf.mjs` | — |
 
 ## Most widely shared runtime assets across deployed pages
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 200 |
-| `docs/assets/css/spark-companion.css` | 198 |
-| `docs/assets/css/living-ui.css` | 163 |
+| `docs/assets/css/site-mobile.css` | 208 |
+| `docs/assets/css/spark-companion.css` | 206 |
+| `docs/assets/css/living-ui.css` | 171 |
+| `docs/assets/css/animations.css` | 103 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/animations.css` | 95 |
-| `docs/assets/css/spark-agent-seat.css` | 86 |
-| `docs/assets/css/codex.css` | 77 |
-| `docs/assets/css/navigation.css` | 64 |
-| `docs/assets/css/social-bridge.css` | 58 |
-| `docs/assets/css/living-moon-theme.css` | 47 |
-| `docs/assets/css/story-layer.css` | 22 |
+| `docs/assets/css/spark-agent-seat.css` | 94 |
+| `docs/assets/css/codex.css` | 79 |
+| `docs/assets/css/navigation.css` | 66 |
+| `docs/assets/css/social-bridge.css` | 63 |
+| `docs/assets/css/living-moon-theme.css` | 50 |
+| `docs/assets/css/story-layer.css` | 21 |
 | `docs/theory/equations/assets/css/codex.css` | 19 |
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 202 |
-| `docs/assets/js/spark-presence.js` | 196 |
-| `docs/assets/js/site.js` | 176 |
-| `docs/assets/js/living-ui.js` | 163 |
+| `docs/assets/js/spark-companion.js` | 210 |
+| `docs/assets/js/spark-presence.js` | 204 |
+| `docs/assets/js/site.js` | 184 |
+| `docs/assets/js/living-ui.js` | 171 |
+| `docs/assets/js/motion.js` | 102 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/motion.js` | 94 |
-| `docs/assets/js/spark-relations.js` | 91 |
-| `docs/assets/js/spark-agent-seat.js` | 86 |
+| `docs/assets/js/spark-relations.js` | 99 |
+| `docs/assets/js/spark-agent-seat.js` | 94 |
 | `docs/assets/js/spark-3d.js` | 71 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 59 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 59 |
-| `docs/assets/js/calendar/pattern-calendar-format.js` | 59 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 67 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 67 |
+| `docs/assets/js/calendar/pattern-calendar-format.js` | 67 |
 
 ## Protected systems (do not modify)
 
@@ -149,12 +168,12 @@
 
 ## Reproducible generation order
 
-Stage any intentional new files before generation. Feature branches never regenerate the seals: they run `npm run validate`, whose branch seal check reports staleness as pending re-seal. Seals regenerate exactly once at landing, on main:
+Stage any intentional new files before generation. Feature branches carry main's seals untouched during development: they run `npm run validate`, whose branch seal check reports staleness as pending re-seal. At landing, the one-push driver (SEALS-AT-LANDING-PLAN.md) regenerates the seals on the branch's final shape and commits them as a pre-seal, so the single merge push lands the sealed tree:
 
 ```sh
-npm run site:seal        # catalog -> search index -> document extract -> R2 inventory
-# commit the regenerated site-audit/r2/ files as the landing seal commit
-npm run validate:landing # strict: committed seals must byte-match the landed tree
+node scripts/land-one-push.mjs --branch <name> --push   # in the landing clone
+# inside: site:seal on the final shape -> pre-seal commit -> validate:landing
+# (strict: seals byte-match the tree) -> merge -> one push, tree-verified
 ```
 
 The two `--check` commands are read-only. Catalog scanning uses an OS temporary directory, and both inventories use only index-listed paths. Run checks after the full test suite: the Scroll reader reproducibility test rebuilds tracked `docs/scroll/` outputs, which the R2 registry hashes.

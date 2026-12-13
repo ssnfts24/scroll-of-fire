@@ -213,3 +213,46 @@ test("one changed character in the seed grows a visibly different Spark", () => 
     }
   }
 });
+
+/* ---- the :finish dimension (Dec 7, 2026) ----
+ * Ruled in the Dec 5 design paper (Part 6, decision 2) and
+ * implemented in the site Sparks build: bright / matte /
+ * misted, from its own :finish side stream, in this module's
+ * exact discipline — nothing existing redrawn, the default
+ * render byte-identical (the fixture battery above already
+ * pins that), the finish drawn only when a profile is
+ * handed in. */
+
+test(":finish — FINISHES stands exported, and every corpus birth carries one", () => {
+  assert.deepEqual(Birth.FINISHES, ["bright", "matte", "misted"]);
+  for (const fx of Object.values(FIXTURES)) {
+    const b = Birth.birthFor(fx.seed, Core);
+    assert.ok(Birth.FINISHES.includes(b.finish), `${fx.seed}: finish ${b.finish} is one of the three`);
+  }
+});
+
+test(":finish — deterministic per seed, and the birth line speaks it", () => {
+  for (const fx of Object.values(FIXTURES)) {
+    const a = Birth.birthFor(fx.seed, Core);
+    const b = Birth.birthFor(fx.seed, Core);
+    assert.equal(a.finish, b.finish, "the same seed settles the same finish");
+    assert.ok(Birth.birthLineFor(a).includes(`finish is ${a.finish}`), "the birth line gains the finish clause");
+  }
+});
+
+test(":finish — drawn only when a birth profile is handed in", () => {
+  const c = Core.generate(FIXTURES.testa.seed);
+  const plain = Core.renderSVG(c);
+  assert.ok(!plain.includes("data-spark-finish"), "no profile, no finish drawn");
+  const b = Birth.birthFor(c.seed, Core);
+  const widened = Core.renderSVG(c, { birth: b });
+  assert.ok(widened.includes(`data-spark-finish="${b.finish}"`), "the profile's finish is drawn and named");
+  assert.notEqual(widened, plain);
+});
+
+test(":finish — all three finishes appear across a sample of births", () => {
+  const next = sampler();
+  const seen = new Set();
+  for (let i = 0; i < 300; i++) seen.add(Birth.birthFor(next(), Core).finish);
+  assert.deepEqual([...seen].sort(), ["bright", "matte", "misted"], "the sample wears all three finishes");
+});

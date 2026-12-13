@@ -81,8 +81,11 @@ test("the homepage's script stack is deferred, in its own order", () => {
    * merged tree during the entire-site fold. 57 from Dec 5, 2026:
    * the Birthday Spark's scroll moment joined the stack —
    * spark-birthday-core.js (the one hat road) and
-   * spark-birthday-scroll.js, riding beside the app bridge. */
-  assert.equal(tags.length, 57, "the stack is whole");
+   * spark-birthday-scroll.js, riding beside the app bridge.
+   * 58 from Dec 7, 2026: release-state.js joined the stack — the
+   * reconciliation pass's extract, carrying the one release-state
+   * record (app version, accounts, Stall) onto the wired pages. */
+  assert.equal(tags.length, 58, "the stack is whole");
   assert.ok(tags.every((t) => /\bdefer\b/.test(t)), "every script in the stack defers");
 });
 

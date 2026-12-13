@@ -45,10 +45,10 @@ const play = read("docs/assets/js/sphere-play.js");
 
 test("the Sphere page carries the symbol tags on the late roads, after live Play", () => {
   const liveAt = page.indexOf("assets/js/sphere-live-play.js?v=20261206-1");
-  const symAt = page.indexOf("assets/js/sphere-symbols.js?v=20261206-1");
+  const symAt = page.indexOf("assets/js/sphere-symbols.js?v=20261209-1");
   assert.ok(liveAt > -1, "the live-play tag stands");
   assert.ok(symAt > liveAt, "the symbols tag stands after live Play, whose cluster it dresses");
-  assert.ok(page.includes("assets/css/sphere-symbols.css?v=20261206-1"), "the symbols sheet rides the late-css road");
+  assert.ok(page.includes("assets/css/sphere-symbols.css?v=20261209-1"), "the symbols sheet rides the late-css road");
   assert.ok(page.includes("assets/js/sphere-play.js?v=20261206-2"), "the games asset this build touches carries its bump");
 });
 
@@ -107,8 +107,9 @@ test("the interaction law stands in the module: flash, pop, card", () => {
   assert.ok(symbols.includes("data-sym-pop"), "the options pop stands (§2.2)");
   assert.ok(symbols.includes("data-sym-card"), "the description card stands (§2.3)");
   assert.ok(symbols.includes("The Sphere, in motion"), "the film mark flashes its name (§3.13)");
-  assert.ok(symbols.includes("assets/media/sphere-demo.mp4"), "the film panel opens the standing demo film");
-  assert.ok(page.includes("assets/media/sphere-demo.mp4"), "the film's foot seat on the page stands untouched");
+  assert.ok(symbols.includes("youtube-nocookie.com/embed/5L-Wd7YRPJw"), "the film panel opens the demo film's YouTube embed (the Dec 9, 2026 swap)");
+  assert.ok(page.includes("youtube-nocookie.com/embed/5L-Wd7YRPJw"), "the film's foot seat on the page carries the same embed");
+  assert.ok(!symbols.includes("sphere-demo.mp4") && !page.includes("sphere-demo.mp4"), "the local web encode stands in neither seat");
 });
 
 test("one logic path: the symbols press the standing controls' own buttons", () => {

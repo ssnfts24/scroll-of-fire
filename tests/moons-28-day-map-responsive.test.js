@@ -12,15 +12,23 @@ const css = fs.readFileSync(
   "utf8"
 );
 
-test("Moons exposes one clearly named canonical 28-Day Moon Map", () => {
-  assert.match(html, /28-Day Moon Map/);
-  assert.match(html, /id="todaySummaryMoonGrid"/);
-  assert.match(html, /aria-label="Select Moon day 1 through 28"/);
+test("each Moon carries its own 28-day map of dots (the map's form after the redo)", () => {
+  /* The old page carried one selectable 28-Day Moon Map for the
+     current Moon. The Dec 6, 2026 redo gives every Moon its own
+     map, standing in its section: twenty-eight dots in four rows
+     of seven, today's dot lit when the Moon is the visitor's. */
+  const grids = html.match(/class="moon-days"/g) || [];
+  assert.equal(grids.length, 13, "one 28-day map per Moon");
+  const dots = html.match(/class="moon-dot"/g) || [];
+  assert.equal(dots.length, 13 * 28, "twenty-eight dots in each");
+  assert.match(html, /Twenty-eight days: four weeks of seven/);
+  const redoCss = fs.readFileSync(path.join(root, "docs/assets/css/moons-redo.css"), "utf8");
+  assert.match(redoCss, /\.moon-days\s*\{[^}]*grid-template-columns:\s*repeat\(7,\s*1fr\)/);
 });
 
-test("legacy anonymous Moon Days representation is hidden", () => {
-  assert.match(html, /class="weekrow legacy-moon-days" hidden/);
-  assert.match(css, /\.legacy-moon-days\s*\{[\s\S]*display:\s*none\s*!important/);
+test("no legacy Moon Days representation stands on the page", () => {
+  assert.ok(!html.includes("legacy-moon-days"), "the retired weekrow markup is gone");
+  assert.ok(!html.includes("weekrow"), "no weekrow stands on the teaching page");
 });
 
 test("28-day map is a seven-column Moon calendar", () => {

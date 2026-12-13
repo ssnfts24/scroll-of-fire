@@ -946,6 +946,9 @@
       "page": "one-word.html"
     },
     {
+      "page": "papers.html"
+    },
+    {
       "page": "pattern-breaker.html"
     },
     {
@@ -968,6 +971,24 @@
     },
     {
       "page": "spark-echo.html"
+    },
+    {
+      "page": "sparkept.html"
+    },
+    {
+      "page": "spatt/about.html"
+    },
+    {
+      "page": "spatt/index.html"
+    },
+    {
+      "page": "spatt/keeper.html"
+    },
+    {
+      "page": "spatt/publish.html"
+    },
+    {
+      "page": "spatt/rules.html"
     },
     {
       "page": "systems/archive.html"

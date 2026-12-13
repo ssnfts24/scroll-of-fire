@@ -582,7 +582,6 @@ const CAST_FIXTURE = [
   { name: "Kalo", kind: "fire" },
   { name: "Nan", kind: "water" },
   { name: "Seor", kind: "shadow" },
-  { name: "Siram", kind: "air" },
   { name: "Galiri", kind: "earth" },
   { name: "Raan", kind: "light" },
 ];
@@ -607,7 +606,7 @@ function loadCompanionCore() {
   return context.SparkCompanion;
 }
 
-test("cast: the room's cast is the stall's cast — the six fixed seeds, grown the same road", () => {
+test("cast: the room's cast is the stall's cast — the five fixed seeds, grown the same road (Siram off, Dec 7, 2026)", () => {
   const Core = loadCompanionCore();
   assert.ok(Core && Core.generate && Core.makeSeed, "companion core loads");
   const cast = centre.sampleCastFor(Core);
@@ -617,11 +616,10 @@ test("cast: the room's cast is the stall's cast — the six fixed seeds, grown t
       ["Kalo", "fire"],
       ["Nan", "water"],
       ["Seor", "shadow"],
-      ["Siram", "air"],
       ["Galiri", "earth"],
       ["Raan", "light"],
     ],
-    "six samples, one per kind, the same names the stall grows from the same seeds"
+    "five samples, one per standing kind, the same names the stall grows from the same seeds — kind indices unmoved"
   );
   assert.deepEqual([...centre.sampleCastFor(null)], [], "no core, no cast — never invented");
   assert.deepEqual([...centre.sampleCastFor({})], [], "a core without generate grows no cast");
@@ -633,11 +631,11 @@ test("cast: an empty record — the full cast at work alone, no borrowed Spark",
   });
   assert.equal(room.hasSpark, false, "no record, no keeper's Spark — the cast never borrows the seat");
   assert.deepEqual([...room.crew], [], "no record crew stands");
-  assert.equal(room.cast.length, 6, "the full cast at work");
+  assert.equal(room.cast.length, 5, "the full cast at work — five since Siram came off");
   assert.deepEqual(
     room.cast.map((c) => c.post),
-    ["fire", "lectern", "years", "planters", "practice", "porthole"],
-    "the posts fill in their order"
+    ["fire", "lectern", "years", "planters", "practice"],
+    "the posts fill in their order; the porthole and the day desk stand empty until a crew member takes them"
   );
   assert.equal(room.cast.find((c) => c.post === "fire").name, "Kalo",
     "the Fire sample tends the fire while no Ember stands");
@@ -658,10 +656,12 @@ test("cast: the replacement rule — the game crew takes its posts back, post by
   assert.equal(ember.station, "fire", "the Ember holds the fire");
   assert.ok(!withEmber.cast.some((c) => c.post === "fire"),
     "NO sample stands at the fire while the Ember holds it");
-  assert.equal(withEmber.cast.length, 6,
-    "the stepped-back hand takes the room's last empty post — the day desk gains its keeper");
-  assert.equal(withEmber.cast.find((c) => c.post === "day-desk").name, "Raan",
-    "the Light sample keeps the day desk once the fire is the Ember's");
+  assert.equal(withEmber.cast.length, 5,
+    "the stepped-back hand takes the next empty post — the porthole gains its keeper, and the day desk stands empty");
+  assert.equal(withEmber.cast.find((c) => c.post === "porthole").name, "Raan",
+    "the Light sample keeps the porthole once the fire is the Ember's");
+  assert.ok(!withEmber.cast.some((c) => c.post === "day-desk"),
+    "the day desk stands empty until a keeper's crew member takes it — closed plainly");
 
   const fullCrew = centre.roomContentsFor({
     sparkRecord: { seed, daysSeen: [] },
@@ -776,7 +776,7 @@ test("heart: the rising embers are seed-grown — same seed, same embers", () =>
   assert.equal(visitor.length, 18, "no record — the hearth's own embers still rise");
   for (const m of a) {
     assert.ok(m.angle >= 0 && m.angle < Math.PI * 2, "angle in range");
-    assert.ok(m.radius >= 0.008 && m.radius <= 0.038, "radius above the flame");
+    assert.ok(m.radius >= 0.088 && m.radius <= 0.108, "radius around the fire ring (Dec 12, 2026: the motes climb beside the globe, never inside it)");
     assert.ok(m.phase >= 0 && m.phase < 1, "phase in range");
     assert.ok(m.speed >= 0.05 && m.speed <= 0.1, "a slow climb");
   }
@@ -802,6 +802,56 @@ test("heart: source pins — the rim, the thread, and the presence law", () => {
     "still one point draw — the rising embers fold into the banked embers' draw");
   assertRoomWritesNoRecord(src, "the heart still writes no record");
   assert.ok(!/PointLight/.test(src), "still zero added dynamic lights");
+});
+
+test("heart: the fire stands outside the globe — the Dec 12, 2026 repair pin", () => {
+  // Aaron, Dec 12, 2026: "The hearth is not properly showing...
+  // The hearth should always just stay visible." The fire used
+  // to burn at the pin (radius 0.024) directly under the centre
+  // globe (radius 0.08, materials), hidden by it from every
+  // camera. These pins hold the repair: every standing piece
+  // of the fire — the flames' ring, the bed, the rising motes'
+  // climb — stands at or outside the globe's own radius, read
+  // from the materials file itself so the two can never drift
+  // back under the globe silently.
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  const mat = fs.readFileSync(path.join(root, "docs/assets/js/sphere/living-time-sphere-materials.js"), "utf8");
+  const globe = /globeRadius:\s*([0-9.]+)/.exec(mat);
+  assert.ok(globe, "the globe's radius stands in the materials");
+  const globeRadius = Number(globe[1]);
+  const flameRing = /Math\.sin\(angle\) \* ([0-9.]+), PLATE_Y \+ 0\.044, -Math\.cos\(angle\) \* \1/.exec(src);
+  assert.ok(flameRing, "the flames stand in their ring at the raised base");
+  assert.ok(Number(flameRing[1]) > globeRadius,
+    "the flame ring stands outside the globe's radius");
+  const bed = /new THREE\.RingGeometry\(([0-9.]+), ([0-9.]+), 40\)/.exec(src);
+  assert.ok(bed, "the ember bed is the annulus under the flames");
+  assert.ok(Number(bed[1]) >= globeRadius,
+    "no part of the bed hides under the globe");
+  for (const m of centre.risingEmbersFor("SPK1-test-seed")) {
+    assert.ok(m.radius > globeRadius,
+      "every rising mote climbs outside the globe");
+  }
+  assert.ok(/const flameCount = 13;/.test(src),
+    "thirteen flames stand in the ring, one for each Moon");
+  // The taller pin (Dec 12, 2026, the bigger step): the guard
+  // is re-derived against the pin's height, not only the
+  // globe's radius. The globe rides at globeHeight; its
+  // underside stands globeHeight − globeRadius above the
+  // plate. That open band must be at least a full flame tall
+  // — the cone's own height, read from the hearth source —
+  // so the whole flame stands in the open beneath the ball,
+  // ringing the pin, and none of it is hidden behind the
+  // globe's curve. Lower the pin back and this pin fails:
+  // at the old 0.115 the band was 0.035 against a 0.085
+  // flame, which is the buried fire Aaron photographed.
+  const height = /globeHeight:\s*([0-9.]+)/.exec(mat);
+  assert.ok(height, "the globe's height stands in the materials");
+  const globeHeight = Number(height[1]);
+  const cone = /new THREE\.ConeGeometry\(([0-9.]+), ([0-9.]+), 5\)/.exec(src);
+  assert.ok(cone, "the flame cone stands in the hearth source");
+  const flameHeight = Number(cone[2]);
+  assert.ok(globeHeight - globeRadius >= flameHeight,
+    "the open band beneath the lifted globe is at least a full flame tall");
 });
 
 /* ── The Hearth's life (Dec 3, 2026): the rota, the welcome,

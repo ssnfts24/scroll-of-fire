@@ -690,6 +690,37 @@ test("no R1.7 protected file is touched by this branch", () => {
     "docs/assets/js/sphere-discord-activity.js"
   );
   /*
+   * Grand 13 declaration (Dec 8, 2026 — Build 5, Aaron's
+   * Grand 13 ruling of Dec 7, 2026: "Build it all in anywhere
+   * applicable"). This change set declares itself by carrying
+   * its signature test (tests/grand13-turns.test.js, which
+   * lives outside the protected directories and pins the
+   * Elder Turn grouping and the Sunset-Standard Day Turn
+   * division), and its declared set names exactly the two
+   * protected paths it touches:
+   *   - docs/assets/js/calendar/grand13-turns.js — a NEW file:
+   *     a pure derivation layer over PatternCalendar (the one
+   *     authority). It edits no existing calendar file; the
+   *     authority's arithmetic is untouched.
+   *   - docs/living-time-sphere.html — changed by exactly
+   *     three insertions: one stylesheet link, the derivation
+   *     layer's script tag beside pattern-calendar.js, and
+   *     the seat module's script tag beside the app-mode tag.
+   * The seats themselves (sphere-grand13.js, sphere-grand13
+   * .css) live outside the protected directories. No geometry,
+   * rendering, camera, motion, selection, or label file is
+   * touched, and every pre-existing seat on the page is
+   * byte-identical. Every other protected path still fails
+   * this test loudly.
+   */
+  const grand13DeclaredProtected = new Set([
+    "docs/assets/js/calendar/grand13-turns.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesGrand13 = changed.has(
+    "tests/grand13-turns.test.js"
+  );
+  /*
    * Mobile stage declaration (Nov 24, 2026 — Aaron's named
    * release of this one piece, Dashboard #57, in his own
    * words: "Release the Sphere stage piece"; the same family
@@ -1935,9 +1966,14 @@ test("no R1.7 protected file is touched by this branch", () => {
    * protected path: the Sphere page, changed by page furniture
    * only — one compact section at the foot of the page's main,
    * below the instrument: a heading, one line naming the film,
-   * and the player with its poster and preload="none", in the
-   * site's standing film pattern. The film and its poster
-   * stand in docs/assets/media/, outside the protected
+   * and the player. The player stood first as the local film
+   * with its poster and preload="none", in the site's standing
+   * film pattern; since Dec 9, 2026 (Aaron: "the YouTube
+   * replacing the videos… as the YouTube videos come out, we
+   * will update the videos") the seat carries the film's
+   * YouTube embed in the same place and size, loading lazy,
+   * and the web encode has left the tree. The poster stands
+   * in docs/assets/media/, outside the protected
    * directories. No geometry, rendering, camera, motion,
    * selection, label, calendar, service-worker, or version
    * file is touched, and the instrument's behaviour is
@@ -2136,6 +2172,107 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesDaysVisibility = changed.has(
     "tests/sphere-days-visibility-law.test.js"
   );
+  /*
+   * Leap seam declaration (Dec 6, 2026 — Aaron's word: "We
+   * need to fix that though"). The seam logged Nov 20, 2026:
+   * the coordinate engine's fallback decomposition — the
+   * fixed 365-day cycle it used when PatternCalendar is not
+   * loaded — counted the leap Deep Time Day (2028-04-16) as
+   * Pattern Day 1 of the next cycle, where PatternCalendar
+   * holds it outside the count. The Nov 20 closing had closed
+   * the seam only on the canonical path. This change set
+   * declares itself by carrying its signature test
+   * (tests/leap-seam-fix.test.js, which walks the leap spans
+   * day by day in both engine paths), and its declared set
+   * names exactly one protected path: the coordinate engine,
+   * whose fallback now walks the same anniversary windows
+   * PatternCalendar counts by. No geometry, rendering,
+   * camera, motion, selection, or label file is touched, and
+   * the canonical path's outputs are byte-identical before
+   * and after (proven in the change set's battery). Every
+   * other protected path still fails this test loudly.
+   */
+  const leapSeamDeclaredProtected = new Set([
+    "docs/assets/js/calendar/temporal-coordinate-engine.js"
+  ]);
+  const carriesLeapSeam = changed.has(
+    "tests/leap-seam-fix.test.js"
+  );
+  /*
+   * Sunset standard declaration (Dec 7, 2026 — Aaron's
+   * ruling, 18:04 PST: "Make sunset the standard everywhere").
+   * The Pattern Day, its Moon day, and the Day Turn's 13
+   * hours all turn at sunset; the Nov 26, 2026 midnight
+   * reading this branch supersedes stood as the site's law
+   * until this word. This change set declares itself by
+   * carrying its signature test (tests/sunset-standard
+   * .test.js, which lives outside the protected directories
+   * and re-pins the fixtures under the standard), and its
+   * declared set names exactly the five protected paths it
+   * touches — in each, the temporal derivation only: one
+   * default boundary word (or its normalization fallback),
+   * nothing else:
+   *   - pattern-calendar.js (the authority's own default
+   *     boundaryMode "midnight" -> "sunset", and an unlisted
+   *     mode now normalizes to "sunset" instead of
+   *     "midnight"; the boundary arithmetic is untouched);
+   *   - temporal-cursor-controller.js (getBoundary()'s
+   *     fallback 'midnight' -> 'sunset'; an explicit boundary
+   *     choice still stands);
+   *   - temporal-coordinate-engine.js (the coordinate's
+   *     recorded boundary word defaults to 'sunset'; the
+   *     engine's decomposition arithmetic is untouched);
+   *   - temporal-coordinate-ui.js (its label feed's fallback
+   *     'midnight' -> 'sunset', so no coordinate is stamped
+   *     'midnight' while its day math is sunset);
+   *   - living-time-sphere-model.js (buildTodayModel's
+   *     fallback boundaryMode || "midnight" -> "sunset"; an
+   *     explicit boundaryMode still stands).
+   * No geometry, rendering, camera, motion, selection, or
+   * label file is touched; the only label change is the
+   * boundary word itself, which is this build's whole
+   * subject. Every other protected path still fails this
+   * test loudly.
+   */
+  const sunsetStandardDeclaredProtected = new Set([
+    "docs/assets/js/calendar/pattern-calendar.js",
+    "docs/assets/js/calendar/temporal-cursor-controller.js",
+    "docs/assets/js/calendar/temporal-coordinate-engine.js",
+    "docs/assets/js/calendar/temporal-coordinate-ui.js",
+    "docs/assets/js/sphere/living-time-sphere-model.js"
+  ]);
+  const carriesSunsetStandard = changed.has(
+    "tests/sunset-standard.test.js"
+  );
+  /*
+   * The bigger step declaration (Dec 12, 2026 — Aaron,
+   * answering the Hearth round's report, which named these
+   * two moves and held them for his word: "Do whatever is
+   * best."). This change set declares itself by carrying its
+   * signature file
+   * (tests/sphere-bigger-step-2026-12-12.test.js, outside
+   * the protected directories), and its declared set names
+   * exactly two protected paths: the materials (ONE
+   * constant — globeHeight 0.115 → 0.17, the taller pin, so
+   * the Hearth's fire stands in the open band beneath the
+   * lifted globe; the pin, the collar, and the globe all
+   * derive from that constant) and the Sphere page (tag
+   * sequencing only: the crossings reckoning and the
+   * layered years move from the boot set to the page's own
+   * late set, in their original order, so the far-view
+   * weight lands after the first frame; the Equation view
+   * stays at boot as the centre's standing dress). No
+   * renderer, camera, motion, selection, label, calendar,
+   * service-worker, or version file is touched. Every
+   * other protected path still fails this test loudly.
+   */
+  const biggerStepDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-materials.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesBiggerStep = changed.has(
+    "tests/sphere-bigger-step-2026-12-12.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2191,7 +2328,11 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSphereSymbols && sphereSymbolsDeclaredProtected.has(file)) ||
         (carriesGroupSphereMarks && groupSphereMarksDeclaredProtected.has(file)) ||
         (carriesDaysVisibility && daysVisibilityDeclaredProtected.has(file)) ||
-        (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)),
+        (carriesLeapSeam && leapSeamDeclaredProtected.has(file)) ||
+        (carriesSunsetStandard && sunsetStandardDeclaredProtected.has(file)) ||
+        (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)) ||
+        (carriesGrand13 && grand13DeclaredProtected.has(file)) ||
+        (carriesBiggerStep && biggerStepDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

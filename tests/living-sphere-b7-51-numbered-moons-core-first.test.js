@@ -90,14 +90,14 @@ test('B7.51 service worker avoids local full-shell refetch and eager optional pr
   assert.match(sw, /optional assets are intentionally not prefetched during install/);
 });
 
-test('B7.51/B7.52 cache-busts the full Sphere while Moons remains ambient-only', () => {
+test('B7.51/B7.52 cache-busts the full Sphere; Moons carries no Sphere stack (Dec 6, 2026 redo)', () => {
   const sphere = read('docs/living-time-sphere.html');
   const moons = read('docs/moons.html');
   const sw = read('docs/service-worker.js');
   const version = read('docs/assets/js/moons-version.js');
   assert.match(sphere, /living-time-sphere-renderer-3d\.js\?v=20260819-b75(?:1|2)/);
   assert.doesNotMatch(moons, /living-time-sphere-renderer-3d\.js/);
-  assert.match(moons, /B7\.52 AMBIENT FAST PATH/);
+  assert.doesNotMatch(moons, /assets\/js\/sphere\//);
   assert.match(sw, /moons-version\.js\?v=20260819-b75(?:1|2)/);
   assert.match(version, /APP_VERSION = "2026\.(?:08\.19\.(?:51|52)|08\.20\.(?:53|54|55|56|57|58))"/);
 });

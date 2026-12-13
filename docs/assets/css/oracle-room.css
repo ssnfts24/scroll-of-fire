@@ -55,22 +55,42 @@
     linear-gradient(180deg, rgba(16,24,44,.35), rgba(0,0,0,.10) 40%);
 }
 
-/* The true faces breathe, quietly, where they stand. */
+/* The true faces breathe, quietly, where they stand. The
+   dress breathes with them: its stars twinkle faintly and
+   slowly, each on its own delay, and the circlet's Moon-gem
+   gives one soft glint in each long cycle. All of it is
+   stilled under reduced motion, by standing inside this
+   guard and nowhere else. */
 @media (prefers-reduced-motion: no-preference){
   .ox-figure-art svg[data-spark-form], .oracle-room-traveller-face svg{
     animation:oracle-room-breathe 7s ease-in-out infinite;
     transform-origin:50% 88%;
   }
   @keyframes oracle-room-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.022)}}
+  .oracle-dress-star{animation:oracle-dress-twinkle 5.6s ease-in-out infinite}
+  @keyframes oracle-dress-twinkle{0%,100%{fill-opacity:1}50%{fill-opacity:.5}}
+  .oracle-dress-gem{transform-box:fill-box; transform-origin:center; animation:oracle-dress-glint 9s ease-in-out infinite}
+  @keyframes oracle-dress-glint{0%,74%,100%{transform:scale(1); fill-opacity:.88}82%{transform:scale(1.28); fill-opacity:1}90%{transform:scale(1); fill-opacity:.88}}
 }
 
-/* The travelling seat. */
+/* The travelling seat. It stands in document coordinates
+   (position absolute, placed by the room layer), so it
+   scrolls with the page and waits at its stop: it never
+   hovers over the words being read, and never chases the
+   reader down the page. */
 .oracle-room-traveller{
-  position:fixed; z-index:70; display:grid; justify-items:center; gap:.18rem;
+  position:absolute; z-index:70; display:grid; justify-items:center; gap:.18rem;
   padding:0; margin:0; background:none; border:0; cursor:pointer;
-  transition:left .9s cubic-bezier(.45,.05,.25,1), top .9s cubic-bezier(.45,.05,.25,1), width .9s cubic-bezier(.45,.05,.25,1), opacity .5s ease;
+  transition:left .9s cubic-bezier(.45,.05,.25,1), top .9s cubic-bezier(.45,.05,.25,1), width .9s cubic-bezier(.45,.05,.25,1), transform .9s cubic-bezier(.45,.05,.25,1), opacity .5s ease;
   filter:drop-shadow(0 6px 14px rgba(0,0,0,.55));
 }
+/* The reserved feet: empty room at the foot of the place
+   the traveller attends, kept by the room layer one stop
+   at a time, so the figure stands below the words and over
+   nothing, by construction. The pad rides the anchor
+   itself; the spacer stands under the conversation. */
+.oracle-room-guest-pad{padding-bottom:160px}
+.oracle-room-guest-spacer{height:160px}
 .oracle-room-traveller:focus-visible{outline:2px solid rgba(122,243,255,.6); outline-offset:4px; border-radius:1rem}
 .oracle-room-traveller-face{display:block; width:100%}
 .oracle-room-traveller-face svg{width:100%; height:auto; display:block}
@@ -86,6 +106,19 @@
   .oracle-room-traveller.oracle-room-risen{opacity:1; transform:translateY(0)}
 }
 .oracle-room-still{transition:none}
+
+/* The keeper's own Spark keeps his seat on this page. The
+   room's own Spark leads here, so the site Spark rests at
+   his standing corner seat: no hand drag can strand him
+   mid-page over the room or its conversation, and his name
+   plate, anchored at the corner with the figure, can never
+   run off the screen's edge. This sheet loads only on the
+   Oracle page, so his walk on every other page is
+   untouched; his seat, his panel, and his Tour and Ask
+   doors stand exactly as they do at rest. */
+.spark-presence .spark-walker{transform:none !important; max-width:calc(100vw - 24px)}
+.spark-presence .spark-presence-button{max-width:100%}
+.spark-presence .spark-presence-name{min-width:0; overflow:hidden; text-overflow:ellipsis}
 
 /* The sky opening, inside the Moon's section of the Reading. */
 .oracle-room-sky{

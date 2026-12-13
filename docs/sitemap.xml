@@ -208,6 +208,12 @@
   </url>
 
   <url>
+    <loc>https://codexofreality.org/sparkept.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://codexofreality.org/pay.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -223,6 +229,30 @@
     <loc>https://codexofreality.org/common-hearth.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/spatt/index.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/spatt/about.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/spatt/rules.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
   </url>
 
   <url>

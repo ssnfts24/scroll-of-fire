@@ -99,8 +99,8 @@
           "label": "Spark. Living Day — Download the App"
         },
         {
-          "href": "codex-atlas.html",
-          "label": "the Codex Atlas"
+          "href": "papers.html",
+          "label": "The White Papers"
         }
       ],
       "ethics.html": [

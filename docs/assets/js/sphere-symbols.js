@@ -208,7 +208,12 @@
     /* ── The film (§3.13 / demo placement record): the Turning
      * Ring at the stage's left edge, under the Moon medallion.
      * The film opens in a solid seated panel over the stage;
-     * the foot seat on the page stands untouched. */
+     * the foot seat on the page carries the same film. Since
+     * Dec 9, 2026 (Aaron: "the YouTube replacing the videos…
+     * as the YouTube videos come out, we will update the
+     * videos") the panel opens the film's YouTube embed — its
+     * premiere stands at youtu.be/5L-Wd7YRPJw — and the local
+     * web encode has left the tree. */
     function closeFilm() {
       filmEl.hidden = true;
       filmSlot.replaceChildren();
@@ -218,14 +223,14 @@
       flash("The Sphere, in motion", event.currentTarget);
       if (!filmEl.hidden) { closeFilm(); return; }
       closeCard(); closePop();
-      const video = document.createElement("video");
-      video.controls = true;
-      video.preload = "none";
-      video.playsInline = true;
-      video.poster = "assets/media/sphere-demo-poster.webp";
-      video.src = "assets/media/sphere-demo.mp4";
-      video.setAttribute("aria-label", "Video: the Living Time Sphere demo, a short flight through the Sphere");
-      filmSlot.appendChild(video);
+      const frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/5L-Wd7YRPJw";
+      frame.title = "Video: the Living Time Sphere demo, a short flight through the Sphere";
+      frame.loading = "lazy";
+      frame.setAttribute("allow", "accelerometer; autoplay; encrypted-media; picture-in-picture");
+      frame.setAttribute("allowfullscreen", "");
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      filmSlot.appendChild(frame);
       filmEl.hidden = false;
     });
 

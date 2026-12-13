@@ -2,7 +2,7 @@
  * Living nav + homepage activity (part 2 of the living site update).
  *
  * The one travel bar: every content page carries one slim travel bar
- * (Home · Sphere · Companions · 13 Moons · Library · Witness World · Shop · Witness) with
+ * (Home · Sphere · Companions · 13 Moons · Library · Shop · Witness) with
  * the current room marked, plus one external Support door last
  * (Aaron's Cash App, decided Nov 17, 2026 — never a local target,
  * never the current area), and Home resolves to the site homepage
@@ -85,7 +85,6 @@ const AREAS = [
   { id: "companions", label: "Companions", target: "companions.html" },
   { id: "moons", label: "13 Moons", target: "moons.html" },
   { id: "library", label: "Library", target: "downloads.html" },
-  { id: "witness-world", label: "Witness World", target: "witness-world.html" },
   { id: "shop", label: "Shop", target: "shop.html" },
   { id: "witness", label: "Witness", target: "witness.html" }
 ];
@@ -162,7 +161,6 @@ function areaOf(rel) {
   if (rel === "companions.html") return "companions";
   if (rel === "moons.html") return "moons";
   if (rel === "downloads.html") return "library";
-  if (rel === "witness-world.html") return "witness-world";
   if (rel === "shop.html") return "shop";
   if (rel === "witness.html") return "witness";
   return null;
@@ -218,8 +216,9 @@ test("the Support door and the travel rooms are emitted by all three nav emissio
   ]) {
     assert.ok(read(source).includes(SUPPORT.href), `${source} emits the Support door`);
     assert.ok(read(source).includes("data-travel-bar"), `${source} emits the travel bar`);
-    assert.ok(read(source).includes("Witness World"), `${source} emits the Witness World room`);
-    assert.ok(read(source).includes("witness-world.html"), `${source} links the Witness World room`);
+    assert.ok(!read(source).includes("\"Witness World\""), `${source} does not emit the retired Witness World room`);
+    assert.ok(!read(source).includes(">Witness World</a>"), `${source} does not link the retired Witness World room`);
+    assert.ok(!read(source).includes("target: \"witness-world.html\""), `${source} carries no Witness World nav target`);
     assert.ok(read(source).includes("13 Moons"), `${source} emits the 13 Moons room`);
     assert.ok(read(source).includes("moons.html"), `${source} links the 13 Moons room`);
   }

@@ -28,6 +28,17 @@
  * shipped file. Before the fix every one of them answered
  * 225; the page's answer is 224.
  *
+ * Sunset re-pin (Dec 7, 2026): Aaron's ruling — "Make sunset
+ * the standard everywhere" — supersedes the Nov 26 midnight
+ * reading this pass pinned. Every companion-layer copy now
+ * names the sunset boundary on both roads, and the page's own
+ * today road (home-telling.js) reads sunset too, so at the
+ * pinned evening the Spark's day and the page's day are 225
+ * together: the day born at that evening's Turning, Moon 9
+ * Day 1. The explicit-midnight road in the first test below
+ * still answers 224 — an explicit choice, preserved as the
+ * witness that the standard is a default, not a fence.
+ *
  * The fit: on the same screenshots the doorstep's last line
  * ran under the homepage's bottom rail, cut mid-sentence;
  * the Ask button sat on the doorstep's "Not now"; the Tour
@@ -124,24 +135,24 @@ const DAY_FILES = [
   "docs/assets/js/spark-home-world.js"
 ];
 
-test("at 20:20 in Los Angeles the page's own answer is Pattern Day 224 — the unpinned cursor now answers it too, and the bare UTC road still answers 225", () => {
+test("at 20:20 in Los Angeles the explicit-midnight road still answers Pattern Day 224 — and the unpinned cursor and the bare UTC road answer 225, the day born at the Turning", () => {
   const world = buildWorld(EVENING);
   const page = vm.runInContext(
     "PatternCalendar.fromCivilDate({ date: new Date(), timeZone: 'America/Los_Angeles', boundaryMode: 'midnight' })",
     world
   );
-  assert.equal(page.dayOfPatternYear, 224, "the panel's road: local zone, midnight");
+  assert.equal(page.dayOfPatternYear, 224, "an explicit midnight reading: local zone, the civil day");
   assert.equal(page.moon, 8);
   assert.equal(page.day, 28);
   const utcRoad = vm.runInContext("PatternCalendar.fromCivilDate({ date: new Date() })", world);
-  assert.equal(utcRoad.dayOfPatternYear, 225, "the bare calendar call defaults to UTC and rolls forward");
-  /* Midnight default re-pin (Dec 3, 2026, part (b) of the sunset-default
-   * fix): this assertion used to pin the unpinned cursor at 225 as the
-   * "before" witness — its getBoundary() fell back to the Observatory's
-   * sunset. That fallback is now 'midnight' under Aaron's Nov 26, 2026
-   * ruling, so the unpinned cursor answers the page's own day. */
+  assert.equal(utcRoad.dayOfPatternYear, 225, "the bare calendar call defaults to UTC; at 04:20 UTC the day has not turned, and Nov 27's daylight is Pattern Day 225");
+  /* Sunset standard re-pin (Dec 7, 2026): the unpinned cursor's
+   * getBoundary() fallback is 'sunset' under Aaron's ruling, so at
+   * 20:20 — past the 18:00 fallback clock — it answers the day born
+   * at the Turning, which is also the page's own answer now that
+   * the page's today road reads sunset. */
   const cursorRoad = vm.runInContext("SOFTemporalCursor.resolvePosition(new Date())", world);
-  assert.equal(cursorRoad.dayOfPatternYear, 224, "the unpinned cursor defaults to midnight and answers the page's day");
+  assert.equal(cursorRoad.dayOfPatternYear, 225, "the unpinned cursor defaults to sunset and answers the standard's day");
 });
 
 for (const file of DAY_FILES) {
@@ -150,9 +161,9 @@ for (const file of DAY_FILES) {
     const fn = extractFunction(read(file), "todayCoordinate");
     const pos = vm.runInContext(`(${fn})()`, world);
     assert.ok(pos, "a coordinate stands");
-    assert.equal(pos.dayOfPatternYear, 224, "Pattern Day 224, matching the page");
-    assert.equal(pos.moon, 8, "Moon 8, Deep Mirror");
-    assert.equal(pos.day, 28, "day 28 of the Moon");
+    assert.equal(pos.dayOfPatternYear, 225, "Pattern Day 225, the day born at the Turning, matching the page");
+    assert.equal(pos.moon, 9, "Moon 9, Return Path");
+    assert.equal(pos.day, 1, "day 1 of the Moon");
   });
 }
 
@@ -160,14 +171,14 @@ test("spark-play.js: the match table's day is the page's day at the pinned eveni
   const world = buildWorld(EVENING);
   const fn = extractFunction(read("docs/assets/js/spark-play.js"), "todayPatternDay");
   const pd = vm.runInContext(`(${fn})()`, world);
-  assert.equal(pd, 224);
+  assert.equal(pd, 225);
 });
 
-test("the pinned day still turns at the local midnight — it is a boundary, not a freeze", () => {
+test("the day born at the Turning stands through the night — it is a boundary, not a freeze", () => {
   const world = buildWorld(AFTER_MIDNIGHT);
   const fn = extractFunction(read("docs/assets/js/spark-living.js"), "todayCoordinate");
   const pos = vm.runInContext(`(${fn})()`, world);
-  assert.equal(pos.dayOfPatternYear, 225, "Nov 27, 00:30 in Los Angeles is Pattern Day 225");
+  assert.equal(pos.dayOfPatternYear, 225, "Nov 27, 00:30 in Los Angeles stands in Pattern Day 225, born at Nov 26's sunset");
   assert.equal(pos.moon, 9);
   assert.equal(pos.day, 1);
 });
@@ -177,7 +188,7 @@ test("no companion-layer copy resolves today unpinned any more", () => {
     const src = read(file);
     assert.ok(!src.includes("resolvePosition(new Date())"), `${file}: no bare cursor call`);
     assert.ok(!src.includes("fromCivilDate({ date: new Date() })"), `${file}: no bare calendar call`);
-    assert.ok(src.includes('boundaryMode: "midnight"'), `${file}: the midnight boundary is named`);
+    assert.ok(src.includes('boundaryMode: "sunset"'), `${file}: the sunset boundary is named`);
     assert.ok(src.includes("resolvedOptions().timeZone"), `${file}: the device's zone is read`);
   }
 });

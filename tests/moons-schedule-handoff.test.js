@@ -24,8 +24,12 @@ const labelManager = fs.readFileSync(
   'utf8'
 );
 
-test('13 Moons page loads the schedule hand-off', () => {
-  assert.match(moonsPage, /assets\/js\/moons-schedule-handoff\.js/);
+test('13 Moons page does not load the schedule hand-off (retired by the Dec 6, 2026 redo)', () => {
+  // The hand-off caught a schedule tap from the Sphere card that
+  // stood on the old page. The redo retired the card; no schedule
+  // tap can occur on the teaching page, so the hand-off does not
+  // stand here. The module itself is pinned by the tests below.
+  assert.doesNotMatch(moonsPage, /assets\/js\/moons-schedule-handoff\.js/);
 });
 
 test('13 Moons catches the schedule tap the label manager dispatches', () => {

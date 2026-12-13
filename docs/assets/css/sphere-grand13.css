@@ -1,0 +1,59 @@
+/* The Grand 13 seats on the Living Time Sphere page
+   (Build 5, Dec 8, 2026 — named protected R1.7 release,
+   additive only). Styles ONLY the two new seats stood by
+   sphere-grand13.js: the edged Elder Turn band and the
+   day-card Day Turn line. No existing Sphere rule is
+   restated or overridden here. */
+
+.sphere-grand13 {
+  box-sizing: border-box;
+  max-width: 100%;
+  margin: 0.75rem auto;
+  padding: 0 0.5rem;
+}
+
+.sphere-grand13-band {
+  box-sizing: border-box;
+  border: 2px solid #c9a227;
+  border-radius: 10px;
+  padding: 0.55rem 0.6rem 0.65rem;
+  background: rgba(20, 24, 38, 0.06);
+}
+
+.sphere-grand13-band-label {
+  margin: 0 0 0.45rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.sphere-grand13-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.sphere-grand13-chip {
+  box-sizing: border-box;
+  min-width: 2rem;
+  padding: 0.28rem 0.4rem;
+  border: 1px solid #8a6d1c;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.sphere-grand13-chip.is-current {
+  background: #c9a227;
+  color: #141826;
+  font-weight: 700;
+}
+
+.sphere-grand13-dayturn {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}

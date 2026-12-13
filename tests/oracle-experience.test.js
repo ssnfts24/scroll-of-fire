@@ -68,6 +68,7 @@ const SCRIPTS = [
   "docs/assets/js/calendar/pattern-calendar-format.js",
   "docs/assets/js/calendar/pattern-calendar-boundary.js",
   "docs/assets/js/calendar/pattern-calendar.js",
+  "docs/assets/js/calendar/grand13-turns.js",
   "docs/assets/js/astronomy/bright-stars.js",
   "docs/assets/js/astronomy/sky-engine.js",
   "docs/assets/js/oracle/oracle-version.js",
@@ -297,9 +298,31 @@ test("deep: June Hartley reproduces the worked example on the real engine", () =
   assert.equal(genesis.daysUntil, 88);
   assert.equal(genesis.civilISO, "2027-03-03");
   const ids = deep.sections.map((s) => s.id).join(",");
-  assert.equal(ids, "opening,day,moon,count,energy,information,intention,memory,flow,gathering,signature,name,mirror,doing,return,workings",
-    "the upgrade's order: the count after the Moon, the doing and the return after the Mirror, the workings at the foot");
+  assert.equal(ids, "opening,day,moon,count,grand13,energy,information,intention,memory,flow,gathering,signature,name,mirror,doing,return,workings",
+    "the upgrade's order: the count after the Moon, the Grand 13 after the count (Build 5 extension), the doing and the return after the Mirror, the workings at the foot");
+  /* Build 5 (Dec 8, 2026): the June Hartley worked example is
+   * EXTENDED with the Grand 13 positions, not replaced — every
+   * assertion above and below stands as it stood. June's birth
+   * year is the Pattern year that began Apr 17, 1990: Pattern
+   * Year -35: Elder Turn -2 (years -38 to -26), year 4 of it.
+   * Today (Dec 5, 2026) stands in Pattern Year 1, Elder Turn 1,
+   * year 1. Her personal reading: turn 3, year 11.
+   * Her hour stands unknown, so no Day Turn hour is spoken. */
+  assert.equal(result.grand13.birth.patternYear, -35);
+  assert.equal(result.grand13.birth.elderTurn, -2);
+  assert.equal(result.grand13.birth.yearWithinTurn, 4);
+  assert.equal(result.grand13.current.elderTurn, 1);
+  assert.equal(result.grand13.current.yearWithinTurn, 1);
+  assert.equal(result.grand13.personal.personalTurn, 3);
+  assert.equal(result.grand13.personal.yearWithinTurn, 11);
+  assert.equal(result.grand13.birthDayTurn, null, "hour unknown: no Day Turn hour of birth");
   const T = deep.text;
+  assert.ok(T.includes("Pattern Year -35") && T.includes("Elder Turn -2") && T.includes("year 4 of its Elder Turn"),
+    "the Grand 13 section speaks June's birth Elder Turn position");
+  assert.ok(T.includes("your personal Elder Turn 3, year 11 of it"),
+    "the Grand 13 section speaks June's personal Elder Turn reading");
+  assert.ok(!T.includes("You were born in Day Turn hour"),
+    "no birth time given: the Day Turn hour of birth is not spoken");
   assert.ok(T.includes("Pattern Day 321") && T.includes("forty-sixth week") && T.includes("Week of Formation") && T.includes("archetype Star"));
   assert.ok(T.includes("River of Signs") && T.includes("639 hertz") && T.includes("movement, omens, living flow"));
   assert.ok(T.includes("waning gibbous") && T.includes("sky as it truly stood"));

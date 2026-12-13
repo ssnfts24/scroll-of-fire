@@ -184,7 +184,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const VERSION = "1.4.0";
+  const VERSION = "1.5.0";
   const EXTENSION_ID = "hearth-centre";
 
   /* The instrument's own table (living-time-sphere-materials.js),
@@ -348,7 +348,12 @@
    * heart burns, and its embers rise, untended. Each mote
    * carries its angle around the flame, its radius, the phase
    * of its climb it starts at, its pace, and whether it burns
-   * gold. The climb itself is placed by the render hook. */
+   * gold. The climb itself is placed by the render hook.
+   * (Dec 12, 2026: the motes' radii moved out with the fire
+   * ring — 0.088–0.108, around the globe's base — so the whole
+   * climb stands in the open, beside the globe, never inside
+   * it. The seed still grows the same sky: angle, phase, pace,
+   * and gold are the seed's own, as before.) */
   const RISING_EMBER_COUNT = 18;
   function risingEmbersFor(seedText) {
     const rand = mulberry32(hashString(`rising-embers:${String(seedText || "hearth")}`));
@@ -356,7 +361,7 @@
     for (let i = 0; i < RISING_EMBER_COUNT; i++) {
       motes.push(Object.freeze({
         angle: rand() * Math.PI * 2,
-        radius: 0.008 + rand() * 0.03,
+        radius: 0.088 + rand() * 0.02,
         phase: rand(),
         speed: 0.05 + rand() * 0.05,
         gold: i % 5 === 4,
@@ -552,7 +557,7 @@
    * plays and wins game teammates, the game crew replaces the
    * sample crew post by post, or is added alongside, as you
    * play. The cast is the standing six of PR #413, grown by
-   * the stall's own road — six fixed sample seeds, one per
+   * the stall's own road — five fixed sample seeds, one per standing kind,
    * kind, through the same SparkCompanion.generate — so the
    * room's cast is the stall's cast, the same for every
    * visitor. A sample is an example, framed plainly as one in
@@ -560,7 +565,16 @@
    * never stands in the keeper's Spark's seat, and is never
    * written to any record — the cast lives in memory only. */
 
-  const SAMPLE_KIND_IDS = Object.freeze(["fire", "water", "shadow", "air", "earth", "light"]);
+  /* The cast's kinds, Siram's chair removed (Dec 7, 2026,
+   * the purpose ruling): five members, kind indices
+   * [0, 1, 2, 4, 5] — the indices do not move, so Galiri
+   * stays the Earth sample and Raan the Light. With five
+   * at work and seven posts, the last posts in fill order
+   * (the porthole, the day desk) stand empty until a
+   * keeper's crew member takes them — closed plainly, in
+   * the room's own replacement manner. */
+  const SAMPLE_KIND_INDICES = Object.freeze([0, 1, 2, 4, 5]);
+  const SAMPLE_KIND_IDS = Object.freeze(["fire", "water", "shadow", "earth", "light"]);
   const SAMPLE_KIND_NAMES = Object.freeze({
     fire: "Fire", water: "Water", shadow: "Shadow",
     air: "Air", earth: "Earth", light: "Light",
@@ -584,13 +598,14 @@
   function sampleCastFor(core) {
     if (!core || typeof core.generate !== "function") return Object.freeze([]);
     const out = [];
-    for (let k = 0; k < SAMPLE_KIND_IDS.length; k++) {
+    for (let i = 0; i < SAMPLE_KIND_INDICES.length; i++) {
+      const k = SAMPLE_KIND_INDICES[i];
       try {
         const companion = core.generate(sampleSeedFor(core, k));
         if (companion && companion.name) {
           out.push(Object.freeze({
             name: String(companion.name),
-            kind: String(companion.kind || SAMPLE_KIND_IDS[k]),
+            kind: String(companion.kind || SAMPLE_KIND_IDS[i]),
           }));
         }
       } catch { /* that kind sits this showing out — the stall's own manner */ }
@@ -1286,7 +1301,7 @@
     if (Core && state.cast.length) {
       for (let k = 0; k < state.cast.length; k++) {
         try {
-          const companion = Core.generate(sampleSeedFor(Core, k));
+          const companion = Core.generate(sampleSeedFor(Core, SAMPLE_KIND_INDICES[k]));
           if (companion) state.castCompanions.set(state.cast[k].name, companion);
         } catch { /* that member is named in words, not drawn */ }
       }
@@ -1428,7 +1443,7 @@
     try {
       let timeZone = "UTC";
       try { timeZone = root.Intl?.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
-      const s = root.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "midnight" });
+      const s = root.PatternCalendar?.fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "sunset" });
       if (s && s.civilDate) return s.civilDate;
     } catch { /* fall through */ }
     const d = new Date();
@@ -1641,26 +1656,42 @@
     const g = new THREE.Group();
     g.name = "hearth-centre-hearth";
     g.userData.hearthPick = { kind: "heart" };
-    // The stone ring around the pin's base.
+    // THE FIRE STANDS AROUND THE GLOBE (Dec 12, 2026 — Aaron:
+    // "The hearth is not properly showing... The hearth should
+    // always just stay visible"). The fire used to burn at the
+    // pin, in a cluster Ø ~0.06 under the centre globe: the
+    // globe (radius 0.08, its underside ~0.039 above the plate
+    // at the flame's radius) stood directly over it, so from
+    // every camera the eye met a plain dome and only the
+    // halo's spill showed around its base — the fire burned
+    // and could not be seen. The hearth now rings the globe's
+    // base on the plate: stone ring at 0.100, the ember bed an
+    // annulus (0.080–0.118) whose inner edge is the globe's own
+    // radius, the flames standing in it at 0.0965, the brass
+    // ring at 0.117. No part of the fire stands under the
+    // globe; the world-ball rests in a ring of fire at the
+    // centre, lit in every state, as the law has always said.
+    // The stone ring around the globe's base.
     const ring = new THREE.Mesh(
-      new THREE.TorusGeometry(0.037, 0.0085, 8, 28),
+      new THREE.TorusGeometry(0.1, 0.01, 8, 40),
       lam(THREE, COLORS.stone, { roughness: 0.9, metalness: 0.05 })
     );
     ring.rotation.x = Math.PI / 2;
     ring.position.y = PLATE_Y + 0.002;
     g.add(ring);
     const brassRing = new THREE.Mesh(
-      new THREE.TorusGeometry(0.049, 0.0035, 6, 28),
+      new THREE.TorusGeometry(0.117, 0.004, 6, 40),
       lam(THREE, COLORS.brassDark, { metalness: 0.8, roughness: 0.4 })
     );
     brassRing.rotation.x = Math.PI / 2;
     brassRing.position.y = PLATE_Y + 0.001;
     g.add(brassRing);
-    // The ember bed inside the ring: the core's held glow,
-    // emissive only — the heart adds no light of its own.
+    // The ember bed, an annulus under the flames: the core's
+    // held glow, emissive only — the heart adds no light of
+    // its own.
     const bed = new THREE.Mesh(
-      new THREE.CircleGeometry(0.034, 24),
-      new THREE.MeshBasicMaterial({ color: COLORS.centerGlow, transparent: true, opacity: 0.85 })
+      new THREE.RingGeometry(0.08, 0.118, 40),
+      new THREE.MeshBasicMaterial({ color: COLORS.centerGlow, transparent: true, opacity: 0.85, side: THREE.DoubleSide })
     );
     bed.rotation.x = -Math.PI / 2;
     bed.position.y = PLATE_Y + 0.0015;
@@ -1680,8 +1711,12 @@
     // at 0.19 radius, inside the ember ring at 0.158) and
     // breathes with the heart in the render hook, so the fire
     // reads as a lit heart at every view and zoom stop.
+    // (Dec 12, 2026: the pool widens again, to Ø 0.28 — it now
+    // spills past the fire ring that stands around the globe's
+    // base, so the ring of fire stands in its own pool of
+    // light on the plate.)
     const halo = new THREE.Mesh(
-      new THREE.CircleGeometry(0.105, 28),
+      new THREE.CircleGeometry(0.14, 32),
       new THREE.MeshBasicMaterial({
         color: COLORS.centerGlow, transparent: true, opacity: 0.26,
         blending: THREE.AdditiveBlending, depthWrite: false
@@ -1691,11 +1726,15 @@
     halo.rotation.x = -Math.PI / 2;
     halo.position.y = PLATE_Y + 0.0008;
     g.add(halo);
-    // The flame: one instanced draw of small cones, shaped by
-    // the breath in the render hook.
-    const flameCount = 9;
+    // The flame: one instanced draw of cones, shaped by the
+    // breath in the render hook. Thirteen flames stand in the
+    // ring — one for each Moon the globe turns through — tall
+    // enough (0.085) to lick up the globe's curve from the
+    // plate and read as flames, not a rim of light, where
+    // every camera can see them burn.
+    const flameCount = 13;
     const flame = new THREE.InstancedMesh(
-      new THREE.ConeGeometry(0.006, 0.03, 5),
+      new THREE.ConeGeometry(0.011, 0.085, 5),
       new THREE.MeshBasicMaterial({ color: COLORS.centerGlow, transparent: true, opacity: 0.9 }),
       flameCount
     );
@@ -1835,8 +1874,18 @@
     const Core = state.doors.core || root.SparkCompanion || null;
     if (!Core || typeof Core.renderSVG !== "function" || !companion) return null;
     let svg = "";
+    /* The widened birth profile, worn here too (Dec 7, 2026,
+     * the Oracle standard): the true face is the seed-born
+     * face with its birth profile handed in, when the birth
+     * module stands on the page. Without it, the drawing
+     * stands exactly as it did before the widening. */
+    let birth = null;
     try {
-      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0 }) || "");
+      birth = root.SparkBirth && typeof root.SparkBirth.birthFor === "function"
+        ? root.SparkBirth.birthFor(companion.seed, Core) : null;
+    } catch { birth = null; }
+    try {
+      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0, birth }) || "");
     } catch { return null; }
     const open = svg.indexOf(">");
     const close = svg.lastIndexOf("</svg>");
@@ -2241,7 +2290,10 @@
    * tied to the heart. It pulses gently in the render hook;
    * in the still mode and under the shed it holds steady. */
   function buildGoldThread(THREE, thread) {
-    const from = 0.052;
+    // From the fire's edge: since Dec 12, 2026 the fire rings
+    // the globe's base, its brass ring standing at 0.117 — the
+    // thread begins just outside it.
+    const from = 0.125;
     const to = PLATE_RADIUS;
     const mid = (from + to) / 2;
     const mesh = new THREE.Mesh(
@@ -2559,7 +2611,7 @@
         for (let i = 0; i < n; i++) {
           const angle = (i / n) * Math.PI * 2;
           const flicker = heartStill ? 1 : 0.82 + 0.3 * Math.sin(nowMs / 340 + i * 1.7) * breath + 0.18 * breath;
-          dummy.position.set(Math.sin(angle) * 0.024, PLATE_Y + 0.016, -Math.cos(angle) * 0.024);
+          dummy.position.set(Math.sin(angle) * 0.0965, PLATE_Y + 0.044, -Math.cos(angle) * 0.0965);
           dummy.scale.set(1, Math.max(0.4, flicker), 1);
           dummy.rotation.set(0, 0, 0);
           dummy.updateMatrix();

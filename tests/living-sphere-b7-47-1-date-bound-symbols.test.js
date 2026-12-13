@@ -35,10 +35,12 @@ test('B7.47.1 keeps schedule metadata on canonical day labels without a duplicat
   assert.match(renderer, /symbol: plannerSummary\.primarySymbol \|\| null/);
 });
 
-test('B7.47.1 contract remains cache-busted in the B7.52 full-sphere / ambient-Moons split', () => {
+test('B7.47.1 contract remains cache-busted on the full Sphere; Moons is no longer a Sphere surface (Dec 6, 2026 redo)', () => {
   assert.match(sphere, /living-time-sphere\.css\?v=20260819-b752/);
   assert.match(sphere, /living-time-sphere-label-manager\.js\?v=20260819-b750/);
   assert.match(sphere, /living-time-sphere-renderer-3d\.js\?v=20260819-b7523/);
-  assert.match(moons, /living-time-sphere\.css\?v=20260819-b752/);
+  /* The redo retired the ambient Moons surface whole: the page
+     carries no Sphere CSS and no Sphere stack of any kind. */
+  assert.doesNotMatch(moons, /living-time-sphere\.css/);
   assert.doesNotMatch(moons, /living-time-sphere-renderer-3d\.js/);
 });

@@ -75,7 +75,17 @@
     art.classList.remove("has-3d");
     art.innerHTML = Core.renderSVG(homeArt.companion, {
       stage: homeArt.stage.index, revealed: homeArt.revealed,
-      wrap: Core.wrapFor(homeArt.record)
+      wrap: Core.wrapFor(homeArt.record),
+      /* The widened birth profile on the main figure (Dec 7,
+       * 2026, the Oracle standard), when the birth module
+       * stands on the page; without it, no profile is handed
+       * in and the drawing stands exactly as it did before. */
+      birth: (() => {
+        try {
+          return window.SparkBirth && window.SparkBirth.birthFor
+            ? window.SparkBirth.birthFor(homeArt.companion.seed, Core) : null;
+        } catch { return null; }
+      })()
     });
     /* Its 3D body stands here at home, where WebGL is to
      * be had — the same seed, the same stage, turning
@@ -138,13 +148,13 @@
     try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
     if (window.SOFTemporalCursor && typeof window.SOFTemporalCursor.resolvePosition === "function") {
       try {
-        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "midnight" });
+        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "sunset" });
         if (pos) return pos;
       } catch {
         /* fall through */
       }
     }
-    if (window.PatternCalendar) return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
+    if (window.PatternCalendar) return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" });
     return null;
   }
 

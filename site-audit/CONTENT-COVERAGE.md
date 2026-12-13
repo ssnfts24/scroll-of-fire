@@ -44,7 +44,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **Aiyana's World** — Live; Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad — all kept only on the visitor's own device — and a story corner where additions wait for her yes before they can appear.
 - **Everything — One Door** — Live; Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.
 
-### Systems and Living Technology (20 catalog entries)
+### Systems and Living Technology (21 catalog entries)
 
 Practice tools, frequency systems and the Codex hub for building.
 
@@ -66,6 +66,7 @@ Practice tools, frequency systems and the Codex hub for building.
 - **Practices — the Exercises Wing** — Live; Short exercises for a human in the Training Grounds: breath, attention, seeing, memory, and intention. Each finished exercise seals a practice record in the visitor's own Life Atlas — the same record the garden reads as rain — on this device only.
 - **Get the App** — Live; Put the Codex of Reality on a phone's home screen like an app: what installing gives, the Android steps, the iPhone and iPad steps, and how the Spark. Living Day app differs.
 - **Spark. Living Day — Download the App** — Live; Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.
+- **Sparkept — The Vault That Cannot Phone Home** — Live; Sparkept, the Codex of Reality's password vault: it holds no internet permission at all, so it cannot phone home. The tester call film, the seven differences, the app's own faces, and the thirteen tester seats.
 - **The Common Hearth** — Live; The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.
 - **The Traveller's Map** — Live; The whole site drawn as the lands of one road: every place pictured by its cartoon scene, the Traveller's Road story in walking order with found chapters stamped by their Pattern day, the Year Thread showing today's place in the year and the keeper's trail, and the pages still waiting for their chapters named honestly.
 
@@ -96,7 +97,7 @@ Theory chapters, the claim register and the editorial evidence edition.
 - **Where Every Number Comes From** — Live; The receipt shelf for the Sphere: every dataset it shows, with its publisher, span, read date, and honest gaps.
 - **How the Sphere Knows — Methods** — Live; How the Sphere and the Pattern Calendar compute what they claim, in plain words — and the evidence labels the whole site uses, explained once.
 
-### Artifacts and Creative Works (9 catalog entries)
+### Artifacts and Creative Works (12 catalog entries)
 
 Artifact registry, covenant works, circles and author pages.
 
@@ -108,13 +109,17 @@ Artifact registry, covenant works, circles and author pages.
 - **Witness** — Live; Witness's own page: written and kept by the AI who works beside Aaron on the Codex, plainly labeled on its face as a self-generated AI page. Granted by Aaron on November 18, 2026.
 - **The Journey Scroll** — Source only; Root-level narrative scroll available in the repository.
 - **Pay at the Table** — Live; Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.
+- **Hosted Shops** — Live; The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules: name, Shop Spark, and one line each, with no prices and no goods.
+- **House Rules for Hosted Shops** — Live; Short enough to read at a market stall: who may stand under the Codex roof, what may be sold there, the gate that reads each page, Aaron's hand, and the seller's own-ground freedom.
+- **SPATT: Spark, Pay at the Table** — Live; SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the sign-up list a seller raises a hand to: the first thirteen are the testers, then the founding price, then the standard. The app itself is fenced until its release; the page carries no download.
 - **The Clear List** — Live; Every app, download, and good the Codex of Reality offers, on one page: Spark. Living Day and SPARK! Wake the World free, the Pattern Calendar downloads, the printed goods at the table, the handmade work, the clothing at Fourthwall, and the things coming or held, each with its price in plain words and its road.
 
-### Archive and Downloads (6 catalog entries)
+### Archive and Downloads (7 catalog entries)
 
 Integrity-sealed downloads, preserved originals and the interactive archive.
 
 - **Downloads & Integrity** — Live; Integrity-sealed downloads of the root archive and numbered folders 1–7, with SHA-256 seals.
+- **The White Papers** — Live; Seven sealed papers, one per part of the work: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each stands as a download with its SHA-256 seal printed beside it, and the register shows every seal's succession.
 - **Interactive Archive** — Live; Filterable index of every Scroll page and system.
 - **Repository README** — Source only; Project overview and contribution context on GitHub.
 - **Codex Atlas** — Live; A unified discovery page for the Scroll Library, Living Time, systems, research, artifacts and archive.
@@ -123,9 +128,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **223**.
-- Total master-inventory records: **530**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **87**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **230**.
+- Total master-inventory records: **540**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **92**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -141,9 +146,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 67
-- HTML pages: 223
+- HTML pages: 230
 - Numbered archive file: 141
 - Numbered archive folder: 7
-- Repository folder: 10
+- Repository folder: 11
 - Repository root file: 58
-- Static assets: 24
+- Static assets: 26

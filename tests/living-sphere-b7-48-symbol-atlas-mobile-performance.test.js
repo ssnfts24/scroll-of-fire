@@ -122,7 +122,9 @@ test('B7.48/B7.52 removes the duplicate pseudo-glyph and keeps current surface c
   assert.match(sphere, /living-time-sphere\.css\?v=20260819-b752/);
   assert.match(sphere, /living-time-sphere-renderer-3d\.js\?v=20260819-b7523/);
   assert.match(sphere, /life-atlas-record-sphere-extension\.js\?v=20260819-b750/);
-  assert.match(moons, /living-time-sphere\.css\?v=20260819-b752/);
+  /* Dec 6, 2026 redo: Moons is no longer a Sphere surface — it
+     carries no Sphere CSS and no Sphere stack of any kind. */
+  assert.doesNotMatch(moons, /living-time-sphere\.css/);
   assert.doesNotMatch(moons, /living-time-sphere-renderer-3d\.js/);
   assert.doesNotMatch(moons, /life-atlas-record-sphere-extension\.js/);
   assert.match(version, /APP_VERSION = "2026\.(?:08\.19\.52|08\.20\.(?:53|54|55|56|57|58))"/);
