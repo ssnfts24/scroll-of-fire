@@ -1638,6 +1638,9 @@ body.gate-dressed :focus-visible{outline:2px solid ${pal.accent};outline-offset:
 .gate-poolrow{display:flex;gap:.5rem}
 .gate-poolrow button{flex:1;background:rgba(23,20,16,.8);color:#f5efe2;border:1px solid ${pal.line};border-radius:10px;padding:.55rem .8rem;font:inherit;cursor:pointer}
 .gate-poolrow button.gold{background:${pal.accent};color:${pal.accentInk};border-color:${pal.accent}}
+.gate-poolwalkrow{display:flex;margin-top:.5rem}
+.gate-poolwalkrow button{flex:1;background:rgba(23,20,16,.8);color:#f5efe2;border:1px solid ${pal.line};border-radius:10px;padding:.55rem .8rem;font:inherit;cursor:pointer}
+#gatePool [hidden]{display:none!important}
 body.gate-pool-on::after{content:"";position:fixed;inset:0;background:rgba(5,4,3,.58);z-index:29}
 .gate-seller{border-top:1px solid ${pal.line};margin-top:1.25rem;padding-top:.95rem;text-align:center}
 .gate-seller .sname{font-size:1.16rem;color:${pal.accent}}
@@ -1782,14 +1785,14 @@ function gateSeatHtml({ face, name, role, orgLine, chips, tone, fresh }) {
     + '<div class="gate-chips">' + chipHtml + "</div>"
     + '<div class="gate-askrow"><input id="gateAskInput" type="text" placeholder="Ask about this shop" autocomplete="off">'
     + '<button id="gateAskBtn" type="button">Ask</button></div>'
-    + '<div class="gate-walkrow"><button id="gateWalkBtn" type="button">Walk me through it</button></div>'
     + (tone ? '<div class="gate-tonerow"><button id="gateToneBtn" type="button">Hear the page tone</button></div>' : "")
     + "</section>"
     + '<div id="gatePool" role="dialog" aria-label="' + htmlEsc(name) + ' speaks">'
     + '<p class="gate-pname">' + htmlEsc(name) + '</p><p id="gatePoolLine"></p>'
     + '<div class="gate-poolask"><input id="gatePoolInput" type="text" placeholder="Ask about this shop" autocomplete="off">'
     + '<button id="gatePoolAskBtn" type="button">Ask</button></div>'
-    + '<div class="gate-poolrow"><button id="gateNextBtn" type="button" class="gold">Next</button>'
+    + '<div class="gate-poolwalkrow" id="gatePoolWalkRow"><button id="gatePoolWalkBtn" type="button">Walk me through it</button></div>'
+    + '<div class="gate-poolrow" id="gatePoolRow" hidden><button id="gateNextBtn" type="button" class="gold">Next</button>'
     + '<button id="gateRestBtn" type="button">Rest now</button></div></div>';
 }
 
@@ -1804,19 +1807,20 @@ function dressEngineSource(cfg) {
   return [
     "var K=" + JSON.stringify(cfg.K) + ",G=" + JSON.stringify(cfg.G) + ";",
     buyerAnswerSource(),
-    "var orb=document.getElementById('gateOrb'),dock=document.getElementById('gateDock'),pool=document.getElementById('gatePool'),pline=document.getElementById('gatePoolLine');",
+    "var orb=document.getElementById('gateOrb'),dock=document.getElementById('gateDock'),pool=document.getElementById('gatePool'),pline=document.getElementById('gatePoolLine'),prow=document.getElementById('gatePoolRow'),pwrow=document.getElementById('gatePoolWalkRow');",
     "var reduced=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);",
     "var travelling=false,lastTouch=Date.now(),walk=null,wi=-1;",
     "function mark(){lastTouch=Date.now();}",
     "['pointerdown','keydown','input'].forEach(function(ev){document.addEventListener(ev,mark,{passive:true});});",
     "function dockOrb(){if(!orb||!dock)return;orb.style.transition='none';orb.style.position='absolute';orb.style.left=dock.offsetLeft+'px';orb.style.top=dock.offsetTop+'px';orb.style.transform='';orb.style.opacity='';orb.classList.remove('travelling');void orb.offsetWidth;orb.style.transition='';}",
     "function undock(){if(!orb||travelling)return;var r=orb.getBoundingClientRect();orb.style.transition='none';orb.style.position='fixed';orb.style.left=r.left+'px';orb.style.top=r.top+'px';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;}",
-    "function goHome(){if(!orb||!travelling)return;var d=dock.getBoundingClientRect();orb.style.left=d.left+'px';orb.style.top=d.top+'px';setTimeout(function(){travelling=false;dockOrb();},reduced?0:740);}",
-    "function travelTo(el){if(!el||reduced)return;undock();var r=el.getBoundingClientRect();var x=Math.max(6,Math.min(innerWidth-82,r.left+8));var y=Math.max(40,r.top-54);orb.style.left=x+'px';orb.style.top=y+'px';setTimeout(poolNear,90);}",
+    "function goHome(scrolled){if(!orb||!travelling)return;var d=dock.getBoundingClientRect();if(!scrolled&&(d.bottom<0||d.top>innerHeight)){dock.scrollIntoView({block:'center',behavior:reduced?'auto':'smooth'});setTimeout(function(){goHome(true);},reduced?0:430);return;}orb.style.left=Math.max(6,Math.min(innerWidth-82,d.left))+'px';orb.style.top=Math.max(40,Math.min(innerHeight-96,d.top))+'px';setTimeout(function(){travelling=false;dockOrb();},reduced?0:740);}",
+    "function travelTo(el,scrolled){if(!el||reduced)return;var r0=el.getBoundingClientRect();if(!scrolled&&(r0.bottom<0||r0.top>innerHeight)){el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(el,true);},430);return;}undock();var r=el.getBoundingClientRect();var x=Math.max(6,Math.min(innerWidth-82,r.left+8));var y=Math.max(40,Math.min(innerHeight-96,r.top-54));orb.style.left=x+'px';orb.style.top=y+'px';setTimeout(poolNear,90);}",
     "function poolNear(){if(!pool||!orb)return;var r=orb.getBoundingClientRect();var pw=Math.min(320,innerWidth-24);var x=r.left>innerWidth/2?r.left-pw-4:r.right+8;x=Math.max(8,Math.min(innerWidth-pw-8,x));var y=Math.max(34,Math.min(innerHeight-300,r.top-12));pool.style.left=x+'px';pool.style.top=y+'px';}",
     "function say(t){if(pline)pline.textContent=t;}",
-    "function openPool(){if(!pool)return;roamStop();pool.classList.add('on');document.body.classList.add('gate-pool-on');poolNear();}",
-    "function closePool(){if(pool)pool.classList.remove('on');document.body.classList.remove('gate-pool-on');walk=null;wi=-1;goHome();}",
+    "function walkUi(){var on=!!walk;if(prow)prow.hidden=!on;if(pwrow)pwrow.hidden=on;}",
+    "function openPool(){if(!pool)return;roamStop();pool.classList.add('on');document.body.classList.add('gate-pool-on');walkUi();poolNear();}",
+    "function closePool(){if(pool)pool.classList.remove('on');document.body.classList.remove('gate-pool-on');walk=null;wi=-1;walkUi();goHome();}",
     "function goodOf(q){var ql=' '+String(q||'').toLowerCase()+' ',g=null;(K.goods||[]).forEach(function(x){if(x.name&&ql.indexOf(x.name.toLowerCase())>=0&&(!g||x.name.length>g.name.length))g=x;});return g;}",
     "function cardOf(name){var cards=document.querySelectorAll('.wcard');for(var i=0;i<cards.length;i++){if(cards[i].textContent&&cards[i].textContent.indexOf(name)>=0)return cards[i];}return cards.length?cards[0]:null;}",
     "function ask(q){q=String(q||'').trim();if(!q)return;mark();var a=gateAnswer(q,K);var g=goodOf(q);openPool();if(g&&!reduced){var c=cardOf(g.name);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);say(a);poolNear();},430);return;}}say(a);poolNear();}",
@@ -1831,18 +1835,19 @@ function dressEngineSource(cfg) {
     "document.querySelectorAll('[data-gate-ask]').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-gate-ask'));});});",
     "function goodLine(g){return g.name+(g.price?', '+g.price:'')+'.'+(g.line?' '+g.line:'')+(g.handover?' Handed over: '+g.handover+'.':'');}",
     "function buildWalk(){var stops=[{el:document.getElementById('gateSeat'),line:G.greet}];var fresh=[],rest=[];(K.goods||[]).forEach(function(g){(g.fresh?fresh:rest).push(g);});fresh.concat(rest).forEach(function(g){stops.push({el:cardOf(g.name),line:(g.fresh?'New at the table: ':'')+goodLine(g)});});var s=document.querySelector('.gate-seller');if(s)stops.push({el:s,line:'Every good says how it reaches you, on its card. That is the whole walk. Ask me anything, or tap a good and begin.'});return stops;}",
-    "function wNext(){if(!walk)return;wi++;if(wi>=walk.length){say('That is the whole walk. I am here whenever you tap me.');walk=null;wi=-1;setTimeout(goHome,900);return;}var st=walk[wi];if(st.el)st.el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){if(st.el)travelTo(st.el);say(st.line);poolNear();},reduced?0:430);}",
-    "var wbtn=document.getElementById('gateWalkBtn');if(wbtn)wbtn.addEventListener('click',function(){mark();openPool();walk=buildWalk();wi=-1;wNext();});",
+    "function wNext(){if(!walk)return;wi++;if(wi>=walk.length){say('That is the whole walk. I am here whenever you tap me.');walk=null;wi=-1;walkUi();setTimeout(goHome,900);return;}var st=walk[wi];if(st.el)st.el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){if(st.el)travelTo(st.el);say(st.line);poolNear();},reduced?0:430);}",
+    "var wbtn=document.getElementById('gatePoolWalkBtn');if(wbtn)wbtn.addEventListener('click',function(){mark();openPool();walk=buildWalk();wi=-1;walkUi();wNext();});",
     "var nbtn=document.getElementById('gateNextBtn');if(nbtn)nbtn.addEventListener('click',function(){if(walk)wNext();});",
     "var rbtn=document.getElementById('gateRestBtn');if(rbtn)rbtn.addEventListener('click',closePool);",
     "if(orb){orb.addEventListener('click',function(){if(pool&&pool.classList.contains('on'))closePool();else{openPool();say(G.greet);}});orb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();orb.click();}});}",
     "window.addEventListener('resize',function(){if(!travelling)dockOrb();});",
     "function openAct(){if(!orb)return;dockOrb();if(reduced)return;",
-    "if(G.opening==='heralds-arrival'){orb.style.transition='none';orb.style.position='fixed';orb.style.left=Math.max(8,(innerWidth-76)/2)+'px';orb.style.top='64px';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.greet);},800);},300);return;}",
-    "if(G.opening==='the-turning'){var s=document.getElementById('gateSeat');if(s)travelTo(s);setTimeout(function(){goHome();setTimeout(function(){openPool();say(G.season||G.greet);},820);},1600);return;}",
-    "if(G.opening==='the-market-opens'){orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},1750);return;}",
-    "orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},720);}",
-    "if(document.readyState==='complete')openAct();else window.addEventListener('load',openAct);",
+    "if(G.opening==='heralds-arrival'){orb.style.transition='none';orb.style.position='fixed';orb.style.left=Math.max(8,(innerWidth-76)/2)+'px';orb.style.top='64px';orb.classList.add('travelling');void orb.offsetWidth;orb.style.transition='';travelling=true;setTimeout(function(){goHome();},300);return;}",
+    "if(G.opening==='the-turning'){var s=document.getElementById('gateSeat');if(s)travelTo(s);setTimeout(function(){goHome();},1600);return;}",
+    "if(G.opening==='the-market-opens'){orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';return;}",
+    "orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';}",
+    "if(orb)dockOrb();",
+    "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',openAct);else openAct();",
     "if(G.leisure&&!reduced){setInterval(function(){if(document.visibilityState!=='visible')return;if(pool&&pool.classList.contains('on'))return;if(Date.now()-lastTouch<12000)return;var cards=document.querySelectorAll('.wcard');if(!cards.length)return;var c=cards[Math.floor(Math.random()*cards.length)];c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);},430);setTimeout(goHome,3600);},16000);}",
     /* The seat's standing life (Dec 12, 2026, Aaron's word:
        the shop's Spark looks and acts like the site's own —
@@ -1998,18 +2003,27 @@ export function dressShopPage(html, rec, slug, opts) {
     if (cr.value || cr.kind === "none") chips.push(["How do I contact the seller?", "Contact"]);
     seatHtml = gateSeatHtml({ face, name: seatName, role, orgLine, chips, tone: toneStands, fresh: !k.assistant });
   }
-  /* place the seat: at the old seat's place, or above
-     the goods where the seller's order says head; a floor
-     seat stands at the foot of the table */
+  /* place the seat: on a dressed serve the living seat
+     stands before the goods stage, after the greeting
+     and the header, whatever place the stored page kept
+     for it (Dec 13, 2026: a seat left at the foot of the
+     table — seatPlace "table" — stands far below a
+     phone's first screen, and its Spark with it, which
+     read on Aaron's phone as no Spark at all). Only a
+     page with no goods stage keeps the seat where the
+     stored page put it, or at the foot of the table. */
   if (page.includes("\u0001GATESEAT\u0001")) {
-    if (seatStands && k.seatPlace === "head" && /<div id="stage">/.test(page)) {
+    if (seatStands && /<div id="(?:stage|grid)">/.test(page)) {
       page = page.replace("\u0001GATESEAT\u0001", "");
-      page = page.replace(/<div id="stage">/, seatHtml + '<div id="stage">');
+      page = page.replace(/<div id="(?:stage|grid)">/, (m) => seatHtml + m);
     } else {
       page = page.replace("\u0001GATESEAT\u0001", seatHtml);
     }
   } else if (seatStands) {
-    if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, seatHtml + "</main>");
+    if (/<div id="(?:stage|grid)">/.test(page)) {
+      page = page.replace(/<div id="(?:stage|grid)">/, (m) => seatHtml + m);
+    }
+    else if (/<\/main>/i.test(page)) page = page.replace(/<\/main>/i, seatHtml + "</main>");
     else if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, seatHtml + "</body>");
     else page = page + seatHtml;
   }

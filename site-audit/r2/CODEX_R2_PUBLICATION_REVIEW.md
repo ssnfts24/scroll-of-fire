@@ -106,6 +106,8 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/assets/js/astronomy/sky-engine.js` | — | 4 |
 | `docs/assets/js/spark-shared-mind.js` | — | 1 |
 | `docs/assets/search/pages.json` | codexofrealityshop@gmail.com, codexofrealitysupport@gmail.com | 1 |
+| `docs/assets/search/pages.json` | codexofrealityshop@gmail.com, codexofrealitysupport@gmail.com | 1 |
+| `docs/assets/search/pages.json` | codexofrealityshop@gmail.com, codexofrealitysupport@gmail.com | 1 |
 | `docs/everything.html` | codexofrealityshop@gmail.com | — |
 | `docs/how-buying-works.html` | codexofrealityshop@gmail.com | — |
 | `docs/index.html` | codexofrealityshop@gmail.com | — |
