@@ -1311,6 +1311,24 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "hearthmind-engine",
+      "title": "The Hearthmind Engine Experiment",
+      "description": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole packed library at once: the experiment of the Shorthand Office and the Hearthside School, told plainly, with the class live on the page and the sealed public record hashed on GitHub.",
+      "area": "systems",
+      "category": "Systems",
+      "resourceType": "page",
+      "status": "live",
+      "path": "hearthmind-engine.html",
+      "url": "https://codexofreality.org/hearthmind-engine.html",
+      "related": [
+        "sparkept",
+        "companions",
+        "get-the-app"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "pay-in-person",
       "title": "Pay at the Table",
       "description": "Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.",
