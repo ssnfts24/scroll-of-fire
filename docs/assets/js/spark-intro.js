@@ -164,12 +164,12 @@
     try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
     if (window.SOFTemporalCursor && typeof window.SOFTemporalCursor.resolvePosition === "function") {
       try {
-        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "midnight" });
+        const pos = window.SOFTemporalCursor.resolvePosition(new Date(), { timeZone, boundaryMode: "sunset" });
         if (pos) return pos;
       } catch { /* fall through */ }
     }
     if (window.PatternCalendar) {
-      try { return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" }); } catch { return null; }
+      try { return window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" }); } catch { return null; }
     }
     return null;
   }
@@ -1270,8 +1270,8 @@
       build(ctx) {
         const t = ctx.today;
         const line = t && t.moon != null
-          ? `Today stands in Moon ${t.moon} · Day ${t.day} — Pattern Day ${t.dayOfPatternYear}, read at local midnight.`
-          : `I read today at local midnight, the same here as everywhere in the house.`;
+          ? `Today stands in Moon ${t.moon} · Day ${t.day} — Pattern Day ${t.dayOfPatternYear}, read at local sunset.`
+          : `I read today at local sunset, the same here as everywhere in the house.`;
         return {
           anim: "point", speak: true, segmentId: "today", visual: "day", today: ctx.today,
           text: `${line} And you can always come back to it: the guide bar's Today brings the Sphere home to this day. I will press it now, the way you would.`,
@@ -1953,6 +1953,17 @@
       wayfindingLoad = (async () => {
         try {
           if (!window.SparkKnowledge) await loadScript(scriptBase() + "spark-knowledge.js?v=20261130-1");
+          if (!window.SparkShelves) {
+            /* The carried shelves ride beside the knowledge;
+             * they enrich the answering and rest quietly if
+             * absent — the wayfinding stands either way. */
+            try { await loadScript(scriptBase() + "spark-shelves.js?v=20261208-1"); } catch { /* the shelves rest */ }
+          }
+          if (window.SparkKnowledge && window.SparkShelves && !window.SparkKnowledge.shelves) {
+            window.SparkKnowledge = Object.assign({}, window.SparkKnowledge, {
+              shelves: window.SparkShelves.entries || []
+            });
+          }
           if (!window.SparkWayfinding) await loadScript(scriptBase() + "spark-wayfinding.js?v=20261130-2");
           return !!(window.SparkWayfinding && window.SparkKnowledge);
         } catch {
@@ -2082,11 +2093,11 @@
   /* The starter crew, grown the stall's own way (the same
    * fixed sample seeds sphere-hearth-centre.js grows its
    * cast from — one per kind, in memory only, never the
-   * keeper's Spark): Kalo, Nan, Seor, Siram, Galiri, Raan. */
+   * keeper's Spark): Kalo, Nan, Seor, Galiri, Raan — five since Dec 7, 2026 (Siram off the cast, kind indices unmoved). */
   function sampleCrewNames() {
     const names = [];
     try {
-      for (let k = 0; k < 6; k++) {
+      for (const k of [0, 1, 2, 4, 5]) {
         const seed = Core.makeSeed({ moon: 1, patternDay: 1, kindIndex: k, nonce: "sample" + k });
         const cast = Core.generate(seed);
         if (cast && cast.name) names.push(cast.name);

@@ -313,6 +313,31 @@
     return lines;
   }
 
+  /* ── The Grand 13 (Build 5, Dec 8, 2026): the birth year's
+     Elder Turn and year-within-turn, the keeper's current
+     Elder Turn position, and, only where a birth time was
+     given, the Day Turn hour of birth with its ruled name.
+     Every value arrives counted by the engine from the one
+     PatternCalendar reckoning; this layer only speaks them. */
+  function layerGrand13(p) {
+    var g = p.grand13 || null;
+    if (!g || !g.birth || !g.current) return null;
+    var lines = [];
+    if (g.birth.standsOutsideCount) {
+      lines.push("Your birth day stands outside the counted year, so no Elder Turn claims it: the Day Out of Time and the Deep Time Day stand outside every turn's count, as they always have.");
+    } else {
+      lines.push("Your birth year, Pattern Year " + g.birth.patternYear + ", stands in " + g.birth.bandLabel + ": year " + g.birth.yearWithinTurn + " of its Elder Turn.");
+    }
+    lines.push("Today stands in Pattern Year " + g.current.patternYear + ", " + g.current.bandLabel + ": year " + g.current.yearWithinTurn + " of its Elder Turn.");
+    if (g.personal) {
+      lines.push("Counted from your own birth year, you stand in your personal Elder Turn " + g.personal.personalTurn + ", year " + g.personal.yearWithinTurn + " of it. That is a reading over the same count, never a second count.");
+    }
+    if (g.birthDayTurn) {
+      lines.push("You were born in Day Turn hour " + g.birthDayTurn.hour + " of 13, the " + g.birthDayTurn.hourName + " hour.");
+    }
+    return lines;
+  }
+
   /* ── B3: the five factors ────────────────────────────── */
   function seatEnergy(p, rel) {
     var tone = p.tone || {};
@@ -717,6 +742,7 @@
     add("day", "First, the day itself", layerDay(p));
     add("moon", "Your Moon", layerMoon(p, opts.sky || null));
     add("count", "The count of your days", layerCount(p));
+    add("grand13", "The Grand 13", layerGrand13(p));
     add("energy", "Energy", seatEnergy(p, rel));
     add("information", "Information", seatInformation(p));
     add("intention", "Intention", seatIntention(p));

@@ -99,7 +99,10 @@ test('B7.49/B7.52 planner startup authorities remain cache-busted without forcin
   ]) {
     const rx = new RegExp(asset.replaceAll('.', '\\.') + '\\?v=20260819-b7(?:49|50|51|52)');
     assert.match(sphere, rx, `sphere ${asset}`);
-    assert.match(moons, rx, `moons ${asset}`);
+    /* Dec 6, 2026 redo: Moons loads no Life Atlas stack — the page
+       keeps no record of its own; the planner authorities live on
+       the Sphere page alone. */
+    assert.doesNotMatch(moons, new RegExp(asset.replaceAll('.', '\\.')), `moons ${asset}`);
   }
   assert.match(sphere, /life-atlas-record-sphere-extension\.js\?v=20260819-b7(?:49|50|51|52)/);
   assert.doesNotMatch(moons, /life-atlas-record-sphere-extension\.js/);

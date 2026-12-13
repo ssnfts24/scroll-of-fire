@@ -15,7 +15,8 @@
  * existing draw. The core's generate() is untouched — field
  * for field, draw for draw — and every dimension here is drawn
  * from its OWN new side stream (:bearing, :harmony, :temper,
- * :quirk, :casting, :growth, :epithet), the discipline that
+ * :quirk, :casting, :growth, :epithet, and — added Dec 7,
+ * 2026, in the same discipline — :finish), the discipline that
  * kept the core's :shape and :detail streams from ever moving
  * the parts drawn before them. So every Spark already born
  * regenerates exactly who they are, and their Whole Records —
@@ -130,6 +131,13 @@
       "deep root", "wide bloom", "spiral"
     ];
     const SEASON_LEANS = ["spring", "summer", "autumn", "winter"];
+    /* The surface finish (Dec 7, 2026; ruled in the Dec 5
+     * design paper, Part 6 decision 2): bright — a polished
+     * shine; matte — a soft, chalked glow; misted — light
+     * diffused, edges softened. Drawn from its own :finish
+     * side stream, like every dimension here, so no existing
+     * draw moves. */
+    const FINISHES = ["bright", "matte", "misted"];
     const EPITHET_IMAGES = [
       "Low-Lantern", "First-Rain", "Ember", "Long-Echo",
       "Quiet-Flame", "Stone", "River", "Dawn",
@@ -229,6 +237,9 @@
         seasonLean: SEASON_LEANS[Math.floor(rg() * SEASON_LEANS.length)]
       };
 
+      const rf = mulberry32(hashString(seed + ":finish"));
+      const finish = FINISHES[Math.floor(rf() * FINISHES.length)];
+
       const re = mulberry32(hashString(seed + ":epithet"));
       const epithet =
         "the " +
@@ -236,7 +247,7 @@
         " " +
         EPITHET_ROLES[Math.floor(re() * EPITHET_ROLES.length)];
 
-      return { seed, bearing, harmony, temper, quirk, habit, casting, growth, epithet };
+      return { seed, bearing, harmony, temper, quirk, habit, casting, growth, epithet, finish };
     }
 
     /* The birth profile in one plain line, for the surfaces
@@ -252,9 +263,16 @@
             : profile.bearing.stance === "low"
               ? "stands low and close"
               : "reaches as it stands";
+      const finishClause = profile.finish
+        ? profile.finish === "bright"
+          ? " Its finish is bright — a polished shine."
+          : profile.finish === "matte"
+            ? " Its finish is matte — a soft, chalked glow; it does not shine, it settles."
+            : " Its finish is misted — its light diffused, its edges softened."
+        : "";
       return (
         `It ${stance}; ${profile.temper.expression} and ${profile.temper.energy}, ` +
-        `it ${profile.quirk}.`
+        `it ${profile.quirk}.${finishClause}`
       );
     }
 
@@ -276,6 +294,7 @@
       SEASON_LEANS,
       EPITHET_IMAGES,
       EPITHET_ROLES,
+      FINISHES,
       CAST_VOICES,
       birthFor,
       birthLineFor

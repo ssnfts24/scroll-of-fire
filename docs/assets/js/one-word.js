@@ -265,7 +265,7 @@
       const timeZone = (() => {
         try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { return "UTC"; }
       })();
-      const summary = calendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" });
+      const summary = calendar.fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" });
       const data = root.PatternCalendarData;
       const moonName = summary.moonName ||
         (data && Array.isArray(data.moons) && summary.moon ? data.moons[summary.moon - 1].name : null);

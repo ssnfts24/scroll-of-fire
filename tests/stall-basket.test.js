@@ -18,15 +18,19 @@
  * a vm over a small fake DOM and map storage: the buy
  * states stand on the cards (Add / In your basket /
  * Yours / Earned, never sold); the basket totals
- * across several goods in both currencies; the basket
- * persists on the device; an Ember shortfall refuses
- * the tap plainly and nothing moves; Ember goods
- * settle from the ledger at the tap with no Stripe;
- * a mixed basket settles its Embers and sends only
- * the dollar goods to one checkout; fulfilment writes
- * EVERY good of a placed order into the record's
- * shelf, and a good whose write fails is named and
- * stays in the basket.
+ * across several goods in dollars (the Ember remodel,
+ * Dec 8, 2026: the basket's Ember currency retired
+ * whole — Ember is a discount, never a price); the
+ * basket persists on the device, and a basket stored
+ * with Ember entries loses them on read; a signed-in
+ * keeper with a purse sends an Ember claim with the
+ * checkout and the discount settles on the server —
+ * the page itself spends nothing; a claim the road
+ * cannot settle is answered plainly and the keeper is
+ * never sent to a full-price checkout in silence;
+ * fulfilment writes EVERY good of a placed order into
+ * the record's shelf, and a good whose write fails is
+ * named and stays in the basket.
  *
  * Update Gate: the shelf entries the stall writes
  * assemble into the keeper's Whole Record with origin
@@ -351,7 +355,9 @@ async function runStall(opts) {
     const body = options && options.body ? JSON.parse(options.body) : null;
     if (body && body.action === "checkout") {
       calls.checkout.push(body);
-      return { ok: true, json: async () => (opts.checkoutReply ||
+      const reply = typeof opts.checkoutReply === "function"
+        ? opts.checkoutReply(body) : opts.checkoutReply;
+      return { ok: true, json: async () => (reply ||
         { ok: true, url: "https://checkout.stripe.com/c/cs_test_page" }) };
     }
     if (body && body.action === "fulfilment") {
@@ -424,8 +430,8 @@ test("page: every card stands in its buy state", async () => {
   ]));
   const { buyRow, words } = await runStall({ local });
   assert.match(words(buyRow(pocket.id)), /Add to basket — \$2/);
-  assert.match(words(buyRow(pocket.id)), /Add to basket — 18 Embers/,
-    "a good priced in Embers offers the Ember add too");
+  assert.ok(!/Embers/.test(words(buyRow(pocket.id))),
+    "no card offers a good for Embers — Ember is a discount, never a price");
   assert.match(words(buyRow(keeperBand.id)), /Add to basket — \$7/);
   assert.match(buyRow(heirloom.id).innerHTML, /Yours — written in your Spark's record/);
   assert.ok(!/data-add/.test(buyRow(heirloom.id).innerHTML),
@@ -447,23 +453,25 @@ test("page: the detail view carries the same states and the plain buying words",
     "the broken line stands nowhere");
 });
 
-test("page: basket totals across several goods, in both currencies", async () => {
+test("page: basket totals across several goods, in dollars only", async () => {
   const { bar, click, buyRow, words, local } = await runStall({});
-  click({ "data-add": pocket.id, "data-cur": "embers" });
+  click({ "data-add": pocket.id, "data-cur": "usd" });
   click({ "data-add": keeperBand.id, "data-cur": "usd" });
   click({ "data-add": heirloom.id, "data-cur": "usd" });
   assert.deepEqual(readJson(local, BASKET_KEY), [
-    { id: pocket.id, currency: "embers" },
+    { id: pocket.id, currency: "usd" },
     { id: keeperBand.id, currency: "usd" },
     { id: heirloom.id, currency: "usd" },
   ]);
-  assert.match(bar.innerHTML, /Basket<\/strong> — 3 goods · \$26 · 18 Embers/);
-  assert.match(bar.innerHTML, /Buy the basket — \$26 · 18 Embers/,
-    "the one buy button names both tallies");
+  assert.match(bar.innerHTML, /Basket<\/strong> — 3 goods · \$28/);
+  assert.match(bar.innerHTML, /Buy the basket — \$28/,
+    "the one buy button names the dollar total");
+  assert.ok(!/Embers/.test(bar.innerHTML),
+    "no Ember tally stands in the basket — the discount is not a currency");
   assert.match(buyRow(keeperBand.id).innerHTML, /In your basket — \$7/);
   /* remove one, and the totals answer */
   click({ "data-remove": keeperBand.id });
-  assert.match(bar.innerHTML, /2 goods · \$19 · 18 Embers/);
+  assert.match(bar.innerHTML, /2 goods · \$21/);
   assert.match(words(buyRow(keeperBand.id)), /Add to basket — \$7/);
 });
 
@@ -476,58 +484,94 @@ test("page: the basket persists on the device across a reopening", async () => {
   assert.match(second.buyRow(keeperBand.id).innerHTML, /In your basket — \$7/);
 });
 
-test("page: an Ember shortfall refuses the tap plainly and nothing moves", async () => {
-  const { bar, click, calls, local } = await runStall({});
-  click({ "data-add": pocket.id, "data-cur": "embers" });
-  click({ "data-buy-basket": "" });
-  assert.match(bar.innerHTML, /cannot be bought yet/);
-  assert.match(bar.innerHTML, /need 18 Embers, and your record holds 0/);
-  assert.equal(calls.checkout.length, 0, "no Stripe session was opened");
-  assert.equal(local.getItem(SHELF_KEY), null, "nothing was written as owned");
-  assert.deepEqual(readJson(local, BASKET_KEY),
-    [{ id: pocket.id, currency: "embers" }],
-    "the good stays in the basket");
+test("page: a basket stored in the retired Ember currency loses those entries on read", async () => {
+  /* The migration the remodel rules: nothing was ever
+   * charged for an Ember entry, and converting one to
+   * dollars silently would charge what the keeper
+   * never agreed to — so the Ember entries drop and
+   * the dollar entries stand. */
+  const local = makeStorage();
+  local.setItem(BASKET_KEY, JSON.stringify([
+    { id: pocket.id, currency: "embers" },
+    { id: keeperBand.id, currency: "usd" },
+  ]));
+  const { bar, buyRow, words } = await runStall({ local });
+  assert.match(bar.innerHTML, /Basket<\/strong> — 1 good · \$7/,
+    "only the dollar good stands in the basket");
+  assert.match(buyRow(keeperBand.id).innerHTML, /In your basket — \$7/);
+  assert.match(words(buyRow(pocket.id)), /Add to basket — \$2/,
+    "the Ember-entered good is offered fresh, in dollars");
 });
 
-test("page: Ember goods settle from the ledger at the tap — no Stripe", async () => {
+test("page: a signed-in keeper with a purse sends an Ember claim with the checkout", async () => {
   const local = makeStorage();
   local.setItem(EMBERS_KEY, JSON.stringify({ balance: 100 }));
-  const { bar, click, calls } = await runStall({ local });
-  click({ "data-add": pocket.id, "data-cur": "embers" });
-  click({ "data-add": keeperBand.id, "data-cur": "embers" });
+  const { click, calls } = await runStall({
+    local, accountSession: "body.sig-session",
+  });
+  click({ "data-add": pocket.id, "data-cur": "usd" });
+  click({ "data-add": keeperBand.id, "data-cur": "usd" });
   click({ "data-buy-basket": "" });
-  assert.equal(calls.checkout.length, 0);
-  assert.deepEqual(calls.assigned, []);
-  const shelf = readJson(local, SHELF_KEY);
-  assert.deepEqual(shelf.map((e) => [e.itemId, e.obtained, e.paidWith]), [
-    [pocket.id, "purchased", "Embers"],
-    [keeperBand.id, "purchased", "Embers"],
-  ]);
-  assert.equal(readJson(local, EMBERS_KEY).balance, 19,
-    "the ledger is debited by the tally, 18 + 63 (Aaron's ruled Ember prices, Dec 1, 2026)");
-  assert.deepEqual(readJson(local, BASKET_KEY), []);
-  assert.match(bar.innerHTML, /Paid in Embers — thank you/);
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls.checkout.length, 1, "one checkout for the whole basket");
+  assert.deepEqual(calls.checkout[0].items, [pocket.id, keeperBand.id]);
+  assert.match(calls.checkout[0].emberTag, /^[a-z0-9]{4,12}$/,
+    "the claim tag rides the ask — the discount settles on the server");
+  assert.equal(typeof calls.checkout[0].day, "number");
+  assert.deepEqual(calls.assigned, ["https://checkout.stripe.com/c/cs_test_page"]);
+  assert.equal(local.getItem(SHELF_KEY), null,
+    "nothing is written as owned at the tap — fulfilment writes it");
+  assert.equal(readJson(local, EMBERS_KEY).balance, 100,
+    "the page itself spends nothing — the mirror stands untouched");
+  const claim = readJson(local, "sof.spark.basket.ember-claim.v1");
+  assert.equal(claim.tag, calls.checkout[0].emberTag,
+    "the claim is kept on the device, bound to this basket");
 });
 
-test("page: a mixed basket settles its Embers and sends only the dollar goods to checkout", async () => {
+test("page: a claim the road cannot settle is answered plainly — never a silent full-price checkout", async () => {
   const local = makeStorage();
-  local.setItem(EMBERS_KEY, JSON.stringify({ balance: 50 }));
+  local.setItem(EMBERS_KEY, JSON.stringify({ balance: 100 }));
+  const { bar, click, calls } = await runStall({
+    local, accountSession: "body.sig-session",
+    checkoutReply: (body) => body.emberTag
+      ? { ok: true, url: "https://checkout.stripe.com/c/cs_test_page",
+          ember: { applied: false, reason: "no-record" } }
+      : { ok: true, url: "https://checkout.stripe.com/c/cs_test_page" },
+  });
+  click({ "data-add": pocket.id, "data-cur": "usd" });
+  click({ "data-buy-basket": "" });
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+  assert.deepEqual(calls.assigned, [],
+    "the keeper is NOT sent to the full-price session in silence");
+  assert.match(bar.innerHTML, /Your Embers did not come off this time/);
+  assert.match(bar.innerHTML, /no Spark record yet/);
+  assert.match(bar.innerHTML, /Nothing was spent and nothing was charged/);
+  /* the keeper's own choice: the next tap goes at full price */
+  click({ "data-buy-basket": "" });
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls.checkout.length, 2);
+  assert.equal(calls.checkout[1].emberTag, undefined,
+    "the second tap carries no claim");
+  assert.deepEqual(calls.assigned, ["https://checkout.stripe.com/c/cs_test_page"]);
+});
+
+test("page: a guest checkout carries no Ember claim", async () => {
+  const local = makeStorage();
+  local.setItem(EMBERS_KEY, JSON.stringify({ balance: 100 }));
   const { click, calls } = await runStall({ local });
-  click({ "data-add": pocket.id, "data-cur": "embers" });
+  click({ "data-add": pocket.id, "data-cur": "usd" });
   click({ "data-add": heirloom.id, "data-cur": "usd" });
   click({ "data-buy-basket": "" });
   for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
-  const shelf = readJson(local, SHELF_KEY);
-  assert.deepEqual(shelf.map((e) => e.itemId), [pocket.id],
-    "the Ember good is written at the tap");
-  assert.equal(readJson(local, EMBERS_KEY).balance, 32);
-  assert.equal(calls.checkout.length, 1, "one checkout for the dollar side");
-  assert.deepEqual(calls.checkout[0].items, [heirloom.id],
-    "the session carries the dollar goods only");
+  assert.equal(calls.checkout.length, 1, "one checkout carries every good");
+  assert.deepEqual(calls.checkout[0].items, [pocket.id, heirloom.id]);
+  assert.equal(calls.checkout[0].emberTag, undefined,
+    "no session stands to settle a claim, so none rides");
   assert.deepEqual(calls.assigned, ["https://checkout.stripe.com/c/cs_test_page"]);
-  assert.deepEqual(readJson(local, BASKET_KEY),
-    [{ id: heirloom.id, currency: "usd" }],
-    "the dollar good stays in the basket until fulfilment writes it");
+  assert.deepEqual(readJson(local, BASKET_KEY), [
+    { id: pocket.id, currency: "usd" },
+    { id: heirloom.id, currency: "usd" },
+  ], "the goods stay in the basket until fulfilment writes them");
 });
 
 test("page: one checkout carries every dollar good in the basket", async () => {
@@ -673,11 +717,13 @@ test("UPDATE GATE: the stall's writes land in the Whole Record as purchased, and
 
 /* ================== the Ember ledger (Build 1) ==================
  * The purse becomes real (Dec 1, 2026): the balance the stall
- * settles against is computed from the Ember ledger inside
- * the keeper's Whole Record; the sof.spark.embers.v1 key is
- * its mirror. A settlement appends ONE spend event to the
- * record and refreshes the mirror — and the basket's
- * zero-balance words retire the moment a real credit stands. */
+ * reads is computed from the Ember ledger inside the keeper's
+ * Whole Record; the sof.spark.embers.v1 key is its mirror.
+ * Since the remodel (Dec 8, 2026) the page READS that balance
+ * and nothing more: the discount settles against the
+ * account's stored record on the server, so the page appends
+ * no spend event and debits no mirror — and the basket's
+ * purse line stands the moment a real credit stands. */
 
 const LEDGER_SEED = "spark1-8-217-1-iuebk69z";
 
@@ -700,46 +746,50 @@ function ledgerStorage() {
   return local;
 }
 
-test("page: the stall settles a real earned balance end-to-end — spend event in the record, mirror refreshed", async () => {
+test("page: the stall reads a real earned balance and sends its claim — the page itself spends nothing", async () => {
   const local = ledgerStorage();
-  const { bar, click, calls } = await runStall({ local, withLedger: true });
+  const before = local.getItem(Whole.RECORD_KEY);
+  const { bar, click, calls } = await runStall({
+    local, withLedger: true, accountSession: "body.sig-session",
+  });
   /* the mirror did not stand before the stall read: the
    * reconciler computed it from the record's ledger */
   assert.equal(readJson(local, EMBERS_KEY).balance, 30,
     "the mirror is refreshed from the record, not trusted");
-  click({ "data-add": pocket.id, "data-cur": "embers" });
+  click({ "data-add": pocket.id, "data-cur": "usd" });
   click({ "data-basket-toggle": "" });
-  assert.match(bar.innerHTML, /Your record holds 30 Embers/,
-    "a real credit stands — the zero-balance words are gone");
+  assert.match(bar.innerHTML, /Your purse holds 30 Embers/,
+    "a real credit stands — the purse line names where it lands");
   click({ "data-buy-basket": "" });
-  assert.equal(calls.checkout.length, 0, "no Stripe for an Ember settlement");
-  const shelf = readJson(local, SHELF_KEY);
-  assert.deepEqual(shelf.map((e) => [e.itemId, e.obtained, e.paidWith]),
-    [[pocket.id, "purchased", "Embers"]]);
-  const rec = Whole.parse(local.getItem(Whole.RECORD_KEY), Core);
-  assert.equal(rec.sealState, "verified",
-    "the record stands sealed over the spend");
-  const spends = rec.embers.filter((e) => e.startsWith("s"));
-  assert.equal(spends.length, 1, "exactly one spend event was appended");
-  assert.match(spends[0], /^s\d{1,3}-[a-z0-9]{4,12}:18$/,
-    "the spend is the Pocket good's ruled Ember price, 18");
-  assert.equal(Whole.emberBalance(rec.embers), 12);
-  assert.equal(readJson(local, EMBERS_KEY).balance, 12,
-    "the mirror answers the computed balance after settlement");
-  assert.match(bar.innerHTML, /Paid in Embers — thank you/);
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls.checkout.length, 1, "the basket goes to one checkout");
+  assert.match(calls.checkout[0].emberTag, /^[a-z0-9]{4,12}$/,
+    "the claim rides — the server settles the discount");
+  assert.deepEqual(calls.assigned, ["https://checkout.stripe.com/c/cs_test_page"]);
+  assert.equal(local.getItem(Whole.RECORD_KEY), before,
+    "the page appended no spend event — the record stands exactly as it stood");
+  assert.equal(readJson(local, EMBERS_KEY).balance, 30,
+    "the mirror is not debited by the page");
+  assert.equal(local.getItem(SHELF_KEY), null,
+    "no good was written at the tap — fulfilment writes it");
 });
 
-test("page: a damaged record refuses the settlement whole — nothing written, nothing spent", async () => {
+test("page: a damaged record sends no claim — no purse is read from it, and it stands untouched", async () => {
   const local = ledgerStorage();
   const good = local.getItem(Whole.RECORD_KEY);
   local.setItem(Whole.RECORD_KEY, good.replace("w10", "w11"));
-  const { bar, click, calls } = await runStall({ local, withLedger: true });
-  click({ "data-add": pocket.id, "data-cur": "embers" });
+  const { click, calls } = await runStall({
+    local, withLedger: true, accountSession: "body.sig-session",
+  });
+  click({ "data-add": pocket.id, "data-cur": "usd" });
   click({ "data-buy-basket": "" });
-  assert.equal(calls.checkout.length, 0);
+  for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+  assert.equal(calls.checkout.length, 1,
+    "checkout itself proceeds — a damaged record blocks the discount, not the buying");
+  assert.equal(calls.checkout[0].emberTag, undefined,
+    "no claim rides: no purse is read from a damaged record");
   assert.equal(local.getItem(SHELF_KEY), null,
-    "no good was written against a damaged record");
+    "no good was written at the tap");
   assert.equal(local.getItem(Whole.RECORD_KEY), good.replace("w10", "w11"),
     "the damaged copy stands untouched");
-  assert.match(bar.innerHTML, /cannot be bought yet/);
 });

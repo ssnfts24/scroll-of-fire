@@ -82,6 +82,7 @@
   <link rel="stylesheet" href="assets/css/display-sparks.css?v=20261205-1">
   <link rel="stylesheet" href="assets/css/navigation.css">
   <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b752&r=20260820-b758&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified&h=20261129-uncovered&s=20261127-stagefit&eq=20261203-1&dp=20261203-1">
+  <link rel="stylesheet" href="assets/css/sphere-grand13.css?v=20261208-1">
   <link rel="stylesheet" href="assets/css/living-time-sphere-app.css?v=20261118-b761-fixes&pl=20261130-polish">
   <link rel="stylesheet" href="assets/css/sphere-app-mode.css?v=20261123-gated">
   <!-- Sphere page reorganization (Nov 29, 2026): room stylesheets
@@ -310,6 +311,7 @@
   <script defer src="assets/js/calendar/pattern-calendar-format.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-boundary.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar.js"></script>
+  <script defer src="assets/js/calendar/grand13-turns.js?v=20261208-1"></script>
   <script defer src="assets/js/calendar-cor.js"></script>
   <!-- Life Atlas local-first data plane -->
   <script defer src="assets/js/life-atlas/life-atlas-schema.js?v=20260817-1"></script>
@@ -599,10 +601,23 @@
    <script defer src="assets/js/sphere-holo-labels.js?v=20261130-polish"></script>
    <script defer src="assets/js/sphere/living-time-sphere-temporal-legibility.js?v=20260817-1"></script>
   <script defer src="assets/js/sphere/living-time-sphere-temporal-strata.js?v=20261123-details&eq=20261203-1&dt=20261206-1"></script>
-  <script defer src="assets/js/sphere-crossings.js?v=20261130-equinox1"></script>
-  <script defer src="assets/js/sphere-layered-years.js?v=20261130-equinox1&pl=20261130-polish&ph=20261201-pinchhandoff&lp=20261206-1"></script>
+  <!-- The bigger step (Dec 12, 2026, on Aaron's word): the
+       crossings reckoning and the layered years ride the
+       page's late set from here — they are far-view weight,
+       entered when the keeper travels to the years, and
+       nothing at the standing centre reads them (the layered
+       module is the crossings reckoning's only reader, and
+       it travels with it, in the same order). The centre
+       stands dressed first; these two arrive with the late
+       loader, in their original order, crossings before
+       layered as ever. The Equation view does NOT join them:
+       its five solids are part of the centre's standing
+       dress (Aaron, Dec 3, 2026 — the Equation and the
+       Hearth always visible), so it stays at boot below. -->
+  <script data-sphere-late data-src="assets/js/sphere-crossings.js?v=20261130-equinox1"></script>
+  <script data-sphere-late data-src="assets/js/sphere-layered-years.js?v=20261130-equinox1&pl=20261130-polish&ph=20261201-pinchhandoff&lp=20261206-1"></script>
    <script defer src="assets/js/sphere/life-atlas-record-sphere-extension.js?v=20260819-b750&r=20260820-b757&u=20260820-b7582-railalign&s=20260820-b7592b-laneswap&f=20260820-b7592c-face&d=20260821-b7592d7-unified"></script>
-   <script defer src="assets/js/sphere-hearth-centre.js?v=20261203-4&h=20261130-hearth&pl=20261130-polish&iv=20261203-1"></script>
+   <script defer src="assets/js/sphere-hearth-centre.js?v=20261203-4&h=20261130-hearth&pl=20261130-polish&iv=20261203-1&hf=20261212-fire"></script>
   <!-- The Equation view (Dec 2, 2026, the mobile pass): a named,
        declared addition to this page — one defer script beside the
        Hearth centre's, registering one extension-host geometry
@@ -636,6 +651,7 @@
    <script defer src="assets/js/sphere/living-time-sphere-app-shell.js?v=20261118-b761-fixes&sb=20261130-betterment&li=20261206-1"></script>
    <script defer src="assets/js/sphere-app-mode.js?v=20261129-stagecolumn"></script>
    <script defer src="assets/js/sphere-discord-activity.js?v=20261204-1"></script>
+   <script defer src="assets/js/sphere-grand13.js?v=20261208-1"></script>
    <!-- Sphere deepening (overlay only): the Spark companion's
         presence and its Sphere layer. The Sphere engine is
         untouched; the Spark travels as its own layer over the page
@@ -759,7 +775,7 @@
         these two tags and the version bumps on the assets this
         build touches, nothing else. Declared in
         tests/sphere-symbols.test.js. -->
-   <script data-sphere-late data-src="assets/js/sphere-symbols.js?v=20261206-1"></script>
+   <script data-sphere-late data-src="assets/js/sphere-symbols.js?v=20261209-1"></script>
    <script defer>
      document.addEventListener("DOMContentLoaded", () => {
        const container = document.getElementById("sphere-container");
@@ -784,7 +800,7 @@
    </script>
   <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
   <link data-sphere-late-css data-href="assets/css/sphere-live-play.css?v=20261206-1">
-  <link data-sphere-late-css data-href="assets/css/sphere-symbols.css?v=20261206-1">
+  <link data-sphere-late-css data-href="assets/css/sphere-symbols.css?v=20261209-1">
   <style id="sphere-page-order">
     /* Sphere page reorganization (Nov 29, 2026) — the doors
        row's own styling. Page CSS only; no instrument stylesheet
@@ -2261,18 +2277,27 @@
       <!-- 11. The standing Sphere demo (declared release, Dec 5, 2026:
            page furniture only, below the instrument; the instrument's
            markup, scripts, and behaviour are untouched. Declared in
-           the protection test as the Sphere demo seat.) -->
+           the protection test as the Sphere demo seat. Swapped
+           Dec 9, 2026 on Aaron's word — "the YouTube replacing the
+           videos… as the YouTube videos come out, we will update
+           the videos": the seat now carries the film's YouTube
+           embed (its premiere stands at youtu.be/5L-Wd7YRPJw for
+           the Dec 15 demo moment), in the same place and size the
+           local player stood; the web encode has left the tree,
+           and the master stands untouched in the archive.) -->
       <section aria-labelledby="sphereDemoHeading">
         <h2 id="sphereDemoHeading">The Sphere, in motion</h2>
         <p>One short film: the Sphere turning, two days chosen, the Hearth at its centre, and a day set down in the calendar.</p>
-        <video controls preload="none" playsinline width="1280" height="800"
-          style="width:100%;height:auto;display:block"
-          poster="assets/media/sphere-demo-poster.webp"
-          src="assets/media/sphere-demo.mp4"
-          aria-label="Video: the Living Time Sphere demo, a short flight through the Sphere">
-          Your browser does not support the video element. The instrument
-          above is the Sphere itself, live on this page.
-        </video>
+        <iframe width="1280" height="800"
+          style="width:100%;height:auto;aspect-ratio:1280/800;display:block;border:0"
+          src="https://www.youtube-nocookie.com/embed/5L-Wd7YRPJw"
+          loading="lazy"
+          title="Video: the Living Time Sphere demo, a short flight through the Sphere"
+          allow="accelerometer; autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin">
+          The instrument above is the Sphere itself, live on this page.
+        </iframe>
       </section>
 
     </main>

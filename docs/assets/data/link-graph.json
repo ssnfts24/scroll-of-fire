@@ -9,7 +9,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -30,6 +30,11 @@
    ],
    "in": [
     {
+     "path": "theory/thirteen-moons.html",
+     "title": "13 Moons Theory · Codex of Reality",
+     "area": "evidence"
+    },
+    {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
@@ -45,6 +50,11 @@
      "area": "archive"
     },
     {
+     "path": "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
+     "title": "Remnant Whitepaper · Redirect",
+     "area": "codex"
+    },
+    {
      "path": "codex-white-paper.html",
      "title": "The Codex of Reality and the Living Sphere · A White Paper",
      "area": "living-time"
@@ -56,7 +66,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 5
+   "inTotal": 7
   },
   "404.html": {
    "title": "404 · Broken Gate",
@@ -69,7 +79,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -118,7 +128,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -178,7 +188,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -407,20 +417,20 @@
      "path": "living-time-sphere.html",
      "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
-    },
-    {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
     }
    ],
    "outTotal": 1,
-   "inTotal": 5
+   "inTotal": 4
   },
   "app.html": {
    "title": "Downloads · the App and the Game · Codex of Reality",
    "area": "systems",
    "out": [
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
     {
      "path": "install.html",
      "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
@@ -464,7 +474,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 3,
+   "outTotal": 4,
    "inTotal": 5
   },
   "assets/data/downloads-archive.html": {
@@ -795,7 +805,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 77,
+   "outTotal": 81,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -814,7 +824,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -830,18 +840,13 @@
      "area": "codex"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "search.html",
      "title": "Search",
      "area": "archive"
     }
    ],
    "outTotal": 3,
-   "inTotal": 4
+   "inTotal": 3
   },
   "codex-white-paper.html": {
    "title": "The Codex of Reality and the Living Sphere · A White Paper",
@@ -954,7 +959,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1049,7 +1054,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1264,7 +1269,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -1290,18 +1295,13 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "13-moon-whitepaper.html",
      "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
     }
    ],
    "outTotal": 3,
-   "inTotal": 6
+   "inTotal": 5
   },
   "ethics.html": {
    "title": "Ethics & Coherence Law",
@@ -1389,7 +1389,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1438,19 +1438,19 @@
      "area": "systems"
     },
     {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     },
     {
-     "path": "how-buying-works.html",
-     "title": "How Buying Works · The Stall",
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
-    },
-    {
-     "path": "your-circle.html",
-     "title": "Your Circle · Codex of Reality",
-     "area": "living-time"
     }
    ],
    "in": [
@@ -1470,7 +1470,7 @@
      "area": "artifacts"
     }
    ],
-   "outTotal": 20,
+   "outTotal": 22,
    "inTotal": 3
   },
   "garden.html": {
@@ -1525,11 +1525,6 @@
      "area": "systems"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
@@ -1541,7 +1536,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 8
+   "inTotal": 7
   },
   "genesis-5-timeline.html": {
    "title": "Walking the Long Line · Genesis 5",
@@ -1564,7 +1559,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1650,13 +1645,18 @@
      "area": "systems"
     },
     {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "theory.html",
      "title": "Theory Hub · Codex of Reality",
      "area": "evidence"
     }
    ],
    "outTotal": 2,
-   "inTotal": 8
+   "inTotal": 9
   },
   "glossary.html": {
    "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
@@ -1684,7 +1684,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -2077,7 +2077,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -2093,6 +2093,16 @@
     {
      "path": "systems/frequencies.html",
      "title": "Frequency Governance",
+     "area": "systems"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2114,16 +2124,6 @@
      "path": "one-word.html",
      "title": "One Word a Day · a Hebrew word for your Pattern Day",
      "area": "scroll-scripture"
-    },
-    {
-     "path": "garden.html",
-     "title": "The Pattern Garden · the Garden · Remnant Lab",
-     "area": "systems"
-    },
-    {
-     "path": "equinox-passage.html",
-     "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
     }
    ],
    "in": [
@@ -2146,6 +2146,11 @@
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
      "area": "living-time"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
     },
     {
      "path": "start.html",
@@ -2173,8 +2178,8 @@
      "area": "codex"
     }
    ],
-   "outTotal": 60,
-   "inTotal": 9
+   "outTotal": 62,
+   "inTotal": 10
   },
   "install.html": {
    "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
@@ -2423,18 +2428,18 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "hub.html",
+     "title": "Systems Hub",
      "area": "systems"
     }
    ],
    "outTotal": 1,
-   "inTotal": 21
+   "inTotal": 20
   },
   "living-time-sphere.html": {
    "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
@@ -2442,7 +2447,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -2523,11 +2528,6 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "13-moon-whitepaper.html",
      "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
@@ -2535,6 +2535,11 @@
     {
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
+     "area": "living-time"
+    },
+    {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -2557,7 +2562,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -2717,13 +2722,18 @@
    "inTotal": 4
   },
   "moons.html": {
-   "title": "Remnant 13 Moons · Living Calendar",
+   "title": "The 13 Moons · The Pattern Calendar",
    "area": "living-time",
    "out": [
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     },
     {
      "path": "read-your-own-day.html",
@@ -2731,44 +2741,14 @@
      "area": "living-time"
     },
     {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "codex-guide.html",
-     "title": "The Guide · Ask the Record",
-     "area": "archive"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
-    },
-    {
-     "path": "systems/frequencies.html",
-     "title": "Frequency Governance",
-     "area": "systems"
-    },
-    {
-     "path": "alignment-ledger.html",
-     "title": "Alignment Ledger · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
+     "path": "genesis-oracle.html",
+     "title": "The Genesis Oracle · Seal of Becoming",
+     "area": "scroll-scripture"
     },
     {
      "path": "provenance.html",
      "title": "Where Every Number Comes From",
      "area": "evidence"
-    },
-    {
-     "path": "equinox-passage.html",
-     "title": "Equinox Passage · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "garden.html",
-     "title": "The Pattern Garden · the Garden · Remnant Lab",
-     "area": "systems"
     }
    ],
    "in": [
@@ -2776,6 +2756,11 @@
      "path": "offline.html",
      "title": "13 Moons · Offline",
      "area": "codex"
+    },
+    {
+     "path": "theory/thirteen-moons.html",
+     "title": "13 Moons Theory · Codex of Reality",
+     "area": "evidence"
     },
     {
      "path": "404.html",
@@ -2836,15 +2821,10 @@
      "path": "pattern-breaker.html",
      "title": "Pattern Breaker · the Daily Puzzle",
      "area": "living-time"
-    },
-    {
-     "path": "read-your-own-day.html",
-     "title": "Read Your Own Day · the Spark teaches you your day",
-     "area": "living-time"
     }
    ],
-   "outTotal": 10,
-   "inTotal": 20
+   "outTotal": 5,
+   "inTotal": 21
   },
   "offline.html": {
    "title": "13 Moons · Offline",
@@ -2852,7 +2832,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -2906,7 +2886,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3071,9 +3051,15 @@
    "inTotal": 9
   },
   "privacy-policy.html": {
-   "title": "Privacy Policy · Spark. Living Day",
+   "title": "Privacy Policy · Codex of Reality",
    "area": "codex",
-   "out": [],
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
    "in": [
     {
      "path": "index.html",
@@ -3081,7 +3067,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 0,
+   "outTotal": 1,
    "inTotal": 1
   },
   "provenance.html": {
@@ -3117,7 +3103,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3139,8 +3125,13 @@
      "area": "living-time"
     },
     {
+     "path": "ledger.html",
+     "title": "Witness Ledger",
+     "area": "living-time"
+    },
+    {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3152,11 +3143,6 @@
      "path": "teach.html",
      "title": "Manifest · Remnant Visual Exercise",
      "area": "systems"
-    },
-    {
-     "path": "ledger.html",
-     "title": "Witness Ledger",
-     "area": "living-time"
     }
    ],
    "in": [
@@ -3177,7 +3163,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -17622,6 +17608,11 @@
      "path": "codex-white-paper.html",
      "title": "The Codex of Reality and the Living Sphere · A White Paper",
      "area": "living-time"
+    },
+    {
+     "path": "13-moon-whitepaper.html",
+     "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
     }
    ],
    "in": [
@@ -17646,7 +17637,7 @@
      "area": "evidence"
     }
    ],
-   "outTotal": 1,
+   "outTotal": 2,
    "inTotal": 4
   },
   "scroll/atlas.html": {
@@ -18166,6 +18157,21 @@
    "area": "artifacts",
    "out": [
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "how-buying-works.html",
      "title": "How Buying Works · The Stall",
      "area": "artifacts"
@@ -18233,6 +18239,11 @@
      "area": "scroll-scripture"
     },
     {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "how-buying-works.html",
      "title": "How Buying Works · The Stall",
      "area": "artifacts"
@@ -18248,6 +18259,16 @@
      "area": "artifacts"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
@@ -18256,20 +18277,10 @@
      "path": "episodes.html",
      "title": "The Episode Library · Codex of Reality",
      "area": "living-time"
-    },
-    {
-     "path": "map.html",
-     "title": "The Traveller's Map · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "theory.html",
-     "title": "Theory Hub · Codex of Reality",
-     "area": "evidence"
     }
    ],
-   "outTotal": 7,
-   "inTotal": 13
+   "outTotal": 10,
+   "inTotal": 16
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -18315,6 +18326,203 @@
    ],
    "outTotal": 5,
    "inTotal": 2
+  },
+  "sparkept.html": {
+   "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "app.html",
+     "title": "Downloads · the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 5
+  },
+  "spatt/about.html": {
+   "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    }
+   ],
+   "outTotal": 4,
+   "inTotal": 5
+  },
+  "spatt/index.html": {
+   "title": "Hosted Shops · SPATT · Codex of Reality",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    }
+   ],
+   "outTotal": 2,
+   "inTotal": 2
+  },
+  "spatt/keeper.html": {
+   "title": "The Gate's Log · Keeper Readout · Codex of Reality",
+   "area": "codex",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [],
+   "outTotal": 1,
+   "inTotal": 0
+  },
+  "spatt/publish.html": {
+   "title": "The Keeper's Publish Page · Codex Of Reality",
+   "area": "codex",
+   "out": [
+    {
+     "path": "spatt/rules.html",
+     "title": "House Rules for Hosted Shops · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [],
+   "outTotal": 1,
+   "inTotal": 0
+  },
+  "spatt/rules.html": {
+   "title": "House Rules for Hosted Shops · Codex of Reality",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "spatt/index.html",
+     "title": "Hosted Shops · SPATT · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "privacy-policy.html",
+     "title": "Privacy Policy · Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "spatt/keeper.html",
+     "title": "The Gate's Log · Keeper Readout · Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "spatt/publish.html",
+     "title": "The Keeper's Publish Page · Codex Of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    }
+   ],
+   "outTotal": 1,
+   "inTotal": 7
   },
   "start.html": {
    "title": "Start Here · Redirect",
@@ -18457,11 +18665,6 @@
      "area": "systems"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
      "area": "living-time"
@@ -18483,7 +18686,7 @@
     }
    ],
    "outTotal": 0,
-   "inTotal": 12
+   "inTotal": 11
   },
   "systems/mind-renewal.html": {
    "title": "Mind-Renewal Protocol",
@@ -18588,7 +18791,7 @@
     },
     {
      "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -18674,11 +18877,6 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "Remnant 13 Moons · Living Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
@@ -18700,7 +18898,7 @@
     }
    ],
    "outTotal": 10,
-   "inTotal": 13
+   "inTotal": 12
   },
   "theory.html": {
    "title": "Theory Hub · Codex of Reality",
@@ -19474,7 +19672,18 @@
   "theory/thirteen-moons.html": {
    "title": "13 Moons Theory · Codex of Reality",
    "area": "evidence",
-   "out": [],
+   "out": [
+    {
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
+     "area": "living-time"
+    },
+    {
+     "path": "13-moon-whitepaper.html",
+     "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    }
+   ],
    "in": [
     {
      "path": "codex-atlas.html",
@@ -19492,7 +19701,7 @@
      "area": "evidence"
     }
    ],
-   "outTotal": 0,
+   "outTotal": 2,
    "inTotal": 3
   },
   "theory/unified-field.html": {

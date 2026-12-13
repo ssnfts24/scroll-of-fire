@@ -28,6 +28,15 @@
  * the shipped files, and scan the whole Sphere page family
  * (docs/assets/js/sphere-*.js and docs/assets/js/sphere/) so
  * a bare today call cannot return to the page quietly.
+ *
+ * Sunset standard re-cut (Dec 7, 2026 — Aaron's ruling,
+ * 18:04 PST: "Make sunset the standard everywhere"): the
+ * Nov 26, 2026 midnight reading above is superseded. At
+ * the same screenshot instant (Nov 27, 2026, 21:07 PST) the
+ * house day is now Pattern Day 226, Moon 9 Day 2 — the day
+ * born at that evening's sunset — and every fixed site
+ * carries the sunset boundary. The explicit-midnight road
+ * stands where a call names it, kept below as a witness.
  */
 
 const assert = require("node:assert/strict");
@@ -102,36 +111,46 @@ function extractFunction(src, name) {
   throw new Error(`unbalanced braces in ${name}`);
 }
 
-test("before / after at Aaron's screenshot instant: the bare call names 226, the house call names 225", () => {
+test("before / after at Aaron's screenshot instant: the house call names 226 at sunset; the superseded midnight road names 225", () => {
   const world = buildWorld(SCREENSHOT);
   const bare = vm.runInContext("PatternCalendar.fromCivilDate({ date: new Date() })", world);
-  assert.equal(bare.dayOfPatternYear, 226, "the flaw as shipped: the UTC day, one ahead in the evening");
+  assert.equal(bare.dayOfPatternYear, 226, "the bare call: the UTC day, one ahead in the evening");
   const house = vm.runInContext(
-    "PatternCalendar.fromCivilDate({ date: new Date(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, boundaryMode: 'midnight' })",
+    "PatternCalendar.fromCivilDate({ date: new Date(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, boundaryMode: 'sunset' })",
     world
   );
-  assert.equal(house.dayOfPatternYear, 225, "the ruled reading: the local day, turning at midnight");
+  assert.equal(house.dayOfPatternYear, 226, "the ruled reading: the local day, turning at sunset");
   assert.equal(house.moon, 9);
-  assert.equal(house.day, 1);
-});
-
-test("the telling follows the same road: bare names tomorrow's telling, the house options name today's", () => {
-  const world = buildWorld(SCREENSHOT);
-  const bareTelling = vm.runInContext("DayTelling.tellForDate(new Date())", world);
-  const houseTelling = vm.runInContext(
-    "DayTelling.tellForDate(new Date(), { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, boundaryMode: 'midnight' })",
-    world
-  );
-  const houseSummary = vm.runInContext(
+  assert.equal(house.day, 2);
+  const midnight = vm.runInContext(
     "PatternCalendar.fromCivilDate({ date: new Date(), timeZone: 'America/Los_Angeles', boundaryMode: 'midnight' })",
     world
   );
-  assert.deepEqual(houseTelling, vm.runInContext(`DayTelling.tell(${JSON.stringify(houseSummary)})`, world),
-    "the house telling is the telling of Pattern Day 225");
-  assert.notDeepEqual(bareTelling, houseTelling, "the bare telling is a different day's telling");
+  assert.equal(midnight.dayOfPatternYear, 225, "the superseded Nov 26, 2026 reading, preserved where a call names it");
+  assert.equal(midnight.moon, 9);
+  assert.equal(midnight.day, 1);
 });
 
-test("sphere-spark.js: the seat's telling rides todayOptions() — the device's zone at midnight", () => {
+test("the telling follows the same road: the house options name today's telling, the midnight road names the day before's", () => {
+  const world = buildWorld(SCREENSHOT);
+  const midnightTelling = vm.runInContext(
+    "DayTelling.tellForDate(new Date(), { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, boundaryMode: 'midnight' })",
+    world
+  );
+  const houseTelling = vm.runInContext(
+    "DayTelling.tellForDate(new Date(), { timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, boundaryMode: 'sunset' })",
+    world
+  );
+  const houseSummary = vm.runInContext(
+    "PatternCalendar.fromCivilDate({ date: new Date(), timeZone: 'America/Los_Angeles', boundaryMode: 'sunset' })",
+    world
+  );
+  assert.deepEqual(houseTelling, vm.runInContext(`DayTelling.tell(${JSON.stringify(houseSummary)})`, world),
+    "the house telling is the telling of Pattern Day 226");
+  assert.notDeepEqual(midnightTelling, houseTelling, "the midnight telling is a different day's telling");
+});
+
+test("sphere-spark.js: the seat's telling rides todayOptions() — the device's zone at sunset", () => {
   const world = buildWorld(SCREENSHOT);
   const src = read("docs/assets/js/sphere-spark.js");
   const optionsFn = extractFunction(src, "todayOptions");
@@ -140,10 +159,10 @@ test("sphere-spark.js: the seat's telling rides todayOptions() — the device's 
     world
   );
   const houseTelling = vm.runInContext(
-    "DayTelling.tellForDate(new Date(), { timeZone: 'America/Los_Angeles', boundaryMode: 'midnight' })",
+    "DayTelling.tellForDate(new Date(), { timeZone: 'America/Los_Angeles', boundaryMode: 'sunset' })",
     world
   );
-  assert.deepEqual(telling, houseTelling, "the seat speaks today's telling, not tomorrow's");
+  assert.deepEqual(telling, houseTelling, "the seat speaks today's telling, not yesterday's");
   assert.ok(src.includes("tellForDate(new Date(), todayOptions())"), "the telling case passes the house options");
 });
 
@@ -159,25 +178,25 @@ test("sphere-play.js: the quest stamp and the hunt target are drawn from the hou
     `Math.random = () => 0;\n(${drawHuntTarget})()`,
     world
   );
-  assert.equal(target.patternDay, 245, "the target stands 20 days from the true today (225), not from 226");
+  assert.equal(target.patternDay, 246, "the target stands 20 days from the true today (226), not from 225");
   assert.equal(target.moon, 9);
-  assert.equal(target.day, 21);
+  assert.equal(target.day, 22);
 });
 
 test("the fixed sites carry the house shape in the shipped source", () => {
   const ambient = read("docs/assets/js/sphere-ambient.js");
-  assert.ok(ambient.includes('fromCivilDate({ date: new Date(), timeZone, boundaryMode: "midnight" })'),
-    "sphere-ambient.js: the greeting's calendar call carries the zone and the midnight boundary");
-  assert.ok(ambient.includes('tellForDate(new Date(), { timeZone, boundaryMode: "midnight" })'),
-    "sphere-ambient.js: the greeting's telling call carries the zone and the midnight boundary");
+  assert.ok(ambient.includes('fromCivilDate({ date: new Date(), timeZone, boundaryMode: "sunset" })'),
+    "sphere-ambient.js: the greeting's calendar call carries the zone and the sunset boundary");
+  assert.ok(ambient.includes('tellForDate(new Date(), { timeZone, boundaryMode: "sunset" })'),
+    "sphere-ambient.js: the greeting's telling call carries the zone and the sunset boundary");
   assert.ok(ambient.includes("Intl.DateTimeFormat().resolvedOptions().timeZone"),
     "sphere-ambient.js: the zone is the device's own");
 
   const play = read("docs/assets/js/sphere-play.js");
-  assert.ok(play.includes('fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "midnight" })'),
+  assert.ok(play.includes('fromCivilDate?.({ date: new Date(), timeZone, boundaryMode: "sunset" })'),
     "sphere-play.js: the quest stamp's fallback call carries the house shape");
-  assert.ok((play.match(/boundaryMode: "midnight"/g) || []).length >= 3,
-    "sphere-play.js: all three today reads carry the midnight boundary");
+  assert.ok((play.match(/boundaryMode: "sunset"/g) || []).length >= 3,
+    "sphere-play.js: all three today reads carry the sunset boundary");
   assert.ok(play.includes("Intl.DateTimeFormat().resolvedOptions().timeZone"),
     "sphere-play.js: the zone is the device's own");
 });

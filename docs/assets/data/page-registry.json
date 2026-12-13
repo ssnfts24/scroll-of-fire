@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 222,
+    "pages": 228,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 10,
-      "Products": 8
+      "Products": 14
     }
   },
   "pages": [
@@ -70,7 +70,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -82,7 +81,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:40d15252118e",
+      "content_version": "sha256:4f04ac16328e",
       "maintenance_status": "active"
     },
     {
@@ -167,7 +166,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -179,7 +177,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5d5198d0ef53",
+      "content_version": "sha256:89e91fbf08a0",
       "maintenance_status": "active"
     },
     {
@@ -213,7 +211,6 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -225,14 +222,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e67255c659ef",
+      "content_version": "sha256:5f6abd70c9cc",
       "maintenance_status": "active"
     },
     {
       "id": "account",
       "path": "account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The server holds a sealed copy of what your Spark carries, sealed means it cannot read it.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -253,7 +250,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -265,7 +261,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ad8b51c819fa",
+      "content_version": "sha256:2db15d846c56",
       "maintenance_status": "active"
     },
     {
@@ -289,7 +285,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:25e0f1093d42",
+      "content_version": "sha256:45b722a817ba",
       "maintenance_status": "active"
     },
     {
@@ -338,7 +334,6 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -350,7 +345,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:894f12ba28e0",
+      "content_version": "sha256:847b1b8dfeee",
       "maintenance_status": "excluded-aiyanas-own-design"
     },
     {
@@ -378,7 +373,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -390,7 +384,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6cbb70000c74",
+      "content_version": "sha256:1ba41fdfc533",
       "maintenance_status": "active"
     },
     {
@@ -410,7 +404,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -422,7 +416,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5299bfc5df47",
+      "content_version": "sha256:a8897bd87383",
       "maintenance_status": "active"
     },
     {
@@ -523,7 +517,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -535,7 +528,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:11496209d5fd",
+      "content_version": "sha256:79755931dd00",
       "maintenance_status": "active"
     },
     {
@@ -563,7 +556,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -576,7 +568,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:72e6f90811dd",
+      "content_version": "sha256:e0dec68c3fcd",
       "maintenance_status": "active"
     },
     {
@@ -605,7 +597,6 @@
         "theory.html",
         "timeline.html",
         "witness-method.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -619,7 +610,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5fd36e8983fc",
+      "content_version": "sha256:bec698f923c7",
       "maintenance_status": "active"
     },
     {
@@ -687,6 +678,10 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "sparkept.html",
+        "spatt/about.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -710,7 +705,6 @@
         "theory/unified-field.html",
         "timeline.html",
         "witness-method.html",
-        "witness-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -723,7 +717,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ad4bab42f7bd",
+      "content_version": "sha256:2d9c68b088fd",
       "maintenance_status": "active"
     },
     {
@@ -748,7 +742,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -760,7 +753,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b539941f6e01",
+      "content_version": "sha256:f602964dfc7f",
       "maintenance_status": "active"
     },
     {
@@ -783,7 +776,6 @@
         "provenance.html",
         "shop.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -795,7 +787,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:672021c92732",
+      "content_version": "sha256:c1f28e51d116",
       "maintenance_status": "active"
     },
     {
@@ -815,7 +807,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -827,7 +818,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:84cf9f0abb5d",
+      "content_version": "sha256:24d78d066ae2",
       "maintenance_status": "active"
     },
     {
@@ -850,7 +841,6 @@
         "moons.html",
         "shop.html",
         "teach.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -862,7 +852,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:572fd1260657",
+      "content_version": "sha256:62d7efc69634",
       "maintenance_status": "active"
     },
     {
@@ -889,7 +879,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -901,7 +890,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0447e1617b0e",
+      "content_version": "sha256:b8416fb8b41a",
       "maintenance_status": "active"
     },
     {
@@ -935,7 +924,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -947,7 +935,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5fa41d399b33",
+      "content_version": "sha256:99c643936286",
       "maintenance_status": "active"
     },
     {
@@ -975,7 +963,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -987,7 +974,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:23f3f34cee09",
+      "content_version": "sha256:0d6b6a36537a",
       "maintenance_status": "active"
     },
     {
@@ -1016,7 +1003,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1031,7 +1017,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f3507a6a0450",
+      "content_version": "sha256:77e1e262f958",
       "maintenance_status": "active"
     },
     {
@@ -1060,7 +1046,6 @@
         "theory.html",
         "theory/equations/eq09.html",
         "theory/memory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1072,7 +1057,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:071bfa3ca519",
+      "content_version": "sha256:c503e04f9826",
       "maintenance_status": "active"
     },
     {
@@ -1106,8 +1091,9 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
+        "spatt/about.html",
         "theory.html",
-        "witness-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -1120,7 +1106,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e684792622e1",
+      "content_version": "sha256:ae29524081bc",
       "maintenance_status": "active"
     },
     {
@@ -1150,7 +1136,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1162,7 +1147,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9cc118b9989c",
+      "content_version": "sha256:3ecb93d42545",
       "maintenance_status": "active"
     },
     {
@@ -1193,7 +1178,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1205,7 +1189,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:984a7046b448",
+      "content_version": "sha256:190174f7b59a",
       "maintenance_status": "active"
     },
     {
@@ -1228,7 +1212,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1240,7 +1223,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:efada193245b",
+      "content_version": "sha256:ee8daa5959b9",
       "maintenance_status": "active"
     },
     {
@@ -1294,7 +1277,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1306,7 +1288,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:503a29d7fd08",
+      "content_version": "sha256:49ec26befd82",
       "maintenance_status": "active"
     },
     {
@@ -1335,7 +1317,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1347,7 +1328,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:86fd7e216056",
+      "content_version": "sha256:f503c990ce8d",
       "maintenance_status": "active"
     },
     {
@@ -1375,7 +1356,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1387,7 +1367,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:595b56f81b93",
+      "content_version": "sha256:a7dc476825c3",
       "maintenance_status": "active"
     },
     {
@@ -1429,7 +1409,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1441,7 +1420,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7a17bbc0de01",
+      "content_version": "sha256:20fd15291de5",
       "maintenance_status": "active"
     },
     {
@@ -1477,7 +1456,6 @@
         "systems/witness.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1491,7 +1469,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1a7468ce3d6a",
+      "content_version": "sha256:2df13d9f5447",
       "maintenance_status": "active"
     },
     {
@@ -1557,6 +1535,8 @@
         "search.html",
         "shop.html",
         "spark-echo.html",
+        "sparkept.html",
+        "spatt/about.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -1582,7 +1562,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0c87c3eb0ed2",
+      "content_version": "sha256:bf5c749035a7",
       "maintenance_status": "active"
     },
     {
@@ -1602,7 +1582,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1614,7 +1593,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:07031a5662a0",
+      "content_version": "sha256:00c97c264a89",
       "maintenance_status": "active"
     },
     {
@@ -1642,7 +1621,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1654,7 +1632,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f9d9e98c0f17",
+      "content_version": "sha256:6c415ccb8227",
       "maintenance_status": "active"
     },
     {
@@ -1691,7 +1669,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1703,7 +1680,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:105717ee3649",
+      "content_version": "sha256:bd2954830390",
       "maintenance_status": "active"
     },
     {
@@ -1731,7 +1708,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1743,7 +1719,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ce0480453670",
+      "content_version": "sha256:32bcc0cfc83b",
       "maintenance_status": "active"
     },
     {
@@ -1781,7 +1757,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:465609dc4470",
+      "content_version": "sha256:ea7c80c34058",
       "maintenance_status": "r17-protected-terms"
     },
     {
@@ -1816,7 +1792,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1828,7 +1803,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9bf735606797",
+      "content_version": "sha256:e59dbcbe2716",
       "maintenance_status": "active"
     },
     {
@@ -1857,7 +1832,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1869,7 +1843,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e6c7eb120532",
+      "content_version": "sha256:c7c110a2f933",
       "maintenance_status": "active"
     },
     {
@@ -1898,7 +1872,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1910,41 +1883,27 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dffb9b328bf2",
+      "content_version": "sha256:5208d0ca8c03",
       "maintenance_status": "active"
     },
     {
       "id": "moons",
       "path": "moons.html",
-      "title": "Remnant 13 Moons · Living Calendar | Scroll of Fire",
-      "description": "A living 13×28 Remnant calendar with midnight day boundaries, Shabbat alignment, moon phase, prophetic mirror readings, daily witness logs, astrology mirror, planetary alignments, field layers, pattern tracking, Codex seals, and Scroll of Fire coherence tools.",
+      "title": "The 13 Moons · The Pattern Calendar | Codex of Reality",
+      "description": "The thirteen Moons of the Pattern Calendar: thirteen Moons of twenty-eight days make 364 counted days, the Day Out of Time and the Deep Time Day stand outside the count, and every year opens at the Year Gate on April 17.",
       "primary_domain": "Observatory",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/moons.html",
       "parent": "index.html",
       "related_pages": [
-        "alignment-ledger.html",
-        "codex-guide.html",
         "companions.html",
-        "covenant-caravan.html",
         "downloads.html",
-        "equinox-passage.html",
-        "ethics.html",
-        "garden.html",
         "genesis-oracle.html",
-        "guide.html",
-        "hub.html",
         "index.html",
-        "ledger.html",
         "living-time-sphere.html",
         "provenance.html",
         "read-your-own-day.html",
         "shop.html",
-        "start.html",
-        "systems/frequencies.html",
-        "teach.html",
-        "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1956,7 +1915,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1013ee5d9791",
+      "content_version": "sha256:33ce69a91e3b",
       "maintenance_status": "active"
     },
     {
@@ -2011,7 +1970,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2023,7 +1981,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:23f933056d51",
+      "content_version": "sha256:2092dd17ca38",
       "maintenance_status": "active"
     },
     {
@@ -2042,7 +2000,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2054,7 +2011,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:41689a97a69e",
+      "content_version": "sha256:39c04b5b01d2",
       "maintenance_status": "active"
     },
     {
@@ -2074,7 +2031,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2086,7 +2042,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:46b8856eb819",
+      "content_version": "sha256:27d5d866a525",
       "maintenance_status": "active"
     },
     {
@@ -2122,7 +2078,6 @@
         "systems/mind-renewal.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2134,14 +2089,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:50962dd1e33c",
+      "content_version": "sha256:87bdeb4647c2",
       "maintenance_status": "active"
     },
     {
       "id": "privacy-policy",
       "path": "privacy-policy.html",
-      "title": "Privacy Policy · Spark. Living Day | Codex of Reality",
-      "description": "Privacy policy for Spark. Living Day, the Codex of Reality companion app: the app keeps your record on your phone and cannot send it anywhere. No account, no server, no analytics.",
+      "title": "Privacy Policy · Codex of Reality",
+      "description": "Privacy policy for the Codex of Reality site, its account door, its hosted shops, and its apps: what each part holds, what it never holds, and what you can do about it.",
       "primary_domain": "Tools",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/privacy-policy.html",
@@ -2155,9 +2110,9 @@
         "moons.html",
         "scroll/index.html",
         "shop.html",
+        "spatt/rules.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2169,7 +2124,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9b1adc1b75cb",
+      "content_version": "sha256:2d37ab26a68d",
       "maintenance_status": "active"
     },
     {
@@ -2198,7 +2153,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2210,7 +2164,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9d8526d19499",
+      "content_version": "sha256:2deaab111670",
       "maintenance_status": "active"
     },
     {
@@ -2239,7 +2193,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2251,7 +2204,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3a6d550737d3",
+      "content_version": "sha256:68352d0445b7",
       "maintenance_status": "active"
     },
     {
@@ -2280,7 +2233,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2292,7 +2244,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b9b28ed86268",
+      "content_version": "sha256:86a96ff6da9d",
       "maintenance_status": "active"
     },
     {
@@ -2361,7 +2313,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2373,7 +2324,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f51a5fc9bb78",
+      "content_version": "sha256:a7019d835f8e",
       "maintenance_status": "active"
     },
     {
@@ -2441,7 +2392,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2453,7 +2403,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7a0ec106ff54",
+      "content_version": "sha256:13089cb4582a",
       "maintenance_status": "active"
     },
     {
@@ -2521,7 +2471,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2533,7 +2482,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a09b013f1d06",
+      "content_version": "sha256:db735ce3ab42",
       "maintenance_status": "active"
     },
     {
@@ -2601,7 +2550,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2613,7 +2561,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:08691f9c11ec",
+      "content_version": "sha256:258586aaa2e3",
       "maintenance_status": "active"
     },
     {
@@ -2681,7 +2629,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2693,7 +2640,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5c2daa9edf0e",
+      "content_version": "sha256:5feb1c173f71",
       "maintenance_status": "active"
     },
     {
@@ -2761,7 +2708,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2773,7 +2719,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dcb9084ca028",
+      "content_version": "sha256:d9016477ad14",
       "maintenance_status": "active"
     },
     {
@@ -2841,7 +2787,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2853,7 +2798,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2d03a97c0305",
+      "content_version": "sha256:6660904b11f8",
       "maintenance_status": "active"
     },
     {
@@ -2921,7 +2866,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2933,7 +2877,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c0173a79daa1",
+      "content_version": "sha256:dc212e12e2e0",
       "maintenance_status": "active"
     },
     {
@@ -3001,7 +2945,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3013,7 +2956,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8f641c2056bf",
+      "content_version": "sha256:2dd0281920e9",
       "maintenance_status": "active"
     },
     {
@@ -3081,7 +3024,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3093,7 +3035,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ac64ff504abf",
+      "content_version": "sha256:86de691da27d",
       "maintenance_status": "active"
     },
     {
@@ -3161,7 +3103,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3173,7 +3114,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:814ea93b0f48",
+      "content_version": "sha256:38b4b6ad6015",
       "maintenance_status": "active"
     },
     {
@@ -3241,7 +3182,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3253,7 +3193,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c5c55dd5cc3b",
+      "content_version": "sha256:26cf317e05e3",
       "maintenance_status": "active"
     },
     {
@@ -3321,7 +3261,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3333,7 +3272,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a96d644d578c",
+      "content_version": "sha256:ef056b04dc48",
       "maintenance_status": "active"
     },
     {
@@ -3401,7 +3340,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3413,7 +3351,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0224caef33e2",
+      "content_version": "sha256:a03e73669bc0",
       "maintenance_status": "active"
     },
     {
@@ -3481,7 +3419,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3493,7 +3430,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d793eb50e681",
+      "content_version": "sha256:4a73047ce69c",
       "maintenance_status": "active"
     },
     {
@@ -3561,7 +3498,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3573,7 +3509,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:178e6d5a6808",
+      "content_version": "sha256:1d7440607930",
       "maintenance_status": "active"
     },
     {
@@ -3641,7 +3577,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3653,7 +3588,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f683e7265a70",
+      "content_version": "sha256:0e8c2ce51da6",
       "maintenance_status": "active"
     },
     {
@@ -3721,7 +3656,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3733,7 +3667,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:337020d0734d",
+      "content_version": "sha256:ed93004059c3",
       "maintenance_status": "active"
     },
     {
@@ -3801,7 +3735,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3813,7 +3746,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:099eeb250030",
+      "content_version": "sha256:b022fa2d4270",
       "maintenance_status": "active"
     },
     {
@@ -3881,7 +3814,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3893,7 +3825,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7232ed3e6ee1",
+      "content_version": "sha256:06316613c04b",
       "maintenance_status": "active"
     },
     {
@@ -3961,7 +3893,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3973,7 +3904,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b29051b8ab6f",
+      "content_version": "sha256:3253bb499f37",
       "maintenance_status": "active"
     },
     {
@@ -4041,7 +3972,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4053,7 +3983,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:328faaa37a1b",
+      "content_version": "sha256:271fefdd7080",
       "maintenance_status": "active"
     },
     {
@@ -4121,7 +4051,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4133,7 +4062,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1c665de70355",
+      "content_version": "sha256:e695359dd1b8",
       "maintenance_status": "active"
     },
     {
@@ -4201,7 +4130,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4213,7 +4141,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:176ad556a36f",
+      "content_version": "sha256:325389f9aea9",
       "maintenance_status": "active"
     },
     {
@@ -4281,7 +4209,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4293,7 +4220,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4f117049e5b7",
+      "content_version": "sha256:7fa484197c75",
       "maintenance_status": "active"
     },
     {
@@ -4361,7 +4288,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4373,7 +4299,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c00749dc4269",
+      "content_version": "sha256:8ccd5b6541ac",
       "maintenance_status": "active"
     },
     {
@@ -4441,7 +4367,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4453,7 +4378,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2b85f94576c9",
+      "content_version": "sha256:591d6e0d29d2",
       "maintenance_status": "active"
     },
     {
@@ -4521,7 +4446,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4533,7 +4457,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:07de0edf9cef",
+      "content_version": "sha256:08e873b0313b",
       "maintenance_status": "active"
     },
     {
@@ -4601,7 +4525,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4613,7 +4536,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:43d170d1d1dd",
+      "content_version": "sha256:a3ecf3fbdf84",
       "maintenance_status": "active"
     },
     {
@@ -4681,7 +4604,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4693,7 +4615,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2f98edcc15ca",
+      "content_version": "sha256:38d05ff4b607",
       "maintenance_status": "active"
     },
     {
@@ -4761,7 +4683,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4773,7 +4694,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6f176159977a",
+      "content_version": "sha256:6d0b64fa5119",
       "maintenance_status": "active"
     },
     {
@@ -4841,7 +4762,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4853,7 +4773,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6b138e27dbfe",
+      "content_version": "sha256:353b430622c9",
       "maintenance_status": "active"
     },
     {
@@ -4921,7 +4841,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -4933,7 +4852,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b445934e7beb",
+      "content_version": "sha256:00cad29afc86",
       "maintenance_status": "active"
     },
     {
@@ -5001,7 +4920,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5013,7 +4931,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea9642628349",
+      "content_version": "sha256:2075b32b7237",
       "maintenance_status": "active"
     },
     {
@@ -5081,7 +4999,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5093,7 +5010,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f137c07be69c",
+      "content_version": "sha256:8ba55e8b8b46",
       "maintenance_status": "active"
     },
     {
@@ -5161,7 +5078,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5173,7 +5089,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:661b8b310526",
+      "content_version": "sha256:7a3b68a81ee1",
       "maintenance_status": "active"
     },
     {
@@ -5241,7 +5157,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5253,7 +5168,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea90151ed260",
+      "content_version": "sha256:caace661bc68",
       "maintenance_status": "active"
     },
     {
@@ -5321,7 +5236,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5333,7 +5247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0d2c922a6ec8",
+      "content_version": "sha256:aa8c43a70224",
       "maintenance_status": "active"
     },
     {
@@ -5401,7 +5315,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5413,7 +5326,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c1eb824bda18",
+      "content_version": "sha256:d1b7f254f11f",
       "maintenance_status": "active"
     },
     {
@@ -5481,7 +5394,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5493,7 +5405,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a6278fbc4005",
+      "content_version": "sha256:531d7a1f100f",
       "maintenance_status": "active"
     },
     {
@@ -5571,7 +5483,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5583,7 +5494,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8d0b6f946fbb",
+      "content_version": "sha256:4fe4436d2dc8",
       "maintenance_status": "active"
     },
     {
@@ -5661,7 +5572,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5673,7 +5583,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c067a576aa01",
+      "content_version": "sha256:f8bcba77680d",
       "maintenance_status": "active"
     },
     {
@@ -5751,7 +5661,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5763,7 +5672,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f58991e162da",
+      "content_version": "sha256:3800afc849ba",
       "maintenance_status": "active"
     },
     {
@@ -5841,7 +5750,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5853,7 +5761,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:667ed1869807",
+      "content_version": "sha256:6a4b3265053e",
       "maintenance_status": "active"
     },
     {
@@ -5931,7 +5839,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -5943,7 +5850,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:03c914bb16f3",
+      "content_version": "sha256:533829ef899e",
       "maintenance_status": "active"
     },
     {
@@ -6021,7 +5928,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6033,7 +5939,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5f6dce63b8c7",
+      "content_version": "sha256:54aef934f3e9",
       "maintenance_status": "active"
     },
     {
@@ -6111,7 +6017,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6123,7 +6028,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:953e630dffd0",
+      "content_version": "sha256:ff5f4953f0a4",
       "maintenance_status": "active"
     },
     {
@@ -6201,7 +6106,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6213,7 +6117,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3f33d45a4051",
+      "content_version": "sha256:34e9858ce7bd",
       "maintenance_status": "active"
     },
     {
@@ -6291,7 +6195,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6303,7 +6206,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:97287fb01f06",
+      "content_version": "sha256:a26439c2a27a",
       "maintenance_status": "active"
     },
     {
@@ -6381,7 +6284,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6393,7 +6295,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9c521715bddf",
+      "content_version": "sha256:60c9e40ab609",
       "maintenance_status": "active"
     },
     {
@@ -6471,7 +6373,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6483,7 +6384,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0faabc0d998f",
+      "content_version": "sha256:45de442d2383",
       "maintenance_status": "active"
     },
     {
@@ -6561,7 +6462,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6573,7 +6473,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:825703241ab1",
+      "content_version": "sha256:f25840941df2",
       "maintenance_status": "active"
     },
     {
@@ -6651,7 +6551,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6663,7 +6562,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:445a4f1744ab",
+      "content_version": "sha256:2d398bb7282f",
       "maintenance_status": "active"
     },
     {
@@ -6741,7 +6640,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6753,7 +6651,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dc6461550485",
+      "content_version": "sha256:e8807cda4e8b",
       "maintenance_status": "active"
     },
     {
@@ -6831,7 +6729,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6843,7 +6740,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2073eab79372",
+      "content_version": "sha256:b9ae74ade82c",
       "maintenance_status": "active"
     },
     {
@@ -6921,7 +6818,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -6933,7 +6829,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c32ec85d8357",
+      "content_version": "sha256:c52ded6552e0",
       "maintenance_status": "active"
     },
     {
@@ -7011,7 +6907,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7023,7 +6918,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d40df374a237",
+      "content_version": "sha256:5c6694a0bf35",
       "maintenance_status": "active"
     },
     {
@@ -7101,7 +6996,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7113,7 +7007,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a5ab0d1d5754",
+      "content_version": "sha256:e5e11cfc46a6",
       "maintenance_status": "active"
     },
     {
@@ -7191,7 +7085,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7203,7 +7096,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1fc8b9776a8c",
+      "content_version": "sha256:0546e596dffd",
       "maintenance_status": "active"
     },
     {
@@ -7281,7 +7174,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7293,7 +7185,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7be4481eef52",
+      "content_version": "sha256:5c240a26daf3",
       "maintenance_status": "active"
     },
     {
@@ -7371,7 +7263,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7383,7 +7274,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6366b3916ddd",
+      "content_version": "sha256:e6c1090c2a14",
       "maintenance_status": "active"
     },
     {
@@ -7461,7 +7352,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7473,7 +7363,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f08392a6049b",
+      "content_version": "sha256:e13a73f8c078",
       "maintenance_status": "active"
     },
     {
@@ -7551,7 +7441,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7563,7 +7452,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8b93b4b8527b",
+      "content_version": "sha256:f28cfce2acdd",
       "maintenance_status": "active"
     },
     {
@@ -7641,7 +7530,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7653,7 +7541,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:491dbc78413c",
+      "content_version": "sha256:d43db03f701e",
       "maintenance_status": "active"
     },
     {
@@ -7731,7 +7619,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7743,7 +7630,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:57724772916a",
+      "content_version": "sha256:ca2d319edd34",
       "maintenance_status": "active"
     },
     {
@@ -7821,7 +7708,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7833,7 +7719,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5e40b794152b",
+      "content_version": "sha256:f7b8ba057cc0",
       "maintenance_status": "active"
     },
     {
@@ -7911,7 +7797,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -7923,7 +7808,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:334a6b1e49aa",
+      "content_version": "sha256:b5edf80ba290",
       "maintenance_status": "active"
     },
     {
@@ -8001,7 +7886,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8013,7 +7897,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:976fcc508ee3",
+      "content_version": "sha256:9513472fb908",
       "maintenance_status": "active"
     },
     {
@@ -8091,7 +7975,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8103,7 +7986,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dfe211de7b2c",
+      "content_version": "sha256:212215b00226",
       "maintenance_status": "active"
     },
     {
@@ -8181,7 +8064,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8193,7 +8075,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:47ace1afefe0",
+      "content_version": "sha256:851e366da628",
       "maintenance_status": "active"
     },
     {
@@ -8271,7 +8153,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8283,7 +8164,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:826e239ea069",
+      "content_version": "sha256:742ca01588f3",
       "maintenance_status": "active"
     },
     {
@@ -8361,7 +8242,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8373,7 +8253,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c64af6f428e1",
+      "content_version": "sha256:6edd089edc69",
       "maintenance_status": "active"
     },
     {
@@ -8451,7 +8331,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8463,7 +8342,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d9b5a405a172",
+      "content_version": "sha256:08afdb824371",
       "maintenance_status": "active"
     },
     {
@@ -8541,7 +8420,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8553,7 +8431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea4bd75b30ea",
+      "content_version": "sha256:8a836da6ee78",
       "maintenance_status": "active"
     },
     {
@@ -8631,7 +8509,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8643,7 +8520,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bf79af92e29d",
+      "content_version": "sha256:38003c544c9a",
       "maintenance_status": "active"
     },
     {
@@ -8721,7 +8598,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8733,7 +8609,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0005feb79f52",
+      "content_version": "sha256:a4e784e97e04",
       "maintenance_status": "active"
     },
     {
@@ -8811,7 +8687,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8823,7 +8698,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d7e97881b854",
+      "content_version": "sha256:9dcbc523b1c9",
       "maintenance_status": "active"
     },
     {
@@ -8901,7 +8776,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -8913,7 +8787,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4a3940cfb94a",
+      "content_version": "sha256:c5e0fe143419",
       "maintenance_status": "active"
     },
     {
@@ -8991,7 +8865,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9003,7 +8876,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0040b9bb94ef",
+      "content_version": "sha256:6bfdcca99baf",
       "maintenance_status": "active"
     },
     {
@@ -9081,7 +8954,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9093,7 +8965,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:85c07637f03e",
+      "content_version": "sha256:b7ba617e0597",
       "maintenance_status": "active"
     },
     {
@@ -9171,7 +9043,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9183,7 +9054,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fe2becbb8cde",
+      "content_version": "sha256:ca43ec573c2e",
       "maintenance_status": "active"
     },
     {
@@ -9261,7 +9132,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9273,7 +9143,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7859279d4b86",
+      "content_version": "sha256:dca895eb08e2",
       "maintenance_status": "active"
     },
     {
@@ -9351,7 +9221,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9363,7 +9232,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:640578d7dcf8",
+      "content_version": "sha256:ce1faf08f1a4",
       "maintenance_status": "active"
     },
     {
@@ -9441,7 +9310,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9453,7 +9321,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:33f56b693ad9",
+      "content_version": "sha256:93977a89a8d3",
       "maintenance_status": "active"
     },
     {
@@ -9531,7 +9399,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9543,7 +9410,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:69c9e868f7cf",
+      "content_version": "sha256:127156cd5c64",
       "maintenance_status": "active"
     },
     {
@@ -9621,7 +9488,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9633,7 +9499,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ca34831bf2bc",
+      "content_version": "sha256:c6bd33751ba8",
       "maintenance_status": "active"
     },
     {
@@ -9711,7 +9577,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9723,7 +9588,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1d69f14a95c7",
+      "content_version": "sha256:e7243e466e0e",
       "maintenance_status": "active"
     },
     {
@@ -9801,7 +9666,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9813,7 +9677,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3fa12b3ecd7f",
+      "content_version": "sha256:c90689671e50",
       "maintenance_status": "active"
     },
     {
@@ -9891,7 +9755,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9903,7 +9766,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3e7a2ad8ee64",
+      "content_version": "sha256:39956ac1d74d",
       "maintenance_status": "active"
     },
     {
@@ -9981,7 +9844,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -9993,7 +9855,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fe0f0c4c0e95",
+      "content_version": "sha256:d06c4e71abc1",
       "maintenance_status": "active"
     },
     {
@@ -10113,7 +9975,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10125,7 +9986,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:045d12440510",
+      "content_version": "sha256:08f7908a031b",
       "maintenance_status": "active"
     },
     {
@@ -10163,7 +10024,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10175,7 +10035,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:27bea8d24456",
+      "content_version": "sha256:aa6ac264d364",
       "maintenance_status": "active"
     },
     {
@@ -10209,7 +10069,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10221,7 +10080,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cd8d3e67dde0",
+      "content_version": "sha256:e88e5bf1adba",
       "maintenance_status": "active"
     },
     {
@@ -10255,7 +10114,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10267,7 +10125,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:aad342b3ee93",
+      "content_version": "sha256:32b1dac6724c",
       "maintenance_status": "active"
     },
     {
@@ -10300,7 +10158,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10312,7 +10169,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:343c8f7576e6",
+      "content_version": "sha256:8305cf491e66",
       "maintenance_status": "active"
     },
     {
@@ -10347,7 +10204,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10359,7 +10215,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8c230a5d9b14",
+      "content_version": "sha256:0129fd540624",
       "maintenance_status": "active"
     },
     {
@@ -10396,7 +10252,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10408,7 +10263,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f60aaa842a88",
+      "content_version": "sha256:9e94ac41dd71",
       "maintenance_status": "active"
     },
     {
@@ -10442,7 +10297,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10454,7 +10308,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5de049c6f2db",
+      "content_version": "sha256:c1be9e583f0e",
       "maintenance_status": "active"
     },
     {
@@ -10488,7 +10342,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10500,7 +10353,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b2f246259620",
+      "content_version": "sha256:91860a6de1bf",
       "maintenance_status": "active"
     },
     {
@@ -10534,7 +10387,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10546,7 +10398,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1545990b9012",
+      "content_version": "sha256:27d40374c8e2",
       "maintenance_status": "active"
     },
     {
@@ -10579,7 +10431,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10591,7 +10442,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:547f402a6d8d",
+      "content_version": "sha256:ab66ad0c88ae",
       "maintenance_status": "active"
     },
     {
@@ -10604,6 +10455,7 @@
       "canonical_url": "https://codexofreality.org/codex-white-paper.html",
       "parent": "index.html",
       "related_pages": [
+        "13-moon-whitepaper.html",
         "codex-white-paper.html"
       ],
       "search_keywords": "unsourced",
@@ -10615,7 +10467,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:02b1fa4356ad",
+      "content_version": "sha256:a97e43d11dfa",
       "maintenance_status": "active"
     },
     {
@@ -10640,7 +10492,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10652,7 +10503,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:97f67b1b9155",
+      "content_version": "sha256:35dd5a110d81",
       "maintenance_status": "active"
     },
     {
@@ -10676,7 +10527,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b67ffe9ced7c",
+      "content_version": "sha256:96d6c8e5cb2f",
       "maintenance_status": "active"
     },
     {
@@ -10700,7 +10551,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6ce558371890",
+      "content_version": "sha256:f712f1d612eb",
       "maintenance_status": "active"
     },
     {
@@ -10724,7 +10575,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d3363cea41d3",
+      "content_version": "sha256:8f1aa1cf7ff8",
       "maintenance_status": "active"
     },
     {
@@ -10748,7 +10599,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:488e82639649",
+      "content_version": "sha256:009bdf4e12d8",
       "maintenance_status": "active"
     },
     {
@@ -10772,7 +10623,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e489dd17e128",
+      "content_version": "sha256:471465a9b900",
       "maintenance_status": "active"
     },
     {
@@ -10796,7 +10647,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2c7a10ed2c82",
+      "content_version": "sha256:43315aef03bb",
       "maintenance_status": "active"
     },
     {
@@ -10820,7 +10671,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ade14c904d80",
+      "content_version": "sha256:5abb87bffbb7",
       "maintenance_status": "active"
     },
     {
@@ -10844,7 +10695,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:37c416f8db14",
+      "content_version": "sha256:3c0c0eb72476",
       "maintenance_status": "active"
     },
     {
@@ -10869,7 +10720,6 @@
         "scroll/lexicon.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10881,7 +10731,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ca34784e0bb5",
+      "content_version": "sha256:46e21cecf9d7",
       "maintenance_status": "active"
     },
     {
@@ -10915,7 +10765,6 @@
         "scroll/reader.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10929,7 +10778,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b3d9544f4745",
+      "content_version": "sha256:31e507bfa81f",
       "maintenance_status": "active"
     },
     {
@@ -10954,7 +10803,6 @@
         "scroll/index.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -10966,7 +10814,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2d4f4762a343",
+      "content_version": "sha256:bf95688d80e3",
       "maintenance_status": "active"
     },
     {
@@ -10989,7 +10837,6 @@
         "scroll/index.html",
         "scroll/search.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11001,7 +10848,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ff8c815d0cd3",
+      "content_version": "sha256:0780391e658d",
       "maintenance_status": "active"
     },
     {
@@ -11026,7 +10873,6 @@
         "scroll/index.html",
         "scroll/lexicon.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11038,7 +10884,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d5e9bb958200",
+      "content_version": "sha256:3fb60f63592f",
       "maintenance_status": "active"
     },
     {
@@ -11066,7 +10912,6 @@
         "start.html",
         "systems/archive.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11078,7 +10923,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1b98986686c8",
+      "content_version": "sha256:f6b85b72621c",
       "maintenance_status": "active"
     },
     {
@@ -11106,7 +10951,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11118,7 +10962,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:138bc648dad6",
+      "content_version": "sha256:011ee729a8e4",
       "maintenance_status": "test-page"
     },
     {
@@ -11144,11 +10988,13 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "spatt/about.html",
+        "spatt/index.html",
+        "spatt/rules.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11160,7 +11006,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f69b1d88491d",
+      "content_version": "sha256:8b4ec20dd854",
       "maintenance_status": "active"
     },
     {
@@ -11189,7 +11035,6 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11201,7 +11046,197 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9050fc10ba5b",
+      "content_version": "sha256:ae481af72d22",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "sparkept",
+      "path": "sparkept.html",
+      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. Monday, Sparkept opens: thirteen testers wanted, and the app is free to them.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/sparkept.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:d9558fc19562",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "spatt-about",
+      "path": "spatt/about.html",
+      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. The first thirteen to sign up are the testers; then the founding price; then the standard price. Whoever holds the app may stand a shop here.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/spatt/about.html",
+      "parent": "spatt/index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "sparkept.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:a55d616de40f",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "spatt-hosted-shops",
+      "path": "spatt/index.html",
+      "title": "Hosted Shops · SPATT · Codex of Reality",
+      "description": "The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules.",
+      "primary_domain": "Products",
+      "page_type": "index",
+      "canonical_url": "https://codexofreality.org/spatt/index.html",
+      "parent": "index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/rules.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:4a31a92cb28c",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "spatt-keeper",
+      "path": "spatt/keeper.html",
+      "title": "The Gate's Log · Keeper Readout · Codex of Reality",
+      "description": "The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/spatt/keeper.html",
+      "parent": "spatt/index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "unlisted",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:68e6bfdbf658",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "spatt-publish",
+      "path": "spatt/publish.html",
+      "title": "The Keeper's Publish Page · Codex Of Reality",
+      "description": "The shop keeper firing page for the Codex Of Reality shop on SPATT: the prepared greeting, the 28 goods and the full dress, published in one motion under the shop publish key, typed here and never kept.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/spatt/publish.html",
+      "parent": "spatt/index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/index.html",
+        "spatt/rules.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "unlisted",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:8329244b7ef0",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "spatt-house-rules",
+      "path": "spatt/rules.html",
+      "title": "House Rules for Hosted Shops · Codex of Reality",
+      "description": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the seller's own-ground freedom.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/spatt/rules.html",
+      "parent": "spatt/index.html",
+      "related_pages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "spatt/about.html",
+        "spatt/index.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:cd859cfa890c",
       "maintenance_status": "active"
     },
     {
@@ -11253,7 +11288,6 @@
         "start.html",
         "systems/frequencies.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11265,7 +11299,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:25ff4bd42259",
+      "content_version": "sha256:34319b7dc74c",
       "maintenance_status": "active"
     },
     {
@@ -11303,7 +11337,6 @@
         "theory/living-technology.html",
         "theory/operators.html",
         "theory/thirteen-moons.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11315,7 +11348,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:86ffe1f8672c",
+      "content_version": "sha256:307b3cdbde85",
       "maintenance_status": "active"
     },
     {
@@ -11341,7 +11374,6 @@
         "systems/frequencies.html",
         "systems/witness.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11353,7 +11385,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:454c04262d20",
+      "content_version": "sha256:6276ae1d4445",
       "maintenance_status": "active"
     },
     {
@@ -11379,7 +11411,6 @@
         "systems/frequencies.html",
         "systems/mind-renewal.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11391,7 +11422,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:21e40e56cda8",
+      "content_version": "sha256:8e98fc4e59e5",
       "maintenance_status": "active"
     },
     {
@@ -11417,7 +11448,6 @@
         "systems/frequencies.html",
         "systems/recoder.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11429,7 +11459,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dc21028c9ec5",
+      "content_version": "sha256:07110bea053e",
       "maintenance_status": "active"
     },
     {
@@ -11455,7 +11485,6 @@
         "start.html",
         "systems/frequencies.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11467,7 +11496,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3cfae1e92995",
+      "content_version": "sha256:59d00a5b0de4",
       "maintenance_status": "active"
     },
     {
@@ -11494,7 +11523,6 @@
         "start.html",
         "systems/frequencies.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11506,7 +11534,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c98c048dd4c0",
+      "content_version": "sha256:547a663184e7",
       "maintenance_status": "active"
     },
     {
@@ -11570,7 +11598,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11582,7 +11609,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:55aa5c192082",
+      "content_version": "sha256:eae8a01872f0",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11616,7 +11643,6 @@
         "theory/living-technology.html",
         "theory/memory.html",
         "theory/thirteen-moons.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11628,7 +11654,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:381974e698c9",
+      "content_version": "sha256:b83f8947614a",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11666,7 +11692,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11678,7 +11703,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:19c6aceaa8b7",
+      "content_version": "sha256:9e8726b88050",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11731,7 +11756,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11743,7 +11767,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b0c274211045",
+      "content_version": "sha256:bf8439179304",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11786,7 +11810,6 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11798,7 +11821,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c6d33d97c638",
+      "content_version": "sha256:4e826eea733e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11832,7 +11855,6 @@
         "theory/master-equation.html",
         "theory/notation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11844,7 +11866,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:962579b90d97",
+      "content_version": "sha256:5f278f5fafeb",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11876,7 +11898,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/operators.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11888,7 +11909,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea906fa78d2f",
+      "content_version": "sha256:e41aa5d682ea",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11921,7 +11942,6 @@
         "theory/memory.html",
         "theory/notation.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11933,7 +11953,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:564e9bc30fdd",
+      "content_version": "sha256:b88692cb2b6c",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11966,7 +11986,6 @@
         "theory/frequency-governance.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -11978,7 +11997,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:75e78832ec8f",
+      "content_version": "sha256:3b062b420fca",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12011,7 +12030,6 @@
         "theory/ethics.html",
         "theory/frequency-governance.html",
         "theory/glossary.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12023,7 +12041,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b7177c1780dc",
+      "content_version": "sha256:9ac0e6ae55f8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12056,7 +12074,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12068,7 +12085,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:494b0adbb0c0",
+      "content_version": "sha256:cc783472880a",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12100,7 +12117,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/memory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12112,7 +12128,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3912f107a03e",
+      "content_version": "sha256:41b4197aed2e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12147,7 +12163,6 @@
         "theory/frequency-governance.html",
         "theory/glossary.html",
         "theory/living-technology.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12159,7 +12174,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a01a52e15251",
+      "content_version": "sha256:78fde92f756f",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12188,7 +12203,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12200,7 +12214,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d1a9acc84b0b",
+      "content_version": "sha256:31ce65b69f44",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12229,7 +12243,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12241,7 +12254,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:56a191c0926c",
+      "content_version": "sha256:1105b4cb8c61",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12273,7 +12286,6 @@
         "theory/ethics.html",
         "theory/glossary.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12285,7 +12297,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:78537bdac3b7",
+      "content_version": "sha256:2c2c1fb8951b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12317,7 +12329,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12329,7 +12340,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c191be19b937",
+      "content_version": "sha256:c88eadbb82f6",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12362,7 +12373,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12374,7 +12384,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1c28700db1c3",
+      "content_version": "sha256:4df7343f1c7f",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12407,7 +12417,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12419,7 +12428,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3ebdafd89768",
+      "content_version": "sha256:124b019d1841",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12451,7 +12460,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12463,7 +12471,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1a5536b80057",
+      "content_version": "sha256:6d5d136db2f3",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12495,7 +12503,6 @@
         "theory/glossary.html",
         "theory/memory.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12507,7 +12514,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f6678de791a0",
+      "content_version": "sha256:b75659283dd8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12539,7 +12546,6 @@
         "theory/glossary.html",
         "theory/memory.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12551,7 +12557,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1efcdd1d0a0e",
+      "content_version": "sha256:cfcdb79447a7",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12583,7 +12589,6 @@
         "theory/glossary.html",
         "theory/memory.html",
         "theory/notation.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12595,7 +12600,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bec7ccea6727",
+      "content_version": "sha256:717bcab0e373",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12628,7 +12633,6 @@
         "theory/glossary.html",
         "theory/notation.html",
         "theory/operators.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12640,7 +12644,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:be746f3822c3",
+      "content_version": "sha256:c9013f8db9f2",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12746,7 +12750,6 @@
         "theory/operators.html",
         "theory/thirteen-moons.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12758,7 +12761,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ee9f30c8c90f",
+      "content_version": "sha256:a3175f673807",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12796,7 +12799,6 @@
         "theory/operators.html",
         "theory/unified-field.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12808,7 +12810,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea9fb51b43c4",
+      "content_version": "sha256:c75a197132ea",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12830,7 +12832,6 @@
         "theory.html",
         "theory/equations/eq16.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12842,7 +12843,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3cec36dffce3",
+      "content_version": "sha256:882840f5ca32",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12868,7 +12869,6 @@
         "theory/glossary.html",
         "theory/master-equation.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12880,7 +12880,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68745e08977a",
+      "content_version": "sha256:36ab483cdfc2",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12903,7 +12903,6 @@
         "theory/delta-framework.html",
         "theory/equations/eq01.html",
         "theory/unified-field.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12915,7 +12914,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1a984f8d2f41",
+      "content_version": "sha256:05062cbb9cab",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12928,6 +12927,7 @@
       "canonical_url": "https://codexofreality.org/theory/thirteen-moons.html",
       "parent": "index.html",
       "related_pages": [
+        "13-moon-whitepaper.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -12950,7 +12950,6 @@
         "theory/living-technology.html",
         "theory/memory.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12962,7 +12961,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ee08a0e91f95",
+      "content_version": "sha256:655cc3c3d322",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13006,7 +13005,6 @@
         "theory/operators.html",
         "theory/thirteen-moons.html",
         "theory/witness.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -13018,7 +13016,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:162b84152275",
+      "content_version": "sha256:d6f725365b94",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13067,7 +13065,6 @@
         "shop.html",
         "start.html",
         "theory.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -13079,7 +13076,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f333ab340560",
+      "content_version": "sha256:909ec1fc7602",
       "maintenance_status": "active"
     },
     {
@@ -13109,7 +13106,6 @@
         "teach.html",
         "theory.html",
         "timeline.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -13121,7 +13117,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3558cf8034f9",
+      "content_version": "sha256:24fb7d6d271f",
       "maintenance_status": "active"
     },
     {
@@ -13170,8 +13166,7 @@
         "theory.html",
         "theory/equations/eq02.html",
         "theory/memory.html",
-        "theory/operators.html",
-        "witness-world.html"
+        "theory/operators.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -13182,7 +13177,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2582c281dd71",
+      "content_version": "sha256:336fa3bf42e8",
       "maintenance_status": "active"
     },
     {
@@ -13202,7 +13197,6 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
-        "witness-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -13214,7 +13208,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cb416295a398",
+      "content_version": "sha256:e7966c3f7898",
       "maintenance_status": "active"
     }
   ]

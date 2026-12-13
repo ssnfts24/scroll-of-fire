@@ -20,7 +20,10 @@ const bytes = (p) => fs.statSync(path.join(root, p)).size;
 
 const SCENES = [
   { file: "docs/assets/img/cartoon/cartoon-companions.webp", page: "docs/companions.html", maps: "companions travelling together" },
-  { file: "docs/assets/img/cartoon/cartoon-moons-road.webp", page: "docs/moons.html", maps: "the year walked moon by moon" },
+  /* The moons-road scene stood on the 13 Moons page until the
+     Dec 6, 2026 redo: Aaron ordered every image on that page
+     redone, and the page's own new painted family carries it now.
+     The scene file stays in the repo; it is placed nowhere. */
   { file: "docs/assets/img/cartoon/cartoon-garden.webp", page: "docs/garden.html", maps: "this garden's real beds" },
   { file: "docs/assets/img/cartoon/cartoon-setting-out.webp", page: "docs/downloads.html", maps: "taking the work with you" },
   { file: "docs/assets/img/cartoon/cartoon-witness-desk.webp", page: "docs/witness.html", maps: "the Witness's desk" },

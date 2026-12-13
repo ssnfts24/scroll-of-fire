@@ -40,7 +40,7 @@
       const get = t => (parts.find(p => p.type === t) || {}).value;
       if (!get("year")) return null;
       const iso = `${get("year")}-${get("month")}-${get("day")}`;
-      const mapped = calendar.fromCivilDate({ date: iso, timeZone, boundaryMode: "midnight" });
+      const mapped = calendar.fromCivilDate({ date: Date.now(), timeZone, boundaryMode: "sunset" });
       if (!mapped) return null;
       if (mapped.insideCountedYear) {
         return { moon: mapped.moon, day: mapped.day, patternDay: mapped.dayOfPatternYear, outside: null };

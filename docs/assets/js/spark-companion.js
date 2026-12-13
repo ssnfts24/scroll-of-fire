@@ -2305,7 +2305,18 @@
       ? `translate(50 54) rotate(${STANCE_TILT[birth.bearing.stance] || 0}) translate(0 ${STANCE_DROP[birth.bearing.stance] || 0}) scale(${Math.round(bodyScale * birth.bearing.width * 1000) / 1000} ${Math.round(bodyScale * birth.bearing.height * 1000) / 1000}) translate(-50 -54)`
       : `translate(50 54) scale(${bodyScale}) translate(-50 -54)`;
     const birthAttrs = birth
-      ? ` data-spark-stance="${birth.bearing.stance}" data-spark-glowshape="${birth.harmony.glowShape}"`
+      ? ` data-spark-stance="${birth.bearing.stance}" data-spark-glowshape="${birth.harmony.glowShape}"${birth.finish ? ` data-spark-finish="${birth.finish}"` : ""}`
+      : "";
+    /* The surface finish, drawn — only with a birth profile
+     * handed in (:finish, Dec 7, 2026): bright a polished
+     * shine, matte a chalked veil, misted a diffused light.
+     * No profile, no finish layer: byte-identical. */
+    const finishLayer = birth && birth.finish
+      ? birth.finish === "bright"
+        ? `<ellipse cx="38" cy="36" rx="10" ry="6" fill="#ffffff" opacity="0.38" transform="rotate(-24 38 36)"/>`
+        : birth.finish === "matte"
+          ? `<circle cx="50" cy="54" r="29" fill="#ffffff" opacity="0.13"/>`
+          : `<circle cx="50" cy="54" r="31" fill="#ffffff" opacity="0.20"/><circle cx="50" cy="54" r="24" fill="#ffffff" opacity="0.10"/>`
       : "";
     return (
       `<svg viewBox="0 0 100 100" role="img" aria-label="A ${companion.kindName} Spark"${wrapOn ? ` data-spark-wrap="${WRAP_VERSION}"` : ""} data-spark-form="${companion.form}" data-spark-stage="${stage}" data-spark-size="${companion.shape ? companion.shape.size : 1}" data-spark-glow="${companion.shape ? companion.shape.glow : "soft"}" data-spark-gait="${companion.shape ? companion.shape.gait : "stroll"}" data-spark-shown="${(revealed || []).join(" ")}" data-spark-motes="${moteShape}"${birthAttrs}>` +
@@ -2325,6 +2336,7 @@
       (shown("crest") ? crestExtraShape(companion) : "") +
       `</g>` +
       eyeShape(companion) +
+      finishLayer +
       `</g>` +
       stageCrown +
       `</svg>`

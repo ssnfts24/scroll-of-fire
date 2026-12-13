@@ -348,10 +348,10 @@ test("the layer writes nothing and reads the day from the published coordinate o
   assert.ok(!/syncEmberLedger|appendEmberSpend/.test(layerSource),
     "the layer never touches the ledger's writing doors");
   assert.ok(!/fromCivilDate/.test(layerSource), "the layer converts nothing");
-  assert.ok(!/boundaryMode:\s*["']sunset["']/.test(layerSource),
-    "no sunset boundary mode stands anywhere in the stage");
-  assert.ok(layerSource.includes('boundaryMode: "midnight"'),
-    "today resolves at local midnight, the page's own road");
+  assert.ok(!/boundaryMode:\s*["']midnight["']/.test(layerSource),
+    "no midnight boundary mode stands anywhere in the stage");
+  assert.ok(layerSource.includes('boundaryMode: "sunset"'),
+    "today resolves at local sunset, the page's own road");
   assert.ok(layerSource.includes("anchorDate"),
     "the standing year is read from the position's own anchor — the engine position's patternYear is the era index, not the civil year");
   assert.ok(!/setItem|localStorage/.test(coreSource),

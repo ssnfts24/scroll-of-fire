@@ -230,6 +230,7 @@
         explanation: sentenceForm(core.element.explanation)
       } : null
     };
+    if (result.grand13) profile.grand13 = result.grand13;
     var todayGate = result.dailyMirror && result.dailyMirror.dailyGate;
     if (input.birthDate && pos.dayOfPatternYear && todayGate && todayGate.civilDate) {
       var life = lifeFacts(input.birthDate, pos.dayOfPatternYear, todayGate.civilDate, input.timeZone || "UTC");
@@ -678,7 +679,7 @@
   function todayISO() {
     var cal = global.PatternCalendar;
     if (cal && typeof cal.fromCivilDate === "function") {
-      var r = cal.fromCivilDate({ date: new Date(), timeZone: tz(), boundaryMode: "midnight" });
+      var r = cal.fromCivilDate({ date: new Date(), timeZone: tz(), boundaryMode: "sunset" });
       if (r && r.civilDate) return r.civilDate;
     }
     var d = new Date();
@@ -751,7 +752,7 @@
     var cal = global.PatternCalendar;
     if (!cal || !state.standing || !state.standing.calculated) { band.hidden = true; return; }
     var pos = state.standing.calculated.patternPosition || {};
-    var today = cal.fromCivilDate({ date: new Date(), timeZone: tz(), boundaryMode: "midnight" });
+    var today = cal.fromCivilDate({ date: new Date(), timeZone: tz(), boundaryMode: "sunset" });
     var parts = [];
     parts.push("<span>Your day: Pattern Day " + (pos.dayOfPatternYear || "outside the count") +
       (pos.moonNumber ? " · Moon " + pos.moonNumber + ", " + (pos.moonName || "") + ", day " + pos.dayInMoon : "") + "</span>");
@@ -965,7 +966,7 @@
         birthDate: input.birthDate,
         birthTime: input.hourKnown ? input.birthTime : "",
         timeZone: tz(),
-        boundaryMode: "midnight"
+        boundaryMode: "sunset"
       });
     } catch (e) {
       oracleSays("The reading could not be composed: " + (e && e.message ? e.message : "the day did not resolve") + ". Nothing was kept.");

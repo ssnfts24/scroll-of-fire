@@ -1775,11 +1775,11 @@
       if (s && s.civilDate) return s;
     } catch { /* fall through to the pipeline itself */ }
     const date = new Date();
-    // One day, midnight, everywhere (Aaron, Nov 26, 2026): the
-    // device's own zone, the day turning at midnight.
+    // One day, sunset, everywhere (Aaron, Dec 7, 2026): the
+    // device's own zone, the day turning at sunset.
     let timeZone = "UTC";
     try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
-    const options = { timeZone, boundaryMode: "midnight" };
+    const options = { timeZone, boundaryMode: "sunset" };
     let pos = null;
     try { pos = rootLike.SOFTemporalCursor && rootLike.SOFTemporalCursor.resolvePosition ? rootLike.SOFTemporalCursor.resolvePosition(date, options) : null; } catch { pos = null; }
     if (!pos) {
@@ -2430,10 +2430,10 @@
 
     function currentPosition() {
       const date = new Date();
-      // One day, midnight, everywhere (Aaron, Nov 26, 2026).
+      // One day, sunset, everywhere (Aaron, Dec 7, 2026).
       let timeZone = "UTC";
       try { timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
-      const options = { timeZone, boundaryMode: "midnight" };
+      const options = { timeZone, boundaryMode: "sunset" };
       let pos = null;
       try { pos = root.SOFTemporalCursor?.resolvePosition ? root.SOFTemporalCursor.resolvePosition(date, options) : null; } catch { pos = null; }
       if (!pos) {

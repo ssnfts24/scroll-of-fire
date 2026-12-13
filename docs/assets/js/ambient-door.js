@@ -71,9 +71,9 @@
     if (!iso) return;
 
     const mapped = calendar.fromCivilDate({
-      date: iso,
+      date: Date.now(),
       timeZone,
-      boundaryMode: "midnight"
+      boundaryMode: "sunset"
     });
     if (!mapped) return;
 

@@ -564,6 +564,30 @@
   ],
   "flat": [
     {
+      "id": "sparkept",
+      "title": "Sparkept — The Vault That Cannot Phone Home",
+      "path": "sparkept.html",
+      "reason": "Sparkept's own page: the tester-call film, the seven differences, the app's faces, and the tester call with its comments. A product door, like the app's download door beside it; flat by design."
+    },
+    {
+      "id": "spatt-about",
+      "title": "SPATT: Spark, Pay at the Table",
+      "path": "spatt/about.html",
+      "reason": "SPATT's own page: the coming-soon word and the founding list, standing beside the directory it speaks for. A record shelf, not story country; flat by design."
+    },
+    {
+      "id": "spatt-hosted-shops",
+      "title": "Hosted Shops",
+      "path": "spatt/index.html",
+      "reason": "The hosted shops' directory: a plain list drawn from the gate's store, name, Spark, and one line each. A record shelf, not story country; flat by design."
+    },
+    {
+      "id": "spatt-house-rules",
+      "title": "House Rules for Hosted Shops",
+      "path": "spatt/rules.html",
+      "reason": "The House Rules for Hosted Shops: a document page, read at a market stall. Record, not story country; flat by design."
+    },
+    {
       "id": "codex-guide",
       "title": "The Codex Guide",
       "path": "codex-guide.html",

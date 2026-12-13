@@ -69,7 +69,7 @@
       const get = t => (parts.find(p => p.type === t) || {}).value;
       if (!get("year")) return null;
       const iso = `${get("year")}-${get("month")}-${get("day")}`;
-      return calendar.fromCivilDate({ date: iso, timeZone, boundaryMode: "midnight" });
+      return calendar.fromCivilDate({ date: Date.now(), timeZone, boundaryMode: "sunset" });
     } catch { return null; }
   }
 

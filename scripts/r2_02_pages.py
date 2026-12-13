@@ -87,7 +87,7 @@ def living_nav(base):
     # page. The Scripture reader is a deep shelf, not a main room, so no
     # room is marked current here. Emitted by the generator so the
     # deterministic build keeps it; never hand-edit the generated pages.
-    return f"""<div class="living-nav travel-bar" data-living-nav data-travel-bar><nav class="living-nav-inner" aria-label="Travel bar — main rooms"><a class="living-nav-brand" href="{base}../index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a><ul class="living-nav-links"><li><a href="{base}../index.html">Home</a></li><li><a href="{base}../living-time-sphere.html">Sphere</a></li><li><a href="{base}../companions.html">Companions</a></li><li><a href="{base}../moons.html">13 Moons</a></li><li><a href="{base}../downloads.html">Library</a></li><li><a href="{base}../witness-world.html">Witness World</a></li><li><a href="{base}../shop.html">Shop</a></li><li><a href="{base}../witness.html">Witness</a></li><li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li></ul></nav></div>
+    return f"""<div class="living-nav travel-bar" data-living-nav data-travel-bar><nav class="living-nav-inner" aria-label="Travel bar — main rooms"><a class="living-nav-brand" href="{base}../index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a><ul class="living-nav-links"><li><a href="{base}../index.html">Home</a></li><li><a href="{base}../living-time-sphere.html">Sphere</a></li><li><a href="{base}../companions.html">Companions</a></li><li><a href="{base}../moons.html">13 Moons</a></li><li><a href="{base}../downloads.html">Library</a></li><li><a href="{base}../shop.html">Shop</a></li><li><a href="{base}../witness.html">Witness</a></li><li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li></ul></nav></div>
 """
 
 
@@ -176,12 +176,16 @@ def render_all(OUT, emit_text, books_meta, chapters, manifest, remnant, curated,
                 nxt = "../exodus/01.html"
             chips = "".join(f'<a href="{c:02d}.html"{" aria-current=page" if c == ci else ""}>{c}</a>' for c in range(1, n + 1))
             pn = ('<nav class="pn" aria-label="Chapter navigation">' + (f'<a rel="prev" href="{prev}">← Previous chapter</a>' if prev else "<span></span>") + (f'<a rel="next" href="{nxt}">Next chapter →</a>' if nxt else "<span></span>") + "</nav>")
+            marks = {"genesis": ("genesis-mark", "The Genesis mark: a seed splitting open with a small flame and seven rays, in gold on dark stone.", 705, 710), "exodus": ("exodus-mark", "The Exodus mark: stepping stones crossing wavy water toward a rising sun disc, in gold on dark stone.", 705, 711)}
+            mark_file, mark_alt, mark_w, mark_h = marks[slug]
+            mark_html = f'<img class="sf-book-mark" src="../../assets/img/scripture/{mark_file}.webp" alt="{mark_alt}" width="{mark_w}" height="{mark_h}" loading="lazy" decoding="async">'
             body = "".join(verse_block(v, remnant[o].get(v["id"]), ctx_by_verse, trad_by_verse) for v in vs)
             page = head(f"{bm['name']} {ci} — Scripture · Scroll of Fire", f"{bm['name']} chapter {ci}: Hebrew (WLC), English (WEB), word study, context and the Scroll's own commentary kept separate.", "../", f"scripture/{slug}/{ci:02d}.html")
             page += f"""<body class="sf-chapter living-ui" data-book="{o}" data-chapter="{ci}" data-chapters="{n}" data-base="../">
 {masthead('../')}
 <main id="main">
 <h1>{bm['name']} {ci}</h1>
+{mark_html}
 <p class="edition">Hebrew: WLC (OSHB) · English: World English Bible · {len(vs)} verses (Hebrew numbering)</p>
 <div id="sf-controls" class="controls" data-enhance></div>
 <noscript><p class="nojs">JavaScript is off: all text, per-verse word tables, context notes and the Scroll’s commentary remain available below. Display-mode switches, the word study panel and bookmarks need JavaScript.</p></noscript>
@@ -211,6 +215,7 @@ def render_all(OUT, emit_text, books_meta, chapters, manifest, remnant, curated,
 <h1>Genesis &amp; Exodus, in the original Hebrew</h1>
 <p class="lede">Complete Westminster Leningrad Codex text for Genesis 1–50 and Exodus 1–40 with a public-domain English translation, a word-by-word study of every Hebrew word, and the Scroll’s own commentary kept visibly apart from the Scripture.</p>
 <p class="draft">Draft checkpoint: Hebrew text, lemma and morphology are imported from OSHB; contextual interpretations are unreviewed drafts. See <a href="about.html">Sources &amp; method</a>.</p>
+<figure class="world-art" style="max-width:720px;margin:1.5rem auto;"><img src="../assets/img/scripture/scripture-door.webp" alt="Two large ancient books standing open on a stone lectern, their pages blank and faintly gold, with no writing and no religious symbols: the Scripture wing's door." width="1920" height="1280" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;border-radius:12px;"></figure>
 <section id="scripture-explainer" style="max-width:880px;margin:2rem auto;">
 <h2>Genesis and Exodus, word by word.</h2>
 <p>A short spoken tour of the Scripture reader: the complete Hebrew text of Genesis and Exodus, a study opened for every single word, the five layers kept visibly apart, and the page’s own stated limits. Press play and let the page explain itself.</p>
@@ -299,15 +304,15 @@ Your browser does not support the video element. The same tour is written out ac
 <section aria-labelledby="lemma-standing">
 <h2 id="lemma-standing">The standing word studies</h2>
 <p>A lemma is a word's dictionary form — the headword every occurrence of it gathers under. The detailed lemma records on this page are drawn live from the lexicon data when JavaScript runs. The Codex's fullest lemma studies stand here permanently, with or without JavaScript:</p>
-<ul>
-<li><a href="word-studies/adam.html">אָדָם — Adam</a>: man, humankind. Genesis 1–5 worked sense by sense.</li>
-<li><a href="word-studies/adamah.html">אֲדָמָה — Adamah</a>: ground, land. The curse-and-lifting arc, Genesis 3 to 8.</li>
-<li><a href="word-studies/enosh.html">אֱנוֹשׁ — Enosh</a>: man as mortal.</li>
-<li><a href="word-studies/ruach.html">רוּחַ — Ruach</a>: wind, breath, spirit; the Genesis 1:2 dispute laid out.</li>
-<li><a href="word-studies/nephesh.html">נֶפֶשׁ — Nephesh</a>: life, being, self.</li>
-<li><a href="word-studies/or.html">אוֹר — Or</a>: light; day-one light against day-four luminaries.</li>
-<li><a href="word-studies/shem.html">שֵׁם — Shem</a>: name, reputation, the Name.</li>
-<li><a href="word-studies/davar.html">דָּבָר — Davar</a>: word, thing, matter; the Ten Words and the word that does not return empty.</li>
+<ul class="standing-words">
+<li><a href="word-studies/adam.html"><span class="hebrew" lang="he" dir="rtl">אָדָם</span> — Adam</a>: man, humankind. Genesis 1–5 worked sense by sense.</li>
+<li><a href="word-studies/adamah.html"><span class="hebrew" lang="he" dir="rtl">אֲדָמָה</span> — Adamah</a>: ground, land. The curse-and-lifting arc, Genesis 3 to 8.</li>
+<li><a href="word-studies/enosh.html"><span class="hebrew" lang="he" dir="rtl">אֱנוֹשׁ</span> — Enosh</a>: man as mortal.</li>
+<li><a href="word-studies/ruach.html"><span class="hebrew" lang="he" dir="rtl">רוּחַ</span> — Ruach</a>: wind, breath, spirit; the Genesis 1:2 dispute laid out.</li>
+<li><a href="word-studies/nephesh.html"><span class="hebrew" lang="he" dir="rtl">נֶפֶשׁ</span> — Nephesh</a>: life, being, self.</li>
+<li><a href="word-studies/or.html"><span class="hebrew" lang="he" dir="rtl">אוֹר</span> — Or</a>: light; day-one light against day-four luminaries.</li>
+<li><a href="word-studies/shem.html"><span class="hebrew" lang="he" dir="rtl">שֵׁם</span> — Shem</a>: name, reputation, the Name.</li>
+<li><a href="word-studies/davar.html"><span class="hebrew" lang="he" dir="rtl">דָּבָר</span> — Davar</a>: word, thing, matter; the Ten Words and the word that does not return empty.</li>
 </ul>
 <p>For any other word: the <a href="../scroll/lexicon.html">Lexicon</a> searches 911 Hebrew forms, and every chapter page carries a static word-by-word table with the lemma id and morphology of every verse — open a chapter from the <a href="index.html">Scripture home page</a> and scroll to its table.</p>
 </section>

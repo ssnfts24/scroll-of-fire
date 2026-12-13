@@ -553,25 +553,20 @@ test("Homepage: shared mount initializer is used", () => {
   assert.ok(html.includes("LivingTimeSphere.mount"), "homepage uses shared mount initializer");
 });
 
-// ── 13 Moons page: Today sphere card present ──────────────────────────
+// ── 13 Moons page: the Sphere card retired (Dec 6, 2026 redo) ─────
 
-test("Moons page: Today Sphere card is in Today tab", () => {
+test("Moons page: no Today Sphere card stands (retired by the redo)", () => {
   const html = read("docs/moons.html");
-  assert.ok(html.includes("moons-sphere-today-card"), "Today Sphere card ID present");
-  assert.ok(html.includes("Enter Today's Sphere"),    "CTA link present");
-  assert.ok(html.includes("moons-sphere-today-preview"), "preview element present");
-  assert.ok(html.includes("living-time-sphere-live-data.js"), "shared live-data module script present");
-  assert.ok(html.includes("living-time-sphere-today.js"), "today module script present");
+  assert.ok(!html.includes("moons-sphere-today-card"), "the retired card does not stand");
+  assert.ok(!html.includes("moons-sphere-today-preview"), "the retired preview does not stand");
+  assert.ok(!html.includes("living-time-sphere-today.js"), "the today module is not loaded here");
 });
 
-test("Moons page: Today Sphere card loads today module", () => {
+test("Moons page: no Sphere mount stands (retired by the redo)", () => {
   const html = read("docs/moons.html");
-  assert.ok(html.includes("LivingTimeSphereTodayCard"), "initTodaySphereCard references module");
-});
-
-test("Moons page: shared mount initializer is used", () => {
-  const html = read("docs/moons.html");
-  assert.ok(html.includes("LivingTimeSphere.mount"), "moons page uses shared mount initializer");
+  assert.ok(!html.includes("LivingTimeSphereTodayCard"), "no today-card module is referenced");
+  assert.ok(!html.includes("LivingTimeSphere.mount"), "no shared mount stands on this page");
+  assert.ok(html.includes("living-time-sphere.html?marker=today"), "the Sphere is reached by its door");
 });
 
 // ── Sphere page: Phase 03 scripts and UI controls ─────────────────────

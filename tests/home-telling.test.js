@@ -42,7 +42,7 @@ test("the telling is computed from the canonical calendar only", () => {
   assert.match(JS, /PatternCalendar/);
   assert.match(JS, /fromCivilDate/);
   assert.match(JS, /PatternCalendarData/);
-  assert.match(JS, /boundaryMode: "midnight"/,
+  assert.match(JS, /boundaryMode: "sunset"/,
     "same boundary mode as the coordinate line above the panel");
 });
 
