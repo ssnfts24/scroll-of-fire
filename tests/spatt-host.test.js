@@ -289,7 +289,14 @@ test("the site pages stand: directory, rules confirmed, keeper readout", () => {
   assert.doesNotMatch(about, /[Rr]aise your hand/);
   assert.doesNotMatch(about, /first circle/);
   assert.doesNotMatch(about, /admitted by name\. Leave/);
-  assert.match(about, /Put me on the founding list/);
+  /* Re-pinned under Aaron's Dec 12, 2026 ruling (the offer's
+     new order: the testers first — the first 13 to sign up —
+     then the founding price, then the standard): the form's
+     road is the same list, and its button now speaks the
+     sign-up. The Dec 8 pin above ("Put me on the founding
+     list") stood until this word replaced it. */
+  assert.match(about, /Sign me up/);
+  assert.match(about, /The first thirteen are the testers/);
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /X-Spatt-House-Key/);
   assert.match(keeper, /founding-add/);

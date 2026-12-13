@@ -717,7 +717,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:46731a42b9f8",
+      "content_version": "sha256:da3ce6afbdf1",
       "maintenance_status": "active"
     },
     {
@@ -1562,7 +1562,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:838872c714a6",
+      "content_version": "sha256:9920fcac18b9",
       "maintenance_status": "active"
     },
     {
@@ -2119,7 +2119,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b82d5ce1f151",
+      "content_version": "sha256:84e27ddf100c",
       "maintenance_status": "active"
     },
     {
@@ -11001,7 +11001,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9664c4b01719",
+      "content_version": "sha256:9606f7867b79",
       "maintenance_status": "active"
     },
     {
@@ -11078,7 +11078,7 @@
       "id": "spatt-about",
       "path": "spatt/about.html",
       "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
-      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. Coming soon. Whoever holds the app may stand a shop here.",
+      "description": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation. The first thirteen to sign up are the testers; then the founding price; then the standard price. Whoever holds the app may stand a shop here.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/spatt/about.html",
@@ -11104,7 +11104,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d174d19cc680",
+      "content_version": "sha256:d33ef23a1f25",
       "maintenance_status": "active"
     },
     {

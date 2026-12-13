@@ -7,8 +7,11 @@
  * is Aaron's readout, answering only to the house key in
  * the x-spatt-house-key header against SPATT_HOUSE_KEY,
  * failing closed, in the house manner of spatt-host.mjs.
- * A plain GET answers the seat's standing in words and
- * never the list.
+ * POST { action: "standing" } is the public count (Dec 12,
+ * 2026): how many stand signed up and how many of the
+ * thirteen tester seats stand left — counts only, no key,
+ * no names. A plain GET answers the seat's standing in
+ * words and never the list.
  *
  * Storage: the Netlify Blobs store "spatt-waitlist", in the
  * SPATT keeping. The list's logic stands whole in the core
@@ -60,7 +63,7 @@ export default async function handler(req) {
     return json(200, {
       ok: true,
       seat: "spatt-waitlist",
-      words: "The founding list stands here. POST a name and an email to raise a founding hand; the list itself is read only by Aaron, behind the house key, and is never sold or shared.",
+      words: "The sign-up list stands here. POST a name and an email to sign up: the first thirteen are the testers. The list itself is read only by Aaron, behind the house key, and is never sold or shared.",
     });
   }
   if (req.method !== "POST") return json(405, { ok: false, error: "method not allowed" });

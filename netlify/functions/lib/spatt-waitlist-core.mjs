@@ -12,6 +12,17 @@
  * readout page (the same key and the same manner as the
  * gate's log: SPATT_HOUSE_KEY, typed each time, never kept).
  *
+ * Aaron's word (Dec 12, 2026, 16:39 PST) gives the list its
+ * order: "The testers are the first 13 to sign up" — then
+ * the founding price ($19), then the standard price ($39).
+ * So the list is now the sign-up list, and a sign-up's place
+ * in it is a fact the list itself keeps: the first thirteen
+ * places are the tester seats. The counting stands on the
+ * list alone — a public "standing" answer reads the list and
+ * reports counts only (how many stand, how many tester
+ * seats stand left), never a name or an address; a join
+ * answer tells the joiner their own place, and no one else's.
+ *
  * The fence, in the house manner: a honeypot field a human
  * never fills (a filled honeypot is answered with the
  * thank-you shape and stores nothing), shape caps on both
@@ -33,6 +44,7 @@ export const WAITLIST_NAME_MAX = 80;
 export const WAITLIST_EMAIL_MAX = 254;
 export const WAITLIST_RATE_MAX = 5;          /* joins per connection per window */
 export const WAITLIST_RATE_WINDOW_MS = 60 * 60 * 1000;
+export const TESTER_SEATS = 13;              /* Aaron, Dec 12, 2026: the first 13 to sign up */
 
 const LIST_KEY = "list";
 const FENCE_KEY = "fence";
@@ -61,6 +73,42 @@ async function readList(store) {
 }
 
 /**
+ * The standing of the list, and of one place in it. Counts
+ * only: how many stand signed up, how many of the thirteen
+ * tester seats stand left, and — for a place the caller
+ * names as their own — whether that place holds a seat.
+ * Nothing here carries a name or an address.
+ */
+export function standingOf(list, place) {
+  const joined = Array.isArray(list) ? list.length : 0;
+  const out = {
+    joined,
+    testerSeats: TESTER_SEATS,
+    testerSeatsLeft: Math.max(0, TESTER_SEATS - joined),
+  };
+  if (typeof place === "number" && place >= 1) {
+    out.place = place;
+    out.tester = place <= TESTER_SEATS;
+  }
+  return out;
+}
+
+/* The words a join answer speaks, by the joiner's own place. */
+function joinWords(place) {
+  if (place <= TESTER_SEATS) {
+    return "You stand on the list, at number " + place + " of the first thirteen: you hold a tester seat. A tester's founding standing is given, not sold. When SPATT opens, the letter will find you.";
+  }
+  return "You stand on the list, at number " + place + ". The thirteen tester seats stand filled ahead of you; the founding price of $19 is yours when SPATT opens, and the letter will find you.";
+}
+
+function alreadyWords(place) {
+  if (place <= TESTER_SEATS) {
+    return "That address already stands on the list, at number " + place + ": a tester seat. You are counted once, and the letter will find you. Nothing was written twice.";
+  }
+  return "That address already stands on the list, at number " + place + ". You are counted once, and the letter will find you. Nothing was written twice.";
+}
+
+/**
  * One join. body: { name, email, door } — "door" is the
  * honeypot: a field the page hides from humans. Outcomes
  * are named results carrying the words the page shows.
@@ -71,7 +119,7 @@ export async function joinWaitlist(store, body, ctx) {
   /* The honeypot: answered as a join, stored as nothing. */
   if (body && typeof body.door === "string" && body.door.trim() !== "") {
     return { status: 200, json: { ok: true, fenced: true,
-      words: "You stand on the founding list. When SPATT opens, the list hears first, at the founding price. Watch your inbox on the day." } };
+      words: "You stand on the list. When SPATT opens, the letter will find you. Watch your inbox on the day." } };
   }
 
   const name = normaliseWaitlistName(body && body.name);
@@ -86,7 +134,7 @@ export async function joinWaitlist(store, body, ctx) {
   }
   if (!store) {
     return { status: 503, json: { ok: false, reason: "store-unconfigured",
-      words: "The founding list is not standing yet, and nothing was stored. Write to codexofrealityshop@gmail.com and ask to be put on the list by hand." } };
+      words: "The sign-up list is not standing yet, and nothing was stored. Write to codexofrealityshop@gmail.com and ask to be put on the list by hand." } };
   }
 
   /* The rate fence: joins per connection, counted by hash. */
@@ -104,14 +152,34 @@ export async function joinWaitlist(store, body, ctx) {
   await store.setJSON(FENCE_KEY, fence);
 
   const list = await readList(store);
-  if (list.some((e) => e && e.email === email)) {
+  const standingAt = list.findIndex((e) => e && e.email === email);
+  if (standingAt >= 0) {
+    const place = standingAt + 1;
     return { status: 200, json: { ok: true, already: true,
-      words: "That address already stands on the founding list. You are counted once, and the letter will find you. Nothing was written twice." } };
+      standing: standingOf(list, place),
+      words: alreadyWords(place) } };
   }
   list.push({ name, email, at, source: "spatt-page" });
   await store.setJSON(LIST_KEY, list);
+  const place = list.length;
   return { status: 200, json: { ok: true, already: false,
-    words: "You stand on the founding list. When SPATT opens, the list hears first, at the founding price. Watch your inbox on the day." } };
+    standing: standingOf(list, place),
+    words: joinWords(place) } };
+}
+
+/**
+ * The public standing: counts only, read from the list
+ * itself, so the number a visitor sees is the number the
+ * list keeps — it cannot drift from the seats themselves.
+ * No house key: there is nothing private in a count.
+ */
+export async function readStanding(store) {
+  if (!store) {
+    return { status: 503, json: { ok: false, reason: "store-unconfigured",
+      words: "The sign-up list is not standing yet." } };
+  }
+  const list = await readList(store);
+  return { status: 200, json: { ok: true, standing: standingOf(list) } };
 }
 
 /**
@@ -126,7 +194,7 @@ export async function readWaitlist(store, ctx) {
   }
   if (!store) {
     return { status: 503, json: { ok: false, reason: "store-unconfigured",
-      words: "The founding list is not standing yet." } };
+      words: "The sign-up list is not standing yet." } };
   }
   const list = await readList(store);
   return { status: 200, json: { ok: true, count: list.length, list } };
@@ -135,6 +203,7 @@ export async function readWaitlist(store, ctx) {
 /** The one handler the face calls, in the gate's own shape. */
 export async function handleWaitlist(store, action, body, ctx) {
   if (action === "join") return joinWaitlist(store, body || {}, ctx || {});
+  if (action === "standing") return readStanding(store);
   if (action === "list") return readWaitlist(store, ctx || {});
   return { status: 400, json: { ok: false, error: "unknown action" } };
 }
