@@ -3,7 +3,7 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 537,
+    "resources": 538,
     "publicHtmlPages": 228,
     "catalogEntries": 90,
     "issueCounts": {
@@ -809,7 +809,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (16 files)",
+      "title": "docs/assets/data (17 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -877,7 +877,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (361 files)",
+      "title": "docs/assets/js (367 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -918,6 +918,23 @@
       "relatedProjects": [],
       "sourcePath": "docs/assets/search",
       "publicUrl": "https://codexofreality.org/assets/search",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
+      "id": "docs-assets:assets/search-packed",
+      "title": "docs/assets/search-packed (5 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/assets/search-packed",
+      "publicUrl": "https://codexofreality.org/assets/search-packed",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -14987,7 +15004,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (81 files)",
+      "title": "netlify/ (82 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15021,7 +15038,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (47 files)",
+      "title": "scripts/ (51 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15089,7 +15106,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (436 files)",
+      "title": "tests/ (440 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,

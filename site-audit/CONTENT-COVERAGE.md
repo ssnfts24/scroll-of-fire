@@ -127,7 +127,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Repository and deployed-content coverage
 
 - Public HTML pages inspected: **228**.
-- Total master-inventory records: **537**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Total master-inventory records: **538**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
 - Public-facing catalog entries: **90**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
@@ -149,4 +149,4 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 - Numbered archive folder: 7
 - Repository folder: 11
 - Repository root file: 58
-- Static assets: 25
+- Static assets: 26

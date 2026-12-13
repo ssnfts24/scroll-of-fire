@@ -23,6 +23,8 @@
 | `pages:registry:check` | `node scripts/build-page-registry.mjs --check` |
 | `search:index` | `node scripts/build-search-index.mjs` |
 | `search:index:check` | `node scripts/build-search-index.mjs --check` |
+| `search:packed` | `node scripts/build-search-index-packed.mjs` |
+| `search:packed:check` | `node scripts/build-search-index-packed.mjs --check` |
 | `r2:inventory` | `node scripts/build-r2-inventory.mjs` |
 | `r2:inventory:check` | `node scripts/build-r2-inventory.mjs --check` |
 | `r2:inventory:check:branch` | `node scripts/build-r2-inventory.mjs --check=branch` |
@@ -30,6 +32,10 @@
 | `land:one-push` | `node scripts/land-one-push.mjs` |
 | `validate` | `npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit` |
 | `validate:landing` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit` |
+| `spark:mind` | `node scripts/build-shared-mind.mjs` |
+| `spark:mind:check` | `node scripts/build-shared-mind.mjs --check` |
+| `spark:tinymark` | `node scripts/build-tinymark-stores.mjs` |
+| `spark:tinymark:check` | `node scripts/build-tinymark-stores.mjs --check` |
 | `spark:knowledge` | `node scripts/build-spark-knowledge.mjs` |
 | `spark:shelves` | `node scripts/build-spark-shelves.mjs` |
 | `spark:knowledge:check` | `node scripts/build-spark-knowledge.mjs --check` |
@@ -90,11 +96,14 @@
 | `scripts/build-scroll-editorial.mjs` | `docs/scroll/data/editorial-edition.json`, `docs/scroll/evidence/claim-register.json`, `docs/scroll/evidence/register.md` |
 | `scripts/build-scroll-library.mjs` | `docs/scroll/data/library.json`, `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
 | `scripts/build-scroll-search.mjs` | — |
+| `scripts/build-search-index-packed.mjs` | — |
 | `scripts/build-search-index.mjs` | `docs/data/site-catalog.json`, `docs/scroll/data/library.json`, `docs/scroll/data/reader-segments.json`, `docs/scroll/search/lexicon/lexicon-index.json`, `docs/scroll/evidence/claim-register.json` |
+| `scripts/build-shared-mind.mjs` | — |
 | `scripts/build-site-catalog.mjs` | `site-audit/pr5a-body.md`, `docs/downloads.html`, `docs/data/site-catalog.json` |
 | `scripts/build-spark-knowledge.mjs` | `docs/assets/data/page-registry.json`, `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json` |
 | `scripts/build-spark-relations.mjs` | `docs/data/site-catalog.json` |
 | `scripts/build-spark-shelves.mjs` | `docs/assets/data/spark-shelves.json` |
+| `scripts/build-tinymark-stores.mjs` | — |
 | `scripts/build-world-lands.mjs` | `docs/data/site-catalog.json` |
 | `scripts/free_all_circuits.py` | — |
 | `scripts/generate-equinox-passage-data.mjs` | `docs/data/equinox-passage/equinox-source-metadata.json`, `docs/data/equinox-passage/equinox-reference-2014-2027.json`, `docs/data/equinox-passage/equinox-passage-2014-2027.json` |
@@ -118,33 +127,33 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 205 |
-| `docs/assets/css/spark-companion.css` | 203 |
-| `docs/assets/css/living-ui.css` | 168 |
+| `docs/assets/css/site-mobile.css` | 206 |
+| `docs/assets/css/spark-companion.css` | 204 |
+| `docs/assets/css/living-ui.css` | 169 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/animations.css` | 100 |
-| `docs/assets/css/spark-agent-seat.css` | 91 |
-| `docs/assets/css/codex.css` | 77 |
-| `docs/assets/css/navigation.css` | 64 |
-| `docs/assets/css/social-bridge.css` | 58 |
-| `docs/assets/css/living-moon-theme.css` | 47 |
+| `docs/assets/css/animations.css` | 101 |
+| `docs/assets/css/spark-agent-seat.css` | 92 |
+| `docs/assets/css/codex.css` | 78 |
+| `docs/assets/css/navigation.css` | 65 |
+| `docs/assets/css/social-bridge.css` | 60 |
+| `docs/assets/css/living-moon-theme.css` | 49 |
 | `docs/assets/css/story-layer.css` | 21 |
 | `docs/theory/equations/assets/css/codex.css` | 19 |
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 207 |
-| `docs/assets/js/spark-presence.js` | 201 |
-| `docs/assets/js/site.js` | 181 |
-| `docs/assets/js/living-ui.js` | 168 |
+| `docs/assets/js/spark-companion.js` | 208 |
+| `docs/assets/js/spark-presence.js` | 202 |
+| `docs/assets/js/site.js` | 182 |
+| `docs/assets/js/living-ui.js` | 169 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/motion.js` | 99 |
-| `docs/assets/js/spark-relations.js` | 96 |
-| `docs/assets/js/spark-agent-seat.js` | 91 |
+| `docs/assets/js/motion.js` | 100 |
+| `docs/assets/js/spark-relations.js` | 97 |
+| `docs/assets/js/spark-agent-seat.js` | 92 |
 | `docs/assets/js/spark-3d.js` | 71 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 64 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 64 |
-| `docs/assets/js/calendar/pattern-calendar-format.js` | 64 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 65 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 65 |
+| `docs/assets/js/calendar/pattern-calendar-format.js` | 65 |
 
 ## Protected systems (do not modify)
 
