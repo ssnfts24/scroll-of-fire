@@ -947,7 +947,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "d5f308cc6ec21a5fba4ea923bec45cf8def652e12ae714d1e6f9d31a45857495",
+      "sha256": "e570eb934f19439961b5a273b2dce5f5c583807bfa1394d4e204edfe00e02d07",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -7217,7 +7217,7 @@
     },
     {
       "path": "docs/hearthmind-engine.html",
-      "sha256": "5da70c818f88c62bbe3e5ab832915eb8f457377798836935f83595030c5225a6",
+      "sha256": "70f96c3131923f135120dd9227ac7ad46e4d08dc02afbb3168b6955efe13f866",
       "publicUrl": "https://codexofreality.org/hearthmind-engine.html",
       "status": "operational"
     },
