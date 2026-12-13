@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 3262,
-    "bytes": 1373179992,
+    "bytes": 1373180005,
     "byGroup": {
       "tooling": 614,
       "manuscript": 17,
@@ -9549,7 +9549,7 @@
       "title": "page-registry.json",
       "format": "json",
       "bytes": 490011,
-      "sha256": "b432a9f6a5284b4f14afb75234b2997f1ab8e8bdbb1cebdce698db12d3774fa0",
+      "sha256": "3fabf1f54725bc55ffc9a92eda8addb7ab1257f1c1fb200b4b8e93f6cf65feb8",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -62798,8 +62798,8 @@
       "path": "docs/start.html",
       "title": "Start Here",
       "format": "html",
-      "bytes": 48114,
-      "sha256": "cda86f146f612b1597bd1521320b8958db617e71fd536d7d4c5007a599b61504",
+      "bytes": 48127,
+      "sha256": "2322f1519be01b742708999b7e0ab661fede9b4689763eca3631ac7dc6b93e33",
       "group": "site-page",
       "role": "Site page or support file",
       "deployed": true,
