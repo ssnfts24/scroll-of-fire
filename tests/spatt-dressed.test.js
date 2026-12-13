@@ -150,7 +150,7 @@ test("two shops, two records: distinct faces inside the one frame", async () => 
   assert.ok(bodyClasses(a).includes("dress-settling-shelves") && bodyClasses(a).includes("opening-heralds-arrival"), "Ana's dressing and opening stand");
   assert.ok(bodyClasses(b).includes("dress-living-border") && !bodyClasses(b).includes("dress-settling-shelves"), "Marta's dressing stands, and only hers");
   assert.ok(a.indexOf('id="gateSeat"') < a.indexOf('id="stage"'), "Ana's seat stands at the head, as her record orders");
-  assert.ok(b.indexOf('id="gateSeat"') > b.indexOf('id="stage"'), "Marta's seat stands at the table, as hers orders");
+  assert.ok(b.indexOf('id="gateSeat"') < b.indexOf('id="stage"'), "Marta's seat stands before the goods too (Dec 13, 2026: the living seat stands before the stage on every dressed serve, whatever place the stored page kept — a seat left at the foot of the table stood below Aaron's phone's first screen, and its Spark with it)");
   for (const h of [a, b]) {
     assert.ok(h.includes('id="gateFrame"') && h.includes(core.TRUST_LINE_MONEY), "both stand inside the one frame, under the same roof");
   }
