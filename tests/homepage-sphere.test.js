@@ -2273,6 +2273,29 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesBiggerStep = changed.has(
     "tests/sphere-bigger-step-2026-12-12.test.js"
   );
+  /*
+   * The Digital Pass landing declaration (Dec 12, 2026 —
+   * Aaron's word, given with the stop in view: "Let's merge
+   * all else we need to."). This change set declares itself
+   * by carrying its signature file
+   * (tests/digital-pass-site-aura.test.js, outside the
+   * protected directories), and its declared set names
+   * exactly one protected path: the Sphere page — and on
+   * that page exactly two lines, the cache marks on the
+   * display-sparks.css link (?v=20261205-1 → ?v=20261209-1)
+   * and the sphere-spark.css late link (?v=20261124-2 →
+   * ?v=20261209-1), so the Digital Pass round's refreshed
+   * seat-light styles reach returning visitors. No geometry,
+   * rendering, camera, motion, selection, label, calendar,
+   * service-worker, or version file is touched. Every other
+   * protected path still fails this test loudly.
+   */
+  const digitalPassDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesDigitalPass = changed.has(
+    "tests/digital-pass-site-aura.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2332,7 +2355,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesSunsetStandard && sunsetStandardDeclaredProtected.has(file)) ||
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)) ||
         (carriesGrand13 && grand13DeclaredProtected.has(file)) ||
-        (carriesBiggerStep && biggerStepDeclaredProtected.has(file)),
+        (carriesBiggerStep && biggerStepDeclaredProtected.has(file)) ||
+        (carriesDigitalPass && digitalPassDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
