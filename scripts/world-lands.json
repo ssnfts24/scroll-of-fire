@@ -18,11 +18,11 @@
     },
     {
       "entry": "codex-guide",
-      "reason": "The Codex Guide is record-only by its approved rulebook and carries no story (bible §8 rule 12). A quiet room off the Gate, plainly the Guide's."
+      "reason": "The Codex Guide is record-only by its approved rulebook and carries no story (bible \u00a78 rule 12). A quiet room off the Gate, plainly the Guide's."
     },
     {
       "entry": "guide",
-      "reason": "The Guide's own page — record-only by the same rulebook. Flat by design."
+      "reason": "The Guide's own page \u2014 record-only by the same rulebook. Flat by design."
     },
     {
       "entry": "sending-test",
@@ -34,7 +34,7 @@
     },
     {
       "entry": "about-aaron",
-      "reason": "A life story. No play in it — it stands as a written page, reached with respect from the Gate."
+      "reason": "A life story. No play in it \u2014 it stands as a written page, reached with respect from the Gate."
     },
     {
       "entry": "ethics",
@@ -42,47 +42,55 @@
     },
     {
       "entry": "repo-readme",
-      "reason": "The repository's own front door — a document about the work, not a room of the site."
+      "reason": "The repository's own front door \u2014 a document about the work, not a room of the site."
     },
     {
       "entry": "provenance",
-      "reason": "The Sphere's receipt shelf — a documentation page that names the sources behind the instrument's numbers. Record, not story country; flat by design."
+      "reason": "The Sphere's receipt shelf \u2014 a documentation page that names the sources behind the instrument's numbers. Record, not story country; flat by design."
     },
     {
       "entry": "methods",
-      "reason": "The methods page — how the Sphere and the calendar compute, and the evidence labels explained once. Documentation; flat by design."
+      "reason": "The methods page \u2014 how the Sphere and the calendar compute, and the evidence labels explained once. Documentation; flat by design."
     },
     {
       "entry": "get-the-app",
-      "reason": "The install door — a plain how-to page that puts the Codex on a phone's home screen. A doorway, not a room of the world; flat by design."
+      "reason": "The install door \u2014 a plain how-to page that puts the Codex on a phone's home screen. A doorway, not a room of the world; flat by design."
     },
     {
       "entry": "spark-living-day-app",
-      "reason": "The app's download door — a plain page that hands over the current build of Spark. Living Day and names its seal. A doorway, not a room of the world; flat by design."
+      "reason": "The app's download door \u2014 a plain page that hands over the current build of Spark. Living Day and names its seal. A doorway, not a room of the world; flat by design."
     },
     {
       "entry": "pay-in-person",
-      "reason": "The payment page — one page of roads for paying Aaron in person for the printed goods: card, Venmo, Cash App, and PayPal, each amount set before the tap. A doorway, not a room of the world; flat by design."
+      "reason": "The payment page \u2014 one page of roads for paying Aaron in person for the printed goods: card, Venmo, Cash App, and PayPal, each amount set before the tap. A doorway, not a room of the world; flat by design."
+    },
+    {
+      "entry": "the-clear-list",
+      "reason": "The Clear List — one page naming everything Aaron offers, each with its price in plain words and its road. A directory of the offering, not a country of the world; flat by design."
     },
     {
       "entry": "how-buying-works",
-      "reason": "The buying guide — a plain how-to page that names what the Stall sells, where the one till stands, and how a good travels home with the Spark. A doorway, not a room of the world; flat by design."
+      "reason": "The buying guide \u2014 a plain how-to page that names what the Stall sells, where the one till stands, and how a good travels home with the Spark. A doorway, not a room of the world; flat by design."
     },
     {
       "entry": "everything",
-      "reason": "The one-door index — a directory of the whole house, not a country of it. It points into every land and stands in none. Flat by design."
+      "reason": "The one-door index \u2014 a directory of the whole house, not a country of it. It points into every land and stands in none. Flat by design."
     },
     {
       "entry": "pattern-breaker",
-      "reason": "The daily puzzle — one pattern a day, seeded by the Pattern Day itself, the same for everyone. A self-contained room off the Gate; its country is the day, not the map. Flat by design."
+      "reason": "The daily puzzle \u2014 one pattern a day, seeded by the Pattern Day itself, the same for everyone. A self-contained room off the Gate; its country is the day, not the map. Flat by design."
+    },
+    {
+      "entry": "white-papers",
+      "reason": "The White Papers room: a record shelf of sealed documents with their hashes printed beside them. Record, not story country; flat by design."
     }
   ],
   "lands": [
     {
-      "character": "A wooded clearing at the road's beginning, where the Sparks live — and where your own Spark's home stands.",
+      "character": "A wooded clearing at the road's beginning, where the Sparks live \u2014 and where your own Spark's home stands.",
       "color": "#7fae5c",
       "door": "companions.html",
-      "doorLabel": "Companions — The Hearth",
+      "doorLabel": "Companions \u2014 The Hearth",
       "entries": [
         "companions",
         "aiyanas-world",
@@ -113,7 +121,7 @@
       }
     },
     {
-      "character": "A hill crowned with thirteen standing stones — the year seen whole. From the Wheel, look up: the Sphere turns above it.",
+      "character": "A hill crowned with thirteen standing stones \u2014 the year seen whole. From the Wheel, look up: the Sphere turns above it.",
       "color": "#b8c4ce",
       "door": "moons.html",
       "doorLabel": "13 Moons",
@@ -133,7 +141,7 @@
       }
     },
     {
-      "character": "A crossroads where five roads meet: one desk, one lantern, two books — the tale and the account.",
+      "character": "A crossroads where five roads meet: one desk, one lantern, two books \u2014 the tale and the account.",
       "color": "#c9a35f",
       "door": "witness.html",
       "doorLabel": "Witness",
@@ -168,7 +176,7 @@
       }
     },
     {
-      "character": "Shelved halls that go deep — lamplight, bound pages, and the oldest rooms of the house. The halls are the doorway; the text inside stays a reading room.",
+      "character": "Shelved halls that go deep \u2014 lamplight, bound pages, and the oldest rooms of the house. The halls are the doorway; the text inside stays a reading room.",
       "color": "#8a6f4d",
       "door": "scroll/index.html",
       "doorLabel": "Scroll Library",
@@ -240,10 +248,10 @@
       }
     },
     {
-      "character": "A working roundhouse and workshop yard — nothing believed until it has been tried.",
+      "character": "A working roundhouse and workshop yard \u2014 nothing believed until it has been tried.",
       "color": "#a85f5f",
       "door": "hub.html",
-      "doorLabel": "Year Map — the Hub",
+      "doorLabel": "Year Map \u2014 the Hub",
       "entries": [
         "hub",
         "t7",
@@ -261,7 +269,7 @@
       }
     },
     {
-      "character": "A small round listening room on its own rise — the world's smallest land.",
+      "character": "A small round listening room on its own rise \u2014 the world's smallest land.",
       "color": "#5f9ea8",
       "door": "systems/frequencies.html",
       "doorLabel": "Frequency Governance",
@@ -276,7 +284,7 @@
       }
     },
     {
-      "character": "An open yard for small things done daily, by hand — try first, then the reveal.",
+      "character": "An open yard for small things done daily, by hand \u2014 try first, then the reveal.",
       "color": "#c8b45f",
       "door": "practices.html",
       "doorLabel": "Practices",
@@ -312,10 +320,10 @@
       }
     },
     {
-      "character": "The gate where the road appears — the whole world as a raised relief on the Atlas Room's long table, under today's sky.",
+      "character": "The gate where the road appears \u2014 the whole world as a raised relief on the Atlas Room's long table, under today's sky.",
       "color": "#d8cfc0",
       "door": "index.html",
-      "doorLabel": "Home — the Front Door",
+      "doorLabel": "Home \u2014 the Front Door",
       "entries": [
         "codex-atlas",
         "site-search",
@@ -330,17 +338,17 @@
       }
     }
   ],
-  "note": "The Codex World's lands, defined over the site catalog (docs/data/site-catalog.json) per the approved world design (Nov 20, 2026). Every catalog entry is accounted for exactly once: shelved in one of the thirteen lands, named as the road (the Caravan), named as the sky (the Sphere), or named flat by design with its reason. scripts/build-world-lands.mjs validates this accounting against the catalog and generates docs/assets/js/world-lands.js — the data the World Gate is drawn from, so the map can never drift from the site. Land order is the design's table order; the moon-to-land count for 'today's land' follows this order (Moon N opens land N).",
+  "note": "The Codex World's lands, defined over the site catalog (docs/data/site-catalog.json) per the approved world design (Nov 20, 2026). Every catalog entry is accounted for exactly once: shelved in one of the thirteen lands, named as the road (the Caravan), named as the sky (the Sphere), or named flat by design with its reason. scripts/build-world-lands.mjs validates this accounting against the catalog and generates docs/assets/js/world-lands.js \u2014 the data the World Gate is drawn from, so the map can never drift from the site. Land order is the design's table order; the moon-to-land count for 'today's land' follows this order (Moon N opens land N).",
   "road": [
     {
       "entry": "covenant-caravan",
-      "note": "The Caravan is not a land. It is the road itself — the travelling way between lands, told in five stages."
+      "note": "The Caravan is not a land. It is the road itself \u2014 the travelling way between lands, told in five stages."
     }
   ],
   "sky": [
     {
       "entry": "living-time-sphere",
-      "note": "The Sphere is not a land. It is the sky over the whole world — the calendar's face — reached by looking up. Its works are untouched."
+      "note": "The Sphere is not a land. It is the sky over the whole world \u2014 the calendar's face \u2014 reached by looking up. Its works are untouched."
     }
   ]
 }

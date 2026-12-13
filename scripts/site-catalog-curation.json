@@ -7,7 +7,7 @@
     {
       "id": "scroll-scripture",
       "title": "Scroll and Scripture",
-      "description": "Read the Scroll, search its text, study Hebrew roots and follow Genesis 1–50.",
+      "description": "Read the Scroll, search its text, study Hebrew roots and follow Genesis 1\u201350.",
       "entryPoint": "scroll-library"
     },
     {
@@ -69,7 +69,7 @@
     {
       "id": "practice",
       "label": "Practice",
-      "description": "Manifest — the Remnant Visual Exercise. Seal a session; it takes its place on the Sphere's day.",
+      "description": "Manifest \u2014 the Remnant Visual Exercise. Seal a session; it takes its place on the Sphere's day.",
       "target": "manifest"
     },
     {
@@ -91,14 +91,14 @@
   ],
   "utilityPages": {
     "404.html": "Error page",
-    "privacy-policy.html": "Privacy policy — Codex of Reality",
+    "privacy-policy.html": "Privacy policy \u2014 Codex of Reality",
     "offline.html": "Offline recovery page",
-    "account.html": "Account — one sign-in for the app and the site (Gate G, G2)",
-    "aiyana-dashboard.html": "Aiyana's Story Door — her private story-approval panel (Nov 26, 2026); gated server-side, noindex, not a public page",
+    "account.html": "Account \u2014 one sign-in for the app and the site (Gate G, G2)",
+    "aiyana-dashboard.html": "Aiyana's Story Door \u2014 her private story-approval panel (Nov 26, 2026); gated server-side, noindex, not a public page",
     "spatt/keeper.html": "The Gate Spark's log readout for hosted shops (Dec 6, 2026); behind the house key, noindex, not a public page",
     "spatt/publish.html": "The keeper's own publish page for the Codex Of Reality shop (Dec 9, 2026); the prepared greeting, goods, and dress fired in one motion under the shop's own publish key, typed on the page and never kept; noindex, not a public page",
-    "birthday.html": "The Birthday Spark — the party maker and the party page (Dec 2, 2026); unlisted and noindex by design, reached from the Companions seat or by a party link; the party travels in its link and nothing is stored",
-    "hadley/index.html": "Hadley's birthday gift page (Dec 2, 2026) — a birthday clip and interactive card Aaron had made for his niece; unlisted by design, noindex, reachable only by its link, not a public page",
+    "birthday.html": "The Birthday Spark \u2014 the party maker and the party page (Dec 2, 2026); unlisted and noindex by design, reached from the Companions seat or by a party link; the party travels in its link and nothing is stored",
+    "hadley/index.html": "Hadley's birthday gift page (Dec 2, 2026) \u2014 a birthday clip and interactive card Aaron had made for his niece; unlisted by design, noindex, reachable only by its link, not a public page",
     "caravan.html": "Redirect to covenant-caravan.html",
     "index.html": "Homepage",
     "theory/ethics.html": "Redirect to ethics.html",
@@ -108,21 +108,21 @@
     "start.html": "Redirect to index.html",
     "witness-world.html": "Redirect to witness.html",
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html": "Redirect to codex-white-paper.html",
-    "assets/data/downloads-archive.html": "Data fragment — the downloads seal archive, fetched by the Library door on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-foundations.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-scripture.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-history.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-evidence.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-technology.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-prophecy.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-witness.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
-    "scroll/data/shelf-reference.html": "Data fragment — Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page"
+    "assets/data/downloads-archive.html": "Data fragment \u2014 the downloads seal archive, fetched by the Library door on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-foundations.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-scripture.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-history.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-evidence.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-technology.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-prophecy.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-witness.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page",
+    "scroll/data/shelf-reference.html": "Data fragment \u2014 Scroll shelf list, fetched by the Library on open (Batch E4); not a standalone page"
   },
   "entries": [
     {
       "id": "scroll-library",
       "title": "Scroll Library",
-      "description": "The Scroll of Fire Unsealed: reading edition, eight shelves, Genesis 1–50 and a link to every original line.",
+      "description": "The Scroll of Fire Unsealed: reading edition, eight shelves, Genesis 1\u201350 and a link to every original line.",
       "area": "scroll-scripture",
       "category": "Reading",
       "resourceType": "collection",
@@ -141,7 +141,7 @@
     {
       "id": "scripture-library",
       "title": "Genesis & Exodus Scripture",
-      "description": "A source-attributed Hebrew reader for Genesis 1–50 and Exodus 1–40, with word studies, morphology, lexical senses and separate interpretive layers.",
+      "description": "A source-attributed Hebrew reader for Genesis 1\u201350 and Exodus 1\u201340, with word studies, morphology, lexical senses and separate interpretive layers.",
       "area": "scroll-scripture",
       "category": "Scripture",
       "resourceType": "collection",
@@ -157,7 +157,7 @@
     {
       "id": "hebrew-word-studies",
       "title": "Hebrew Word Studies",
-      "description": "Seven Hebrew key words given the full treatment — spelling, root, morphology, semantic range, biblical examples, wordplay, cognates, traditions labelled as traditions, and uncertainties printed rather than smoothed over.",
+      "description": "Seven Hebrew key words given the full treatment \u2014 spelling, root, morphology, semantic range, biblical examples, wordplay, cognates, traditions labelled as traditions, and uncertainties printed rather than smoothed over.",
       "area": "scroll-scripture",
       "category": "Scripture",
       "resourceType": "collection",
@@ -273,7 +273,7 @@
     {
       "id": "one-word-a-day",
       "title": "One Word a Day",
-      "description": "One Word a Day: one Hebrew word in the full treatment — spelling, root, sound, and a real example — chosen by your Pattern Day and led by the Spark in about two minutes. Remembered on your device only.",
+      "description": "One Word a Day: one Hebrew word in the full treatment \u2014 spelling, root, sound, and a real example \u2014 chosen by your Pattern Day and led by the Spark in about two minutes. Remembered on your device only.",
       "area": "scroll-scripture",
       "category": "Reference",
       "resourceType": "page",
@@ -335,7 +335,7 @@
     {
       "id": "moons",
       "title": "13 Moons",
-      "description": "The Remnant 13×28 living calendar.",
+      "description": "The Remnant 13\u00d728 living calendar.",
       "area": "living-time",
       "category": "Calendar",
       "resourceType": "tool",
@@ -350,8 +350,8 @@
     },
     {
       "id": "pattern-breaker",
-      "title": "Pattern Breaker — the Daily Puzzle",
-      "description": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain — about two minutes, kept on your device only.",
+      "title": "Pattern Breaker \u2014 the Daily Puzzle",
+      "description": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself. See what is missing, find the one that breaks it, follow the chain \u2014 about two minutes, kept on your device only.",
       "area": "living-time",
       "category": "Practice",
       "resourceType": "page",
@@ -393,8 +393,8 @@
     },
     {
       "id": "codex-white-paper",
-      "title": "The Codex of Reality and the Living Sphere — A White Paper",
-      "description": "The whole work in one paper: the framework and its method, the 13 Moons, the Living Sphere and its layer programme, the Spark, and the Living Phone — as designed and as built, with the state of each part stated honestly.",
+      "title": "The Codex of Reality and the Living Sphere \u2014 A White Paper",
+      "description": "The whole work in one paper: the framework and its method, the 13 Moons, the Living Sphere and its layer programme, the Spark, and the Living Phone \u2014 as designed and as built, with the state of each part stated honestly.",
       "area": "living-time",
       "category": "Whitepaper",
       "resourceType": "document",
@@ -639,7 +639,7 @@
     },
     {
       "id": "pattern-garden",
-      "title": "The Pattern Garden — the Garden",
+      "title": "The Pattern Garden \u2014 the Garden",
       "description": "The garden game on the bench, remade: thirteen beds keyed to the thirteen Moons, plantings read from the real Western Washington farm record, growth counted from the keeper's kept days, and harvests kept as Life Atlas keepsakes on the visitor's own device.",
       "area": "systems",
       "category": "Practice",
@@ -653,8 +653,8 @@
     },
     {
       "id": "practice-wing",
-      "title": "Practices — the Exercises Wing",
-      "description": "Short exercises for a human in the Training Grounds: breath, attention, seeing, memory, and intention. Each finished exercise seals a practice record in the visitor's own Life Atlas — the same record the garden reads as rain — on this device only.",
+      "title": "Practices \u2014 the Exercises Wing",
+      "description": "Short exercises for a human in the Training Grounds: breath, attention, seeing, memory, and intention. Each finished exercise seals a practice record in the visitor's own Life Atlas \u2014 the same record the garden reads as rain \u2014 on this device only.",
       "area": "systems",
       "category": "Practice",
       "resourceType": "tool",
@@ -699,7 +699,7 @@
     {
       "id": "claims-atlas",
       "title": "Documentation Hub",
-      "description": "Documented claims and facts in one hub: government, corporations, the Epstein record, Tesla, orphan trains, the Old World, and the Codex's own 21-claim register — each entry tied to a named source and graded by the state of its evidence.",
+      "description": "Documented claims and facts in one hub: government, corporations, the Epstein record, Tesla, orphan trains, the Old World, and the Codex's own 21-claim register \u2014 each entry tied to a named source and graded by the state of its evidence.",
       "area": "evidence",
       "category": "Evidence",
       "resourceType": "tool",
@@ -728,7 +728,7 @@
     {
       "id": "theory-hub",
       "title": "Theory Hub",
-      "description": "Master Equation, Unified Field, Canon 0–17, operators and the Δ framework.",
+      "description": "Master Equation, Unified Field, Canon 0\u201317, operators and the \u0394 framework.",
       "area": "evidence",
       "category": "Theory",
       "resourceType": "collection",
@@ -742,7 +742,7 @@
     },
     {
       "id": "theory-canon",
-      "title": "Canon 0–17",
+      "title": "Canon 0\u201317",
       "description": "Index of the Codex theory canon.",
       "area": "evidence",
       "category": "Theory",
@@ -756,7 +756,7 @@
     },
     {
       "id": "theory-equations",
-      "title": "Equations 0–17",
+      "title": "Equations 0\u201317",
       "description": "Eighteen equation pages of the Codex theory system.",
       "area": "evidence",
       "category": "Theory",
@@ -771,7 +771,7 @@
     {
       "id": "theory-master-equation",
       "title": "The Master Equation",
-      "description": "Reality = Energy × Information × Intention × …",
+      "description": "Reality = Energy \u00d7 Information \u00d7 Intention \u00d7 \u2026",
       "area": "evidence",
       "category": "Theory",
       "resourceType": "page",
@@ -812,7 +812,7 @@
     },
     {
       "id": "theory-delta",
-      "title": "Δ0–Δ7 Framework",
+      "title": "\u03940\u2013\u03947 Framework",
       "description": "Eight stages from frame and source through witness and gate.",
       "area": "evidence",
       "category": "Theory",
@@ -841,7 +841,7 @@
     {
       "id": "theory-thirteen-moons",
       "title": "13 Moons Theory",
-      "description": "The 13×28 symbolic calendar as a theory chapter.",
+      "description": "The 13\u00d728 symbolic calendar as a theory chapter.",
       "area": "evidence",
       "category": "Theory",
       "resourceType": "page",
@@ -1020,7 +1020,7 @@
     {
       "id": "card-album",
       "title": "The Card Album",
-      "description": "The Codex card album: cards found around the site through real acts — witnessing a day, hearing a word, meeting a Spark — kept on this device, each with its collection face and its game face.",
+      "description": "The Codex card album: cards found around the site through real acts \u2014 witnessing a day, hearing a word, meeting a Spark \u2014 kept on this device, each with its collection face and its game face.",
       "area": "living-time",
       "category": "Companion",
       "resourceType": "page",
@@ -1034,8 +1034,8 @@
     },
     {
       "id": "spark-echo",
-      "title": "Spark Echo — the Memory Game",
-      "description": "Spark Echo: the Spark plays a sequence of lights, tones and words, and you play it back. It grows by one step every round. Three modes — Light & Tone, Words from the Hebrew studies, and the frequency page's own tones, played exactly. Kept on your device only.",
+      "title": "Spark Echo \u2014 the Memory Game",
+      "description": "Spark Echo: the Spark plays a sequence of lights, tones and words, and you play it back. It grows by one step every round. Three modes \u2014 Light & Tone, Words from the Hebrew studies, and the frequency page's own tones, played exactly. Kept on your device only.",
       "area": "living-time",
       "category": "Companion",
       "resourceType": "page",
@@ -1049,7 +1049,7 @@
     {
       "id": "read-your-own-day",
       "title": "Read Your Own Day",
-      "description": "Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it — with your own hands, in a few minutes.",
+      "description": "Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it \u2014 with your own hands, in a few minutes.",
       "area": "living-time",
       "category": "Practice",
       "resourceType": "page",
@@ -1063,8 +1063,8 @@
     },
     {
       "id": "genesis-5-timeline",
-      "title": "Walking the Long Line — Genesis 5",
-      "description": "Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.",
+      "title": "Walking the Long Line \u2014 Genesis 5",
+      "description": "Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch \u2014 whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.",
       "area": "scroll-scripture",
       "category": "Scripture",
       "resourceType": "page",
@@ -1078,8 +1078,8 @@
     },
     {
       "id": "witness-method",
-      "title": "The Witness Method — How to Check a Claim",
-      "description": "A short lesson in checking a claim, the way the Codex itself works: five evidence labels, practised on real claims from the Old World investigation — including the ones that failed their check.",
+      "title": "The Witness Method \u2014 How to Check a Claim",
+      "description": "A short lesson in checking a claim, the way the Codex itself works: five evidence labels, practised on real claims from the Old World investigation \u2014 including the ones that failed their check.",
       "area": "evidence",
       "category": "Evidence",
       "resourceType": "page",
@@ -1110,7 +1110,7 @@
     {
       "id": "aiyanas-world",
       "title": "Aiyana's World",
-      "description": "Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad — all kept only on the visitor's own device — and a story corner where additions wait for her yes before they can appear.",
+      "description": "Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad \u2014 all kept only on the visitor's own device \u2014 and a story corner where additions wait for her yes before they can appear.",
       "area": "living-time",
       "category": "Companion",
       "resourceType": "page",
@@ -1168,7 +1168,7 @@
     },
     {
       "id": "spark-living-day-app",
-      "title": "Spark. Living Day — Download the App",
+      "title": "Spark. Living Day \u2014 Download the App",
       "description": "Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.",
       "area": "systems",
       "category": "App",
@@ -1184,7 +1184,7 @@
     },
     {
       "id": "sparkept",
-      "title": "Sparkept — The Vault That Cannot Phone Home",
+      "title": "Sparkept \u2014 The Vault That Cannot Phone Home",
       "description": "Sparkept, the Codex of Reality's password vault: it holds no internet permission at all, so it cannot phone home. The tester call film, the seven differences, the app's own faces, and the thirteen tester seats.",
       "area": "systems",
       "category": "App",
@@ -1276,7 +1276,7 @@
     {
       "id": "downloads",
       "title": "Downloads & Integrity",
-      "description": "Integrity-sealed downloads of the root archive and numbered folders 1–7, with SHA-256 seals.",
+      "description": "Integrity-sealed downloads of the root archive and numbered folders 1\u20137, with SHA-256 seals.",
       "area": "archive",
       "category": "Downloads",
       "resourceType": "collection",
@@ -1287,6 +1287,23 @@
         "scroll-original"
       ],
       "featured": true
+    },
+    {
+      "id": "white-papers",
+      "title": "The White Papers",
+      "description": "Seven sealed papers, one per part of the work: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each stands as a download with its SHA-256 seal printed beside it, and the register shows every seal's succession.",
+      "area": "archive",
+      "category": "Whitepaper",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "papers.html",
+      "related": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "featured": false
     },
     {
       "id": "systems-archive",
@@ -1351,7 +1368,7 @@
     {
       "id": "codex-guide",
       "title": "The Codex Guide",
-      "description": "Ask a question in ordinary words and get an answer assembled from the site's own record: passages with their pages, claim cards with what they establish, what remains unverified, and their evidence grades, and calendar answers computed from the Pattern Calendar. A plainly labeled program — not Aaron and not Witness — that says so when the record doesn't cover a question. The question never leaves the visitor's browser.",
+      "description": "Ask a question in ordinary words and get an answer assembled from the site's own record: passages with their pages, claim cards with what they establish, what remains unverified, and their evidence grades, and calendar answers computed from the Pattern Calendar. A plainly labeled program \u2014 not Aaron and not Witness \u2014 that says so when the record doesn't cover a question. The question never leaves the visitor's browser.",
       "area": "archive",
       "category": "Discovery",
       "resourceType": "tool",
@@ -1411,8 +1428,8 @@
     },
     {
       "id": "methods",
-      "title": "How the Sphere Knows — Methods",
-      "description": "How the Sphere and the Pattern Calendar compute what they claim, in plain words — and the evidence labels the whole site uses, explained once.",
+      "title": "How the Sphere Knows \u2014 Methods",
+      "description": "How the Sphere and the Pattern Calendar compute what they claim, in plain words \u2014 and the evidence labels the whole site uses, explained once.",
       "area": "evidence",
       "category": "Evidence",
       "resourceType": "page",
@@ -1426,8 +1443,8 @@
     },
     {
       "id": "everything",
-      "title": "Everything — One Door",
-      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.",
+      "title": "Everything \u2014 One Door",
+      "description": "Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set \u2014 and the things still in the maker's hands, each in its true state.",
       "area": "living-time",
       "category": "Hub",
       "resourceType": "collection",
@@ -1441,6 +1458,22 @@
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "the-clear-list",
+      "title": "The Clear List",
+      "description": "Every app, download, and good the Codex of Reality offers, on one page: Spark. Living Day and SPARK! Wake the World free, the Pattern Calendar downloads, the printed goods at the table, the handmade work, the clothing at Fourthwall, and the things coming or held, each with its price in plain words and its road.",
+      "area": "artifacts",
+      "category": "Guide",
+      "resourceType": "page",
+      "status": "live",
+      "path": "list.html",
+      "related": [
+        "shop",
+        "pay-in-person",
+        "spark-living-day-app"
+      ],
+      "featured": false
     }
   ]
 }

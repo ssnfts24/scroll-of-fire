@@ -347,6 +347,12 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
+   "path": "list.html",
+   "name": "The Clear List · Codex of Reality",
+   "about": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checke…",
+   "domain": "Products"
+  },
+  {
    "path": "living-time-sphere.html",
    "name": "the Sphere",
    "about": "The whole year turning in one instrument, every day real, with the Hearth at its centre.",
@@ -402,6 +408,12 @@ window.SparkKnowledge = {
     "one word a day",
     "hebrew word"
    ]
+  },
+  {
+   "path": "papers.html",
+   "name": "The White Papers · Codex of Reality",
+   "about": "The white papers of the Codex of Reality: SPATT, the Spark, Spark.",
+   "domain": "Research"
   },
   {
    "path": "pattern-breaker.html",
