@@ -592,6 +592,12 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/css/sphere-commons.css",
+      "sha256": "b7be6042b4fe6a8507c144d9cdd77a58d4004f50cce9e9e3c584088c09d640d1",
+      "publicUrl": "https://codexofreality.org/assets/css/sphere-commons.css",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/css/sphere-day-world-adapter.css",
       "sha256": "2a96620f85407c2a7e497cff0dccde1576415a341924192c3f2f303216457b58",
       "publicUrl": "https://codexofreality.org/assets/css/sphere-day-world-adapter.css",
@@ -941,7 +947,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "534f6c104ad48f29656b41300465cd2daa0ca9f1b2c15004c09db6fb3b8439ef",
+      "sha256": "b00f4d3115e30513ee6e48000eb3e9fa608857fe3194821caca73b0dd4008f66",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -5092,6 +5098,18 @@
       "status": "operational"
     },
     {
+      "path": "docs/assets/js/sphere-commons-core.js",
+      "sha256": "5dae00b0f14264f841d0ba7477c13fa90a9e56271825f97b673ee8c7f11a6a7c",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-commons-core.js",
+      "status": "operational"
+    },
+    {
+      "path": "docs/assets/js/sphere-commons.js",
+      "sha256": "819f3832ef9b99c169a476cd79d7371551c2a95abfa6306cec2085d32e0ac114",
+      "publicUrl": "https://codexofreality.org/assets/js/sphere-commons.js",
+      "status": "operational"
+    },
+    {
       "path": "docs/assets/js/sphere-companion-layer.js",
       "sha256": "1d4dc0fc4b6cb54c977394c174552639c1156f63ff9ccdacad8e3486378cdc9a",
       "publicUrl": "https://codexofreality.org/assets/js/sphere-companion-layer.js",
@@ -7181,7 +7199,7 @@
     },
     {
       "path": "docs/living-time-sphere.html",
-      "sha256": "ca4d0a487f17497067532f16f7aa72a8bc0b247214c83cbf4c6be428de6497fc",
+      "sha256": "02a603fa7989b24183601123d4a41fab219f20cb86787a833206238e8d6a013f",
       "publicUrl": "https://codexofreality.org/living-time-sphere.html",
       "status": "operational"
     },
