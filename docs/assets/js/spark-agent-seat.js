@@ -409,6 +409,16 @@
                 document.head.appendChild(s);
               });
               if (!window.SparkKnowledge) await load("spark-knowledge.js");
+              if (!window.SparkShelves) {
+                /* The carried shelves ride beside the knowledge
+                 * and rest quietly if absent. */
+                try { await load("spark-shelves.js"); } catch { /* the shelves rest */ }
+              }
+              if (window.SparkKnowledge && window.SparkShelves && !window.SparkKnowledge.shelves) {
+                window.SparkKnowledge = Object.assign({}, window.SparkKnowledge, {
+                  shelves: window.SparkShelves.entries || []
+                });
+              }
               if (!window.SparkWayfinding) await load("spark-wayfinding.js");
               return !!(window.SparkWayfinding && window.SparkKnowledge);
             } catch { return false; }

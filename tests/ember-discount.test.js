@@ -1,8 +1,13 @@
 /*
  * The Ember discount road (Dec 5, 2026) — Aaron's
  * ruling the same day: Embers are discount credit,
- * 10 Embers = $1, capped at half an item's price,
- * spent through the #E: ledger, earned never bought.
+ * 10 Embers = $1, spent through the #E: ledger,
+ * earned never bought. The cap is Aaron's phone
+ * ruling of Dec 8, 2026 (the Ember remodel): $5 off
+ * a made thing at most — the Dec 5 half-price cap
+ * that offered $14 off a $28 shirt is superseded,
+ * and this battery's quote expectations were
+ * re-pinned to the $5 cap the day the remodel landed.
  * He tested the shop and found no discount standing;
  * this battery proves the road that now stands:
  *
@@ -10,8 +15,8 @@
  * docs/shop.html's JSON-LD, slug for slug, price for
  * price, so the two can never drift apart silently);
  * the quote arithmetic is the one law (the purse's
- * dollar value, capped at half the price, whole
- * Embers only); a claim reads the purse from the
+ * dollar value at parity, capped at half the price
+ * and at $5, whole Embers only); a claim reads the purse from the
  * record the keeper's ACCOUNT holds — never from a
  * number the page hands it; the dark road (no
  * Fourthwall API key in the environment) refuses
@@ -148,15 +153,25 @@ test("the catalogue is the shop page's own: every slug priced as the page prices
 
 /* ------------------------- the arithmetic ------------------------ */
 
-test("the quote law: 10 Embers = $1, capped at half the price, whole Embers", () => {
-  assert.deepEqual(emberQuote(75, 2800), { embers: 75, discountCents: 750, dueCents: 2050 });
-  assert.deepEqual(emberQuote(200, 1800), { embers: 90, discountCents: 900, dueCents: 900 });
-  assert.deepEqual(emberQuote(75, 4499), { embers: 75, discountCents: 750, dueCents: 3749 });
+test("the quote law: 10 Embers = $1, capped at $5 on a made thing, whole Embers", () => {
+  /* Re-pinned Dec 8, 2026 (the remodel): the $5 cap
+   * binds on every good the shelf carries — the $28
+   * tee takes $5 off, never the $14 the half-price
+   * cap offered. */
+  assert.deepEqual(emberQuote(75, 2800), { embers: 50, discountCents: 500, dueCents: 2300 });
+  assert.deepEqual(emberQuote(200, 2800), { embers: 50, discountCents: 500, dueCents: 2300 },
+    "a deep purse on the $28 tee: $5 off, $23 due — the struck line never returns");
+  assert.deepEqual(emberQuote(200, 1800), { embers: 50, discountCents: 500, dueCents: 1300 });
+  assert.deepEqual(emberQuote(75, 4499), { embers: 50, discountCents: 500, dueCents: 3999 });
   assert.deepEqual(emberQuote(5, 4499), { embers: 5, discountCents: 50, dueCents: 4449 });
   assert.deepEqual(emberQuote(0, 2800), { embers: 0, discountCents: 0, dueCents: 2800 });
   assert.deepEqual(emberQuote(-4, 2800), { embers: 0, discountCents: 0, dueCents: 2800 });
   /* Aaron's own purse case from the economy build: 75 on a $19 piece. */
-  assert.deepEqual(emberQuote(75, 1900), { embers: 75, discountCents: 750, dueCents: 1150 });
+  assert.deepEqual(emberQuote(75, 1900), { embers: 50, discountCents: 500, dueCents: 1400 });
+  /* A partial purse spends at parity inside the cap:
+   * 23 Embers take $2.30 off — Aaron's $2–5 band is a
+   * growing purse's visible range. */
+  assert.deepEqual(emberQuote(23, 2800), { embers: 23, discountCents: 230, dueCents: 2570 });
 });
 
 test("the code and the payload carry Fourthwall's own shape", () => {
@@ -184,9 +199,9 @@ test("a quote reads the purse from the account's own record", async () => {
   }, NOW);
   assert.equal(out.ok, true);
   assert.equal(out.balance, 75);
-  assert.equal(out.embers, 75);
-  assert.equal(out.discountCents, 750);
-  assert.equal(out.dueCents, 1050);
+  assert.equal(out.embers, 50);
+  assert.equal(out.discountCents, 500);
+  assert.equal(out.dueCents, 1300);
   assert.equal(out.roadLit, true);
 });
 
@@ -251,20 +266,20 @@ test("a lit claim mints one single-use code and settles one spend", async () => 
   }, NOW);
   assert.equal(out.ok, true);
   assert.equal(out.code, "EMBER-AB12CD34");
-  assert.equal(out.embers, 75);
-  assert.equal(out.discountCents, 750);
-  assert.equal(out.dueCents, 2050);
-  assert.equal(out.balance, 0);
-  assert.equal(out.raw, "s233-ab12cd34:75");
+  assert.equal(out.embers, 50);
+  assert.equal(out.discountCents, 500);
+  assert.equal(out.dueCents, 2300);
+  assert.equal(out.balance, 25);
+  assert.equal(out.raw, "s233-ab12cd34:50");
   assert.equal(transport.calls.length, 1);
   assert.equal(transport.calls[0].code, "EMBER-AB12CD34");
-  assert.equal(transport.calls[0].discount.money.value, 7.5);
+  assert.equal(transport.calls[0].discount.money.value, 5);
   const held = (await store.getSparkRecord(ACCOUNT)).text;
   assert.ok(held.includes("#E:"), "the ledger stands in the stored record");
-  assert.ok(held.includes("s233-ab12cd34:75"), "the spend stands in the ledger");
+  assert.ok(held.includes("s233-ab12cd34:50"), "the spend stands in the ledger");
   const rec = Whole.parse(held, Core);
   assert.equal(rec.sealState, "verified");
-  assert.equal(Whole.emberBalance(rec.embers), 0);
+  assert.equal(Whole.emberBalance(rec.embers), 25);
 });
 
 test("a replayed claim answers the same code and spends nothing twice", async () => {
@@ -280,12 +295,12 @@ test("a replayed claim answers the same code and spends nothing twice", async ()
   assert.equal(second.ok, true);
   assert.equal(second.already, true);
   assert.equal(second.code, first.code);
-  assert.equal(second.embers, 75, "the settled event's own amount, not a fresh quote");
-  assert.equal(second.discountCents, 750);
+  assert.equal(second.embers, 50, "the settled event's own amount, not a fresh quote");
+  assert.equal(second.discountCents, 500);
   assert.equal(transport.calls.length, 1, "the mint happened once");
   const rec = Whole.parse((await store.getSparkRecord(ACCOUNT)).text, Core);
   assert.equal(
-    rec.embers.filter((e) => e === "s233-ab12cd34:75").length, 1,
+    rec.embers.filter((e) => e === "s233-ab12cd34:50").length, 1,
     "exactly one spend event stands");
 });
 
@@ -347,7 +362,7 @@ test("a settle that fails after the mint hands over the code; the retry finishes
   assert.equal(retry.code, "EMBER-AB12CD34");
   const rec = Whole.parse((await base.getSparkRecord(ACCOUNT)).text, Core);
   assert.equal(
-    rec.embers.filter((e) => e === "s233-ab12cd34:75").length, 1,
+    rec.embers.filter((e) => e === "s233-ab12cd34:50").length, 1,
     "the book settled exactly once");
-  assert.equal(Whole.emberBalance(rec.embers), 0);
+  assert.equal(Whole.emberBalance(rec.embers), 25);
 });

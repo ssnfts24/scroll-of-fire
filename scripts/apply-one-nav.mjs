@@ -99,7 +99,6 @@ function travelBarBlock() {
     ["companions.html", "Companions"],
     ["moons.html", "13 Moons"],
     ["downloads.html", "Library"],
-    ["witness-world.html", "Witness World"],
     ["shop.html", "Shop"],
     ["witness.html", "Witness"]
   ];
@@ -153,6 +152,17 @@ for (const rel of walk(docsDir)) {
         `<link rel="stylesheet" href="assets/css/living-ui.css">\n  $1`
       );
     }
+  }
+
+  /* The account page's standing bar is refreshed from this same
+   * emission (Dec 12, 2026), so a change to the rooms reaches it
+   * too — before this, its bar was written only at its birth and
+   * no generator change could reach it. */
+  if (rel === "account.html" && html.includes("data-living-nav")) {
+    html = html.replace(
+      /<div class="living-nav travel-bar" data-living-nav data-travel-bar>[\s\S]*?<\/div>/,
+      travelBarBlock()
+    );
   }
 
   /* Joining the one-nav system means carrying the living layer

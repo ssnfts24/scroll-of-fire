@@ -31,6 +31,14 @@ export function createDoubleStore() {
   const restingSparkRecords = new Map(); // accountId\npassport -> {accountId, passport, text, updatedAt}
   const agentGrants = new Map(); // tokenId -> grant
   const agentTrail = new Map(); // accountId -> [line]
+  /* ---- SPEC S0 (Dec 8, 2026): the deep mind's and the
+   * media foundation's collections — same shapes as the
+   * Atlas store, per account, deleted with the account. */
+  const deepStanding = new Map(); // accountId -> standing doc
+  const deepMeter = new Map(); // accountId -> meter doc (two ledgers)
+  const mediaJobs = new Map(); // jobId -> job doc
+  const keepings = new Map(); // accountId|keepingId -> keeping doc
+  const makerJobs = new Map(); // jobId -> Maker bench job doc (Line G)
 
   return {
     kind: "double",
@@ -129,6 +137,78 @@ export function createDoubleStore() {
     async putRestingSparkRecord(record) {
       restingSparkRecords.set(record.accountId + "\n" + record.passport, { ...record });
     },
+    /* ---- SPEC S0: the deep standing (one document per
+     * account, rewritten whole from Stripe's facts or the
+     * keeper's own declaration — spec §1.2) ---- */
+    async getDeepStanding(accountId) {
+      const held = deepStanding.get(accountId);
+      return held ? { ...held } : null;
+    },
+    async putDeepStanding(doc) {
+      deepStanding.set(doc.accountId, { ...doc });
+    },
+    async getDeepStandingBySubscription(subscriptionId) {
+      for (const held of deepStanding.values()) {
+        if (held.stripeSubscriptionId === subscriptionId) return { ...held };
+      }
+      return null;
+    },
+    async getDeepStandingByCustomer(customerId) {
+      for (const held of deepStanding.values()) {
+        if (held.stripeCustomerId === customerId) return { ...held };
+      }
+      return null;
+    },
+    /* ---- SPEC S0: the meter — one document per account
+     * holding both ledgers, rewritten whole (§1.4) ---- */
+    async getDeepMeter(accountId) {
+      const held = deepMeter.get(accountId);
+      return held ? structuredClone(held) : null;
+    },
+    async putDeepMeter(doc) {
+      deepMeter.set(doc.accountId, structuredClone(doc));
+    },
+    /* ---- SPEC S0: the media job table and the keepings
+     * (§3) — jobs rewritten whole at every state change;
+     * keepings are metadata beside the Spark's record,
+     * never inside it ---- */
+    async putMediaJob(job) {
+      mediaJobs.set(job._id, { ...job });
+    },
+    async getMediaJob(jobId) {
+      const held = mediaJobs.get(jobId);
+      return held ? { ...held } : null;
+    },
+    async listMediaJobs() {
+      return [...mediaJobs.values()].map((j) => ({ ...j }));
+    },
+    /* ---- LINE G: the Maker bench's job table — jobs
+     * rewritten whole at every state change, ledger and
+     * all, beside the record, never inside it ---- */
+    async putMakerJob(job) {
+      makerJobs.set(job._id, structuredClone(job));
+    },
+    async getMakerJob(jobId) {
+      const held = makerJobs.get(jobId);
+      return held ? structuredClone(held) : null;
+    },
+    async listMakerJobs(accountId) {
+      return [...makerJobs.values()]
+        .filter((j) => accountId === undefined || j.accountId === accountId)
+        .map((j) => structuredClone(j));
+    },
+    async putKeeping(keeping) {
+      keepings.set(keeping.accountId + "|" + keeping.keepingId, { ...keeping });
+    },
+    async getKeeping(accountId, keepingId) {
+      const held = keepings.get(accountId + "|" + keepingId);
+      return held ? { ...held } : null;
+    },
+    async listKeepings(accountId) {
+      return [...keepings.values()]
+        .filter((k) => k.accountId === accountId)
+        .map((k) => ({ ...k }));
+    },
     /* True deletion: every row this account ever made. */
     async deleteAccountData(accountId, email) {
       const account = accounts.get(accountId);
@@ -153,6 +233,17 @@ export function createDoubleStore() {
         if (grant.accountId === accountId) agentGrants.delete(tokenId);
       }
       agentTrail.delete(accountId);
+      deepStanding.delete(accountId);
+      deepMeter.delete(accountId);
+      for (const [jobId, job] of mediaJobs) {
+        if (job.accountId === accountId) mediaJobs.delete(jobId);
+      }
+      for (const key of keepings.keys()) {
+        if (key.startsWith(accountId + "|")) keepings.delete(key);
+      }
+      for (const [jobId, job] of makerJobs) {
+        if (job.accountId === accountId) makerJobs.delete(jobId);
+      }
       if (account) {
         accounts.delete(accountId);
         byEmail.delete(account.email);

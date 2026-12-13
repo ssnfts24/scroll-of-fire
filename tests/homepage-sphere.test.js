@@ -1997,9 +1997,14 @@ test("no R1.7 protected file is touched by this branch", () => {
    * protected path: the Sphere page, changed by page furniture
    * only — one compact section at the foot of the page's main,
    * below the instrument: a heading, one line naming the film,
-   * and the player with its poster and preload="none", in the
-   * site's standing film pattern. The film and its poster
-   * stand in docs/assets/media/, outside the protected
+   * and the player. The player stood first as the local film
+   * with its poster and preload="none", in the site's standing
+   * film pattern; since Dec 9, 2026 (Aaron: "the YouTube
+   * replacing the videos… as the YouTube videos come out, we
+   * will update the videos") the seat carries the film's
+   * YouTube embed in the same place and size, loading lazy,
+   * and the web encode has left the tree. The poster stands
+   * in docs/assets/media/, outside the protected
    * directories. No geometry, rendering, camera, motion,
    * selection, label, calendar, service-worker, or version
    * file is touched, and the instrument's behaviour is
@@ -2270,6 +2275,35 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesSunsetStandard = changed.has(
     "tests/sunset-standard.test.js"
   );
+  /*
+   * The bigger step declaration (Dec 12, 2026 — Aaron,
+   * answering the Hearth round's report, which named these
+   * two moves and held them for his word: "Do whatever is
+   * best."). This change set declares itself by carrying its
+   * signature file
+   * (tests/sphere-bigger-step-2026-12-12.test.js, outside
+   * the protected directories), and its declared set names
+   * exactly two protected paths: the materials (ONE
+   * constant — globeHeight 0.115 → 0.17, the taller pin, so
+   * the Hearth's fire stands in the open band beneath the
+   * lifted globe; the pin, the collar, and the globe all
+   * derive from that constant) and the Sphere page (tag
+   * sequencing only: the crossings reckoning and the
+   * layered years move from the boot set to the page's own
+   * late set, in their original order, so the far-view
+   * weight lands after the first frame; the Equation view
+   * stays at boot as the centre's standing dress). No
+   * renderer, camera, motion, selection, label, calendar,
+   * service-worker, or version file is touched. Every
+   * other protected path still fails this test loudly.
+   */
+  const biggerStepDeclaredProtected = new Set([
+    "docs/assets/js/sphere/living-time-sphere-materials.js",
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesBiggerStep = changed.has(
+    "tests/sphere-bigger-step-2026-12-12.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2330,6 +2364,7 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesDiscordActivity && discordActivityDeclaredProtected.has(file)) ||
         (carriesGrand13 && grand13DeclaredProtected.has(file)) ||
         (carriesOpenCommons && openCommonsDeclaredProtected.has(file)),
+        (carriesBiggerStep && biggerStepDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

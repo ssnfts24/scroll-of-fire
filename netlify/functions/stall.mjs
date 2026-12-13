@@ -37,6 +37,13 @@
  * session and recorded on the order. A bad session
  * never blocks checkout.
  *
+ * POST { action: "checkout", emberTag, day } — the
+ * Ember discount claim (Dec 8, 2026): with a verified
+ * session, the basket's discount is composed against
+ * the account's stored record and stored before the
+ * session opens at the reduced amounts; the answer's
+ * `ember` field says plainly whether it applied.
+ *
  * POST { action: "my-orders", session, passport }
  * answers a signed-in keeper's own recorded orders
  * (Stage B): those stamped with their account id, or
@@ -60,9 +67,10 @@ import { fileURLToPath } from "node:url";
 
 import {
   createProductionOrderStore, createStallCheckout, fulfilStallOrder,
-  orderFromStallCheckoutCompleted, readMyOrders, recordOrder, stallConfig,
-  verifyWebhook,
+  orderFromStallCheckoutCompleted, readMyOrders, recordOrder,
+  resolveItemIds, sellableRows, stallConfig, verifyWebhook,
 } from "./lib/stall-core.mjs";
+import { composeStallDiscount } from "./lib/stall-discount-core.mjs";
 import { NOT_CONNECTED_WORDS, PREVIEW_WORDS } from "./lib/stripe-core.mjs";
 import { readSession } from "./lib/accounts-core.mjs";
 import {
@@ -265,14 +273,80 @@ export default async function handler(req) {
         accountId = accountSession.accountId;
       }
     } catch { accountId = ""; }
+    /* The Ember discount (Dec 8, 2026, the remodel):
+     * when the page asks with a claim tag and a verified
+     * account stands behind it, the basket's discount is
+     * composed against the account's stored record and
+     * STORED before the session opens (stall-discount-
+     * core's settle order) — spend first, session second,
+     * so no session ever promises a discount the ledger
+     * has not settled. Any failure to compose or store
+     * leaves the checkout whole at full price and says
+     * so in the answer's `ember` field: never a silent
+     * promise broken, never a dead end. A basket the
+     * catalogue itself refuses is refused by the
+     * checkout below, as it always has been, and no
+     * composition is attempted over it. */
+    let discount = null;
+    let emberAnswer = null;
+    const emberTag = typeof body.emberTag === "string"
+      && /^[a-z0-9]{4,12}$/.test(body.emberTag) ? body.emberTag : "";
+    if (emberTag && accountId) {
+      emberAnswer = { applied: false, reason: "no-store" };
+      try {
+        const accountsStore = await getAccountsStore();
+        const rowsRes = sellableRows(
+          catalogue, resolveItemIds({ item: body.item, items: body.items }));
+        if (accountsStore && rowsRes.ok) {
+          const held = await accountsStore.getSparkRecord(accountId);
+          if (!held || !held.text) {
+            emberAnswer = { applied: false, reason: "no-record" };
+          } else {
+            const engine = loadSparkEngine();
+            const composed = engine
+              ? composeStallDiscount(engine, held.text, {
+                rows: rowsRes.rows, day: body.day, tag: emberTag,
+              })
+              : { ok: false, reason: "no-engine" };
+            if (!composed.ok) {
+              emberAnswer = { applied: false, reason: composed.reason };
+            } else {
+              try {
+                await accountsStore.putSparkRecord({
+                  accountId,
+                  passport: composed.passport || held.passport,
+                  text: composed.text,
+                  updatedAt: Date.now(),
+                });
+                discount = { plan: composed.plan, emberTag };
+                emberAnswer = {
+                  applied: true, already: !!composed.already,
+                  totalEmbers: composed.totalEmbers,
+                  plan: composed.plan,
+                };
+              } catch {
+                emberAnswer = { applied: false, reason: "settle-failed" };
+              }
+            }
+          }
+        } else if (accountsStore && !rowsRes.ok) {
+          emberAnswer = null; /* the checkout's own refusal speaks */
+        }
+      } catch {
+        emberAnswer = { applied: false, reason: "no-store" };
+      }
+    }
     const session = await createStallCheckout({
       env, transport: fetchTransport, catalogue,
       item: body.item, items: body.items, passport: body.passport,
       account: accountId,
       successUrl: body.successUrl, cancelUrl: body.cancelUrl,
       siteOrigin: origin,
+      discount,
     });
-    return json(session, session.ok ? 200 : 400);
+    return json(
+      emberAnswer ? { ...session, ember: emberAnswer } : session,
+      session.ok ? 200 : 400);
   }
   const store = await createProductionOrderStore();
   const fulfilled = await fulfilStallOrder({

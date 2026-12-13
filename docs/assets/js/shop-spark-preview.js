@@ -53,19 +53,21 @@
  * "See it on your Spark" previews, and brings the panel
  * into view so the tap's answer can be seen; "View the
  * good" opens the good's own view — the good worn on the
- * Spark in full, what it does, its band and price, its
- * Embers price where the catalogue carries one (the
- * stall's own price line, in the stall's own shape), and
- * the road to take it at the Stall. Ember on this shelf
- * is presented the way the standing law runs it: digital
- * goods carry a full Embers price at the Stall, where
- * card or Embers pay at the same tap; the discount-code
- * road (10 Embers = $1 off, never past half an item's
- * price) belongs to the Fourthwall goods and is
- * shop-ember.js's to speak. Still read only: the view
- * writes nothing, wears nothing, and buys nothing —
- * taking a good stays the Stall's road, as the section's
- * own words have always said.
+ * Spark in full, what it does, its band and price, and
+ * the price Embers take it to at the Stall (the stall's
+ * own price line, in the stall's own shape), and the
+ * road to take it at the Stall. Ember on this shelf is
+ * presented the way the standing law runs it (Aaron's
+ * ruling, Dec 8, 2026, the Ember remodel): Ember is a
+ * discount, never a price — at the Stall it takes a
+ * digital good down to its floor, the one table the
+ * stall's stage door carries; the discount-code road
+ * (10 Embers = $1 off, $5 off at most on a made thing)
+ * belongs to the Fourthwall goods and is shop-ember.js's
+ * to speak. Still read only: the view writes nothing,
+ * wears nothing, and buys nothing — taking a good stays
+ * the Stall's road, as the section's own words have
+ * always said.
  *
  * By default the panel shows what the keeper's Spark
  * already carries, read from the goods shelf at
@@ -217,17 +219,19 @@
 
         /* The good's price, in the stall's own shape
          * (spark-goods.js's priceLine): band, dollars,
-         * and the Embers price where the catalogue
-         * carries one. Earned-only goods have no price,
-         * ever; edition and Moon-window goods carry no
-         * Embers price, and the line says so. */
+         * and the price Embers take the good to, from
+         * the one discount table the stage door carries.
+         * Earned-only goods have no price, ever. */
         function priceLineFor(it) {
           if (it.rarity && it.rarity.type === "earned-only") {
             return "Earned, never sold — no price, ever.";
           }
           var p = it.band + " · $" + it.price + " catalogue";
-          if (it.embers) p += " · or " + it.embers + " Embers";
-          else p += " · no Embers price";
+          var priceCents = Math.round(it.price * 100);
+          var floor = Stage.digitalFloorCents(priceCents);
+          if (floor < priceCents) {
+            p += " · with Embers, as low as $" + (floor / 100).toFixed(2);
+          }
           return p;
         }
 
@@ -344,7 +348,7 @@
           var earnedOnly = it.rarity && it.rarity.type === "earned-only";
           viewRoadWords.textContent = earnedOnly
             ? "Earned by living the days with your Spark. It is never sold, here or anywhere."
-            : "Goods are taken at the Stall, beside your Spark — card or Embers pay at the same tap.";
+            : "Goods are taken at the Stall, beside your Spark, where Embers take money off.";
           viewLink.hidden = !!earnedOnly;
           viewReturn = btn || null;
           view.hidden = false;
@@ -382,11 +386,11 @@
          * never the tap target again — a tap that means
          * nothing does nothing, and the two acts a keeper
          * can take stand on their own buttons. The
-         * card also gains the good's Embers line, where
-         * the catalogue carries one, so Ember's standing
-         * on a digital good is printed where the good
-         * stands, the way the Fourthwall goods print
-         * theirs. */
+         * card also gains the good's Embers line — the
+         * price Embers take it to at the Stall — so
+         * Ember's standing on a digital good is printed
+         * where the good stands, the way the Fourthwall
+         * goods print theirs. */
         var tappables = [];
         section.querySelectorAll(".good-card, .catalogue-list li")
           .forEach(function (el) { tappables.push(el); });
@@ -417,10 +421,13 @@
             "View " + it.name + " — what it is, its price, and the road to take it");
           viewBtn.addEventListener("click", function () { openView(it, viewBtn); });
           actions.appendChild(viewBtn);
-          if (it.embers) {
+          var floorCents = typeof it.price === "number" && it.price > 0
+            ? Stage.digitalFloorCents(Math.round(it.price * 100)) : null;
+          if (floorCents != null && floorCents < Math.round(it.price * 100)) {
             var emberLine = document.createElement("span");
             emberLine.className = "good-ember-line";
-            emberLine.textContent = "or " + it.embers + " Embers at the Stall";
+            emberLine.textContent = "Embers take it to $" +
+              (floorCents / 100).toFixed(2) + " at the Stall";
             actions.appendChild(emberLine);
           } else if (it.rarity && it.rarity.type === "earned-only") {
             var earnedLine = document.createElement("span");

@@ -1293,6 +1293,24 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "sparkept",
+      "title": "Sparkept — The Vault That Cannot Phone Home",
+      "description": "Sparkept, the Codex of Reality's password vault: it holds no internet permission at all, so it cannot phone home. The tester call film, the seven differences, the app's own faces, and the thirteen tester seats.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "sparkept.html",
+      "url": "https://codexofreality.org/sparkept.html",
+      "related": [
+        "spark-living-day-app",
+        "get-the-app",
+        "spatt-about"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "pay-in-person",
       "title": "Pay at the Table",
       "description": "Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.",
@@ -1345,7 +1363,7 @@
     {
       "id": "spatt-about",
       "title": "SPATT: Spark, Pay at the Table",
-      "description": "SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the founding list a seller raises a hand to. The app itself is fenced until its release; the page carries no download.",
+      "description": "SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the sign-up list a seller raises a hand to: the first thirteen are the testers, then the founding price, then the standard. The app itself is fenced until its release; the page carries no download.",
       "area": "artifacts",
       "category": "Guide",
       "resourceType": "page",

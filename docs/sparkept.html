@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="sof">
+<head>
+  <base href="./">
+  <script>if(location.hostname==="ssnfts24.github.io"){const base=document.querySelector("base");if(base)base.setAttribute("href","/scroll-of-fire/");}</script>
+
+  <meta charset="utf-8">
+  <title>Sparkept · The Vault That Cannot Phone Home · Codex of Reality</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. Monday, Sparkept opens: thirteen testers wanted, and the app is free to them.">
+  <link rel="canonical" href="https://codexofreality.org/sparkept.html">
+
+  <meta property="og:title" content="Sparkept · The Vault That Cannot Phone Home">
+  <meta property="og:description" content="Other apps ask you to trust them with your keys. Sparkept asks you to check.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codexofreality.org/sparkept.html">
+  <meta property="og:image" content="https://codexofreality.org/assets/img/shared/social/og-sparkept-1200x630.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sparkept · The Vault That Cannot Phone Home">
+  <meta name="twitter:description" content="Other apps ask you to trust them with your keys. Sparkept asks you to check.">
+  <meta name="twitter:image" content="https://codexofreality.org/assets/img/shared/social/og-sparkept-1200x630.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
+
+  <link rel="stylesheet" href="assets/css/codex.css?v=2026-06-04">
+  <link rel="stylesheet" href="assets/css/navigation.css">
+  <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
+  <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
+  <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/social-bridge.css">
+  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
+  <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
+  <style>
+    .install-wrap { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    .install-wrap h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 1rem; }
+    .install-lede { font-size: 1.12rem; line-height: 1.65; color: var(--muted, #9aa4be); max-width: 62ch; }
+    .install-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin: 2rem 0; }
+    .install-card { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 1.1rem 1.2rem; }
+    .install-card h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+    .install-card p { margin: 0; line-height: 1.6; color: var(--muted, #9aa4be); }
+    .install-step-block { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 1.4rem 1.5rem; margin: 1.25rem 0; }
+    .install-step-block h2 { margin: 0 0 0.75rem; font-size: 1.3rem; }
+    .install-step-block p { line-height: 1.65; color: var(--muted, #9aa4be); }
+    .install-button { display: inline-block; min-height: 48px; padding: 0.8rem 1.6rem; margin: 0.5rem 0 1rem; border-radius: 999px; border: 1px solid var(--gold, #f3c97a); background: var(--gold, #f3c97a); color: #14100a; font-weight: 700; font-size: 1rem; cursor: pointer; }
+    .install-note { border-left: 3px solid var(--gold, #f3c97a); padding: 0.25rem 0 0.25rem 1rem; margin: 1.5rem 0; line-height: 1.65; }
+    .install-footnotes { margin: 2rem 0 0; line-height: 1.65; color: var(--muted, #9aa4be); font-size: 0.95rem; }
+    .install-footnotes h2 { font-size: 1.05rem; margin: 0 0 0.5rem; color: inherit; }
+    .install-footnotes p { margin: 0 0 0.5rem; }
+    .kept-film { margin: 2rem 0 0; }
+    .kept-film video { border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; background: #05070d; }
+    .kept-shots { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 1.5rem 0 0; }
+    .kept-shots figure { margin: 0; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 0.9rem; }
+    .kept-shots img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .kept-shots figcaption { margin-top: 0.7rem; line-height: 1.55; color: var(--muted, #9aa4be); font-size: 0.95rem; }
+    .kept-shots figcaption strong { display: block; color: inherit; font-size: 1rem; margin-bottom: 0.25rem; }
+    .kept-comment-form label { display: block; line-height: 1.6; color: var(--muted, #9aa4be); }
+    .kept-comment-form input[type="text"], .kept-comment-form textarea { width: 100%; box-sizing: border-box; margin-top: 0.35rem; padding: 0.7rem 0.8rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.35); color: inherit; font: inherit; }
+    .kept-comment-form input[type="text"]:focus, .kept-comment-form textarea:focus { border-color: var(--gold, #f3c97a); outline: none; }
+    .kept-tester-form label { display: block; line-height: 1.6; color: var(--muted, #9aa4be); }
+    .kept-tester-form input[type="email"], .kept-tester-form input[type="text"] { width: 100%; box-sizing: border-box; margin-top: 0.35rem; padding: 0.7rem 0.8rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.35); color: inherit; font: inherit; }
+    .kept-tester-form input[type="email"]:focus, .kept-tester-form input[type="text"]:focus { border-color: var(--gold, #f3c97a); outline: none; }
+    .install-button[disabled] { opacity: 0.65; cursor: default; }
+    .kept-comment-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+    .kept-comment { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 0.85rem 1rem; }
+    .kept-comment-head { margin: 0 0 0.3rem; }
+    .kept-comment-when { color: var(--muted, #9aa4be); }
+    .kept-comment-words { margin: 0; line-height: 1.6; }
+  </style>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/social-bridge.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/presence.css?v=20261118-lw1">
+  <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
+  <script defer src="assets/js/release-state.js?v=20261207-1"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="assets/js/day-telling.js?v=20261118-lw1"></script>
+  <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
+  <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
+  <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
+</head>
+<body class="living-ui">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="living-nav travel-bar" data-living-nav data-travel-bar>
+    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
+      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+      <ul class="living-nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="living-time-sphere.html">Sphere</a></li>
+        <li><a href="companions.html">Companions</a></li>
+        <li><a href="moons.html">13 Moons</a></li>
+        <li><a href="downloads.html">Library</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="witness.html">Witness</a></li>
+        <li><a class="living-nav-support" href="https://cash.app/$AaronLaird7" target="_blank" rel="noopener">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main" class="install-wrap">
+    <p class="eyebrow">Sparkept</p>
+    <h1>The vault that cannot phone home</h1>
+    <p class="install-lede">
+      Other apps ask you to trust them with your keys. Sparkept
+      asks you to check.
+    </p>
+
+    <div class="kept-film">
+      <video controls preload="none" width="1920" height="1080"
+        style="width:100%;height:auto;display:block"
+        src="assets/media/sparkept-tester-call.mp4" poster="assets/media/sparkept-tester-call-poster.webp"
+        aria-label="Video: Sparkept, the vault that cannot phone home, the tester call">
+        Your browser does not support the video element. The same
+        words stand written out across this page.
+      </video>
+    </div>
+
+    <section aria-labelledby="kept-differences-h">
+      <h2 id="kept-differences-h" style="margin:2.5rem 0 0;font-size:1.3rem;">The seven differences</h2>
+      <div class="install-cards">
+        <div class="install-card">
+          <h2>No internet permission</h2>
+          <p>It holds no internet permission at all. Not switched
+          off. Not promised away. Absent. It cannot phone home.</p>
+        </div>
+        <div class="install-card">
+          <h2>On your phone alone</h2>
+          <p>Your passwords live on your phone alone, sealed under
+          a master password only you know.</p>
+        </div>
+        <div class="install-card">
+          <h2>Your fingerprint only guards the showing</h2>
+          <p>Your fingerprint only guards the showing.</p>
+        </div>
+        <div class="install-card">
+          <h2>Made on the phone</h2>
+          <p>It makes strong passwords for you, on the phone.</p>
+        </div>
+        <div class="install-card">
+          <h2>Your backup is the vault itself</h2>
+          <p>Your backup is the vault itself, sealed, carried by
+          you.</p>
+        </div>
+        <div class="install-card">
+          <h2>Updates cannot lose it</h2>
+          <p>Updates cannot lose it.</p>
+        </div>
+        <div class="install-card">
+          <h2>Screenshots come out black</h2>
+          <p>Screenshots inside it come out black.</p>
+        </div>
+      </div>
+      <p class="install-note">And a Spark lives in it, to help you
+      in plain words.</p>
+    </section>
+
+    <section aria-labelledby="kept-faces-h">
+      <h2 id="kept-faces-h" style="margin:2.5rem 0 0;font-size:1.3rem;">The app, face by face</h2>
+      <div class="kept-shots">
+        <figure>
+          <img src="assets/img/sparkept/01-the-door.png" alt="Sparkept's locked door: the master password field, Unlock, and Get support" loading="lazy" width="822" height="1782">
+          <figcaption><strong>The door</strong>
+          Locked. Your master password opens it, nothing else does.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/sparkept/02-the-vault-list.png" alt="The vault list: the keeper's passwords and passkeys, kept in the vault" loading="lazy" width="822" height="1782">
+          <figcaption><strong>The vault list</strong>
+          Your passport, kept in this vault.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/sparkept/03-a-key.png" alt="One key's face: its fields, Show and Copy, and the road to change its password" loading="lazy" width="822" height="1782">
+          <figcaption><strong>A key's face</strong>
+          One key, its fields, and the password maker one tap below.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/sparkept/04-the-chat.png" alt="The chat inside Sparkept: the keeper asks, the Spark answers in plain words" loading="lazy" width="822" height="1782">
+          <figcaption><strong>The chat</strong>
+          A Spark lives in it, to help you in plain words.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/sparkept/05-backup.png" alt="The Backup section: make my backup, bring a backup back" loading="lazy" width="822" height="1782">
+          <figcaption><strong>Backup</strong>
+          A backup is this vault itself, sealed under your master
+          password. No plain copy exists, anywhere.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/sparkept/06-get-support.png" alt="Get support: the mail opens in the keeper's own mail app, addressed and ready" loading="lazy" width="822" height="1782">
+          <figcaption><strong>Get support</strong>
+          Sparkept sends nothing itself. This opens your mail,
+          addressed and ready, and you send it.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="install-step-block" aria-labelledby="kept-testers-h">
+      <p class="eyebrow">The tester call</p>
+      <h2 id="kept-testers-h">Thirteen testers wanted</h2>
+      <p>Monday, Sparkept opens. Thirteen testers wanted, and the
+      app is free to them.</p>
+      <p><button class="install-button" type="button" id="kept-tester-open">Become a tester</button></p>
+      <div id="kept-tester-entry" hidden>
+        <form id="kept-tester-form" class="kept-tester-form" novalidate>
+          <p><label>Your email
+            <input type="email" id="kept-tester-email" name="email" maxlength="254" autocomplete="email" required>
+          </label></p>
+          <p hidden aria-hidden="true"><label>Leave this field empty
+            <input type="text" id="kept-tester-door" name="door" tabindex="-1" autocomplete="off">
+          </label></p>
+          <p><button class="install-button" type="submit">Claim my seat</button></p>
+          <p id="kept-tester-answer" role="status"></p>
+        </form>
+      </div>
+      <p id="kept-tester-standing" role="status">The tester seats stand at the head of the list: the first thirteen to claim hold them.</p>
+      <p>After the thirteen, the founding price of $29 stands, then the standard price of $49.</p>
+      <p>Questions, and word about the app, go to the support address: codexofrealitysupport@gmail.com.</p>
+      <p>No store page stands yet. The tester seats are claimed here, by the button; the support address answers questions, not seats.</p>
+    </section>
+
+    <section class="install-step-block" aria-labelledby="kept-comments-h">
+      <p class="eyebrow">Comments</p>
+      <h2 id="kept-comments-h">Answer the call in public</h2>
+      <p>Ask a question, or leave a word about the app. Comments
+      stand in the open, under the name you leave. Links cannot
+      ride them, and the keeper can take any comment down.</p>
+      <form id="kept-comment-form" class="kept-comment-form">
+        <p><label>Your name
+          <input type="text" id="kept-comment-name" name="name" maxlength="40" autocomplete="name" required>
+        </label></p>
+        <p><label>Your words
+          <textarea id="kept-comment-words" name="words" rows="4" maxlength="600" required></textarea>
+        </label></p>
+        <p hidden aria-hidden="true"><label>Leave this field empty
+          <input type="text" id="kept-comment-door" name="door" tabindex="-1" autocomplete="off">
+        </label></p>
+        <p><button class="install-button" type="submit">Leave your comment</button></p>
+        <p id="kept-comment-answer" role="status"></p>
+      </form>
+      <ul id="kept-comment-list" class="kept-comment-list"></ul>
+      <p id="kept-comment-empty">No comments stand yet. The first
+      word stands here.</p>
+      <noscript><p>The comments road runs on the page's script.
+      With script off, the tester call above is the door.</p></noscript>
+    </section>
+
+    <section class="install-footnotes" aria-labelledby="kept-notes-h">
+      <h2 id="kept-notes-h">The fine print, kept short</h2>
+      <p>What this page is for: the film, the seven differences,
+      the app's own faces, the tester call, and the comments, in
+      one place.</p>
+      <p>The six pictures are the app's own faces, rendered from
+      the real build over a tidy demo vault. No keeper's real keys
+      stand in them.</p>
+      <p>Sparkept is a product of the Codex of Reality.</p>
+    </section>
+
+    <div class="presence-guidance presence-guidance--card" data-presence-guidance data-guidance-practice-href="teach.html" data-guidance-note-href="moons.html#day-notes" hidden style="max-width:880px;margin:0 auto 2rem;"></div>
+  </main>
+  <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+
+  <footer>
+    <p>
+      © <span id="year">2026</span>
+      Aaron Paul Laird — Scroll of Fire · Codex of Reality · Scribe of Circuits
+    </p>
+  </footer>
+
+  <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
+  <script src="assets/js/living-trail.js?v=20261120-1"></script>
+  <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
+  <script defer src="assets/js/sparkept-comments.js?v=20261212-1"></script>
+  <script defer src="assets/js/sparkept-testers.js?v=20261212-1"></script>
+</body>
+</html>

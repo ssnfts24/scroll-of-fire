@@ -663,6 +663,108 @@ test("battery, Lost: doors by name and need, follow-ups, widening, an honest mis
   assert.ok(blocksText(res).includes("No door here goes by the words"));
 });
 
+/* -------------------------------------- the figure that stands first
+ *
+ * The fallback, redrawn (Dec 9, 2026): what stands in a seat
+ * before the face road opens is the being itself, in the
+ * engine's own grammar — the flat gold disc with three dots
+ * every room Spark once wore is retired, the site's one
+ * off-measure portrayal. Where the page already stands the
+ * whole standard, the seat's first paint IS its seed-born
+ * face, byte for byte the string standStandard sets. */
+
+function fakeEl(tag, created) {
+  const el = {
+    tagName: tag, children: [], className: "", textContent: "",
+    _innerHTML: "", _attrs: {},
+    classList: {
+      _set: new Set(),
+      add(c) { this._set.add(c); },
+      contains(c) { return this._set.has(c); }
+    },
+    setAttribute(k, v) { this._attrs[k] = String(v); },
+    getAttribute(k) { return k in this._attrs ? this._attrs[k] : null; },
+    appendChild(c) { this.children.push(c); return c; },
+    addEventListener() {},
+    remove() {}
+  };
+  Object.defineProperty(el, "innerHTML", {
+    get() { return this._innerHTML; },
+    set(v) { this._innerHTML = String(v); }
+  });
+  if (created) created.push(el);
+  return el;
+}
+
+function seatWorld(withStandard) {
+  const created = [];
+  const mount = fakeEl("div");
+  const document = {
+    readyState: "complete",
+    createElement(tag) { return fakeEl(tag, created); },
+    querySelector() { return null; },
+    querySelectorAll() { return []; },
+    getElementById(id) { return id === "display-lost-spark" ? mount : null; },
+    addEventListener() {},
+    head: fakeEl("head")
+  };
+  const context = { console, Promise, Date, Intl, setTimeout };
+  context.window = context;
+  context.globalThis = context;
+  context.document = document;
+  vm.createContext(context);
+  const run = (p) => vm.runInContext(
+    fs.readFileSync(path.join(root, "docs/assets/js", p), "utf8"), context, { filename: p });
+  run("display-sparks-core.js");
+  if (withStandard) {
+    run("spark-companion.js");
+    run("spark-birth.js");
+    run("spark-seat-standard.js");
+    run("oracle/spark-greeting-core.js");
+  }
+  run("display-sparks.js");
+  return { context, mount, orb: created.find((e) => e.className === "ds-orb") };
+}
+
+test("the fallback figure: no flat gold disc stands anywhere in the mount", () => {
+  const mount = fs.readFileSync(path.join(root, "docs/assets/js/display-sparks.js"), "utf8");
+  assert.ok(!mount.includes("#f2b63c"), "the old disc's gold is gone");
+  assert.ok(!mount.includes("#7a4d08"), "the old disc's three dots are gone");
+  assert.ok(!mount.includes('viewBox="0 0 64 64"'), "the old disc's frame is gone");
+});
+
+test("the fallback figure: with no road open, a seat's first paint is the being's construction", () => {
+  const { orb } = seatWorld(false);
+  assert.ok(orb, "the seat stands its figure");
+  const svg = orb.innerHTML;
+  assert.ok(svg.includes('viewBox="0 0 100 100"'), "the engine's own coordinates");
+  assert.ok(svg.includes('class="spark-glowfield"'), "the feathered glowfield stands");
+  assert.ok(svg.includes('class="spark-flame"'), "the flame wrap stands");
+  assert.ok(svg.includes('class="spark-motes"'), "the motes stand");
+  assert.ok(svg.includes('class="spark-eye"'), "the one great eye stands");
+  assert.ok(svg.includes('cx="50" cy="52" r="7"'), "the eye's dark disc at the engine's own place");
+  assert.ok(!svg.includes("#f2b63c"), "no flat disc");
+  assert.equal(orb.getAttribute("data-face-full"), null, "no seed-born face is claimed");
+});
+
+test("the fallback figure: where the standard stands, the first paint IS the seat's seed-born face", async () => {
+  const { context, orb, mount } = seatWorld(true);
+  const Std = context.SparkSeatStandard;
+  const Core2 = context.SparkCompanion;
+  const Birth = context.SparkBirth;
+  const c = Std.characterFor("lost", Core2, Birth);
+  const expected = Core2.renderSVG(c.companion, { stage: 0, birth: c.profile });
+  assert.equal(orb.innerHTML, expected, "first paint is renderSVG's own string, byte for byte");
+  assert.equal(orb.getAttribute("data-face-full"), "1");
+  assert.ok(orb.classList.contains("ds-face"));
+  // standStandard's road settles over it: the identical face is
+  // not re-set, and the seat takes its seed-born name.
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(orb.innerHTML, expected, "the face stands unchanged");
+  const nameEl = mount.children[0].children[1].children[0];
+  assert.equal(nameEl.textContent, c.name, "the seat answers to its seed-born name");
+});
+
 /* The wiring itself: the mind is lazy-loaded by the mount,
  * never preloaded by a page (the page-weight law), and the
  * mind file touches no DOM, no network, no storage. */

@@ -3,12 +3,20 @@
  * The SPATT founding wait list's function face (Dec 7, 2026).
  *
  * POST { action: "join", name, email, door } raises one
- * founding hand from SPATT's page. POST { action: "list" }
+ * founding hand from SPATT's page. POST { action: "claim",
+ * email, door } is the tester claim (Dec 12, 2026, 18:19
+ * PST): email only, the "Become a tester" button's road —
+ * it takes a seat while seats stand open and answers
+ * closed, storing nothing, when they stand filled.
+ * POST { action: "list" }
  * is Aaron's readout, answering only to the house key in
  * the x-spatt-house-key header against SPATT_HOUSE_KEY,
  * failing closed, in the house manner of spatt-host.mjs.
- * A plain GET answers the seat's standing in words and
- * never the list.
+ * POST { action: "standing" } is the public count (Dec 12,
+ * 2026): how many stand signed up and how many of the
+ * thirteen tester seats stand left — counts only, no key,
+ * no names. A plain GET answers the seat's standing in
+ * words and never the list.
  *
  * Storage: the Netlify Blobs store "spatt-waitlist", in the
  * SPATT keeping. The list's logic stands whole in the core
@@ -21,7 +29,22 @@
  */
 
 import { getStore } from "@netlify/blobs";
+import { createHash, timingSafeEqual } from "node:crypto";
 import { handleWaitlist } from "./lib/spatt-waitlist-core.mjs";
+
+/* A constant-time key comparison (site security hardening,
+ * Dec 9, 2026), in the house manner of spark-house's
+ * houseKeyMatches: both sides are hashed first, so the
+ * digests compared are always the same length and neither
+ * timing nor length can worry the key out of the door a
+ * byte at a time. A missing key on either side never
+ * matches. */
+function keyMatches(offered, expected) {
+  if (!offered || !expected) return false;
+  const a = createHash("sha256").update(String(offered), "utf8").digest();
+  const b = createHash("sha256").update(String(expected), "utf8").digest();
+  return timingSafeEqual(a, b);
+}
 
 function json(status, obj) {
   return new Response(JSON.stringify(obj), {
@@ -45,7 +68,7 @@ export default async function handler(req) {
     return json(200, {
       ok: true,
       seat: "spatt-waitlist",
-      words: "The founding list stands here. POST a name and an email to raise a founding hand; the list itself is read only by Aaron, behind the house key, and is never sold or shared.",
+      words: "The sign-up list stands here. POST an email to claim a tester seat, or a name and an email to sign up: the first thirteen are the testers. The list itself is read only by Aaron, behind the house key, and is never sold or shared.",
     });
   }
   if (req.method !== "POST") return json(405, { ok: false, error: "method not allowed" });
@@ -58,7 +81,7 @@ export default async function handler(req) {
   if (action === "list") {
     const expected = process.env.SPATT_HOUSE_KEY;
     if (!expected) return json(503, { ok: false, error: "the list's readout is not switched on yet" });
-    houseKeyOk = req.headers.get("x-spatt-house-key") === expected;
+    houseKeyOk = keyMatches(req.headers.get("x-spatt-house-key"), expected);
   }
 
   const ip = req.headers.get("x-nf-client-connection-ip")

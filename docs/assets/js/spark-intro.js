@@ -1953,6 +1953,17 @@
       wayfindingLoad = (async () => {
         try {
           if (!window.SparkKnowledge) await loadScript(scriptBase() + "spark-knowledge.js?v=20261130-1");
+          if (!window.SparkShelves) {
+            /* The carried shelves ride beside the knowledge;
+             * they enrich the answering and rest quietly if
+             * absent — the wayfinding stands either way. */
+            try { await loadScript(scriptBase() + "spark-shelves.js?v=20261208-1"); } catch { /* the shelves rest */ }
+          }
+          if (window.SparkKnowledge && window.SparkShelves && !window.SparkKnowledge.shelves) {
+            window.SparkKnowledge = Object.assign({}, window.SparkKnowledge, {
+              shelves: window.SparkShelves.entries || []
+            });
+          }
           if (!window.SparkWayfinding) await loadScript(scriptBase() + "spark-wayfinding.js?v=20261130-2");
           return !!(window.SparkWayfinding && window.SparkKnowledge);
         } catch {
