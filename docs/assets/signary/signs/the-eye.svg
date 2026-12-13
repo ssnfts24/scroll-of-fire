@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="The Eye">
+<title>The Eye</title>
+<path d="M10 64 Q64 14 118 64 Q64 114 10 64 Z" fill="none" stroke="#f3c97a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="64" r="17" fill="#0b1120"/><circle cx="64" cy="64" r="8" fill="#5fd4c4"/><circle cx="69" cy="58" r="3" fill="#fff"/>
+</svg>

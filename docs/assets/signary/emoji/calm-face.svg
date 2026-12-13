@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Calm Face">
+<title>Calm Face</title>
+<circle cx="64" cy="66" r="40" fill="#f3c97a"/><path d="M64 30 C50 22 48 10 52 4 C64 6 70 16 64 30 Z" fill="#9ed07a" stroke="#9ed07a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 60 Q64 66 78 60" fill="none" stroke="#0b1120" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M56 84 Q64 89 72 84" fill="none" stroke="#0b1120" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="30" cy="40" r="3" fill="#5fd4c4"/><circle cx="98" cy="44" r="2.6" fill="#5fd4c4"/><circle cx="94" cy="96" r="3" fill="#d99545"/>
+</svg>

@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Sealed">
+<title>Sealed</title>
+<path d="M40 58 v-8 a24 24 0 0 1 48 0 v8" fill="none" stroke="#f3c97a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><rect x="30" y="56" width="68" height="52" rx="10" fill="#131c33" stroke="#f3c97a" stroke-width="5"/><path d="M64 68 C71 76 73 82 73 88 A9 9 0 1 1 55 88 C55 80 60 75 64 68 Z" fill="#e07856" stroke="#e07856" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

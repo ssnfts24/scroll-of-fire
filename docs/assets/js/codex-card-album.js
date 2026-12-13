@@ -61,13 +61,39 @@
     });
   }
 
-  function likenessEl(comp, brth, cls) {
+  /* The living likeness (Dec 13, 2026): the album's likeness
+   * is not a still portrait pasted into card art. It is drawn
+   * the way the standard seat draws the Spark — the same
+   * seed, the same birth profile, and, where the keeper's own
+   * record stands behind it, the record's own stage, reveals
+   * and flame wrap, exactly as the presence draws them — and
+   * the holder carries the seat's motion (the is-living dress
+   * in codex-cards.css). A likeness drawn from a bare seed
+   * (the First Card's fallback road) still wears its birth
+   * profile and the same motion. */
+  function livingOpts(comp, brth, record) {
+    var opts = { birth: brth };
+    if (record && window.SparkCompanion) {
+      try {
+        var st = window.SparkCompanion.stageOf ? window.SparkCompanion.stageOf(record, comp) : null;
+        if (st) opts.stage = st.index;
+        if (window.SparkCompanion.revealsFor) {
+          opts.revealed = window.SparkCompanion.revealsFor({ record: record, companion: comp }).revealed;
+        }
+        if (window.SparkCompanion.wrapFor) opts.wrap = window.SparkCompanion.wrapFor(record);
+      } catch (e) { /* the birth drawing stands on its own */ }
+    }
+    return opts;
+  }
+
+  function likenessEl(comp, brth, cls, record) {
     if (!comp || !window.SparkCompanion || !window.SparkCompanion.renderSVG) return null;
     var svg = "";
-    try { svg = window.SparkCompanion.renderSVG(comp, { birth: brth }); } catch (e) { svg = ""; }
+    try { svg = window.SparkCompanion.renderSVG(comp, livingOpts(comp, brth, record)); } catch (e) { svg = ""; }
     if (!svg) return null;
     var wrap = el("div", "tcard__likeness " + cls);
-    var holder = el("div", "tcard__likeness-art");
+    var holder = el("div", "tcard__likeness-art is-living");
+    holder.setAttribute("data-living-likeness", "1");
     holder.innerHTML = svg;
     wrap.appendChild(holder);
     wrap.appendChild(el("span", "tcard__likeness-name", comp.name));
@@ -407,7 +433,7 @@
     // over the card's painting (§10). No Spark, no figure — the
     // seat stays unlit.
     if (likeness) {
-      var lik = likenessEl(companion, companionBirth, "tcard__likeness--corner");
+      var lik = likenessEl(companion, companionBirth, "tcard__likeness--corner", companionRecord);
       if (lik) art.appendChild(lik);
     }
     // Day-true face: a Moon card answers the real day, as a ribbon
@@ -575,7 +601,8 @@
     if (!fcCompanion && window.SparkCompanion) {
       try { fcCompanion = window.SparkCompanion.generate(pinned); } catch (e) { fcCompanion = null; }
     }
-    var fcLik = fcCompanion ? likenessEl(fcCompanion, birthForSeed(pinned), "tcard__likeness--centre") : null;
+    var fcLik = fcCompanion ? likenessEl(fcCompanion, birthForSeed(pinned), "tcard__likeness--centre",
+      companionRecord && companionRecord.seed === pinned ? companionRecord : null) : null;
     if (fcLik) art.appendChild(fcLik);
     front.appendChild(art);
     front.appendChild(typeEl(

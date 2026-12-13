@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="The Road">
+<title>The Road</title>
+<path d="M44 118 C44 84 84 74 84 44 C84 26 74 14 64 10" fill="none" stroke="#f3c97a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M84 118 C84 92 44 84 44 54" fill="none" stroke="#5fd4c4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="10" r="6" fill="#e07856"/><circle cx="44" cy="118" r="0.1" fill="#f3c97a"/><path d="M58 96 h12 M66 66 h10" fill="none" stroke="#f6efdd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

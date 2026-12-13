@@ -1239,6 +1239,63 @@ a.spark-button {
   color: var(--spark-dim);
 }
 
+/* ---------- v10: one conversation, phone-fit (Dec 13, 2026) ----------
+ * The conversation is the one shape on every seat. While it
+ * stands open the page behind it rests dimmed under a scrim
+ * and the panel itself stands solid, so no page words ever
+ * bleed through it (Aaron's phone photographs, Dec 13,
+ * 2026). Each choice may carry one mark of the house
+ * signary at its left — warmth, never noise. On a phone the
+ * panel is a bottom sheet: full width but for a margin, its
+ * foot on the screen's foot, its height capped, scrolling
+ * inside itself. */
+.spark-presence.is-conversation::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 6, 12, 0.52);
+  pointer-events: none;
+}
+
+.spark-presence.is-conversation .spark-presence-bubble {
+  background: rgba(10, 15, 28, 0.97);
+  backdrop-filter: none;
+}
+
+.spark-panel-choice {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: start;
+}
+
+.spark-panel-choice-sign {
+  grid-row: 1 / span 2;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  display: block;
+}
+
+.spark-panel-choice-label {
+  grid-column: 2;
+}
+
+.spark-panel-choice-purpose {
+  grid-column: 2;
+}
+
+.spark-presence-bubble.is-phone-sheet {
+  width: calc(100vw - 24px);
+  max-width: calc(100vw - 24px);
+  max-height: 78dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba(9, 13, 26, 0.98);
+  backdrop-filter: none;
+  border-radius: 16px 16px 12px 12px;
+}
+
 /* The day's own door: the one thing they would show you. */
 .spark-panel-choice-door .spark-panel-choice-label {
   color: var(--spark-gold);

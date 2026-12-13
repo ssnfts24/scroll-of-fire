@@ -727,9 +727,16 @@
      * what it is for. Descriptors are data; renderChoices
      * builds the buttons, so every choice is drawn the same
      * honest way — a word a thumb can hit, its purpose in
-     * plain sight, and no icon furniture. */
-    function choiceBtn(label, purpose, go, cls) {
-      return { label, purpose, go, cls };
+     * plain sight. Since Dec 13, 2026 a choice may also
+     * carry one mark of the house signary (a small drawing
+     * from docs/assets/signary), named in the data as its
+     * path inside the set: warmth, never noise — one mark
+     * per choice, and the words still carry the meaning. */
+    function signaryUrl(sign) {
+      return siteRoot() + "assets/signary/" + sign;
+    }
+    function choiceBtn(label, purpose, go, cls, sign) {
+      return { label, purpose, go, cls, sign };
     }
     function renderChoices(choices) {
       choicesEl.innerHTML = "";
@@ -742,6 +749,15 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = c.cls ? `spark-panel-choice ${c.cls}` : "spark-panel-choice";
+        if (c.sign) {
+          const im = document.createElement("img");
+          im.className = "spark-panel-choice-sign";
+          im.src = signaryUrl(c.sign);
+          im.alt = "";
+          im.setAttribute("aria-hidden", "true");
+          im.loading = "lazy";
+          btn.appendChild(im);
+        }
         const lb = document.createElement("span");
         lb.className = "spark-panel-choice-label";
         lb.textContent = c.label;
@@ -791,7 +807,7 @@
     function convoChoices() {
       const out = [];
       if (standingDoor) {
-        out.push(choiceBtn(standingDoor.label, "The one thing I would show you today.", standingDoor.go, "spark-panel-choice-door"));
+        out.push(choiceBtn(standingDoor.label, "The one thing I would show you today.", standingDoor.go, "spark-panel-choice-door", "symbols/pattern-day.svg"));
       }
       out.push(choiceBtn("Show me around", "A short walk of this page, led by me.", () => {
         const intro = window.SparkIntro;
@@ -802,7 +818,7 @@
         closeBubble();
         if (pageKey() === "index.html") intro.start();
         else intro.startPageTour();
-      }));
+      }, null, "signals/look-here.svg"));
       out.push(choiceBtn("Ask about my world", "Your day, your cards, the days you've sealed. Or name a place here, and I'll take you to it.", () => {
         const intro = window.SparkIntro;
         if (!intro || typeof intro.ask !== "function") {
@@ -811,19 +827,19 @@
         }
         closeBubble();
         intro.ask();
-      }));
-      out.push(choiceBtn("The Whole House", "Every door of the house, in four companies — tap one and I'll take you.", () => showDoors(), "spark-panel-choice-doors"));
-      out.push(choiceBtn("About me", "Who I am, and how we stand.", () => showRecord(true)));
+      }, null, "symbols/place-road.svg"));
+      out.push(choiceBtn("The Whole House", "Every door of the house, in four companies. Tap one and I'll take you.", () => showDoors(), "spark-panel-choice-doors", "signs/the-wheel.svg"));
+      out.push(choiceBtn("About me", "Who I am, and how we stand.", () => showRecord(true), null, "signs/the-eye.svg"));
       out.push(choiceBtn("Hear my voice", "One line, spoken aloud, in the voice my seed grew.", () => {
         const growth = Core.livingVoiceGrowthFor
           ? Core.livingVoiceGrowthFor({ record: getRecord(), companion })
           : null;
         panelSay(growth ? `This is my voice — ${growth.name.toLowerCase()}.` : "This is my voice.", { context: "hold" });
-      }, "spark-panel-choice-voice"));
+      }, "spark-panel-choice-voice", "signals/listen.svg"));
       if (Core.wrapFor(getRecord()) === 1) {
-        out.push(choiceBtn("Lift my wrap off", "The flame wrap is an outer layer; under it I stand as I was born.", () => doWrapToggle(), "spark-panel-choice-wrap"));
+        out.push(choiceBtn("Lift my wrap off", "The flame wrap is an outer layer; under it I stand as I was born.", () => doWrapToggle(), "spark-panel-choice-wrap", "emoji/flame-friend.svg"));
       } else {
-        out.push(choiceBtn("Wrap me again", "The same flame, drawn from the same seed, worn again.", () => doWrapToggle(), "spark-panel-choice-wrap"));
+        out.push(choiceBtn("Wrap me again", "The same flame, drawn from the same seed, worn again.", () => doWrapToggle(), "spark-panel-choice-wrap", "emoji/flame-friend.svg"));
       }
       if (livingLegacyQuiet()) {
         out.push(choiceBtn("Release the quiet promise", "You switched my sounds off once; this lets them sound again.", () => {
@@ -832,14 +848,14 @@
             localStorage.removeItem(VOICE_KEY);
           } catch { /* storage blocked: the promise simply stands */ }
           showConvo("The promise is released. My voice can sound again.", { context: "hold" });
-        }, "spark-panel-choice-promise"));
+        }, "spark-panel-choice-promise", "signals/open.svg"));
       } else {
         out.push(choiceBtn("Keep a quiet promise", "My sounds rest until you release them here.", () => {
           try {
             localStorage.setItem(SOUND_KEY, "off");
           } catch { /* storage blocked: nothing is kept */ }
           showConvo("Kept. My sounds rest until you release the promise here.");
-        }, "spark-panel-choice-promise"));
+        }, "spark-panel-choice-promise", "signals/sealed.svg"));
       }
       return out;
     }
@@ -850,6 +866,12 @@
      * the one way back). */
     function showPanel(state, opts = {}) {
       panelState = state;
+      /* The conversation dims the page behind it (Dec 13,
+       * 2026): while the talk or the record stands open, the
+       * host carries is-conversation and the page rests under
+       * a scrim, so no page words ever bleed through the
+       * panel. A greeting alone never dims the page. */
+      host.classList.toggle("is-conversation", state === "talk" || state === "record");
       if (opts.line != null) panelSay(opts.line, opts);
       coordEl.style.display = opts.coord ? "" : "none";
       renderRows(opts.rows, opts.buildRows);
@@ -860,7 +882,7 @@
       } else if (state === "record") {
         talkEl.setAttribute("hidden", "");
         renderChoices([
-          choiceBtn("Back to our talk", "The conversation, where it stood.", () => showConvo(beatLine("next")))
+          choiceBtn("Back to our talk", "The conversation, where it stood.", () => showConvo(beatLine("next")), null, "signals/go.svg")
         ]);
       } else {
         talkEl.setAttribute("hidden", "");
@@ -1516,6 +1538,21 @@
       const r = button.getBoundingClientRect();
       const vw = window.innerWidth;
       const vh = window.innerHeight;
+      /* On a phone the conversation is a bottom sheet
+       * (Dec 13, 2026): full width but for a thumb's margin,
+       * its foot on the screen's foot, the page dimmed behind
+       * it by the host's scrim. The sheet's own CSS caps its
+       * height and scrolls inside itself, so nothing is ever
+       * clipped and no words stand over words. */
+      if (typeof window.matchMedia === "function" && window.matchMedia("(max-width: 700px)").matches) {
+        bubble.classList.add("is-phone-sheet");
+        bubble.style.left = `${Math.round(12 - wr.left)}px`;
+        bubble.style.right = "auto";
+        bubble.style.top = "auto";
+        bubble.style.bottom = `${Math.round(wr.bottom - vh + 12)}px`;
+        return;
+      }
+      bubble.classList.remove("is-phone-sheet");
       const w = Math.min(356, vw - 24);
       let left = Math.round(r.right - w);
       left = Math.max(12, Math.min(left, vw - w - 12));
@@ -1543,6 +1580,7 @@
     let arrivalTimer = null;
     const closeBubble = () => {
       bubble.setAttribute("hidden", "");
+      host.classList.remove("is-conversation");
       button.setAttribute("aria-expanded", "false");
       /* Closing the talk stills their voice with it. */
       stopVoice();

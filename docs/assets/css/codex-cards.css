@@ -172,6 +172,29 @@
 .tcard__likeness--centre { left: 50%; bottom: 3px; transform: translateX(-50%); width: 44%; }
 .tcard__likeness--centre .tcard__likeness-art { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.6)); }
 .tcard__likeness-name { display: block; margin-top: -4px; font-size: 0.52rem; letter-spacing: 0.06em; color: #f3c97a; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95), 0 0 6px rgba(0, 0, 0, 0.8); }
+/* The living likeness (Dec 13, 2026): a seated Spark is live,
+ * never a redraw-still. The album's likeness breathes and
+ * sways the way the standard seat's figure does — a slow
+ * rise and settle, a hint of turn — and rests whole under
+ * reduced motion. */
+.tcard__likeness-art.is-living svg {
+  animation: tcard-likeness-breathe 4.6s ease-in-out infinite;
+  transform-origin: 50% 62%;
+}
+.tcard__likeness--centre .tcard__likeness-art.is-living svg {
+  animation: tcard-likeness-breathe 4.6s ease-in-out infinite, tcard-likeness-sway 7.3s ease-in-out infinite;
+}
+@keyframes tcard-likeness-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-2.5px) scale(1.025); }
+}
+@keyframes tcard-likeness-sway {
+  0%, 100% { rotate: -1.1deg; }
+  50% { rotate: 1.1deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tcard__likeness-art.is-living svg { animation: none; }
+}
 .tcard__detail { color: #b9c2cf; font-size: 0.67rem; line-height: 1.36; margin: 3px 0 0; }
 .tcard__text--dense .tcard__detail { font-size: 0.63rem; line-height: 1.3; }
 .tcard__type {
