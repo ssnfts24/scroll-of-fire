@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 540,
-    "publicHtmlPages": 230,
-    "catalogEntries": 92,
+    "resources": 541,
+    "publicHtmlPages": 231,
+    "catalogEntries": 93,
     "issueCounts": {
-      "no-global-navigation": 93,
+      "no-global-navigation": 94,
       "deployed-but-unlinked": 66,
       "unreachable-from-homepage": 5,
       "compatibility-redirect-page": 8,
-      "reachable-only-through-atlas": 2,
-      "not-linked-directly-from-homepage": 17,
+      "reachable-only-through-atlas": 3,
+      "not-linked-directly-from-homepage": 18,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -462,6 +462,7 @@
         "glossary.html",
         "glyphs.html",
         "guide.html",
+        "hearthmind-engine.html",
         "how-buying-works.html",
         "hub.html",
         "index.html",
@@ -705,7 +706,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 206,
+        "inboundPages": 207,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -862,7 +863,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (411 files)",
+      "title": "docs/assets/img (419 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -879,7 +880,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (372 files)",
+      "title": "docs/assets/js (373 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2432,7 +2433,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 210,
+        "inboundPages": 211,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13225,7 +13226,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 208,
+        "inboundPages": 209,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13794,6 +13795,48 @@
       ]
     },
     {
+      "id": "hearthmind-engine",
+      "title": "The Hearthmind Engine Experiment · Codex of Reality",
+      "description": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole library at once. The experiment of the Shorthand Office and the Hearthside School, told plainly, with its sealed public record hashed on GitHub and the class itself live on the page.",
+      "category": "Systems",
+      "area": "systems",
+      "relatedProjects": [
+        "sparkept",
+        "companions",
+        "get-the-app"
+      ],
+      "sourcePath": "docs/hearthmind-engine.html",
+      "publicUrl": "https://codexofreality.org/hearthmind-engine.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/hearthmind-engine.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "hearthmind-engine.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "hebrew-word-studies",
       "title": "Hebrew Word Studies · Scripture · Scroll of Fire",
       "description": "Eight Hebrew key words given the full treatment, spelling, root, semantic range, biblical examples, wordplay, cognates, traditions and printed uncertainties.",
@@ -14140,7 +14183,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 208,
+        "inboundPages": 209,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14367,7 +14410,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 209,
+        "inboundPages": 210,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -19630,7 +19673,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 207,
+        "inboundPages": 208,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -21006,7 +21049,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 208,
+        "inboundPages": 209,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

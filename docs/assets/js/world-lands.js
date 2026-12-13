@@ -564,6 +564,12 @@
   ],
   "flat": [
     {
+      "id": "hearthmind-engine",
+      "title": "The Hearthmind Engine Experiment",
+      "path": "hearthmind-engine.html",
+      "reason": "The experiment's own page: the Hearthmind Engine told plainly, the class live on its stage, and the sealed public record with its manifest hash printed to be checked. A record page standing beside the work it names, not story country; flat by design."
+    },
+    {
       "id": "sparkept",
       "title": "Sparkept — The Vault That Cannot Phone Home",
       "path": "sparkept.html",
