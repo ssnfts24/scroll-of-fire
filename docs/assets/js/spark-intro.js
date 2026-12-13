@@ -226,6 +226,23 @@
     } catch { /* the words are on screen regardless */ }
   }
 
+  /* Plain speech (Aaron, Dec 11, 2026, carried into the makeover's
+   * intro by the #569 re-strike): the Spark talks like a person, a
+   * human assistant, and nothing that looks like AI stands in
+   * his lines — above all the em dash. Every line the Ask face
+   * shows or speaks passes through here: an em dash becomes a
+   * comma's pause or a sentence's end, and the words stand as
+   * a person would say them. */
+  function plainSpeech(text) {
+    if (typeof text !== "string") return text;
+    return text
+      .replace(/\s+—\s+/g, ", ")
+      .replace(/—/g, ", ")
+      .replace(/,\s*,/g, ",")
+      .replace(/,\s*([.!?])/g, "$1")
+      .replace(/\s{2,}/g, " ");
+  }
+
   function stopSpeaking() {
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch { /* rests */ }
   }
@@ -2414,10 +2431,10 @@
     const roam = createRoamer(record, companion, keeperFigure(record, companion), (r) => {
       r.whoEl.textContent = name;
       r.textEl.textContent =
-        "Ask me about your own world — the day, your cards, the days you've sealed. " +
-        "Or name any place here — Aiyana's room, the Stall, the Sphere — and I'll take you to it. " +
-        "And when I don't know, I'll say so.";
-      r.hintEl.textContent = "Tap a question — or write your own on the line.";
+        "Ask me about your own world. The day, your cards, the days you have sealed. " +
+        "Or name any place here, like Aiyana's room, the Stall, or the Sphere, and I will take you to it. " +
+        "And when I do not know, I will say so.";
+      r.hintEl.textContent = "Tap a question, or write your own on the line.";
     });
     roam.el.classList.add("is-ask");
 
@@ -2639,7 +2656,7 @@
       if (!stop) return;
       writeTour({ ...tour, idx: nextIdx, at: Date.now() });
       const last = nextIdx === tour.stops.length - 1;
-      const line = stop.line + (last
+      const line = plainSpeech(stop.line) + (last
         ? " That's the whole place — when you're ready, open Ask and I'll take you back to where we started."
         : " When you're ready, open Ask and tap “Go on” — or end the journey there.");
       leaveArrival(stop.path, line);
@@ -2656,7 +2673,7 @@
       const nextIdx = idx + 1;
       if (nextIdx >= paths.length) { goTourStop(tour, 0); return; }
       roam.textEl.textContent =
-        "Come — I'll show you the whole place, a few stops. Leave it whenever you like; it ends where we started.";
+        "Come with me. I will show you the whole place, a few stops at a time. Leave it whenever you like. It ends where we started.";
       speak(companion, roam.textEl.textContent);
       window.setTimeout(() => { if (!over) goTourStop(tour, nextIdx); }, 1600);
     }
@@ -2768,7 +2785,7 @@
       add("What should I do next?", () => ask("next"));
       if (!tour) add("Show me the whole place", () => startTour());
       add("Take me somewhere…", () => {
-        input.placeholder = "Name a place — Aiyana's room, the Stall, the Sphere…";
+        input.placeholder = "Name a place: Aiyana's room, the Stall, the Sphere…";
         input.focus();
       });
       /* Kind failure: when nothing could be grounded, the
@@ -2776,7 +2793,7 @@
        * other words, with the line held open. */
       if (extra && extra.unknown) {
         add("Ask in other words", () => {
-          input.placeholder = "Try it another way — a place, a day, what you carry…";
+          input.placeholder = "Try it another way: a place, a day, what you carry…";
           input.focus();
         });
       }
@@ -2795,8 +2812,8 @@
         add("Tell me more", () => {
           if (over) return;
           armRest();
-          roam.textEl.textContent = extra.more;
-          speak(companion, extra.more);
+          roam.textEl.textContent = plainSpeech(extra.more);
+          speak(companion, plainSpeech(extra.more));
           showChoices({ roads });
         });
       }
@@ -2938,10 +2955,10 @@
           a.next = window.SparkWayfinding.nextQuestions(window.SparkKnowledge, subject);
         }
       }
-      roam.textEl.textContent = a.text;
+      roam.textEl.textContent = plainSpeech(a.text);
       roam.hintEl.textContent = a.unknown
-        ? "Try it in other words — or tap one of these."
-        : "Ask me another — or tap me, and I'll go home.";
+        ? "Try it in other words, or tap one of these."
+        : "Ask me another, or tap me and I will go home.";
       showChoices(a);
       if (a.lead && a.href) {
         window.setTimeout(() => {
@@ -2964,7 +2981,7 @@
         pinToView();
         pinWatch();
       });
-      speak(companion, a.text);
+      speak(companion, plainSpeech(a.text));
     }
 
     /* The asking never fails silently (Aaron's report, Dec 5,
@@ -2978,9 +2995,9 @@
       } catch {
         if (over) return;
         roam.textEl.textContent =
-          "Something in me stumbled over that one, and I'd rather say so than leave you silence. " +
-          "I can still take you to a place by name, and answer about your day, your cards, and the days you've sealed — or tap one of these.";
-        roam.hintEl.textContent = "Tap a question — or write it in other words.";
+          "Something in me stumbled over that one, and I would rather say so than leave you silence. " +
+          "I can still take you to a place by name, and answer about your day, your cards, and the days you have sealed. Or tap one of these.";
+        roam.hintEl.textContent = "Tap a question, or write it in other words.";
         showChoices({ unknown: true });
       }
     }

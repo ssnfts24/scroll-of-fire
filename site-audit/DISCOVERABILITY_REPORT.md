@@ -357,7 +357,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `404.html` | — | — | no | no | 0 |
 | `ab.html` | 2 | 2 | no | yes | 2 |
 | `about-aaron.html` | 1 | 1 | yes | yes | 7 |
-| `account.html` | 1 | 1 | no | no | 7 |
+| `account.html` | 1 | 1 | no | no | 209 |
 | `aiyana-dashboard.html` | — | — | no | no | 0 |
 | `aiyanas-world.html` | 1 | 1 | no | yes | 8 |
 | `alignment-ledger.html` | 2 | 2 | yes | yes | 3 |

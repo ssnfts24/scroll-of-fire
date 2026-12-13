@@ -103,7 +103,7 @@ test("the legacy header's deep links are homed on their named surfaces", () => {
 
 test("account.html stands inside the one navigation system", () => {
   const html = read("account.html");
-  assert.equal((html.match(/data-living-nav/g) || []).length, 1, "one unified nav");
+  assert.equal((html.match(/data-living-nav(?=[\s>])/g) || []).length, 1, "one unified nav");
   assert.equal((html.match(/data-travel-bar/g) || []).length, 1, "one travel bar");
   assert.ok(!html.includes('class="rooms"'), "its private rooms nav is replaced, not stacked");
 });

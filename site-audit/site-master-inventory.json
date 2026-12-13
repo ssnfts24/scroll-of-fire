@@ -33,6 +33,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -79,6 +80,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
@@ -136,6 +138,7 @@
       "relatedPages": [
         "13-moon-whitepaper.html",
         "about-aaron.html",
+        "account.html",
         "circle.html",
         "codex-atlas.html",
         "companions.html",
@@ -200,6 +203,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -249,6 +253,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -296,6 +301,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -344,6 +350,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -387,6 +394,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -444,6 +452,7 @@
         "13-moon-whitepaper.html",
         "ab.html",
         "about-aaron.html",
+        "account.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
         "app.html",
@@ -562,6 +571,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -609,6 +619,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -653,6 +664,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "app.html",
         "companions.html",
         "downloads.html",
@@ -736,6 +748,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -889,7 +902,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (373 files)",
+      "title": "docs/assets/js (374 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1423,7 +1436,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 7,
+        "inboundPages": 209,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2574,6 +2587,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "hub.html",
@@ -2790,6 +2804,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2838,6 +2853,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2926,6 +2942,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3013,6 +3030,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3100,6 +3118,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3187,6 +3206,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3274,6 +3294,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3361,6 +3382,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3448,6 +3470,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3535,6 +3558,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3622,6 +3646,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3709,6 +3734,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3796,6 +3822,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3883,6 +3910,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3970,6 +3998,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4057,6 +4086,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4144,6 +4174,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4231,6 +4262,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4318,6 +4350,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4405,6 +4438,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4492,6 +4526,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4579,6 +4614,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4666,6 +4702,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4753,6 +4790,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4840,6 +4878,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4927,6 +4966,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5014,6 +5054,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5101,6 +5142,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5188,6 +5230,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5275,6 +5318,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5362,6 +5406,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5449,6 +5494,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5536,6 +5582,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5623,6 +5670,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5710,6 +5758,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5797,6 +5846,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5884,6 +5934,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5971,6 +6022,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6058,6 +6110,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6145,6 +6198,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6232,6 +6286,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6319,6 +6374,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6416,6 +6472,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6513,6 +6570,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6610,6 +6668,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6707,6 +6766,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6804,6 +6864,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6901,6 +6962,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6998,6 +7060,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7095,6 +7158,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7192,6 +7256,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7289,6 +7354,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7386,6 +7452,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7483,6 +7550,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7580,6 +7648,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7677,6 +7746,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7774,6 +7844,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7871,6 +7942,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7968,6 +8040,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8065,6 +8138,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8162,6 +8236,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8259,6 +8334,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8356,6 +8432,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8453,6 +8530,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8550,6 +8628,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8647,6 +8726,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8744,6 +8824,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8841,6 +8922,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8938,6 +9020,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9035,6 +9118,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9132,6 +9216,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9229,6 +9314,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9326,6 +9412,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9423,6 +9510,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9520,6 +9608,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9617,6 +9706,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9714,6 +9804,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9811,6 +9902,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9908,6 +10000,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10005,6 +10098,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10102,6 +10196,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10199,6 +10294,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10296,6 +10392,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10393,6 +10490,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10490,6 +10588,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10587,6 +10686,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10684,6 +10784,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10781,6 +10882,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10878,6 +10980,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10975,6 +11078,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11072,6 +11176,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11169,6 +11274,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11226,6 +11332,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11279,6 +11386,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11332,6 +11440,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11384,6 +11493,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11438,6 +11548,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11491,6 +11602,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11544,6 +11656,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11597,6 +11710,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11919,6 +12033,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11957,6 +12072,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12073,6 +12189,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12124,6 +12241,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12176,6 +12294,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12228,6 +12347,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12280,6 +12400,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12332,6 +12453,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12383,6 +12505,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12437,6 +12560,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12485,6 +12609,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12533,6 +12658,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12584,6 +12710,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12635,6 +12762,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12687,6 +12815,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12739,6 +12868,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12790,6 +12920,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12841,6 +12972,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12892,6 +13024,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12943,6 +13076,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -13148,6 +13282,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "assets/data/downloads-archive.html",
         "codex-atlas.html",
         "codex-white-paper.html",
@@ -13203,6 +13338,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13250,6 +13386,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "alignment-ledger.html",
         "companions.html",
         "covenant-caravan.html",
@@ -13297,6 +13434,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13405,6 +13543,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -13463,6 +13602,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13514,6 +13654,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -13557,6 +13698,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "app.html",
         "companions.html",
         "downloads.html",
@@ -13596,6 +13738,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
@@ -13669,6 +13812,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13718,6 +13862,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -13768,6 +13913,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -13809,6 +13955,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -13905,6 +14052,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
@@ -13960,6 +14108,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14012,6 +14161,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "ab.html",
+        "account.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
@@ -14068,6 +14218,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14233,6 +14384,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14280,6 +14432,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14329,6 +14482,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14378,6 +14532,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -14424,6 +14579,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -14467,6 +14623,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14519,6 +14676,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -14559,6 +14717,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14610,6 +14769,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "how-buying-works.html",
@@ -14652,6 +14812,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "companions.html",
         "downloads.html",
@@ -14699,6 +14860,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14757,6 +14919,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14807,6 +14970,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -14855,6 +15019,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -15191,7 +15356,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (448 files)",
+      "title": "tests/ (450 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19271,6 +19436,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19408,6 +19574,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19451,6 +19618,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19498,6 +19666,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19549,6 +19718,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19590,6 +19760,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -19633,6 +19804,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -19681,6 +19853,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -19734,6 +19907,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "codex-guide.html",
@@ -19782,6 +19956,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -19834,6 +20009,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -19876,6 +20052,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -19915,6 +20092,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -19957,6 +20135,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -19997,6 +20176,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20106,6 +20286,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
@@ -20153,6 +20334,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -20200,6 +20382,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "app.html",
         "common-hearth.html",
         "companions.html",
@@ -20244,6 +20427,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20298,6 +20482,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20356,6 +20541,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20428,6 +20614,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20491,6 +20678,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20546,6 +20734,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
@@ -20628,6 +20817,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20682,6 +20872,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20740,6 +20931,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20780,6 +20972,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20826,6 +21019,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -20870,6 +21064,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -20925,6 +21120,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -20989,6 +21185,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "aiyanas-world.html",
         "claims-atlas.html",
         "companions.html",
@@ -21046,6 +21243,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -21086,6 +21284,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -21137,6 +21336,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "hub.html",
@@ -21183,6 +21383,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
@@ -21233,6 +21434,7 @@
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",

@@ -60,14 +60,24 @@ const EXCLUDED = new Set([
   "theory/glossary.html",
   "theory/witness.html",
   "theory/frequency-governance.html",
-  "start.html",
+  // Front-page redesign (Dec 8, 2026): the slim front door
+  // carries no travel bar by design — its header is one line,
+  // and the menu rides the Spark's Doors there. The stamper
+  // agrees with the census in tests/living-nav.test.js, as
+  // the sets-agree law (Dec 12, 2026) requires; start.html
+  // and account.html are content pages and are stamped like
+  // every content page (the #569 re-strike composed the sets).
+  "index.html",
   "witness-world.html",
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
-  // Gate G (G2): account.html is a self-contained utility
-  // page — tests/living-nav.test.js has always expected it
-  // excluded; the stamper now agrees (one-PR redesign,
-  // Nov 24, 2026; apply-site-mobile.mjs carries the twin fix).
-  "account.html",
+  "scroll/data/shelf-evidence.html",
+  "scroll/data/shelf-foundations.html",
+  "scroll/data/shelf-history.html",
+  "scroll/data/shelf-prophecy.html",
+  "scroll/data/shelf-reference.html",
+  "scroll/data/shelf-scripture.html",
+  "scroll/data/shelf-technology.html",
+  "scroll/data/shelf-witness.html",
   // No-nav utility pages (Dec 12, 2026): the stamper's set had
   // drifted from the census in tests/living-nav.test.js and a
   // run seated the travel bar on pages that carry none by
@@ -104,6 +114,15 @@ const AREAS = [
  * Not an area — it is never the current page and never resolves to a
  * local file. Aaron's Cash App, decided Nov 17, 2026. */
 const SUPPORT = { label: "Support the Codex", href: "https://cash.app/$CodexOfReality" };
+
+const ACCOUNT = { label: "Your Account", target: "account.html" };
+const NAV_JS_TARGET = "assets/js/living-nav.js";
+const NAV_JS_VERSION = "20261211-1";
+/* House-Mark toggle: a gold hearth-wheel — outer ring, four spokes,
+ * heart-flame at the centre — drawn in gold line-work, never the
+ * stock hamburger rows (Aaron, Dec 11, 2026). */
+const TOGGLE_MARK = '<svg class="living-nav-toggle-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="#f3c97a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="3.4"/><path d="M16 3v6.5M16 22.5V29M3 16h6.5M22.5 16H29"/><path d="M16 19.2c-1.9-2.1-1.9-4.4 0-6.5 1.9 2.1 1.9 4.4 0 6.5Z"/></svg>';
+const TOGGLE_BUTTON = `<button type="button" class="living-nav-toggle" data-living-nav-toggle aria-expanded="false" aria-label="Open the menu">${TOGGLE_MARK}</button>`;
 
 const LAYER_CSS_TARGET = "assets/css/living-ui.css";
 
@@ -163,6 +182,7 @@ function currentAreaFor(rel) {
 
 function buildNav(baseDir, currentArea) {
   const home = relativeHref(baseDir, "index.html");
+  const account = relativeHref(baseDir, ACCOUNT.target);
   const items = AREAS.map((area) => {
     const href = relativeHref(baseDir, area.target);
     const current =
@@ -176,13 +196,25 @@ function buildNav(baseDir, currentArea) {
     `  <div class="living-nav travel-bar" data-living-nav data-travel-bar>`,
     `    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">`,
     `      <a class="living-nav-brand" href="${home}"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>`,
-    `      <ul class="living-nav-links">`,
+    `      <a class="living-nav-account" href="${account}">${ACCOUNT.label}</a>`,
+    `      ${TOGGLE_BUTTON}`,
+    `      <ul class="living-nav-links" data-living-nav-links>`,
     items,
     support,
     `      </ul>`,
     `    </nav>`,
     `  </div>`
   ].join("\n");
+}
+
+function ensureNavScript(html, baseDir) {
+  if (/assets\/js\/living-nav\.js/.test(html)) return { html, added: false };
+  const src = relativeHref(baseDir, NAV_JS_TARGET) + `?v=${NAV_JS_VERSION}`;
+  const tag = `<script defer src="${src}"></script>`;
+  if (/<\/body>/i.test(html)) {
+    return { html: html.replace(/<\/body>/i, () => `  ${tag}\n</body>`), added: true };
+  }
+  return { html: html + "\n" + tag + "\n", added: true };
 }
 
 /* Pages whose nav is emitted by their own generator (see header). */
@@ -269,6 +301,11 @@ for (const full of [...walk(docsDir)].sort()) {
       html = next;
       changes.push("nav refreshed");
     }
+    const scripted = ensureNavScript(html, baseDir);
+    if (scripted.added) {
+      html = scripted.html;
+      changes.push("nav-script");
+    }
     if (changes.length && !dryRun) fs.writeFileSync(full, html);
     report.push({
       rel,
@@ -307,6 +344,12 @@ for (const full of [...walk(docsDir)].sort()) {
     html = html.replace(/<body\b[^>]*>/i, (bodyTag) => bodyTag + "\n" + nav);
   }
   changes.push("nav");
+
+  const scriptedNew = ensureNavScript(html, baseDir);
+  if (scriptedNew.added) {
+    html = scriptedNew.html;
+    changes.push("nav-script");
+  }
 
   if (!dryRun) fs.writeFileSync(full, html);
   report.push({

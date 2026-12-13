@@ -200,8 +200,14 @@
 
 .spark-presence-art.has-3d svg,
 .spark-encounter-art.has-3d svg,
-.spark-big-art.has-3d svg {
+.spark-big-art.has-3d svg,
+.acct-home-figure.has-3d svg {
   display: none;
+}
+
+.acct-home-figure canvas {
+  display: block;
+  margin: 0 auto;
 }
 
 /* Character, in motion only — no new art, just life. A tap is a

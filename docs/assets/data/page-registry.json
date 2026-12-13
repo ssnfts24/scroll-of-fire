@@ -53,6 +53,7 @@
       "canonical_url": "https://codexofreality.org/13-moon-whitepaper.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -81,7 +82,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a09a4f8bad3c",
+      "content_version": "sha256:82ebb123828b",
       "maintenance_status": "active"
     },
     {
@@ -151,6 +152,7 @@
       "canonical_url": "https://codexofreality.org/ab.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -177,7 +179,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d968994fae48",
+      "content_version": "sha256:a0a467e3c6bd",
       "maintenance_status": "active"
     },
     {
@@ -190,6 +192,7 @@
       "canonical_url": "https://codexofreality.org/about-aaron.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
@@ -222,7 +225,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:50a30495cbc3",
+      "content_version": "sha256:a22e39d818c7",
       "maintenance_status": "active"
     },
     {
@@ -261,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:441e9f5f0de6",
+      "content_version": "sha256:3dd697d9e5db",
       "maintenance_status": "active"
     },
     {
@@ -300,6 +303,7 @@
       "related_pages": [
         "13-moon-whitepaper.html",
         "about-aaron.html",
+        "account.html",
         "circle.html",
         "codex-atlas.html",
         "companions.html",
@@ -345,7 +349,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2b2064d4b999",
+      "content_version": "sha256:232d83924ee8",
       "maintenance_status": "excluded-aiyanas-own-design"
     },
     {
@@ -358,6 +362,7 @@
       "canonical_url": "https://codexofreality.org/alignment-ledger.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -384,7 +389,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:59291228188e",
+      "content_version": "sha256:be670dc85fc3",
       "maintenance_status": "active"
     },
     {
@@ -397,6 +402,7 @@
       "canonical_url": "https://codexofreality.org/app.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -416,7 +422,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4a1c06166147",
+      "content_version": "sha256:20162a620f0e",
       "maintenance_status": "active"
     },
     {
@@ -502,6 +508,7 @@
       "canonical_url": "https://codexofreality.org/card-album.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -528,7 +535,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:894ad4bb7b8d",
+      "content_version": "sha256:cd26472e42ca",
       "maintenance_status": "active"
     },
     {
@@ -541,6 +548,7 @@
       "canonical_url": "https://codexofreality.org/circle.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -568,7 +576,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:19bdc1502358",
+      "content_version": "sha256:ac09a855e738",
       "maintenance_status": "active"
     },
     {
@@ -581,6 +589,7 @@
       "canonical_url": "https://codexofreality.org/claims-atlas.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -610,7 +619,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dd3c7632bc15",
+      "content_version": "sha256:bdc9a66a45c8",
       "maintenance_status": "active"
     },
     {
@@ -626,6 +635,7 @@
         "13-moon-whitepaper.html",
         "ab.html",
         "about-aaron.html",
+        "account.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
         "app.html",
@@ -721,7 +731,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:196a2e78f81d",
+      "content_version": "sha256:fcd63c5436fb",
       "maintenance_status": "active"
     },
     {
@@ -734,6 +744,7 @@
       "canonical_url": "https://codexofreality.org/codex-guide.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -757,7 +768,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:986c7e029243",
+      "content_version": "sha256:d368c8ae3f8c",
       "maintenance_status": "active"
     },
     {
@@ -771,6 +782,7 @@
       "parent": "index.html",
       "related_pages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -791,7 +803,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:67266858afbb",
+      "content_version": "sha256:8277d6e07c1e",
       "maintenance_status": "active"
     },
     {
@@ -804,6 +816,7 @@
       "canonical_url": "https://codexofreality.org/common-hearth.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "app.html",
         "companions.html",
         "downloads.html",
@@ -822,7 +835,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ba1e53e059d6",
+      "content_version": "sha256:b5cfb58ffab8",
       "maintenance_status": "active"
     },
     {
@@ -856,7 +869,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dffbe0e7fdb1",
+      "content_version": "sha256:998dc3bfe766",
       "maintenance_status": "active"
     },
     {
@@ -869,6 +882,7 @@
       "canonical_url": "https://codexofreality.org/covenant-caravan.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -894,7 +908,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6f723b4a8b68",
+      "content_version": "sha256:2e23fb9217aa",
       "maintenance_status": "active"
     },
     {
@@ -908,6 +922,7 @@
       "parent": "index.html",
       "related_pages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "assets/data/downloads-archive.html",
         "codex-atlas.html",
         "codex-white-paper.html",
@@ -939,7 +954,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bccab61cc640",
+      "content_version": "sha256:90d2ea5fe1d7",
       "maintenance_status": "active"
     },
     {
@@ -952,6 +967,7 @@
       "canonical_url": "https://codexofreality.org/episodes.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -978,7 +994,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:08d11086109a",
+      "content_version": "sha256:691419c427d3",
       "maintenance_status": "active"
     },
     {
@@ -991,6 +1007,7 @@
       "canonical_url": "https://codexofreality.org/equinox-passage.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "alignment-ledger.html",
         "companions.html",
         "covenant-caravan.html",
@@ -1021,7 +1038,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:66bdec213194",
+      "content_version": "sha256:d81fe3d2b541",
       "maintenance_status": "active"
     },
     {
@@ -1034,6 +1051,7 @@
       "canonical_url": "https://codexofreality.org/ethics.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1061,7 +1079,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4fc364f2d801",
+      "content_version": "sha256:f8bc75e492de",
       "maintenance_status": "active"
     },
     {
@@ -1111,7 +1129,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c635e036afb1",
+      "content_version": "sha256:c767614f4444",
       "maintenance_status": "active"
     },
     {
@@ -1124,6 +1142,7 @@
       "canonical_url": "https://codexofreality.org/garden.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1152,7 +1171,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1b45cd291c35",
+      "content_version": "sha256:390e11fe33df",
       "maintenance_status": "active"
     },
     {
@@ -1165,6 +1184,7 @@
       "canonical_url": "https://codexofreality.org/genesis-5-timeline.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1194,7 +1214,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a8f7debbe971",
+      "content_version": "sha256:264e23abe195",
       "maintenance_status": "active"
     },
     {
@@ -1207,6 +1227,7 @@
       "canonical_url": "https://codexofreality.org/genesis-oracle.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -1228,7 +1249,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3252762dcbb6",
+      "content_version": "sha256:73fb3354b627",
       "maintenance_status": "active"
     },
     {
@@ -1241,6 +1262,7 @@
       "canonical_url": "https://codexofreality.org/glossary.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
@@ -1293,7 +1315,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0acf1c589bec",
+      "content_version": "sha256:8027e98249e9",
       "maintenance_status": "active"
     },
     {
@@ -1306,6 +1328,7 @@
       "canonical_url": "https://codexofreality.org/glyphs.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1333,7 +1356,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:008610f462f9",
+      "content_version": "sha256:b576052f1e98",
       "maintenance_status": "active"
     },
     {
@@ -1346,6 +1369,7 @@
       "canonical_url": "https://codexofreality.org/guide.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1372,7 +1396,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a9b181bc7479",
+      "content_version": "sha256:84e2ea6f061c",
       "maintenance_status": "active"
     },
     {
@@ -1407,6 +1431,7 @@
       "canonical_url": "https://codexofreality.org/hearthmind-engine.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -1424,7 +1449,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:70f96c313192",
+      "content_version": "sha256:91a1920eb6f6",
       "maintenance_status": "active"
     },
     {
@@ -1455,7 +1480,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c06aed4d2802",
+      "content_version": "sha256:3eeaaf74f0b2",
       "maintenance_status": "active"
     },
     {
@@ -1468,6 +1493,7 @@
       "canonical_url": "https://codexofreality.org/hub.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
@@ -1504,7 +1530,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:976de95e822f",
+      "content_version": "sha256:aed8e2cbdc69",
       "maintenance_status": "active"
     },
     {
@@ -1578,6 +1604,7 @@
       "canonical_url": "https://codexofreality.org/install.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "app.html",
         "companions.html",
         "downloads.html",
@@ -1596,7 +1623,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b038cc46af8c",
+      "content_version": "sha256:1bbd21aa31cc",
       "maintenance_status": "active"
     },
     {
@@ -1609,6 +1636,7 @@
       "canonical_url": "https://codexofreality.org/invoke.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1635,7 +1663,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:16f03ad2a36f",
+      "content_version": "sha256:714ec0b614ff",
       "maintenance_status": "active"
     },
     {
@@ -1649,6 +1677,7 @@
       "parent": "index.html",
       "related_pages": [
         "ab.html",
+        "account.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
@@ -1683,7 +1712,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3c2f8da9f104",
+      "content_version": "sha256:eaf588c727b9",
       "maintenance_status": "active"
     },
     {
@@ -1696,6 +1725,7 @@
       "canonical_url": "https://codexofreality.org/ledger.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1724,7 +1754,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6eeca968d4a5",
+      "content_version": "sha256:0df9248035e1",
       "maintenance_status": "active"
     },
     {
@@ -1737,6 +1767,7 @@
       "canonical_url": "https://codexofreality.org/list.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "app.html",
         "common-hearth.html",
         "companions.html",
@@ -1760,7 +1791,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:084764c91e78",
+      "content_version": "sha256:3cb2fc7dcdca",
       "maintenance_status": "active"
     },
     {
@@ -1819,7 +1850,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f060c3157c89",
+      "content_version": "sha256:c3dc2519da44",
       "maintenance_status": "active"
     },
     {
@@ -1870,6 +1901,7 @@
       "canonical_url": "https://codexofreality.org/map.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "aiyanas-world.html",
         "claims-atlas.html",
         "companions.html",
@@ -1903,7 +1935,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:84aa6e6b4a2b",
+      "content_version": "sha256:e2e5da601b62",
       "maintenance_status": "active"
     },
     {
@@ -1916,6 +1948,7 @@
       "canonical_url": "https://codexofreality.org/methods.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1943,7 +1976,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9d62ec4f38ce",
+      "content_version": "sha256:b2200d81033d",
       "maintenance_status": "active"
     },
     {
@@ -1956,6 +1989,7 @@
       "canonical_url": "https://codexofreality.org/micro.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1983,7 +2017,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2c2b0e6a58e5",
+      "content_version": "sha256:b13d82047db3",
       "maintenance_status": "active"
     },
     {
@@ -1996,6 +2030,7 @@
       "canonical_url": "https://codexofreality.org/moons.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -2017,7 +2052,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:46f21671dece",
+      "content_version": "sha256:8a7569379428",
       "maintenance_status": "active"
     },
     {
@@ -2054,6 +2089,7 @@
       "canonical_url": "https://codexofreality.org/one-word.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -2083,7 +2119,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:46f6da006ec7",
+      "content_version": "sha256:56efb68b27bb",
       "maintenance_status": "active"
     },
     {
@@ -2096,6 +2132,7 @@
       "canonical_url": "https://codexofreality.org/papers.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -2113,7 +2150,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e8a3b2e44fdb",
+      "content_version": "sha256:4e554c2082f0",
       "maintenance_status": "active"
     },
     {
@@ -2126,6 +2163,7 @@
       "canonical_url": "https://codexofreality.org/pattern-breaker.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -2143,7 +2181,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7af73468746a",
+      "content_version": "sha256:20dc1d7997ab",
       "maintenance_status": "active"
     },
     {
@@ -2156,6 +2194,7 @@
       "canonical_url": "https://codexofreality.org/pay.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "how-buying-works.html",
@@ -2174,7 +2213,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:13bfc56a45b9",
+      "content_version": "sha256:331bc3effdc1",
       "maintenance_status": "active"
     },
     {
@@ -2187,6 +2226,7 @@
       "canonical_url": "https://codexofreality.org/practices.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -2221,7 +2261,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2b6b320df255",
+      "content_version": "sha256:847eca92fa3d",
       "maintenance_status": "active"
     },
     {
@@ -2234,6 +2274,7 @@
       "canonical_url": "https://codexofreality.org/privacy-policy.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "hub.html",
@@ -2256,7 +2297,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3df693f05c89",
+      "content_version": "sha256:72600c32b93c",
       "maintenance_status": "active"
     },
     {
@@ -2269,6 +2310,7 @@
       "canonical_url": "https://codexofreality.org/provenance.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -2296,7 +2338,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:acf958e7f69b",
+      "content_version": "sha256:fefbd53939ea",
       "maintenance_status": "active"
     },
     {
@@ -2309,6 +2351,7 @@
       "canonical_url": "https://codexofreality.org/read-your-own-day.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -2336,7 +2379,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ddab238d6063",
+      "content_version": "sha256:d17892b8ad6b",
       "maintenance_status": "active"
     },
     {
@@ -2349,6 +2392,7 @@
       "canonical_url": "https://codexofreality.org/scripture/about.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2376,7 +2420,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a2b1ffc778f0",
+      "content_version": "sha256:6f16d6503b92",
       "maintenance_status": "active"
     },
     {
@@ -2389,6 +2433,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/01.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2456,7 +2501,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2df4f9cb197d",
+      "content_version": "sha256:86e99c37698d",
       "maintenance_status": "active"
     },
     {
@@ -2469,6 +2514,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/02.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2535,7 +2581,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a1225ecc10d6",
+      "content_version": "sha256:345a4f3eba98",
       "maintenance_status": "active"
     },
     {
@@ -2548,6 +2594,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/03.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2614,7 +2661,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ab5be27f9801",
+      "content_version": "sha256:cf012abd6487",
       "maintenance_status": "active"
     },
     {
@@ -2627,6 +2674,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/04.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2693,7 +2741,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:24790951142d",
+      "content_version": "sha256:281deb5dd492",
       "maintenance_status": "active"
     },
     {
@@ -2706,6 +2754,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/05.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2772,7 +2821,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:10312de8c154",
+      "content_version": "sha256:0e7110cda8e7",
       "maintenance_status": "active"
     },
     {
@@ -2785,6 +2834,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/06.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2851,7 +2901,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b69a4308b599",
+      "content_version": "sha256:869e418cea73",
       "maintenance_status": "active"
     },
     {
@@ -2864,6 +2914,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/07.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -2930,7 +2981,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:754d7d70fb81",
+      "content_version": "sha256:9ebb17279469",
       "maintenance_status": "active"
     },
     {
@@ -2943,6 +2994,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/08.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3009,7 +3061,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a75aa7567498",
+      "content_version": "sha256:fb331e8038fb",
       "maintenance_status": "active"
     },
     {
@@ -3022,6 +3074,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/09.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3088,7 +3141,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ebd0fd06cf1d",
+      "content_version": "sha256:ab86464f0f9d",
       "maintenance_status": "active"
     },
     {
@@ -3101,6 +3154,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/10.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3167,7 +3221,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:60eb5c472cb1",
+      "content_version": "sha256:2c90995fd38d",
       "maintenance_status": "active"
     },
     {
@@ -3180,6 +3234,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/11.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3246,7 +3301,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2cf279413ca4",
+      "content_version": "sha256:423564c4eeec",
       "maintenance_status": "active"
     },
     {
@@ -3259,6 +3314,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/12.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3325,7 +3381,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:69621292e130",
+      "content_version": "sha256:4fbd394a3344",
       "maintenance_status": "active"
     },
     {
@@ -3338,6 +3394,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/13.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3404,7 +3461,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0f7e98623349",
+      "content_version": "sha256:ab96b1948687",
       "maintenance_status": "active"
     },
     {
@@ -3417,6 +3474,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/14.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3483,7 +3541,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5d8d42240373",
+      "content_version": "sha256:7dbdce39f6db",
       "maintenance_status": "active"
     },
     {
@@ -3496,6 +3554,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/15.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3562,7 +3621,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1ce1c5104e76",
+      "content_version": "sha256:26754a0a7b0a",
       "maintenance_status": "active"
     },
     {
@@ -3575,6 +3634,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/16.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3641,7 +3701,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ea7a5f4b0007",
+      "content_version": "sha256:8f66cae8d1c5",
       "maintenance_status": "active"
     },
     {
@@ -3654,6 +3714,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/17.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3720,7 +3781,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1698893dd862",
+      "content_version": "sha256:14117aedcb28",
       "maintenance_status": "active"
     },
     {
@@ -3733,6 +3794,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/18.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3799,7 +3861,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:210980fcb0ca",
+      "content_version": "sha256:6d9984d00cf7",
       "maintenance_status": "active"
     },
     {
@@ -3812,6 +3874,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/19.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3878,7 +3941,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ff0133a54323",
+      "content_version": "sha256:82adfac96570",
       "maintenance_status": "active"
     },
     {
@@ -3891,6 +3954,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/20.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -3957,7 +4021,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5557da412280",
+      "content_version": "sha256:447289dd051a",
       "maintenance_status": "active"
     },
     {
@@ -3970,6 +4034,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/21.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4036,7 +4101,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4c2118c08bef",
+      "content_version": "sha256:791d31f6bdca",
       "maintenance_status": "active"
     },
     {
@@ -4049,6 +4114,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/22.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4115,7 +4181,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e6ce0866e1e7",
+      "content_version": "sha256:db8858bce70b",
       "maintenance_status": "active"
     },
     {
@@ -4128,6 +4194,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/23.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4194,7 +4261,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0dc6cb0a250e",
+      "content_version": "sha256:476d2eb474c5",
       "maintenance_status": "active"
     },
     {
@@ -4207,6 +4274,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/24.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4273,7 +4341,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0bd7906a0208",
+      "content_version": "sha256:c7915442261d",
       "maintenance_status": "active"
     },
     {
@@ -4286,6 +4354,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/25.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4352,7 +4421,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:065b682db87e",
+      "content_version": "sha256:096f53c5424d",
       "maintenance_status": "active"
     },
     {
@@ -4365,6 +4434,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/26.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4431,7 +4501,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2e5c3955c080",
+      "content_version": "sha256:4534743ac1f4",
       "maintenance_status": "active"
     },
     {
@@ -4444,6 +4514,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/27.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4510,7 +4581,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c3623e997497",
+      "content_version": "sha256:99f06e0818cf",
       "maintenance_status": "active"
     },
     {
@@ -4523,6 +4594,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/28.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4589,7 +4661,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:37a63b3395aa",
+      "content_version": "sha256:4c9aa0cf6b0a",
       "maintenance_status": "active"
     },
     {
@@ -4602,6 +4674,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/29.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4668,7 +4741,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f71b9cb27990",
+      "content_version": "sha256:ad39f2a06433",
       "maintenance_status": "active"
     },
     {
@@ -4681,6 +4754,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/30.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4747,7 +4821,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a8c738fdc5a0",
+      "content_version": "sha256:ae02100b8366",
       "maintenance_status": "active"
     },
     {
@@ -4760,6 +4834,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/31.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4826,7 +4901,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a6afa840345d",
+      "content_version": "sha256:e16a640af5f5",
       "maintenance_status": "active"
     },
     {
@@ -4839,6 +4914,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/32.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4905,7 +4981,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:82c0bee16285",
+      "content_version": "sha256:7f9abffd3123",
       "maintenance_status": "active"
     },
     {
@@ -4918,6 +4994,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/33.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -4984,7 +5061,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2a905888b451",
+      "content_version": "sha256:656ff78e7c6e",
       "maintenance_status": "active"
     },
     {
@@ -4997,6 +5074,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/34.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5063,7 +5141,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:220980079036",
+      "content_version": "sha256:d25847749165",
       "maintenance_status": "active"
     },
     {
@@ -5076,6 +5154,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/35.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5142,7 +5221,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f6b717d8a56f",
+      "content_version": "sha256:5f577e1426bb",
       "maintenance_status": "active"
     },
     {
@@ -5155,6 +5234,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/36.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5221,7 +5301,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8cc52d64d578",
+      "content_version": "sha256:0e3ff3725a95",
       "maintenance_status": "active"
     },
     {
@@ -5234,6 +5314,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/37.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5300,7 +5381,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7202d4856b38",
+      "content_version": "sha256:3adb742c35ca",
       "maintenance_status": "active"
     },
     {
@@ -5313,6 +5394,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/38.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5379,7 +5461,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9e4054ba37a2",
+      "content_version": "sha256:074d22992cf8",
       "maintenance_status": "active"
     },
     {
@@ -5392,6 +5474,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/39.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5458,7 +5541,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d6e8c60b2184",
+      "content_version": "sha256:dc6fbac5fcee",
       "maintenance_status": "active"
     },
     {
@@ -5471,6 +5554,7 @@
       "canonical_url": "https://codexofreality.org/scripture/exodus/40.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5537,7 +5621,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:950fce962030",
+      "content_version": "sha256:1eb78494ce94",
       "maintenance_status": "active"
     },
     {
@@ -5550,6 +5634,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/01.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5626,7 +5711,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:da10bb071a41",
+      "content_version": "sha256:5c939ecf04e7",
       "maintenance_status": "active"
     },
     {
@@ -5639,6 +5724,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/02.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5715,7 +5801,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4f078ed19d96",
+      "content_version": "sha256:36eb9c4e72ed",
       "maintenance_status": "active"
     },
     {
@@ -5728,6 +5814,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/03.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5804,7 +5891,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ab559f7d32b8",
+      "content_version": "sha256:d66d992b3d2c",
       "maintenance_status": "active"
     },
     {
@@ -5817,6 +5904,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/04.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5893,7 +5981,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5df57afda6c3",
+      "content_version": "sha256:7203e1703a2b",
       "maintenance_status": "active"
     },
     {
@@ -5906,6 +5994,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/05.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -5982,7 +6071,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0b9f92659644",
+      "content_version": "sha256:72abc4c46cba",
       "maintenance_status": "active"
     },
     {
@@ -5995,6 +6084,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/06.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6071,7 +6161,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c6d074dd60d1",
+      "content_version": "sha256:4854b2b149ee",
       "maintenance_status": "active"
     },
     {
@@ -6084,6 +6174,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/07.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6160,7 +6251,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b0ee69120ae2",
+      "content_version": "sha256:855a79a80f16",
       "maintenance_status": "active"
     },
     {
@@ -6173,6 +6264,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/08.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6249,7 +6341,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:59e658098655",
+      "content_version": "sha256:9ce1846c8795",
       "maintenance_status": "active"
     },
     {
@@ -6262,6 +6354,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/09.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6338,7 +6431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:303525d6d056",
+      "content_version": "sha256:e174834cee7c",
       "maintenance_status": "active"
     },
     {
@@ -6351,6 +6444,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/10.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6427,7 +6521,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9c27dfe2d6f3",
+      "content_version": "sha256:527b1333f381",
       "maintenance_status": "active"
     },
     {
@@ -6440,6 +6534,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/11.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6516,7 +6611,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:76879ca88570",
+      "content_version": "sha256:bac41d722055",
       "maintenance_status": "active"
     },
     {
@@ -6529,6 +6624,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/12.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6605,7 +6701,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1512be98793f",
+      "content_version": "sha256:4f446ff8c4f4",
       "maintenance_status": "active"
     },
     {
@@ -6618,6 +6714,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/13.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6694,7 +6791,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4f27213742f9",
+      "content_version": "sha256:73c30bb68ac6",
       "maintenance_status": "active"
     },
     {
@@ -6707,6 +6804,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/14.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6783,7 +6881,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1787f97421b1",
+      "content_version": "sha256:cb0ad05c7161",
       "maintenance_status": "active"
     },
     {
@@ -6796,6 +6894,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/15.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6872,7 +6971,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:da0b3892865c",
+      "content_version": "sha256:abe381ca96c4",
       "maintenance_status": "active"
     },
     {
@@ -6885,6 +6984,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/16.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -6961,7 +7061,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bbfe03b658f3",
+      "content_version": "sha256:9c4c0977d306",
       "maintenance_status": "active"
     },
     {
@@ -6974,6 +7074,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/17.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7050,7 +7151,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d1c1681c0638",
+      "content_version": "sha256:33a538f269a0",
       "maintenance_status": "active"
     },
     {
@@ -7063,6 +7164,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/18.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7139,7 +7241,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:46e2beb8a09f",
+      "content_version": "sha256:1d5fd640217b",
       "maintenance_status": "active"
     },
     {
@@ -7152,6 +7254,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/19.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7228,7 +7331,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:85a024a29bc4",
+      "content_version": "sha256:fcd71d737c4e",
       "maintenance_status": "active"
     },
     {
@@ -7241,6 +7344,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/20.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7317,7 +7421,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:07708a468ab3",
+      "content_version": "sha256:84416e191bd9",
       "maintenance_status": "active"
     },
     {
@@ -7330,6 +7434,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/21.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7406,7 +7511,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:76e6ccf37f60",
+      "content_version": "sha256:b37877d6c501",
       "maintenance_status": "active"
     },
     {
@@ -7419,6 +7524,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/22.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7495,7 +7601,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:340e8879acb6",
+      "content_version": "sha256:8ae5eb2a0549",
       "maintenance_status": "active"
     },
     {
@@ -7508,6 +7614,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/23.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7584,7 +7691,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d668b2114512",
+      "content_version": "sha256:065a27ebeb9d",
       "maintenance_status": "active"
     },
     {
@@ -7597,6 +7704,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/24.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7673,7 +7781,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b88a504c7f1f",
+      "content_version": "sha256:891cda0b2b0a",
       "maintenance_status": "active"
     },
     {
@@ -7686,6 +7794,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/25.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7762,7 +7871,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3bf269f8bf46",
+      "content_version": "sha256:b1936372f6d5",
       "maintenance_status": "active"
     },
     {
@@ -7775,6 +7884,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/26.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7851,7 +7961,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4279c27003ce",
+      "content_version": "sha256:be24505c634b",
       "maintenance_status": "active"
     },
     {
@@ -7864,6 +7974,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/27.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -7940,7 +8051,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:66397dc24b24",
+      "content_version": "sha256:7d7fbbeb13c8",
       "maintenance_status": "active"
     },
     {
@@ -7953,6 +8064,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/28.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8029,7 +8141,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:157b37580624",
+      "content_version": "sha256:d553c9111744",
       "maintenance_status": "active"
     },
     {
@@ -8042,6 +8154,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/29.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8118,7 +8231,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5be8c3886adf",
+      "content_version": "sha256:f8ab8b0dcd76",
       "maintenance_status": "active"
     },
     {
@@ -8131,6 +8244,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/30.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8207,7 +8321,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1e9a8a227885",
+      "content_version": "sha256:ffe701c2a268",
       "maintenance_status": "active"
     },
     {
@@ -8220,6 +8334,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/31.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8296,7 +8411,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:77587a030068",
+      "content_version": "sha256:4ac3bbd99cdb",
       "maintenance_status": "active"
     },
     {
@@ -8309,6 +8424,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/32.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8385,7 +8501,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:65b984a2023c",
+      "content_version": "sha256:d57722516bc5",
       "maintenance_status": "active"
     },
     {
@@ -8398,6 +8514,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/33.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8474,7 +8591,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8ae2bbb69c5b",
+      "content_version": "sha256:bbc64547738b",
       "maintenance_status": "active"
     },
     {
@@ -8487,6 +8604,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/34.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8563,7 +8681,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e8beca2e9d57",
+      "content_version": "sha256:30d3fcccd00b",
       "maintenance_status": "active"
     },
     {
@@ -8576,6 +8694,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/35.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8652,7 +8771,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2fa5f02b3b0e",
+      "content_version": "sha256:0273150fff02",
       "maintenance_status": "active"
     },
     {
@@ -8665,6 +8784,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/36.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8741,7 +8861,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:92abe6e95831",
+      "content_version": "sha256:9a3220c296c4",
       "maintenance_status": "active"
     },
     {
@@ -8754,6 +8874,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/37.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8830,7 +8951,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c900314b1076",
+      "content_version": "sha256:888a8cc3fba1",
       "maintenance_status": "active"
     },
     {
@@ -8843,6 +8964,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/38.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -8919,7 +9041,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:881dd82b7f54",
+      "content_version": "sha256:52e93ca1bcfc",
       "maintenance_status": "active"
     },
     {
@@ -8932,6 +9054,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/39.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9008,7 +9131,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ac157caf0fde",
+      "content_version": "sha256:4869c11b106a",
       "maintenance_status": "active"
     },
     {
@@ -9021,6 +9144,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/40.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9097,7 +9221,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:de5455ef15ab",
+      "content_version": "sha256:a5910c618e23",
       "maintenance_status": "active"
     },
     {
@@ -9110,6 +9234,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/41.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9186,7 +9311,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:518237ff156f",
+      "content_version": "sha256:f4fa57b43f3e",
       "maintenance_status": "active"
     },
     {
@@ -9199,6 +9324,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/42.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9275,7 +9401,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:05e56c4a8374",
+      "content_version": "sha256:a5d9e6a8338c",
       "maintenance_status": "active"
     },
     {
@@ -9288,6 +9414,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/43.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9364,7 +9491,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:80cf58077438",
+      "content_version": "sha256:c35424b0f78e",
       "maintenance_status": "active"
     },
     {
@@ -9377,6 +9504,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/44.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9453,7 +9581,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:da8c0293fb7c",
+      "content_version": "sha256:40a478c93c64",
       "maintenance_status": "active"
     },
     {
@@ -9466,6 +9594,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/45.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9542,7 +9671,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2994f589a18a",
+      "content_version": "sha256:ab53db28431c",
       "maintenance_status": "active"
     },
     {
@@ -9555,6 +9684,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/46.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9631,7 +9761,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:76f4027e643c",
+      "content_version": "sha256:a86169f8824a",
       "maintenance_status": "active"
     },
     {
@@ -9644,6 +9774,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/47.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9720,7 +9851,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:904b25a035fd",
+      "content_version": "sha256:45babb612ed5",
       "maintenance_status": "active"
     },
     {
@@ -9733,6 +9864,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/48.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9809,7 +9941,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:142eff370fa2",
+      "content_version": "sha256:55136bad7f18",
       "maintenance_status": "active"
     },
     {
@@ -9822,6 +9954,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/49.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9898,7 +10031,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c4dcaea861cb",
+      "content_version": "sha256:a94bf825359e",
       "maintenance_status": "active"
     },
     {
@@ -9911,6 +10044,7 @@
       "canonical_url": "https://codexofreality.org/scripture/genesis/50.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -9987,7 +10121,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d4722933b8b2",
+      "content_version": "sha256:d9166103be86",
       "maintenance_status": "active"
     },
     {
@@ -10000,6 +10134,7 @@
       "canonical_url": "https://codexofreality.org/scripture/index.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10118,7 +10253,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3a3728904180",
+      "content_version": "sha256:a235c51b8087",
       "maintenance_status": "active"
     },
     {
@@ -10131,6 +10266,7 @@
       "canonical_url": "https://codexofreality.org/scripture/lemma.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10167,7 +10303,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1642ee1bc908",
+      "content_version": "sha256:77d419264834",
       "maintenance_status": "active"
     },
     {
@@ -10180,6 +10316,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/adam.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10212,7 +10349,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:aba4a2586b54",
+      "content_version": "sha256:caa0bc7c8e21",
       "maintenance_status": "active"
     },
     {
@@ -10225,6 +10362,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/adamah.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10257,7 +10395,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d580d983f953",
+      "content_version": "sha256:ccb9581e254d",
       "maintenance_status": "active"
     },
     {
@@ -10270,6 +10408,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/davar.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10301,7 +10440,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:71ac223def1c",
+      "content_version": "sha256:1cb039361e25",
       "maintenance_status": "active"
     },
     {
@@ -10314,6 +10453,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/enosh.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10347,7 +10487,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68de88f533f6",
+      "content_version": "sha256:4467ba94029a",
       "maintenance_status": "active"
     },
     {
@@ -10360,6 +10500,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/index.html",
       "parent": "scripture/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10395,7 +10536,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:080fe3467a6e",
+      "content_version": "sha256:cd1be5bcfd74",
       "maintenance_status": "active"
     },
     {
@@ -10408,6 +10549,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/nephesh.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10440,7 +10582,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0f25f510c705",
+      "content_version": "sha256:06a891a0ae05",
       "maintenance_status": "active"
     },
     {
@@ -10453,6 +10595,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/or.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10485,7 +10628,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:38d9db89f6c3",
+      "content_version": "sha256:6fed27e9863e",
       "maintenance_status": "active"
     },
     {
@@ -10498,6 +10641,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/ruach.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10530,7 +10674,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6ba71ec81918",
+      "content_version": "sha256:211539a2fdfe",
       "maintenance_status": "active"
     },
     {
@@ -10543,6 +10687,7 @@
       "canonical_url": "https://codexofreality.org/scripture/word-studies/shem.html",
       "parent": "scripture/word-studies/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10574,7 +10719,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2d6cc9f6e1e5",
+      "content_version": "sha256:54e8e2a56897",
       "maintenance_status": "active"
     },
     {
@@ -10612,6 +10757,7 @@
       "canonical_url": "https://codexofreality.org/scroll/atlas.html",
       "parent": "scroll/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10635,7 +10781,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:58aa276e1192",
+      "content_version": "sha256:dafec8646b8b",
       "maintenance_status": "active"
     },
     {
@@ -10840,6 +10986,7 @@
       "canonical_url": "https://codexofreality.org/scroll/editorial.html",
       "parent": "scroll/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10863,7 +11010,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1392b37a18fe",
+      "content_version": "sha256:8ca13dbcaaab",
       "maintenance_status": "active"
     },
     {
@@ -10876,6 +11023,7 @@
       "canonical_url": "https://codexofreality.org/scroll/index.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10910,7 +11058,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3e5f6b59c09d",
+      "content_version": "sha256:0cd0c4a994a5",
       "maintenance_status": "active"
     },
     {
@@ -10923,6 +11071,7 @@
       "canonical_url": "https://codexofreality.org/scroll/lexicon.html",
       "parent": "scroll/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10946,7 +11095,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fde7d7712cc2",
+      "content_version": "sha256:7668b7975e05",
       "maintenance_status": "active"
     },
     {
@@ -10959,6 +11108,7 @@
       "canonical_url": "https://codexofreality.org/scroll/reader.html",
       "parent": "scroll/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -10980,7 +11130,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f573e4609b70",
+      "content_version": "sha256:30f792a8cc13",
       "maintenance_status": "active"
     },
     {
@@ -10993,6 +11143,7 @@
       "canonical_url": "https://codexofreality.org/scroll/search.html",
       "parent": "scroll/index.html",
       "related_pages": [
+        "account.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
@@ -11016,7 +11167,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:61a0850f841d",
+      "content_version": "sha256:a09154fcab63",
       "maintenance_status": "active"
     },
     {
@@ -11029,6 +11180,7 @@
       "canonical_url": "https://codexofreality.org/search.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "codex-guide.html",
@@ -11055,7 +11207,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5868b72fda3a",
+      "content_version": "sha256:77df92a551ae",
       "maintenance_status": "active"
     },
     {
@@ -11068,6 +11220,7 @@
       "canonical_url": "https://codexofreality.org/sending-test.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -11094,7 +11247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:aa6203420385",
+      "content_version": "sha256:590697b56f67",
       "maintenance_status": "test-page"
     },
     {
@@ -11107,6 +11260,7 @@
       "canonical_url": "https://codexofreality.org/shop.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -11139,7 +11293,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:04647f7e7f26",
+      "content_version": "sha256:4cd6132f80e8",
       "maintenance_status": "active"
     },
     {
@@ -11152,6 +11306,7 @@
       "canonical_url": "https://codexofreality.org/spark-echo.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -11179,7 +11334,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2c5d7daa4de0",
+      "content_version": "sha256:ce6e7dafa1dd",
       "maintenance_status": "active"
     },
     {
@@ -11192,6 +11347,7 @@
       "canonical_url": "https://codexofreality.org/sparkept.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11209,7 +11365,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1f5204b8689e",
+      "content_version": "sha256:5a92f169c8c5",
       "maintenance_status": "active"
     },
     {
@@ -11222,6 +11378,7 @@
       "canonical_url": "https://codexofreality.org/spatt/about.html",
       "parent": "spatt/index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11242,7 +11399,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e2f72ecd707d",
+      "content_version": "sha256:65a9a7af12f3",
       "maintenance_status": "active"
     },
     {
@@ -11255,6 +11412,7 @@
       "canonical_url": "https://codexofreality.org/spatt/index.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11273,7 +11431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:df3a3b6d0d2a",
+      "content_version": "sha256:dd2c81135924",
       "maintenance_status": "active"
     },
     {
@@ -11286,6 +11444,7 @@
       "canonical_url": "https://codexofreality.org/spatt/keeper.html",
       "parent": "spatt/index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11305,7 +11464,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6cd19974ecb9",
+      "content_version": "sha256:50f69a47b492",
       "maintenance_status": "active"
     },
     {
@@ -11318,6 +11477,7 @@
       "canonical_url": "https://codexofreality.org/spatt/publish.html",
       "parent": "spatt/index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11337,7 +11497,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:06bd7881579b",
+      "content_version": "sha256:c9c7c4a76194",
       "maintenance_status": "active"
     },
     {
@@ -11350,6 +11510,7 @@
       "canonical_url": "https://codexofreality.org/spatt/rules.html",
       "parent": "spatt/index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11369,7 +11530,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8abc53ebcfe7",
+      "content_version": "sha256:2cf93098a84c",
       "maintenance_status": "active"
     },
     {
@@ -11427,7 +11588,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2322f1519be0",
+      "content_version": "sha256:c4d2c9e8a714",
       "maintenance_status": "active"
     },
     {
@@ -11440,6 +11601,7 @@
       "canonical_url": "https://codexofreality.org/systems/archive.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
@@ -11466,7 +11628,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:699a256bc23a",
+      "content_version": "sha256:09d629877fab",
       "maintenance_status": "active"
     },
     {
@@ -11479,6 +11641,7 @@
       "canonical_url": "https://codexofreality.org/systems/frequencies.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -11515,7 +11678,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1cd009e67830",
+      "content_version": "sha256:6f7afdccd9ea",
       "maintenance_status": "active"
     },
     {
@@ -11528,6 +11691,7 @@
       "canonical_url": "https://codexofreality.org/systems/mind-renewal.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -11552,7 +11716,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:861bf576c763",
+      "content_version": "sha256:208bd6cd8032",
       "maintenance_status": "active"
     },
     {
@@ -11565,6 +11729,7 @@
       "canonical_url": "https://codexofreality.org/systems/recoder.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -11589,7 +11754,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dcfabfd818ee",
+      "content_version": "sha256:5693e361a3b0",
       "maintenance_status": "active"
     },
     {
@@ -11602,6 +11767,7 @@
       "canonical_url": "https://codexofreality.org/systems/t-7.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -11626,7 +11792,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3a1c1df46198",
+      "content_version": "sha256:5a9b79c2f58f",
       "maintenance_status": "active"
     },
     {
@@ -11639,6 +11805,7 @@
       "canonical_url": "https://codexofreality.org/systems/witness.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "ethics.html",
@@ -11663,7 +11830,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b84a0d796ad4",
+      "content_version": "sha256:a97404fa87aa",
       "maintenance_status": "active"
     },
     {
@@ -11676,6 +11843,7 @@
       "canonical_url": "https://codexofreality.org/teach.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -11701,7 +11869,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fa472964c5ae",
+      "content_version": "sha256:16f190175c31",
       "maintenance_status": "active"
     },
     {
@@ -11715,6 +11883,7 @@
       "parent": "index.html",
       "related_pages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
@@ -11776,7 +11945,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6d619b7b2afb",
+      "content_version": "sha256:82ecb80f1586",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11789,6 +11958,7 @@
       "canonical_url": "https://codexofreality.org/theory/artifact-theory.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11821,7 +11991,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c782ef3bda2a",
+      "content_version": "sha256:e177ae5bc9d8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11834,6 +12004,7 @@
       "canonical_url": "https://codexofreality.org/theory/bibliography.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11870,7 +12041,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d354166b25cb",
+      "content_version": "sha256:ec1c542ec04f",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11883,6 +12054,7 @@
       "canonical_url": "https://codexofreality.org/theory/canon.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11934,7 +12106,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:920fa0af3e9d",
+      "content_version": "sha256:bdce68ea73dd",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -11947,6 +12119,7 @@
       "canonical_url": "https://codexofreality.org/theory/delta-framework.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -11988,7 +12161,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:084539209611",
+      "content_version": "sha256:baa32f191bc6",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12001,6 +12174,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq00.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12033,7 +12207,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1105d62a268b",
+      "content_version": "sha256:397a9f8362ec",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12046,6 +12220,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq01.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12076,7 +12251,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:874af36354c3",
+      "content_version": "sha256:b3c3b8740366",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12089,6 +12264,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq02.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12120,7 +12296,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:972483bc077d",
+      "content_version": "sha256:1d9ae42fc3ff",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12133,6 +12309,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq03.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12164,7 +12341,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5d7b96b927e2",
+      "content_version": "sha256:ae225d31a62b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12177,6 +12354,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq04.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12208,7 +12386,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7b973716f1d3",
+      "content_version": "sha256:e5fe44a97953",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12221,6 +12399,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq04b.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12252,7 +12431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:082f980877d4",
+      "content_version": "sha256:58bedc213ee8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12265,6 +12444,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq05.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12295,7 +12475,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ac3b46e5b5fc",
+      "content_version": "sha256:b58e008ea2d4",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12308,6 +12488,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq06.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12341,7 +12522,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6ccd75392b9f",
+      "content_version": "sha256:97ac7d730239",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12354,6 +12535,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq07.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12381,7 +12563,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:caedf244c1ed",
+      "content_version": "sha256:683d6ba661af",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12394,6 +12576,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq08.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12421,7 +12604,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d2f57f0b6fa1",
+      "content_version": "sha256:f3c2abc2503d",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12434,6 +12617,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq09.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12464,7 +12648,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d268d93c30f7",
+      "content_version": "sha256:5484e12f1d95",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12477,6 +12661,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq10.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12507,7 +12692,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5cb73f9bc444",
+      "content_version": "sha256:eb0fac4fb8ff",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12520,6 +12705,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq11.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12551,7 +12737,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9ee64c01bde9",
+      "content_version": "sha256:e8411f6e9e5e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12564,6 +12750,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq12.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12595,7 +12782,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b03415f3f18b",
+      "content_version": "sha256:77ea1ece7343",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12608,6 +12795,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq13.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12638,7 +12826,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6e5fb9d59d43",
+      "content_version": "sha256:9c847fbae544",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12651,6 +12839,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq14.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12681,7 +12870,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b4263f19a742",
+      "content_version": "sha256:1b22d28a2fd4",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12694,6 +12883,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq15.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12724,7 +12914,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d4ffb5d1ffb3",
+      "content_version": "sha256:14bbfbac8221",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12737,6 +12927,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq16.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12767,7 +12958,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:53b219d1c8d2",
+      "content_version": "sha256:af291715fbd7",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12780,6 +12971,7 @@
       "canonical_url": "https://codexofreality.org/theory/equations/eq17.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12811,7 +13003,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dc14c3fec1ad",
+      "content_version": "sha256:a74f89e7979c",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12896,6 +13088,7 @@
       "canonical_url": "https://codexofreality.org/theory/living-technology.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12928,7 +13121,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:19f7d36bb913",
+      "content_version": "sha256:9bc1ebdeefbb",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12941,6 +13134,7 @@
       "canonical_url": "https://codexofreality.org/theory/master-equation.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -12977,7 +13171,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:eba79214d2b1",
+      "content_version": "sha256:677353cc0a1b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -12990,6 +13184,7 @@
       "canonical_url": "https://codexofreality.org/theory/memory.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -13010,7 +13205,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b87ce23224c6",
+      "content_version": "sha256:62d8ddf13265",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13023,6 +13218,7 @@
       "canonical_url": "https://codexofreality.org/theory/notation.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -13047,7 +13243,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a0bf6701a8c6",
+      "content_version": "sha256:524b1ee89604",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13060,6 +13256,7 @@
       "canonical_url": "https://codexofreality.org/theory/operators.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -13081,7 +13278,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:98be5870adcd",
+      "content_version": "sha256:2857af80574a",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13095,6 +13292,7 @@
       "parent": "index.html",
       "related_pages": [
         "13-moon-whitepaper.html",
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -13128,7 +13326,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:403667c92f2f",
+      "content_version": "sha256:751091eb58a5",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13141,6 +13339,7 @@
       "canonical_url": "https://codexofreality.org/theory/unified-field.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "genesis-oracle.html",
@@ -13183,7 +13382,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3c92f7d8d9c2",
+      "content_version": "sha256:ac35b011132f",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13220,6 +13419,7 @@
       "canonical_url": "https://codexofreality.org/timeline.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "claims-atlas.html",
         "companions.html",
         "downloads.html",
@@ -13243,7 +13443,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:21875d0c1953",
+      "content_version": "sha256:6518ee301979",
       "maintenance_status": "active"
     },
     {
@@ -13256,6 +13456,7 @@
       "canonical_url": "https://codexofreality.org/witness-method.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
@@ -13284,7 +13485,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ac9ea23e2c47",
+      "content_version": "sha256:47892188a134",
       "maintenance_status": "active"
     },
     {
@@ -13321,6 +13522,7 @@
       "canonical_url": "https://codexofreality.org/witness.html",
       "parent": "index.html",
       "related_pages": [
+        "account.html",
         "companions.html",
         "downloads.html",
         "hub.html",
@@ -13344,7 +13546,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:98838183914c",
+      "content_version": "sha256:e8558e2ebb1d",
       "maintenance_status": "active"
     },
     {
@@ -13375,7 +13577,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:932574361855",
+      "content_version": "sha256:2f742e5bedff",
       "maintenance_status": "active"
     }
   ]
