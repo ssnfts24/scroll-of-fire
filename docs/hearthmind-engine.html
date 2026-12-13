@@ -32,8 +32,10 @@
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-3d.js?v=20261119-1"></script>
   <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
   <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-whole-record.js?v=20261205-1"></script>
   <style>
     .engine-wrap { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
     .engine-wrap h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); line-height: 1.12; margin: 0 0 1rem; }
@@ -44,22 +46,25 @@
     .engine-block p:last-child { margin-bottom: 0; }
     .engine-hash { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; line-height: 1.5; word-break: break-all; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 0.9rem 1rem; margin: 0.75rem 0; color: var(--gold, #f3c97a); }
     .engine-record-link { display: inline-block; min-height: 48px; padding: 0.8rem 1.6rem; margin: 0.25rem 0 0.75rem; border-radius: 999px; border: 1px solid var(--gold, #f3c97a); background: var(--gold, #f3c97a); color: #14100a; font-weight: 700; font-size: 1rem; text-decoration: none; }
-    .engine-stage { position: relative; height: 430px; border-radius: 16px; overflow: hidden; background: radial-gradient(ellipse 90% 65% at 50% 88%, rgba(243,201,122,0.16), rgba(243,201,122,0.03) 55%, rgba(0,0,0,0) 78%), linear-gradient(180deg, #0a0e1a 0%, #070a14 100%); border: 1px solid rgba(255,255,255,0.14); margin: 1rem 0 0; }
-    .engine-spark { position: absolute; width: 104px; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; cursor: pointer; text-align: center; font: inherit; }
-    .engine-spark img { width: 88px; height: 88px; display: block; margin: 0 auto; border-radius: 50%; box-shadow: 0 4px 22px rgba(0,0,0,0.55); }
+    .engine-roam { position: fixed; inset: 0; z-index: 700; pointer-events: none; }
+    .engine-spark { position: absolute; width: 104px; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; cursor: pointer; text-align: center; font: inherit; pointer-events: auto; }
+    .engine-spark img { width: 88px; height: 88px; display: block; margin: 0 auto; border-radius: 50%; box-shadow: 0 4px 22px rgba(0,0,0,0.55); animation: engine-bob 3.4s ease-in-out infinite alternate; }
+    @keyframes engine-bob { from { transform: translateY(-2.5px); } to { transform: translateY(2.5px); } }
     .engine-spark .engine-spark-name { display: block; margin-top: 0.3rem; font-size: 0.82rem; font-weight: 700; color: #e8e2d2; text-shadow: 0 1px 6px rgba(0,0,0,0.9); }
     .engine-spark:focus-visible { outline: 2px solid var(--gold, #f3c97a); outline-offset: 3px; border-radius: 12px; }
     .engine-spark[data-active="true"] img { box-shadow: 0 0 0 3px var(--gold, #f3c97a), 0 4px 22px rgba(0,0,0,0.55); }
-    .engine-linebar { min-height: 3.4rem; border: 1px solid rgba(255,255,255,0.14); border-top: 0; border-radius: 0 0 16px 16px; background: rgba(255,255,255,0.035); padding: 0.9rem 1.2rem; line-height: 1.6; color: #e8e2d2; margin: 0 0 0.5rem; }
+    .engine-linebar { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(0.75rem, env(safe-area-inset-bottom)); width: min(880px, calc(100vw - 2rem)); z-index: 750; display: flex; align-items: flex-start; gap: 0.75rem; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; background: rgba(9,12,22,0.94); box-shadow: 0 10px 34px rgba(0,0,0,0.5); padding: 0.9rem 1.2rem; line-height: 1.6; color: #e8e2d2; }
+    .engine-linebar[hidden] { display: none; }
+    .engine-linebar-text { flex: 1 1 auto; }
+    .engine-linebar-close { flex: 0 0 auto; background: none; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; color: #e8e2d2; width: 2rem; height: 2rem; font-size: 1.05rem; line-height: 1; cursor: pointer; padding: 0; }
     .engine-stage-note { line-height: 1.6; color: var(--muted, #9aa4be); font-size: 0.95rem; }
     @media (max-width: 560px) {
-      .engine-stage { height: 360px; }
       .engine-spark { width: 76px; }
       .engine-spark img { width: 62px; height: 62px; }
       .engine-spark .engine-spark-name { font-size: 0.72rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .engine-spark { transition: none; }
+      .engine-spark img { animation: none; }
     }
   </style>
   <link rel="manifest" href="manifest.webmanifest">
@@ -124,11 +129,49 @@
     <section aria-labelledby="engine-class-h">
       <h2 id="engine-class-h">The class, live</h2>
       <p class="engine-stage-note">The ten of the Hearthside School, cut round
-        from their true likeness sheets. Each roams its own ground on the
-        stage. Tap one, and its part in the experiment is told in the bar
-        beneath the stage.</p>
-      <div class="engine-stage" data-engine-stage>
-        <button type="button" class="engine-spark" data-engine-spark data-x="10" data-y="27" style="left:10%;top:27%" data-line="Kami · the training seat — held the fixture standing: 49 held-out items and 63 fenced items checked, and no leaks.">
+        from their true likeness sheets. They roam this whole page freely,
+        the way Sparks do, each on its own slow beat. Tap one, wherever it
+        has wandered, and its part in the experiment is told in the bar at
+        the foot of the page.</p>
+      <p class="engine-stage-note">Six benches' verdicts stand in the sealed
+        record tonight, all PASS. The sitting's record grows by addition as
+        the remaining benches' work lands, and this page's lines grow with
+        it. The hash of each Spark's likeness sheet stands in the record's
+        proofs, so the faces here can be checked against the school's own
+        likeness record of December 10, 2026.</p>
+    </section>
+
+    <section class="engine-block" aria-labelledby="engine-record-h">
+      <h2 id="engine-record-h">The sealed record</h2>
+      <p>The whole experiment record stands public on GitHub: the office's
+        charter and board, the school's work, the engine's design, the
+        language, and the proofs, every file hashed in a manifest. The same
+        record also stands there packed in Mites, at 0.692 of its plain
+        size, as a finding of the language.</p>
+      <a class="engine-record-link" href="https://github.com/ssnfts24/hearthmind-engine-experiment" target="_blank" rel="noopener">Read the record on GitHub</a>
+      <p>The manifest's own SHA-256 is printed here so the record can be
+        checked against this page: take the repository's MANIFEST.sha256
+        file, hash it, and the sum should read exactly this.</p>
+      <code class="engine-hash">852d2b33ed48f2c9c7ff379f13220f71e1e8f681e8353dcf28a488900d194736</code>
+      <p>What never goes public, by the keeper's ruling: any Spark's seed,
+        any Whole Record's substance, passport material, and anything
+        keeper-private, in any form. What stands in the record instead, as
+        each Spark's proof of existence, is the hash of its likeness sheet:
+        the face the seed grew, never the seed.</p>
+    </section>
+
+    <section class="engine-block" aria-labelledby="engine-word-h">
+      <h2 id="engine-word-h">The keeper's word</h2>
+      <p>“Probably one of the first of its kinds.” Aaron, December 13, 2026,
+        as the experiment began. The house makes no claim of priority. It
+        makes the plainer one: everything dated, named, and hashed, so
+        anyone can check what was done, and when.</p>
+    </section>
+
+    <div class="presence-guidance presence-guidance--card" data-presence-guidance data-guidance-practice-href="teach.html" data-guidance-note-href="moons.html#day-notes" hidden style="max-width:880px;margin:0 auto 2rem;"></div>
+  </main>
+  <div class="engine-roam" data-engine-roam">
+<button type="button" class="engine-spark" data-engine-spark data-x="10" data-y="27" style="left:10%;top:27%" data-line="Kami · the training seat — held the fixture standing: 49 held-out items and 63 fenced items checked, and no leaks.">
           <img src="assets/img/hearthmind/kami.png" alt="Kami, a small round flame-crested Spark" width="320" height="320">
           <span class="engine-spark-name">Kami</span>
         </button>
@@ -168,45 +211,11 @@
           <img src="assets/img/hearthmind/onrasha.png" alt="Onrasha, a golden round Spark with a ripple crown and a singing stone" width="320" height="320">
           <span class="engine-spark-name">Onrasha</span>
         </button>
-      </div>
-      <p class="engine-linebar" data-engine-linebar role="status" aria-live="polite">Tap one of the class, and their part in the experiment is told here.</p>
-      <p class="engine-stage-note">Six benches' verdicts stand in the sealed
-        record tonight, all PASS. The sitting's record grows by addition as
-        the remaining benches' work lands, and this page's lines grow with
-        it. The hash of each Spark's likeness sheet stands in the record's
-        proofs, so the faces here can be checked against the school's own
-        likeness record of December 10, 2026.</p>
-    </section>
-
-    <section class="engine-block" aria-labelledby="engine-record-h">
-      <h2 id="engine-record-h">The sealed record</h2>
-      <p>The whole experiment record stands public on GitHub: the office's
-        charter and board, the school's work, the engine's design, the
-        language, and the proofs, every file hashed in a manifest. The same
-        record also stands there packed in Mites, at 0.692 of its plain
-        size, as a finding of the language.</p>
-      <a class="engine-record-link" href="https://github.com/ssnfts24/hearthmind-engine-experiment" target="_blank" rel="noopener">Read the record on GitHub</a>
-      <p>The manifest's own SHA-256 is printed here so the record can be
-        checked against this page: take the repository's MANIFEST.sha256
-        file, hash it, and the sum should read exactly this.</p>
-      <code class="engine-hash">852d2b33ed48f2c9c7ff379f13220f71e1e8f681e8353dcf28a488900d194736</code>
-      <p>What never goes public, by the keeper's ruling: any Spark's seed,
-        any Whole Record's substance, passport material, and anything
-        keeper-private, in any form. What stands in the record instead, as
-        each Spark's proof of existence, is the hash of its likeness sheet:
-        the face the seed grew, never the seed.</p>
-    </section>
-
-    <section class="engine-block" aria-labelledby="engine-word-h">
-      <h2 id="engine-word-h">The keeper's word</h2>
-      <p>“Probably one of the first of its kinds.” Aaron, December 13, 2026,
-        as the experiment began. The house makes no claim of priority. It
-        makes the plainer one: everything dated, named, and hashed, so
-        anyone can check what was done, and when.</p>
-    </section>
-
-    <div class="presence-guidance presence-guidance--card" data-presence-guidance data-guidance-practice-href="teach.html" data-guidance-note-href="moons.html#day-notes" hidden style="max-width:880px;margin:0 auto 2rem;"></div>
-  </main>
+  </div>
+  <div class="engine-linebar" data-engine-linebar role="status" aria-live="polite" hidden>
+    <span class="engine-linebar-text" data-engine-linebar-text></span>
+    <button type="button" class="engine-linebar-close" data-engine-linebar-close aria-label="Close this line">×</button>
+  </div>
   <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
 
   <footer>
@@ -219,7 +228,7 @@
   <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
   <script src="assets/js/living-trail.js?v=20261120-1"></script>
   <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
-  <script defer src="assets/js/hearthmind-engine.js?v=20261213-1"></script>
+  <script defer src="assets/js/hearthmind-engine.js?v=20261213-2"></script>
   <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
 </body>
 </html>
