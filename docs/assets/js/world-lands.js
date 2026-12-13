@@ -676,6 +676,12 @@
       "title": "Pattern Breaker — the Daily Puzzle",
       "path": "pattern-breaker.html",
       "reason": "The daily puzzle — one pattern a day, seeded by the Pattern Day itself, the same for everyone. A self-contained room off the Gate; its country is the day, not the map. Flat by design."
+    },
+    {
+      "id": "white-papers",
+      "title": "The White Papers",
+      "path": "papers.html",
+      "reason": "The White Papers room: a record shelf of sealed documents with their hashes printed beside them. Record, not story country; flat by design."
     }
   ]
 };

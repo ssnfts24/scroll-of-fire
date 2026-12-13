@@ -404,6 +404,12 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "papers.html",
+   "name": "The White Papers · Codex of Reality",
+   "about": "The white papers of the Codex of Reality: SPATT, the Spark, Spark.",
+   "domain": "Research"
+  },
+  {
    "path": "pattern-breaker.html",
    "name": "Pattern Breaker · the Daily Puzzle",
    "about": "Pattern Breaker: one pattern puzzle a day, the same for everyone, seeded by the Pattern Day itself.",
