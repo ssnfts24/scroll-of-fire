@@ -61,8 +61,8 @@
    "Earned goods travel the same road with obtained: earned. The record remembers the road each good came by — purchased or earned — and bought goods never imitate the earned mark."
   ],
   "counts": {
-   "goods": 69,
-   "gamePresent": 47,
+   "goods": 70,
+   "gamePresent": 48,
    "noGameForm": 22
   },
   "wardrobeMapping": [
@@ -166,9 +166,9 @@
     "gameId": "aurora-glow",
     "gameName": "Aurora Glow",
     "slot": "glow",
-    "catalogueId": null,
-    "relation": "game-native",
-    "note": "Purchasable in the game's structure only. No catalogue id — it cannot be sold anywhere until the catalogue carries it, and its placeholder product id stays inert until then."
+    "catalogueId": "aurora-glow",
+    "relation": "same-good",
+    "note": "The catalogue carries it under this same id (Dec 13, 2026, on Aaron's word — priced at the set Pocket band, $2, like its companions Comet Crest and Prism Trail, superseding the 99-cent figure its retired draft copy once carried): one item, one id, everywhere — buying it at the stall dresses the Spark in the game, and the game's piece is this good."
    }
   ],
   "noGameForm": [
@@ -2454,6 +2454,37 @@
    "gamePresence": "Trail slot: a fall of prism light behind the hero in flight, colours separating as it streams. In the game this piece is the Prism Trail, one id in both places.",
    "worth": "Two dollars buys the prism trail once — and it then streams behind your Spark on the site, in the app, and in the game.",
    "deepDetail": "The game's own trail, taken into the catalogue under its own id (Dec 7, 2026, the shelf's door build): one item, one id, everywhere. $2 earns it: a trail of split light for the road, on the site, in the app, and in the game."
+  },
+  {
+   "id": "aurora-glow",
+   "name": "Aurora Glow",
+   "category": "worn",
+   "band": "Pocket",
+   "price": 2,
+   "sellingPoint": "A glow of aurora light for the road, the game's own glow",
+   "does": "Your Spark glows with slow ribbons of aurora light — the glow the game's wardrobe sells, here under the same id.",
+   "onSpark": "Ribbons of green and violet light moving slowly above and around the flame; tag at the glow's edge.",
+   "source": "game-wardrobe-2026-12-07",
+   "surface": "site",
+   "rarity": {
+    "type": "open"
+   },
+   "stage": "aurora",
+   "detail": {
+    "what": "A glow of aurora light: slow ribbons of colour moving around the Spark, drawn in the game's own hand.",
+    "means": "For a Spark that carries the northern light with it, and a keeper who wants the wonder seen.",
+    "kinds": "It rides every form the same way, ribbons of light above and around the flame.",
+    "design": "One item, one id, everywhere: the game's wardrobe piece and this catalogue good are the same good, so buying it here dresses the Spark there.",
+    "story": "The game's wardrobe has carried the Aurora Glow since the economy was built; the catalogue takes it up under its own id so the stall can sell what the game shows."
+   },
+   "use": {
+    "app": "In Living Day the aurora glow shines around the Spark through the day.",
+    "game": "In SPARK! this is the wardrobe's Aurora Glow itself — the same good: buy it here and it is the piece your Spark wears there.",
+    "site": "Wear it at the stall and the ribbons of light move slowly around your Spark in every room."
+   },
+   "gamePresence": "Glow slot: ribbons of aurora light around the hero in the menus and in flight, in the game's own pale green. In the game this piece is the Aurora Glow, one id in both places.",
+   "worth": "Two dollars buys the aurora glow once — and it then shines around your Spark on the site, in the app, and in the game.",
+   "deepDetail": "The game's own glow, taken into the catalogue under its own id (Dec 13, 2026, on Aaron's word, priced at the Pocket band like its companions Comet Crest and Prism Trail): one item, one id, everywhere. $2 earns it: a glow of aurora light for the road, on the site, in the app, and in the game."
   }
  ]
 }

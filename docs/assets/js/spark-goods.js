@@ -227,6 +227,7 @@
       case "comet": return '<path d="M128 118 L34 96 L128 138 Z" fill="#ffe9a8" opacity="0.55"/>' + tag(124, 118);
       case "crest": return '<path d="M126 88 q34 -34 68 0 q-10 -22 -34 -22 q-24 0 -34 22 z" fill="#ffe9a8" opacity="0.55"/><circle cx="160" cy="64" r="3.4" fill="#ffe9a8"/>' + tag(160, 66);
       case "prismlight": return '<g fill="none" stroke-width="5" opacity="0.7"><path d="M128 104 q-52 4 -84 -16" stroke="#e8b7c9"/><path d="M126 122 q-54 10 -88 0" stroke="#a8d98a"/><path d="M128 140 q-50 16 -80 14" stroke="#7fb3c8"/></g>' + tag(126, 122);
+      case "aurora": return '<g fill="none" stroke-width="5" opacity="0.55"><path d="M102 82 q58 -32 116 0" stroke="#82ffc8"/><path d="M112 96 q48 -24 96 0" stroke="#7ad9c2" opacity="0.8"/><path d="M124 68 q36 -18 72 0" stroke="#b48ae0" opacity="0.7"/></g>' + tag(218, 82);
       case "wake": return '<path d="M124 150 q-56 22 -96 6 q40 -4 62 -18 q16 -10 34 -6 z" fill="#cfd8e8" opacity="0.5"/>' + tag(118, 148);
       /* The sticker sheets: a small card held out at the Spark's
          left side, its marks showing. Each set's sheet is drawn
