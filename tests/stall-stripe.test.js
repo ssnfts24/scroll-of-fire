@@ -105,11 +105,11 @@ function completedEvent(item, amountCents, extra = {}) {
   };
 }
 
-test("the catalogue stands as the price book: 70 goods, 68 sellable, 2 earned", () => {
-  assert.equal(catalogue.items.length, 70);
+test("the catalogue stands as the price book: 69 goods, 67 sellable, 2 earned", () => {
+  assert.equal(catalogue.items.length, 69);
   const config = stallConfig({}, catalogue);
-  assert.equal(config.catalogueSize, 70);
-  assert.equal(config.sellable, 68);
+  assert.equal(config.catalogueSize, 69);
+  assert.equal(config.sellable, 67);
   const earned = catalogue.items.filter(
     (it) => it.rarity && it.rarity.type === "earned-only");
   assert.equal(earned.length, 2);
@@ -199,7 +199,7 @@ test("a session payload is built for every priced good, amounts exact", () => {
     assert.equal(form.get("metadata[passport]"), "SPK1-8-217-1-IUEBK69Z-SELOR-8I");
     built++;
   }
-  assert.equal(built, 68);
+  assert.equal(built, 67);
 });
 
 test("the earned goods and unknown goods are refused by name at checkout", async () => {

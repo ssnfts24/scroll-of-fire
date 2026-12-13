@@ -163,7 +163,7 @@
       ["the-arrival-bell", "sound"], ["the-whistle-call", "sound"],
       ["episode-hums---the-first-shelf", "sound"],
       ["the-moon-hum-repertoire", "sound"],
-      ["comet-crest", "worn"], ["prism-trail", "trail"], ["aurora-glow", "worn"]
+      ["comet-crest", "worn"], ["prism-trail", "trail"]
     ];
     const GOOD_CHANNEL = new Map(GOODS);
     const GOOD_NAME = new Map([
@@ -198,8 +198,7 @@
       ["the-whistle-call", "The Whistle Call"],
       ["episode-hums---the-first-shelf", "Episode Hums — The First Shelf"],
       ["the-moon-hum-repertoire", "The Moon Hum Repertoire"],
-      ["comet-crest", "Comet Crest"], ["prism-trail", "Prism Trail"],
-      ["aurora-glow", "Aurora Glow"]
+      ["comet-crest", "Comet Crest"], ["prism-trail", "Prism Trail"]
     ]);
 
     /* The game's wardrobe: slots in order, items id → slot,
@@ -210,14 +209,13 @@
       ["ember-cap", "hat"], ["moon-circlet", "hat"], ["star-crown", "hat"], ["comet-crest", "hat"],
       ["dawn-wrap", "wrap"], ["river-wrap", "wrap"], ["storm-wrap", "wrap"],
       ["petal-trail", "trail"], ["comet-trail", "trail"], ["prism-trail", "trail"],
-      ["candle-glow", "glow"], ["hearth-glow", "glow"], ["aurora-glow", "glow"]
+      ["candle-glow", "glow"], ["hearth-glow", "glow"]
     ]);
     const WARDROBE_NAME = new Map([
       ["ember-cap", "Ember Cap"], ["moon-circlet", "Moon Circlet"], ["star-crown", "Star Crown"],
       ["comet-crest", "Comet Crest"], ["dawn-wrap", "Dawn Wrap"], ["river-wrap", "River Wrap"],
       ["storm-wrap", "Storm Wrap"], ["petal-trail", "Petal Trail"], ["comet-trail", "Comet Trail"],
-      ["prism-trail", "Prism Trail"], ["candle-glow", "Candle Glow"], ["hearth-glow", "Hearth Glow"],
-      ["aurora-glow", "Aurora Glow"]
+      ["prism-trail", "Prism Trail"], ["candle-glow", "Candle Glow"], ["hearth-glow", "Hearth Glow"]
     ]);
     const HONOURS = ["ember-cap", "star-crown", "dawn-wrap", "river-wrap", "candle-glow", "hearth-glow"];
     const CHANNELS = ["carried", "worn", "trail", "wrap", "face", "theme", "sound"];

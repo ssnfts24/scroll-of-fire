@@ -79,7 +79,6 @@
       "storm-wrap": "Storm Wrap", "petal-trail": "Petal Trail",
       "comet-trail": "Comet Trail", "prism-trail": "Prism Trail",
       "candle-glow": "Candle Glow", "hearth-glow": "Hearth Glow",
-      "aurora-glow": "Aurora Glow",
     };
     const SLOT_NAMES = { hat: "Hat", wrap: "Wrap", trail: "Trail", glow: "Glow" };
     /* How a thing came, in plain words — the shelf core's
