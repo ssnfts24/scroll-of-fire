@@ -8,7 +8,7 @@
     "catalogEntries": 95,
     "issueCounts": {
       "no-global-navigation": 96,
-      "not-linked-directly-from-homepage": 43,
+      "not-linked-directly-from-homepage": 41,
       "deployed-but-unlinked": 67,
       "unreachable-from-homepage": 9,
       "compatibility-redirect-page": 7,
@@ -1510,8 +1510,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -2423,6 +2423,7 @@
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
+        "downloads.html",
         "episodes.html",
         "ethics.html",
         "everything.html",
@@ -2451,6 +2452,7 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
+        "witness.html",
         "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/",
@@ -2866,8 +2868,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 102,
         "pagesWithNavLinkToIt": 102
       },
@@ -11399,8 +11401,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
@@ -11453,8 +11455,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
@@ -11506,8 +11508,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
@@ -11561,8 +11563,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11615,8 +11617,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11669,8 +11671,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
@@ -11723,8 +11725,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
@@ -11776,8 +11778,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": 4,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
@@ -13347,15 +13349,14 @@
         "path": "downloads.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 210,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 211,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -14025,8 +14026,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 106,
         "pagesWithNavLinkToIt": 102
       },
@@ -21393,15 +21394,14 @@
         "path": "witness.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 210,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 211,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {

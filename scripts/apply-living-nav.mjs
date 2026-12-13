@@ -60,14 +60,14 @@ const EXCLUDED = new Set([
   "theory/glossary.html",
   "theory/witness.html",
   "theory/frequency-governance.html",
-  // Front-page redesign (Dec 8, 2026): the slim front door
-  // carries no travel bar by design — its header is one line,
-  // and the menu rides the Spark's Doors there. The stamper
-  // agrees with the census in tests/living-nav.test.js, as
-  // the sets-agree law (Dec 12, 2026) requires; start.html
-  // and account.html are content pages and are stamped like
-  // every content page (the #569 re-strike composed the sets).
-  "index.html",
+  // The front page (index.html) is NOT excluded. It carried
+  // no travel bar under the Dec 8, 2026 front-page redesign,
+  // but Aaron's word (Dec 13, 2026) retired that exclusion:
+  // the front page carries the same menu opener as every
+  // other page, so the stamper stamps it like every content
+  // page. The stamper agrees with the census in
+  // tests/living-nav.test.js, as the sets-agree law
+  // (Dec 12, 2026) requires.
   "witness-world.html",
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
   "scroll/data/shelf-evidence.html",

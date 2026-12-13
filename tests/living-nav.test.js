@@ -31,12 +31,11 @@ const docsDir = path.join(root, "docs");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
 const EXCLUDED = new Set([
-  // Front-page redesign (Dec 8, 2026): the front door's header
-  // slimmed to one line — the house sigil and Your Account — and
-  // the menu moved into the Spark's seat (the paper §3.1/§4).
-  // The homepage carries no travel bar by design now; every
-  // other content page keeps the one nav whole.
-  "index.html",
+  // The front page (index.html) is NOT excluded. It carried
+  // no travel bar under the Dec 8, 2026 front-page redesign,
+  // but Aaron's word (Dec 13, 2026) retired that exclusion:
+  // the front page carries the same menu opener as every
+  // other page, so the census counts it as a content page.
   "living-time-sphere.html",
   "404.html",
   "offline.html",
