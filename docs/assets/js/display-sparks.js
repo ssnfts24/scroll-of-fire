@@ -6,9 +6,11 @@
  * compact seat (Aaron, Dec 5, 2026: "No sense in taking up
  * that much room on a page... Only info that's necessary and
  * things like that stay advanced and simple."): a small
- * figure, its name, one line saying its keeping, the ask
- * field, and its answers. The room's real content takes the
- * page; the Spark keeps its room from the seat at its head.
+ * figure, its name, one line saying its keeping. Since
+ * Dec 13, 2026 the seat opens the ONE conversation (the same
+ * sheet shape the keeper's Spark opens) on a tap, and the
+ * ask and its answers live inside it; the room's real
+ * content takes the page, as it always did.
  *
  * Each Spark answers from a real mind: the room mind
  * (display-sparks-mind.js) holding the room's knowledge
@@ -329,13 +331,32 @@
     return wrap;
   }
 
-  // The one seat every display Spark keeps, in every room:
-  // figure, name, one line of keeping, the ask, the answers.
-  // Not your Spark; yours is your own, and its seat stands
-  // untouched elsewhere on the page.
+  /* One conversation everywhere (Dec 13, 2026): a display
+   * seat is a figure and a name standing in its room, and
+   * nothing more until it is tapped. The tap opens THE
+   * conversation — the same shape the keeper's Spark opens
+   * (spark-presence.js): a sheet anchored to the foot of the
+   * screen, the page dimmed behind it, the Spark's line and
+   * keeping first, choices with their purposes stated, then
+   * the talk. The old standing-open panel (figure, ask box
+   * and answers all inline in the page) is retired whole:
+   * this seat() is the only conversation a display seat
+   * builds, and a test pins that no other shape stands.
+   * Not your Spark; yours is your own, and its seat stands
+   * untouched elsewhere on the page. */
+  var openConversations = [];
+
+  function signaryUrl(sign) {
+    var base = scriptBase;
+    return (base.endsWith("js/") ? base.slice(0, -3) + "signary/" : base + "signary/") + sign;
+  }
+
   function seat(mount, name, keepLine, placeholder, seatId) {
-    mount.classList.add("ds-panel");
-    var head = el("div", "ds-head");
+    mount.classList.add("ds-seat");
+    var head = el("button", "ds-head ds-open");
+    head.type = "button";
+    head.setAttribute("aria-expanded", "false");
+    head.setAttribute("aria-label", "Talk with " + name);
     var orbEl = orb(seatId);
     head.appendChild(orbEl);
     var idBox = el("div", "ds-id");
@@ -344,6 +365,23 @@
     idBox.appendChild(el("span", "ds-keep", keepLine));
     head.appendChild(idBox);
     mount.appendChild(head);
+
+    var backdrop = el("div", "ds-conversation-backdrop");
+    backdrop.hidden = true;
+    mount.appendChild(backdrop);
+    var sheet = el("section", "ds-conversation-sheet spark-presence-bubble");
+    sheet.hidden = true;
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-label", "A conversation with " + name);
+    var sheetHead = el("div", "ds-sheet-head");
+    sheetHead.appendChild(el("span", "ds-name", name));
+    var closeBtn = el("button", "ds-close", "Close");
+    closeBtn.type = "button";
+    closeBtn.setAttribute("aria-label", "Close the conversation with " + name);
+    sheetHead.appendChild(closeBtn);
+    sheet.appendChild(sheetHead);
+    sheet.appendChild(el("p", "ds-keep", keepLine));
+
     var form = el("form", "ds-form");
     var input = el("input");
     input.type = "text";
@@ -353,12 +391,70 @@
     button.type = "submit";
     form.appendChild(input);
     form.appendChild(button);
-    mount.appendChild(form);
+
     var greeting = el("div", "ds-greeting-box");
-    mount.appendChild(greeting);
     var answer = el("div", "ds-answer");
-    mount.appendChild(answer);
-    return { form: form, input: input, answer: answer, orb: orbEl, nameEl: nameEl, greeting: greeting };
+
+    function choice(label, purpose, sign, go) {
+      var b = el("button", "ds-choice spark-panel-choice");
+      b.type = "button";
+      var im = el("img", "spark-panel-choice-sign");
+      im.src = signaryUrl(sign);
+      im.alt = "";
+      im.setAttribute("aria-hidden", "true");
+      b.appendChild(im);
+      b.appendChild(el("span", "spark-panel-choice-label", label));
+      b.appendChild(el("span", "spark-panel-choice-purpose", purpose));
+      b.addEventListener("click", go);
+      return b;
+    }
+    var choices = el("div", "ds-choices spark-panel-choices");
+    choices.appendChild(choice("Ask this room", "Put a question to this room's own keeping, in the box below.", "signals/question.svg", function () {
+      if (typeof input.focus === "function") input.focus();
+    }));
+    choices.appendChild(choice("Hear this room", "The line this seat stands with today, at the head of our talk.", "symbols/pattern-day.svg", function () {
+      if (typeof greeting.scrollIntoView === "function") greeting.scrollIntoView();
+    }));
+    choices.appendChild(choice("See what stands here", "The room's first line and its standing roads, in our talk below.", "signals/look-here.svg", function () {
+      if (typeof answer.scrollIntoView === "function") answer.scrollIntoView();
+    }));
+    sheet.appendChild(choices);
+    var scroll = el("div", "ds-conversation-scroll");
+    scroll.appendChild(greeting);
+    scroll.appendChild(answer);
+    sheet.appendChild(scroll);
+    sheet.appendChild(form);
+    mount.appendChild(sheet);
+
+    var api = { form: form, input: input, answer: answer, orb: orbEl, nameEl: nameEl, greeting: greeting };
+    function openConversation() {
+      openConversations.slice().forEach(function (c) { if (c !== api) c.close(); });
+      backdrop.hidden = false;
+      sheet.hidden = false;
+      head.setAttribute("aria-expanded", "true");
+      if (openConversations.indexOf(api) < 0) openConversations.push(api);
+    }
+    function closeConversation() {
+      var wasOpen = !sheet.hidden;
+      backdrop.hidden = true;
+      sheet.hidden = true;
+      head.setAttribute("aria-expanded", "false");
+      var i = openConversations.indexOf(api);
+      if (i >= 0) openConversations.splice(i, 1);
+      if (wasOpen && typeof head.focus === "function") head.focus();
+    }
+    api.open = openConversation;
+    api.close = closeConversation;
+    head.addEventListener("click", function () {
+      if (sheet.hidden) openConversation();
+      else closeConversation();
+    });
+    closeBtn.addEventListener("click", closeConversation);
+    backdrop.addEventListener("click", closeConversation);
+    document.addEventListener("keydown", function (ev) {
+      if (ev && ev.key === "Escape" && !sheet.hidden) closeConversation();
+    });
+    return api;
   }
 
   function roadsRow(links) {

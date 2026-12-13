@@ -75,7 +75,20 @@ test("likeness: the album seats it on the first cards only, from the record's ow
   assert.match(album, /tcard__likeness--corner/, "the family seat is the corner");
   assert.match(album, /tcard__likeness--centre/, "the First Card's seat is the centre");
   assert.match(album, /SparkBirth\.birthFor\(seed/, "the birth profile derives from the seed");
-  assert.match(album, /renderSVG\(comp, \{ birth: brth \}\)/, "the likeness is the renderer drawing with the profile");
+  /* Re-pinned Dec 13, 2026, in the open: the old pin held the
+   * likeness to a bare birth-only drawing — the still portrait
+   * Aaron photographed and named as the defect. The likeness
+   * now draws through livingOpts: the same seed and birth
+   * profile, plus the keeper record's own stage, reveals and
+   * wrap where the record stands, and the holder carries the
+   * living motion. The birth profile still rides, as below. */
+  assert.match(album, /renderSVG\(comp, livingOpts\(comp, brth, record\)\)/, "the likeness is the renderer drawing with the living options");
+  assert.match(album, /stageOf\(record, comp\)/, "the record's own stage rides on the likeness");
+  assert.match(album, /wrapFor\(record\)/, "the record's flame wrap rides on the likeness");
+  assert.match(album, /tcard__likeness-art is-living/, "the likeness holder carries the living motion");
+  const cardsCss = read("docs/assets/css/codex-cards.css");
+  assert.match(cardsCss, /tcard-likeness-breathe/, "the likeness breathes in its seat");
+  assert.match(cardsCss, /prefers-reduced-motion: reduce\) \{\n  \.tcard__likeness-art\.is-living svg \{ animation: none; \}/, "reduced motion rests the likeness");
   assert.match(album, /Cards\.firstCardArtSVG\(fc\)/, "the drawn orb face stands as the fallback");
   const page = read("docs/card-album.html");
   assert.match(page, /spark-birth\.js/, "the album page loads the birth module");

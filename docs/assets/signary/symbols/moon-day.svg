@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Moon Day">
+<title>Moon Day</title>
+<circle cx="64" cy="64" r="38" fill="none" stroke="#f3c97a" stroke-width="5"/><path d="M64 26 A38 38 0 1 0 64 102 A30 38 0 1 1 64 26 Z" fill="#f3c97a"/><circle cx="102" cy="30" r="5" fill="#5fd4c4"/>
+</svg>

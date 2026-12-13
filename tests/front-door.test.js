@@ -113,7 +113,12 @@ test("the Spark-led menu: the four ruled groupings, spoken at the Spark's panel"
    * hook, the spoken doors); their home is now the one
    * conversation, as a choice that opens the Doors in the
    * record's shape. */
-  assert.match(presence, /choiceBtn\("The Whole House", "Every door of the house, in four companies — tap one and I'll take you\.", \(\) => showDoors\(\), "spark-panel-choice-doors"\)/, "the Doors stand as a choice in the one conversation");
+  /* Re-pinned Dec 13, 2026, in the open: the purpose line's
+   * em dash broke Aaron's standing rule (no em dashes in any
+   * Spark line), and the choice now carries its house-signary
+   * mark (the wheel) as the one-conversation round ruled.
+   * The words' meaning stands unchanged. */
+  assert.match(presence, /choiceBtn\("The Whole House", "Every door of the house, in four companies\. Tap one and I'll take you\.", \(\) => showDoors\(\), "spark-panel-choice-doors", "signs\/the-wheel\.svg"\)/, "the Doors stand as a choice in the one conversation");
   assert.match(presence, /function showDoors\(line\) \{/, "the menu opens from the choice");
   assert.match(presence, /window\.SparkDoorsMenu = \{ open:/, "the front page's road hook stands");
   /* Every spoken door's target stands on the site. */

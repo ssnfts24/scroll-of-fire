@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Memory">
+<title>Memory</title>
+<path d="M64 24 a40 40 0 1 1 -28 12 M36 12 v26 h26" fill="none" stroke="#f3c97a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="64" r="7" fill="#5fd4c4"/><path d="M64 64 L64 40 M64 64 L82 74" fill="none" stroke="#f6efdd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

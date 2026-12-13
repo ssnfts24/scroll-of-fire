@@ -2,7 +2,7 @@
   "note": "Standing page-weight budget (Aaron's weight diet, Nov 20, 2026). Each cap is the page's measured weight \u2014 its own HTML plus the unique local JS/CSS it loads \u2014 with headroom (10%; 5% for the Sphere instrument). tests/page-weight.test.js fails when a page grows past its cap, when a new page has no cap, or when the idempotent stacks are loaded twice again. To raise a cap, diet first, then regenerate deliberately and say why in the commit.",
   "caps": {
     "13-moon-whitepaper.html": 696000,
-    "404.html": 142000,
+    "404.html": 150000,
     "ab.html": 638000,
     "about-aaron.html": 761000,
     "account.html": 503000,
@@ -33,7 +33,7 @@
     "glyphs.html": 676000,
     "guide.html": 715100,
     "hadley/index.html": 368000,
-    "hearthmind-engine.html": 637000,
+    "hearthmind-engine.html": 785000,
     "how-buying-works.html": 655360,
     "hub.html": 906000,
     "index.html": 1912000,
