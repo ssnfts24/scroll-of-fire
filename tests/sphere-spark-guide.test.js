@@ -123,7 +123,18 @@ const PROTECTED_BASE = {
   // ?v=20261209-1), so the Digital Pass round's refreshed
   // seat-light styles reach returning visitors. No content,
   // geometry, or control moved; the diff is two lines.
-  "docs/living-time-sphere.html": "ca4d0a487f17497067532f16f7aa72a8bc0b247214c83cbf4c6be428de6497fc",
+  // Re-pinned again in the open, Dec 13, 2026 (the Open
+  // Commons landing, PR #535, on the same word of Aaron's):
+  // eighteen lines added, nothing else moved — a stylesheet
+  // link for sphere-commons.css and two defer script tags
+  // (sphere-commons-core.js, sphere-commons.js) under a
+  // standing comment that names the layer and its state:
+  // the room address (data-room-url) stands EMPTY, so the
+  // commons stands dark until the deploy step on Aaron's
+  // own Cloudflare account sets it. The layer lives outside
+  // the protected directories and touches no geometry,
+  // rendering, camera, motion, selection, or label code.
+  "docs/living-time-sphere.html": "02a603fa7989b24183601123d4a41fab219f20cb86787a833206238e8d6a013f",
   "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",
