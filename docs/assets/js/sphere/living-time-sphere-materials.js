@@ -89,7 +89,21 @@
     medallionRadius: 0.074,
     medallionRimTube: 0.009,
     globeRadius:    0.08,
-    globeHeight:    0.115,
+    // The taller pin (Dec 12, 2026 — the bigger step, on
+    // Aaron's word "Do whatever is best", answering the
+    // Hearth round's named repair): the globe rides at 0.17,
+    // so the Hearth's fire — thirteen flames 0.085 tall
+    // standing on the plate in a ring around the pin — burns
+    // in the open band beneath it (0.17 − 0.08 = 0.09 of open
+    // air, a full flame's height), and the centre reads as
+    // one hearth: fire below, the world-ball held above it,
+    // nothing hidden. The pin, the collar, and the globe all
+    // derive from this one constant and from nothing else;
+    // the fire guard (tests/sphere-hearth-centre.test.js)
+    // re-derives its clearance from globeRadius and
+    // globeHeight together, so the two can never drift back
+    // together silently.
+    globeHeight:    0.17,
   });
 
   // ── Opacity levels ────────────────────────────────────────────────
