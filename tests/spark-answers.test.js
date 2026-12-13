@@ -262,7 +262,11 @@ test("the doorstep prefers the state-named step, under the lean's own marks", ()
 
 test("the loaders carry the pass, so no phone serves the cached one", () => {
   const presence = fs.readFileSync(path.join(root, "docs/assets/js/spark-presence.js"), "utf8");
-  assert.ok(presence.includes("spark-intro.js?v=20261202-walk"));
-  assert.ok(presence.includes("spark-intro.css?v=20261126-7"));
+  /* Re-pinned at the #569 re-strike (Dec 13, 2026): the intro
+   * changed (plainSpeech ported in), so its loaders ride the
+   * Dec 11 pass — the pin follows the file, as this test's own
+   * law requires. */
+  assert.ok(presence.includes("spark-intro.js?v=20261211-1"));
+  assert.ok(presence.includes("spark-intro.css?v=20261211-1"));
   assert.ok(presence.includes("spark-living.js?v=20261212-1"));
 });
