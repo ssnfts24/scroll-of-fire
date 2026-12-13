@@ -163,18 +163,27 @@ test("entitled bundle: the twin's ground packed — shared items field-proven, t
   const packed = entitled().items;
   assert.equal(entitled().stamp, whole().stamp,
     "both stores ride the one dictionary");
-  /* The bench's entitled set is 473: shelves 1, 6-11 ride from
-   * the standing store (441) and shelves 12, 13, 14 are the
-   * app-carried 32, shelf 12 being the Spark Itself shelf
-   * (shelf-12-spark-itself.json, 12 items). The struck twin, read
-   * against the core as it stands today, carries 474: the core
-   * manifest now lists TWO shelf-12 entries and the twin
+  /* The bench's entitled packed set is 505 (443 riding by id
+   * from the office's standing store, 62 encoded fresh under
+   * the same dictionary, per the generator's own strike line),
+   * its shelf 12 being the Spark Itself shelf
+   * (shelf-12-spark-itself.json, 12 items). The struck JS twin,
+   * read against the core as it stands today, carries 541: the
+   * core manifest lists TWO shelf-12 entries and the twin
    * generator's by-shelf map takes the later one (Aaron's
-   * writings, 13 items). That divergence is the core's drift,
-   * named here in the open: the field-by-field proof below runs
-   * over the 461 items both roads hold, and the packed bundle's
-   * own shelf-12 items are proven against the core's Spark
-   * Itself file directly. */
+   * writings, 48 items). That divergence is the core's
+   * duplicate entry, named here in the open: the field-by-field
+   * proof below runs over the 493 items both roads hold
+   * (541 - 48 writings + 12 Spark Itself = 505; 505 - 12 = 493),
+   * and the packed bundle's own shelf-12 items are proven
+   * against the core's Spark Itself file directly.
+   * (Re-struck at the 1.24.0 twin strike, Dec 13, 2026: the
+   * shared count stood 461 at the 1.22.0 strike and stands
+   * 493 now, counted from the two struck files themselves;
+   * the two divergent sets are proven whole against the
+   * core's two shelf-12 files below, and every shared item
+   * is field-proven, so the count is not taken on the
+   * strike's word.) */
   const twinById = new Map(twinItems.map((i) => [i.id, i]));
   const packedById = new Map(packed.map((i) => [i.id, i]));
   let shared = 0;
@@ -184,7 +193,7 @@ test("entitled bundle: the twin's ground packed — shared items field-proven, t
     shared += 1;
     assert.equal(p.label, t.label, `${id}: label`);
   }
-  assert.equal(shared, 461, "461 items stand in both the twin strike and the packed bundle");
+  assert.equal(shared, 493, "493 items stand in both the twin strike and the packed bundle");
   if (BENCH) {
     /* Field-by-field, the packed bundle against the Python
      * road's own expansion of the same packed file (the fields
@@ -229,8 +238,12 @@ test("budget: the whole-library store stands under its 500,000 B asset budget, s
   assert.ok(store.stamp, "the store's stamp verifies under the budget test's own load");
   assert.equal(store.items.length, 1077, "the whole library stands in the store");
   const entitledSize = fs.statSync(ENTITLED_PATH).size;
-  assert.equal(entitledSize, 203564, "the entitled bundle stands at its bench size");
-  assert.equal(entitled().items.length, 473, "the entitled bundle holds the bench's 473 items");
+  // Re-struck at the 1.24.0 twin strike (Dec 13, 2026): the
+  // entitled ground grew with the core (527 -> 541 on the JS
+  // road), so the packed bundle's bench size and count moved
+  // 203,564 B / 473 items -> 218,138 B / 505 items.
+  assert.equal(entitledSize, 218138, "the entitled bundle stands at its bench size");
+  assert.equal(entitled().items.length, 505, "the entitled bundle holds the bench's 505 items");
 });
 
 /* --------------------------------------------- the generator */

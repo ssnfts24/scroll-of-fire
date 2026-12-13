@@ -145,7 +145,12 @@ test("bundle: entitlement is exactly the design's set, exclusions named", () => 
   // Re-struck at the 1.22.0 strike: shelf 11 (Methods) 14 -> 32
   // and shelf 12 (Aaron's Writings) 12 -> 48, the corpus sync the
   // round folded into the app, struck across the site whole.
-  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.items), [30, 79, 77, 86, 85, 70, 32, 48, 9, 11]);
+  // Re-struck again at the 1.24.0 strike (Dec 13, 2026): shelf 8
+  // (Working World) 86 -> 88 and shelf 10 (Language) 70 -> 72,
+  // the understanding round's ground stocking; shelf 11
+  // (Methods) 32 -> 42, the Full-Force Pack's nine methods plus
+  // the understanding round's conversation-keeping method.
+  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.items), [30, 79, 77, 88, 85, 72, 42, 48, 9, 11]);
   assert.deepEqual(Object.keys(Twin.CORE.excluded).sort(), ["2", "3", "4", "5"]);
 });
 
