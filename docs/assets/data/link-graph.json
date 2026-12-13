@@ -469,13 +469,18 @@
      "area": "systems"
     },
     {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "common-hearth.html",
      "title": "The Common Hearth · Codex of Reality",
      "area": "systems"
     }
    ],
    "outTotal": 4,
-   "inTotal": 5
+   "inTotal": 6
   },
   "assets/data/downloads-archive.html": {
    "title": "The full integrity archive · every file, every SHA-256 seal",
@@ -680,13 +685,18 @@
      "area": "systems"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
     }
    ],
    "outTotal": 7,
-   "inTotal": 7
+   "inTotal": 8
   },
   "codex-atlas.html": {
    "title": "Codex Atlas",
@@ -800,7 +810,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 81,
+   "outTotal": 83,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -938,10 +948,15 @@
      "path": "index.html",
      "title": "Codex of Reality",
      "area": "codex"
+    },
+    {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
     }
    ],
    "outTotal": 3,
-   "inTotal": 2
+   "inTotal": 3
   },
   "companions.html": {
    "title": "Companions",
@@ -1015,6 +1030,11 @@
      "area": "living-time"
     },
     {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "common-hearth.html",
      "title": "The Common Hearth · Codex of Reality",
      "area": "systems"
@@ -1041,7 +1061,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 13
+   "inTotal": 14
   },
   "covenant-caravan.html": {
    "title": "The Covenant Caravan",
@@ -1193,10 +1213,15 @@
      "path": "install.html",
      "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
     }
    ],
    "outTotal": 10,
-   "inTotal": 5
+   "inTotal": 6
   },
   "episodes.html": {
    "title": "The Episode Library · Codex of Reality",
@@ -1443,8 +1468,8 @@
      "area": "artifacts"
     },
     {
-     "path": "spatt/about.html",
-     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
      "area": "artifacts"
     }
    ],
@@ -1460,13 +1485,18 @@
      "area": "codex"
     },
     {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
-   "outTotal": 22,
-   "inTotal": 3
+   "outTotal": 23,
+   "inTotal": 4
   },
   "garden.html": {
    "title": "The Pattern Garden · the Garden · Remnant Lab",
@@ -1523,10 +1553,15 @@
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
+    },
+    {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 4,
-   "inTotal": 6
+   "inTotal": 7
   },
   "genesis-5-timeline.html": {
    "title": "Walking the Long Line · Genesis 5",
@@ -1750,6 +1785,11 @@
      "area": "scroll-scripture"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "theory/glossary.html",
      "title": "Theory Glossary · Redirect",
      "area": "codex"
@@ -1761,7 +1801,7 @@
     }
    ],
    "outTotal": 34,
-   "inTotal": 7
+   "inTotal": 8
   },
   "glyphs.html": {
    "title": "Voice-Glyph Synth",
@@ -1888,13 +1928,18 @@
      "area": "artifacts"
     },
     {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
    "outTotal": 2,
-   "inTotal": 6
+   "inTotal": 7
   },
   "hub.html": {
    "title": "Systems Hub",
@@ -2018,6 +2063,11 @@
      "area": "artifacts"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
@@ -2029,7 +2079,7 @@
     }
    ],
    "outTotal": 13,
-   "inTotal": 12
+   "inTotal": 13
   },
   "index.html": {
    "title": "Codex of Reality",
@@ -2138,6 +2188,11 @@
      "area": "codex"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
@@ -2154,7 +2209,7 @@
     }
    ],
    "outTotal": 62,
-   "inTotal": 9
+   "inTotal": 10
   },
   "install.html": {
    "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
@@ -2191,10 +2246,15 @@
      "path": "downloads.html",
      "title": "Downloads & Integrity",
      "area": "archive"
+    },
+    {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
     }
    ],
    "outTotal": 2,
-   "inTotal": 4
+   "inTotal": 5
   },
   "invoke.html": {
    "title": "Invocation Lab",
@@ -2416,6 +2476,76 @@
    "outTotal": 1,
    "inTotal": 20
   },
+  "list.html": {
+   "title": "The Clear List · Codex of Reality",
+   "area": "artifacts",
+   "out": [
+    {
+     "path": "app.html",
+     "title": "Downloads · the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "install.html",
+     "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "pay.html",
+     "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
+     "path": "downloads.html",
+     "title": "Downloads & Integrity",
+     "area": "archive"
+    },
+    {
+     "path": "companions.html",
+     "title": "Companions",
+     "area": "living-time"
+    },
+    {
+     "path": "common-hearth.html",
+     "title": "The Common Hearth · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "how-buying-works.html",
+     "title": "How Buying Works · The Stall",
+     "area": "artifacts"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    }
+   ],
+   "outTotal": 9,
+   "inTotal": 3
+  },
   "living-time-sphere.html": {
    "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
    "area": "living-time",
@@ -2536,14 +2666,64 @@
      "area": "living-time"
     },
     {
-     "path": "aiyanas-world.html",
-     "title": "Aiyana's World · Codex of Reality",
+     "path": "moons.html",
+     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
-     "path": "episodes.html",
-     "title": "The Episode Library · Codex of Reality",
-     "area": "living-time"
+     "path": "garden.html",
+     "title": "The Pattern Garden · the Garden · Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "practices.html",
+     "title": "Practices · the Exercises Wing · Remnant Lab",
+     "area": "systems"
+    },
+    {
+     "path": "witness.html",
+     "title": "Witness",
+     "area": "artifacts"
+    },
+    {
+     "path": "glossary.html",
+     "title": "Glossary of the Codex · Symbols, Equations & Living Technology",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "hub.html",
+     "title": "Systems Hub",
+     "area": "systems"
+    },
+    {
+     "path": "systems/frequencies.html",
+     "title": "Frequency Governance",
+     "area": "systems"
+    },
+    {
+     "path": "scroll/index.html",
+     "title": "Scroll of Fire · Unsealed Library",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "theory.html",
+     "title": "Theory Hub · Codex of Reality",
+     "area": "evidence"
+    },
+    {
+     "path": "claims-atlas.html",
+     "title": "Documentation Hub",
+     "area": "evidence"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
     }
    ],
    "in": [
@@ -2568,7 +2748,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 4,
+   "outTotal": 16,
    "inTotal": 4
   },
   "methods.html": {
@@ -2749,7 +2929,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 20
+   "inTotal": 21
   },
   "offline.html": {
    "title": "13 Moons · Offline",
@@ -2804,6 +2984,20 @@
    ],
    "outTotal": 3,
    "inTotal": 3
+  },
+  "papers.html": {
+   "title": "The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
   },
   "pattern-breaker.html": {
    "title": "Pattern Breaker · the Daily Puzzle",
@@ -2865,10 +3059,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
     }
    ],
    "outTotal": 3,
-   "inTotal": 1
+   "inTotal": 2
   },
   "practices.html": {
    "title": "Practices · the Exercises Wing · Remnant Lab",
@@ -2965,10 +3164,15 @@
      "path": "garden.html",
      "title": "The Pattern Garden · the Garden · Remnant Lab",
      "area": "systems"
+    },
+    {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 10,
-   "inTotal": 8
+   "inTotal": 9
   },
   "privacy-policy.html": {
    "title": "Privacy Policy · Codex of Reality",
@@ -17842,10 +18046,15 @@
      "path": "scroll/search.html",
      "title": "Search the Scroll",
      "area": "scroll-scripture"
+    },
+    {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 14,
-   "inTotal": 5
+   "inTotal": 6
   },
   "scroll/lexicon.html": {
    "title": "Hebrew lexicon",
@@ -18087,6 +18296,11 @@
      "area": "artifacts"
     },
     {
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "how-buying-works.html",
      "title": "How Buying Works · The Stall",
      "area": "artifacts"
@@ -18184,18 +18398,18 @@
      "area": "living-time"
     },
     {
-     "path": "covenant-caravan.html",
-     "title": "The Covenant Caravan",
+     "path": "list.html",
+     "title": "The Clear List · Codex of Reality",
      "area": "artifacts"
     },
     {
-     "path": "episodes.html",
-     "title": "The Episode Library · Codex of Reality",
-     "area": "living-time"
+     "path": "covenant-caravan.html",
+     "title": "The Covenant Caravan",
+     "area": "artifacts"
     }
    ],
-   "outTotal": 10,
-   "inTotal": 15
+   "outTotal": 11,
+   "inTotal": 17
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -18590,13 +18804,18 @@
      "area": "systems"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "theory.html",
      "title": "Theory Hub · Codex of Reality",
      "area": "evidence"
     }
    ],
    "outTotal": 0,
-   "inTotal": 10
+   "inTotal": 11
   },
   "systems/mind-renewal.html": {
    "title": "Mind-Renewal Protocol",
@@ -18947,13 +19166,18 @@
      "area": "living-time"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness.html",
      "title": "Witness",
      "area": "artifacts"
     }
    ],
    "outTotal": 47,
-   "inTotal": 13
+   "inTotal": 14
   },
   "theory/artifact-theory.html": {
    "title": "Artifact Theory · Codex of Reality",
@@ -19810,6 +20034,11 @@
      "area": "living-time"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-world.html",
      "title": "The Witness World · Redirect",
      "area": "codex"
@@ -19821,7 +20050,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 5
+   "inTotal": 6
   },
   "your-circle.html": {
    "title": "Your Circle · Codex of Reality",

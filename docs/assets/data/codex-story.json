@@ -931,6 +931,9 @@
       "page": "invoke.html"
     },
     {
+      "page": "list.html"
+    },
+    {
       "page": "map.html"
     },
     {
@@ -941,6 +944,9 @@
     },
     {
       "page": "one-word.html"
+    },
+    {
+      "page": "papers.html"
     },
     {
       "page": "pattern-breaker.html"

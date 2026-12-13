@@ -660,6 +660,12 @@
       "reason": "The payment page — one page of roads for paying Aaron in person for the printed goods: card, Venmo, Cash App, and PayPal, each amount set before the tap. A doorway, not a room of the world; flat by design."
     },
     {
+      "id": "the-clear-list",
+      "title": "The Clear List",
+      "path": "list.html",
+      "reason": "The Clear List — one page naming everything Aaron offers, each with its price in plain words and its road. A directory of the offering, not a country of the world; flat by design."
+    },
+    {
       "id": "how-buying-works",
       "title": "How Buying Works",
       "path": "how-buying-works.html",
@@ -676,6 +682,12 @@
       "title": "Pattern Breaker — the Daily Puzzle",
       "path": "pattern-breaker.html",
       "reason": "The daily puzzle — one pattern a day, seeded by the Pattern Day itself, the same for everyone. A self-contained room off the Gate; its country is the day, not the map. Flat by design."
+    },
+    {
+      "id": "white-papers",
+      "title": "The White Papers",
+      "path": "papers.html",
+      "reason": "The White Papers room: a record shelf of sealed documents with their hashes printed beside them. Record, not story country; flat by design."
     }
   ]
 };
