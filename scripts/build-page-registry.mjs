@@ -96,7 +96,7 @@ const DOMAIN_RULES = [
   [p => p === "witness.html", "Community"],
   [p => p.startsWith("spatt/"), "Products"],
   [p => [
-    "shop.html", "downloads.html", "install.html", "app.html", "pay.html", "how-buying-works.html", "common-hearth.html",
+    "shop.html", "downloads.html", "install.html", "app.html", "pay.html", "how-buying-works.html", "common-hearth.html", "list.html",
     "sparkept.html",
     "assets/data/downloads-archive.html",
   ].includes(p), "Products"],
