@@ -90,7 +90,8 @@ test("the wallet view: the balance is the ledger's own, and the statement speaks
   const view = Home.walletView(rec, Whole, 8);
   assert.equal(view.balance, Whole.emberBalance(rec.embers),
     "the wallet shows emberBalance's number, not a second counting");
-  assert.equal(view.balance, 2);
+  assert.equal(view.balance, 20,
+    "counted in tenths since the port learned the game's count (Dec 7, 2026): 2.0 Embers");
   assert.equal(view.debt, false);
   const labels = view.recent.map((l) => l.label);
   assert.ok(labels.includes("Witnessed Pattern Day 230"));
@@ -98,7 +99,7 @@ test("the wallet view: the balance is the ledger's own, and the statement speaks
   assert.ok(labels.includes("Practice — Pattern Day 229"));
   assert.ok(labels.includes("Garden witness — Pattern Day 229"));
   assert.ok(labels.includes("The game — World 3, place 12"));
-  assert.ok(view.recent.some((l) => l.amount === -10 &&
+  assert.ok(view.recent.some((l) => l.amount === -100 &&
     /Spent on things for your Spark/.test(l.label)), "the spend stands as a spend");
   assert.equal(view.recent[0].label, "The game — World 3, place 12",
     "the most recent movement stands first");
@@ -106,11 +107,11 @@ test("the wallet view: the balance is the ledger's own, and the statement speaks
 
 test("the wallet view: debt is a state the words name, and a year anchor folds", () => {
   const debt = Home.walletView({ embers: ["s100-ab12:50"] }, Whole, 8);
-  assert.equal(debt.balance, -50);
+  assert.equal(debt.balance, -500, "a 50-Ember spend, counted in tenths");
   assert.equal(debt.debt, true);
   const folded = Home.walletView({ embers: ["w100", "y2:41"] }, Whole, 8);
   assert.equal(folded.folded, true);
-  assert.equal(folded.balance, 41,
+  assert.equal(folded.balance, 410,
     "with an anchor standing, the day's events are not counted twice");
 });
 

@@ -172,11 +172,16 @@
     var events = Array.isArray(rec.embers) ? rec.embers : [];
     out.events = events.length;
     out.rawEvents = rawEmberCount(text);
-    try { out.countedBalance = Whole.emberBalance(events); } catch { /* the count stands at zero */ }
+    /* The ledger port counts tenths (Dec 7, 2026, landed
+     * with the ledger-port re-strike); this reader speaks
+     * whole Embers — the mirror's unit — so the conversion
+     * stands here, at the port's own boundary, exactly as
+     * the port's mirror conversion stands in the record. */
+    try { out.countedBalance = Math.trunc(Whole.emberBalance(events) / 10); } catch { /* the count stands at zero */ }
     events.forEach(function (raw) {
       var ev = null;
       try { ev = Whole.parseEmberEvent(raw); } catch { /* not an event */ }
-      if (ev && ev.kind === "y") out.anchors[ev.year] = ev.amount;
+      if (ev && ev.kind === "y") out.anchors[ev.year] = Math.trunc(ev.amount / 10);
     });
     try {
       var mirrorRaw = global.localStorage.getItem(Whole.EMBERS_MIRROR_KEY || MIRROR_KEY_FALLBACK);
