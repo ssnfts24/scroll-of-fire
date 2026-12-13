@@ -62,6 +62,10 @@
     .kept-comment-form label { display: block; line-height: 1.6; color: var(--muted, #9aa4be); }
     .kept-comment-form input[type="text"], .kept-comment-form textarea { width: 100%; box-sizing: border-box; margin-top: 0.35rem; padding: 0.7rem 0.8rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.35); color: inherit; font: inherit; }
     .kept-comment-form input[type="text"]:focus, .kept-comment-form textarea:focus { border-color: var(--gold, #f3c97a); outline: none; }
+    .kept-tester-form label { display: block; line-height: 1.6; color: var(--muted, #9aa4be); }
+    .kept-tester-form input[type="email"], .kept-tester-form input[type="text"] { width: 100%; box-sizing: border-box; margin-top: 0.35rem; padding: 0.7rem 0.8rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.22); background: rgba(0,0,0,0.35); color: inherit; font: inherit; }
+    .kept-tester-form input[type="email"]:focus, .kept-tester-form input[type="text"]:focus { border-color: var(--gold, #f3c97a); outline: none; }
+    .install-button[disabled] { opacity: 0.65; cursor: default; }
     .kept-comment-list { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
     .kept-comment { background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 0.85rem 1rem; }
     .kept-comment-head { margin: 0 0 0.3rem; }
@@ -201,19 +205,31 @@
       <h2 id="kept-testers-h">Thirteen testers wanted</h2>
       <p>Monday, Sparkept opens. Thirteen testers wanted, and the
       app is free to them.</p>
-      <p>Write to codexofrealitysupport@gmail.com.</p>
-      <p><a class="install-button" href="mailto:codexofrealitysupport@gmail.com">Write to codexofrealitysupport@gmail.com</a></p>
-      <p>No store page stands yet. The thirteen tester seats are
-      the door, and they are answered from that address.</p>
+      <p><button class="install-button" type="button" id="kept-tester-open">Become a tester</button></p>
+      <div id="kept-tester-entry" hidden>
+        <form id="kept-tester-form" class="kept-tester-form" novalidate>
+          <p><label>Your email
+            <input type="email" id="kept-tester-email" name="email" maxlength="254" autocomplete="email" required>
+          </label></p>
+          <p hidden aria-hidden="true"><label>Leave this field empty
+            <input type="text" id="kept-tester-door" name="door" tabindex="-1" autocomplete="off">
+          </label></p>
+          <p><button class="install-button" type="submit">Claim my seat</button></p>
+          <p id="kept-tester-answer" role="status"></p>
+        </form>
+      </div>
+      <p id="kept-tester-standing" role="status">The tester seats stand at the head of the list: the first thirteen to claim hold them.</p>
+      <p>After the thirteen, the founding price of $29 stands, then the standard price of $49.</p>
+      <p>Questions, and word about the app, go to the support address: codexofrealitysupport@gmail.com.</p>
+      <p>No store page stands yet. The tester seats are claimed here, by the button; the support address answers questions, not seats.</p>
     </section>
 
     <section class="install-step-block" aria-labelledby="kept-comments-h">
       <p class="eyebrow">Comments</p>
       <h2 id="kept-comments-h">Answer the call in public</h2>
-      <p>Ask a question, raise a hand for a tester seat, or leave
-      a word about the app. Comments stand in the open, under the
-      name you leave. Links cannot ride them, and the keeper can
-      take any comment down.</p>
+      <p>Ask a question, or leave a word about the app. Comments
+      stand in the open, under the name you leave. Links cannot
+      ride them, and the keeper can take any comment down.</p>
       <form id="kept-comment-form" class="kept-comment-form">
         <p><label>Your name
           <input type="text" id="kept-comment-name" name="name" maxlength="40" autocomplete="name" required>
@@ -229,7 +245,7 @@
       </form>
       <ul id="kept-comment-list" class="kept-comment-list"></ul>
       <p id="kept-comment-empty">No comments stand yet. The first
-      hand raised stands here.</p>
+      word stands here.</p>
       <noscript><p>The comments road runs on the page's script.
       With script off, the tester call above is the door.</p></noscript>
     </section>
@@ -260,5 +276,6 @@
   <script src="assets/js/living-trail.js?v=20261120-1"></script>
   <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
   <script defer src="assets/js/sparkept-comments.js?v=20261212-1"></script>
+  <script defer src="assets/js/sparkept-testers.js?v=20261212-1"></script>
 </body>
 </html>
