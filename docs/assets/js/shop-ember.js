@@ -1,9 +1,12 @@
 /* The Ember purse on the shop (Dec 5, 2026 — Aaron's
  * ruling the same day: Embers are discount credit,
- * 10 Embers = $1, capped at half an item's price,
- * spent through the #E: ledger, earned never bought;
- * and his report the same evening: Ember was giving
- * no discount at the shop. Now it stands here).
+ * 10 Embers = $1, spent through the #E: ledger,
+ * earned never bought; and his report the same
+ * evening: Ember was giving no discount at the shop.
+ * Now it stands here. The cap is Aaron's phone ruling
+ * of Dec 8, 2026, the Ember remodel: $5 off a made
+ * thing at most, never the half price the first cap
+ * allowed.)
  *
  * What this page module does, and never does:
  *  - It reads the purse from the keeper's own record
@@ -39,6 +42,7 @@
   if (!purseEl || !lineEl) return;
 
   var CENTS_PER_EMBER = 10;
+  var PHYSICAL_CAP_EMBERS = 50; /* $5 — the remodel's cap, the core's mirror */
   var state = {
     roadLit: false,
     session: "",
@@ -54,7 +58,8 @@
     if (balance == null || balance <= 0 || !priceCents) {
       return { embers: 0, discountCents: 0 };
     }
-    var embers = Math.min(balance, Math.floor(priceCents / 2 / CENTS_PER_EMBER));
+    var embers = Math.min(balance,
+      Math.floor(priceCents / 2 / CENTS_PER_EMBER), PHYSICAL_CAP_EMBERS);
     return { embers: embers, discountCents: embers * CENTS_PER_EMBER };
   }
   function session() {
@@ -117,7 +122,7 @@
       if (state.balance != null && state.balance > 0) {
         chipEl.hidden = false;
         chipEl.textContent = state.balance + " Embers · " +
-          money(state.balance * CENTS_PER_EMBER) + " of credit";
+          money(state.balance * CENTS_PER_EMBER) + " off";
       } else {
         chipEl.hidden = true;
       }
@@ -146,13 +151,12 @@
       return;
     }
     say(state.roadLit
-      ? "Your purse stands at " + state.balance + " Embers — " +
-        money(state.balance * CENTS_PER_EMBER) + " of credit. On any good " +
-        "below, make its code when you are ready to buy: the code is " +
-        "made at Fourthwall itself, and your Embers are spent when the " +
-        "code is made."
-      : "Your purse stands at " + state.balance + " Embers — " +
-        money(state.balance * CENTS_PER_EMBER) + " of credit, and each " +
+      ? "Your purse holds " + state.balance + " Embers, worth " +
+        money(state.balance * CENTS_PER_EMBER) + " off. When you are " +
+        "ready to buy a good below, make its code: Fourthwall makes " +
+        "the code itself, and your Embers are spent as it is made."
+      : "Your purse holds " + state.balance + " Embers, worth " +
+        money(state.balance * CENTS_PER_EMBER) + " off, and each " +
         "good below shows what it would carry. The code road itself " +
         "opens the day the shop's Fourthwall key stands in the door; " +
         "until then nothing is spent, and no code is promised that " +
@@ -281,7 +285,7 @@
       line.className = "shop-ember-line";
       line.setAttribute("data-for-slug", slug);
       line.textContent = "Your Embers take " + money(q.discountCents) +
-        " off this one";
+        " off this one, " + money(cents - q.discountCents) + " at Fourthwall";
       if (state.roadLit && state.session) {
         var btn = document.createElement("button");
         btn.type = "button";

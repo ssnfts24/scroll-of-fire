@@ -21,29 +21,28 @@
  *     own tap) stays free, any number, exactly as it
  *     was. Buying is the basket: every sellable good's
  *     card and detail view carries its own buy state —
- *     ADD TO BASKET (in dollars, or in Embers where
- *     the catalogue prices the good in Embers) · IN
- *     YOUR BASKET (with a remove) · YOURS (already in
- *     the keeper's record; no buy offered) · EARNED,
- *     NEVER SOLD (earned goods refuse the basket in
- *     plain words, here and again at the server);
+ *     ADD TO BASKET (in dollars) · IN YOUR BASKET
+ *     (with a remove) · YOURS (already in the keeper's
+ *     record; no buy offered) · EARNED, NEVER SOLD
+ *     (earned goods refuse the basket in plain words,
+ *     here and again at the server);
  *   - stand the basket bar where the old till bar
- *     stood: how many goods, the totals, the basket
- *     opened to a list — each good with its price in
- *     the currency chosen for it, a remove, and where
- *     the good carries both prices a switch between
- *     them — and ONE buy button for the whole basket;
- *   - on the buy tap: Ember goods settle first, from
- *     the keeper's Ember balance in the local record
- *     (see the ledger note below), each written to
- *     the goods shelf as purchased, paid in Embers;
- *     then ONE Stripe checkout session is opened for
- *     the dollar goods together, one line item each,
+ *     stood: how many goods, the total, the basket
+ *     opened to a list — each good with its dollar
+ *     price and a remove — and ONE buy button for the
+ *     whole basket;
+ *   - on the buy tap: ONE Stripe checkout session is
+ *     opened for the whole basket, one line item each,
  *     with the Spark's passport code riding along when
- *     the keeper's own record offers one. A basket of
- *     Ember goods only never leaves the page. If the
- *     Ember balance cannot cover the Ember tally, the
- *     tap refuses plainly and nothing proceeds;
+ *     the keeper's own record offers one. When the
+ *     keeper is signed in and a purse stands, the tap
+ *     also carries an Ember claim (see the discount
+ *     note below): the function settles the discount
+ *     against the account's stored record first, and
+ *     the session opens at the reduced amounts. If the
+ *     discount cannot be settled, the page says so
+ *     plainly and the next tap goes at full price —
+ *     no silent promise broken, no dead end;
  *   - on the return from a placed order, read the
  *     recorded order back from the function and write
  *     EVERY good in it onto this device, in the
@@ -65,24 +64,30 @@
  * lives in the goods shelf and the record; the basket
  * never enters the Whole Record.
  *
- * THE EMBER LEDGER (sof.spark.embers.v1): Embers are
- * earned by living the days, never bought. The truth
- * of the purse is the Ember ledger inside the keeper's
- * Whole Record (the "#E:" section — events, not a
- * number; the Ember economy build, Dec 1, 2026, paper
- * ember-economy-design-2026-11-29 §4). This key is
- * kept as a MIRROR of that ledger's computed balance:
- * the record module computes the balance and writes
- * {balance} here, and this script refreshes the mirror
- * from the record before it reads. A settled Ember
- * purchase no longer debits the mirror directly — it
- * appends a spend event to the record's ledger at
- * settlement and refreshes the mirror from the new
- * computed balance. The read path is unchanged. Where
- * no Whole Record stands on this device yet, the
- * mirror stands as it always did and settles as it
- * always did. A device whose record holds no ledger
- * holds no Embers, and the basket says so plainly.
+ * THE EMBER DISCOUNT (Dec 8, 2026, the Ember remodel —
+ * Aaron's ruling: Ember is a discount, like coupons,
+ * never a full purchase price). The basket is dollars
+ * only: no Ember currency stands in it, and no card
+ * offers a good for Embers. The discount settles
+ * SERVER-side: the buy tap carries a claim tag (kept
+ * at sof.spark.basket.ember-claim.v1, bound to the
+ * basket's own fingerprint) and the stall function
+ * composes the spend against the account's stored
+ * Whole Record before the session opens — this page
+ * never spends Embers itself. A retry of the same
+ * basket reuses the claim and spends nothing twice;
+ * a cancelled checkout's words say plainly that the
+ * spent Embers stand spent, as a made code's do.
+ * This device's mirror (sof.spark.embers.v1 — the
+ * Ember ledger inside the keeper's Whole Record,
+ * computed by the record module) is read here only to
+ * decide whether a claim is worth carrying and to
+ * stand the purse line in the basket; the account's
+ * stored record is the balance that governs. Baskets
+ * stored by the old road with Ember entries lose
+ * those entries on read: nothing was ever charged
+ * for them, and turning one into dollars silently
+ * would charge what the keeper never agreed to.
  *
  * If the function cannot be reached at all (a mirror
  * of the site, a network failure), the page simply
@@ -180,15 +185,17 @@
     return out;
   }
 
-  /* ---- the basket: this device's shopping list only ---- */
+  /* ---- the basket: this device's shopping list only.
+   * Dollars only since the remodel (Dec 8, 2026): an
+   * entry stored in the retired Ember currency is
+   * dropped on read (see the header's discount note). ---- */
   function readBasket() {
     try {
       var raw = window.localStorage.getItem(BASKET_KEY);
       var parsed = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(parsed)) return [];
       return parsed.filter(function (e) {
-        return e && typeof e.id === "string"
-          && (e.currency === "usd" || e.currency === "embers");
+        return e && typeof e.id === "string" && e.currency === "usd";
       });
     } catch (e) { return []; }
   }
@@ -205,12 +212,12 @@
     return null;
   }
 
-  /* ---- the Ember ledger: the record is the truth, this
+  /* ---- the Ember purse: the record is the truth, this
    * key its mirror. Reads refresh the mirror from the
-   * record first (the reconciler); a settlement appends a
-   * spend event to the record's ledger and refreshes the
-   * mirror — it never debits the mirror into being and
-   * never credits a balance into being. ---- */
+   * record first (the reconciler). The mirror is READ
+   * here and never spent from: since the remodel the
+   * discount settles against the account's stored
+   * record, on the server, before the session opens. ---- */
   function wholeRecord() {
     return window.SparkWholeRecord || null;
   }
@@ -238,35 +245,54 @@
     } catch (e) { /* no ledger stands */ }
     return 0;
   }
-  function debitEmbers(amount) {
-    if (!(amount > 0)) return true;
-    /* Where the Whole Record stands, the debit is a spend
-     * EVENT appended to its ledger at settlement, and the
-     * mirror is refreshed from the computed balance. A
-     * damaged record, a purse in debt, or a shortfall
-     * refuses the debit whole — nothing is written. */
-    var Whole = wholeRecord();
-    var Core = companionCore();
-    if (Whole && Core && typeof Whole.appendEmberSpend === "function") {
-      try {
-        if (Whole.readStored(window.localStorage)) {
-          var tag = (Math.random().toString(36).slice(2, 8) +
-            Math.random().toString(36).slice(2, 6)).slice(0, 10);
-          var day = todayPattern().patternDay;
-          var spent = Whole.appendEmberSpend(window.localStorage, Core, amount, {
-            day: typeof day === "number" ? day : 0, tag: tag,
-          });
-          return !!(spent && spent.ok);
-        }
-      } catch (e) { return false; }
-    }
-    var bal = emberBalance();
-    if (amount > bal) return false;
+
+  /* ---- the Ember claim: one tag, one basket ----
+   * The claim is the discount's identity, the way a
+   * code claim's tag is its identity on the Fourthwall
+   * road: minted when a purse-bearing keeper first
+   * buys a basket, bound to that basket's fingerprint
+   * (its sorted good ids), and reused by every retry
+   * of the same basket, so a settled spend is never
+   * spent twice. Any basket edit clears it — a changed
+   * basket is a new claim. It lives on this device
+   * only, like the basket itself. */
+  var CLAIM_KEY = "sof.spark.basket.ember-claim.v1";
+  var CLAIM_SETTLED_KEY = "sof.spark.basket.ember-settled";
+  function readClaim() {
     try {
-      window.localStorage.setItem(EMBERS_KEY,
-        JSON.stringify({ balance: bal - amount }));
-      return true;
-    } catch (e) { return false; }
+      var raw = window.localStorage.getItem(CLAIM_KEY);
+      var parsed = raw ? JSON.parse(raw) : null;
+      if (parsed && typeof parsed.tag === "string"
+          && /^[a-z0-9]{4,12}$/.test(parsed.tag)
+          && typeof parsed.fingerprint === "string") {
+        return parsed;
+      }
+    } catch (e) { /* no claim stands */ }
+    return null;
+  }
+  function writeClaim(claim) {
+    try {
+      window.localStorage.setItem(CLAIM_KEY, JSON.stringify(claim));
+    } catch (e) { /* the claim is a discipline, not a gate */ }
+  }
+  function clearClaim() {
+    try { window.localStorage.removeItem(CLAIM_KEY); } catch (e) {}
+  }
+  function mintTag() {
+    var bytes = new Uint8Array(6);
+    if (window.crypto && window.crypto.getRandomValues) {
+      window.crypto.getRandomValues(bytes);
+    } else {
+      for (var i = 0; i < bytes.length; i++) {
+        bytes[i] = Math.floor(Math.random() * 256);
+      }
+    }
+    var tag = "";
+    bytes.forEach(function (b) { tag += (b % 36).toString(36); });
+    return tag.slice(0, 8);
+  }
+  function moneyOff(cents) {
+    return "$" + (cents / 100).toFixed(2).replace(/\.00$/, "");
   }
 
   /* ---- the catalogue, read the way the stall reads it ---- */
@@ -310,29 +336,32 @@
 
   /* ---- the return from checkout ---- */
   if (params.get("order") === "cancelled") {
-    /* A mixed basket settles its Ember goods before the
-     * Stripe leg; if the keeper then leaves checkout,
-     * those goods are already theirs, and the words
-     * must say so — "nothing was charged" is only the
-     * dollar truth. */
-    var embersSettled = false;
+    /* A basket whose Ember discount settled before the
+     * Stripe leg (the claim was carried and applied)
+     * keeps its spend when the keeper leaves checkout —
+     * the spend settled when the discounted session was
+     * composed, as a made code's spend settles when the
+     * code is made — and the words must say so plainly:
+     * "nothing was charged" is only the dollar truth. */
+    var claimSettled = false;
     try {
-      embersSettled = !!window.sessionStorage.getItem(
-        "sof.spark.basket.embers-settled");
-      window.sessionStorage.removeItem("sof.spark.basket.embers-settled");
+      claimSettled = !!window.sessionStorage.getItem(CLAIM_SETTLED_KEY);
+      window.sessionStorage.removeItem(CLAIM_SETTLED_KEY);
     } catch (e) { /* the marker is a courtesy, never a gate */ }
     say("<strong>Checkout was left unfinished</strong> — nothing was " +
       "charged. Your basket stands as it was, whenever you are ready." +
-      (embersSettled
-        ? " The goods you paid for in Embers before checkout are " +
-          "already written in your record."
+      (claimSettled
+        ? " The Embers spent for this basket's discount stand spent, " +
+          "as a made code's do. Buy the same basket again and they " +
+          "are not spent twice."
         : ""));
     return;
   }
   if (params.get("order") === "placed" && params.get("session_id")) {
     var sessionId = params.get("session_id");
+    clearClaim();
     try {
-      window.sessionStorage.removeItem("sof.spark.basket.embers-settled");
+      window.sessionStorage.removeItem(CLAIM_SETTLED_KEY);
     } catch (e) { /* the marker is a courtesy, never a gate */ }
     say("Recording your purchase…");
     fetch("/.netlify/functions/stall", {
@@ -349,17 +378,28 @@
             var written = [], failed = [];
             goods.forEach(function (g) {
               if (!g || !g.id) return;
-              var entry = writeProvenance(g.id, catalogueById[g.id],
-                { sessionId: sessionId });
+              var opts = { sessionId: sessionId };
+              /* The Ember part rides the lineage (Dec 8,
+               * 2026): a good the discount touched is
+               * written purchased, its entry naming what
+               * the Embers took off — origins stay honest,
+               * the discount is part of the good's story. */
+              if (typeof g.embers === "number" && g.embers > 0
+                  && typeof g.discountCents === "number") {
+                opts.paidWith = "Embers took " +
+                  moneyOff(g.discountCents) + " off";
+                opts.fromWhom = "The Spark Stall — Stripe checkout, with Embers";
+              }
+              var entry = writeProvenance(g.id, catalogueById[g.id], opts);
               (entry ? written : failed).push(g);
             });
             /* The basket keeps only what is not yet written:
-             * the fulfilled dollar goods leave it, a failed
+             * the fulfilled goods leave it, a failed
              * good stays to be written on the next opening. */
             var writtenIds = {};
             written.forEach(function (g) { writtenIds[g.id] = true; });
             writeBasket(readBasket().filter(function (e) {
-              return !(e.currency === "usd" && writtenIds[e.id]);
+              return !writtenIds[e.id];
             }));
             var names = written.map(function (g) {
               return esc(g.name || g.id);
@@ -430,12 +470,12 @@
       if (!status || !status.ok || !status.charging) return;
       if (tillPrinted) {
         tillPrinted.innerHTML = "<strong>The till is open.</strong> " +
-          "Tap a good on a shelf to stand it on your Spark — standing " +
-          "it on is free, any number. When you want goods for keeps, " +
-          "add them to your basket and buy the basket from the bar " +
-          "below — card or Cash App Pay, on Stripe's own page. Adults " +
-          "buy; nothing is sold to a child. Earned goods are never " +
-          "sold, at any price.";
+          "Tap any good to stand it on your Spark. Standing it on " +
+          "is free, and you can stand on as many as you like. When " +
+          "you want a good for keeps, add it to your basket and buy " +
+          "from the bar below, by card or Cash App Pay on Stripe's " +
+          "own page. Adults buy; nothing is sold to a child. Earned " +
+          "goods are never sold, at any price.";
       }
       withCatalogue(function () { standStore(); });
     })
@@ -458,9 +498,8 @@
     if (basketEntry(basket, row.id)) return "in-basket";
     return "add";
   }
-  function priceWords(row, currency) {
-    return currency === "embers"
-      ? row.embers + " Embers" : "$" + row.price;
+  function priceWords(row) {
+    return "$" + row.price;
   }
   function buyRowHtml(row, basket, owned) {
     var state = stateOf(row, basket, owned);
@@ -477,21 +516,14 @@
         "catalogue, so the till cannot sell it.</span>";
     }
     if (state === "in-basket") {
-      var entry = basketEntry(basket, row.id);
       return '<span class="stall-buy-state">In your basket — ' +
-        priceWords(row, entry.currency) + ".</span>" +
+        priceWords(row) + ".</span>" +
         '<button type="button" class="stall-mini-btn" data-remove="' +
         row.id + '">Remove</button>';
     }
-    var html = '<button type="button" class="stall-add-btn" data-add="' +
+    return '<button type="button" class="stall-add-btn" data-add="' +
       row.id + '" data-cur="usd">Add to basket <span class="stall-add-price">— $' +
       row.price + "</span></button>";
-    if (typeof row.embers === "number" && row.embers > 0) {
-      html += '<button type="button" class="stall-add-btn" data-add="' +
-        row.id + '" data-cur="embers">Add to basket <span class="stall-add-price">— ' +
-        row.embers + " Embers</span></button>";
-    }
-    return html;
   }
   function syncBuyUI() {
     var basket = readBasket();
@@ -534,32 +566,27 @@
 
   /* ---- the basket bar ---- */
   function tallies(basket) {
-    var t = { count: 0, usd: 0, embers: 0 };
+    var t = { count: 0, usd: 0 };
     basket.forEach(function (e) {
       var row = catalogueById[e.id];
       if (!row) return;
       t.count++;
-      if (e.currency === "embers") {
-        t.embers += typeof row.embers === "number" ? row.embers : 0;
-      } else {
-        t.usd += typeof row.price === "number" ? row.price : 0;
-      }
+      t.usd += typeof row.price === "number" ? row.price : 0;
     });
     return t;
   }
   function totalsWords(t) {
-    var parts = [];
-    if (t.usd > 0) parts.push("$" + t.usd);
-    if (t.embers > 0) parts.push(t.embers + " Embers");
-    return parts.join(" · ");
+    return t.usd > 0 ? "$" + t.usd : "";
   }
   var barWords = "";
   function standBar(words) {
     if (typeof words === "string") barWords = words;
+    /* The purse mirror answers the record before the
+     * bar reads it (the reconciler) — the purse line
+     * and the claim decision read what stands now. */
+    reconcileEmbers();
     var basket = readBasket();
     var t = tallies(basket);
-    var balance = emberBalance();
-    var short = t.embers > balance;
     var html = "";
     if (barWords) html += '<p class="stall-basket-words">' + barWords + "</p>";
     if (!t.count) {
@@ -585,141 +612,134 @@
         html += '<div class="stall-basket-row">' +
           '<span class="stall-basket-name">' + esc(row.name) + "</span>" +
           '<span class="stall-basket-price">' +
-          priceWords(row, e.currency) + "</span>";
-        if (e.currency === "embers"
-            && typeof row.price === "number" && row.price > 0) {
-          html += '<button type="button" class="stall-mini-btn" ' +
-            'data-flip="' + row.id + '">Pay in $ instead</button>';
-        } else if (e.currency === "usd"
-            && typeof row.embers === "number" && row.embers > 0) {
-          html += '<button type="button" class="stall-mini-btn" ' +
-            'data-flip="' + row.id + '">Pay in Embers instead</button>';
-        }
-        html += '<button type="button" class="stall-mini-btn" ' +
+          priceWords(row) + "</span>" +
+          '<button type="button" class="stall-mini-btn" ' +
           'data-remove="' + row.id + '">Remove</button></div>';
       });
       html += '<p class="stall-basket-total">Total — ' +
         totalsWords(t) + ".</p>";
-      if (t.embers > 0) {
-        html += '<p class="stall-basket-embers">Your record holds ' +
-          balance + (balance === 1 ? " Ember" : " Embers") + "." +
-          (short
-            ? " That cannot cover these goods yet — Embers are earned " +
-              "by living the days. Pay for them in dollars instead, " +
-              "or take them out of the basket."
-            : "") + "</p>";
+      /* The purse line: the discount is real, and the
+       * basket says where it lands — at checkout,
+       * against the account's record, down to each
+       * good's floor. Only a signed-in keeper with a
+       * purse standing is told so; the claim rides
+       * only where a session stands to settle it. */
+      var balance = emberBalance();
+      if (keeperSession() && balance > 0) {
+        html += '<p class="stall-basket-embers">Your purse holds ' +
+          balance + (balance === 1 ? " Ember" : " Embers") +
+          " — at checkout they take money off the goods in your " +
+          "basket, down to each good's floor price.</p>";
       }
       html += "</div>";
-    } else if (short) {
-      html += '<p class="stall-basket-embers">Your record holds ' +
-        balance + (balance === 1 ? " Ember" : " Embers") +
-        " — not enough for the Ember goods yet. See the basket " +
-        "to pay for them in dollars instead.</p>";
     }
     bar.innerHTML = html;
     bar.style.display = "";
+    /* The tiles' "With Embers" lines answer the purse
+     * that stands now (the stage door's refresh). */
+    var Stage = window.SparkStallStage;
+    if (Stage && typeof Stage.refreshEmberLines === "function") {
+      try { Stage.refreshEmberLines(); } catch (e) { /* lines stand */ }
+    }
   }
 
-  /* ---- the buy tap: Embers settle here; dollars go to Stripe ---- */
+  /* ---- the buy tap: one checkout; the Ember discount
+   * settles on the server before the session opens ----
+   * When the last ask carried a claim the road could
+   * not settle, the keeper was told plainly and chose
+   * to go on: the next tap sends no claim and checks
+   * out at full price. Any basket edit resets that —
+   * a changed basket is a new decision. */
+  var emberDeclined = false;
+  var EMBER_REFUSAL_WORDS = {
+    "no-record": "your account holds no Spark record yet, so no " +
+      "purse stands there to spend from",
+    "spark-record-damaged": "your record's seal does not check " +
+      "out, so it is refused whole",
+    "spark-record-shape": "your record could not be read whole",
+    "debt": "your purse stands in debt in the ledger",
+    "shortfall": "your purse cannot take money off these goods",
+    "no-discount": "your purse cannot take money off these goods",
+  };
   function buyBasket() {
     var basket = readBasket();
     if (!basket.length) return;
-    var t = tallies(basket);
-    var balance = emberBalance();
-    if (t.embers > balance) {
-      basketOpen = true;
-      standBar("<strong>The Ember goods cannot be bought yet.</strong> " +
-        "They need " + t.embers + " Embers, and your record holds " +
-        balance + ". Nothing was charged and nothing was taken. " +
-        "Pay for those goods in dollars instead, or take them out " +
-        "of the basket.");
-      syncBuyRowsOnly();
-      return;
+    var ids = basket.map(function (e) { return e.id; });
+    var session = keeperSession();
+    var emberTag = "";
+    var day = 0;
+    if (session && !emberDeclined && emberBalance() > 0) {
+      var fingerprint = ids.slice().sort().join(",");
+      var claim = readClaim();
+      if (!claim || claim.fingerprint !== fingerprint) {
+        claim = { tag: mintTag(), fingerprint: fingerprint };
+        writeClaim(claim);
+      }
+      emberTag = claim.tag;
+      var tp = todayPattern();
+      day = typeof tp.patternDay === "number" ? tp.patternDay : 0;
     }
-    var settled = [], failed = [], settledEmbers = 0;
-    basket.filter(function (e) { return e.currency === "embers"; })
-      .forEach(function (e) {
-        var row = catalogueById[e.id];
-        var entry = row && writeProvenance(e.id, row, {
-          sessionId: "",
-          paidWith: "Embers",
-          fromWhom: "The Spark Stall — paid in Embers",
-        });
-        if (entry) {
-          settled.push(e);
-          settledEmbers += typeof row.embers === "number" ? row.embers : 0;
-        } else {
-          failed.push(e);
-        }
-      });
-    if (settled.length) {
-      debitEmbers(settledEmbers);
-      var settledIds = {};
-      settled.forEach(function (e) { settledIds[e.id] = true; });
-      basket = basket.filter(function (e) { return !settledIds[e.id]; });
-      writeBasket(basket);
-    }
-    if (failed.length) {
-      standBar("<strong>" +
-        failed.map(function (e) {
-          var row = catalogueById[e.id];
-          return esc(row ? row.name : e.id);
-        }).join(", ") +
-        " could not be written just now</strong> — they stay in your " +
-        "basket, and no Embers were taken for them. The rest of the " +
-        "basket stands as it was.");
-      syncBuyRowsOnly();
-      return;
-    }
-    var settledWords = settled.length
-      ? "<strong>Paid in Embers — thank you.</strong> " +
-        settled.map(function (e) {
-          var row = catalogueById[e.id];
-          return esc(row ? row.name : e.id);
-        }).join(", ") +
-        (settled.length === 1 ? " is" : " are") +
-        " written into your Spark's record as purchased. "
-      : "";
-    if (!basket.length) {
-      standBar(settledWords +
-        "Your basket is empty — everything in it is yours.");
-      syncBuyRowsOnly();
-      carryPush();
-      return;
-    }
-    if (settled.length) {
-      try {
-        window.sessionStorage.setItem(
-          "sof.spark.basket.embers-settled", "1");
-      } catch (e) { /* the marker is a courtesy, never a gate */ }
-    }
-    standBar(settledWords + "Opening secure checkout…");
+    standBar("Opening secure checkout…");
     syncBuyRowsOnly();
     fetch("/.netlify/functions/stall", {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         action: "checkout",
-        items: basket.map(function (e) { return e.id; }),
+        items: ids,
         passport: keeperPassport(),
-        session: keeperSession(),
+        session: session,
+        ...(emberTag ? { emberTag: emberTag, day: day } : {}),
         successUrl: window.location.origin +
           "/companions.html?order=placed&session_id={CHECKOUT_SESSION_ID}",
         cancelUrl: window.location.origin +
           "/companions.html?order=cancelled",
       }),
     }).then(function (res) { return res.json(); })
-      .then(function (session) {
-        if (session && session.ok && session.url) {
-          window.location.assign(session.url);
-        } else {
-          standBar(settledWords + ((session && session.words) ||
-            "Checkout could not open. Nothing was charged."));
+      .then(function (out) {
+        if (out && out.ok && emberTag && out.ember && !out.ember.applied) {
+          /* The session that came back is a full-price
+           * one, and the keeper has not agreed to full
+           * price in place of the discount they were
+           * shown: do not send them to it. Say why,
+           * plainly, and let the next tap be their
+           * choice to go at full price. Nothing was
+           * spent and nothing was charged. */
+          emberDeclined = true;
+          var why = EMBER_REFUSAL_WORDS[out.ember.reason] ||
+            "the discount could not be settled just now";
+          standBar("<strong>Your Embers did not come off this " +
+            "time</strong> — " + why + ". Nothing was spent and " +
+            "nothing was charged. Tap Buy the basket again to " +
+            "check out at full price, or leave the basket as " +
+            "it stands.");
           syncBuyRowsOnly();
+          return;
         }
+        if (out && out.ok && out.url) {
+          if (out.ember && out.ember.applied) {
+            /* The discount settled before the session
+             * opened: the cancelled-return words owe the
+             * keeper that truth (the claim marker). */
+            try {
+              window.sessionStorage.setItem(CLAIM_SETTLED_KEY, "1");
+            } catch (e) { /* the marker is a courtesy, never a gate */ }
+          }
+          window.location.assign(out.url);
+          return;
+        }
+        var words = (out && out.words) ||
+          "Checkout could not open. Nothing was charged.";
+        if (out && out.ember && out.ember.applied) {
+          words += " Your Embers stand spent for this basket " +
+            "under its claim; buying the same basket again " +
+            "spends nothing more.";
+        }
+        standBar(words);
+        syncBuyRowsOnly();
       })
       .catch(function () {
-        standBar(settledWords + "Checkout could not be reached. " +
+        standBar("Checkout could not be reached. " +
           "Nothing was charged.");
         syncBuyRowsOnly();
       });
@@ -799,8 +819,10 @@
       var basket = readBasket();
       var state = stateOf(row, basket, ownedIds());
       if (state !== "add") { syncBuyUI(); return; }
-      basket.push({ id: id, currency: add.getAttribute("data-cur") });
+      basket.push({ id: id, currency: "usd" });
       writeBasket(basket);
+      clearClaim();
+      emberDeclined = false;
       barWords = "";
       syncBuyUI();
       return;
@@ -809,19 +831,8 @@
     if (remove) {
       var rid = remove.getAttribute("data-remove");
       writeBasket(readBasket().filter(function (e) { return e.id !== rid; }));
-      barWords = "";
-      syncBuyUI();
-      return;
-    }
-    var flip = t.closest("[data-flip]");
-    if (flip) {
-      var fid = flip.getAttribute("data-flip");
-      var fb = readBasket();
-      var fe = basketEntry(fb, fid);
-      if (fe) {
-        fe.currency = fe.currency === "embers" ? "usd" : "embers";
-        writeBasket(fb);
-      }
+      clearClaim();
+      emberDeclined = false;
       barWords = "";
       syncBuyUI();
       return;

@@ -42,11 +42,12 @@
  *    preview button (which also brings the panel into
  *    view, so its answer is seen on a phone) and "View
  *    the good", which opens the good's own view — the
- *    good worn in full, the stall's price line with its
- *    Embers price where the catalogue carries one, and
- *    the road to take it at the Stall. A good with no
- *    Embers price says so, on its card (no Embers line)
- *    and in its view ("no Embers price"). The view opens
+ *    good worn in full, the stall's price line with the
+ *    price Embers take it to at the Stall, and the road
+ *    to take it at the Stall. Since the Ember remodel
+ *    (Dec 8, 2026) every priced good carries that floor
+ *    line, editions included; only an earned good
+ *    carries none, and says so instead. The view opens
  *    and closes (button, backdrop, Escape) with no
  *    storage write of any kind — the Update Gate is
  *    re-pinned over the whole new interaction set.
@@ -406,7 +407,7 @@ test("a tap on the card's body selects nothing and changes nothing (Dec 7, 2026)
 
 /* ---------------- the good's own view ---------------- */
 
-test("the good's own view: the good worn in full, its price and Embers line, and the road to the Stall", async () => {
+test("the good's own view: the good worn in full, its price and Ember floor line, and the road to the Stall", async () => {
   const { storage } = plantKeeper();
   const { section, cards, document } = await runShop(storage);
   const view = document.body.querySelector(".shop-good-view");
@@ -418,8 +419,8 @@ test("the good's own view: the good worn in full, its price and Embers line, and
     "the body carries the open mark the seat-yield rule answers");
   assert.equal(view.querySelector(".shop-good-view-name").textContent, lantern.name);
   const price = view.querySelector(".shop-good-view-price").textContent;
-  assert.match(price, /Keeper · \$7 catalogue · or 63 Embers/,
-    "the stall's price line, with the good's Embers price: " + price);
+  assert.match(price, /Keeper · \$7 catalogue · with Embers, as low as \$1\.99/,
+    "the stall's price line, with the price Embers take the good to: " + price);
   const art = view.querySelector(".shop-good-view-art");
   assert.ok(art.innerHTML.includes("<svg"), "the figure stands in the view");
   assert.ok(art.innerHTML.includes('x="228"'), "the good itself is drawn on the Spark");
@@ -434,20 +435,33 @@ test("the good's own view: the good worn in full, its price and Embers line, and
   assert.deepEqual(storage.writes, [], "no write through the view");
 });
 
-test("a good with no Embers price carries no Embers line, and its view says so", async () => {
+test("every priced good carries its Ember floor line, editions included (the remodel)", async () => {
+  /* Re-pinned Dec 8, 2026: under the old law the Long
+   * Ribbon, an edition, carried no Embers line and its
+   * view said "no Embers price". Under the remodel the
+   * floor follows the PRICE, not the item — a $19
+   * Heirloom good floors at $4.99 like any other — so
+   * the ribbon carries the line, and its view names
+   * the floor plainly. */
   const { storage } = plantKeeper();
   const { section, cards, document } = await runShop(storage);
-  assert.equal(cards.ribbon.querySelector(".good-ember-line"), null,
-    "the Long Ribbon (an edition, no Embers price) carries no Embers line");
+  assert.ok(cards.ribbon.querySelector(".good-ember-line"),
+    "the Long Ribbon (an edition, $19) carries its Ember floor line now");
+  assert.equal(cards.ribbon.querySelector(".good-ember-line").textContent,
+    "Embers take it to $4.99 at the Stall");
   assert.ok(cards.lantern.querySelector(".good-ember-line"),
     "the lantern carries its Embers line");
   assert.equal(cards.lantern.querySelector(".good-ember-line").textContent,
-    "or 63 Embers at the Stall");
+    "Embers take it to $1.99 at the Stall");
   viewBtn(cards.ribbon).click();
   const view = document.body.querySelector(".shop-good-view");
   assert.equal(view.hidden, false);
   assert.match(view.querySelector(".shop-good-view-price").textContent,
-    /no Embers price/, "the view names the standing plainly");
+    /Heirloom · \$19 catalogue · with Embers, as low as \$4\.99/,
+    "the view names the floor plainly");
+  assert.ok(!/no Embers price/.test(
+    view.querySelector(".shop-good-view-price").textContent),
+    "the retired standing is spoken nowhere");
   assert.equal(view.querySelector(".shop-good-view-link").hidden, false,
     "the dollar road to the Stall still stands");
 });

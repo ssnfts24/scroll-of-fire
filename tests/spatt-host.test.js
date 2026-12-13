@@ -197,7 +197,7 @@ test("Aaron's hand: unpublish at once, and his word releases a hold", async () =
 
 test("the keeper roads refuse without the house key", async () => {
   const store = await claimedStore();
-  for (const action of ["log", "keeper-unpublish", "release", "founding-add", "founding-list"]) {
+  for (const action of ["log", "keeper-unpublish", "release", "founding-add", "founding-list", "rebind"]) {
     const r = await core.handleSpatt(store, action, { slug: "martas-pottery", name: "x-shop" }, NOKEY);
     assert.equal(r.status, 401, action);
   }
@@ -289,7 +289,23 @@ test("the site pages stand: directory, rules confirmed, keeper readout", () => {
   assert.doesNotMatch(about, /[Rr]aise your hand/);
   assert.doesNotMatch(about, /first circle/);
   assert.doesNotMatch(about, /admitted by name\. Leave/);
-  assert.match(about, /Put me on the founding list/);
+  /* Re-pinned under Aaron's Dec 12, 2026 ruling (the offer's
+     new order: the testers first — the first 13 to sign up —
+     then the founding price, then the standard): the form's
+     road is the same list, and its button now speaks the
+     sign-up. The Dec 8 pin above ("Put me on the founding
+     list") stood until this word replaced it. */
+  /* Re-pinned again under Aaron's Dec 12, 2026 ruling
+     (18:19 PST — the "Become a tester" button): the sign-up
+     form gives way to the claim — a button, an email, a
+     seat — and when the thirteen seats stand filled, the
+     button's place reads "Closed". The "Sign me up" pin
+     above stood from the earlier Dec 12 ruling until this
+     word replaced it. */
+  assert.match(about, /Become a tester/);
+  assert.match(about, /Claim my seat/);
+  assert.doesNotMatch(about, /Sign me up/);
+  assert.match(about, /The first thirteen are the testers/);
   const keeper = read("docs/spatt/keeper.html");
   assert.match(keeper, /X-Spatt-House-Key/);
   assert.match(keeper, /founding-add/);

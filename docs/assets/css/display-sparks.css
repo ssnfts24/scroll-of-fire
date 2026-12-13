@@ -86,3 +86,11 @@
   color: inherit; font: inherit; font-size: 1rem; cursor: pointer;
 }
 .sg-card-row .sg-yes { background: rgba(242, 182, 60, 0.22); font-weight: 600; }
+/* Numerology in the seat. */
+.sg-reading{margin-top:.55rem;display:grid;gap:.5rem}
+.sg-reading[hidden]{display:none}
+.sg-block{padding:.55rem .7rem;border-radius:10px;border:1px solid rgba(168,110,18,.4);background:rgba(242,182,60,.06)}
+.sg-block-head{display:flex;flex-wrap:wrap;gap:.45rem;align-items:baseline;margin-bottom:.3rem}
+.sg-block-title{font-weight:600;font-size:1rem}
+.sg-block-label{font-size:.72rem;letter-spacing:.06em;padding:.1rem .45rem;border:1px solid rgba(168,110,18,.55);border-radius:999px}
+.sg-block-body{margin:0;font-size:.98rem;line-height:1.45;white-space:pre-line}

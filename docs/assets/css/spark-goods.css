@@ -27,6 +27,7 @@
 #spark-stall .stall-tile-art svg { display: block; width: 100%; height: auto; border-radius: 8px; }
 #spark-stall .stall-tile-name { font-weight: 600; font-size: 0.85rem; line-height: 1.25; margin-top: 6px; }
 #spark-stall .stall-tile-price { color: #f3c97a; font-size: 0.8rem; margin-top: 2px; }
+#spark-stall .stall-tile-embers { color: #e8c97a; font-size: 0.78rem; margin-top: 2px; }
 #spark-stall .stall-tile-stamp { color: #e8c97a; font-style: italic; font-size: 0.75rem; margin-top: 2px; }
 #spark-stall .stall-tile-does { color: #d8dee9; font-size: 0.78rem; line-height: 1.35; margin-top: 3px; }
 #spark-stall .stall-tile-game { color: #b9c2cf; font-size: 0.7rem; letter-spacing: 0.08em; margin-top: 2px; }

@@ -91,6 +91,7 @@ export async function createAtlasStore() {
   const deepMeter = db.collection("deep_meter");
   const mediaJobs = db.collection("media_jobs");
   const keepings = db.collection("keepings");
+  const makerJobs = db.collection("maker_jobs");
 
   return {
     kind: "atlas",
@@ -344,6 +345,28 @@ export async function createAtlasStore() {
         return { _id, ...rest };
       });
     },
+    /* ---- LINE G: the Maker bench's job table — jobs
+     * rewritten whole at every state change, ledger and
+     * all, beside the record, never inside it ---- */
+    async putMakerJob(job) {
+      const { _id, ...fields } = job;
+      await makerJobs.updateOne(
+        { _id }, { $set: fields }, { upsert: true });
+    },
+    async getMakerJob(jobId) {
+      const doc = await makerJobs.findOne({ _id: jobId });
+      if (!doc) return null;
+      const { _id, ...rest } = doc;
+      return { _id, ...rest };
+    },
+    async listMakerJobs(accountId) {
+      const query = accountId === undefined ? {} : { accountId };
+      const docs = await makerJobs.find(query).toArray();
+      return docs.map((doc) => {
+        const { _id, ...rest } = doc;
+        return { _id, ...rest };
+      });
+    },
     async putKeeping(keeping) {
       await keepings.updateOne(
         { _id: keeping.accountId + "|" + keeping.keepingId },
@@ -384,6 +407,7 @@ export async function createAtlasStore() {
       await deepMeter.deleteOne({ _id: accountId });
       await mediaJobs.deleteMany({ accountId });
       await keepings.deleteMany({ accountId });
+      await makerJobs.deleteMany({ accountId });
       return {
         accounts: a.deletedCount,
         magicTokens: m.deletedCount,

@@ -27,7 +27,9 @@
  *     exactly once on the keeper's yes with the confirmed
  *     shape, and is not called at all on "Not yet".
  *  5. THE GATE. The guide reads and writes no Spark record:
- *     its only storage touch is the session-presence check.
+ *     its storage touches are the session-presence check and
+ *     (Spark Everywhere extension, Dec 9, 2026) the one
+ *     pending-marks store the keeper's marks wait in.
  */
 
 const test = require("node:test");
@@ -66,7 +68,13 @@ const PROTECTED_BASE = {
   "docs/assets/js/sphere/living-time-sphere-label-manager.js": "a7e68c2021a845165d74f1425c2aba400c28d3f5dabaea495a89d0c507f5fd3b",
   "docs/assets/js/sphere/living-time-sphere-layout.js": "1f2ece9d4c3b4090c10d5af6723febca1fbe11c248f5c3d608a452ba09175f4d",
   "docs/assets/js/sphere/living-time-sphere-live-data.js": "0dcd1d55d2bbb047f5172fcc6643dd8bf042e50946742845e6fcfbad12cd1edd",
-  "docs/assets/js/sphere/living-time-sphere-materials.js": "45214f628dd52e5d58d038f7308a356dc489484134b05bdbd3cf55acc8ebdbcb",
+  // Re-pinned in the open, Dec 12, 2026 (the bigger step, on
+  // Aaron's word "Do whatever is best"): ONE constant —
+  // globeHeight 0.115 → 0.17, the taller pin — so the
+  // Hearth's fire stands in the open beneath the lifted
+  // globe. The pin, collar, and globe derive from that
+  // constant alone; nothing else in the file moved.
+  "docs/assets/js/sphere/living-time-sphere-materials.js": "9062584d575863a3b16e3181544e3cf63a12045567e75e9abfc830acef7b8d68",
   "docs/assets/js/sphere/living-time-sphere-metrics.js": "da9fa262f12706ebc63b4c9a8a47aef20517dd1d0c136597658142feb7a88ea7",
   "docs/assets/js/sphere/living-time-sphere-model.js": "42dee0f8e21076388af077152f73c75a723d98411f126419753d952e4d10b4c4",
   "docs/assets/js/sphere/living-time-sphere-mount.js": "4495eee81a1bc68188d28fd9a6b6e71ca90e2a74a78a30ab3290c501c9cb5462",
@@ -92,7 +100,21 @@ const PROTECTED_BASE = {
   "docs/assets/js/calendar/temporal-coordinate-engine.js": "f003322f999930aea34a9df8a60aa40d2865ff8e14b2794e8df095f61d1d39f7",
   "docs/assets/js/calendar/temporal-coordinate-ui.js": "7d90f5c02319bb247cf40b37f2d5c015b13e98280cba06b9df760a8949db9c84",
   "docs/assets/js/calendar/temporal-cursor-controller.js": "c73f89134e096ebcd02a9d709fcf38e3244d050282c25e348ef781ea0b2d86df",
-  "docs/living-time-sphere.html": "96b642e0a39be94324197e1beb2dbf6ab7374b2edca88591eeec9df5bfcbd7b6",
+  // Re-pinned in the open, Dec 12, 2026 (the Sphere Hearth
+  // round, on Aaron's word: "The hearth is not properly
+  // showing... The hearth should always just stay visible"):
+  // the shell's one changed line is the hearth script's cache
+  // mark (&hf=20261212-fire), the declared hearth seam, so the
+  // repaired sphere-hearth-centre.js reaches returning
+  // visitors instead of a cached copy of the hidden fire.
+  // Nothing else in the shell moved; the diff is one line.
+  // Re-pinned again in the open, Dec 12, 2026 (the bigger
+  // step, same word): tag sequencing only — the crossings
+  // reckoning and the layered years move from the boot set
+  // to the page's late set, in their original order, under
+  // a standing comment that names the move and the Equation
+  // view's named exception. No content or control moved.
+  "docs/living-time-sphere.html": "ea7c80c340582f4e7a5305038cbbbf914b9d916b9450b029cf0b8d867d91be71",
   "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",
@@ -117,7 +139,17 @@ test("first law: the guide reaches for no protected internal and no Spark record
       "no protected module internal is named");
     assert.ok(!/living-time-sphere-/.test(src), "no protected file is loaded or addressed");
     assert.ok(!/SparkWholeRecord|STORAGE_KEY/.test(src), "no Spark record is read or carried");
-    assert.ok(!/setItem|removeItem/.test(src), "the guide writes no storage of its own");
+    assert.ok(!/removeItem/.test(src), "the guide removes no storage");
+  }
+  // The Spark Everywhere extension (Dec 9, 2026): the guide's
+  // ONE storage write is its local pending-marks store — the
+  // keeper marks kept on this device until the keeper key
+  // stands. The pure cores write nothing at all.
+  assert.ok(!/setItem/.test(core), "the guide core writes no storage");
+  const layerWrites = layer.match(/setItem\([^)]*\)/g) || [];
+  assert.ok(layerWrites.length >= 1, "the pending-marks keep stands in the layer");
+  for (const w of layerWrites) {
+    assert.match(w, /setItem\(Core\.PENDING_MARKS_KEY/, "the layer's only storage write is the pending-marks store");
   }
   // The only hands the layer holds are the standing public roads.
   assert.match(layer, /SphereRebuild/);

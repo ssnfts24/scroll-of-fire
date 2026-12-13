@@ -104,7 +104,8 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | --- | --- | --- |
 | `docs/about-aaron.html` | codexofrealityshop@gmail.com | — |
 | `docs/assets/js/astronomy/sky-engine.js` | — | 4 |
-| `docs/assets/search/pages.json` | codexofrealityshop@gmail.com | 1 |
+| `docs/assets/js/spark-shared-mind.js` | — | 1 |
+| `docs/assets/search/pages.json` | codexofrealityshop@gmail.com, codexofrealitysupport@gmail.com | 1 |
 | `docs/everything.html` | codexofrealityshop@gmail.com | — |
 | `docs/how-buying-works.html` | codexofrealityshop@gmail.com | — |
 | `docs/index.html` | codexofrealityshop@gmail.com | — |
@@ -112,6 +113,8 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/pay.html` | codexofrealityshop@gmail.com | — |
 | `docs/privacy-policy.html` | codexofrealityshop@gmail.com | — |
 | `docs/shop.html` | codexofrealityshop@gmail.com, their@email.example, you@email.example | — |
+| `docs/sparkept.html` | codexofrealitysupport@gmail.com | — |
+| `docs/spatt/publish.html` | Codexofrealityshop@gmail.com | — |
 
 ## Not deployed but present in the public repository
 

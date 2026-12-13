@@ -21,6 +21,8 @@
 
   const scriptUrl = [...document.scripts].find(script => /living-search\.js(?:\?|$)/.test(script.src))?.src || "";
   const searchRoot = scriptUrl ? new URL("../search/", scriptUrl).href : "assets/search/";
+  const packedRoot = scriptUrl ? new URL("../search-packed/", scriptUrl).href : "assets/search-packed/";
+  const jsRoot = scriptUrl ? new URL("./", scriptUrl).href : "assets/js/";
   const AREA_LABELS = { pages: "Page", scrolls: "Scroll", atlas: "Atlas", lexicon: "Lexicon", claims: "Claim" };
   const AREA_LABELS_PLURAL = { pages: "Pages", scrolls: "Scrolls", atlas: "Atlas", lexicon: "Lexicon", claims: "Claims" };
   const AREA_ORDER = ["pages", "scrolls", "atlas", "lexicon", "claims"];
@@ -48,12 +50,36 @@
     return response.json();
   }
 
+  /* The packed road: a shard is tried in its tiny-mark packed
+   * form first (assets/search-packed/, struck from this same
+   * sealed index) and falls back to the plain shard on any
+   * refusal. The road itself lives in living-search-packed.js,
+   * loaded on first use; this hook only loads it. */
+  let packedHook = null;
+  function loadShardDocs(area) {
+    const plain = () => fetchJson(searchRoot + state.manifest.shards[area].file).then(payload => payload.docs);
+    if (window.LivingSearchPacked) {
+      return window.LivingSearchPacked.loadShardDocs({ packedRoot, area, plain });
+    }
+    if (!packedHook) {
+      packedHook = new Promise(resolve => {
+        const el = document.createElement("script");
+        el.src = `${jsRoot}living-search-packed.js`;
+        el.onload = () => resolve();
+        el.onerror = () => resolve();
+        document.head.appendChild(el);
+      });
+    }
+    return packedHook.then(() => window.LivingSearchPacked
+      ? window.LivingSearchPacked.loadShardDocs({ packedRoot, area, plain })
+      : plain());
+  }
+
   function ensureShard(area) {
     if (state.loaded.has(area)) return Promise.resolve();
     if (state.loading.has(area)) return state.loading.get(area);
-    const shard = state.manifest.shards[area];
-    const promise = fetchJson(searchRoot + shard.file).then(payload => {
-      core.addDocuments(state.index, payload.docs);
+    const promise = loadShardDocs(area).then(docs => {
+      core.addDocuments(state.index, docs);
       state.loaded.add(area);
       state.loading.delete(area);
     }).catch(error => {

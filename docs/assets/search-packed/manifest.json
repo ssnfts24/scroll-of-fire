@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "format": "living-search-tmpk-1",
+  "generator": "scripts/build-search-index-packed.mjs",
+  "engine": "living-search-bm25-v1",
+  "stamp": "aab97673",
+  "note": "Packed form of the sealed plain index in docs/assets/search/, which stays canonical. Each packed shard verifies by its dictionary stamp and refuses whole on mismatch; the client then falls back to the plain shard.",
+  "shards": {
+    "pages": {
+      "file": "pages.tmk",
+      "count": 1422,
+      "bytes": 1062212,
+      "sha256": "cb77ff9a7b3627ea187e0693e2fdb6f339916b2a7f7f07e74bd847e28895fa50",
+      "plainBytes": 1811711,
+      "plainSha256": "2ef09810cbad7ea8da2f094200fe0e8cdcccc09094d1d410d2dd7911cdeb9586",
+      "tinyTextBytes": 1559205,
+      "recordsEarningTiny": 1009,
+      "recordsRidingStanding": 413,
+      "recordsSearchTokenGateStanding": 376,
+      "recordsRoundTripStanding": 3
+    },
+    "scrolls": {
+      "file": "scrolls.tmk",
+      "count": 2426,
+      "bytes": 892829,
+      "sha256": "208106283f58914cce6cf3b8ac2bee7bf9bbec6dee0c834adbb3d36b5db8f812",
+      "plainBytes": 1290856,
+      "plainSha256": "d5fa675a2e1ee8c1991d01f83900504797a1e1ed805e3bd2ff5dbc39c9770d32",
+      "tinyTextBytes": 1277054,
+      "recordsEarningTiny": 182,
+      "recordsRidingStanding": 2244,
+      "recordsSearchTokenGateStanding": 799,
+      "recordsRoundTripStanding": 0
+    },
+    "atlas": {
+      "file": "atlas.tmk",
+      "count": 90,
+      "bytes": 42259,
+      "sha256": "06d4da58770591a349d0f26327b146b1077896ec9b80592a0efb94e5b0b3a3a3",
+      "plainBytes": 26299,
+      "plainSha256": "32a8b992594db1311e411a96cb5cb4cefce90acbc9bdef31ac2745606a7914df",
+      "tinyTextBytes": 24054,
+      "recordsEarningTiny": 40,
+      "recordsRidingStanding": 50,
+      "recordsSearchTokenGateStanding": 2,
+      "recordsRoundTripStanding": 0
+    },
+    "lexicon": {
+      "file": "lexicon.tmk",
+      "count": 911,
+      "bytes": 157837,
+      "sha256": "bec4dd406507c0583e82081f9c557faef7a3cf1c17657f4125a615bbddca4d20",
+      "plainBytes": 195940,
+      "plainSha256": "8b516ed50d03261582bb60ba24a8d50ecb2b7cd1d48cda7fe82f86e91569bd5d",
+      "tinyTextBytes": 196792,
+      "recordsEarningTiny": 0,
+      "recordsRidingStanding": 911,
+      "recordsSearchTokenGateStanding": 456,
+      "recordsRoundTripStanding": 0
+    }
+  },
+  "plainOnly": [
+    {
+      "area": "claims",
+      "reason": "marginal packed saving of 245 B once the shared dictionary rides (12,278 B against 12,523 B plain) does not earn a decode road; the shard rides plain"
+    }
+  ],
+  "dictionaryCodedBytes": 22367
+}

@@ -7,7 +7,11 @@
  * and this endpoint simply does not answer.
  *
  *   GET   -> the Guide's public state: whether talking is switched
- *            on, the rulebook version, and the month's meter.
+ *            on, and the rulebook version. (Hardening, Dec 9, 2026:
+ *            the public state no longer carries the ceiling or the
+ *            month's spend counters — the page displays the name
+ *            and the talking switch, nothing of the meter; the
+ *            core keeps the full meter for its own fence.)
  *   POST  -> { question, history? } -> { mode, answer, sources }
  *
  * The provider key, model, and ceiling come from the environment
@@ -131,7 +135,20 @@ export default async function handler(req, context) {
     const guide = await getGuide(origin);
 
     if (req.method === "GET") {
-      return json(await guide.status());
+      /* The public shape: what the page itself displays, and
+       * nothing of the house's spend counters (site security
+       * hardening, Dec 9, 2026). The core's status keeps the
+       * ceiling and the month's meter for its own fence; they
+       * are simply not a stranger's to read. */
+      const state = await guide.status();
+      return json({
+        name: state.name,
+        label: state.label,
+        rulebookVersion: state.rulebookVersion,
+        rulebookOk: state.rulebookOk,
+        talkingEnabled: state.talkingEnabled,
+        offReason: state.offReason
+      });
     }
 
     if (req.method === "POST") {

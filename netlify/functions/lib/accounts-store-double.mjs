@@ -38,6 +38,7 @@ export function createDoubleStore() {
   const deepMeter = new Map(); // accountId -> meter doc (two ledgers)
   const mediaJobs = new Map(); // jobId -> job doc
   const keepings = new Map(); // accountId|keepingId -> keeping doc
+  const makerJobs = new Map(); // jobId -> Maker bench job doc (Line G)
 
   return {
     kind: "double",
@@ -181,6 +182,21 @@ export function createDoubleStore() {
     async listMediaJobs() {
       return [...mediaJobs.values()].map((j) => ({ ...j }));
     },
+    /* ---- LINE G: the Maker bench's job table — jobs
+     * rewritten whole at every state change, ledger and
+     * all, beside the record, never inside it ---- */
+    async putMakerJob(job) {
+      makerJobs.set(job._id, structuredClone(job));
+    },
+    async getMakerJob(jobId) {
+      const held = makerJobs.get(jobId);
+      return held ? structuredClone(held) : null;
+    },
+    async listMakerJobs(accountId) {
+      return [...makerJobs.values()]
+        .filter((j) => accountId === undefined || j.accountId === accountId)
+        .map((j) => structuredClone(j));
+    },
     async putKeeping(keeping) {
       keepings.set(keeping.accountId + "|" + keeping.keepingId, { ...keeping });
     },
@@ -224,6 +240,9 @@ export function createDoubleStore() {
       }
       for (const key of keepings.keys()) {
         if (key.startsWith(accountId + "|")) keepings.delete(key);
+      }
+      for (const [jobId, job] of makerJobs) {
+        if (job.accountId === accountId) makerJobs.delete(jobId);
       }
       if (account) {
         accounts.delete(accountId);
