@@ -282,6 +282,12 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "hearthmind-engine.html",
+   "name": "The Hearthmind Engine Experiment · Codex of Reality",
+   "about": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole library at once.",
+   "domain": "Spark"
+  },
+  {
    "path": "how-buying-works.html",
    "name": "How Buying Works · The Stall",
    "about": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to…",
@@ -347,6 +353,18 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
+   "path": "list.html",
+   "name": "The Clear List · Codex of Reality",
+   "about": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checke…",
+   "domain": "Products"
+  },
+  {
+   "path": "living-horizon.html",
+   "name": "The Living Horizon — the Full Vision · Codex of Reality",
+   "about": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion,…",
+   "domain": "Research"
+  },
+  {
    "path": "living-time-sphere.html",
    "name": "the Sphere",
    "about": "The whole year turning in one instrument, every day real, with the Hearth at its centre.",
@@ -402,6 +420,12 @@ window.SparkKnowledge = {
     "one word a day",
     "hebrew word"
    ]
+  },
+  {
+   "path": "papers.html",
+   "name": "The White Papers · Codex of Reality",
+   "about": "The white papers of the Codex of Reality: SPATT, the Spark, Spark.",
+   "domain": "Research"
   },
   {
    "path": "pattern-breaker.html",
@@ -542,6 +566,12 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "sparkept.html",
+   "name": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+   "about": "Other apps ask you to trust them with your keys.",
+   "domain": "Products"
+  },
+  {
    "path": "spatt/about.html",
    "name": "SPATT · Spark, Pay at the Table · Codex of Reality",
    "about": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation.",
@@ -570,6 +600,12 @@ window.SparkKnowledge = {
    "name": "House Rules for Hosted Shops · Codex of Reality",
    "about": "The House Rules for Hosted Shops: who may stand under the Codex of Reality's roof, what may be sold there, the gate that reads each page, and the sel…",
    "domain": "Products"
+  },
+  {
+   "path": "start.html",
+   "name": "Start Here — the Story and the Guided Road In · Codex of Reality",
+   "about": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion,…",
+   "domain": "Observatory"
   },
   {
    "path": "systems/archive.html",

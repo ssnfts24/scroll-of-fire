@@ -146,6 +146,7 @@
 | `docs/assets/js/spark-presence.js` | 207 |
 | `docs/assets/js/site.js` | 186 |
 | `docs/assets/js/living-ui.js` | 174 |
+| `docs/assets/js/living-nav.js` | 173 |
 | `docs/assets/js/motion.js` | 105 |
 | `docs/assets/js/spark-relations.js` | 102 |
 | `docs/scripture/assets/scripture.js` | 102 |
@@ -153,7 +154,6 @@
 | `docs/assets/js/spark-3d.js` | 73 |
 | `docs/assets/js/calendar/pattern-calendar-version.js` | 70 |
 | `docs/assets/js/calendar/pattern-calendar-data.js` | 70 |
-| `docs/assets/js/calendar/pattern-calendar-format.js` | 70 |
 
 ## Protected systems (do not modify)
 
