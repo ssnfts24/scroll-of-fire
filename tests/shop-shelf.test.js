@@ -31,7 +31,10 @@ const goodsData = JSON.parse(readFileSync(new URL("../docs/assets/data/spark-goo
 
 test("the ordering road names the Cash App door, confirm before pay", () => {
   assert.match(shop, /Cash App/);
-  assert.match(shop, /\$AaronLaird7/);
+  // Re-pinned 2026-12-13 at Aaron's word ("Fix that all"): the ordering
+  // road names the Codex's own Cash App handle, not Aaron's personal one —
+  // the same swap PR #585 made everywhere else on the site.
+  assert.match(shop, /\$CodexOfReality/);
   assert.match(shop, /Nothing is\s+charged before that confirmation/);
   assert.match(shop, /Aaron confirms receipt by hand/);
   assert.match(shop, /No payment before confirmation, ever/);
