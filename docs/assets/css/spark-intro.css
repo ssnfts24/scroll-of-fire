@@ -24,31 +24,10 @@
 
 /* While the Spark is out on the page, its corner seat
  * stands empty: the walker and its panel, the waiting
- * ember, the Tour button rest hidden — there is only one
- * Spark, and it is the one standing here. */
+ * ember rest hidden — there is only one Spark, and it is
+ * the one standing here. */
 body.spark-roam-open .spark-presence,
-body.spark-roam-open .spark-ember-host,
-body.spark-roam-open .spark-tour-launcher,
-body.spark-roam-open .spark-ask-launcher,
-body.spark-roam-open .spark-launcher-dock {
-  visibility: hidden;
-}
-
-/* The dock itself fades as it goes (Aaron, Dec 6, 2026):
- * the buttons dissipate while the Spark works and fade
- * back at its seat when it is done, leaving nothing
- * standing behind them. */
-body.spark-roam-open .spark-launcher-dock {
-  opacity: 0;
-}
-
-/* While the Sphere's own demonstration owns the stage, the
- * Spark's buttons rest (pass 8 — Aaron's phone: the Ask
- * button sat on the demonstration caption's last words).
- * The demonstration is a dialog standing in the Sphere's
- * frame; the buttons return the moment it closes. */
-body:has(.evo-opening) .spark-tour-launcher,
-body:has(.evo-opening) .spark-ask-launcher {
+body.spark-roam-open .spark-ember-host {
   visibility: hidden;
 }
 
@@ -365,62 +344,15 @@ body:has(.evo-opening) .spark-ask-launcher {
   box-shadow: 0 0 0 5px rgba(243, 201, 122, 0.18);
 }
 
-/* ---- the launcher dock: the Tour and Ask doors together ----
- * The doors stand together at the bottom-right corner with
- * no tray under them (Aaron, Dec 6, 2026): the opaque tray
- * the doors once stood in (Nov 28, 2026) read as a black
- * block over the page at rest, and stood empty while the
- * Spark worked — so the black space is gone entirely, and
- * the seat is the Spark, its name, and just the buttons,
- * each keeping its own pill dress. The dock is only the
- * buttons' shared placement now: fixed, flex, padding
- * unchanged, so nothing on the page shifts — and the body
- * still grows its corner clearance, so the page's last
- * words can always scroll fully clear of the doors: the
- * corner-clearance law the seat already keeps. */
-.spark-launcher-dock {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  z-index: 110;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-  background: transparent;
-  transition: opacity 0.25s ease;
-}
-
-body.spark-launchers-on {
-  padding-bottom: 4.5rem;
-}
-
-/* The seat keeps the same clearance: off the greeting
- * pages the Spark stands at its corner — this corner —
- * and left at the corner's own height it stands across
- * the doors themselves, its name over the Ask word, and
- * the keeper's tap lands on the Spark instead of the
- * door (found on the Garden, Nov 30, 2026). While the
- * dock stands, the seated Spark stands above it by the
- * tray's own measure. The roam is untouched: it takes
- * the walker's placement inline when it starts. */
-body.spark-launchers-on .spark-walker {
-  bottom: calc(4.5rem + max(12px, env(safe-area-inset-bottom)));
-}
-
-/* ---- the Tour button: the standing way back in ---- */
-.spark-tour-launcher {
-  min-height: 44px;
-  font: inherit;
-  font-size: 0.88rem;
-  cursor: pointer;
-  border-radius: 999px;
-  padding: 8px 14px;
-  border: 1px solid rgba(217, 149, 69, 0.55);
-  background: rgba(8, 11, 22, 0.92);
-  color: #f3c97a;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-}
+/* ---- the launcher dock is gone (the makeover, Dec 12, 2026) ----
+ * The Tour and Ask buttons that hovered at the bottom-right
+ * corner are off the site, by Aaron's word. Their doors
+ * stand now as plain choices inside the Spark's own
+ * conversation — "Show me around" and "Ask about my world"
+ * — so no corner clearance is owed to a dock any more, and
+ * the page's last words stand clear by the seat's own law.
+ * The styles below keep only the asking itself: the Spark's
+ * speech, widened to listen. */
 
 .spark-intro-show {
   cursor: pointer;
@@ -494,25 +426,10 @@ body.spark-launchers-on .spark-walker {
   padding: 8px 4px;
 }
 
-/* ---- the Ask button: beside Tour in the dock ---- */
-.spark-ask-launcher {
-  min-height: 44px;
-  font: inherit;
-  font-size: 0.88rem;
-  cursor: pointer;
-  border-radius: 999px;
-  padding: 8px 14px;
-  border: 1px solid rgba(217, 149, 69, 0.55);
-  background: rgba(8, 11, 22, 0.92);
-  color: #f3c97a;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-}
-
 @media (prefers-reduced-motion: reduce) {
   /* No gliding, no gesturing: the Spark simply stands at
    * each stop, as it always has under reduced motion. */
   .spark-roam { transition: none; }
-  .spark-launcher-dock { transition: none; }
   .spark-roam-figure .spark-roam-art svg,
   .spark-roam.is-travelling .spark-roam-art svg,
   .spark-roam-visual .tour-lit-day { animation: none; }
