@@ -56,7 +56,7 @@ test("every mp4 video waits for a tap and shows a poster frame", () => {
       assert.ok(fs.existsSync(posterPath), `poster missing on disk: ${poster[1]}`);
     }
   }
-  assert.equal(seen, 76, "the 72 explainer and rap videos, the Spark demo film, the Ambient Door cartoon film, the vision trailer in the Episode Library, and Hadley's birthday film on her gift page are all covered — the standing Sphere demo film left this count on Dec 9, 2026, when its seat on the Sphere page became the film's YouTube embed (tests/sphere-demo-seat.test.js)");
+  assert.equal(seen, 77, "the 72 explainer and rap videos, the Spark demo film, the Ambient Door cartoon film, the vision trailer in the Episode Library, and Hadley's birthday film on her gift page are all covered — the standing Sphere demo film left this count on Dec 9, 2026, when its seat on the Sphere page became the film's YouTube embed (tests/sphere-demo-seat.test.js); the Sparkept tester-call film joined the count on Dec 12, 2026, standing on the Sparkept page with its poster, waiting for a tap like every other");
 });
 
 test("the homepage links the sphere stylesheet exactly once", () => {

@@ -542,6 +542,12 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "sparkept.html",
+   "name": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+   "about": "Other apps ask you to trust them with your keys.",
+   "domain": "Products"
+  },
+  {
    "path": "spatt/about.html",
    "name": "SPATT · Spark, Pay at the Table · Codex of Reality",
    "about": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation.",

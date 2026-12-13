@@ -3,11 +3,11 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 536,
-    "publicHtmlPages": 227,
-    "catalogEntries": 89,
+    "resources": 537,
+    "publicHtmlPages": 228,
+    "catalogEntries": 90,
     "issueCounts": {
-      "no-global-navigation": 90,
+      "no-global-navigation": 91,
       "deployed-but-unlinked": 66,
       "unreachable-from-homepage": 5,
       "compatibility-redirect-page": 8,
@@ -492,6 +492,7 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "sparkept.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -702,7 +703,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 203,
+        "inboundPages": 204,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -859,7 +860,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (389 files)",
+      "title": "docs/assets/img (396 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -876,7 +877,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (359 files)",
+      "title": "docs/assets/js (360 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -893,7 +894,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (186 files)",
+      "title": "docs/assets/media (188 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2385,6 +2386,7 @@
         "search.html",
         "shop.html",
         "spark-echo.html",
+        "sparkept.html",
         "spatt/about.html",
         "start.html",
         "systems/archive.html",
@@ -2411,7 +2413,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 207,
+        "inboundPages": 208,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13204,7 +13206,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -13391,6 +13393,7 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "spatt/about.html",
         "theory.html",
         "witness.html",
@@ -14117,7 +14120,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14344,7 +14347,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 206,
+        "inboundPages": 207,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -14984,7 +14987,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (74 files)",
+      "title": "netlify/ (75 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15086,7 +15089,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (424 files)",
+      "title": "tests/ (432 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -19607,7 +19610,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 204,
+        "inboundPages": 205,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -19732,12 +19735,53 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/app.html",
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "app.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation"
+      ]
+    },
+    {
+      "id": "sparkept",
+      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. Monday, Sparkept opens: thirteen testers wanted, and the app is free to them.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "spark-living-day-app",
+        "get-the-app",
+        "spatt-about"
+      ],
+      "sourcePath": "docs/sparkept.html",
+      "publicUrl": "https://codexofreality.org/sparkept.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/sparkept.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "sparkept.html",
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": true,
@@ -19771,6 +19815,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "spatt/index.html",
         "spatt/rules.html",
         "witness.html"
@@ -20846,7 +20891,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 205,
+        "inboundPages": 206,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

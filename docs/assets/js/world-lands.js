@@ -564,6 +564,12 @@
   ],
   "flat": [
     {
+      "id": "sparkept",
+      "title": "Sparkept — The Vault That Cannot Phone Home",
+      "path": "sparkept.html",
+      "reason": "Sparkept's own page: the tester-call film, the seven differences, the app's faces, and the tester call with its comments. A product door, like the app's download door beside it; flat by design."
+    },
+    {
       "id": "spatt-about",
       "title": "SPATT: Spark, Pay at the Table",
       "path": "spatt/about.html",
