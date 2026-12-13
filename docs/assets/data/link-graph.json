@@ -810,7 +810,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 83,
+   "outTotal": 84,
    "inTotal": 7
   },
   "codex-guide.html": {
@@ -1885,6 +1885,20 @@
    "in": [],
    "outTotal": 0,
    "inTotal": 0
+  },
+  "hearthmind-engine.html": {
+   "title": "The Hearthmind Engine Experiment · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
   },
   "how-buying-works.html": {
    "title": "How Buying Works · The Stall",

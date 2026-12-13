@@ -8,16 +8,16 @@
   "shards": {
     "pages": {
       "file": "pages.tmk",
-      "count": 1448,
-      "bytes": 1075635,
-      "sha256": "acc541e7f61f13c9754a0e71681a4a8764c6982618cb1ffda825b8a30317159e",
-      "plainBytes": 1834542,
-      "plainSha256": "add64f8547a381e50f3bc721e7ba8bd7359fd3d5cd096bd4e20e3b1e91a593d7",
-      "tinyTextBytes": 1580793,
-      "recordsEarningTiny": 1014,
-      "recordsRidingStanding": 434,
-      "recordsSearchTokenGateStanding": 396,
-      "recordsRoundTripStanding": 3
+      "count": 1453,
+      "bytes": 1078272,
+      "sha256": "5e906741fac9d3dd1102258fd2b0d8b8d98b82861b28fef8156ec873748d2ab0",
+      "plainBytes": 1839328,
+      "plainSha256": "dd5d69d81a7d45faccaf58a9a5874274993d43ebf69c20046b62b9ad0dae0524",
+      "tinyTextBytes": 1584959,
+      "recordsEarningTiny": 1016,
+      "recordsRidingStanding": 437,
+      "recordsSearchTokenGateStanding": 400,
+      "recordsRoundTripStanding": 1
     },
     "scrolls": {
       "file": "scrolls.tmk",
@@ -34,13 +34,13 @@
     },
     "atlas": {
       "file": "atlas.tmk",
-      "count": 92,
-      "bytes": 42691,
-      "sha256": "f65167e7ad5fbb36bdfc60dcfb4b65cc8285ef989d7771fb894b4f30900937c4",
-      "plainBytes": 27200,
-      "plainSha256": "fee1f52af097df3a35d461d788a4bbd8afa1d8aedcac6907edc84565d2d75919",
-      "tinyTextBytes": 24777,
-      "recordsEarningTiny": 42,
+      "count": 93,
+      "bytes": 42918,
+      "sha256": "183762125bda5789f02d140faf4da7df6d4f26091b051cf9b75b13f4442fdd4c",
+      "plainBytes": 27638,
+      "plainSha256": "d01c9e6dd620cb460823daa8fc072044071ce80d387ea424a5a732ec42ccfc85",
+      "tinyTextBytes": 25145,
+      "recordsEarningTiny": 43,
       "recordsRidingStanding": 50,
       "recordsSearchTokenGateStanding": 2,
       "recordsRoundTripStanding": 0
