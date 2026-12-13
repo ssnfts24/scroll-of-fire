@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="The Stone">
+<title>The Stone</title>
+<path d="M30 96 L40 40 L64 22 L92 34 L100 96 Z" fill="#8d99b0" stroke="#aab4c8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M40 40 L64 62 L92 34 M64 62 L64 96" fill="none" stroke="#0b1120" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="62" r="4" fill="#f3c97a"/>
+</svg>

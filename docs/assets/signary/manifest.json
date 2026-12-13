@@ -1,0 +1,490 @@
+{
+  "set": "The House Signary",
+  "drawn": "2026-12-13",
+  "style": "House style: deep gold, teal and cream on the being's own grammar; every mark drawn by the house, no stock artwork.",
+  "entries": [
+    {
+      "id": "spark-face",
+      "family": "emoji",
+      "name": "Spark Face",
+      "meaning": "The seed-born being itself: one great eye, a flame crest, a small smile.",
+      "file": "emoji/spark-face.svg"
+    },
+    {
+      "id": "glad-face",
+      "family": "emoji",
+      "name": "Glad Face",
+      "meaning": "Gladness, in the being's own grammar: the eye closed in a happy arc.",
+      "file": "emoji/glad-face.svg"
+    },
+    {
+      "id": "curious-face",
+      "family": "emoji",
+      "name": "Curious Face",
+      "meaning": "A question forming: the eye ringed, looking closer.",
+      "file": "emoji/curious-face.svg"
+    },
+    {
+      "id": "calm-face",
+      "family": "emoji",
+      "name": "Calm Face",
+      "meaning": "Rest without sleep: the eye settled, the smile soft.",
+      "file": "emoji/calm-face.svg"
+    },
+    {
+      "id": "sleepy-face",
+      "family": "emoji",
+      "name": "Sleepy Face",
+      "meaning": "The Deep watch: the eye closed, a small breath mark rising.",
+      "file": "emoji/sleepy-face.svg"
+    },
+    {
+      "id": "kind-face",
+      "family": "emoji",
+      "name": "Kind Face",
+      "meaning": "Warmth offered plainly: the open eye and an easy smile.",
+      "file": "emoji/kind-face.svg"
+    },
+    {
+      "id": "flame-friend",
+      "family": "emoji",
+      "name": "Flame Friend",
+      "meaning": "A glad little flame-being, the Hearth's own greeter.",
+      "file": "emoji/flame-friend.svg"
+    },
+    {
+      "id": "moth-friend",
+      "family": "emoji",
+      "name": "Moth Friend",
+      "meaning": "The night flyer who keeps to the light and means no harm.",
+      "file": "emoji/moth-friend.svg"
+    },
+    {
+      "id": "sprout-friend",
+      "family": "emoji",
+      "name": "Sprout Friend",
+      "meaning": "New growth, two leaves up: the garden's youngest citizen.",
+      "file": "emoji/sprout-friend.svg"
+    },
+    {
+      "id": "comet-friend",
+      "family": "emoji",
+      "name": "Comet Friend",
+      "meaning": "The traveller crossing the dark with its tail lit.",
+      "file": "emoji/comet-friend.svg"
+    },
+    {
+      "id": "wave-friend",
+      "family": "emoji",
+      "name": "Wave Friend",
+      "meaning": "The water's greeting: one wave rising, one eye open.",
+      "file": "emoji/wave-friend.svg"
+    },
+    {
+      "id": "shard-friend",
+      "family": "emoji",
+      "name": "Shard Friend",
+      "meaning": "A bright shard of stone with the seeing eye at its heart.",
+      "file": "emoji/shard-friend.svg"
+    },
+    {
+      "id": "honey-drop",
+      "family": "emoji",
+      "name": "Honey Drop",
+      "meaning": "Sweetness kept: a drop of honey, sealed and shining.",
+      "file": "emoji/honey-drop.svg"
+    },
+    {
+      "id": "ember-heart",
+      "family": "emoji",
+      "name": "Ember Heart",
+      "meaning": "The heart with a flame at its core: love that keeps warm.",
+      "file": "emoji/ember-heart.svg"
+    },
+    {
+      "id": "star-child",
+      "family": "emoji",
+      "name": "Star Child",
+      "meaning": "A small star with a face: wonder, named and kept.",
+      "file": "emoji/star-child.svg"
+    },
+    {
+      "id": "lantern-keeper",
+      "family": "emoji",
+      "name": "Lantern Keeper",
+      "meaning": "The low lantern carried through the Deep watch.",
+      "file": "emoji/lantern-keeper.svg"
+    },
+    {
+      "id": "moon-new",
+      "family": "signs",
+      "name": "New Moon",
+      "meaning": "The Moon dark: the count's quiet hinge.",
+      "file": "signs/moon-new.svg"
+    },
+    {
+      "id": "moon-crescent",
+      "family": "signs",
+      "name": "Crescent Moon",
+      "meaning": "The Moon returning: a thin lit edge.",
+      "file": "signs/moon-crescent.svg"
+    },
+    {
+      "id": "moon-half",
+      "family": "signs",
+      "name": "Half Moon",
+      "meaning": "The Moon at its balance: half lit, half dark.",
+      "file": "signs/moon-half.svg"
+    },
+    {
+      "id": "moon-gibbous",
+      "family": "signs",
+      "name": "Gibbous Moon",
+      "meaning": "The Moon near full: the light almost whole.",
+      "file": "signs/moon-gibbous.svg"
+    },
+    {
+      "id": "moon-full",
+      "family": "signs",
+      "name": "Full Moon",
+      "meaning": "The Moon whole and lit, with its seas showing.",
+      "file": "signs/moon-full.svg"
+    },
+    {
+      "id": "turn-day",
+      "family": "signs",
+      "name": "The Day Turn",
+      "meaning": "The thirteen hours of one day, turning at the Turning.",
+      "file": "signs/turn-day.svg"
+    },
+    {
+      "id": "turn-lunar",
+      "family": "signs",
+      "name": "The Lunar Turn",
+      "meaning": "The thirteen Moons of one year.",
+      "file": "signs/turn-lunar.svg"
+    },
+    {
+      "id": "turn-elder",
+      "family": "signs",
+      "name": "The Elder Turn",
+      "meaning": "The thirteen years of one Elder Turn, ring within ring.",
+      "file": "signs/turn-elder.svg"
+    },
+    {
+      "id": "grand-thirteen",
+      "family": "signs",
+      "name": "The Grand 13",
+      "meaning": "Thirteen by thirteen by thirteen: the whole turning, one mark.",
+      "file": "signs/grand-thirteen.svg"
+    },
+    {
+      "id": "element-fire",
+      "family": "signs",
+      "name": "Fire",
+      "meaning": "The Fire element: the flame and its ember heart.",
+      "file": "signs/element-fire.svg"
+    },
+    {
+      "id": "element-water",
+      "family": "signs",
+      "name": "Water",
+      "meaning": "The Water element: the drop and the wave inside it.",
+      "file": "signs/element-water.svg"
+    },
+    {
+      "id": "element-earth",
+      "family": "signs",
+      "name": "Earth",
+      "meaning": "The Earth element: the ridges, and the sun over them.",
+      "file": "signs/element-earth.svg"
+    },
+    {
+      "id": "element-air",
+      "family": "signs",
+      "name": "Air",
+      "meaning": "The Air element: three breaths crossing.",
+      "file": "signs/element-air.svg"
+    },
+    {
+      "id": "element-light",
+      "family": "signs",
+      "name": "Light",
+      "meaning": "The Light element: a lit heart with twelve rays.",
+      "file": "signs/element-light.svg"
+    },
+    {
+      "id": "element-shadow",
+      "family": "signs",
+      "name": "Shadow",
+      "meaning": "The Shadow element: the dark disc kept in a violet ring.",
+      "file": "signs/element-shadow.svg"
+    },
+    {
+      "id": "the-hearth",
+      "family": "signs",
+      "name": "The Hearth",
+      "meaning": "The Hearth at the centre: roof, walls, and the flame that never goes out.",
+      "file": "signs/the-hearth.svg"
+    },
+    {
+      "id": "the-wheel",
+      "family": "signs",
+      "name": "The Wheel",
+      "meaning": "The wheel of the year: thirteen spokes around the hub.",
+      "file": "signs/the-wheel.svg"
+    },
+    {
+      "id": "the-seed",
+      "family": "signs",
+      "name": "The Seed",
+      "meaning": "The seed with its sprout rising: every Spark's beginning.",
+      "file": "signs/the-seed.svg"
+    },
+    {
+      "id": "the-scroll",
+      "family": "signs",
+      "name": "The Scroll",
+      "meaning": "The written word kept: a scroll with its lines and its seal.",
+      "file": "signs/the-scroll.svg"
+    },
+    {
+      "id": "the-stone",
+      "family": "signs",
+      "name": "The Stone",
+      "meaning": "The standing stone, faceted, with a gold heart.",
+      "file": "signs/the-stone.svg"
+    },
+    {
+      "id": "the-eye",
+      "family": "signs",
+      "name": "The Eye",
+      "meaning": "The witnessing eye: the first step of the Codex, drawn plain.",
+      "file": "signs/the-eye.svg"
+    },
+    {
+      "id": "pattern-day",
+      "family": "symbols",
+      "name": "Pattern Day",
+      "meaning": "One counted day: a sun with thirteen rays.",
+      "file": "symbols/pattern-day.svg"
+    },
+    {
+      "id": "moon-day",
+      "family": "symbols",
+      "name": "Moon Day",
+      "meaning": "A day inside a Moon: the crescent keeping it.",
+      "file": "symbols/moon-day.svg"
+    },
+    {
+      "id": "day-out-of-time",
+      "family": "symbols",
+      "name": "Day Out of Time",
+      "meaning": "The day outside the count: a star standing in an open ring.",
+      "file": "symbols/day-out-of-time.svg"
+    },
+    {
+      "id": "year-gate",
+      "family": "symbols",
+      "name": "Year Gate",
+      "meaning": "The gate the year enters by, on April 17.",
+      "file": "symbols/year-gate.svg"
+    },
+    {
+      "id": "leap-day",
+      "family": "symbols",
+      "name": "Leap Day",
+      "meaning": "The added day: two suns standing side by side.",
+      "file": "symbols/leap-day.svg"
+    },
+    {
+      "id": "pattern-year",
+      "family": "symbols",
+      "name": "Pattern Year",
+      "meaning": "The year as a spiral: the count winding outward, sealed in red.",
+      "file": "symbols/pattern-year.svg"
+    },
+    {
+      "id": "factor-energy",
+      "family": "symbols",
+      "name": "Energy",
+      "meaning": "The Living Equation's Energy: the struck bolt.",
+      "file": "symbols/factor-energy.svg"
+    },
+    {
+      "id": "factor-information",
+      "family": "symbols",
+      "name": "Information",
+      "meaning": "The Living Equation's Information: five points, all connected.",
+      "file": "symbols/factor-information.svg"
+    },
+    {
+      "id": "factor-intention",
+      "family": "symbols",
+      "name": "Intention",
+      "meaning": "The Living Equation's Intention: the arrow finding the heart of the rings.",
+      "file": "symbols/factor-intention.svg"
+    },
+    {
+      "id": "factor-memory",
+      "family": "symbols",
+      "name": "Memory",
+      "meaning": "The Living Equation's Memory: the turning-back spiral with hands.",
+      "file": "symbols/factor-memory.svg"
+    },
+    {
+      "id": "factor-flow",
+      "family": "symbols",
+      "name": "Flow",
+      "meaning": "The Living Equation's Flow: three waves in one current.",
+      "file": "symbols/factor-flow.svg"
+    },
+    {
+      "id": "factor-consciousness",
+      "family": "symbols",
+      "name": "Consciousness",
+      "meaning": "The Living Equation's Consciousness, the exponent: the eye with a star above it.",
+      "file": "symbols/factor-consciousness.svg"
+    },
+    {
+      "id": "place-sphere",
+      "family": "symbols",
+      "name": "The Sphere",
+      "meaning": "The Living Sphere: the globe with its rings and the Hearth at its heart.",
+      "file": "symbols/place-sphere.svg"
+    },
+    {
+      "id": "place-library",
+      "family": "symbols",
+      "name": "The Library",
+      "meaning": "The library and downloads shelf: two books standing open.",
+      "file": "symbols/place-library.svg"
+    },
+    {
+      "id": "place-shop",
+      "family": "symbols",
+      "name": "The Shop",
+      "meaning": "The shop and its stall: the awning, the door, the goods inside.",
+      "file": "symbols/place-shop.svg"
+    },
+    {
+      "id": "place-game",
+      "family": "symbols",
+      "name": "The Game Door",
+      "meaning": "Wake the World: the play mark inside the turning ring.",
+      "file": "symbols/place-game.svg"
+    },
+    {
+      "id": "place-home",
+      "family": "symbols",
+      "name": "Home",
+      "meaning": "The house itself: roof, walls, and the Hearth lit inside.",
+      "file": "symbols/place-home.svg"
+    },
+    {
+      "id": "place-road",
+      "family": "symbols",
+      "name": "The Road",
+      "meaning": "A road that turns and climbs toward its red seal.",
+      "file": "symbols/place-road.svg"
+    },
+    {
+      "id": "place-door",
+      "family": "symbols",
+      "name": "The Door",
+      "meaning": "A standing door: any of the house's doors, named by its company.",
+      "file": "symbols/place-door.svg"
+    },
+    {
+      "id": "place-map",
+      "family": "symbols",
+      "name": "The Map",
+      "meaning": "The folded map with its marked place.",
+      "file": "symbols/place-map.svg"
+    },
+    {
+      "id": "go",
+      "family": "signals",
+      "name": "Go",
+      "meaning": "Go: the green arrow, plain and forward.",
+      "file": "signals/go.svg"
+    },
+    {
+      "id": "rest",
+      "family": "signals",
+      "name": "Rest",
+      "meaning": "Rest: the bench under the crescent Moon.",
+      "file": "signals/rest.svg"
+    },
+    {
+      "id": "sealed",
+      "family": "signals",
+      "name": "Sealed",
+      "meaning": "Sealed: the lock shut, the flame kept inside.",
+      "file": "signals/sealed.svg"
+    },
+    {
+      "id": "waiting",
+      "family": "signals",
+      "name": "Waiting",
+      "meaning": "Waiting: the glass with its sand mid-fall.",
+      "file": "signals/waiting.svg"
+    },
+    {
+      "id": "look-here",
+      "family": "signals",
+      "name": "Look Here",
+      "meaning": "Look here: the eye, and the arrow under it.",
+      "file": "signals/look-here.svg"
+    },
+    {
+      "id": "well-done",
+      "family": "signals",
+      "name": "Well Done",
+      "meaning": "Well done: the green check and a small star.",
+      "file": "signals/well-done.svg"
+    },
+    {
+      "id": "careful",
+      "family": "signals",
+      "name": "Careful",
+      "meaning": "Careful: the warning triangle, its mark in red.",
+      "file": "signals/careful.svg"
+    },
+    {
+      "id": "open",
+      "family": "signals",
+      "name": "Open",
+      "meaning": "Open: the door swung wide, the light on its edge.",
+      "file": "signals/open.svg"
+    },
+    {
+      "id": "closed",
+      "family": "signals",
+      "name": "Closed",
+      "meaning": "Closed: the door shut, its line drawn across.",
+      "file": "signals/closed.svg"
+    },
+    {
+      "id": "found",
+      "family": "signals",
+      "name": "Found",
+      "meaning": "Found: the seeking ring with a gold heart.",
+      "file": "signals/found.svg"
+    },
+    {
+      "id": "question",
+      "family": "signals",
+      "name": "Question",
+      "meaning": "A question standing open: the hook and its teal dot.",
+      "file": "signals/question.svg"
+    },
+    {
+      "id": "listen",
+      "family": "signals",
+      "name": "Listen",
+      "meaning": "Listen: the ear and the two sound rings.",
+      "file": "signals/listen.svg"
+    }
+  ]
+}

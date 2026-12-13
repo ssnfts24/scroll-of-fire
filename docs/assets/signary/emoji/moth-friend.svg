@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Moth Friend">
+<title>Moth Friend</title>
+<path d="M64 52 C40 26 16 30 18 54 C20 76 44 80 62 68 C46 84 44 104 58 110 C70 104 78 92 74 76 L74 108" fill="#b49ae0" stroke="#b49ae0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><path d="M64 52 C88 26 112 30 110 54 C108 76 84 80 66 68 C82 84 84 104 70 110 C58 104 50 92 54 76 L54 108" fill="#5fd4c4" stroke="#5fd4c4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><circle cx="64" cy="66" r="10" fill="#f3c97a"/><circle cx="64" cy="66" r="4.5" fill="#0b1120"/><path d="M52 30 Q64 16 76 30" fill="none" stroke="#f3c97a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
