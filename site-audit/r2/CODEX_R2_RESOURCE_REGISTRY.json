@@ -3,10 +3,10 @@
   "purpose": "Development-only registry of every tracked or intended repository file. Not a publication list.",
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
-    "files": 3253,
-    "bytes": 1373108563,
+    "files": 3254,
+    "bytes": 1373128745,
     "byGroup": {
-      "tooling": 609,
+      "tooling": 610,
       "manuscript": 17,
       "unlabelled-image": 21,
       "witness-record": 20,
@@ -35,7 +35,7 @@
       "scripture-source": 15
     },
     "byPublicationEligibility": {
-      "development-only": 653,
+      "development-only": 654,
       "pending-publication-review": 43,
       "restricted-review": 182,
       "protected-immutable": 21,
@@ -43,7 +43,7 @@
       "approved-public": 2336
     },
     "byExamination": {
-      "inventoried-only": 3070,
+      "inventoried-only": 3071,
       "parser-unavailable": 28,
       "text-extracted": 40,
       "archive-listed": 2,
@@ -65324,8 +65324,8 @@
       "path": "netlify/functions/lib/spatt-host-core.mjs",
       "title": "spatt-host-core.mjs",
       "format": "mjs",
-      "bytes": 200196,
-      "sha256": "cc73e23389dae1806ed53fa29e6c85c67d03ff5a7360b00ebc2ba678d081099c",
+      "bytes": 210645,
+      "sha256": "96e2f9f0f4dae92ed22cdd0d47f745716c51d5010980d6d729ad369f4087fb15",
       "group": "tooling",
       "role": "Netlify Function — server code for the Codex Guide's talking rung; deployed to the host's function runtime, never published as a page",
       "deployed": false,
@@ -67849,7 +67849,7 @@
       "title": "site-master-inventory.json",
       "format": "json",
       "bytes": 771782,
-      "sha256": "69e9b7080eead2a671d5678e49a2a851b1d707b427f422ba1f9a29bb344185b0",
+      "sha256": "ceabe3cd56f0d1d7927c9b60d44d487f3afb2d145a7e6f075337a81dc32bb117",
       "group": "tooling",
       "role": "Generated audit report",
       "deployed": false,
@@ -75824,6 +75824,30 @@
       "format": "js",
       "bytes": 9287,
       "sha256": "2351c45bd02fbd3e1a87838a62ddae636517d258394677334c90a76a952cdb35",
+      "group": "tooling",
+      "role": "Automated test",
+      "deployed": false,
+      "publicUrl": null,
+      "publicationEligibility": "development-only",
+      "status": "operational",
+      "catalogId": null,
+      "author": "not-recorded-in-file",
+      "reviews": {
+        "editorial": "not-started",
+        "scripture": "not-applicable-or-not-started",
+        "evidence": "not-started",
+        "functionality": "not-started"
+      },
+      "examination": "inventoried-only",
+      "nextAction": "Keep green."
+    },
+    {
+      "id": "r2:tests-spatt-assistant-test-js-f5f689",
+      "path": "tests/spatt-assistant.test.js",
+      "title": "spatt-assistant.test.js",
+      "format": "js",
+      "bytes": 9733,
+      "sha256": "2cebd0d5baa7288d9da80aaa3c9af85eea82db9ac907492aa83fb8ba4fe3f3b2",
       "group": "tooling",
       "role": "Automated test",
       "deployed": false,
