@@ -75,9 +75,16 @@ test("the per-room tour offer stands only in the Sphere room and on Companions",
   assert.ok(markAt > gateAt, "a room outside the set is not marked offered — its introduction is unspent, not spent");
 });
 
-test("the callable seat stands everywhere the presence stands: Ask and Tour are not gated", () => {
+test("the callable seat stands everywhere the presence stands: the conversation is not gated", () => {
   const presence = read("docs/assets/js/spark-presence.js");
-  assert.ok(presence.includes('bubbleBtn("Talk", "?", doTalk, "spark-panel-talk-btn")'), "the menu's Talk stands as before");
+  /* The makeover (Aaron, Dec 12, 2026): the Talk box and the
+   * launcher are both gone — the seat stands open in the
+   * conversation on every page the presence walks, reached
+   * by one tap on the Spark, and the walks and the asking
+   * stand beside it as choices, ungated as they always were. */
+  assert.ok(presence.includes("seat.openTalkIn(talkEl)"), "the seat stands open in the conversation");
+  assert.ok(presence.includes("intro.ask()"), "the asking stands as a choice, callable from the conversation");
+  assert.ok(presence.includes("intro.startPageTour()"), "the walk stands as a choice, callable from the conversation");
   const intro = read("docs/assets/js/spark-intro.js");
-  assert.ok(intro.includes("renderLauncher();"), "the launcher — Ask and Tour, the keeper's own tap — still renders for a keeper on every page");
+  assert.ok(!intro.includes("renderLauncher"), "no launcher renders anywhere now");
 });

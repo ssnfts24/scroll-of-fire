@@ -481,50 +481,6 @@
       container.appendChild(p);
     }
   }
-  /* The doors this page itself carries, read from the page as it
-   * stands: same-site page links, in the order the page offers
-   * them, with the words the page itself gives them. The guide
-   * offers only doors that are really here. */
-  function pageLinks() {
-    const out = [];
-    const seen = new Set();
-    document.querySelectorAll("a[href]").forEach((a) => {
-      const raw = a.getAttribute("href") || "";
-      if (!raw || raw.startsWith("#") || raw.startsWith("http") || raw.startsWith("mailto:") || raw.startsWith("tel:")) return;
-      const href = raw.split("#")[0].split("?")[0];
-      const file = href.split("/").pop();
-      if (!file.endsWith(".html") || seen.has(file)) return;
-      seen.add(file);
-      /* The link is kept as the page wrote it: from a folder
-       * page, "../moons.html" already points at the real door,
-       * and a bare sibling name points at the sibling. Cutting
-       * it down to its file name — as this once did — broke
-       * every such door from inside a folder (the /scroll/
-       * broken gate). The core names doors by file name; the
-       * walking uses the link as written. */
-      out.push({ href, label: (a.textContent || "").replace(/\s+/g, " ").trim().slice(0, 48) });
-    });
-    return out;
-  }
-
-  /* This page's own words about itself: its explainer's plain
-   * statement where it carries one (the spoken tours state the
-   * page in a paragraph), otherwise its own opening — the first
-   * heading and the first words under it. Nothing is invented:
-   * the guide reads the page, it does not describe it from
-   * memory. */
-  function pageExplainSource() {
-    const ex =
-      document.querySelector('section[id$="-explainer"] .section-heading p:not(.eyebrow)') ||
-      document.querySelector('[id$="-explainer"] p:not(.eyebrow)');
-    if (ex && ex.textContent.trim()) return { explainerText: ex.textContent.trim(), introText: "" };
-    const main = document.querySelector("main") || document.body;
-    const h = main.querySelector("h1, h2");
-    const p = main.querySelector("p");
-    const intro = [h ? h.textContent : "", p ? p.textContent : ""].join(" ").trim();
-    return { explainerText: "", introText: intro };
-  }
-
   /* Aaron's menu rule (Nov 25, 2026): the panel may open
    * itself ONCE per visit — to say it is here — and never
    * again from page to page. The once is kept in session
@@ -602,8 +558,8 @@
       `<p class="spark-panel-line" aria-live="polite"><strong class="spark-panel-who"></strong> <span class="spark-panel-text"></span></p>` +
       `<p class="spark-panel-coord"></p>` +
       `<div class="spark-panel-rows"></div>` +
-      `<div class="spark-echo" hidden><div class="spark-echo-pads" role="group" aria-label="Echo game colours"></div></div>` +
-      `<div class="spark-panel-grid" role="group" aria-label="Your Spark's options"></div>` +
+      `<div class="spark-panel-talk" hidden></div>` +
+      `<div class="spark-panel-choices" role="group" aria-label="What we can do together" hidden></div>` +
       `</div></div>` +
       `<button type="button" class="spark-presence-button" aria-expanded="false">` +
       `<span class="spark-presence-art">${Core.renderSVG(companion, { stage: stage.index, revealed: Core.revealsFor({ record, companion }).revealed, wrap: Core.wrapFor(record), birth: birthFor(companion) })}</span>` +
@@ -691,36 +647,48 @@
      * them on this page — read off the record, never kept
      * anywhere else. */
     const revealedNow = () => Core.revealsFor({ record: getRecord(), companion }).revealed;
-    /* When the record changes under an open panel, a state
-     * that shows record facts is drawn again — care, tricks,
-     * the record itself. Other states keep their line and
-     * their bubbles; nothing is yanked away mid-use. */
+    /* When the record changes under an open panel, the one
+     * state that shows record facts — the record itself — is
+     * drawn again. The conversation keeps its line and its
+     * talk; nothing is yanked away mid-use. */
     function refreshPanel() {
       if (bubble.hasAttribute("hidden")) return;
-      if (panelState === "care") showCare(false);
-      else if (panelState === "record") doRecord(false);
-      else if (panelState === "tricks") doTricks(false);
+      if (panelState === "record") showRecord(false);
     }
 
-    /* ---- the panel (v8) ----
-     * A tap on the Spark opens a control panel, not a scrolling
-     * talk. One short line of theirs at the top, the day's
-     * coordinate in small type under it, and a grid of big
-     * bubbles that simply appear: everything they offer is
-     * visible at once or one swap away. A state replaces the
-     * state before it — nothing scrolls, nothing is hunted
-     * for, and the keeper's taps are never echoed back as a
-     * transcript. Their line is spoken by their voice box under
-     * the same gating as always; the words themselves come
-     * from the record and the page, framed in their
-     * temperament's voice (Core.convoLineFor), never invented
-     * beyond them. */
+    /* ---- the panel (v9 — the makeover, Aaron, Dec 12, 2026) ----
+     * A tap on the Spark opens ONE conversation, and nothing
+     * else. Gone is the grid of little boxes that used to
+     * click up — Talk, Play, Care, Tricks, Game, Today,
+     * Guide, and the More grid behind them — redone whole
+     * under his law: everything about it purposeful. What
+     * stands now: their one line at the top, the day's
+     * coordinate in small type under it, the talk itself
+     * standing open (the seat's own surface — asking was
+     * never meant to hide behind a box), and a few plain
+     * choices, each a word with its purpose stated in one
+     * line under it. The walks and the world-asking the old
+     * dock and Talk box used to reach live here as choices;
+     * the record stands behind "About me". A state replaces
+     * the state before it — nothing scrolls, nothing is
+     * hunted for, and the keeper's taps are never echoed
+     * back as a transcript. Their line is spoken by their
+     * voice box under the same gating as always; the words
+     * themselves come from the record and the page, framed
+     * in their temperament's voice (Core.convoLineFor),
+     * never invented beyond them. */
     const lineText = host.querySelector(".spark-panel-text");
     const coordEl = host.querySelector(".spark-panel-coord");
     const rowsEl = host.querySelector(".spark-panel-rows");
-    const gridEl = host.querySelector(".spark-panel-grid");
-    let panelState = "home";
+    const talkEl = host.querySelector(".spark-panel-talk");
+    const choicesEl = host.querySelector(".spark-panel-choices");
+    let panelState = "closed";
     let growthShown = false;
+    /* The one door the day itself offers — their question's
+     * door, or the trail's next step — computed when the
+     * conversation first opens and kept while it stands. */
+    let standingDoor = null;
+    let talkMounted = false;
     const fillName = (text) => String(text || "").replaceAll("{name}", displayName);
     const beatLine = (beat) => fillName(Core.convoLineFor({ companion, beat }));
     /* Their one line: the text swaps in place, and their voice
@@ -749,38 +717,34 @@
       }
       if (buildRows) buildRows(rowsEl);
     }
-    /* A bubble: an icon, a word or two, and what it does.
-     * Descriptors are data; setPanel builds the buttons, so
-     * every state is drawn the same thumb-sized way. */
-    function bubbleBtn(label, icon, go, cls, stateText) {
-      return { label, icon, go, cls, stateText };
+    /* A choice: a plain word, and under it one line saying
+     * what it is for. Descriptors are data; renderChoices
+     * builds the buttons, so every choice is drawn the same
+     * honest way — a word a thumb can hit, its purpose in
+     * plain sight, and no icon furniture. */
+    function choiceBtn(label, purpose, go, cls) {
+      return { label, purpose, go, cls };
     }
-    function setPanel(state, opts = {}) {
-      panelState = state;
-      if (state !== "game") endEcho();
-      if (opts.line != null) panelSay(opts.line, opts);
-      coordEl.style.display = opts.coord ? "" : "none";
-      renderRows(opts.rows, opts.buildRows);
-      gridEl.innerHTML = "";
-      gridEl.className = opts.gridCls ? `spark-panel-grid ${opts.gridCls}` : "spark-panel-grid";
-      for (const b of opts.bubbles || []) {
+    function renderChoices(choices) {
+      choicesEl.innerHTML = "";
+      if (!choices || !choices.length) {
+        choicesEl.setAttribute("hidden", "");
+        return;
+      }
+      choicesEl.removeAttribute("hidden");
+      for (const c of choices) {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = b.cls ? `spark-panel-bubble ${b.cls}` : "spark-panel-bubble";
-        const ic = document.createElement("span");
-        ic.className = "spark-panel-icon";
-        ic.setAttribute("aria-hidden", "true");
-        ic.textContent = b.icon || "";
+        btn.className = c.cls ? `spark-panel-choice ${c.cls}` : "spark-panel-choice";
         const lb = document.createElement("span");
-        lb.className = "spark-panel-label";
-        lb.textContent = b.label;
-        btn.appendChild(ic);
+        lb.className = "spark-panel-choice-label";
+        lb.textContent = c.label;
         btn.appendChild(lb);
-        if (b.stateText) {
-          const st = document.createElement("span");
-          st.className = "spark-panel-state";
-          st.textContent = b.stateText;
-          btn.appendChild(st);
+        if (c.purpose) {
+          const pp = document.createElement("span");
+          pp.className = "spark-panel-choice-purpose";
+          pp.textContent = c.purpose;
+          btn.appendChild(pp);
         }
         btn.addEventListener("click", () => {
           /* The keeper has taken the panel: the arrival timer
@@ -790,16 +754,117 @@
             window.clearTimeout(arrivalTimer);
             arrivalTimer = null;
           }
-          b.go();
+          c.go();
         });
-        gridEl.appendChild(btn);
+        choicesEl.appendChild(btn);
       }
     }
-    function backBtn() {
-      return bubbleBtn("Back", "←", () => showHome(beatLine("next")));
+    /* The talk, standing in the conversation (Aaron's menu
+     * rule, kept): the seat's own surface — log, asking,
+     * keeper mind, every fence — is hosted into this panel;
+     * only where it stands has changed. It mounts once, the
+     * first time the conversation opens, and stays mounted
+     * behind the record swap. If the seat has not woken here
+     * yet, the panel says so plainly rather than faking a
+     * talk surface. */
+    function ensureTalk() {
+      if (talkMounted) return;
+      talkMounted = true;
+      const seat = window.SparkAgentSeat;
+      if (seat && typeof seat.openTalkIn === "function" && seat.openTalkIn(talkEl)) return;
+      const p = document.createElement("p");
+      p.className = "spark-panel-row";
+      p.textContent = "My talk seat is still waking on this page. Give it a breath, then tap me again.";
+      talkEl.appendChild(p);
     }
-    function setRows(rows) {
-      renderRows(rows, null);
+    /* The conversation's standing choices, each with its
+     * purpose in one line. The day's own door stands first
+     * when one stands; the quiet promise — the keeper's own
+     * standing word about their sounds, releasable only
+     * here — stands last, in the shape its state is in. */
+    function convoChoices() {
+      const out = [];
+      if (standingDoor) {
+        out.push(choiceBtn(standingDoor.label, "The one thing I would show you today.", standingDoor.go, "spark-panel-choice-door"));
+      }
+      out.push(choiceBtn("Show me around", "A short walk of this page, led by me.", () => {
+        const intro = window.SparkIntro;
+        if (!intro) {
+          panelSay("My walks are still waking on this page. Give it a breath, then ask me again.");
+          return;
+        }
+        closeBubble();
+        if (pageKey() === "index.html") intro.start();
+        else intro.startPageTour();
+      }));
+      out.push(choiceBtn("Ask about my world", "Your day, your cards, the days you've sealed. Or name a place here, and I'll take you to it.", () => {
+        const intro = window.SparkIntro;
+        if (!intro || typeof intro.ask !== "function") {
+          panelSay("That part of me is still waking on this page. Give it a breath, then ask me again.");
+          return;
+        }
+        closeBubble();
+        intro.ask();
+      }));
+      out.push(choiceBtn("About me", "Who I am, and how we stand.", () => showRecord(true)));
+      out.push(choiceBtn("Hear my voice", "One line, spoken aloud, in the voice my seed grew.", () => {
+        const growth = Core.livingVoiceGrowthFor
+          ? Core.livingVoiceGrowthFor({ record: getRecord(), companion })
+          : null;
+        panelSay(growth ? `This is my voice — ${growth.name.toLowerCase()}.` : "This is my voice.", { context: "hold" });
+      }, "spark-panel-choice-voice"));
+      if (Core.wrapFor(getRecord()) === 1) {
+        out.push(choiceBtn("Lift my wrap off", "The flame wrap is an outer layer; under it I stand as I was born.", () => doWrapToggle(), "spark-panel-choice-wrap"));
+      } else {
+        out.push(choiceBtn("Wrap me again", "The same flame, drawn from the same seed, worn again.", () => doWrapToggle(), "spark-panel-choice-wrap"));
+      }
+      if (livingLegacyQuiet()) {
+        out.push(choiceBtn("Release the quiet promise", "You switched my sounds off once; this lets them sound again.", () => {
+          try {
+            localStorage.removeItem(SOUND_KEY);
+            localStorage.removeItem(VOICE_KEY);
+          } catch { /* storage blocked: the promise simply stands */ }
+          showConvo("The promise is released. My voice can sound again.", { context: "hold" });
+        }, "spark-panel-choice-promise"));
+      } else {
+        out.push(choiceBtn("Keep a quiet promise", "My sounds rest until you release them here.", () => {
+          try {
+            localStorage.setItem(SOUND_KEY, "off");
+          } catch { /* storage blocked: nothing is kept */ }
+          showConvo("Kept. My sounds rest until you release the promise here.");
+        }, "spark-panel-choice-promise"));
+      }
+      return out;
+    }
+    /* The panel's three shapes, and only three: a greeting
+     * (their line alone — what an arrival or an announcement
+     * shows), the conversation (their line, the talk standing
+     * open, the choices), and the record (their facts, and
+     * the one way back). */
+    function showPanel(state, opts = {}) {
+      panelState = state;
+      if (opts.line != null) panelSay(opts.line, opts);
+      coordEl.style.display = opts.coord ? "" : "none";
+      renderRows(opts.rows, opts.buildRows);
+      if (state === "talk") {
+        talkEl.removeAttribute("hidden");
+        ensureTalk();
+        renderChoices(convoChoices());
+      } else if (state === "record") {
+        talkEl.setAttribute("hidden", "");
+        renderChoices([
+          choiceBtn("Back to our talk", "The conversation, where it stood.", () => showConvo(beatLine("next")))
+        ]);
+      } else {
+        talkEl.setAttribute("hidden", "");
+        renderChoices([]);
+      }
+    }
+    function showConvo(line, opts = {}) {
+      showPanel("talk", { line, coord: true, rows: opts.rows || [], context: opts.context });
+    }
+    function showGreeting(line, opts = {}) {
+      showPanel("greeting", { line, coord: true, context: opts.context });
     }
     /* ---- their voice box ----
      * Their voice is their own, grown from their seed. Device
@@ -1127,176 +1192,6 @@
       const day = Core.daypartLineFor({ companion, hour: new Date().getHours() });
       return moonify(day ? fillName(day) : beatLine("greet"));
     }
-    /* The day's one thing: the daily trail's next unwalked
-     * step, drawn only from the record, offered as one clear
-     * bubble at the front of the home grid — one thing that
-     * fits the day, not a list. When the trail is walked, or
-     * the day holds none, no bubble is offered. */
-    function oneThingBubble() {
-      const trail = Core.trailFor({ record: getRecord(), companion, today, page: pageKey() });
-      const step = trail.steps.find((s) => !s.done);
-      if (!step) return null;
-      const labels = {
-        telling: "Today's telling",
-        door: "A new door",
-        practice: "Seal a practice"
-      };
-      return bubbleBtn(
-        labels[step.id] || "One thing",
-        "✦",
-        () => {
-          window.location.href = doorHref(step.href);
-        },
-        "spark-panel-onething"
-      );
-    }
-    /* Talk, in place (Aaron's menu rule): the seat's own
-     * surface — log, asking, keeper mind, every fence — is
-     * hosted into this panel; only where it stands changes.
-     * If the seat has not woken here yet, the menu says so
-     * plainly rather than faking a talk surface. */
-    function doTalk() {
-      setPanel("talk", {
-        line: "Talk with me here — about today, about this page, or anything deeper the door can reach.",
-        bubbles: [backBtn()],
-        buildRows: (rowsEl) => {
-          const mount = document.createElement("div");
-          mount.className = "spark-panel-talk";
-          rowsEl.appendChild(mount);
-          const seat = window.SparkAgentSeat;
-          if (seat && typeof seat.openTalkIn === "function" && seat.openTalkIn(mount)) return;
-          const p = document.createElement("p");
-          p.className = "spark-panel-row";
-          p.textContent = "My talk seat is still waking on this page — give it a breath, then tap Talk again.";
-          mount.appendChild(p);
-        }
-      });
-    }
-    function showHome(line, opts = {}) {
-      const bubbles = [];
-      const oneThing = oneThingBubble();
-      if (oneThing) bubbles.push(oneThing);
-      bubbles.push(
-        bubbleBtn("Talk", "?", doTalk, "spark-panel-talk-btn"),
-        bubbleBtn("Play", "▶", doPlay),
-        bubbleBtn("Care", "✚", showCare),
-        bubbleBtn("Tricks", "✦", doTricks),
-        bubbleBtn("Game", "♪", doEcho),
-        bubbleBtn("Today", "☉", doToday),
-        bubbleBtn("Guide", "➤", () => doAround(), "spark-guide-around"),
-        bubbleBtn("Look next", "◎", doLookNext),
-        bubbleBtn("More", "+", showMore)
-      );
-      setPanel("home", { line, coord: true, rows: opts.rows || [], bubbles, context: opts.context });
-    }
-    function showMore(line) {
-      setPanel("more", {
-        line: line != null ? line : beatLine("next"),
-        bubbles: [
-          bubbleBtn("Trail", "∴", doTrail),
-          bubbleBtn("Resume", "↩", doResume),
-          bubbleBtn("Record", "≡", () => doRecord()),
-          bubbleBtn("Share", "↗", doShare),
-          bubbleBtn(Core.wrapFor(getRecord()) === 1 ? "Flame off" : "Flame on", "✧", doWrapToggle),
-          bubbleBtn("Voice", "◉", doVoiceRoom, "spark-presence-voice"),
-          bubbleBtn("Walk", "→", doBye),
-          backBtn()
-        ]
-      });
-    }
-    /* Their voice, as a room rather than a switch: what their
-     * voice is (their seed's family and signature motif), how
-     * far it has grown (computed from the record, with the
-     * basis stated), and how present it is right now. "Hear my
-     * voice" sings the motif their growth has reached; "Today's
-     * remark" says the day as the record holds it. Nothing here
-     * turns them off — presence is a state they are in, and the
-     * room says which one, honestly. */
-    function doVoiceRoom(line, context) {
-      const identity = Core.livingVoiceIdentityFor ? Core.livingVoiceIdentityFor(companion) : null;
-      const growth = Core.livingVoiceGrowthFor
-        ? Core.livingVoiceGrowthFor({ record: getRecord(), companion })
-        : null;
-      const plan = livingPlan("line", "");
-      const presence = plan ? plan.presence : null;
-      const rows = [];
-      if (identity && growth) {
-        rows.push({
-          text: `${identity.familyName} voice · signature motif of ${identity.signatureSteps.length} notes, grown from my seed.`
-        });
-        rows.push({
-          text: `${growth.name}: I can sing ${growth.maxNotes} note${growth.maxNotes === 1 ? "" : "s"} of it — ${growth.basis.join(" · ")}.`
-        });
-      }
-      if (presence) rows.push({ text: `Presence: ${presence.name}. ${presence.line}` });
-      /* The kept quiet promise gains its release (Nov 20, 2026):
-       * a keeper who switched the earlier build's sounds off can
-       * release that promise here, in one plain action — and keep
-       * it again the same way. Keeper-controlled, reversible,
-       * never automatic: nothing in the living voice ever lifts
-       * it by itself. */
-      const quietKept = livingLegacyQuiet();
-      if (quietKept) {
-        rows.push({
-          text: "A quiet promise from the earlier build is being kept: you switched my sounds off once, so my living voice rests. It stays kept until you release it — here, and only here."
-        });
-      }
-      const promiseBtn = quietKept
-        ? bubbleBtn("Release the quiet promise", "♫", () => {
-            try {
-              localStorage.removeItem(SOUND_KEY);
-              localStorage.removeItem(VOICE_KEY);
-            } catch { /* storage blocked: the promise simply stands */ }
-            doVoiceRoom("The promise is released. My voice can sound again.", "hold");
-          }, "spark-voice-release")
-        : bubbleBtn("Keep a quiet promise", "◍", () => {
-            try {
-              localStorage.setItem(SOUND_KEY, "off");
-            } catch { /* storage blocked: nothing is kept */ }
-            doVoiceRoom("Kept. My sounds rest until you release the promise here.", "line");
-          }, "spark-voice-keep");
-      setPanel("voice", {
-        line: line != null ? line : "My voice grows as we do.",
-        context: context || "line",
-        rows,
-        bubbles: [
-          bubbleBtn("Hear my voice", "♪", () => {
-            doVoiceRoom(
-              growth ? `This is my voice — ${growth.name.toLowerCase()}.` : "This is my voice.",
-              "hold"
-            );
-          }, "spark-voice-hear"),
-          bubbleBtn("Today's remark", "☉", doDayRemark, "spark-voice-day"),
-          promiseBtn,
-          backBtn()
-        ]
-      });
-    }
-    function doDayRemark() {
-      const remark = Core.livingDayRemarkFor
-        ? Core.livingDayRemarkFor({ record: getRecord(), companion, today, hour: new Date().getHours() })
-        : null;
-      doVoiceRoom(remark && remark.line ? remark.line : "Today, in Living Time.", "day");
-    }
-    function showCare(announce = true) {
-      if (announce) answerInBody();
-      const care = Core.careStateFor({
-        record: getRecord(),
-        companion,
-        todayPatternDay: today ? today.dayOfPatternYear : null
-      });
-      setPanel("care", {
-        line: beatLine("care"),
-        rows: care.lines.map((t) => ({ text: t })),
-        bubbles: [
-          bubbleBtn("Kindle", "✺", doKindle, "spark-care-kindle"),
-          bubbleBtn("Play", "▶", doPlay, "spark-care-play"),
-          bubbleBtn("Rest", "☾", doRest, "spark-care-rest"),
-          backBtn()
-        ]
-      });
-    }
-
     /* ---- v6: tricks, learned from real play ----
      * A trick is performed in the body first — a class on the
      * drawing, a move in the 3D body — and named in the panel:
@@ -1332,16 +1227,6 @@
         else if (trick.id === "root") ctrl.crouch();
         else if (trick.id === "vanish") ctrl.lookAt(0.9, 0);
       }
-    }
-    function performTrick(trick) {
-      answerInBody(false);
-      panelSay(`${trick.name}!`);
-      trickBody(trick);
-      const sounds = Core.soundsFor(companion);
-      if (sounds && !soundOff()) playNotes(trick.id === "spin" ? sounds.adopt : sounds.growth, 0.1, companion);
-      window.setTimeout(() => {
-        if (panelState === "tricks") panelSay(beatLine("trick"));
-      }, 850);
     }
     /* Their face, drawn again wearing what has just arrived:
      * the 3D body is remounted on the new reveal state, the
@@ -1410,10 +1295,11 @@
       });
     }
     /* One line, spoken from a folded panel: the panel opens
-     * at home with just that line, and folds again on its
-     * own — the arrival pattern, reused for the moments worth
-     * announcing (a trick learned, a seal kept). A keeper's
-     * tap takes the panel over, as always. */
+     * with just that line — the greeting shape, no talk, no
+     * choices — and folds again on its own: the arrival
+     * pattern, reused for the moments worth announcing (a
+     * trick learned, a seal kept). A keeper's tap takes the
+     * panel over, as always. */
     function announceLine(text, context) {
       if (!bubble.hasAttribute("hidden")) {
         panelSay(text, { context: context || "line" });
@@ -1423,491 +1309,66 @@
       bubble.removeAttribute("hidden");
       button.setAttribute("aria-expanded", "true");
       placePanel();
-      showHome(text, { context: context || "line" });
+      showGreeting(text, { context: context || "line" });
       if (arrivalTimer) window.clearTimeout(arrivalTimer);
       arrivalTimer = window.setTimeout(closeBubble, 8000);
     }
-    function doTricks(announce = true) {
-      if (announce) answerInBody();
-      endEcho();
-      const tricks = Core.tricksFor({ record: getRecord(), companion });
-      const known = tricks.filter((t) => t.learned);
-      const learning = tricks.filter((t) => !t.learned);
-      const rows = learning.map((t) => ({ text: `${t.name}: ${t.count} of ${t.need} · ${t.teacher}` }));
-      if (!known.length) rows.push({ text: "Play teaches me tricks." });
-      setPanel("tricks", {
-        line: beatLine("tricks"),
-        rows,
-        bubbles: [
-          ...known.map((t) => bubbleBtn(t.name, "✦", () => performTrick(t), "spark-trick-chip")),
-          backBtn()
-        ]
-      });
-    }
-
-    /* ---- v6: the echo game ----
-     * They pulse a pattern — their seed's notes, in their own four
-     * colours — and the keeper taps it back on the pads, which
-     * live in the panel while the game state stands. Rounds
-     * grow one note at a time; the best round is kept on this
-     * device and stands in their record. A note astray ends the
-     * round kindly: the best stands, the pattern offers to
-     * sing again, and nothing anywhere is taken away. */
-    const echoBox = host.querySelector(".spark-echo");
-    const echoPadsBox = host.querySelector(".spark-echo-pads");
-    let echo = null;
-    function playTone(freq) {
-      if (soundOff()) return;
-      playNotes([freq], 0, companion);
-    }
-    function buildEchoPads(pads) {
-      echoPadsBox.innerHTML = "";
-      pads.forEach((pad, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "spark-echo-pad";
-        b.style.setProperty("--echo-pad", pad.color);
-        b.setAttribute("aria-label", `Echo colour ${i + 1}`);
-        b.addEventListener("click", () => echoTap(i));
-        echoPadsBox.appendChild(b);
-      });
-    }
-    function lightPad(i, ms = 420) {
-      const el = echoPadsBox.children[i];
-      if (!el) return;
-      el.classList.add("is-lit");
-      window.setTimeout(() => el.classList.remove("is-lit"), ms);
-    }
-    function doEcho() {
-      answerInBody();
-      const first = Core.echoFor({ companion, round: 1 });
-      /* Stage 1: the first round is call-and-response in their
-       * own living voice — their signature motif, at the reach
-       * their record has grown, on pads tuned to their tonic.
-       * Later rounds keep the echo game's own pattern. When
-       * the living layer is unavailable, the game stands as it
-       * always has. */
-      let call = null;
-      if (Core.livingCallFor) {
-        try {
-          call = Core.livingCallFor({
-            companion,
-            record: getRecord(),
-            hour: new Date().getHours(),
-            still: livingStill(),
-            hidden: document.hidden,
-            legacyQuiet: livingLegacyQuiet()
-          });
-        } catch {
-          call = null;
-        }
-      }
-      const pads = call && call.pads && call.pads.length ? call.pads : first.pads;
-      buildEchoPads(pads);
-      echo = {
-        round: 1,
-        steps: [],
-        at: 0,
-        phase: "ready",
-        pads,
-        callSteps: call && call.steps && call.steps.length ? call.steps : null
-      };
-      setPanel("game", {
-        line: beatLine("echoStart"),
-        rows: [
-          {
-            text: echo.callSteps
-              ? "Call-and-response: I sing my own motif. Tap it back on the colours."
-              : "Tap Begin. I pulse; you tap it back."
-          }
-        ],
-        bubbles: [
-          bubbleBtn("Begin", "▶", beginEchoRound, "spark-echo-begin"),
-          bubbleBtn("Back", "←", () => {
-            endEcho();
-            showHome(beatLine("next"));
-          })
-        ]
-      });
-      echoBox.removeAttribute("hidden");
-    }
-    function beginEchoRound() {
-      if (!echo || echo.phase === "showing") return;
-      const data = Core.echoFor({ companion, round: echo.round });
-      echo.steps = echo.round === 1 && echo.callSteps ? echo.callSteps : data.steps;
-      echo.at = 0;
-      echo.phase = "showing";
-      panelSay(`Round ${echo.round}. Watch.`);
-      setRows([]);
-      echo.steps.forEach((padIx, i) => {
-        window.setTimeout(() => {
-          if (!echo) return;
-          lightPad(padIx);
-          playTone(echo.pads[padIx].note);
-        }, 450 + i * 640);
-      });
-      window.setTimeout(() => {
-        if (!echo || echo.phase !== "showing") return;
-        echo.phase = "answer";
-        panelSay("Your turn.");
-      }, 450 + echo.steps.length * 640 + 250);
-    }
-    function echoTap(i) {
-      if (!echo || echo.phase !== "answer") return;
-      lightPad(i, 300);
-      playTone(echo.pads[i].note);
-      if (i !== echo.steps[echo.at]) {
-        echoMiss();
-        return;
-      }
-      echo.at += 1;
-      if (echo.at >= echo.steps.length) echoWin();
-    }
-    function echoWin() {
-      const round = echo.round;
-      echo.phase = "done";
-      recent.wonAt = Date.now();
-      setRecord(Core.recordPlay(getRecord(), { action: "echo", round }).record);
-      refreshMood();
-      const best = Core.playOf(getRecord()).echoBest;
-      setPanel("game", {
-        line: beatLine("echoWin"),
-        rows: [{ text: `Round ${round} echoed whole. Best: round ${best}.` }],
-        bubbles: [
-          bubbleBtn("Next round", "▶", () => {
-            echo.round = round + 1;
-            beginEchoRound();
-          }),
-          bubbleBtn("Done", "✓", () => {
-            endEcho();
-            showHome(beatLine("next"));
-          })
-        ]
-      });
-    }
-    function echoMiss() {
-      echo.phase = "done";
-      const best = Core.playOf(getRecord()).echoBest;
-      setPanel("game", {
-        line: beatLine("echoMiss"),
-        rows: best > 0 ? [{ text: `Your best stands at round ${best}.` }] : [],
-        bubbles: [
-          bubbleBtn("Try again", "▶", () => beginEchoRound()),
-          bubbleBtn("Done", "✓", () => {
-            endEcho();
-            showHome(beatLine("next"));
-          })
-        ]
-      });
-    }
-    function endEcho() {
-      echo = null;
-      if (echoBox) echoBox.setAttribute("hidden", "");
-    }
-    /* The Guide state: their line is the record's own standing
-     * suggestion for this page; the bubbles are this page's
-     * own doors, the same doors the guide has always offered,
-     * with the record's suggested door first among them. */
-    function doAround(lineOverride) {
-      answerInBody();
-      const doors = Core.doorsFor({ links: pageLinks(), page: pageKey() });
-      const bubbles = [];
-      if (guide.href) {
-        const known = doors.find((d) => d.href.split("/").pop() === guide.href);
-        const place = (Core.PAGE_GUIDE[guide.href] || {}).place;
-        bubbles.push(
-          bubbleBtn(
-            known ? known.label : place || "Go",
-            "➜",
-            () => {
-              window.location.href = doorHref(guide.href);
-            },
-            "spark-guide-door"
-          )
-        );
-      }
-      for (const door of doors) {
-        if (guide.href && door.href.split("/").pop() === guide.href) continue;
-        bubbles.push(
-          bubbleBtn(
-            door.label,
-            "➜",
-            () => {
-              window.location.href = door.href;
-            },
-            "spark-guide-door"
-          )
-        );
-      }
-      bubbles.push(bubbleBtn("Explain", "?", doExplain, "spark-guide-explain"));
-      bubbles.push(backBtn());
-      setPanel("guide", {
-        line: lineOverride != null ? lineOverride : guide.text,
-        bubbles,
-        gridCls: "spark-guide-doors"
-      });
-    }
-    /* Look next: their suggestions, drawn only from real site
-     * material, in order of trust - this page's own doors first
-     * (the Guide's own source), then the library's relations
-     * from the extract shipped in the Spark's bundle (tier 2,
-     * Q-05: built ahead of time from the record, read here
-     * without any fetch - the no-network fence stands), labeled
-     * "from the record", then the keeper's own left-off place
-     * from their on-device record, labeled theirs. This page's
-     * doors take up to two of the three places, so the record's
-     * relations are genuinely met. Never more than three, never
-     * invented: a page that offers nothing real gets one honest
-     * line instead. */
-    function doLookNext() {
-      answerInBody();
-      const doors = Core.doorsFor({ links: pageLinks(), page: pageKey() });
-      const picks = [];
-      const used = new Set();
-      for (const door of doors) {
-        if (picks.length >= 2) break;
-        picks.push({ label: door.label, href: door.href, yours: false });
-        used.add(door.href.split("/").pop());
-      }
-      if (picks.length < 3) {
-        const relations = Core.relationsFor({
-          page: pageKey(),
-          relations:
-            (typeof globalThis !== "undefined" ? globalThis.CodexSparkRelations : null)
-              ?.relations,
-          exclude: [...used]
+    /* The flame wrap, by the keeper's hand: lift it off, and
+     * the Spark stands exactly as it was born — the wrap is an
+     * outer layer, and removing it changes nothing underneath.
+     * Wrap it on again, and the same flame returns, drawn from
+     * the same seed. The choice is kept in the record, and every
+     * drawing of the Spark on the page honours it at once. It
+     * stands in the conversation now (the makeover, Dec 12,
+     * 2026), where the More grid's box used to carry it. */
+    function doWrapToggle() {
+      const next = Core.wrapFor(getRecord()) === 1 ? 0 : 1;
+      setRecord(Core.withWrap(getRecord(), next));
+      const walkerArt = host.querySelector(".spark-presence-art");
+      if (walkerArt) {
+        walkerArt.innerHTML = Core.renderSVG(companion, {
+          stage: stage.index,
+          revealed: revealedNow(),
+          wrap: next,
+          birth: birthFor(companion)
         });
-        for (const rel of relations) {
-          if (picks.length >= 3) break;
-          picks.push({ label: rel.label, href: siteRoot() + rel.href, yours: false, record: true });
-          used.add(rel.href.split("/").pop());
-        }
       }
-      if (picks.length < 3) {
-        const resume = Core.resumeFor({ record: getRecord() });
-        if (resume.href && resume.href !== pageKey() && !used.has(resume.href)) {
-          const place = (Core.PAGE_GUIDE[resume.href] || {}).place;
-          picks.push({ label: place || "Your last place", href: doorHref(resume.href), yours: true });
-          used.add(resume.href);
-        }
-      }
-      if (picks.length < 3 && guide.href && guide.href !== pageKey() && !used.has(guide.href)) {
-        const place = (Core.PAGE_GUIDE[guide.href] || {}).place;
-        picks.push({ label: place || "A door for you", href: doorHref(guide.href), yours: true });
-      }
-      const another = bubbleBtn("Another time", "←", () => showHome(beatLine("next")));
-      if (!picks.length) {
-        setPanel("looknext", { line: "Nothing nearby. Here is good.", bubbles: [another] });
-        return;
-      }
-      setPanel("looknext", {
-        line: beatLine("nearby"),
-        bubbles: [
-          ...picks.map((p) =>
-            bubbleBtn(
-              p.label,
-              "➜",
-              () => {
-                window.location.href = p.href;
-              },
-              "spark-looknext-door",
-              p.record ? "from the record" : p.yours ? "yours" : null
-            )
-          ),
-          another
-        ]
-      });
+      redrawArt();
+      showConvo(
+        next === 1
+          ? `The flame is wrapped on again — the same flame, from the same seed.`
+          : `The flame is lifted off. ${displayName} stands as ${displayName} was born.`
+      );
     }
-    /* "Tell me more": the page's own words beyond the
-     * explanation, gathered in the page's own order — first the
-     * unheard remainder of the explainer (or opening) itself,
-     * then the main content's paragraphs that follow it. The
-     * core cuts them into chunks that partition that text:
-     * nothing is padded, nothing is repeated, and nothing comes
-     * from anywhere but this page. Each chunk replaces their
-     * line in the same bubble — the words never grow a
-     * thread. */
-    let explainRest = [];
-    function pageFollowingText(src) {
-      const main = document.querySelector("main") || document.body;
-      const headText = (src.explainerText || src.introText || "").replace(/\s+/g, " ").trim();
-      const paras = Array.from(main.querySelectorAll("p"))
-        .filter((p) => !p.closest(".spark-presence"))
-        .map((p) => (p.textContent || "").replace(/\s+/g, " ").trim())
-        .filter((t) => t.length >= 40);
-      let startAt = 0;
-      const headIx = paras.findIndex((t) => headText && headText.includes(t));
-      if (headIx >= 0) startAt = headIx + 1;
-      return paras
-        .slice(startAt)
-        .filter((t) => t !== headText && !headText.includes(t))
-        .join(" ");
-    }
-    function doExplain() {
-      answerInBody();
-      const src = pageExplainSource();
-      const ex = Core.explainFor(src);
-      if (!ex.text) {
-        doAround("Start at the top. I walk it with you.");
-        return;
-      }
-      explainRest = [
-        ...Core.explainChunksFor(src).chunks.slice(1),
-        ...Core.moreChunksFor(pageFollowingText(src))
-      ];
-      setPanel("explain", {
-        line: ex.text,
-        rows: [
-          {
-            text:
-              ex.source === "explainer"
-                ? "In this page's own words."
-                : "In this page's own opening words."
-          }
-        ],
-        bubbles: explainBubbles()
-      });
-    }
-    function explainBubbles() {
-      const bubbles = [];
-      if (explainRest.length)
-        bubbles.push(bubbleBtn("More", "+", doExplainMore, "spark-guide-more"));
-      bubbles.push(bubbleBtn("Done", "✓", () => showHome(beatLine("next"))));
-      bubbles.push(bubbleBtn("Guide", "←", () => doAround()));
-      return bubbles;
-    }
-    function doExplainMore() {
-      answerInBody();
-      const next = explainRest.shift();
-      if (!next) {
-        showHome("That is the whole page.");
-        return;
-      }
-      setPanel("explain", {
-        line: next,
-        rows: [{ text: "Still this page's own words." }],
-        bubbles: explainBubbles()
-      });
-    }
-    function doResume() {
-      answerInBody();
-      const resume = Core.resumeFor({ record: getRecord() });
-      const bubbles = [];
-      if (resume.href)
-        bubbles.push(
-          bubbleBtn("Go back", "↩", () => {
-            window.location.href = doorHref(resume.href);
-          })
-        );
-      bubbles.push(backBtn());
-      setPanel("resume", {
-        line: beatLine("resume"),
-        rows: [{ text: resume.text }],
-        bubbles
-      });
-    }
-    /* The day's telling, where this page itself carries it:
-     * the 13 Moons page stands its telling in blocks, filled
-     * there from the canonical calendar. The presence only
-     * reads the blocks as they stand — it composes nothing. */
-    function pageTellingSource() {
-      const grab = (selector) => {
-        const el = document.querySelector(selector);
-        return el ? el.textContent : "";
-      };
-      return {
-        headline: grab("#dayTellingHeadline"),
-        position: grab("#dayTellingPosition"),
-        arc: grab("#dayTellingArc"),
-        reading: grab("#dayTellingReading")
-      };
-    }
-    function doToday() {
-      answerInBody();
-      const telling = Core.tellingFor(pageTellingSource());
-      if (telling.has) {
-        setPanel("today", {
-          line: beatLine("telling"),
-          coord: true,
-          rows: telling.lines.map((t) => ({ text: t })),
-          bubbles: [backBtn()]
-        });
-        return;
-      }
-      setPanel("today", {
-        line: beatLine("today"),
-        coord: true,
-        bubbles: [
-          bubbleBtn("Telling", "☉", () => {
-            window.location.href = doorHref("moons.html");
-          }),
-          backBtn()
-        ]
-      });
-    }
-    function doTrail() {
-      answerInBody();
-      const trail = Core.trailFor({ record: getRecord(), companion, today, page: pageKey() });
-      if (!trail.steps.length) {
-        showHome("The trail is quiet today.");
-        return;
-      }
-      setPanel("trail", {
-        line: trail.complete ? "Trail walked. Well done." : beatLine("trail"),
-        buildRows: (el) => {
-          const list = document.createElement("ul");
-          list.className = "spark-trail-steps";
-          for (const step of trail.steps) {
-            const li = document.createElement("li");
-            li.className = step.done ? "is-done" : "";
-            const mark = document.createElement("span");
-            mark.className = "spark-trail-mark";
-            mark.textContent = step.done ? "●" : "○";
-            li.appendChild(mark);
-            li.appendChild(document.createTextNode(" "));
-            const a = document.createElement("a");
-            a.href = doorHref(step.href);
-            a.textContent = step.label;
-            li.appendChild(a);
-            list.appendChild(li);
-          }
-          el.appendChild(list);
-        },
-        bubbles: [backBtn()]
-      });
-    }
-    function doRecord(announce = true) {
+    /* The record state: their facts, drawn whole, and the
+     * one way back to the conversation. */
+    function showRecord(announce = true) {
       if (announce) answerInBody();
-      setPanel("record", {
+      showPanel("record", {
         line: beatLine("record"),
-        buildRows: (el) => buildRecordRows(el, getRecord(), companion, today),
-        bubbles: [bubbleBtn("Share", "↗", doShare), backBtn()]
+        buildRows: (el) => buildRecordRows(el, getRecord(), companion, today)
       });
-    }
-    function doBye() {
-      answerInBody();
-      endEcho();
-      panelSay(beatLine("bye"));
-      gridEl.innerHTML = "";
-      window.setTimeout(closeBubble, 1200);
     }
     let convoStarted = false;
     function startConvo() {
       convoStarted = true;
-      /* Once a day at most, their one gentle question, drawn
-       * from what the record truly holds, stands in the panel
-       * as their line with answer bubbles — and a way past it
-       * that costs nothing. Any other day, the home panel
-       * opens with the hour's greeting, flavored by the moon
-       * they are under. A growth, when one is new, takes the
-       * line first. */
       /* A summoned journey's arrival word stands first:
        * one line, once, then the ordinary day resumes. */
       if (journeyLine && !journeyShown) {
         journeyShown = true;
-        showHome(journeyLine);
+        showConvo(journeyLine);
         return;
       }
+      /* The day's own door, computed once as the conversation
+       * opens: their one gentle question (once a day at most,
+       * drawn from what the record truly holds) — its line
+       * stands as the conversation's line, and its door
+       * stands first among the choices. When no question
+       * stands, the trail's next unwalked step takes the
+       * door's place, drawn only from the record. Any other
+       * day, the conversation opens with the hour's greeting,
+       * flavored by the moon they are under. A growth, when
+       * one is new, takes the line first. */
       const todayDay = today ? today.dayOfPatternYear : null;
       const askedDay = Core.playOf(getRecord()).askedDay;
       const question =
@@ -1921,33 +1382,35 @@
           growthShown = true;
           rows.push({ text: growthLine });
         }
-        setPanel("question", {
-          line: question.text,
-          coord: true,
-          rows,
-          bubbles: [
-            bubbleBtn(
-              question.label,
-              "➜",
-              () => {
-                window.location.href = doorHref(question.href);
-              },
-              "spark-panel-ask"
-            ),
-            bubbleBtn("Another time", "←", () => showHome(beatLine("ask")))
-          ]
-        });
+        standingDoor = {
+          label: question.label,
+          go: () => {
+            window.location.href = doorHref(question.href);
+          }
+        };
+        showConvo(question.text, { rows });
         return;
       }
+      const trail = Core.trailFor({ record: getRecord(), companion, today });
+      const step = trail.steps.find((s) => !s.done);
+      standingDoor =
+        step && !trail.complete
+          ? {
+              label: trail.labels[step.id],
+              go: () => {
+                window.location.href = doorHref(step.href);
+              }
+            }
+          : null;
       if (growthLine && !growthShown) {
         growthShown = true;
-        showHome(growthLine);
+        showConvo(growthLine);
         return;
       }
-      showHome(greetingLine());
+      showConvo(greetingLine());
     }
     function welcomeBack() {
-      showHome(moonify(beatLine("welcome")));
+      showConvo(moonify(beatLine("welcome")));
     }
     /* The panel stands where they stand: placed beside them
      * at open time, in the walker's own coordinates, clamped
@@ -1979,105 +1442,6 @@
       else welcomeBack();
     }
 
-    /* Share my Spark: a portrait card drawn here, on this
-     * device, from the same record the panel shows — its
-     * portrait, both names, its kind and stage, the day it was
-     * born from, and today. The keeper downloads the picture
-     * and posts it wherever they choose; nothing is uploaded,
-     * nothing is posted for them. */
-    /* The flame wrap, by the keeper's hand: lift it off, and
-     * the Spark stands exactly as it was born — the wrap is an
-     * outer layer, and removing it changes nothing underneath.
-     * Wrap it on again, and the same flame returns, drawn from
-     * the same seed. The choice is kept in the record, and every
-     * drawing of the Spark on the page honours it at once. */
-    function doWrapToggle() {
-      const next = Core.wrapFor(getRecord()) === 1 ? 0 : 1;
-      setRecord(Core.withWrap(getRecord(), next));
-      const walkerArt = host.querySelector(".spark-presence-art");
-      if (walkerArt) {
-        walkerArt.innerHTML = Core.renderSVG(companion, {
-          stage: stage.index,
-          revealed: revealedNow(),
-          wrap: next,
-          birth: birthFor(companion)
-        });
-      }
-      redrawArt();
-      showMore(
-        next === 1
-          ? `The flame is wrapped on again — the same flame, from the same seed.`
-          : `The flame is lifted off. ${displayName} stands as ${displayName} was born.`
-      );
-    }
-    function doShare() {
-      answerInBody();
-      const card = Core.shareCardFor({ record: getRecord(), companion, today });
-      const stage = Core.stageOf(getRecord(), companion);
-      const W = 1080;
-      const H = 1080;
-      const canvas = document.createElement("canvas");
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.fillStyle = "#0b0e18";
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "#d9a441";
-      ctx.lineWidth = 6;
-      ctx.strokeRect(28, 28, W - 56, H - 56);
-      ctx.strokeStyle = "rgba(45,212,191,0.5)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(44, 44, W - 88, H - 88);
-      const drawWords = () => {
-        ctx.textAlign = "center";
-        ctx.fillStyle = "#f3ead8";
-        ctx.font = "600 92px Georgia, 'Times New Roman', serif";
-        ctx.fillText(card.name, W / 2, 640);
-        ctx.font = "400 40px Georgia, 'Times New Roman', serif";
-        ctx.fillStyle = "#cfe8e2";
-        ctx.fillText(card.seedLine, W / 2, 700);
-        ctx.fillText(card.kindLine, W / 2, 758);
-        ctx.fillStyle = "#d9a441";
-        ctx.font = "600 44px Georgia, 'Times New Roman', serif";
-        ctx.fillText(card.stageLine, W / 2, 818);
-        if (card.rarityLine) {
-          ctx.font = "400 38px Georgia, 'Times New Roman', serif";
-          ctx.fillStyle = "#cfe8e2";
-          ctx.fillText(card.rarityLine, W / 2, 872);
-        }
-        ctx.font = "400 38px Georgia, 'Times New Roman', serif";
-        ctx.fillStyle = "#cfe8e2";
-        ctx.fillText(card.bornLine, W / 2, 924);
-        ctx.fillText(`${card.todayLine} · ${card.daysLine}`, W / 2, 972);
-        ctx.fillStyle = "#8fa3ad";
-        ctx.font = "400 34px Georgia, 'Times New Roman', serif";
-        ctx.fillText(card.brand, W / 2, 1022);
-        const a = document.createElement("a");
-        a.download = `codex-spark-${card.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.png`;
-        a.href = canvas.toDataURL("image/png");
-        a.click();
-      };
-      const svg = Core.renderSVG(companion, { stage: stage.index, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()), birth: birthFor(companion) }).replace(
-        "<svg ",
-        '<svg xmlns="http://www.w3.org/2000/svg" width="460" height="460" '
-      );
-      const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
-      const img = new Image();
-      img.onload = () => {
-        ctx.drawImage(img, (W - 460) / 2, 90, 460, 460);
-        URL.revokeObjectURL(url);
-        drawWords();
-      };
-      img.onerror = () => {
-        URL.revokeObjectURL(url);
-        drawWords();
-      };
-      img.src = url;
-      showHome(beatLine("share"));
-    }
-
-
     const button = host.querySelector(".spark-presence-button");
     const bubble = host.querySelector(".spark-presence-bubble");
     let roam = null;
@@ -2085,10 +1449,8 @@
     const closeBubble = () => {
       bubble.setAttribute("hidden", "");
       button.setAttribute("aria-expanded", "false");
-      /* Closing the talk stills their voice with it — and folds
-       * the echo board away with the talk it belongs to. */
+      /* Closing the talk stills their voice with it. */
       stopVoice();
-      endEcho();
       if (arrivalTimer) {
         window.clearTimeout(arrivalTimer);
         arrivalTimer = null;
@@ -2187,7 +1549,7 @@
         button.setAttribute("aria-expanded", "true");
         placePanel();
         if (!convoStarted) startConvo();
-        showHome(line, { context: "name" });
+        showConvo(line, { context: "name" });
       } else {
         panelSay(line, { context: "name" });
       }
@@ -2302,100 +1664,19 @@
     }
     button.addEventListener("pointerup", (event) => endPress(event, false));
     button.addEventListener("pointercancel", (event) => endPress(event, true));
-    /* Care, in three small acts. Kindle: a press warms it — a
-     * bloom of glow, a happy sound, the bond deepens once a day.
-     * Play: the bubble folds and the chase is on — it darts to a
-     * few places on the page and waits, catchable, at each one.
-     * Rest: it dims and curls and breathes quietly until a tap
-     * or a scroll wakes it. Every act is recorded on this device
-     * alone, and care only ever adds. */
-    /* Care, in three small acts. Kindle: a press warms it — a
-     * bloom of glow, a happy sound, the bond deepens once a
-     * day. Play: the panel folds and the chase is on — it
-     * darts to a few places on the page and waits, catchable,
-     * at each one. Rest: it dims and curls and breathes
-     * quietly until a tap or a scroll wakes it. Every act is
-     * recorded on this device alone, and care only ever
-     * adds. */
-    function doKindle() {
-      setRecord(
-        Core.applyCare(getRecord(), {
-          action: "kindle",
-          patternDay: today ? today.dayOfPatternYear : null
-        })
-      );
-      if (art) {
-        art.classList.remove("is-kindling");
-        void art.offsetWidth;
-        art.classList.add("is-kindling");
-        window.setTimeout(() => art.classList.remove("is-kindling"), 1200);
-      }
-      if (roam) roam.glow();
-      answerInBody();
-      showHome(beatLine("kindle"));
-    }
-    function doPlay() {
-      answerInBody();
-      if (!roam) {
-        /* Reduced motion: they stay in their corner by the
-         * device's own asking, so the chase rests — and they
-         * say so, rather than letting the tap fall dead. */
-        showHome(beatLine("play"), {
-          rows: [{ text: "Stillness is on. The chase rests; care and talk still work." }]
-        });
-        return;
-      }
-      panelSay(beatLine("play"));
-      closeBubble();
-      roam.startPlay((catches) => {
-        recent.playedAt = Date.now();
-        let next = Core.applyCare(getRecord(), {
-          action: "play",
-          patternDay: today ? today.dayOfPatternYear : null
-        });
-        next = Core.recordPlay(next, { action: "chase", catches }).record;
-        setRecord(next);
-        refreshMood();
-        bubble.removeAttribute("hidden");
-        button.setAttribute("aria-expanded", "true");
-        placePanel();
-        if (!convoStarted) startConvo();
-        if (panelState === "home") {
-          panelSay(beatLine("caught"));
-          setRows([
-            {
-              text: `That chase: ${catches} catch${catches === 1 ? "" : "es"} · best ${Core.playOf(getRecord()).bestChase}.`
-            }
-          ]);
-        }
-      });
-    }
-    function doRest() {
-      setRecord(
-        Core.applyCare(getRecord(), {
-          action: "rest",
-          patternDay: today ? today.dayOfPatternYear : null
-        })
-      );
-      answerInBody(false);
-      if (!roam) {
-        showHome(beatLine("rest"), {
-          rows: [{ text: "Already resting in my corner." }]
-        });
-        return;
-      }
-      closeBubble();
-      if (roam) roam.rest();
-    }
-    /* Stage 1 removed the two switches that used to live in
-     * the More state. There is no Sounds or Voice toggle to
-     * flip anymore: presence is a living state (see the Voice
-     * room), computed from the record, the hour, still mode,
-     * and whether they have been greeted. The stored keys are
-     * still read in exactly two honest places — the device
-     * chirps keep their long-standing sound gate, and a quiet
-     * choice stored by the earlier build is honoured by the
-     * living voice as a kept promise (livingLegacyQuiet). */
+    /* Care is no longer a row of boxes (the makeover, Dec 12,
+     * 2026): the care the panel's Kindle, Play, and Rest
+     * bubbles used to deal out is dealt by the hand itself —
+     * petting is counted where the hand does it, and the
+     * counts still accrue on this device alone. Presence is
+     * a living state, computed from the record, the hour,
+     * still mode, and whether they have been greeted. The
+     * stored keys are still read in exactly two honest
+     * places — the device chirps keep their long-standing
+     * sound gate, and a quiet choice stored by the earlier
+     * build is honoured by the living voice as a kept
+     * promise (livingLegacyQuiet), releasable in the
+     * conversation. */
     /* A tap on their own furniture — their button, their chips, their
      * links — is the gesture their voice answers. Capture phase,
      * so the arming lands before the tap's own click speaks. */
@@ -2867,23 +2148,6 @@
           out.push(r);
           if (out.length >= 600) return out;
         }
-      }
-      /* The Spark's own doors are ground the name must
-       * never cover either: a name standing across the
-       * Ask or Tour word swallows the keeper's tap and
-       * leaves them no way in (found on the Garden, where
-       * the resting stand's name lay exactly over the Ask
-       * launcher). A covered door is worse than shaded
-       * words — the pool carries shaded reading, but no
-       * pool makes a covered button tappable — so the
-       * doors are weighed fourfold, like ground off the
-       * screen, in nameCover. */
-      for (const el of document.querySelectorAll(".spark-ask-launcher, .spark-tour-launcher")) {
-        const r = el.getBoundingClientRect();
-        if (r.width < 4 || r.height < 4) continue;
-        if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
-        out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, control: true });
-        if (out.length >= 600) return out;
       }
       return out;
     }

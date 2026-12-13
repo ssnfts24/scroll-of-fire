@@ -17,8 +17,10 @@
  *   - every relation points at a real page and carries a name;
  *   - relationsFor chooses honestly (record order, no self, no
  *     repeats, capped);
- *   - the presence wires tier 2 in and labels it, and neither the
- *     extract nor the Spark's files reach for a network.
+ *   - tier 2's extract stands loaded with the Spark (its
+ *     panel consumer, Look next, went with the makeover's
+ *     boxes, Dec 12, 2026), and neither the extract nor the
+ *     Spark's files reach for a network.
  */
 
 const test = require("node:test");
@@ -101,22 +103,20 @@ test("relationsFor chooses in the record's order, honestly", () => {
   assert.deepEqual(Core.relationsFor({}), []);
 });
 
-test("the presence wires tier 2 between the doors and the keeper's thread, labeled", () => {
+test("tier 2's extract stands loaded; its panel consumer went with the boxes", () => {
+  /* The makeover (Aaron, Dec 12, 2026): Look next — the state
+   * that read the page's doors, then the record's relations,
+   * then the keeper's thread — is gone with the rest of the
+   * boxes. The relations extract itself still stands and
+   * still loads with the Spark (the stamp test below); the
+   * presence simply has no suggestion state to wire it into
+   * any more. */
   const presence = fs.readFileSync(path.join(JS, "spark-presence.js"), "utf8");
-  const lookNext = presence.slice(presence.indexOf("function doLookNext"));
-  const doorsAt = lookNext.indexOf("Core.doorsFor");
-  const relationsAt = lookNext.indexOf("Core.relationsFor");
-  const resumeAt = lookNext.indexOf("Core.resumeFor");
-  assert.ok(doorsAt !== -1 && relationsAt > doorsAt, "relations are read after the page's doors");
-  assert.ok(resumeAt > relationsAt, "relations are read before the keeper's left-off thread");
-  const doorsLoop = lookNext.slice(doorsAt, relationsAt);
-  assert.match(
-    doorsLoop,
-    /picks\.length >= 2/,
-    "the page's doors leave a place at the table for the record's relations"
-  );
-  assert.match(lookNext, /CodexSparkRelations/, "the extract is read from the bundle global");
-  assert.match(lookNext, /"from the record"/, "tier-2 suggestions are labeled as the record's");
+  assert.ok(!presence.includes("doLookNext"), "Look next went with the boxes");
+  assert.ok(!presence.includes("Core.relationsFor"), "the presence reads no relations into a panel now");
+  assert.ok(!presence.includes("Core.resumeFor"), "and no left-off thread is offered as a box");
+  const core = fs.readFileSync(path.join(JS, "spark-companion.js"), "utf8");
+  assert.match(core, /function relationsFor/, "the relations core itself still stands, whole");
 });
 
 test("the fence stands: neither the extract nor the Spark reaches for a network", () => {

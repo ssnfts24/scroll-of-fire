@@ -242,7 +242,10 @@ test("the ask layer assembles its snapshot from the real records — and writes 
   assert.match(intro, /keeperKeyForSeed/, "under the keeper's own key");
   assert.match(intro, /SparkLean\.createLean/, "the walks come from the lean's counted record");
   assert.match(intro, /function startAsk/, "the asking has its own door");
-  assert.match(intro, /spark-ask-launcher/, "the ✦ Ask button stands in every room the Spark walks");
+  /* The makeover (Aaron, Dec 12, 2026): the ✦ Ask button is
+   * gone from every room — the asking is reached from the
+   * Spark's conversation, through this same callable. */
+  assert.ok(!intro.includes("spark-ask-launcher"), "no Ask button stands in any room now");
   assert.match(intro, /ask: startAsk/, "the asking is callable");
   assert.ok(!/setItem\(Core\.STORAGE_KEY/.test(intro), "the asking never writes the Spark record");
 });

@@ -51,10 +51,17 @@ test("the mechanics: a tap on the Spark goes on, the count is spoken, the page s
 });
 
 test("what the Spark can do is plain, and only promised where it exists", () => {
-  assert.match(INTRO, /btn\.textContent = "✦ Tour"/);
-  assert.match(INTRO, /askBtn\.textContent = "✦ Ask"/);
-  assert.match(INTRO, /if \(!readRecord\(\)\) return;/,
-    "the doors stand only where a Spark stands to lead and to answer");
+  /* The makeover (Aaron, Dec 12, 2026): the ✦ Tour and ✦ Ask
+   * buttons are gone — what the Spark can do is stated as
+   * plain choices in its conversation, each with its purpose
+   * in one line, and only where the Spark itself stands. */
+  assert.ok(!INTRO.includes("✦ Tour"), "no Tour button is promised anywhere");
+  assert.ok(!INTRO.includes("✦ Ask"), "no Ask button is promised anywhere");
+  const presence = read("assets/js/spark-presence.js");
+  assert.ok(presence.includes('"Show me around"'), "the walk is a plain choice in the conversation");
+  assert.ok(presence.includes("A short walk of this page, led by me."), "with its purpose in one line");
+  assert.ok(presence.includes('"Ask about my world"'), "the asking is a plain choice in the conversation");
+  assert.ok(presence.includes("name a place here, and I'll take you to it."), "with its purpose in one line");
   assert.match(read("account.html"), /Walk me through it/,
     "and the account walk is offered on the account page itself");
 });

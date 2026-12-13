@@ -218,20 +218,26 @@ test("the living layer stands the doorstep clear of the rail and of the Spark's 
   assert.match(js, /chip\.style\.maxWidth/, "the invitation narrows to the seat's clear side");
 });
 
-test("the Tour and Ask dock rises clear of the first page's rail, by its own measure", () => {
+test("the Tour and Ask dock is gone — no rail lift is owed to it any more", () => {
+  /* The makeover (Aaron, Dec 12, 2026): the bottom-right
+   * dock and its rail lift are off the site whole; the
+   * doors stand in the Spark's conversation, which needs
+   * no lifting clear of anything. */
   const js = read("docs/assets/js/spark-intro.js");
-  assert.match(js, /function railLift\(\)/);
-  assert.match(js, /function liftLaunchers\(\)/);
-  /* the doors stand in one dock now (Aaron, Nov 28, 2026);
-   * the dock itself rises by the rail's measure */
-  assert.match(js, /spark-launcher-dock/);
-  assert.match(js, /dock\.style\.bottom = lift > 0/);
-  assert.match(js, /addEventListener\("resize", liftLaunchers\)/);
+  assert.ok(!js.includes("railLift"), "no rail lift remains");
+  assert.ok(!js.includes("liftLaunchers"), "no launcher lift remains");
+  assert.ok(!js.includes("spark-launcher-dock"), "no dock is built");
+  assert.ok(!js.includes("renderLauncher"), "no launcher renders");
 });
 
-test("while the Sphere's demonstration owns the stage, the Spark's buttons rest", () => {
+test("while the Sphere's demonstration owns the stage, nothing of the Spark's hovers over it", () => {
+  /* The makeover (Aaron, Dec 12, 2026): the rule that rested
+   * the Tour and Ask buttons during the demonstration went
+   * with the buttons — there is nothing left to rest. */
   const css = read("docs/assets/css/spark-intro.css");
-  assert.match(css, /body:has\(\.evo-opening\) \.spark-tour-launcher,\s*body:has\(\.evo-opening\) \.spark-ask-launcher \{\s*visibility: hidden;/);
+  assert.ok(!css.includes("spark-tour-launcher"), "no Tour button styles remain");
+  assert.ok(!css.includes("spark-ask-launcher"), "no Ask button styles remain");
+  assert.ok(!css.includes("spark-launcher-dock"), "no dock styles remain");
 });
 
 test("the asking cluster keeps its whole height inside the glass", () => {

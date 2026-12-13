@@ -62,14 +62,16 @@
  * the per-room offer above — is made on the keeper's first
  * visit to that room and marked offered the moment it is
  * shown; later visits the Spark is simply present, and the
- * Tour door in the launcher dock stays the standing way
- * back to the walk.
+ * walk stands one tap away — the Spark's own conversation,
+ * where "Show me around" is the standing way back to it
+ * (the launcher dock that once carried the Tour door is
+ * gone — the makeover, Dec 12, 2026).
  *
  * And Nov 30, 2026 — the Spark's manners: the per-room offer
  * itself now stands only where a greeting belongs, the
  * Sphere room and Companions. Everywhere else the Spark does
  * not rise to offer at all; the walk stays one tap away in
- * the launcher, the keeper's own act.
+ * its conversation, the keeper's own act.
  */
 (function () {
   if (typeof window === "undefined" || typeof document === "undefined") return;
@@ -1801,8 +1803,8 @@
      * introduction is offered only where a greeting belongs —
      * the Sphere room, and Companions, the Spark's home
      * ground. In every other room the Spark is simply present,
-     * and the Tour door in the launcher stays the standing way
-     * to the walk — one tap of the keeper's own. The room is
+     * and the walk stays the standing way in the Spark's
+     * conversation — one tap of the keeper's own. The room is
      * not marked offered: its introduction is unspent, not
      * spent, should the greeting pages ever widen. */
     if (page !== "living-time-sphere.html" && page !== "companions.html") return;
@@ -1909,7 +1911,9 @@
   /* ============ THE ASKING ============
    * The Spark, asked (Aaron, Nov 26, 2026, 19:42 PST:
    * "The spark needs to be way more intelligent"). The
-   * keeper taps ✦ Ask, and their own Spark comes up the
+   * keeper chooses "Ask about my world" in the Spark's
+   * conversation (the old Ask button is gone — the makeover,
+   * Dec 12, 2026), and their own Spark comes up the
    * same way it tours — loose on the page, words beside
    * itself in the pool — and can be asked about their own
    * world in plain words: tapped from the offered
@@ -3021,79 +3025,21 @@
     }, 60);
   }
 
-  /* ============ THE LAUNCHER DOCK ============
-   * The standing way back in: the Tour and Ask doors stand
-   * in one slim dock at the bottom-right corner of every
-   * room the Spark walks, for keepers only. On the first
-   * page Tour calls the quick tour; elsewhere it calls that
-   * room's guided tour.
-   *
-   * The dock (Aaron, Nov 28, 2026): the two doors used to
-   * float as separate translucent pills, and on his phone —
-   * at his font scale — they lay across the page's own
-   * words (his screenshot: the pills over Luor's facts, and
-   * a sound pill over a line at the bottom). Now they stand
-   * together on one opaque tray in the corner: nothing
-   * shows through it, and the body carries clearance at
-   * least the tray's height (the corner-clearance law, in
-   * the styles), so the page's last words can always scroll
-   * fully clear of it. */
-  /* The first page's path rail owns the bottom of the screen
-   * on small screens (pass 8 — Aaron's phone: the Tour button
-   * stood wholly underneath the rail, and the Ask button sat
-   * on the doorstep's own "Not now"). The dock rises by the
-   * rail's own measure, the way the presence lifts its
-   * furniture; where no rail stands, the stylesheet's measure
-   * stands untouched. */
-  function railLift() {
-    try {
-      const rail = document.querySelector(".le-rail");
-      if (!rail) return 0;
-      const rect = rail.getBoundingClientRect();
-      const atBottom = Math.abs(rect.bottom - window.innerHeight) <= 2;
-      return atBottom && rect.height > 0 ? Math.ceil(rect.height) + 8 : 0;
-    } catch { return 0; }
-  }
+  /* ============ THE DOORS' NEW HOME (the makeover, Dec 12, 2026) ============
+   * The launcher dock is gone: the Tour and Ask buttons that
+   * hovered at the bottom-right corner of every room are off
+   * the site, by Aaron's word — "get rid of the Tour and Ask
+   * buttons", and the Spark's boxes rebuilt whole under one
+   * law: everything purposeful. The doors themselves did not
+   * die: they stand now as plain choices inside the Spark's
+   * own conversation — tap the Spark, and "Show me around"
+   * calls the same walks this module has always led (the
+   * quick tour on the first page, the room's guided tour
+   * elsewhere), and "Ask about my world" opens the same
+   * asking, through the SparkIntro.ask road below. Nothing
+   * hovers; nothing pops up unasked; the Spark alone is the
+   * way in. */
 
-  function liftLaunchers() {
-    const lift = railLift();
-    const dock = document.querySelector(".spark-launcher-dock");
-    if (dock) dock.style.bottom = lift > 0 ? `${lift}px` : "";
-  }
-
-  function renderLauncher() {
-    if (document.querySelector(".spark-launcher-dock")) return;
-    if (!readRecord()) return;
-    const dock = document.createElement("div");
-    dock.className = "spark-launcher-dock";
-    dock.setAttribute("role", "group");
-    dock.setAttribute("aria-label", "Your Spark's doors");
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "spark-tour-launcher";
-    btn.textContent = "✦ Tour";
-    btn.setAttribute("aria-label", "A guided tour of this room, led by your Spark");
-    btn.addEventListener("click", () => {
-      dismissOffer();
-      if (pageKey() === "index.html") startQuickTour();
-      else startPageTour();
-    });
-    dock.appendChild(btn);
-    const askBtn = document.createElement("button");
-    askBtn.type = "button";
-    askBtn.className = "spark-ask-launcher";
-    askBtn.textContent = "✦ Ask";
-    askBtn.setAttribute("aria-label", "Ask your Spark about your own world");
-    askBtn.addEventListener("click", () => {
-      dismissOffer();
-      startAsk();
-    });
-    dock.appendChild(askBtn);
-    document.body.appendChild(dock);
-    document.body.classList.add("spark-launchers-on");
-    liftLaunchers();
-    window.addEventListener("resize", liftLaunchers);
-  }
 
   /* No Spark yet: every road in this module leads back to
    * the meeting — adoption first, always. If the meeting is
@@ -3121,7 +3067,6 @@
       if (record) {
         window.clearInterval(timer);
         dismissOffer();
-        renderLauncher();
         window.setTimeout(() => offerIntroTour(record), 1200);
         return;
       }
@@ -3146,7 +3091,6 @@
       watchForAdoption();
       return;
     }
-    renderLauncher();
     if (pageKey() === "index.html") {
       /* A keeper on the first page who has not yet walked the
        * introductory is offered it — once — by their own Spark. */

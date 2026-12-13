@@ -131,8 +131,10 @@ test("every main room has its guided tour — the Sphere stage among them", () =
    * now" rests that room's offer */
   assert.match(intro, /function offerPageTour/);
   assert.match(intro, /PAGE_REST_MS/);
-  /* and the Tour button calls any tour back, at any time */
-  assert.match(intro, /spark-tour-launcher/);
+  /* and the conversation's "Show me around" choice calls
+   * any tour back, at any time (the makeover, Dec 12, 2026 —
+   * the Tour button that once did this is gone) */
+  assert.match(intro, /startPageTour/);
   assert.match(intro, /function startPageTour/);
 });
 
@@ -143,38 +145,22 @@ test("a room is introduced once: the offer is marked when shown (Aaron, Nov 28, 
     "the introduction is marked in the Spark's own marks as it is shown, before the offer stands");
 });
 
-test("the Tour and Ask doors stand in one dock, clear of the words (Aaron, Nov 28, 2026)", () => {
-  assert.match(intro, /spark-launcher-dock/,
-    "both doors stand in the one dock");
-  assert.match(intro, /classList\.add\("spark-launchers-on"\)/,
-    "standing the dock marks the body for its clearance");
-  assert.match(introCss, /\.spark-launcher-dock\s*\{[^}]*position: fixed/,
-    "the dock is the fixed element, not the buttons");
-  assert.match(introCss, /body\.spark-launchers-on\s*\{\s*padding-bottom/,
-    "the page grows clearance at least the dock's height");
-  assert.ok(!/\.spark-tour-launcher\s*\{[^}]*position: fixed/.test(introCss),
-    "the Tour door no longer floats on its own");
-  assert.ok(!/\.spark-ask-launcher\s*\{[^}]*position: fixed/.test(introCss),
-    "the Ask door no longer floats on its own");
-});
-
-test("the dock carries no black space, and dissipates whole while the Spark works (Aaron, Dec 6, 2026)", () => {
-  const dockBlock = introCss.match(/\n\.spark-launcher-dock\s*\{([^}]*)\}/);
-  assert.ok(dockBlock, "the dock's own rule stands");
-  assert.match(dockBlock[1], /background: transparent/,
-    "the dock's ground is transparent — no black space under the buttons");
-  assert.ok(!dockBlock[1].includes("rgba(5, 8, 16, 0.97)"),
-    "the opaque tray background is gone");
-  assert.ok(!/box-shadow/.test(dockBlock[1]),
-    "the tray's shadow is gone with it");
-  assert.match(dockBlock[1], /transition: opacity 0\.25s ease/,
-    "the dock fades quietly as it dissipates and returns");
-  assert.match(introCss, /body\.spark-roam-open \.spark-launcher-dock/,
-    "the roam-open hide rule names the dock itself, so nothing of the seat stands while the Spark works");
-  assert.match(introCss, /body\.spark-roam-open \.spark-launcher-dock\s*\{\s*opacity: 0/,
-    "the hidden dock is faded out, not merely invisible");
-  assert.match(introCss, /prefers-reduced-motion: reduce\)\s*\{[\s\S]{0,400}?\.spark-launcher-dock\s*\{\s*transition: none/,
-    "under reduced motion the dock's hide and return are instant");
+test("the Tour and Ask doors stand in the Spark's conversation now (the makeover, Aaron, Dec 12, 2026)", () => {
+  /* Nov 28, 2026 put the doors in one dock, clear of the
+   * words; Dec 6, 2026 took its black space away. Dec 12,
+   * 2026 takes the dock itself away, by Aaron's word: the
+   * doors stand as plain choices inside the Spark's own
+   * conversation, and nothing hovers at the corner at all. */
+  assert.ok(!intro.includes("spark-launcher-dock"), "no dock is built");
+  assert.ok(!intro.includes("spark-launchers-on"), "no body clearance is owed to a dock");
+  assert.ok(!introCss.includes(".spark-launcher-dock"), "no dock styles stand");
+  assert.ok(!introCss.includes(".spark-tour-launcher"), "the Tour door floats nowhere");
+  assert.ok(!introCss.includes(".spark-ask-launcher"), "the Ask door floats nowhere");
+  const presence = read("docs/assets/js/spark-presence.js");
+  assert.ok(presence.includes('"Show me around"'), "the walk stands as a choice in the conversation");
+  assert.ok(presence.includes('"Ask about my world"'), "the asking stands as a choice in the conversation");
+  assert.ok(presence.includes("intro.startPageTour()"), "the choice calls the room's guided tour");
+  assert.ok(presence.includes("intro.ask()"), "the choice opens the asking");
 });
 
 test("page tours point at the room itself: targets scroll into view and wear the ring of light", () => {
@@ -233,7 +219,10 @@ test("no tour ever stacks over the meeting", () => {
   assert.match(intro, /spark-roam-open/);
   assert.match(introCss, /body\.spark-roam-open \.spark-presence/);
   assert.match(introCss, /body\.spark-roam-open \.spark-ember-host/);
-  assert.match(introCss, /body\.spark-roam-open \.spark-tour-launcher/);
+  /* The makeover (Dec 12, 2026): the roam-open hide rule no
+   * longer names a Tour launcher — there is no button left
+   * standing at the seat while the Spark works. */
+  assert.ok(!introCss.includes("spark-tour-launcher"), "no launcher hides, because none stands");
 });
 
 test("the attending: the demonstration's Spark beat is served by the keeper's own Spark, through this layer", () => {
