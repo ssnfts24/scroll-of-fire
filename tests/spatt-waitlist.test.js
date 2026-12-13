@@ -190,3 +190,152 @@ test("a fenced join takes no place and moves no count", async () => {
   const standing = await core.handleWaitlist(store, "standing", {}, NOKEY);
   assert.equal(standing.json.standing.joined, 0);
 });
+
+/* The tester claim (Aaron, Dec 12, 2026, 18:19 PST): the
+ * "Become a tester" button's road. Email only — no name is
+ * asked or stored — on the same list as a join, so the
+ * seats are places in the one list. A claim past the
+ * thirteenth stores nothing and answers closed: the road
+ * itself can never seat a fourteenth tester. */
+
+test("a claim takes a seat with an email alone, and stores no name", async () => {
+  const store = createWaitlistDouble();
+  const r = await core.handleWaitlist(store, "claim",
+    { email: "Marta@Example.com" }, CTX);
+  assert.equal(r.status, 200);
+  assert.equal(r.json.ok, true);
+  assert.equal(r.json.already, false);
+  assert.equal(r.json.claimed, true);
+  assert.equal(r.json.standing.place, 1);
+  assert.equal(r.json.standing.tester, true);
+  assert.equal(r.json.words,
+    "You hold tester seat 1 of thirteen. A tester's founding standing is given, not sold. When SPATT opens, the letter will find you.");
+  const out = await core.handleWaitlist(store, "list", {}, CTX);
+  assert.equal(out.json.count, 1);
+  assert.equal(out.json.list[0].name, "");
+  assert.equal(out.json.list[0].email, "marta@example.com");
+  assert.equal(out.json.list[0].source, "spatt-claim");
+});
+
+test("a claim and a join share the one list, in the order they came", async () => {
+  const store = createWaitlistDouble();
+  await core.handleWaitlist(store, "join",
+    { name: "First Seller", email: "first@example.com" }, CTX);
+  const r = await core.handleWaitlist(store, "claim",
+    { email: "second@example.com" },
+    { houseKeyOk: true, at: AT, ip: "198.51.100.9" });
+  assert.equal(r.json.standing.place, 2);
+  const out = await core.handleWaitlist(store, "list", {}, CTX);
+  assert.equal(out.json.count, 2);
+  assert.equal(out.json.list[0].source, "spatt-page");
+  assert.equal(out.json.list[1].source, "spatt-claim");
+});
+
+test("an address that already holds a seat is counted once, and hears its seat", async () => {
+  const store = createWaitlistDouble();
+  await core.handleWaitlist(store, "claim", { email: "marta@example.com" }, CTX);
+  const again = await core.handleWaitlist(store, "claim",
+    { email: "MARTA@example.com" },
+    { houseKeyOk: true, at: AT, ip: "198.51.100.9" });
+  assert.equal(again.json.ok, true);
+  assert.equal(again.json.already, true);
+  assert.equal(again.json.words,
+    "That address already holds tester seat 1 of thirteen. You are counted once, and the letter will find you. Nothing was written twice.");
+  const out = await core.handleWaitlist(store, "list", {}, CTX);
+  assert.equal(out.json.count, 1);
+});
+
+test("a claim by an address already standing past the seats hears its place", async () => {
+  const store = createWaitlistDouble();
+  for (let i = 1; i <= 14; i++) {
+    await core.handleWaitlist(store, "join",
+      { name: "Seller " + i, email: "seller" + i + "@example.com" },
+      { houseKeyOk: true, at: AT, ip: "198.51.100." + i });
+  }
+  const r = await core.handleWaitlist(store, "claim",
+    { email: "seller14@example.com" },
+    { houseKeyOk: true, at: AT, ip: "198.51.100.99" });
+  assert.equal(r.json.ok, true);
+  assert.equal(r.json.already, true);
+  assert.equal(r.json.words,
+    "That address already stands on the list, at number 14. The thirteen tester seats stand filled ahead of you; the founding price of $19 is yours when SPATT opens, and the letter will find you. Nothing was written twice.");
+  const out = await core.handleWaitlist(store, "list", {}, CTX);
+  assert.equal(out.json.count, 14);
+});
+
+test("the thirteenth claim holds seat thirteen; the fourteenth is closed and stores nothing", async () => {
+  const store = createWaitlistDouble();
+  let thirteenth;
+  for (let i = 1; i <= 13; i++) {
+    const r = await core.handleWaitlist(store, "claim",
+      { email: "claimer" + i + "@example.com" },
+      { houseKeyOk: true, at: AT, ip: "198.51.100." + i });
+    assert.equal(r.json.ok, true, "claim " + i);
+    if (i === 13) thirteenth = r;
+  }
+  assert.equal(thirteenth.json.standing.place, 13);
+  assert.equal(thirteenth.json.standing.tester, true);
+  assert.equal(thirteenth.json.standing.testerSeatsLeft, 0);
+  assert.equal(thirteenth.json.words,
+    "You hold tester seat 13 of thirteen. A tester's founding standing is given, not sold. When SPATT opens, the letter will find you.");
+  const fourteenth = await core.handleWaitlist(store, "claim",
+    { email: "claimer14@example.com" },
+    { houseKeyOk: true, at: AT, ip: "198.51.100.14" });
+  assert.equal(fourteenth.json.ok, false);
+  assert.equal(fourteenth.json.closed, true);
+  assert.equal(fourteenth.json.words,
+    "The thirteen tester seats stand filled, and claiming is closed. The founding price of $19 stands next, when SPATT opens.");
+  const out = await core.handleWaitlist(store, "list", {}, CTX);
+  assert.equal(out.json.count, 13);
+  assert.equal(out.json.list.some((e) => e.email === "claimer14@example.com"), false);
+  const standing = await core.handleWaitlist(store, "standing", {}, NOKEY);
+  assert.deepEqual(standing.json.standing, { joined: 13, testerSeats: 13, testerSeatsLeft: 0 });
+});
+
+test("a claim cannot pass seats the joins already filled", async () => {
+  const store = createWaitlistDouble();
+  for (let i = 1; i <= 13; i++) {
+    await core.handleWaitlist(store, "join",
+      { name: "Seller " + i, email: "seller" + i + "@example.com" },
+      { houseKeyOk: true, at: AT, ip: "198.51.100." + i });
+  }
+  const r = await core.handleWaitlist(store, "claim",
+    { email: "late@example.com" },
+    { houseKeyOk: true, at: AT, ip: "198.51.100.77" });
+  assert.equal(r.json.closed, true);
+  const out = await core.handleWaitlist(store, "list", {}, CTX);
+  assert.equal(out.json.count, 13);
+});
+
+test("a fenced claim takes no place and moves no count", async () => {
+  const store = createWaitlistDouble();
+  const r = await core.handleWaitlist(store, "claim",
+    { email: "bot@example.com", door: "spam" }, CTX);
+  assert.equal(r.json.ok, true);
+  assert.equal(r.json.fenced, true);
+  const standing = await core.handleWaitlist(store, "standing", {}, NOKEY);
+  assert.equal(standing.json.standing.joined, 0);
+});
+
+test("a misshapen claim address is refused, and nothing is stored", async () => {
+  const store = createWaitlistDouble();
+  for (const body of [{ email: "not-an-address" }, { email: "" }, {}, { name: "No Email" }]) {
+    const r = await core.handleWaitlist(store, "claim", body, CTX);
+    assert.equal(r.json.ok, false, JSON.stringify(body));
+  }
+  const out = await core.handleWaitlist(store, "list", {}, CTX);
+  assert.equal(out.json.count, 0);
+});
+
+test("the rate fence stands over claims as over joins", async () => {
+  const store = createWaitlistDouble();
+  for (let i = 0; i < core.WAITLIST_RATE_MAX; i++) {
+    const r = await core.handleWaitlist(store, "claim",
+      { email: "claimer" + i + "@example.com" }, CTX);
+    assert.equal(r.json.ok, true, "claim " + i);
+  }
+  const over = await core.handleWaitlist(store, "claim",
+    { email: "onemore@example.com" }, CTX);
+  assert.equal(over.status, 429);
+  assert.equal(over.json.reason, "rate-fence");
+});
