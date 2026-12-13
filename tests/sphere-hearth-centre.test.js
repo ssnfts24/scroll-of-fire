@@ -776,7 +776,7 @@ test("heart: the rising embers are seed-grown — same seed, same embers", () =>
   assert.equal(visitor.length, 18, "no record — the hearth's own embers still rise");
   for (const m of a) {
     assert.ok(m.angle >= 0 && m.angle < Math.PI * 2, "angle in range");
-    assert.ok(m.radius >= 0.008 && m.radius <= 0.038, "radius above the flame");
+    assert.ok(m.radius >= 0.088 && m.radius <= 0.108, "radius around the fire ring (Dec 12, 2026: the motes climb beside the globe, never inside it)");
     assert.ok(m.phase >= 0 && m.phase < 1, "phase in range");
     assert.ok(m.speed >= 0.05 && m.speed <= 0.1, "a slow climb");
   }
@@ -802,6 +802,37 @@ test("heart: source pins — the rim, the thread, and the presence law", () => {
     "still one point draw — the rising embers fold into the banked embers' draw");
   assertRoomWritesNoRecord(src, "the heart still writes no record");
   assert.ok(!/PointLight/.test(src), "still zero added dynamic lights");
+});
+
+test("heart: the fire stands outside the globe — the Dec 12, 2026 repair pin", () => {
+  // Aaron, Dec 12, 2026: "The hearth is not properly showing...
+  // The hearth should always just stay visible." The fire used
+  // to burn at the pin (radius 0.024) directly under the centre
+  // globe (radius 0.08, materials), hidden by it from every
+  // camera. These pins hold the repair: every standing piece
+  // of the fire — the flames' ring, the bed, the rising motes'
+  // climb — stands at or outside the globe's own radius, read
+  // from the materials file itself so the two can never drift
+  // back under the globe silently.
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  const mat = fs.readFileSync(path.join(root, "docs/assets/js/sphere/living-time-sphere-materials.js"), "utf8");
+  const globe = /globeRadius:\s*([0-9.]+)/.exec(mat);
+  assert.ok(globe, "the globe's radius stands in the materials");
+  const globeRadius = Number(globe[1]);
+  const flameRing = /Math\.sin\(angle\) \* ([0-9.]+), PLATE_Y \+ 0\.044, -Math\.cos\(angle\) \* \1/.exec(src);
+  assert.ok(flameRing, "the flames stand in their ring at the raised base");
+  assert.ok(Number(flameRing[1]) > globeRadius,
+    "the flame ring stands outside the globe's radius");
+  const bed = /new THREE\.RingGeometry\(([0-9.]+), ([0-9.]+), 40\)/.exec(src);
+  assert.ok(bed, "the ember bed is the annulus under the flames");
+  assert.ok(Number(bed[1]) >= globeRadius,
+    "no part of the bed hides under the globe");
+  for (const m of centre.risingEmbersFor("SPK1-test-seed")) {
+    assert.ok(m.radius > globeRadius,
+      "every rising mote climbs outside the globe");
+  }
+  assert.ok(/const flameCount = 13;/.test(src),
+    "thirteen flames stand in the ring, one for each Moon");
 });
 
 /* ── The Hearth's life (Dec 3, 2026): the rota, the welcome,
