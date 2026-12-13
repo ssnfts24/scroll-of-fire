@@ -133,12 +133,19 @@ test("bundle: the pin names the standing core exactly", { skip: !CORE_STANDS }, 
   assert.equal(Twin.CORE.version, entries[entries.length - 1]);
   assert.equal(Twin.CORE.seatSha256, sha256(fs.readFileSync(path.join(coreJava, "Seat.java"), "utf8")));
   assert.equal(Twin.CORE.knowledgeSha256, sha256(fs.readFileSync(path.join(coreJava, "Knowledge.java"), "utf8")));
-  assert.equal(Twin.CORE.coreFiles, 120);
+  // Re-struck at the 1.22.0 strike (the Mites Training Round,
+  // Dec 12, 2026): the core grew by the Correction Curriculum's
+  // file (132 -> 133 across the round; the pin had already
+  // drifted behind the standing core at 120).
+  assert.equal(Twin.CORE.coreFiles, 133);
 });
 
 test("bundle: entitlement is exactly the design's set, exclusions named", () => {
   assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.shelf), [1, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
-  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.items), [30, 79, 77, 86, 85, 70, 14, 12, 9, 11]);
+  // Re-struck at the 1.22.0 strike: shelf 11 (Methods) 14 -> 32
+  // and shelf 12 (Aaron's Writings) 12 -> 48, the corpus sync the
+  // round folded into the app, struck across the site whole.
+  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.items), [30, 79, 77, 86, 85, 70, 32, 48, 9, 11]);
   assert.deepEqual(Object.keys(Twin.CORE.excluded).sort(), ["2", "3", "4", "5"]);
 });
 
