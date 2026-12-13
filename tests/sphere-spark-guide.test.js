@@ -68,7 +68,13 @@ const PROTECTED_BASE = {
   "docs/assets/js/sphere/living-time-sphere-label-manager.js": "a7e68c2021a845165d74f1425c2aba400c28d3f5dabaea495a89d0c507f5fd3b",
   "docs/assets/js/sphere/living-time-sphere-layout.js": "1f2ece9d4c3b4090c10d5af6723febca1fbe11c248f5c3d608a452ba09175f4d",
   "docs/assets/js/sphere/living-time-sphere-live-data.js": "0dcd1d55d2bbb047f5172fcc6643dd8bf042e50946742845e6fcfbad12cd1edd",
-  "docs/assets/js/sphere/living-time-sphere-materials.js": "45214f628dd52e5d58d038f7308a356dc489484134b05bdbd3cf55acc8ebdbcb",
+  // Re-pinned in the open, Dec 12, 2026 (the bigger step, on
+  // Aaron's word "Do whatever is best"): ONE constant —
+  // globeHeight 0.115 → 0.17, the taller pin — so the
+  // Hearth's fire stands in the open beneath the lifted
+  // globe. The pin, collar, and globe derive from that
+  // constant alone; nothing else in the file moved.
+  "docs/assets/js/sphere/living-time-sphere-materials.js": "9062584d575863a3b16e3181544e3cf63a12045567e75e9abfc830acef7b8d68",
   "docs/assets/js/sphere/living-time-sphere-metrics.js": "da9fa262f12706ebc63b4c9a8a47aef20517dd1d0c136597658142feb7a88ea7",
   "docs/assets/js/sphere/living-time-sphere-model.js": "42dee0f8e21076388af077152f73c75a723d98411f126419753d952e4d10b4c4",
   "docs/assets/js/sphere/living-time-sphere-mount.js": "4495eee81a1bc68188d28fd9a6b6e71ca90e2a74a78a30ab3290c501c9cb5462",
@@ -102,7 +108,13 @@ const PROTECTED_BASE = {
   // repaired sphere-hearth-centre.js reaches returning
   // visitors instead of a cached copy of the hidden fire.
   // Nothing else in the shell moved; the diff is one line.
-  "docs/living-time-sphere.html": "3594f443db2247fdcc6dfe985920b4f6485a155d2e2aec14730a6d9c04b5ebb5",
+  // Re-pinned again in the open, Dec 12, 2026 (the bigger
+  // step, same word): tag sequencing only — the crossings
+  // reckoning and the layered years move from the boot set
+  // to the page's late set, in their original order, under
+  // a standing comment that names the move and the Equation
+  // view's named exception. No content or control moved.
+  "docs/living-time-sphere.html": "ea7c80c340582f4e7a5305038cbbbf914b9d916b9450b029cf0b8d867d91be71",
   "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",
