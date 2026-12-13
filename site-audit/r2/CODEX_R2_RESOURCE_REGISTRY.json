@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 3252,
-    "bytes": 1373099791,
+    "bytes": 1373099799,
     "byGroup": {
       "tooling": 608,
       "manuscript": 17,
@@ -26398,8 +26398,8 @@
       "path": "docs/assets/js/spark-relations.js",
       "title": "spark-relations.js",
       "format": "js",
-      "bytes": 8858,
-      "sha256": "858f96bdd13ab9c5fda6589d90956ba6a7331e55439ced03b3fcd33d6bab858c",
+      "bytes": 8866,
+      "sha256": "22d1dfa0bebe5b1ca336179bba2ba053416334258eebc4963667d079eb3ab8fd",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
