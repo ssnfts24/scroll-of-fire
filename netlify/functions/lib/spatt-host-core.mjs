@@ -78,11 +78,16 @@ const PAGE_CAP = 2_500_000; /* the seller's page, banner and all */
    forbids thinning the web side). The stopped run's single
    6,000 figure was set for the frame before the buyer-
    Spark floor was ruled into it; the two numbers stand
-   here rather than one silently broken one. And the
-   directory's find box wakes when this many shops stand
-   (a screenful). */
+   here rather than one silently broken one. The floor
+   grew once more by measurement, in the open (the
+   shop-assistant build, Dec 12, 2026): the floor's mind
+   is the buyer mind whole, and that mind learned the
+   keeper's training — frame + floor now add 16,131 on
+   the measured page, and FLOOR_BUDGET stands above it.
+   And the directory's find box wakes when this many
+   shops stand (a screenful). */
 export const FRAME_BUDGET = 6000;
-export const FLOOR_BUDGET = 8000;
+export const FLOOR_BUDGET = 11000;
 export const FIND_TRIGGER = 8;
 
 /* The dressed road's budget (Dec 8, 2026, the hosted-page
@@ -123,18 +128,31 @@ export const FIND_TRIGGER = 8;
    catalogue, the Longer Table's roads, the Month's
    Telling standing as a sample, and the Quiet Roof
    proposal's note — nets 39,413, the worst case this
-   number now stands above. Two Dec 9, 2026 builds grew
-   it again the same way, by measurement, and this merge
-   carries both: the purchasables build's pages upgrade
-   (a visible keyboard focus on every dressed page — the
-   dress stylesheet's :focus-visible rule; the whole
-   catalogue standing at once nets 41,564) and the Digital
-   Pass (the gate's face now carries the site's silhouette
-   aura, the two drop-shadow layers the presence art
-   carries; the whole catalogue standing nets 41,578).
-   The budget stands above both measured worst cases,
-   with the headroom the two builds left it. */
-export const DRESS_BUDGET = 43500;
+   number now stands above. The purchasables build
+   (Dec 9, 2026) grew it again the same way, by
+   measurement, in the open: the pages upgrade puts a
+   visible keyboard focus on every dressed page (the
+   dress stylesheet's :focus-visible rule), and the
+   plain dressed serve now nets 37,829 on the bare page
+   while the whole catalogue standing at once nets
+   41,564 — the worst case this number now stands
+   above. The shop-assistant build (Dec 12, 2026,
+   Aaron's commission: each shop's own assistant, looking
+   and acting like the site's Spark) grew it again the
+   same way, by measurement: the buyer mind learned the
+   keeper's training (its branches ride the dressed
+   page), the pool gained its own ask row (the chat box
+   the tap opens), and the seat gained its standing
+   quiet roam — the plain dressed serve now nets 43,299
+   on the bare page and the whole catalogue standing at
+   once nets 47,034, the worst case this number now
+   stands above. The Digital Pass build (Dec 9, 2026)
+   rides inside the same budget: its gate face carries
+   the site's silhouette aura (the two drop-shadow
+   layers the presence art carries), which measured
+   41,578 against the whole catalogue in its own round,
+   under the number that now stands. */
+export const DRESS_BUDGET = 48000;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
 
@@ -682,6 +700,40 @@ function strList(v, capEach, capN) {
   return out.slice(0, capN || 12);
 }
 
+/* The shop assistant's training (Dec 12, 2026, Aaron's
+ * commission: each shop homes its own personalized assistant,
+ * trained by its keeper talking with their Spark in the app).
+ * The training is the keeper's own words, in seven parts: what
+ * the shop sells and how to speak of it, its hours and rhythms,
+ * shipping as the keeper states it, returns as the keeper
+ * states them, the tone to keep (one of three named manners),
+ * what the assistant may offer, and what it must never promise,
+ * and where to send people it cannot help. It rides the publish
+ * in the fields, is screened like every other keeper word on
+ * the page (screenPage reads it below), and stands in the
+ * keeping so the status road can hand it back whole. A part
+ * the keeper left blank stands blank; a training with no part
+ * standing is no training, and reads as null — the page then
+ * carries the professional default: the assistant answers from
+ * the page's published facts alone and says plainly it is new.
+ * The assistant holds no key and takes no payment: nothing in
+ * this shape can carry either. */
+export const ASSISTANT_TONES = ["warm", "plain", "formal"];
+function assistantKeeping(v) {
+  if (!v || typeof v !== "object") return null;
+  const a = {
+    about: str(v.about, 600),
+    hours: str(v.hours, 300),
+    shipping: str(v.shipping, 600),
+    returns: str(v.returns, 600),
+    tone: ASSISTANT_TONES.includes(str(v.tone, 12).toLowerCase()) ? str(v.tone, 12).toLowerCase() : "",
+    offers: str(v.offers, 600),
+    never: str(v.never, 600),
+    help: str(v.help, 300),
+  };
+  return (a.about || a.hours || a.shipping || a.returns || a.tone || a.offers || a.never || a.help) ? a : null;
+}
+
 export function normalizeFields(fields) {
   const f = fields && typeof fields === "object" ? fields : {};
   const cr = f.contactRoad && typeof f.contactRoad === "object" ? f.contactRoad : null;
@@ -784,6 +836,10 @@ export function normalizeFields(fields) {
     },
     gallery: galleryList(f.gallery),
     marketDays: marketDaysList(f.marketDays),
+    /* the shop assistant's training, read by the one reader
+       above: capped, its tone fenced to the three manners,
+       null when nothing stands */
+    assistant: assistantKeeping(f.assistant),
     goods: [],
   };
   /* a family's dress stands in for a dress field the phone
@@ -869,6 +925,7 @@ export function keptFieldsOf(keeping) {
     story: keeping.story || { title: "", words: "" },
     gallery: keeping.gallery || [],
     marketDays: keeping.marketDays || [],
+    assistant: keeping.assistant || null,
   }));
 }
 
@@ -894,6 +951,15 @@ export function screenPage(fields) {
   if (k.seasonLine) spots.push(["the season line", k.seasonLine]);
   if (k.saleLine) spots.push(["the sale line", k.saleLine]);
   if (k.seller) spots.push(["the seller's name", k.seller]);
+  if (k.assistant) {
+    if (k.assistant.about) spots.push(["the assistant's training: what the shop sells", k.assistant.about]);
+    if (k.assistant.hours) spots.push(["the assistant's training: the shop's hours", k.assistant.hours]);
+    if (k.assistant.shipping) spots.push(["the assistant's training: shipping", k.assistant.shipping]);
+    if (k.assistant.returns) spots.push(["the assistant's training: returns", k.assistant.returns]);
+    if (k.assistant.offers) spots.push(["the assistant's training: what it may offer", k.assistant.offers]);
+    if (k.assistant.never) spots.push(["the assistant's training: what it must never promise", k.assistant.never]);
+    if (k.assistant.help) spots.push(["the assistant's training: where to send people", k.assistant.help]);
+  }
   if (k.story) {
     if (k.story.title) spots.push(["the story's title", k.story.title]);
     if (k.story.words) spots.push(["the story", k.story.words]);
@@ -1104,24 +1170,32 @@ export function buyerAnswerSource() {
     "    return x.name + ': ' + (x.line || 'the seller has not written a line about it yet.') + (x.handover ? ' Handed over: ' + x.handover + '.' : '') + (x.availability ? ' ' + x.availability + '.' : '') + (p ? ' It stands at ' + p + (p.endsWith('.') ? '' : '.') : ' Ask at the table for its price.');",
     "  }",
     "  var cr = K.contactRoad || { kind: '', value: '' };",
+    "  var A = K.assistant || null;",
+    "  function helpTail() { if (A && A.help) return 'The seller\\u2019s own word for where to go: ' + A.help; return cr.value ? 'reach the seller by the road they left on this page.' : 'the seller is right here at the table.'; }",
+    "  function neverHit() { if (!A || !A.never) return false; var stop = { never: 1, promise: 1, must: 1, should: 1, would: 1, about: 1, there: 1, their: 1, them: 1, then: 1, than: 1, that: 1, this: 1, with: 1, from: 1, your: 1, yours: 1, will: 1, shall: 1, cannot: 1, cant: 1, dont: 1, ever: 1, just: 1, only: 1, them: 1 }; var words = A.never.toLowerCase().split(/[^a-z]+/), hits = 0, strong = false; for (var i = 0; i < words.length; i++) { var w = words[i]; if (w.length < 5 || stop[w]) continue; if (ql.indexOf(' ' + w + ' ') >= 0 || ql.indexOf(' ' + w + 's ') >= 0) { hits++; if (w.length >= 8) strong = true; } } return strong || hits >= 2; }",
     "  if (has('how many', 'how much stock', 'exact number', 'exactly how many')) return 'This page does not state an exact count, and I answer only from what stands here. For a count, ' + (cr.value ? 'ask the seller by the road they left.' : 'ask the seller in person.');",
+    "  if (neverHit()) return 'That is one thing I must not promise. ' + (K.shop || 'This shop') + '\\u2019s word on it, as its keeper taught me: ' + A.never;",
     "  if (has('contact', 'email', 'reach', 'phone', 'get in touch', 'write to', 'message the seller')) {",
     "    if (cr.kind === 'email' && cr.value) return 'Write to ' + cr.value + '.';",
     "    if (cr.kind === 'link' && cr.value) return 'Reach the seller here: ' + cr.value + '.';",
     "    if (cr.kind === 'none') return 'This seller takes questions in person, at the table.' + (K.findMe && K.findMe.length ? ' Where to find them, in their words: ' + K.findMe.join(' ') : '');",
     "    return 'The seller left no contact on this page. Ask at the table, in person.';",
     "  }",
+    "  if (has('ship', 'shipping', 'post it', 'postage', 'deliver', 'delivery', 'mail it', 'send it to me')) { if (A && A.shipping) return A.shipping; if (A) return 'My keeper has not given me the shop\\u2019s word on shipping yet, so I will not invent one. ' + helpTail() + '.'; return 'I am new here: this shop\\u2019s keeper has not trained me yet, so I answer from this page alone, and shipping does not stand on it. ' + helpTail() + '.'; }",
+    "  if (has('return', 'returns', 'exchange', 'send it back', 'send back')) { if (A && A.returns) return A.returns; if (A) return 'My keeper has not given me the shop\\u2019s word on returns yet, so I will not invent one. ' + helpTail() + '.'; return 'I am new here: this shop\\u2019s keeper has not trained me yet, so I answer from this page alone, and returns do not stand on it. ' + helpTail() + '.'; }",
+    "  if (A && A.hours && has('what hours', 'opening hours', 'when are you open', 'when do you open', 'open hours', ' hours', 'when open', 'are you open')) return A.hours;",
+    "  if (has('offer', 'offers', 'deal', 'discount', 'coupon', 'special', 'gift wrap', 'wrap it')) { if (A && A.offers) return A.offers; if (A) return 'My keeper has not given me anything to offer beyond what stands on this page. ' + helpTail() + '.'; return 'I am new here: this shop\\u2019s keeper has not trained me yet, so I have no offers to make beyond what stands on this page. ' + helpTail() + '.'; }",
     "  if (has('order', 'wrong', 'refund', 'dispute', 'never arrived', 'broken', 'complaint')) return 'I am this shop\\'s face, not the payment company, so I will answer honestly: an order that went wrong on a payment road is settled on that provider\\'s own road, where the payment stands recorded. For the shop itself: ' + (cr.value ? 'the seller\\'s road stands on this page: ' + cr.value + '.' : cr.kind === 'none' ? 'this seller takes questions in person.' : 'the seller is at the table.') + ' A complaint about this page itself can go to the house through the Report this shop thread at the foot of this page.';",
     "  if (has('where', 'find you', 'find them', 'market', 'when are', 'days', 'located', 'directions')) return K.findMe && K.findMe.length ? ('Where to find ' + (K.shop || 'this shop') + ', in the seller\\'s own words: ' + K.findMe.join(' ')) : 'The seller has not stated where to find them beyond this page. Ask at the table, or use the contact road on this page.';",
     "  if (has('shelf', 'shelves', 'section', 'sections', 'group')) { var sh = []; goods.forEach(function (x) { if (x.shelf && sh.indexOf(x.shelf) < 0) sh.push(x.shelf); }); return sh.length ? ('This shop stands on shelves: ' + sh.map(function (nm) { return nm + ' (' + goods.filter(function (x) { return x.shelf === nm; }).map(function (x) { return x.name; }).join(', ') + ')'; }).join('; ') + '.') : 'This shop\\'s goods stand in one row; the seller has not named shelves.'; }",
     "  if (has('how much', 'price', 'cost', 'much is', 'much does')) { if (g) { var p2 = priceWords(g); return p2 ? (g.name + ' stands at ' + p2 + (p2.endsWith('.') ? '' : '.')) : ('Ask at the table for the price of ' + g.name + '.'); } return 'Here is the whole table: ' + goods.map(function (x) { var pp = priceWords(x); return x.name + (pp ? ', ' + pp : ''); }).join('; ') + '.'; }",
-    "  if (has('what do you sell', 'what is here', 'what have you', 'show me', 'what do you have')) return (K.shop || 'This shop') + ' sells: ' + goods.map(function (x) { return x.name; }).join('; ') + '. Ask me about any one of them.';",
+    "  if (has('what do you sell', 'what is here', 'what have you', 'show me', 'what do you have')) { if (A && A.about) return A.about + ' Standing on this page: ' + goods.map(function (x) { return x.name; }).join('; ') + '. Ask me about any one of them.'; return (K.shop || 'This shop') + ' sells: ' + goods.map(function (x) { return x.name; }).join('; ') + '. Ask me about any one of them.'; }",
     "  if (has('do you have', 'do you sell', 'have you got')) return 'What stands on this page is: ' + goods.map(function (x) { return x.name; }).join('; ') + '. If a thing is not in that list, it does not stand here, and I will not invent it.';",
     "  if (has('sold out', 'in stock', 'left')) { if (g) return g.availability ? (g.name + ': ' + g.availability + ', as the page shows.') : 'The page does not mark ' + g.name + ' sold out; what stands here is what the seller published.'; var marked = goods.filter(function (x) { return x.availability; }).map(function (x) { return x.name + ' (' + x.availability + ')'; }).join('; '); return 'The page marks these plainly: ' + (marked || 'nothing is marked sold out or few left') + '.'; }",
     "  if (has('pay', 'checkout', 'venmo', 'paypal', 'cash app')) return 'Pay on ' + (g ? g.name + '\\u2019s' : 'the good\\u2019s') + ' own card: its buttons and codes carry you to the seller\\u2019s own account with that service, and the money lands straight there.';",
-    "  if (has('hello', 'hey', ' hi ')) return 'Hello, and welcome to ' + (K.shop || 'this shop') + '. Ask me what things cost, what is in them, or how to reach the seller.';",
+    "  if (has('hello', 'hey', ' hi ')) { var hw = !A ? ' I am new here: this shop\\u2019s keeper has not trained me yet, so I answer from this page\\u2019s own facts alone.' : ''; if (A && A.tone === 'plain') return 'Hello. This is ' + (K.shop || 'this shop') + '. Ask me what things cost, what is in them, or how to reach the seller.'; if (A && A.tone === 'formal') return 'Good day, and welcome to ' + (K.shop || 'this shop') + '. You may ask me what things cost, what is in them, or how to reach the seller.'; return 'Hello, and welcome to ' + (K.shop || 'this shop') + '. Ask me what things cost, what is in them, or how to reach the seller.' + hw; }",
     "  if (g) return describe(g);",
-    "  return 'I answer only from this page: what ' + goods.map(function (x) { return x.name; }).join(', ') + ' cost, what is in them, and how to pay. For anything past that, ' + (cr.value ? 'reach the seller by the road they left on this page.' : 'the seller is right here at the table.');",
+    "  return 'I answer only from this page: what ' + goods.map(function (x) { return x.name; }).join(', ') + ' cost, what is in them, and how to pay. For anything past that, ' + helpTail();",
     "}",
   ].join("\n");
 }
@@ -1137,6 +1211,10 @@ export function buyerKnowledge(keeping) {
     line: k.line || "",
     findMe: Array.isArray(k.findMe) ? k.findMe : [],
     contactRoad: k.contactRoad || { kind: "", value: "" },
+    /* the keeper's training, cut to what a buyer may hear:
+       the seven parts as published, nothing else — the
+       assistant speaks from this and the page, or not at all */
+    assistant: k.assistant || null,
     goods: (k.goods || []).map((g) => ({
       name: g.name, line: g.line, price: g.price, postage: g.postage,
       handover: g.handover, availability: g.availability, shelf: g.shelf,
@@ -1352,7 +1430,7 @@ export function frameShopPage(html, rec, slug) {
     out.push('<div id="gateSeat" style="display:flex;gap:.9rem;align-items:flex-start;margin:1rem 0;padding:1rem;border:1px solid #3a3222;border-radius:12px">'
       + "<div>" + BEING_SVG + '<p style="margin:.3rem 0 0;text-align:center;color:#c9a24b;font-size:.85rem">' + htmlEsc(k.sparkName) + "</p></div>"
       + '<div style="flex:1 1 14rem"><h3 style="margin:.1rem 0 .35rem;font-weight:400;color:#c9a24b">' + htmlEsc(k.sparkName) + ", Shop Spark of " + htmlEsc(k.display || slug) + "</h3>"
-      + '<p style="margin:.2rem 0 .6rem;line-height:1.5">Ask me what this shop has, what things cost, or how to reach the seller. I answer from this page&rsquo;s own keeping, nothing else.</p>'
+      + '<p style="margin:.2rem 0 .6rem;line-height:1.5">Ask me what this shop has, what things cost, or how to reach the seller. I answer from this page&rsquo;s own keeping' + (k.assistant ? ' and the training its keeper gave me' : '') + ', nothing else.</p>'
       + '<div style="display:flex;gap:.5rem"><input id="gateAskInput" type="text" placeholder="Ask about this shop" autocomplete="off" style="flex:1;background:#171410;color:#f5efe2;border:1px solid #3a3222;border-radius:8px;padding:.55rem .7rem;font:inherit">'
       + '<button id="gateAskBtn" type="button" style="background:#c9a24b;color:#171204;border:0;border-radius:8px;padding:.55rem 1rem;font:inherit;cursor:pointer">Ask</button></div>'
       + '<div id="gateAnswerBox" hidden style="margin-top:.7rem"><p id="gateAnswerText" style="margin:0;line-height:1.55"></p></div>'
@@ -1553,6 +1631,10 @@ body.gate-dressed :focus-visible{outline:2px solid ${pal.accent};outline-offset:
 #gatePool::before{content:"";position:absolute;inset:-14px -18px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,.92),rgba(0,0,0,.8) 55%,transparent 82%)}
 #gatePool .gate-pname{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:${pal.accent};margin:0 0 .25rem;text-shadow:0 1px 6px rgba(0,0,0,.9)}
 #gatePoolLine{margin:0 0 .6rem;font-size:1rem;line-height:1.52;overflow-y:auto;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.gate-poolask{display:flex;gap:.5rem;margin:0 0 .6rem}
+.gate-poolask input{flex:1;min-width:0;background:rgba(23,20,16,.85);color:#f5efe2;border:1px solid ${pal.line};border-radius:10px;padding:.55rem .7rem;font:inherit}
+.gate-poolask button{background:${pal.accent};color:${pal.accentInk};border:0;border-radius:10px;padding:.55rem .9rem;font:inherit;cursor:pointer}
+.gate-newline{color:${pal.muted};line-height:1.5;margin:.2rem 0 0}
 .gate-poolrow{display:flex;gap:.5rem}
 .gate-poolrow button{flex:1;background:rgba(23,20,16,.8);color:#f5efe2;border:1px solid ${pal.line};border-radius:10px;padding:.55rem .8rem;font:inherit;cursor:pointer}
 .gate-poolrow button.gold{background:${pal.accent};color:${pal.accentInk};border-color:${pal.accent}}
@@ -1685,7 +1767,7 @@ body.opening-the-market-opens .wcard:nth-child(6){animation-delay:1.15s}
    pool it speaks from. The face is the page's own true
    drawing where the page carries one, and the seedless
    being where it does not. */
-function gateSeatHtml({ face, name, role, orgLine, chips, tone }) {
+function gateSeatHtml({ face, name, role, orgLine, chips, tone, fresh }) {
   const chipHtml = chips.map(([q, label]) =>
     '<button type="button" class="gate-chip" data-gate-ask="' + htmlEsc(q) + '">' + htmlEsc(label) + "</button>").join("");
   return '<section class="gate-seat" id="gateSeat">'
@@ -1695,6 +1777,7 @@ function gateSeatHtml({ face, name, role, orgLine, chips, tone }) {
     + '<div class="gate-seat-words"><h2>' + htmlEsc(name) + '<span class="gate-role">' + htmlEsc(role) + "</span></h2>"
     + (orgLine ? '<p class="gate-org">' + htmlEsc(orgLine) + "</p>" : "")
     + '<p class="gate-askline">Ask me what this shop has, what things cost, or how to reach the seller.</p>'
+    + (fresh ? '<p class="gate-newline">I am new at this shop: its keeper has not trained me yet, so I answer from this page&rsquo;s own facts alone.</p>' : "")
     + "</div></div>"
     + '<div class="gate-chips">' + chipHtml + "</div>"
     + '<div class="gate-askrow"><input id="gateAskInput" type="text" placeholder="Ask about this shop" autocomplete="off">'
@@ -1704,6 +1787,8 @@ function gateSeatHtml({ face, name, role, orgLine, chips, tone }) {
     + "</section>"
     + '<div id="gatePool" role="dialog" aria-label="' + htmlEsc(name) + ' speaks">'
     + '<p class="gate-pname">' + htmlEsc(name) + '</p><p id="gatePoolLine"></p>'
+    + '<div class="gate-poolask"><input id="gatePoolInput" type="text" placeholder="Ask about this shop" autocomplete="off">'
+    + '<button id="gatePoolAskBtn" type="button">Ask</button></div>'
     + '<div class="gate-poolrow"><button id="gateNextBtn" type="button" class="gold">Next</button>'
     + '<button id="gateRestBtn" type="button">Rest now</button></div></div>';
 }
@@ -1730,13 +1815,19 @@ function dressEngineSource(cfg) {
     "function travelTo(el){if(!el||reduced)return;undock();var r=el.getBoundingClientRect();var x=Math.max(6,Math.min(innerWidth-82,r.left+8));var y=Math.max(40,r.top-54);orb.style.left=x+'px';orb.style.top=y+'px';setTimeout(poolNear,90);}",
     "function poolNear(){if(!pool||!orb)return;var r=orb.getBoundingClientRect();var pw=Math.min(320,innerWidth-24);var x=r.left>innerWidth/2?r.left-pw-4:r.right+8;x=Math.max(8,Math.min(innerWidth-pw-8,x));var y=Math.max(34,Math.min(innerHeight-300,r.top-12));pool.style.left=x+'px';pool.style.top=y+'px';}",
     "function say(t){if(pline)pline.textContent=t;}",
-    "function openPool(){if(!pool)return;pool.classList.add('on');document.body.classList.add('gate-pool-on');poolNear();}",
+    "function openPool(){if(!pool)return;roamStop();pool.classList.add('on');document.body.classList.add('gate-pool-on');poolNear();}",
     "function closePool(){if(pool)pool.classList.remove('on');document.body.classList.remove('gate-pool-on');walk=null;wi=-1;goHome();}",
     "function goodOf(q){var ql=' '+String(q||'').toLowerCase()+' ',g=null;(K.goods||[]).forEach(function(x){if(x.name&&ql.indexOf(x.name.toLowerCase())>=0&&(!g||x.name.length>g.name.length))g=x;});return g;}",
     "function cardOf(name){var cards=document.querySelectorAll('.wcard');for(var i=0;i<cards.length;i++){if(cards[i].textContent&&cards[i].textContent.indexOf(name)>=0)return cards[i];}return cards.length?cards[0]:null;}",
     "function ask(q){q=String(q||'').trim();if(!q)return;mark();var a=gateAnswer(q,K);var g=goodOf(q);openPool();if(g&&!reduced){var c=cardOf(g.name);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);say(a);poolNear();},430);return;}}say(a);poolNear();}",
     "var inp=document.getElementById('gateAskInput'),abtn=document.getElementById('gateAskBtn');",
     "if(abtn&&inp){abtn.addEventListener('click',function(){ask(inp.value);});inp.addEventListener('keydown',function(e){if(e.key==='Enter')ask(inp.value);});}",
+    /* the chat box in the pool: the visitor talks with the
+       assistant in the conversation's own place — the same
+       ask road, from inside the pool the tap opened */
+    "var pinp=document.getElementById('gatePoolInput'),pbtn=document.getElementById('gatePoolAskBtn');",
+    "function poolAskGo(){if(!pinp)return;var q=pinp.value;pinp.value='';ask(q);}",
+    "if(pbtn&&pinp){pbtn.addEventListener('click',poolAskGo);pinp.addEventListener('keydown',function(e){if(e.key==='Enter')poolAskGo();});}",
     "document.querySelectorAll('[data-gate-ask]').forEach(function(b){b.addEventListener('click',function(){ask(b.getAttribute('data-gate-ask'));});});",
     "function goodLine(g){return g.name+(g.price?', '+g.price:'')+'.'+(g.line?' '+g.line:'')+(g.handover?' Handed over: '+g.handover+'.':'');}",
     "function buildWalk(){var stops=[{el:document.getElementById('gateSeat'),line:G.greet}];var fresh=[],rest=[];(K.goods||[]).forEach(function(g){(g.fresh?fresh:rest).push(g);});fresh.concat(rest).forEach(function(g){stops.push({el:cardOf(g.name),line:(g.fresh?'New at the table: ':'')+goodLine(g)});});var s=document.querySelector('.gate-seller');if(s)stops.push({el:s,line:'Every good says how it reaches you, on its card. That is the whole walk. Ask me anything, or tap a good and begin.'});return stops;}",
@@ -1753,6 +1844,24 @@ function dressEngineSource(cfg) {
     "orb.style.transition='none';orb.style.transform='translateY(-14px)';orb.style.opacity='0';void orb.offsetWidth;orb.style.transition='';orb.style.transform='';orb.style.opacity='';setTimeout(function(){openPool();say(G.greet);},720);}",
     "if(document.readyState==='complete')openAct();else window.addEventListener('load',openAct);",
     "if(G.leisure&&!reduced){setInterval(function(){if(document.visibilityState!=='visible')return;if(pool&&pool.classList.contains('on'))return;if(Date.now()-lastTouch<12000)return;var cards=document.querySelectorAll('.wcard');if(!cards.length)return;var c=cards[Math.floor(Math.random()*cards.length)];c.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(function(){travelTo(c);},430);setTimeout(goHome,3600);},16000);}",
+    /* The seat's standing life (Dec 12, 2026, Aaron's word:
+       the shop's Spark looks and acts like the site's own —
+       subtly active, moving around the screen, keeping out
+       of the way). While the visitor is quiet, the Spark
+       drifts on slow legs between quiet ground: a sampled
+       point stands only where nothing interactive and no
+       words lie under its centre, and never near the
+       visitor's pointer. It never scrolls the page, never
+       speaks unasked, and any touch, tap, or opening of
+       the pool brings it home. Reduced motion rests it
+       whole, like every other motion on the page. */
+    "var roaming=false,roamTimer=null,lastPtr={x:-9999,y:-9999};",
+    "document.addEventListener('pointermove',function(e){lastPtr.x=e.clientX;lastPtr.y=e.clientY;},{passive:true});",
+    "function quietPoint(){for(var t=0;t<9;t++){var x=10+Math.random()*Math.max(40,innerWidth-96),y=44+Math.random()*Math.max(40,innerHeight-150);var cx=x+38,cy=y+38;if(Math.abs(cx-lastPtr.x)<130&&Math.abs(cy-lastPtr.y)<130)continue;var el=document.elementFromPoint(cx,cy);if(!el)continue;if(el.closest&&el.closest('a,button,input,textarea,select,label,.wcard,.gate-seat,#gatePool,#gateFrame,[data-qr]'))continue;return{x:x,y:y};}return null;}",
+    "function roamGlide(p){orb.style.transition='left 2.8s ease-in-out,top 2.8s ease-in-out';orb.style.left=p.x+'px';orb.style.top=p.y+'px';setTimeout(function(){if(orb)orb.style.transition='';},2900);}",
+    "function roamStep(){if(!roaming)return;var p=quietPoint();if(!p){roamStop();goHome();return;}roamGlide(p);roamTimer=setTimeout(roamStep,5600+Math.random()*3600);}",
+    "function roamStop(){roaming=false;if(roamTimer){clearTimeout(roamTimer);roamTimer=null;}}",
+    "if(!reduced){setInterval(function(){if(roaming||travelling)return;if(document.visibilityState!=='visible')return;if(pool&&pool.classList.contains('on'))return;if(walk)return;if(Date.now()-lastTouch<9000)return;var p=quietPoint();if(!p)return;undock();roaming=true;roamGlide(p);roamTimer=setTimeout(roamStep,5600+Math.random()*3600);},7000);}",
     /* The Day's Breath: the wash reads the visitor's own
        clock in the house's broad watches and wears the
        phase's light; it re-reads every ten minutes. It
@@ -1887,7 +1996,7 @@ export function dressShopPage(html, rec, slug, opts) {
     for (const g of (k.goods || []).slice(0, 2)) if (g.name) chips.push(["Tell me about " + g.name, "About " + g.name]);
     const cr = k.contactRoad || { kind: "", value: "" };
     if (cr.value || cr.kind === "none") chips.push(["How do I contact the seller?", "Contact"]);
-    seatHtml = gateSeatHtml({ face, name: seatName, role, orgLine, chips, tone: toneStands });
+    seatHtml = gateSeatHtml({ face, name: seatName, role, orgLine, chips, tone: toneStands, fresh: !k.assistant });
   }
   /* place the seat: at the old seat's place, or above
      the goods where the seller's order says head; a floor
