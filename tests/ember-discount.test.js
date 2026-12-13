@@ -279,7 +279,8 @@ test("a lit claim mints one single-use code and settles one spend", async () => 
   assert.ok(held.includes("s233-ab12cd34:50"), "the spend stands in the ledger");
   const rec = Whole.parse(held, Core);
   assert.equal(rec.sealState, "verified");
-  assert.equal(Whole.emberBalance(rec.embers), 25);
+  assert.equal(Whole.emberBalance(rec.embers), 250,
+    "the ledger counts tenths since the port (Dec 7, 2026): 25.0 Embers stand");
 });
 
 test("a replayed claim answers the same code and spends nothing twice", async () => {
@@ -364,5 +365,6 @@ test("a settle that fails after the mint hands over the code; the retry finishes
   assert.equal(
     rec.embers.filter((e) => e === "s233-ab12cd34:50").length, 1,
     "the book settled exactly once");
-  assert.equal(Whole.emberBalance(rec.embers), 25);
+  assert.equal(Whole.emberBalance(rec.embers), 250,
+    "the ledger counts tenths since the port (Dec 7, 2026): 25.0 Embers stand");
 });

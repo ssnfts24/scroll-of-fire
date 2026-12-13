@@ -54,11 +54,22 @@ const selorSparkRecord = () =>
 /* ------------------------- the grammar ------------------------- */
 
 test("the event grammar reads exactly the paper's kinds, amounts implied", () => {
+  /* Amounts are counted in TENTHS (Dec 7, 2026 — the
+   * port taught the game's count): every standing kind
+   * keeps its whole-Ember worth, so w92's 3 Embers read
+   * as 30 tenths, exactly as the game's port reads them. */
   const cases = [
-    ["w92", 3], ["c92", 2], ["p92a", 3], ["p92b", 3],
-    ["g92a", 1], ["g92b", 1], ["g92c", 1],
-    ["v25-3", 3], ["v25-3d", 1], ["s92-ab12cd:18", -18],
-    ["y1:412", 412],
+    ["w92", 30], ["c92", 20], ["p92a", 30], ["p92b", 30],
+    ["g92a", 10], ["g92b", 10], ["g92c", 10],
+    ["v25-3", 30], ["v25-3d", 10], ["s92-ab12cd:18", -180],
+    ["y1:412", 4120],
+    /* the road kinds, the game's own mints (Dec 7, 2026):
+     * the tenths seal and its suffixes, a country
+     * arrived and its Great Waking, a giant, the comet,
+     * a field guide page */
+    ["v25-2", 5], ["v25-2d", 2], ["v25-2p", 2], ["v25-2o", 3],
+    ["v25-1", 30], ["v25-1d", 10],
+    ["k3a", 2], ["k3g", 10], ["t25", 2], ["m1", 2], ["fkind-sleeper", 1],
   ];
   for (const [raw, amount] of cases) {
     const ev = Whole.parseEmberEvent(raw);
@@ -66,7 +77,12 @@ test("the event grammar reads exactly the paper's kinds, amounts implied", () =>
     assert.equal(ev.amount, amount, raw);
   }
   for (const junk of ["w0", "w365", "p92c", "g92d", "s92-x:5", "s92-ab12cd:0",
-      "w-3", "x92", "w92x", "y:12", "v25", ""]) {
+      "w-3", "x92", "w92x", "y:12", "v25", "",
+      /* the road kinds' own refusals, mirrored from the
+       * game's grammar: a place-1 seal takes no p/o, a
+       * country takes only a/g, the comet is m1 alone,
+       * a guide page must stand in its shape */
+      "v25-1p", "v25-1o", "v25-2x", "k3x", "m2", "f", "fKind-Sleeper"]) {
     assert.equal(Whole.parseEmberEvent(junk), null, JSON.stringify(junk));
   }
 });
@@ -76,22 +92,30 @@ test("compose sorts canonically: by day, then kind, then key", () => {
   assert.equal(
     Whole.encodeEmbers(messy.split(",")),
     "y1:412,w5,c92,g92a,g92b,p92a,p92b,s92-ab12cd:18,w92,v25-3,v25-3d");
+  /* the road kinds stand after the v events, in the
+   * game's own order: k, then t, then m, then f */
+  assert.equal(
+    Whole.encodeEmbers("fmarks,t25,k1g,m1,k1a,v25-2".split(",")),
+    "v25-2,k1a,k1g,t25,m1,fmarks");
 });
 
 test("the balance is the computed sum; a spend subtracts; debt is computed", () => {
-  assert.equal(Whole.emberBalance(["w5", "c5", "p5a", "g5a", "g5b"]), 3 + 2 + 3 + 1 + 1);
-  assert.equal(Whole.emberBalance(["w5", "s5-ab12cd:18"]), -15, "debt is a computed state");
+  assert.equal(Whole.emberBalance(["w5", "c5", "p5a", "g5a", "g5b"]),
+    (3 + 2 + 3 + 1 + 1) * 10, "the standing kinds at tenths: 10.0 in all");
+  assert.equal(Whole.emberBalance(["w5", "s5-ab12cd:18"]), -150, "debt is a computed state");
   assert.equal(Whole.emberBalance([]), 0);
 });
 
 test("the year fold supersedes day-keyed events on read, never counts twice", () => {
   /* The anchor holds the year's net (spends included); the
    * folded year's day events are still carried, uncounted. */
-  assert.equal(Whole.emberBalance(["y1:50", "w5", "c5", "s5-ab12cd:10"]), 50);
+  assert.equal(Whole.emberBalance(["y1:50", "w5", "c5", "s5-ab12cd:10"]), 500);
   /* Game events are world-keyed, not day-keyed: they count
-   * alongside the anchor. */
-  assert.equal(Whole.emberBalance(["y1:50", "v25-3"]), 53);
-  assert.equal(Whole.emberBalance(["w5"]), 3, "no anchor, no supersede");
+   * alongside the anchor — the road kinds with the v's. */
+  assert.equal(Whole.emberBalance(["y1:50", "v25-3"]), 530);
+  assert.equal(Whole.emberBalance(["y1:50", "k1g", "t47", "m1", "fmarks", "w5"]), 515,
+    "the road kinds count beside the anchor; the folded day does not");
+  assert.equal(Whole.emberBalance(["w5"]), 30, "no anchor, no supersede");
 });
 
 /* --------------------- THE UPDATE GATE ----------------------- */
@@ -117,6 +141,30 @@ test("UPDATE GATE: a rich record carrying #E: goes in and comes out byte-identic
   assert.equal(Object.keys(back.goods).length, 3);
   assert.deepEqual(back.honours, ["ember-cap", "river-wrap"]);
   assert.equal(back.voice, SELOR_VOICE);
+});
+
+test("UPDATE GATE: a record carrying the game's road mints round-trips whole (Dec 7, 2026)", () => {
+  /* The break this closes: before the port learned the
+   * road kinds, a record synced from the game carrying
+   * them lost them here — parseEmbers dropped them like
+   * junk, and the next compose wrote a poorer record.
+   * The same event set the game's EmberHarness pins. */
+  const base = Whole.parse(WHOLE_STRING, Core);
+  const rich = Whole.withSeal({
+    ...base,
+    embers: ["w92", "v25-2", "v25-2d", "v25-2p", "k1a", "k1g", "t47", "m1", "fkind-sleeper"],
+  }, Core);
+  const text = Whole.compose(rich, Core);
+  const back = Whole.parse(text, Core);
+  assert.equal(back.sealState, "verified");
+  assert.deepEqual(back.embers, rich.embers,
+    "every road event stands after the round trip — none dropped, none reordered");
+  assert.equal(Whole.compose(back, Core), text,
+    "a Whole Record carrying the road mints goes in, the identical record comes out");
+  assert.equal(Whole.emberBalance(back.embers), 30 + 5 + 2 + 2 + 2 + 10 + 2 + 2 + 1,
+    "and its purse reads the game's own sum: 5.6 Embers, 56 tenths");
+  assert.equal(Whole.emberFmt(Whole.emberBalance(back.embers)), "5.6",
+    "spoken the way every surface speaks it: one decimal, always");
 });
 
 test("UPDATE GATE: a record with no ledger round-trips exactly as before", () => {
@@ -155,7 +203,7 @@ test("merge is set union on event identity: additions only, a day is never paid 
   const b = Whole.withSeal({ ...Whole.parse(WHOLE_STRING, Core), embers: ["w5", "g5a", "s6-ab12cd:3"] }, Core);
   const merged = Whole.mergedWith(a, b, Core);
   assert.deepEqual(merged.embers, ["c5", "g5a", "p5a", "w5", "s6-ab12cd:3"]);
-  assert.equal(Whole.emberBalance(merged.embers), 3 + 2 + 3 + 1 - 3,
+  assert.equal(Whole.emberBalance(merged.embers), (3 + 2 + 3 + 1 - 3) * 10,
     "w5 stands on both sides and is paid once");
   assert.equal(merged.sealState, "verified", "the merged whole is sealed over its result");
   /* nothing standing is taken away by a merge */
@@ -176,8 +224,8 @@ test("the derivation pays the acts the record keeps — caps and once-only by co
     "c92", "g92a", "g92b", "g92c", "p92a", "p92b", "w92", "p93a", "w93",
   ]);
   assert.equal(Whole.emberBalance(events),
-    3 + 2 + 3 + 3 + 1 + 1 + 1 + 3 + 3,
-    "witness 3 + close 2 + practices capped at 2/day + garden capped at 3/day");
+    (3 + 2 + 3 + 3 + 1 + 1 + 1 + 3 + 3) * 10,
+    "witness 3 + close 2 + practices capped at 2/day + garden capped at 3/day, counted in tenths");
 });
 
 test("INTERCALARY PIN: a day the record does not count pays nothing", () => {

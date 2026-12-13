@@ -147,8 +147,8 @@ test("the stage can dress the Spark: many goods are stageable", () => {
    the shop is wearable by the keeper's Spark, or custom to it —
    carried, held, or been — and every item carries detail worth
    its price, with the design thought written down. */
-test("every good is Spark-bound: all 67 stand on the Spark", () => {
-  assert.strictEqual(items.length, 67, "the catalogue is 67 goods");
+test("every good is Spark-bound: all 69 stand on the Spark", () => {
+  assert.strictEqual(items.length, 69, "the catalogue is 69 goods");
   for (const it of items) assert.ok(it.stage, "no stage drawing: " + it.name);
 });
 
@@ -210,19 +210,19 @@ test("every good carries its story, its uses, its game presence, and its worth",
   }
 });
 
-test("the game split is honest: 45 goods have a game form, 22 say plainly they have none", () => {
+test("the game split is honest: 47 goods have a game form, 22 say plainly they have none", () => {
   const withGame = items.filter((i) => i.use && i.use.game);
   const without = items.filter((i) => !(i.use && i.use.game));
-  assert.strictEqual(withGame.length, 45, "goods with a game form");
+  assert.strictEqual(withGame.length, 47, "goods with a game form");
   assert.strictEqual(without.length, 22, "goods with no game form");
   for (const it of withGame)
     assert.ok(!it.gamePresence.startsWith(NO_COUNTRY), "game form but no-country text: " + it.name);
   for (const it of without)
     assert.ok(it.gamePresence.startsWith(NO_COUNTRY), "no game form, but the card must say so: " + it.name);
   assert.deepStrictEqual(new Set(data.unified.noGameForm), new Set(without.map((i) => i.id)));
-  assert.strictEqual(data.unified.counts.gamePresent, 45);
+  assert.strictEqual(data.unified.counts.gamePresent, 47);
   assert.strictEqual(data.unified.counts.noGameForm, 22);
-  assert.strictEqual(data.unified.counts.goods, 67);
+  assert.strictEqual(data.unified.counts.goods, 69);
 });
 
 test("no power promises anywhere in the new fields", () => {
@@ -247,11 +247,14 @@ test("the unified id space: the wardrobe mapping in the data matches the game an
     else assert.ok(catIds.has(r.catalogueId), "mapped id exists in the catalogue: " + r.gameId);
     if (r.relation === "same-good") sameGood.push(r.catalogueId);
   }
-  assert.deepStrictEqual(new Set(sameGood), new Set(["the-storm-wrap", "petal-drift", "comet-trail---spark!"]));
-  // The three purchasable game-native pieces have no catalogue id:
-  // under the law they cannot be sold anywhere until the catalogue
-  // carries them, and their placeholder product ids stay inert.
-  for (const gid of ["comet-crest", "prism-trail", "aurora-glow"]) {
+  assert.deepStrictEqual(new Set(sameGood), new Set(["the-storm-wrap", "petal-drift", "comet-trail---spark!", "comet-crest", "prism-trail"]));
+  // Aurora Glow stays game-native: no catalogue id, and under
+  // the law it cannot be sold anywhere until the catalogue
+  // carries it. Comet Crest and Prism Trail were carried by the
+  // catalogue in the ledger-port re-strike (Dec 13, 2026) and
+  // stand same-good above; Aurora Glow's 99-cent game price
+  // contradicts the set band prices, so it waits on Aaron's word.
+  for (const gid of ["aurora-glow"]) {
     const row = rows.find((r) => r.gameId === gid);
     assert.ok(row && row.relation === "game-native" && row.catalogueId === null, "unsellable until catalogued: " + gid);
   }
@@ -261,10 +264,10 @@ test("the unified id space: the wardrobe mapping in the data matches the game an
   assert.match(fences, /Nothing is sold to children/);
 });
 
-test("prices stand exactly as set: $2 x24, $7 x28, $19 x13, two earned at no price", () => {
+test("prices stand exactly as set: $2 x26, $7 x28, $19 x13, two earned at no price", () => {
   const counts = { "2": 0, "7": 0, "19": 0, "null": 0 };
   for (const it of items) counts[String(it.price)] += 1;
-  assert.deepStrictEqual(counts, { "2": 24, "7": 28, "19": 13, "null": 2 });
+  assert.deepStrictEqual(counts, { "2": 26, "7": 28, "19": 13, "null": 2 });
 });
 
 test("the detail card renders the unified sections and reads the story from the record", () => {
@@ -300,7 +303,7 @@ test("the stall shows the keeper's actual Spark — samples framed as samples, n
    The case sets are extracted from the real source —
    not copied — so the test fails the day a good ships
    whose stage key has no drawing behind it. */
-test("stage F: every one of the 67 goods resolves to a real drawing, by figureSVG's own routing", () => {
+test("stage F: every one of the 69 goods resolves to a real drawing, by figureSVG's own routing", () => {
   const js = fs.readFileSync(path.join(root, "docs/assets/js/spark-goods.js"), "utf8");
   const sliceBetween = (a, b) => {
     const i = js.indexOf(a);
@@ -344,7 +347,7 @@ test("stage F: every one of the 67 goods resolves to a real drawing, by figureSV
       return groundKeys.has(key) ? "ground" : null;
     return overlayKeys.has(key) ? "overlay" : null;
   };
-  assert.strictEqual(items.length, 67, "the catalogue is 67 goods");
+  assert.strictEqual(items.length, 69, "the catalogue is 69 goods");
   const routes = { wrap: 0, ground: 0, overlay: 0 };
   for (const it of items) {
     const route = drawingFor(it);
@@ -379,7 +382,7 @@ test("the sample cast: six kinds from fixed sample seeds, grown in memory only (
  * open for Aaron's ruling, so its copy claims nothing about ids. */
 
 test("worth pass: every good carries a plain DOES line", () => {
-  assert.strictEqual(items.length, 67, "the catalogue still holds 67 goods");
+  assert.strictEqual(items.length, 69, "the catalogue still holds 69 goods");
   for (const it of items) {
     assert.ok(typeof it.does === "string" && it.does.length > 25,
       it.id + " is missing its DOES line");
@@ -458,7 +461,7 @@ test("UPDATE GATE (record 365): goods data changes reshape no Spark record — a
 
 /* Every good pictured (Dec 5, 2026 — Aaron, on his phone: the
  * Cloak-Clasp card showed a bare orb, "items are not showing").
- * The census behind this test: all 67 thumbnails existed and all
+ * The census behind this test: all 69 thumbnails existed and all
  * 65 stage keys had drawings; the one failure was a drawing that
  * did not depict its item. These pins hold the class shut:
  * a picture file for every good, a drawing for every stage key,
