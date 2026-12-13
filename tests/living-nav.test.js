@@ -97,8 +97,12 @@ const AREAS = [
   { id: "witness", label: "Witness", target: "witness.html" }
 ];
 
-/* The one external door, always last in the bar. */
-const SUPPORT = { label: "Support", href: "https://cash.app/$AaronLaird7" };
+/* The one external door, always last in the bar.
+ * Re-pinned Dec 12, 2026, on Aaron's word: the door was labelled "Support"
+ * (which read as a help button) and pointed at Aaron's personal Cash App
+ * ($AaronLaird7). It now reads "Support the Codex" and points at the
+ * Codex's own Cash App ($CodexOfReality). */
+const SUPPORT = { label: "Support the Codex", href: "https://cash.app/$CodexOfReality" };
 
 function walk(dir, prefix = "") {
   const out = [];
