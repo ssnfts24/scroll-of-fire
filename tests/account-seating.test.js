@@ -396,8 +396,8 @@ test("AARON'S ITEMS at the door: the confirmed re-seat of a thinner same-Spark r
   assert.equal(rec.goods["the-whistle-call"], "purchased");
   assert.equal(Object.keys(rec.cards).length, 4);
   assert.equal(Whole.firstCardId(rec), "first-card");
-  assert.equal(Whole.emberBalance(rec.embers), 8,
-    "every Ember movement from either side stands");
+  assert.equal(Whole.emberBalance(rec.embers), 80,
+    "every Ember movement from either side stands (the ledger counts tenths since the port, Dec 7, 2026: 8.0 Embers)");
   assert.deepEqual(rec.preserved, ["#X:a-future-section=with-stuff"]);
 });
 
@@ -449,8 +449,8 @@ test("AARON'S ITEMS: a thinner same-Spark re-seat loses nothing the account hold
   /* The Ember ledger: every movement from either side
    * stands — the purse only ever grows. */
   assert.deepEqual([...rec.embers].sort(), ["c229", "w229", "w230"]);
-  assert.equal(Whole.emberBalance(rec.embers), 8,
-    "witnessed +3, closed +2, witnessed +3 — the balance is every movement's sum");
+  assert.equal(Whole.emberBalance(rec.embers), 80,
+    "witnessed +3, closed +2, witnessed +3 — the balance is every movement's sum, counted in tenths since the port");
 
   /* The unknown section survives verbatim, and the
    * composed text carries the standing sections' own
@@ -789,7 +789,7 @@ test("THE SYNC RULING at the save door: a thinner same-Spark save can no longer 
   assert.equal(rec.goods["the-whistle-call"], "purchased",
     "what the thin save brought is added, never instead");
   assert.equal(Object.keys(rec.cards).length, 4);
-  assert.equal(Whole.emberBalance(rec.embers), 8);
+  assert.equal(Whole.emberBalance(rec.embers), 80);
   assert.deepEqual(rec.team, [{ role: "ember", world: 25 }]);
   assert.deepEqual(rec.preserved, ["#X:a-future-section=with-stuff"],
     "the union, not the thinner text, is what the account holds");
@@ -830,7 +830,7 @@ test("THE SYNC RULING: the account richer than the passport — the sync adds ev
     });
     assert.deepEqual([...carried.embers].sort(), ["c229", "w229"],
       "the Ember ledger rides the carried record");
-    assert.equal(Whole.emberBalance(carried.embers), 5);
+    assert.equal(Whole.emberBalance(carried.embers), 50);
     assert.deepEqual(carried.team, [{ role: "ember", world: 25 }],
       "the team rides the carried record");
     assert.equal(carried.voice, SELOR_VOICE);
