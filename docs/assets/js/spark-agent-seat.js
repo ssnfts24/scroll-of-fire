@@ -50,7 +50,7 @@
   function () {
     "use strict";
 
-    const VERSION = "spark-agent-seat/1.2.0";
+    const VERSION = "spark-agent-seat/1.3.0";
     /* The talking door lives on the site's own origin. On the
      * site this page stands on that origin, so the relative
      * address is the door. Inside Spark. Living Day the bundled
@@ -569,6 +569,28 @@
         document.head.appendChild(script);
       }
       ensureKeeping();
+
+      /* The Messenger shape (spark-talk-marks.js, Dec 13,
+       * 2026) lazy-loads the same way: hold a line down for
+       * its actions, respond with a quote, like / heart /
+       * dislike standing on the line, the dislike ledger in
+       * the conversation's local keeping, pin, timestamps
+       * and day dividers, the emoji and house signary
+       * picker. It attaches through SparkAgentSeat.attach
+       * like the keeping does; if it cannot load, the seat
+       * is exactly as it was. */
+      let talkMarksRequested = false;
+      function ensureTalkMarks() {
+        if (talkMarksRequested || typeof SparkTalkMarks !== "undefined") return;
+        talkMarksRequested = true;
+        const tag = document.querySelector('script[src*="spark-agent-seat.js"]');
+        if (!tag) return;
+        const script = document.createElement("script");
+        script.src = tag.getAttribute("src").replace(/spark-agent-seat\.js/, "spark-talk-marks.js");
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      ensureTalkMarks();
 
       /* The return greeting: when the keeping stands and our
        * talk has a thread left from an earlier day, the Spark
