@@ -83,26 +83,24 @@
     /* The reactions are the house's own marks, in
      * Messenger's shape (Aaron's ruling, Dec 13, 2026,
      * 23:43 PST: the hold quicker, the reactions our own
-     * symbols, never emoji faces). The three, chosen from
-     * the house signary by their own meanings:
-     *   Like    · The Seed (signs/the-seed.svg): the seed
-     *             with its sprout RISING.
+     * symbols, never emoji faces). The three are the
+     * Sparkfellow 1.25.1 round's own choices, matched by
+     * name so the two surfaces read as one design:
+     *   Like    · Well Done (signals/well-done.svg): a
+     *             green check rising to a star.
      *   Heart   · Ember Heart (emoji/ember-heart.svg): the
-     *             heart with a flame at its core, the
-     *             Hearth-heart.
-     *   Dislike · Waiting (signals/waiting.svg): the glass
-     *             with its sand mid-FALL.
-     * The Sparkfellow 1.25.1 round chooses its three from
-     * the same signary; these are the site's, noted in the
-     * paper so the two surfaces can be aligned by name. */
+     *             heart with the Hearth's flame in it.
+     *   Dislike · Shadow (signs/element-shadow.svg): the
+     *             darkened disc, the light fallen. */
     const REACTIONS = {
-      like: { label: "Like", sign: "The Seed", signFile: "signs/the-seed.svg" },
+      like: { label: "Like", sign: "Well Done", signFile: "signals/well-done.svg" },
       heart: { label: "Heart", sign: "Ember Heart", signFile: "emoji/ember-heart.svg" },
-      dislike: { label: "Dislike", sign: "Waiting", signFile: "signals/waiting.svg" }
+      dislike: { label: "Dislike", sign: "Shadow", signFile: "signs/element-shadow.svg" }
     };
 
-    /* The hold, quicker (Aaron's ruling, same word). */
-    const HOLD_MS = 300;
+    /* The hold, quicker (Aaron's ruling, same word): the
+     * app's one constant, 250 ms, stands here too. */
+    const HOLD_MS = 250;
 
     function createStore() {
       return { v: 1, next: 1, reactions: {}, ledger: [], pin: null, edits: {}, replies: [] };
@@ -606,7 +604,7 @@
         }));
         menu.appendChild(menuItem("Copy", "signs/the-scroll.svg", () => copyText(text)));
         if (who === "keeper" && isLastKeeper(el)) {
-          menu.appendChild(menuItem("Edit", "symbols/factor-intention.svg", () => editLine(el)));
+          menu.appendChild(menuItem("Edit", "signs/the-seed.svg", () => editLine(el)));
           menu.appendChild(menuItem("Unsend", "signals/closed.svg", () => unsendLine(el)));
         }
         menu.hidden = false;
