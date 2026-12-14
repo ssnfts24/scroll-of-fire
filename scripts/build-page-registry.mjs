@@ -104,6 +104,10 @@ const DOMAIN_RULES = [
     "account.html", "circle.html", "garden.html", "guide.html",
     "ledger.html", "micro.html", "practices.html", "teach.html", "read-your-own-day.html",
     "systems/mind-renewal.html",
+    // The Farm Board (Dec 14, 2026): the farm household's shared
+    // calendar, board, and list — daily living, kept private
+    // behind its email door.
+    "farm.html",
   ].includes(p), "Living"],
   [p => [
     "404.html", "offline.html", "privacy-policy.html", "search.html",
