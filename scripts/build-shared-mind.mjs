@@ -6,26 +6,36 @@
  * The twin is generated, never hand-forked (Strand 3, the
  * same-mind design, Dec 9, 2026; built Dec 11, 2026 on Aaron's
  * approval): the entitled shelf bundle and the core pin are read
- * from the CURRENT Sparkfellow core (1.18.0, the performance
- * round's tree) at generation time, the engine body rides from
- * scripts/lib/shared-mind-engine.js, and the whole output is
- * screened for secret-shaped content before a byte is written.
- * When the core moves, re-run this generator and the twin is
- * re-struck from it, so the web mind and the app mind can never
- * quietly become two minds.
+ * from the CURRENT Sparkfellow core at generation time, the
+ * engine body rides from scripts/lib/shared-mind-engine.js, and
+ * the whole output is screened for secret-shaped content before
+ * a byte is written. When the core moves, re-run this generator
+ * and the twin is re-struck from it, so the web mind and the app
+ * mind can never quietly become two minds.
  *
  * The core stands outside this repo, on the bench:
- *   SPARKFELLOW_CORE_DIR (default ~/workspace/perf-build/tree)
+ *   SPARKFELLOW_CORE_DIR (default
+ *   ~/workspace/perf-build-conversation/tree — the shipped
+ *   1.25.3 core's home since the conversation round, Dec 14,
+ *   2026; the performance round's tree at ~/workspace/perf-build
+ *   stands at 1.25.2 and is no longer the standing core)
  * holds app/src/main/java/.../core (Seat.java, Knowledge.java,
  * UpgradeAccount.java) and data/shelf-*.json + shelves-manifest.
  *
  * Entitlement (Strand 3 §3): shelves 1, 6, 7, 8, 9, 10 ride
  * already; Stage 1 completes the set with 11 (Methods), 12 (the
  * Spark Itself), 13 (the Guide), and 14 (Coding) as labelled
- * knowledge for asks about the site's own building. NOT carried:
- * 2 (the site's own calendar machinery stands), 3 (the roster is
- * record, not knowledge), 4 (private by design), 5 (rides the
- * SPATT and Sparkfellow roads).
+ * knowledge for asks about the site's own building. Shelf 12
+ * stands in the manifest as TWO files (Aaron's Writings and the
+ * Spark Itself); both ride, in manifest order — the twin's
+ * earlier strikes took only the later entry, and the packed
+ * store only the other, a divergence named in the open in
+ * tests/tinymark-stores.test.js and closed at the 1.25.3 strike.
+ * Shelf 15 (Training) joins by Aaron's word, Dec 14, 2026, with
+ * shelf 12's second file. NOT carried: 2 (the site's own
+ * calendar machinery stands), 3 (the roster is record, not
+ * knowledge), 4 (private by design), 5 (rides the SPATT and
+ * Sparkfellow roads).
  *
  * Usage:
  *   node scripts/build-shared-mind.mjs [--check] [--out <path>]
@@ -47,9 +57,9 @@ const DEFAULT_OUT = join(ROOT, "docs/assets/js/spark-shared-mind.js");
 const ENGINE_PATH = join(ROOT, "scripts/lib/shared-mind-engine.js");
 const CORE_DIR = process.env.SPARKFELLOW_CORE_DIR
   ? resolve(process.env.SPARKFELLOW_CORE_DIR)
-  : join(homedir(), "workspace/perf-build/tree");
+  : join(homedir(), "workspace/perf-build-conversation/tree");
 
-const ENTITLED = [1, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+const ENTITLED = [1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
 const EXCLUDED = {
   2: "the site's own calendar machinery stands",
   3: "the roster is record, not knowledge",
@@ -98,36 +108,48 @@ function readCore() {
   const versionMatch = [null, versionMatches[versionMatches.length - 1]];
   const manifestDoc = JSON.parse(readFileSync(join(CORE_DIR, "data/shelves-manifest.json"), "utf8"));
   const manifest = manifestDoc.shelves || [];
-  const byShelf = new Map(manifest.map((e) => [e.n, e]));
+  /* A shelf may stand in the manifest as more than one file
+   * (shelf 12: Aaron's Writings and the Spark Itself). Every
+   * entitled shelf's files ride whole, in manifest order, each
+   * verified against its own manifest entry. */
+  const byShelf = new Map();
+  for (const e of manifest) {
+    if (!byShelf.has(e.n)) byShelf.set(e.n, []);
+    byShelf.get(e.n).push(e);
+  }
 
   const shelves = [];
   for (const n of ENTITLED) {
-    const entry = byShelf.get(n);
-    if (!entry) fail(`shelf ${n} is entitled but missing from the core manifest`);
-    if (entry.status !== "present") fail(`shelf ${n} stands '${entry.status}' in the core manifest; a coming shelf is never answered from`);
-    const fileText = readFileSync(join(CORE_DIR, "data", entry.file), "utf8");
-    if (sha256(fileText) !== entry.sha256) {
-      fail(`shelf ${n} file hash does not match the core manifest (the core moved under the pin)`);
-    }
-    const parsed = JSON.parse(fileText);
-    const items = Array.isArray(parsed) ? parsed : parsed.items;
-    if (!Array.isArray(items)) fail(`shelf ${n} file does not carry an items list`);
-    if (items.length !== entry.items) {
-      fail(`shelf ${n} item count ${items.length} does not match the core manifest's ${entry.items}`);
-    }
-    for (const item of items) {
-      if (!item.label || !item.source) {
-        fail(`shelf ${n} item ${item.id || "?"} carries no label or no source; refused`);
+    const entries = byShelf.get(n);
+    if (!entries || !entries.length) fail(`shelf ${n} is entitled but missing from the core manifest`);
+    const items = [];
+    for (const entry of entries) {
+      if (entry.status !== "present") fail(`shelf ${n} stands '${entry.status}' in the core manifest; a coming shelf is never answered from`);
+      const fileText = readFileSync(join(CORE_DIR, "data", entry.file), "utf8");
+      if (sha256(fileText) !== entry.sha256) {
+        fail(`shelf ${n} file hash does not match the core manifest (the core moved under the pin)`);
       }
-      for (const field of [item.id, item.title, item.label, item.source, item.body]) {
-        for (const pattern of SECRET_SCREEN) {
-          if (pattern.test(String(field || ""))) {
-            fail(`secret screen hit in shelf ${n} item ${item.id || "?"}; emission refused whole`);
+      const parsed = JSON.parse(fileText);
+      const fileItems = Array.isArray(parsed) ? parsed : parsed.items;
+      if (!Array.isArray(fileItems)) fail(`shelf ${n} file does not carry an items list`);
+      if (fileItems.length !== entry.items) {
+        fail(`shelf ${n} item count ${fileItems.length} does not match the core manifest's ${entry.items}`);
+      }
+      for (const item of fileItems) {
+        if (!item.label || !item.source) {
+          fail(`shelf ${n} item ${item.id || "?"} carries no label or no source; refused`);
+        }
+        for (const field of [item.id, item.title, item.label, item.source, item.body]) {
+          for (const pattern of SECRET_SCREEN) {
+            if (pattern.test(String(field || ""))) {
+              fail(`secret screen hit in shelf ${n} item ${item.id || "?"}; emission refused whole`);
+            }
           }
         }
       }
+      items.push(...fileItems);
     }
-    shelves.push({ shelf: n, title: entry.name.replace(/^\d+ — /, ""), items });
+    shelves.push({ shelf: n, title: entries[0].name.replace(/^\d+ — /, ""), items });
   }
 
   return {

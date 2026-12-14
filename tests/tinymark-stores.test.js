@@ -4,7 +4,7 @@
  * The tiny-mark packed stores (Workstream 1 of the tiny-mark
  * outside shaping, Dec 12, 2026):
  *   - docs/assets/js/spark-shared-mind.tmk, the twin's entitled
- *     packed ground (473 items at the bench, 203,564 B);
+ *     packed ground (566 items at the bench, 244,257 B);
  *   - docs/assets/data/spark-library.tmk, the whole packed
  *     library (1,077 items at the bench, 479,576 B), the account
  *     home's mind store, standing under its 500,000 B asset
@@ -41,7 +41,7 @@ const Twin = require(path.join(ROOT, "docs/assets/js/spark-shared-mind.js"));
 const OFFICE = process.env.TINYMARK_OFFICE_DIR ||
   path.join(os.homedir(), "workspace/spark-shorthand");
 const CORE_DIR = process.env.SPARKFELLOW_CORE_DIR ||
-  path.join(os.homedir(), "workspace/perf-build/tree");
+  path.join(os.homedir(), "workspace/perf-build-conversation/tree");
 const BENCH = fs.existsSync(path.join(OFFICE, "tinymark_load.py")) &&
   fs.existsSync(path.join(CORE_DIR, "data/shelves-manifest.json"));
 
@@ -148,7 +148,7 @@ test("gloss road: any tiny stream reads back in plain words", () => {
 
 /* --------------------------------------- the entitled bundle */
 
-test("entitled bundle: the twin's ground packed — shared items field-proven, the shelf-12 divergence named", () => {
+test("entitled bundle: the twin's ground packed — shared items field-proven, the shelf-15 remainder named", () => {
   const text = fs.readFileSync(path.join(ROOT, "docs/assets/js/spark-shared-mind.js"), "utf8");
   const start = text.indexOf('{"core"');
   assert.ok(start >= 0, "the twin carries its struck DATA");
@@ -163,27 +163,27 @@ test("entitled bundle: the twin's ground packed — shared items field-proven, t
   const packed = entitled().items;
   assert.equal(entitled().stamp, whole().stamp,
     "both stores ride the one dictionary");
-  /* The bench's entitled packed set is 505 (443 riding by id
-   * from the office's standing store, 62 encoded fresh under
-   * the same dictionary, per the generator's own strike line),
-   * its shelf 12 being the Spark Itself shelf
-   * (shelf-12-spark-itself.json, 12 items). The struck JS twin,
-   * read against the core as it stands today, carries 541: the
-   * core manifest lists TWO shelf-12 entries and the twin
-   * generator's by-shelf map takes the later one (Aaron's
-   * writings, 48 items). That divergence is the core's
-   * duplicate entry, named here in the open: the field-by-field
-   * proof below runs over the 493 items both roads hold
-   * (541 - 48 writings + 12 Spark Itself = 505; 505 - 12 = 493),
-   * and the packed bundle's own shelf-12 items are proven
-   * against the core's Spark Itself file directly.
-   * (Re-struck at the 1.24.0 twin strike, Dec 13, 2026: the
-   * shared count stood 461 at the 1.22.0 strike and stands
-   * 493 now, counted from the two struck files themselves;
-   * the two divergent sets are proven whole against the
-   * core's two shelf-12 files below, and every shared item
-   * is field-proven, so the count is not taken on the
-   * strike's word.) */
+  /* The bench's entitled packed set is 566 (456 riding by id
+   * from the office's standing store, 110 encoded fresh under
+   * the same dictionary, per the generator's own strike line).
+   * The struck JS twin carries 807. The one remainder is named
+   * here in the open: shelf 15 (Training, 241 items) rides in
+   * the JS twin whole, by Aaron's word (Dec 14, 2026), but the
+   * office codec's dictionary does not yet hold the training
+   * shelf's glyph pairs — its strike refuses whole on a
+   * KeyError at ('DIG', '⁵') — so the packed form waits on the
+   * office dictionary learning that corpus, and the 241 stand
+   * as the twin-only set below, proven whole against the
+   * core's shelf-15 file. The shelf-12 divergence the two
+   * roads carried at the earlier strikes is CLOSED at this
+   * one: both roads now carry both of shelf 12's files (Aaron's
+   * Writings, 48, and the Spark Itself, 25), proven whole
+   * against the core's two files below.
+   * (Re-struck at the 1.25.3 twin strike, Dec 14, 2026: the
+   * shared count stood 493 at the 1.24.0 strike and stands 566
+   * now, counted from the two struck files themselves; every
+   * shared item is field-proven, so the count is not taken on
+   * the strike's word.) */
   const twinById = new Map(twinItems.map((i) => [i.id, i]));
   const packedById = new Map(packed.map((i) => [i.id, i]));
   let shared = 0;
@@ -193,7 +193,7 @@ test("entitled bundle: the twin's ground packed — shared items field-proven, t
     shared += 1;
     assert.equal(p.label, t.label, `${id}: label`);
   }
-  assert.equal(shared, 493, "493 items stand in both the twin strike and the packed bundle");
+  assert.equal(shared, 566, "566 items stand in both the twin strike and the packed bundle");
   if (BENCH) {
     /* Field-by-field, the packed bundle against the Python
      * road's own expansion of the same packed file (the fields
@@ -210,20 +210,26 @@ test("entitled bundle: the twin's ground packed — shared items field-proven, t
         assert.equal(p.body, g.body, `${p.id}: body`);
       }
     }
-    /* The packed bundle's shelf-12 ids are the Spark Itself
-     * file's ids, exactly; the twin strike's extra ids are the
-     * Aaron's writings file's, exactly. The divergence is the
-     * duplicate manifest entry, nothing else. */
+    /* Both roads carry both of shelf 12's files whole — the
+     * divergence is closed. The only twin-only set is shelf
+     * 15, the named dictionary remainder; nothing stands in
+     * the packed bundle that the twin does not hold. */
     const readCore = (f) => {
       const d = JSON.parse(fs.readFileSync(path.join(CORE_DIR, "data", f), "utf8"));
       return (Array.isArray(d) ? d : d.items).map((i) => i.id).sort();
     };
     const itselfIds = readCore("shelf-12-spark-itself.json");
     const writingsIds = readCore("shelf-12-aaron-writings.json");
+    const shelf12Ids = [...itselfIds, ...writingsIds].sort();
+    const inShelf12 = (i) => shelf12Ids.includes(i.id);
+    assert.deepEqual(packed.filter(inShelf12).map((i) => i.id).sort(),
+      shelf12Ids, "the packed bundle carries both shelf-12 files, whole");
+    assert.deepEqual(twinItems.filter(inShelf12).map((i) => i.id).sort(),
+      shelf12Ids, "the twin strike carries both shelf-12 files, whole");
     assert.deepEqual(packed.filter((i) => !twinById.has(i.id)).map((i) => i.id).sort(),
-      itselfIds, "packed-only ids are the Spark Itself shelf, whole");
+      [], "nothing stands in the packed bundle that the twin does not hold");
     assert.deepEqual(twinItems.filter((i) => !packedById.has(i.id)).map((i) => i.id).sort(),
-      writingsIds, "twin-only ids are the Aaron's writings shelf, whole");
+      readCore("shelf-15-training.json"), "twin-only ids are the training shelf, whole — the named dictionary remainder");
   }
 });
 
@@ -242,8 +248,12 @@ test("budget: the whole-library store stands under its 500,000 B asset budget, s
   // entitled ground grew with the core (527 -> 541 on the JS
   // road), so the packed bundle's bench size and count moved
   // 203,564 B / 473 items -> 218,138 B / 505 items.
-  assert.equal(entitledSize, 218138, "the entitled bundle stands at its bench size");
-  assert.equal(entitled().items.length, 505, "the entitled bundle holds the bench's 505 items");
+  // Re-struck at the 1.25.3 twin strike (Dec 14, 2026): shelf
+  // 12's second file joined the packed road (505 -> 566 items,
+  // 218,138 B -> 244,257 B); shelf 15 rides the JS twin only,
+  // the named dictionary remainder.
+  assert.equal(entitledSize, 244257, "the entitled bundle stands at its bench size");
+  assert.equal(entitled().items.length, 566, "the entitled bundle holds the bench's 566 items");
 });
 
 /* --------------------------------------------- the generator */
