@@ -36,7 +36,9 @@
  * one call and never stored, logged, or echoed.
  */
 
-import { tierForPrice, fetchSubscription } from "./stripe-core.mjs";
+import {
+  tierForPrice, fetchSubscription, createDeepPortalSession,
+} from "./stripe-core.mjs";
 
 /* ================= named constants (the stated numbers) ================= */
 
@@ -777,6 +779,32 @@ export async function askDeep(store, deps, { accountId, body, ownKeyHeader }) {
   };
 }
 
+/* ================= the keeper's portal road (D2) ================= */
+
+/* portalForAccount(store, env, transport, accountId, returnUrl)
+ * The keeper's cancel/manage road (Boost Round 2 Phase 4,
+ * defect D2): the standing's own Stripe customer is the
+ * only customer this road will ever open a portal for —
+ * read from the standing the door itself holds, never
+ * from anything the caller sends. A standing with no
+ * Stripe customer (floor, own-key, house, or none) has
+ * nothing to manage and is refused by name; the portal
+ * session itself is stripe-core's, with its own refusal
+ * order (preview, not connected). Opening the portal
+ * changes nothing: the keeper acts on Stripe's page,
+ * and any tier truth from it arrives by the verified
+ * webhook, as every tier truth does. */
+export async function portalForAccount(store, env, transport, accountId, returnUrl) {
+  const standing = await store.getDeepStanding(accountId);
+  const customerId = standing && typeof standing.stripeCustomerId === "string"
+    && standing.stripeCustomerId
+    ? standing.stripeCustomerId : null;
+  if (!customerId) {
+    return { ok: false, reason: "no-stripe-customer" };
+  }
+  return createDeepPortalSession({ env, transport, customerId, returnUrl });
+}
+
 /* ================= the Stripe standing road (§1.2) ================= */
 
 /* applyDeepStripeEvent(store, env, transport, event)
@@ -856,6 +884,52 @@ export async function applyDeepStripeEvent(store, env, transport, event, nowMs) 
    * Stripe before anything is written. */
   const sub = await fetchSubscription({ env, transport, subscriptionId });
   if (!sub) {
+    /* THE DELETED FALL (Boost Round 2 Phase 4, defect
+     * D3): a deleted subscription may be exactly the one
+     * Stripe will no longer read back — and refusing
+     * there would strand the stored standing at the
+     * bought tier, the record lying after a real
+     * cancellation. For the deleted event alone, the
+     * verified event's own payload IS the subscription
+     * (Stripe delivers the full object with this event),
+     * so the standing is written from it: status from
+     * the payload (a deleted subscription's own word,
+     * "canceled"), the tier retained — from the standing
+     * that stands, else from the payload's own price —
+     * and effectiveTier then falls to floor, as it must.
+     * The meter is never touched here: cancellation
+     * deletes nothing, and the month's counted history
+     * stands. Every other event keeps the old answer:
+     * unreadable, nothing written. */
+    if (event.type === "customer.subscription.deleted") {
+      const item = obj.items && Array.isArray(obj.items.data)
+        ? obj.items.data[0] : null;
+      const payloadPriceId = item && item.price
+        && typeof item.price.id === "string" ? item.price.id : null;
+      const tier = (standing && standing.tier)
+        || tierForPrice(env, payloadPriceId);
+      if (tier) {
+        const doc = {
+          accountId,
+          tier,
+          source: "stripe",
+          stripeCustomerId: customerId
+            || (standing ? standing.stripeCustomerId : null),
+          stripeSubscriptionId: subscriptionId,
+          stripeStatus: typeof obj.status === "string" && obj.status
+            ? obj.status : "canceled",
+          currentPeriodEnd: typeof obj.current_period_end === "number"
+            ? new Date(obj.current_period_end * 1000).toISOString()
+            : (standing ? (standing.currentPeriodEnd ?? null) : null),
+          updatedAt: typeof nowMs === "number" ? nowMs : Date.now(),
+        };
+        await store.putDeepStanding(doc);
+        return {
+          ok: true, granted: true, accountId,
+          tier: effectiveTier(doc), via: "event-payload",
+        };
+      }
+    }
     return { ok: true, granted: false, reason: "subscription-unreadable" };
   }
   const priceTier = tierForPrice(env, sub.priceId);

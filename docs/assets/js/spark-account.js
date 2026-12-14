@@ -50,6 +50,15 @@
   "use strict";
 
   var DOOR = "/.netlify/functions/accounts";
+  /* The deep mind's door (Boost Round 2 Phase 4, D1/D2):
+   * a sibling function with its own actions — standing,
+   * checkout, portal — behind the SAME session gate: the
+   * session this client already holds rides in the body,
+   * exactly as the accounts door's own actions carry it.
+   * (The function also stands at /api/deep by its own
+   * config; the page speaks the house's functions road,
+   * as every other client here does.) */
+  var DEEP_DOOR = "/.netlify/functions/deep";
   var SESSION_KEY = "sof.account.session.v1";
   var EMAIL_KEY = "sof.account.email.v1";
   /* The account id, held beside the session so the
@@ -235,6 +244,43 @@
     }
   }
 
+  function deepCall(body) {
+    return fetch(DEEP_DOOR, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        return { status: res.status, data: data };
+      });
+    });
+  }
+
+  /* The Spark's deep standing, as the deep door reads
+   * it: the effective tier, its source, and the meter.
+   * Tier truth is the door's — this client only asks. */
+  function deepStanding() {
+    return deepCall({ action: "standing", session: session() });
+  }
+
+  /* Opens the deep door's checkout for a bought tier
+   * ("deep" or "deepest"). The door answers a Stripe
+   * Checkout URL or a named refusal; paying happens on
+   * Stripe's page, and the tier itself arrives only by
+   * the door's verified webhook — never from this call
+   * and never from the checkout's return. */
+  function deepCheckout(tier) {
+    return deepCall({ action: "checkout", session: session(), tier: tier });
+  }
+
+  /* Opens Stripe's own subscription page (the Billing
+   * Portal) for this account's standing, where the
+   * keeper manages or cancels. The door refuses by name
+   * when no Stripe subscription stands here. */
+  function deepPortal() {
+    return deepCall({ action: "portal", session: session() });
+  }
+
   function pull() {
     return call({ action: "pull", session: session() });
   }
@@ -262,6 +308,9 @@
     requestPasswordReset: requestPasswordReset,
     setPasswordWithCode: setPasswordWithCode,
     signOut: signOut,
+    deepStanding: deepStanding,
+    deepCheckout: deepCheckout,
+    deepPortal: deepPortal,
     pull: pull,
     push: push,
     endAccount: endAccount,
@@ -271,5 +320,6 @@
     carry: carry,
     setCarry: setCarry,
     DOOR: DOOR,
+    DEEP_DOOR: DEEP_DOOR,
   };
 })(typeof window !== "undefined" ? window : globalThis);

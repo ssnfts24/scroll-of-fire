@@ -225,6 +225,12 @@ window.SparkKnowledge = {
    "domain": "Observatory"
   },
   {
+   "path": "farm.html",
+   "name": "The Farm Board · Codex of Reality",
+   "about": "The farm household's own board: a shared calendar, pinned notes, and the list of things we need.",
+   "domain": "Living"
+  },
+  {
    "path": "garden.html",
    "name": "the Garden",
    "about": "Thirteen beds, one for each Moon, kept with the farm record.",

@@ -445,6 +445,55 @@ export async function createDeepCheckoutSession({
 }
 
 /**
+ * Creates a Stripe Billing Portal session for a deep
+ * standing's customer — the keeper's own cancel/manage
+ * road (Boost Round 2 Phase 4, defect D2: Round 1
+ * specified this action; until it stood, a keeper could
+ * only cancel from the merchant-side Dashboard). The
+ * portal is Stripe's own hosted surface: the keeper
+ * manages or cancels the subscription there, under the
+ * portal configuration Aaron holds in his Dashboard
+ * (subscription cancellation enabled there — a Dashboard
+ * setting, not something code can switch on from here).
+ * Same discipline and refusal order as the deep
+ * checkout: preview, not connected, then the request's
+ * own shape (a standing with no Stripe customer has
+ * nothing to manage). No charge is made by this call;
+ * it only opens the door to Stripe's page.
+ */
+export async function createDeepPortalSession({
+  env, transport, customerId, returnUrl,
+}) {
+  const config = deepStripeConfig(env);
+  if (config.preview) {
+    return { ok: false, reason: "preview-context", words: PREVIEW_WORDS };
+  }
+  if (!config.connected) return refuse("stripe-not-connected");
+  if (!customerId || typeof customerId !== "string") {
+    return { ok: false, reason: "customer-required",
+      words: "There is no Stripe subscription standing on this " +
+        "account to manage — nothing was bought here, so there " +
+        "is nothing to cancel." };
+  }
+  const form = new URLSearchParams();
+  form.set("customer", customerId);
+  form.set("return_url", returnUrl);
+  const res = await transport("https://api.stripe.com/v1/billing_portal/sessions", {
+    method: "POST",
+    headers: {
+      authorization: `Bearer ${env[STRIPE_ENV.secretKey]}`,
+      "content-type": "application/x-www-form-urlencoded",
+    },
+    body: form.toString(),
+  });
+  if (!res || res.status !== 200 || !res.json || !res.json.url) {
+    return { ok: false, reason: "stripe-session-failed",
+      words: "Stripe did not open the subscription page. Nothing changed." };
+  }
+  return { ok: true, url: res.json.url, sessionId: res.json.id };
+}
+
+/**
  * Reads one subscription back from Stripe — the
  * webhook road's whole-write discipline: an event's
  * payload is a signal, and the standing is rewritten
