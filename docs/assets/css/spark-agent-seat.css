@@ -126,3 +126,285 @@ body.spark-seat-on {
   padding: 0.45rem 0.8rem;
   cursor: pointer;
 }
+
+/* The Messenger shape (spark-talk-marks.js, Dec 13, 2026):
+ * the talk's furniture. Every piece stands only on the
+ * visitor's own act: the menu on a hold or a right-click,
+ * the tray on its button, the record on its button. */
+
+.spark-seat-line .tm-text {
+  display: block;
+}
+
+.spark-seat-line .tm-quote {
+  display: block;
+  font-size: 0.78rem;
+  opacity: 0.75;
+  border-left: 2px solid rgba(212, 175, 55, 0.55);
+  padding-left: 0.45rem;
+  margin-bottom: 0.25rem;
+}
+
+.spark-seat-line .tm-meta {
+  display: block;
+  font-size: 0.7rem;
+  opacity: 0.6;
+  margin-top: 0.15rem;
+}
+
+.spark-seat-line.is-unsent .tm-text {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.tm-sign {
+  height: 1.05em;
+  width: 1.05em;
+  vertical-align: -0.18em;
+}
+
+.tm-divider {
+  align-self: center;
+  margin: 0.3rem 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #ffe9a8;
+  opacity: 0.75;
+  text-align: center;
+}
+
+.tm-writing .tm-dots {
+  animation: tm-dots 1.2s ease-in-out infinite;
+}
+
+@keyframes tm-dots {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.tm-pinbar,
+.tm-replybar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 0.5rem;
+  background: rgba(212, 175, 55, 0.1);
+  padding: 0.35rem 0.55rem;
+  font-size: 0.78rem;
+  margin-bottom: 0.5rem;
+}
+
+.tm-pinbar[hidden],
+.tm-replybar[hidden],
+.tm-tray[hidden],
+.tm-record[hidden],
+.tm-menu[hidden] {
+  display: none;
+}
+
+.tm-pin-text {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.tm-pin-un,
+.tm-reply-clear {
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: transparent;
+  color: #ffe9a8;
+  border-radius: 0.4rem;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.tm-menu {
+  position: fixed;
+  z-index: 90;
+  min-width: 13.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 0.8rem;
+  background: rgba(16, 13, 7, 0.98);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* The card's top row: the house's three reaction marks,
+ * large, their words under them; a ring on the standing
+ * one. */
+.tm-card-reactions {
+  display: flex;
+  justify-content: space-around;
+  gap: 0.3rem;
+  padding: 0.25rem 0.1rem 0.4rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  margin-bottom: 0.3rem;
+}
+
+.tm-card-sign {
+  border: 1px solid transparent;
+  background: transparent;
+  color: #f3ead2;
+  border-radius: 0.6rem;
+  padding: 0.3rem 0.45rem 0.2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 0.68rem;
+}
+
+.tm-card-sign img {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: block;
+}
+
+.tm-card-sign:hover,
+.tm-card-sign:focus {
+  background: rgba(212, 175, 55, 0.15);
+}
+
+.tm-card-sign.is-standing {
+  border-color: rgba(212, 175, 55, 0.8);
+  background: rgba(212, 175, 55, 0.18);
+}
+
+.tm-menu-sign {
+  width: 1.15rem;
+  height: 1.15rem;
+  vertical-align: -0.25em;
+  margin-right: 0.5rem;
+}
+
+.tm-reaction-sign {
+  height: 1.05em;
+  width: 1.05em;
+  vertical-align: -0.18em;
+  margin-left: 0.3rem;
+}
+
+.tm-menu-item {
+  border: 0;
+  background: transparent;
+  color: #f3ead2;
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.88rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+}
+
+.tm-menu-item:hover,
+.tm-menu-item:focus {
+  background: rgba(212, 175, 55, 0.18);
+}
+
+.tm-tray {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.4rem;
+  margin-bottom: 0.5rem;
+  max-height: 10rem;
+  overflow-y: auto;
+}
+
+.tm-tray-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.tm-tray-emoji,
+.tm-tray-sign {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.2rem;
+  font-size: 1.05rem;
+  border-radius: 0.35rem;
+}
+
+.tm-tray-emoji:hover,
+.tm-tray-sign:hover {
+  background: rgba(212, 175, 55, 0.18);
+}
+
+.tm-tray-sign img {
+  width: 1.4rem;
+  height: 1.4rem;
+  display: block;
+}
+
+.tm-picker-btn {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffe9a8;
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  cursor: pointer;
+}
+
+.tm-tools {
+  margin-top: 0.5rem;
+}
+
+.tm-tool {
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  background: transparent;
+  color: #ffe9a8;
+  border-radius: 0.45rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  margin-right: 0.4rem;
+}
+
+.tm-record {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.5rem 0.6rem;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.tm-record-head {
+  margin: 0 0 0.4rem;
+  opacity: 0.85;
+}
+
+.tm-record-line {
+  margin: 0 0 0.3rem;
+}
+
+.tm-edit-field {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: inherit;
+  padding: 0.3rem 0.45rem;
+  margin-bottom: 0.3rem;
+}
+
+.tm-edit-save {
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  background: rgba(212, 175, 55, 0.15);
+  color: #ffe9a8;
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+  margin-right: 0.35rem;
+}
