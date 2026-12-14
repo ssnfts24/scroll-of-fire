@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>The Farm Board · Codex of Reality</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="The farm household's own board: a shared calendar, pinned notes, and the list of things we need. It opens only through the household's email.">
+  <link rel="canonical" href="https://codexofreality.org/farm.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Codex of Reality">
+  <meta property="og:title" content="The Farm Board">
+  <meta property="og:description" content="The farm household's own board. It opens only through the household's email.">
+  <meta property="og:url" content="https://codexofreality.org/farm.html">
+  <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/shared/branding/favicon.png">
+  <link rel="stylesheet" href="assets/css/farm-board.css?v=20261214-1">
+  <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="assets/js/farm-board.js?v=20261214-1"></script>
+</head>
+<body class="farm-body">
+  <main class="farm" id="farm-main">
+    <header class="farm-head">
+      <p class="farm-kicker">Irene&rsquo;s farm · the household board</p>
+      <h1 class="farm-title">The Farm Board</h1>
+      <p class="farm-date" id="farm-date">&nbsp;</p>
+      <p class="farm-pattern" id="farm-pattern">&nbsp;</p>
+    </header>
+
+    <p class="farm-words" id="farm-words" role="status" aria-live="polite"></p>
+
+    <!-- The door: email only. No shared word, no password. -->
+    <section class="farm-door" id="farm-door" hidden>
+      <h2>Come in by email</h2>
+      <p class="farm-note">This board opens only through the household&rsquo;s email.
+        Put in your email address and the board will send that address a sign-in link.
+        Tap the link and this phone is in &mdash; it will remember you.</p>
+      <form id="farm-door-form" autocomplete="on">
+        <label class="farm-label" for="farm-email">Your email address</label>
+        <input class="farm-input" id="farm-email" name="email" type="email" inputmode="email"
+               autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+        <!-- The honeypot a human never fills, in the house manner. -->
+        <input class="farm-door-trap" id="farm-door-trap" name="door" type="text"
+               tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="farm-button" id="farm-door-button" type="submit">Send my sign-in link</button>
+      </form>
+      <p class="farm-note">If your address is not on the household list, no link is sent
+        and nothing here says so &mdash; the board keeps its own counsel.</p>
+    </section>
+
+    <!-- Inside. -->
+    <div id="farm-inside" hidden>
+
+      <section class="farm-room" id="farm-calendar">
+        <h2>The calendar</h2>
+        <div class="farm-month" id="farm-month" aria-label="This month at a glance"></div>
+        <div id="farm-events"></div>
+        <form class="farm-form" id="farm-event-form">
+          <h3 id="farm-event-form-title">Add a thing</h3>
+          <label class="farm-label" for="farm-event-what">What</label>
+          <input class="farm-input" id="farm-event-what" type="text" maxlength="140" required>
+          <label class="farm-label" for="farm-event-day">Day</label>
+          <input class="farm-input" id="farm-event-day" type="date" required>
+          <label class="farm-label" for="farm-event-time">Time <span class="farm-optional">(if there is one)</span></label>
+          <input class="farm-input" id="farm-event-time" type="time">
+          <label class="farm-label" for="farm-event-who">Who is involved <span class="farm-optional">(if anyone)</span></label>
+          <input class="farm-input" id="farm-event-who" type="text" maxlength="60">
+          <button class="farm-button" type="submit" id="farm-event-submit">Put it on the calendar</button>
+          <button class="farm-button farm-button-quiet" type="button" id="farm-event-cancel" hidden>Never mind</button>
+        </form>
+      </section>
+
+      <section class="farm-room" id="farm-notes">
+        <h2>The board</h2>
+        <div id="farm-note-list"></div>
+        <form class="farm-form" id="farm-note-form">
+          <label class="farm-label" for="farm-note-text">Pin a note</label>
+          <input class="farm-input" id="farm-note-text" type="text" maxlength="280" required>
+          <button class="farm-button" type="submit">Pin it</button>
+        </form>
+      </section>
+
+      <section class="farm-room" id="farm-list">
+        <h2>Things we need</h2>
+        <div id="farm-item-list"></div>
+        <form class="farm-form" id="farm-item-form">
+          <label class="farm-label" for="farm-item-text">Add to the list</label>
+          <input class="farm-input" id="farm-item-text" type="text" maxlength="140" required>
+          <button class="farm-button" type="submit">Add it</button>
+        </form>
+      </section>
+
+      <section class="farm-room" id="farm-household">
+        <h2>The household</h2>
+        <div id="farm-member-list"></div>
+        <form class="farm-form" id="farm-resend-form">
+          <label class="farm-label" for="farm-resend-email">Send a fresh sign-in link to</label>
+          <input class="farm-input" id="farm-resend-email" type="email" inputmode="email" maxlength="254" required>
+          <button class="farm-button farm-button-quiet" type="submit">Send the link</button>
+        </form>
+        <form class="farm-form" id="farm-member-form" hidden>
+          <label class="farm-label" for="farm-member-email">Add an email address to the household</label>
+          <input class="farm-input" id="farm-member-email" type="email" inputmode="email" maxlength="254">
+          <button class="farm-button farm-button-quiet" type="submit">Add them</button>
+        </form>
+        <button class="farm-button farm-button-quiet" id="farm-sign-out" type="button">Sign this phone out</button>
+      </section>
+
+    </div>
+
+    <footer class="farm-foot">
+      <p>One board for the house: what is coming, what is pinned, what we need.
+         It opens only through the household&rsquo;s email, and to no one else.</p>
+    </footer>
+  </main>
+</body>
+</html>

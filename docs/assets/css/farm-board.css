@@ -1,0 +1,174 @@
+/*
+ * The Farm Board's dress (Dec 14, 2026).
+ *
+ * Its own simple room, in the house's colours: the deep
+ * ground, the gold line, the quiet grey for second words.
+ * Everything here is sized for one thumb on a phone: big
+ * words, big buttons, nothing small to hunt for. The board
+ * carries no site nav and no living layer on purpose — it
+ * is a household utility page, gated by its email door.
+ */
+
+:root {
+  --farm-bg: #05070d;
+  --farm-card: rgba(255, 255, 255, 0.035);
+  --farm-line: rgba(255, 255, 255, 0.14);
+  --farm-gold: #f3c97a;
+  --farm-ink: #eef1f8;
+  --farm-muted: #9aa4be;
+}
+
+* { box-sizing: border-box; }
+
+body.farm-body {
+  margin: 0;
+  background: var(--farm-bg);
+  color: var(--farm-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.farm {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 1.5rem 1.1rem 3rem;
+}
+
+.farm-head { margin-bottom: 1rem; }
+.farm-kicker {
+  margin: 0 0 0.25rem;
+  color: var(--farm-gold);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.farm-title { margin: 0; font-size: 2.1rem; line-height: 1.15; }
+.farm-date { margin: 0.6rem 0 0; font-size: 1.45rem; font-weight: 650; }
+.farm-pattern { margin: 0.15rem 0 0; color: var(--farm-muted); font-size: 1rem; }
+
+.farm-words {
+  min-height: 1.55em;
+  margin: 0.75rem 0;
+  color: var(--farm-gold);
+  font-size: 1.05rem;
+}
+.farm-words:empty { margin: 0; min-height: 0; }
+
+.farm-door,
+.farm-room {
+  background: var(--farm-card);
+  border: 1px solid var(--farm-line);
+  border-radius: 16px;
+  padding: 1.2rem 1.25rem 1.35rem;
+  margin: 1.1rem 0;
+}
+.farm-door h2,
+.farm-room h2 { margin: 0 0 0.7rem; font-size: 1.35rem; }
+.farm-room h3 { margin: 0 0 0.4rem; font-size: 1.1rem; }
+.farm-note { color: var(--farm-muted); margin: 0.5rem 0; }
+
+.farm-label { display: block; margin: 0.9rem 0 0.3rem; font-weight: 600; }
+.farm-optional { color: var(--farm-muted); font-weight: 400; }
+
+.farm-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--farm-line);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--farm-ink);
+  font-size: 1.05rem;
+}
+
+.farm-button {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin: 1rem 0 0;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--farm-gold);
+  background: var(--farm-gold);
+  color: #14100a;
+  font-weight: 700;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+.farm-button-quiet {
+  background: transparent;
+  color: var(--farm-gold);
+}
+.farm-button-small {
+  display: inline-block;
+  width: auto;
+  min-height: 44px;
+  margin: 0.35rem 0.4rem 0 0;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.98rem;
+}
+
+.farm-door-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* The month at a glance */
+.farm-month { margin: 0 0 1rem; }
+.farm-month-name { font-weight: 650; margin: 0 0 0.4rem; }
+.farm-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.farm-month-grid .farm-dow {
+  color: var(--farm-muted);
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 0.15rem 0;
+}
+.farm-day-cell {
+  position: relative;
+  min-height: 42px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--farm-ink);
+  font-size: 0.98rem;
+  cursor: pointer;
+  padding: 0.2rem 0;
+}
+.farm-day-cell.is-today { border-color: var(--farm-gold); }
+.farm-day-cell.is-past { color: var(--farm-muted); }
+.farm-day-cell .farm-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--farm-gold);
+}
+
+/* The three parts */
+.farm-day-group { margin: 0 0 1rem; }
+.farm-day-name { margin: 0 0 0.35rem; font-weight: 650; font-size: 1.08rem; }
+.farm-row {
+  border-top: 1px solid var(--farm-line);
+  padding: 0.6rem 0;
+}
+.farm-row:first-child { border-top: none; }
+.farm-row-main { margin: 0; }
+.farm-row-meta { margin: 0.15rem 0 0; color: var(--farm-muted); font-size: 0.95rem; }
+.farm-row.is-done .farm-row-main { text-decoration: line-through; color: var(--farm-muted); }
+.farm-empty { color: var(--farm-muted); margin: 0.4rem 0 0.8rem; }
+
+.farm-form { margin-top: 1.1rem; border-top: 1px solid var(--farm-line); padding-top: 0.6rem; }
+.farm-form:first-of-type { border-top: none; padding-top: 0; }
+
+.farm-foot { color: var(--farm-muted); margin: 1.6rem 0 0; font-size: 0.98rem; }

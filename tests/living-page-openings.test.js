@@ -50,6 +50,11 @@ const EXCLUDED = [
   // page — a utility page, as aiyana-dashboard.html; unlisted,
   // reached only by its link; no living layer.
   "hadley/index.html",
+  // The Farm Board (Dec 14, 2026): the farm household's private
+  // board — a utility page, as aiyana-dashboard.html; unlisted,
+  // reached only through the household's email door, which is
+  // gated server-side; no living layer.
+  "farm.html",
   // Page programme (Nov 24, 2026): the Remnant Whitepaper folded into
   // the Codex White Paper as Part II; this page is a redirect stub now.
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",

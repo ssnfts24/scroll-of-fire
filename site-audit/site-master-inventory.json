@@ -3,14 +3,14 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 544,
-    "publicHtmlPages": 232,
+    "resources": 545,
+    "publicHtmlPages": 233,
     "catalogEntries": 95,
     "issueCounts": {
       "no-global-navigation": 96,
       "not-linked-directly-from-homepage": 41,
       "deployed-but-unlinked": 67,
-      "unreachable-from-homepage": 9,
+      "unreachable-from-homepage": 10,
       "compatibility-redirect-page": 7,
       "reachable-only-through-atlas": 5,
       "not-in-sitemap": 2,
@@ -817,7 +817,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (136 files)",
+      "title": "docs/assets/css (137 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -902,7 +902,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (374 files)",
+      "title": "docs/assets/js (378 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2372,6 +2372,34 @@
       "discoverability": null,
       "issues": [
         "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:farm.html",
+      "title": "The Farm Board · Codex of Reality",
+      "description": "The farm household's own board: a shared calendar, pinned notes, and the list of things we need. It opens only through the household's email.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/farm.html",
+      "publicUrl": "https://codexofreality.org/farm.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "https://codexofreality.org/farm.html",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "farm.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
       ]
     },
     {
@@ -15393,7 +15421,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (451 files)",
+      "title": "tests/ (453 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,

@@ -28,12 +28,12 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 232,
+    "pages": 233,
     "byDomain": {
       "Observatory": 8,
       "Knowledge": 120,
       "Research": 51,
-      "Living": 10,
+      "Living": 11,
       "Spark": 6,
       "Play": 3,
       "Stories": 8,
@@ -1133,6 +1133,28 @@
       "maintenance_status": "active"
     },
     {
+      "id": "farm",
+      "path": "farm.html",
+      "title": "The Farm Board · Codex of Reality",
+      "description": "The farm household's own board: a shared calendar, pinned notes, and the list of things we need. It opens only through the household's email.",
+      "primary_domain": "Living",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/farm.html",
+      "parent": "index.html",
+      "related_pages": [],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "unlisted",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:a3a74c3b18d7",
+      "maintenance_status": "active"
+    },
+    {
       "id": "pattern-garden",
       "path": "garden.html",
       "title": "The Pattern Garden · the Garden · Remnant Lab · Scroll of Fire",
@@ -1449,7 +1471,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:700cf5427c5e",
+      "content_version": "sha256:511117feca97",
       "maintenance_status": "active"
     },
     {
