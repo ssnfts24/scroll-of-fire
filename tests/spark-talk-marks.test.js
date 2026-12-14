@@ -135,16 +135,18 @@ test("the shape's furniture is dressed, and nothing in it pops up unasked", () =
   }
   const marks = read("docs/assets/js/spark-talk-marks.js");
   assert.match(marks, /contextmenu/, "right-click opens the actions");
-  assert.equal(Marks.HOLD_MS, 300, "the hold is quicker, by Aaron's ruling");
+  assert.equal(Marks.HOLD_MS, 250, "the hold is the app's one quicker constant, by Aaron's ruling");
   assert.ok(!/setTimeout\(\(\) => openMenu/.test(marks.replace(/holdTimer = window\.setTimeout\(\(\) => openMenu\(el\), HOLD_MS\)/, "")), "the menu opens only from the visitor's hold or right-click");
 });
 
 test("the reactions are the house's own marks, never emoji faces (Aaron's ruling, Dec 13, 2026, 23:43)", () => {
-  // Like rises, Heart is the Hearth-heart, Dislike falls:
-  // the three chosen from the signary by their meanings.
-  assert.equal(Marks.REACTIONS.like.signFile, "signs/the-seed.svg");
+  // The three are the Sparkfellow 1.25.1 round's own
+  // choices, matched by name so the surfaces read as one:
+  // Like is Well Done, Heart is the Hearth-heart, Dislike
+  // is Shadow.
+  assert.equal(Marks.REACTIONS.like.signFile, "signals/well-done.svg");
   assert.equal(Marks.REACTIONS.heart.signFile, "emoji/ember-heart.svg");
-  assert.equal(Marks.REACTIONS.dislike.signFile, "signals/waiting.svg");
+  assert.equal(Marks.REACTIONS.dislike.signFile, "signs/element-shadow.svg");
   for (const kind of ["like", "heart", "dislike"]) {
     assert.ok(fs.existsSync(path.join(root, "docs/assets/signary", Marks.REACTIONS[kind].signFile)), kind + "'s mark is a drawn signary entry");
     assert.ok(!Marks.REACTIONS[kind].glyph, kind + " carries no emoji glyph");
