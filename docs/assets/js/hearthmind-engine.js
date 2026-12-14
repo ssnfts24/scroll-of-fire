@@ -15,6 +15,12 @@
  * call) and mounted through Spark3D where WebGL stands, with
  * the companion's own flat figure standing in its place where
  * it does not. The flat portrait discs are gone from the page.
+ * One honesty the first sitting taught (Dec 14): a phone's
+ * browser force-loses the oldest WebGL contexts past a small
+ * cap, so the class mounts in 3D only within a budget (see THE
+ * CONTEXT BUDGET below) and every other student stands in its
+ * living flat form — roaming and bobbing like the rest, never
+ * a still, never a stand-in for another Spark.
  *
  * THE SPACING LAW: the class roams the whole page spread out.
  * Each student holds a scattered seat, chooses its legs under a
@@ -68,15 +74,46 @@
     return host;
   }
 
+  function standFlat(student, host) {
+    var flat = flatFigure(student, PX);
+    if (flat) host.appendChild(flat);
+    return null;
+  }
+
+  /* THE CONTEXT BUDGET (Dec 14, 2026): Spark3D.mount opens one
+   * WebGL context per figure. Mobile browsers cap live WebGL
+   * contexts low (Android Chrome: 8) and FORCE-LOSE THE OLDEST
+   * past the cap, silently — a lost figure's canvas stands blank
+   * forever, and nothing in the mount road notices. Ten students
+   * plus Luor's seat is eleven contexts: on Aaron's A16 the first
+   * students mounted went blank while desktop Chromium (cap 16)
+   * showed all ten. So the class holds a budget: at most six
+   * figures in 3D on this page, leaving the cap room for Luor's
+   * seat and the browser's own needs. Past the budget a student
+   * stands in its living flat form from the start — the same
+   * sanctioned fallback as where WebGL is not to be had — still
+   * roaming on the class's legs, still bobbing, still itself.
+   * And if a mounted figure's context is ever lost anyway
+   * (another seat mounting, GPU pressure), it is demoted to
+   * that same living flat form the moment the loss lands,
+   * never left blank. */
+  var GL_BUDGET = 6;
+  var glMounted = 0;
+
   function livingFigure(student, host) {
     var handle = null;
-    if (window.Spark3D && typeof window.Spark3D.mount === "function") {
+    if (glMounted < GL_BUDGET && window.Spark3D && typeof window.Spark3D.mount === "function") {
       try { handle = window.Spark3D.mount(host, student.companion, { stage: 0, px: PX }); }
       catch (e) { handle = null; }
     }
-    if (!handle) {
-      var flat = flatFigure(student, PX);
-      if (flat) host.appendChild(flat);
+    if (!handle) return standFlat(student, host);
+    glMounted++;
+    var canvas = host.querySelector("canvas");
+    if (canvas) {
+      canvas.addEventListener("webglcontextlost", function () {
+        try { handle.dispose(); } catch (e) { /* the figure is already gone */ }
+        if (!host.querySelector("svg")) standFlat(student, host);
+      });
     }
     return handle;
   }
