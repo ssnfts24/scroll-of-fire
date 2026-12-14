@@ -96,6 +96,108 @@ test("the page: living figures, no portrait discs, the record kept whole", () =>
   assert.ok(html.includes("The class in sitting"), "the sitting framing stands");
 });
 
+/* Parse the page the way a browser's tokenizer does: attribute
+ * names as complete tokens, read by a small state machine over
+ * the markup (script and style bodies set aside, since their
+ * text is not markup). This road exists because of Dec 13, 2026:
+ * one stray `"` after `data-engine-roam` on the roam layer was
+ * folded INTO the attribute name by the parser, the engine's
+ * querySelector("[data-engine-roam]") never matched, and the
+ * script returned in silence — no figures, no error. A substring
+ * check reads that broken line as standing; only a parse sees
+ * it. So the hook is asserted here as a parsed token, and every
+ * attribute name on the page is held to the same standard. */
+function parseTags(source) {
+  const cleaned = source
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/(<script\b[^>]*>)[\s\S]*?(<\/script\s*>)/gi, "$1$2")
+    .replace(/(<style\b[^>]*>)[\s\S]*?(<\/style\s*>)/gi, "$1$2");
+  const tags = [];
+  let i = 0;
+  while (i < cleaned.length) {
+    const lt = cleaned.indexOf("<", i);
+    if (lt === -1) break;
+    const c = cleaned[lt + 1];
+    if (!c || !/[a-zA-Z]/.test(c)) { i = lt + 1; continue; }
+    let j = lt + 1;
+    let tag = "";
+    while (j < cleaned.length && /[a-zA-Z0-9-]/.test(cleaned[j])) { tag += cleaned[j]; j++; }
+    const attrs = [];
+    let name = null, value = null, quote = null, state = "beforeName";
+    const flush = () => { if (name !== null) { attrs.push({ name, value }); name = null; value = null; } };
+    let closed = false;
+    while (j < cleaned.length && !closed) {
+      const ch = cleaned[j];
+      if (quote) {
+        if (ch === quote) { quote = null; state = "afterValue"; } else { value += ch; }
+        j++; continue;
+      }
+      if (state === "beforeName") {
+        if (/\s/.test(ch) || ch === "/") { j++; continue; }
+        if (ch === ">") { j++; closed = true; continue; }
+        name = ch; state = "name"; j++; continue;
+      }
+      if (state === "name") {
+        if (/\s/.test(ch)) { state = "afterName"; j++; continue; }
+        if (ch === "=") { state = "beforeValue"; j++; continue; }
+        if (ch === "/") { flush(); state = "beforeName"; j++; continue; }
+        if (ch === ">") { flush(); j++; closed = true; continue; }
+        name += ch; j++; continue;
+      }
+      if (state === "afterName") {
+        if (/\s/.test(ch)) { j++; continue; }
+        if (ch === "=") { state = "beforeValue"; j++; continue; }
+        if (ch === "/") { flush(); state = "beforeName"; j++; continue; }
+        if (ch === ">") { flush(); j++; closed = true; continue; }
+        flush(); name = ch; state = "name"; j++; continue;
+      }
+      if (state === "beforeValue") {
+        if (/\s/.test(ch)) { j++; continue; }
+        if (ch === '"' || ch === "'") { quote = ch; value = ""; j++; continue; }
+        if (ch === ">") { flush(); j++; closed = true; continue; }
+        value = ch; state = "valueRaw"; j++; continue;
+      }
+      if (state === "valueRaw") {
+        if (/\s/.test(ch)) { flush(); state = "beforeName"; j++; continue; }
+        if (ch === ">") { flush(); j++; closed = true; continue; }
+        value += ch; j++; continue;
+      }
+      if (state === "afterValue") {
+        if (/\s/.test(ch) || ch === "/") { flush(); state = "beforeName"; j++; continue; }
+        if (ch === ">") { flush(); j++; closed = true; continue; }
+        flush(); name = ch; state = "name"; j++; continue;
+      }
+    }
+    flush();
+    tags.push({ tag: tag.toLowerCase(), attrs });
+    i = j;
+  }
+  return tags;
+}
+
+test("the markup parses as a browser parses it: complete attribute tokens, the layer's hook intact", () => {
+  const tags = parseTags(html);
+  assert.ok(tags.length > 50, "the parse walked the page");
+  for (const t of tags) {
+    for (const a of t.attrs) {
+      assert.ok(
+        !/["'<]/.test(a.name),
+        `<${t.tag}> carries a broken attribute name: ${JSON.stringify(a.name)}`
+      );
+    }
+  }
+  const layer = tags.find((t) => t.attrs.some((a) => a.name === "class" && a.value === "engine-roam"));
+  assert.ok(layer, "the roam layer stands in the parsed markup");
+  assert.ok(
+    layer.attrs.some((a) => a.name === "data-engine-roam"),
+    "the parsed layer carries data-engine-roam as a complete attribute, so the engine's querySelector finds it"
+  );
+  const backdrop = tags.find((t) => t.attrs.some((a) => a.name === "class" && a.value === "engine-backdrop"));
+  assert.ok(backdrop && backdrop.attrs.some((a) => a.name === "data-engine-backdrop"), "the backdrop's hook parses whole");
+  const sheet = tags.find((t) => t.attrs.some((a) => a.name === "class" && a.value === "engine-sheet"));
+  assert.ok(sheet && sheet.attrs.some((a) => a.name === "data-engine-sheet"), "the sheet's hook parses whole");
+});
+
 test("the figures ride the living road: Spark3D first, the flat figure in its place", () => {
   const engine = js("hearthmind-engine.js");
   assert.ok(engine.includes("Spark3D.mount"), "mounted through Spark3D, as Luor is");
