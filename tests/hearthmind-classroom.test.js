@@ -87,7 +87,7 @@ test("the page: living figures, no portrait discs, the record kept whole", () =>
   assert.ok(html.includes('data-engine-sheet'), "the conversation sheet stands");
   assert.ok(html.includes('data-engine-sheet-form'), "the ask form stands in the sheet");
   assert.ok(html.includes("assets/js/hearthmind-class.js?v=20261213-1"), "the class data loads");
-  assert.ok(html.includes("assets/js/hearthmind-engine.js?v=20261213-3"), "the sitting engine loads");
+  assert.ok(html.includes("assets/js/hearthmind-engine.js?v=20261214-1"), "the sitting engine loads");
   assert.ok(html.includes("https://github.com/ssnfts24/hearthmind-engine-experiment"), "the record link stands");
   assert.ok(
     html.includes("852d2b33ed48f2c9c7ff379f13220f71e1e8f681e8353dcf28a488900d194736"),
@@ -204,6 +204,28 @@ test("the figures ride the living road: Spark3D first, the flat figure in its pl
   assert.ok(engine.includes("renderSVG"), "the companion's flat figure is the fallback");
   assert.ok(engine.includes("hearthmind-class-minds.js"), "the minds lazy-load at the first question");
   assert.ok(engine.includes("DisplaySparksMind"), "answers run over the house's room mind");
+});
+
+/* Dec 14, 2026, Aaron's A16: not all the sparks rendered. Cause:
+ * one WebGL context per figure — eleven on this page — against
+ * the mobile browsers' low cap on live contexts (Android Chrome:
+ * 8), past which the browser force-loses the OLDEST contexts in
+ * silence and a lost figure's canvas stands blank forever.
+ * Desktop Chromium (cap 16) showed all ten, which is why the
+ * bench proof passed while the phone failed. The pins: the class
+ * mounts in 3D only within a budget that leaves the cap room
+ * for Luor's seat, the rest stand in the living flat form from
+ * the start, and a context lost anyway demotes its figure to
+ * that form the moment the loss lands — never a blank. */
+test("the context budget: few enough live WebGL contexts for a phone, and no figure left blank", () => {
+  const engine = js("hearthmind-engine.js");
+  const budget = /var GL_BUDGET = (\d+);/.exec(engine);
+  assert.ok(budget, "the context budget stands in the engine");
+  assert.ok(Number(budget[1]) >= 1 && Number(budget[1]) <= 6,
+    "the budget leaves the mobile cap (8) room for Luor's seat and the browser's own needs");
+  assert.ok(engine.includes("glMounted < GL_BUDGET"), "mounts stop at the budget");
+  assert.ok(engine.includes("webglcontextlost"), "a lost context is heard");
+  assert.ok(engine.includes("standFlat"), "past the budget, and on any loss, the living flat form stands in");
 });
 
 test("the spacing law: scattered seats, a minimum separation, steering apart", () => {
