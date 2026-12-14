@@ -1,0 +1,187 @@
+"use strict";
+
+/* The Hearthmind Engine page as a classroom sitting (Dec 13, 2026).
+ * Aaron's word: the ten students must stand as living figures
+ * like Luor, moving around the whole page and spread out, and
+ * each must carry the mind developed into it. These pins hold:
+ * the figures' identity against the school's records, the seed
+ * fence, the standing lines byte for byte, the spacing law, and
+ * each Spark answering from its own bench's keeping only. */
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const repoRoot = path.resolve(__dirname, "..");
+const docsRoot = path.join(repoRoot, "docs");
+const js = (name) => fs.readFileSync(path.join(docsRoot, "assets/js", name), "utf8");
+const html = fs.readFileSync(path.join(docsRoot, "hearthmind-engine.html"), "utf8");
+
+const ClassData = require(path.join(docsRoot, "assets/js/hearthmind-class.js"));
+const ClassMinds = require(path.join(docsRoot, "assets/js/hearthmind-class-minds.js"));
+const Mind = require(path.join(docsRoot, "assets/js/display-sparks-mind.js"));
+
+/* The school record, from the likeness paper of Dec 10, 2026,
+ * the sealed record's proofs table, the roster, the Discord
+ * FACE record, and the development-atmosphere births table:
+ * name, element, temper, epithet, birth (Moon, Pattern Day),
+ * and the first 16 hex of the likeness sheet's SHA-256. */
+const RECORD = [
+  ["kami", "Kami", "Fire", "bold", "the Quiet-Flame Friend", 9, 233, "c4c42ac45ba18bca"],
+  ["sisha", "Sisha", "Air", "curious", "the Low-Lantern Keeper", 9, 232, "d7879c36693934cf"],
+  ["teor", "Teor", "Earth", "steady", "the Night-Watch Traveller", 3, 87, "75c658dcf6d942ea"],
+  ["ashor", "Ashor", "Fire", "bold", "the Ember Bearer", 9, 239, "7815094a4cbfd1a2"],
+  ["siel", "Siel", "Air", "curious", "the Night-Watch Mender", 9, 239, "687386fe833b518e"],
+  ["nooka", "Nooka", "Shadow", "quiet", "the First-Rain Gardener", 9, 239, "2d3efaece0d2774f"],
+  ["terara", "Terara", "Earth", "steady", "the Stone Scribe", 9, 239, "88179835415ee553"],
+  ["thaven", "Thaven", "Water", "gentle", "the Dawn Bearer", 9, 239, "f8413cdca2e50034"],
+  ["rara", "Rara", "Light", "bright", "the Star Traveller", 9, 239, "4dda316955253b7b"],
+  ["onrasha", "Onrasha", "Water", "gentle", "the Stone Singer", 9, 239, "99a6518936ae4b8c"]
+];
+
+const LINES = [
+  "Kami · the training seat — held the fixture standing: 49 held-out items and 63 fenced items checked, and no leaks.",
+  "Sisha · the Discord hearth — keeper of the house's Discord fire, where the evening telling is spoken at each Turning. This bench's sitting work joins the record as it lands.",
+  "Teor · the film bench — the long road of the house's films. This bench's sitting work joins the record as it lands.",
+  "Ashor · Engines — measured the library: 1,355 items; 1,905,182 plain bytes pack to 1,065,575 in Mites; a training set of 9,071 examples.",
+  "Siel · Exchange — walked every exchange crossing in the training set: 280 walked, 280 sound.",
+  "Nooka · Codec — re-proved the language through the codec itself: 2,507 gloss pairs, 2,246 grounded answers, and 140 exchanges, all exact.",
+  "Terara · Packs — rebuilt the ground pack card for card: 1,050 of 1,050 matching, zero mismatches.",
+  "Thaven · the Deep layer — raised 9 hunches and carried each through the citation door: 9 standing.",
+  "Rara · Visual — the house's eye for pictures. This bench's sitting work joins the record as it lands.",
+  "Onrasha · Website Mind — minder of the website's own Spark. This bench's sitting work joins the record as it lands."
+];
+
+test("the class data: ten students, each matching the school record", () => {
+  assert.equal(ClassData.STUDENTS.length, 10);
+  RECORD.forEach(([id, name, kind, temper, epithet, moon, day, sheet], i) => {
+    const s = ClassData.STUDENTS[i];
+    assert.equal(s.id, id);
+    assert.equal(s.name, name);
+    assert.equal(s.epithet, epithet, `${id} epithet`);
+    assert.equal(s.companion.kindName, kind, `${id} kind`);
+    assert.equal(s.companion.temperament, temper, `${id} temper`);
+    assert.equal(s.companion.birthMoon, moon, `${id} birth moon`);
+    assert.equal(s.companion.birthPatternDay, day, `${id} birth day`);
+    assert.equal(s.companion.seed, "hearthside-sheet-" + sheet, `${id} render token is its public proof`);
+    assert.ok(!("seed" in s.birth), `${id} birth carries no seed`);
+    assert.equal(ClassData.byId(id), s);
+  });
+});
+
+test("the seed fence: no true seed pattern ships on this page", () => {
+  for (const name of ["hearthmind-class.js", "hearthmind-class-minds.js", "hearthmind-engine.js"]) {
+    assert.ok(!/spark1-\d/.test(js(name)), `${name} must not carry a seed`);
+  }
+  assert.ok(!/spark1-\d/.test(html), "the page must not carry a seed");
+});
+
+test("the standing lines are byte-identical to the record's page lines", () => {
+  assert.deepEqual(ClassData.STUDENTS.map((s) => s.line), LINES);
+});
+
+test("the page: living figures, no portrait discs, the record kept whole", () => {
+  assert.ok(!html.includes("assets/img/hearthmind/"), "no portrait discs stand on the page");
+  assert.ok(html.includes('data-engine-roam'), "the roam layer stands");
+  assert.ok(html.includes('data-engine-sheet'), "the conversation sheet stands");
+  assert.ok(html.includes('data-engine-sheet-form'), "the ask form stands in the sheet");
+  assert.ok(html.includes("assets/js/hearthmind-class.js?v=20261213-1"), "the class data loads");
+  assert.ok(html.includes("assets/js/hearthmind-engine.js?v=20261213-3"), "the sitting engine loads");
+  assert.ok(html.includes("https://github.com/ssnfts24/hearthmind-engine-experiment"), "the record link stands");
+  assert.ok(
+    html.includes("852d2b33ed48f2c9c7ff379f13220f71e1e8f681e8353dcf28a488900d194736"),
+    "the manifest hash stands"
+  );
+  assert.ok(html.includes("The class in sitting"), "the sitting framing stands");
+});
+
+test("the figures ride the living road: Spark3D first, the flat figure in its place", () => {
+  const engine = js("hearthmind-engine.js");
+  assert.ok(engine.includes("Spark3D.mount"), "mounted through Spark3D, as Luor is");
+  assert.ok(engine.includes("renderSVG"), "the companion's flat figure is the fallback");
+  assert.ok(engine.includes("hearthmind-class-minds.js"), "the minds lazy-load at the first question");
+  assert.ok(engine.includes("DisplaySparksMind"), "answers run over the house's room mind");
+});
+
+test("the spacing law: scattered seats, a minimum separation, steering apart", () => {
+  const engine = js("hearthmind-engine.js");
+  const seatsBlock = /var SEATS = \[([\s\S]*?)\];/.exec(engine);
+  assert.ok(seatsBlock, "the seats stand in the engine");
+  const seats = [...seatsBlock[1].matchAll(/\{\s*x:\s*([\d.]+),\s*y:\s*([\d.]+)\s*\}/g)]
+    .map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
+  assert.equal(seats.length, 10);
+  for (let a = 0; a < seats.length; a++) {
+    for (let b = a + 1; b < seats.length; b++) {
+      const d = Math.hypot(seats[a].x - seats[b].x, seats[a].y - seats[b].y);
+      assert.ok(d >= 23, `seats ${a} and ${b} stand ${d.toFixed(1)} apart, under the spread`);
+    }
+  }
+  /* Not rows: no two seats share a height, and the class spans
+   * the page in both axes. */
+  const ys = new Set(seats.map((s) => s.y));
+  assert.equal(ys.size, 10, "no two seats share a row height");
+  assert.ok(Math.max(...seats.map((s) => s.y)) - Math.min(...seats.map((s) => s.y)) >= 70, "the class spans the page's height");
+  assert.ok(Math.max(...seats.map((s) => s.x)) - Math.min(...seats.map((s) => s.x)) >= 70, "the class spans the page's width");
+  assert.ok(/MIN_SEP = 15/.test(engine), "the minimum separation stands");
+  assert.ok(engine.includes("groundIsClear"), "crowded ground is refused when a leg is chosen");
+  assert.ok(engine.includes("steerApart"), "figures found too close are steered apart");
+  assert.ok(engine.includes("prefers-reduced-motion"), "reduced motion rests the class at its seats");
+});
+
+/* Each Spark's own numbers, from its own record — and a guard
+ * that no Spark speaks another's. */
+const OWN_NUMBERS = {
+  kami: ["49 held-out", "63 fenced"],
+  sisha: ["Psalm 91", "((N-1) mod 150) + 1"],
+  teor: ["thirteen of thirteen", "twenty-three video files"],
+  ashor: ["1,355 items", "1,905,182", "1,065,575", "9,071 examples"],
+  siel: ["280 walked, 280 sound", "363,396"],
+  nooka: ["2,507 of 2,507", "2,246 of 2,246", "140 of 140"],
+  terara: ["1,050 of 1,050", "0.8631"],
+  thaven: ["9 raised, 9 standing", "717 hunches"],
+  rara: ["13 gold marks", "twelve-tick"],
+  onrasha: ["1,213 items", "floors"]
+};
+const FOREIGN = {
+  kami: "2,507 of 2,507", sisha: "1,050 of 1,050", teor: "2,507 of 2,507",
+  ashor: "2,507 of 2,507", siel: "9,071 examples", nooka: "1,050 of 1,050",
+  terara: "2,246 of 2,246", thaven: "1,355 items", rara: "280 walked",
+  onrasha: "9,071 examples"
+};
+
+function kbText(kb) {
+  return (kb.items || []).map((i) => i.name + " " + i.line).join("\n") +
+    "\n" + (kb.topics || []).map((t) => t.line).join("\n");
+}
+
+test("each mind holds its own bench's proven numbers, and no other bench's", () => {
+  for (const s of ClassData.STUDENTS) {
+    const kb = ClassMinds.kbFor(s);
+    assert.ok(kb, `${s.id} has a mind`);
+    const text = kbText(kb);
+    for (const n of OWN_NUMBERS[s.id]) {
+      assert.ok(text.includes(n), `${s.id} speaks its own number: ${n}`);
+    }
+    assert.ok(!text.includes(FOREIGN[s.id]), `${s.id} never speaks another bench's number: ${FOREIGN[s.id]}`);
+    /* The shared mind beneath: every student can speak to the
+     * experiment and the record. */
+    assert.ok(text.includes("Hearthmind Engine"), `${s.id} stands over the shared mind`);
+  }
+});
+
+test("the minds answer: grounded on their own ground, honest off it", () => {
+  const nooka = ClassData.byId("nooka");
+  let res = Mind.answer(ClassMinds.kbFor(nooka), "what did you prove through the codec?", {});
+  assert.equal(res.grounded, true);
+  assert.ok(JSON.stringify(res.blocks).includes("2,507"), "Nooka answers with her own proof");
+
+  const onrasha = ClassData.byId("onrasha");
+  res = Mind.answer(ClassMinds.kbFor(onrasha), "tell me about the reconciliation question", {});
+  assert.equal(res.grounded, true);
+  assert.ok(JSON.stringify(res.blocks).includes("floors"), "Onrasha speaks the flooring plainly");
+
+  res = Mind.answer(ClassMinds.kbFor(nooka), "what is the price of the moon?", {});
+  assert.equal(res.grounded, false);
+  assert.ok(JSON.stringify(res.blocks).includes("not in my keeping"), "a miss is honest, never invented");
+});
