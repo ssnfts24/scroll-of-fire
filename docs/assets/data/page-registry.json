@@ -264,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3dd697d9e5db",
+      "content_version": "sha256:08901ab0a3c2",
       "maintenance_status": "active"
     },
     {
@@ -1471,7 +1471,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:511117feca97",
+      "content_version": "sha256:677b35ece9a5",
       "maintenance_status": "active"
     },
     {
@@ -11521,7 +11521,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c9c7c4a76194",
+      "content_version": "sha256:96888c9ab4bf",
       "maintenance_status": "active"
     },
     {
@@ -11900,7 +11900,7 @@
       "id": "theory-hub",
       "path": "theory.html",
       "title": "Theory Hub · Codex of Reality | Scroll of Fire",
-      "description": "Theory Hub for the Codex of Reality and Scroll of Fire: Master Equation, Unified Field, Canon 0–17, operators, witness, memory, ethics, 13 Moons, Frequency Go[...]",
+      "description": "Theory Hub for the Codex of Reality and Scroll of Fire: Master Equation, Unified Field, Canon 0–17, operators, witness, memory, ethics, 13 Moons, Frequency Governance.",
       "primary_domain": "Research",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/theory.html",
@@ -11969,7 +11969,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:82ecb80f1586",
+      "content_version": "sha256:5e0c8df9b464",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13229,7 +13229,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:62d8ddf13265",
+      "content_version": "sha256:c3cb967ef7ea",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13302,7 +13302,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2857af80574a",
+      "content_version": "sha256:8feb2c9356d2",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {

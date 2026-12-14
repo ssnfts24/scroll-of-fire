@@ -14,7 +14,11 @@
  *      askDeep: envelope, screen, tier, meter, call,
  *      count — payloads never logged.
  *
- *   2. THE STANDING (checkout, webhook): tier truth
+ *   2. THE STANDING (checkout, portal, webhook): the
+ *      portal action (Boost Round 2, defect D2) opens
+ *      Stripe's own Billing Portal for the standing's
+ *      customer so a keeper can cancel from the account
+ *      page; tier truth
  *      arrives ONLY from a verified Stripe webhook
  *      under this function's OWN secret
  *      (STRIPE_DEEP_WEBHOOK_SECRET — one secret per
@@ -43,7 +47,8 @@ import {
   DEEP_WEBHOOK_SECRET_ENV,
 } from "./lib/stripe-core.mjs";
 import {
-  createDeepMeter, readStanding, askDeep, applyDeepStripeEvent, SIGHT,
+  createDeepMeter, readStanding, askDeep, applyDeepStripeEvent,
+  portalForAccount, SIGHT,
 } from "./lib/deep-core.mjs";
 
 /* The function's Stripe transport (stripe.mjs's own
@@ -219,6 +224,30 @@ export default async (request) => {
         successUrl: `${base}/account.html?deep=returned`,
         cancelUrl: `${base}/account.html?deep=cancelled`,
       });
+      if (!result.ok) {
+        return json(200, {
+          ok: false, reason: result.reason,
+          ...(result.words ? { words: result.words } : {}),
+        });
+      }
+      return json(200, { ok: true, url: result.url });
+    }
+
+    if (body.action === "portal") {
+      /* The keeper's cancel/manage road (Boost Round 2
+       * Phase 4, defect D2): session-gated like every
+       * action here, and it opens Stripe's own Billing
+       * Portal for the standing's customer — the keeper
+       * cancels there, in Stripe's hands, and the tier
+       * truth of that cancellation still arrives only by
+       * the verified webhook, exactly as a purchase's
+       * does. A standing with no Stripe customer (floor,
+       * own-key, house) has nothing to manage and is
+       * refused by name. */
+      const base = publicBase(request);
+      const result = await portalForAccount(
+        store, process.env, fetchTransport, accountId,
+        `${base}/account.html?deep=portal-returned`);
       if (!result.ok) {
         return json(200, {
           ok: false, reason: result.reason,
