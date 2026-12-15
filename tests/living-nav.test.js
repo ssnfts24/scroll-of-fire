@@ -58,6 +58,12 @@ const EXCLUDED = new Set([
   // no nav on purpose; it is unlisted and reached only through
   // the household's email door, which is gated server-side.
   "farm.html",
+  // The Sparkept privacy page (Dec 14, 2026): the app's privacy
+  // policy in plain words, written for the Play Console's
+  // reviewers — a utility page, as offline.html. It carries no
+  // nav on purpose; it is reached from the app's store listing,
+  // not from the site's rooms.
+  "sparkept-privacy.html",
   // Page Evolution Batch E3 (Nov 25, 2026): the account page
   // joined the one-nav system — the plan's named step, reversing
   // the Gate G utility exclusion. It is a content page here now.

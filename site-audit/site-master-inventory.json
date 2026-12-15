@@ -3,14 +3,14 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 545,
-    "publicHtmlPages": 233,
+    "resources": 546,
+    "publicHtmlPages": 234,
     "catalogEntries": 95,
     "issueCounts": {
       "no-global-navigation": 96,
       "not-linked-directly-from-homepage": 41,
       "deployed-but-unlinked": 67,
-      "unreachable-from-homepage": 10,
+      "unreachable-from-homepage": 11,
       "compatibility-redirect-page": 7,
       "reachable-only-through-atlas": 5,
       "not-in-sitemap": 2,
@@ -2676,7 +2676,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": null,
         "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 0,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -12088,6 +12088,36 @@
       ]
     },
     {
+      "id": "docs:sparkept-privacy.html",
+      "title": "Sparkept Privacy · Codex of Reality",
+      "description": "Sparkept privacy, in plain words: an offline password vault that collects nothing, shares nothing, and connects to nothing.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/sparkept-privacy.html",
+      "publicUrl": "https://codexofreality.org/sparkept-privacy.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "privacy-policy.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/sparkept-privacy.html",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "sparkept-privacy.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
+      ]
+    },
+    {
       "id": "docs:spatt/keeper.html",
       "title": "The Gate's Log · Keeper Readout · Codex of Reality",
       "description": "The Gate Spark log for hosted shops: every claim, publish, hold, release, and unpublish, in order, with the rule named, behind the house key.",
@@ -15421,7 +15451,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (455 files)",
+      "title": "tests/ (456 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,

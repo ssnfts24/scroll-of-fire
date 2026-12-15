@@ -3104,9 +3104,15 @@
      "area": "artifacts"
     }
    ],
-   "in": [],
+   "in": [
+    {
+     "path": "sparkept-privacy.html",
+     "title": "Sparkept Privacy · Codex of Reality",
+     "area": "codex"
+    }
+   ],
    "outTotal": 1,
-   "inTotal": 0
+   "inTotal": 1
   },
   "provenance.html": {
    "title": "Where Every Number Comes From",
@@ -18349,6 +18355,20 @@
    ],
    "outTotal": 5,
    "inTotal": 1
+  },
+  "sparkept-privacy.html": {
+   "title": "Sparkept Privacy · Codex of Reality",
+   "area": "codex",
+   "out": [
+    {
+     "path": "privacy-policy.html",
+     "title": "Privacy Policy · Codex of Reality",
+     "area": "codex"
+    }
+   ],
+   "in": [],
+   "outTotal": 1,
+   "inTotal": 0
   },
   "sparkept.html": {
    "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
