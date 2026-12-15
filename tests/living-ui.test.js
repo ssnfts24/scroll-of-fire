@@ -29,6 +29,10 @@ function read(rel) {
  *   plain words (Dec 14, 2026), written for the Play Console's
  *   reviewers — a utility page, as offline.html; reached from
  *   the app's store listing, so it carries no living layer.
+ * - delete-account.html: the account deletion address the Play
+ *   Console's data-safety forms ask for (Dec 15, 2026) — a
+ *   utility page, as sparkept-privacy.html; reached from the
+ *   apps' store listings, so it carries no living layer.
  * - account.html was excluded under Gate G (G2) as a sign-in
  *   utility page; Page Evolution Batch E3 (Nov 25, 2026) brought
  *   it into the one-nav system by the plan's named step, so it
@@ -42,6 +46,7 @@ const EXCLUDED = [
   "aiyana-dashboard.html",
   "birthday.html",
   "sparkept-privacy.html",
+  "delete-account.html",
   // Page programme (Nov 24, 2026): start.html and witness-world.html
   // folded into the front door and the Witness page; redirect stubs.
   "witness-world.html",
@@ -66,6 +71,7 @@ test("the exclusion list is exactly the protected + utility pages", () => {
     "aiyana-dashboard.html",
     "birthday.html",
     "sparkept-privacy.html",
+    "delete-account.html",
       "witness-world.html",
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html"
   ]);

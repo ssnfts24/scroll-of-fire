@@ -64,6 +64,12 @@ const EXCLUDED = new Set([
   // nav on purpose; it is reached from the app's store listing,
   // not from the site's rooms.
   "sparkept-privacy.html",
+  // The Delete Your Account page (Dec 15, 2026): the account
+  // deletion address the Play Console's data-safety forms ask
+  // for — a utility page, as sparkept-privacy.html. It carries
+  // no nav on purpose; it is reached from the apps' store
+  // listings, not from the site's rooms.
+  "delete-account.html",
   // Page Evolution Batch E3 (Nov 25, 2026): the account page
   // joined the one-nav system — the plan's named step, reversing
   // the Gate G utility exclusion. It is a content page here now.

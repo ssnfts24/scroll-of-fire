@@ -60,6 +60,11 @@ const EXCLUDED = [
   // reviewers — a utility page, as offline.html; unlisted,
   // reached from the app's store listing; no living layer.
   "sparkept-privacy.html",
+  // The Delete Your Account page (Dec 15, 2026): the account
+  // deletion address the Play Console's data-safety forms ask
+  // for — a utility page, as sparkept-privacy.html; unlisted,
+  // reached from the apps' store listings; no living layer.
+  "delete-account.html",
   // Page programme (Nov 24, 2026): the Remnant Whitepaper folded into
   // the Codex White Paper as Part II; this page is a redirect stub now.
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
