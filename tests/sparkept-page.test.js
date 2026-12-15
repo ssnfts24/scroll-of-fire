@@ -55,7 +55,11 @@ test("the six real app shots stand with their faces named", () => {
 });
 
 test("the tester call is the road in, and no store is promised", () => {
-  assert.ok(page.includes("Monday, Sparkept opens. Thirteen testers wanted, and the\n      app is free to them."));
+  /* Re-pinned Dec 15, 2026: the closed test rolled out and stands
+   * in Google review, so the call says so. "Monday, Sparkept opens"
+   * was the pre-launch line; nothing released on Monday, and no
+   * tester gets in until Google clears the review. */
+  assert.ok(page.includes("The closed test is with Google for review. Thirteen testers wanted, and the\n      app is free to them."));
   /* The door moved (Dec 12, 2026, Aaron: "Do the same
    * tester claim process as spatt with sparkept"): the
    * seats are claimed by the button on this page, and the
@@ -73,7 +77,7 @@ test("the tester claim stands on the page, in the settled words", () => {
   assert.ok(page.includes("Claim my seat"), "the entry's button stands");
   assert.ok(page.includes("The tester seats stand at the head of the list: the first thirteen to claim hold them."), "the standing line stands as written");
   assert.ok(page.includes("After the thirteen, the founding price of $29 stands, then the standard price of $49."), "the order line stands in Sparkept's prices");
-  assert.ok(page.includes("No store page stands yet. The tester seats are claimed here, by the button; the support address answers questions, not seats."), "the support split stands plainly");
+  assert.ok(page.includes("The store page stands written and is with Google for review. The tester seats are claimed here, by the button; the support address answers questions, not seats."), "the support split stands plainly");
   assert.ok(page.includes('src="assets/js/sparkept-testers.js?v=20261212-1"'), "the claim road is loaded");
   assert.ok(fs.existsSync(path.join(docs, "assets/js/sparkept-testers.js")), "the claim script stands in the tree");
   assert.ok(fs.existsSync(path.join(__dirname, "..", "netlify/functions/sparkept-testers.mjs")), "the testers function stands in the tree");
@@ -108,7 +112,7 @@ test("the placements point to the page, in the approved words", () => {
 
   const app = read("app.html");
   assert.ok(app.includes('href="sparkept.html"'), "the App page points to the Sparkept page");
-  assert.ok(app.includes("Monday, Sparkept opens. Thirteen testers wanted, and the"), "the App page carries the call");
+  assert.ok(app.includes("The closed test is with Google for review. Thirteen testers wanted, and the"), "the App page carries the call");
 
   const everything = read("everything.html");
   assert.ok(everything.includes('href="sparkept.html"'), "the Everything door carries the card");
