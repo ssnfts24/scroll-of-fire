@@ -572,6 +572,12 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "sparkept-privacy.html",
+   "name": "Sparkept Privacy · Codex of Reality",
+   "about": "Sparkept privacy, in plain words: an offline password vault that collects nothing, shares nothing, and connects to nothing.",
+   "domain": "Tools"
+  },
+  {
    "path": "sparkept.html",
    "name": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
    "about": "Other apps ask you to trust them with your keys.",

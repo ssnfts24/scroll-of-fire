@@ -110,7 +110,7 @@ const DOMAIN_RULES = [
     "farm.html",
   ].includes(p), "Living"],
   [p => [
-    "404.html", "offline.html", "privacy-policy.html", "search.html",
+    "404.html", "offline.html", "privacy-policy.html", "sparkept-privacy.html", "search.html",
     "sending-test.html", "ab.html", "codex-atlas.html",
     "genesis-oracle.html", "invoke.html", "systems/recoder.html",
   ].includes(p), "Tools"],

@@ -55,6 +55,11 @@ const EXCLUDED = [
   // reached only through the household's email door, which is
   // gated server-side; no living layer.
   "farm.html",
+  // The Sparkept privacy page (Dec 14, 2026): the app's privacy
+  // policy in plain words, written for the Play Console's
+  // reviewers — a utility page, as offline.html; unlisted,
+  // reached from the app's store listing; no living layer.
+  "sparkept-privacy.html",
   // Page programme (Nov 24, 2026): the Remnant Whitepaper folded into
   // the Codex White Paper as Part II; this page is a redirect stub now.
   "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
