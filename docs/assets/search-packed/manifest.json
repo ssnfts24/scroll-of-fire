@@ -8,15 +8,15 @@
   "shards": {
     "pages": {
       "file": "pages.tmk",
-      "count": 1439,
-      "bytes": 1072657,
-      "sha256": "4f41d7083c25a2967f976133adb106e6236cc2bd9e43068820f788394d5a60ac",
-      "plainBytes": 1828738,
-      "plainSha256": "05512a9fc33380ded231bdc25eaa624cf405778507cbda86f6f930aefad3e0d1",
-      "tinyTextBytes": 1575750,
-      "recordsEarningTiny": 1010,
-      "recordsRidingStanding": 429,
-      "recordsSearchTokenGateStanding": 395,
+      "count": 1443,
+      "bytes": 1074629,
+      "sha256": "279f735f8906d29ccd489f1d706b37e66a02ded5683d6c121d099716257fb9b3",
+      "plainBytes": 1832599,
+      "plainSha256": "17bcf2e69cad1443ce85e62b241135b7fe6d939b97217e392d9cb4805c3925c5",
+      "tinyTextBytes": 1578845,
+      "recordsEarningTiny": 1013,
+      "recordsRidingStanding": 430,
+      "recordsSearchTokenGateStanding": 396,
       "recordsRoundTripStanding": 1
     },
     "scrolls": {
