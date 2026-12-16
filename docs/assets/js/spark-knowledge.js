@@ -177,6 +177,12 @@ window.SparkKnowledge = {
    "domain": "Stories"
   },
   {
+   "path": "delete-account.html",
+   "name": "Delete Your Account · Codex of Reality",
+   "about": "Deleting your Codex of Reality account, in plain words: what it removes, what it cannot touch, and how to ask.",
+   "domain": "Tools"
+  },
+  {
    "path": "downloads.html",
    "name": "the Downloads shelf",
    "about": "Sealed files, kept in the open, with their checksums beside them.",

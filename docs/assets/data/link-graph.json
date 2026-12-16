@@ -289,13 +289,18 @@
      "area": "living-time"
     },
     {
+     "path": "delete-account.html",
+     "title": "Delete Your Account · Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
     }
    ],
    "outTotal": 2,
-   "inTotal": 3
+   "inTotal": 4
   },
   "aiyana-dashboard.html": {
    "title": "Aiyana&rsquo;s Story Door",
@@ -1055,6 +1060,25 @@
    ],
    "outTotal": 4,
    "inTotal": 8
+  },
+  "delete-account.html": {
+   "title": "Delete Your Account · Codex of Reality",
+   "area": "codex",
+   "out": [
+    {
+     "path": "privacy-policy.html",
+     "title": "Privacy Policy · Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "account.html",
+     "title": "Your Account",
+     "area": "codex"
+    }
+   ],
+   "in": [],
+   "outTotal": 2,
+   "inTotal": 0
   },
   "downloads.html": {
    "title": "Downloads & Integrity",
@@ -3106,13 +3130,18 @@
    ],
    "in": [
     {
+     "path": "delete-account.html",
+     "title": "Delete Your Account · Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "sparkept-privacy.html",
      "title": "Sparkept Privacy · Codex of Reality",
      "area": "codex"
     }
    ],
    "outTotal": 1,
-   "inTotal": 1
+   "inTotal": 2
   },
   "provenance.html": {
    "title": "Where Every Number Comes From",

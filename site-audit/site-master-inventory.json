@@ -3,14 +3,14 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 546,
-    "publicHtmlPages": 234,
+    "resources": 547,
+    "publicHtmlPages": 235,
     "catalogEntries": 95,
     "issueCounts": {
       "no-global-navigation": 96,
       "not-linked-directly-from-homepage": 41,
       "deployed-but-unlinked": 67,
-      "unreachable-from-homepage": 11,
+      "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
       "reachable-only-through-atlas": 5,
       "not-in-sitemap": 2,
@@ -1453,7 +1453,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 209,
+        "inboundPages": 210,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2166,6 +2166,37 @@
       ]
     },
     {
+      "id": "docs:delete-account.html",
+      "title": "Delete Your Account · Codex of Reality",
+      "description": "Deleting your Codex of Reality account, in plain words: what it removes, what it cannot touch, and how to ask.",
+      "category": "Utility",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/delete-account.html",
+      "publicUrl": "https://codexofreality.org/delete-account.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "privacy-policy.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/delete-account.html",
+      "privacyEligibility": "utility",
+      "discoverability": {
+        "path": "delete-account.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "unreachable-from-homepage"
+      ]
+    },
+    {
       "id": "docs:development/GENESIS-PROFILE-FORMAT.md",
       "title": "development/GENESIS-PROFILE-FORMAT.md",
       "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
@@ -2676,7 +2707,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": null,
         "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -12105,7 +12136,7 @@
       "privacyEligibility": "utility",
       "discoverability": {
         "path": "sparkept-privacy.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": null,
