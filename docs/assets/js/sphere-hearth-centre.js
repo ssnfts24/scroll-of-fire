@@ -126,6 +126,29 @@
  * room's dressing keeps its older shed order; the heart is
  * not dressing.
  *
+ * THE PLATE WATCH (Dec 15, 2026 — Aaron: the sparks in the
+ * Hearth "need to be worked on and become like the actual
+ * sparks. They don't stand around"): the crew and the cast
+ * are the Hearth's company, not room furniture. When the
+ * room is not standing they stand ON THE PLATE at their
+ * posts and walk their existing stop rounds there — the
+ * outside view, the only view a phone ordinarily reaches,
+ * now holds living figures at the fire, not an empty plate.
+ * One standing of each figure, never two: the one crew
+ * group moves between the room and the plate as the room
+ * stands and unstands. The keeper's own Spark is NOT in
+ * the plate watch — outside a visit no figure of theirs
+ * stands at the heart at all (Dec 3, 2026); the fire burns
+ * in their colours, untended. And the company's life sheds
+ * LAST under the governor: dressing first, glow next,
+ * motion last — the one shed the governor has takes the
+ * dressing only, so a shedding phone keeps small walking
+ * figures and loses garnish; only an explicit
+ * reduced-motion choice stills them. At the Day Turn's
+ * Hearth hour (3 of 13, read from Grand13, the one
+ * authority) the fire-post company tends the fire: their
+ * round stands at the fire post for that hour's span.
+ *
  * THE HEARTH'S LIFE (Dec 3, 2026 — the Hearth census's value
  * pass, Aaron's "figure everything out that could be done
  * with the hearth and do it"): three slices stand in the
@@ -1126,6 +1149,11 @@
     sparkExit: false,
     seenCrew: new Set(),
     crewGroup: null,
+    // The plate watch (Dec 15, 2026): the crew group's home
+    // on the plate while the room is not standing. The one
+    // crew group moves between this group and the room —
+    // one standing of each figure, never two.
+    plateCrewGroup: null,
     crewParts: [],
     cast: [],
     castCompanions: new Map(),
@@ -2662,10 +2690,17 @@
       if (state.crewParts.length) {
         updateCrew(context, nowMs, reduced);
       }
-      // Shed order, last step: the crew's glow goes before
-      // the figures themselves ever would.
+      // Life sheds last (Dec 15, 2026): the governor's shed
+      // order for the Hearth's company follows the heart's
+      // own presence order — the room's dressing goes first
+      // (the ribs, rings, and sprouts above), the figures'
+      // glow would go next, and their motion last of all.
+      // The one shed this governor has takes the dressing
+      // only, so the crew and cast keep their glow and keep
+      // walking their rounds; only an explicit
+      // reduced-motion choice stills them, in updateCrew.
       for (const part of state.crewParts) {
-        if (part.glowSprite) part.glowSprite.visible = !shed;
+        if (part.glowSprite) part.glowSprite.visible = true;
       }
       // The one ring, while it crosses.
       if (state.ring.active && parts.ring) {
@@ -2695,6 +2730,10 @@
       if (state.parts.goods) targets.push(state.parts.goods);
       if (state.parts.stations) targets.push(state.parts.stations);
       if (state.roomStanding && state.roomGroup) targets.push(state.roomGroup);
+      // The plate watch (Dec 15, 2026): outside the visit the
+      // crew stands on the plate, and a figure there answers
+      // a tap with its own line, as in the room.
+      if (!state.roomStanding && state.crewGroup) targets.push(state.crewGroup);
       if (!targets.length) return null;
       const hits = context.raycaster.intersectObjects(targets, true);
       if (!hits.length) return null;
@@ -3273,6 +3312,12 @@
         state.crewGroup.name = "hearth-centre-crew";
         state.roomGroup.add(state.crewGroup);
       }
+      if (!state.plateCrewGroup) {
+        state.plateCrewGroup = new THREE.Group();
+        state.plateCrewGroup.name = "hearth-centre-plate-watch";
+        state.group.add(state.plateCrewGroup);
+      }
+      placeCrewGroup();
       rebuildCrew(root, THREE);
     }
     if (parts.lectern) parts.lectern.visible = !state.roomStanding;
@@ -4061,6 +4106,33 @@
     }
   }
 
+  /* The Hearth hour (Dec 15, 2026): at the Day Turn's
+   * third hour — Hearth, 3 of 13 — the fire-post company
+   * tends the fire: for that hour's span their round stands
+   * at the fire post (their first stop) instead of walking
+   * out to their farther stop, and a figure caught away
+   * from the fire walks back to it. The hour is read from
+   * Grand13, the one authority, at the visitor's own zone;
+   * where the reckoning is absent the round walks as it
+   * always has. This is scheduling of the existing stops,
+   * not new behaviour. */
+  function hearthHourStands() {
+    try {
+      const root = globalThis;
+      if (!root.Grand13 || typeof root.Grand13.dayTurn !== "function") return false;
+      const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+      const turn = root.Grand13.dayTurn({ date: new Date(), timeZone });
+      return Boolean(turn && turn.hourName === "Hearth");
+    } catch {
+      return false;
+    }
+  }
+
+  function isFirePost(part) {
+    const entry = part.entry || {};
+    return entry.station === "fire" || entry.post === "fire";
+  }
+
   function updateCrew(context, nowMs, reduced) {
     const THREE = context.THREE;
     if (!THREE) return;
@@ -4095,7 +4167,11 @@
         g.rotation.y = Math.atan2(g.position.x, g.position.z);
       }
       if (nowMs >= part.dwellUntil) {
-        part.idx = (part.idx + 1) % part.stops.length;
+        // The Hearth hour: the fire-post company stands at
+        // the fire for the hour's span — their next stop is
+        // the fire post again, not the farther stop.
+        const tendFire = part.stops.length > 1 && isFirePost(part) && hearthHourStands();
+        part.idx = tendFire ? 0 : (part.idx + 1) % part.stops.length;
         part.from = g.position.clone();
         part.to = stopPosition(THREE, part.stops[part.idx]);
         const dist = part.from.distanceTo(part.to);
@@ -4208,6 +4284,22 @@
   }
 
 
+  /* The plate watch (Dec 15, 2026): the one crew group
+   * stands in the room while the room stands, and on the
+   * plate while it does not — the same figures at the same
+   * stops (their stops already sit at plate radii, on the
+   * plate's own plane), walking the same rounds. Moving the
+   * one group between its two parents is what keeps the
+   * rule the lectern and goods already keep: one standing
+   * of each figure, never two. The keeper's own Spark is
+   * never moved by this — its figure is raised and struck
+   * by the visit alone (Dec 3, 2026). */
+  function placeCrewGroup() {
+    if (!state.crewGroup) return;
+    const parent = state.roomStanding ? state.roomGroup : state.plateCrewGroup;
+    if (parent && state.crewGroup.parent !== parent) parent.add(state.crewGroup);
+  }
+
   /* The room stands while the keeper is inside it — and
    * while it stands, the plate's lectern, goods, and station
    * posts yield to their room-scale stations. The Spark's
@@ -4220,6 +4312,9 @@
   function setRoomStanding(root, standing) {
     state.roomStanding = standing;
     if (state.roomGroup) state.roomGroup.visible = standing;
+    // The company follows the room's standing: into the
+    // room as it stands, out onto the plate as it unstands.
+    placeCrewGroup();
     const parts = state.parts;
     if (parts.lectern) parts.lectern.visible = !standing;
     if (parts.goods) parts.goods.visible = !standing;

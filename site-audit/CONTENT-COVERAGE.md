@@ -23,7 +23,7 @@ Read the Scroll, search its text, study Hebrew roots and follow Genesis 1–50.
 - **Exodus Restored** — Source only; Root-level restored Exodus text, published through the Downloads catalog.
 - **Walking the Long Line — Genesis 5** — Live; Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.
 
-### Living Time and Observatory (17 catalog entries)
+### Living Time and Observatory (19 catalog entries)
 
 The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 
@@ -44,6 +44,8 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **Aiyana's World** — Live; Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad — all kept only on the visitor's own device — and a story corner where additions wait for her yes before they can appear.
 - **Everything — One Door** — Live; Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.
 - **Start Here** — Live; What the Codex is, and the guided road in — the newcomer's first visit, whole.
+- **The Example Sphere** — Live; The finished vision of the Living Time Sphere, drawn in a page of its own: the Year Gate, April 17, 2027, with all its patterns laid out at once — standing work in gold, proposed work in teal, and every mark speaking one plain line.
+- **The Sphere, Phone-First — Prototype** — Live; A prototype of the Sphere's phone arrangement: the stage first, the mode dock at its foot, the Equation line, and the Day, Atlas, Lore and Rooms sheets one tap away — the standing instrument itself carried untouched in the stage.
 
 ### Systems and Living Technology (22 catalog entries)
 
@@ -131,9 +133,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **235**.
-- Total master-inventory records: **547**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **95**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **237**.
+- Total master-inventory records: **549**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **97**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -149,7 +151,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 68
-- HTML pages: 235
+- HTML pages: 237
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 11

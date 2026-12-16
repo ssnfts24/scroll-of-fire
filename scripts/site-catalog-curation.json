@@ -1521,6 +1521,36 @@
         "theory-hub"
       ],
       "featured": false
+    },
+    {
+      "id": "sphere-example",
+      "title": "The Example Sphere",
+      "description": "The finished vision of the Living Time Sphere, drawn in a page of its own: the Year Gate, April 17, 2027, with all its patterns laid out at once \u2014 standing work in gold, proposed work in teal, and every mark speaking one plain line.",
+      "area": "living-time",
+      "category": "Observatory",
+      "resourceType": "page",
+      "status": "live",
+      "path": "sphere-example.html",
+      "related": [
+        "living-time-sphere",
+        "sphere-phone-prototype"
+      ],
+      "featured": false
+    },
+    {
+      "id": "sphere-phone-prototype",
+      "title": "The Sphere, Phone-First \u2014 Prototype",
+      "description": "A prototype of the Sphere's phone arrangement: the stage first, the mode dock at its foot, the Equation line, and the Day, Atlas, Lore and Rooms sheets one tap away \u2014 the standing instrument itself carried untouched in the stage.",
+      "area": "living-time",
+      "category": "Observatory",
+      "resourceType": "page",
+      "status": "live",
+      "path": "sphere-phone-prototype.html",
+      "related": [
+        "living-time-sphere",
+        "sphere-example"
+      ],
+      "featured": false
     }
   ]
 }

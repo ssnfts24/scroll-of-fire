@@ -86,6 +86,11 @@ const DOMAIN_RULES = [
     "living-time-sphere.html", "moons.html", "equinox-passage.html",
     "alignment-ledger.html", "timeline.html", "index.html", "start.html",
     "everything.html",
+    // The Sphere's phone-first exhibits (Dec 15, 2026): the
+    // Example Sphere (the finished vision on the Year Gate) and
+    // the phone-first prototype shell — the instrument's own
+    // exhibits, standing beside it in the Observatory.
+    "sphere-example.html", "sphere-phone-prototype.html",
   ].includes(p), "Observatory"],
   [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html", "Spark"],
   [p => p === "witness-world.html" || p === "spark-echo.html" || p === "pattern-breaker.html", "Play"],

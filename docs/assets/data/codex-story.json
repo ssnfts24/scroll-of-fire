@@ -892,6 +892,9 @@
       "page": "codex-white-paper.html"
     },
     {
+      "page": "delete-account.html"
+    },
+    {
       "page": "common-hearth.html"
     },
     {
@@ -908,6 +911,9 @@
     },
     {
       "page": "everything.html"
+    },
+    {
+      "page": "farm.html"
     },
     {
       "page": "genesis-5-timeline.html"
@@ -979,6 +985,9 @@
       "page": "spark-echo.html"
     },
     {
+      "page": "sparkept-privacy.html"
+    },
+    {
       "page": "sparkept.html"
     },
     {
@@ -995,6 +1004,12 @@
     },
     {
       "page": "spatt/rules.html"
+    },
+    {
+      "page": "sphere-example.html"
+    },
+    {
+      "page": "sphere-phone-prototype.html"
     },
     {
       "page": "systems/archive.html"
