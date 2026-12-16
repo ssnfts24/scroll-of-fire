@@ -45,6 +45,15 @@
  * this client repeats it exactly. The code crosses
  * once, like the password; a code that sets a password
  * returns a session, held the one way every road's is.
+ *
+ * The Discord link (Dec 15, 2026): the keeper can link
+ * their Discord seat to this account, and only their
+ * Spark's presence crosses — its name, kind, colour,
+ * and page; the record never does. The link's own door
+ * is a sibling function; this client carries the three
+ * keeper acts (issue a one-time code, read the link's
+ * status, revoke it) behind the session it already
+ * holds, in the deep door's pattern.
  */
 (function (global) {
   "use strict";
@@ -59,6 +68,15 @@
    * config; the page speaks the house's functions road,
    * as every other client here does.) */
   var DEEP_DOOR = "/.netlify/functions/deep";
+  /* The Discord link's door (Dec 15, 2026): a sibling
+   * function in the deep door's pattern, behind the
+   * SAME session gate. Its keeper roads (issue, status,
+   * revoke) carry the session this client holds; what
+   * crosses to Discord is presence only, and that road
+   * is the function's and the bot's, never this page's:
+   * the code this page shows is spoken by the keeper in
+   * Discord, and the bot spends it there. */
+  var DISCORD_DOOR = "/.netlify/functions/discord-link";
   var SESSION_KEY = "sof.account.session.v1";
   var EMAIL_KEY = "sof.account.email.v1";
   /* The account id, held beside the session so the
@@ -281,6 +299,47 @@
     return deepCall({ action: "portal", session: session() });
   }
 
+  function discordCall(body) {
+    return fetch(DISCORD_DOOR, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        return { status: res.status, data: data };
+      });
+    });
+  }
+
+  /* Asks the link door for a one-time code: eight
+   * characters, ten minutes, one use, only its hash
+   * kept at the door. The keeper reads it here and
+   * speaks it in Discord; this client never carries it
+   * further, and holds nothing of it. An account
+   * holding no Spark is refused by name —
+   * "no-spark-at-the-door" — because there is no
+   * presence to grant. */
+  function discordLinkIssue() {
+    return discordCall({ action: "issue", session: session() });
+  }
+
+  /* The account's own view of its Discord link: whether
+   * a grant stands, and the presence it carries, read
+   * back from the door each time — the door's word, not
+   * this page's hope. */
+  function discordLinkStatus() {
+    return discordCall({ action: "status", session: session() });
+  }
+
+  /* Revokes the link at the door: the grant and any
+   * outstanding code are deleted there, and the bot
+   * learns it on its next sweep and archives the room.
+   * Unlinking in Discord alone does not reach this
+   * grant; this is the door-side end of the same act. */
+  function discordLinkRevoke() {
+    return discordCall({ action: "revoke", session: session() });
+  }
+
   function pull() {
     return call({ action: "pull", session: session() });
   }
@@ -311,6 +370,9 @@
     deepStanding: deepStanding,
     deepCheckout: deepCheckout,
     deepPortal: deepPortal,
+    discordLinkIssue: discordLinkIssue,
+    discordLinkStatus: discordLinkStatus,
+    discordLinkRevoke: discordLinkRevoke,
     pull: pull,
     push: push,
     endAccount: endAccount,
@@ -321,5 +383,6 @@
     setCarry: setCarry,
     DOOR: DOOR,
     DEEP_DOOR: DEEP_DOOR,
+    DISCORD_DOOR: DISCORD_DOOR,
   };
 })(typeof window !== "undefined" ? window : globalThis);

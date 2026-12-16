@@ -31,6 +31,8 @@ export function createDoubleStore() {
   const restingSparkRecords = new Map(); // accountId\npassport -> {accountId, passport, text, updatedAt}
   const agentGrants = new Map(); // tokenId -> grant
   const agentTrail = new Map(); // accountId -> [line]
+  const linkCodes = new Map(); // hash -> link code record
+  const linkGrants = new Map(); // discordId -> link grant
   /* ---- SPEC S0 (Dec 8, 2026): the deep mind's and the
    * media foundation's collections — same shapes as the
    * Atlas store, per account, deleted with the account. */
@@ -137,6 +139,59 @@ export function createDoubleStore() {
     async putRestingSparkRecord(record) {
       restingSparkRecords.set(record.accountId + "\n" + record.passport, { ...record });
     },
+    /* ---- the Discord link (Dec 15, 2026): one-time
+     * link codes, stored by hash only, and the grants
+     * they spend into — one grant per Discord seat, one
+     * seat per account. The grant holds ids and times
+     * only; the presence the bot carries is derived at
+     * the door at every answer, never stored here. */
+    async putLinkCode(record) {
+      linkCodes.set(record.hash, { ...record });
+    },
+    async getLinkCode(hash) {
+      const held = linkCodes.get(hash);
+      return held ? { ...held } : null;
+    },
+    async markLinkCodeUsed(hash, atMs) {
+      const held = linkCodes.get(hash);
+      if (held) held.usedAt = atMs;
+    },
+    async deleteLinkCodesForAccount(accountId) {
+      let count = 0;
+      for (const [hash, record] of linkCodes) {
+        if (record.accountId === accountId) {
+          linkCodes.delete(hash);
+          count++;
+        }
+      }
+      return count;
+    },
+    async putLinkGrant(grant) {
+      linkGrants.set(grant.discordId, { ...grant });
+    },
+    async getLinkGrantBySeat(discordId) {
+      const held = linkGrants.get(discordId);
+      return held ? { ...held } : null;
+    },
+    async getLinkGrantByAccount(accountId) {
+      for (const held of linkGrants.values()) {
+        if (held.accountId === accountId) return { ...held };
+      }
+      return null;
+    },
+    async deleteLinkGrantBySeat(discordId) {
+      linkGrants.delete(discordId);
+    },
+    async deleteLinkGrantsForAccount(accountId) {
+      let count = 0;
+      for (const [seat, grant] of linkGrants) {
+        if (grant.accountId === accountId) {
+          linkGrants.delete(seat);
+          count++;
+        }
+      }
+      return count;
+    },
     /* ---- SPEC S0: the deep standing (one document per
      * account, rewritten whole from Stripe's facts or the
      * keeper's own declaration — spec §1.2) ---- */
@@ -233,6 +288,12 @@ export function createDoubleStore() {
         if (grant.accountId === accountId) agentGrants.delete(tokenId);
       }
       agentTrail.delete(accountId);
+      for (const [hash, record] of linkCodes) {
+        if (record.accountId === accountId) linkCodes.delete(hash);
+      }
+      for (const [seat, grant] of linkGrants) {
+        if (grant.accountId === accountId) linkGrants.delete(seat);
+      }
       deepStanding.delete(accountId);
       deepMeter.delete(accountId);
       for (const [jobId, job] of mediaJobs) {

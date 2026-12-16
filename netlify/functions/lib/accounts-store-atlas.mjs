@@ -46,6 +46,17 @@
  *                 the old whole.
  *   reset_guards {_id: email, count, windowStart} — the
  *                 reset rate limit's count, per email.
+ *   discord_link_codes {_id: codeHash, accountId,
+ *                 expiresAt, usedAt} — the Discord link
+ *                 (Dec 15, 2026): only the code's hash,
+ *                 ten minutes, one use; a fresh issue
+ *                 deletes the account's old codes whole.
+ *   discord_link_grants {_id: discordId, accountId,
+ *                 createdAt, updatedAt} — the link
+ *                 grant a spent code makes: ids and
+ *                 times only. The presence the bot
+ *                 carries is derived at the door at
+ *                 every answer, never stored.
  */
 
 let clientPromise = null;
@@ -83,6 +94,8 @@ export async function createAtlasStore() {
   const resetGuards = db.collection("reset_guards");
   const sparkRecords = db.collection("spark_records");
   const restingSparkRecords = db.collection("spark_records_resting");
+  const linkCodes = db.collection("discord_link_codes");
+  const linkGrants = db.collection("discord_link_grants");
   /* SPEC S0 (Dec 8, 2026): the deep mind's standing and
    * meter, and the media foundation's job table and
    * keepings — same shapes as the double store, per
@@ -252,6 +265,65 @@ export async function createAtlasStore() {
         } },
         { upsert: true });
     },
+    /* ---- the Discord link (Dec 15, 2026): one-time
+     * link codes, stored by hash only, and the grants
+     * they spend into — one grant per Discord seat, one
+     * seat per account. */
+    async putLinkCode(record) {
+      await linkCodes.updateOne(
+        { _id: record.hash },
+        { $set: {
+          accountId: record.accountId,
+          expiresAt: record.expiresAt,
+          usedAt: record.usedAt,
+        } },
+        { upsert: true });
+    },
+    async getLinkCode(hash) {
+      const doc = await linkCodes.findOne({ _id: hash });
+      return doc
+        ? { hash: doc._id, accountId: doc.accountId,
+            expiresAt: doc.expiresAt, usedAt: doc.usedAt }
+        : null;
+    },
+    async markLinkCodeUsed(hash, atMs) {
+      await linkCodes.updateOne({ _id: hash }, { $set: { usedAt: atMs } });
+    },
+    async deleteLinkCodesForAccount(accountId) {
+      const r = await linkCodes.deleteMany({ accountId });
+      return r.deletedCount;
+    },
+    async putLinkGrant(grant) {
+      await linkGrants.updateOne(
+        { _id: grant.discordId },
+        { $set: {
+          accountId: grant.accountId,
+          createdAt: grant.createdAt,
+          updatedAt: grant.updatedAt,
+        } },
+        { upsert: true });
+    },
+    async getLinkGrantBySeat(discordId) {
+      const doc = await linkGrants.findOne({ _id: discordId });
+      return doc
+        ? { discordId: doc._id, accountId: doc.accountId,
+            createdAt: doc.createdAt, updatedAt: doc.updatedAt }
+        : null;
+    },
+    async getLinkGrantByAccount(accountId) {
+      const doc = await linkGrants.findOne({ accountId });
+      return doc
+        ? { discordId: doc._id, accountId: doc.accountId,
+            createdAt: doc.createdAt, updatedAt: doc.updatedAt }
+        : null;
+    },
+    async deleteLinkGrantBySeat(discordId) {
+      await linkGrants.deleteOne({ _id: discordId });
+    },
+    async deleteLinkGrantsForAccount(accountId) {
+      const r = await linkGrants.deleteMany({ accountId });
+      return r.deletedCount;
+    },
     /* ---- the agent door (Gate G, Phase 4) ---- */
     async putAgentGrant(grant) {
       await agentGrants.updateOne(
@@ -403,6 +475,8 @@ export async function createAtlasStore() {
       await agentTrail.deleteMany({ accountId });
       await sparkRecords.deleteOne({ _id: accountId });
       await restingSparkRecords.deleteMany({ accountId });
+      await linkCodes.deleteMany({ accountId });
+      await linkGrants.deleteMany({ accountId });
       await deepStanding.deleteOne({ _id: accountId });
       await deepMeter.deleteOne({ _id: accountId });
       await mediaJobs.deleteMany({ accountId });

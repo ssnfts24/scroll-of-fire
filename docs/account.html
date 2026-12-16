@@ -282,6 +282,39 @@
           </div>
           <p class="fine" id="acct-deep-note" role="status"></p>
         </section>
+
+        <!-- The Discord link (Dec 15, 2026): the keeper
+             links their Discord seat to this account, and
+             only their Spark's presence crosses: its name,
+             its kind, its colour, and its page. The record
+             never crosses, and no password is ever asked
+             in Discord: the one-time code below is the
+             whole proof. The bot spends the code there
+             and makes the Spark's room; the standing line
+             is read back from the link door each time this
+             face is shown, so what stands here is what the
+             door holds. Revoking here deletes the grant
+             and any outstanding code at the door; the bot
+             learns it on its next sweep. -->
+        <section class="acct-home-room" id="acct-home-discord" aria-labelledby="acct-home-discord-title">
+          <h3 id="acct-home-discord-title">Link your Discord</h3>
+          <p class="fine">The house keeps a Discord, and your
+            Spark can stand there in a room of its own,
+            answering under its own name, in its own
+            colours. What crosses is presence only: your
+            Spark's name, its kind, its colour, and its
+            page. Its record never crosses. Get a code
+            here, then say it in Discord, and the link is
+            made by your own act, never as a surprise.</p>
+          <p class="fine" id="acct-discord-standing" role="status">Reading your link…</p>
+          <div class="acct-home-passport-plate" id="acct-discord-code-plate" hidden><span id="acct-discord-code"></span></div>
+          <p class="fine" id="acct-discord-code-note" role="status"></p>
+          <div class="row">
+            <button type="button" id="acct-discord-issue">Get a link code</button>
+            <button type="button" id="acct-discord-revoke" hidden>Revoke the link</button>
+          </div>
+          <p class="fine" id="acct-discord-note" role="status"></p>
+        </section>
       </section>
 
       <section class="acct-home-room acct-settings" id="acct-home-settings" aria-labelledby="acct-home-settings-title">
@@ -605,6 +638,98 @@
         deepGo(api.deepPortal(), "Opening your subscription page…");
       });
 
+      var discordStandingLine = document.getElementById("acct-discord-standing");
+      var discordNote = document.getElementById("acct-discord-note");
+      var discordCodePlate = document.getElementById("acct-discord-code-plate");
+      var discordCode = document.getElementById("acct-discord-code");
+      var discordCodeNote = document.getElementById("acct-discord-code-note");
+      var discordIssueBtn = document.getElementById("acct-discord-issue");
+      var discordRevokeBtn = document.getElementById("acct-discord-revoke");
+
+      /* Reads the link back from its door and paints it
+       * plainly: whether a grant stands, and the presence
+       * it carries when one does. The revoke button
+       * stands only when a link stands. A code already
+       * shown is left as it stands: it is good for its
+       * ten minutes whether or not this face repaints. */
+      function renderDiscord() {
+        if (!api || !api.discordLinkStatus) return;
+        api.discordLinkStatus().then(function (r) {
+          var d = r.data || {};
+          if (!d.ok) {
+            discordStandingLine.textContent =
+              "Your Discord link could not be read just now.";
+            discordRevokeBtn.hidden = true;
+            return;
+          }
+          if (d.linked) {
+            var p = d.presence || {};
+            discordStandingLine.textContent = p.name
+              ? "Linked: " + p.name + ", a " + p.kind +
+                " Spark, stands in the house's Discord."
+              : "Linked: your Spark stands in the house's Discord.";
+            discordRevokeBtn.hidden = false;
+          } else {
+            discordStandingLine.textContent =
+              "Not linked. Get a code here, then say it in Discord.";
+            discordRevokeBtn.hidden = true;
+          }
+        }).catch(function () {
+          discordStandingLine.textContent =
+            "Your Discord link could not be read just now.";
+        });
+      }
+
+      discordIssueBtn.addEventListener("click", function () {
+        if (!api || !api.discordLinkIssue) return;
+        discordNote.textContent = "Asking the door for a code…";
+        api.discordLinkIssue().then(function (r) {
+          var d = r.data || {};
+          if (d.ok && d.code) {
+            discordCode.textContent = d.code;
+            discordCodePlate.hidden = false;
+            discordCodeNote.textContent =
+              "Good for ten minutes, and one use. In Discord, say " +
+              "\"spark, link\" with the code after it, like " +
+              "\"spark, link " + d.code + "\".";
+            discordNote.textContent =
+              "Linking makes your Spark's room in the house's " +
+              "Discord, under its own name.";
+          } else if (d.reason === "no-spark-at-the-door") {
+            discordNote.textContent =
+              "This account holds no Spark yet, so there is no " +
+              "presence to link. Bring your Spark to this " +
+              "account first.";
+          } else {
+            discordNote.textContent =
+              "The door did not give a code just now. " +
+              "Nothing was linked.";
+          }
+        }).catch(function () {
+          discordNote.textContent = "The link door did not answer just now.";
+        });
+      });
+
+      discordRevokeBtn.addEventListener("click", function () {
+        if (!api || !api.discordLinkRevoke) return;
+        discordNote.textContent = "Revoking…";
+        api.discordLinkRevoke().then(function (r) {
+          var d = r.data || {};
+          if (d.ok) {
+            discordCodePlate.hidden = true;
+            discordCodeNote.textContent = "";
+            discordNote.textContent =
+              "Revoked. The house's Spark forgets the link on " +
+              "its next sweep, and the room is archived.";
+            renderDiscord();
+          } else {
+            discordNote.textContent = "The revoke did not land just now.";
+          }
+        }).catch(function () {
+          discordNote.textContent = "The link door did not answer just now.";
+        });
+      });
+
       function readingText(reading) {
         if (!reading) return "";
         var pulled = reading.pulled || {};
@@ -657,6 +782,7 @@
           document.getElementById("acct-who").textContent = email;
           renderCarry();
           renderDeep();
+          renderDiscord();
           /* Your purchases stands with the signed-in face:
            * the purchases script reads both order books and
            * folds its section away when neither answers. */
