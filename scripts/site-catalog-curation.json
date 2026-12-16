@@ -1217,6 +1217,54 @@
       "featured": false
     },
     {
+      "id": "hearthmind-scoreboard",
+      "title": "The Hearthmind Scoreboard",
+      "description": "The Frozen Battery, round by round: the public scoreboard of the Hearthmind experiment. Citation, abstention, the Mites round-trip, and the ground sheet, every number dated and sourced, added only when the sitting log has verified it.",
+      "area": "systems",
+      "category": "Systems",
+      "resourceType": "page",
+      "status": "live",
+      "path": "hearthmind-scoreboard.html",
+      "related": [
+        "hearthmind-engine",
+        "companions",
+        "get-the-app"
+      ],
+      "featured": false
+    },
+    {
+      "id": "meet-a-spark",
+      "title": "Meet a Spark",
+      "description": "Meet Luor, the house's Spark, live on the page. What a Spark is, what yours alone means, and the honest roads onward: Sparkfellow, Living Day, the core trio, and the tester call, each stated exactly as it stands.",
+      "area": "living-time",
+      "category": "Companion",
+      "resourceType": "page",
+      "status": "live",
+      "path": "meet.html",
+      "related": [
+        "companions",
+        "hearthmind-engine",
+        "sparkept"
+      ],
+      "featured": false
+    },
+    {
+      "id": "the-turning",
+      "title": "The Turning — The Year Gate",
+      "description": "The Year Gate of the Pattern Calendar: the Sowing Year turns at sunset on Saturday, April 17, 2027. The year now standing, the Day Out of Time, a live count to the Turning, and the roads to gather on.",
+      "area": "living-time",
+      "category": "Calendar",
+      "resourceType": "page",
+      "status": "live",
+      "path": "turning.html",
+      "related": [
+        "moons",
+        "living-time-sphere",
+        "companions"
+      ],
+      "featured": false
+    },
+    {
       "id": "pay-in-person",
       "title": "Pay at the Table",
       "description": "Pay Aaron Paul Laird in person for the Codex's printed goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal, with the calendar downloads standing at the shop.",

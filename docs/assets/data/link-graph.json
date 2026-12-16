@@ -758,7 +758,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 88,
+   "outTotal": 89,
    "inTotal": 6
   },
   "codex-guide.html": {
@@ -1815,9 +1815,34 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "hearthmind-scoreboard.html",
+     "title": "The Hearthmind Scoreboard · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 0,
+   "inTotal": 2
+  },
+  "hearthmind-scoreboard.html": {
+   "title": "The Hearthmind Scoreboard · Codex of Reality",
+   "area": "systems",
+   "out": [
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 1,
    "inTotal": 1
   },
   "how-buying-works.html": {
@@ -2603,7 +2628,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 25
+   "inTotal": 24
   },
   "map.html": {
    "title": "The Traveller's Map · Codex of Reality",
@@ -2704,6 +2729,26 @@
    ],
    "outTotal": 16,
    "inTotal": 4
+  },
+  "meet.html": {
+   "title": "Meet a Spark · Codex of Reality",
+   "area": "living-time",
+   "out": [
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 1,
+   "inTotal": 1
   },
   "methods.html": {
    "title": "How the Sphere Knows · Methods",
@@ -18425,13 +18470,18 @@
      "area": "living-time"
     },
     {
+     "path": "meet.html",
+     "title": "Meet a Spark · Codex of Reality",
+     "area": "living-time"
+    },
+    {
      "path": "spatt/about.html",
      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
     }
    ],
    "outTotal": 0,
-   "inTotal": 5
+   "inTotal": 6
   },
   "spatt/about.html": {
    "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
@@ -18595,66 +18645,6 @@
    ],
    "outTotal": 1,
    "inTotal": 7
-  },
-  "sphere-example.html": {
-   "title": "The Example Sphere — the Year Gate · Codex of Reality",
-   "area": "living-time",
-   "out": [
-    {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "sphere-phone-prototype.html",
-     "title": "The Sphere, Phone-First — Prototype · Codex of Reality",
-     "area": "living-time"
-    }
-   ],
-   "in": [
-    {
-     "path": "codex-atlas.html",
-     "title": "Codex Atlas",
-     "area": "archive"
-    },
-    {
-     "path": "sphere-phone-prototype.html",
-     "title": "The Sphere, Phone-First — Prototype · Codex of Reality",
-     "area": "living-time"
-    }
-   ],
-   "outTotal": 2,
-   "inTotal": 2
-  },
-  "sphere-phone-prototype.html": {
-   "title": "The Sphere, Phone-First — Prototype · Codex of Reality",
-   "area": "living-time",
-   "out": [
-    {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "sphere-example.html",
-     "title": "The Example Sphere — the Year Gate · Codex of Reality",
-     "area": "living-time"
-    }
-   ],
-   "in": [
-    {
-     "path": "codex-atlas.html",
-     "title": "Codex Atlas",
-     "area": "archive"
-    },
-    {
-     "path": "sphere-example.html",
-     "title": "The Example Sphere — the Year Gate · Codex of Reality",
-     "area": "living-time"
-    }
-   ],
-   "outTotal": 2,
-   "inTotal": 2
   },
   "start.html": {
    "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
@@ -19994,6 +19984,26 @@
    ],
    "outTotal": 2,
    "inTotal": 3
+  },
+  "turning.html": {
+   "title": "The Turning · The Year Gate · Codex of Reality",
+   "area": "living-time",
+   "out": [
+    {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 1,
+   "inTotal": 1
   },
   "witness-method.html": {
    "title": "The Witness Method · How to Check a Claim",

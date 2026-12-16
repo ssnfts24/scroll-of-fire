@@ -36,6 +36,11 @@
           "path": "companions.html"
         },
         {
+          "id": "meet-a-spark",
+          "title": "Meet a Spark",
+          "path": "meet.html"
+        },
+        {
           "id": "aiyanas-world",
           "title": "Aiyana's World",
           "path": "aiyanas-world.html"
@@ -97,6 +102,11 @@
           "id": "moons",
           "title": "13 Moons",
           "path": "moons.html"
+        },
+        {
+          "id": "the-turning",
+          "title": "The Turning — The Year Gate",
+          "path": "turning.html"
         },
         {
           "id": "whitepaper-13-moons",
@@ -382,6 +392,11 @@
           "id": "witness-method",
           "title": "The Witness Method — How to Check a Claim",
           "path": "witness-method.html"
+        },
+        {
+          "id": "hearthmind-scoreboard",
+          "title": "The Hearthmind Scoreboard",
+          "path": "hearthmind-scoreboard.html"
         }
       ]
     },

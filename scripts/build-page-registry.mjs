@@ -91,8 +91,11 @@ const DOMAIN_RULES = [
     // the phone-first prototype shell — the instrument's own
     // exhibits, standing beside it in the Observatory.
     "sphere-example.html", "sphere-phone-prototype.html",
+    // The Turning (Dec 15, 2026): the Year Gate page — the year's
+    // hinge, counted live by the temporal authority.
+    "turning.html",
   ].includes(p), "Observatory"],
-  [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html", "Spark"],
+  [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html" || p === "hearthmind-scoreboard.html" || p === "meet.html", "Spark"],
   [p => p === "witness-world.html" || p === "spark-echo.html" || p === "pattern-breaker.html", "Play"],
   [p => [
     "about-aaron.html", "aiyanas-world.html", "aiyana-dashboard.html", "caravan.html",

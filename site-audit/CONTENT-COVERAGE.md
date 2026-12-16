@@ -42,12 +42,12 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **Read Your Own Day** — Live; Read Your Own Day: a short guided practice where the Spark teaches you to find your Moon and Pattern Day, see your day on the Sphere, and witness it — with your own hands, in a few minutes.
 - **The Episode Library** — Live; Every film of the Traveller's Road gathered in one room and playable where it stands: the vision trailer as its opening feature, the episodes in walking order or by land and series, a keeper's place kept on their own device by the same watch record the story's pages keep, and the planned and scripted episodes shown honestly apart.
 - **Aiyana's World** — Live; Aiyana's own page in the Codex, designed by Aiyana herself: her sign and moving butterflies, a wall where visitors show their thinking and how they feel, a drawing pad — all kept only on the visitor's own device — and a story corner where additions wait for her yes before they can appear.
+- **Meet a Spark** — Live; Meet Luor, the house's Spark, live on the page. What a Spark is, what yours alone means, and the honest roads onward: Sparkfellow, Living Day, the core trio, and the tester call, each stated exactly as it stands.
+- **The Turning — The Year Gate** — Live; The Year Gate of the Pattern Calendar: the Sowing Year turns at sunset on Saturday, April 17, 2027. The year now standing, the Day Out of Time, a live count to the Turning, and the roads to gather on.
 - **Everything — One Door** — Live; Everything in the Codex of Reality from one door: the Sphere, the films, the shop's shelves, your Spark, the circles, the reading, the confirmed social set — and the things still in the maker's hands, each in its true state.
 - **Start Here** — Live; What the Codex is, and the guided road in — the newcomer's first visit, whole.
-- **The Example Sphere** — Live; The finished vision of the Living Time Sphere, drawn in a page of its own: the Year Gate, April 17, 2027, with all its patterns laid out at once — standing work in gold, proposed work in teal, and every mark speaking one plain line.
-- **The Sphere, Phone-First — Prototype** — Live; A prototype of the Sphere's phone arrangement: the stage first, the mode dock at its foot, the Equation line, and the Day, Atlas, Lore and Rooms sheets one tap away — the standing instrument itself carried untouched in the stage.
 
-### Systems and Living Technology (22 catalog entries)
+### Systems and Living Technology (23 catalog entries)
 
 Practice tools, frequency systems and the Codex hub for building.
 
@@ -71,6 +71,7 @@ Practice tools, frequency systems and the Codex hub for building.
 - **Spark. Living Day — Download the App** — Live; Download Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, the download itself, and the build's SHA-256 seal.
 - **Sparkept — The Vault That Cannot Phone Home** — Live; Sparkept, the Codex of Reality's password vault: it holds no internet permission at all, so it cannot phone home. The tester call film, the seven differences, the app's own faces, and the thirteen tester seats.
 - **The Hearthmind Engine Experiment** — Live; A small mind raised in Mites, the tiny-mark language, so it can hold a whole packed library at once: the experiment of the Shorthand Office and the Hearthside School, told plainly, with the class live on the page and the sealed public record hashed on GitHub.
+- **The Hearthmind Scoreboard** — Live; The Frozen Battery, round by round: the public scoreboard of the Hearthmind experiment. Citation, abstention, the Mites round-trip, and the ground sheet, every number dated and sourced, added only when the sitting log has verified it.
 - **The Common Hearth** — Live; The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.
 - **The Traveller's Map** — Live; The whole site drawn as the lands of one road: every place pictured by its cartoon scene, the Traveller's Road story in walking order with found chapters stamped by their Pattern day, the Year Thread showing today's place in the year and the keeper's trail, and the pages still waiting for their chapters named honestly.
 
@@ -133,9 +134,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **237**.
-- Total master-inventory records: **549**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **97**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **238**.
+- Total master-inventory records: **550**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **98**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -151,7 +152,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 68
-- HTML pages: 237
+- HTML pages: 238
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 11
