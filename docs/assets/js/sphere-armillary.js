@@ -393,6 +393,13 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
     // portrait. is-managed tells the inline boot CSS that this
     // script owns the portrait (its 34s failsafe stands down).
     img.classList.add("is-managed");
+    /* A portrait that already failed before this script ran
+     * never fires the error listener below: it stands down at
+     * once, so its broken glyph never stands in the stage. */
+    if (img.complete && img.naturalWidth === 0) {
+      img.style.display = "none";
+      return;
+    }
     var done = false;
     function reveal() {
       if (done) return;
@@ -2564,8 +2571,46 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
 
   /* ── boot ────────────────────────────────────────────────────── */
 
+  /* ── The stage floor rescue ────────────────────────────────
+   * The stage chain is sized by the app frame in
+   * sphere-armillary.css. If that frame never engages on a
+   * keeper's phone — the sheet unserved, the chain broken —
+   * the document scrolls as plain prose and the instrument
+   * shell collapses to a band: no Sphere anywhere (Aaron,
+   * Dec 15, 2026: "So I can't see the sphere."). The rescue
+   * stands a floor under the stage from this script, inline,
+   * so it holds even when the sheet is the missing piece: if
+   * the shell still stands under a hand's height a few
+   * seconds after boot, the shell and its container take a
+   * real height in the flow and the renderer is told to size
+   * again. In the framed state the shell always stands tall,
+   * so the rescue never fires. */
+  function stageFloorRescue() {
+    var shell = document.querySelector(".sphere-instrument-shell");
+    var container = document.getElementById("sphere-container");
+    if (!shell || !container) return;
+    var check = function () {
+      if (shell.clientHeight >= 120) return;
+      /* The framed page never scrolls; only the unframed,
+       * collapsed state is rescued. */
+      if (document.documentElement.scrollHeight <= window.innerHeight + 40) return;
+      shell.style.position = "relative";
+      shell.style.height = "min(128vw, 560px)";
+      if (container.clientHeight < 120) {
+        container.style.position = "absolute";
+        container.style.inset = "0";
+        container.style.width = "auto";
+        container.style.height = "auto";
+      }
+      window.dispatchEvent(new window.Event("resize"));
+    };
+    window.setTimeout(check, 2500);
+    window.setTimeout(check, 6000);
+  }
+
   function init() {
     portraitHandoff();
+    stageFloorRescue();
     if (!buildAppShell()) {
       var tries = 0;
       var wait = window.setInterval(function () {

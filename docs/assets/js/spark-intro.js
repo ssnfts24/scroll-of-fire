@@ -499,9 +499,11 @@
    * ground the words must not cover, controls heaviest of
    * all, because covered they cannot be seen or tapped.
    * What is scored is the SPEECH's own ground — the words,
-   * and whatever the Spark holds up above them — never the
-   * figure itself, which may stand where it likes. And
-   * when no stand near the mark is quiet, the sense
+   * and whatever the Spark holds up above them — and the
+   * figure's own ground against the page's words. The
+   * figure may still stand over the stage and its pictures,
+   * where it belongs, but it may not cover the page's text.
+   * And when no stand near the mark is quiet, the sense
    * escalates through the house's standing behaviours: a
    * wider travel, a short ease of the page, the reserved
    * clear band — before the pool is asked to carry anything.
@@ -523,7 +525,7 @@
       range.selectNodeContents(el);
       for (const r of range.getClientRects()) {
         if (r.width < 4 || r.height < 4 || !onScreen(r)) continue;
-        out.push({ r, w: 1 });
+        out.push({ r, w: 1, kind: "text" });
         if (out.length >= 700) return out;
       }
     }
@@ -531,14 +533,14 @@
       if (inSpark(el)) continue;
       const r = el.getBoundingClientRect();
       if (r.width < 8 || r.height < 8 || !onScreen(r)) continue;
-      out.push({ r, w: 2 });
+      out.push({ r, w: 2, kind: "media" });
       if (out.length >= 900) return out;
     }
     for (const el of document.querySelectorAll(BUSY_CTRL_SEL)) {
       if (inSpark(el)) continue;
       const r = el.getBoundingClientRect();
       if (r.width < 8 || r.height < 8 || !onScreen(r)) continue;
-      out.push({ r, w: 4 });
+      out.push({ r, w: 4, kind: "control" });
       if (out.length >= 1100) return out;
     }
     return out;
@@ -629,6 +631,45 @@
     return scoreParts(box, rects).total;
   }
 
+  /* The figure's own ground, measured once for a settling.
+   * The figure is welcome on the stage and over its pictures;
+   * page text is different. Aaron's Sphere photograph showed
+   * the figure's seat standing on the Almanac lore paragraph,
+   * because the calm sense once weighed only the speech. */
+  function figureGround(roam) {
+    if (!roam || !roam.figureBtn) return null;
+    const fig = figureOffset(roam);
+    const r = roam.figureBtn.getBoundingClientRect();
+    const w = r.width || roam.figureBtn.offsetWidth || 88;
+    const h = r.height || roam.figureBtn.offsetHeight || 88;
+    if (!w || !h) return null;
+    return { dx: fig.dx, dy: fig.dy, w, h };
+  }
+
+  function figureTextScore(ground, box, rects) {
+    if (!ground) return 0;
+    const cx = box.flip ? box.w - ground.dx : ground.dx;
+    const left = box.x + cx - ground.w / 2;
+    const right = left + ground.w;
+    const top = box.y + ground.dy - ground.h / 2;
+    const bottom = top + ground.h;
+    let total = 0;
+    for (const entry of rects) {
+      if (entry.kind !== "text" && !(entry.kind == null && entry.w === 1)) continue;
+      const r = entry.r;
+      const ox = Math.min(right, r.right) - Math.max(left, r.left);
+      const oy = Math.min(bottom, r.bottom) - Math.max(top, r.top);
+      if (ox > 0 && oy > 0) total += ox * oy * entry.w;
+    }
+    return total;
+  }
+
+  function standScore(roam, box, tpl, rects, ground) {
+    const parts = scoreParts(speechBoxes(roam, box, tpl), rects);
+    const figure = figureTextScore(ground, box, rects);
+    return { total: parts.total + figure, ctrl: parts.ctrl, figure };
+  }
+
   /* Every stand the sense will consider near a point: the
    * point itself, then two rings of short steps — each on
    * both speech sides. The first wholly quiet stand wins;
@@ -655,6 +696,7 @@
    * the thing it names (its callers fence this off). */
   function wideStand(roam, opts, rects) {
     const tpl = speechTemplate(roam);
+    const ground = figureGround(roam);
     const fig = figureOffset(roam);
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -663,28 +705,36 @@
     const ceil = opts && opts.ceil != null ? opts.ceil : topReserve();
     let bestFree = null;
     let bestAny = null;
+    let bestClear = null;
     for (let fy = ceil + fig.dy + 10; fy <= floor - h + fig.dy; fy += 20) {
       for (let fx = 36; fx <= vw - 36; fx += 20) {
         for (const flip of [false, true]) {
           const box = boxForFlip(roam, { x: fx, y: fy }, opts, flip);
-          const parts = scoreParts(speechBoxes(roam, box, tpl), rects);
+          const parts = standScore(roam, box, tpl, rects, ground);
           if (!bestAny || parts.total < bestAny.score) bestAny = { box, score: parts.total };
           if (parts.ctrl === 0 && (!bestFree || parts.total < bestFree.score)) bestFree = { box, score: parts.total };
+          if (parts.figure === 0 && (!bestClear || parts.total < bestClear.score)) {
+            bestClear = { box, score: parts.total, figure: 0 };
+          }
         }
       }
     }
-    return bestFree || bestAny;
+    const chosen = bestFree || bestAny;
+    if (chosen) chosen.figureClear = bestClear;
+    return chosen;
   }
 
   function calmStand(roam, point, opts, rects) {
     const tpl = speechTemplate(roam);
+    const ground = figureGround(roam);
     let best = null;
     for (const [dx, dy] of CALM_STEPS) {
       const t = { x: point.x + dx, y: point.y + dy };
       for (const flip of [roam.flipped, !roam.flipped]) {
         const box = boxForFlip(roam, t, opts, flip);
-        const s = calmScore(speechBoxes(roam, box, tpl), rects);
-        if (!best || s < best.score) best = { point: t, box, score: s };
+        const scored = standScore(roam, box, tpl, rects, ground);
+        const s = scored.total;
+        if (!best || s < best.score) best = { point: t, box, score: s, figure: scored.figure };
         if (s <= CALM_EPS) return best;
       }
     }
@@ -769,11 +819,16 @@
     }
     if (stand.score > CALM_EPS && !opts.noBand) {
       const band = calmStand(roam, stagePoint(0.5, 0.66), opts, busyRects());
-      if (band && band.score < stand.score) stand = band;
+      /* A band stand that keeps the figure itself clear of
+       * the page's words is taken even when its speech
+       * weighs a little more: the figure standing on prose
+       * is the defect this sense exists to end. */
+      if (band && (band.score < stand.score || (stand.figure > 0 && band.figure === 0))) stand = band;
     }
     if (stand.score > CALM_EPS && !opts.noWide) {
       const wide = wideStand(roam, opts, busyRects());
-      if (wide && wide.score < stand.score * 0.45) stand = wide;
+      if (wide && stand.figure > 0 && wide.figureClear) stand = wide.figureClear;
+      else if (wide && wide.score < stand.score * 0.45) stand = wide;
     }
     placeBox(roam, stand.box, instant);
     return { score: stand.score, eased };

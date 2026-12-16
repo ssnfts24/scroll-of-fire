@@ -109,6 +109,10 @@ test("the page carries the warm portrait and its handoff", () => {
   assert.ok(page.includes('data-sphere-portrait'), "the portrait still is in the stage");
   assert.ok(page.includes("assets/img/sphere/sphere-portrait.webp"), "the portrait points at its asset");
   assert.ok(handoff.includes('firstFrame === "rendered"'), "the handoff waits for the first real frame, not a timer");
+  assert.ok(handoff.includes("img.complete && img.naturalWidth === 0"), "a portrait that failed before the script ran stands down at once — its broken glyph never stands in the stage");
+  assert.ok(handoff.includes("function stageFloorRescue()"), "the stage floor rescue stands in the stage script");
+  assert.ok(handoff.includes("scrollHeight <= window.innerHeight + 40"), "the rescue fires only in the unframed, scrolling state — never inside the frame");
+  assert.ok(handoff.includes("stageFloorRescue();"), "the rescue is armed at boot");
   const portraitPath = path.join(root, "docs/assets/img/sphere/sphere-portrait.webp");
   assert.ok(fs.existsSync(portraitPath), "the portrait asset exists");
   assert.ok(fs.statSync(portraitPath).size > 10000, "the portrait asset is a real image, not a stub");

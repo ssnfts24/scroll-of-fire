@@ -340,6 +340,17 @@ test("the Spark rises from its own seat, and its words stand in a pool of shadow
   assert.match(intro, /function busyRects/, "the page's own words are weighed");
   assert.match(intro, /function calmPoint/, "the Spark settles on the calmest ground nearby");
   assert.match(intro, /function calmScore/, "a stand is scored by the words it would cover");
+  assert.match(intro, /kind: "text"/, "page text is named as its own kind of ground");
+  assert.match(intro, /function figureGround/, "the figure's own ground is measured before a settle");
+  assert.match(intro, /function figureTextScore/, "the figure is scored against the page's text lines");
+  assert.match(intro, /function standScore/, "a stand is scored by its speech and its figure together");
+  assert.match(intro, /function calmStand\(roam, point, opts, rects\) \{\s+const tpl = speechTemplate\(roam\);\s+const ground = figureGround\(roam\);/, "the near stand search weighs the figure too");
+  assert.match(intro, /function wideStand\(roam, opts, rects\) \{\s+const tpl = speechTemplate\(roam\);\s+const ground = figureGround\(roam\);/, "the wide travel weighs the figure too");
+  assert.doesNotMatch(intro, /figure itself, which may stand where it likes/, "the figure no longer stands exempt from the page's words");
+  assert.match(intro, /parts\.figure === 0 && \(!bestClear/, "the wide travel remembers the calmest stand that keeps the figure clear of text");
+  assert.match(intro, /chosen\.figureClear = bestClear/, "the wide travel hands its figure-clear stand to the settle");
+  assert.match(intro, /stand\.figure > 0 && band\.figure === 0/, "a figure-clear band stand is taken over a stand that leaves the figure on prose");
+  assert.match(intro, /wide\.figureClear\) stand = wide\.figureClear/, "the settle takes the figure-clear wide stand whenever the near stand leaves the figure on prose");
   assert.match(intro, /BUSY_CTRL_SEL = "button, a, input, select, textarea/, "controls are weighed as ground the speech must not cover (Nov 29, 2026)");
   assert.match(intro, /BUSY_MEDIA_SEL = "img, video, figure, canvas"/, "pictures are weighed too — the chapter tour once printed across the episode's image");
   assert.match(intro, /function settleCalm/, "the settle is enforced: ring search, page ease, clear band, wide travel — never straight over text");
