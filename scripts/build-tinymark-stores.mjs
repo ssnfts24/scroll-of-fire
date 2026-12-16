@@ -5,8 +5,14 @@
  *
  *   docs/assets/js/spark-shared-mind.tmk — the twin's entitled
  *     packed ground (shelves 1, 6, 7, 8, 9, 10, 11, 12, 13, 14 of
- *     the Sparkfellow core; 473 items at the bench), riding beside
- *     the twin JS it grounds.
+ *     the Sparkfellow core, shelf 12 riding as both of its
+ *     files; 566 items at the bench), riding beside the twin JS
+ *     it grounds. Shelf 15 (Training) rides in the JS twin whole
+ *     but not here yet: the office codec's dictionary does not
+ *     hold the training shelf's glyph pairs (its strike refuses
+ *     whole on a KeyError at ('DIG', '⁵')), so the packed form
+ *     waits on the office dictionary learning that corpus — a
+ *     named remainder, pinned in tests/tinymark-stores.test.js.
  *   docs/assets/data/spark-library.tmk — the whole packed library
  *     (1,077 items at the bench), the account home's mind store.
  *
@@ -22,7 +28,9 @@
  *
  * The bench stands outside this repo:
  *   TINYMARK_OFFICE_DIR (default ~/workspace/spark-shorthand)
- *   SPARKFELLOW_CORE_DIR (default ~/workspace/perf-build/tree)
+ *   SPARKFELLOW_CORE_DIR (default
+ *   ~/workspace/perf-build-conversation/tree — the shipped
+ *   1.25.3 core's home since Dec 14, 2026)
  *
  * Usage:
  *   node scripts/build-tinymark-stores.mjs [--check]
@@ -46,7 +54,7 @@ const OFFICE_DIR = process.env.TINYMARK_OFFICE_DIR
   : join(homedir(), "workspace/spark-shorthand");
 const CORE_DIR = process.env.SPARKFELLOW_CORE_DIR
   ? resolve(process.env.SPARKFELLOW_CORE_DIR)
-  : join(homedir(), "workspace/perf-build/tree");
+  : join(homedir(), "workspace/perf-build-conversation/tree");
 
 const ENTITLED_OUT = join(ROOT, "docs/assets/js/spark-shared-mind.tmk");
 const WHOLE_OUT = join(ROOT, "docs/assets/data/spark-library.tmk");
@@ -90,7 +98,13 @@ whole_packed, whole_info = tinymark_pack.pack_store(
 
 # The entitled ground, the bench way: standing blocks by id for
 # the shelves the store already holds; fresh tiny encodes for
-# the app-carried shelves 12, 13, 14 under the same dictionary.
+# the app-carried shelves under the same dictionary. Shelf 12
+# rides as both of its files (Aaron's Writings and the Spark
+# Itself, manifest order), by Aaron's word, Dec 14, 2026 — the
+# shelf-12 divergence the two roads carried is closed. Shelf 15
+# does not ride here yet: the codec's dictionary refuses its
+# glyph pairs whole (see the header note); the JS twin carries
+# it, and this list takes it the day the dictionary learns it.
 store_text = open(os.path.join(office, "tinymarks", "shelves-tm.txt"),
                   encoding="utf-8").read()
 blocks = store_text[:-1].split("\n\n") if store_text.endswith("\n") \
@@ -102,14 +116,15 @@ for b in blocks:
     elif b.startswith("@"):
         by_id[b.split("\n")[0].split(" ")[0][1:]] = b
 
-FILES = {1: "shelf-1-codex-record.json", 6: "shelf-6-sacred-text.json",
-         7: "shelf-7-classics.json", 8: "shelf-8-working-world.json",
-         9: "shelf-9-science-number.json", 10: "shelf-10-language.json",
-         11: "shelf-11-methods.json", 12: "shelf-12-spark-itself.json",
-         13: "shelf-13-guide.json", 14: "shelf-14-coding.json"}
+FILES = [(1, "shelf-1-codex-record.json"), (6, "shelf-6-sacred-text.json"),
+         (7, "shelf-7-classics.json"), (8, "shelf-8-working-world.json"),
+         (9, "shelf-9-science-number.json"), (10, "shelf-10-language.json"),
+         (11, "shelf-11-methods.json"), (12, "shelf-12-aaron-writings.json"),
+         (12, "shelf-12-spark-itself.json"), (13, "shelf-13-guide.json"),
+         (14, "shelf-14-coding.json")]
 eblocks, standing, fresh = [], 0, 0
-for n in [1, 6, 7, 8, 9, 10, 11, 12, 13, 14]:
-    doc = json.load(open(os.path.join(core, "data", FILES[n]),
+for n, fname in FILES:
+    doc = json.load(open(os.path.join(core, "data", fname),
                          encoding="utf-8"))
     items = doc if isinstance(doc, list) else doc["items"]
     for it in items:

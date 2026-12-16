@@ -35,7 +35,7 @@ const ROOT = path.join(__dirname, "..");
 const Twin = require(path.join(ROOT, "docs/assets/js/spark-shared-mind.js"));
 const GENERATOR = path.join(ROOT, "scripts/build-shared-mind.mjs");
 const CORE_DIR = process.env.SPARKFELLOW_CORE_DIR ||
-  path.join(os.homedir(), "workspace/perf-build/tree");
+  path.join(os.homedir(), "workspace/perf-build-conversation/tree");
 const CORE_STANDS = fs.existsSync(path.join(CORE_DIR, "data/shelves-manifest.json"));
 
 function runGenerator(args, env) {
@@ -87,7 +87,7 @@ function fixtureCore(plantedBody) {
   fs.writeFileSync(path.join(coreDir, "Knowledge.java"), "class Knowledge {}\n");
   fs.writeFileSync(path.join(coreDir, "UpgradeAccount.java"),
     'class UpgradeAccount { void x() { ENTRIES.add(new Entry("9.9.9", "fixture", "x")); } }\n');
-  const entitled = [1, 6, 7, 8, 9, 10, 11, 12, 13, 14];
+  const entitled = [1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
   const shelves = entitled.map((n) => {
     const items = [{
       id: `fixture-${n}`,
@@ -137,11 +137,14 @@ test("bundle: the pin names the standing core exactly", { skip: !CORE_STANDS }, 
   // Dec 12, 2026): the core grew by the Correction Curriculum's
   // file (132 -> 133 across the round; the pin had already
   // drifted behind the standing core at 120).
-  assert.equal(Twin.CORE.coreFiles, 133);
+  // Re-struck at the 1.25.3 strike (the conversation round's
+  // twin strike, Dec 14, 2026): the standing core's home is the
+  // conversation round's tree, and the core stands at 135 files.
+  assert.equal(Twin.CORE.coreFiles, 135);
 });
 
 test("bundle: entitlement is exactly the design's set, exclusions named", () => {
-  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.shelf), [1, 6, 7, 8, 9, 10, 11, 12, 13, 14]);
+  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.shelf), [1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
   // Re-struck at the 1.22.0 strike: shelf 11 (Methods) 14 -> 32
   // and shelf 12 (Aaron's Writings) 12 -> 48, the corpus sync the
   // round folded into the app, struck across the site whole.
@@ -150,7 +153,11 @@ test("bundle: entitlement is exactly the design's set, exclusions named", () => 
   // the understanding round's ground stocking; shelf 11
   // (Methods) 32 -> 42, the Full-Force Pack's nine methods plus
   // the understanding round's conversation-keeping method.
-  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.items), [30, 79, 77, 88, 85, 72, 42, 48, 9, 11]);
+  // Re-struck at the 1.25.3 strike (Dec 14, 2026, Aaron's word):
+  // shelf 12 rides as BOTH of its files (Aaron's Writings 48 +
+  // the Spark Itself 25, the conversation teachings among them)
+  // for 73, and shelf 15 (Training, 241) joins the entitlement.
+  assert.deepEqual(Twin.SHELF_ENTITLEMENT.map((s) => s.items), [30, 79, 77, 88, 85, 72, 42, 73, 9, 11, 241]);
   assert.deepEqual(Object.keys(Twin.CORE.excluded).sort(), ["2", "3", "4", "5"]);
 });
 

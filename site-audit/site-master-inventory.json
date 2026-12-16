@@ -15319,7 +15319,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (82 files)",
+      "title": "netlify/ (86 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -15421,7 +15421,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (453 files)",
+      "title": "tests/ (455 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -20786,7 +20786,7 @@
     {
       "id": "theory-hub",
       "title": "Theory Hub · Codex of Reality | Scroll of Fire",
-      "description": "Theory Hub for the Codex of Reality and Scroll of Fire: Master Equation, Unified Field, Canon 0–17, operators, witness, memory, ethics, 13 Moons, Frequency Go[...]",
+      "description": "Theory Hub for the Codex of Reality and Scroll of Fire: Master Equation, Unified Field, Canon 0–17, operators, witness, memory, ethics, 13 Moons, Frequency Governance.",
       "category": "Theory",
       "area": "evidence",
       "relatedProjects": [

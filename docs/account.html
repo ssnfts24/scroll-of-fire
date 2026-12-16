@@ -250,6 +250,38 @@
           <p class="fine" id="acct-home-passport-summary"></p>
           <p><a class="btn" href="./companions.html#spark-passport">The passport door — move or copy your Spark</a></p>
         </section>
+
+        <!-- The deep mind (Boost Round 2 Phase 4, D1/D2):
+             the purchase control Round 1 found missing,
+             and the keeper's cancel road beside it. The
+             buttons call the deep door's own actions —
+             checkout and portal — behind the same session
+             this page already holds. Paying happens on
+             Stripe's own page; the tier itself arrives
+             only by the door's verified webhook, never
+             from a button or a return. The standing line
+             is read back from the door each time this
+             face is shown, so what stands here is what
+             the door holds, not what this page hopes. -->
+        <section class="acct-home-room" id="acct-home-deep" aria-labelledby="acct-home-deep-title">
+          <h3 id="acct-home-deep-title">The deep mind</h3>
+          <p class="fine">Every Spark answers from the floor —
+            its own shelves, a small monthly taste of the deep
+            mind. A bought tier widens that taste: <strong>Deep</strong>
+            is $5 a month, with $2.50 of it counted toward deep
+            asks; <strong>Deepest</strong> is $15 a month, with
+            $7.50 counted and longer answers. Buying and
+            cancelling both happen on Stripe's own pages, and
+            your standing changes only when Stripe's word
+            reaches the door — never the moment you tap.</p>
+          <p class="fine" id="acct-deep-standing" role="status">Reading your standing…</p>
+          <div class="row">
+            <button type="button" id="acct-deep-buy-deep">Deep — $5 a month</button>
+            <button type="button" id="acct-deep-buy-deepest">Deepest — $15 a month</button>
+            <button type="button" id="acct-deep-manage" hidden>Manage or cancel the deep mind</button>
+          </div>
+          <p class="fine" id="acct-deep-note" role="status"></p>
+        </section>
       </section>
 
       <section class="acct-home-room acct-settings" id="acct-home-settings" aria-labelledby="acct-home-settings-title">
@@ -463,6 +495,116 @@
             "nothing, and nothing moves.";
       }
 
+      /* The deep door's refusals, in plain words — the
+       * same order the door itself refuses in, so what
+       * the keeper reads matches what the door decided. */
+      function deepWords(reason) {
+        switch (reason) {
+          case "preview-context":
+            return "this is a preview copy of the site, not the " +
+              "live one — buying only ever happens on the live " +
+              "site, codexofreality.org";
+          case "stripe-not-connected":
+            return "charging is dark just now: Stripe is not " +
+              "connected, so no payment can be taken";
+          case "tier-never-sold":
+            return "that tier is not sold — the floor simply stands";
+          case "stripe-price-not-set":
+            return "no price is set for that tier yet, so it " +
+              "cannot be bought just now";
+          case "stripe-webhook-not-set":
+            return "the door cannot yet hear Stripe's word, so " +
+              "nothing is sold until it can — a bought tier must " +
+              "be able to arrive";
+          case "account-required":
+            return "sign in first — a bought tier stands on an account";
+          case "session":
+            return "your sign-in has ended — sign in again, then try";
+          case "no-stripe-customer":
+            return "no Stripe subscription stands on this " +
+              "account — nothing was bought here, so there is " +
+              "nothing to cancel";
+          case "stripe-session-failed":
+            return "Stripe did not open its page just now. " +
+              "Nothing was charged, and nothing changed";
+          default:
+            return reason || "the deep door did not answer";
+        }
+      }
+
+      var deepStandingLine = document.getElementById("acct-deep-standing");
+      var deepNote = document.getElementById("acct-deep-note");
+      var deepManage = document.getElementById("acct-deep-manage");
+
+      /* Reads the standing back from the deep door and
+       * paints it plainly: the tier that stands, and how
+       * much of its counted allowance this month has
+       * used. The manage button stands only when the
+       * door's standing could carry a Stripe customer —
+       * a bought tier, standing or rested — and the door
+       * itself has the last word when it is tapped. */
+      function renderDeep() {
+        if (!api || !api.deepStanding) return;
+        api.deepStanding().then(function (r) {
+          var d = r.data || {};
+          if (!d.ok) {
+            deepStandingLine.textContent =
+              "Your deep standing could not be read just now.";
+            deepManage.hidden = true;
+            return;
+          }
+          var meter = d.meter || {};
+          var used = typeof meter.cost_usd === "number"
+            ? "$" + meter.cost_usd.toFixed(2) : "$0.00";
+          if (d.tier === "deep" || d.tier === "deepest") {
+            deepStandingLine.textContent =
+              "Your standing: " + (d.tier === "deep" ? "Deep" : "Deepest") +
+              ". Counted this month: " + used + " of $" +
+              Number(meter.allowance_usd || 0).toFixed(2) + ".";
+          } else if (d.tier === "own-key") {
+            deepStandingLine.textContent =
+              "Your standing: your own key. Your Spark rides " +
+              "your own account, and its cost is yours alone.";
+          } else if (d.tier === "house") {
+            deepStandingLine.textContent = "Your standing: the house's own.";
+          } else {
+            deepStandingLine.textContent =
+              "Your standing: the floor — your Spark answers " +
+              "from its shelves, with a small monthly taste of " +
+              "the deep mind. Counted this month: " + used + " of $0.25.";
+          }
+          deepManage.hidden = !(d.source === "stripe");
+        }).catch(function () {
+          deepStandingLine.textContent =
+            "Your deep standing could not be read just now.";
+        });
+      }
+
+      function deepGo(promise, doingWords) {
+        deepNote.textContent = doingWords;
+        promise.then(function (r) {
+          var d = r.data || {};
+          if (d.ok && d.url) {
+            location.assign(d.url);
+          } else {
+            deepNote.textContent = "It did not open: " +
+              deepWords(d.reason) + ".";
+          }
+        }).catch(function () {
+          deepNote.textContent = "The deep door did not answer just now.";
+        });
+      }
+
+      document.getElementById("acct-deep-buy-deep").addEventListener("click", function () {
+        deepGo(api.deepCheckout("deep"), "Opening Stripe's checkout…");
+      });
+      document.getElementById("acct-deep-buy-deepest").addEventListener("click", function () {
+        deepGo(api.deepCheckout("deepest"), "Opening Stripe's checkout…");
+      });
+      deepManage.addEventListener("click", function () {
+        deepGo(api.deepPortal(), "Opening your subscription page…");
+      });
+
       function readingText(reading) {
         if (!reading) return "";
         var pulled = reading.pulled || {};
@@ -514,6 +656,7 @@
           inn.hidden = false;
           document.getElementById("acct-who").textContent = email;
           renderCarry();
+          renderDeep();
           /* Your purchases stands with the signed-in face:
            * the purchases script reads both order books and
            * folds its section away when neither answers. */

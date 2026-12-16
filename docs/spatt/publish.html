@@ -18,7 +18,10 @@
     a { color: #c9a24b; }
     .fine { color: #9a917c; font-size: .95rem; }
     input, button { font: inherit; }
-    input[type="password"], input[type="text"] { background: #0d0f14; color: #e8e2d0; border: 1px solid #2a2f3a; border-radius: 8px; padding: .55rem .8rem; width: 100%; box-sizing: border-box; margin: .3rem 0 .8rem; }
+    input[type="password"], input[type="text"] { background: #0d0f14; color: #e8e2d0; border: 1px solid #2a2f3a; border-radius: 8px; padding: .55rem .8rem; width: 100%; box-sizing: border-box; margin: .3rem 0 .8rem; min-height: 44px; }
+    #publishBtn, #showKeyBtn { min-height: 44px; }
+    .verdict { white-space: pre-wrap; line-height: 1.6; margin: 1rem 0; }
+    @media (max-width: 600px) { .row { flex-direction: column; align-items: stretch; } .row > div { flex: none; width: 100%; } #publishBtn { width: 100%; } .goods { columns: 1; } }
     button { background: #0d0f14; color: #c9a24b; border: 1px solid #c9a24b; border-radius: 8px; padding: .55rem 1rem; cursor: pointer; margin: 0 .5rem .5rem 0; }
     button:hover { background: #1a1408; }
     .entry { border: 1px solid #2a2f3a; border-radius: 12px; padding: .8rem 1.1rem; margin: 0 0 .7rem; background: #0d0f14; }
@@ -72,7 +75,7 @@
   </div>
 <main id="main">
   <h1>The Keeper's Publish Page</h1>
-  <p>This page is the keeper's own firing page for one shop: <strong>Codex Of Reality</strong> on SPATT. It is not linked from the site, it is not in the site's navigation, and it does nothing at all until the keeper presses its button.</p>
+  <p>This page is the keeper's own firing page for one shop: <strong>Codex Of Reality</strong> on SPATT. It is not linked from the site, it is not in the site's navigation, and it does nothing at all until the keeper presses its button. This page publishes one shop only: Codex Of Reality. Every keeper's shop gets its own page like this one.</p>
 
   <h2>What one press does</h2>
   <p>One press publishes the prepared shop in a single motion, through the gate's own publish road, under the shop's own publish key: the approved greeting, the 28 goods with their prices and payment roads, the story and the gallery, and the full dress, all 33 pieces owned with origin <em>given</em>, 32 of them standing, with The Turning as the opening.</p>
@@ -82,6 +85,10 @@
   <h2>The key, stated plainly</h2>
   <p>The only lock on this page is the publish key itself. Anyone holding the shop's publish key can publish this shop, because that is what the key is for; there is no other gate here, and this page pretends to none. The key is typed below, held in this page's memory alone while the publish runs, wiped from the page the moment the publish call is made, and sent to no place but the gate's publish call. It is never stored, never logged, and never kept by this page.</p>
   <p>Your key stands masked in your SPATT app, on your passport at the Spark door, and shows only on your own deliberate tap. Your password manager can fill it here: the shop's address name stands as the name on the form, and the key goes in the password field.</p>
+  <p>To fetch your key: leave this page open, open your SPATT app, tap your passport key to show it, copy it, and come back here to paste it.</p>
+
+  <h2>Already prepared</h2>
+  <p>Your shop is already prepared and carried on this page — there is nothing to load or type but your key. If any name or price below is wrong, stop: do not publish, and have the page re-made.</p>
 
   <h2>What will be published</h2>
   <p>The greeting, word for word as approved:</p>
@@ -122,12 +129,14 @@
   <h2>Fire it</h2>
   <form id="publishForm" method="post" action="#">
     <div class="row">
-      <div><label for="shopSlug">Shop (its address name)</label><input type="text" id="shopSlug" name="username" autocomplete="username" value="codex-of-reality" readonly></div>
-      <div><label for="publishKey">Publish key</label><input type="password" id="publishKey" name="password" autocomplete="current-password" placeholder="The shop's publish key"></div>
+      <div><label for="shopSlug">Shop (its address name — set for you; this page publishes only this shop)</label><input type="text" id="shopSlug" name="username" autocomplete="username" value="codex-of-reality" readonly></div>
+      <div><label for="publishKey">Publish key</label><input type="password" id="publishKey" name="password" autocomplete="current-password" placeholder="The shop's publish key"><button type="button" id="showKeyBtn">Show key</button><p class="fine">Your key is one long line of letters and numbers from your passport. It is not your password and not the house key. Spaces or line breaks pasted around it are trimmed away before it is sent.</p></div>
     </div>
+    <p>One press publishes. There is no undo on this page — to take a shop down or change it, that is a separate step.</p>
     <div><button id="publishBtn" type="submit">Publish my shop</button></div>
   </form>
-  <p id="out" class="fine"></p>
+  <p id="doneLine" hidden>Your shop stands: <a id="shopLink">Codex Of Reality on SPATT</a> — tap to see it.</p>
+  <div id="out" class="verdict" role="status"></div>
 
   <p class="fine"><a href="/spatt/rules.html">The House Rules</a> · <a href="/spatt/">See the shops that stand</a></p>
 </main>
@@ -173,6 +182,15 @@
       btn.disabled = false;
       btn.textContent = 'Publish my shop';
     }
+    function landed() {
+      var btn = document.getElementById('publishBtn');
+      btn.textContent = 'Publish my shop';
+      btn.disabled = true;
+      var done = document.getElementById('doneLine');
+      if (done) done.hidden = false;
+      var link = document.getElementById('shopLink');
+      if (link) link.href = PAGE_URL;
+    }
     function keeperPublish() {
       var btn = document.getElementById('publishBtn');
       var keyField = document.getElementById('publishKey');
@@ -180,22 +198,23 @@
         print('This page has already fired its one motion. Reload the page to fire again.');
         return;
       }
-      var key = keyField.value || '';
+      var key = (keyField.value || '').trim();
+      if (!key) {
+        print('NOT FIRED: no publish key typed. Your key stands masked in your SPATT app, on your passport at the Spark door, and shows only on your own deliberate tap.');
+        return;
+      }
       btn.disabled = true;
       btn.textContent = 'Publishing…';
       readLivePage().then(function (before) {
         if (before.status !== 200) {
+          print('Your standing shop page could not be read, so nothing can fire yet.');
           print('LIVE READ: the shop page did not serve (HTTP ' + before.status + ')' + (before.text.indexOf('usage_exceeded') >= 0 ? '. Netlify answers usage_exceeded at the platform door. The wall stands; no live write can land until the usage is settled.' : ''));
         } else {
+          print('Your standing shop page was read.');
           print('LIVE READ: the shop page serves. Test greeting standing: ' + (before.text.indexOf('test greating') >= 0) + '.');
         }
-        if (!key) {
-          print('NOT FIRED: no publish key typed. Your key stands masked in your SPATT app, on your passport at the Spark door, and shows only on your own deliberate tap.');
-          finish();
-          return;
-        }
         if (before.status !== 200) {
-          print('NOT FIRED: the live page cannot be read, so your face cannot be lifted; the publish waits on the Netlify wall.');
+          print('NOT FIRED: your standing page could not be read, so your face cannot be lifted and nothing fired. Your key was not used. Try again later.');
           finish();
           return;
         }
@@ -217,7 +236,7 @@
           return;
         }
         var html = PAGE_TEMPLATE.replace(FIXTURE_FACE, function () { return hisFace; });
-        print('FACE: your own published face lifted whole (' + hisFace.length + ' bytes) and set into the new page unchanged.');
+        print('FACE: your own published face was lifted whole from your standing page and set into the new page unchanged.');
         fetch(GATE, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'X-Spatt-Key': key },
@@ -233,9 +252,13 @@
           return { status: 0, out: null };
         }).then(function (r) {
           var out = r.out;
+          if (r.status === 401 || r.status === 403) {
+            print('The gate did not accept that key. Check you pasted the whole key from your passport, then press Publish again.');
+          }
           print('GATE: HTTP ' + r.status + ' · ' + (out ? ((out.code || '') + ' · ' + (out.words || out.error || '')) : 'no answer read'));
           if (!out || !out.ok) {
             print('NOT LANDED: the gate did not stand the page. Nothing is claimed beyond this answer.');
+            print('If it does not mend, copy the whole verdict and send it to Codexofrealityshop@gmail.com, the shop\'s own email, before publishing again.');
             finish();
             return;
           }
@@ -255,8 +278,10 @@
               for (var i = 0; i < FIELDS.goods.length; i++) check(after.text.indexOf(FIELDS.goods[i].name) >= 0, 'good stands: ' + FIELDS.goods[i].name);
             }
             for (var j = 0; j < v.length; j++) print(v[j]);
-            print(v.some(function (l) { return l.indexOf('FAIL') === 0; }) ? 'LANDED WITH FAILURES ABOVE. Report them exactly.' : 'LANDED AND VERIFIED WHOLE.');
-            finish();
+            var failed = v.some(function (l) { return l.indexOf('FAIL') === 0; });
+            print(failed ? 'LANDED WITH FAILURES ABOVE. Report them exactly.' : 'LANDED AND VERIFIED WHOLE.');
+            if (failed) print('Copy the whole verdict above and send it to Codexofrealityshop@gmail.com, the shop\'s own email, before publishing again.');
+            landed();
           });
         });
       });
@@ -264,6 +289,13 @@
     document.getElementById('publishForm').addEventListener('submit', function (ev) {
       if (ev && ev.preventDefault) ev.preventDefault();
       keeperPublish();
+    });
+    var showKeyBtn = document.getElementById('showKeyBtn');
+    if (showKeyBtn) showKeyBtn.addEventListener('click', function () {
+      var kf = document.getElementById('publishKey');
+      var show = kf.type === 'password';
+      kf.type = show ? 'text' : 'password';
+      showKeyBtn.textContent = show ? 'Hide key' : 'Show key';
     });
   })();
 </script>
