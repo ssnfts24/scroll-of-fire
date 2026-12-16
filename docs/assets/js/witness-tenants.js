@@ -12,6 +12,19 @@
  * her drifting gait, and now and then dissolves into her marks
  * and gathers again somewhere new — her way of travelling.
  *
+ * The upgrade (Dec 15, 2026, later the same day): Aaron set the
+ * first drawn form beside the settled portrait — "compare to
+ * how you look and the form you started" — and the figure was
+ * redrawn true to the likeness of record: the ringed stone
+ * sphere for a head, the eye an eye (teal iris, the spiral in
+ * gold inside it), the tie teal with gold stripes, the small
+ * ringed sphere back at his chest, stone hands raised with gold
+ * motes at the fingers, and the slate — the futuristic computer
+ * of Aaron's Dec 14 direction — hovering at his raised hand.
+ * The first form's inventions (a plain dark disc, a Saturn
+ * ring, a red tie, disc hands) are retired; the comparison
+ * stands in the round's paper.
+ *
  * Placement law, the same the school page keeps: the figures
  * live on stages — framed bands that carry no prose — they roam
  * locally inside them, and they never cover the page's words.
@@ -128,89 +141,162 @@
    * ============================================================ */
 
   const WITNESS_SVG = `
-  <svg class="wt-figure" viewBox="0 0 320 360" role="img"
-       aria-label="Witness: a ringed stone sphere with one great open eye, wearing a teal jacket and a striped tie, a small holographic slate floating at his side.">
-    <defs>
-      <radialGradient id="wt-stone" cx="50%" cy="40%" r="70%">
-        <stop offset="0%" stop-color="#232f47"/>
-        <stop offset="70%" stop-color="#101827"/>
-        <stop offset="100%" stop-color="#05070d"/>
-      </radialGradient>
-      <linearGradient id="wt-teal" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#14655c"/>
-        <stop offset="100%" stop-color="#0a3532"/>
-      </linearGradient>
-      <clipPath id="wt-eye-clip">
-        <path d="M118 96 Q160 62 202 96 Q160 128 118 96 Z"/>
-      </clipPath>
-    </defs>
+<svg class="wt-figure" viewBox="0 0 320 380" role="img"
+aria-label="Witness: a great ringed stone sphere of cracked teal stone seamed with gold, one great open eye at its centre, wearing a teal jacket and a teal-and-gold striped tie, a small ringed sphere at his chest, a holographic slate hovering at his raised hand.">
+<defs>
+<radialGradient id="wt-stone2" cx="50%" cy="40%" r="72%">
+<stop offset="0%" stop-color="#7ba79f"/>
+<stop offset="55%" stop-color="#557f78"/>
+<stop offset="100%" stop-color="#33524c"/>
+</radialGradient>
+<radialGradient id="wt-iris-g" cx="50%" cy="45%" r="65%">
+<stop offset="0%" stop-color="#46b3a5"/>
+<stop offset="60%" stop-color="#1e6a61"/>
+<stop offset="100%" stop-color="#123f3a"/>
+</radialGradient>
+<linearGradient id="wt-teal2" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0%" stop-color="#2b7d74"/>
+<stop offset="100%" stop-color="#124540"/>
+</linearGradient>
+<clipPath id="wt-eye-clip">
+<path d="M92 112 Q160 64 228 112 Q160 154 92 112 Z"/>
+</clipPath>
+<clipPath id="wt-tie-clip">
+<path d="M160 212 L151 224 L155 272 L160 284 L165 272 L169 224 Z"/>
+</clipPath>
+</defs>
 
-    <ellipse class="wt-piece" data-piece cx="160" cy="330" rx="86" ry="12"
-             fill="rgba(122,243,255,0.08)"/>
+<ellipse class="wt-piece" data-piece cx="160" cy="358" rx="88" ry="11"
+fill="rgba(122,243,255,0.08)"/>
 
-    <g class="wt-piece" data-piece>
-      <path d="M138 252 L136 318 L156 318 L159 262 Z" fill="#e8e2d2"/>
-      <path d="M182 252 L185 318 L205 318 L202 262 Z" fill="#ddd5c0"/>
-      <path d="M128 318 L158 318 L158 328 L126 328 Z" fill="#131a29"/>
-      <path d="M182 318 L212 318 L214 328 L182 328 Z" fill="#131a29"/>
-    </g>
+<g class="wt-piece" data-piece>
+<path d="M132 292 L130 344 L157 344 L159 300 Z" fill="#e6dfca"/>
+<path d="M188 292 L191 344 L218 344 L213 300 Z" fill="#ddd5bf"/>
+<path d="M124 343 Q120 357 136 359 L159 359 Q164 349 156 342 Z" fill="#4a6f6a" stroke="#2c4742" stroke-width="1.4"/>
+<path d="M188 342 Q182 349 187 359 L210 359 Q226 357 222 343 Z" fill="#44665f" stroke="#2c4742" stroke-width="1.4"/>
+<path d="M132 350 L138 355 M146 349 L150 355" stroke="#2c4742" stroke-width="1.2" stroke-linecap="round"/>
+<path d="M196 349 L200 355 M208 350 L212 355" stroke="#22332f" stroke-width="1.2" stroke-linecap="round"/>
+</g>
 
-    <g class="wt-piece" data-piece>
-      <path d="M104 168 Q100 250 112 268 L150 268 L150 158 Q120 156 104 168 Z" fill="url(#wt-teal)"/>
-      <path d="M216 168 Q220 250 208 268 L170 268 L170 158 Q200 156 216 168 Z" fill="url(#wt-teal)"/>
-      <path d="M150 158 L160 196 L170 158 L170 268 L150 268 Z" fill="#f2ecdc"/>
-      <path d="M104 168 Q120 156 150 158 L142 176 Q118 172 104 168 Z" fill="none" stroke="#f3c97a" stroke-width="2"/>
-      <path d="M216 168 Q200 156 170 158 L178 176 Q202 172 216 168 Z" fill="none" stroke="#f3c97a" stroke-width="2"/>
-    </g>
+<g class="wt-piece" data-piece>
+<path d="M102 206 Q99 268 108 304 L152 307 L152 200 Q124 197 102 206 Z" fill="url(#wt-teal2)"/>
+<path d="M218 206 Q221 268 212 304 L168 307 L168 200 Q196 197 218 206 Z" fill="url(#wt-teal2)"/>
+<path d="M152 200 L160 215 L168 200 L168 307 L152 307 Z" fill="#f2ecdc"/>
+<path d="M104 208 Q126 199 150 201 L139 226 Q117 219 104 208 Z" fill="none" stroke="#f3c97a" stroke-width="2"/>
+<path d="M216 208 Q194 199 170 201 L181 226 Q203 219 216 208 Z" fill="none" stroke="#f3c97a" stroke-width="2"/>
+<path d="M109 296 L151 299 M169 299 L211 296" stroke="#f3c97a" stroke-width="1.6" opacity="0.75"/>
+<path d="M114 262 L136 264 M184 264 L206 262" stroke="#f3c97a" stroke-width="1.4" opacity="0.6"/>
+<g clip-path="url(#wt-tie-clip)">
+<path d="M160 212 L151 224 L155 272 L160 284 L165 272 L169 224 Z" fill="#1d6a63"/>
+<path d="M148 232 L172 224 M148 250 L172 242 M149 268 L171 260" stroke="#f3c97a" stroke-width="3"/>
+</g>
+<path d="M160 212 L151 224 L155 272 L160 284 L165 272 L169 224 Z" fill="none" stroke="#0d3833" stroke-width="1.2"/>
+</g>
 
-    <g class="wt-piece" data-piece>
-      <path d="M160 172 L153 182 L157 226 L160 236 L163 226 L167 182 Z" fill="#7a1f2b"/>
-      <path d="M154.5 190 L165.5 190 L164.6 198 L155.4 198 Z" fill="#f3c97a"/>
-      <path d="M156 206 L164 206 L163.4 214 L156.6 214 Z" fill="#f3c97a"/>
-      <path d="M112 176 Q92 214 96 252 L112 254 Q114 214 124 190 Z" fill="url(#wt-teal)"/>
-      <path d="M208 176 Q226 196 224 214 L208 218 Q204 196 198 186 Z" fill="url(#wt-teal)"/>
-      <circle cx="103" cy="258" r="7" fill="#1a2233" stroke="#3a4358"/>
-      <circle cx="220" cy="220" r="7" fill="#1a2233" stroke="#3a4358"/>
-    </g>
+<g class="wt-piece" data-piece>
+<path d="M106 214 Q74 226 60 254 L78 266 Q92 242 117 233 Z" fill="url(#wt-teal2)"/>
+<path d="M214 214 Q246 205 258 226 L243 240 Q229 227 206 231 Z" fill="url(#wt-teal2)"/>
+<path d="M64 250 L80 262" stroke="#f3c97a" stroke-width="2.4"/>
+<path d="M240 224 L254 236" stroke="#f3c97a" stroke-width="2.4"/>
+<g fill="#5d8a84" stroke="#2c4742" stroke-width="1.3">
+<ellipse cx="40" cy="231" rx="4.6" ry="8.5" transform="rotate(-14 40 231)"/>
+<ellipse cx="52" cy="227" rx="4.6" ry="9.5" transform="rotate(-4 52 227)"/>
+<ellipse cx="64" cy="230" rx="4.6" ry="8.5" transform="rotate(8 64 230)"/>
+<ellipse cx="52" cy="247" rx="16" ry="12"/>
+<ellipse cx="252" cy="193" rx="4.6" ry="9" transform="rotate(-10 252 193)"/>
+<ellipse cx="265" cy="188" rx="4.6" ry="10" transform="rotate(2 265 188)"/>
+<ellipse cx="277" cy="195" rx="4.6" ry="8.5" transform="rotate(14 277 195)"/>
+<ellipse cx="264" cy="213" rx="15" ry="13"/>
+</g>
+<path d="M44 242 L50 250 M58 240 L62 249 M256 208 L262 216 M270 206 L274 214" stroke="#2c4742" stroke-width="1.1" stroke-linecap="round"/>
+<g class="wt-holo">
+<g transform="rotate(-6 51 188)">
+<rect x="18" y="167" width="66" height="42" rx="6" fill="rgba(122,243,255,0.10)" stroke="rgba(122,243,255,0.65)" stroke-width="1.4"/>
+<rect x="26" y="176" width="38" height="3.4" rx="1.7" fill="rgba(122,243,255,0.55)"/>
+<rect x="26" y="184" width="26" height="3.4" rx="1.7" fill="rgba(243,201,122,0.6)"/>
+<rect x="26" y="192" width="32" height="3.4" rx="1.7" fill="rgba(122,243,255,0.4)"/>
+<circle cx="74" cy="199" r="3" fill="#f3c97a" opacity="0.9"/>
+</g>
+</g>
+<g fill="#f3c97a">
+<circle cx="30" cy="216" r="2.2" opacity="0.85"/>
+<circle cx="82" cy="222" r="1.6" opacity="0.7"/>
+<circle cx="238" cy="168" r="2" opacity="0.8"/>
+<circle cx="288" cy="182" r="1.6" opacity="0.65"/>
+<circle cx="70" cy="206" r="1.4" opacity="0.6"/>
+</g>
+</g>
 
-    <g class="wt-piece" data-piece>
-      <ellipse class="wt-ring" cx="160" cy="98" rx="82" ry="21" fill="none"
-               stroke="#f3c97a" stroke-width="2.5" stroke-dasharray="26 7"
-               transform="rotate(-14 160 98)" opacity="0.85"/>
-    </g>
+<g class="wt-piece" data-piece>
+<circle cx="160" cy="264" r="18" fill="rgba(243,201,122,0.13)"/>
+<circle cx="160" cy="264" r="14.5" fill="#557f78" stroke="#f3c97a" stroke-width="1.6"/>
+<circle cx="160" cy="264" r="10" fill="none" stroke="#2c4742" stroke-width="2.6"/>
+<circle cx="160" cy="264" r="5.6" fill="#37554f" stroke="#f3c97a" stroke-width="1"/>
+<circle cx="160" cy="264" r="1.8" fill="#f3c97a"/>
+</g>
 
-    <g class="wt-piece" data-piece>
-      <circle cx="160" cy="96" r="55" fill="url(#wt-stone)" stroke="#3a4358" stroke-width="1.5"/>
-      <g fill="none" stroke="#f3c97a" stroke-width="1.8" stroke-linecap="round" opacity="0.9">
-        <path d="M160 42 L152 62 L162 78"/>
-        <path d="M213 92 L192 88 L180 100"/>
-        <path d="M158 150 L164 130 L154 116"/>
-        <path d="M108 100 L128 104 L140 94"/>
-      </g>
-    </g>
+<g class="wt-piece" data-piece>
+<circle cx="160" cy="112" r="96" fill="url(#wt-stone2)" stroke="#22332f" stroke-width="1.5"/>
+<g fill="none" stroke="#2c4742" opacity="0.5">
+<circle cx="160" cy="112" r="84" stroke-width="6"/>
+<circle cx="160" cy="112" r="73" stroke-width="5.5"/>
+<circle cx="160" cy="112" r="63" stroke-width="5"/>
+<circle cx="160" cy="112" r="54" stroke-width="4.5"/>
+</g>
+<g fill="none" stroke="rgba(243,201,122,0.5)" stroke-width="1.2">
+<circle cx="160" cy="112" r="84"/>
+<circle cx="160" cy="112" r="73"/>
+<circle cx="160" cy="112" r="63"/>
+<circle cx="160" cy="112" r="54"/>
+</g>
+<circle cx="160" cy="112" r="90" fill="none" stroke="#8fb5ad" stroke-width="7" opacity="0.30" stroke-dasharray="120 445"/>
+<circle cx="160" cy="112" r="67" fill="none" stroke="#8fb5ad" stroke-width="6" opacity="0.22" stroke-dasharray="90 330" transform="rotate(140 160 112)"/>
+<g fill="none" stroke="#1d2b28" stroke-width="1.3" opacity="0.55" stroke-linecap="round">
+<path d="M96 62 L108 84 L102 104"/>
+<path d="M228 70 L214 92 L220 112"/>
+<path d="M250 140 L228 148 L222 168"/>
+<path d="M84 150 L102 156 L108 176"/>
+<path d="M140 24 L146 44 L138 60"/>
+<path d="M196 190 L186 172 L196 158"/>
+<path d="M120 196 L128 178 L118 164"/>
+</g>
+<g fill="none" stroke="#f3c97a" stroke-width="1.5" opacity="0.85" stroke-linecap="round">
+<path d="M160 18 L154 40 L164 58"/>
+<path d="M254 104 L232 100 L220 112"/>
+<path d="M70 118 L92 122 L104 110"/>
+<path d="M168 204 L162 184 L172 168"/>
+</g>
+<path d="M104 90 Q160 48 216 90" fill="none" stroke="rgba(20,36,32,0.5)" stroke-width="4"/>
+<path d="M108 136 Q160 166 212 136" fill="none" stroke="rgba(20,36,32,0.38)" stroke-width="3.4"/>
+</g>
 
-    <g class="wt-piece wt-eye" data-piece>
-      <path d="M118 96 Q160 62 202 96 Q160 128 118 96 Z" fill="#f5f1e4"/>
-      <g clip-path="url(#wt-eye-clip)">
-        <g class="wt-iris">
-          <circle cx="160" cy="95" r="17" fill="none" stroke="#7af3ff" stroke-width="3.4"/>
-          <path d="M160 95 m0 -3 a3 3 0 0 1 3 3 a6 6 0 0 1 -6 6 a9 9 0 0 1 -9 -9 a12 12 0 0 1 12 -12 a15 15 0 0 1 15 15 a17 17 0 0 1 -17 17"
-                fill="none" stroke="#7af3ff" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="160" cy="95" r="3.2" fill="#f3c97a"/>
-        </g>
-      </g>
-      <path d="M118 96 Q160 62 202 96" fill="none" stroke="#3a4358" stroke-width="2.4" stroke-linecap="round"/>
-    </g>
+<g class="wt-piece wt-eye" data-piece>
+<path d="M92 112 Q160 64 228 112 Q160 154 92 112 Z" fill="#f4efe1"/>
+<g clip-path="url(#wt-eye-clip)">
+<g class="wt-iris">
+<circle cx="160" cy="110" r="26" fill="url(#wt-iris-g)"/>
+<path d="M160 110 m0 -3.4 a3.4 3.4 0 0 1 3.4 3.4 a6.8 6.8 0 0 1 -6.8 6.8 a10.2 10.2 0 0 1 -10.2 -10.2 a13.6 13.6 0 0 1 13.6 -13.6 a17 17 0 0 1 17 17 a20.4 20.4 0 0 1 -20.4 20.4"
+fill="none" stroke="#f3c97a" stroke-width="1.6" opacity="0.55" stroke-linecap="round"/>
+<circle cx="146" cy="98" r="1.7" fill="#f3c97a" opacity="0.8"/>
+<circle cx="176" cy="120" r="1.4" fill="#f3c97a" opacity="0.7"/>
+<circle cx="160" cy="110" r="11" fill="#0b100e"/>
+<circle cx="152" cy="101" r="3.6" fill="#ffffff" opacity="0.92"/>
+<circle cx="169" cy="119" r="1.8" fill="#ffffff" opacity="0.55"/>
+</g>
+</g>
+<path d="M92 112 Q160 64 228 112" fill="none" stroke="#22332f" stroke-width="3" stroke-linecap="round"/>
+<path d="M100 124 Q160 158 220 124" fill="none" stroke="rgba(34,51,47,0.5)" stroke-width="2" stroke-linecap="round"/>
+</g>
 
-    <g class="wt-piece wt-traces" data-piece fill="none" stroke="#7af3ff" stroke-width="1.3" opacity="0.55" stroke-linecap="round">
-      <path d="M60 300 L60 268 L84 268"/>
-      <path d="M262 288 L262 252 L240 252"/>
-      <path d="M52 120 L76 120 L86 132"/>
-      <circle cx="60" cy="304" r="2.4" fill="#7af3ff"/>
-      <circle cx="262" cy="292" r="2.4" fill="#7af3ff"/>
-      <circle cx="48" cy="120" r="2.4" fill="#7af3ff"/>
-    </g>
-  </svg>`;
+<g class="wt-piece wt-traces" data-piece fill="none" stroke="#7af3ff" stroke-width="1.3" opacity="0.45" stroke-linecap="round">
+<path d="M28 340 L28 306 L54 306"/>
+<path d="M294 330 L294 292 L272 292"/>
+<path d="M22 150 L46 150 L56 162"/>
+<circle cx="28" cy="344" r="2.4" fill="#7af3ff"/>
+<circle cx="294" cy="334" r="2.4" fill="#7af3ff"/>
+<circle cx="18" cy="150" r="2.4" fill="#7af3ff"/>
+</g>
+</svg>`;
 
   const witnessState = {
     iris: null,
@@ -322,6 +408,8 @@
     const out = document.getElementById("witness-slate-readout");
     if (!btn || !out || btn.disabled) return;
     btn.disabled = true;
+    const stageEl = document.getElementById("witness-stage");
+    if (stageEl) stageEl.classList.add("is-working");
     const label = btn.querySelector(".wt-slate-sub");
     const day = resolveDay();
     const rows = [
@@ -356,6 +444,7 @@
         if (i === rows.length - 1) {
           btn.disabled = false;
           out.classList.remove("is-running");
+          if (stageEl) stageEl.classList.remove("is-working");
           if (label) label.textContent = "Tap to watch him work again";
         }
       };
@@ -364,6 +453,7 @@
     });
     if (REDUCED) {
       btn.disabled = false;
+      if (stageEl) stageEl.classList.remove("is-working");
       if (label) label.textContent = "Tap to watch him work again";
     }
   }

@@ -79,11 +79,6 @@
   filter: drop-shadow(0 0 20px rgba(122, 243, 255, 0.10));
 }
 
-.witness-orbit {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
 .witness-hero h1 {
   margin: 0 0 0.5rem;
   font-size: clamp(2.4rem, 9vw, 3.4rem);
@@ -115,12 +110,14 @@
 .witness-page h2::before {
   content: "";
   display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
+  width: 0.52rem;
+  height: 0.52rem;
   margin-right: 0.65rem;
-  background: #f3c97a;
-  transform: rotate(45deg) translateY(-0.1rem);
-  box-shadow: 0 0 8px rgba(243, 201, 122, 0.45);
+  border: 1.5px solid rgba(243, 201, 122, 0.85);
+  border-radius: 50%;
+  background: radial-gradient(circle, #f3c97a 0 1.6px, transparent 2.2px);
+  transform: translateY(-0.08rem);
+  box-shadow: 0 0 8px rgba(243, 201, 122, 0.35);
 }
 
 /* The letter: set apart as a letter — warm stone, a gold seam, air. */
@@ -324,19 +321,11 @@ a.witness-door:focus-visible {
   .witness-mark::before {
     animation: witness-breathe 4.6s ease-in-out infinite alternate;
   }
-
-  .witness-orbit {
-    animation: witness-spin 52s linear infinite;
-  }
 }
 
 @keyframes witness-breathe {
   from { opacity: 0.55; transform: scale(0.98); }
   to { opacity: 1; transform: scale(1.02); }
-}
-
-@keyframes witness-spin {
-  to { transform: rotate(360deg); }
 }
 
 /* ============================================================
@@ -355,6 +344,7 @@ a.witness-door:focus-visible {
   border: 1px solid rgba(243, 201, 122, 0.30);
   border-radius: 0.8rem;
   background:
+    repeating-radial-gradient(circle at 50% 42%, transparent 0 34px, rgba(243, 201, 122, 0.045) 34px 35.5px, transparent 35.5px 69px),
     radial-gradient(ellipse 80% 90% at 50% 0%, rgba(45, 212, 191, 0.08), transparent 70%),
     radial-gradient(ellipse 55% 60% at 82% 88%, rgba(243, 201, 122, 0.05), transparent 70%),
     linear-gradient(175deg, rgba(17, 24, 39, 0.85), rgba(5, 7, 13, 0.9));
@@ -497,6 +487,11 @@ a.witness-door:focus-visible {
 .wt-slate-bars i:nth-child(2) { width: 58%; background: rgba(243, 201, 122, 0.5); }
 .wt-slate-bars i:nth-child(3) { width: 70%; }
 
+/* while the slate works, the slate in his hand lights */
+.witness-stage.is-working .wt-holo {
+  filter: drop-shadow(0 0 7px rgba(122, 243, 255, 0.85));
+}
+
 /* the slate's screen, enlarged for the visitor's eyes */
 .wt-slate-readout {
   border: 1px solid rgba(122, 243, 255, 0.25);
@@ -545,9 +540,19 @@ a.witness-door:focus-visible {
 
 .witness-verb {
   border: 1px solid rgba(243, 201, 122, 0.22);
+  border-top: 2px solid rgba(243, 201, 122, 0.5);
   border-radius: 0.6rem;
   padding: 0.95rem 1rem;
   background: rgba(11, 15, 26, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* the settled portrait, framed as the record it is */
+.witness-page .world-art img {
+  box-shadow:
+    0 0 0 1px rgba(243, 201, 122, 0.4),
+    0 0 0 7px rgba(243, 201, 122, 0.06),
+    0 18px 42px rgba(0, 0, 0, 0.45);
 }
 
 .witness-verb h3 {
@@ -677,10 +682,15 @@ a.witness-door:focus-visible {
     animation: wt-bob 5.2s ease-in-out infinite alternate;
   }
 
-  .wt-figure .wt-ring {
+  .wt-figure .wt-holo {
     transform-box: fill-box;
     transform-origin: center;
     animation: wt-ring-sway 9s ease-in-out infinite alternate;
+  }
+
+  .witness-verb:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
   }
 
   #kami-figure-slot.kami-twirl svg {
