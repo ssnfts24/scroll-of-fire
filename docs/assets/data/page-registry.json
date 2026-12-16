@@ -1058,10 +1058,7 @@
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
       "temporal_context": "pattern-calendar",
-      "data_dependencies": [
-        "data/equinox-passage/equinox-reference-2014-2027.json",
-        "data/equinox-passage/equinox-source-metadata.json"
-      ],
+      "data_dependencies": [],
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
@@ -1498,7 +1495,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:677b35ece9a5",
+      "content_version": "sha256:f3788ce028e9",
       "maintenance_status": "active"
     },
     {

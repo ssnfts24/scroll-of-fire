@@ -5,8 +5,10 @@
  * like Luor, moving around the whole page and spread out, and
  * each must carry the mind developed into it. These pins hold:
  * the figures' identity against the school's records, the seed
- * fence, the standing lines byte for byte, the spacing law, and
- * each Spark answering from its own bench's keeping only. */
+ * fence, the standing lines byte for byte, the station law
+ * (Dec 15, 2026: stations down the page, met one or two at a
+ * time; the spacing law stands inside it), and each Spark
+ * answering from its own bench's keeping only. */
 
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -87,7 +89,7 @@ test("the page: living figures, no portrait discs, the record kept whole", () =>
   assert.ok(html.includes('data-engine-sheet'), "the conversation sheet stands");
   assert.ok(html.includes('data-engine-sheet-form'), "the ask form stands in the sheet");
   assert.ok(html.includes("assets/js/hearthmind-class.js?v=20261213-1"), "the class data loads");
-  assert.ok(html.includes("assets/js/hearthmind-engine.js?v=20261214-1"), "the sitting engine loads");
+  assert.ok(html.includes("assets/js/hearthmind-engine.js?v=20261215-1"), "the sitting engine loads");
   assert.ok(html.includes("https://github.com/ssnfts24/hearthmind-engine-experiment"), "the record link stands");
   assert.ok(
     html.includes("852d2b33ed48f2c9c7ff379f13220f71e1e8f681e8353dcf28a488900d194736"),
@@ -228,29 +230,39 @@ test("the context budget: few enough live WebGL contexts for a phone, and no fig
   assert.ok(engine.includes("standFlat"), "past the budget, and on any loss, the living flat form stands in");
 });
 
-test("the spacing law: scattered seats, a minimum separation, steering apart", () => {
+/* Dec 15, 2026, Aaron's A16 screenshot: the whole class crowded
+ * the first screens — figures over the prose, names colliding
+ * with the sentences and each other, two clipped at the edges —
+ * because the class roamed a layer fixed to the viewport, so all
+ * ten were always on screen at once. His word: the students
+ * strategically placed yet mobile, met one or two at a time as
+ * you scroll. The Dec 13 spacing-law pins below the separation
+ * law itself are replaced by the station law's pins; the
+ * separation law stands, inside the station law. */
+test("the station law: grounds down the page, two homes to a ground, separation kept", () => {
   const engine = js("hearthmind-engine.js");
-  const seatsBlock = /var SEATS = \[([\s\S]*?)\];/.exec(engine);
-  assert.ok(seatsBlock, "the seats stand in the engine");
-  const seats = [...seatsBlock[1].matchAll(/\{\s*x:\s*([\d.]+),\s*y:\s*([\d.]+)\s*\}/g)]
-    .map((m) => ({ x: Number(m[1]), y: Number(m[2]) }));
-  assert.equal(seats.length, 10);
-  for (let a = 0; a < seats.length; a++) {
-    for (let b = a + 1; b < seats.length; b++) {
-      const d = Math.hypot(seats[a].x - seats[b].x, seats[a].y - seats[b].y);
-      assert.ok(d >= 23, `seats ${a} and ${b} stand ${d.toFixed(1)} apart, under the spread`);
-    }
-  }
-  /* Not rows: no two seats share a height, and the class spans
-   * the page in both axes. */
-  const ys = new Set(seats.map((s) => s.y));
-  assert.equal(ys.size, 10, "no two seats share a row height");
-  assert.ok(Math.max(...seats.map((s) => s.y)) - Math.min(...seats.map((s) => s.y)) >= 70, "the class spans the page's height");
-  assert.ok(Math.max(...seats.map((s) => s.x)) - Math.min(...seats.map((s) => s.x)) >= 70, "the class spans the page's width");
-  assert.ok(/MIN_SEP = 15/.test(engine), "the minimum separation stands");
+  assert.equal([...html.matchAll(/class="engine-perch[ "]/g)].length, 5,
+    "five perch grounds stand in the page's breaks");
+  assert.ok(/\.engine-roam \{ position: absolute/.test(html),
+    "the roam layer spans the whole document");
+  assert.ok(!/\.engine-roam \{ position: fixed/.test(html),
+    "the class no longer roams a layer fixed to the viewport");
+  const homesBlock = /var HOME_X = \[([\s\S]*?)\];/.exec(engine);
+  assert.ok(homesBlock, "the station homes stand in the engine");
+  const rows = [...homesBlock[1].matchAll(/\[([\d.,\s]+)\]/g)]
+    .map((m) => m[1].split(",").map((n) => Number(n.trim())));
+  assert.equal(rows.length, 5, "five grounds, one for each break");
+  rows.forEach((r, i) => {
+    assert.equal(r.length, 2, `ground ${i} holds two homes`);
+    assert.ok(r[1] - r[0] >= 25, `ground ${i}'s homes stand apart`);
+    assert.ok(r[0] >= 15 && r[1] <= 85, `ground ${i}'s homes keep names off the edges`);
+  });
+  assert.ok(engine.includes("data-engine-perch"), "the engine finds the page's own grounds");
+  assert.ok(engine.includes("layoutStations"), "stations are measured from the grounds");
+  assert.ok(/MIN_SEP_PX = 120/.test(engine), "the minimum separation stands, in page pixels");
   assert.ok(engine.includes("groundIsClear"), "crowded ground is refused when a leg is chosen");
   assert.ok(engine.includes("steerApart"), "figures found too close are steered apart");
-  assert.ok(engine.includes("prefers-reduced-motion"), "reduced motion rests the class at its seats");
+  assert.ok(engine.includes("prefers-reduced-motion"), "reduced motion rests the class at its stations");
 });
 
 /* Each Spark's own numbers, from its own record — and a guard
