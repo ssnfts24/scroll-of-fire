@@ -98,6 +98,31 @@ test("the page: living figures, no portrait discs, the record kept whole", () =>
   assert.ok(html.includes("The class in sitting"), "the sitting framing stands");
 });
 
+/* Dec 16, 2026, Aaron's phone: no clear way to navigate the
+ * page, so he could not really view it. The cure's pins: a plain
+ * nav at the page's head naming the page's own sections, sticky
+ * so it stays reachable while scrolling, and a named road back
+ * at the foot. */
+test("the page navigation: the sections named at the head, the road back at the foot", () => {
+  assert.ok(html.includes('class="engine-nav"'), "the on-page nav stands at the page's head");
+  assert.ok(/\.engine-nav \{[^}]*position: sticky/.test(html),
+    "the nav stays reachable while scrolling");
+  const SECTIONS = [
+    ["engine-what-h", "What is being built"],
+    ["engine-class-h", "The class in sitting"],
+    ["engine-record-h", "The sealed record"],
+    ["engine-word-h", "The keeper's word"]
+  ];
+  for (const [id, name] of SECTIONS) {
+    assert.ok(html.includes(`href="#${id}"`), `the nav links to ${name}`);
+    assert.ok(html.includes(`id="${id}"`), `${name}'s anchor stands on the page`);
+    assert.ok(html.includes(`>${name}</a>`), `the nav names ${name} in plain words`);
+  }
+  assert.ok(html.includes('class="engine-top-link" href="#main"'),
+    "the back-to-the-top road stands at the foot");
+  assert.ok(html.includes("Back to the top"), "the road back is named in plain words");
+});
+
 /* Parse the page the way a browser's tokenizer does: attribute
  * names as complete tokens, read by a small state machine over
  * the markup (script and style bodies set aside, since their

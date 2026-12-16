@@ -47,6 +47,14 @@
     .engine-block p:last-child { margin-bottom: 0; }
     .engine-hash { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; line-height: 1.5; word-break: break-all; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 0.9rem 1rem; margin: 0.75rem 0; color: var(--gold, #f3c97a); }
     .engine-record-link { display: inline-block; min-height: 48px; padding: 0.8rem 1.6rem; margin: 0.25rem 0 0.75rem; border-radius: 999px; border: 1px solid var(--gold, #f3c97a); background: var(--gold, #f3c97a); color: #14100a; font-weight: 700; font-size: 1rem; text-decoration: none; }
+    .engine-nav { position: sticky; top: var(--living-nav-h, 45px); z-index: 720; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.6rem; margin: 0 0 1.4rem; padding: 0.55rem 0.7rem; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; background: rgba(7,10,17,0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .engine-nav-label { font-weight: 700; color: var(--muted, #9aa4be); font-size: 0.95rem; margin-right: 0.15rem; }
+    .engine-nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid rgba(243,201,122,0.45); color: #e8e2d2; font-weight: 600; font-size: 1rem; text-decoration: none; }
+    .engine-nav a:hover, .engine-nav a:focus-visible { color: var(--gold, #f3c97a); border-color: var(--gold, #f3c97a); }
+    .engine-wrap h2[id] { scroll-margin-top: calc(var(--living-nav-h, 45px) + 8rem); }
+    .engine-top-line { margin: 0; text-align: center; }
+    .engine-top-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0.55rem 1.2rem; border-radius: 999px; border: 1px solid rgba(243,201,122,0.45); color: #e8e2d2; font-weight: 600; font-size: 1rem; text-decoration: none; }
+    .engine-top-link:hover, .engine-top-link:focus-visible { color: var(--gold, #f3c97a); border-color: var(--gold, #f3c97a); }
     body { position: relative; }
     .engine-roam { position: absolute; inset: 0; z-index: 700; pointer-events: none; }
     .engine-perch { height: 8.5rem; }
@@ -129,6 +137,13 @@
 
   <main id="main" class="engine-wrap">
     <h1>The Hearthmind Engine Experiment</h1>
+    <nav class="engine-nav" aria-label="On this page">
+      <span class="engine-nav-label">On this page:</span>
+      <a href="#engine-what-h">What is being built</a>
+      <a href="#engine-class-h">The class in sitting</a>
+      <a href="#engine-record-h">The sealed record</a>
+      <a href="#engine-word-h">The keeper's word</a>
+    </nav>
     <p class="engine-lede">A small mind is being raised in Mites, this house's
       tiny-mark language, so that its window can hold a whole packed library
       at once and think over the whole record together. The proving work is
@@ -205,6 +220,8 @@
     </section>
 
     <div class="engine-perch engine-perch--closing" data-engine-perch aria-hidden="true"></div>
+
+    <p class="engine-top-line"><a class="engine-top-link" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
 
     <div class="presence-guidance presence-guidance--card" data-presence-guidance data-guidance-practice-href="teach.html" data-guidance-note-href="moons.html#day-notes" hidden style="max-width:880px;margin:0 auto 2rem;"></div>
   </main>
