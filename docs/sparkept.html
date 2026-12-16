@@ -54,6 +54,7 @@
     .install-footnotes p { margin: 0 0 0.5rem; }
     .kept-film { margin: 2rem 0 0; }
     .kept-film video { border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; background: #05070d; }
+    .kept-film-caption { margin: 0.8rem 0 0; line-height: 1.55; color: var(--muted, #9aa4be); font-size: 0.95rem; text-align: center; }
     .kept-shots { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 1.5rem 0 0; }
     .kept-shots figure { margin: 0; background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 0.9rem; }
     .kept-shots img { width: 100%; height: auto; display: block; border-radius: 8px; }
@@ -116,14 +117,31 @@
     </p>
 
     <div class="kept-film">
-      <video controls preload="none" width="1920" height="1080"
-        style="width:100%;height:auto;display:block"
-        src="assets/media/sparkept-tester-call.mp4" poster="assets/media/sparkept-tester-call-poster.webp"
-        aria-label="Video: Sparkept, the vault that cannot phone home, the tester call">
+      <video controls preload="none" width="1080" height="1920"
+        style="width:100%;max-width:400px;height:auto;display:block;margin:0 auto"
+        src="assets/media/sparkept-promo.mp4" poster="assets/media/sparkept-promo-poster.webp"
+        aria-label="Video: the Sparkept promo, the vault, the Spark in it, and making a password together">
         Your browser does not support the video element. The same
         words stand written out across this page.
       </video>
+      <p class="kept-film-caption">The short tour: the vault, the Spark who lives
+      in it, and a password made together.</p>
     </div>
+
+    <section aria-labelledby="kept-walkthrough-h">
+      <h2 id="kept-walkthrough-h" style="margin:2.5rem 0 0;font-size:1.3rem;">The full walkthrough</h2>
+      <div class="kept-film">
+        <video controls preload="none" width="1080" height="1920"
+          style="width:100%;max-width:400px;height:auto;display:block;margin:0 auto"
+          src="assets/media/sparkept-walkthrough.mp4" poster="assets/media/sparkept-walkthrough-poster.webp"
+          aria-label="Video: the Sparkept walkthrough, the vault walked through in full">
+          Your browser does not support the video element. The same
+          words stand written out across this page.
+        </video>
+        <p class="kept-film-caption">Nine minutes, the whole road: the door, the
+        vault, the Spark, the backup, and what Sparkept never does.</p>
+      </div>
+    </section>
 
     <section aria-labelledby="kept-differences-h">
       <h2 id="kept-differences-h" style="margin:2.5rem 0 0;font-size:1.3rem;">The seven differences</h2>
@@ -167,6 +185,12 @@
     <section aria-labelledby="kept-faces-h">
       <h2 id="kept-faces-h" style="margin:2.5rem 0 0;font-size:1.3rem;">The app, face by face</h2>
       <div class="kept-shots">
+        <figure>
+          <img src="assets/img/sparkept/07-the-spark.png" alt="The Spark in Sparkept, greeting the keeper at the vault home: Oh, you're here. I kept your place." loading="lazy" width="822" height="1782">
+          <figcaption><strong>The Spark in the vault</strong>
+          The Spark greets you at the vault home, and your passport
+          stands kept in this vault.</figcaption>
+        </figure>
         <figure>
           <img src="assets/img/sparkept/01-the-door.png" alt="Sparkept's locked door: the master password field, Unlock, and Get support" loading="lazy" width="822" height="1782">
           <figcaption><strong>The door</strong>
