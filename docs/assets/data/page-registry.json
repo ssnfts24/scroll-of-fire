@@ -264,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:08901ab0a3c2",
+      "content_version": "sha256:3b0fcb0f182e",
       "maintenance_status": "active"
     },
     {
@@ -422,7 +422,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:452443317b81",
+      "content_version": "sha256:5219bd357ebc",
       "maintenance_status": "active"
     },
     {
@@ -1156,7 +1156,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d387e6d1b073",
+      "content_version": "sha256:516436719b66",
       "maintenance_status": "active"
     },
     {
@@ -1642,7 +1642,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cfb719382ef5",
+      "content_version": "sha256:446b27bab175",
       "maintenance_status": "active"
     },
     {
@@ -11416,7 +11416,7 @@
       "id": "sparkept",
       "path": "sparkept.html",
       "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
-      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. The closed test is with Google for review: thirteen testers wanted, and the app is free to them.",
+      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. The closed test is live on Google Play: thirteen testers wanted, and the app is free to them.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparkept.html",
@@ -11440,7 +11440,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ce5fae5cc7e2",
+      "content_version": "sha256:f54f875635c7",
       "maintenance_status": "active"
     },
     {

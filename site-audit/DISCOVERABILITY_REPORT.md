@@ -305,15 +305,9 @@ Everything under `docs/` is served by Netlify. These Markdown files are fetchabl
 
 ## Repository root and folders not published in the catalog
 
-- `.github`
-- `assets`
-- `cloudflare`
 - `netlify`
-- `project-files`
 - `scripts`
-- `Site`
 - `site-audit`
-- `sources`
 - `tests`
 - `.gitignore` — not-published-in-catalog
 - `ADVANCED-REBUILD-HANDOFF.md` — not-published-in-catalog
@@ -348,12 +342,12 @@ Everything under `docs/` is served by Netlify. These Markdown files are fetchabl
 
 ## Downloads catalog reconciliation
 
-Snapshot commit `af3078a5fc2c` declares 168 files / 210.01 MB; 168 rows were parsed. The current repository scope holds 196 files / 233.5 MB.
+Snapshot commit `af3078a5fc2c` declares 168 files / 210.01 MB; 168 rows were parsed. The current repository scope holds 187 files / 229.81 MB.
 
 - Added since snapshot: **28**
-- Removed since snapshot: **0**
+- Removed since snapshot: **9**
 - Changed hash: **16**
-- Unchanged: **152**
+- Unchanged: **143**
 
 The page itself was not changed. Full lists are in `downloads-reconciliation.json`.
 

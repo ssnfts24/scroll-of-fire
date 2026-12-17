@@ -7,14 +7,14 @@
     "parsedRows": 168
   },
   "current": {
-    "files": 196,
-    "sizeMB": 233.5
+    "files": 187,
+    "sizeMB": 229.81
   },
   "counts": {
     "added": 28,
-    "removed": 0,
+    "removed": 9,
     "changed": 16,
-    "unchanged": 152
+    "unchanged": 143
   },
   "added": [
     "ADVANCED-REBUILD-HANDOFF.md",
@@ -46,7 +46,17 @@
     "TEMPORAL-STRATA-PATCH.txt",
     "index.md"
   ],
-  "removed": [],
+  "removed": [
+    "7_Ledger_and_Documentation/Screenshots/README.md",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074245_My Files.jpg",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074249_My Files.jpg",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074254_My Files.jpg",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074300_My Files.jpg",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074305_My Files.jpg",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074310_My Files.jpg",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074317_My Files.jpg",
+    "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074321_My Files.jpg"
+  ],
   "changed": [
     {
       "path": "codex-of-reality.md",
@@ -129,5 +139,5 @@
       "currentSha256": "1556cf30e9a0336c05288f6aae896571ec5bb4c86865d12b9ddc003732be13a0"
     }
   ],
-  "outsideSnapshotScope": 109
+  "outsideSnapshotScope": 88
 }
