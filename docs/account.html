@@ -315,6 +315,34 @@
           </div>
           <p class="fine" id="acct-discord-note" role="status"></p>
         </section>
+
+        <!-- The app code (Strike 1, Dec 17, 2026): the
+             magic link's hand-back. A keeper who asked for
+             a sign-in link from inside an app lands on this
+             page when they tap it; the page signs them in
+             here, and this room hands the sign-in onward:
+             a one-time code, shown here, typed into the
+             app, and the app is signed in with the same
+             account. The code is the whole proof — no
+             password is asked in the app, ever, and the
+             code itself is good once, for ten minutes,
+             with only its hash kept at the door. -->
+        <section class="acct-home-room" id="acct-home-app" aria-labelledby="acct-home-app-title">
+          <h3 id="acct-home-app-title">Sign in inside an app</h3>
+          <p class="fine">Did you ask for a sign-in link from
+            inside Sparkfellow or Living Day? This page is
+            where the link lands, and you are signed in here
+            now. To sign the app in too, get a code below
+            and type it into the app. The code works once,
+            for ten minutes, and signs in that app with this
+            same account — nothing else.</p>
+          <div class="acct-home-passport-plate" id="acct-app-code-plate" hidden><span id="acct-app-code"></span></div>
+          <p class="fine" id="acct-app-code-note" role="status"></p>
+          <div class="row">
+            <button type="button" id="acct-app-issue">Show my app code</button>
+          </div>
+          <p class="fine" id="acct-app-note" role="status"></p>
+        </section>
       </section>
 
       <section class="acct-home-room acct-settings" id="acct-home-settings" aria-labelledby="acct-home-settings-title">
@@ -727,6 +755,42 @@
           }
         }).catch(function () {
           discordNote.textContent = "The link door did not answer just now.";
+        });
+      });
+
+      var appCodePlate = document.getElementById("acct-app-code-plate");
+      var appCode = document.getElementById("acct-app-code");
+      var appCodeNote = document.getElementById("acct-app-code-note");
+      var appNote = document.getElementById("acct-app-note");
+      var appIssueBtn = document.getElementById("acct-app-issue");
+
+      /* The app code (Strike 1): one tap asks the door,
+       * the plate shows what it gave, and the note under
+       * it says the whole act in one line — what to type,
+       * where, and how long it stands. Asking again
+       * replaces the code whole; the old one stops
+       * working the moment the new one is made. */
+      appIssueBtn.addEventListener("click", function () {
+        if (!api || !api.appCodeIssue) return;
+        appNote.textContent = "Asking the door for a code…";
+        api.appCodeIssue().then(function (r) {
+          var d = r.data || {};
+          if (d.ok && d.code) {
+            appCode.textContent = d.code;
+            appCodePlate.hidden = false;
+            appCodeNote.textContent =
+              "Type this code into the app now. It works once, " +
+              "and it stops working after ten minutes.";
+            appNote.textContent =
+              "The app is signed in as this same account the " +
+              "moment the code is typed.";
+          } else {
+            appNote.textContent =
+              "The door did not give a code just now. " +
+              "Nothing was signed in anywhere.";
+          }
+        }).catch(function () {
+          appNote.textContent = "The door did not answer just now.";
         });
       });
 

@@ -46,6 +46,12 @@
  *                 the old whole.
  *   reset_guards {_id: email, count, windowStart} — the
  *                 reset rate limit's count, per email.
+ *   app_codes    {_id: accountId, hash, expiresAt,
+ *                 usedAt, attempts} — the app code
+ *                 (Strike 1, Dec 17, 2026): only the
+ *                 code's hash, one live record per
+ *                 account; a new code replaces the old
+ *                 whole.
  *   discord_link_codes {_id: codeHash, accountId,
  *                 expiresAt, usedAt} — the Discord link
  *                 (Dec 15, 2026): only the code's hash,
@@ -91,6 +97,7 @@ export async function createAtlasStore() {
   const passwordAuth = db.collection("password_auth");
   const signinGuards = db.collection("signin_guards");
   const resetCodes = db.collection("reset_codes");
+  const appCodes = db.collection("app_codes");
   const resetGuards = db.collection("reset_guards");
   const sparkRecords = db.collection("spark_records");
   const restingSparkRecords = db.collection("spark_records_resting");
@@ -186,6 +193,32 @@ export async function createAtlasStore() {
     },
     async markResetCodeUsed(email, atMs) {
       await resetCodes.updateOne({ _id: email }, { $set: { usedAt: atMs } });
+    },
+    /* ---- the app code (Strike 1, Dec 17, 2026) ---- */
+    async putAppCode(record) {
+      await appCodes.updateOne(
+        { _id: record.accountId },
+        { $set: {
+          hash: record.hash,
+          expiresAt: record.expiresAt,
+          usedAt: record.usedAt,
+          attempts: record.attempts,
+        } },
+        { upsert: true });
+    },
+    async getAppCode(accountId) {
+      const doc = await appCodes.findOne({ _id: accountId });
+      return doc
+        ? { accountId: doc._id, hash: doc.hash, expiresAt: doc.expiresAt,
+            usedAt: doc.usedAt, attempts: doc.attempts }
+        : null;
+    },
+    async markAppCodeUsed(accountId, atMs) {
+      await appCodes.updateOne({ _id: accountId }, { $set: { usedAt: atMs } });
+    },
+    async deleteAppCodesForAccount(accountId) {
+      const r = await appCodes.deleteOne({ _id: accountId });
+      return r.deletedCount;
     },
     async getResetGuard(email) {
       const doc = await resetGuards.findOne({ _id: email });
@@ -471,6 +504,7 @@ export async function createAtlasStore() {
       await signinGuards.deleteOne({ _id: email });
       await resetCodes.deleteOne({ _id: email });
       await resetGuards.deleteOne({ _id: email });
+      await appCodes.deleteOne({ _id: accountId });
       await agentGrants.deleteMany({ accountId });
       await agentTrail.deleteMany({ accountId });
       await sparkRecords.deleteOne({ _id: accountId });
