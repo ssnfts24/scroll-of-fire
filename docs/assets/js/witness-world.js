@@ -362,6 +362,170 @@
   const stLineCol = buffer(stoneLineCol, 3, null, solidProg, "aCol");
   const stoneLineCount = stoneLinePos.length / 3;
 
+  /* ---------------------------------------------------------- the keeper
+   * Witness himself, in the hall's own idiom, from the likeness of record
+   * (the Dec 15 comparison): the ringed stone disc for a head, the eye an
+   * eye, the medallion at his chest, the slate at his raised hand. The
+   * gold spiral in the iris is below this idiom's resolution and is not
+   * faked; it lives in the drawn figure and the portrait. He keeps the
+   * hall: a round of stations at the doors, and when the visitor walks
+   * to a room, he walks to that door and stands by it. */
+  const STONE_A = [0.40, 0.56, 0.51], STONE_B = [0.28, 0.42, 0.385];
+  const HAND_STONE = [0.44, 0.52, 0.47], CREAM = [0.93, 0.89, 0.78];
+  const TROUSER = [0.84, 0.79, 0.68], JACKET = [0.075, 0.31, 0.37];
+  const TIE = [0.05, 0.28, 0.34], SLATE_FACE = [0.30, 0.72, 0.78];
+  const figPos = [], figNorm = [], figCol = [], figIdx = [];
+  let figVBase = 0;
+  const figLinePos = [], figLineCol = [];
+  function fPush(p, n, c) { figPos.push(p[0], p[1], p[2]); figNorm.push(n[0], n[1], n[2]); figCol.push(c[0], c[1], c[2]); return figVBase++; }
+  function fQuad(a, b, c, d, n, color) { const i0 = fPush(a, n, color), i1 = fPush(b, n, color), i2 = fPush(c, n, color), i3 = fPush(d, n, color); figIdx.push(i0, i1, i2, i0, i2, i3); }
+  function fTri(a, b, c, color) {
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const l = Math.hypot(n[0], n[1], n[2]) || 1; n = [n[0] / l, n[1] / l, n[2] / l];
+    const i0 = fPush(a, n, color), i1 = fPush(b, n, color), i2 = fPush(c, n, color);
+    figIdx.push(i0, i1, i2);
+  }
+  function fBox(cx, cy, cz, sx, sy, sz, color) {
+    const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+    fQuad([cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz], [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz], [0, 0, 1], shade(color, 1.0));
+    fQuad([cx + hx, cy - hy, cz - hz], [cx - hx, cy - hy, cz - hz], [cx - hx, cy + hy, cz - hz], [cx + hx, cy + hy, cz - hz], [0, 0, -1], shade(color, 0.72));
+    fQuad([cx + hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz - hz], [cx + hx, cy + hy, cz - hz], [cx + hx, cy + hy, cz + hz], [1, 0, 0], shade(color, 0.88));
+    fQuad([cx - hx, cy - hy, cz - hz], [cx - hx, cy - hy, cz + hz], [cx - hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz - hz], [-1, 0, 0], shade(color, 0.8));
+    fQuad([cx - hx, cy + hy, cz + hz], [cx + hx, cy + hy, cz + hz], [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz], [0, 1, 0], shade(color, 1.08));
+    fQuad([cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz + hz], [cx - hx, cy - hy, cz + hz], [0, -1, 0], shade(color, 0.5));
+  }
+  /* A prism on the z axis: the head, the medallion, the iris. */
+  function fPrism(cx, cy, cz, r, depth, seg, colors) {
+    const hz = depth / 2, pts = [];
+    for (let i = 0; i < seg; i++) { const a = (i / seg) * Math.PI * 2 + Math.PI / seg; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    for (let i = 0; i < seg; i++) {
+      const p = pts[i], q = pts[(i + 1) % seg], c = colors[i % colors.length];
+      fTri([cx, cy, cz + hz], [p[0], p[1], cz + hz], [q[0], q[1], cz + hz], c);
+      fTri([cx, cy, cz - hz], [q[0], q[1], cz - hz], [p[0], p[1], cz - hz], shade(c, 0.72));
+      const mx = (p[0] + q[0]) / 2 - cx, my = (p[1] + q[1]) / 2 - cy, ml = Math.hypot(mx, my) || 1;
+      fQuad([p[0], p[1], cz - hz], [q[0], q[1], cz - hz], [q[0], q[1], cz + hz], [p[0], p[1], cz + hz], [mx / ml, my / ml, 0], shade(c, 0.88));
+    }
+  }
+  function fOcta(cx, cy, cz, rx, ry, rz, color) {
+    const T = [cx, cy + ry, cz], B = [cx, cy - ry, cz];
+    const E = [[cx + rx, cy, cz], [cx, cy, cz + rz], [cx - rx, cy, cz], [cx, cy, cz - rz]];
+    for (let i = 0; i < 4; i++) { const a = E[i], b = E[(i + 1) % 4]; fTri(T, a, b, color); fTri(B, b, a, shade(color, 0.8)); }
+  }
+  function fRing(cx, cy, cz, r, color) {
+    const seg = 16;
+    for (let i = 0; i < seg; i++) {
+      const a0 = (i / seg) * Math.PI * 2, a1 = ((i + 1) / seg) * Math.PI * 2;
+      figLinePos.push(cx + Math.cos(a0) * r, cy + Math.sin(a0) * r, cz, cx + Math.cos(a1) * r, cy + Math.sin(a1) * r, cz);
+      figLineCol.push(color[0], color[1], color[2], color[0], color[1], color[2]);
+    }
+  }
+  function buildFigure() {
+    fBox(-0.13, 0.05, 0.04, 0.18, 0.1, 0.32, HAND_STONE);
+    fBox(0.13, 0.05, 0.04, 0.18, 0.1, 0.32, HAND_STONE);
+    fBox(-0.12, 0.48, 0, 0.19, 0.78, 0.24, TROUSER);
+    fBox(0.12, 0.48, 0, 0.19, 0.78, 0.24, TROUSER);
+    fBox(0, 1.16, 0, 0.66, 0.6, 0.36, JACKET);
+    fBox(-0.24, 1.44, 0.17, 0.15, 0.05, 0.03, GOLD_DIM);
+    fBox(0.24, 1.44, 0.17, 0.15, 0.05, 0.03, GOLD_DIM);
+    fBox(0, 1.17, 0.185, 0.26, 0.52, 0.02, CREAM);
+    fBox(0, 1.18, 0.2, 0.1, 0.46, 0.015, TIE);
+    fBox(0, 1.29, 0.21, 0.1, 0.035, 0.01, GOLD);
+    fBox(0, 1.09, 0.21, 0.1, 0.035, 0.01, GOLD);
+    fPrism(0, 1.31, 0.22, 0.075, 0.03, 8, [TEAL]);
+    fRing(0, 1.31, 0.245, 0.075, GOLD);
+    fRing(0, 1.31, 0.245, 0.042, GOLD);
+    for (const s of [-1, 1]) {
+      fBox(s * 0.42, 1.22, 0, 0.13, 0.42, 0.15, JACKET);
+      fBox(s * 0.44, 1.5, 0.13, 0.11, 0.11, 0.36, JACKET);
+      fBox(s * 0.44, 1.5, 0.29, 0.12, 0.12, 0.03, GOLD_DIM);
+      fBox(s * 0.44, 1.53, 0.38, 0.13, 0.17, 0.06, HAND_STONE);
+    }
+    fBox(0.57, 1.64, 0.4, 0.03, 0.03, 0.03, GOLD);
+    fBox(0.36, 1.68, 0.42, 0.025, 0.025, 0.025, GOLD);
+    fBox(0.52, 1.44, 0.44, 0.02, 0.02, 0.02, GOLD);
+    fBox(-0.44, 1.6, 0.47, 0.3, 0.4, 0.03, STONE_DARK);
+    fBox(-0.44, 1.6, 0.49, 0.25, 0.35, 0.012, SLATE_FACE);
+    fBox(-0.44, 1.81, 0.47, 0.3, 0.025, 0.03, GOLD_DIM);
+    fBox(0, 1.52, 0, 0.16, 0.12, 0.16, HAND_STONE);
+    fPrism(0, 1.98, 0, 0.46, 0.3, 12, [STONE_A, STONE_B]);
+    fRing(0, 1.98, 0.16, 0.37, GOLD);
+    fRing(0, 1.98, 0.16, 0.28, GOLD);
+    fRing(0, 1.98, 0.16, 0.19, GOLD_DIM);
+    fOcta(0, 1.98, 0.17, 0.17, 0.105, 0.05, CREAM);
+    fPrism(0, 1.98, 0.21, 0.058, 0.03, 8, [TEAL_BRIGHT]);
+    fBox(0, 1.98, 0.235, 0.034, 0.052, 0.02, CRACK);
+    fBox(0.032, 2.03, 0.24, 0.018, 0.018, 0.01, [0.96, 0.98, 1.0]);
+  }
+  buildFigure();
+  gl.useProgram(solidProg);
+  const fPosB = buffer(figPos, 3, null, solidProg, "aPos");
+  const fNormB = buffer(figNorm, 3, null, solidProg, "aNorm");
+  const fColB = buffer(figCol, 3, null, solidProg, "aCol");
+  const fIdxB = indexBuffer(figIdx);
+  const figLineNormData = [];
+  for (let i = 0; i < figLinePos.length / 3; i++) figLineNormData.push(0, 1, 0);
+  const fLinePosB = buffer(figLinePos, 3, null, solidProg, "aPos");
+  const fLineNormB = buffer(figLineNormData, 3, null, solidProg, "aNorm");
+  const fLineColB = buffer(figLineCol, 3, null, solidProg, "aCol");
+  const figLineCount = figLinePos.length / 3;
+
+  /* His round: the plinth, then each door in turn. At a room the visitor
+   * has chosen, that door's station is his post until they return. */
+  const STATIONS = [
+    { at: [1.2, -3.0], face: 0.35 },
+    { at: [-2.8, -7.4], face: 0 },
+    { at: [2.8, -7.4], face: 0 },
+    { at: [-4.55, -3.0], face: Math.PI / 2 },
+    { at: [4.55, -3.0], face: -Math.PI / 2 }
+  ];
+  const ROOM_STATION = { shelf: 1, study: 2, sky: 3, longline: 4 };
+  const fig = { x: STATIONS[0].at[0], z: STATIONS[0].at[1], yaw: STATIONS[0].face, post: 0, dwellUntil: 0, bob: 0, last: 0 };
+  /* At rest settings — reduced motion, or the quality governor's lowest
+   * tier — he does not walk, but his post still follows the visitor's
+   * room, by a cut, the way the camera itself cuts there. */
+  function figSnap() {
+    if (currentRoom !== "home") {
+      const st = STATIONS[ROOM_STATION[currentRoom] || 0];
+      fig.x = st.at[0]; fig.z = st.at[1]; fig.yaw = st.face;
+    } else if (reducedMotion) {
+      const st = STATIONS[0];
+      fig.x = st.at[0]; fig.z = st.at[1]; fig.yaw = st.face;
+    }
+    fig.bob = 0;
+  }
+  function figStep(now) {
+    const dt = fig.last ? Math.min(now - fig.last, 100) : 16;
+    fig.last = now;
+    if (reducedMotion || qualityTier >= 2) { fig.bob = 0; return; }
+    let want = fig.post;
+    if (currentRoom !== "home") want = ROOM_STATION[currentRoom] || 0;
+    const st = STATIONS[want];
+    const dx = st.at[0] - fig.x, dz = st.at[1] - fig.z;
+    const dist = Math.hypot(dx, dz);
+    if (dist > 0.04) {
+      const step = Math.min(dist, (1.05 * dt) / 1000);
+      fig.x += (dx / dist) * step; fig.z += (dz / dist) * step;
+      const ty = Math.atan2(dx, dz);
+      let dy = ty - fig.yaw;
+      while (dy > Math.PI) dy -= Math.PI * 2;
+      while (dy < -Math.PI) dy += Math.PI * 2;
+      fig.yaw += dy * Math.min(1, dt / 120);
+      fig.bob = Math.abs(Math.sin(now * 0.011)) * 0.045;
+      fig.dwellUntil = 0;
+    } else {
+      fig.bob = 0;
+      let dy = st.face - fig.yaw;
+      while (dy > Math.PI) dy -= Math.PI * 2;
+      while (dy < -Math.PI) dy += Math.PI * 2;
+      fig.yaw += dy * Math.min(1, dt / 160);
+      if (currentRoom === "home") {
+        if (!fig.dwellUntil) fig.dwellUntil = now + 5200 + jitter(want * 7 + 3) * 3800;
+        if (now >= fig.dwellUntil) { fig.post = (want + 1) % STATIONS.length; fig.dwellUntil = 0; }
+      }
+    }
+  }
+
   /* Textured quads: plaques, glows, the star window. */
   const texQuads = [];
   function texQuad(cx, cy, cz, w, h, facing, texCanvas, alpha, additive) {
@@ -434,6 +598,7 @@
     return out;
   }
   function rotY(t) { const c = Math.cos(t), s = Math.sin(t); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; }
+  function scaleM(s) { return [s, 0, 0, 0, 0, s, 0, 0, 0, 0, s, 0, 0, 0, 0, 1]; }
   function translate(x, y, z) { return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1]; }
   const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
@@ -614,6 +779,17 @@
     bindSolid({ pos: stLinePos, norm: stLineNorm, col: stLineCol });
     gl.drawArrays(gl.LINES, 0, stoneLineCount);
 
+    /* The keeper himself, at his post or on his round. */
+    if (reducedMotion || qualityTier >= 2) figSnap();
+    const fmodel = multiply(multiply(translate(fig.x, fig.bob, fig.z), rotY(fig.yaw)), scaleM(0.84));
+    gl.uniformMatrix4fv(uMVP, false, multiply(vp, fmodel));
+    gl.uniformMatrix4fv(uModel, false, fmodel);
+    bindSolid({ pos: fPosB, norm: fNormB, col: fColB });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, fIdxB);
+    gl.drawElements(gl.TRIANGLES, figIdx.length, gl.UNSIGNED_SHORT, 0);
+    bindSolid({ pos: fLinePosB, norm: fLineNormB, col: fLineColB });
+    gl.drawArrays(gl.LINES, 0, figLineCount);
+
     /* Textured plaques, window, glows. */
     gl.useProgram(texProg);
     gl.enableVertexAttribArray(tPosLoc);
@@ -647,6 +823,7 @@
       if (t >= 1) { tween = null; baseYaw = cam.yaw; basePitch = cam.pitch; }
     }
     if (stoneSpin && qualityTier < 2) stoneAngle += 0.0035;
+    figStep(now);
     render(now);
     /* Adaptive quality: if frames run slow, step down instead of stuttering. */
     if (lastT) {
