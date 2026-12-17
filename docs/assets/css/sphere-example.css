@@ -1,0 +1,379 @@
+/*
+ * The Example Sphere — the example layer's sheet (Dec 15, 2026).
+ *
+ * This sheet dresses ONLY docs/sphere-example.html and the
+ * face its script draws: the finished vision of the Sphere on
+ * the Year Gate, in the printed key — gold solid for what
+ * stands, teal dashed for what is proposed. It carries no
+ * rule for the standing instrument.
+ */
+
+.sex {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 2rem;
+}
+
+.sex-flag {
+  border: 1px dashed rgba(94, 234, 212, 0.55);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.sex-title {
+  font-size: 1.45rem;
+  margin: 0.9rem 0 0.4rem;
+}
+
+.sex-strip {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0.25rem 0 0.6rem;
+}
+
+.sex-key {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin-bottom: 0.7rem;
+}
+
+.sex-swatch {
+  display: inline-block;
+  width: 1.6rem;
+  height: 0.55rem;
+  border-radius: 0.2rem;
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+
+.sex-gold {
+  background: #d4af37;
+}
+
+.sex-teal {
+  background: repeating-linear-gradient(
+    90deg, #5eead4 0 5px, transparent 5px 9px);
+  border: 1px solid rgba(94, 234, 212, 0.6);
+}
+
+.sex-stage {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.sex-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.sex-line {
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 0.55rem;
+  padding: 0.65rem 0.8rem;
+  line-height: 1.5;
+  min-height: 3.2rem;
+  margin: 0.8rem 0 1rem;
+}
+
+.sex-walk {
+  line-height: 1.6;
+  padding-left: 1.4rem;
+}
+
+.sex-walk button {
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0.2rem 0.1rem;
+  text-align: left;
+}
+
+.sex-kind {
+  font-size: 0.78rem;
+  border-radius: 1rem;
+  padding: 0.08rem 0.5rem;
+  white-space: nowrap;
+}
+
+.sex-kind-gold {
+  border: 1px solid rgba(212, 175, 55, 0.7);
+  color: #e8c96a;
+}
+
+.sex-kind-teal {
+  border: 1px dashed rgba(94, 234, 212, 0.7);
+  color: #5eead4;
+}
+
+.sex-note {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.sex-foot {
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ── The drawn face ─────────────────────────────────────── */
+
+.sex-face-bg {
+  fill: #070a12;
+}
+
+.sex-spiral {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.35);
+  stroke-width: 1.4;
+}
+
+.sex-strata {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.22);
+  stroke-width: 1;
+}
+
+.sex-elder-cell {
+  fill: none;
+  stroke: rgba(94, 234, 212, 0.55);
+  stroke-width: 9;
+  stroke-dasharray: 3 5;
+}
+
+.sex-elder-cell.is-standing {
+  stroke: #5eead4;
+  stroke-dasharray: none;
+  opacity: 0.85;
+}
+
+.sex-grand13 {
+  fill: none;
+  stroke: #5eead4;
+  stroke-width: 2;
+}
+
+.sex-age {
+  fill: none;
+  stroke: rgba(94, 234, 212, 0.5);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.sex-tick {
+  stroke: rgba(212, 175, 55, 0.55);
+  stroke-width: 1.4;
+}
+
+.sex-tick.is-today {
+  stroke: #ffd95e;
+  stroke-width: 2.6;
+}
+
+.sex-gate {
+  fill: none;
+  stroke: #5eead4;
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+}
+
+.sex-seam {
+  fill: none;
+  stroke: rgba(94, 234, 212, 0.8);
+  stroke-width: 2.4;
+  stroke-dasharray: 5 3;
+}
+
+.sex-lunar-band {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.4);
+  stroke-width: 26;
+}
+
+.sex-lunar-band.is-standing {
+  stroke: rgba(212, 175, 55, 0.75);
+}
+
+.sex-lunar-name {
+  fill: #5eead4;
+  font-size: 12.5px;
+  text-anchor: middle;
+  letter-spacing: 0.02em;
+}
+
+.sex-almanac {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.28);
+  stroke-width: 12;
+}
+
+.sex-almanac-window {
+  fill: none;
+  stroke: rgba(212, 175, 55, 0.55);
+  stroke-width: 12;
+}
+
+.sex-moonband-disc {
+  fill: #0b0f1a;
+  stroke: #5eead4;
+  stroke-width: 1.6;
+  stroke-dasharray: 3 2;
+}
+
+.sex-moonband-arc {
+  fill: none;
+  stroke: #5eead4;
+  stroke-width: 2.4;
+}
+
+.sex-weather {
+  fill: #d4af37;
+  font-size: 17px;
+  text-anchor: middle;
+}
+
+.sex-hour-arc {
+  fill: none;
+  stroke: rgba(94, 234, 212, 0.5);
+  stroke-width: 13;
+  stroke-dasharray: 3 4;
+}
+
+.sex-hour-arc.is-standing {
+  stroke: #5eead4;
+  stroke-dasharray: none;
+}
+
+.sex-hour-name {
+  fill: rgba(94, 234, 212, 0.85);
+  font-size: 10.5px;
+  text-anchor: middle;
+}
+
+.sex-plate {
+  fill: rgba(212, 175, 55, 0.07);
+  stroke: rgba(212, 175, 55, 0.8);
+  stroke-width: 1.6;
+}
+
+.sex-eq-node {
+  fill: #0b0f1a;
+  stroke: #d4af37;
+  stroke-width: 1.6;
+}
+
+.sex-eq-label {
+  fill: #e8c96a;
+  font-size: 10px;
+  text-anchor: middle;
+}
+
+.sex-eq-wire {
+  stroke: rgba(212, 175, 55, 0.55);
+  stroke-width: 1.2;
+}
+
+.sex-flame {
+  fill: #e8862e;
+  opacity: 0.9;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: sex-flicker 1.6s ease-in-out infinite alternate;
+}
+
+.sex-flame.is-inner {
+  fill: #ffd95e;
+  animation-duration: 1.1s;
+}
+
+.sex-ember {
+  fill: #ffb347;
+}
+
+@keyframes sex-flicker {
+  from { transform: scaleY(0.92) scaleX(1); }
+  to { transform: scaleY(1.08) scaleX(0.96); }
+}
+
+.sex-figure {
+  fill: #5eead4;
+}
+
+.sex-figure-head {
+  fill: #0b0f1a;
+  stroke: #5eead4;
+  stroke-width: 1.6;
+}
+
+[data-mark-root] {
+  cursor: pointer;
+}
+
+.sex-lit {
+  filter: drop-shadow(0 0 6px rgba(255, 217, 94, 0.95));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sex-flame {
+    animation: none;
+  }
+}
+
+/* The Sphere profile on this face — the level switch. */
+.sex-level-row {
+  margin-bottom: 0.7rem;
+}
+
+.sex-level {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.sex-level button {
+  flex: 1 1 0;
+  min-height: 48px;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.sex-level button[aria-pressed="true"] {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: rgba(212, 175, 55, 0.9);
+}
+
+/* Label density, as the profile's table states it: First steps
+ * keeps only the standing Moon's and hour's names; Settled
+ * names every Moon; Full depth names the hours too. */
+#sex-face[data-level="beginner"] .sex-lunar-name:not(.is-standing-name),
+#sex-face[data-level="beginner"] .sex-hour-name:not(.is-standing-name),
+#sex-face[data-level="intermediate"] .sex-hour-name {
+  display: none;
+}
+
+/* At First steps the proposed rings stand quieter; the marks
+ * never leave the face. */
+#sex-face[data-level="beginner"] .sex-elder-cell,
+#sex-face[data-level="beginner"] .sex-hour-arc,
+#sex-face[data-level="beginner"] .sex-seam,
+#sex-face[data-level="beginner"] .sex-gate,
+#sex-face[data-level="beginner"] .sex-grand13 {
+  opacity: 0.45;
+}

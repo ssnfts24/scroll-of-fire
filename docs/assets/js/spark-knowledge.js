@@ -620,6 +620,18 @@ window.SparkKnowledge = {
    "domain": "Products"
   },
   {
+   "path": "sphere-example.html",
+   "name": "The Example Sphere — the Year Gate · Codex of Reality",
+   "about": "An example Sphere with all its patterns laid out at once: the Year Gate, April 17, 2027 — every mark countable, every mark speaking one plain line.",
+   "domain": "Observatory"
+  },
+  {
+   "path": "sphere-phone-prototype.html",
+   "name": "The Sphere, Phone-First — Prototype · Codex of Reality",
+   "about": "A prototype of the Living Time Sphere's phone arrangement: the stage first, the dock at its foot, and everything else one tap away.",
+   "domain": "Observatory"
+  },
+  {
    "path": "start.html",
    "name": "Start Here — the Story and the Guided Road In · Codex of Reality",
    "about": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion,…",

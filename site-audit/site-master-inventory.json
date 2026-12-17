@@ -3,17 +3,17 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 547,
-    "publicHtmlPages": 235,
-    "catalogEntries": 95,
+    "resources": 533,
+    "publicHtmlPages": 237,
+    "catalogEntries": 97,
     "issueCounts": {
-      "no-global-navigation": 96,
-      "not-linked-directly-from-homepage": 41,
+      "no-global-navigation": 98,
+      "not-linked-directly-from-homepage": 43,
       "deployed-but-unlinked": 67,
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
-      "reachable-only-through-atlas": 5,
-      "not-in-sitemap": 2,
+      "reachable-only-through-atlas": 7,
+      "not-in-sitemap": 4,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -513,6 +513,8 @@
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
+        "sphere-example.html",
+        "sphere-phone-prototype.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -727,7 +729,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 209,
+        "inboundPages": 211,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -817,7 +819,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (137 files)",
+      "title": "docs/assets/css (139 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -902,7 +904,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (379 files)",
+      "title": "docs/assets/js (381 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1453,7 +1455,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 210,
+        "inboundPages": 212,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2523,7 +2525,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 212,
+        "inboundPages": 214,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13441,7 +13443,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 211,
+        "inboundPages": 213,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14491,7 +14493,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 211,
+        "inboundPages": 213,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14727,7 +14729,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 212,
+        "inboundPages": 214,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -15178,23 +15180,6 @@
       ]
     },
     {
-      "id": "repo-folder:.github",
-      "title": ".github/ (10 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": ".github",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": []
-    },
-    {
       "id": "repo-folder:1_Codex_of_Reality",
       "title": "1_Codex_of_Reality/ (13 files)",
       "description": "Numbered archive folder listed file-by-file in the Downloads catalog.",
@@ -15310,7 +15295,7 @@
     },
     {
       "id": "repo-folder:7_Ledger_and_Documentation",
-      "title": "7_Ledger_and_Documentation/ (15 files)",
+      "title": "7_Ledger_and_Documentation/ (6 files)",
       "description": "Numbered archive folder listed file-by-file in the Downloads catalog.",
       "category": "Numbered archive folder",
       "area": "archive",
@@ -15328,81 +15313,13 @@
       "issues": []
     },
     {
-      "id": "repo-folder:archive",
-      "title": "archive/ (5 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "archive",
-      "publicUrl": null,
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "approved-public-archive",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo-folder:assets",
-      "title": "assets/ (1 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "assets",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo-folder:cloudflare",
-      "title": "cloudflare/ (3 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "cloudflare",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": []
-    },
-    {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (86 files)",
+      "title": "netlify/ (88 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
       "relatedProjects": [],
       "sourcePath": "netlify",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo-folder:project-files",
-      "title": "project-files/ (1 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "project-files",
       "publicUrl": null,
       "publicationStatus": "source-only",
       "lastVerifiedSourceRevision": "548e858",
@@ -15430,23 +15347,6 @@
       "issues": []
     },
     {
-      "id": "repo-folder:Site",
-      "title": "Site/ (3 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "Site",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": []
-    },
-    {
       "id": "repo-folder:site-audit",
       "title": "site-audit/ (17 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
@@ -15464,25 +15364,8 @@
       "issues": []
     },
     {
-      "id": "repo-folder:sources",
-      "title": "sources/ (15 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": "sources",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": []
-    },
-    {
       "id": "repo-folder:tests",
-      "title": "tests/ (456 files)",
+      "title": "tests/ (457 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -18456,195 +18339,6 @@
       "issues": []
     },
     {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/README.md",
-      "title": "README.md",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/README.md",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/README.md",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074245_My Files.jpg",
-      "title": "Screenshot_20251011_074245_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074245_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074245_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074249_My Files.jpg",
-      "title": "Screenshot_20251011_074249_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074249_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074249_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074254_My Files.jpg",
-      "title": "Screenshot_20251011_074254_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074254_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074254_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074300_My Files.jpg",
-      "title": "Screenshot_20251011_074300_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074300_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074300_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074305_My Files.jpg",
-      "title": "Screenshot_20251011_074305_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074305_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074305_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074310_My Files.jpg",
-      "title": "Screenshot_20251011_074310_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074310_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074310_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074317_My Files.jpg",
-      "title": "Screenshot_20251011_074317_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074317_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074317_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo:7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074321_My Files.jpg",
-      "title": "Screenshot_20251011_074321_My Files.jpg",
-      "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
-      "category": "Numbered archive file",
-      "area": "archive",
-      "relatedProjects": [
-        "downloads"
-      ],
-      "sourcePath": "7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074321_My Files.jpg",
-      "publicUrl": "https://github.com/ssnfts24/scroll-of-fire/blob/main/7_Ledger_and_Documentation/Screenshots/Screenshot_20251011_074321_My%20Files.jpg",
-      "publicationStatus": "archived",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "docs/downloads.html"
-      ],
-      "canonicalUrl": "",
-      "privacyEligibility": "published-via-downloads",
-      "discoverability": null,
-      "issues": []
-    },
-    {
       "id": "repo:7_Ledger_and_Documentation/SHA256_Placeholders_2025.md",
       "title": "SHA256_Placeholders_2025.md",
       "description": "Archived file from 7_Ledger_and_Documentation; listed in the Downloads integrity catalog.",
@@ -20012,7 +19706,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 210,
+        "inboundPages": 212,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20165,7 +19859,7 @@
     {
       "id": "sparkept",
       "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
-      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. The closed test is with Google for review: thirteen testers wanted, and the app is free to them.",
+      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. The closed test is live on Google Play: thirteen testers wanted, and the app is free to them.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -20327,6 +20021,94 @@
       },
       "issues": [
         "no-global-navigation",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "sphere-example",
+      "title": "The Example Sphere — the Year Gate · Codex of Reality",
+      "description": "An example Sphere with all its patterns laid out at once: the Year Gate, April 17, 2027 — every mark countable, every mark speaking one plain line. Standing work in gold; proposed work in teal.",
+      "category": "Observatory",
+      "area": "living-time",
+      "relatedProjects": [
+        "living-time-sphere",
+        "sphere-phone-prototype"
+      ],
+      "sourcePath": "docs/sphere-example.html",
+      "publicUrl": "https://codexofreality.org/sphere-example.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "sphere-phone-prototype.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/sphere-example.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "sphere-example.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "sphere-phone-prototype",
+      "title": "The Sphere, Phone-First — Prototype · Codex of Reality",
+      "description": "A prototype of the Living Time Sphere's phone arrangement: the stage first, the dock at its foot, and everything else one tap away. The instrument in the stage is the standing Sphere itself, untouched.",
+      "category": "Observatory",
+      "area": "living-time",
+      "relatedProjects": [
+        "living-time-sphere",
+        "sphere-example"
+      ],
+      "sourcePath": "docs/sphere-phone-prototype.html",
+      "publicUrl": "https://codexofreality.org/sphere-phone-prototype.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "sphere-example.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/sphere-phone-prototype.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "sphere-phone-prototype.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21486,7 +21268,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 211,
+        "inboundPages": 213,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

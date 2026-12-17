@@ -1007,3 +1007,36 @@ test("life: source pins — the rota reads the one planner, the welcome rides th
   const css = fs.readFileSync(path.join(root, "docs/assets/css/sphere-hearth-centre.css"), "utf8");
   assert.ok(/\.hearth-centre-voice/.test(css), "the voice element is dressed in the room's own sheet");
 });
+
+test("plate watch: source pins — the company stands on the plate, life sheds last, the Hearth hour tends the fire", () => {
+  // Dec 15, 2026 (Aaron: the sparks in the Hearth "don't
+  // stand around" — and from the phone they could not be
+  // seen at all, parented under a room that stands only
+  // during a visit). The cure's pins:
+  const src = fs.readFileSync(path.join(root, "docs/assets/js/sphere-hearth-centre.js"), "utf8");
+  assert.ok(/plateCrewGroup: null/.test(src),
+    "the plate watch has its own standing group in the state");
+  assert.ok(/hearth-centre-plate-watch/.test(src),
+    "the plate watch stands under its own name");
+  assert.ok(/function placeCrewGroup\(\)/.test(src),
+    "the one crew group is placed by the room's standing");
+  assert.ok(/state\.roomStanding \? state\.roomGroup : state\.plateCrewGroup/.test(src),
+    "the crew stands in the room when it stands, on the plate when it does not");
+  assert.ok(/state\.group\.add\(state\.plateCrewGroup\)/.test(src),
+    "the plate watch hangs on the plate's own group, not the room's");
+  assert.ok(/placeCrewGroup\(\);\n    placeCrewGroup|placeCrewGroup\(\);/.test(src)
+    && (src.match(/placeCrewGroup\(\)/g) || []).length >= 3,
+    "the placement is kept at build and at every room-standing change");
+  assert.ok(!/glowSprite\.visible = !shed/.test(src),
+    "the figures' glow no longer goes with the dressing shed — life sheds last");
+  assert.ok(/Life sheds last/.test(src),
+    "the shed order is named in the render: dressing, glow, motion");
+  assert.ok(/function hearthHourStands\(\)/.test(src)
+    && /Grand13\.dayTurn/.test(src) && /hourName === "Hearth"/.test(src),
+    "the Hearth hour is read from Grand13, the one authority");
+  assert.ok(/const tendFire = .*isFirePost\(part\) && hearthHourStands\(\)/.test(src),
+    "at the Hearth hour the fire-post company's round stands at the fire");
+  assert.ok(/!state\.roomStanding && state\.crewGroup\) targets\.push\(state\.crewGroup\)/.test(src),
+    "a figure on the plate answers a tap with its own line");
+  assertRoomWritesNoRecord(src, "the plate watch still writes no record");
+});

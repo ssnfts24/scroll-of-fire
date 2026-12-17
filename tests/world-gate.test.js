@@ -145,7 +145,14 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
    * a record page standing beside the work it names, not
    * a country of the map — flat by design, its reason
    * stated in scripts/world-lands.json. */
-  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "methods", "pattern-breaker", "pay-in-person", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "the-clear-list", "white-papers"]);
+  /* "sphere-example" and "sphere-phone-prototype" joined
+   * the flat set Dec 15, 2026 (the Sphere phone-first
+   * round): the Example Sphere (the finished vision on the
+   * Year Gate) and the phone-first prototype shell are the
+   * instrument's own exhibits, standing beside it, not
+   * countries of the map — flat by design, their reasons
+   * stated in scripts/world-lands.json. */
+  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "methods", "pattern-breaker", "pay-in-person", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "sphere-example", "sphere-phone-prototype", "the-clear-list", "white-papers"]);
   for (const f of LandsData.flat) assert.ok(f.reason && f.reason.length > 10, `${f.id}: flat by design, with its reason stated`);
   const landPages = LandsData.lands.flatMap(l => l.pages.map(p => p.id));
   for (const id of [...flatIds, "living-time-sphere", "covenant-caravan"]) {

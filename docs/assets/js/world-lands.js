@@ -574,6 +574,18 @@
   ],
   "flat": [
     {
+      "id": "sphere-example",
+      "title": "The Example Sphere",
+      "path": "sphere-example.html",
+      "reason": "The Example Sphere: the finished vision of the Living Time Sphere drawn in a page of its own — the Year Gate with all its patterns laid out, standing work in gold and proposed work in teal. An exhibit beside the instrument it pictures, not story country; flat by design."
+    },
+    {
+      "id": "sphere-phone-prototype",
+      "title": "The Sphere, Phone-First — Prototype",
+      "path": "sphere-phone-prototype.html",
+      "reason": "The phone-first prototype: a shell page carrying the standing Sphere in its own app-mode framing, to prove the proposed phone arrangement for Aaron's eye. A bench exhibit beside the instrument, not story country; flat by design."
+    },
+    {
       "id": "hearthmind-engine",
       "title": "The Hearthmind Engine Experiment",
       "path": "hearthmind-engine.html",

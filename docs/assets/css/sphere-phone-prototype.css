@@ -1,0 +1,272 @@
+/*
+ * The Sphere, phone-first — the prototype shell's sheet (Dec 15, 2026).
+ *
+ * This sheet dresses ONLY the prototype page
+ * (docs/sphere-phone-prototype.html): the today strip, the
+ * stage that carries the standing instrument, the thumb dock
+ * at the stage's foot, the Equation line, and the four
+ * bottom sheets. It carries no rule for the Sphere itself —
+ * the instrument in the stage is the standing page, untouched,
+ * in its own app-mode framing.
+ */
+
+.spp {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem 2rem;
+}
+
+.spp-flag {
+  border: 1px dashed rgba(94, 234, 212, 0.55);
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.spp-title {
+  font-size: 1.45rem;
+  margin: 0.9rem 0 0.4rem;
+}
+
+/* 1 · The today strip — one line. */
+.spp-today {
+  font-size: 1rem;
+  line-height: 1.4;
+  margin: 0.25rem 0 0.6rem;
+}
+
+/* 2 · The stage — full width, the instrument live inside it. */
+.spp-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: #05070d;
+}
+
+.spp-stage iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* 3 · The mode dock — five words, one thumb, at the stage's foot. */
+.spp-dock {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.spp-dock button {
+  flex: 1 1 0;
+  min-height: 48px;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.spp-dock button[aria-pressed="true"] {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: rgba(212, 175, 55, 0.9);
+}
+
+.spp-dock-note {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 0.85;
+  margin: 0.45rem 0 0;
+}
+
+/* 4 · The Equation line — visible on the first screen, never a toggle. */
+.spp-equation {
+  text-align: center;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.spp-equation sup {
+  font-size: 0.68em;
+}
+
+/* The four sheets — one tap from the first screen. */
+.spp-sheets-bar {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.spp-sheets-bar button {
+  flex: 1 1 0;
+  min-height: 48px;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  background: rgba(94, 234, 212, 0.07);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.spp-sheets-bar button[aria-expanded="true"] {
+  background: rgba(94, 234, 212, 0.22);
+  border-color: rgba(94, 234, 212, 0.85);
+}
+
+.spp-sheet {
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 0.6rem;
+  padding: 0.8rem 0.9rem 0.9rem;
+  margin-top: 0.6rem;
+}
+
+.spp-sheet h2 {
+  font-size: 1.12rem;
+  margin: 0 0 0.5rem;
+}
+
+.spp-sheet h3 {
+  font-size: 0.98rem;
+  margin: 0.7rem 0 0.25rem;
+}
+
+.spp-sheet p {
+  line-height: 1.5;
+  margin: 0.25rem 0;
+}
+
+.spp-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.spp-seeing,
+.spp-rooms {
+  line-height: 1.55;
+  padding-left: 1.1rem;
+}
+
+.spp-sheet form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+.spp-sheet input[type="date"] {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.4rem;
+}
+
+.spp-sheet form button {
+  min-height: 44px;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  background: rgba(212, 175, 55, 0.15);
+  color: inherit;
+  font: inherit;
+  padding: 0 0.9rem;
+  cursor: pointer;
+}
+
+.spp-foot {
+  margin-top: 1.2rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* The guided hint — stands only while the profile's
+ * guidedHints say so (First steps and Settled). */
+.spp-hint {
+  border-left: 3px solid rgba(94, 234, 212, 0.7);
+  padding: 0.35rem 0 0.35rem 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0.55rem 0 0;
+}
+
+/* The Lore list's fold — the profile's label cap at work. */
+.spp-seeing-more {
+  min-height: 44px;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(94, 234, 212, 0.5);
+  background: rgba(94, 234, 212, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 0 0.9rem;
+  cursor: pointer;
+  margin-top: 0.4rem;
+}
+
+/* The Sphere profile — the level switch in Rooms → Instrument. */
+.spp-level {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.spp-level button {
+  flex: 1 1 0;
+  min-height: 48px;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(212, 175, 55, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.spp-level button[aria-pressed="true"] {
+  background: rgba(212, 175, 55, 0.28);
+  border-color: rgba(212, 175, 55, 0.9);
+}
+
+.spp-profile-fields {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.spp-profile-fields select,
+.spp-profile-fields input[type="time"] {
+  display: block;
+  min-height: 44px;
+  margin-top: 0.25rem;
+  font: inherit;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.4rem;
+}
+
+/* The PC widening — the same page, unfolded: the sheets stand
+ * in a row under a wider stage, as the standing page's columns
+ * are this form opened out. */
+@media (min-width: 760px) {
+  .spp-stage {
+    aspect-ratio: 16 / 10;
+  }
+
+  .spp-title {
+    font-size: 1.8rem;
+  }
+}
