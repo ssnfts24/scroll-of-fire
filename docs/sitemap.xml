@@ -262,6 +262,54 @@
   </url>
 
   <url>
+    <loc>https://codexofreality.org/papers/01-spatt.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers/02-the-spark.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers/03-living-day.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers/04-wake-the-world.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers/05-living-sphere-and-pattern-calendar.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers/06-the-common-hearth.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers/07-codex-pay.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://codexofreality.org/papers/08-the-spark-at-work.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://codexofreality.org/spatt/index.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
