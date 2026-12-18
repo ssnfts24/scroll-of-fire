@@ -758,7 +758,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 89,
+   "outTotal": 91,
    "inTotal": 6
   },
   "codex-guide.html": {
@@ -2628,7 +2628,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 24
+   "inTotal": 26
   },
   "map.html": {
    "title": "The Traveller's Map · Codex of Reality",
@@ -18645,6 +18645,66 @@
    ],
    "outTotal": 1,
    "inTotal": 7
+  },
+  "sphere-example.html": {
+   "title": "The Example Sphere — the Year Gate · Codex of Reality",
+   "area": "living-time",
+   "out": [
+    {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    },
+    {
+     "path": "sphere-phone-prototype.html",
+     "title": "The Sphere, Phone-First — Prototype · Codex of Reality",
+     "area": "living-time"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "sphere-phone-prototype.html",
+     "title": "The Sphere, Phone-First — Prototype · Codex of Reality",
+     "area": "living-time"
+    }
+   ],
+   "outTotal": 2,
+   "inTotal": 2
+  },
+  "sphere-phone-prototype.html": {
+   "title": "The Sphere, Phone-First — Prototype · Codex of Reality",
+   "area": "living-time",
+   "out": [
+    {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
+    },
+    {
+     "path": "sphere-example.html",
+     "title": "The Example Sphere — the Year Gate · Codex of Reality",
+     "area": "living-time"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "sphere-example.html",
+     "title": "The Example Sphere — the Year Gate · Codex of Reality",
+     "area": "living-time"
+    }
+   ],
+   "outTotal": 2,
+   "inTotal": 2
   },
   "start.html": {
    "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
