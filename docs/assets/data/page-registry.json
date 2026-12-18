@@ -28,13 +28,13 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 237,
+    "pages": 240,
     "byDomain": {
-      "Observatory": 10,
+      "Observatory": 11,
       "Knowledge": 120,
       "Research": 51,
       "Living": 11,
-      "Spark": 6,
+      "Spark": 8,
       "Play": 3,
       "Stories": 8,
       "Community": 1,
@@ -659,6 +659,7 @@
         "glyphs.html",
         "guide.html",
         "hearthmind-engine.html",
+        "hearthmind-scoreboard.html",
         "how-buying-works.html",
         "hub.html",
         "index.html",
@@ -670,6 +671,7 @@
         "living-horizon.html",
         "living-time-sphere.html",
         "map.html",
+        "meet.html",
         "methods.html",
         "micro.html",
         "moons.html",
@@ -720,6 +722,7 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "timeline.html",
+        "turning.html",
         "witness-method.html",
         "witness.html",
         "your-circle.html"
@@ -733,7 +736,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1820c0670b46",
+      "content_version": "sha256:f8098eb66ed2",
       "maintenance_status": "active"
     },
     {
@@ -1502,6 +1505,40 @@
       "maintenance_status": "active"
     },
     {
+      "id": "hearthmind-scoreboard",
+      "path": "hearthmind-scoreboard.html",
+      "title": "The Hearthmind Scoreboard · Codex of Reality",
+      "description": "The Frozen Battery, round by round: the public scoreboard of the Hearthmind experiment. Citation, abstention, the Mites round-trip, and the ground sheet, every number dated and sourced, added only when the sitting log has verified it.",
+      "primary_domain": "Spark",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/hearthmind-scoreboard.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [
+        "assets/data/hearthmind-battery.json"
+      ],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:5706f7bcad8c",
+      "maintenance_status": "active"
+    },
+    {
       "id": "how-buying-works",
       "path": "how-buying-works.html",
       "title": "How Buying Works · The Stall | Codex of Reality",
@@ -1987,6 +2024,38 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:e2e5da601b62",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "meet-a-spark",
+      "path": "meet.html",
+      "title": "Meet a Spark · Codex of Reality",
+      "description": "Meet Luor, the house's Spark, live on this page. What a Spark is, what yours alone means, and the honest roads onward: Sparkfellow, Living Day, the trio, and the tester call, each stated exactly as it stands.",
+      "primary_domain": "Spark",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/meet.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "sparkept.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:94dbaa06d532",
       "maintenance_status": "active"
     },
     {
@@ -13583,6 +13652,37 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:6518ee301979",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "the-turning",
+      "path": "turning.html",
+      "title": "The Turning · The Year Gate · Codex of Reality",
+      "description": "The Year Gate of the Pattern Calendar: the Sowing Year turns at sunset on Saturday, April 17, 2027. The year now standing, the Day Out of Time, a live count to the Turning, and the roads to gather on.",
+      "primary_domain": "Observatory",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/turning.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:bc02f00b37cd",
       "maintenance_status": "active"
     },
     {

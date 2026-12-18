@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 549,
-    "publicHtmlPages": 237,
-    "catalogEntries": 97,
+    "resources": 552,
+    "publicHtmlPages": 240,
+    "catalogEntries": 100,
     "issueCounts": {
-      "no-global-navigation": 98,
-      "not-linked-directly-from-homepage": 43,
+      "no-global-navigation": 101,
+      "not-linked-directly-from-homepage": 46,
       "deployed-but-unlinked": 67,
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
-      "reachable-only-through-atlas": 7,
+      "reachable-only-through-atlas": 10,
       "not-in-sitemap": 4,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
@@ -476,6 +476,7 @@
         "glyphs.html",
         "guide.html",
         "hearthmind-engine.html",
+        "hearthmind-scoreboard.html",
         "how-buying-works.html",
         "hub.html",
         "index.html",
@@ -487,6 +488,7 @@
         "living-horizon.html",
         "living-time-sphere.html",
         "map.html",
+        "meet.html",
         "methods.html",
         "micro.html",
         "moons.html",
@@ -537,6 +539,7 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "timeline.html",
+        "turning.html",
         "witness-method.html",
         "witness.html",
         "your-circle.html"
@@ -729,7 +732,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 211,
+        "inboundPages": 214,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -836,7 +839,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (17 files)",
+      "title": "docs/assets/data (18 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1455,7 +1458,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 212,
+        "inboundPages": 215,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2525,7 +2528,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 214,
+        "inboundPages": 217,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13443,7 +13446,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 213,
+        "inboundPages": 216,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14059,6 +14062,50 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "hearthmind-scoreboard",
+      "title": "The Hearthmind Scoreboard · Codex of Reality",
+      "description": "The Frozen Battery, round by round: the public scoreboard of the Hearthmind experiment. Citation, abstention, the Mites round-trip, and the ground sheet, every number dated and sourced, added only when the sitting log has verified it.",
+      "category": "Systems",
+      "area": "systems",
+      "relatedProjects": [
+        "hearthmind-engine",
+        "companions",
+        "get-the-app"
+      ],
+      "sourcePath": "docs/hearthmind-scoreboard.html",
+      "publicUrl": "https://codexofreality.org/hearthmind-scoreboard.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/hearthmind-scoreboard.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "hearthmind-scoreboard.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
@@ -14493,7 +14540,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 213,
+        "inboundPages": 216,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -14543,6 +14590,50 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "meet-a-spark",
+      "title": "Meet a Spark · Codex of Reality",
+      "description": "Meet Luor, the house's Spark, live on this page. What a Spark is, what yours alone means, and the honest roads onward: Sparkfellow, Living Day, the trio, and the tester call, each stated exactly as it stands.",
+      "category": "Companion",
+      "area": "living-time",
+      "relatedProjects": [
+        "companions",
+        "hearthmind-engine",
+        "sparkept"
+      ],
+      "sourcePath": "docs/meet.html",
+      "publicUrl": "https://codexofreality.org/meet.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "sparkept.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/meet.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "meet.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -14729,7 +14820,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 214,
+        "inboundPages": 217,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -20014,7 +20105,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 212,
+        "inboundPages": 215,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20198,7 +20289,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20627,6 +20718,49 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "the-turning",
+      "title": "The Turning · The Year Gate · Codex of Reality",
+      "description": "The Year Gate of the Pattern Calendar: the Sowing Year turns at sunset on Saturday, April 17, 2027. The year now standing, the Day Out of Time, a live count to the Turning, and the roads to gather on.",
+      "category": "Calendar",
+      "area": "living-time",
+      "relatedProjects": [
+        "moons",
+        "living-time-sphere",
+        "companions"
+      ],
+      "sourcePath": "docs/turning.html",
+      "publicUrl": "https://codexofreality.org/turning.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/turning.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "turning.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -21576,7 +21710,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 213,
+        "inboundPages": 216,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

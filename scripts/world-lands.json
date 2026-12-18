@@ -105,6 +105,7 @@
       "doorLabel": "Companions \u2014 The Hearth",
       "entries": [
         "companions",
+        "meet-a-spark",
         "aiyanas-world",
         "card-album",
         "spark-echo",
@@ -140,6 +141,7 @@
       "doorLabel": "13 Moons",
       "entries": [
         "moons",
+        "the-turning",
         "whitepaper-13-moons",
         "codex-white-paper",
         "alignment-ledger",
@@ -252,7 +254,8 @@
         "claim-register",
         "evidence-register",
         "planned-timeline",
-        "witness-method"
+        "witness-method",
+        "hearthmind-scoreboard"
       ],
       "id": "proving-grounds",
       "name": "The Proving Grounds",

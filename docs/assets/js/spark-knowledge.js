@@ -300,6 +300,12 @@ window.SparkKnowledge = {
    "domain": "Spark"
   },
   {
+   "path": "hearthmind-scoreboard.html",
+   "name": "The Hearthmind Scoreboard · Codex of Reality",
+   "about": "The Frozen Battery, round by round: the public scoreboard of the Hearthmind experiment.",
+   "domain": "Spark"
+  },
+  {
    "path": "how-buying-works.html",
    "name": "How Buying Works · The Stall",
    "about": "How buying works in the Codex of Reality, in plain words: what you can buy at the Stall, where you buy it, how a good reaches your Spark, and what to…",
@@ -394,6 +400,12 @@ window.SparkKnowledge = {
    "name": "The Traveller's Map · Codex of Reality",
    "about": "The Traveller’s Map: the whole Codex drawn as the lands of one road, every place pictured by its cartoon scene, the Traveller’s Road story in walking…",
    "domain": "Stories"
+  },
+  {
+   "path": "meet.html",
+   "name": "Meet a Spark · Codex of Reality",
+   "about": "Meet Luor, the house's Spark, live on this page.",
+   "domain": "Spark"
   },
   {
    "path": "methods.html",
@@ -779,6 +791,12 @@ window.SparkKnowledge = {
     "the timeline",
     "history"
    ]
+  },
+  {
+   "path": "turning.html",
+   "name": "The Turning · The Year Gate · Codex of Reality",
+   "about": "The Year Gate of the Pattern Calendar: the Sowing Year turns at sunset on Saturday, April 17, 2027.",
+   "domain": "Observatory"
   },
   {
    "path": "witness-method.html",
