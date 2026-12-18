@@ -26,11 +26,30 @@ test("the Sparkept page stands on the shared standard", () => {
 });
 
 test("the page carries the film, with its poster, never autoplaying", () => {
+  /* Re-pinned Dec 15, 2026, on Aaron's order: the tester-call film
+   * came off this page. The tester call's closing line claimed a
+   * Monday opening that never stood. In its place the page leads
+   * with the short promo, on Aaron's word over it ("Use this
+   * anywhere needed"): seventy-seven seconds, the lighter and
+   * faster face for a web page. The old pins named
+   * sparkept-tester-call.mp4 and its poster; they are re-pinned
+   * here, in the open, to the promo. */
   assert.match(page, /<video controls preload="none"/);
-  assert.match(page, /src="assets\/media\/sparkept-tester-call\.mp4"/);
-  assert.match(page, /poster="assets\/media\/sparkept-tester-call-poster\.webp"/);
-  assert.ok(fs.existsSync(path.join(docs, "assets/media/sparkept-tester-call.mp4")), "the film stands in the tree");
+  assert.match(page, /src="assets\/media\/sparkept-promo\.mp4"/);
+  assert.match(page, /poster="assets\/media\/sparkept-promo-poster\.webp"/);
+  assert.ok(fs.existsSync(path.join(docs, "assets/media/sparkept-promo.mp4")), "the lead film stands in the tree");
   assert.ok(!/autoplay/.test(page), "no autoplay");
+});
+
+test("the full walkthrough stands under its own line", () => {
+  /* Added Dec 15, 2026, with the re-pin above: the full
+   * walkthrough (the portrait cut Aaron approved: "That is a
+   * good video. Use it") stands second on the page, under the
+   * plain line "The full walkthrough". */
+  assert.ok(page.includes("The full walkthrough"), "the walkthrough's line stands");
+  assert.match(page, /src="assets\/media\/sparkept-walkthrough\.mp4"/);
+  assert.match(page, /poster="assets\/media\/sparkept-walkthrough-poster\.webp"/);
+  assert.ok(fs.existsSync(path.join(docs, "assets/media/sparkept-walkthrough.mp4")), "the walkthrough stands in the tree");
 });
 
 test("the seven differences stand in the approved words only", () => {
@@ -52,6 +71,16 @@ test("the six real app shots stand with their faces named", () => {
     assert.ok(page.includes(`assets/img/sparkept/${shot}.png`), `the page carries ${shot}`);
     assert.ok(fs.existsSync(path.join(docs, `assets/img/sparkept/${shot}.png`)), `${shot} stands in the tree`);
   }
+});
+
+test("the Spark's greeting stands at the head of the faces", () => {
+  /* Added Dec 15, 2026, on Aaron's word: actual images of the
+   * actual app, with the Spark in it. The seventh shot is the
+   * app's own screen: the Spark greeting the keeper at the vault
+   * home, the passport kept in the vault below. */
+  assert.ok(page.includes("assets/img/sparkept/07-the-spark.png"), "the page carries the Spark's greeting");
+  assert.ok(fs.existsSync(path.join(docs, "assets/img/sparkept/07-the-spark.png")), "the Spark's greeting stands in the tree");
+  assert.ok(page.includes("The Spark in the vault"), "the face is named");
 });
 
 test("the tester call is the road in, in the live words", () => {
