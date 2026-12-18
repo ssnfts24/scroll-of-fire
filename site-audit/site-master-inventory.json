@@ -3,17 +3,17 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 567,
-    "publicHtmlPages": 255,
+    "resources": 583,
+    "publicHtmlPages": 263,
     "catalogEntries": 115,
     "issueCounts": {
-      "no-global-navigation": 116,
-      "not-linked-directly-from-homepage": 61,
-      "reachable-only-through-atlas": 25,
-      "deployed-but-unlinked": 67,
+      "no-global-navigation": 124,
+      "not-linked-directly-from-homepage": 69,
+      "reachable-only-through-atlas": 33,
+      "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
-      "not-in-sitemap": 4,
+      "not-in-sitemap": 2,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -794,7 +794,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 229,
+        "inboundPages": 237,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -1169,7 +1169,7 @@
     },
     {
       "id": "docs-assets:papers",
-      "title": "docs/papers (7 files)",
+      "title": "docs/papers (8 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1567,7 +1567,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 230,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2522,7 +2522,7 @@
     {
       "id": "docs:farm.html",
       "title": "The Farm Board · Codex of Reality",
-      "description": "The farm household's own board: a shared calendar, pinned notes, and the list of things we need. It opens only through the household's email.",
+      "description": "The farm household board: a shared calendar, pinned notes, and the list of things we need. It opens only through the household email.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -2637,7 +2637,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 232,
+        "inboundPages": 240,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2765,6 +2765,518 @@
       },
       "issues": [
         "unreachable-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/01-spatt.html",
+      "title": "SPATT: Spark, Pay at the Table · The White Papers · Codex of Reality",
+      "description": "The seller&#x27;s app and the hosted shops: how a small seller takes payment at the table and online, with the Spark walking every step. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/01-spatt.html",
+      "publicUrl": "https://codexofreality.org/papers/01-spatt.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/01-spatt.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/01-spatt.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/01-spatt.md",
+      "title": "papers/01-spatt.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/01-spatt.md",
+      "publicUrl": "https://codexofreality.org/papers/01-spatt.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:papers/02-the-spark.html",
+      "title": "The Spark: One Companion, Every Surface · The White Papers · Codex of Reality",
+      "description": "One companion, one identity: the Whole Record and the passport, and how the same Spark travels between the site, the app, the game, and group rooms, never sold and never re-minted. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/02-the-spark.html",
+      "publicUrl": "https://codexofreality.org/papers/02-the-spark.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/02-the-spark.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/02-the-spark.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/02-the-spark.md",
+      "title": "papers/02-the-spark.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/02-the-spark.md",
+      "publicUrl": "https://codexofreality.org/papers/02-the-spark.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:papers/03-living-day.html",
+      "title": "Spark. Living Day · The White Papers · Codex of Reality",
+      "description": "The downloadable app that carries the day: the Living Sphere on the phone, the wallpaper that frames today, and the Circle for the household. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/03-living-day.html",
+      "publicUrl": "https://codexofreality.org/papers/03-living-day.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/03-living-day.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/03-living-day.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/03-living-day.md",
+      "title": "papers/03-living-day.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/03-living-day.md",
+      "publicUrl": "https://codexofreality.org/papers/03-living-day.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:papers/04-wake-the-world.html",
+      "title": "SPARK! Wake the World · The White Papers · Codex of Reality",
+      "description": "The game: waking sleeping worlds beside your Spark, the Ember economy, and why nothing in it is left to chance for money. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/04-wake-the-world.html",
+      "publicUrl": "https://codexofreality.org/papers/04-wake-the-world.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/04-wake-the-world.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/04-wake-the-world.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/04-wake-the-world.md",
+      "title": "papers/04-wake-the-world.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/04-wake-the-world.md",
+      "publicUrl": "https://codexofreality.org/papers/04-wake-the-world.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:papers/05-living-sphere-and-pattern-calendar.html",
+      "title": "The Living Sphere and the Pattern Calendar · The White Papers · Codex of Reality",
+      "description": "The instrument and its count: the Living Sphere, the Pattern calendar of thirteen moons, and the one calendar authority every surface reads. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/05-living-sphere-and-pattern-calendar.html",
+      "publicUrl": "https://codexofreality.org/papers/05-living-sphere-and-pattern-calendar.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/05-living-sphere-and-pattern-calendar.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/05-living-sphere-and-pattern-calendar.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/05-living-sphere-and-pattern-calendar.md",
+      "title": "papers/05-living-sphere-and-pattern-calendar.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/05-living-sphere-and-pattern-calendar.md",
+      "publicUrl": "https://codexofreality.org/papers/05-living-sphere-and-pattern-calendar.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:papers/06-the-common-hearth.html",
+      "title": "The Common Hearth · The White Papers · Codex of Reality",
+      "description": "The kit for other groups: the Hearthkeeper bot, the Turning Year group Sphere, and the First Fire setup walk. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/06-the-common-hearth.html",
+      "publicUrl": "https://codexofreality.org/papers/06-the-common-hearth.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/06-the-common-hearth.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/06-the-common-hearth.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/06-the-common-hearth.md",
+      "title": "papers/06-the-common-hearth.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/06-the-common-hearth.md",
+      "publicUrl": "https://codexofreality.org/papers/06-the-common-hearth.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:papers/07-codex-pay.html",
+      "title": "Codex Pay · The White Papers · Codex of Reality",
+      "description": "The payment companion: payment links and dressed QR codes carried by your own Spark, holding no account and no secrets. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/07-codex-pay.html",
+      "publicUrl": "https://codexofreality.org/papers/07-codex-pay.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/07-codex-pay.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/07-codex-pay.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/07-codex-pay.md",
+      "title": "papers/07-codex-pay.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/07-codex-pay.md",
+      "publicUrl": "https://codexofreality.org/papers/07-codex-pay.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
+      ]
+    },
+    {
+      "id": "docs:papers/08-the-spark-at-work.html",
+      "title": "The Spark at Work: The Full Reach of a Keeper&#x27;s Spark · The White Papers · Codex of Reality",
+      "description": "The working reach of a keeper&#x27;s Spark in a new app: the full capability map against the Witness&#x27;s own, credentials the Spark never sees, the honest limits, and the build in eight phases. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.",
+      "category": "Whitepaper",
+      "area": "archive",
+      "relatedProjects": [
+        "downloads",
+        "codex-white-paper",
+        "spatt-hosted-shops",
+        "common-hearth"
+      ],
+      "sourcePath": "docs/papers/08-the-spark-at-work.html",
+      "publicUrl": "https://codexofreality.org/papers/08-the-spark-at-work.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/papers/08-the-spark-at-work.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "papers/08-the-spark-at-work.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 4,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:papers/08-the-spark-at-work.md",
+      "title": "papers/08-the-spark-at-work.md",
+      "description": "Markdown document deployed inside docs/ and therefore publicly fetchable, but not linked from the site.",
+      "category": "Development document",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/papers/08-the-spark-at-work.md",
+      "publicUrl": "https://codexofreality.org/papers/08-the-spark-at-work.md",
+      "publicationStatus": "source-only",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "documentation",
+      "discoverability": null,
+      "issues": [
+        "deployed-but-unlinked"
       ]
     },
     {
@@ -13555,7 +14067,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 231,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14757,7 +15269,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 231,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -15131,7 +15643,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 232,
+        "inboundPages": 240,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -20556,7 +21068,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 230,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20997,7 +21509,7 @@
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "sphere-example.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
@@ -21006,7 +21518,6 @@
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation",
         "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
@@ -21041,7 +21552,7 @@
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "sphere-phone-prototype.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
@@ -21050,7 +21561,6 @@
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation",
         "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
@@ -22309,7 +22819,7 @@
     {
       "id": "white-papers",
       "title": "The White Papers · Codex of Reality",
-      "description": "The white papers of the Codex of Reality: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each paper stands here as a download with its SHA-256 seal printed beside it.",
+      "description": "The white papers of the Codex of Reality, kept as one tied whole: eight sealed papers, each with a reading page, its sealed PDF, and its source; the drafts in preparation as entries; and the queue with its gates in plain words.",
       "category": "Whitepaper",
       "area": "archive",
       "relatedProjects": [
@@ -22329,6 +22839,14 @@
         "index.html",
         "living-time-sphere.html",
         "moons.html",
+        "papers/01-spatt.html",
+        "papers/02-the-spark.html",
+        "papers/03-living-day.html",
+        "papers/04-wake-the-world.html",
+        "papers/05-living-sphere-and-pattern-calendar.html",
+        "papers/06-the-common-hearth.html",
+        "papers/07-codex-pay.html",
+        "papers/08-the-spark-at-work.html",
         "shop.html",
         "witness.html"
       ],
@@ -22341,7 +22859,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 16,
+        "inboundPages": 24,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -22440,7 +22958,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 231,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

@@ -142,7 +142,7 @@ Artifact registry, covenant works, circles and author pages.
 Integrity-sealed downloads, preserved originals and the interactive archive.
 
 - **Downloads & Integrity** — Live; Integrity-sealed downloads of the root archive and numbered folders 1–7, with SHA-256 seals.
-- **The White Papers** — Live; Seven sealed papers, one per part of the work: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, and Codex Pay. Each stands as a download with its SHA-256 seal printed beside it, and the register shows every seal's succession.
+- **The White Papers** — Live; Eight sealed papers, one per part of the work: SPATT, the Spark, Spark. Living Day, SPARK! Wake the World, the Living Sphere and the Pattern Calendar, the Common Hearth, Codex Pay, and the Spark at Work. Each stands in the papers room as a reading page with its sealed PDF and its source beside it and its SHA-256 seal printed with it; the room also carries the drafts in preparation and the queue, and the register shows every seal's succession.
 - **Interactive Archive** — Live; Filterable index of every Scroll page and system.
 - **Repository README** — Source only; Project overview and contribution context on GitHub.
 - **Codex Atlas** — Live; A unified discovery page for the Scroll Library, Living Time, systems, research, artifacts and archive.
@@ -151,8 +151,8 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **255**.
-- Total master-inventory records: **567**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public HTML pages inspected: **263**.
+- Total master-inventory records: **583**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
 - Public-facing catalog entries: **115**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
@@ -168,8 +168,8 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Current resource-type counts
 
-- Deployed Markdown documents: 68
-- HTML pages: 255
+- Deployed Markdown documents: 76
+- HTML pages: 263
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 11
