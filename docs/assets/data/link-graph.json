@@ -451,6 +451,16 @@
    "area": "systems",
    "out": [
     {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "sparkept.html",
      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
@@ -498,7 +508,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 4,
+   "outTotal": 6,
    "inTotal": 5
   },
   "assets/data/downloads-archive.html": {
@@ -2672,6 +2682,11 @@
      "area": "archive"
     },
     {
+     "path": "app.html",
+     "title": "Downloads · the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "number-witness.html",
      "title": "Number Witness · Codex of Reality",
      "area": "systems"
@@ -2693,7 +2708,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 5
+   "inTotal": 6
   },
   "living-horizon.html": {
    "title": "The Living Horizon — the Full Vision · Codex of Reality",
@@ -21000,6 +21015,11 @@
      "area": "systems"
     },
     {
+     "path": "app.html",
+     "title": "Downloads · the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "pips-world.html",
      "title": "Pip's World · Codex of Reality",
      "area": "systems"
@@ -21011,7 +21031,7 @@
     }
    ],
    "outTotal": 4,
-   "inTotal": 4
+   "inTotal": 5
   },
   "witness-method.html": {
    "title": "The Witness Method · How to Check a Claim",
