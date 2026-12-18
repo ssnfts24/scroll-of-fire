@@ -953,7 +953,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "dfba63df2ea2491fdc4d772ae608c76717feca489adff44cfa67ac14bcb096c3",
+      "sha256": "1242fe2187cfb9edfff99cb46677f94336d20458c5fd2fdc65c4272f5a51e904",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
