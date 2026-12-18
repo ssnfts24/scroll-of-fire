@@ -233,7 +233,7 @@ window.SparkKnowledge = {
   {
    "path": "farm.html",
    "name": "The Farm Board · Codex of Reality",
-   "about": "The farm household's own board: a shared calendar, pinned notes, and the list of things we need.",
+   "about": "The farm household board: a shared calendar, pinned notes, and the list of things we need.",
    "domain": "Living"
   },
   {

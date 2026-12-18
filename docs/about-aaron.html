@@ -1501,19 +1501,6 @@
     </p>
   </footer>
 
-  <script>
-    // Minimal analytics event tracking for social, contact, and book clicks.
-    document.querySelectorAll("[data-ga-event]").forEach(function (el) {
-      el.addEventListener("click", function () {
-        if (typeof gtag === "function") {
-          gtag("event", el.dataset.gaEvent, {
-            event_category: "about_aaron",
-            event_label: el.dataset.gaLabel || ""
-          });
-        }
-      });
-    });
-  </script>
   
   
   

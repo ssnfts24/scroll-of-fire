@@ -2,7 +2,7 @@
 
 "Unlinked does not mean private." Everything under `docs/` is deployed (Netlify `publish = "docs"`, no build command).
 
-## Deployed files that need an explicit decision (87)
+## Deployed files that need an explicit decision (88)
 
 | Path | Eligibility | What it is |
 | --- | --- | --- |
@@ -48,6 +48,7 @@
 | `docs/assets/img/shared/placeholders/README.md` | restricted-review | Image pipeline note stored under the publish tree |
 | `docs/assets/img/shared/social/README.md` | restricted-review | Image pipeline note stored under the publish tree |
 | `docs/assets/js/vendor/discord-embedded-app-sdk.LICENSE.md` | restricted-review | Asset folder README stored under the publish tree |
+| `docs/assets/signary/README.md` | restricted-review | Asset folder README stored under the publish tree |
 | `docs/development/GENESIS-PROFILE-FORMAT.md` | restricted-review | Engineering report or specification under the publish tree |
 | `docs/development/LIVING-INTERFACE-ARCHITECTURE-V4-PLAN.md` | restricted-review | Engineering report or specification under the publish tree |
 | `docs/development/LIVING-SPHERE-EVOLUTION-PHASE-A-ARCHITECTURE.md` | restricted-review | Engineering report or specification under the publish tree |
@@ -105,8 +106,10 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/about-aaron.html` | codexofrealityshop@gmail.com | — |
 | `docs/assets/js/astronomy/sky-engine.js` | — | 4 |
 | `docs/assets/js/spark-shared-mind.js` | — | 1 |
-| `docs/assets/search/pages.json` | codexofrealityshop@gmail.com, codexofrealitysupport@gmail.com | 1 |
+| `docs/assets/search/pages.json` | codexofrealitysupport@gmail.com, codexofrealityshop@gmail.com, codexofrealitytesters@gmail.com | 1 |
+| `docs/delete-account.html` | codexofrealitysupport@gmail.com | — |
 | `docs/everything.html` | codexofrealityshop@gmail.com | — |
+| `docs/farm.html` | you@example.com | — |
 | `docs/how-buying-works.html` | codexofrealityshop@gmail.com | — |
 | `docs/index.html` | codexofrealityshop@gmail.com | — |
 | `docs/invoke.html` | friend@node.org, team@example.com | — |
@@ -114,7 +117,8 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/pay.html` | codexofrealityshop@gmail.com | — |
 | `docs/privacy-policy.html` | codexofrealityshop@gmail.com | — |
 | `docs/shop.html` | codexofrealityshop@gmail.com, their@email.example, you@email.example | — |
-| `docs/sparkept.html` | codexofrealitysupport@gmail.com | — |
+| `docs/sparkept-privacy.html` | codexofrealitysupport@gmail.com | — |
+| `docs/sparkept.html` | codexofrealitytesters@gmail.com | — |
 | `docs/spatt/publish.html` | Codexofrealityshop@gmail.com | — |
 
 ## Not deployed but present in the public repository
