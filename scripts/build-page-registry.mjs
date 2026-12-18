@@ -109,7 +109,7 @@ const DOMAIN_RULES = [
   [p => p === "witness.html", "Community"],
   [p => p.startsWith("spatt/"), "Products"],
   [p => [
-    "shop.html", "downloads.html", "install.html", "app.html", "pay.html", "how-buying-works.html", "common-hearth.html", "list.html",
+    "shop.html", "downloads.html", "install.html", "app.html", "pay.html", "how-buying-works.html", "common-hearth.html",
     "sparkept.html",
     "miteshelf.html", "payback.html", "sparksaver.html", "starspark.html", "number-witness.html", "story-witness.html", "dino-goods.html", "trade-line.html", "apl-cor-law.html",
     "assets/data/downloads-archive.html",
