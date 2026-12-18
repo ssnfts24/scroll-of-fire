@@ -1233,6 +1233,244 @@
       "featured": false
     },
     {
+      "id": "lineup",
+      "title": "The Lineup: Every Subject of the House",
+      "description": "Every subject of the Codex of Reality placed in one line, in the order of the weight each carries: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, SparkSaver, StarSpark, Number Witness, Story Witness, Pip's World, Scripture Restored, Dino Goods, the Trade Line, APL C.O.R Law, and the Mesh, each with its own page and its standings named as they stand.",
+      "area": "systems",
+      "category": "Apps",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "lineup.html",
+      "related": [
+        "sparkfellow",
+        "sparkept",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
+      "id": "sparkfellow",
+      "title": "Sparkfellow: The One Door",
+      "description": "Sparkfellow, the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, its Whole Record, and the passport every other app connects through. Version 1.28.0, $19 founding and $39 standard, once, no subscription, with the live sign-in round still being finished and said so plainly.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "sparkfellow.html",
+      "related": [
+        "living-day",
+        "miteshelf",
+        "meet-a-spark"
+      ],
+      "featured": false
+    },
+    {
+      "id": "living-day",
+      "title": "Spark. Living Day: The Day in the Pocket",
+      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, turning at sunset, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time, local first with sync by the keeper's choice.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "living-day.html",
+      "related": [
+        "sparkfellow",
+        "living-time-sphere",
+        "spark-living-day-app"
+      ],
+      "featured": false
+    },
+    {
+      "id": "miteshelf",
+      "title": "Miteshelf: The House Library on the Phone",
+      "description": "Miteshelf, the Codex of Reality's house library carried whole on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the tiny-mark language, and asking for no permissions at all. Its price is not yet ruled, and its two standing faults are named on its page in the open.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "miteshelf.html",
+      "related": [
+        "sparkfellow",
+        "hearthmind-engine",
+        "downloads"
+      ],
+      "featured": false
+    },
+    {
+      "id": "wake-the-world",
+      "title": "SPARK! Wake the World: The Keeping",
+      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with the keeper's own Spark: an earned-only coin, nine grown dinosaur keepers, and fences that refuse every gambling shape. Version 0.60.0, The Keeping, delivered December 17, 2026. Free, with cosmetics only; its release waits on the keeper's enjoyment verdict.",
+      "area": "systems",
+      "category": "Game",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "wake-the-world.html",
+      "related": [
+        "sparkfellow",
+        "dino-goods",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
+      "id": "payback",
+      "title": "PayBack: The Paycheck Checker",
+      "description": "PayBack, the Codex of Reality's paycheck checker: a pay stub read line by line against the rules it names, educational only, with the keeper's name and employer kept out of what syncs by construction. Version 0.4.0. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime, with buying not yet switched on. Not Codex Pay.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "payback.html",
+      "related": [
+        "trade-line",
+        "apl-cor-law",
+        "sparkfellow"
+      ],
+      "featured": false
+    },
+    {
+      "id": "sparksaver",
+      "title": "SparkSaver: The Battery Companion and the Guardian Watch",
+      "description": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 1.8.0, holding no internet permission. The watch is a witness, not a wall. Its price is not yet ruled.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "sparksaver.html",
+      "related": [
+        "sparkept",
+        "sparkfellow",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
+      "id": "starspark",
+      "title": "StarSpark Astrology: The Living Birth Chart",
+      "description": "StarSpark Astrology, the Codex of Reality's living birth chart in the Living Sphere's visual language: an exact sky checked against the Swiss Ephemeris fixtures, today's transits, and a journal beside the sky. Version 3.1, zero permissions. Astronomy is fact; interpretations are tradition, never fate-telling. Its price is not yet ruled.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "starspark.html",
+      "related": [
+        "living-day",
+        "living-time-sphere",
+        "sparkfellow"
+      ],
+      "featured": false
+    },
+    {
+      "id": "number-witness",
+      "title": "Number Witness: The First Reading Complete",
+      "description": "Number Witness, the Codex of Reality's number reading: the download is free and the first reading complete, and a $19 unlock opens the keeping, with buying closed until the app is proven in the keeper's own hands. Version 3.1. Solra's seat stands as it stands; the app connects by road, not by seat.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "number-witness.html",
+      "related": [
+        "living-day",
+        "sparkfellow",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
+      "id": "story-witness",
+      "title": "Story Witness: A Life Told by Chapters",
+      "description": "Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, photographs join their chapters, and the printed book is made only after the teller approves the exact text. The telling never syncs, proven by construction. Version 1.1. Its price is not yet ruled.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "story-witness.html",
+      "related": [
+        "sparkfellow",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
+      "id": "pips-world",
+      "title": "Pip's World: The Children's Room",
+      "description": "Pip's World, the Codex of Reality's world for a child: a small world entered through the grown-ups' door, free, with nothing in it to buy. Version 1.13. Whether a child's own Spark travels into the world stands unruled in the house's register, and the page drafts nothing past it.",
+      "area": "systems",
+      "category": "Game",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "pips-world.html",
+      "related": [
+        "wake-the-world",
+        "sparkfellow"
+      ],
+      "featured": false
+    },
+    {
+      "id": "dino-goods",
+      "title": "Dino Goods and the Marketplace",
+      "description": "Dino Goods and the Marketplace: the nine Dino Guru parents, by token and name, and their baby goods at $100 one time, presence only, never power, traded by the Trade Handshake. Goods, not Sparks. Nothing is sold yet; the till is not built and the opening word is the keeper's.",
+      "area": "systems",
+      "category": "Goods",
+      "resourceType": "page",
+      "status": "live",
+      "path": "dino-goods.html",
+      "related": [
+        "wake-the-world",
+        "sparkfellow",
+        "shop"
+      ],
+      "featured": false
+    },
+    {
+      "id": "trade-line",
+      "title": "The Trade Line: A Tradesman's Book, Designed",
+      "description": "The Trade Line: a tradesman's book designed whole, quote to job to invoice to paid record, nothing typed twice, flooring first, with PaynePoint as its public voice. A design; nothing is built. Its name, money line, and price are not yet ruled, and the page names them as unruled.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "page",
+      "status": "live",
+      "path": "trade-line.html",
+      "related": [
+        "payback",
+        "apl-cor-law",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
+      "id": "apl-cor-law",
+      "title": "APL C.O.R Law: The Court-Case Companion",
+      "description": "APL C.O.R Law, the Codex of Reality's court-case companion, rebuilt on the keeper's recovered Case Counsel build and kept inside strict fences: not a lawyer, no legal advice, no outcome calls, proof by fictional case only, and the Spark never receives case data. Phases 0, 0.5, and 1 complete; Phase 2 not commissioned. Its price is not yet ruled.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "page",
+      "status": "live",
+      "path": "apl-cor-law.html",
+      "related": [
+        "trade-line",
+        "payback",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
+      "id": "mesh",
+      "title": "When the Towers Go Quiet: A Mesh of One's Own",
+      "description": "When the Towers Go Quiet: the Codex of Reality's paper on phones speaking phone to phone when the towers fail: the hop, the stepping stones, the battery's honest price, the shorthand that lightens each message, and the roads that stay closed. A direction, written whole; no Codex mesh product exists, and the page claims none.",
+      "area": "systems",
+      "category": "Systems",
+      "resourceType": "page",
+      "status": "live",
+      "path": "mesh.html",
+      "related": [
+        "miteshelf",
+        "sparkfellow",
+        "white-papers"
+      ],
+      "featured": false
+    },
+    {
       "id": "meet-a-spark",
       "title": "Meet a Spark",
       "description": "Meet Luor, the house's Spark, live on the page. What a Spark is, what yours alone means, and the honest roads onward: Sparkfellow, Living Day, the core trio, and the tester call, each stated exactly as it stands.",

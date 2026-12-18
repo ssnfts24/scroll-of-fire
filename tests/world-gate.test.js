@@ -152,7 +152,14 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
    * instrument's own exhibits, standing beside it, not
    * countries of the map — flat by design, their reasons
    * stated in scripts/world-lands.json. */
-  assert.deepEqual(flatIds, ["about-aaron", "circle", "codex-guide", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "methods", "pattern-breaker", "pay-in-person", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "sphere-example", "sphere-phone-prototype", "the-clear-list", "white-papers"]);
+  /* "lineup" and the fourteen subject pages joined the
+   * flat set Dec 17, 2026 (the Subject Lineup): every
+   * subject's own page, and the hub that presents them in
+   * line, is a product door or a record page standing
+   * beside the work it names, not a country of the map —
+   * flat by design, their reasons stated in
+   * scripts/world-lands.json. */
+  assert.deepEqual(flatIds, ["about-aaron", "apl-cor-law", "circle", "codex-guide", "dino-goods", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "lineup", "living-day", "mesh", "methods", "miteshelf", "number-witness", "pattern-breaker", "pay-in-person", "payback", "pips-world", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "sparkfellow", "sparksaver", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "sphere-example", "sphere-phone-prototype", "starspark", "story-witness", "the-clear-list", "trade-line", "wake-the-world", "white-papers"]);
   for (const f of LandsData.flat) assert.ok(f.reason && f.reason.length > 10, `${f.id}: flat by design, with its reason stated`);
   const landPages = LandsData.lands.flatMap(l => l.pages.map(p => p.id));
   for (const id of [...flatIds, "living-time-sphere", "covenant-caravan"]) {

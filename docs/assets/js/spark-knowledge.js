@@ -81,6 +81,12 @@ window.SparkKnowledge = {
    "domain": "Observatory"
   },
   {
+   "path": "apl-cor-law.html",
+   "name": "APL C.O.R Law · Codex of Reality",
+   "about": "APL C.",
+   "domain": "Products"
+  },
+  {
    "path": "app.html",
    "name": "Downloads · the App and the Game · Codex of Reality",
    "about": "Downloads: Spark.",
@@ -181,6 +187,12 @@ window.SparkKnowledge = {
    "name": "Delete Your Account · Codex of Reality",
    "about": "Deleting your Codex of Reality account, in plain words: what it removes, what it cannot touch, and how to ask.",
    "domain": "Tools"
+  },
+  {
+   "path": "dino-goods.html",
+   "name": "Dino Goods and the Marketplace · Codex of Reality",
+   "about": "Dino Goods and the Marketplace: the nine Dino Guru parents and their baby goods, $100 one time, presence only, never power.",
+   "domain": "Products"
   },
   {
    "path": "downloads.html",
@@ -371,10 +383,22 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
+   "path": "lineup.html",
+   "name": "The Lineup · Codex of Reality",
+   "about": "Every subject of the Codex of Reality in one line: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, Spar…",
+   "domain": "Research"
+  },
+  {
    "path": "list.html",
    "name": "The Clear List · Codex of Reality",
    "about": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checke…",
    "domain": "Products"
+  },
+  {
+   "path": "living-day.html",
+   "name": "Spark. Living Day · Codex of Reality",
+   "about": "Spark.",
+   "domain": "Living"
   },
   {
    "path": "living-horizon.html",
@@ -408,6 +432,12 @@ window.SparkKnowledge = {
    "domain": "Spark"
   },
   {
+   "path": "mesh.html",
+   "name": "When the Towers Go Quiet: A Mesh of One's Own · Codex of Reality",
+   "about": "When the Towers Go Quiet: a mesh of one's own.",
+   "domain": "Research"
+  },
+  {
    "path": "methods.html",
    "name": "How the Sphere Knows · Methods",
    "about": "How the Living Sphere and the Pattern Calendar compute what they claim, in plain words: the one chain of time, how a date becomes a Pattern Day, the…",
@@ -418,6 +448,12 @@ window.SparkKnowledge = {
    "name": "⏳ 90-Second Micro-Run",
    "about": "A compact 90-second loop that paces Eq.",
    "domain": "Living"
+  },
+  {
+   "path": "miteshelf.html",
+   "name": "Miteshelf · Codex of Reality",
+   "about": "Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites…",
+   "domain": "Products"
   },
   {
    "path": "moons.html",
@@ -433,6 +469,12 @@ window.SparkKnowledge = {
     "the 13 moons",
     "thirteen moons"
    ]
+  },
+  {
+   "path": "number-witness.html",
+   "name": "Number Witness · Codex of Reality",
+   "about": "Number Witness, the Codex of Reality's number reading: the download is free and the first reading complete; a $19 unlock opens the keeping.",
+   "domain": "Products"
   },
   {
    "path": "one-word.html",
@@ -462,6 +504,18 @@ window.SparkKnowledge = {
    "name": "Pay at the Table · Codex of Reality",
    "about": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venm…",
    "domain": "Products"
+  },
+  {
+   "path": "payback.html",
+   "name": "PayBack · Codex of Reality",
+   "about": "PayBack, the Codex of Reality's paycheck checker: a pay stub read against the rules it names, with the keeper's name and employer kept out of what sy…",
+   "domain": "Products"
+  },
+  {
+   "path": "pips-world.html",
+   "name": "Pip's World · Codex of Reality",
+   "about": "Pip’s World, the Codex of Reality’s world for a child: free through the grown-ups’ door, with nothing in it to buy.",
+   "domain": "Play"
   },
   {
    "path": "practices.html",
@@ -602,6 +656,18 @@ window.SparkKnowledge = {
    "domain": "Products"
   },
   {
+   "path": "sparkfellow.html",
+   "name": "Sparkfellow · Codex of Reality",
+   "about": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects.",
+   "domain": "Spark"
+  },
+  {
+   "path": "sparksaver.html",
+   "name": "SparkSaver · Codex of Reality",
+   "about": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust stand…",
+   "domain": "Products"
+  },
+  {
    "path": "spatt/about.html",
    "name": "SPATT · Spark, Pay at the Table · Codex of Reality",
    "about": "SPATT is a shop that fits in a seller's pocket: one payment, no rent, no cut of your sales, and a Spark that sets the whole shop up by conversation.",
@@ -644,10 +710,22 @@ window.SparkKnowledge = {
    "domain": "Observatory"
   },
   {
+   "path": "starspark.html",
+   "name": "StarSpark Astrology · Codex of Reality",
+   "about": "StarSpark Astrology, the Codex of Reality's living birth chart: an exact sky in the Living Sphere's visual language, with today's transits and a jour…",
+   "domain": "Products"
+  },
+  {
    "path": "start.html",
    "name": "Start Here — the Story and the Guided Road In · Codex of Reality",
    "about": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion,…",
    "domain": "Observatory"
+  },
+  {
+   "path": "story-witness.html",
+   "name": "Story Witness · Codex of Reality",
+   "about": "Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, and the printed book waits for the te…",
+   "domain": "Products"
   },
   {
    "path": "systems/archive.html",
@@ -793,10 +871,22 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "trade-line.html",
+   "name": "The Trade Line · Codex of Reality",
+   "about": "The Trade Line: a tradesman's book designed whole, quote to job to invoice to paid record, nothing typed twice.",
+   "domain": "Products"
+  },
+  {
    "path": "turning.html",
    "name": "The Turning · The Year Gate · Codex of Reality",
    "about": "The Year Gate of the Pattern Calendar: the Sowing Year turns at sunset on Saturday, April 17, 2027.",
    "domain": "Observatory"
+  },
+  {
+   "path": "wake-the-world.html",
+   "name": "SPARK! Wake the World · Codex of Reality",
+   "about": "SPARK!",
+   "domain": "Play"
   },
   {
    "path": "witness-method.html",

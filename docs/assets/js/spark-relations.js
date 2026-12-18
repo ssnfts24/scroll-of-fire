@@ -99,8 +99,8 @@
           "label": "Spark. Living Day — Download the App"
         },
         {
-          "href": "papers.html",
-          "label": "The White Papers"
+          "href": "miteshelf.html",
+          "label": "Miteshelf: The House Library on the Phone"
         }
       ],
       "ethics.html": [
@@ -271,12 +271,12 @@
           "label": "How Buying Works"
         },
         {
-          "href": "pay.html",
-          "label": "Pay at the Table"
+          "href": "dino-goods.html",
+          "label": "Dino Goods and the Marketplace"
         },
         {
-          "href": "codex-atlas.html",
-          "label": "the Codex Atlas"
+          "href": "pay.html",
+          "label": "Pay at the Table"
         }
       ],
       "start.html": [

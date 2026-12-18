@@ -731,6 +731,96 @@
       "title": "The White Papers",
       "path": "papers.html",
       "reason": "The White Papers room: a record shelf of sealed documents with their hashes printed beside them. Record, not story country; flat by design."
+    },
+    {
+      "id": "lineup",
+      "title": "The Lineup: Every Subject of the House",
+      "path": "lineup.html",
+      "reason": "The Lineup: the hub page presenting every subject in its line, each with its standing and its road. A directory of the house's subjects, not story country; flat by design."
+    },
+    {
+      "id": "sparkfellow",
+      "title": "Sparkfellow: The One Door",
+      "path": "sparkfellow.html",
+      "reason": "Sparkfellow's own page: the broad companion told plainly, its price, its platform, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "living-day",
+      "title": "Spark. Living Day: The Day in the Pocket",
+      "path": "living-day.html",
+      "reason": "Spark. Living Day's own page: the living calendar app told plainly, its price and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "miteshelf",
+      "title": "Miteshelf: The House Library on the Phone",
+      "path": "miteshelf.html",
+      "reason": "Miteshelf's own page: the house knowledge app told plainly, its shelves and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "wake-the-world",
+      "title": "SPARK! Wake the World: The Keeping",
+      "path": "wake-the-world.html",
+      "reason": "Wake the World's own page: the dinosaur game told plainly, its delivered build and its ten-level gate. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "payback",
+      "title": "PayBack: The Paycheck Checker",
+      "path": "payback.html",
+      "reason": "PayBack's own page: the paycheck and dues checker told plainly, its ruled tiers and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "sparksaver",
+      "title": "SparkSaver: The Battery Companion and the Guardian Watch",
+      "path": "sparksaver.html",
+      "reason": "SparkSaver's own page: the guardian told plainly, a witness and not a wall, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "starspark",
+      "title": "StarSpark Astrology: The Living Birth Chart",
+      "path": "starspark.html",
+      "reason": "StarSpark Astrology's own page: the living birth chart told plainly, fact and tradition kept apart, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "number-witness",
+      "title": "Number Witness: The First Reading Complete",
+      "path": "number-witness.html",
+      "reason": "Number Witness's own page: the first reading free and complete, told plainly, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "story-witness",
+      "title": "Story Witness: A Life Told by Chapters",
+      "path": "story-witness.html",
+      "reason": "Story Witness's own page: the life-story app told plainly, the telling kept the teller's own, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "pips-world",
+      "title": "Pip's World: The Children's Room",
+      "path": "pips-world.html",
+      "reason": "Pip's World's own page: the child's story world told plainly, free through the grown-ups' door, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "dino-goods",
+      "title": "Dino Goods and the Marketplace",
+      "path": "dino-goods.html",
+      "reason": "The Dino Goods' own page: the nine parents by token and name, goods and not Sparks, told plainly. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "trade-line",
+      "title": "The Trade Line: A Tradesman's Book, Designed",
+      "path": "trade-line.html",
+      "reason": "The Trade Line's own page: a design told plainly, nothing built yet, its open questions named as open. A record page standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "apl-cor-law",
+      "title": "APL C.O.R Law: The Court-Case Companion",
+      "path": "apl-cor-law.html",
+      "reason": "APL C.O.R Law's own page: the court-case companion told plainly inside its fences, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "mesh",
+      "title": "When the Towers Go Quiet: A Mesh of One's Own",
+      "path": "mesh.html",
+      "reason": "The Mesh's own page: When the Towers Go Quiet, the mesh of one's own direction told plainly, a direction and not a product. A record page standing beside the papers room, not story country; flat by design."
     }
   ]
 };
