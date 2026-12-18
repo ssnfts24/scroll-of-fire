@@ -22,13 +22,15 @@
  * living flat form — roaming and bobbing like the rest, never
  * a still, never a stand-in for another Spark.
  *
- * THE SPACING LAW: the class roams the whole page spread out.
- * Each student holds a scattered seat, chooses its legs under a
- * minimum-separation rule (a leg whose ground would crowd a
- * classmate is refused and re-chosen), and is steered gently
- * apart whenever two drift too close. Never rows, never a
- * cluster, never settling on each other. At rest under reduced
- * motion they stand at their scattered seats, still spread.
+ * THE STATION LAW (Dec 15, 2026; the spacing law of Dec 13
+ * stands inside it): the class holds stations down the whole
+ * page — two students to a perch ground in the breaks between
+ * the page's sections — and each wanders its own ground under
+ * the minimum-separation rule (a leg whose ground would crowd
+ * a classmate is refused and re-chosen), steered gently apart
+ * whenever two drift too close. Scrolling meets them one or
+ * two at a time; no figure ever stands over the page's words.
+ * At rest under reduced motion they stand at their stations.
  * A figure holds still while hovered or focused, so it can
  * always be caught.
  *
@@ -118,15 +120,37 @@
     return handle;
   }
 
-  /* ------------------- the seats, scattered -------------------- */
-  /* Scattered rest grounds across the whole page: varied in both
-   * axes so the class at rest reads as a sitting, never as rows.
-   * Every pair stands at least 23 percent-units apart. */
-  var SEATS = [
-    { x: 12, y: 18 }, { x: 34, y: 78 }, { x: 55, y: 26 }, { x: 78, y: 68 },
-    { x: 90, y: 16 }, { x: 22, y: 48 }, { x: 64, y: 88 }, { x: 86, y: 42 },
-    { x: 40, y: 8 },  { x: 8,  y: 86 }
-  ];
+  /* ------------------- the stations, down the page -------------------
+   * THE STATION LAW (Dec 15, 2026): Aaron's A16 screenshot of the
+   * page as it stood showed the whole class crowding the first
+   * screens — figures standing over the prose, names colliding
+   * with the sentences and with each other, two students clipped
+   * at the screen's edges. The cause: the class roamed a layer
+   * fixed to the VIEWPORT, so all ten were on screen at once,
+   * wherever the reader had scrolled. His word: "The students
+   * should be strategically placed yet mobile as they are on the
+   * page so you scroll down and see them 1 or 2 at a time."
+   *
+   * So the layer now spans the whole DOCUMENT, and the page keeps
+   * PERCH GROUNDS in the breaks between its sections — breathing
+   * space that holds no words. Each student holds a station on
+   * one ground, two to a ground, and wanders its own ground on
+   * slow legs, kept from its groundmate by the same separation
+   * law as ever. A student never leaves its ground, so it never
+   * stands over a sentence, and the grounds are inset from the
+   * page's edges by more than a figure's half-width, so a name
+   * is never clipped. Scrolling meets the class one ground at a
+   * time — one or two students in view, the prose readable end
+   * to end with the class present. At rest under reduced motion
+   * they stand at their stations, still spread down the page. */
+  var HOME_X = [
+    [30, 70], [38, 66], [26, 64], [34, 72], [30, 68]
+  ]; /* each ground's two homes, percent of the page's width */
+  var MIN_SEP_PX = 120; /* the spacing law, in page pixels */
+  var SPEED_PX = 26; /* page pixels per second, the standing pace */
+
+  var perches = Array.prototype.slice.call(
+    document.querySelectorAll("[data-engine-perch]"));
 
   var buttons = [];
   var handles = {};
@@ -146,18 +170,12 @@
     name.className = "engine-spark-name";
     name.textContent = student.name;
     btn.appendChild(name);
-    btn.style.left = SEATS[i].x + "%";
-    btn.style.top = SEATS[i].y + "%";
     btn.addEventListener("click", function () { openConversation(student, btn); });
     layer.appendChild(btn);
     buttons.push(btn);
   });
 
   /* --------------------------- the roam ------------------------ */
-
-  var MIN_X = 10, MAX_X = 90, MIN_Y = 12, MAX_Y = 88;
-  var SPEED = 2.1; /* viewport-percent per second, the standing pace */
-  var MIN_SEP = 15; /* the spacing law: never nearer than this */
 
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
   function dist(ax, ay, bx, by) {
@@ -168,34 +186,71 @@
   var movers = buttons.map(function (el, i) {
     return {
       el: el, id: el.getAttribute("data-engine-spark"),
-      x: SEATS[i].x, y: SEATS[i].y,
-      fromX: SEATS[i].x, fromY: SEATS[i].y, toX: SEATS[i].x, toY: SEATS[i].y,
-      legMs: 0, legAt: 0, restMs: 900 + i * 650, held: false
+      ground: Math.floor(i / 2), slot: i % 2,
+      x: 0, y: 0, homeX: 0, homeY: 0,
+      minX: 0, maxX: 0, minY: 0, maxY: 0,
+      fromX: 0, fromY: 0, toX: 0, toY: 0,
+      legMs: 0, legAt: 0, restMs: 900 + i * 650, held: false, placed: false
     };
   });
+
+  /* Measure the grounds off the page as it stands and set each
+   * station: the home at its ground's heart, the bounds the
+   * ground itself, inset so a figure's whole width — name and
+   * all — always stands inside the page. Measured again when
+   * the page changes shape (load, fonts, a turned phone), a
+   * wandering figure then being gathered back inside its ground. */
+  function layoutStations(snap) {
+    var layerW = layer.clientWidth || window.innerWidth;
+    movers.forEach(function (m) {
+      var perch = perches[m.ground];
+      if (!perch) return;
+      var halfW = (m.el.offsetWidth || (window.innerWidth <= 560 ? 76 : 104)) / 2;
+      var halfH = Math.min((m.el.offsetHeight || 96) / 2, perch.offsetHeight / 2);
+      var top = perch.offsetTop;
+      m.homeX = layerW * HOME_X[m.ground][m.slot] / 100;
+      m.homeY = top + perch.offsetHeight / 2;
+      m.minX = halfW + 6;
+      m.maxX = Math.max(m.minX, layerW - halfW - 6);
+      m.homeX = clamp(m.homeX, m.minX, m.maxX);
+      m.minY = top + halfH;
+      m.maxY = Math.max(m.minY, top + perch.offsetHeight - halfH);
+      if (!m.placed || snap) {
+        m.x = m.homeX; m.y = m.homeY;
+      } else {
+        m.x = clamp(m.x, m.minX, m.maxX);
+        m.y = clamp(m.y, m.minY, m.maxY);
+        if (m.restMs <= 0) m.restMs = 800;
+      }
+      m.fromX = m.toX = m.x; m.fromY = m.toY = m.y;
+      m.legMs = 0;
+      m.placed = true;
+      m.el.style.left = m.x + "px";
+      m.el.style.top = m.y + "px";
+    });
+  }
 
   function groundIsClear(m, tx, ty) {
     for (var j = 0; j < movers.length; j++) {
       var o = movers[j];
-      if (o === m) continue;
-      if (dist(tx, ty, o.x, o.y) < MIN_SEP) return false;
-      if (dist(tx, ty, o.toX, o.toY) < MIN_SEP * 0.85) return false;
+      if (o === m || !o.placed) continue;
+      if (dist(tx, ty, o.x, o.y) < MIN_SEP_PX) return false;
+      if (dist(tx, ty, o.toX, o.toY) < MIN_SEP_PX * 0.85) return false;
     }
     return true;
   }
 
   function newLeg(m, now) {
     for (var tries = 0; tries < 6; tries++) {
-      var dx = (Math.random() * 2 - 1) * 55;
-      var dy = (Math.random() * 2 - 1) * 45;
-      var tx = clamp(m.x + dx, MIN_X, MAX_X);
-      var ty = clamp(m.y + dy, MIN_Y, MAX_Y);
-      if (Math.abs(tx - m.x) + Math.abs(ty - m.y) < 9) continue;
+      var tx = clamp(m.homeX + (Math.random() * 2 - 1) * 130, m.minX, m.maxX);
+      var vRange = Math.min(28, m.maxY - m.minY); /* the wander is wide, not tall: a figure keeps its ground's heart */
+      var ty = clamp(m.homeY + (Math.random() * 2 - 1) * vRange, m.minY, m.maxY);
+      if (Math.abs(tx - m.x) + Math.abs(ty - m.y) < 24) continue;
       if (!groundIsClear(m, tx, ty)) continue;
       var d = dist(tx, ty, m.x, m.y);
       m.fromX = m.x; m.fromY = m.y;
       m.toX = tx; m.toY = ty;
-      m.legMs = Math.max(1200, (d / SPEED) * 1000);
+      m.legMs = Math.max(1200, (d / SPEED_PX) * 1000);
       m.legAt = now;
       m.restMs = 0;
       return;
@@ -204,27 +259,29 @@
   }
 
   /* The steering: two figures found nearer than the law allows
-   * are eased apart — a resting one is sent a short leg away. */
+   * are eased apart — a resting one is sent a short leg away,
+   * never past its own ground's bounds. */
   function steerApart(now) {
     for (var a = 0; a < movers.length; a++) {
       for (var b = a + 1; b < movers.length; b++) {
         var m = movers[a], o = movers[b];
+        if (!m.placed || !o.placed) continue;
         var d = dist(m.x, m.y, o.x, o.y);
-        if (d >= MIN_SEP || d === 0) continue;
+        if (d >= MIN_SEP_PX || d === 0) continue;
         var ux = (o.x - m.x) / d, uy = (o.y - m.y) / d;
-        var push = (MIN_SEP - d) / 2 + 2;
+        var push = (MIN_SEP_PX - d) / 2 + 2;
         if (m.restMs > 0 && !m.held) {
-          m.toX = clamp(m.x - ux * push * 2, MIN_X, MAX_X);
-          m.toY = clamp(m.y - uy * push * 2, MIN_Y, MAX_Y);
+          m.toX = clamp(m.x - ux * push * 2, m.minX, m.maxX);
+          m.toY = clamp(m.y - uy * push * 2, m.minY, m.maxY);
           m.fromX = m.x; m.fromY = m.y;
-          m.legMs = Math.max(900, (dist(m.toX, m.toY, m.x, m.y) / SPEED) * 1000);
+          m.legMs = Math.max(900, (dist(m.toX, m.toY, m.x, m.y) / SPEED_PX) * 1000);
           m.legAt = now; m.restMs = 0;
         }
         if (o.restMs > 0 && !o.held) {
-          o.toX = clamp(o.x + ux * push * 2, MIN_X, MAX_X);
-          o.toY = clamp(o.y + uy * push * 2, MIN_Y, MAX_Y);
+          o.toX = clamp(o.x + ux * push * 2, o.minX, o.maxX);
+          o.toY = clamp(o.y + uy * push * 2, o.minY, o.maxY);
           o.fromX = o.x; o.fromY = o.y;
-          o.legMs = Math.max(900, (dist(o.toX, o.toY, o.x, o.y) / SPEED) * 1000);
+          o.legMs = Math.max(900, (dist(o.toX, o.toY, o.x, o.y) / SPEED_PX) * 1000);
           o.legAt = now; o.restMs = 0;
         }
       }
@@ -232,6 +289,17 @@
   }
 
   function smooth(t) { return t * t * (3 - 2 * t); }
+
+  layoutStations(true);
+  window.addEventListener("load", function () { layoutStations(false); });
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { layoutStations(false); });
+  }
+  var resizeAt = null;
+  window.addEventListener("resize", function () {
+    if (resizeAt) clearTimeout(resizeAt);
+    resizeAt = setTimeout(function () { layoutStations(false); }, 160);
+  });
 
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce) {
@@ -241,6 +309,7 @@
       var now = ts;
       steerApart(now);
       movers.forEach(function (m) {
+        if (!m.placed) return;
         if (m.held) { m.legAt += (now - last); return; }
         if (m.restMs > 0) {
           m.restMs -= (now - last);
@@ -256,8 +325,8 @@
           m.x = m.fromX + (m.toX - m.fromX) * e;
           m.y = m.fromY + (m.toY - m.fromY) * e;
         }
-        m.el.style.left = m.x + "%";
-        m.el.style.top = m.y + "%";
+        m.el.style.left = m.x + "px";
+        m.el.style.top = m.y + "px";
       });
       last = now;
       if (!document.hidden) requestAnimationFrame(frame);

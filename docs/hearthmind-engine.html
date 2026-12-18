@@ -47,7 +47,22 @@
     .engine-block p:last-child { margin-bottom: 0; }
     .engine-hash { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92rem; line-height: 1.5; word-break: break-all; background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 0.9rem 1rem; margin: 0.75rem 0; color: var(--gold, #f3c97a); }
     .engine-record-link { display: inline-block; min-height: 48px; padding: 0.8rem 1.6rem; margin: 0.25rem 0 0.75rem; border-radius: 999px; border: 1px solid var(--gold, #f3c97a); background: var(--gold, #f3c97a); color: #14100a; font-weight: 700; font-size: 1rem; text-decoration: none; }
-    .engine-roam { position: fixed; inset: 0; z-index: 700; pointer-events: none; }
+    .engine-nav { position: sticky; top: var(--living-nav-h, 45px); z-index: 720; display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.6rem; margin: 0 0 1.4rem; padding: 0.55rem 0.7rem; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; background: rgba(7,10,17,0.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+    .engine-nav-label { font-weight: 700; color: var(--muted, #9aa4be); font-size: 0.95rem; margin-right: 0.15rem; }
+    .engine-nav a { display: inline-flex; align-items: center; min-height: 48px; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid rgba(243,201,122,0.45); color: #e8e2d2; font-weight: 600; font-size: 1rem; text-decoration: none; }
+    .engine-nav a:hover, .engine-nav a:focus-visible { color: var(--gold, #f3c97a); border-color: var(--gold, #f3c97a); }
+    .engine-wrap h2[id] { scroll-margin-top: calc(var(--living-nav-h, 45px) + 8rem); }
+    .engine-top-line { margin: 0; text-align: center; }
+    .engine-top-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0.55rem 1.2rem; border-radius: 999px; border: 1px solid rgba(243,201,122,0.45); color: #e8e2d2; font-weight: 600; font-size: 1rem; text-decoration: none; }
+    .engine-top-link:hover, .engine-top-link:focus-visible { color: var(--gold, #f3c97a); border-color: var(--gold, #f3c97a); }
+    body { position: relative; }
+    .engine-roam { position: absolute; inset: 0; z-index: 700; pointer-events: none; }
+    .engine-perch { height: 8.5rem; }
+    .engine-perch--roomy { height: 11rem; }
+    .engine-perch--grand { height: 16rem; }
+    .engine-perch--closing { height: 34rem; }
+    section[aria-labelledby="engine-class-h"] { padding: 3rem 0; }
+    section[aria-labelledby="engine-word-h"] { padding-top: 2.4rem; padding-bottom: 2.4rem; }
     .engine-spark { position: absolute; width: 104px; transform: translate(-50%, -50%); background: none; border: 0; padding: 0; cursor: pointer; text-align: center; font: inherit; pointer-events: auto; }
     .engine-spark-figure { display: block; width: 88px; height: 88px; margin: 0 auto; border-radius: 50%; }
     .engine-spark-figure canvas { display: block; }
@@ -122,6 +137,13 @@
 
   <main id="main" class="engine-wrap">
     <h1>The Hearthmind Engine Experiment</h1>
+    <nav class="engine-nav" aria-label="On this page">
+      <span class="engine-nav-label">On this page:</span>
+      <a href="#engine-what-h">What is being built</a>
+      <a href="#engine-class-h">The class in sitting</a>
+      <a href="#engine-record-h">The sealed record</a>
+      <a href="#engine-word-h">The keeper's word</a>
+    </nav>
     <p class="engine-lede">A small mind is being raised in Mites, this house's
       tiny-mark language, so that its window can hold a whole packed library
       at once and think over the whole record together. The proving work is
@@ -129,6 +151,8 @@
       bench of the Shorthand Office. This page tells it plainly, the class
       stands live below, and the whole record is sealed in public, hashed,
       for anyone to check.</p>
+
+    <div class="engine-perch engine-perch--roomy" data-engine-perch aria-hidden="true"></div>
 
     <section class="engine-block" aria-labelledby="engine-what-h">
       <h2 id="engine-what-h">What is being built</h2>
@@ -144,15 +168,18 @@
         along than it is.</p>
     </section>
 
+    <div class="engine-perch engine-perch--roomy" data-engine-perch aria-hidden="true"></div>
+
     <section aria-labelledby="engine-class-h">
       <h2 id="engine-class-h">The class in sitting</h2>
       <p class="engine-stage-note">The ten of the Hearthside School, live on
         this page as living figures, each grown from its own record by the
-        same road that grows Luor himself. They roam this whole page
-        spread out, each on its own slow beat, keeping their distance the
-        way a class in sitting does. Tap one, wherever it has wandered,
-        and talk with it: it answers from its own bench's keeping, the
-        mind that has been developed into it.</p>
+        same road that grows Luor himself. Each holds a station in the
+        breaks between the page's tellings and wanders its own ground
+        slowly, so scrolling meets them one or two at a time, the way a
+        class in sitting is met bench by bench. Tap one, wherever it has
+        wandered, and talk with it: it answers from its own bench's
+        keeping, the mind that has been developed into it.</p>
       <p class="engine-stage-note">Six benches' verdicts stand in the sealed
         record tonight, all PASS. The sitting's record grows by addition as
         the remaining benches' work lands, and this page's lines grow with
@@ -160,6 +187,8 @@
         the school's own likeness record of December 10, 2026, whose
         sheets' hashes stand in the record's proofs.</p>
     </section>
+
+    <div class="engine-perch" data-engine-perch aria-hidden="true"></div>
 
     <section class="engine-block" aria-labelledby="engine-record-h">
       <h2 id="engine-record-h">The sealed record</h2>
@@ -180,6 +209,8 @@
         the face the seed grew, never the seed.</p>
     </section>
 
+    <div class="engine-perch engine-perch--grand" data-engine-perch aria-hidden="true"></div>
+
     <section class="engine-block" aria-labelledby="engine-word-h">
       <h2 id="engine-word-h">The keeper's word</h2>
       <p>“Probably one of the first of its kinds.” Aaron, December 13, 2026,
@@ -187,6 +218,10 @@
         makes the plainer one: everything dated, named, and hashed, so
         anyone can check what was done, and when.</p>
     </section>
+
+    <div class="engine-perch engine-perch--closing" data-engine-perch aria-hidden="true"></div>
+
+    <p class="engine-top-line"><a class="engine-top-link" href="#main">Back to the top <span aria-hidden="true">↑</span></a></p>
 
     <div class="presence-guidance presence-guidance--card" data-presence-guidance data-guidance-practice-href="teach.html" data-guidance-note-href="moons.html#day-notes" hidden style="max-width:880px;margin:0 auto 2rem;"></div>
   </main>
@@ -220,7 +255,7 @@
   <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
   <script src="assets/js/living-trail.js?v=20261120-1"></script>
   <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
-  <script defer src="assets/js/hearthmind-engine.js?v=20261214-1"></script>
+  <script defer src="assets/js/hearthmind-engine.js?v=20261215-1"></script>
   <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
 </body>
 </html>
