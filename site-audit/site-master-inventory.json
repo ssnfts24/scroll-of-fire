@@ -13,7 +13,7 @@
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
       "reachable-only-through-atlas": 18,
-      "not-in-sitemap": 4,
+      "not-in-sitemap": 2,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -2413,7 +2413,7 @@
     {
       "id": "docs:farm.html",
       "title": "The Farm Board · Codex of Reality",
-      "description": "The farm household's own board: a shared calendar, pinned notes, and the list of things we need. It opens only through the household's email.",
+      "description": "The farm household board: a shared calendar, pinned notes, and the list of things we need. It opens only through the household email.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -20964,7 +20964,7 @@
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "sphere-example.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
@@ -20973,7 +20973,6 @@
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation",
         "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
@@ -21008,7 +21007,7 @@
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "sphere-phone-prototype.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
@@ -21017,7 +21016,6 @@
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation",
         "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
