@@ -89,7 +89,7 @@ window.SparkKnowledge = {
   {
    "path": "app.html",
    "name": "Downloads · the App and the Game · Codex of Reality",
-   "about": "Downloads: Spark.",
+   "about": "Spark.",
    "domain": "Products"
   },
   {

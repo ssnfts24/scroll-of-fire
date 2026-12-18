@@ -3,13 +3,9 @@
 window.SOF_RELEASE_STATE = {
   "app": {
     "currentLine": "The current app is Spark. Living Day v62.5.",
-    "download": {
-      "line": "The file offered for download on the App page is v60, the merged test build of December 5, 2026 (APK, 89.3 MB). It is not the current build; the record names both so no page has to choose between them silently.",
-      "version": "v60"
-    },
     "name": "Spark. Living Day",
     "nameVersion": "Spark. Living Day v62.5",
-    "source": "Aaron's standing word for this pass (Dec 7, 2026) named the app truth Spark. Living Day v62; at this record's landing (Dec 7, 2026) the delivered build on Aaron's phone is v62.5, and the record names it (v62.6 in flight, not delivered, so not named). The download file and its seal stand on docs/app.html as published.",
+    "source": "Aaron's standing word for this pass (Dec 7, 2026) named the app truth Spark. Living Day v62; at this record's landing (Dec 7, 2026) the delivered build on Aaron's phone is v62.5, and the record names it (v62.6 in flight, not delivered, so not named). The download file and its seal stood on docs/app.html as published at this record's landing; on Dec 18, 2026 the stale download links came off the App page under Aaron's rule that apps being sold are not made available to download on the site, and this record no longer carries a download line.",
     "status": "current build",
     "version": "v62.5"
   },
@@ -26,7 +22,7 @@ window.SOF_RELEASE_STATE = {
   "game": {
     "name": "SPARK! Wake the World",
     "nameVersion": "SPARK! Wake the World v0.31.0",
-    "source": "The download file and its seal stand on docs/app.html as published; no page in this pass contradicted it.",
+    "source": "The game's version is stated as it stood at this record's landing. The stale v0.31.0 lab download stood on docs/app.html at that landing; it came off the page on Dec 18, 2026 under the same rule, and no download of the game stands on the site.",
     "version": "v0.31.0"
   },
   "verifiedOn": "2026-12-07"

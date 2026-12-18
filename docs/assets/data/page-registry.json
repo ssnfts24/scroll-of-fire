@@ -431,7 +431,7 @@
       "id": "spark-living-day-app",
       "path": "app.html",
       "title": "Downloads · the App and the Game · Codex of Reality",
-      "description": "Downloads: Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game. Each file with its current build, its download, and its SHA-256 seal, on one short page.",
+      "description": "Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game: what each one is, what it costs, and where it is properly got, on one short page.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/app.html",
@@ -442,10 +442,12 @@
         "downloads.html",
         "index.html",
         "install.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
         "sparkept.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -457,7 +459,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:925e150a76ba",
+      "content_version": "sha256:303f36af9c01",
       "maintenance_status": "active"
     },
     {
@@ -482,7 +484,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9c896148c73f",
+      "content_version": "sha256:cf9d3dbbc748",
       "maintenance_status": "active"
     },
     {

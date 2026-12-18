@@ -9,7 +9,7 @@
     "issueCounts": {
       "no-global-navigation": 123,
       "not-linked-directly-from-homepage": 69,
-      "reachable-only-through-atlas": 35,
+      "reachable-only-through-atlas": 10,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
@@ -275,13 +275,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -885,13 +884,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -2801,13 +2799,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -2865,13 +2862,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -2929,13 +2925,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -2993,13 +2988,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3057,13 +3051,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3121,13 +3114,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3185,13 +3177,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3249,13 +3240,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -14680,13 +14670,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15100,13 +15089,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 15,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15145,14 +15133,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 5,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15400,13 +15387,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15593,13 +15579,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15685,13 +15670,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15921,13 +15905,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15967,13 +15950,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21176,7 +21158,7 @@
     {
       "id": "spark-living-day-app",
       "title": "Downloads · the App and the Game · Codex of Reality",
-      "description": "Downloads: Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game. Each file with its current build, its download, and its SHA-256 seal, on one short page.",
+      "description": "Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game: what each one is, what it costs, and where it is properly got, on one short page.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -21194,10 +21176,12 @@
         "downloads.html",
         "index.html",
         "install.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
         "sparkept.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/app.html",
@@ -21294,13 +21278,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 11,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21341,13 +21324,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21600,13 +21582,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21713,13 +21694,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -22655,13 +22635,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 4,
         "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -22756,14 +22735,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -22809,13 +22787,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 24,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
