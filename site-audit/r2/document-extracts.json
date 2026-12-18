@@ -678,6 +678,20 @@
       "sha256": "dc95f2366cf1756d9e8b98bb19e9221b64b39fc08e606e77868dcd0ad9d4945f",
       "status": "parser-unavailable"
     },
+    "docs/assets/signary/manifest.txt": {
+      "bytes": 7311,
+      "characters": 7161,
+      "excerpt": "THE HOUSE SIGNARY — plain manifest Drawn 2026-12-13. Every mark drawn by the house, in the house style; no stock artwork. EMOJI spark-face — Spark Face: The see",
+      "format": "txt",
+      "lines": 85,
+      "scripts": {
+        "greek": false,
+        "hebrew": false
+      },
+      "sha256": "194779a79da57372f731c922c3e90578422f69d4e97fde10311cd086d723d4e3",
+      "status": "text-extracted",
+      "words": 1011
+    },
     "docs/assets/vendor/three/LICENSE.txt": {
       "bytes": 1081,
       "characters": 1075,
