@@ -389,12 +389,6 @@ window.SparkKnowledge = {
    "domain": "Research"
   },
   {
-   "path": "list.html",
-   "name": "The Clear List · Codex of Reality",
-   "about": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checke…",
-   "domain": "Products"
-  },
-  {
    "path": "living-day.html",
    "name": "Spark. Living Day · Codex of Reality",
    "about": "Spark.",

@@ -120,7 +120,7 @@ Theory chapters, the claim register and the editorial evidence edition.
 - **How the Sphere Knows — Methods** — Live; How the Sphere and the Pattern Calendar compute what they claim, in plain words — and the evidence labels the whole site uses, explained once.
 - **The Living Horizon** — Live; The full vision of the Codex of Reality, in eleven chapters.
 
-### Artifacts and Creative Works (12 catalog entries)
+### Artifacts and Creative Works (11 catalog entries)
 
 Artifact registry, covenant works, circles and author pages.
 
@@ -135,7 +135,6 @@ Artifact registry, covenant works, circles and author pages.
 - **Hosted Shops** — Live; The shops standing under the Codex of Reality's roof, each published from its seller's own phone by SPATT and read at the gate against the House Rules: name, Shop Spark, and one line each, with no prices and no goods.
 - **House Rules for Hosted Shops** — Live; Short enough to read at a market stall: who may stand under the Codex roof, what may be sold there, the gate that reads each page, Aaron's hand, and the seller's own-ground freedom.
 - **SPATT: Spark, Pay at the Table** — Live; SPATT's own page (Dec 7, 2026): the shop in a seller's pocket, one payment with no rent and no cut of sales, the honest math against the platforms, the connected white papers sealed on the shelf, and the sign-up list a seller raises a hand to: the first thirteen are the testers, then the founding price, then the standard. The app itself is fenced until its release; the page carries no download.
-- **The Clear List** — Live; Every app, download, and good the Codex of Reality offers, on one page: Spark. Living Day and SPARK! Wake the World free, the Pattern Calendar downloads, the printed goods at the table, the handmade work, the clothing at Fourthwall, and the things coming or held, each with its price in plain words and its road.
 
 ### Archive and Downloads (7 catalog entries)
 
@@ -151,9 +150,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **263**.
-- Total master-inventory records: **583**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **115**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **262**.
+- Total master-inventory records: **582**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **114**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -169,7 +168,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 76
-- HTML pages: 263
+- HTML pages: 262
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 11

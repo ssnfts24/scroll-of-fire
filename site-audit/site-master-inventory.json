@@ -3,13 +3,13 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 583,
-    "publicHtmlPages": 263,
-    "catalogEntries": 115,
+    "resources": 582,
+    "publicHtmlPages": 262,
+    "catalogEntries": 114,
     "issueCounts": {
-      "no-global-navigation": 124,
+      "no-global-navigation": 123,
       "not-linked-directly-from-homepage": 69,
-      "reachable-only-through-atlas": 33,
+      "reachable-only-through-atlas": 35,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
@@ -534,7 +534,6 @@
         "lab.html",
         "ledger.html",
         "lineup.html",
-        "list.html",
         "living-day.html",
         "living-horizon.html",
         "living-time-sphere.html",
@@ -748,13 +747,14 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
+        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -794,7 +794,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 237,
+        "inboundPages": 236,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -1567,7 +1567,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 237,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2607,7 +2607,6 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
-        "list.html",
         "living-time-sphere.html",
         "map.html",
         "moons.html",
@@ -2637,7 +2636,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 240,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -14067,7 +14066,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14251,7 +14250,6 @@
         "how-buying-works.html",
         "index.html",
         "ledger.html",
-        "list.html",
         "living-time-sphere.html",
         "moons.html",
         "practices.html",
@@ -14274,7 +14272,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14469,7 +14467,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14825,7 +14823,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 6,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15269,7 +15267,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -15643,7 +15641,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 240,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -15875,13 +15873,14 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 2,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
+        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21047,7 +21046,6 @@
         "hub.html",
         "index.html",
         "ledger.html",
-        "list.html",
         "living-time-sphere.html",
         "moons.html",
         "spatt/about.html",
@@ -21068,7 +21066,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 237,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -21211,7 +21209,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21814,53 +21812,6 @@
         "hopsFromHomeWithoutAtlas": 1,
         "inboundPages": 8,
         "pagesWithNavLinkToIt": 2
-      },
-      "issues": [
-        "no-global-navigation"
-      ]
-    },
-    {
-      "id": "the-clear-list",
-      "title": "The Clear List · Codex of Reality",
-      "description": "The Clear List: every app, download, and good the Codex of Reality offers, on one page, each with its price in plain words and the road to it, checked before it was wired.",
-      "category": "Guide",
-      "area": "artifacts",
-      "relatedProjects": [
-        "shop",
-        "pay-in-person",
-        "spark-living-day-app"
-      ],
-      "sourcePath": "docs/list.html",
-      "publicUrl": "https://codexofreality.org/list.html",
-      "publicationStatus": "live",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [
-        "account.html",
-        "app.html",
-        "common-hearth.html",
-        "companions.html",
-        "downloads.html",
-        "everything.html",
-        "how-buying-works.html",
-        "index.html",
-        "install.html",
-        "living-time-sphere.html",
-        "moons.html",
-        "pay.html",
-        "shop.html",
-        "witness.html"
-      ],
-      "canonicalUrl": "https://codexofreality.org/list.html",
-      "privacyEligibility": "approved-public",
-      "discoverability": {
-        "path": "list.html",
-        "inSitemap": true,
-        "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 4,
-        "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation"
@@ -22958,7 +22909,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

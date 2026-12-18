@@ -112,11 +112,11 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
    * buying guide, not a country of the map — flat by
    * design, its reason stated in scripts/world-lands.json. */
   /* "the-clear-list" joined the flat set Dec 6, 2026
-   * (the Clear List): one page naming everything Aaron
-   * offers with its price and its road, a directory of the
-   * offering like the one-door index, not a country of the
-   * map — flat by design, its reason stated in
-   * scripts/world-lands.json. */
+   * (the Clear List) and left it Dec 18, 2026, when the
+   * page was removed on Aaron's order (the site display
+   * review): its goods stand on their own pages and at
+   * Codex Pay, and the offering's road carries the whole
+   * in its place. */
   /* "spatt-hosted-shops" and "spatt-house-rules" joined the
    * flat set Dec 6, 2026 (SPATT v9, the hosted shops): the
    * gate's directory and the House Rules are a record shelf
@@ -159,7 +159,7 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
    * beside the work it names, not a country of the map —
    * flat by design, their reasons stated in
    * scripts/world-lands.json. */
-  assert.deepEqual(flatIds, ["about-aaron", "apl-cor-law", "circle", "codex-guide", "dino-goods", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "lineup", "living-day", "mesh", "methods", "miteshelf", "number-witness", "pattern-breaker", "pay-in-person", "payback", "pips-world", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "sparkfellow", "sparksaver", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "sphere-example", "sphere-phone-prototype", "starspark", "story-witness", "the-clear-list", "trade-line", "wake-the-world", "white-papers"]);
+  assert.deepEqual(flatIds, ["about-aaron", "apl-cor-law", "circle", "codex-guide", "dino-goods", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "lineup", "living-day", "mesh", "methods", "miteshelf", "number-witness", "pattern-breaker", "pay-in-person", "payback", "pips-world", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "sparkfellow", "sparksaver", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "sphere-example", "sphere-phone-prototype", "starspark", "story-witness", "trade-line", "wake-the-world", "white-papers"]);
   for (const f of LandsData.flat) assert.ok(f.reason && f.reason.length > 10, `${f.id}: flat by design, with its reason stated`);
   const landPages = LandsData.lands.flatMap(l => l.pages.map(p => p.id));
   for (const id of [...flatIds, "living-time-sphere", "covenant-caravan"]) {
