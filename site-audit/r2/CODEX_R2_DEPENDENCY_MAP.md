@@ -86,6 +86,7 @@
 | `scripts/apply-theory-work.mjs` | `docs/theory.html` |
 | `scripts/audit-site.mjs` | — |
 | `scripts/build-bright-stars.py` | — |
+| `scripts/build-house-signary.mjs` | — |
 | `scripts/build-kyoto-blossom.py` | `docs/assets/data/sphere-test-kyoto-blossom.json` |
 | `scripts/build-link-graph.mjs` | `docs/assets/data/link-graph.json`, `site-audit/site-master-inventory.json` |
 | `scripts/build-one-word-data.py` | `docs/assets/data/one-word-words.json`, `docs/scripture/data/lemma-index.json`, `docs/scripture/lemma.html`, `docs/scripture/data/manifest.json` |
@@ -127,33 +128,33 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 211 |
-| `docs/assets/css/spark-companion.css` | 209 |
-| `docs/assets/css/living-ui.css` | 174 |
-| `docs/assets/css/animations.css` | 106 |
+| `docs/assets/css/site-mobile.css` | 218 |
+| `docs/assets/css/spark-companion.css` | 214 |
+| `docs/assets/css/living-ui.css` | 179 |
+| `docs/assets/css/animations.css` | 113 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/spark-agent-seat.css` | 97 |
-| `docs/assets/css/codex.css` | 84 |
-| `docs/assets/css/navigation.css` | 68 |
-| `docs/assets/css/social-bridge.css` | 67 |
-| `docs/assets/css/living-moon-theme.css` | 53 |
+| `docs/assets/css/spark-agent-seat.css` | 100 |
+| `docs/assets/css/codex.css` | 91 |
+| `docs/assets/css/social-bridge.css` | 77 |
+| `docs/assets/css/navigation.css` | 75 |
+| `docs/assets/css/living-moon-theme.css` | 60 |
 | `docs/assets/css/story-layer.css` | 23 |
 | `docs/theory/equations/assets/css/codex.css` | 19 |
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 213 |
-| `docs/assets/js/spark-presence.js` | 207 |
-| `docs/assets/js/site.js` | 186 |
-| `docs/assets/js/living-ui.js` | 174 |
-| `docs/assets/js/living-nav.js` | 173 |
-| `docs/assets/js/motion.js` | 105 |
-| `docs/assets/js/spark-relations.js` | 102 |
+| `docs/assets/js/spark-companion.js` | 218 |
+| `docs/assets/js/spark-presence.js` | 212 |
+| `docs/assets/js/site.js` | 194 |
+| `docs/assets/js/living-ui.js` | 179 |
+| `docs/assets/js/living-nav.js` | 179 |
+| `docs/assets/js/motion.js` | 110 |
+| `docs/assets/js/spark-relations.js` | 107 |
+| `docs/assets/js/spark-agent-seat.js` | 102 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/spark-agent-seat.js` | 97 |
-| `docs/assets/js/spark-3d.js` | 73 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 70 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 70 |
+| `docs/assets/js/spark-3d.js` | 79 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 76 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 76 |
 
 ## Protected systems (do not modify)
 

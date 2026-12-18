@@ -2,7 +2,7 @@
 
 "Unlinked does not mean private." Everything under `docs/` is deployed (Netlify `publish = "docs"`, no build command).
 
-## Deployed files that need an explicit decision (87)
+## Deployed files that need an explicit decision (105)
 
 | Path | Eligibility | What it is |
 | --- | --- | --- |
@@ -48,6 +48,7 @@
 | `docs/assets/img/shared/placeholders/README.md` | restricted-review | Image pipeline note stored under the publish tree |
 | `docs/assets/img/shared/social/README.md` | restricted-review | Image pipeline note stored under the publish tree |
 | `docs/assets/js/vendor/discord-embedded-app-sdk.LICENSE.md` | restricted-review | Asset folder README stored under the publish tree |
+| `docs/assets/signary/README.md` | restricted-review | Asset folder README stored under the publish tree |
 | `docs/development/GENESIS-PROFILE-FORMAT.md` | restricted-review | Engineering report or specification under the publish tree |
 | `docs/development/LIVING-INTERFACE-ARCHITECTURE-V4-PLAN.md` | restricted-review | Engineering report or specification under the publish tree |
 | `docs/development/LIVING-SPHERE-EVOLUTION-PHASE-A-ARCHITECTURE.md` | restricted-review | Engineering report or specification under the publish tree |
@@ -66,13 +67,30 @@
 | `docs/hadley/hadley-poster.png` | public-unreviewed | Site page or support file |
 | `docs/manifest.webmanifest` | public-unreviewed | Site page or support file |
 | `docs/observatory-audit-pr1.md` | restricted-review | Markdown document stored under the publish tree |
+| `docs/papers/01-spatt.html` | public-unreviewed | Site page or support file |
+| `docs/papers/01-spatt.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/papers/01-spatt.pdf` | public-unreviewed | Site page or support file |
+| `docs/papers/02-the-spark.html` | public-unreviewed | Site page or support file |
+| `docs/papers/02-the-spark.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/papers/02-the-spark.pdf` | public-unreviewed | Site page or support file |
+| `docs/papers/03-living-day.html` | public-unreviewed | Site page or support file |
+| `docs/papers/03-living-day.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/papers/03-living-day.pdf` | public-unreviewed | Site page or support file |
+| `docs/papers/04-wake-the-world.html` | public-unreviewed | Site page or support file |
+| `docs/papers/04-wake-the-world.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/papers/04-wake-the-world.pdf` | public-unreviewed | Site page or support file |
+| `docs/papers/05-living-sphere-and-pattern-calendar.html` | public-unreviewed | Site page or support file |
+| `docs/papers/05-living-sphere-and-pattern-calendar.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/papers/05-living-sphere-and-pattern-calendar.pdf` | public-unreviewed | Site page or support file |
+| `docs/papers/06-the-common-hearth.html` | public-unreviewed | Site page or support file |
+| `docs/papers/06-the-common-hearth.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/papers/06-the-common-hearth.pdf` | public-unreviewed | Site page or support file |
+| `docs/papers/07-codex-pay.html` | public-unreviewed | Site page or support file |
+| `docs/papers/07-codex-pay.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/papers/07-codex-pay.pdf` | public-unreviewed | Site page or support file |
+| `docs/papers/08-the-spark-at-work.html` | public-unreviewed | Site page or support file |
+| `docs/papers/08-the-spark-at-work.md` | restricted-review | Markdown document stored under the publish tree |
+| `docs/papers/08-the-spark-at-work.pdf` | public-unreviewed | Site page or support file |
 | `docs/pattern-calendar-v1.md` | restricted-review | Markdown document stored under the publish tree |
 | `docs/reports/codex-advanced-rebuild-audit-2026-07-31.md` | restricted-review | Engineering report or specification under the publish tree |
 | `docs/reports/current-build-defect-inventory.md` | restricted-review | Engineering report or specification under the publish tree |
@@ -105,8 +123,10 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/about-aaron.html` | codexofrealityshop@gmail.com | — |
 | `docs/assets/js/astronomy/sky-engine.js` | — | 4 |
 | `docs/assets/js/spark-shared-mind.js` | — | 1 |
-| `docs/assets/search/pages.json` | codexofrealityshop@gmail.com, codexofrealitysupport@gmail.com | 1 |
+| `docs/assets/search/pages.json` | codexofrealitysupport@gmail.com, codexofrealityshop@gmail.com, codexofrealitytesters@gmail.com | 1 |
+| `docs/delete-account.html` | codexofrealitysupport@gmail.com | — |
 | `docs/everything.html` | codexofrealityshop@gmail.com | — |
+| `docs/farm.html` | you@example.com | — |
 | `docs/how-buying-works.html` | codexofrealityshop@gmail.com | — |
 | `docs/index.html` | codexofrealityshop@gmail.com | — |
 | `docs/invoke.html` | friend@node.org, team@example.com | — |
@@ -114,7 +134,8 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/pay.html` | codexofrealityshop@gmail.com | — |
 | `docs/privacy-policy.html` | codexofrealityshop@gmail.com | — |
 | `docs/shop.html` | codexofrealityshop@gmail.com, their@email.example, you@email.example | — |
-| `docs/sparkept.html` | codexofrealitysupport@gmail.com | — |
+| `docs/sparkept-privacy.html` | codexofrealitysupport@gmail.com | — |
+| `docs/sparkept.html` | codexofrealitytesters@gmail.com | — |
 | `docs/spatt/publish.html` | Codexofrealityshop@gmail.com | — |
 
 ## Not deployed but present in the public repository

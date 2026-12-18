@@ -3422,7 +3422,48 @@
   "papers.html": {
    "title": "The White Papers · Codex of Reality",
    "area": "archive",
-   "out": [],
+   "out": [
+    {
+     "path": "papers/03-living-day.html",
+     "title": "Spark. Living Day · The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "papers/01-spatt.html",
+     "title": "SPATT: Spark, Pay at the Table · The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "papers/04-wake-the-world.html",
+     "title": "SPARK! Wake the World · The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "papers/02-the-spark.html",
+     "title": "The Spark: One Companion, Every Surface · The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "papers/05-living-sphere-and-pattern-calendar.html",
+     "title": "The Living Sphere and the Pattern Calendar · The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "papers/06-the-common-hearth.html",
+     "title": "The Common Hearth · The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "papers/07-codex-pay.html",
+     "title": "Codex Pay · The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "papers/08-the-spark-at-work.html",
+     "title": "The Spark at Work: The Full Reach of a Keeper&#x27;s Spark · The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
    "in": [
     {
      "path": "apl-cor-law.html",
@@ -3493,6 +3534,118 @@
      "path": "lineup.html",
      "title": "The Lineup · Codex of Reality",
      "area": "systems"
+    }
+   ],
+   "outTotal": 8,
+   "inTotal": 1
+  },
+  "papers/01-spatt.html": {
+   "title": "SPATT: Spark, Pay at the Table · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
+  "papers/02-the-spark.html": {
+   "title": "The Spark: One Companion, Every Surface · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
+  "papers/03-living-day.html": {
+   "title": "Spark. Living Day · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
+  "papers/04-wake-the-world.html": {
+   "title": "SPARK! Wake the World · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
+  "papers/05-living-sphere-and-pattern-calendar.html": {
+   "title": "The Living Sphere and the Pattern Calendar · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
+  "papers/06-the-common-hearth.html": {
+   "title": "The Common Hearth · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
+  "papers/07-codex-pay.html": {
+   "title": "Codex Pay · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
+  "papers/08-the-spark-at-work.html": {
+   "title": "The Spark at Work: The Full Reach of a Keeper&#x27;s Spark · The White Papers · Codex of Reality",
+   "area": "archive",
+   "out": [],
+   "in": [
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
     }
    ],
    "outTotal": 0,
