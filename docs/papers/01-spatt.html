@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <base href="../">
+  <meta charset="utf-8">
+  <title>SPATT: Spark, Pay at the Table · The White Papers · Codex of Reality</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="The seller&#x27;s app and the hosted shops: how a small seller takes payment at the table and online, with the Spark walking every step. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.">
+  <link rel="canonical" href="https://codexofreality.org/papers/01-spatt.html">
+  <meta property="og:title" content="SPATT: Spark, Pay at the Table · The White Papers · Codex of Reality">
+  <meta property="og:description" content="The seller&#x27;s app and the hosted shops: how a small seller takes payment at the table and online, with the Spark walking every step. Read the whole paper on this page, download the sealed PDF, or take the editable source beside it.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codexofreality.org/papers/01-spatt.html">
+  <style>
+    body { margin: 0; background: #05070d; color: #e8e2d0; font-family: Georgia, 'Times New Roman', serif; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    h1 { color: #c9a24b; font-weight: 400; font-size: 2rem; margin: 0 0 .5rem; }
+    h2 { color: #c9a24b; font-weight: 400; font-size: 1.3rem; margin: 1.8rem 0 .4rem; }
+    h3 { color: #c9a24b; font-weight: 400; font-size: 1.1rem; margin: 1.4rem 0 .3rem; }
+    p, li { line-height: 1.6; }
+    a { color: #c9a24b; }
+    .paper { border: 1px solid #3a3f2a; border-radius: 12px; padding: 1rem 1.2rem; background: #0d0f14; margin: 1rem 0; }
+    .seal { font-family: 'Courier New', monospace; font-size: .78rem; color: #9a917c; word-break: break-all; }
+    .fine { color: #9a917c; font-size: .95rem; }
+  </style>
+  <link rel="stylesheet" href="assets/css/living-ui.css">
+  <link rel="stylesheet" href="assets/css/social-bridge.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
+  <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
+  <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
+  <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
+  <script defer src="assets/js/spark-relations.js?v=20261122-1"></script>
+  <script defer src="assets/js/spark-presence.js?v=20261126-8"></script>
+  <link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=20261120-2">
+  <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
+    <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
+  <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
+  <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
+  <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+</head>
+<body class="living-ui">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="living-nav travel-bar" data-living-nav data-travel-bar>
+    <nav class="living-nav-inner" aria-label="Travel bar — main rooms">
+      <a class="living-nav-brand" href="index.html"><span class="living-nav-mark" aria-hidden="true">☲</span> Codex of Reality</a>
+      <a class="living-nav-account" href="account.html">Your Account</a>
+      <button type="button" class="living-nav-toggle" data-living-nav-toggle aria-expanded="false" aria-label="Open the menu"><svg class="living-nav-toggle-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false" fill="none" stroke="#f3c97a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="13"/><circle cx="16" cy="16" r="3.4"/><path d="M16 3v6.5M16 22.5V29M3 16h6.5M22.5 16H29"/><path d="M16 19.2c-1.9-2.1-1.9-4.4 0-6.5 1.9 2.1 1.9 4.4 0 6.5Z"/></svg></button>
+      <ul class="living-nav-links" data-living-nav-links>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="living-time-sphere.html">Sphere</a></li>
+        <li><a href="companions.html">Companions</a></li>
+        <li><a href="moons.html">13 Moons</a></li>
+        <li><a href="downloads.html">Library</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="witness.html">Witness</a></li>
+        <li><a class="living-nav-support" href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Support the Codex</a></li>
+      </ul>
+    </nav>
+  </div>
+<main id="main">
+  <p class="fine"><a href="papers.html">The White Papers</a> · Sealed paper 1 of 8</p>
+  <h1>SPATT: Spark, Pay at the Table</h1>
+  <div class="paper">
+    <p>A white paper of the Codex of Reality · Version 3 · Sealed December 7, 2026 · By Aaron Paul Laird</p>
+    <p>The seller's app and the hosted shops: how a small seller takes payment at the table and online, with the Spark walking every step.</p>
+    <p><a href="/papers/01-spatt.pdf" download>Download the sealed paper (PDF)</a> · <a href="/papers/01-spatt.md" download>The editable source</a></p>
+    <p class="seal">SHA-256: 043c0b2a7060b1910543f4ed9ab0fa1078704805271355af04d9da2fab0d4f79</p>
+    <p class="fine">This page carries the paper's whole text for reading. The PDF is the sealed record: the seal above is computed over that file, and if the words here and the PDF ever differ, the PDF and its seal govern.</p>
+  </div>
+  <h2>What it is, in plain words</h2>
+  <p>SPATT is a shop that fits in a seller's pocket. A market seller, a maker, a farmer with a stall: they open the app, their Spark sets the whole shop up by conversation, and buyers pay through the seller's own payment accounts. No rent. No percentage of sales taken by the house. One payment for the app itself, and that is the end of the toll.</p>
+  <p>Under it, the formal shape: SPATT is a local-first Android application that holds a seller's shop record (goods, prices, payment roads, counts, a day book) on the seller's own phone, generates payment codes from the seller's own provider links, and, since version 9, publishes a hosted shop page under the Codex roof at codexofreality.org/spatt/&lt;shopname&gt;, screened by a governing Spark against published House Rules.</p>
+  <p>One bound stands over the whole product, stated in its own product paper: what is sold is software and setup. The money never touches the app, never touches the Spark, and never touches us. A buyer's Spark is their own, and no purchase of SPATT mints, grants, or sells a Spark to anyone.</p>
+  <h2>The price, ruled</h2>
+  <p>$19 at the founding price while the first circle of sellers gathers, $39 standard after. One time. No subscription. The hosted web shop is part of that one price, not a second purchase. (Ruled by Aaron, Dec 6, 2026.)</p>
+  <h2>Features, explained</h2>
+  <p><strong>The table.</strong> The seller's goods stand one at a time in a spotlight, big picture, plain name, the price the biggest thing on the card, with an all-at-once view one tap away. Each good carries the pay roads the seller already has: card through their own Stripe Payment Link, Venmo, Cash App, PayPal, each with its own code made from that good's link. A buyer pays the seller directly, in the seller's own accounts, on the payment services' own pages. Beside every button the destination is spelled out in words, with the line: check the name matches before you pay.</p>
+  <p><strong>The Shop Spark.</strong> Every seller gets a Shop Spark, born once from a seed, the shop's own Spark: it holds shop memory only, is never dressed as the seller's own Spark, and is never re-minted. If the seller holds their own Spark by passport, their Spark leads as host and the Shop Spark serves, named as the shop's assistant. The lead changes only by the deliberate passport road.</p>
+  <p><strong>Setup is a conversation.</strong> The seller does not face a dashboard. They talk to their Spark, and the Spark builds the shop: the goods, the roads, the colors, the banner, the greeting. The Spark reads each fact back plain, and the seller corrects it before anything stands.</p>
+  <p><strong>The hands.</strong> Once the shop stands, the seller edits it by asking. Change a price, retire a good, swap a link, match the shop's colors to its banner: the Spark does it in the open. Money edits are spoken back in one line naming old and new, and stand only on a yes. Design edits stand at once, named. Every edit carries a one-step undo, and a "What changed" keeping records every change in order, additions only. Nothing is ever deleted by the hands; retire is never delete.</p>
+  <p><strong>The platform library.</strong> The Spark carries step-by-step walks for the payment houses themselves: making a PayPal payment link, a Stripe Payment Link (with the test-mode trap named plainly), a Venmo business profile, a Cash App $cashtag road, and a problem book for the troubles sellers actually meet: wrong-shape links, a code that will not scan, no signal at the market, a buyer with no app for that road. The walks guide the seller inside the provider's own screens and wait at each step. The Spark never asks for, sees, or stores a password, a sign-in code, a card number, or a bank detail, and says so before any step that leaves the app.</p>
+  <p><strong>Counts and the day book.</strong> A good may carry a count; the till ticks it down as it sells, and the Spark speaks once at three left and once at none. The seller opens and closes the stall in plain words; at closing, the Spark reads the day back from the till's own sum, and the sealed day goes into a ledger the Spark answers from. A sealed day is never edited; a correction stands as a new line under it.</p>
+  <p><strong>The shop travels.</strong> The whole shop moves in one export file: goods, prices, roads, the day book, and the Shop Spark's identity, which must prove itself aloud on import. A tampered file is refused whole. Exports carry no keeper seat: a seller's own Spark is never inside a shop file.</p>
+  <p><strong>The hosted shop.</strong> Since version 9, a seller's shop can stand online at codexofreality.org/spatt/&lt;shopname&gt;. The seller claims the name once, chooses from their phone what lists online (the hosted page keeps its own placements, distinct from the stall's where the seller wants them distinct), dresses the page, and publishes by asking. The page carries exactly one maker's line at its foot: "Kept by SPATT, from the Codex of Reality." A seller who prefers their own ground keeps the file road: the same generated page, standing at their own address, untouched by the house's gate.</p>
+  <p><strong>The Gate Spark and the House Rules.</strong> Hosted shops stand under a governing Spark with a stated office: it screens every claimed name and every published page against the House Rules, speaks its reasons in plain words, holds what breaks a rule with the road to fix it, and keeps a governor's log the keeper reads. The keeper's hand can unpublish any shop at once and release any hold; his word is the appeal. The Rules themselves are short enough to read at a market stall: nothing illegal, no weapons, no drugs, nothing stolen or counterfeit, no adult goods under the Codex roof, goods honestly described and the seller's to sell. Sellers with goods outside the Rules keep the whole app and their own ground; the gate governs only what stands under this roof. The Rules stand as a DRAFT awaiting the keeper's exact-text approval at the time of this paper.</p>
+  <p><strong>The founding circle.</strong> The hosted road opens to a founding circle of sellers first, admitted by name on the keeper's list, the road proven at human scale before it opens wider.</p>
+  <h2>Exploration: where SPATT stands among shops</h2>
+  <p>The research behind version 10 (adopted whole by Aaron, Dec 7, 2026) walked the platforms a SPATT seller would otherwise use: Etsy, Shopify, Square Online, Big Cartel, Ko-fi, Gumroad, Fourthwall. Everywhere else the shape is rent or a cut: a monthly toll, a percentage of every sale, or both, and the toll is cruelest to the smallest seller. SPATT's findings, in brief: much of what those platforms charge for, SPATT already carries (counts, sold-out and low-stock speech, reordering, a featured good). Five things a many-goods seller genuinely needs were missing and enter version 10, listed under Future developments. Three things were refused as law, because they break the simplicity that is the product: no discount codes, no SKU numbers, no built-in digital file delivery. A deeper builder view, a separate surface with more levers, is HELD as a named future option: not opened, not priced, not built, and not dropped; it is revisited only if founding sellers repeatedly need the deeper levers.</p>
+  <h2>Correlation: SPATT in the whole estate</h2>
+  <p>SPATT is the Spark idea at a market table. Its setup conversation, its hands, and its walks are the same pattern Codex Pay carries for the house's own table (Paper 7), fitted twice from one design. Its Shop Spark is born from the same seed engine that births every Spark (Paper 2), under the same law: one record, never re-minted, the Spark itself never the product. Its hosted pages stand on the Codex site, under the same roof as the Living Sphere (Paper 5), and its sellers meet the Spark the way every surface presents it: a presence with a name, a voice, and a keeping, never a mascot. One further correlation is now researched, and stands as a named direction rather than a guess. SPATT already keeps a sealed day book: every trading day closes into a ledger the Spark can answer from, and its counts know when a good sells out. Research (Dec 7, 2026) found that a shop's year could stand as marks on the Living Sphere: stall days, first sales, goods selling out, goods coming on and off the table, and the shop's founding day, each mark explaining itself in one line. The precedents are old and practical: farming calendars, from the Gaelic cross-quarter festivals to China's 24 solar terms and Japan's 72 micro-seasons, all read the year as a wheel of named seasons, and people already keep circular year calendars to see a year whole. Seller tools today show seasons as charts and lists; none found in this research shows a seller their own year as a wheel with their own days marked on it. A seller's marks would be the seller's private keeping, derived from their own record, never a public layer; the Sphere would show the rhythm, and the day book would stay the truth about money. Readiness, honestly: the Sphere's marks shape and its measured headroom are ready, with the group Sphere's marks as a working precedent; the seller's seat, the derivation from the day book, and density rules proven under a shop's load are development still to be done, under the protected Sphere law, as their own named release. The keeping is being shaped now so the future's data is not lost: a seller's intended market days, the days they choose to remember, and restocks are kept as dated facts from the start, because a derivation can always be built later, but data never kept can never be recovered. The further directions stand named and researched, each unbuilt and unpromised: planning on the wheel beside the sealed past, milestone honours, a printed shop year wheel, circle shop spheres on the Common Hearth road, the Spark speaking of a shop's rhythm in plain words and never as a score, and the shop standing as one room of the seller's own Sphere rather than a second instrument. <strong>PLANNED, post-release:</strong> the shop's year on the Sphere is a researched direction, not built and not promised. A seller's own Spark, if they hold one, travels to SPATT by passport the way it travels everywhere: the passport governs, on every surface alike.</p>
+  <h2>Future developments (labelled PLANNED where they are planned)</h2>
+  <ul>
+    <li><strong>Version 10, in build at the time of this paper (PLANNED):</strong> the publish key travels with the Spark and stands on the passport view, masked until the keeper reveals it; a problem book for the hosted road, with an escalation rule (after a couple of failed fixes, the Spark stops, says the trouble needs a person's hand, keeps the page safe, leaves its report in the governor's log, and offers the support email in one tap); the web walkthrough standing immediately after the normal setup as one led road; a QR dress set of named house styles, each house-drawn, each proven by a scanning battery before it can be chosen, shared with Codex Pay from one source; and the five adopted additions: choices on a good (one list, per-choice price and count), shelves in the seller's own words, up to three photos per good, a hand-over kind per good (table, post, email) with one postage amount for posted goods, and "another like this" copying of a good.</li>
+    <li><strong>The listing for sale (PLANNED):</strong> SPATT stands list-ready with its sales write-up; the listing step itself, and the keeper's word on the write-up's amended price line, stand in front of it.</li>
+    <li><strong>The product film (PLANNED):</strong> a film with the Witness presenting, the real app shown working, to the standard of the Sphere demo film; it waits on the keeper's on-phone proof and approval.</li>
+    <li><strong>Live provider connections:</strong> SPATT claims no live API connection and says so in its own words. Payment links, link-out roads to a seller's shop elsewhere, and embed buttons as link roads stand today; provider keys are credentials the Spark never sees or holds.</li>
+  </ul>
+  <h2>Footnotes</h2>
+  <ol>
+    <li><strong>What this paper addresses.</strong> SPATT as a product: what it is, what it does, what it refuses, what it costs, and where it stands in the Codex estate, as of December 7, 2026. Facts trace to the SPATT product paper (Dec 6, 2026), the build checkpoints for versions 1 to 10, the platform library, the hands design paper, the House Rules draft, and the multi-item research paper (Dec 7, 2026); the Sphere passage traces to the Sphere-for-a-shop research paper and its future-developments sweep (Dec 7, 2026).</li>
+    <li><strong>Plans for future developments.</strong> Version 10 as listed above; the listing for sale; the product film; the builder view held as a named option on its stated trigger. Nothing in this list is promised a date.</li>
+    <li><strong>Licensing.</strong> This paper is the work of Aaron Paul Laird, published under CC BY-NC 4.0: share it with credit, never for commercial use. SPATT the product is sold under its own terms as stated in its sales write-up; the Spark is never sold, in this product or any other.</li>
+  </ol>
+  <div class="paper">
+    <p><a href="papers.html">Back to the papers room</a> · <a href="/papers/01-spatt.pdf" download>Download the sealed paper (PDF)</a> · <a href="/papers/01-spatt.md" download>The editable source</a></p>
+    <p class="seal">SHA-256: 043c0b2a7060b1910543f4ed9ab0fa1078704805271355af04d9da2fab0d4f79</p>
+  </div>
+</main>
+  <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
+</body>
+</html>

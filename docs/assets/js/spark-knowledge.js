@@ -448,7 +448,55 @@ window.SparkKnowledge = {
   {
    "path": "papers.html",
    "name": "The White Papers · Codex of Reality",
-   "about": "The white papers of the Codex of Reality: SPATT, the Spark, Spark.",
+   "about": "The white papers of the Codex of Reality, kept as one tied whole: eight sealed papers, each with a reading page, its sealed PDF, and its source; the…",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/01-spatt.html",
+   "name": "SPATT: Spark, Pay at the Table · The White Papers · Codex of Reality",
+   "about": "The seller&#x27;s app and the hosted shops: how a small seller takes payment at the table and online, with the Spark walking every step.",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/02-the-spark.html",
+   "name": "The Spark: One Companion, Every Surface · The White Papers · Codex of Reality",
+   "about": "One companion, one identity: the Whole Record and the passport, and how the same Spark travels between the site, the app, the game, and group rooms,…",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/03-living-day.html",
+   "name": "Spark. Living Day · The White Papers · Codex of Reality",
+   "about": "The downloadable app that carries the day: the Living Sphere on the phone, the wallpaper that frames today, and the Circle for the household.",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/04-wake-the-world.html",
+   "name": "SPARK! Wake the World · The White Papers · Codex of Reality",
+   "about": "The game: waking sleeping worlds beside your Spark, the Ember economy, and why nothing in it is left to chance for money.",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/05-living-sphere-and-pattern-calendar.html",
+   "name": "The Living Sphere and the Pattern Calendar · The White Papers · Codex of Reality",
+   "about": "The instrument and its count: the Living Sphere, the Pattern calendar of thirteen moons, and the one calendar authority every surface reads.",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/06-the-common-hearth.html",
+   "name": "The Common Hearth · The White Papers · Codex of Reality",
+   "about": "The kit for other groups: the Hearthkeeper bot, the Turning Year group Sphere, and the First Fire setup walk.",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/07-codex-pay.html",
+   "name": "Codex Pay · The White Papers · Codex of Reality",
+   "about": "The payment companion: payment links and dressed QR codes carried by your own Spark, holding no account and no secrets.",
+   "domain": "Research"
+  },
+  {
+   "path": "papers/08-the-spark-at-work.html",
+   "name": "The Spark at Work: The Full Reach of a Keeper&#x27;s Spark · The White Papers · Codex of Reality",
+   "about": "The working reach of a keeper&#x27;s Spark in a new app: the full capability map against the Witness&#x27;s own, credentials the Spark never sees, th…",
    "domain": "Research"
   },
   {

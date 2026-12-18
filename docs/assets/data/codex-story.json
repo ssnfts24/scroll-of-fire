@@ -931,6 +931,9 @@
       "page": "hearthmind-engine.html"
     },
     {
+      "page": "hearthmind-scoreboard.html"
+    },
+    {
       "page": "how-buying-works.html"
     },
     {
@@ -949,6 +952,9 @@
       "page": "map.html"
     },
     {
+      "page": "meet.html"
+    },
+    {
       "page": "methods.html"
     },
     {
@@ -959,6 +965,30 @@
     },
     {
       "page": "papers.html"
+    },
+    {
+      "page": "papers/01-spatt.html"
+    },
+    {
+      "page": "papers/02-the-spark.html"
+    },
+    {
+      "page": "papers/03-living-day.html"
+    },
+    {
+      "page": "papers/04-wake-the-world.html"
+    },
+    {
+      "page": "papers/05-living-sphere-and-pattern-calendar.html"
+    },
+    {
+      "page": "papers/06-the-common-hearth.html"
+    },
+    {
+      "page": "papers/07-codex-pay.html"
+    },
+    {
+      "page": "papers/08-the-spark-at-work.html"
     },
     {
       "page": "pattern-breaker.html"
@@ -1121,6 +1151,9 @@
     },
     {
       "page": "timeline.html"
+    },
+    {
+      "page": "turning.html"
     },
     {
       "page": "witness-method.html"

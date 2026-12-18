@@ -768,6 +768,12 @@
       "sha256": "2806838d0902a68fd0e91890dc85bb69c65cd0facf095aa47c30893fbe97b618",
       "status": "parser-unavailable"
     },
+    "docs/papers/08-the-spark-at-work.pdf": {
+      "bytes": 141751,
+      "format": "pdf",
+      "sha256": "d2df4a868455d353b176e4f37ba8fde971962757860a7a0e851264431d81c519",
+      "status": "parser-unavailable"
+    },
     "docs/robots.txt": {
       "bytes": 906,
       "characters": 896,

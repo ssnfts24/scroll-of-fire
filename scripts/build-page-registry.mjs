@@ -74,6 +74,10 @@ const DOMAIN_RULES = [
   [p => p.startsWith("scroll/"), "Knowledge"],
   [p => p === "glossary.html" || p === "glyphs.html" || p === "genesis-5-timeline.html" || p === "one-word.html", "Knowledge"],
   [p => p === "theory.html" || p.startsWith("theory/"), "Research"],
+  // The papers room's reading pages (Dec 17, 2026): each sealed
+  // paper's full text as a page of the site, standing beside its
+  // PDF in docs/papers/ — the room's own domain, Research.
+  [p => p.startsWith("papers/"), "Research"],
   [p => [
     "13-moon-whitepaper.html", "codex-white-paper.html", "papers.html",
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
