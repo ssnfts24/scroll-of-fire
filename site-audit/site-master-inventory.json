@@ -3,16 +3,16 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 568,
-    "publicHtmlPages": 248,
-    "catalogEntries": 100,
+    "resources": 583,
+    "publicHtmlPages": 263,
+    "catalogEntries": 115,
     "issueCounts": {
-      "no-global-navigation": 109,
-      "not-linked-directly-from-homepage": 54,
+      "no-global-navigation": 124,
+      "not-linked-directly-from-homepage": 69,
+      "reachable-only-through-atlas": 33,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
-      "reachable-only-through-atlas": 18,
       "not-in-sitemap": 2,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
@@ -239,6 +239,53 @@
       ]
     },
     {
+      "id": "apl-cor-law",
+      "title": "APL C.O.R Law · Codex of Reality",
+      "description": "APL C.O.R Law, the Codex of Reality's court-case companion, rebuilt on the keeper's old build and kept inside strict fences: not a lawyer, no legal advice, no outcome calls. Phases 0, 0.5, and 1 stand complete; Phase 2 is not commissioned.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "trade-line",
+        "payback",
+        "white-papers"
+      ],
+      "sourcePath": "docs/apl-cor-law.html",
+      "publicUrl": "https://codexofreality.org/apl-cor-law.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "payback.html",
+        "shop.html",
+        "trade-line.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/apl-cor-law.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "apl-cor-law.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 4,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "card-album",
       "title": "The Card Album · Codex of Reality",
       "description": "The Codex card album: cards found around the site through real acts, witnessing a day, hearing a word, meeting a Spark, kept on this device, each with its collection face and its game face.",
@@ -455,6 +502,7 @@
         "account.html",
         "aiyanas-world.html",
         "alignment-ledger.html",
+        "apl-cor-law.html",
         "app.html",
         "card-album.html",
         "circle.html",
@@ -464,6 +512,7 @@
         "common-hearth.html",
         "companions.html",
         "covenant-caravan.html",
+        "dino-goods.html",
         "downloads.html",
         "episodes.html",
         "equinox-passage.html",
@@ -484,18 +533,25 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "lineup.html",
         "list.html",
+        "living-day.html",
         "living-horizon.html",
         "living-time-sphere.html",
         "map.html",
         "meet.html",
+        "mesh.html",
         "methods.html",
         "micro.html",
+        "miteshelf.html",
         "moons.html",
+        "number-witness.html",
         "one-word.html",
         "papers.html",
         "pattern-breaker.html",
         "pay.html",
+        "payback.html",
+        "pips-world.html",
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
@@ -512,12 +568,16 @@
         "shop.html",
         "spark-echo.html",
         "sparkept.html",
+        "sparkfellow.html",
+        "sparksaver.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
         "sphere-example.html",
         "sphere-phone-prototype.html",
+        "starspark.html",
         "start.html",
+        "story-witness.html",
         "systems/archive.html",
         "systems/frequencies.html",
         "systems/mind-renewal.html",
@@ -539,7 +599,9 @@
         "theory/thirteen-moons.html",
         "theory/unified-field.html",
         "timeline.html",
+        "trade-line.html",
         "turning.html",
+        "wake-the-world.html",
         "witness-method.html",
         "witness.html",
         "your-circle.html"
@@ -732,7 +794,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 222,
+        "inboundPages": 237,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -784,6 +846,53 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "dino-goods",
+      "title": "Dino Goods and the Marketplace · Codex of Reality",
+      "description": "Dino Goods and the Marketplace: the nine Dino Guru parents and their baby goods, $100 one time, presence only, never power. Goods, not Sparks. Nothing is sold yet; the opening word is the keeper's.",
+      "category": "Goods",
+      "area": "systems",
+      "relatedProjects": [
+        "wake-the-world",
+        "sparkfellow",
+        "shop"
+      ],
+      "sourcePath": "docs/dino-goods.html",
+      "publicUrl": "https://codexofreality.org/dino-goods.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "wake-the-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/dino-goods.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "dino-goods.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 3,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -1458,7 +1567,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 223,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2528,7 +2637,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 225,
+        "inboundPages": 240,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -13958,7 +14067,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 224,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14574,7 +14683,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14942,6 +15051,114 @@
       ]
     },
     {
+      "id": "lineup",
+      "title": "The Lineup · Codex of Reality",
+      "description": "Every subject of the Codex of Reality in one line: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, SparkSaver, StarSpark, Number Witness, Story Witness, Pip's World, Scripture Restored, Dino Goods, the Trade Line, APL C.O.R Law, and the Mesh. Each with its own page and its honest standing.",
+      "category": "Apps",
+      "area": "systems",
+      "relatedProjects": [
+        "sparkfellow",
+        "sparkept",
+        "white-papers"
+      ],
+      "sourcePath": "docs/lineup.html",
+      "publicUrl": "https://codexofreality.org/lineup.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "apl-cor-law.html",
+        "companions.html",
+        "dino-goods.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "index.html",
+        "living-day.html",
+        "living-time-sphere.html",
+        "mesh.html",
+        "miteshelf.html",
+        "moons.html",
+        "number-witness.html",
+        "papers.html",
+        "payback.html",
+        "pips-world.html",
+        "scripture/index.html",
+        "shop.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "sparksaver.html",
+        "spatt/about.html",
+        "starspark.html",
+        "story-witness.html",
+        "trade-line.html",
+        "wake-the-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/lineup.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "lineup.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 15,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "living-day",
+      "title": "Spark. Living Day · Codex of Reality",
+      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "sparkfellow",
+        "living-time-sphere",
+        "spark-living-day-app"
+      ],
+      "sourcePath": "docs/living-day.html",
+      "publicUrl": "https://codexofreality.org/living-day.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/living-day.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "living-day.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 5,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "living-horizon",
       "title": "The Living Horizon — the Full Vision · Codex of Reality",
       "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
@@ -15052,7 +15269,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 224,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -15140,6 +15357,53 @@
         "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
         "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "mesh",
+      "title": "When the Towers Go Quiet: A Mesh of One's Own · Codex of Reality",
+      "description": "When the Towers Go Quiet: a mesh of one's own. The Codex of Reality's paper on phones speaking phone to phone when the towers fail: the hop, the stepping stones, the battery's honest price, and the roads that stay closed. A direction; no Codex mesh product exists.",
+      "category": "Systems",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "sparkfellow",
+        "white-papers"
+      ],
+      "sourcePath": "docs/mesh.html",
+      "publicUrl": "https://codexofreality.org/mesh.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "miteshelf.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/mesh.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "mesh.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15295,6 +15559,53 @@
       ]
     },
     {
+      "id": "miteshelf",
+      "title": "Miteshelf · Codex of Reality",
+      "description": "Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. Its price is not yet ruled.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "sparkfellow",
+        "hearthmind-engine",
+        "downloads"
+      ],
+      "sourcePath": "docs/miteshelf.html",
+      "publicUrl": "https://codexofreality.org/miteshelf.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/miteshelf.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "miteshelf.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 4,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "moons",
       "title": "The 13 Moons · The Pattern Calendar | Codex of Reality",
       "description": "The thirteen Moons of the Pattern Calendar: thirteen Moons of twenty-eight days make 364 counted days, the Day Out of Time and the Deep Time Day stand outside the count, and every year opens at the Year Gate on April 17.",
@@ -15332,11 +15643,58 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 225,
+        "inboundPages": 240,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "number-witness",
+      "title": "Number Witness · Codex of Reality",
+      "description": "Number Witness, the Codex of Reality's number reading: the download is free and the first reading complete; a $19 unlock opens the keeping. Version 3.1, with buying closed until it is proven in the keeper's hands.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "living-day",
+        "sparkfellow",
+        "white-papers"
+      ],
+      "sourcePath": "docs/number-witness.html",
+      "publicUrl": "https://codexofreality.org/number-witness.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-day.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/number-witness.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "number-witness.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -15524,6 +15882,99 @@
       },
       "issues": [
         "no-global-navigation",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "payback",
+      "title": "PayBack · Codex of Reality",
+      "description": "PayBack, the Codex of Reality's paycheck checker: a pay stub read against the rules it names, with the keeper's name and employer kept out of what syncs by construction. Version 0.4.0. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "trade-line",
+        "apl-cor-law",
+        "sparkfellow"
+      ],
+      "sourcePath": "docs/payback.html",
+      "publicUrl": "https://codexofreality.org/payback.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "apl-cor-law.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "trade-line.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/payback.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "payback.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 4,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "pips-world",
+      "title": "Pip's World · Codex of Reality",
+      "description": "Pip’s World, the Codex of Reality’s world for a child: free through the grown-ups’ door, with nothing in it to buy. Version 1.13.",
+      "category": "Game",
+      "area": "systems",
+      "relatedProjects": [
+        "wake-the-world",
+        "sparkfellow"
+      ],
+      "sourcePath": "docs/pips-world.html",
+      "publicUrl": "https://codexofreality.org/pips-world.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "wake-the-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/pips-world.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "pips-world.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -20286,7 +20737,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 106,
+        "inboundPages": 107,
         "pagesWithNavLinkToIt": 102
       },
       "issues": []
@@ -20617,7 +21068,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 223,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -20801,11 +21252,105 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "sparkfellow",
+      "title": "Sparkfellow · Codex of Reality",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.0, $19 founding and $39 standard, once, no subscription.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "living-day",
+        "miteshelf",
+        "meet-a-spark"
+      ],
+      "sourcePath": "docs/sparkfellow.html",
+      "publicUrl": "https://codexofreality.org/sparkfellow.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-day.html",
+        "living-time-sphere.html",
+        "miteshelf.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/sparkfellow.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "sparkfellow.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 11,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "sparksaver",
+      "title": "SparkSaver · Codex of Reality",
+      "description": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 1.8.0. It holds no internet permission.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "sparkept",
+        "sparkfellow",
+        "white-papers"
+      ],
+      "sourcePath": "docs/sparksaver.html",
+      "publicUrl": "https://codexofreality.org/sparksaver.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/sparksaver.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "sparksaver.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -20844,7 +21389,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21022,6 +21567,52 @@
       ]
     },
     {
+      "id": "starspark",
+      "title": "StarSpark Astrology · Codex of Reality",
+      "description": "StarSpark Astrology, the Codex of Reality's living birth chart: an exact sky in the Living Sphere's visual language, with today's transits and a journal beside the sky. Version 3.1. Zero permissions.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "living-day",
+        "living-time-sphere",
+        "sparkfellow"
+      ],
+      "sourcePath": "docs/starspark.html",
+      "publicUrl": "https://codexofreality.org/starspark.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-day.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/starspark.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "starspark.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "start-here",
       "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
       "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
@@ -21087,6 +21678,51 @@
       "issues": [
         "not-in-sitemap",
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "story-witness",
+      "title": "Story Witness · Codex of Reality",
+      "description": "Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, and the printed book waits for the teller's approval of the exact text. The telling never syncs. Version 1.1.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "sparkfellow",
+        "white-papers"
+      ],
+      "sourcePath": "docs/story-witness.html",
+      "publicUrl": "https://codexofreality.org/story-witness.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/story-witness.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "story-witness.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
@@ -22032,6 +22668,53 @@
       ]
     },
     {
+      "id": "trade-line",
+      "title": "The Trade Line · Codex of Reality",
+      "description": "The Trade Line: a tradesman's book designed whole, quote to job to invoice to paid record, nothing typed twice. A design on paper; nothing is built. Its name, money line, and price are not yet ruled.",
+      "category": "App",
+      "area": "systems",
+      "relatedProjects": [
+        "payback",
+        "apl-cor-law",
+        "white-papers"
+      ],
+      "sourcePath": "docs/trade-line.html",
+      "publicUrl": "https://codexofreality.org/trade-line.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "apl-cor-law.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "payback.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/trade-line.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "trade-line.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 4,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "travellers-map",
       "title": "The Traveller's Map · Codex of Reality",
       "description": "The Traveller&rsquo;s Map: the whole Codex drawn as the lands of one road, every place pictured by its cartoon scene, the Traveller&rsquo;s Road story in walking order, found chapters stamped with their Pattern day, and your place in the year on the Year Thread.",
@@ -22087,6 +22770,53 @@
       ]
     },
     {
+      "id": "wake-the-world",
+      "title": "SPARK! Wake the World · Codex of Reality",
+      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Version 0.60.0, The Keeping, delivered December 17, 2026. Free, with cosmetics only.",
+      "category": "Game",
+      "area": "systems",
+      "relatedProjects": [
+        "sparkfellow",
+        "dino-goods",
+        "white-papers"
+      ],
+      "sourcePath": "docs/wake-the-world.html",
+      "publicUrl": "https://codexofreality.org/wake-the-world.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "dino-goods.html",
+        "downloads.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "papers.html",
+        "shop.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/wake-the-world.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "wake-the-world.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 4,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "white-papers",
       "title": "The White Papers · Codex of Reality",
       "description": "The white papers of the Codex of Reality, kept as one tied whole: eight sealed papers, each with a reading page, its sealed PDF, and its source; the drafts in preparation as entries; and the queue with its gates in plain words.",
@@ -22129,7 +22859,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 9,
+        "inboundPages": 24,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -22228,7 +22958,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 224,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

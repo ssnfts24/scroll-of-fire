@@ -80,6 +80,7 @@ const DOMAIN_RULES = [
   [p => p.startsWith("papers/"), "Research"],
   [p => [
     "13-moon-whitepaper.html", "codex-white-paper.html", "papers.html",
+    "lineup.html", "mesh.html",
     "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
     "claims-atlas.html", "hub.html", "ethics.html", "methods.html", "witness-method.html",
     "provenance.html", "lab.html",
@@ -99,8 +100,8 @@ const DOMAIN_RULES = [
     // hinge, counted live by the temporal authority.
     "turning.html",
   ].includes(p), "Observatory"],
-  [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html" || p === "hearthmind-scoreboard.html" || p === "meet.html", "Spark"],
-  [p => p === "witness-world.html" || p === "spark-echo.html" || p === "pattern-breaker.html", "Play"],
+  [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html" || p === "hearthmind-scoreboard.html" || p === "meet.html" || p === "sparkfellow.html", "Spark"],
+  [p => p === "witness-world.html" || p === "spark-echo.html" || p === "pattern-breaker.html" || p === "wake-the-world.html" || p === "pips-world.html", "Play"],
   [p => [
     "about-aaron.html", "aiyanas-world.html", "aiyana-dashboard.html", "caravan.html",
     "covenant-caravan.html", "episodes.html", "map.html", "hadley/index.html",
@@ -110,11 +111,13 @@ const DOMAIN_RULES = [
   [p => [
     "shop.html", "downloads.html", "install.html", "app.html", "pay.html", "how-buying-works.html", "common-hearth.html", "list.html",
     "sparkept.html",
+    "miteshelf.html", "payback.html", "sparksaver.html", "starspark.html", "number-witness.html", "story-witness.html", "dino-goods.html", "trade-line.html", "apl-cor-law.html",
     "assets/data/downloads-archive.html",
   ].includes(p), "Products"],
   [p => [
     "account.html", "circle.html", "garden.html", "guide.html",
     "ledger.html", "micro.html", "practices.html", "teach.html", "read-your-own-day.html",
+    "living-day.html",
     "systems/mind-renewal.html",
     // The Farm Board (Dec 14, 2026): the farm household's shared
     // calendar, board, and list — daily living, kept private

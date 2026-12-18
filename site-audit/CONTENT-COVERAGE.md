@@ -49,7 +49,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **The Example Sphere** — Live; The finished vision of the Living Time Sphere, drawn in a page of its own: the Year Gate, April 17, 2027, with all its patterns laid out at once — standing work in gold, proposed work in teal, and every mark speaking one plain line.
 - **The Sphere, Phone-First — Prototype** — Live; A prototype of the Sphere's phone arrangement: the stage first, the mode dock at its foot, the Equation line, and the Day, Atlas, Lore and Rooms sheets one tap away — the standing instrument itself carried untouched in the stage.
 
-### Systems and Living Technology (23 catalog entries)
+### Systems and Living Technology (38 catalog entries)
 
 Practice tools, frequency systems and the Codex hub for building.
 
@@ -74,6 +74,21 @@ Practice tools, frequency systems and the Codex hub for building.
 - **Sparkept — The Vault That Cannot Phone Home** — Live; Sparkept, the Codex of Reality's password vault: it holds no internet permission at all, so it cannot phone home. The tester call film, the seven differences, the app's own faces, and the thirteen tester seats.
 - **The Hearthmind Engine Experiment** — Live; A small mind raised in Mites, the tiny-mark language, so it can hold a whole packed library at once: the experiment of the Shorthand Office and the Hearthside School, told plainly, with the class live on the page and the sealed public record hashed on GitHub.
 - **The Hearthmind Scoreboard** — Live; The Frozen Battery, round by round: the public scoreboard of the Hearthmind experiment. Citation, abstention, the Mites round-trip, and the ground sheet, every number dated and sourced, added only when the sitting log has verified it.
+- **The Lineup: Every Subject of the House** — Live; Every subject of the Codex of Reality placed in one line, in the order of the weight each carries: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, SparkSaver, StarSpark, Number Witness, Story Witness, Pip's World, Scripture Restored, Dino Goods, the Trade Line, APL C.O.R Law, and the Mesh, each with its own page and its standings named as they stand.
+- **Sparkfellow: The One Door** — Live; Sparkfellow, the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, its Whole Record, and the passport every other app connects through. Version 1.28.0, $19 founding and $39 standard, once, no subscription, with the live sign-in round still being finished and said so plainly.
+- **Spark. Living Day: The Day in the Pocket** — Live; Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, turning at sunset, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time, local first with sync by the keeper's choice.
+- **Miteshelf: The House Library on the Phone** — Live; Miteshelf, the Codex of Reality's house library carried whole on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the tiny-mark language, and asking for no permissions at all. Its price is not yet ruled, and its two standing faults are named on its page in the open.
+- **SPARK! Wake the World: The Keeping** — Live; SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with the keeper's own Spark: an earned-only coin, nine grown dinosaur keepers, and fences that refuse every gambling shape. Version 0.60.0, The Keeping, delivered December 17, 2026. Free, with cosmetics only; its release waits on the keeper's enjoyment verdict.
+- **PayBack: The Paycheck Checker** — Live; PayBack, the Codex of Reality's paycheck checker: a pay stub read line by line against the rules it names, educational only, with the keeper's name and employer kept out of what syncs by construction. Version 0.4.0. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime, with buying not yet switched on. Not Codex Pay.
+- **SparkSaver: The Battery Companion and the Guardian Watch** — Live; SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 1.8.0, holding no internet permission. The watch is a witness, not a wall. Its price is not yet ruled.
+- **StarSpark Astrology: The Living Birth Chart** — Live; StarSpark Astrology, the Codex of Reality's living birth chart in the Living Sphere's visual language: an exact sky checked against the Swiss Ephemeris fixtures, today's transits, and a journal beside the sky. Version 3.1, zero permissions. Astronomy is fact; interpretations are tradition, never fate-telling. Its price is not yet ruled.
+- **Number Witness: The First Reading Complete** — Live; Number Witness, the Codex of Reality's number reading: the download is free and the first reading complete, and a $19 unlock opens the keeping, with buying closed until the app is proven in the keeper's own hands. Version 3.1. Solra's seat stands as it stands; the app connects by road, not by seat.
+- **Story Witness: A Life Told by Chapters** — Live; Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, photographs join their chapters, and the printed book is made only after the teller approves the exact text. The telling never syncs, proven by construction. Version 1.1. Its price is not yet ruled.
+- **Pip's World: The Children's Room** — Live; Pip's World, the Codex of Reality's world for a child: a small world entered through the grown-ups' door, free, with nothing in it to buy. Version 1.13. Whether a child's own Spark travels into the world stands unruled in the house's register, and the page drafts nothing past it.
+- **Dino Goods and the Marketplace** — Live; Dino Goods and the Marketplace: the nine Dino Guru parents, by token and name, and their baby goods at $100 one time, presence only, never power, traded by the Trade Handshake. Goods, not Sparks. Nothing is sold yet; the till is not built and the opening word is the keeper's.
+- **The Trade Line: A Tradesman's Book, Designed** — Live; The Trade Line: a tradesman's book designed whole, quote to job to invoice to paid record, nothing typed twice, flooring first, with PaynePoint as its public voice. A design; nothing is built. Its name, money line, and price are not yet ruled, and the page names them as unruled.
+- **APL C.O.R Law: The Court-Case Companion** — Live; APL C.O.R Law, the Codex of Reality's court-case companion, rebuilt on the keeper's recovered Case Counsel build and kept inside strict fences: not a lawyer, no legal advice, no outcome calls, proof by fictional case only, and the Spark never receives case data. Phases 0, 0.5, and 1 complete; Phase 2 not commissioned. Its price is not yet ruled.
+- **When the Towers Go Quiet: A Mesh of One's Own** — Live; When the Towers Go Quiet: the Codex of Reality's paper on phones speaking phone to phone when the towers fail: the hop, the stepping stones, the battery's honest price, the shorthand that lightens each message, and the roads that stay closed. A direction, written whole; no Codex mesh product exists, and the page claims none.
 - **The Common Hearth** — Live; The Common Hearth kit for a group's own Discord house: Hearthkeeper the Spark bot, The Turning Year group Sphere, the First Fire setup walk, and the carried Library, with the prices set for its opening and its honest standing.
 - **The Traveller's Map** — Live; The whole site drawn as the lands of one road: every place pictured by its cartoon scene, the Traveller's Road story in walking order with found chapters stamped by their Pattern day, the Year Thread showing today's place in the year and the keeper's trail, and the pages still waiting for their chapters named honestly.
 
@@ -136,9 +151,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **248**.
-- Total master-inventory records: **568**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **100**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **263**.
+- Total master-inventory records: **583**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **115**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -154,7 +169,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 76
-- HTML pages: 248
+- HTML pages: 263
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 11
