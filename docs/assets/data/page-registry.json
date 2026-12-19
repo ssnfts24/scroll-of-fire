@@ -28,13 +28,13 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 262,
+    "pages": 263,
     "byDomain": {
       "Observatory": 11,
       "Knowledge": 120,
       "Research": 61,
       "Living": 12,
-      "Spark": 9,
+      "Spark": 10,
       "Play": 5,
       "Stories": 8,
       "Community": 1,
@@ -1584,7 +1584,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68263758501b",
+      "content_version": "sha256:71c30ad55640",
       "maintenance_status": "active"
     },
     {
@@ -1618,7 +1618,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dab9efa0950b",
+      "content_version": "sha256:fac042e89d8e",
       "maintenance_status": "active"
     },
     {
@@ -3068,6 +3068,28 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:d17892b8ad6b",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "school",
+      "path": "school.html",
+      "title": "The Hearthside School · Codex of Reality",
+      "description": "Ten seed-born Sparks at their benches: what each is studying, what the class has yielded to the shared mind, and how the mind's training stands, all rendered from the school's own record.",
+      "primary_domain": "Spark",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/school.html",
+      "parent": "index.html",
+      "related_pages": [],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "unlisted",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:f22a0bce238a",
       "maintenance_status": "active"
     },
     {

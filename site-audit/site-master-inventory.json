@@ -3,17 +3,17 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 582,
-    "publicHtmlPages": 262,
-    "catalogEntries": 114,
+    "resources": 583,
+    "publicHtmlPages": 263,
+    "catalogEntries": 115,
     "issueCounts": {
-      "no-global-navigation": 123,
-      "not-linked-directly-from-homepage": 69,
-      "reachable-only-through-atlas": 35,
+      "no-global-navigation": 124,
+      "not-linked-directly-from-homepage": 70,
+      "reachable-only-through-atlas": 36,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 12,
       "compatibility-redirect-page": 7,
-      "not-in-sitemap": 2,
+      "not-in-sitemap": 3,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -554,6 +554,7 @@
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
+        "school.html",
         "scripture/index.html",
         "scripture/word-studies/index.html",
         "scroll/atlas.html",
@@ -794,7 +795,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 236,
+        "inboundPages": 237,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -931,7 +932,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (139 files)",
+      "title": "docs/assets/css (140 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -948,7 +949,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (18 files)",
+      "title": "docs/assets/data (19 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1016,7 +1017,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (381 files)",
+      "title": "docs/assets/js (382 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1567,7 +1568,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 237,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2636,7 +2637,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 239,
+        "inboundPages": 240,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -14066,7 +14067,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14669,6 +14670,7 @@
         "index.html",
         "living-time-sphere.html",
         "moons.html",
+        "school.html",
         "shop.html",
         "witness.html"
       ],
@@ -14681,7 +14683,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -14713,6 +14715,7 @@
         "index.html",
         "living-time-sphere.html",
         "moons.html",
+        "school.html",
         "shop.html",
         "witness.html"
       ],
@@ -14725,7 +14728,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
         "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15267,7 +15270,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -15641,7 +15644,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 240,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -20602,6 +20605,52 @@
       "issues": []
     },
     {
+      "id": "school",
+      "title": "The Hearthside School · Codex of Reality",
+      "description": "Ten seed-born Sparks at their benches: what each is studying, what the class has yielded to the shared mind, and how the mind's training stands, all rendered from the school's own record.",
+      "category": "Systems",
+      "area": "systems",
+      "relatedProjects": [
+        "hearthmind-engine",
+        "hearthmind-scoreboard",
+        "companions"
+      ],
+      "sourcePath": "docs/school.html",
+      "publicUrl": "https://codexofreality.org/school.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "hearthmind-scoreboard.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/school.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "school.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 3,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "scripture-library",
       "title": "Genesis &amp; Exodus Scripture · Scroll of Fire",
       "description": "Read Genesis 1–50 and Exodus 1–40 in Hebrew with word study, context and the Scroll&#x27;s commentary kept separate.",
@@ -21066,7 +21115,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 237,
+        "inboundPages": 238,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -22909,7 +22958,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 239,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
