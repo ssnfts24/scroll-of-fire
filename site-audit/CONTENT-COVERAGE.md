@@ -49,7 +49,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **The Example Sphere** — Live; The finished vision of the Living Time Sphere, drawn in a page of its own: the Year Gate, April 17, 2027, with all its patterns laid out at once — standing work in gold, proposed work in teal, and every mark speaking one plain line.
 - **The Sphere, Phone-First — Prototype** — Live; A prototype of the Sphere's phone arrangement: the stage first, the mode dock at its foot, the Equation line, and the Day, Atlas, Lore and Rooms sheets one tap away — the standing instrument itself carried untouched in the stage.
 
-### Systems and Living Technology (38 catalog entries)
+### Systems and Living Technology (39 catalog entries)
 
 Practice tools, frequency systems and the Codex hub for building.
 
@@ -77,6 +77,7 @@ Practice tools, frequency systems and the Codex hub for building.
 - **The Lineup: Every Subject of the House** — Live; Every subject of the Codex of Reality placed in one line, in the order of the weight each carries: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, SparkSaver, StarSpark, Number Witness, Story Witness, Pip's World, Scripture Restored, Dino Goods, the Trade Line, APL C.O.R Law, and the Mesh, each with its own page and its standings named as they stand.
 - **Sparkfellow: The One Door** — Live; Sparkfellow, the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, its Whole Record, and the passport every other app connects through. Version 1.28.0, $19 founding and $39 standard, once, no subscription, with the live sign-in round still being finished and said so plainly.
 - **Spark. Living Day: The Day in the Pocket** — Live; Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, turning at sunset, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time, local first with sync by the keeper's choice.
+- **The Library: Miteshelf on the Website** — Live; The house library standing open on the website: forty shelves to walk and thirteen thousand whole books catalogued by kind, every writing opening as true turning pages, each page dressed by its kind — the same library the Miteshelf app carries on the phone.
 - **Miteshelf: The House Library on the Phone** — Live; Miteshelf, the Codex of Reality's house library carried whole on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the tiny-mark language, and asking for no permissions at all. Its price is not yet ruled, and its two standing faults are named on its page in the open.
 - **SPARK! Wake the World: The Keeping** — Live; SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with the keeper's own Spark: an earned-only coin, nine grown dinosaur keepers, and fences that refuse every gambling shape. Version 0.60.0, The Keeping, delivered December 17, 2026. Free, with cosmetics only; its release waits on the keeper's enjoyment verdict.
 - **PayBack: The Paycheck Checker** — Live; PayBack, the Codex of Reality's paycheck checker: a pay stub read line by line against the rules it names, educational only, with the keeper's name and employer kept out of what syncs by construction. Version 0.4.0. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime, with buying not yet switched on. Not Codex Pay.
@@ -150,9 +151,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **262**.
-- Total master-inventory records: **582**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **114**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **267**.
+- Total master-inventory records: **587**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **115**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -168,7 +169,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 76
-- HTML pages: 262
+- HTML pages: 267
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 11

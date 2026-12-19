@@ -943,6 +943,21 @@
       "page": "invoke.html"
     },
     {
+      "page": "library/book.html"
+    },
+    {
+      "page": "library/books.html"
+    },
+    {
+      "page": "library/index.html"
+    },
+    {
+      "page": "library/read.html"
+    },
+    {
+      "page": "library/shelf.html"
+    },
+    {
       "page": "living-horizon.html"
     },
     {

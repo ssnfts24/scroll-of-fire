@@ -383,6 +383,36 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
+   "path": "library/book.html",
+   "name": "A Book · The Library · Codex of Reality",
+   "about": "One book from the house library: its provenance, its section map, and its opening laid as true turning pages.",
+   "domain": "Knowledge"
+  },
+  {
+   "path": "library/books.html",
+   "name": "The Books · The Library · Codex of Reality",
+   "about": "The books catalogue of the house library: thirteen thousand whole books by kind and subject, each opening with its first pages laid as true pages.",
+   "domain": "Knowledge"
+  },
+  {
+   "path": "library/index.html",
+   "name": "The Library · Codex of Reality",
+   "about": "The Miteshelf library standing on the website: the house shelves of knowledge and thirteen thousand whole books, every writing opening as true turnin…",
+   "domain": "Knowledge"
+  },
+  {
+   "path": "library/read.html",
+   "name": "Reading · The Library · Codex of Reality",
+   "about": "A writing from the house library, laid into true pages that turn like a book.",
+   "domain": "Knowledge"
+  },
+  {
+   "path": "library/shelf.html",
+   "name": "A Shelf · The Library · Codex of Reality",
+   "about": "One shelf of the house library: its writings, each opening as true turning pages.",
+   "domain": "Knowledge"
+  },
+  {
    "path": "lineup.html",
    "name": "The Lineup · Codex of Reality",
    "about": "Every subject of the Codex of Reality in one line: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, Spar…",

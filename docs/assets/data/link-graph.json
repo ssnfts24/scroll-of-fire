@@ -803,7 +803,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 105,
+   "outTotal": 106,
    "inTotal": 6
   },
   "codex-guide.html": {
@@ -2145,6 +2145,11 @@
      "area": "living-time"
     },
     {
+     "path": "library/index.html",
+     "title": "The Library · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "map.html",
      "title": "The Traveller's Map · Codex of Reality",
      "area": "systems"
@@ -2227,7 +2232,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 12,
+   "outTotal": 13,
    "inTotal": 9
   },
   "install.html": {
@@ -2489,6 +2494,62 @@
    ],
    "outTotal": 4,
    "inTotal": 23
+  },
+  "library/book.html": {
+   "title": "A Book · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
+  },
+  "library/books.html": {
+   "title": "The Books · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
+  },
+  "library/index.html": {
+   "title": "The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 3
+  },
+  "library/read.html": {
+   "title": "Reading · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
+  },
+  "library/shelf.html": {
+   "title": "A Shelf · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
   },
   "lineup.html": {
    "title": "The Lineup · Codex of Reality",
@@ -3080,6 +3141,11 @@
      "area": "systems"
     },
     {
+     "path": "library/index.html",
+     "title": "The Library · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
      "title": "The Lineup · Codex of Reality",
      "area": "systems"
@@ -3107,7 +3173,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 4,
+   "outTotal": 5,
    "inTotal": 4
   },
   "moons.html": {

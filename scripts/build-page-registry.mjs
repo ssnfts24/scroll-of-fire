@@ -72,6 +72,10 @@ const rel = file => path.relative(docs, file).split(path.sep).join("/");
 const DOMAIN_RULES = [
   [p => p.startsWith("scripture/"), "Knowledge"],
   [p => p.startsWith("scroll/"), "Knowledge"],
+  // The reading room (Dec 18, 2026): the Miteshelf library standing
+  // on the website — shelves, books, and the turning-page reader.
+  // Knowledge, beside the Scroll it follows in manner.
+  [p => p.startsWith("library/"), "Knowledge"],
   [p => p === "glossary.html" || p === "glyphs.html" || p === "genesis-5-timeline.html" || p === "one-word.html", "Knowledge"],
   [p => p === "theory.html" || p.startsWith("theory/"), "Research"],
   // The papers room's reading pages (Dec 17, 2026): each sealed

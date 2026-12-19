@@ -42,6 +42,8 @@
 | `spark:shelves:check` | `node scripts/build-spark-shelves.mjs --check` |
 | `release:state` | `node scripts/build-release-state.mjs` |
 | `release:state:check` | `node scripts/build-release-state.mjs --check` |
+| `library` | `node scripts/build-library.mjs` |
+| `library:check` | `node scripts/build-library.mjs --check` |
 
 ## Workflows
 
@@ -88,6 +90,7 @@
 | `scripts/build-bright-stars.py` | — |
 | `scripts/build-house-signary.mjs` | — |
 | `scripts/build-kyoto-blossom.py` | `docs/assets/data/sphere-test-kyoto-blossom.json` |
+| `scripts/build-library.mjs` | `docs/assets/data/library/library-manifest.json` |
 | `scripts/build-link-graph.mjs` | `docs/assets/data/link-graph.json`, `site-audit/site-master-inventory.json` |
 | `scripts/build-one-word-data.py` | `docs/assets/data/one-word-words.json`, `docs/scripture/data/lemma-index.json`, `docs/scripture/lemma.html`, `docs/scripture/data/manifest.json` |
 | `scripts/build-page-registry.mjs` | `docs/assets/data/page-registry.json`, `site-audit/site-master-inventory.json`, `docs/assets/data/link-graph.json` |
@@ -98,7 +101,7 @@
 | `scripts/build-scroll-library.mjs` | `docs/scroll/data/library.json`, `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
 | `scripts/build-scroll-search.mjs` | — |
 | `scripts/build-search-index-packed.mjs` | — |
-| `scripts/build-search-index.mjs` | `docs/data/site-catalog.json`, `docs/scroll/data/library.json`, `docs/scroll/data/reader-segments.json`, `docs/scroll/search/lexicon/lexicon-index.json`, `docs/scroll/evidence/claim-register.json` |
+| `scripts/build-search-index.mjs` | `docs/data/site-catalog.json`, `docs/scroll/data/library.json`, `docs/scroll/data/reader-segments.json`, `docs/scroll/search/lexicon/lexicon-index.json`, `docs/scroll/evidence/claim-register.json`, `docs/assets/data/library/library-manifest.json` |
 | `scripts/build-shared-mind.mjs` | — |
 | `scripts/build-site-catalog.mjs` | `site-audit/pr5a-body.md`, `docs/downloads.html`, `docs/data/site-catalog.json` |
 | `scripts/build-spark-knowledge.mjs` | `docs/assets/data/page-registry.json`, `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json` |

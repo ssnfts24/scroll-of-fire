@@ -899,7 +899,7 @@
     },
     {
       "path": "docs/assets/data/codex-story.json",
-      "sha256": "e929ab3c00adb1b902e468ca73bb3f5361f129751afd3b4a2b7d9b44f541001e",
+      "sha256": "b86c07497c9a870b581fee780b23927dd9f920e878c82debabf2142a7d5904cd",
       "publicUrl": "https://codexofreality.org/assets/data/codex-story.json",
       "status": "operational"
     },
@@ -953,7 +953,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "f807ae4564943cb5a31b40a6bd7b1cee5e55a0bbc96574011a891e484a30e273",
+      "sha256": "78fc8dfd3d765ac16dbcc9ba4924f07146be83b62b8159856baeead9a955ae9b",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -977,7 +977,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "1f147176c6c612b5d8a2a98ac18c2e23bdfdf6708e57c87f91214d2de1e9389d",
+      "sha256": "30040817ef53a0cdf23ebd6ba3a70b761e15629e1bb901cf50e6efbab5c9e722",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -5033,7 +5033,7 @@
     },
     {
       "path": "docs/assets/js/spark-knowledge.js",
-      "sha256": "cf103354d8a1439c5a6efaebbe497f93b7adfef715ecf7cd26c05e4d976b6fe1",
+      "sha256": "df882aafe1b58f3633c16da92cc9e30855f4b99ba1ef2e6224a6d4e2748a8cb3",
       "publicUrl": "https://codexofreality.org/assets/js/spark-knowledge.js",
       "status": "operational"
     },
@@ -5909,7 +5909,7 @@
     },
     {
       "path": "docs/assets/js/world-lands.js",
-      "sha256": "20a7e8649b717d7208e202f8876ed72654eec715f9f74f6638bead07b249b232",
+      "sha256": "3c768af71d2614136b48002afe63d391a031bd44a1d3cdbed915dd9c00f27c38",
       "publicUrl": "https://codexofreality.org/assets/js/world-lands.js",
       "status": "operational"
     },
@@ -7103,7 +7103,7 @@
     },
     {
       "path": "docs/assets/search/atlas.json",
-      "sha256": "f0b84fe773434c154f98996993eb6550cd7f76c02aae4d687359d434350bc4af",
+      "sha256": "0ca15045e5e9756f8c4f1b6ff895ba7a3604b994bfa53bcfc13317056483aecc",
       "publicUrl": "https://codexofreality.org/assets/search/atlas.json",
       "status": "operational"
     },
@@ -7121,13 +7121,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "c18b2c3422cb3b7d538a3b05f1fbc163c59d9439a372b4f6a6c3b986132db0d3",
+      "sha256": "6ad580d4c9e7b3ff7954824d91cf4547eee8196735213b9cbf9b9b7ce3f49e84",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "0a1f131bb2061d3368205e124e0600142946cd5d6c7b4bc6c42e578ba3561eb5",
+      "sha256": "71330f62d7e4ec86ea13b7df4d3f374f04993399b64253b4feb7b14e0cbac3a2",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -7619,7 +7619,7 @@
     },
     {
       "path": "docs/codex-atlas.html",
-      "sha256": "9b75a199791a0353901285d206d665a21d35199cb37a795c7114cff130010094",
+      "sha256": "89508d56dacf10c21d4cbcee81a90da8fa3b7026e48a4a69ffc3537c4a004a78",
       "publicUrl": "https://codexofreality.org/codex-atlas.html",
       "status": "operational"
     },
@@ -7685,7 +7685,7 @@
     },
     {
       "path": "docs/data/site-catalog.json",
-      "sha256": "53d22a1edb76396b409e9d72b38bc2546104701b7bd63647cefb27716cdd2b74",
+      "sha256": "5cb57847850152fca0829576808764d564008d1f6eee39686c5f57fc0f89ddb5",
       "publicUrl": "https://codexofreality.org/data/site-catalog.json",
       "status": "operational"
     },
@@ -7811,7 +7811,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "4fe53b06f5445783ebc998e3c36027c0c1014e6bf17a84efea498ca4b0497c13",
+      "sha256": "cfdcf25fa76119fe91bf13c0d3daca18005d4c3facdbc0fb1f1f6c5ed01f4d46",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
@@ -7895,7 +7895,7 @@
     },
     {
       "path": "docs/miteshelf.html",
-      "sha256": "4a31686becebc822e22336e99e727d622bd9fff3e0da20fb53530718e8183352",
+      "sha256": "6aa589c4ef2cce155ed0264b5542df5615476c1c80c22164cac4fcc28cf41657",
       "publicUrl": "https://codexofreality.org/miteshelf.html",
       "status": "operational"
     },

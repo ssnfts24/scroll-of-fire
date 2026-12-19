@@ -285,6 +285,68 @@ function buildScrolls() {
   return docsOut.sort((a, b) => a.i.localeCompare(b.i));
 }
 
+/* ---------------- library ----------------
+ * The reading room (Dec 18, 2026): the Miteshelf library standing on
+ * the website, generated into docs/assets/data/library/ by
+ * scripts/build-library.mjs. One document per item passage, in the
+ * scroll segments' shape, its URL the reading face at the page the
+ * passage stands on — a hit lands the reader on that page, not on a
+ * text dump. One document per book: title, subjects, kind, and the
+ * opening's words, its URL the book's face. */
+function buildLibrary() {
+  const libDir = path.join(docs, "assets", "data", "library");
+  const libManifest = readJson("docs", "assets", "data", "library", "library-manifest.json");
+  const docsOut = [];
+  for (const shelfEntry of libManifest.shelves) {
+    const data = JSON.parse(fs.readFileSync(path.join(libDir, shelfEntry.file), "utf8"));
+    for (const item of data.items) {
+      const tagged = [];
+      item.pages.forEach((pageText, pageIndex) => {
+        for (const piece of splitSentences(pageText.replace(/\n\n+/g, " "))) tagged.push({ piece, page: pageIndex + 1 });
+      });
+      const chunks = [];
+      let current = null;
+      const push = () => { if (current) chunks.push(current); current = null; };
+      for (const { piece, page } of tagged) {
+        if (current && current.page !== page && current.text.length >= 600) push();
+        if (current && current.text.length + piece.length + 1 > PASSAGE_CHARS) push();
+        if (!current) current = { text: piece, page };
+        else current.text = `${current.text} ${piece}`;
+      }
+      push();
+      chunks.forEach((chunk, chunkIndex) => {
+        docsOut.push({
+          i: `lib:${data.shelf}:${item.id}${chunkIndex ? `#p${chunkIndex}` : ""}`,
+          a: "library",
+          t: item.title,
+          u: `library/read.html?shelf=${data.shelf}&item=${encodeURIComponent(item.id)}#page-${chunk.page}`,
+          h: [data.name, item.label].filter(Boolean).join(" "),
+          b: chunk.text,
+          x: "",
+          w: `The Library · ${data.name}`,
+          p: `page ${chunk.page} of ${item.pages.length}`,
+          g: `lib:${data.shelf}:${item.id}`
+        });
+      });
+    }
+  }
+  for (const shard of libManifest.bookShards) {
+    const data = JSON.parse(fs.readFileSync(path.join(libDir, shard.file), "utf8"));
+    for (const book of data.books) {
+      docsOut.push({
+        i: `book:${book.id}`, a: "library", t: book.name,
+        u: `library/book.html?id=${encodeURIComponent(book.id)}`,
+        h: [book.label, ...(book.subjects || [])].filter(Boolean).join(" "),
+        b: (book.openingPages || []).join(" ").slice(0, SEGMENT_BODY_CAP),
+        x: "",
+        w: "The Library · The Books",
+        p: "book"
+      });
+    }
+  }
+  return docsOut.sort((a, b) => a.i.localeCompare(b.i));
+}
+
 /* ---------------- atlas ---------------- */
 function buildAtlas() {
   const catalog = readJson("docs", "data", "site-catalog.json");
@@ -345,10 +407,11 @@ const AREAS = [
   { id: "scrolls", title: "Scrolls", shard: "scrolls.json" },
   { id: "atlas", title: "Atlas", shard: "atlas.json" },
   { id: "lexicon", title: "Lexicon", shard: "lexicon.json" },
-  { id: "claims", title: "Claims", shard: "claims.json" }
+  { id: "claims", title: "Claims", shard: "claims.json" },
+  { id: "library", title: "Library", shard: "library.json" }
 ];
 
-const builders = { pages: buildPages, scrolls: buildScrolls, atlas: buildAtlas, lexicon: buildLexicon, claims: buildClaims };
+const builders = { pages: buildPages, scrolls: buildScrolls, atlas: buildAtlas, lexicon: buildLexicon, claims: buildClaims, library: buildLibrary };
 const files = new Map();
 const shardInfo = {};
 const counts = {};
@@ -381,7 +444,8 @@ const manifest = {
     "docs/scroll/data/library.json": sourceHash("docs", "scroll", "data", "library.json"),
     "docs/scroll/data/reader-segments.json": sourceHash("docs", "scroll", "data", "reader-segments.json"),
     "docs/scroll/search/lexicon/lexicon-index.json": sourceHash("docs", "scroll", "search", "lexicon", "lexicon-index.json"),
-    "docs/scroll/evidence/claim-register.json": sourceHash("docs", "scroll", "evidence", "claim-register.json")
+    "docs/scroll/evidence/claim-register.json": sourceHash("docs", "scroll", "evidence", "claim-register.json"),
+    "docs/assets/data/library/library-manifest.json": sourceHash("docs", "assets", "data", "library", "library-manifest.json")
   },
   areas: AREAS,
   counts: {
@@ -393,6 +457,7 @@ const manifest = {
     atlas: counts.atlas,
     lexicon: counts.lexicon,
     claims: counts.claims,
+    library: counts.library,
     total
   },
   shards: shardInfo,
