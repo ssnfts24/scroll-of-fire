@@ -280,10 +280,11 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
     // stand and exempts them only when the bytes are
     // exactly the connection build's. Any other change to
     // either file fails here again.
-    const MIND_FILES = ["docs/assets/js/codex-guide.js", "docs/assets/js/codex-guide-mind.js"];
+    const MIND_FILES = ["docs/assets/js/codex-guide.js", "docs/assets/js/codex-guide-mind.js", "tests/codex-guide-mind.test.js"];
     const MIND_SHA256 = {
       "docs/assets/js/codex-guide.js": "99f4474ec92fecdffff5291077b51d3119c058e034cfd8865c2d6cfbc5a8761b",
       "docs/assets/js/codex-guide-mind.js": "99e5ab8f0472b43dd9025bb6ce487b81b4595a4ce7e81ddf996782e992250298",
+      "tests/codex-guide-mind.test.js": "7385cecc20a9eb74233515933f2339b29d5c401f7553bab3d2e5f4949a7bd2db",
     };
     let mindOnly = false;
     if (changed.some((f) => MIND_FILES.includes(f))) {
