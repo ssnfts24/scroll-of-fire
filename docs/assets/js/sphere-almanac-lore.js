@@ -272,11 +272,59 @@
     var zoom = 1;
     var m = /scale\(([\d.]+)\)/.exec(label.style.transform || "");
     if (m) zoom = parseFloat(m[1]) || 1;
+    /* Sphere cure (Dec 18, 2026 — Fault 4): a day plate's
+     * left/top IS its centre (the plates ride
+     * translate(-50%, -50%)), so the band centres on the plate
+     * itself — the old seat stood at the plate's top-right
+     * corner, and at far/medium pitch the offset bands tiled
+     * into a second grid over the neighbours. The band is
+     * sized to the plate it follows: its rendered width and
+     * height ride back with the point, and positionBands sets
+     * the band's own box from them instead of the fixed
+     * 46×16 CSS seat. */
     return {
-      x: layerOffset.x + cx + (w * zoom) / 2,
-      y: layerOffset.y + cy - (h * zoom) / 2,
-      scale: Math.min(1.25, Math.max(0.8, (w * zoom) / 64)),
+      x: layerOffset.x + cx,
+      y: layerOffset.y + cy,
+      w: w * zoom,
+      h: h * zoom,
+      scale: 1,
     };
+  }
+
+  /* The band gate (Sphere cure, Dec 18, 2026 — Fault 4): the
+   * shape chosen is FACED MOON ONLY, MEDIUM/NEAR ONLY — the
+   * least new machinery that kills the year-view double grid:
+   * the semantic-zoom module's one pure gate
+   * (almanacBandStands) reads the standing band from the label
+   * layer's published dataset and the faced Moon from the
+   * plates' published glide role ("center" is the label
+   * manager's own mark for the faced Moon's plates). */
+  function bandGate() {
+    var band = null;
+    var layer = document.querySelector(".sphere-semantic-label-layer");
+    if (layer && layer.dataset) band = layer.dataset.band || null;
+    var facedMoon = null;
+    labelEls.forEach(function (el, patternDay) {
+      if (facedMoon != null) return;
+      if (el.dataset && el.dataset.glideRole === "center") {
+        facedMoon = Math.floor((patternDay - 1) / 28) + 1;
+      }
+    });
+    return { band: band, facedMoon: facedMoon };
+  }
+
+  function bandStandsFor(patternDay, label) {
+    if (!label || !label.isConnected) return false;
+    if (label.style.display === "none") return false;
+    if (!label.offsetWidth || !label.offsetHeight) return false;
+    var gate = bandGate();
+    var moon = Math.floor((patternDay - 1) / 28) + 1;
+    var Zoom = global.LivingTimeSphereSemanticZoom;
+    if (Zoom && typeof Zoom.almanacBandStands === "function") {
+      return Zoom.almanacBandStands({ band: gate.band, moon: moon, facedMoon: gate.facedMoon });
+    }
+    var b = String(gate.band || "").toLowerCase();
+    return (b === "medium" || b === "near") && gate.facedMoon != null && moon === gate.facedMoon;
   }
 
   /* The wanted bands: patternDay -> {iso, windowId}. Every
@@ -338,12 +386,22 @@
     if (!wrapRect) return;
     bandEls.forEach(function (rec, patternDay) {
       var label = labelEls.get(patternDay);
-      var pt = label && label.isConnected ? labelPoint(label) : null;
+      /* The gate (Fault 4 cure): a band stands only for a day
+       * whose plate stands, on the faced Moon, in medium/near —
+       * a hidden, shed, or gated-away plate takes its band
+       * with it, in the same frame. */
+      var pt = label && bandStandsFor(patternDay, label) ? labelPoint(label) : null;
       if (pt && pt.hidden) pt = null;
-      else if (!pt && label && label.isConnected) {
+      else if (!pt && label && label.isConnected && bandStandsFor(patternDay, label)) {
         var r = label.getBoundingClientRect();
         if (r.width) {
-          pt = { x: r.right - wrapRect.left, y: r.top - wrapRect.top, scale: Math.min(1.25, Math.max(0.8, r.width / 64)) };
+          pt = {
+            x: r.left + r.width / 2 - wrapRect.left,
+            y: r.top + r.height / 2 - wrapRect.top,
+            w: r.width,
+            h: r.height,
+            scale: 1
+          };
         }
       }
       if (!pt) {
@@ -352,6 +410,16 @@
       }
       var x = Math.round(pt.x);
       var y = Math.round(pt.y);
+      /* Size to the plate (Fault 4 cure): the band's box is
+       * the plate's own rendered box, so at any pitch it covers
+       * its own seat and no neighbour's. */
+      var bw = Math.max(1, Math.round(pt.w || 0));
+      var bh = Math.max(1, Math.round(pt.h || 0));
+      if (bw && (rec.w !== bw || rec.h !== bh)) {
+        rec.el.style.width = bw + "px";
+        rec.el.style.height = bh + "px";
+        rec.w = bw; rec.h = bh;
+      }
       if (rec.x !== x || rec.y !== y) {
         rec.el.style.transform = "translate(" + x + "px, " + y + "px) translate(-50%, -50%) scale(" + (Math.round(pt.scale * 100) / 100) + ")";
         rec.x = x; rec.y = y;
@@ -642,31 +710,41 @@
     applyTint();
     renderLegend();
     renderBlock();
+    positionBands();
   }
 
-  function frame() {
-    if (!running) return;
-    if (!document.hidden && visible
-        && !document.documentElement.classList.contains("sphere-frozen")) {
-      if ((layerEl && !layerEl.isConnected)
-          || (blockEl && !blockEl.isConnected)
-          || (legendEl && !legendEl.isConnected)) {
-        var now = Date.now();
-        if (now - lastWipeRender > 1000) {
-          lastWipeRender = now;
-          renderAll();
-        }
+  /* Sphere cure (Dec 18, 2026 — Fault 4): the private
+   * unthrottled rAF loop is DEAD. Band positioning now rides
+   * the label manager's cadence — the manager calls
+   * positionBands() once per track frame and syncBands() at
+   * each layout pass (see the frozen face below) — and the
+   * standing 1500 ms heal below re-syncs when the manager is
+   * not the one driving (a page where it never stands).
+   * syncBands is the full beat: labels re-read, bands rebuilt
+   * against the plates that stand now, then positioned. */
+  function syncBands() {
+    if (!ensureLayer()) return;
+    if ((layerEl && !layerEl.isConnected)
+        || (blockEl && !blockEl.isConnected)
+        || (legendEl && !legendEl.isConnected)) {
+      var now = Date.now();
+      if (now - lastWipeRender > 1000) {
+        lastWipeRender = now;
+        renderAll();
       }
-      positionBands();
     }
-    requestAnimationFrame(frame);
+    if (document.hidden || !visible
+        || document.documentElement.classList.contains("sphere-frozen")) return;
+    rebuildLabels();
+    renderBands();
+    positionBands();
   }
 
   function startLoop() {
     if (running) return;
     if (!ensureLayer()) return;
     running = true;
-    requestAnimationFrame(frame);
+    syncBands();
   }
 
   function observeVisibility() {
@@ -683,8 +761,20 @@
     var any = document.querySelector('[data-semantic-id^="pattern-day-number-"]');
     var host = any && any.parentElement ? any.parentElement : document.querySelector(".sphere-canvas-wrap");
     if (!host) return;
-    new MutationObserver(function () { rebuildLabels(); tintKey = ""; renderBands(); applyTint(); })
-      .observe(host, { childList: true });
+    /* Sphere cure (Dec 18, 2026 — Fault 4): the observer now
+     * watches ATTRIBUTES as well as childList — a plate the
+     * label manager hides or sheds changes its style (and its
+     * glide role), not the child list, and the old childList-
+     * only watch left bands standing over plates that were
+     * already gone. Any plate visibility change rebuilds the
+     * band state in the same beat. */
+    new MutationObserver(function () { rebuildLabels(); tintKey = ""; renderBands(); applyTint(); positionBands(); })
+      .observe(host, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["style", "class", "data-glide-role"]
+      });
   }
 
   function boot() {
@@ -703,6 +793,7 @@
     setInterval(function () {
       recompute();
       renderBlock();
+      if (running) syncBands();
       if (!running && ensureLayer()) {
         rebuildLabels();
         startLoop();
@@ -724,6 +815,9 @@
 
   global.SphereAlmanacLore = Object.freeze({
     ask: ask,
+    /* The label manager's cadence seats (Fault 4 cure). */
+    syncBands: syncBands,
+    positionBands: positionBands,
     hold: function () { return JSON.parse(JSON.stringify(hold)); },
     pendingOffer: function () { return pendingOffer ? { windowId: pendingOffer.windowId, civilDate: pendingOffer.civilDate } : null; }
   });

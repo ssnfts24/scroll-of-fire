@@ -123,6 +123,10 @@
     on: true, group: null, solids: [], core: null, ring: null,
     spokes: null, thread: null, plateLayer: null, plates: [],
     farApplied: false,
+    // Fade-in on settle (Fault 5 cure): travel rests the
+    // plates; the first settled layout stamps settleStart
+    // and the plates fade in over ~350ms instead of popping.
+    plateOpacity: 1, travelSeen: false, settleStart: 0,
   };
 
   function setOn(next) {
@@ -241,23 +245,32 @@
    * Each form's own plate, projected by this module from the
    * render context's camera: name, solid, and job in one small
    * card standing off its form, clamped inside the stage. The
-   * plates stand at the working distances (camera distance
-   * 2.0 and out, while the crown's projected ring is wide
-   * enough to carry them, radius 40px and up); closer in, and
-   * inside the Hearth visit, they step down — and the panel
-   * under the stage carries the same six lines in its full
-   * dress, so the jobs are always one glance below the stage. */
+   * plates stand across the widened reveal band (camera
+   * distance 1.3 to 4.6, while the crown's projected ring is
+   * wide enough to carry them, radius 28px and up); inside
+   * the Hearth visit they step down — and the panel under
+   * the stage carries the same six lines in its full dress,
+   * so the jobs are always one glance below the stage. */
 
-  const PLATE_MIN_DIST = 2.0;
-  const PLATE_MIN_RING_PX = 40;
-  /* The proximity law (Aaron, Dec 5, 2026): the crown's
-   * plates stand only inside the reveal band — camera
-   * distance 3.2 and in — and only while each solid's own
-   * projected size can be read (14px and up), and a plate
-   * seats only within PLATE_TIE_PX of its form's seat, so a
-   * name never stands exiled from the thing it names. */
-  const PLATE_MAX_DIST = 3.2;
-  const PLATE_MIN_SOLID_PX = 14;
+  const PLATE_MIN_DIST = 1.3;
+  const PLATE_MIN_RING_PX = 28;
+  /* The proximity law (Aaron, Dec 5, 2026), widened by the
+   * Sphere cure (Dec 18, 2026, Fault 5): the crown's plates
+   * stood only between 2.0 and 3.2, never while travelling,
+   * so at Aaron's resting and near stops the five factors
+   * stood unlabelled. One gate set now serves the crown
+   * across this module and geometry's plates: the reveal
+   * band runs from near (1.3) through the resting stops to
+   * 4.6, each solid's own projected size floor drops to
+   * 10px, the ring floor to 28px, and the not-while-animating
+   * gate is replaced by a fade-in on settle (layoutPlates).
+   * A plate still seats only within PLATE_TIE_PX of its
+   * form's seat, so a name never stands exiled from the
+   * thing it names. The solids themselves stand at every
+   * distance, as the always-visible law holds; only their
+   * names catch up. */
+  const PLATE_MAX_DIST = 4.6;
+  const PLATE_MIN_SOLID_PX = 10;
   const PLATE_TIE_PX = 190;
 
   function plateText(factor) {
@@ -421,7 +434,7 @@
     return { full: ground.full.slice(), words: ground.words.slice() };
   }
 
-  function layoutPlates(context) {
+  function layoutPlates(context, nowMs) {
     const layer = state.plateLayer;
     if (!layer || !state.on) return;
     const THREE = context?.THREE;
@@ -436,16 +449,31 @@
     /* The stated step-downs (labels overhaul, Dec 4, 2026),
      * shared with the geometry plates: the plates rest in the
      * Years view (the years carry their own labels; the six
-     * lines stand in the panel below at every width) and while
-     * the camera is travelling — quiet during travel, back at
-     * rest. The solids themselves stand at every distance, as
-     * the always-visible law holds; only their name plates
-     * step down, by rule, in the open. */
+     * lines stand in the panel below at every width). Travel
+     * still rests them, but the old not-while-animating gate
+     * no longer decides whether they may stand at all
+     * (Sphere cure, Dec 18, 2026, Fault 5): on settle they
+     * fade in over ~350ms. The solids themselves stand at
+     * every distance, as the always-visible law holds; only
+     * their name plates step down, by rule, in the open. */
     const yearsView = typeof document !== "undefined"
       && document.querySelector("#sphere-mode-years")
         ?.getAttribute("aria-pressed") === "true";
     const travelling =
       globalThis.LivingTimeSphereCamera?.isAnimating?.() === true;
+    const now = Number(nowMs) || (typeof performance !== "undefined" ? performance.now() : 0);
+    if (travelling) {
+      state.travelSeen = true;
+      state.plateOpacity = 0;
+    } else if (state.travelSeen) {
+      state.travelSeen = false;
+      state.settleStart = now;
+      state.plateOpacity = 0;
+    } else if (state.settleStart) {
+      state.plateOpacity = Math.min(1, Math.max(0, (now - state.settleStart) / 350));
+    } else {
+      state.plateOpacity = 1;
+    }
     if (!canvasRect.width || !layerRect.width || inVisit || dist < PLATE_MIN_DIST || dist > PLATE_MAX_DIST || yearsView || travelling) {
       for (const p of state.plates) if (p.el.style.display !== "none") p.el.style.display = "none";
       return;
@@ -525,7 +553,7 @@
       const dy = Math.max(cy - h / 2 - anchor.y, 0, anchor.y - (cy + h / 2));
       return Math.hypot(dx, dy) <= PLATE_TIE_PX;
     };
-    const place = (plate, anchor, dx, dy, dirX, dirY) => {
+    const place = (plate, anchor, dx, dy, dirX, dirY, under) => {
       if (!anchor) { if (plate.el.style.display !== "none") plate.el.style.display = "none"; return; }
       /* Stage-fit pass (Dec 3, 2026): the size cache used to be
        * measured once, at the first layout — before the page's
@@ -576,6 +604,19 @@
         tries.push(clampC(base.x - dirY * side, base.y + dirX * side));
         tries.push(clampC(base.x + dirY * side, base.y - dirX * side));
       }
+      /* The under-crown seats (Sphere cure, Dec 18, 2026,
+       * Fault 5): when the top edge is crowded — the failure
+       * in Aaron's shots, where every outward seat was taken
+       * and the plates simply rested — a plate may re-seat
+       * under the crown instead of resting: below its form,
+       * and below the crown's centre on its own ray. The tie
+       * and the ground still decide, as everywhere here. */
+      if (under) {
+        tries.push(clampC(under.x, under.y));
+        const halfW = (plate.w || 120) * 0.6;
+        tries.push(clampC(under.x + halfW, under.y));
+        tries.push(clampC(under.x - halfW, under.y));
+      }
       /* The corner seats the overhaul added are withdrawn
        * (proximity law, Dec 5, 2026): a plate exiled to a
        * corner is not visibly tied to its form — the very
@@ -603,6 +644,9 @@
         plate.x = rx; plate.y = ry;
         plate.el.style.transform = `translate(${rx}px, ${ry}px)`;
       }
+      // The settle fade rides every placed plate, even one
+      // whose seat did not move this frame.
+      plate.el.style.opacity = String(state.plateOpacity ?? 1);
       if (plate.el.style.display === "none") plate.el.style.display = "";
     };
     FACTORS.forEach((factor, index) => {
@@ -637,11 +681,18 @@
       // ray from the centre.
       const reach = (Math.max(plate.w || 120, plate.h || 34) / 2) + 20
         + (index % 2) * 54;
-      place(plate, sp, dx * reach, dy * reach, dx, dy);
+      const under = {
+        x: centre.x + dx * ringPx * 0.6,
+        y: centre.y + ringPx + ((plate.h || 34) / 2) + 18,
+      };
+      place(plate, sp, dx * reach, dy * reach, dx, dy, under);
     });
     // The core's plate stands above the core itself.
     const corePlate = state.plates[state.plates.length - 1];
-    place(corePlate, centre, 0, -(((corePlate.h || 34) / 2) + 22), 0, -1);
+    place(corePlate, centre, 0, -(((corePlate.h || 34) / 2) + 22), 0, -1, {
+      x: centre.x,
+      y: centre.y + ringPx + ((corePlate.h || 34) / 2) + 18,
+    });
   }
 
   const extension = {
@@ -697,7 +748,7 @@
         const halo = state.core?.children?.[1];
         if (halo?.material) halo.material.opacity = far ? 0.1 : 0.16;
       }
-      layoutPlates(context);
+      layoutPlates(context, nowMs);
     },
     semanticTargets() {
       if (!state.on) return [];

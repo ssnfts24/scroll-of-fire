@@ -263,22 +263,43 @@
     }
   }
 
-  function readSpark() {
+  /* The keeper's Spark seat, from a stored companion record and
+   * the companion core that reads it. Pure: the record and the
+   * core are handed in, so the seat can be proven without a
+   * browser. Only a record whose seed parses seats a Spark —
+   * no seed, no seat, and never a stand-in. */
+  function sparkSeatFromRecord(record, Core) {
+    if (!record || !Core) return null;
+    if (typeof Core.parseSeed !== "function" || typeof Core.generate !== "function") return null;
+    if (!Core.parseSeed(record.seed)) return null;
+    const generated = Core.generate(record.seed);
+    if (!generated) return null;
+    return {
+      name: Core.displayName(record, generated),
+      kind: (generated.kind || generated.element) || record.kind || ""
+    };
+  }
+
+  /* The keeper's Spark seat on this device, read from the
+   * companion's own local seed — the same reading the room above
+   * makes. Exported so the 3D day world (the day-world adapter)
+   * seats the same Spark on the day's plinth (Fault 8 cure,
+   * Dec 18, 2026): one keeper, one Spark, the seat the room
+   * already knows. */
+  function readSparkSeat() {
     try {
       const Core = typeof window !== "undefined" ? window.SparkCompanion : null;
       if (!Core) return null;
       const raw = window.localStorage.getItem(Core.STORAGE_KEY);
       if (!raw) return null;
-      const record = JSON.parse(raw);
-      if (!record || !Core.parseSeed(record.seed)) return null;
-      const generated = Core.generate(record.seed);
-      return {
-        name: Core.displayName(record, generated),
-        kind: (generated && (generated.kind || generated.element)) || record.kind || ""
-      };
+      return sparkSeatFromRecord(JSON.parse(raw), Core);
     } catch {
       return null;
     }
+  }
+
+  function readSpark() {
+    return readSparkSeat();
   }
 
   function el(tag, className, text) {
@@ -588,6 +609,8 @@
     lastCycleCivilDate,
     skyLine,
     sparkTint,
-    buildRoomModel
+    buildRoomModel,
+    sparkSeatFromRecord,
+    readSparkSeat
   });
 });

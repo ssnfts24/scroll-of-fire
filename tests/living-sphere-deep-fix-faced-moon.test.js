@@ -58,13 +58,18 @@ function extractFn(source, startMarker, endMarker, depNames, deps) {
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
-function loadAperture(frontMoon) {
+function loadAperture(frontMoon, apertureMoon = frontMoon) {
+  // Sphere cure (Dec 18, 2026 — Fault 2): the aperture's exempt
+  // Moon is the aperture Moon — the selected Moon whenever a
+  // selection stands, else the faced Moon. The harness supplies
+  // it beside frontMoon; with no selection standing the two are
+  // the same Moon, exactly as the manager derives it.
   return extractFn(
     labels,
     "const railApertureOpacity",
     "/*\n       * B7.57 — semantic zoom LOD",
-    ["frontMoon", "stageRect", "centerX", "clamp"],
-    { frontMoon, stageRect: { width: 390 }, centerX: 195, clamp }
+    ["frontMoon", "apertureMoon", "stageRect", "centerX", "clamp"],
+    { frontMoon, apertureMoon, stageRect: { width: 390 }, centerX: 195, clamp }
   );
 }
 
@@ -99,6 +104,16 @@ test("deep-fix: the faced Moon's numerals never pass through the context apertur
   const aperture7 = loadAperture(7);
   assert.equal(aperture7(dayCandidate(7, 470)), 1);
   assert.equal(aperture7(dayCandidate(13, 470)), 0);
+  // Sphere cure (Dec 18, 2026 — Fault 2): with a selection
+  // standing on Moon 4 while Moon 13 is faced, the exemption
+  // follows the SELECTION — Moon 4's numerals never pass
+  // through the window, and the merely-faced Moon 13 answers
+  // to it like any context Moon.
+  const apertureSelected = loadAperture(13, 4);
+  assert.equal(apertureSelected(dayCandidate(4, 470)), 1);
+  assert.equal(apertureSelected(dayCandidate(4, -80)), 1);
+  assert.equal(apertureSelected(dayCandidate(13, 470)), 0);
+  assert.equal(apertureSelected(dayCandidate(13, 195)), 1);
 });
 
 test("deep-fix: the faced Moon reads at full strength at Moon View; Year View softening unchanged", () => {
@@ -555,7 +570,11 @@ test("repair: labels track their anchors between layout passes", () => {
   assert.match(labels, /kind: "connector"/);
   // The loop wakes on passes and on signature-unchanged updates,
   // and dispose cancels it.
-  assert.match(labels, /_ensureTrackLoop\(\);\n      return true;/);
+  // Sphere cure (Dec 18, 2026 — Fault 4): the Almanac bands'
+  // rebuild beat now stands between the loop wake and the
+  // pass's return, on the manager's own cadence — the law
+  // (the loop wakes on passes, the pass returns true) stands.
+  assert.match(labels, /_ensureTrackLoop\(\);\n      \/\/ Sphere cure \(Dec 18, 2026 — Fault 4\)[\s\S]*?syncBands\?\.\(\); \} catch \{ \/\* the lore layer stands or falls alone \*\/ \}\n      return true;/);
   assert.match(labels, /cancelAnimationFrame\(_trackRaf\)/);
 });
 

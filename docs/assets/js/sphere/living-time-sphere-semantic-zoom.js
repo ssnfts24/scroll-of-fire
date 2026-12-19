@@ -349,6 +349,23 @@
     return -(wavePhaseForSeat(seatIndex) / (Math.PI * 2)) * WAVE.PERIOD_MS;
   }
 
+  /*
+   * Almanac band gate (Sphere cure, Dec 18, 2026 — Fault 4):
+   * a planting-window band stands only on the FACED Moon, and
+   * only in the medium or near band — the same bands where that
+   * Moon's day plates are actually read. At far/detail the bands
+   * rest, so a year view can never carry a second grid of bands
+   * over the plates. Pure: the caller supplies the band, the
+   * band's Moon, and the faced Moon.
+   */
+  function almanacBandStands({ band, moon, facedMoon } = {}) {
+    const b = String(band || "").toLowerCase();
+    if (b !== BANDS.MEDIUM && b !== BANDS.NEAR) return false;
+    const m = Number(moon || 0);
+    const f = Number(facedMoon || 0);
+    return !!m && !!f && m === f;
+  }
+
   globalThis.LivingTimeSphereSemanticZoom = Object.freeze({
     BANDS,
     BAND_ORDER,
@@ -378,5 +395,6 @@
     wavePhaseForSeat,
     waveOffsetAt,
     waveDelayMsForSeat,
+    almanacBandStands,
   });
 })();

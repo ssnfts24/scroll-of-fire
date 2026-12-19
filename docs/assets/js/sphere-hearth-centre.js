@@ -1723,6 +1723,14 @@
     );
     bed.rotation.x = -Math.PI / 2;
     bed.position.y = PLATE_Y + 0.0015;
+    // Occlusion treatment (Sphere cure, Dec 18, 2026, Fault 1):
+    // the fire's transparent pieces carry standing render
+    // orders above the hub plate, the globe, and the Moon
+    // medallions, so the flame ring is drawn after them and
+    // is never swallowed by their transparent-pass ordering;
+    // depth testing itself stands, so the globe still truly
+    // hides the ring's far side, as a ball in a fire should.
+    bed.renderOrder = 8;
     g.add(bed);
     // Sphere polish (Nov 30, 2026): a soft pool of light under
     // the bed — the heart's glow spilled on the plate, additive
@@ -1751,6 +1759,7 @@
       })
     );
     halo.name = "hearth-centre-halo";
+    halo.renderOrder = 9;
     halo.rotation.x = -Math.PI / 2;
     halo.position.y = PLATE_Y + 0.0008;
     g.add(halo);
@@ -1767,6 +1776,8 @@
       flameCount
     );
     flame.name = "hearth-centre-flame";
+    flame.renderOrder = 11;
+    flame.material.depthWrite = false;
     flame.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     g.add(flame);
     return { group: g, bed, flame, flameCount, halo };
@@ -2631,6 +2642,26 @@
       // keep their standing light in every state.
       const heartStill = reduced || shed;
       const heartBreath = heartStill ? 0.5 : breath;
+      // The distance law (Sphere cure, Dec 18, 2026, Fault 1):
+      // the fire used to keep one size and one brightness at
+      // every camera distance, so at Aaron's wide stops it
+      // measured 4–8 px and read as no fire at all. No real
+      // scene light is added — that step is held for Aaron's
+      // word — instead the fire itself compensates: as the
+      // camera pulls back, the flames, the bed, and the halo
+      // pool grow (hearthScale / hearthTall) and the pool's
+      // and bed's held brightness rises (hearthGlow), on a
+      // ramp that is 1 at the centre-visit distances
+      // (dist ≤ 1.2) and full at the far stops (dist ≥ 4.5).
+      // At the distances the keeper actually rests at, the
+      // ring of fire stands roughly half again as large and
+      // its pool half again as bright as the old silence.
+      const camDist = Number(context.cameraState?.dist)
+        || (context.camera?.position ? context.camera.position.length() : 0);
+      const farT = Math.min(1, Math.max(0, (camDist - 1.2) / 3.3));
+      const hearthScale = 1 + 1.05 * farT;
+      const hearthTall = 1 + 0.35 * farT;
+      const hearthGlow = 1 + 0.55 * farT;
       // The flame, shaped by the core's breath.
       const flame = parts.hearth.flame;
       if (flame) {
@@ -2640,7 +2671,7 @@
           const angle = (i / n) * Math.PI * 2;
           const flicker = heartStill ? 1 : 0.82 + 0.3 * Math.sin(nowMs / 340 + i * 1.7) * breath + 0.18 * breath;
           dummy.position.set(Math.sin(angle) * 0.0965, PLATE_Y + 0.044, -Math.cos(angle) * 0.0965);
-          dummy.scale.set(1, Math.max(0.4, flicker), 1);
+          dummy.scale.set(hearthScale, Math.max(0.4, flicker) * hearthTall, hearthScale);
           dummy.rotation.set(0, 0, 0);
           dummy.updateMatrix();
           flame.setMatrixAt(i, dummy.matrix);
@@ -2652,7 +2683,8 @@
         flame.material.opacity = 0.82 + 0.18 * heartBreath;
       }
       if (parts.hearth.bed) {
-        parts.hearth.bed.material.opacity = 0.7 + 0.28 * heartBreath;
+        parts.hearth.bed.material.opacity = Math.min(1, (0.7 + 0.28 * heartBreath) * (1 + 0.12 * farT));
+        parts.hearth.bed.scale.set(hearthScale, hearthScale, 1);
       }
       // The light pool breathes with the heart on the same
       // ranges: in the still mode and under the shed it holds
@@ -2660,7 +2692,8 @@
       // in this room (Dec 3, 2026: the pool is what carries
       // the fire's reading to the resting distances).
       if (parts.hearth.halo) {
-        parts.hearth.halo.material.opacity = 0.20 + 0.12 * heartBreath;
+        parts.hearth.halo.material.opacity = Math.min(0.55, (0.20 + 0.12 * heartBreath) * hearthGlow);
+        parts.hearth.halo.scale.set(hearthScale, hearthScale, 1);
       }
       if (parts.embers) {
         parts.embers.material.opacity = 0.76 + 0.24 * heartBreath;
@@ -3077,7 +3110,11 @@
         kind: "hearth-centre",
         worldX: 0, worldY: 0.06, worldZ: 0,
         priority: 96,
-        showDistance: 1.6, resetDistance: 1.9, detailDistance: 1.0,
+        // Sphere cure (Dec 18, 2026, Fault 1): the Hearth names
+        // itself at resting distance, not only inside 1.6 — the
+        // show band now reaches the resting and far stops
+        // (3.4, reset 3.7 by the standing hysteresis shape).
+        showDistance: 3.4, resetDistance: 3.7, detailDistance: 1.0,
         interactive: false,
       }];
       if (state.parts.sparkGroup) {
@@ -4514,7 +4551,11 @@
       enter.type = "button";
       enter.id = "hearth-centre-enter";
       enter.className = "hearth-centre-btn";
-      enter.textContent = "The Hearth";
+      // Sphere cure (Dec 18, 2026, Fault 1): the pill is the
+      // door, so it says so — "Go to the Hearth". The edge
+      // marker and the bottom-nav tab keep their names;
+      // making the Hearth itself the door is held for Aaron.
+      enter.textContent = "Go to the Hearth";
       enter.addEventListener("click", () => enterCentreView(root));
       const leave = doc.createElement("button");
       leave.type = "button";
