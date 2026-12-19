@@ -124,7 +124,7 @@
 | `scripts/land-one-push.mjs` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2-extract-documents.py` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2_02_acquire_sources.py` | — |
-| `scripts/r2_02_build.py` | `docs/scripture/data/lemma-index.json`, `docs/scripture/data/context.json`, `docs/scripture/data/manifest.json` |
+| `scripts/r2_02_build.py` | `docs/scripture/data/lemma-index.json`, `docs/scripture/data/context.json`, `docs/scripture/data/manifest.json`, `docs/data/road-stops.json` |
 | `scripts/r2_02_lib.py` | — |
 | `scripts/r2_02_pages.py` | `docs/scripture/index.html`, `docs/scripture/about.html`, `docs/scripture/lemma.html` |
 | `scripts/r2_02_reports.py` | — |
