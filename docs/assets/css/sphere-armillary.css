@@ -1936,3 +1936,65 @@ html.living-time-sphere-page .sphere-play-bar-status {
     inset 0 1px 0 rgba(255, 240, 205, 0.3),
     0 3px 10px rgba(0, 0, 0, 0.35);
 }
+
+/* ── 6. The Sphere first (Dec 19, 2026 — the Sphere page cure,
+ * on Aaron's protected-release word) ─────────────────────────
+ * The standard, in the words the makeover recorded from Aaron:
+ * the page opens ON the Sphere — on a phone the Sphere is the
+ * first and whole visible thing, full-bleed; one hand operates
+ * it; the control tray never covers it; every mark explains
+ * itself in one plain line; the reading (almanac, lore, commons)
+ * stands BELOW as commentary.
+ *
+ * Measured before, on this branch at 390×844, settled frame:
+ * the reading sections the day-world modules seat in the
+ * wrapper — the weather legend (57px), the almanac lore legend
+ * (114px), the Open Commons (342px) — stood in the frame's
+ * column above the canvas wrap and took ~658px of it; the
+ * stage chain was left a 31px box, its drawing overflowing
+ * and clipped at the wrapper's foot, and the Sphere stood as
+ * a sliver between the commons and the dock. Aaron: "Last I
+ * looked on mobile I couldn't even see the sphere."
+ *
+ * The cure completes this sheet's own layout law: the column
+ * is ordered — the Moon line in the stage's top margin (its
+ * standing seat, sphere-fullscreen.css), then the stage, then
+ * the reading — the stage takes the column's whole height
+ * less the Moon line's row, and the column scrolls inside the
+ * frame (the page itself still never scrolls; the rooms sheet
+ * already scrolls the same way) so the reading stands below
+ * the Sphere, whole and reachable, as its commentary.
+ * Layout only: no geometry, rendering, camera, motion,
+ * selection, or label rule moves. */
+
+html.living-time-sphere-page body:not(.sphere-app) .sphere-wrapper {
+  overflow-y: auto;
+}
+
+/* The stage takes the first screen: the column's height minus
+ * the Moon line's own row (its pill and margins, measured
+ * 55px ≈ 3.5rem on the standing font — the honest trade the
+ * Dec 3 reseat named: the stage gives back the line's height;
+ * a larger system font grows the row and the column scrolls
+ * those few pixels, the stage whole at the open either way).
+ * The protected sheet's phone floor for the wrap stands
+ * beneath this as a floor, capped by the frame it stands in. */
+html.living-time-sphere-page body:not(.sphere-app) .sphere-wrapper > .sphere-canvas-wrap {
+  order: 1;
+  flex: 0 0 auto;
+  height: calc(100% - 3.5rem);
+}
+
+/* The alt views take the stage's own seat when they stand. */
+html.living-time-sphere-page body:not(.sphere-app) .sphere-wrapper > .sphere-alt-view {
+  order: 1;
+}
+
+/* The reading stands below the stage, in the page's own
+ * order: the weather, the lore, the commons. */
+html.living-time-sphere-page body:not(.sphere-app) .sphere-wrapper > .sphere-weather-legend,
+html.living-time-sphere-page body:not(.sphere-app) .sphere-wrapper > .sphere-almanac-lore-legend,
+html.living-time-sphere-page body:not(.sphere-app) .sphere-wrapper > .sphere-commons {
+  order: 2;
+  flex: 0 0 auto;
+}
