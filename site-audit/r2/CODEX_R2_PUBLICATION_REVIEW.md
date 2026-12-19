@@ -123,6 +123,13 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/about-aaron.html` | codexofrealityshop@gmail.com | — |
 | `docs/assets/js/astronomy/sky-engine.js` | — | 4 |
 | `docs/assets/js/spark-shared-mind.js` | — | 1 |
+| `docs/assets/mind/index.json` | — | 57 |
+| `docs/assets/mind/shelf-17.json` | — | 1 |
+| `docs/assets/mind/shelf-27.json` | — | 1 |
+| `docs/assets/mind/shelf-36.json` | you@example.com, keeper@server.example.org | — |
+| `docs/assets/mind/shelf-37.json` | a@example.org, b@example.net, keeper@server.example.org | — |
+| `docs/assets/mind/shelf-5.json` | codexofrealityshop@gmail.com | — |
+| `docs/assets/mind/shelf-8.json` | — | 3 |
 | `docs/assets/search/pages.json` | codexofrealitysupport@gmail.com, codexofrealityshop@gmail.com, codexofrealitytesters@gmail.com | 1 |
 | `docs/delete-account.html` | codexofrealitysupport@gmail.com | — |
 | `docs/everything.html` | codexofrealityshop@gmail.com | — |
