@@ -35,6 +35,40 @@
    and the earned-only tier marked "Earned, never sold". */
 (function () {
   "use strict";
+
+  /* The packed data road (assets/js/packed-data.js): the site's
+   * large data files are tried in packed tiny-mark form first
+   * and fall back to the plain file on any refusal. The loader
+   * is fetched on demand beside this file; a data URL that is
+   * not a packed surface goes straight to the plain road. */
+  var __packedDataReady = null;
+  function packedFetch(url, opts) {
+    if (!/assets\/data\/[a-z0-9-]+\.json($|[?#])/.test(String(url))) return fetch(url, opts);
+    if (window.CodexPackedData) return window.CodexPackedData.fetch(url, opts);
+    if (!__packedDataReady) {
+      __packedDataReady = new Promise(function (resolve) {
+        var done = false;
+        var finish = function () { if (!done) { done = true; resolve(); } };
+        try {
+          var base = "";
+          var tags = document.getElementsByTagName("script");
+          for (var i = 0; i < tags.length; i++) {
+            var m = /^(.*\/assets\/js\/)/.exec(tags[i].src || "");
+            if (m) { base = m[1]; break; }
+          }
+          var s = document.createElement("script");
+          s.src = base + "packed-data.js";
+          s.onload = finish;
+          s.onerror = finish;
+          document.head.appendChild(s);
+          setTimeout(finish, 1500);
+        } catch (e) { finish(); }
+      });
+    }
+    return __packedDataReady.then(function () {
+      return window.CodexPackedData ? window.CodexPackedData.fetch(url, opts) : fetch(url, opts);
+    });
+  }
   var section = document.getElementById("spark-stall");
   /* Whether DOMContentLoaded has passed — this module runs
    * before it (it stands early in the page's order), so the
@@ -810,7 +844,7 @@
 
   /* ---- the stall's own boot: only where the stall stands ---- */
   if (section) {
-    fetch("assets/data/spark-goods.json").then(function (r) { return r.json(); }).then(function (data) {
+    packedFetch("assets/data/spark-goods.json").then(function (r) { return r.json(); }).then(function (data) {
       /* This module stands FIRST in the page's script order,
        * and a warm catalogue can land before the companion
        * core and the Whole Record module — later in the
