@@ -62,7 +62,7 @@
    * -> the exact JSON value the plain file carries. Exported
    * for the generator's --check and the test battery. */
   function reconstruct(items, name) {
-    var skeleton = null, listKey = null, isRootList = false, isDict = false;
+    var skeleton = null, listKey = null, isRootList = false, isDict = false, isRootRecord = false;
     var byIndex = {}, order = [];
     items.forEach(function (it) {
       if (it.form === "standing") {
@@ -77,7 +77,8 @@
         listKey = skeleton.__list__ || null;
         isRootList = !!skeleton.__root_list__;
         isDict = !!skeleton.__dict__;
-        delete skeleton.__list__; delete skeleton.__root_list__; delete skeleton.__dict__;
+        isRootRecord = !!skeleton.__root_record__;
+        delete skeleton.__list__; delete skeleton.__root_list__; delete skeleton.__dict__; delete skeleton.__root_record__;
         return;
       }
       var m = new RegExp("^" + name.replace(/[-]/g, "\\-") + "-(\\d+)(?:~(.+))?$").exec(id);
@@ -115,6 +116,7 @@
       return item;
     });
     if (isRootList) return list;
+    if (isRootRecord) return list[0];
     if (isDict) {
       var pages = {};
       list.forEach(function (item) {

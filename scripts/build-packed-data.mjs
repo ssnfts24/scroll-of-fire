@@ -102,6 +102,7 @@ PROSE_MIN = 48
 PROSE_CAP = 4
 
 SURFACES = [
+    {"name": "school-live", "root": True},
     {"name": "one-word-words", "list": "entries"},
     {"name": "codex-updates", "list": None},
     {"name": "spark-goods", "list": "items"},
@@ -226,6 +227,9 @@ for surf in SURFACES:
             items.append(it)
         skeleton = dict(doc); skeleton[key] = {}
         skeleton["__list__"] = key; skeleton["__dict__"] = True
+    elif surf.get("root"):
+        items = [doc]
+        skeleton = {"__root_record__": True}
     elif surf.get("list"):
         key = surf["list"]
         items = doc[key]

@@ -296,7 +296,42 @@
       "stands " + rec.fences.secretsScan + ".";
   }
 
-  fetch("assets/data/school-live.json")
+
+  /* The packed data road (assets/js/packed-data.js): large data
+   * files are tried in packed tiny-mark form first and fall back
+   * to the plain file on any refusal. The loader is fetched on
+   * demand beside this file. (The fold seam, Dec 18, 2026: the
+   * school board's data joins the packed surfaces.) */
+  var __packedDataReady = null;
+  function packedFetch(url, opts) {
+    if (!/assets\/data\/[a-z0-9-]+\.json($|[?#])/.test(String(url))) return fetch(url, opts);
+    if (window.CodexPackedData) return window.CodexPackedData.fetch(url, opts);
+    if (!__packedDataReady) {
+      __packedDataReady = new Promise(function (resolve) {
+        var done = false;
+        var finish = function () { if (!done) { done = true; resolve(); } };
+        try {
+          var base = "";
+          var tags = document.getElementsByTagName("script");
+          for (var i = 0; i < tags.length; i++) {
+            var m = /^(.*\/assets\/js\/)/.exec(tags[i].src || "");
+            if (m) { base = m[1]; break; }
+          }
+          var s = document.createElement("script");
+          s.src = base + "packed-data.js";
+          s.onload = finish;
+          s.onerror = finish;
+          document.head.appendChild(s);
+          setTimeout(finish, 1500);
+        } catch (e) { finish(); }
+      });
+    }
+    return __packedDataReady.then(function () {
+      return window.CodexPackedData ? window.CodexPackedData.fetch(url, opts) : fetch(url, opts);
+    });
+  }
+
+  packedFetch("assets/data/school-live.json")
     .then(function (r) { if (!r.ok) throw new Error("record not loaded"); return r.json(); })
     .then(function (rec) {
       renderRing(rec);
