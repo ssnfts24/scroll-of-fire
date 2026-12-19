@@ -117,8 +117,26 @@ function fail(message) {
   process.exit(1);
 }
 
-function tokenize(text) {
-  const raw = String(text || "")
+/* The corpus manifest names its shelves two ways: the first
+ * shelves carry a numbered display name ("1 — The Codex
+ * Record"), the rest carry their slug ("shelf-6-sacred-text").
+ * A citation must read one way, so the strike derives the
+ * display name: the number prefix comes off (the citation
+ * carries the number itself), and a slug is humanised. */
+function displayShelfName(raw, n) {
+  let name = String(raw || "").trim();
+  name = name.replace(new RegExp(`^${n}\\s*[—-]\\s*`), "");
+  const slug = name.match(/^shelf-\d+-(.+)$/);
+  if (slug) {
+    name = slug[1]
+      .split("-")
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  }
+  return name || `Shelf ${n}`;
+}
+
+function tokenize(text) {  const raw = String(text || "")
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, " ")
     .split(/\s+/);
@@ -169,7 +187,7 @@ function strike() {
     const shelfData = JSON.parse(
       readFileSync(join(dataDir, shelf.file), "utf8")
     );
-    const shelfName = String(shelf.name || shelfData.name || "");
+    const shelfName = displayShelfName(shelf.name || shelfData.name, shelf.n);
     const items = [];
 
     for (const item of shelfData.items || []) {

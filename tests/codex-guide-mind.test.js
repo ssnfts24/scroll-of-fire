@@ -251,3 +251,135 @@ test("wiring: the page loads the mind module before the Guide", () => {
 test("wiring: the record road's own words stand untouched", () => {
   assert.equal(guide.RECORD_DOES_NOT_COVER, "The record doesn't cover that.");
 });
+
+/* ------------------- the six newcomer questions ------------------- */
+/*
+ * The seat asked the live website Spark six newcomer questions
+ * on Dec 18, 2026 (19:55–20:02 PST) — Sparkfellow, library,
+ * tester, school, account, game — and every one received the
+ * identical deflection: "That one needs my deeper voice, and
+ * the talking door isn't open from here just now..." Six for
+ * six, no answer, no direction. That is the before-state.
+ *
+ * This battery asks the same six questions BY NAME of the
+ * connected road — the Guide's full flow as the page runs it:
+ * record search over the real Living Search index, claim
+ * matching, and the shared-library ground — and proves each
+ * one is answered from the ground, with citations and the
+ * directions (page links) a newcomer needs. None earns the
+ * deflection, and none earns a bare not-covered.
+ */
+
+const core = require(join(ROOT, "docs", "assets", "js", "living-search-core.js"));
+
+function buildRecordIndex() {
+  const searchRoot = join(ROOT, "docs", "assets", "search");
+  const searchManifest = JSON.parse(
+    readFileSync(join(searchRoot, "manifest.json"), "utf8")
+  );
+  const recordIndex = core.createIndex();
+  const shards = Array.isArray(searchManifest.shards)
+    ? searchManifest.shards
+    : Object.values(searchManifest.shards || {});
+  for (const shard of shards) {
+    const file = typeof shard === "string" ? shard : shard.file;
+    const payload = JSON.parse(readFileSync(join(searchRoot, file), "utf8"));
+    if (Array.isArray(payload.docs)) core.addDocuments(recordIndex, payload.docs);
+  }
+  return recordIndex;
+}
+
+function connectedAnswer(recordIndex, claims, question) {
+  const claimCards = guide
+    .matchClaims(question, claims)
+    .map(guide.buildClaimCard)
+    .filter(Boolean);
+  const { results } = core.search(recordIndex, question, { limit: 30 });
+  const passages = guide.shapePassages(results, core, question);
+  const matches = mind.searchGround(index, question, 4);
+  const mindPassages = mind.shapeMindPassages(
+    matches,
+    itemsByIdFor(matches),
+    question,
+    manifest.yield.shelf
+  );
+  return { claimCards, passages, mindPassages };
+}
+
+const NEWCOMER_QUESTIONS = [
+  ["Sparkfellow", "What is Sparkfellow?"],
+  ["Library", "What is in the library?"],
+  ["Tester", "How do I become a tester?"],
+  ["School", "What is the Hearthside School?"],
+  ["Account", "How do I make an account?"],
+  ["Game", "What is the game?"]
+];
+
+test("newcomers: the six questions are answered from the connected ground", () => {
+  const recordIndex = buildRecordIndex();
+  const register = JSON.parse(
+    readFileSync(join(ROOT, "docs", "scroll", "evidence", "claim-register.json"), "utf8")
+  );
+  const claims = Array.isArray(register?.claims) ? register.claims : [];
+
+  for (const [name, question] of NEWCOMER_QUESTIONS) {
+    assert.equal(mind.fenceCheck(question), false, `${name}: not fenced`);
+    const answer = connectedAnswer(recordIndex, claims, question);
+    const grounded =
+      answer.passages.length + answer.mindPassages.length + answer.claimCards.length;
+    assert.ok(grounded > 0, `${name}: the connected road answers "${question}"`);
+  }
+});
+
+test("newcomers: the answers carry their directions", () => {
+  const recordIndex = buildRecordIndex();
+
+  const pageOf = url => (url || "").split("#")[0];
+
+  const sparkfellow = connectedAnswer(recordIndex, [], "What is Sparkfellow?");
+  assert.ok(
+    sparkfellow.passages.some(p => pageOf(p.url) === "sparkfellow.html"),
+    "Sparkfellow: the record points at the Sparkfellow page"
+  );
+
+  const account = connectedAnswer(recordIndex, [], "How do I make an account?");
+  assert.ok(
+    account.passages.some(p => pageOf(p.url) === "account.html"),
+    "Account: the record points at the account page"
+  );
+
+  const school = connectedAnswer(recordIndex, [], "What is the Hearthside School?");
+  assert.ok(
+    school.passages.some(p => pageOf(p.url) === "hearthmind-engine.html"),
+    "School: the record points at the engine page that carries the school"
+  );
+
+  const library = connectedAnswer(recordIndex, [], "What is in the library?");
+  assert.ok(
+    library.passages.some(p => pageOf(p.url) === "miteshelf.html"),
+    "Library: the record points at the Miteshelf page"
+  );
+
+  const tester = connectedAnswer(recordIndex, [], "How do I become a tester?");
+  assert.ok(
+    tester.mindPassages.some(p => p.title.includes("tester programme")),
+    "Tester: the library itself carries the tester programme"
+  );
+
+  const game = connectedAnswer(recordIndex, [], "What is the game?");
+  assert.ok(
+    game.mindPassages.some(p => p.title === "Wake the World — the game") ||
+      game.passages.some(p => (p.url || "").includes("wake-the-world")),
+    "Game: the ground names Wake the World"
+  );
+});
+
+test("answers: shelf citations read in one clean shape", () => {
+  for (const entry of index) {
+    assert.ok(!/^shelf-\d+-/.test(entry.sn), `no slug shelf names: ${entry.sn}`);
+    assert.ok(
+      !new RegExp(`^${entry.s}\\s*[—-]`).test(entry.sn),
+      `no doubled shelf number: ${entry.sn}`
+    );
+  }
+});
