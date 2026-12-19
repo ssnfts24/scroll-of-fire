@@ -187,14 +187,16 @@ const PLACE_CURATION = {
     aliases: ["witness", "witness's page"]
   },
   "downloads.html": {
-    /* The Library, in the travel bar's own naming: the integrity
-     * archive. Miteshelf is the other library — the app — and the
-     * two are kept apart here on purpose (Dec 18, 2026: the bar's
-     * "Library" leads to this archive, while the app hides behind
-     * the lineup; the Guide names both, separately). */
-    name: "the Library",
-    about: "The integrity archive: sealed files, kept in the open, with their checksums beside them. (The other library is Miteshelf, the library on the phone.)",
-    aliases: ["downloads", "the downloads", "the library", "library", "the integrity archive", "integrity archive", "the archive"]
+    /* The integrity archive. The house's word "library" carries
+     * three rooms and they are kept apart (Dec 18, 2026): the
+     * Scroll Library (scroll/index.html — where a spoken "where
+     * is the library" has always led, per the standing asks),
+     * Miteshelf the app, and this archive. The front door's bar
+     * labels this room "Library"; the Guide names it by its own
+     * work — the archive — so the three never blur. */
+    name: "the Integrity Archive",
+    about: "The integrity archive: sealed files, kept in the open, with their checksums beside them. (The house's other libraries are the Scroll Library and Miteshelf, the library on the phone.)",
+    aliases: ["downloads", "the downloads", "the integrity archive", "integrity archive", "the archive"]
   },
   "lab.html": {
     name: "the Lab",
@@ -300,9 +302,14 @@ const PLACE_CURATION = {
     aliases: ["number witness", "the number reading"]
   },
   "scroll/index.html": {
-    /* Bare "library" belongs to the archive (downloads.html) and
-     * to Miteshelf the app; this room answers to its own name. */
-    aliases: ["the scroll library", "scroll library", "the unsealed library", "unsealed library"]
+    /* The Scroll Library — and bare "library" leads here, as the
+     * standing asks have always had it. The telling names the
+     * other two libraries apart (Miteshelf the app; the integrity
+     * archive at Downloads), so the separation is spoken even
+     * where the one word is shared. */
+    name: "the Scroll Library",
+    about: "The Scroll Library: the Unsealed Scroll itself, the full manuscript in its shelves. (The house's other libraries are Miteshelf, the library on the phone, and the integrity archive on the Downloads page.)",
+    aliases: ["the scroll library", "scroll library", "the unsealed library", "unsealed library", "the library", "library"]
   },
   "systems/frequencies.html": {
     aliases: ["frequency governance", "the frequencies", "frequencies", "the sound observatory"]
@@ -491,8 +498,8 @@ const TOPICS = [
   {
     id: "library",
     keys: ["library", "the library", "libraries"],
-    line: "There are two libraries, and they are different doors. Miteshelf is the library on your phone — the house library, whole and offline, in the app. The Library on this site is the integrity archive: sealed files, kept in the open, with their checksums beside them.",
-    more: "Miteshelf's page tells what the app holds and what it costs; the archive stands on the Downloads page. The Scroll Library — the Unsealed Scroll itself — is a third room, under the Scroll's own door.",
+    line: "The house keeps three libraries, and they are different doors. The Scroll Library is the Unsealed Scroll itself, on this site. Miteshelf is the library on your phone — the house library, whole and offline, in the app. And the integrity archive — sealed files with their checksums — stands on the Downloads page.",
+    more: "A spoken 'where is the library' leads to the Scroll Library, as it always has; Miteshelf's page tells what the app holds and what it costs, and the archive stands on the Downloads page.",
     href: "miteshelf.html",
     label: "See Miteshelf, the library app"
   },

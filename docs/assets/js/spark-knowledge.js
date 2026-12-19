@@ -203,14 +203,12 @@ window.SparkKnowledge = {
   },
   {
    "path": "downloads.html",
-   "name": "the Library",
-   "about": "The integrity archive: sealed files, kept in the open, with their checksums beside them. (The other library is Miteshelf, the library on the phone.)",
+   "name": "the Integrity Archive",
+   "about": "The integrity archive: sealed files, kept in the open, with their checksums beside them. (The house's other libraries are the Scroll Library and Miteshelf, the library on the phone.)",
    "domain": "Products",
    "aliases": [
     "downloads",
     "the downloads",
-    "the library",
-    "library",
     "the integrity archive",
     "integrity archive",
     "the archive"
@@ -678,14 +676,16 @@ window.SparkKnowledge = {
   },
   {
    "path": "scroll/index.html",
-   "name": "Scroll of Fire · Unsealed Library",
-   "about": "Read the preserved Scroll of Fire manuscript in an organized, source-linked library.",
+   "name": "the Scroll Library",
+   "about": "The Scroll Library: the Unsealed Scroll itself, the full manuscript in its shelves. (The house's other libraries are Miteshelf, the library on the phone, and the integrity archive on the Downloads page.)",
    "domain": "Knowledge",
    "aliases": [
     "the scroll library",
     "scroll library",
     "the unsealed library",
-    "unsealed library"
+    "unsealed library",
+    "the library",
+    "library"
    ]
   },
   {
@@ -1320,8 +1320,8 @@ window.SparkKnowledge = {
     "the library",
     "libraries"
    ],
-   "line": "There are two libraries, and they are different doors. Miteshelf is the library on your phone — the house library, whole and offline, in the app. The Library on this site is the integrity archive: sealed files, kept in the open, with their checksums beside them.",
-   "more": "Miteshelf's page tells what the app holds and what it costs; the archive stands on the Downloads page. The Scroll Library — the Unsealed Scroll itself — is a third room, under the Scroll's own door.",
+   "line": "The house keeps three libraries, and they are different doors. The Scroll Library is the Unsealed Scroll itself, on this site. Miteshelf is the library on your phone — the house library, whole and offline, in the app. And the integrity archive — sealed files with their checksums — stands on the Downloads page.",
+   "more": "A spoken 'where is the library' leads to the Scroll Library, as it always has; Miteshelf's page tells what the app holds and what it costs, and the archive stands on the Downloads page.",
    "href": "miteshelf.html",
    "label": "See Miteshelf, the library app"
   },

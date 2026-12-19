@@ -1051,6 +1051,26 @@
       roam.figureBtn.setAttribute("data-gait", companion.shape ? companion.shape.gait : "stroll");
       roam.figureBtn.setAttribute("aria-label",
         stop.final ? `You are listening to ${name}. Tap the Spark to finish.` : `You are listening to ${name}. Tap the Spark to go on.`);
+      /* The stop's choices are built before its words are
+       * set and its stand is settled: they are part of the
+       * cluster, and a stand clamped for a cluster without
+       * them is too small once they arrive — the cluster
+       * grows past the screen's edge with the figure on it
+       * (Aaron's phone, Dec 18, 2026). Measured whole, the
+       * stand is chosen whole. */
+      roam.choicesEl.hidden = true;
+      roam.choicesEl.innerHTML = "";
+      if (stop.choices) {
+        roam.choicesEl.hidden = false;
+        for (const choice of stop.choices) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "spark-roam-choice";
+          b.textContent = choice.label;
+          b.addEventListener("click", () => choice.go({ advance, showIndex: (i) => show(i) }));
+          roam.choicesEl.appendChild(b);
+        }
+      }
       roam.whoEl.textContent = name;
       roam.textEl.textContent = stop.text;
       roam.hintEl.textContent = stop.final
@@ -1071,27 +1091,6 @@
       } else if (stop.visual === "card") {
         roam.visualEl.innerHTML =
           `<div class="tour-card"><strong>The First Card</strong><span>✦</span><em>never tradable</em></div>`;
-      }
-      /* The stop's choices are built BEFORE the stand is
-       * chosen, not after: they are part of the cluster,
-       * and a stand clamped for a cluster without them
-       * is too small once they arrive — the cluster
-       * grows past the screen's edge with the figure on
-       * it (Aaron's phone, Dec 18, 2026: the Spark half
-       * cut off at the right edge of the Email button).
-       * Measured whole, the stand is chosen whole. */
-      roam.choicesEl.hidden = true;
-      roam.choicesEl.innerHTML = "";
-      if (stop.choices) {
-        roam.choicesEl.hidden = false;
-        for (const choice of stop.choices) {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = "spark-roam-choice";
-          b.textContent = choice.label;
-          b.addEventListener("click", () => choice.go({ advance, showIndex: (i) => show(i) }));
-          roam.choicesEl.appendChild(b);
-        }
       }
       clearSpot();
       const target = stop.targetEl || (stop.target ? document.querySelector(stop.target) : null);

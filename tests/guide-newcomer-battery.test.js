@@ -152,24 +152,29 @@ test("battery: What is Sparkfellow and how do I get it?", () => {
   );
 });
 
-test("battery: Where is the library? — the two libraries, named apart", () => {
-  /* The archive meaning: the bar's own Library. */
+test("battery: Where is the library? — the libraries, named apart", () => {
+  /* The standing asks have always led a spoken "where is the
+   * library" to the Scroll Library; the place's own telling
+   * names the other two libraries apart. */
   assertGround("Where is the library?", {
-    subject: "Library",
-    href: "downloads.html",
+    subject: "library",
+    href: "scroll/index.html",
     via: "place",
-    says: ["integrity archive"]
+    says: ["Scroll Library", "Miteshelf", "integrity archive"]
   });
   /* The app meaning: Miteshelf, the library on the phone. */
   const topic = assertGround("Where is the library?", {
     subject: "Miteshelf",
     href: "miteshelf.html",
     via: "topic",
-    says: ["integrity archive", "library on your phone"]
+    says: ["integrity archive", "library on your phone", "Scroll Library"]
   });
-  assert.ok(topic, "the library topic separates the two meanings in one telling");
+  assert.ok(topic, "the library topic separates the meanings in one telling");
   const app = placeByPath("miteshelf.html");
   assert.ok(app && /library/i.test(app.about), "Miteshelf's own place names it a library");
+  const archive = placeByPath("downloads.html");
+  assert.ok(archive && /integrity archive/i.test(archive.name + " " + archive.about),
+    "the archive stands under its own name, not the shared word");
 });
 
 test("battery: How do I become a tester?", () => {
@@ -268,7 +273,7 @@ test("battery: Where is the Road?", () => {
 
 const ROUTED = [
   ["What is Sparkfellow and how do I get it?", "Sparkfellow", "sparkfellow.html"],
-  ["Where is the library?", "library", "downloads.html"],
+  ["Where is the library?", "library", "scroll/index.html"],
   ["How do I become a tester?", "tester", "sparkept.html"],
   ["What is the school?", "school", "school.html"],
   ["How does the account work?", "account", "account.html"],
@@ -301,11 +306,11 @@ test("routing: the six questions, and their kin, are answered from the ground wi
   }
 });
 
-test("routing: the library question spoken from the ground names both libraries", () => {
+test("routing: the library question spoken from the ground names the libraries apart", () => {
   const a = wayfinding.answer("Where is the library?", knowledge, { here: "index.html" });
   assert.ok(a && a.text, "an answer stands");
   assert.ok(/Miteshelf/.test(a.text) && /integrity archive/.test(a.text),
-    `both meanings in one telling; got: ${a.text.slice(0, 160)}`);
+    `the other libraries named in the telling; got: ${a.text.slice(0, 160)}`);
 });
 
 test("cure 1: header and Spark read one door state — the fallthrough never contradicts it", async () => {
