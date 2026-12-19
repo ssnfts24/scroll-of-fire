@@ -131,10 +131,10 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 232 |
+| `docs/assets/css/site-mobile.css` | 237 |
 | `docs/assets/css/spark-companion.css` | 228 |
 | `docs/assets/css/living-ui.css` | 193 |
-| `docs/assets/css/animations.css` | 127 |
+| `docs/assets/css/animations.css` | 132 |
 | `docs/assets/css/spark-agent-seat.css` | 114 |
 | `docs/scripture/assets/scripture.css` | 102 |
 | `docs/assets/css/codex.css` | 90 |
@@ -151,7 +151,7 @@
 | `docs/assets/js/site.js` | 208 |
 | `docs/assets/js/living-ui.js` | 193 |
 | `docs/assets/js/living-nav.js` | 193 |
-| `docs/assets/js/motion.js` | 124 |
+| `docs/assets/js/motion.js` | 129 |
 | `docs/assets/js/spark-relations.js` | 121 |
 | `docs/assets/js/spark-agent-seat.js` | 116 |
 | `docs/scripture/assets/scripture.js` | 102 |
