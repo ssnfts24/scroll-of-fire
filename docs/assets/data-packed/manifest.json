@@ -40,13 +40,23 @@
    "packedSha256": "7ff7a791d4be31b52f5f389527c3d4f9987168e221fabb982d44fe5498d37dce"
   },
   "link-graph": {
-   "plain": 513665,
-   "items": 262,
+   "plain": 515520,
+   "items": 263,
    "earn": 0,
-   "plainSha256": "f807ae4564943cb5a31b40a6bd7b1cee5e55a0bbc96574011a891e484a30e273",
-   "packed": 259196,
-   "packedSha256": "320dc5bae28f02019c470304b6be10f75aa75084bc4cc78928c5cd75feb2d186"
+   "plainSha256": "24d7cf197fd4a238a3f3c9fe9157b5c2e00e0d2748eb82dcccf222468d6ace42",
+   "packed": 260050,
+   "packedSha256": "b0b73207b4dbd368a4b01819386877402159060eaa8384b4bd94eb422f3283b6"
   }
  },
- "plainOnly": []
+ "plainOnly": [
+  {
+   "name": "school-live",
+   "reason": "packed store 34680 B does not beat plain 13485 B; the surface rides plain",
+   "plain": 13485,
+   "items": 1,
+   "earn": 0,
+   "plainSha256": "8c0edfd5daf506dc0c481ed2be6c760e84bdd45c17aea5cd2132f75825e83a93",
+   "packed": 34680
+  }
+ ]
 }
