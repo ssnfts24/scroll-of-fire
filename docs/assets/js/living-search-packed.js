@@ -44,9 +44,64 @@
     throw new Error("living-search-packed: " + message);
   }
 
+  /* The composed registry (guarded composition, the office
+   * codec's tm-2.1 fold) rides the packed manifest beside the
+   * shards: an array of [word, fragment, suffix] triples with its
+   * own count and sha256. A decoder reading a composed stream
+   * without its registry reads another language and says nothing
+   * about it, so a manifest that declares a registry and carries
+   * a broken one refuses the packed road whole. */
+  function composedFromManifest(manifest) {
+    if (!manifest || manifest.composedPairs === undefined) return null;
+    var pairs = manifest.composedPairs;
+    if (!Array.isArray(pairs)) return null;
+    for (var n = 0; n < pairs.length; n++) {
+      var t = pairs[n];
+      if (!Array.isArray(t) || t.length !== 3 ||
+          typeof t[0] !== "string" || typeof t[1] !== "string" ||
+          typeof t[2] !== "string" || t[2].length !== 1 ||
+          "sdgnrt".indexOf(t[2]) < 0) {
+        return null;
+      }
+    }
+    return pairs;
+  }
+
+  /* The registry's sha256, checked where a synchronous sha256
+   * stands (the repo's checks and tests, under node). On the
+   * browser road it returns null, "not checkable here", the same
+   * standing the shard hashes themselves keep there: the manifest
+   * is same-origin content, and its integrity proofs live in the
+   * repo's checks, which fail loudly. */
+  function composedTableSha256(pairs) {
+    var req = null;
+    try { req = typeof require === "function" ? require : null; } catch (err) { req = null; }
+    if (!req) return null;
+    var crypto;
+    try { crypto = req("node:crypto"); } catch (err) { return null; }
+    return crypto.createHash("sha256")
+      .update(JSON.stringify(pairs), "utf8").digest("hex");
+  }
+
+  /* true: the manifest carries no registry, or a whole one.
+   * false: it declares one and the one it carries is broken. */
+  function verifyComposedTable(manifest) {
+    if (!manifest) return false;
+    if (manifest.composedPairs === undefined &&
+        manifest.composedSha256 === undefined) return true;
+    var pairs = composedFromManifest(manifest);
+    if (!pairs) return false;
+    if (manifest.composedCount !== pairs.length) return false;
+    var sha = composedTableSha256(pairs);
+    if (sha !== null && sha !== manifest.composedSha256) return false;
+    return true;
+  }
+
   /* Packed bytes -> the shard's documents, in index order.
-   * options: { stamp, area, count }: every one that is given is
-   * enforced; a mismatch refuses the whole shard. */
+   * options: { stamp, area, count, composed }: every one that is
+   * given is enforced; a mismatch refuses the whole shard.
+   * composed is the manifest's registry, threaded to the decoder;
+   * without it the decoder reads the pre-fold language only. */
   function decodePackedShard(input, options) {
     options = options || {};
     var tm = tinyMark();
@@ -54,7 +109,10 @@
       fail("the tiny-mark decode road is not loaded");
     }
     var bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
-    var store = tm.loadPacked(bytes, { expectedStamp: options.stamp || undefined });
+    var store = tm.loadPacked(bytes, {
+      expectedStamp: options.stamp || undefined,
+      composed: options.composed || undefined
+    });
     var docs = [];
     var pending = null;
     store.items.forEach(function (item) {
@@ -192,9 +250,11 @@
     }).then(function (manifest) {
       var entry = manifest && manifest.shards && manifest.shards[options.area];
       if (!entry) return null;
+      if (!verifyComposedTable(manifest)) return null;
       return fetchBytes(options.packedRoot + entry.file, options).then(function (bytes) {
         return tryDecodePackedShard(bytes, {
-          stamp: manifest.stamp, area: options.area, count: entry.count
+          stamp: manifest.stamp, area: options.area, count: entry.count,
+          composed: composedFromManifest(manifest) || undefined
         });
       });
     }).catch(function () { return null; });
@@ -215,6 +275,8 @@
     DATA_SUFFIX: DATA_SUFFIX,
     decodePackedShard: decodePackedShard,
     tryDecodePackedShard: tryDecodePackedShard,
-    loadShardDocs: loadShardDocs
+    loadShardDocs: loadShardDocs,
+    composedFromManifest: composedFromManifest,
+    verifyComposedTable: verifyComposedTable
   };
 });

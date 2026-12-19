@@ -56,12 +56,27 @@
  * The bench stands outside this repo:
  *   TINYMARK_OFFICE_DIR (default ~/workspace/spark-shorthand)
  *
+ * Guarded composition (the office codec's tm-2.1 fold, Dec 18,
+ * 2026) rides the manifest: the strike copies the codec's
+ * composed registry into manifest.json as [word, fragment,
+ * suffix] triples with a count and a sha256, and the site's
+ * decode road reads composed streams only under that registry.
+ * The registry is the same class of data as the dictionary the
+ * shards already carry in the open; the canon stays home. A
+ * decoder without the registry reads composed forms as their
+ * base word, a hyphen, and a particle, and says nothing: that
+ * silent misreading is the drift this generator was cured of,
+ * and the registry in the manifest is what makes it impossible
+ * to repeat quietly.
+ *
  * Usage:
  *   node scripts/build-search-index-packed.mjs [--check]
  * --check compares the standing assets against a fresh strike and
  * exits 1 on drift. Where the bench does not stand, --check
- * verifies the standing assets' own consistency through the JS
- * decode road and says so (the build-tinymark-stores.mjs shape).
+ * proves the standing pair the other way: every shard decoded
+ * through the site's own JS road, under the manifest's registry,
+ * matched against the plain index field by field (prose by the
+ * search token stream, data exact), and it says so.
  */
 import { spawnSync } from "node:child_process";
 import crypto from "node:crypto";
@@ -137,6 +152,20 @@ tm = TinyMarks(td)
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
+# The composed registry rides the manifest: [word, fragment,
+# suffix] triples, sorted, with a sha256 over the canonical JSON
+# the JS road recomputes (JSON.stringify of the same array; the
+# entries are ASCII by the codec's own shape, asserted here so a
+# future entry that breaks the parity fails the strike loudly).
+COMPOSED_PAIRS = sorted([w, f, s] for w, (f, s) in td.composed.items())
+for _t in COMPOSED_PAIRS:
+    if any(ord(c) > 127 for c in "".join(_t)):
+        raise SystemExit("the composed registry holds a non-ASCII "
+                         "entry; the manifest hash road cannot "
+                         "carry it")
+COMPOSED_SHA = sha(json.dumps(COMPOSED_PAIRS, ensure_ascii=False,
+                              separators=(",", ":")).encode("utf-8"))
+
 def plain_record(doc):
     return json.dumps(doc, ensure_ascii=False, separators=(",", ":"))
 
@@ -196,6 +225,16 @@ manifest = {
              "back to the plain shard."),
     "shards": {},
     "plainOnly": PLAIN_ONLY,
+    "composedPairs": COMPOSED_PAIRS,
+    "composedCount": len(COMPOSED_PAIRS),
+    "composedSha256": COMPOSED_SHA,
+    "composedNote": ("The office codec's guarded-composition "
+                     "registry (tm-2.1): a derived word may ride "
+                     "as its base's coded fragment + '-' + a "
+                     "suffix letter, registered pairs only. The "
+                     "decode road reads composed streams only "
+                     "under this registry; its sha256 is over the "
+                     "canonical JSON of composedPairs."),
 }
 summary = {}
 for area in AREAS:
@@ -317,13 +356,23 @@ function outputNames() {
 
 /* Verify the standing assets on their own terms, for machines
  * where the bench does not stand: every packed shard must decode
- * through the JS road, under the manifest's stamp, to the
- * manifest's count, and the hashes must stand. */
+ * through the site's own JS road, under the manifest's stamp and
+ * its composed registry, and reproduce the plain index field by
+ * field: prose by the search core's token stream, data exact.
+ * This is the guard that bites where no bench stands (a fresh
+ * checkout, CI, a landing): a codec drift that changes what the
+ * road reads fails here loudly instead of serving stale text. */
 function verifyStandingAlone() {
   const manifestPath = join(OUT_DIR, "manifest.json");
   if (!existsSync(manifestPath)) fail("--check: no standing packed manifest");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const Packed = require(join(ROOT, "docs/assets/js/living-search-packed.js"));
+  const Core = require(join(ROOT, "docs/assets/js/living-search-core.js"));
+  if (!Packed.verifyComposedTable(manifest)) {
+    fail("--check: the packed manifest's composed registry does not match its own count or sha256; run: npm run search:packed");
+  }
+  const composed = Packed.composedFromManifest(manifest) || undefined;
+  let total = 0;
   for (const area of AREAS) {
     const entry = manifest.shards[area];
     const path = join(OUT_DIR, entry.file);
@@ -333,11 +382,40 @@ function verifyStandingAlone() {
       fail(`--check: ${entry.file} does not match the packed manifest`);
     }
     const docs = Packed.decodePackedShard(bytes, {
-      stamp: manifest.stamp, area, count: entry.count
+      stamp: manifest.stamp, area, count: entry.count, composed
     });
-    console.log(`build-search-index-packed: ${area} shard stands on its own proof: stamp ${manifest.stamp}, ${docs.length} documents, ${bytes.length} B`);
+    const plainPath = join(ROOT, "docs/assets/search", `${area}.json`);
+    const plain = JSON.parse(readFileSync(plainPath, "utf8"));
+    if (plain.stamp !== manifest.stamp) {
+      fail(`--check: the plain ${area} shard's stamp differs from the packed manifest's`);
+    }
+    if (docs.length !== plain.docs.length) {
+      fail(`--check: ${area}: packed road reads ${docs.length} documents, the plain index holds ${plain.docs.length}`);
+    }
+    docs.forEach((doc, n) => {
+      const want = plain.docs[n];
+      if (doc.i !== want.i) {
+        fail(`--check: ${area} document ${n} is ${doc.i} on the packed road, ${want.i} in the plain index`);
+      }
+      for (const field of Object.keys(want)) {
+        if (field === "t" || field === "h" || field === "b") {
+          if (JSON.stringify(Core.tokenize(doc[field])) !==
+              JSON.stringify(Core.tokenize(want[field]))) {
+            fail(`--check: ${area} ${doc.i}: the packed road's ${field} token stream differs from the plain index; run: npm run search:packed`);
+          }
+        } else if (typeof want[field] === "object") {
+          if (JSON.stringify(doc[field]) !== JSON.stringify(want[field])) {
+            fail(`--check: ${area} ${doc.i}: data field ${field} differs from the plain index`);
+          }
+        } else if (String(doc[field]) !== String(want[field])) {
+          fail(`--check: ${area} ${doc.i}: data field ${field} differs from the plain index`);
+        }
+      }
+    });
+    total += docs.length;
+    console.log(`build-search-index-packed: ${area}: ${docs.length} documents decoded through the site's road and matched to the plain index field by field`);
   }
-  console.log(`build-search-index-packed: --check passed on internal consistency only (the bench does not stand at ${OFFICE_DIR}, so no fresh strike was compared)`);
+  console.log(`build-search-index-packed: --check passed on the internal proof: ${total} documents across ${AREAS.length} shards, decoded under the manifest's composed registry (${manifest.composedCount} pairs) and matched to the plain index (the bench does not stand at ${OFFICE_DIR}, so no fresh strike was compared)`);
 }
 
 async function main() {
