@@ -238,6 +238,12 @@
   </url>
 
   <url>
+    <loc>https://codexofreality.org/school.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://codexofreality.org/meet.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

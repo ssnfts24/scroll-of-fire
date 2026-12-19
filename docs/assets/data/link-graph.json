@@ -813,7 +813,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 105,
+   "outTotal": 106,
    "inTotal": 6
   },
   "codex-guide.html": {
@@ -1889,7 +1889,13 @@
   "hearthmind-engine.html": {
    "title": "The Hearthmind Engine Experiment · Codex of Reality",
    "area": "systems",
-   "out": [],
+   "out": [
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
+    }
+   ],
    "in": [
     {
      "path": "codex-atlas.html",
@@ -1907,13 +1913,18 @@
      "area": "systems"
     },
     {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
      "title": "The Lineup · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 0,
-   "inTotal": 4
+   "outTotal": 1,
+   "inTotal": 5
   },
   "hearthmind-scoreboard.html": {
    "title": "The Hearthmind Scoreboard · Codex of Reality",
@@ -1923,6 +1934,11 @@
      "path": "hearthmind-engine.html",
      "title": "The Hearthmind Engine Experiment · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
     }
    ],
    "in": [
@@ -1930,10 +1946,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
     }
    ],
-   "outTotal": 1,
-   "inTotal": 1
+   "outTotal": 2,
+   "inTotal": 2
   },
   "how-buying-works.html": {
    "title": "How Buying Works · The Stall",
@@ -3940,6 +3961,41 @@
    ],
    "outTotal": 5,
    "inTotal": 5
+  },
+  "school.html": {
+   "title": "The Hearthside School · Codex of Reality",
+   "area": "systems",
+   "out": [
+    {
+     "path": "hearthmind-scoreboard.html",
+     "title": "The Hearthmind Scoreboard · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "hearthmind-scoreboard.html",
+     "title": "The Hearthmind Scoreboard · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "outTotal": 2,
+   "inTotal": 3
   },
   "scripture/about.html": {
    "title": "Sources, licences and limits · Scripture",

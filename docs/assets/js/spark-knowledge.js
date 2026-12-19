@@ -590,6 +590,12 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
+   "path": "school.html",
+   "name": "The Hearthside School · Codex of Reality",
+   "about": "Ten seed-born Sparks at their benches: what each is studying, what the class has yielded to the shared mind, and how the mind's training stands, all…",
+   "domain": "Spark"
+  },
+  {
    "path": "scripture/about.html",
    "name": "Sources, licences and limits · Scripture",
    "about": "Pinned sources, licences, versification, completeness levels and limits of the Genesis & Exodus Scripture edition.",

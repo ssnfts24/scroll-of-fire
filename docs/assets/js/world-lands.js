@@ -397,6 +397,11 @@
           "id": "hearthmind-scoreboard",
           "title": "The Hearthmind Scoreboard",
           "path": "hearthmind-scoreboard.html"
+        },
+        {
+          "id": "school",
+          "title": "The Hearthside School",
+          "path": "school.html"
         }
       ]
     },
