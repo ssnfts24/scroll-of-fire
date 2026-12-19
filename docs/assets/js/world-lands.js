@@ -269,6 +269,11 @@
           "id": "genesis-5-timeline",
           "title": "Walking the Long Line — Genesis 5",
           "path": "genesis-5-timeline.html"
+        },
+        {
+          "id": "library",
+          "title": "The Library: Miteshelf on the Website",
+          "path": "library/index.html"
         }
       ]
     },

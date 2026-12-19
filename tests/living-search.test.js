@@ -56,8 +56,11 @@ test("indexed counts equal the counts of the catalogued sources", () => {
     assert.equal(bytes.length, info.bytes, area.id);
     assert.equal(sha(bytes), info.sha256, area.id);
   }
+  /* The library area (Dec 18, 2026) stands in the total beside the
+   * five standing sources: the reading room's documents are indexed
+   * documents like any other, counted by their own area above. */
   assert.equal(manifest.counts.total,
-    manifest.counts.pagePassages + manifest.counts.scrolls + manifest.counts.atlas + manifest.counts.lexicon + manifest.counts.claims);
+    manifest.counts.pagePassages + manifest.counts.scrolls + manifest.counts.atlas + manifest.counts.lexicon + manifest.counts.claims + manifest.counts.library);
 });
 
 test("the pages count equals an independent walk of the site with the recorded exclusions", () => {

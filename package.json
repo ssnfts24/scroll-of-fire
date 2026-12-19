@@ -50,7 +50,9 @@
     "release:state": "node scripts/build-release-state.mjs",
     "release:state:check": "node scripts/build-release-state.mjs --check",
     "road:strips": "node scripts/build-road-strips.mjs",
-    "road:strips:check": "node scripts/build-road-strips.mjs --check"
+    "road:strips:check": "node scripts/build-road-strips.mjs --check",
+    "library": "node scripts/build-library.mjs",
+    "library:check": "node scripts/build-library.mjs --check"
   },
   "engines": {
     "node": ">=20"

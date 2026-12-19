@@ -1421,6 +1421,23 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "library",
+      "title": "The Library: Miteshelf on the Website",
+      "description": "The house library standing open on the website: forty shelves to walk and thirteen thousand whole books catalogued by kind, every writing opening as true turning pages, each page dressed by its kind — the same library the Miteshelf app carries on the phone.",
+      "area": "systems",
+      "category": "Reading",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "library/index.html",
+      "url": "https://codexofreality.org/library/index.html",
+      "related": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "miteshelf",
       "title": "Miteshelf: The House Library on the Phone",
       "description": "Miteshelf, the Codex of Reality's house library carried whole on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the tiny-mark language, and asking for no permissions at all. Its price is not yet ruled, and its two standing faults are named on its page in the open.",
