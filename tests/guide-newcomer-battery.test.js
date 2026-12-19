@@ -43,6 +43,22 @@ function loadKnowledge() {
 
 const knowledge = loadKnowledge();
 const relations = require(path.join(root, "docs/assets/js/spark-relations.js"));
+const wayfinding = require(path.join(root, "docs/assets/js/spark-wayfinding.js"));
+
+function loadSeat() {
+  const context = { console, module: { exports: {} }, exports: {} };
+  context.globalThis = context;
+  vm.createContext(context);
+  vm.runInContext(read("docs/assets/js/spark-agent-seat.js"), context, { filename: "spark-agent-seat.js" });
+  return context.module.exports;
+}
+function loadMind() {
+  const context = { console, module: { exports: {} }, exports: {} };
+  context.globalThis = context;
+  vm.createContext(context);
+  vm.runInContext(read("docs/assets/js/spark-keeper-mind.js"), context, { filename: "spark-keeper-mind.js" });
+  return context.module.exports;
+}
 
 /* The wayfinding core's own matching, mirrored: normalize, then
  * whole-phrase containment. */
@@ -237,6 +253,108 @@ test("battery: Where is the Road?", () => {
     says: ["lineup of the whole house"]
   });
   assert.ok(relationTargets().has("lineup.html"), "the relations extract can point at the Road");
+});
+
+/* ---------------- the routing proof (Dec 18, 19:55 PST) ----------------
+ * The seat ran the six questions live and every one earned the
+ * same deflection — "That one needs my deeper voice, and the
+ * talking door isn't open from here just now" — because no ask
+ * path ever asked the ground. The cure stands in the seat: the
+ * wayfinding answer is now spoken by the seat (groundAnswer) and
+ * wired into the keeper mind's local chain. These tests run the
+ * very function the seat speaks, over the very ground it speaks
+ * from: each question must earn a true, specific answer carrying
+ * its pointer — not a deflection. */
+
+const ROUTED = [
+  ["What is Sparkfellow and how do I get it?", "Sparkfellow", "sparkfellow.html"],
+  ["Where is the library?", "library", "downloads.html"],
+  ["How do I become a tester?", "tester", "sparkept.html"],
+  ["What is the school?", "school", "school.html"],
+  ["How does the account work?", "account", "account.html"],
+  ["Where is the game?", "game", "wake-the-world.html"],
+  ["What is the theory?", "theory", "theory.html"],
+  ["What is the Revenant Manifestation Exercise?", "Revenant", "teach.html"],
+  ["Where is the Discord?", "Discord", "turning.html"],
+  ["Where is the Road?", "Road", "lineup.html"]
+];
+
+test("routing: the six questions, and their kin, are answered from the ground with a pointer", () => {
+  const seat = loadSeat();
+  for (const [question, subjectWord, href] of ROUTED) {
+    const a = wayfinding.answer(question, knowledge, { here: "index.html" });
+    assert.ok(a, `${question} — the wayfinding core answers from the ground`);
+    const line = seat.groundLine(a, "index.html");
+    assert.ok(line, `${question} — the seat's ground composer speaks the answer (kind: ${a.kind})`);
+    assert.ok(
+      normalize(line).includes(normalize(subjectWord)),
+      `${question} — the spoken line names ${subjectWord}; got: ${line.slice(0, 120)}`
+    );
+    assert.ok(
+      line.includes(href),
+      `${question} — the spoken line carries the pointer ${href}; got: ${line.slice(0, 160)}`
+    );
+    assert.ok(
+      !/deeper voice|isn't open/.test(line),
+      `${question} — the spoken line is an answer, not the deflection`
+    );
+  }
+});
+
+test("routing: the library question spoken from the ground names both libraries", () => {
+  const a = wayfinding.answer("Where is the library?", knowledge, { here: "index.html" });
+  assert.ok(a && a.text, "an answer stands");
+  assert.ok(/Miteshelf/.test(a.text) && /integrity archive/.test(a.text),
+    `both meanings in one telling; got: ${a.text.slice(0, 160)}`);
+});
+
+test("cure 1: header and Spark read one door state — the fallthrough never contradicts it", async () => {
+  const mind = loadMind();
+  const run = async (doorOpen) => {
+    const said = [];
+    const flow = mind.createAskFlow({
+      say: (text, kind) => said.push({ text, kind }),
+      isChildMode: () => false,
+      localAnswer: async () => null,
+      doorStatus: () => ({ doorOpen, tightening: "open" }),
+      gatherBriefing: async () => ({}),
+      doorAsk: async () => { throw new Error("the door must not be called for a non-reasoning question"); },
+      onProposals: () => {}, onMemories: () => {}, onMind: () => {}
+    });
+    await flow.ask("What is the Zorblaxian theorem?");
+    return said.map(l => l.text).join("\n");
+  };
+  const openLine = await run(true);
+  assert.ok(!/isn't open|is not open|is closed/.test(openLine),
+    `door open: the Spark does not claim it closed; got: ${openLine.slice(0, 140)}`);
+  const closedLine = await run(false);
+  assert.ok(/isn't open/.test(closedLine),
+    `door closed: the Spark says so, as the header does; got: ${closedLine.slice(0, 140)}`);
+});
+
+test("cure 2: a stranger's candidate is never dealt the keeper's Spark's name", () => {
+  /* The collision is real in the pool: some seed in the name
+   * pool does speak "Luor" — find one in the open, so the guard
+   * below is proven to guard a true thing. */
+  const core = (() => {
+    const context = { console, module: { exports: {} }, exports: {} };
+    context.globalThis = context;
+    vm.createContext(context);
+    vm.runInContext(read("docs/assets/js/spark-companion.js"), context, { filename: "spark-companion.js" });
+    return context.module.exports;
+  })();
+  let luorSeed = null;
+  for (let i = 0; i < 4000 && !luorSeed; i += 1) {
+    const seed = core.makeSeed({ moon: 5, patternDay: 100, kindIndex: i % 6, nonce: `probe${i}` });
+    const c = core.generate(seed);
+    if (c && c.name === "Luor") luorSeed = seed;
+  }
+  assert.ok(luorSeed, "the name pool can deal 'Luor' to a stranger's seed — the collision the seat reported");
+  const presence = read("docs/assets/js/spark-presence.js");
+  assert.ok(/RESERVED_CANDIDATE_NAMES = \["Luor"\]/.test(presence),
+    "the pending mint carries the reserved-name guard");
+  assert.ok(/makePendingSeed[\s\S]*?RESERVED_CANDIDATE_NAMES/.test(presence),
+    "the guard stands in the pending-seed mint, where a stranger's candidate is made");
 });
 
 test("battery: the measured gaps of Dec 18 stay closed", () => {
