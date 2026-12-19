@@ -195,8 +195,8 @@
           "label": "Get the App"
         },
         {
-          "href": "hearthmind-scoreboard.html",
-          "label": "The Hearthmind Scoreboard"
+          "href": "school.html",
+          "label": "the Living School"
         }
       ],
       "hub.html": [
@@ -267,8 +267,8 @@
           "label": "the White Papers"
         },
         {
-          "href": "living-day.html",
-          "label": "Spark. Living Day"
+          "href": "theory.html",
+          "label": "the Theory"
         }
       ],
       "living-day.html": [
@@ -361,6 +361,24 @@
           "label": "The Common Hearth"
         }
       ],
+      "school.html": [
+        {
+          "href": "hearthmind-engine.html",
+          "label": "the Hearthmind Engine"
+        },
+        {
+          "href": "hearthmind-scoreboard.html",
+          "label": "The Hearthmind Scoreboard"
+        },
+        {
+          "href": "companions.html",
+          "label": "Companions"
+        },
+        {
+          "href": "sparkfellow.html",
+          "label": "Sparkfellow"
+        }
+      ],
       "search.html": [
         {
           "href": "scroll/search.html",
@@ -447,8 +465,8 @@
           "label": "Meet a Spark"
         },
         {
-          "href": "lineup.html",
-          "label": "the Road"
+          "href": "school.html",
+          "label": "the Living School"
         }
       ],
       "start.html": [
@@ -517,6 +535,10 @@
         {
           "href": "scroll/index.html",
           "label": "Scroll Library"
+        },
+        {
+          "href": "lineup.html",
+          "label": "the Road"
         }
       ],
       "turning.html": [
