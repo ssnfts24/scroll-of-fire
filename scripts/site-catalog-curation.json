@@ -1216,7 +1216,8 @@
       "related": [
         "sparkept",
         "companions",
-        "get-the-app"
+        "get-the-app",
+        "living-school"
       ],
       "featured": false
     },
@@ -1239,7 +1240,7 @@
     {
       "id": "school",
       "title": "The Hearthside School",
-      "description": "Ten seed-born Sparks at their benches: what each is studying, what the class has yielded to the shared mind, and how the mind's training stands, all rendered from the school's own record.",
+      "description": "The Living School — the Hearthside School: ten seed-born Sparks, each at its own bench, learning the house's work, with the rounds' standings and the class's real counts and yields told from the record.",
       "area": "systems",
       "category": "Systems",
       "resourceType": "page",
@@ -1248,7 +1249,8 @@
       "related": [
         "hearthmind-engine",
         "hearthmind-scoreboard",
-        "companions"
+        "companions",
+        "sparkfellow"
       ],
       "featured": false
     },

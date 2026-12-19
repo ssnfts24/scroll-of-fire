@@ -49,6 +49,34 @@
           "label": "The Traveller's Map"
         }
       ],
+      "account.html": [
+        {
+          "href": "companions.html",
+          "label": "Companions"
+        },
+        {
+          "href": "index.html",
+          "label": "the Front Door"
+        }
+      ],
+      "app.html": [
+        {
+          "href": "install.html",
+          "label": "Get the App"
+        },
+        {
+          "href": "downloads.html",
+          "label": "the Downloads shelf"
+        },
+        {
+          "href": "living-time-sphere.html",
+          "label": "Living Time Sphere"
+        },
+        {
+          "href": "sparkept.html",
+          "label": "Sparkept"
+        }
+      ],
       "claims-atlas.html": [
         {
           "href": "scroll/editorial.html",
@@ -96,11 +124,11 @@
         },
         {
           "href": "app.html",
-          "label": "Spark. Living Day — Download the App"
+          "label": "the App Downloads"
         },
         {
           "href": "miteshelf.html",
-          "label": "Miteshelf: The House Library on the Phone"
+          "label": "Miteshelf"
         }
       ],
       "ethics.html": [
@@ -153,6 +181,24 @@
           "label": "the Theory"
         }
       ],
+      "hearthmind-engine.html": [
+        {
+          "href": "sparkept.html",
+          "label": "Sparkept"
+        },
+        {
+          "href": "companions.html",
+          "label": "Companions"
+        },
+        {
+          "href": "install.html",
+          "label": "Get the App"
+        },
+        {
+          "href": "hearthmind-scoreboard.html",
+          "label": "The Hearthmind Scoreboard"
+        }
+      ],
       "hub.html": [
         {
           "href": "systems/t-7.html",
@@ -186,7 +232,7 @@
         },
         {
           "href": "app.html",
-          "label": "Spark. Living Day — Download the App"
+          "label": "the App Downloads"
         }
       ],
       "lab.html": [
@@ -207,6 +253,78 @@
           "label": "Invocation Lab"
         }
       ],
+      "lineup.html": [
+        {
+          "href": "sparkfellow.html",
+          "label": "Sparkfellow"
+        },
+        {
+          "href": "sparkept.html",
+          "label": "Sparkept"
+        },
+        {
+          "href": "papers.html",
+          "label": "the White Papers"
+        },
+        {
+          "href": "living-day.html",
+          "label": "Spark. Living Day"
+        }
+      ],
+      "living-day.html": [
+        {
+          "href": "sparkfellow.html",
+          "label": "Sparkfellow"
+        },
+        {
+          "href": "living-time-sphere.html",
+          "label": "Living Time Sphere"
+        },
+        {
+          "href": "app.html",
+          "label": "the App Downloads"
+        },
+        {
+          "href": "starspark.html",
+          "label": "StarSpark Astrology: The Living Birth Chart"
+        }
+      ],
+      "meet.html": [
+        {
+          "href": "companions.html",
+          "label": "Companions"
+        },
+        {
+          "href": "hearthmind-engine.html",
+          "label": "the Hearthmind Engine"
+        },
+        {
+          "href": "sparkept.html",
+          "label": "Sparkept"
+        },
+        {
+          "href": "sparkfellow.html",
+          "label": "Sparkfellow"
+        }
+      ],
+      "miteshelf.html": [
+        {
+          "href": "sparkfellow.html",
+          "label": "Sparkfellow"
+        },
+        {
+          "href": "hearthmind-engine.html",
+          "label": "the Hearthmind Engine"
+        },
+        {
+          "href": "downloads.html",
+          "label": "the Downloads shelf"
+        },
+        {
+          "href": "mesh.html",
+          "label": "When the Towers Go Quiet: A Mesh of One's Own"
+        }
+      ],
       "moons.html": [
         {
           "href": "living-time-sphere.html",
@@ -223,6 +341,24 @@
         {
           "href": "pattern-breaker.html",
           "label": "Pattern Breaker — the Daily Puzzle"
+        }
+      ],
+      "papers.html": [
+        {
+          "href": "downloads.html",
+          "label": "the Downloads shelf"
+        },
+        {
+          "href": "codex-white-paper.html",
+          "label": "The Codex of Reality and the Living Sphere — A White Paper"
+        },
+        {
+          "href": "spatt/index.html",
+          "label": "Hosted Shops"
+        },
+        {
+          "href": "common-hearth.html",
+          "label": "The Common Hearth"
         }
       ],
       "search.html": [
@@ -277,6 +413,42 @@
         {
           "href": "pay.html",
           "label": "Pay at the Table"
+        }
+      ],
+      "sparkept.html": [
+        {
+          "href": "app.html",
+          "label": "the App Downloads"
+        },
+        {
+          "href": "install.html",
+          "label": "Get the App"
+        },
+        {
+          "href": "spatt/about.html",
+          "label": "SPATT: Spark, Pay at the Table"
+        },
+        {
+          "href": "hearthmind-engine.html",
+          "label": "the Hearthmind Engine"
+        }
+      ],
+      "sparkfellow.html": [
+        {
+          "href": "living-day.html",
+          "label": "Spark. Living Day"
+        },
+        {
+          "href": "miteshelf.html",
+          "label": "Miteshelf"
+        },
+        {
+          "href": "meet.html",
+          "label": "Meet a Spark"
+        },
+        {
+          "href": "lineup.html",
+          "label": "the Road"
         }
       ],
       "start.html": [
@@ -345,6 +517,38 @@
         {
           "href": "scroll/index.html",
           "label": "Scroll Library"
+        }
+      ],
+      "turning.html": [
+        {
+          "href": "moons.html",
+          "label": "the 13 Moons page"
+        },
+        {
+          "href": "living-time-sphere.html",
+          "label": "Living Time Sphere"
+        },
+        {
+          "href": "companions.html",
+          "label": "Companions"
+        }
+      ],
+      "wake-the-world.html": [
+        {
+          "href": "sparkfellow.html",
+          "label": "Sparkfellow"
+        },
+        {
+          "href": "dino-goods.html",
+          "label": "Dino Goods and the Marketplace"
+        },
+        {
+          "href": "papers.html",
+          "label": "the White Papers"
+        },
+        {
+          "href": "pips-world.html",
+          "label": "Pip's World: The Children's Room"
         }
       ],
       "witness.html": [

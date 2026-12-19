@@ -41,6 +41,7 @@
     "spark:tinymark": "node scripts/build-tinymark-stores.mjs",
     "spark:tinymark:check": "node scripts/build-tinymark-stores.mjs --check",
     "spark:knowledge": "node scripts/build-spark-knowledge.mjs",
+    "spark:coverage": "node scripts/check-spark-coverage.mjs",
     "spark:shelves": "node scripts/build-spark-shelves.mjs",
     "spark:knowledge:check": "node scripts/build-spark-knowledge.mjs --check",
     "spark:shelves:check": "node scripts/build-spark-shelves.mjs --check",

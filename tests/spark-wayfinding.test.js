@@ -89,7 +89,12 @@ test("availability honesty: the game, the book, and the app are told as they sta
   const game = ask("what is the game");
   assert.equal(game.kind, "topic");
   assert.match(game.text, /not out yet/);
-  assert.equal(game.href, null, "no road is offered to a place that is not public");
+  /* The honesty stands in the words — the game is not out
+   * yet — and the road now stands too (Move 4, Dec 18,
+   * 2026): the game's own page is public and tells where
+   * the game stands, and a newcomer asking after the game
+   * is pointed at it rather than left with no direction. */
+  assert.equal(game.href, "wake-the-world.html", "the road leads to the game's own public page, which tells where it stands");
   const book = ask("tell me about Aaron's Laws");
   assert.match(book.text, /not on sale yet/);
   assert.equal(book.href, null);
