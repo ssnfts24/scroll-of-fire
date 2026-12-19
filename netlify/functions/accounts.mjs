@@ -17,6 +17,20 @@
  *   POST  -> one JSON envelope, {action, ...}:
  *            request-link {email, adultConfirmed}
  *            verify       {token}            -> {session, email}
+ *            verify-app-code {email, code}   -> {session, email}
+ *                                          (Strike 1, Dec 17,
+ *                                          2026: the app
+ *                                          exchanges the
+ *                                          account page's
+ *                                          one-time code for
+ *                                          a session of its
+ *                                          own)
+ *            app-code     {session}          -> {code}
+ *                                          (the signed-in
+ *                                          keeper asks the
+ *                                          page for the code
+ *                                          the app will
+ *                                          spend)
  *            register     {email, password, adultConfirmed}
  *                                          -> {session, email}
  *            sign-in      {email, password}  -> {session, email}
@@ -63,6 +77,7 @@
 
 import {
   endAccount,
+  issueAppCode,
   pullLines,
   pushLines,
   readSession,
@@ -75,6 +90,7 @@ import {
   setPassword,
   setPasswordWithCode,
   signInWithPassword,
+  verifyAppCode,
   verifyMagicLink,
 } from "./lib/accounts-core.mjs";
 import {
@@ -229,6 +245,25 @@ export default async function handler(request) {
     });
   }
 
+  if (action === "verify-app-code") {
+    /* Strike 1 (Dec 17, 2026): the app's half of the
+     * magic-link road. The keeper tapped the link on
+     * the account page, asked the page for an app code,
+     * and typed it into the app; the app spends it here
+     * for a session of its own. The code is the proof —
+     * no session rides this road — and every failure is
+     * the core's one refusal. */
+    const result = await verifyAppCode(
+      store, { email: body.email, code: body.code }, nowMs, sessionSecret);
+    if (!result.ok) return json(400, { ok: false, reason: result.reason });
+    return json(200, {
+      ok: true,
+      session: result.session,
+      email: result.account.email,
+      accountId: result.account.id,
+    });
+  }
+
   if (action === "register") {
     const result = await registerWithPassword(store, {
       email: body.email,
@@ -308,6 +343,18 @@ export default async function handler(request) {
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });
 
+  if (action === "app-code") {
+    /* Strike 1 (Dec 17, 2026): the signed-in keeper
+     * asks for the one-time code that carries this
+     * sign-in into an app. Behind the verified session,
+     * like every road past this gate — the account the
+     * code will sign in is THIS session's account, taken
+     * from the session alone. The raw code leaves in
+     * this answer and nowhere else; the door keeps only
+     * its hash. */
+    const result = await issueAppCode(store, account, nowMs);
+    return json(200, result);
+  }
   if (action === "whoami") {
     /* SPEC S0 (Dec 8, 2026): the caller's own identity
      * answer — which account am I, from the verified

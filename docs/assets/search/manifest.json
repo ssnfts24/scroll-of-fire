@@ -52,8 +52,8 @@
     "pages": {
       "file": "pages.json",
       "count": 1613,
-      "bytes": 2019035,
-      "sha256": "f375dc22a03c826a6c8950c502bd0297b746e3d2becab95bec1bbec4edf0d4a9"
+      "bytes": 2019427,
+      "sha256": "0a1f131bb2061d3368205e124e0600142946cd5d6c7b4bc6c42e578ba3561eb5"
     },
     "scrolls": {
       "file": "scrolls.json",

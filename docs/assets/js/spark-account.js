@@ -235,6 +235,17 @@
     });
   }
 
+  /* Asks the door for the app code (Strike 1, Dec 17,
+   * 2026): the one-time code that carries this sign-in
+   * into an app. Behind the session this client holds;
+   * the code itself is shown by the page and typed into
+   * the app by the keeper — this client keeps nothing
+   * of it. The app spends it at the same door
+   * (verify-app-code) for a session of its own. */
+  function appCodeIssue() {
+    return call({ action: "app-code", session: session() });
+  }
+
   function signOut() {
     var s = storage();
     if (s) {
@@ -366,6 +377,7 @@
     setPassword: setPassword,
     requestPasswordReset: requestPasswordReset,
     setPasswordWithCode: setPasswordWithCode,
+    appCodeIssue: appCodeIssue,
     signOut: signOut,
     deepStanding: deepStanding,
     deepCheckout: deepCheckout,

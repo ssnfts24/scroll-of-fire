@@ -25,6 +25,7 @@ export function createDoubleStore() {
   const passwordAuth = new Map(); // accountId -> {salt, hash, updatedAt}
   const signinGuards = new Map(); // email -> {fails, lockedUntil}
   const resetCodes = new Map(); // email -> {hash, expiresAt, usedAt, attempts}
+  const appCodes = new Map(); // accountId -> {hash, expiresAt, usedAt, attempts}
   const resetGuards = new Map(); // email -> {count, windowStart}
   const lines = new Map(); // accountId -> Map(lineId -> line)
   const sparkRecords = new Map(); // accountId -> {accountId, passport, text, updatedAt}
@@ -91,6 +92,24 @@ export function createDoubleStore() {
     async markResetCodeUsed(email, atMs) {
       const record = resetCodes.get(email);
       if (record) record.usedAt = atMs;
+    },
+    /* ---- the app code (Strike 1, Dec 17, 2026) ----
+     * One outstanding code per account, keyed by the
+     * account id, hash only — the magic link's
+     * hand-back into the apps. */
+    async putAppCode(record) {
+      appCodes.set(record.accountId, { ...record });
+    },
+    async getAppCode(accountId) {
+      const record = appCodes.get(accountId);
+      return record ? { ...record } : null;
+    },
+    async markAppCodeUsed(accountId, atMs) {
+      const record = appCodes.get(accountId);
+      if (record) record.usedAt = atMs;
+    },
+    async deleteAppCodesForAccount(accountId) {
+      return appCodes.delete(accountId) ? 1 : 0;
     },
     async getResetGuard(email) {
       const guard = resetGuards.get(email);
@@ -284,6 +303,7 @@ export function createDoubleStore() {
       signinGuards.delete(email);
       resetCodes.delete(email);
       resetGuards.delete(email);
+      appCodes.delete(accountId);
       for (const [tokenId, grant] of agentGrants) {
         if (grant.accountId === accountId) agentGrants.delete(tokenId);
       }

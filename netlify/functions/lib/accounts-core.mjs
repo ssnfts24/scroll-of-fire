@@ -712,6 +712,145 @@ export async function setPasswordWithCode(store, { email, code, newPassword }, n
   return { ok: true, account, session };
 }
 
+/* ================= the app code (Strike 1, Dec 17, 2026) ================= */
+
+/* THE APP CODE — the magic link's hand-back (Strike 1,
+ * passport plan; Fork 1 ruled by Aaron Dec 17, 2026:
+ * the sign-in shape is the MAGIC LINK, in the apps as
+ * on the website — no password is asked or stored by
+ * any app, ever).
+ *
+ * The flow, whole: a keeper asks for a sign-in link
+ * from inside an app (request-link, unchanged); the
+ * link lands on the account page, which verifies it
+ * and holds the session there; the keeper then asks
+ * THIS door for an app code — a signed-in act — and
+ * types the code into the app; the app exchanges the
+ * code here for a session of its own. Same account,
+ * same session shape, same seat: the app is signed in
+ * with the account the link proved, and the record
+ * roads (spark-get / spark-save) answer it exactly as
+ * they answer the website.
+ *
+ * The code's discipline is the Discord link code's
+ * (lib/discord-link-core.mjs), mirrored: eight
+ * characters from an alphabet with no look-alikes,
+ * shown as XXXX-XXXX, ten minutes, one use, and only
+ * its hash is ever stored. Two differences, both
+ * fences for a code that mints a session:
+ *  - the seat is keyed by the ACCOUNT (one outstanding
+ *    code per account; a new issue replaces the old
+ *    whole), so a wrong code against a live seat can
+ *    be counted — five wrong tries burn the code, as
+ *    on the reset road;
+ *  - the exchange names the account's EMAIL beside the
+ *    code, the way the reset road does, so a code is
+ *    only ever spent at its own account's door.
+ * Every failure answers ONE refusal — "app-code-
+ * refused" — for a wrong, spent, expired, burned, or
+ * unissued code and an unknown email alike, so the
+ * answer never says which. The raw code is never
+ * logged, never stored, and never returned by any
+ * road but the issue that mints it. */
+
+export const APP_CODE_TTL_MS = 10 * 60 * 1000;
+export const APP_CODE_ATTEMPT_LIMIT = 5;
+
+/* No I, L, O, 0, or 1 — the link code's alphabet,
+ * mirrored exactly: a code read off one screen and
+ * typed on another cannot be misread into a different
+ * code. */
+export const APP_CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+function appCodeHash(accountId, flat) {
+  return sha256Hex(`app-code:${accountId}:${flat}`);
+}
+
+/* A code as the keeper types it: any case, the dash
+ * present or not, spaces forgiven. Anything that is
+ * not eight alphabet characters is not a code. */
+export function normalizeAppCode(code) {
+  if (typeof code !== "string") return null;
+  const flat = code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (flat.length !== 8) return null;
+  for (const ch of flat) {
+    if (!APP_CODE_ALPHABET.includes(ch)) return null;
+  }
+  return flat;
+}
+
+export function displayAppCode(flat) {
+  return `${flat.slice(0, 4)}-${flat.slice(4)}`;
+}
+
+function freshAppCode() {
+  let flat = "";
+  for (let i = 0; i < 8; i++) {
+    flat += APP_CODE_ALPHABET[randomInt(APP_CODE_ALPHABET.length)];
+  }
+  return flat;
+}
+
+/* Issue: the keeper, signed in (the function gates
+ * this road behind the verified session), asks for a
+ * code to carry the sign-in into an app. The fresh
+ * code replaces any outstanding one whole; only its
+ * hash is stored. No Spark need stand at the account:
+ * the code grants the account's own session, and an
+ * account holding no Spark yet is exactly the
+ * new-device case this road exists for. */
+export async function issueAppCode(store, account, nowMs) {
+  const flat = freshAppCode();
+  await store.putAppCode({
+    accountId: account.id,
+    hash: appCodeHash(account.id, flat),
+    expiresAt: nowMs + APP_CODE_TTL_MS,
+    usedAt: null,
+    attempts: 0,
+  });
+  return { ok: true, code: displayAppCode(flat), expiresAt: nowMs + APP_CODE_TTL_MS };
+}
+
+/* Exchange: the app's call. The code is the proof; no
+ * session rides this road. On success the code is
+ * spent and the answer is the same session shape the
+ * link road returns — the app holds what the website
+ * holds, for the same account, keyed from the same
+ * verified identity. */
+export async function verifyAppCode(store, { email, code }, nowMs, sessionSecret) {
+  if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
+  const refused = { ok: false, reason: "app-code-refused" };
+  if (typeof email !== "string"
+      || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    return refused;
+  }
+  const flat = normalizeAppCode(code);
+  if (!flat) return refused;
+  const account = await store.getAccountByEmail(email.toLowerCase());
+  if (!account) return refused;
+  const record = await store.getAppCode(account.id);
+  if (!record) return refused;
+  if (record.usedAt !== null && record.usedAt !== undefined) return refused;
+  if (nowMs > record.expiresAt) return refused;
+  if (appCodeHash(account.id, flat) !== record.hash) {
+    // A wrong code against a live seat counts; enough
+    // wrong tries burn the code, so a code cannot be
+    // ground through inside its ten minutes.
+    const attempts = (record.attempts || 0) + 1;
+    if (attempts >= APP_CODE_ATTEMPT_LIMIT) {
+      await store.markAppCodeUsed(account.id, nowMs);
+    } else {
+      await store.putAppCode({ ...record, attempts });
+    }
+    return refused;
+  }
+  await store.markAppCodeUsed(account.id, nowMs);
+  const session = signSession(
+    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
+    sessionSecret);
+  return { ok: true, account, session };
+}
+
 /* ================= the carrier: push / pull / end ================= */
 
 /* Append-only push: lines the store does not hold by id
@@ -949,9 +1088,10 @@ export async function seatSparkRecord(store, accountId, text, engine, nowMs, pre
 
 /* Account end: TRUE deletion of the door's copy — the
  * account, its magic tokens, its password hash, its
- * reset codes and guards, and its sign-in guard, every
- * carried line, and every Spark record the account
- * holds, the governing seat and the resting seats alike.
+ * reset codes and guards, its app code, and its sign-in
+ * guard, every carried line, and every Spark record
+ * the account holds, the governing seat and the resting
+ * seats alike.
  * The account page names that Spark consequence in
  * plain words before the act (Dec 1, 2026, Safety §5).
  * Sessions are stateless signatures over the account id;
