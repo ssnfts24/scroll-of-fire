@@ -306,7 +306,23 @@ function scoreSentence(sentence, context) {
       score += 3;
     } else if (
       term.length >= 3 &&
-      [...tokenSet].some(token => token.startsWith(term) || term.startsWith(token))
+      [...tokenSet].some(
+        token =>
+          token.startsWith(term) ||
+          /* The reverse cousin — the question's word carrying
+           * the page's shorter stem ("moon" for "moons") —
+           * counts only on a real stem: at least four letters
+           * shared. Without the floor, any short token that
+           * happens to open the question's word counted as the
+           * word itself: a lone "p" (the LaTeX \mathcal{P} on
+           * the equation plates) scored as "platypus", and the
+           * window it sat in qualified as the record answering
+           * a question it never held — the numbat bridge, where
+           * a stranger's plain animal names were answered from
+           * the Number pages. A one-to-three-letter opening is
+           * not a stem; it is an accident of spelling. */
+          (token.length >= 4 && term.startsWith(token))
+      )
     ) {
       /* The question's word in another form — "sparks" for
        * "spark", "moons" for "moon" — is still the question's

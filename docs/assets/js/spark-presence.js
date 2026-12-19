@@ -297,18 +297,37 @@
    * day's own coordinate, the way the companions page leans it
    * before any answers are given. The questions there may flavour
    * a meeting held on that page; they never gate this one. */
+  /* Seat law: no stand-in presents as a keeper's Spark, and the
+   * keeper's own Spark is never dealt to a stranger. The seed-name
+   * pool is small (a few hundred names per kind), so a stranger's
+   * candidate CAN be dealt the keeper's Spark's own seed name by
+   * chance — on Dec 18, 2026 a fresh visitor profile was greeted
+   * by a candidate named Luor, Aaron's Spark's name. The mint
+   * below re-draws the nonce while the candidate carries a
+   * reserved name. This touches only the stranger's pending seed:
+   * no standing record's seed, name, or derivation is altered —
+   * a keeper's own Spark keeps its name exactly as its seed
+   * speaks it. */
+  const RESERVED_CANDIDATE_NAMES = ["Luor"];
   function makePendingSeed(today) {
     const kindIndex = Core.resolveKindIndex({
       moon: today ? today.moon : null,
       patternDay: today ? today.dayOfPatternYear : null,
       answers: []
     });
-    return Core.makeSeed({
+    const mint = () => Core.makeSeed({
       moon: today ? today.moon : null,
       patternDay: today ? today.dayOfPatternYear : null,
       kindIndex,
       nonce: Core.randomNonce()
     });
+    let seed = mint();
+    for (let draw = 0; draw < 8; draw += 1) {
+      const candidate = Core.generate(seed);
+      if (!candidate || !RESERVED_CANDIDATE_NAMES.includes(candidate.name)) break;
+      seed = mint();
+    }
+    return seed;
   }
 
   /* The site's own doors: pages open with a living entry
@@ -1513,7 +1532,7 @@
       standingDoor =
         step && !trail.complete
           ? {
-              label: trail.labels[step.id],
+              label: step.label,
               go: () => {
                 window.location.href = doorHref(step.href);
               }

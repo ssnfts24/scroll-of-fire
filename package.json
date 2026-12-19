@@ -25,6 +25,8 @@
     "search:index:check": "node scripts/build-search-index.mjs --check",
     "search:packed": "node scripts/build-search-index-packed.mjs",
     "search:packed:check": "node scripts/build-search-index-packed.mjs --check",
+    "data:packed": "node scripts/build-packed-data.mjs",
+    "data:packed:check": "node scripts/build-packed-data.mjs --check",
     "r2:inventory": "node scripts/build-r2-inventory.mjs",
     "r2:inventory:check": "node scripts/build-r2-inventory.mjs --check",
     "r2:inventory:check:branch": "node scripts/build-r2-inventory.mjs --check=branch",
@@ -34,14 +36,19 @@
     "validate:landing": "npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit",
     "spark:mind": "node scripts/build-shared-mind.mjs",
     "spark:mind:check": "node scripts/build-shared-mind.mjs --check",
+    "mind:ground": "node scripts/build-mind-ground.mjs",
+    "mind:ground:check": "node scripts/build-mind-ground.mjs --check",
     "spark:tinymark": "node scripts/build-tinymark-stores.mjs",
     "spark:tinymark:check": "node scripts/build-tinymark-stores.mjs --check",
     "spark:knowledge": "node scripts/build-spark-knowledge.mjs",
+    "spark:coverage": "node scripts/check-spark-coverage.mjs",
     "spark:shelves": "node scripts/build-spark-shelves.mjs",
     "spark:knowledge:check": "node scripts/build-spark-knowledge.mjs --check",
     "spark:shelves:check": "node scripts/build-spark-shelves.mjs --check",
     "release:state": "node scripts/build-release-state.mjs",
-    "release:state:check": "node scripts/build-release-state.mjs --check"
+    "release:state:check": "node scripts/build-release-state.mjs --check",
+    "road:strips": "node scripts/build-road-strips.mjs",
+    "road:strips:check": "node scripts/build-road-strips.mjs --check"
   },
   "engines": {
     "node": ">=20"

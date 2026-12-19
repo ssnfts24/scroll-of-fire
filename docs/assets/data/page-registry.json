@@ -28,13 +28,13 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 262,
+    "pages": 263,
     "byDomain": {
       "Observatory": 11,
       "Knowledge": 120,
       "Research": 61,
       "Living": 12,
-      "Spark": 9,
+      "Spark": 10,
       "Play": 5,
       "Stories": 8,
       "Community": 1,
@@ -232,7 +232,7 @@
       "id": "account",
       "path": "account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a link sent to your email, or with the short app code; a password stands for those who want one. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -264,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d56408f1948a",
+      "content_version": "sha256:f7e46771cff2",
       "maintenance_status": "active"
     },
     {
@@ -408,6 +408,7 @@
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
+        "mesh.html",
         "moons.html",
         "papers.html",
         "payback.html",
@@ -424,14 +425,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e42c23168ae9",
+      "content_version": "sha256:dd94d3bc8990",
       "maintenance_status": "active"
     },
     {
       "id": "spark-living-day-app",
       "path": "app.html",
       "title": "Downloads · the App and the Game · Codex of Reality",
-      "description": "Downloads: Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game. Each file with its current build, its download, and its SHA-256 seal, on one short page.",
+      "description": "Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game: what each one is, what it costs, and where it is properly got, on one short page.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/app.html",
@@ -442,10 +443,12 @@
         "downloads.html",
         "index.html",
         "install.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
         "sparkept.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -457,7 +460,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:925e150a76ba",
+      "content_version": "sha256:0168417ff934",
       "maintenance_status": "active"
     },
     {
@@ -482,7 +485,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9c896148c73f",
+      "content_version": "sha256:cf9d3dbbc748",
       "maintenance_status": "active"
     },
     {
@@ -506,7 +509,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:585d55c55770",
+      "content_version": "sha256:768bc25b872b",
       "maintenance_status": "active"
     },
     {
@@ -725,6 +728,7 @@
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
+        "school.html",
         "scripture/index.html",
         "scripture/word-studies/index.html",
         "scroll/atlas.html",
@@ -785,7 +789,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9b75a199791a",
+      "content_version": "sha256:704d883639f9",
       "maintenance_status": "active"
     },
     {
@@ -822,7 +826,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d368c8ae3f8c",
+      "content_version": "sha256:df344e61b48a",
       "maintenance_status": "active"
     },
     {
@@ -987,7 +991,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f77db543769e",
+      "content_version": "sha256:2964c19a521f",
       "maintenance_status": "active"
     },
     {
@@ -1008,8 +1012,11 @@
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "scripture/index.html",
         "shop.html",
         "sparkfellow.html",
+        "spatt/about.html",
+        "trade-line.html",
         "wake-the-world.html",
         "witness.html"
       ],
@@ -1022,7 +1029,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0c07840cd9ab",
+      "content_version": "sha256:15cd8d0e954b",
       "maintenance_status": "active"
     },
     {
@@ -1048,6 +1055,7 @@
         "install.html",
         "ledger.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
         "scripture/about.html",
         "scripture/index.html",
@@ -1068,7 +1076,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:90d2ea5fe1d7",
+      "content_version": "sha256:0f37a5091a2f",
       "maintenance_status": "active"
     },
     {
@@ -1220,8 +1228,10 @@
         "how-buying-works.html",
         "index.html",
         "ledger.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "pay.html",
         "practices.html",
         "read-your-own-day.html",
         "scripture/index.html",
@@ -1242,7 +1252,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4d9fb59895b9",
+      "content_version": "sha256:1d22627b1e2a",
       "maintenance_status": "active"
     },
     {
@@ -1570,9 +1580,16 @@
         "companions.html",
         "downloads.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "papers.html",
+        "school.html",
         "shop.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1584,7 +1601,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68263758501b",
+      "content_version": "sha256:99c92d47ab50",
       "maintenance_status": "active"
     },
     {
@@ -1604,6 +1621,7 @@
         "index.html",
         "living-time-sphere.html",
         "moons.html",
+        "school.html",
         "shop.html",
         "witness.html"
       ],
@@ -1618,7 +1636,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dab9efa0950b",
+      "content_version": "sha256:fac042e89d8e",
       "maintenance_status": "active"
     },
     {
@@ -1732,6 +1750,7 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "lineup.html",
         "living-time-sphere.html",
         "map.html",
         "moons.html",
@@ -1761,7 +1780,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4fe53b06f544",
+      "content_version": "sha256:c20a74406caf",
       "maintenance_status": "active"
     },
     {
@@ -1793,7 +1812,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1bbd21aa31cc",
+      "content_version": "sha256:c51785969916",
       "maintenance_status": "active"
     },
     {
@@ -1930,8 +1949,8 @@
     {
       "id": "lineup",
       "path": "lineup.html",
-      "title": "The Lineup · Codex of Reality",
-      "description": "Every subject of the Codex of Reality in one line: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, SparkSaver, StarSpark, Number Witness, Story Witness, Pip's World, Scripture Restored, Dino Goods, the Trade Line, APL C.O.R Law, and the Mesh. Each with its own page and its honest standing.",
+      "title": "The Road · Codex of Reality",
+      "description": "The Road: the whole house in walking order. Everything lives on your own phone, and the wire is for talking only. The door, the Spark that travels, the day, the library, the sealed room, the family of apps, the shop and the table, and the papers at the road's end.",
       "primary_domain": "Research",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/lineup.html",
@@ -1951,16 +1970,21 @@
         "moons.html",
         "number-witness.html",
         "papers.html",
+        "pay.html",
         "payback.html",
         "pips-world.html",
+        "school.html",
         "scripture/index.html",
         "shop.html",
         "sparkept.html",
         "sparkfellow.html",
         "sparksaver.html",
         "spatt/about.html",
+        "spatt/index.html",
         "starspark.html",
         "story-witness.html",
+        "theory.html",
+        "timeline.html",
         "trade-line.html",
         "wake-the-world.html",
         "witness.html"
@@ -1974,26 +1998,29 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:54bd76397405",
+      "content_version": "sha256:8663fa7d710f",
       "maintenance_status": "active"
     },
     {
       "id": "living-day",
       "path": "living-day.html",
       "title": "Spark. Living Day · Codex of Reality",
-      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time.",
+      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.11, $19, one time.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/living-day.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "common-hearth.html",
         "companions.html",
         "downloads.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "number-witness.html",
         "papers.html",
         "shop.html",
         "sparkfellow.html",
@@ -2008,7 +2035,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7c01afebe53e",
+      "content_version": "sha256:9dec6cae028b",
       "maintenance_status": "active"
     },
     {
@@ -2198,6 +2225,7 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "apl-cor-law.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -2219,7 +2247,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6d0eb117bd60",
+      "content_version": "sha256:97be8631210d",
       "maintenance_status": "active"
     },
     {
@@ -2308,7 +2336,7 @@
       "id": "miteshelf",
       "path": "miteshelf.html",
       "title": "Miteshelf · Codex of Reality",
-      "description": "Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. Its price is not yet ruled.",
+      "description": "Miteshelf is the Codex of Reality's house library on the phone: the shipped build carries 6,248 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. $19 founding, $29 standard.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/miteshelf.html",
@@ -2320,10 +2348,12 @@
         "hearthmind-engine.html",
         "index.html",
         "lineup.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "witness.html"
       ],
@@ -2336,7 +2366,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4a31686beceb",
+      "content_version": "sha256:a79ce68ecd7a",
       "maintenance_status": "active"
     },
     {
@@ -2371,7 +2401,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:59ae5fb98fb6",
+      "content_version": "sha256:6bdd72ba7aca",
       "maintenance_status": "active"
     },
     {
@@ -2395,6 +2425,8 @@
         "papers.html",
         "shop.html",
         "sparkfellow.html",
+        "starspark.html",
+        "story-witness.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2406,7 +2438,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2067da72feba",
+      "content_version": "sha256:2f618d7b41a8",
       "maintenance_status": "active"
     },
     {
@@ -2512,7 +2544,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:55f81fb69105",
+      "content_version": "sha256:7fc018e0eea3",
       "maintenance_status": "active"
     },
     {
@@ -2799,7 +2831,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4f0401b19d05",
+      "content_version": "sha256:a387fdab0ed3",
       "maintenance_status": "active"
     },
     {
@@ -2854,6 +2886,9 @@
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkfellow.html",
+        "sparksaver.html",
+        "spatt/about.html",
         "trade-line.html",
         "witness.html"
       ],
@@ -2866,7 +2901,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:72c8bc3a569c",
+      "content_version": "sha256:2be5b962cbb2",
       "maintenance_status": "active"
     },
     {
@@ -2887,8 +2922,10 @@
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "scripture/index.html",
         "shop.html",
         "sparkfellow.html",
+        "story-witness.html",
         "wake-the-world.html",
         "witness.html"
       ],
@@ -2901,7 +2938,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c7002d68c6b9",
+      "content_version": "sha256:438b730fcc85",
       "maintenance_status": "active"
     },
     {
@@ -3068,6 +3105,39 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:d17892b8ad6b",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "school",
+      "path": "school.html",
+      "title": "The Hearthside School · Codex of Reality",
+      "description": "Ten seed-born Sparks at their benches: what each is studying, what the class has yielded to the shared mind, and how the mind's training stands, all rendered from the school's own record.",
+      "primary_domain": "Spark",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/school.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "hearthmind-scoreboard.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:f22a0bce238a",
       "maintenance_status": "active"
     },
     {
@@ -10825,11 +10895,16 @@
         "account.html",
         "codex-atlas.html",
         "companions.html",
+        "dino-goods.html",
         "downloads.html",
         "genesis-5-timeline.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "papers.html",
+        "pips-world.html",
         "practices.html",
         "scripture/about.html",
         "scripture/exodus/01.html",
@@ -10941,7 +11016,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a235c51b8087",
+      "content_version": "sha256:7b01754f9d42",
       "maintenance_status": "active"
     },
     {
@@ -11960,8 +12035,10 @@
         "hub.html",
         "index.html",
         "ledger.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "pay.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -11980,7 +12057,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8ea4438b669d",
+      "content_version": "sha256:b01118d7dd42",
       "maintenance_status": "active"
     },
     {
@@ -12045,7 +12122,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e5239a6fe95d",
+      "content_version": "sha256:86d34c2c5fa9",
       "maintenance_status": "active"
     },
     {
@@ -12061,10 +12138,15 @@
         "account.html",
         "companions.html",
         "downloads.html",
+        "hearthmind-engine.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "papers.html",
         "shop.html",
+        "sparksaver.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12076,14 +12158,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:571237f73c7f",
+      "content_version": "sha256:461131f5aec5",
       "maintenance_status": "active"
     },
     {
       "id": "sparkfellow",
       "path": "sparkfellow.html",
       "title": "Sparkfellow · Codex of Reality",
-      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.0, $19 founding and $39 standard, once, no subscription.",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.4, $19 founding and $39 standard, once, no subscription.",
       "primary_domain": "Spark",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparkfellow.html",
@@ -12092,6 +12174,7 @@
         "account.html",
         "companions.html",
         "downloads.html",
+        "hearthmind-engine.html",
         "index.html",
         "lineup.html",
         "living-day.html",
@@ -12099,7 +12182,9 @@
         "miteshelf.html",
         "moons.html",
         "papers.html",
+        "payback.html",
         "shop.html",
+        "spatt/about.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12111,7 +12196,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:136a1f7fe046",
+      "content_version": "sha256:c6242b394b69",
       "maintenance_status": "active"
     },
     {
@@ -12132,9 +12217,11 @@
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "payback.html",
         "shop.html",
         "sparkept.html",
         "sparkfellow.html",
+        "starspark.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12146,7 +12233,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:08fef9492f46",
+      "content_version": "sha256:6b462197cd99",
       "maintenance_status": "active"
     },
     {
@@ -12161,14 +12248,21 @@
       "related_pages": [
         "account.html",
         "companions.html",
+        "dino-goods.html",
         "downloads.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "papers.html",
+        "pay.html",
+        "payback.html",
         "shop.html",
         "sparkept.html",
+        "sparkfellow.html",
         "spatt/index.html",
         "spatt/rules.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12180,7 +12274,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ae57b56405cc",
+      "content_version": "sha256:a2857a75add5",
       "maintenance_status": "active"
     },
     {
@@ -12212,7 +12306,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:26fa433bc9b2",
+      "content_version": "sha256:683e5153b40a",
       "maintenance_status": "active"
     },
     {
@@ -12343,7 +12437,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d6b49ab0d412",
+      "content_version": "sha256:295c8e13efb3",
       "maintenance_status": "active"
     },
     {
@@ -12375,7 +12469,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8d67ab0bbd3f",
+      "content_version": "sha256:93094f791d21",
       "maintenance_status": "active"
     },
     {
@@ -12396,8 +12490,10 @@
         "living-day.html",
         "living-time-sphere.html",
         "moons.html",
+        "number-witness.html",
         "papers.html",
         "shop.html",
+        "sparksaver.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -12409,7 +12505,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fc2ce2c27245",
+      "content_version": "sha256:07c62005b47a",
       "maintenance_status": "active"
     },
     {
@@ -12487,8 +12583,11 @@
         "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "number-witness.html",
         "papers.html",
+        "pips-world.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "witness.html"
       ],
@@ -12501,7 +12600,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2e7ca58bdac6",
+      "content_version": "sha256:dd21fe902b21",
       "maintenance_status": "active"
     },
     {
@@ -12749,7 +12848,7 @@
     {
       "id": "manifest",
       "path": "teach.html",
-      "title": "Manifest · Remnant Visual Exercise · Scroll of Fire",
+      "title": "The Revenant Manifestation Exercise · Scroll of Fire",
       "description": "Manifest Remnant Visual Exercise: visual field, carrier frequency engine, harmonic sequences, breath, observer loop, coherence, drills, ethics, and witness ledger.",
       "primary_domain": "Living",
       "page_type": "page",
@@ -12782,7 +12881,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:16f190175c31",
+      "content_version": "sha256:b1fa98e3783b",
       "maintenance_status": "active"
     },
     {
@@ -14338,8 +14437,10 @@
         "downloads.html",
         "hub.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "papers.html",
         "scroll/editorial.html",
         "scroll/index.html",
         "shop.html",
@@ -14356,7 +14457,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6518ee301979",
+      "content_version": "sha256:e2aea63586f8",
       "maintenance_status": "active"
     },
     {
@@ -14372,6 +14473,7 @@
         "account.html",
         "apl-cor-law.html",
         "companions.html",
+        "dino-goods.html",
         "downloads.html",
         "index.html",
         "lineup.html",
@@ -14391,7 +14493,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e499b7f96fd9",
+      "content_version": "sha256:b042afccc046",
       "maintenance_status": "active"
     },
     {
@@ -14429,7 +14531,7 @@
       "id": "wake-the-world",
       "path": "wake-the-world.html",
       "title": "SPARK! Wake the World · Codex of Reality",
-      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Version 0.60.0, The Keeping, delivered December 17, 2026. Free, with cosmetics only.",
+      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Version 0.63.0 stands delivered. Free, with cosmetics only.",
       "primary_domain": "Play",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/wake-the-world.html",
@@ -14439,13 +14541,17 @@
         "companions.html",
         "dino-goods.html",
         "downloads.html",
+        "hearthmind-engine.html",
         "index.html",
         "lineup.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "pips-world.html",
         "shop.html",
         "sparkfellow.html",
+        "spatt/about.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -14457,7 +14563,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:af273c1f7ce4",
+      "content_version": "sha256:86c11db23585",
       "maintenance_status": "active"
     },
     {
@@ -14560,7 +14666,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0fa6738db6c0",
+      "content_version": "sha256:65a05b34355c",
       "maintenance_status": "active"
     },
     {
@@ -14591,7 +14697,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2f742e5bedff",
+      "content_version": "sha256:3674582c8267",
       "maintenance_status": "active"
     }
   ]

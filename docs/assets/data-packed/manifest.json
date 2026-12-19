@@ -1,0 +1,62 @@
+{
+ "schemaVersion": 1,
+ "format": "site-data-tmpk-1",
+ "generator": "scripts/build-packed-data.mjs",
+ "stamp": "aab97673",
+ "note": "Packed form of the site's large data files in docs/assets/data/, which stay canonical. Each packed store verifies by its dictionary stamp and refuses whole on mismatch; the client then falls back to the plain file.",
+ "surfaces": {
+  "one-word-words": {
+   "plain": 869197,
+   "items": 1996,
+   "earn": 0,
+   "plainSha256": "000f2fe1f444d16b82d88453d8c38941b8d1f723bd6236737070a0c4c8fecd95",
+   "packed": 601513,
+   "packedSha256": "d27f87a5efd8c7fd2ae7fafc208825f97b98de157ae1d5be788a4105f489cc38"
+  },
+  "codex-updates": {
+   "plain": 260873,
+   "items": 364,
+   "earn": 6,
+   "plainSha256": "c21095b61833f9b314dfbda1fb1721e7abd070ca1c134134d4acd0b1a510c827",
+   "jsDemoted": 18,
+   "packed": 174989,
+   "packedSha256": "6e9fdaff3312a53ccdabe7008d0d1b3cc9663c3b40d04aaeef713d4b4fa3f825"
+  },
+  "spark-goods": {
+   "plain": 190740,
+   "items": 70,
+   "earn": 0,
+   "plainSha256": "8df4f8c09f75724cd3be279792438c0c056d482cadd057470637fee79477e737",
+   "packed": 131110,
+   "packedSha256": "f94e9621fdda50e6c925ea064c80c8f8b6e133c928dc47a4011d82157a720832"
+  },
+  "documentation-hub": {
+   "plain": 106927,
+   "items": 86,
+   "earn": 0,
+   "plainSha256": "2c56922ddf5e56b2515b78a3446a160057697a5ce0991516614cd8a42aaab083",
+   "jsDemoted": 3,
+   "packed": 91062,
+   "packedSha256": "7ff7a791d4be31b52f5f389527c3d4f9987168e221fabb982d44fe5498d37dce"
+  },
+  "link-graph": {
+   "plain": 529081,
+   "items": 263,
+   "earn": 0,
+   "plainSha256": "08da6240443e6734d1cebd4d97b651682af991be5de379268cf46520f7f79f35",
+   "packed": 266224,
+   "packedSha256": "7b030947de413947d7c76686a7fb62c27daadd837115b99e8195bdc6ce6f986b"
+  }
+ },
+ "plainOnly": [
+  {
+   "name": "school-live",
+   "reason": "packed store 34680 B does not beat plain 13485 B; the surface rides plain",
+   "plain": 13485,
+   "items": 1,
+   "earn": 0,
+   "plainSha256": "8c0edfd5daf506dc0c481ed2be6c760e84bdd45c17aea5cd2132f75825e83a93",
+   "packed": 34680
+  }
+ ]
+}

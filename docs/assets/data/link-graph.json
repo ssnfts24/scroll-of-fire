@@ -108,7 +108,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -401,9 +401,9 @@
    "area": "systems",
    "out": [
     {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "trade-line.html",
@@ -411,13 +411,18 @@
      "area": "systems"
     },
     {
-     "path": "payback.html",
-     "title": "PayBack · Codex of Reality",
+     "path": "mesh.html",
+     "title": "When the Towers Go Quiet: A Mesh of One's Own · Codex of Reality",
      "area": "systems"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "payback.html",
+     "title": "PayBack · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -434,22 +439,37 @@
     },
     {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "trade-line.html",
      "title": "The Trade Line · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "mesh.html",
+     "title": "When the Towers Go Quiet: A Mesh of One's Own · Codex of Reality",
+     "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 4
+   "outTotal": 5,
+   "inTotal": 5
   },
   "app.html": {
    "title": "Downloads · the App and the Game · Codex of Reality",
    "area": "systems",
    "out": [
+    {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
     {
      "path": "sparkept.html",
      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
@@ -498,7 +518,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 4,
+   "outTotal": 6,
    "inTotal": 5
   },
   "assets/data/downloads-archive.html": {
@@ -572,7 +592,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -803,7 +823,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 105,
+   "outTotal": 106,
    "inTotal": 6
   },
   "codex-guide.html": {
@@ -926,10 +946,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 3,
-   "inTotal": 1
+   "inTotal": 2
   },
   "companions.html": {
    "title": "Companions",
@@ -1078,14 +1103,14 @@
      "area": "codex"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "start.html",
      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
      "area": "living-time"
+    },
+    {
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
+     "area": "systems"
     },
     {
      "path": "theory.html",
@@ -1120,9 +1145,19 @@
    "area": "systems",
    "out": [
     {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "trade-line.html",
+     "title": "The Trade Line · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "wake-the-world.html",
@@ -1130,13 +1165,18 @@
      "area": "systems"
     },
     {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -1147,18 +1187,33 @@
      "area": "archive"
     },
     {
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
+     "area": "scroll-scripture"
+    },
+    {
      "path": "wake-the-world.html",
      "title": "SPARK! Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "trade-line.html",
+     "title": "The Trade Line · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 3
+   "outTotal": 7,
+   "inTotal": 6
   },
   "downloads.html": {
    "title": "Downloads & Integrity",
@@ -1167,6 +1222,11 @@
     {
      "path": "install.html",
      "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
      "area": "systems"
     },
     {
@@ -1242,7 +1302,7 @@
      "area": "living-time"
     }
    ],
-   "outTotal": 10,
+   "outTotal": 11,
    "inTotal": 5
   },
   "episodes.html": {
@@ -1351,7 +1411,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     }
    ],
@@ -1377,11 +1437,6 @@
      "area": "scroll-scripture"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "lab.html",
      "title": "Remnant Lab",
      "area": "systems"
@@ -1389,6 +1444,11 @@
     {
      "path": "hub.html",
      "title": "Systems Hub",
+     "area": "systems"
+    },
+    {
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -1465,6 +1525,11 @@
      "area": "codex"
     },
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "app.html",
      "title": "Downloads · the App and the Game · Codex of Reality",
      "area": "systems"
@@ -1477,11 +1542,6 @@
     {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
-     "area": "artifacts"
-    },
-    {
-     "path": "spatt/about.html",
-     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
     }
    ],
@@ -1497,7 +1557,7 @@
      "area": "artifacts"
     }
    ],
-   "outTotal": 22,
+   "outTotal": 24,
    "inTotal": 2
   },
   "farm.html": {
@@ -1519,7 +1579,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -1660,11 +1720,6 @@
      "area": "living-time"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "start.html",
      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
      "area": "living-time"
@@ -1673,6 +1728,11 @@
      "path": "moons.html",
      "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
+    },
+    {
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
+     "area": "systems"
     },
     {
      "path": "theory.html",
@@ -1839,7 +1899,7 @@
    "out": [
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     }
    ],
@@ -1879,7 +1939,43 @@
   "hearthmind-engine.html": {
    "title": "The Hearthmind Engine Experiment · Codex of Reality",
    "area": "systems",
-   "out": [],
+   "out": [
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
+    }
+   ],
    "in": [
     {
      "path": "codex-atlas.html",
@@ -1892,18 +1988,38 @@
      "area": "systems"
     },
     {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "hearthmind-scoreboard.html",
      "title": "The Hearthmind Scoreboard · Codex of Reality",
      "area": "systems"
     },
     {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 0,
-   "inTotal": 4
+   "outTotal": 7,
+   "inTotal": 8
   },
   "hearthmind-scoreboard.html": {
    "title": "The Hearthmind Scoreboard · Codex of Reality",
@@ -1913,6 +2029,11 @@
      "path": "hearthmind-engine.html",
      "title": "The Hearthmind Engine Experiment · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
     }
    ],
    "in": [
@@ -1920,10 +2041,15 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
     }
    ],
-   "outTotal": 1,
-   "inTotal": 1
+   "outTotal": 2,
+   "inTotal": 2
   },
   "how-buying-works.html": {
    "title": "How Buying Works · The Stall",
@@ -2001,7 +2127,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -2072,11 +2198,6 @@
      "area": "archive"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "search.html",
      "title": "Search",
      "area": "archive"
@@ -2090,6 +2211,11 @@
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
+    },
+    {
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
+     "area": "systems"
     },
     {
      "path": "shop.html",
@@ -2145,6 +2271,11 @@
      "area": "living-time"
     },
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "map.html",
      "title": "The Traveller's Map · Codex of Reality",
      "area": "systems"
@@ -2161,7 +2292,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -2227,7 +2358,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 12,
+   "outTotal": 13,
    "inTotal": 9
   },
   "install.html": {
@@ -2301,7 +2432,7 @@
    "out": [
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -2462,11 +2593,6 @@
      "area": "living-time"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "practices.html",
      "title": "Practices · the Exercises Wing · Remnant Lab",
      "area": "systems"
@@ -2485,24 +2611,34 @@
      "path": "start.html",
      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
      "area": "living-time"
+    },
+    {
+     "path": "hub.html",
+     "title": "Systems Hub",
+     "area": "systems"
     }
    ],
    "outTotal": 4,
    "inTotal": 23
   },
   "lineup.html": {
-   "title": "The Lineup · Codex of Reality",
+   "title": "The Road · Codex of Reality",
    "area": "systems",
    "out": [
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
     {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
     },
     {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
+     "path": "theory.html",
+     "title": "Theory Hub · Codex of Reality",
+     "area": "evidence"
     },
     {
      "path": "living-day.html",
@@ -2522,6 +2658,11 @@
     {
      "path": "hearthmind-engine.html",
      "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2553,16 +2694,6 @@
      "path": "number-witness.html",
      "title": "Number Witness · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "story-witness.html",
-     "title": "Story Witness · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "pips-world.html",
-     "title": "Pip's World · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
@@ -2577,9 +2708,29 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
      "path": "dino-goods.html",
      "title": "Dino Goods and the Marketplace · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "timeline.html",
+     "title": "Historical Timeline",
+     "area": "evidence"
     },
     {
      "path": "miteshelf.html",
@@ -2612,47 +2763,37 @@
      "area": "systems"
     },
     {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "sparksaver.html",
-     "title": "SparkSaver · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "starspark.html",
-     "title": "StarSpark Astrology · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "story-witness.html",
-     "title": "Story Witness · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "trade-line.html",
-     "title": "The Trade Line · Codex of Reality",
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 19,
-   "inTotal": 15
+   "outTotal": 25,
+   "inTotal": 23
   },
   "living-day.html": {
    "title": "Spark. Living Day · Codex of Reality",
    "area": "systems",
    "out": [
     {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
     },
     {
      "path": "living-time-sphere.html",
@@ -2660,8 +2801,13 @@
      "area": "living-time"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "number-witness.html",
+     "title": "Number Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "common-hearth.html",
+     "title": "The Common Hearth · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -2672,8 +2818,23 @@
      "area": "archive"
     },
     {
+     "path": "app.html",
+     "title": "Downloads · the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "number-witness.html",
      "title": "Number Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2688,12 +2849,12 @@
     },
     {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 5
+   "outTotal": 7,
+   "inTotal": 8
   },
   "living-horizon.html": {
    "title": "The Living Horizon — the Full Vision · Codex of Reality",
@@ -2827,13 +2988,13 @@
      "area": "living-time"
     },
     {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
    "outTotal": 5,
-   "inTotal": 28
+   "inTotal": 29
   },
   "map.html": {
    "title": "The Traveller's Map · Codex of Reality",
@@ -2960,6 +3121,16 @@
    "area": "systems",
    "out": [
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "apl-cor-law.html",
+     "title": "APL C.O.R Law · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
@@ -2973,14 +3144,14 @@
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
+    {
+     "path": "apl-cor-law.html",
+     "title": "APL C.O.R Law · Codex of Reality",
+     "area": "systems"
+    },
     {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
@@ -2988,12 +3159,12 @@
     },
     {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 2
+   "outTotal": 5,
+   "inTotal": 3
   },
   "methods.html": {
    "title": "How the Sphere Knows · Methods",
@@ -3065,6 +3236,21 @@
    "area": "systems",
    "out": [
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
@@ -3078,11 +3264,6 @@
      "path": "hearthmind-engine.html",
      "title": "The Hearthmind Engine Experiment · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
@@ -3092,13 +3273,38 @@
      "area": "archive"
     },
     {
+     "path": "downloads.html",
+     "title": "Downloads & Integrity",
+     "area": "archive"
+    },
+    {
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
     },
     {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3107,8 +3313,8 @@
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 4
+   "outTotal": 6,
+   "inTotal": 9
   },
   "moons.html": {
    "title": "The 13 Moons · The Pattern Calendar",
@@ -3207,11 +3413,6 @@
      "area": "living-time"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "pattern-breaker.html",
      "title": "Pattern Breaker · the Daily Puzzle",
      "area": "living-time"
@@ -3219,6 +3420,11 @@
     {
      "path": "read-your-own-day.html",
      "title": "Read Your Own Day · the Spark teaches you your day",
+     "area": "living-time"
+    },
+    {
+     "path": "13-moon-whitepaper.html",
+     "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
     }
    ],
@@ -3230,9 +3436,19 @@
    "area": "systems",
    "out": [
     {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "starspark.html",
+     "title": "StarSpark Astrology · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "story-witness.html",
+     "title": "Story Witness · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "living-day.html",
@@ -3240,13 +3456,13 @@
      "area": "systems"
     },
     {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -3257,13 +3473,28 @@
      "area": "archive"
     },
     {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "starspark.html",
+     "title": "StarSpark Astrology · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "story-witness.html",
+     "title": "Story Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 2
+   "outTotal": 6,
+   "inTotal": 5
   },
   "offline.html": {
    "title": "13 Moons · Offline",
@@ -3376,6 +3607,16 @@
      "area": "systems"
     },
     {
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "timeline.html",
+     "title": "Historical Timeline",
+     "area": "evidence"
+    },
+    {
      "path": "miteshelf.html",
      "title": "Miteshelf · Codex of Reality",
      "area": "systems"
@@ -3406,6 +3647,11 @@
      "area": "systems"
     },
     {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
@@ -3414,25 +3660,10 @@
      "path": "sparksaver.html",
      "title": "SparkSaver · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "starspark.html",
-     "title": "StarSpark Astrology · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "story-witness.html",
-     "title": "Story Witness · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
-     "area": "systems"
     }
    ],
    "outTotal": 8,
-   "inTotal": 16
+   "inTotal": 21
   },
   "papers/01-spatt.html": {
    "title": "SPATT: Spark, Pay at the Table · The White Papers · Codex of Reality",
@@ -3606,19 +3837,59 @@
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "shop.html",
+     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
+     "area": "artifacts"
     }
    ],
    "outTotal": 3,
-   "inTotal": 1
+   "inTotal": 5
   },
   "payback.html": {
    "title": "PayBack · Codex of Reality",
    "area": "systems",
    "out": [
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "sparksaver.html",
+     "title": "SparkSaver · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "trade-line.html",
@@ -3628,11 +3899,6 @@
     {
      "path": "apl-cor-law.html",
      "title": "APL C.O.R Law · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -3648,8 +3914,23 @@
      "area": "archive"
     },
     {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparksaver.html",
+     "title": "SparkSaver · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3658,13 +3939,28 @@
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 4
+   "outTotal": 7,
+   "inTotal": 7
   },
   "pips-world.html": {
    "title": "Pip's World · Codex of Reality",
    "area": "systems",
    "out": [
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "story-witness.html",
+     "title": "Story Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
+     "area": "scroll-scripture"
+    },
     {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
@@ -3679,11 +3975,6 @@
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
@@ -3693,13 +3984,28 @@
      "area": "archive"
     },
     {
+     "path": "scripture/index.html",
+     "title": "Genesis & Exodus Scripture",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "story-witness.html",
+     "title": "Story Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 2
+   "outTotal": 6,
+   "inTotal": 5
   },
   "practices.html": {
    "title": "Practices · the Exercises Wing · Remnant Lab",
@@ -3707,7 +4013,7 @@
    "out": [
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     },
     {
@@ -3892,7 +4198,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     }
    ],
@@ -3925,6 +4231,46 @@
    ],
    "outTotal": 5,
    "inTotal": 5
+  },
+  "school.html": {
+   "title": "The Hearthside School · Codex of Reality",
+   "area": "systems",
+   "out": [
+    {
+     "path": "hearthmind-scoreboard.html",
+     "title": "The Hearthmind Scoreboard · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "hearthmind-scoreboard.html",
+     "title": "The Hearthmind Scoreboard · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "outTotal": 2,
+   "inTotal": 4
   },
   "scripture/about.html": {
    "title": "Sources, licences and limits · Scripture",
@@ -17461,6 +17807,31 @@
    "area": "scroll-scripture",
    "out": [
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "pips-world.html",
+     "title": "Pip's World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "dino-goods.html",
+     "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "scripture/about.html",
      "title": "Sources, licences and limits · Scripture",
      "area": "scroll-scripture"
@@ -17504,31 +17875,6 @@
      "path": "scripture/genesis/06.html",
      "title": "Genesis 6 · Scripture",
      "area": "scroll-scripture"
-    },
-    {
-     "path": "scripture/genesis/07.html",
-     "title": "Genesis 7 · Scripture",
-     "area": "scroll-scripture"
-    },
-    {
-     "path": "scripture/genesis/08.html",
-     "title": "Genesis 8 · Scripture",
-     "area": "scroll-scripture"
-    },
-    {
-     "path": "scripture/genesis/09.html",
-     "title": "Genesis 9 · Scripture",
-     "area": "scroll-scripture"
-    },
-    {
-     "path": "scripture/genesis/10.html",
-     "title": "Genesis 10 · Scripture",
-     "area": "scroll-scripture"
-    },
-    {
-     "path": "scripture/genesis/11.html",
-     "title": "Genesis 11 · Scripture",
-     "area": "scroll-scripture"
     }
    ],
    "in": [
@@ -17551,6 +17897,11 @@
      "path": "scripture/word-studies/davar.html",
      "title": "Davar · דָּבָר · Hebrew Word Studies",
      "area": "scroll-scripture"
+    },
+    {
+     "path": "dino-goods.html",
+     "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "downloads.html",
@@ -17583,6 +17934,11 @@
      "area": "scroll-scripture"
     },
     {
+     "path": "pips-world.html",
+     "title": "Pip's World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "practices.html",
      "title": "Practices · the Exercises Wing · Remnant Lab",
      "area": "systems"
@@ -17591,20 +17947,10 @@
      "path": "scripture/word-studies/ruach.html",
      "title": "Ruach · רוּחַ · Hebrew Word Studies",
      "area": "scroll-scripture"
-    },
-    {
-     "path": "scripture/word-studies/shem.html",
-     "title": "Shem · שֵׁם · Hebrew Word Studies",
-     "area": "scroll-scripture"
-    },
-    {
-     "path": "scripture/about.html",
-     "title": "Sources, licences and limits · Scripture",
-     "area": "scroll-scripture"
     }
    ],
-   "outTotal": 95,
-   "inTotal": 16
+   "outTotal": 100,
+   "inTotal": 18
   },
   "scripture/lemma.html": {
    "title": "Lemma study · Scripture",
@@ -18933,6 +19279,16 @@
      "area": "living-time"
     },
     {
+     "path": "pay.html",
+     "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
@@ -18990,11 +19346,6 @@
      "area": "artifacts"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "pay.html",
      "title": "Pay at the Table · Codex of Reality",
      "area": "artifacts"
@@ -19018,10 +19369,15 @@
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
+    },
+    {
+     "path": "episodes.html",
+     "title": "The Episode Library · Codex of Reality",
+     "area": "living-time"
     }
    ],
-   "outTotal": 10,
-   "inTotal": 17
+   "outTotal": 12,
+   "inTotal": 18
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -19080,7 +19436,33 @@
   "sparkept.html": {
    "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
    "area": "systems",
-   "out": [],
+   "out": [
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "sparksaver.html",
+     "title": "SparkSaver · Codex of Reality",
+     "area": "systems"
+    }
+   ],
    "in": [
     {
      "path": "codex-atlas.html",
@@ -19108,6 +19490,11 @@
      "area": "living-time"
     },
     {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "sparksaver.html",
      "title": "SparkSaver · Codex of Reality",
      "area": "systems"
@@ -19118,26 +19505,51 @@
      "area": "artifacts"
     },
     {
+     "path": "story-witness.html",
+     "title": "Story Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 0,
-   "inTotal": 8
+   "outTotal": 5,
+   "inTotal": 11
   },
   "sparkfellow.html": {
    "title": "Sparkfellow · Codex of Reality",
    "area": "systems",
    "out": [
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
     },
     {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "payback.html",
+     "title": "PayBack · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19146,8 +19558,8 @@
      "area": "systems"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -19173,6 +19585,11 @@
      "area": "systems"
     },
     {
+     "path": "payback.html",
+     "title": "PayBack · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "pips-world.html",
      "title": "Pip's World · Codex of Reality",
      "area": "systems"
@@ -19193,13 +19610,23 @@
      "area": "systems"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "story-witness.html",
      "title": "Story Witness · Codex of Reality",
      "area": "systems"
     },
     {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19208,13 +19635,28 @@
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 11
+   "outTotal": 7,
+   "inTotal": 14
   },
   "sparksaver.html": {
    "title": "SparkSaver · Codex of Reality",
    "area": "systems",
    "out": [
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "payback.html",
+     "title": "PayBack · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "starspark.html",
+     "title": "StarSpark Astrology · Codex of Reality",
+     "area": "systems"
+    },
     {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
@@ -19229,11 +19671,6 @@
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
@@ -19243,18 +19680,68 @@
      "area": "archive"
     },
     {
+     "path": "payback.html",
+     "title": "PayBack · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "starspark.html",
+     "title": "StarSpark Astrology · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 2
+   "outTotal": 6,
+   "inTotal": 5
   },
   "spatt/about.html": {
    "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
    "area": "artifacts",
    "out": [
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "payback.html",
+     "title": "PayBack · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "pay.html",
+     "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "dino-goods.html",
+     "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
+    },
     {
      "path": "spatt/rules.html",
      "title": "House Rules for Hosted Shops · Codex of Reality",
@@ -19288,6 +19775,11 @@
      "area": "codex"
     },
     {
+     "path": "dino-goods.html",
+     "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "everything.html",
      "title": "Everything · One Door",
      "area": "living-time"
@@ -19298,8 +19790,23 @@
      "area": "artifacts"
     },
     {
+     "path": "payback.html",
+     "title": "PayBack · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19308,8 +19815,8 @@
      "area": "artifacts"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 6
+   "outTotal": 11,
+   "inTotal": 10
   },
   "spatt/index.html": {
    "title": "Hosted Shops · SPATT · Codex of Reality",
@@ -19333,13 +19840,18 @@
      "area": "archive"
     },
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
     }
    ],
    "outTotal": 2,
-   "inTotal": 2
+   "inTotal": 3
   },
   "spatt/keeper.html": {
    "title": "The Gate's Log · Keeper Readout · Codex of Reality",
@@ -19484,13 +19996,18 @@
    "area": "systems",
    "out": [
     {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
     },
     {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "path": "sparksaver.html",
+     "title": "SparkSaver · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "number-witness.html",
+     "title": "Number Witness · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19499,8 +20016,13 @@
      "area": "living-time"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -19511,13 +20033,23 @@
      "area": "archive"
     },
     {
+     "path": "number-witness.html",
+     "title": "Number Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparksaver.html",
+     "title": "SparkSaver · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 2
+   "outTotal": 6,
+   "inTotal": 4
   },
   "start.html": {
    "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
@@ -19580,7 +20112,7 @@
     },
     {
      "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
+     "title": "The Revenant Manifestation Exercise",
      "area": "systems"
     }
    ],
@@ -19611,14 +20143,14 @@
      "area": "scroll-scripture"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "living-horizon.html",
      "title": "The Living Horizon — the Full Vision · Codex of Reality",
      "area": "evidence"
+    },
+    {
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
+     "area": "systems"
     },
     {
      "path": "theory.html",
@@ -19634,6 +20166,21 @@
    "area": "systems",
    "out": [
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "number-witness.html",
+     "title": "Number Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "pips-world.html",
+     "title": "Pip's World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
@@ -19644,8 +20191,8 @@
      "area": "systems"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -19656,13 +20203,23 @@
      "area": "archive"
     },
     {
+     "path": "number-witness.html",
+     "title": "Number Witness · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "pips-world.html",
+     "title": "Pip's World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 3,
-   "inTotal": 2
+   "outTotal": 6,
+   "inTotal": 4
   },
   "systems/archive.html": {
    "title": "Interactive Archive",
@@ -19750,11 +20307,6 @@
      "area": "scroll-scripture"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
      "area": "living-time"
@@ -19773,6 +20325,11 @@
      "path": "moons.html",
      "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
+    },
+    {
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
+     "area": "systems"
     },
     {
      "path": "map.html",
@@ -19881,7 +20438,7 @@
    "inTotal": 3
   },
   "teach.html": {
-   "title": "Manifest · Remnant Visual Exercise",
+   "title": "The Revenant Manifestation Exercise",
    "area": "systems",
    "out": [
     {
@@ -20117,11 +20674,6 @@
      "area": "evidence"
     },
     {
-     "path": "teach.html",
-     "title": "Manifest · Remnant Visual Exercise",
-     "area": "systems"
-    },
-    {
      "path": "theory/memory.html",
      "title": "Memory · Codex of Reality",
      "area": "evidence"
@@ -20147,13 +20699,18 @@
      "area": "evidence"
     },
     {
-     "path": "map.html",
-     "title": "The Traveller's Map · Codex of Reality",
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
+     "area": "systems"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
    "outTotal": 47,
-   "inTotal": 15
+   "inTotal": 16
   },
   "theory/artifact-theory.html": {
    "title": "Artifact Theory · Codex of Reality",
@@ -20868,6 +21425,16 @@
      "area": "evidence"
     },
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
      "path": "claims-atlas.html",
      "title": "Documentation Hub",
      "area": "evidence"
@@ -20885,18 +21452,38 @@
      "area": "evidence"
     },
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "witness-method.html",
      "title": "The Witness Method · How to Check a Claim",
      "area": "evidence"
     }
    ],
-   "outTotal": 2,
-   "inTotal": 3
+   "outTotal": 4,
+   "inTotal": 4
   },
   "trade-line.html": {
    "title": "The Trade Line · Codex of Reality",
    "area": "systems",
    "out": [
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "dino-goods.html",
+     "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "apl-cor-law.html",
+     "title": "APL C.O.R Law · Codex of Reality",
+     "area": "systems"
+    },
     {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
@@ -20906,16 +21493,6 @@
      "path": "payback.html",
      "title": "PayBack · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "apl-cor-law.html",
-     "title": "APL C.O.R Law · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
@@ -20930,18 +21507,23 @@
      "area": "archive"
     },
     {
+     "path": "dino-goods.html",
+     "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "payback.html",
      "title": "PayBack · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 4
+   "outTotal": 5,
+   "inTotal": 5
   },
   "turning.html": {
    "title": "The Turning · The Year Gate · Codex of Reality",
@@ -20968,14 +21550,29 @@
    "area": "systems",
    "out": [
     {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
     },
     {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
     },
     {
      "path": "dino-goods.html",
@@ -20983,8 +21580,18 @@
      "area": "systems"
     },
     {
-     "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "path": "pips-world.html",
+     "title": "Pip's World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Spark. Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -21000,18 +21607,33 @@
      "area": "systems"
     },
     {
+     "path": "app.html",
+     "title": "Downloads · the App and the Game · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "pips-world.html",
      "title": "Pip's World · Codex of Reality",
      "area": "systems"
     },
     {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "hearthmind-engine.html",
+     "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "lineup.html",
-     "title": "The Lineup · Codex of Reality",
+     "title": "The Road · Codex of Reality",
      "area": "systems"
     }
    ],
-   "outTotal": 4,
-   "inTotal": 4
+   "outTotal": 9,
+   "inTotal": 7
   },
   "witness-method.html": {
    "title": "The Witness Method · How to Check a Claim",

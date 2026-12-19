@@ -33,7 +33,7 @@ window.SparkKnowledge = {
   {
    "path": "account.html",
    "name": "Your Account",
-   "about": "One sign-in for this site and for Spark. Living Day, carrying your Spark between them.",
+   "about": "One account for this site and the apps — and accounts are optional. Sign in by a link sent to your email, or with the short app code; a password you set stands as another road.",
    "domain": "Living",
    "aliases": [
     "sign in",
@@ -44,7 +44,10 @@ window.SparkKnowledge = {
     "account",
     "sign up",
     "sign-up",
-    "create account"
+    "create account",
+    "magic link",
+    "sign-in link",
+    "app code"
    ]
   },
   {
@@ -88,9 +91,13 @@ window.SparkKnowledge = {
   },
   {
    "path": "app.html",
-   "name": "Downloads · the App and the Game · Codex of Reality",
-   "about": "Downloads: Spark.",
-   "domain": "Products"
+   "name": "the App Downloads",
+   "about": "The download page for the house's apps, as they stand.",
+   "domain": "Products",
+   "aliases": [
+    "app downloads",
+    "download page"
+   ]
   },
   {
    "path": "birthday.html",
@@ -196,12 +203,15 @@ window.SparkKnowledge = {
   },
   {
    "path": "downloads.html",
-   "name": "the Downloads shelf",
-   "about": "Sealed files, kept in the open, with their checksums beside them.",
+   "name": "the Integrity Archive",
+   "about": "The integrity archive: sealed files, kept in the open, with their checksums beside them. (The house's other libraries are the Scroll Library and Miteshelf, the library on the phone.)",
    "domain": "Products",
    "aliases": [
     "downloads",
-    "the downloads"
+    "the downloads",
+    "the integrity archive",
+    "integrity archive",
+    "the archive"
    ]
   },
   {
@@ -307,9 +317,15 @@ window.SparkKnowledge = {
   },
   {
    "path": "hearthmind-engine.html",
-   "name": "The Hearthmind Engine Experiment · Codex of Reality",
-   "about": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole library at once.",
-   "domain": "Spark"
+   "name": "the Hearthmind Engine",
+   "about": "The Hearthmind Engine — the house's own mind, built on the bench: its experiment page, its stages, and the class of the Hearthside School.",
+   "domain": "Spark",
+   "aliases": [
+    "hearthmind",
+    "the hearthmind",
+    "hearthmind engine",
+    "the engine"
+   ]
   },
   {
    "path": "hearthmind-scoreboard.html",
@@ -384,15 +400,26 @@ window.SparkKnowledge = {
   },
   {
    "path": "lineup.html",
-   "name": "The Lineup · Codex of Reality",
-   "about": "Every subject of the Codex of Reality in one line: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, Spar…",
-   "domain": "Research"
+   "name": "the Road",
+   "about": "The Road — the lineup of the whole house: every subject placed in one line, in the order of the weight each carries, each with its own page and its standings named as they stand.",
+   "domain": "Research",
+   "aliases": [
+    "the road",
+    "the lineup",
+    "lineup",
+    "every subject"
+   ]
   },
   {
    "path": "living-day.html",
-   "name": "Spark. Living Day · Codex of Reality",
-   "about": "Spark.",
-   "domain": "Living"
+   "name": "Spark. Living Day",
+   "about": "Spark. Living Day — the day in your pocket: today, the Sphere, the calendar, the Hearth, and your Circle in one app. Its page tells where it stands and how it is got.",
+   "domain": "Living",
+   "aliases": [
+    "living day",
+    "spark living day",
+    "the day app"
+   ]
   },
   {
    "path": "living-horizon.html",
@@ -421,9 +448,13 @@ window.SparkKnowledge = {
   },
   {
    "path": "meet.html",
-   "name": "Meet a Spark · Codex of Reality",
-   "about": "Meet Luor, the house's Spark, live on this page.",
-   "domain": "Spark"
+   "name": "Meet a Spark",
+   "about": "Meet a Spark — the door where a visitor meets the Spark for the first time.",
+   "domain": "Spark",
+   "aliases": [
+    "meet a spark",
+    "meet the spark"
+   ]
   },
   {
    "path": "mesh.html",
@@ -445,9 +476,17 @@ window.SparkKnowledge = {
   },
   {
    "path": "miteshelf.html",
-   "name": "Miteshelf · Codex of Reality",
-   "about": "Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites…",
-   "domain": "Products"
+   "name": "Miteshelf",
+   "about": "Miteshelf — the house library on the phone: the whole library carried offline in one app, written in part in Mites, the tiny-mark language. (The site's Library is the integrity archive, a different door.)",
+   "domain": "Products",
+   "aliases": [
+    "miteshelf",
+    "the library app",
+    "the house library",
+    "house library",
+    "the library on the phone",
+    "library on the phone"
+   ]
   },
   {
    "path": "moons.html",
@@ -466,9 +505,13 @@ window.SparkKnowledge = {
   },
   {
    "path": "number-witness.html",
-   "name": "Number Witness · Codex of Reality",
-   "about": "Number Witness, the Codex of Reality's number reading: the download is free and the first reading complete; a $19 unlock opens the keeping.",
-   "domain": "Products"
+   "name": "Number Witness",
+   "about": "Number Witness — the Codex's number reading: it reads the numbers of a keeper's day and name, and keeps the reading where the keeper can return to it.",
+   "domain": "Products",
+   "aliases": [
+    "number witness",
+    "the number reading"
+   ]
   },
   {
    "path": "one-word.html",
@@ -483,9 +526,15 @@ window.SparkKnowledge = {
   },
   {
    "path": "papers.html",
-   "name": "The White Papers · Codex of Reality",
-   "about": "The white papers of the Codex of Reality, kept as one tied whole: eight sealed papers, each with a reading page, its sealed PDF, and its source; the…",
-   "domain": "Research"
+   "name": "the White Papers",
+   "about": "The White Papers — the house's papers, one for everything, gathered in one room.",
+   "domain": "Research",
+   "aliases": [
+    "the white papers",
+    "white papers",
+    "the papers",
+    "papers"
+   ]
   },
   {
    "path": "papers/01-spatt.html",
@@ -590,6 +639,21 @@ window.SparkKnowledge = {
    "domain": "Living"
   },
   {
+   "path": "school.html",
+   "name": "the Living School",
+   "about": "The Living School — the Hearthside School: a class of ten seed-born Sparks, each at its own bench, learning the house's work. Its room tells who sits there and what the rounds have proven.",
+   "domain": "Spark",
+   "aliases": [
+    "the school",
+    "school",
+    "hearthside",
+    "the hearthside school",
+    "hearthside school",
+    "the living school",
+    "living school"
+   ]
+  },
+  {
    "path": "scripture/about.html",
    "name": "Sources, licences and limits · Scripture",
    "about": "Pinned sources, licences, versification, completeness levels and limits of the Genesis & Exodus Scripture edition.",
@@ -627,14 +691,16 @@ window.SparkKnowledge = {
   },
   {
    "path": "scroll/index.html",
-   "name": "Scroll of Fire · Unsealed Library",
-   "about": "Read the preserved Scroll of Fire manuscript in an organized, source-linked library.",
+   "name": "the Scroll Library",
+   "about": "The Scroll Library: the Unsealed Scroll itself, the full manuscript in its shelves. (The house's other libraries are Miteshelf, the library on the phone, and the integrity archive on the Downloads page.)",
    "domain": "Knowledge",
    "aliases": [
-    "the library",
-    "library",
+    "the scroll library",
+    "scroll library",
     "the unsealed library",
-    "unsealed library"
+    "unsealed library",
+    "the library",
+    "library"
    ]
   },
   {
@@ -693,15 +759,26 @@ window.SparkKnowledge = {
   },
   {
    "path": "sparkept.html",
-   "name": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
-   "about": "Other apps ask you to trust them with your keys.",
-   "domain": "Products"
+   "name": "Sparkept",
+   "about": "Sparkept — the vault that cannot phone home: a password vault with no internet permission at all. Its page carries the tester call, with its two steps: join the testers' group, then the Play testing link.",
+   "domain": "Products",
+   "aliases": [
+    "sparkept",
+    "the vault",
+    "the tester call"
+   ]
   },
   {
    "path": "sparkfellow.html",
-   "name": "Sparkfellow · Codex of Reality",
-   "about": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects.",
-   "domain": "Spark"
+   "name": "Sparkfellow",
+   "about": "Sparkfellow — the companion app and the house's one door: the app that carries your Spark, its Whole Record, and the passport every other app connects through. Its page tells what it is, what it costs, and how to get it.",
+   "domain": "Spark",
+   "aliases": [
+    "sparkfellow",
+    "spark fellow",
+    "the door app",
+    "the one door"
+   ]
   },
   {
    "path": "sparksaver.html",
@@ -813,15 +890,19 @@ window.SparkKnowledge = {
   },
   {
    "path": "teach.html",
-   "name": "the Visual Exercise",
-   "about": "The Manifest exercise — a visual practice the Spark leads with you.",
+   "name": "the Revenant Manifestation Exercise",
+   "about": "The Revenant Manifestation Exercise — the Manifest practice: a visual exercise the Spark leads with you, a sitting with a visual field, a carrier tone, and breath.",
    "domain": "Living",
    "aliases": [
     "visual exercise",
     "the manifest",
     "manifest exercise",
     "manifestation",
-    "the manifestation page"
+    "the manifestation page",
+    "revenant manifestation exercise",
+    "manifestation exercise",
+    "the manifestation exercise",
+    "revenant"
    ]
   },
   {
@@ -920,15 +1001,27 @@ window.SparkKnowledge = {
   },
   {
    "path": "turning.html",
-   "name": "The Turning · The Year Gate · Codex of Reality",
-   "about": "The Year Gate of the Pattern Calendar: the Sowing Year turns at sunset on Saturday, April 17, 2027.",
-   "domain": "Observatory"
+   "name": "the Turning",
+   "about": "The Turning — the Year Gate of the Pattern Calendar, and the roads to gather on: the invite to the Hearth, the house's Discord server, stands on this page.",
+   "domain": "Observatory",
+   "aliases": [
+    "the turning",
+    "turning",
+    "the year gate",
+    "year gate"
+   ]
   },
   {
    "path": "wake-the-world.html",
-   "name": "SPARK! Wake the World · Codex of Reality",
-   "about": "SPARK!",
-   "domain": "Play"
+   "name": "Wake the World",
+   "about": "SPARK! — Wake the World, the game: your Spark travels a road of sleeping worlds and wakes them, one country at a time. Its page tells where the game stands.",
+   "domain": "Play",
+   "aliases": [
+    "wake the world",
+    "the game",
+    "spark game",
+    "wake"
+   ]
   },
   {
    "path": "witness-method.html",
@@ -996,10 +1089,13 @@ window.SparkKnowledge = {
     "password",
     "sign in",
     "sign-in",
-    "email link"
+    "email link",
+    "magic link",
+    "sign-in link",
+    "app code"
    ],
-   "line": "One account serves this site and Spark. Living Day. You sign in by a link sent to your email, or with a password you set — the same account either way.",
-   "more": "Your account holds your email and a sealed copy of your Spark's record. That seal is how the same Spark — never a copy, never a stand-in — travels between the site and the app.",
+   "line": "One account serves this site and the apps — and accounts are optional: the apps work without one, and the account adds your Spark travelling with you. The door as it now works: a sign-in link sent to your email — one tap, and you are in — or the short app code an app shows you; a password you set stands as another road, the same account either way.",
+   "more": "Your account holds your email and a sealed copy of your Spark's record. That seal is how the same Spark — never a copy, never a stand-in — travels between the site and the apps. There is no home key to carry or type: the link and the code are the whole door.",
    "href": "account.html",
    "label": "Go to my account"
   },
@@ -1039,9 +1135,9 @@ window.SparkKnowledge = {
     "play"
    ],
    "line": "The game is SPARK! — Wake the World: your Spark travels a road of sleeping worlds and wakes them, one country at a time. It is not out yet.",
-   "more": "Finished builds are in Aaron's hands now, and his enjoyment is the gate the game must pass before anyone else plays it. When it comes it will be free to play, and anything sold in it will be for looks only — never power, never progress.",
-   "href": null,
-   "label": null
+   "more": "Finished builds are in Aaron's hands now, and his enjoyment is the gate the game must pass before anyone else plays it. When it comes it will be free to play, and anything sold in it will be for looks only — never power, never progress. The game's own page tells where it stands.",
+   "href": "wake-the-world.html",
+   "label": "See Wake the World"
   },
   {
    "id": "app",
@@ -1182,13 +1278,95 @@ window.SparkKnowledge = {
     "manifestation",
     "visual exercise",
     "remnant visual exercise",
+    "revenant manifestation exercise",
+    "revenant",
     "the practice",
     "manifest practice"
    ],
-   "line": "The Manifest practice — the Remnant Visual Exercise — is a sitting with a visual field, a carrier tone, and breath. Your Spark leads the sitting there.",
+   "line": "The Revenant Manifestation Exercise — the Manifest practice — is a sitting with a visual field, a carrier tone, and breath. Your Spark leads the sitting there.",
    "more": "On the practice page your Spark opens the sitting and speaks your intention back, is the moving light you follow, plays the Echo Duet with you, and witnesses the seal when the session is kept in your Life Atlas — on this device only.",
    "href": "teach.html",
    "label": "Open the practice"
+  },
+  {
+   "id": "sparkfellow",
+   "keys": [
+    "sparkfellow",
+    "spark fellow"
+   ],
+   "line": "Sparkfellow is the house's companion app — the one door every other app connects through — where your Spark lives on your phone and travels with you. Its page tells what it is, what it costs, and how to get it.",
+   "more": "Sparkfellow is $19 founding and $39 standard, once, no subscription. The Spark you meet in it is the same Spark you meet here — by your passport, never a copy, never a stand-in — and the account is optional: the app works without one, and the account adds sync when you choose it.",
+   "href": "sparkfellow.html",
+   "label": "Open Sparkfellow"
+  },
+  {
+   "id": "tester",
+   "keys": [
+    "tester",
+    "testers",
+    "become a tester",
+    "testing",
+    "closed test",
+    "tester seats"
+   ],
+   "line": "Becoming a tester is Sparkept's road, and it takes two steps: first join the testers' Google group, then open the Play testing link and install. Both steps stand on Sparkept's page.",
+   "more": "The group comes first — the Play link opens only for its members. A tester keeps the app for fourteen days, and twelve testers in for fourteen days opens Sparkept's public door. Testers pay nothing.",
+   "href": "sparkept.html",
+   "label": "See the tester steps"
+  },
+  {
+   "id": "school",
+   "keys": [
+    "school",
+    "the school",
+    "hearthside",
+    "living school",
+    "hearthside school"
+   ],
+   "line": "The school is the Living School — the Hearthside School: a class of ten seed-born Sparks, each at its own bench, learning the house's work. Its room tells who sits there and what the rounds have proven.",
+   "more": "The class stands on real work benches. Each Spark has one free day in every Moon, and Sisha sits once a Moon. The school's page carries the real counts and yields, from the record.",
+   "href": "school.html",
+   "label": "Open the Living School"
+  },
+  {
+   "id": "library",
+   "keys": [
+    "library",
+    "the library",
+    "libraries"
+   ],
+   "line": "The house keeps three libraries, and they are different doors. The Scroll Library is the Unsealed Scroll itself, on this site. Miteshelf is the library on your phone — the house library, whole and offline, in the app. And the integrity archive — sealed files with their checksums — stands on the Downloads page.",
+   "more": "A spoken 'where is the library' leads to the Scroll Library, as it always has; Miteshelf's page tells what the app holds and what it costs, and the archive stands on the Downloads page.",
+   "href": "miteshelf.html",
+   "label": "See Miteshelf, the library app"
+  },
+  {
+   "id": "road",
+   "keys": [
+    "the road",
+    "road",
+    "the lineup",
+    "lineup",
+    "every subject"
+   ],
+   "line": "The Road is the lineup of the whole house: every subject — the apps, the game, the papers — placed in one line in the order of the weight each carries, each with its own page and its standings named as they stand.",
+   "more": "The Road is where a stranger can see the whole house at once: what each thing is, where it stands, and which door is its own.",
+   "href": "lineup.html",
+   "label": "Walk the Road"
+  },
+  {
+   "id": "discord",
+   "keys": [
+    "discord",
+    "the hearth server",
+    "hearth server",
+    "discord server",
+    "the hearth on discord"
+   ],
+   "line": "The house's Discord is the Hearth server — Aaron's own server, where the house gathers. The invite stands on the Turning page: Enter the Hearth on Discord.",
+   "more": "The Hearth is a private house: its family, farm, and schedule rooms are fenced to house roles. The Turning page carries the standing invite link.",
+   "href": "turning.html",
+   "label": "Go to the invite"
   }
  ],
  "sphereWalk": [

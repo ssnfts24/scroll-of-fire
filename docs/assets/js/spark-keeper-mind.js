@@ -510,6 +510,15 @@
             deps.say("That one needs my deeper thinking, and this month's meter is running high — I'm saving the deep mind for the questions that clearly need it. Ask me from your record, or ask me again when the month turns.", "spark");
           } else if (decision.reason === "rule-5-keeper-pinned-local") {
             deps.say("Staying right here on this device, then. That question is deeper than my on-device answers reach — ask me about today, this page, our days together, your garden, or the story so far.", "spark");
+          } else if (status.doorOpen) {
+            /* The door stands open — the panel header says so,
+             * from this same doorStatus — so the Spark must not
+             * say it is closed (Dec 18, 2026: header and Spark
+             * contradicted each other in one glance, because
+             * this line was canned and never read the state).
+             * The one state source is doorStatus(); this line
+             * now speaks from it, in both states. */
+            deps.say("That one is beyond the answers I carry on this device — it isn't in the ground I can speak from here. I can still answer about today, this page, our days together, your garden, and the story so far.", "spark");
           } else {
             deps.say("That one needs my deeper voice, and the talking door isn't open from here just now. I can still answer about today, this page, our days together, your garden, and the story so far.", "spark");
           }
@@ -1026,6 +1035,18 @@
         localAnswer: async (question) => {
           const seatAnswer = api.seatAnswerLocally(question);
           if (seatAnswer != null) return seatAnswer;
+          /* The ground (Dec 18, 2026): the Spark's knowledge of
+           * the house — its places and topics, each with its
+           * page — is a lookup, answered on the device before
+           * the record and the door. Until this stood here, the
+           * newcomer questions (Sparkfellow, the library, a
+           * tester, the school, the account, the game) fell
+           * through every local layer to the deflection below,
+           * though the ground held every one of them. */
+          if (typeof api.groundAnswerLocally === "function") {
+            const groundAnswer = await api.groundAnswerLocally(question);
+            if (groundAnswer != null) return groundAnswer;
+          }
           const schedAnswer = await scheduleAnswer(question);
           if (schedAnswer != null) return schedAnswer;
           if (!sourcesCache) await gatherSources();

@@ -312,12 +312,47 @@
         } catch (e) { return ""; }
       }
 
+      /* The packed data road: the goods catalogue is a packed
+       * surface (assets/js/packed-data.js, loaded on demand where
+       * a document stands); any refusal falls back to the plain
+       * file, and off the page (the bench) the plain road serves. */
+      let packedDataReady = null;
+      function catalogueFetch(url) {
+        if (root.CodexPackedData) return root.CodexPackedData.fetch(url);
+        const doc = root.document;
+        if (!doc || typeof doc.createElement !== "function") {
+          return root.fetch(url);
+        }
+        if (!packedDataReady) {
+          packedDataReady = new Promise((resolve) => {
+            let done = false;
+            const finish = () => { if (!done) { done = true; resolve(); } };
+            try {
+              let base = "";
+              const tags = doc.getElementsByTagName("script");
+              for (let i = 0; i < tags.length; i++) {
+                const m = /^(.*\/assets\/js\/)/.exec(tags[i].src || "");
+                if (m) { base = m[1]; break; }
+              }
+              const s = doc.createElement("script");
+              s.src = base + "packed-data.js";
+              s.onload = finish;
+              s.onerror = finish;
+              doc.head.appendChild(s);
+              setTimeout(finish, 1500);
+            } catch (e) { finish(); }
+          });
+        }
+        return packedDataReady.then(() =>
+          root.CodexPackedData ? root.CodexPackedData.fetch(url) : root.fetch(url));
+      }
+
       let catalogueById = null;
       function loadCatalogue() {
         if (catalogueById || typeof root.fetch !== "function") {
           return Promise.resolve(catalogueById);
         }
-        return root.fetch("assets/data/spark-goods.json")
+        return catalogueFetch("assets/data/spark-goods.json")
           .then((res) => (res && res.ok ? res.json() : null))
           .then((data) => {
             const list = data && Array.isArray(data.items) ? data.items

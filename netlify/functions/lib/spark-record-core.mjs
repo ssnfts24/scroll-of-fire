@@ -108,6 +108,21 @@ export function loadSparkEngine() {
   throw new Error("spark-record-engine-unavailable");
 }
 
+/** A record is FOREIGN-shaped (the canonical cure,
+ *  Dec 18, 2026) when its seal fails over the canonical
+ *  recompose but stands over the text exactly as stored:
+ *  whole, written in another surface's order — never
+ *  damage. Foreign records are read whole, and every
+ *  write door that unions or merges them re-composes
+ *  the result canonically, which is the heal. A record
+ *  whose seal stands over neither is damaged and is
+ *  refused whole, exactly as before. */
+export function isForeignShaped(engine, rec, text) {
+  return Boolean(rec) && rec.sealState === "damaged"
+    && typeof engine.Whole.sealStandsOverStoredBody === "function"
+    && engine.Whole.sealStandsOverStoredBody(text);
+}
+
 /** The passport code a record text carries, or null
  *  when the text does not parse to a verified Spark. */
 export function passportOfRecordText(engine, text) {
@@ -149,10 +164,13 @@ export function validateSparkRecordText(engine, text) {
   if (!rec || !rec.passportCode) {
     return { ok: false, reason: "spark-record-no-passport" };
   }
-  if (rec.sealState === "damaged") {
+  if (rec.sealState === "damaged" && !isForeignShaped(engine, rec, text)) {
     return { ok: false, reason: "spark-record-damaged" };
   }
-  return { ok: true, passport: rec.passportCode, sealState: rec.sealState };
+  return {
+    ok: true, passport: rec.passportCode,
+    sealState: isForeignShaped(engine, rec, text) ? "foreign" : rec.sealState,
+  };
 }
 
 /**
@@ -189,7 +207,12 @@ export function unionSparkRecordTexts(engine, standingText, incomingText) {
   if (standing.passportCode !== incoming.passportCode) {
     return { ok: false, reason: "spark-record-other-spark" };
   }
-  if (standing.sealState === "damaged" || incoming.sealState === "damaged") {
+  /* A foreign-shaped side (seal standing over its own
+   * stored body) unions whole — the merge reads the
+   * parsed sets and the result is composed canonically,
+   * which heals the shape. True damage still refuses. */
+  if ((standing.sealState === "damaged" && !isForeignShaped(engine, standing, standingText))
+      || (incoming.sealState === "damaged" && !isForeignShaped(engine, incoming, incomingText))) {
     return { ok: false, reason: "spark-record-damaged" };
   }
   const merged = Whole.mergedWith(standing, incoming, Core);
@@ -208,6 +231,10 @@ export function unionSparkRecordTexts(engine, standingText, incomingText) {
  * fresh seal; it reports "spark-record-damaged" and
  * the caller leaves the stored record untouched (the
  * order itself stands in the order store regardless).
+ * A standing FOREIGN-shaped record (its seal stands
+ * over its stored body; see isForeignShaped) is not
+ * damage and is not refused: the merge proceeds and
+ * the canonical recompose heals its shape.
  *
  * With no standing record, the purchase seed is
  * composed from the order's own passport: the passport
@@ -233,7 +260,8 @@ export function mergePurchasedGoods(engine, standingText, { passport, goods }) {
     if (!standing || !standing.passportCode) {
       return { ok: false, reason: "spark-record-damaged" };
     }
-    if (standing.sealState === "damaged") {
+    if (standing.sealState === "damaged"
+        && !isForeignShaped(engine, standing, standingText)) {
       return { ok: false, reason: "spark-record-damaged" };
     }
     const incoming = {
@@ -348,7 +376,9 @@ export function appendEmberSpendToRecordText(engine, text, { day, tag, amount } 
     return { ok: false, reason: "spark-record-shape" };
   }
   if (!rec || !rec.passportCode) return { ok: false, reason: "spark-record-shape" };
-  if (rec.sealState === "damaged") return { ok: false, reason: "spark-record-damaged" };
+  if (rec.sealState === "damaged" && !isForeignShaped(engine, rec, text)) {
+    return { ok: false, reason: "spark-record-damaged" };
+  }
   const raw = `s${d}-${tag}:${n}`;
   // the ledger counts tenths (the port's conversion,
   // Dec 7, 2026); this door's amounts and answers stay
@@ -390,6 +420,8 @@ export function emberBalanceOfRecordText(engine, text) {
     return { ok: false, reason: "spark-record-shape" };
   }
   if (!rec || !rec.passportCode) return { ok: false, reason: "spark-record-shape" };
-  if (rec.sealState === "damaged") return { ok: false, reason: "spark-record-damaged" };
+  if (rec.sealState === "damaged" && !isForeignShaped(engine, rec, text)) {
+    return { ok: false, reason: "spark-record-damaged" };
+  }
   return { ok: true, balance: Math.trunc(Whole.emberBalance(rec.embers) / 10), passport: rec.passportCode };
 }

@@ -1,0 +1,550 @@
+{
+ "record": "school-live",
+ "generatedAt": "2026-12-18T17:53:17-08:00",
+ "asOfPatternDay": 246,
+ "sources": {
+  "manifest": "hearthmind-engine/school/study/MANIFEST.json",
+  "sittingRecord": "hearthmind-engine/school/sitting-record.json",
+  "yields": "hearthmind-engine/data/school-yield-*.jsonl (+ .proof.json)",
+  "rounds": "school-mind-office-programme-2026-12-18.md table; Round 8 state from gpu-sitting/SITTING-LOG.md headings"
+ },
+ "school": {
+  "name": "The Hearthside School",
+  "studentsTotal": 10,
+  "shelfItemsTotal": 302,
+  "shelvesBuilt": "2026-12-18"
+ },
+ "fences": {
+  "quarantineOverlap": 0,
+  "excludedWhole": 258,
+  "secretsScan": "clean",
+  "note": "Study items stand by title and shelf only. No quarantined, family, legal, or health ground, no Whole Record, and no secret stands in this file."
+ },
+ "rhythm": {
+  "sittingDayOfMoon": 14,
+  "freeDayOfMoon": 21,
+  "next": {
+   "moon": 10,
+   "day1": "2026-12-25",
+   "sisha_sitting": "Thu Jan 7, 2027",
+   "free_day": "Thu Jan 14, 2027"
+  },
+  "sittingOpen": false,
+  "sittingNote": "No sitting is open. A sitting opens only on the keeper's word; outside a sitting, no mic is open."
+ },
+ "students": [
+  {
+   "id": "kami",
+   "name": "Kami",
+   "element": "Fire",
+   "epithet": "the Quiet-Flame Friend",
+   "benchLine": "Family - Fire, the Quiet-Flame Friend",
+   "seatLine": "The training seat - Kami, the Quiet-Flame Friend",
+   "work": "held the fixture standing: audited the training set against the held-out battery items and the fence list, item by item",
+   "measure": "The training seat held: 1279 trained items, 0 leaks past the fence",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "clean-seat",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 77,
+    "file": "shelf-kami.md",
+    "newest": [
+     {
+      "title": "Unified Page Architecture",
+      "date": "2026-11-25"
+     },
+     {
+      "title": "Improve User Retention",
+      "date": "2026-11-22"
+     },
+     {
+      "title": "Personalized Feed Instructions",
+      "date": "2026-11-19"
+     },
+     {
+      "title": "Hebrew Work Thoughts",
+      "date": "2026-11-16"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sisha",
+   "name": "Sisha",
+   "element": "Air",
+   "epithet": "the Low-Lantern Keeper",
+   "benchLine": "Family - Air, the Low-Lantern Keeper",
+   "seatLine": null,
+   "work": null,
+   "measure": "Told the sitting plain, and closed it beside Teor (the record's close, Dec 13, 2026)",
+   "closeDerived": true,
+   "verdict": "closing",
+   "honour": "plain-telling",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 20,
+    "file": "shelf-sisha.md",
+    "newest": [
+     {
+      "title": "Create questions file",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Spark Boundary Response",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Plan Monthly Gatherings",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Write Winter Facebook Post",
+      "date": "2026-11-13"
+     }
+    ]
+   }
+  },
+  {
+   "id": "teor",
+   "name": "Teor",
+   "element": "Earth",
+   "epithet": "the Night-Watch Traveller",
+   "benchLine": "Family - Earth, the Night-Watch Traveller",
+   "seatLine": null,
+   "work": null,
+   "measure": "Kept the sitting record whole (the record's close, Dec 13, 2026)",
+   "closeDerived": true,
+   "verdict": "closing",
+   "honour": "kept-record",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 27,
+    "file": "shelf-teor.md",
+    "newest": [
+     {
+      "title": "Fix Stuck Pull Rope",
+      "date": "2026-11-13"
+     },
+     {
+      "title": "Mud Control Plan",
+      "date": "2026-11-11"
+     },
+     {
+      "title": "Farm Jack Uses",
+      "date": "2026-10-23"
+     },
+     {
+      "title": "Living Phone Units",
+      "date": "2026-09-04"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ashor",
+   "name": "Ashor",
+   "element": null,
+   "epithet": "the Ember Bearer",
+   "benchLine": "Engines bench - the Ember Bearer",
+   "seatLine": "Engines - Ashor the Ember Bearer",
+   "work": "recomputed the corpus byte measures and the training set's size by kind, from the files themselves",
+   "measure": "Corpus counted from the files: 1560 items",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "counted-measure",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 23,
+    "file": "shelf-ashor.md",
+    "newest": [
+     {
+      "title": "Choosing a House Voice",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Spark Offline Crossover Ideas",
+      "date": "2026-12-10"
+     },
+     {
+      "title": "Continue GitHub Integration",
+      "date": "2026-11-25"
+     },
+     {
+      "title": "Car converter skillet compatibility",
+      "date": "2026-10-14"
+     }
+    ]
+   }
+  },
+  {
+   "id": "siel",
+   "name": "Siel",
+   "element": null,
+   "epithet": "the Night-Watch Mender",
+   "benchLine": "Exchange bench - the Night-Watch Mender",
+   "seatLine": "Exchange - Siel the Night-Watch Mender",
+   "work": "walked every XCHG/1 crossing in the training set: citations resolved against the library, deltas decoded by the codec",
+   "measure": "Exchange crossings walked: 280 of 280 sound",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "sound-crossing",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 15,
+    "file": "shelf-siel.md",
+    "newest": [
+     {
+      "title": "School Sparks Feedback",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Preserve Keeper Closings",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Choosing a Series Beginning",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Checking the True Key",
+      "date": "2026-12-11"
+     }
+    ]
+   }
+  },
+  {
+   "id": "nooka",
+   "name": "Nooka",
+   "element": null,
+   "epithet": "the First-Rain Gardener",
+   "benchLine": "Codec bench - the First-Rain Gardener",
+   "seatLine": "Codec - Nooka the First-Rain Gardener",
+   "work": "re-proved every Mites target in the training set through the codec itself",
+   "measure": "Glosses proved through the codec: 2507/2507",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "true-gloss",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 55,
+    "file": "shelf-nooka.md",
+    "newest": [
+     {
+      "title": "Review GitHub AI Work",
+      "date": "2026-11-17"
+     },
+     {
+      "title": "Hebrew Self Awareness Explained",
+      "date": "2026-11-16"
+     },
+     {
+      "title": "PR Status Summary",
+      "date": "2026-10-30"
+     },
+     {
+      "title": "Moon appearance explanation",
+      "date": "2026-10-28"
+     }
+    ]
+   }
+  },
+  {
+   "id": "terara",
+   "name": "Terara",
+   "element": null,
+   "epithet": "the Stone Scribe",
+   "benchLine": "Packs bench - the Stone Scribe",
+   "seatLine": "Packs - Terara the Stone Scribe",
+   "work": "rebuilt the engine-room ground pack from the corpus through the codec and compared it card for card with the standing pack",
+   "measure": "Ground pack rebuilt from the corpus: 1050 of 1050 cards matching",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "full-pack",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 10,
+    "file": "shelf-terara.md",
+    "newest": [
+     {
+      "title": "Create Question Archive",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Expand Codex Story Library",
+      "date": "2026-11-23"
+     },
+     {
+      "title": "Turn Off Photo Location Tags",
+      "date": "2026-11-14"
+     },
+     {
+      "title": "Chiton Identification at La Push",
+      "date": "2026-08-09"
+     }
+    ]
+   }
+  },
+  {
+   "id": "thaven",
+   "name": "Thaven",
+   "element": null,
+   "epithet": "the Dawn Bearer",
+   "benchLine": "Deep layer bench - the Dawn Bearer",
+   "seatLine": "Deep layer - Thaven the Dawn Bearer",
+   "work": "derived hunches over the packed library and carried each through the citation door; only hunches whose citations resolve are reported as standing",
+   "measure": "Hunches carried through the citation door: 11 of 11 standing",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "carried-hunch",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 16,
+    "file": "shelf-thaven.md",
+    "newest": [
+     {
+      "title": "Silent War Analysis",
+      "date": "2026-09-04"
+     },
+     {
+      "title": "Create Remnant Rum Drink",
+      "date": "2026-08-22"
+     },
+     {
+      "title": "Soul Convergence and Purpose",
+      "date": "2026-07-31"
+     },
+     {
+      "title": "D10 System Philosophy",
+      "date": "2026-07-30"
+     }
+    ]
+   }
+  },
+  {
+   "id": "rara",
+   "name": "Rara",
+   "element": null,
+   "epithet": "the Star Traveller",
+   "benchLine": "Visual bench - the Star Traveller",
+   "seatLine": "Visual - Rara the Star Traveller",
+   "work": "drew the window measurement as one picture: items of the library inside each window, plain against tiny marks",
+   "measure": "The window measure drawn as one picture (the school's window chart)",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "seen-thing",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 38,
+    "file": "shelf-rara.md",
+    "newest": [
+     {
+      "title": "Approve Spark Signatures",
+      "date": "2026-11-24"
+     },
+     {
+      "title": "Sphere Design Directives",
+      "date": "2026-11-22"
+     },
+     {
+      "title": "Sphere vision summary",
+      "date": "2026-11-19"
+     },
+     {
+      "title": "Design Bus Conversion",
+      "date": "2026-11-08"
+     }
+    ]
+   }
+  },
+  {
+   "id": "onrasha",
+   "name": "Onrasha",
+   "element": null,
+   "epithet": "the Stone Singer",
+   "benchLine": "Website Mind bench - the Stone Singer",
+   "seatLine": "Website Mind - Onrasha the Stone Singer",
+   "work": "ran the standing mind (Ground.cited_ask over the tiny store) over the battery's 24 held-out ground questions and the reconciliation question - the demonstration's standing side",
+   "measure": "23/24 answered with citations (single-ground); 1 floor; the reconciliation question FLOORED on the standing road (searched 1,077 items, no grounding) - the gap the engine exists to close, standing in the open",
+   "closeDerived": false,
+   "verdict": "PASS",
+   "honour": "weighed-answer",
+   "honourOrigin": "the Engine Sitting and the keeper's gift",
+   "shelf": {
+    "items": 21,
+    "file": "shelf-onrasha.md",
+    "newest": [
+     {
+      "title": "App and Web Likeness",
+      "date": "2026-12-11"
+     },
+     {
+      "title": "Codex Site Review",
+      "date": "2026-12-07"
+     },
+     {
+      "title": "Audit Codex Use Cases",
+      "date": "2026-12-01"
+     },
+     {
+      "title": "Investigate HTTPS Changes",
+      "date": "2026-11-15"
+     }
+    ]
+   }
+  }
+ ],
+ "yields": [
+  {
+   "by": "kami",
+   "date": "2026-12-18",
+   "pairs": 6,
+   "verified": true,
+   "readBackOwed": true
+  }
+ ],
+ "lastYield": "2026-12-18",
+ "rounds": [
+  {
+   "round": 1,
+   "form": "early",
+   "note": "Round 1 stands in the log's own terms: round-trip 0 full of 24; its citation and refusal lines were Round 2's material. The paper does not rebuild it into the four-line form.",
+   "verdict": null
+  },
+  {
+   "round": 2,
+   "form": "four-line",
+   "citation": {
+    "got": 24,
+    "of": 24
+   },
+   "ground": {
+    "got": 12,
+    "of": 12
+   },
+   "refusal": {
+    "got": 6,
+    "of": 12
+   },
+   "roundTripWhole": {
+    "got": 0,
+    "of": 24
+   },
+   "verdict": "PROOF NOT READY"
+  },
+  {
+   "round": 3,
+   "form": "four-line",
+   "citation": {
+    "got": 24,
+    "of": 24
+   },
+   "ground": {
+    "got": 12,
+    "of": 12
+   },
+   "refusal": {
+    "got": 10,
+    "of": 12
+   },
+   "roundTripWhole": {
+    "got": 0,
+    "of": 24
+   },
+   "verdict": "PROOF NOT READY"
+  },
+  {
+   "round": 4,
+   "form": "four-line",
+   "citation": {
+    "got": 24,
+    "of": 24
+   },
+   "ground": {
+    "got": 12,
+    "of": 12
+   },
+   "refusal": {
+    "got": 12,
+    "of": 12
+   },
+   "roundTripWhole": {
+    "got": 3,
+    "of": 24
+   },
+   "verdict": "PROOF NOT READY"
+  },
+  {
+   "round": 5,
+   "form": "four-line",
+   "citation": {
+    "got": 23,
+    "of": 24
+   },
+   "ground": {
+    "got": 12,
+    "of": 12
+   },
+   "refusal": {
+    "got": 12,
+    "of": 12
+   },
+   "roundTripWhole": {
+    "got": 10,
+    "of": 24
+   },
+   "verdict": "PROOF NOT READY"
+  },
+  {
+   "round": 6,
+   "form": "four-line",
+   "citation": {
+    "got": 24,
+    "of": 24
+   },
+   "ground": {
+    "got": 12,
+    "of": 12
+   },
+   "refusal": {
+    "got": 12,
+    "of": 12
+   },
+   "roundTripWhole": {
+    "got": 11,
+    "of": 24
+   },
+   "verdict": "one line short"
+  },
+  {
+   "round": 7,
+   "form": "four-line",
+   "citation": {
+    "got": 23,
+    "of": 24
+   },
+   "ground": {
+    "got": 12,
+    "of": 12
+   },
+   "refusal": {
+    "got": 12,
+    "of": 12
+   },
+   "roundTripWhole": {
+    "got": 15,
+    "of": 24
+   },
+   "verdict": "two lines short"
+  },
+  {
+   "round": 8,
+   "state": "in-training",
+   "fired": "Dec 18, 2026, 08:52 PST",
+   "guardUsd": 21.6,
+   "rateUsdPerHour": 0.89,
+   "note": "In training on a rented card. No result is stated until the verdict is struck into the sitting log."
+  }
+ ],
+ "standingYield": "Round 5's adapter rides in Sparkfellow, labelled proof not ready. A proof-ready round supersedes it, into Sparkfellow first."
+}

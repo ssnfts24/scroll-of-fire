@@ -180,8 +180,8 @@ test("the five step words stand in Codex order on Start Here (M22)", () => {
 
 test("the roads chain the visitor onward from the door", () => {
   const roads = [...HTML.matchAll(/<a class="front-road" href="([^"]+)">/g)].map((m) => m[1]);
-  assert.deepEqual(roads, ["./living-time-sphere.html?view=today&amp;marker=today&amp;source=home", "./shop.html", "./app.html", "./start.html"],
-    "the four printed roads stand in the paper's order; the fifth (the Whole House) opens the Spark's menu");
+  assert.deepEqual(roads, ["./living-time-sphere.html?view=today&amp;marker=today&amp;source=home", "./shop.html", "./app.html", "./start.html", "./lineup.html"],
+    "the four printed roads stand in the paper's order; the Road tile stands fifth (piece 7), and the Whole House opens the Spark's menu");
   assert.match(HTML, /data-open-spark-doors/, "the Whole House road stands");
 });
 

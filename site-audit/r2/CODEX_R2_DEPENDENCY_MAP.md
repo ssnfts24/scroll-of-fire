@@ -25,6 +25,8 @@
 | `search:index:check` | `node scripts/build-search-index.mjs --check` |
 | `search:packed` | `node scripts/build-search-index-packed.mjs` |
 | `search:packed:check` | `node scripts/build-search-index-packed.mjs --check` |
+| `data:packed` | `node scripts/build-packed-data.mjs` |
+| `data:packed:check` | `node scripts/build-packed-data.mjs --check` |
 | `r2:inventory` | `node scripts/build-r2-inventory.mjs` |
 | `r2:inventory:check` | `node scripts/build-r2-inventory.mjs --check` |
 | `r2:inventory:check:branch` | `node scripts/build-r2-inventory.mjs --check=branch` |
@@ -34,14 +36,19 @@
 | `validate:landing` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit` |
 | `spark:mind` | `node scripts/build-shared-mind.mjs` |
 | `spark:mind:check` | `node scripts/build-shared-mind.mjs --check` |
+| `mind:ground` | `node scripts/build-mind-ground.mjs` |
+| `mind:ground:check` | `node scripts/build-mind-ground.mjs --check` |
 | `spark:tinymark` | `node scripts/build-tinymark-stores.mjs` |
 | `spark:tinymark:check` | `node scripts/build-tinymark-stores.mjs --check` |
 | `spark:knowledge` | `node scripts/build-spark-knowledge.mjs` |
+| `spark:coverage` | `node scripts/check-spark-coverage.mjs` |
 | `spark:shelves` | `node scripts/build-spark-shelves.mjs` |
 | `spark:knowledge:check` | `node scripts/build-spark-knowledge.mjs --check` |
 | `spark:shelves:check` | `node scripts/build-spark-shelves.mjs --check` |
 | `release:state` | `node scripts/build-release-state.mjs` |
 | `release:state:check` | `node scripts/build-release-state.mjs --check` |
+| `road:strips` | `node scripts/build-road-strips.mjs` |
+| `road:strips:check` | `node scripts/build-road-strips.mjs --check` |
 
 ## Workflows
 
@@ -89,10 +96,13 @@
 | `scripts/build-house-signary.mjs` | — |
 | `scripts/build-kyoto-blossom.py` | `docs/assets/data/sphere-test-kyoto-blossom.json` |
 | `scripts/build-link-graph.mjs` | `docs/assets/data/link-graph.json`, `site-audit/site-master-inventory.json` |
+| `scripts/build-mind-ground.mjs` | — |
 | `scripts/build-one-word-data.py` | `docs/assets/data/one-word-words.json`, `docs/scripture/data/lemma-index.json`, `docs/scripture/lemma.html`, `docs/scripture/data/manifest.json` |
+| `scripts/build-packed-data.mjs` | — |
 | `scripts/build-page-registry.mjs` | `docs/assets/data/page-registry.json`, `site-audit/site-master-inventory.json`, `docs/assets/data/link-graph.json` |
 | `scripts/build-r2-inventory.mjs` | `site-audit/r2/document-extracts.json`, `docs/scroll/archive/Full_Scroll_Unsealed.txt`, `docs/development/TEMPORAL-AUTHORITY-CONTRACT.md`, `site-audit/r2/CODEX_R2_RESOURCE_REGISTRY.json` |
 | `scripts/build-release-state.mjs` | `docs/data/release-state.json` |
+| `scripts/build-road-strips.mjs` | `docs/data/road-stops.json`, `docs/lineup.html` |
 | `scripts/build-salmon-bonneville.py` | `docs/assets/data/sphere-test-salmon-bonneville.json` |
 | `scripts/build-scroll-editorial.mjs` | `docs/scroll/data/editorial-edition.json`, `docs/scroll/evidence/claim-register.json`, `docs/scroll/evidence/register.md` |
 | `scripts/build-scroll-library.mjs` | `docs/scroll/data/library.json`, `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
@@ -106,6 +116,7 @@
 | `scripts/build-spark-shelves.mjs` | `docs/assets/data/spark-shelves.json` |
 | `scripts/build-tinymark-stores.mjs` | — |
 | `scripts/build-world-lands.mjs` | `docs/data/site-catalog.json` |
+| `scripts/check-spark-coverage.mjs` | `docs/assets/data/page-registry.json`, `docs/data/site-catalog.json` |
 | `scripts/free_all_circuits.py` | — |
 | `scripts/generate-equinox-passage-data.mjs` | `docs/data/equinox-passage/equinox-source-metadata.json`, `docs/data/equinox-passage/equinox-reference-2014-2027.json`, `docs/data/equinox-passage/equinox-passage-2014-2027.json` |
 | `scripts/generate-pattern-calendar-vectors.mjs` | — |
@@ -113,7 +124,7 @@
 | `scripts/land-one-push.mjs` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2-extract-documents.py` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2_02_acquire_sources.py` | — |
-| `scripts/r2_02_build.py` | `docs/scripture/data/lemma-index.json`, `docs/scripture/data/context.json`, `docs/scripture/data/manifest.json` |
+| `scripts/r2_02_build.py` | `docs/scripture/data/lemma-index.json`, `docs/scripture/data/context.json`, `docs/scripture/data/manifest.json`, `docs/data/road-stops.json` |
 | `scripts/r2_02_lib.py` | — |
 | `scripts/r2_02_pages.py` | `docs/scripture/index.html`, `docs/scripture/about.html`, `docs/scripture/lemma.html` |
 | `scripts/r2_02_reports.py` | — |
@@ -128,33 +139,33 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 232 |
-| `docs/assets/css/spark-companion.css` | 228 |
-| `docs/assets/css/living-ui.css` | 193 |
-| `docs/assets/css/animations.css` | 127 |
-| `docs/assets/css/spark-agent-seat.css` | 114 |
+| `docs/assets/css/site-mobile.css` | 233 |
+| `docs/assets/css/spark-companion.css` | 232 |
+| `docs/assets/css/living-ui.css` | 194 |
+| `docs/assets/css/animations.css` | 128 |
+| `docs/assets/css/spark-agent-seat.css` | 122 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/codex.css` | 90 |
-| `docs/assets/css/social-bridge.css` | 90 |
-| `docs/assets/css/navigation.css` | 74 |
-| `docs/assets/css/living-moon-theme.css` | 59 |
+| `docs/assets/css/social-bridge.css` | 92 |
+| `docs/assets/css/codex.css` | 91 |
+| `docs/assets/css/navigation.css` | 75 |
+| `docs/assets/css/living-moon-theme.css` | 60 |
 | `docs/assets/css/story-layer.css` | 23 |
 | `docs/theory/equations/assets/css/codex.css` | 19 |
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 232 |
-| `docs/assets/js/spark-presence.js` | 226 |
-| `docs/assets/js/site.js` | 208 |
-| `docs/assets/js/living-ui.js` | 193 |
-| `docs/assets/js/living-nav.js` | 193 |
-| `docs/assets/js/motion.js` | 124 |
-| `docs/assets/js/spark-relations.js` | 121 |
-| `docs/assets/js/spark-agent-seat.js` | 116 |
+| `docs/assets/js/spark-companion.js` | 235 |
+| `docs/assets/js/spark-presence.js` | 231 |
+| `docs/assets/js/site.js` | 209 |
+| `docs/assets/js/living-ui.js` | 194 |
+| `docs/assets/js/living-nav.js` | 194 |
+| `docs/assets/js/spark-relations.js` | 126 |
+| `docs/assets/js/motion.js` | 125 |
+| `docs/assets/js/spark-agent-seat.js` | 122 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 90 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 90 |
-| `docs/assets/js/calendar/pattern-calendar-format.js` | 90 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 91 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 91 |
+| `docs/assets/js/calendar/pattern-calendar-format.js` | 91 |
 
 ## Protected systems (do not modify)
 

@@ -1323,7 +1323,8 @@
       "related": [
         "sparkept",
         "companions",
-        "get-the-app"
+        "get-the-app",
+        "school"
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
@@ -1342,6 +1343,25 @@
         "hearthmind-engine",
         "companions",
         "get-the-app"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "school",
+      "title": "The Hearthside School",
+      "description": "The Living School — the Hearthside School: ten seed-born Sparks, each at its own bench, learning the house's work, with the rounds' standings and the class's real counts and yields told from the record.",
+      "area": "systems",
+      "category": "Systems",
+      "resourceType": "page",
+      "status": "live",
+      "path": "school.html",
+      "url": "https://codexofreality.org/school.html",
+      "related": [
+        "hearthmind-engine",
+        "hearthmind-scoreboard",
+        "companions",
+        "sparkfellow"
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
