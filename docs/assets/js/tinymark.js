@@ -19,6 +19,10 @@
  *     Briefhand / Brief2 blocks) are carried whole as standing
  *     text, exactly as the packed file carries them; their plain
  *     reading is the standing Briefhand road, not this one.
+ *   - guarded composition (the tm-2.1 fold) is read only under a
+ *     composed registry the striking road supplies alongside the
+ *     store (the search-packed manifest carries it); without one,
+ *     this road reads exactly the pre-fold language.
  *
  * Speech law: no line this module speaks carries an em dash.
  */
@@ -637,7 +641,37 @@
     return pyStrip(out.join(""));
   }
 
-  function makeDecoder(dict) {
+  /* Guarded composition (the office codec's tm-2.1 fold, Dec 18,
+   * 2026): a registered derived word may ride as its base's coded
+   * fragment + "-" + a suffix letter, pairs registered never
+   * improvised (tinymark_composed.py in the office). The registry
+   * is not part of the packed dictionary: the road that strikes a
+   * store supplies it alongside, the way the search-packed
+   * manifest carries it, and a decoder built without it reads
+   * exactly the pre-fold language, unchanged. */
+  var COMPOSED_SUFFIXES = { s: 1, d: 1, g: 1, n: 1, r: 1, t: 1 };
+
+  function buildRevComposed(composed) {
+    var rev = {};
+    if (!composed) return rev;
+    var triples = Array.isArray(composed)
+      ? composed
+      : Object.keys(composed).map(function (w) {
+          return [w, composed[w][0], composed[w][1]];
+        });
+    triples.forEach(function (t) {
+      if (Array.isArray(t) && t.length === 3 &&
+          typeof t[0] === "string" && typeof t[1] === "string" &&
+          COMPOSED_SUFFIXES[t[2]]) {
+        rev[t[1] + "" + t[2]] = t[0];
+      }
+    });
+    return rev;
+  }
+
+  function makeDecoder(dict, options) {
+    options = options || {};
+    var revComposed = buildRevComposed(options.composed);
     var revAtoms = {}, revMol = {}, revLabels = {};
     Object.keys(dict.atoms).forEach(function (w) { revAtoms[dict.atoms[w]] = w; });
     Object.keys(dict.molecules).forEach(function (w) { revMol[dict.molecules[w]] = w; });
@@ -684,6 +718,16 @@
           if (code.length < need || !revMol[code]) {
             throw new Error("unknown molecule " + JSON.stringify(code));
           }
+          /* guarded composition on a molecule base, a registered
+           * pair only (tinymarks.py parse_stream, mirrored bound
+           * for bound) */
+          if (i + need + 1 < chars.length && chars[i + need] === "-" &&
+              COMPOSED_SUFFIXES[chars[i + need + 1]] &&
+              revComposed[code + chars[i + need + 1]]) {
+            emitWord(revComposed[code + chars[i + need + 1]]);
+            i += need + 2;
+            continue;
+          }
           emitWord(revMol[code]);
           i += need;
         } else if (PARTICLES[ch]) {
@@ -698,13 +742,41 @@
           if (DOUBLES[two]) { emitWord(DOUBLES[two]); i += 2; continue; }
           if (i + 2 < chars.length && chars[i + 1] === "-" && SUFFIXES[chars[i + 2]] &&
               REV_VARIANTS[ch + chars[i + 2]]) {
+            /* a variant fragment can itself be a composed base,
+             * a registered pair only */
+            var vfrag = ch + "-" + chars[i + 2];
+            if (i + 4 < chars.length && chars[i + 3] === "-" &&
+                COMPOSED_SUFFIXES[chars[i + 4]] &&
+                revComposed[vfrag + chars[i + 4]]) {
+              emitWord(revComposed[vfrag + chars[i + 4]]);
+              i += 5;
+              continue;
+            }
             emitWord(REV_VARIANTS[ch + chars[i + 2]]);
+            i += 3;
+            continue;
+          }
+          /* guarded composition on a particle base, a registered
+           * pair only */
+          if (i + 2 < chars.length && chars[i + 1] === "-" &&
+              COMPOSED_SUFFIXES[chars[i + 2]] &&
+              revComposed[ch + chars[i + 2]]) {
+            emitWord(revComposed[ch + chars[i + 2]]);
             i += 3;
             continue;
           }
           emitWord(PARTICLE_CANON[ch]);
           i += 1;
         } else if (revAtoms[ch]) {
+          /* guarded composition on an atom base, a registered
+           * pair only */
+          if (i + 2 < chars.length && chars[i + 1] === "-" &&
+              COMPOSED_SUFFIXES[chars[i + 2]] &&
+              revComposed[ch + chars[i + 2]]) {
+            emitWord(revComposed[ch + chars[i + 2]]);
+            i += 3;
+            continue;
+          }
           emitWord(revAtoms[ch]);
           i += 1;
         } else if (PUNCT_SET[ch] || ch.codePointAt(0) > 127) {
@@ -764,9 +836,9 @@
     return body ? body.split("\n\n") : [];
   }
 
-  function decodeStore(input) {
+  function decodeStore(input, options) {
     var unpacked = unpackStore(input);
-    var decoder = makeDecoder(unpacked.dictionary);
+    var decoder = makeDecoder(unpacked.dictionary, options);
     var items = splitStore(unpacked.text).map(function (block) {
       if (block.indexOf("TM: ") === 0) return decoder.decodeRecord(block);
       var head = /^@(\S+) L:(.*)$/.exec(block.split("\n")[0]);
@@ -793,7 +865,7 @@
 
   function loadPacked(input, options) {
     options = options || {};
-    var store = decodeStore(input);
+    var store = decodeStore(input, options);
     if (options.expectedStamp && store.stamp !== options.expectedStamp) {
       throw new Error("store stamp " + store.stamp + " != expected " +
         options.expectedStamp + "; refused whole");

@@ -51,7 +51,8 @@ const packedDocs = {};
 for (const area of PACKED_AREAS) {
   const entry = packedManifest.shards[area];
   packedDocs[area] = Packed.decodePackedShard(fs.readFileSync(path.join(packedRoot, entry.file)), {
-    stamp: packedManifest.stamp, area, count: entry.count
+    stamp: packedManifest.stamp, area, count: entry.count,
+    composed: Packed.composedFromManifest(packedManifest) || undefined
   });
 }
 /* The serving set the client actually indexes on the packed road:
@@ -94,6 +95,50 @@ test("packed manifest: hashes, sizes, and counts stand consistent", () => {
   const plainOnly = packedManifest.plainOnly.map(entry => entry.area);
   assert.deepEqual(plainOnly, ["claims"]);
   assert.ok(!fs.existsSync(path.join(packedRoot, "claims.tmk")), "claims rides plain, no packed shard stands");
+});
+
+test("composed registry: the manifest carries it whole, hashed, and load-bearing", () => {
+  /* The registry the strike copied out of the office codec
+   * (guarded composition, tm-2.1): present, counted, hashed, and
+   * verified by the road's own check. */
+  assert.ok(Array.isArray(packedManifest.composedPairs),
+    "the packed manifest carries the composed registry");
+  assert.ok(packedManifest.composedPairs.length > 0);
+  assert.equal(packedManifest.composedCount, packedManifest.composedPairs.length);
+  assert.match(packedManifest.composedSha256, /^[0-9a-f]{64}$/);
+  assert.equal(Packed.verifyComposedTable(packedManifest), true);
+  for (const triple of packedManifest.composedPairs) {
+    assert.equal(triple.length, 3);
+    assert.match(triple[2], /^[sdgnrt]$/);
+  }
+  /* A registry that does not match its own hash refuses. */
+  const broken = JSON.parse(JSON.stringify(packedManifest));
+  broken.composedPairs[0] = ["zzznotaword", broken.composedPairs[0][1], broken.composedPairs[0][2]];
+  assert.equal(Packed.verifyComposedTable(broken), false);
+  /* And the registry is load-bearing: decoded without it, the
+   * standing shards no longer read as the plain index. This is
+   * the tripwire against the next silent drift: if a future
+   * codec fold changes the language again, this test and the
+   * field-by-field test above fail together until the JS road
+   * is ported and the shards are restruck. */
+  let mismatches = 0;
+  for (const area of PACKED_AREAS) {
+    const entry = packedManifest.shards[area];
+    const bare = Packed.decodePackedShard(fs.readFileSync(path.join(packedRoot, entry.file)), {
+      stamp: packedManifest.stamp, area, count: entry.count
+    });
+    bare.forEach((doc, n) => {
+      for (const field of PROSE) {
+        if (JSON.stringify(Core.tokenize(doc[field])) !==
+            JSON.stringify(Core.tokenize(plainDocs[area][n][field]))) {
+          mismatches += 1;
+          break;
+        }
+      }
+    });
+  }
+  assert.ok(mismatches > 0,
+    "the standing shards carry composed forms; without the registry they must misread");
 });
 
 test("packed shards decode field by field to the plain shards", () => {
