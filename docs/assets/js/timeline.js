@@ -15,6 +15,39 @@
 (() => {
   "use strict";
 
+  /* The packed data road (assets/js/packed-data.js): the site's
+   * large data files are tried in packed tiny-mark form first
+   * and fall back to the plain file on any refusal. The loader
+   * is fetched on demand beside this file; a data URL that is
+   * not a packed surface goes straight to the plain road. */
+  let __packedDataReady = null;
+  function packedFetch(url, opts) {
+    if (!/assets\/data\/[a-z0-9-]+\.json($|[?#])/.test(String(url))) return fetch(url, opts);
+    if (window.CodexPackedData) return window.CodexPackedData.fetch(url, opts);
+    if (!__packedDataReady) {
+      __packedDataReady = new Promise((resolve) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        try {
+          let base = "";
+          const tags = document.getElementsByTagName("script");
+          for (let i = 0; i < tags.length; i++) {
+            const m = /^(.*\/assets\/js\/)/.exec(tags[i].src || "");
+            if (m) { base = m[1]; break; }
+          }
+          const s = document.createElement("script");
+          s.src = base + "packed-data.js";
+          s.onload = finish;
+          s.onerror = finish;
+          document.head.appendChild(s);
+          setTimeout(finish, 1500);
+        } catch (e) { finish(); }
+      });
+    }
+    return __packedDataReady.then(() =>
+      window.CodexPackedData ? window.CodexPackedData.fetch(url, opts) : fetch(url, opts));
+  }
+
   const MONTHS = [
     "January", "February", "March", "April", "May", "June",
     "July", "August", "September", "October", "November", "December"
@@ -50,7 +83,7 @@
 
   const fetchJson = async (path) => {
     const url = new URL(path, document.baseURI).href;
-    const response = await fetch(url);
+    const response = await packedFetch(url);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     return response.json();
   };
