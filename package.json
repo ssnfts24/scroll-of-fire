@@ -43,7 +43,9 @@
     "spark:knowledge:check": "node scripts/build-spark-knowledge.mjs --check",
     "spark:shelves:check": "node scripts/build-spark-shelves.mjs --check",
     "release:state": "node scripts/build-release-state.mjs",
-    "release:state:check": "node scripts/build-release-state.mjs --check"
+    "release:state:check": "node scripts/build-release-state.mjs --check",
+    "road:strips": "node scripts/build-road-strips.mjs",
+    "road:strips:check": "node scripts/build-road-strips.mjs --check"
   },
   "engines": {
     "node": ">=20"
