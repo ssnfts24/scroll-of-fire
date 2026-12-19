@@ -232,7 +232,7 @@
       "id": "account",
       "path": "account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a link sent to your email, or with the short app code; a password stands for those who want one. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -264,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d56408f1948a",
+      "content_version": "sha256:bc9ee3912535",
       "maintenance_status": "active"
     },
     {
@@ -457,7 +457,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:925e150a76ba",
+      "content_version": "sha256:7650c32e8e61",
       "maintenance_status": "active"
     },
     {
@@ -1068,7 +1068,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:90d2ea5fe1d7",
+      "content_version": "sha256:c843d271ce54",
       "maintenance_status": "active"
     },
     {
@@ -1242,7 +1242,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4d9fb59895b9",
+      "content_version": "sha256:b7500d95781c",
       "maintenance_status": "active"
     },
     {
@@ -1584,7 +1584,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68263758501b",
+      "content_version": "sha256:231fd13e18f3",
       "maintenance_status": "active"
     },
     {
@@ -1761,7 +1761,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4fe53b06f544",
+      "content_version": "sha256:6bbe6b47963d",
       "maintenance_status": "active"
     },
     {
@@ -1981,7 +1981,7 @@
       "id": "living-day",
       "path": "living-day.html",
       "title": "Spark. Living Day · Codex of Reality",
-      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time.",
+      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.11, $19, one time.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/living-day.html",
@@ -2008,7 +2008,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7c01afebe53e",
+      "content_version": "sha256:f8105f357b7c",
       "maintenance_status": "active"
     },
     {
@@ -2308,7 +2308,7 @@
       "id": "miteshelf",
       "path": "miteshelf.html",
       "title": "Miteshelf · Codex of Reality",
-      "description": "Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. Its price is not yet ruled.",
+      "description": "Miteshelf is the Codex of Reality's house library on the phone: the shipped build carries 6,248 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. $19 founding, $29 standard.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/miteshelf.html",
@@ -2336,7 +2336,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4a31686beceb",
+      "content_version": "sha256:e335cc815edd",
       "maintenance_status": "active"
     },
     {
@@ -12083,7 +12083,7 @@
       "id": "sparkfellow",
       "path": "sparkfellow.html",
       "title": "Sparkfellow · Codex of Reality",
-      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.0, $19 founding and $39 standard, once, no subscription.",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.4, $19 founding and $39 standard, once, no subscription.",
       "primary_domain": "Spark",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparkfellow.html",
@@ -12111,7 +12111,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:136a1f7fe046",
+      "content_version": "sha256:4d81969f0c83",
       "maintenance_status": "active"
     },
     {
@@ -12212,7 +12212,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:26fa433bc9b2",
+      "content_version": "sha256:683e5153b40a",
       "maintenance_status": "active"
     },
     {
@@ -14560,7 +14560,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0fa6738db6c0",
+      "content_version": "sha256:65a05b34355c",
       "maintenance_status": "active"
     },
     {

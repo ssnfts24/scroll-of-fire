@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#05070d">
   <title>Your Account | Codex of Reality</title>
-  <meta name="description" content="Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.">
+  <meta name="description" content="Your account keeps your Spark and your record, here and in the app. Sign in with a link sent to your email, or with the short app code; a password stands for those who want one. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://codexofreality.org/account.html">
   <meta property="og:type" content="website">
@@ -36,6 +36,7 @@
   <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
   <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
+  <script defer src="assets/js/release-state.js?v=20261218-1"></script>
   <script defer src="assets/js/spark-account.js"></script>
   <script defer src="assets/js/spark-account-purchases.js?v=20261201-1"></script>
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
@@ -70,13 +71,17 @@
 <main id="main">
     <p aria-hidden="true">☾ ✦ ☽</p>
     <h1>Your account</h1>
-    <p id="acct-welcome">New here? Making your account takes a minute: your email, and a password you choose.</p>
+    <p id="acct-welcome">New here? An account is optional. Every app of this house works without one, on your phone alone; the account adds one thing, sync, so your Spark and your record stand the same on every device you sign in on. Making an account takes a minute: your email, and a sign-in link sent to it. One tap, and you are in.</p>
     <h2>The door</h2>
     <p class="fine">The form below is the real door. There is no
-      other. The two buttons at its top switch between signing in
-      and making your account. Rather not use a password? A
-      sign-in link stands at the bottom. Either way, the page
-      tells you plainly what happened.</p>
+      other. The first road in is the link: ask below for a
+      sign-in link sent to your email, one tap, and you are in.
+      The second road is the short app code, for signing an app
+      in from this page. A password stands as an alternative for
+      those who want one: the two buttons at the top of the form
+      switch between signing in and making your account, and the
+      email and password fields serve that road. Either way, the
+      page tells you plainly what happened.</p>
 
     <section class="acct-walk" id="acct-walk" aria-labelledby="acct-walk-title">
       <h2 id="acct-walk-title">Walk it through, step by step</h2>
@@ -190,7 +195,7 @@
       <!-- The link road, quiet: one line, and its working folded
            behind it. -->
       <p class="fine"><button type="button" class="linklike"
-        id="acct-link-line">Or get a sign-in link by email instead</button></p>
+        id="acct-link-line">Get a sign-in link by email, the first road in</button></p>
       <div id="acct-link-road" hidden>
         <div class="row">
           <button type="button" id="acct-request">Email me a sign-in link</button>
@@ -414,31 +419,36 @@
     </div>
 
     <section class="acct-walk" id="acct-home-guide" aria-labelledby="acct-home-guide-title">
-      <h2 id="acct-home-guide-title">Your account home, and its two keys</h2>
+      <h2 id="acct-home-guide-title">A legacy note: the old home keys</h2>
+      <p>This section is a legacy note, kept for the record and for
+        the bench. It is not a road a keeper walks today, and no
+        current app will ask you for either key named here.</p>
       <p>Your home is a keeping place on the account where a copy
         of what your Spark carries lives, so your apps can meet
         there instead of you carrying your passport by hand. Your
         passport stays the ground: if the home ever vanished, your
         copy rebuilds it whole.</p>
-      <p>Choose a home phrase of your own, and keep it as yours:
-        a long phrase beats a clever one; several words beat one;
-        a phrase only you would say; never a phrase used anywhere
-        else. Write it somewhere safe, because no one can recover
-        it — not the site, not your Spark. This page never holds
-        it, and no one here will ever ask you to type it: you type
-        it once in each app, in the field named
-        <strong>Account home key</strong>, and the field never
-        shows it back.</p>
-      <p>Your marks key is a different key, made for you when you
-        join: you type it once in each app, in the field named
-        <strong>Keeper key</strong>, and it carries your witnessed
-        marks to your Sphere — and nothing else.</p>
-      <p><strong>Your home phrase is yours, chosen by you, and locks your home. Your marks key was made for you, and only carries your marks. They are not the same key, and neither one opens the other’s door.</strong></p>
+      <p>An earlier shape of the door asked a keeper to choose a
+        home phrase and type it in each app, in a field named
+        <strong>Account home key</strong>. The old guidance ran: a
+        long phrase beats a clever one; several words beat one; a
+        phrase only you would say; never a phrase used anywhere
+        else; and no one can recover it, not the site, not your
+        Spark. A second, different key, the field named
+        <strong>Keeper key</strong>, carried a keeper's witnessed
+        marks to their Sphere, and nothing else. The old
+        untangling sentence stands here as it stood: <strong>Your home phrase is yours, chosen by you, and locks your home. Your marks key was made for you, and only carries your marks. They are not the same key, and neither one opens the other’s door.</strong></p>
+      <p>That shape is retired from the keeper's face. Sparkfellow
+        1.28.4 removed the home key field whole, and the door
+        today is the one at the top of this page: the link, the
+        app code, and the password for those who want one. If an
+        old bench build still shows one of those fields, it is
+        the bench road it now is, not a step on yours.</p>
     </section>
 
     <h2>How the account works</h2>
     <div class="status" role="status">
-      <p><strong>Accounts are open.</strong></p>
+      <p><strong data-release="accounts.line">Accounts are open.</strong></p>
       <p>Your account holds your email, and, since Dec 1, 2026,
         your Spark's whole record too. Sign in on any device and
         your Spark is there: itself, and everything it carries.
@@ -451,14 +461,20 @@
         it can only hand them to your other devices when
         you sign in. Your Spark's record itself is held for
         your signed-in account alone.</p>
-      <p>Two roads in, and both stand. The usual one: your email and
-        a password you choose. The password guards the door only.
-        It is not your Spark's passport, and never replaces it.
-        Forget your password, and the way back is plain: tap
-        “Forgot your password?”, a 6-digit code comes to your
-        email, and the code sets a new password, right here. The
-        other road: a sign-in link by email. Links are being sent,
-        and a link works once, for fifteen minutes.</p>
+      <p>Three roads in, and all stand. The first: a sign-in link
+        sent to your email, one tap, and you are in. Links are being sent,
+        and a link works once, for fifteen minutes.
+        The second: the short app code, shown on this page once
+        you are signed in here, typed into an app to sign that
+        app in with this same account. The third, for those who
+        want one: your email and a password you choose. The
+        password guards the door only. It is not your Spark's passport,
+        and never replaces it. Forget your password,
+        and the way back is plain: tap “Forgot your password?”,
+        a 6-digit code comes to your email, and the code sets a
+        new password, right here. And no road is a gate: every
+        app works with no account at all, and the account only
+        adds sync when you choose it.</p>
     </div>
     <p>One account serves this site, Sparkfellow, Living Day, SPATT,
       and the Number Witness. Sign in on any of them, and your Spark and what it carries are there.

@@ -1532,7 +1532,7 @@
     {
       "id": "docs:account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a link sent to your email, or with the short app code; a password stands for those who want one. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -15113,7 +15113,7 @@
     {
       "id": "living-day",
       "title": "Spark. Living Day · Codex of Reality",
-      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time.",
+      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.11, $19, one time.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -15559,7 +15559,7 @@
     {
       "id": "miteshelf",
       "title": "Miteshelf · Codex of Reality",
-      "description": "Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. Its price is not yet ruled.",
+      "description": "Miteshelf is the Codex of Reality's house library on the phone: the shipped build carries 6,248 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. $19 founding, $29 standard.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -16537,7 +16537,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (458 files)",
+      "title": "tests/ (459 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -21260,7 +21260,7 @@
     {
       "id": "sparkfellow",
       "title": "Sparkfellow · Codex of Reality",
-      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.0, $19 founding and $39 standard, once, no subscription.",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.4, $19 founding and $39 standard, once, no subscription.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [

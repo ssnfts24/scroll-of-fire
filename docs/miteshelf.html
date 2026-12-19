@@ -7,10 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05070d">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. Its price is not yet ruled.">
+  <meta name="description" content="Miteshelf is the Codex of Reality's house library on the phone: the shipped build carries 6,248 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. $19 founding, $29 standard.">
   <link rel="canonical" href="https://codexofreality.org/miteshelf.html">
   <meta property="og:title" content="Miteshelf">
-  <meta property="og:description" content="The house library, carried whole on the phone: 40 shelves, 6,077 items, offline, asking for no permissions at all.">
+  <meta property="og:description" content="The house library, carried whole on the phone: 6,248 items in the shipped build, offline, asking for no permissions at all.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codexofreality.org/miteshelf.html">
   <style>
@@ -46,6 +46,7 @@
   <script defer src="assets/js/living-ui.js?v=20261117-1"></script>
   <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
   <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+  <script defer src="assets/js/release-state.js?v=20261218-1"></script>
 </head>
 <body class="living-ui">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -71,11 +72,19 @@
   <p>Miteshelf is the house library, carried whole on the phone: the Codex's shelves of knowledge, searchable by keeper and Spark alike, with no network road into it at all.</p>
   <div class="paper">
     <h2>What it is</h2>
-    <p>Forty shelves and 6,077 items stand in the build tonight, packed under the house's two gigabyte cap. Much of it rides in Mites, the tiny-mark language, where the marks measurably win; what the marks would lose stands in plain words. The app asks for no permissions at all. Sparkfellow connects to it as its library.</p>
+    <p><span data-release="miteshelf.shippedLine">The shipped build, version 1.5.0, carries 6,248 items.</span> <span data-release="miteshelf.corpusLine">The living corpus stands at 6,344 items on 41 shelves.</span> The two counts are named apart on purpose: the first is what the app on a phone holds tonight; the second is the library still growing on the bench, on its way into the next build. All of it stands packed under the house's two gigabyte cap. Much of it rides in Mites, the tiny-mark language, where the marks measurably win; what the marks would lose stands in plain words. The app asks for no permissions at all. Sparkfellow connects to it as its library.</p>
+  </div>
+  <div class="paper">
+    <h2>An open book</h2>
+    <p>One shelf item, opened. From the Codex shelf, the item named <em>Ember, the earned coin</em> (White Paper 4) begins:</p>
+    <p><em>“Ember is earned, never bought, and never taken back. The purse counts tenths. The well is finite: 180 Embers per Pattern year, refilling at each Year Gate.”</em></p>
+    <p>Its first line, in Mites marks, exactly as the library carries it:</p>
+    <p class="seal">5zj=5wK,!!52P,+!!5gc1P.</p>
+    <p>Counted plainly: the plain line runs 52 bytes; the marks run 23 bytes, and the marks open back into the plain line word for word. That is the packing, measured on one real line, not promised in the round. The marks themselves may be shown; the table that reads them stays home.</p>
   </div>
   <div class="paper">
     <h2>Where it stands</h2>
-    <p>Version 1.4.0 stands tonight. Its price is not yet ruled, and this page names none. Two faults stand named in the open: on a modest phone the first search can ask for more memory than the phone will give, and a very long book can freeze the reader. The cure, a streaming reader that takes the index in pieces, is designed and is being built now; we are still working on it, and this page will say so until the cure is proven on a phone.</p>
+    <p>Version <span data-release="miteshelf.version">1.5.0</span> stands tonight. Its price is <span data-release="miteshelf.priceLine">$19 founding / $29 standard</span>, paid once. Two faults stood named in the open on this page: on a modest phone the first search could ask for more memory than the phone would give, and a very long book could freeze the reader. Both are cured in this build: the streaming reader shipped on December 17, 2026, taking the index in pieces, and on the bench it holds the whole library inside a 256 MB heap cap. The keeper's own install is the closing proof, and this page will say so if a fault returns.</p>
   </div>
   <div class="paper">
     <h2>Its ties</h2>
