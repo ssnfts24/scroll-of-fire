@@ -100,6 +100,7 @@ export async function createAtlasStore() {
   const appCodes = db.collection("app_codes");
   const resetGuards = db.collection("reset_guards");
   const sparkRecords = db.collection("spark_records");
+  const paybackHomes = db.collection("payback_homes");
   const restingSparkRecords = db.collection("spark_records_resting");
   const linkCodes = db.collection("discord_link_codes");
   const linkGrants = db.collection("discord_link_grants");
@@ -269,6 +270,22 @@ export async function createAtlasStore() {
       await sparkRecords.updateOne(
         { _id: record.accountId },
         { $set: { passport: record.passport, text: record.text, updatedAt: record.updatedAt } },
+        { upsert: true });
+    },
+    /* ---- the PayBack bridge seat (Dec 19, 2026):
+     * the standing payback-home-sync envelope for the
+     * account, verbatim as the bridge struck it. One
+     * seat per account; deleted with the account. */
+    async getPaybackHome(accountId) {
+      const doc = await paybackHomes.findOne({ _id: accountId });
+      return doc
+        ? { accountId: doc._id, seed: doc.seed, text: doc.text, updatedAt: doc.updatedAt }
+        : null;
+    },
+    async putPaybackHome(record) {
+      await paybackHomes.updateOne(
+        { _id: record.accountId },
+        { $set: { seed: record.seed, text: record.text, updatedAt: record.updatedAt } },
         { upsert: true });
     },
     async getSparkRecordByPassport(passport) {
@@ -508,6 +525,7 @@ export async function createAtlasStore() {
       await agentGrants.deleteMany({ accountId });
       await agentTrail.deleteMany({ accountId });
       await sparkRecords.deleteOne({ _id: accountId });
+      await paybackHomes.deleteOne({ _id: accountId });
       await restingSparkRecords.deleteMany({ accountId });
       await linkCodes.deleteMany({ accountId });
       await linkGrants.deleteMany({ accountId });

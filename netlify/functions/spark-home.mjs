@@ -21,10 +21,25 @@
  * over a file:// page; the native apps hold no origin to
  * trust), so the door is open to any origin carrying the
  * key — the key is the credential, as at the shop gate.
+ *
+ * THE PAYBACK BRIDGE (Dec 19, 2026 — Aaron's ruling:
+ * "The home learns PayBack's envelope"): a POST whose
+ * body names action "payback-sync" is NOT the keyed
+ * road above. It carries PayBack's own sealed envelope
+ * (the payback-home-sync format) and rides the ONE
+ * DOOR instead: the keeper's accounts session, earned
+ * by the app through the app-code exchange at the
+ * accounts door. The bridge's logic stands in
+ * lib/payback-home-core.mjs: the envelope is proven
+ * whole there, the union runs home-side, and the
+ * standing envelope is held in the accounts store,
+ * keyed by the session's account — no home key stands
+ * anywhere on that road.
  */
 
 import { getStore } from "@netlify/blobs";
 import { handleSparkHome } from "./lib/spark-home-core.mjs";
+import { handlePaybackSync } from "./lib/payback-home-core.mjs";
 
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -50,6 +65,25 @@ function blobsStore() {
   };
 }
 
+/* The accounts store, opened the same way the
+ * accounts function opens it — the double only where
+ * the environment names it, Atlas otherwise. The
+ * bridge's seat lives there, beside the account. */
+let accountsStorePromise = null;
+async function accountsStore() {
+  if (!accountsStorePromise) {
+    accountsStorePromise = (async () => {
+      if (process.env.ACCOUNTS_STORE === "double") {
+        const { createDoubleStore } = await import("./lib/accounts-store-double.mjs");
+        return createDoubleStore();
+      }
+      const { createAtlasStore } = await import("./lib/accounts-store-atlas.mjs");
+      return createAtlasStore();
+    })();
+  }
+  return accountsStorePromise;
+}
+
 export default async function handler(req) {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (req.method !== "GET" && req.method !== "POST") {
@@ -61,6 +95,28 @@ export default async function handler(req) {
     body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return json(400, { ok: false, error: "spark-record-shape" });
+    }
+  }
+
+  /* The PayBack bridge: session carriage, the learned
+   * envelope, the union at home. Any failure to open
+   * the accounts store answers unconfigured and does
+   * nothing — fail-closed, like every seat at the door. */
+  if (req.method === "POST" && body && body.action === "payback-sync") {
+    let store;
+    try {
+      store = await accountsStore();
+    } catch {
+      return json(503, { ok: false, error: "payback-door-unset" });
+    }
+    try {
+      const out = await handlePaybackSync(store, {
+        session: body.session,
+        record: body.record,
+      }, { sessionSecret: process.env.ACCOUNTS_SESSION_SECRET || null, nowMs: Date.now() });
+      return json(out.status, out.json);
+    } catch {
+      return json(500, { ok: false, error: "the home stumbled; nothing was changed" });
     }
   }
 
