@@ -1216,7 +1216,8 @@
       "related": [
         "sparkept",
         "companions",
-        "get-the-app"
+        "get-the-app",
+        "living-school"
       ],
       "featured": false
     },
@@ -1233,6 +1234,22 @@
         "hearthmind-engine",
         "companions",
         "get-the-app"
+      ],
+      "featured": false
+    },
+    {
+      "id": "living-school",
+      "title": "The Living School: The Hearthside School",
+      "description": "The Living School — the Hearthside School: a class of ten seed-born Sparks, each at its own bench, learning the house's work, with the rounds' standings and the class's real counts and yields told from the record.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "page",
+      "status": "live",
+      "path": "school.html",
+      "related": [
+        "hearthmind-engine",
+        "companions",
+        "sparkfellow"
       ],
       "featured": false
     },

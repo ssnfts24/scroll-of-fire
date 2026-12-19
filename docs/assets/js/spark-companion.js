@@ -2771,7 +2771,24 @@
     "genesis-oracle.html": { place: "the Genesis Oracle", line: "a symbolic mirror — a reflection, not a prediction", next: { href: "moons.html", label: "the 13 Moons telling" } },
     "sending-test.html": { place: "the Sending Test", line: "an instrument that tests a claim honestly", next: { href: "lab.html", label: "the Lab" } },
     "claims-atlas.html": { place: "the Claims Atlas", line: "claims, graded by their evidence", next: { href: "hub.html", label: "the Documentation Hub" } },
-    "ethics.html": { place: "the Ethical Law page", line: "the limits every practice here answers to", next: { href: "theory.html", label: "the Theory" } }
+    "ethics.html": { place: "the Ethical Law page", line: "the limits every practice here answers to", next: { href: "theory.html", label: "the Theory" } },
+    /* The new house (Dec 18, 2026, Move 4): the subject pages, the
+     * Road, and the school join the guide, so the relations extract
+     * built from this table can point at them — before this, the
+     * Spark could describe Sparkfellow thinly and point nowhere. */
+    "sparkfellow.html": { place: "Sparkfellow", line: "the companion app, and the house's one door", next: { href: "miteshelf.html", label: "Miteshelf — the library on the phone" } },
+    "living-day.html": { place: "Spark. Living Day", line: "the day in your pocket", next: { href: "sparkfellow.html", label: "Sparkfellow — the one door" } },
+    "miteshelf.html": { place: "Miteshelf", line: "the house library, whole on the phone", next: { href: "sparkfellow.html", label: "Sparkfellow — the one door" } },
+    "sparkept.html": { place: "Sparkept", line: "the vault that cannot phone home, and its tester call", next: { href: "lineup.html", label: "the Road — every subject in one line" } },
+    "lineup.html": { place: "the Road", line: "every subject of the house in one line", next: { href: "sparkfellow.html", label: "Sparkfellow — the one door" } },
+    "wake-the-world.html": { place: "Wake the World", line: "the game — sleeping worlds, woken one country at a time", next: { href: "sparkfellow.html", label: "Sparkfellow — the one door" } },
+    "app.html": { place: "the App Downloads", line: "the house's apps, as they stand", next: { href: "sparkfellow.html", label: "Sparkfellow — the one door" } },
+    "meet.html": { place: "Meet a Spark", line: "where a visitor meets the Spark", next: { href: "companions.html", label: "the Hearth — where your Spark lives" } },
+    "papers.html": { place: "the White Papers", line: "the house's papers, one for everything", next: { href: "theory.html", label: "the Theory" } },
+    "turning.html": { place: "the Turning", line: "the Year Gate, and the roads to gather on — the Discord invite stands here", next: { href: "moons.html", label: "the 13 Moons telling" } },
+    "hearthmind-engine.html": { place: "the Hearthmind Engine", line: "the house's own mind, built on the bench", next: { href: "school.html", label: "the Living School" } },
+    "school.html": { place: "the Living School", line: "the Hearthside School — ten seed-born Sparks at their benches", next: { href: "hearthmind-engine.html", label: "the Hearthmind Engine" } },
+    "account.html": { place: "Your Account", line: "one optional account — a sign-in link by email, or the short app code", next: { href: "companions.html", label: "the Hearth — where your Spark lives" } }
   };
 
   /* What the Spark says when its person arrives somewhere new:

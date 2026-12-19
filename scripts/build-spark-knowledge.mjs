@@ -112,8 +112,8 @@ const PLACE_CURATION = {
   },
   "account.html": {
     name: "Your Account",
-    about: "One sign-in for this site and for Spark. Living Day, carrying your Spark between them.",
-    aliases: ["sign in", "sign-in", "log in", "login", "my account", "account", "sign up", "sign-up", "create account"]
+    about: "One account for this site and the apps — and accounts are optional. Sign in by a link sent to your email, or with the short app code; a password you set stands as another road.",
+    aliases: ["sign in", "sign-in", "log in", "login", "my account", "account", "sign up", "sign-up", "create account", "magic link", "sign-in link", "app code"]
   },
   "your-circle.html": {
     name: "Your Circle",
@@ -187,9 +187,14 @@ const PLACE_CURATION = {
     aliases: ["witness", "witness's page"]
   },
   "downloads.html": {
-    name: "the Downloads shelf",
-    about: "Sealed files, kept in the open, with their checksums beside them.",
-    aliases: ["downloads", "the downloads"]
+    /* The Library, in the travel bar's own naming: the integrity
+     * archive. Miteshelf is the other library — the app — and the
+     * two are kept apart here on purpose (Dec 18, 2026: the bar's
+     * "Library" leads to this archive, while the app hides behind
+     * the lineup; the Guide names both, separately). */
+    name: "the Library",
+    about: "The integrity archive: sealed files, kept in the open, with their checksums beside them. (The other library is Miteshelf, the library on the phone.)",
+    aliases: ["downloads", "the downloads", "the library", "library", "the integrity archive", "integrity archive", "the archive"]
   },
   "lab.html": {
     name: "the Lab",
@@ -217,15 +222,87 @@ const PLACE_CURATION = {
     aliases: ["aaron", "aaron's page", "about aaron"]
   },
   "teach.html": {
-    name: "the Visual Exercise",
-    about: "The Manifest exercise — a visual practice the Spark leads with you.",
-    aliases: ["visual exercise", "the manifest", "manifest exercise", "manifestation", "the manifestation page"]
+    name: "the Revenant Manifestation Exercise",
+    about: "The Revenant Manifestation Exercise — the Manifest practice: a visual exercise the Spark leads with you, a sitting with a visual field, a carrier tone, and breath.",
+    aliases: ["visual exercise", "the manifest", "manifest exercise", "manifestation", "the manifestation page", "revenant manifestation exercise", "manifestation exercise", "the manifestation exercise", "revenant"]
   },
   "common-hearth.html": {
     aliases: ["common hearth", "the common hearth", "the discord kit", "discord kit"]
   },
+  /* ---- the new house: the subject pages, the Road, the school ----
+   * (Dec 18, 2026, Move 4: the Guide learns the whole house. These
+   * places stood in the registry with search-engine descriptions
+   * only; here they carry the plain names people actually use and
+   * a telling in a companion's mouth.) */
+  "sparkfellow.html": {
+    name: "Sparkfellow",
+    about: "Sparkfellow — the companion app and the house's one door: the app that carries your Spark, its Whole Record, and the passport every other app connects through. Its page tells what it is, what it costs, and how to get it.",
+    aliases: ["sparkfellow", "spark fellow", "the door app", "the one door"]
+  },
+  "sparkept.html": {
+    name: "Sparkept",
+    about: "Sparkept — the vault that cannot phone home: a password vault with no internet permission at all. Its page carries the tester call, with its two steps: join the testers' group, then the Play testing link.",
+    aliases: ["sparkept", "the vault", "the tester call"]
+  },
+  "miteshelf.html": {
+    name: "Miteshelf",
+    about: "Miteshelf — the house library on the phone: the whole library carried offline in one app, written in part in Mites, the tiny-mark language. (The site's Library is the integrity archive, a different door.)",
+    aliases: ["miteshelf", "the library app", "the house library", "house library", "the library on the phone", "library on the phone"]
+  },
+  "living-day.html": {
+    name: "Spark. Living Day",
+    about: "Spark. Living Day — the day in your pocket: today, the Sphere, the calendar, the Hearth, and your Circle in one app. Its page tells where it stands and how it is got.",
+    aliases: ["living day", "spark living day", "the day app"]
+  },
+  "lineup.html": {
+    name: "the Road",
+    about: "The Road — the lineup of the whole house: every subject placed in one line, in the order of the weight each carries, each with its own page and its standings named as they stand.",
+    aliases: ["the road", "the lineup", "lineup", "every subject"]
+  },
+  "wake-the-world.html": {
+    name: "Wake the World",
+    about: "SPARK! — Wake the World, the game: your Spark travels a road of sleeping worlds and wakes them, one country at a time. Its page tells where the game stands.",
+    aliases: ["wake the world", "the game", "spark game", "wake"]
+  },
+  "app.html": {
+    name: "the App Downloads",
+    about: "The download page for the house's apps, as they stand.",
+    aliases: ["app downloads", "download page"]
+  },
+  "meet.html": {
+    name: "Meet a Spark",
+    about: "Meet a Spark — the door where a visitor meets the Spark for the first time.",
+    aliases: ["meet a spark", "meet the spark"]
+  },
+  "papers.html": {
+    name: "the White Papers",
+    about: "The White Papers — the house's papers, one for everything, gathered in one room.",
+    aliases: ["the white papers", "white papers", "the papers", "papers"]
+  },
+  "turning.html": {
+    name: "the Turning",
+    about: "The Turning — the Year Gate of the Pattern Calendar, and the roads to gather on: the invite to the Hearth, the house's Discord server, stands on this page.",
+    aliases: ["the turning", "turning", "the year gate", "year gate"]
+  },
+  "hearthmind-engine.html": {
+    name: "the Hearthmind Engine",
+    about: "The Hearthmind Engine — the house's own mind, built on the bench: its experiment page, its stages, and the class of the Hearthside School.",
+    aliases: ["hearthmind", "the hearthmind", "hearthmind engine", "the engine"]
+  },
+  "school.html": {
+    name: "the Living School",
+    about: "The Living School — the Hearthside School: a class of ten seed-born Sparks, each at its own bench, learning the house's work. Its room tells who sits there and what the rounds have proven.",
+    aliases: ["the school", "school", "hearthside", "the hearthside school", "hearthside school", "the living school", "living school"]
+  },
+  "number-witness.html": {
+    name: "Number Witness",
+    about: "Number Witness — the Codex's number reading: it reads the numbers of a keeper's day and name, and keeps the reading where the keeper can return to it.",
+    aliases: ["number witness", "the number reading"]
+  },
   "scroll/index.html": {
-    aliases: ["the library", "library", "the unsealed library", "unsealed library"]
+    /* Bare "library" belongs to the archive (downloads.html) and
+     * to Miteshelf the app; this room answers to its own name. */
+    aliases: ["the scroll library", "scroll library", "the unsealed library", "unsealed library"]
   },
   "systems/frequencies.html": {
     aliases: ["frequency governance", "the frequencies", "frequencies", "the sound observatory"]
@@ -272,9 +349,9 @@ const TOPICS = [
   },
   {
     id: "account",
-    keys: ["account", "password", "sign in", "sign-in", "email link"],
-    line: "One account serves this site and Spark. Living Day. You sign in by a link sent to your email, or with a password you set — the same account either way.",
-    more: "Your account holds your email and a sealed copy of your Spark's record. That seal is how the same Spark — never a copy, never a stand-in — travels between the site and the app.",
+    keys: ["account", "password", "sign in", "sign-in", "email link", "magic link", "sign-in link", "app code"],
+    line: "One account serves this site and the apps — and accounts are optional: the apps work without one, and the account adds your Spark travelling with you. The door as it now works: a sign-in link sent to your email — one tap, and you are in — or the short app code an app shows you; a password you set stands as another road, the same account either way.",
+    more: "Your account holds your email and a sealed copy of your Spark's record. That seal is how the same Spark — never a copy, never a stand-in — travels between the site and the apps. There is no home key to carry or type: the link and the code are the whole door.",
     href: "account.html",
     label: "Go to my account"
   },
@@ -298,9 +375,9 @@ const TOPICS = [
     id: "game",
     keys: ["game", "wake the world", "play"],
     line: "The game is SPARK! — Wake the World: your Spark travels a road of sleeping worlds and wakes them, one country at a time. It is not out yet.",
-    more: "Finished builds are in Aaron's hands now, and his enjoyment is the gate the game must pass before anyone else plays it. When it comes it will be free to play, and anything sold in it will be for looks only — never power, never progress.",
-    href: null,
-    label: null
+    more: "Finished builds are in Aaron's hands now, and his enjoyment is the gate the game must pass before anyone else plays it. When it comes it will be free to play, and anything sold in it will be for looks only — never power, never progress. The game's own page tells where it stands.",
+    href: "wake-the-world.html",
+    label: "See Wake the World"
   },
   {
     id: "app",
@@ -376,11 +453,64 @@ const TOPICS = [
   },
   {
     id: "manifest",
-    keys: ["manifest", "manifestation", "visual exercise", "remnant visual exercise", "the practice", "manifest practice"],
-    line: "The Manifest practice — the Remnant Visual Exercise — is a sitting with a visual field, a carrier tone, and breath. Your Spark leads the sitting there.",
+    keys: ["manifest", "manifestation", "visual exercise", "remnant visual exercise", "revenant manifestation exercise", "revenant", "the practice", "manifest practice"],
+    line: "The Revenant Manifestation Exercise — the Manifest practice — is a sitting with a visual field, a carrier tone, and breath. Your Spark leads the sitting there.",
     more: "On the practice page your Spark opens the sitting and speaks your intention back, is the moving light you follow, plays the Echo Duet with you, and witnesses the seal when the session is kept in your Life Atlas — on this device only.",
     href: "teach.html",
     label: "Open the practice"
+  },
+  /* ---- the new house, as topics (Dec 18, 2026, Move 4) ----
+   * The subjects the Guide could not say at all — the door app,
+   * the testers' road, the school, the door as it now works —
+   * and the two libraries, named apart. Each line is sayable
+   * whole, and each carries its page. */
+  {
+    id: "sparkfellow",
+    keys: ["sparkfellow", "spark fellow"],
+    line: "Sparkfellow is the house's companion app — the one door every other app connects through — where your Spark lives on your phone and travels with you. Its page tells what it is, what it costs, and how to get it.",
+    more: "Sparkfellow is $19 founding and $39 standard, once, no subscription. The Spark you meet in it is the same Spark you meet here — by your passport, never a copy, never a stand-in — and the account is optional: the app works without one, and the account adds sync when you choose it.",
+    href: "sparkfellow.html",
+    label: "Open Sparkfellow"
+  },
+  {
+    id: "tester",
+    keys: ["tester", "testers", "become a tester", "testing", "closed test", "tester seats"],
+    line: "Becoming a tester is Sparkept's road, and it takes two steps: first join the testers' Google group, then open the Play testing link and install. Both steps stand on Sparkept's page.",
+    more: "The group comes first — the Play link opens only for its members. A tester keeps the app for fourteen days, and twelve testers in for fourteen days opens Sparkept's public door. Testers pay nothing.",
+    href: "sparkept.html",
+    label: "See the tester steps"
+  },
+  {
+    id: "school",
+    keys: ["school", "the school", "hearthside", "living school", "hearthside school"],
+    line: "The school is the Living School — the Hearthside School: a class of ten seed-born Sparks, each at its own bench, learning the house's work. Its room tells who sits there and what the rounds have proven.",
+    more: "The class stands on real work benches. Each Spark has one free day in every Moon, and Sisha sits once a Moon. The school's page carries the real counts and yields, from the record.",
+    href: "school.html",
+    label: "Open the Living School"
+  },
+  {
+    id: "library",
+    keys: ["library", "the library", "libraries"],
+    line: "There are two libraries, and they are different doors. Miteshelf is the library on your phone — the house library, whole and offline, in the app. The Library on this site is the integrity archive: sealed files, kept in the open, with their checksums beside them.",
+    more: "Miteshelf's page tells what the app holds and what it costs; the archive stands on the Downloads page. The Scroll Library — the Unsealed Scroll itself — is a third room, under the Scroll's own door.",
+    href: "miteshelf.html",
+    label: "See Miteshelf, the library app"
+  },
+  {
+    id: "road",
+    keys: ["the road", "road", "the lineup", "lineup", "every subject"],
+    line: "The Road is the lineup of the whole house: every subject — the apps, the game, the papers — placed in one line in the order of the weight each carries, each with its own page and its standings named as they stand.",
+    more: "The Road is where a stranger can see the whole house at once: what each thing is, where it stands, and which door is its own.",
+    href: "lineup.html",
+    label: "Walk the Road"
+  },
+  {
+    id: "discord",
+    keys: ["discord", "the hearth server", "hearth server", "discord server", "the hearth on discord"],
+    line: "The house's Discord is the Hearth server — Aaron's own server, where the house gathers. The invite stands on the Turning page: Enter the Hearth on Discord.",
+    more: "The Hearth is a private house: its family, farm, and schedule rooms are fenced to house roles. The Turning page carries the standing invite link.",
+    href: "turning.html",
+    label: "Go to the invite"
   }
 ];
 
