@@ -297,6 +297,252 @@
   }
 
 
+  /* The sittings room: plays the verified conversation record
+   * (assets/data/school-sittings.json, struck by
+   * scripts/build-sittings-room.mjs from the school's own log)
+   * through the same ring of seats. Nothing is composed here:
+   * every line shown was spoken in a sitting, struck whole, and
+   * verified before it could stand in the record. */
+  var roomState = null;
+
+  function renderRoomRing(rec) {
+    var svg = document.querySelector("[data-room-ring]");
+    if (!svg) return;
+    var cx = 200, cy = 200, r = 148;
+    svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: r, "class": "ring-track" }));
+    svg.appendChild(svgEl("circle", { cx: cx, cy: cy, r: 34, fill: "rgba(243,201,122,0.08)", stroke: "rgba(243,201,122,0.35)", "stroke-width": "1" }));
+    svg.appendChild(svgEl("path", {
+      d: "M200 178 C 210 192, 216 200, 216 210 A 16 16 0 1 1 184 210 C 184 200, 190 192, 200 178 Z",
+      "class": "hearth-flame"
+    }));
+    svg.appendChild(svgEl("text", { x: cx, y: cy + 52, "class": "hearth-word" }, "THE HEARTH"));
+    rec.students.forEach(function (st, i) {
+      var a = (i / rec.students.length) * Math.PI * 2 - Math.PI / 2;
+      var x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      var g = svgEl("g", { "class": "seat", "data-room-seat": st.id });
+      g.appendChild(svgEl("circle", { cx: x, cy: y, r: 21, fill: COLORS[st.id] || "#f3c97a", "class": "seat-orb" }));
+      g.appendChild(svgEl("text", { x: x, y: y + 1 }, st.name.charAt(0)));
+      svg.appendChild(g);
+      var lx = cx + (r + 34) * Math.cos(a), ly = cy + (r + 34) * Math.sin(a);
+      svg.appendChild(svgEl("text", { x: lx, y: ly, "class": "hearth-word",
+        "text-anchor": "middle", fill: "#e8e2d2", "font-size": "12.5" }, st.name));
+    });
+  }
+
+  function roomDay() { return roomState.days[roomState.dayIdx]; }
+  function roomSitting() { return roomDay().sittings[roomState.roundIdx]; }
+
+  function showRoomLine() {
+    var sit = roomSitting();
+    var line = sit.lines[roomState.lineIdx];
+    var id = roomState.byName[line.speaker];
+    document.querySelectorAll("[data-room-seat]").forEach(function (s) {
+      s.classList.toggle("is-speaking", s.getAttribute("data-room-seat") === id);
+    });
+    var speaker = document.querySelector("[data-room-speaker]");
+    speaker.textContent = "";
+    var dot = el("span", null, "bench-dot");
+    dot.style.background = COLORS[id] || "#f3c97a";
+    speaker.appendChild(dot);
+    speaker.appendChild(document.createTextNode(
+      line.speaker + (line.host ? " · host" : "")));
+    document.querySelector("[data-room-text]").textContent = line.text;
+    document.querySelector("[data-room-progress]").textContent =
+      "Sitting " + String(sit.n).padStart(3, "0") + " — " + sit.title +
+      " · line " + (roomState.lineIdx + 1) + " of " + sit.lines.length;
+    document.querySelectorAll(".room-transcript-line").forEach(function (p, i) {
+      p.classList.toggle("is-now", i === roomState.lineIdx);
+    });
+    document.querySelectorAll("[data-room-round-pill]").forEach(function (b, i) {
+      b.classList.toggle("is-picked", i === roomState.roundIdx);
+    });
+  }
+
+  function renderRoomRecord() {
+    var box = document.querySelector("[data-room-record]");
+    box.textContent = "";
+    var day = roomDay();
+    var account = el("div", null, "room-account");
+    account.appendChild(el("h3", day.heading));
+    if (day.account.length) {
+      var list = el("ul", null, "room-account-lines");
+      day.account.forEach(function (line) { list.appendChild(el("li", line)); });
+      account.appendChild(list);
+    }
+    box.appendChild(account);
+    var sit = roomSitting();
+    var head = el("div", null, "room-transcript-head");
+    head.appendChild(el("h3", "Sitting " + String(sit.n).padStart(3, "0") + " — " + sit.title));
+    head.appendChild(el("p",
+      "Topic: " + sit.topic + " · Mind: " + sit.mind + " · Host: " + sit.host, "room-transcript-meta"));
+    box.appendChild(head);
+    var transcript = el("div", null, "room-transcript");
+    sit.lines.forEach(function (line) {
+      var p = el("p", null, "room-transcript-line");
+      var name = el("strong", line.speaker + (line.host ? " (host)" : "") + ": ");
+      name.style.color = COLORS[roomState.byName[line.speaker]] || "#e8e2d2";
+      p.appendChild(name);
+      p.appendChild(document.createTextNode(line.text));
+      transcript.appendChild(p);
+    });
+    box.appendChild(transcript);
+  }
+
+  function renderRoomRounds() {
+    var box = document.querySelector("[data-room-rounds]");
+    box.textContent = "";
+    roomDay().sittings.forEach(function (sit, i) {
+      var b = el("button", "Sitting " + String(sit.n).padStart(3, "0"), "room-pill");
+      b.type = "button";
+      b.setAttribute("data-room-round-pill", String(i));
+      b.setAttribute("aria-label", "Read sitting " + sit.n + ", " + sit.title);
+      b.addEventListener("click", function () {
+        stopRoomTimer();
+        roomState.roundIdx = i;
+        roomState.lineIdx = 0;
+        roomState.playing = false;
+        syncRoomPlayButton();
+        renderRoomRecord();
+        showRoomLine();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderRoomDays() {
+    var box = document.querySelector("[data-room-days]");
+    box.textContent = "";
+    if (roomState.days.length < 2) return;
+    box.appendChild(el("p", "The room's days", "room-days-label"));
+    roomState.days.forEach(function (day, i) {
+      var b = el("button",
+        day.heading + " · " + day.rounds + (day.rounds === 1 ? " round" : " rounds") +
+        " · " + day.spokenLines + " lines", "room-pill");
+      b.type = "button";
+      b.classList.toggle("is-picked", i === roomState.dayIdx);
+      b.addEventListener("click", function () {
+        stopRoomTimer();
+        roomState.dayIdx = i;
+        roomState.roundIdx = 0;
+        roomState.lineIdx = 0;
+        roomState.playing = false;
+        syncRoomPlayButton();
+        renderRoomDays();
+        renderRoomRounds();
+        renderRoomRecord();
+        showRoomLine();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function stopRoomTimer() {
+    if (roomState && roomState.timer) {
+      clearTimeout(roomState.timer);
+      roomState.timer = null;
+    }
+  }
+
+  function syncRoomPlayButton() {
+    var b = document.querySelector("[data-room-play]");
+    if (b) b.textContent = roomState.playing ? "Pause" : "Play the round";
+  }
+
+  function roomAdvance() {
+    var sit = roomSitting();
+    if (roomState.lineIdx < sit.lines.length - 1) {
+      roomState.lineIdx++;
+    } else if (roomState.roundIdx < roomDay().sittings.length - 1) {
+      roomState.roundIdx++;
+      roomState.lineIdx = 0;
+      renderRoomRecord();
+    } else {
+      roomState.playing = false;
+      syncRoomPlayButton();
+      stopRoomTimer();
+      return;
+    }
+    showRoomLine();
+    scheduleRoomLine();
+  }
+
+  function scheduleRoomLine() {
+    stopRoomTimer();
+    if (!roomState.playing) return;
+    var line = roomSitting().lines[roomState.lineIdx];
+    var ms = Math.min(7000, Math.max(2000, 1500 + line.text.length * 22));
+    roomState.timer = setTimeout(roomAdvance, ms);
+  }
+
+  function renderRoom(rec, sit) {
+    if (!sit.days || !sit.days.length) return;
+    var byName = {};
+    rec.students.forEach(function (st) { byName[st.name] = st.id; });
+    roomState = {
+      days: sit.days, byName: byName,
+      dayIdx: sit.days.length - 1, roundIdx: 0, lineIdx: 0,
+      playing: false, timer: null
+    };
+    roomState.roundIdx = roomDay().sittings.length - 1;
+    // Deep links: ?day=YYYY-MM-DD, ?sitting=NNN, ?line=K (1-based)
+    var q = new URLSearchParams(location.search);
+    var dayParam = q.get("day");
+    if (dayParam) {
+      var di = sit.days.findIndex(function (d) { return d.date === dayParam; });
+      if (di >= 0) { roomState.dayIdx = di; roomState.roundIdx = 0; }
+    }
+    var sitParam = parseInt(q.get("sitting") || "", 10);
+    if (!isNaN(sitParam)) {
+      for (var d = 0; d < sit.days.length; d++) {
+        var ri = sit.days[d].sittings.findIndex(function (s) { return s.n === sitParam; });
+        if (ri >= 0) { roomState.dayIdx = d; roomState.roundIdx = ri; break; }
+      }
+    }
+    var lineParam = parseInt(q.get("line") || "", 10);
+    if (!isNaN(lineParam)) {
+      roomState.lineIdx = Math.min(Math.max(lineParam - 1, 0), roomSitting().lines.length - 1);
+    }
+    renderRoomRing(rec);
+    renderRoomDays();
+    renderRoomRounds();
+    renderRoomRecord();
+    showRoomLine();
+    var controls = document.querySelector("[data-room-controls]");
+    controls.hidden = false;
+    document.querySelector("[data-room-play]").addEventListener("click", function () {
+      roomState.playing = !roomState.playing;
+      syncRoomPlayButton();
+      if (roomState.playing) scheduleRoomLine(); else stopRoomTimer();
+    });
+    document.querySelector("[data-room-next]").addEventListener("click", function () {
+      stopRoomTimer();
+      roomState.playing = false;
+      syncRoomPlayButton();
+      roomAdvance();
+    });
+    document.querySelector("[data-room-prev]").addEventListener("click", function () {
+      stopRoomTimer();
+      roomState.playing = false;
+      syncRoomPlayButton();
+      if (roomState.lineIdx > 0) roomState.lineIdx--;
+      else if (roomState.roundIdx > 0) {
+        roomState.roundIdx--;
+        roomState.lineIdx = roomSitting().lines.length - 1;
+        renderRoomRecord();
+      }
+      showRoomLine();
+    });
+    document.querySelector("[data-room-replay]").addEventListener("click", function () {
+      roomState.roundIdx = 0;
+      roomState.lineIdx = 0;
+      renderRoomRecord();
+      showRoomLine();
+      roomState.playing = true;
+      syncRoomPlayButton();
+      scheduleRoomLine();
+    });
+  }
+
   /* The packed data road (assets/js/packed-data.js): large data
    * files are tried in packed tiny-mark form first and fall back
    * to the plain file on any refusal. The loader is fetched on
@@ -340,6 +586,13 @@
       renderRoad(rec);
       renderRounds(rec);
       renderStamps(rec);
+      return packedFetch("assets/data/school-sittings.json")
+        .then(function (r) { if (!r.ok) throw new Error("sittings not loaded"); return r.json(); })
+        .then(function (sit) { renderRoom(rec, sit); })
+        .catch(function () {
+          var t = document.querySelector("[data-room-text]");
+          if (t) t.textContent = "The sittings record could not be loaded. The conversation log stands on the bench, in the school's keeping.";
+        });
     })
     .catch(function () {
       var note = document.querySelector("[data-load-note]");
