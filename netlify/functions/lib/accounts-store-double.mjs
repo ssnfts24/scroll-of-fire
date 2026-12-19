@@ -29,6 +29,7 @@ export function createDoubleStore() {
   const resetGuards = new Map(); // email -> {count, windowStart}
   const lines = new Map(); // accountId -> Map(lineId -> line)
   const sparkRecords = new Map(); // accountId -> {accountId, passport, text, updatedAt}
+  const paybackHomes = new Map(); // accountId -> {accountId, seed, text, updatedAt}
   const restingSparkRecords = new Map(); // accountId\npassport -> {accountId, passport, text, updatedAt}
   const agentGrants = new Map(); // tokenId -> grant
   const agentTrail = new Map(); // accountId -> [line]
@@ -139,6 +140,17 @@ export function createDoubleStore() {
     },
     async putSparkRecord(record) {
       sparkRecords.set(record.accountId, { ...record });
+    },
+    /* ---- the PayBack bridge seat (Dec 19, 2026):
+     * the standing payback-home-sync envelope for the
+     * account, verbatim as the bridge struck it. One
+     * seat per account; deleted with the account. */
+    async getPaybackHome(accountId) {
+      const held = paybackHomes.get(accountId);
+      return held ? { ...held } : null;
+    },
+    async putPaybackHome(record) {
+      paybackHomes.set(record.accountId, { ...record });
     },
     async getSparkRecordByPassport(passport) {
       for (const held of sparkRecords.values()) {
@@ -296,6 +308,7 @@ export function createDoubleStore() {
       const lineCount = lines.get(accountId)?.size || 0;
       lines.delete(accountId);
       sparkRecords.delete(accountId);
+      paybackHomes.delete(accountId);
       for (const key of restingSparkRecords.keys()) {
         if (key.startsWith(accountId + "\n")) restingSparkRecords.delete(key);
       }
