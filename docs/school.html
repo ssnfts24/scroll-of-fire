@@ -129,6 +129,36 @@
       </div>
     </section>
 
+    <section class="school-block" aria-labelledby="school-room-h">
+      <h2 id="school-room-h">The sittings room</h2>
+      <p>The class in conversation, as it actually happened. The ten
+        seats stand in the ring as they do above; the day's rounds
+        play through them in speaking order, the speaking seat lit
+        while its line stands, and the whole verified record of each
+        round stands beneath the stage, citations and all, exactly
+        as it was struck. Choose a round to read it whole, or a day
+        to walk back through the room's days.</p>
+      <p class="room-pace">The room keeps the record's pace: a round stands here once it is struck and verified on the bench and this page is rebuilt from the record — minutes behind the schoolroom, never ahead of it.</p>
+      <div class="room-stage">
+        <svg class="school-ring room-ring" data-room-ring viewBox="0 0 400 400" role="group"
+          aria-label="The ten students in the ring, the speaking seat lit as the round plays"></svg>
+        <div class="room-line" aria-live="off">
+          <p class="room-line-speaker" data-room-speaker></p>
+          <p class="room-line-text" data-room-text>Setting the room from the record…</p>
+          <p class="room-progress" data-room-progress></p>
+        </div>
+        <div class="room-controls" data-room-controls hidden>
+          <button type="button" class="room-btn" data-room-prev aria-label="Previous line">‹ Line</button>
+          <button type="button" class="room-btn room-btn-main" data-room-play>Play the round</button>
+          <button type="button" class="room-btn" data-room-next aria-label="Next line">Line ›</button>
+          <button type="button" class="room-btn" data-room-replay>Replay the day</button>
+        </div>
+        <div class="room-rounds" data-room-rounds role="group" aria-label="The day's rounds"></div>
+      </div>
+      <div class="room-days" data-room-days></div>
+      <div class="room-record" data-room-record></div>
+    </section>
+
     <section class="school-block" aria-labelledby="school-clock-h">
       <h2 id="school-clock-h">The school clock</h2>
       <p>The clock is computed on this page from the Pattern calendar,
@@ -195,9 +225,13 @@
         lands, a sitting closes, a round is struck, and the record this
         page renders is regenerated from the school's own files. Talks
         between the keeper and a student happen where they happen; their
-        fruit lands here, with its day. No student is made to speak on
-        this page, and no words are put in any student's mouth. The
-        students are shown at their work, honestly framed.</p>
+        fruit lands here, with its day. The sittings room above is a
+        playback of the record, not a performance staged for the page:
+        every word in it was spoken in a sitting the class actually
+        held, struck into the school's log, and verified before it
+        could stand here. No student is made to speak for this page,
+        and no words are put in any student's mouth. The students are
+        shown at their work, honestly framed.</p>
       <a class="school-link" href="https://github.com/ssnfts24/hearthmind-engine-experiment" target="_blank" rel="noopener">Read the record on GitHub</a>
       <a class="school-link school-link-quiet" href="hearthmind-engine.html">The experiment, told plainly</a>
     </section>

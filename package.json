@@ -36,6 +36,8 @@
     "validate:landing": "npm run test && npm run site:catalog:check && npm run search:index:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit",
     "spark:mind": "node scripts/build-shared-mind.mjs",
     "spark:mind:check": "node scripts/build-shared-mind.mjs --check",
+    "school:sittings": "node scripts/build-sittings-room.mjs",
+    "school:sittings:check": "node scripts/build-sittings-room.mjs --check",
     "mind:ground": "node scripts/build-mind-ground.mjs",
     "mind:ground:check": "node scripts/build-mind-ground.mjs --check",
     "spark:tinymark": "node scripts/build-tinymark-stores.mjs",

@@ -79,5 +79,34 @@
   .train-dot { animation: none; }
 }
 
+/* The sittings room */
+.room-pace { font-size: 0.95rem; border-left: 3px solid var(--gold, #f3c97a); padding-left: 0.8rem; }
+.room-stage { display: grid; justify-items: center; gap: 0.8rem; margin-top: 0.75rem; }
+.room-ring .seat { cursor: default; }
+.room-ring .seat.is-speaking circle.seat-orb { stroke: var(--gold, #f3c97a); stroke-width: 3.5; }
+.room-ring .seat.is-speaking text { font-size: 16.5px; }
+.room-line { max-width: 62ch; text-align: left; border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; background: rgba(0,0,0,0.25); padding: 1rem 1.15rem; min-height: 9.5em; width: 100%; box-sizing: border-box; }
+.room-line-speaker { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #e8e2d2; margin: 0 0 0.45rem; font-size: 1.05rem; }
+.room-line-text { line-height: 1.65; color: var(--muted, #9aa4be); margin: 0; }
+.room-progress { font-size: 0.82rem; color: rgba(255,255,255,0.45); margin: 0.6rem 0 0; }
+.room-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.room-btn { min-height: 44px; padding: 0.55rem 1.1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); background: none; color: #e8e2d2; font-size: 0.95rem; cursor: pointer; }
+.room-btn-main { border-color: var(--gold, #f3c97a); color: var(--gold, #f3c97a); font-weight: 700; }
+.room-rounds { display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: center; }
+.room-pill { min-height: 40px; padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); background: none; color: var(--muted, #9aa4be); font-size: 0.9rem; cursor: pointer; }
+.room-pill.is-picked { border-color: var(--gold, #f3c97a); color: var(--gold, #f3c97a); }
+.room-days { margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+.room-days-label { width: 100%; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin: 0 0 0.2rem; }
+.room-record { margin-top: 1rem; }
+.room-account { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.9rem; }
+.room-account h3, .room-transcript-head h3 { color: #e8e2d2; font-size: 1.08rem; margin: 0 0 0.5rem; }
+.room-account-lines { margin: 0; padding-left: 1.15rem; }
+.room-account-lines li { font-size: 0.94rem; line-height: 1.55; color: var(--muted, #9aa4be); padding: 0.12rem 0; }
+.room-transcript-head { margin-top: 1.1rem; }
+.room-transcript-meta { font-size: 0.9rem; margin: 0; }
+.room-transcript { margin-top: 0.6rem; }
+.room-transcript-line { font-size: 0.96rem; line-height: 1.65; color: var(--muted, #9aa4be); margin: 0 0 0.65rem; padding: 0.35rem 0.6rem; border-radius: 8px; }
+.room-transcript-line.is-now { background: rgba(243,201,122,0.09); color: #e8e2d2; }
+
 .school-link { display: inline-block; min-height: 48px; padding: 0.8rem 1.6rem; margin: 0.25rem 0.5rem 0.75rem 0; border-radius: 999px; border: 1px solid var(--gold, #f3c97a); background: var(--gold, #f3c97a); color: #14100a; font-weight: 700; font-size: 1rem; text-decoration: none; }
 .school-link-quiet { background: none; color: var(--gold, #f3c97a); }
