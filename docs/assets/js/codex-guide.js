@@ -14,12 +14,19 @@
  *
  * The fence, kept visible: the Guide is a program, plainly labeled —
  * not Aaron, and not Witness. It answers from the sealed public
- * record only (the same Living Search index the site search uses,
- * plus the claim register), it cannot hold a conversation, and the
+ * record (the same Living Search index the site search uses, plus
+ * the claim register), it cannot hold a conversation, and the
  * question never leaves the visitor's browser: the index is the
  * site's own, loaded as static files, and the search runs here.
  *
- * Calendar answers are computed with PatternCalendar — the one
+ * Since Dec 18, 2026 the Guide also draws on the shared library —
+ * the same corpus the apps carry, struck into assets/mind/ by
+ * scripts/build-mind-ground.mjs, with the Hearthmind yield as a
+ * swappable layer on top — through the companion module
+ * codex-guide-mind.js, which carries the house's Dec 15 fence and
+ * the Guide's plain account of what it is and is not. The ground
+ * is the library and the yield, never a keeper's record. Calendar
+ * answers are computed with PatternCalendar — the one
  * calendar authority — in its plain UTC/midnight form, the same form
  * the shared test corpus pins. Nothing here keeps a second clock.
  */
@@ -375,6 +382,40 @@
   function renderAnswer(container, answer) {
     container.innerHTML = "";
 
+    answer = {
+      calendar: null,
+      claimCards: [],
+      passages: [],
+      suggestions: [],
+      fence: null,
+      identity: null,
+      mindPassages: [],
+      mindYield: null,
+      ...answer
+    };
+
+    if (answer.fence) {
+      const section = el("section", "codex-guide__answer");
+      section.append(
+        el("p", "codex-guide__kicker", "The house's fence, plainly"),
+        el("h3", "codex-guide__headline", "The house shares no information on that"),
+        el("p", "codex-guide__detail", answer.fence)
+      );
+      container.append(section);
+      return;
+    }
+
+    if (answer.identity) {
+      const section = el("section", "codex-guide__answer");
+      section.append(
+        el("p", "codex-guide__kicker", "What the Guide is"),
+        el("h3", "codex-guide__headline", answer.identity.headline),
+        el("p", "codex-guide__detail", answer.identity.detail)
+      );
+      container.append(section);
+      return;
+    }
+
     if (answer.calendar) {
       const section = el("section", "codex-guide__answer");
       section.append(
@@ -488,14 +529,70 @@
       container.append(section);
     }
 
-    if (!answer.calendar && !answer.claimCards.length && !answer.passages.length) {
+    if (answer.mindPassages.length) {
+      const section = el("section", "codex-guide__answer");
+      section.append(
+        el("p", "codex-guide__kicker", "From the shared library"),
+        el("h3", "codex-guide__headline", "The shelves the apps carry")
+      );
+
+      const list = el("ul", "codex-guide__passages");
+
+      for (const passage of answer.mindPassages) {
+        const item = el("li", "codex-guide__passage");
+        item.append(el("span", "", passage.title));
+
+        const meta = el(
+          "span",
+          "codex-guide__passage-meta",
+          ` — Shelf ${passage.shelf} · ${passage.shelfName} · ${passage.label}`
+        );
+
+        item.append(meta);
+
+        if (passage.snippet) {
+          item.append(
+            el("span", "codex-guide__snippet", passage.snippet)
+          );
+        }
+
+        if (passage.isYield && answer.mindYield) {
+          const mind =
+            typeof globalThis !== "undefined"
+              ? globalThis.CodexGuideMind
+              : null;
+
+          item.append(
+            el(
+              "span",
+              "codex-guide__caveat",
+              mind
+                ? mind.yieldCaveat(answer.mindYield)
+                : "From the Hearthmind yield, standing as labelled ground."
+            )
+          );
+        }
+
+        list.append(item);
+      }
+
+      section.append(list);
+      container.append(section);
+    }
+
+    if (
+      !answer.calendar &&
+      !answer.claimCards.length &&
+      !answer.passages.length &&
+      !answer.mindPassages.length
+    ) {
       const section = el("section", "codex-guide__answer");
       section.append(
         el("h3", "codex-guide__headline", RECORD_DOES_NOT_COVER),
         el(
           "p",
           "codex-guide__detail",
-          "The Guide answers only from this site's own record — its pages, scrolls, lexicon, and claim register. If it is not there, the Guide has nothing honest to add."
+          "The Guide answers only from this site's own record — its pages, scrolls, lexicon, and claim register — and from the shared library the apps carry. If it is in neither, the Guide has nothing honest to add."
         )
       );
 
@@ -533,8 +630,58 @@
     const registerUrl = scriptUrl
       ? new URL("../../scroll/evidence/claim-register.json", scriptUrl).href
       : "scroll/evidence/claim-register.json";
+    const mindRoot = scriptUrl
+      ? new URL("../mind/", scriptUrl).href
+      : "assets/mind/";
 
     let statePromise = null;
+    let mindPromise = null;
+
+    function mindApi() {
+      return typeof globalThis !== "undefined"
+        ? globalThis.CodexGuideMind || null
+        : null;
+    }
+
+    function loadMindState() {
+      if (mindPromise) return mindPromise;
+
+      mindPromise = (async () => {
+        const mind = mindApi();
+        if (!mind) return null;
+
+        const manifest = await fetchJson(`${mindRoot}manifest.json`).catch(
+          () => null
+        );
+        const index = await fetchJson(`${mindRoot}index.json`).catch(
+          () => null
+        );
+
+        if (!manifest || !Array.isArray(index)) return null;
+
+        return { mind, manifest, index, shelves: new Map() };
+      })();
+
+      return mindPromise;
+    }
+
+    async function loadMindShelf(mindState, shelfNumber) {
+      if (mindState.shelves.has(shelfNumber)) {
+        return mindState.shelves.get(shelfNumber);
+      }
+
+      const payload = await fetchJson(
+        `${mindRoot}shelf-${shelfNumber}.json`
+      ).catch(() => null);
+      const items = new Map();
+
+      if (payload && Array.isArray(payload.items)) {
+        for (const item of payload.items) items.set(item.id, item);
+      }
+
+      mindState.shelves.set(shelfNumber, items);
+      return items;
+    }
 
     function loadState() {
       if (statePromise) return statePromise;
@@ -568,6 +715,48 @@
       const question = input.value.trim();
 
       if (!question) return;
+
+      const mind = mindApi();
+
+      if (mind && mind.fenceCheck(question)) {
+        renderAnswer(output, {
+          calendar: null,
+          claimCards: [],
+          passages: [],
+          suggestions: [],
+          fence: mind.FENCE_REFUSAL
+        });
+
+        if (status) {
+          status.textContent =
+            "Answered plainly, under the fence Aaron set on Dec 15, 2026. Nothing else was served.";
+        }
+
+        return;
+      }
+
+      const mindState = await loadMindState();
+
+      if (mind && mindState) {
+        const identityKind = mind.identityCheck(question);
+
+        if (identityKind) {
+          renderAnswer(output, {
+            calendar: null,
+            claimCards: [],
+            passages: [],
+            suggestions: [],
+            identity: mind.identityAnswer(identityKind, mindState.manifest)
+          });
+
+          if (status) {
+            status.textContent =
+              "Answered plainly, from the Guide's own account of itself.";
+          }
+
+          return;
+        }
+      }
 
       if (status) status.textContent = "Asking the record…";
 
@@ -603,16 +792,42 @@
         }
       }
 
+      let mindPassages = [];
+      let mindYield = null;
+
+      if (mind && mindState) {
+        const matches = mind.searchGround(mindState.index, question, 4);
+
+        if (matches.length) {
+          const itemsById = new Map();
+
+          for (const shelfNumber of new Set(matches.map(m => m.shelf))) {
+            const shelfItems = await loadMindShelf(mindState, shelfNumber);
+            for (const [id, item] of shelfItems) itemsById.set(id, item);
+          }
+
+          mindPassages = mind.shapeMindPassages(
+            matches,
+            itemsById,
+            question,
+            mindState.manifest.yield?.shelf ?? null
+          );
+          mindYield = mindState.manifest.yield || null;
+        }
+      }
+
       renderAnswer(output, {
         calendar: calendarAnswer,
         claimCards,
         passages,
-        suggestions
+        suggestions,
+        mindPassages,
+        mindYield
       });
 
       if (status) {
         status.textContent =
-          "Answered from the record. Every line above names where it came from.";
+          "Answered from the record and the shared library. Every line above names where it came from.";
       }
     });
   }
