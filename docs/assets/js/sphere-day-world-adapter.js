@@ -1214,6 +1214,42 @@
    * records version. If the day-zoom module does not stand, the
    * planner read alone is the honest fallback.
    */
+  /*
+   * The merged read, bounded (v63.13 crash cure, Dec 19, 2026).
+   * The day-zoom merged read resolves the Atlas repository
+   * before it can answer, and that resolution can wait on the
+   * runtime's ready promise — an IndexedDB open that another
+   * of the app's live faces can hold blocked without ever
+   * rejecting. An unbounded wait here leaves the day world
+   * unbuilt on exactly the tap that asked for it (Aaron's
+   * device, Dec 19, 2026: the Sphere not loading, and the
+   * Today tap taking the app down with the flight's work
+   * stalled behind the wait). The read is therefore raced
+   * against a plain bound: if the merged view is not in hand
+   * promptly, this rebuild falls back to the planner read
+   * alone — the view the day world stood on before the
+   * merged feed — and the fallback is NOT cached as the
+   * merged view, so the next rebuild asks again and a
+   * resolution that has since landed answers in full.
+   */
+  const MERGED_READ_BOUND_MS = 1500;
+
+  async function mergedReadBounded(dz, patternYear) {
+    let timer = null;
+    try {
+      return await Promise.race([
+        dz.mergedRecordsForYear(patternYear, global.CodexLivingPlanner),
+        new Promise((resolve) => {
+          timer = setTimeout(() => resolve(null), MERGED_READ_BOUND_MS);
+        })
+      ]);
+    } catch {
+      return null;
+    } finally {
+      if (timer !== null) clearTimeout(timer);
+    }
+  }
+
   async function mergedRecordsForYear(patternYear) {
     if (state.mergedCache.year === patternYear && state.mergedCache.records) {
       return state.mergedCache.records;
@@ -1221,13 +1257,19 @@
     const versionAtFetch = state.recordsVersion;
     const dz = global.LivingTimeSphereDayZoom;
     let list = [];
+    let boundedOut = false;
     if (dz?.mergedRecordsForYear) {
-      const records = await dz.mergedRecordsForYear(patternYear, global.CodexLivingPlanner);
-      list = Array.isArray(records) ? records : [];
+      const records = await mergedReadBounded(dz, patternYear);
+      if (Array.isArray(records)) {
+        list = records;
+      } else {
+        boundedOut = true;
+        list = await recordsForYear(patternYear);
+      }
     } else {
       list = await recordsForYear(patternYear);
     }
-    if (state.recordsVersion === versionAtFetch) {
+    if (!boundedOut && state.recordsVersion === versionAtFetch) {
       state.mergedCache = { year: patternYear, records: list };
     }
     return list;
@@ -1251,7 +1293,20 @@
     try {
       let rows = state.familyCache.rows;
       if (!rows) {
-        const repository = await dz.resolveRepository();
+        // The same bound as the merged read (v63.13): the
+        // repository resolution can wait without ever
+        // rejecting; family marks are fail-soft, so a
+        // bounded-out wait means no marks on this pass and
+        // a fresh ask on the next — never a stalled world.
+        let boundTimer = null;
+        const repository = await Promise.race([
+          dz.resolveRepository(),
+          new Promise((resolve) => {
+            boundTimer = setTimeout(() => resolve(null), MERGED_READ_BOUND_MS);
+          })
+        ]).catch(() => null).finally(() => {
+          if (boundTimer !== null) clearTimeout(boundTimer);
+        });
         if (!repository?.query) return [];
         const versionAtFetch = state.recordsVersion;
         const fetched = await repository.query({ subtype: "family-day" });
