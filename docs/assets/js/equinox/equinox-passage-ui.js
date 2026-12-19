@@ -350,6 +350,18 @@
     });
   }
 
+  /* A copy that fails must say so: the share helpers throw when the
+   * browser hands over no clipboard (a denied permission, an in-app
+   * browser), and an unwrapped call left the four copy buttons
+   * looking dead — nothing copied, nothing said. The outcome now
+   * stands in the link-state line either way. */
+  function copyOrSay(promise) {
+    Promise.resolve(promise).then(
+      () => text("equinoxUrlStatus", "Copied — it is on your clipboard."),
+      () => text("equinoxUrlStatus", "The copy did not land — this browser would not hand it over. The words stand on this page to take by hand.")
+    );
+  }
+
   function wireExports() {
     const jsonBtn = byId("equinoxExportJson");
     const csvBtn = byId("equinoxExportCsv");
@@ -377,10 +389,10 @@
       const payload = { title: `Equinox Passage ${state.currentRecord.canonicalRecord.selectedYear}`, text: globalThis.EquinoxPassageExport.readableText(state.currentRecord), url: state.currentShareState.link };
       try { await globalThis.RemnantShare.nativeShare(payload); } catch {}
     });
-    if (signalBtn) signalBtn.addEventListener("click", () => globalThis.RemnantShare.copySignal(`Equinox Passage ${state.currentRecord.canonicalRecord.selectedYear}\n${state.currentRecord.canonicalRecord.equinox.utcInstant}\n${state.currentRecord.canonicalRecord.patternPosition.moonName || "Outside Gate"}`, state.currentShareState.link));
-    if (standardBtn) standardBtn.addEventListener("click", () => globalThis.RemnantShare.copyStandard(globalThis.EquinoxPassageExport.readableText(state.currentRecord), state.currentShareState.link, ["#EquinoxPassage", "#CodexOfReality"]));
-    if (fullBtn) fullBtn.addEventListener("click", () => globalThis.RemnantShare.copyFullScroll(globalThis.EquinoxPassageExport.annualJson(state.currentRecord), state.currentShareState.link, ["#EquinoxPassage", "#CodexOfReality"]));
-    if (linkBtn) linkBtn.addEventListener("click", () => globalThis.RemnantShare.copyPermanentLink(state.currentShareState.link));
+    if (signalBtn) signalBtn.addEventListener("click", () => copyOrSay(globalThis.RemnantShare.copySignal(`Equinox Passage ${state.currentRecord.canonicalRecord.selectedYear}\n${state.currentRecord.canonicalRecord.equinox.utcInstant}\n${state.currentRecord.canonicalRecord.patternPosition.moonName || "Outside Gate"}`, state.currentShareState.link)));
+    if (standardBtn) standardBtn.addEventListener("click", () => copyOrSay(globalThis.RemnantShare.copyStandard(globalThis.EquinoxPassageExport.readableText(state.currentRecord), state.currentShareState.link, ["#EquinoxPassage", "#CodexOfReality"])));
+    if (fullBtn) fullBtn.addEventListener("click", () => copyOrSay(globalThis.RemnantShare.copyFullScroll(globalThis.EquinoxPassageExport.annualJson(state.currentRecord), state.currentShareState.link, ["#EquinoxPassage", "#CodexOfReality"])));
+    if (linkBtn) linkBtn.addEventListener("click", () => copyOrSay(globalThis.RemnantShare.copyPermanentLink(state.currentShareState.link)));
     if (saveBtn) saveBtn.addEventListener("click", () => {
       const note = inputValue("equinoxObservationNote", "");
       globalThis.EquinoxPassageStorage.save(state.currentRecord, note);

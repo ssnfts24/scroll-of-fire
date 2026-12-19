@@ -78,7 +78,19 @@
 
   async function copyText(value) {
     if (typeof siteApi.copyText === "function") {
-      return siteApi.copyText(value);
+      /* The site layer's copyText speaks in throws (it returns
+       * nothing on success and throws on failure); this page's
+       * handlers speak in booleans — they flash "Copied" or "Copy
+       * failed" from the result. Translate at the seam: without the
+       * translation a successful copy flashed "Copy failed" (the
+       * undefined result read as failure) and a failed copy threw
+       * out of the handler with no word to the visitor at all. */
+      try {
+        await siteApi.copyText(value);
+        return true;
+      } catch {
+        return false;
+      }
     }
 
     const text = String(value || "").trim();

@@ -1532,7 +1532,7 @@
       standingDoor =
         step && !trail.complete
           ? {
-              label: trail.labels[step.id],
+              label: step.label,
               go: () => {
                 window.location.href = doorHref(step.href);
               }
