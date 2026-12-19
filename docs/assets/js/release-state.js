@@ -3,15 +3,11 @@
 window.SOF_RELEASE_STATE = {
   "app": {
     "currentLine": "The current app is Spark. Living Day v63.11.",
-    "download": {
-      "line": "The file offered for download on the App page is v60, the merged test build of December 5, 2026 (APK, 89.3 MB). It is not the current build; the record names both so no page has to choose between them silently.",
-      "version": "v60"
-    },
     "name": "Spark. Living Day",
     "nameVersion": "Spark. Living Day v63.11",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.11 shipped Dec 18, 2026 and stands on the release road (the house release record and MEMORY.md standings of Dec 18, 2026). The download file and its seal stand on docs/app.html as published; the download buttons' story is settled by a separate piece of the Dec 18 site update, not by this record.",
+    "source": "Living Day v63.11 shipped Dec 18, 2026 and stands on the release road (the house release record and MEMORY.md standings of Dec 18, 2026). It is not downloaded from this site: the stale v60 download links came off the App page on Dec 18, 2026 in this same update, and the app's own page states the road it is got by.",
     "status": "current build, on the release road",
     "version": "v63.11"
   },
