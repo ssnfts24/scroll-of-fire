@@ -12,9 +12,18 @@
  *     as the Temporal Strata and Life Atlas record extensions.
  *   - The temporal authority stays SOFTemporalCursor →
  *     PatternCalendar. The day view is the day-zoom module's own
- *     buildDayView, fed with the ONE planner record
- *     (CodexLivingPlanner), so the world and the Day Details panel
- *     can never disagree about what a day holds.
+ *     buildDayView, fed with the day-zoom module's merged
+ *     three-read view of the year (mergedRecordsForYear: planner
+ *     + practice repository + all day records, merged by id,
+ *     planner first), so the world and the Day Details panel
+ *     can never disagree about what a day holds. (Fault 8 cure,
+ *     Dec 18, 2026: this world once read the planner alone, so a
+ *     day lived in practice or kept outside the planner stood as
+ *     a bare plinth.) Family-day marks for the day join from the
+ *     family-days core, and the keeper's own Spark — the seat the
+ *     DOM day room reads from the companion's local seed — stands
+ *     on the plinth too. Planner writes still go through the
+ *     planner only, and only for planner records.
  *   - Writes go through CodexLivingPlanner only (completePlan /
  *     updatePlan / removePlan) — the existing planner write path.
  *   - The sphere UI honours selections that never move the cursor
@@ -262,7 +271,47 @@
     reminder: "Reminder",
     practice: "Practice",
     marker: "On the day",
+    "family-day": "Family day",
   });
+
+  /*
+   * One family-day mark for the plinth, from one family-days
+   * entry (sphere-family-days-core's entryFromRecord shape) that
+   * the core's own year map has placed on the selected day. The
+   * core names the day (dayName carries the count of years when
+   * the entry keeps one); damaged or retired entries never stand,
+   * exactly as the core's map already refuses them. A family day
+   * is a mark, not a planner record: it carries no schedule, no
+   * completion, and no planner write road.
+   */
+  function familyDayItem(entry, occurrenceYear, core) {
+    if (!entry || entry.damaged || entry.retired) return null;
+    let named = "";
+    try {
+      named = core?.dayName ? String(core.dayName(entry, occurrenceYear) || "") : "";
+    } catch {
+      named = "";
+    }
+    return {
+      id: `family-day:${entry.id || entry.name || "unnamed"}`,
+      title: named || entry.name || "A family day",
+      category: "family-day",
+      kind: "family-day",
+      source: "family",
+      sessionKind: null,
+      marker: "♡",
+      timed: false,
+      hour: null,
+      endHour: null,
+      timeLabel: "All day",
+      summary: "",
+      status: null,
+      completed: false,
+      important: false,
+      overdue: false,
+      civilDate: null,
+    };
+  }
 
   function kindForCategory(category) {
     return KIND_BY_CATEGORY[String(category || "").toLowerCase()] || "marker";
@@ -276,8 +325,14 @@
    */
   function buildWorldItems(entries, recordsById, scheduling, today) {
     const items = [];
+    // The schedule-marker layer's own choice for a record, when
+    // that layer stands on the page: the marker rides its object
+    // on the plinth, the way it rides the day cell on the Atlas
+    // grid. Absent the layer, practice entries still carry the
+    // day-zoom module's own glyph for their kind.
+    const markersApi = global.SphereScheduleMarkers || null;
     for (const entry of Array.isArray(entries) ? entries : []) {
-      if (!entry || entry.practice) continue;
+      if (!entry) continue;
       const record = recordsById?.get?.(entry.id) || null;
       const schedule = record && scheduling?.getSchedule
         ? scheduling.getSchedule(record)
@@ -300,11 +355,32 @@
           }
         }
       }
+      // Practice sessions stand on the plinth with their own
+      // object kind (the practice builder below) — the Fault 8
+      // cure, Dec 18, 2026. They were skipped by design before;
+      // Aaron's ruling on the question was still open when the
+      // cure was commissioned, so this shape stands as the
+      // diagnosis's recommendation, named for his word.
+      const practice = Boolean(entry.practice);
+      let marker = entry.markerGlyph || null;
+      if (!marker && record && typeof markersApi?.markerForRecord === "function") {
+        try {
+          marker = markersApi.markerForRecord(record) || null;
+        } catch {
+          marker = null;
+        }
+      }
       items.push({
         id: entry.id,
         title: entry.title,
         category: String(entry.type || record?.subtype || "event"),
-        kind: kindForCategory(entry.type || record?.subtype),
+        kind: practice ? "practice" : kindForCategory(entry.type || record?.subtype),
+        // Where the item came from decides what may be done with
+        // it: planner writes (complete / postpone / remove) are
+        // the planner's own, offered only for planner records.
+        source: practice ? "practice" : (record && isPlannerRecord(record) ? "planner" : "record"),
+        sessionKind: entry.sessionKind || null,
+        marker,
         timed,
         hour,
         endHour,
@@ -327,17 +403,37 @@
   }
 
   /*
-   * The clutter cap: at most MAX_SINGLES individual objects stand;
-   * the rest gather into one timed cluster (on the arc, at the
-   * median overflow hour) and one untimed cluster (on the terrace).
+   * The standing density budget (Nov 23 record, restated in the
+   * Fault 8 cure, Dec 18, 2026): how many individual objects may
+   * stand on the plinth at each day stage — Approach 8 · Living
+   * 10 · Immersive 6. Wider stages keep the standing MAX_SINGLES
+   * cap. Everything past the budget gathers into the existing
+   * overflow clusters, which do the overflow work.
    */
-  function groupItems(items) {
+  const DENSITY_BUDGET = Object.freeze({
+    approach: 8,
+    living: 10,
+    immersive: 6,
+  });
+
+  function singlesCapForStage(stage) {
+    return DENSITY_BUDGET[stage] || MAX_SINGLES;
+  }
+
+  /*
+   * The clutter cap: at most `cap` individual objects stand
+   * (MAX_SINGLES unless a stage budget is handed in); the rest
+   * gather into one timed cluster (on the arc, at the median
+   * overflow hour) and one untimed cluster (on the terrace).
+   */
+  function groupItems(items, cap = MAX_SINGLES) {
     const list = Array.isArray(items) ? items : [];
-    if (list.length <= MAX_SINGLES) {
+    const limit = Number.isInteger(cap) && cap > 0 ? cap : MAX_SINGLES;
+    if (list.length <= limit) {
       return { singles: list.slice(), timedCluster: [], untimedCluster: [] };
     }
-    const singles = list.slice(0, MAX_SINGLES);
-    const overflow = list.slice(MAX_SINGLES);
+    const singles = list.slice(0, limit);
+    const overflow = list.slice(limit);
     return {
       singles,
       timedCluster: overflow.filter((item) => item.timed),
@@ -436,8 +532,24 @@
         ? `${itemCount} ${itemCount === 1 ? "thing stands" : "things stand"} on this day.`
         : "Nothing stands on this day yet.";
     }
+    if (itemCount === 0) {
+      // The totem's honest empty line (Fault 8 cure, Dec 18,
+      // 2026): a truly empty day says so, and says where its
+      // things would live, at every day stage — never a bare
+      // disc standing in silence.
+      return "Nothing stands on this day yet — what you plan or keep for it will stand here, on this day.";
+    }
     if (stage === "immersive") return "In this day — the year is behind you.";
     return "Inside this Moon — the year is around you.";
+  }
+
+  /*
+   * The label totem's words. The totem stands on the plinth and
+   * its words ride the chip (see buildWorld), so the totem line
+   * is the standing line — one voice for the day, never two.
+   */
+  function totemLineFor(stage, view, itemCount) {
+    return standingLineFor(stage, view, itemCount);
   }
 
   /* ── Depth names (the chip's crumb) ──────────────────────────── */
@@ -718,8 +830,12 @@
     kindForCategory,
     KIND_LABELS,
     buildWorldItems,
+    familyDayItem,
+    DENSITY_BUDGET,
+    singlesCapForStage,
     groupItems,
     standingLineFor,
+    totemLineFor,
     routeDecision,
     civilDateForPatternDay,
     depthNameForStage,
@@ -792,6 +908,9 @@
       uiStableHeals: 0,    // consecutive heals that saw it unchanged
     },
     yearCache: { year: null, records: null },
+    mergedCache: { year: null, records: null },
+    familyCache: { rows: null },
+    sparkSeat: null,
     bloom: 0,
     stage: "year",
     chipExpanded: false,      // the day card's tap-expand (Nov 30, 2026): rest is the slim card; the fuller text stands only on the keeper's tap
@@ -1086,9 +1205,79 @@
     return list;
   }
 
+  /*
+   * The merged three-read view of a year (Fault 8 cure, Dec 18,
+   * 2026): the day-zoom module's own mergedRecordsForYear —
+   * planner + practice repository + all day records — so the
+   * plinth is fed from the same view the Day Details panel
+   * shows. Cached like the planner read, against the same
+   * records version. If the day-zoom module does not stand, the
+   * planner read alone is the honest fallback.
+   */
+  async function mergedRecordsForYear(patternYear) {
+    if (state.mergedCache.year === patternYear && state.mergedCache.records) {
+      return state.mergedCache.records;
+    }
+    const versionAtFetch = state.recordsVersion;
+    const dz = global.LivingTimeSphereDayZoom;
+    let list = [];
+    if (dz?.mergedRecordsForYear) {
+      const records = await dz.mergedRecordsForYear(patternYear, global.CodexLivingPlanner);
+      list = Array.isArray(records) ? records : [];
+    } else {
+      list = await recordsForYear(patternYear);
+    }
+    if (state.recordsVersion === versionAtFetch) {
+      state.mergedCache = { year: patternYear, records: list };
+    }
+    return list;
+  }
+
+  /*
+   * The day's family-day marks (Fault 8 cure): family days are
+   * kept as their own records (subtype "family-day"), read from
+   * the same Atlas repository the day-zoom module resolves, and
+   * placed by the family-days core's own year map — the core is
+   * the authority for where a family day stands, including its
+   * civil and Pattern anchors. Fail-soft throughout: no core or
+   * no repository means no marks, never a broken world.
+   */
+  async function familyItemsFor(selection) {
+    const core = global.SphereFamilyDaysCore;
+    const dz = global.LivingTimeSphereDayZoom;
+    if (!core?.entryFromRecord || !core?.buildYearMap || !dz?.resolveRepository) {
+      return [];
+    }
+    try {
+      let rows = state.familyCache.rows;
+      if (!rows) {
+        const repository = await dz.resolveRepository();
+        if (!repository?.query) return [];
+        const versionAtFetch = state.recordsVersion;
+        const fetched = await repository.query({ subtype: "family-day" });
+        rows = Array.isArray(fetched) ? fetched : [];
+        if (state.recordsVersion === versionAtFetch) {
+          state.familyCache = { rows };
+        }
+      }
+      const entries = rows
+        .map((record) => core.entryFromRecord(record))
+        .filter(Boolean);
+      const yearMap = core.buildYearMap(entries, selection.patternYear);
+      const placed = yearMap?.lights?.get?.(selection.patternDay) || [];
+      return placed
+        .map((entry) => familyDayItem(entry, selection.patternYear, core))
+        .filter(Boolean);
+    } catch {
+      return [];
+    }
+  }
+
   function dispatchRecordsChanged(source) {
     state.recordsVersion += 1;
     state.yearCache = { year: null, records: null };
+    state.mergedCache = { year: null, records: null };
+    state.familyCache = { rows: null };
     global.dispatchEvent(new CustomEvent("sof:life-atlas-records-changed", {
       detail: { source },
     }));
@@ -1404,6 +1593,25 @@
       }
       return g;
     },
+    "family-day"(THREE, m) {
+      // A family day: the family's own ring, with one lit candle
+      // at its heart — kinship standing on the day, distinct from
+      // the gathering ring of a family entry.
+      const g = new THREE.Group();
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.008, 6, 20), m.brass);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.y = 0.012;
+      g.add(ring);
+      g.add(cyl(THREE, 0.012, 0.014, 0.07, m.paper, 0, 0.035, 0));
+      const flame = new THREE.Mesh(
+        new THREE.SphereGeometry(0.016, 8, 8),
+        mat(THREE, COLOURS.ivory, { emissive: 0xf2ead8, emissiveIntensity: 0.6, flatShading: false })
+      );
+      flame.position.set(0, 0.085, 0);
+      flame.scale.y = 1.4;
+      g.add(flame);
+      return g;
+    },
     marker(THREE, m) {
       const g = new THREE.Group();
       g.add(cyl(THREE, 0.007, 0.01, 0.13, m.dark, 0, 0.065, 0));
@@ -1411,6 +1619,42 @@
       return g;
     },
   };
+
+  /* The keeper's Spark, standing on the day (Fault 8 cure, Dec
+   * 18, 2026): a small lit figure in the Spark's own kind tint —
+   * the seat the DOM day room reads from the companion's local
+   * seed, brought into this world by rebuild(). One figure, the
+   * keeper's own Spark only: no seat, no figure; never a
+   * stand-in, never a second figure. */
+  const SPARK_TINT_COLOURS = Object.freeze({
+    fire: 0xd96f4e,
+    water: 0x7fb2d9,
+    earth: 0x7fb069,
+    air: 0xa9c6de,
+    light: 0xf2ead8,
+    shadow: 0x8a8378,
+  });
+
+  function buildSparkFigure(THREE, mats, seat) {
+    const g = new THREE.Group();
+    g.name = "dw-spark";
+    const tint = SPARK_TINT_COLOURS[String(seat?.kind || "").toLowerCase()] || COLOURS.ivory;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.05, 0.007, 6, 20), mats.brass);
+    ring.rotation.x = Math.PI / 2;
+    ring.position.y = 0.01;
+    g.add(ring);
+    const body = cyl(THREE, 0.02, 0.032, 0.1, mat(THREE, tint, {
+      emissive: tint, emissiveIntensity: 0.35, roughness: 0.6,
+    }), 0, 0.06, 0, 10);
+    g.add(body);
+    const head = new THREE.Mesh(
+      new THREE.SphereGeometry(0.026, 10, 8),
+      mat(THREE, COLOURS.ivory, { emissive: 0xf2ead8, emissiveIntensity: 0.65, flatShading: false })
+    );
+    head.position.set(0, 0.135, 0);
+    g.add(head);
+    return g;
+  }
 
   function buildObject(THREE, mats, item) {
     const builder = BUILDERS[item.kind] || BUILDERS.marker;
@@ -1576,8 +1820,9 @@
     group.add(bubble);
     state.bubble = bubble;
 
-    // Records as objects.
-    const grouped = groupItems(items);
+    // Records as objects, inside the stage's density budget —
+    // the rest gather into the overflow clusters below.
+    const grouped = groupItems(items, singlesCapForStage(state.stage));
     state.grouped = grouped;
     state.itemsById = new Map(items.map((item) => [item.id, item]));
     state.risers = [];
@@ -1598,6 +1843,17 @@
 
     for (const item of grouped.singles) {
       const objectGroup = buildObject(THREE, mats, item);
+      // The schedule marker rides its object: the same glyph the
+      // schedule-marker layer stands on the Atlas grid cell, and
+      // the day-zoom module's own glyph for a practice session.
+      if (item.marker) {
+        try {
+          const badge = makeSymbolSprite(THREE, item.marker, 1);
+          badge.scale.set(0.09, 0.09, 1);
+          badge.position.set(0, 0.27, 0);
+          objectGroup.add(badge);
+        } catch { /* the object stands without its marker */ }
+      }
       if (item.timed && item.hour != null) {
         const point = arcPoint(item.hour);
         addObject(objectGroup, point.x, point.y, ARC_Z, { kind: "record", id: item.id });
@@ -1657,6 +1913,20 @@
       state.emberLight = ember;
     }
 
+    // The keeper's Spark stands on the day, front-right of the
+    // plinth, mirroring the totem — when a seat was read in
+    // rebuild(). The Spark is not a day object: it stands outside
+    // the density budget and the clusters, and it is never
+    // counted among the day's things.
+    if (state.sparkSeat) {
+      const figure = buildSparkFigure(THREE, mats, state.sparkSeat);
+      figure.position.set(0.78, PLINTH_TOP, 0.48);
+      group.add(figure);
+      const sparkProxy = hitProxy(THREE, 0.78, PLINTH_TOP + 0.12, 0.48, 0.11, 0.34, { kind: "spark" });
+      group.add(sparkProxy);
+      proxies.push(sparkProxy);
+    }
+
     // The plinth itself is tappable: it opens the day inspector.
     const plinthProxy = hitProxy(THREE, 0, 0.1, 0, 0.95, 0.2, { kind: "plinth" });
     plinthProxy.name = "dw-plinth-proxy";
@@ -1709,7 +1979,7 @@
     }
     state.outside = false;
 
-    const key = `${selection.patternYear}:${selection.patternDay}:${state.recordsVersion}`;
+    const key = `${selection.patternYear}:${selection.patternDay}:${state.recordsVersion}:${singlesCapForStage(state.stage)}`;
     if (!force && key === state.worldKey) return;
     state.worldKey = key;
 
@@ -1720,7 +1990,7 @@
     // the newest committed rebuild may write the world; an older one
     // that resolves late abandons its snapshot.
     const generation = ++state.buildGeneration;
-    const records = await recordsForYear(selection.patternYear);
+    const records = await mergedRecordsForYear(selection.patternYear);
     if (generation !== state.buildGeneration) return;
     if (previousDay !== selection.patternDay
       && (state.stage === "living" || state.stage === "immersive")) {
@@ -1743,6 +2013,22 @@
     const recordsById = new Map(dayRecords.map((record) => [record.id, record]));
     const today = todayRelation(selection);
     const items = buildWorldItems(view.entries, recordsById, global.CodexLifeAtlasScheduling, today);
+    // Family-day marks for this day, from the family-days core's
+    // own placement — they stand on the plinth beside the day's
+    // entries, inside the same density budget and clusters.
+    const familyItems = await familyItemsFor(selection);
+    if (generation !== state.buildGeneration) return;
+    for (const familyItem of familyItems) {
+      if (!items.some((item) => item.id === familyItem.id)) items.push(familyItem);
+    }
+    // The keeper's Spark seat for this world, read the way the
+    // DOM day room reads it. Only the keeper's own Spark seats;
+    // no seat stands when no Spark has been adopted here.
+    try {
+      state.sparkSeat = global.CodexSphereDayWorld?.readSparkSeat?.() || null;
+    } catch {
+      state.sparkSeat = null;
+    }
     state.view = view;
     state.items = items;
     if (context?.scene) buildWorld(context, selection, view, items, today);
@@ -1966,7 +2252,7 @@
       return;
     }
     dom.chipTitle.textContent = dayTitle(state.view, state.selection);
-    dom.chipLine.textContent = standingLineFor(stage, state.view || state.selection, state.items.length);
+    dom.chipLine.textContent = totemLineFor(stage, state.view || state.selection, state.items.length);
     dom.back.hidden = !(stage === "living" || stage === "immersive");
     foldDayPresentation(dom);
   }
@@ -2084,6 +2370,20 @@
     showInspector(dom);
   }
 
+  function openSparkInspector() {
+    const dom = ensureDom();
+    const seat = state.sparkSeat;
+    if (!seat) return;
+    state.inspector = { mode: "spark", itemId: null, cluster: null, confirmRemoveUntil: 0 };
+    dom.kind.textContent = "Your Spark";
+    dom.title.textContent = seat.name || "Your Spark";
+    dom.line.textContent = `${seat.name || "Your Spark"} stands in this day with you.`;
+    dom.sub.textContent = "The Spark meets you in the day, the same Spark the day room knows — nothing about the Spark changes because the day opened.";
+    dom.list.replaceChildren();
+    dom.actions.replaceChildren();
+    showInspector(dom);
+  }
+
   function openRecordInspector(itemId) {
     const dom = ensureDom();
     const item = state.itemsById.get(itemId);
@@ -2100,6 +2400,20 @@
     dom.sub.textContent = item.important ? `${standing} An important one — it wears the ivory edge.` : standing;
     dom.list.replaceChildren();
     dom.actions.replaceChildren();
+    // Writes go through the one planner, and only for the
+    // planner's own records: a practice session, a family-day
+    // mark, or another Atlas record stands here to be seen, and
+    // its own home is where it is changed.
+    const writable = item.source === "planner";
+    if (!writable) {
+      if (item.source === "practice") {
+        dom.sub.textContent = `${standing} A practice session, sealed from its console — it stands here as it was kept.`;
+      } else if (item.source === "family") {
+        dom.sub.textContent = `${standing} A family day — kept with the family's own days.`;
+      }
+      showInspector(dom);
+      return;
+    }
     if (!item.completed) {
       const complete = el("button", "dw-ins-btn", "Complete");
       complete.type = "button";
@@ -3222,7 +3536,7 @@
         state.lastHealCheckMs = now;
         const live = currentSelection();
         if (live && !live.isOutsideCount && Number.isInteger(live.patternDay)) {
-          const expectedKey = `${live.patternYear}:${live.patternDay}:${state.recordsVersion}`;
+          const expectedKey = `${live.patternYear}:${live.patternDay}:${state.recordsVersion}:${singlesCapForStage(state.stage)}`;
           if (state.worldKey !== expectedKey && !state.rebuildInFlight) {
             state.rebuildInFlight = true;
             void rebuild(context).finally(() => { state.rebuildInFlight = false; });
@@ -3335,6 +3649,20 @@
             patternDay: state.selection?.patternDay,
           },
           payload: { recordId: data.id },
+        };
+      }
+      if (data.kind === "spark") {
+        openSparkInspector();
+        return {
+          handled: true,
+          type: "day-world-spark",
+          label: state.sparkSeat?.name || "Your Spark",
+          position: { x: worldPosition.x, y: worldPosition.y, z: worldPosition.z },
+          temporal: {
+            patternYear: state.selection?.patternYear,
+            patternDay: state.selection?.patternDay,
+          },
+          payload: {},
         };
       }
       if (data.kind === "cluster") {

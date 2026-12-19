@@ -757,8 +757,18 @@
    * Plates stand only at working distance and only while the
    * room does not stand; each plate tries its place beside its
    * form and steps aside for the day's own words. */
-  const PLATE_MIN_DIST = 2.0;
+  /* One gate set for the crown (Sphere cure, Dec 18, 2026,
+   * Fault 5): this minimum now matches the Equation plates'
+   * widened band (1.3, through near to the resting stops).
+   * The per-form reveal table (PLATE_REVEAL) stands as the
+   * proximity law pinned it; what unifies here is the band
+   * floor and the settle law below. */
+  const PLATE_MIN_DIST = 1.3;
   const PLATE_MIN_SPREAD_PX = 30;
+  /* Fade-in on settle, shared with the Equation plates:
+   * travel rests these plates; on settle they fade in over
+   * ~350ms instead of popping (see layoutPlates). */
+  const plateSettle = { travelSeen: false, start: 0 };
   /* The stage-width cap (labels overhaul, Dec 4, 2026): how
    * many geometry plates may stand at once — the nearest to
    * the stage's centre win; the rest wait in the panel below. */
@@ -1014,6 +1024,22 @@
         ?.getAttribute("aria-pressed") === "true";
     const travelling =
       globalThis.LivingTimeSphereCamera?.isAnimating?.() === true;
+    /* Settle fade (Fault 5 cure): travel still rests the
+     * plates for that frame, but standing is no longer
+     * decided by the animating gate — the first settled pass
+     * stamps the settle and the plates fade in over ~350ms,
+     * the Equation plates' own law. */
+    if (travelling) {
+      plateSettle.travelSeen = true;
+    } else if (plateSettle.travelSeen) {
+      plateSettle.travelSeen = false;
+      plateSettle.start = typeof performance !== "undefined" ? performance.now() : 0;
+    }
+    const plateOpacity = travelling
+      ? 0
+      : plateSettle.start
+        ? Math.min(1, Math.max(0, ((typeof performance !== "undefined" ? performance.now() : 0) - plateSettle.start) / 350))
+        : 1;
     const steppedDown = yearsView || travelling;
     if (steppedDown || dist < PLATE_MIN_DIST || inVisit) {
       for (const form of FORMS) {
@@ -1188,6 +1214,7 @@
           if (!plateBoxClear(wb, wordBlocked)) continue;
         }
         plate.style.transform = `translate(${x}px, ${y}px)`;
+        plate.style.opacity = String(plateOpacity);
         blocked.push(box);
         standingCount += 1;
         placed = true;

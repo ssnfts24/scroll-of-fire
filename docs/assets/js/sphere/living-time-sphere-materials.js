@@ -103,7 +103,15 @@
     // re-derives its clearance from globeRadius and
     // globeHeight together, so the two can never drift back
     // together silently.
-    globeHeight:    0.17,
+    // Sphere cure (Dec 18, 2026, Fault 1): the smallest globe
+    // nudge — 0.17 → 0.185 — so the lifted ball clears the
+    // flame ring's reach in projection at low cameras as well
+    // as in the open band below it (0.185 − 0.08 = 0.105, still
+    // a full flame tall and more). The pin, collar, and globe
+    // derive from this one constant; nothing else moves, so
+    // the picking round-trip and the day-zoom plinth anchoring
+    // stand untouched.
+    globeHeight:    0.185,
   });
 
   // ── Opacity levels ────────────────────────────────────────────────

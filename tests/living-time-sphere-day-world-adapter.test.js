@@ -145,8 +145,17 @@ test("world items come from the day view's entries — timed, untimed, standing"
   const items = adapter.buildWorldItems(entries, recordsById(records), scheduling, {
     patternDay: 220, dayRelation: 0, nowHour: 8,
   });
-  // Practice records are not the planner's — never in the slice.
-  assert.equal(items.length, 3);
+  // Sphere cure (Dec 18, 2026 — Fault 8): practice sessions
+  // stand on the plinth with their own kind — the pre-cure
+  // skip ("never in the slice") is reversed on the
+  // diagnosis's recommendation, standing for Aaron's word.
+  // They are seen, never planner-written: write actions are
+  // offered only for source "planner" items.
+  assert.equal(items.length, 4);
+  const practice = items.find((item) => item.id === "p");
+  assert.ok(practice, "the practice session stands in the slice");
+  assert.equal(practice.kind, "practice");
+  assert.equal(practice.source, "practice");
   // Timed first, by hour.
   assert.equal(items[0].id, "a");
   assert.equal(items[0].timed, true);

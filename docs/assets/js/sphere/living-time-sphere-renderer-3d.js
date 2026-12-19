@@ -2361,6 +2361,13 @@
       );
       globe.position.y = A.globeHeight;
       globe.name = "armillaryGlobe";
+      // Sphere cure (Dec 18, 2026, Fault 1): the centre's
+      // occluders take low standing render orders, below the
+      // Hearth flame ring's own (11 in sphere-hearth-centre),
+      // so the transparent pass draws plate, globe, and
+      // medallions first and the fire last — the flame ring
+      // is never swallowed by ordering. Depth testing stands.
+      globe.renderOrder = 1;
       globeGroup.add(globe);
       group.add(globeGroup);
       _objects.armillaryGlobe = globe;
@@ -2387,6 +2394,7 @@
       plate.rotation.x = -Math.PI / 2;
       plate.position.y = 0.0022;
       plate.name = "armillaryHubPlate";
+      plate.renderOrder = 1;
       group.add(plate);
       const rim = new THREE.Mesh(
         new THREE.TorusGeometry(0.19, 0.0055, 8, 64),
@@ -2433,6 +2441,7 @@
           emissiveIntensity: 0.16,
         }));
         face.name = `armillaryMoonFace-${i + 1}`;
+        face.renderOrder = 1;
         disc.add(face);
         const rim = new THREE.Mesh(rimGeo, brass);
         disc.add(rim);
@@ -6105,6 +6114,15 @@
     }
     if (_objects.solarTodayMarker && band === "far") _objects.solarTodayMarker.visible = false;
     if (_objects.solarSelectedMarker && band === "far") _objects.solarSelectedMarker.visible = false;
+    // Sphere cure (Dec 18, 2026, Fault 6, Aaron's option (a)):
+    // the Solar Axis and its progress arc are band-gated like
+    // their sibling markers above — off at the far band, on in
+    // medium/near — so the dashed diagonal no longer spans
+    // every wide shot. The axis's own season anchors share
+    // the gate; todayCenterLine is a different mark and stands.
+    if (_objects.solarAxis && band === "far") _objects.solarAxis.visible = false;
+    if (_objects.seasonMarkers && band === "far") _objects.seasonMarkers.visible = false;
+    if (_objects.solarProgressGroup && band === "far") _objects.solarProgressGroup.visible = false;
     if (_objects.lunarSelectedMarker && band === "far") _objects.lunarSelectedMarker.visible = false;
   }
 
@@ -6573,9 +6591,16 @@
     if (_objects.lunarOrbit)   _objects.lunarOrbit.visible   = !!vl.lunar;
     if (_objects.lunarMarker)  _objects.lunarMarker.visible  = !!vl.lunar;
     if (_objects.planetaryGroup) _objects.planetaryGroup.visible = vl.planets !== false;
-    if (_objects.solarAxis)    _objects.solarAxis.visible    = !!vl.solar;
-    if (_objects.seasonMarkers)_objects.seasonMarkers.visible = !!vl.solar;
-    if (_objects.solarProgressGroup) _objects.solarProgressGroup.visible = !!vl.solar;
+    // Fault 6 (Dec 18, 2026): the axis, its season anchors,
+    // and the progress arc share one band gate with their
+    // sibling solar markers — the solar layer AND a band
+    // nearer than far. Options (b) shorten and (c) fade are
+    // held for Aaron's word.
+    const solarBand = (semanticState || _semanticZoomState)?.band || "medium";
+    const solarBandOn = !!vl.solar && solarBand !== "far";
+    if (_objects.solarAxis)    _objects.solarAxis.visible    = solarBandOn;
+    if (_objects.seasonMarkers)_objects.seasonMarkers.visible = solarBandOn;
+    if (_objects.solarProgressGroup) _objects.solarProgressGroup.visible = solarBandOn;
     if (_objects.spiralGroup)  _objects.spiralGroup.visible  = !!(vl.spiral || vl.markers);
     if (_objects.passageGroup) _objects.passageGroup.visible = !!vl.passage;
     if (_objects.equinoxGate)  _objects.equinoxGate.visible  = !!vl.passage || !!vl.markers;

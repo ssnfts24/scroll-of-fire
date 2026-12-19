@@ -145,8 +145,14 @@ test("proximity: the cap fills nearest-first by approach, not by spread", () => 
 });
 
 test("proximity: the Equation's band and solid floor stand", () => {
-  assert.match(equationJs, /const PLATE_MAX_DIST = 3\.2;/);
-  assert.match(equationJs, /const PLATE_MIN_SOLID_PX = 14;/);
+  // Sphere cure (Dec 18, 2026 — Fault 5): the reveal band was
+  // widened on Aaron's protected-release word, so the crown's
+  // names stand at resting distance and through near: the
+  // band's far edge 3.2 -> 4.6 and the solid floor 14 -> 10.
+  // The gate's shape — a band edge and a solid floor, both
+  // enforced — stands exactly as pinned before.
+  assert.match(equationJs, /const PLATE_MAX_DIST = 4\.6;/);
+  assert.match(equationJs, /const PLATE_MIN_SOLID_PX = 10;/);
   assert.match(equationJs, /dist > PLATE_MAX_DIST/);
   assert.match(equationJs, /solidPx < PLATE_MIN_SOLID_PX/);
 });
