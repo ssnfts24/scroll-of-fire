@@ -462,11 +462,27 @@ export function readSession(session, secret, nowMs) {
  *
  * The link road is the recovery road: a keeper signed
  * in by link can set a password (setPassword below), so
- * a forgotten password never strands an account. */
+ * a forgotten password never strands an account.
+ *
+ * Aaron's ruling, Dec 19, 2026, stands over this road
+ * and names its final shape: "Password accounts —
+ * password at the door, magic link kept for recovery."
+ * The password is a first-class road in (not a fallback),
+ * the magic link stands as the recovery road, and the
+ * app code stands as the apps' road. This supersedes
+ * the magic-link-only shape Fork 1 was ruled in on
+ * Dec 17, 2026; accounts stay optional, and no road
+ * here is ever a gate to an app's own use. The ruling
+ * also names the brake's second half: failures are
+ * counted per SOURCE as well as per email (below), so
+ * a door tried from one place against many emails
+ * cools as surely as one email tried many times. */
 
 export const PASSWORD_MIN_LENGTH = 8;
 export const SIGNIN_BRAKE_THRESHOLD = 5;
 export const SIGNIN_BRAKE_MS = 15 * 60 * 1000;
+export const SOURCE_BRAKE_THRESHOLD = 20;
+export const SOURCE_BRAKE_MS = 15 * 60 * 1000;
 const SCRYPT_KEYLEN = 64;
 
 async function hashPassword(password) {
@@ -534,13 +550,43 @@ async function noteSigninFailure(store, email, nowMs) {
   }
 }
 
+/* The brake's second half (Dec 19, 2026): failures are
+ * also counted per SOURCE — the network place the door
+ * is being tried from, named by the function and held
+ * under a "src:" key in the same guard store (no email
+ * can take that shape, so the two counts never mix).
+ * Twenty failures from one source cool the whole source
+ * for SOURCE_BRAKE_MS, whichever emails were tried;
+ * attempts inside the window are refused without the
+ * password being checked, exactly as on the email side,
+ * and a success from a source starts its count clean. */
+function sourceGuardKey(source) {
+  return `src:${source}`;
+}
+
+async function noteSourceFailure(store, source, nowMs) {
+  const key = sourceGuardKey(source);
+  const guard = (await store.getSigninGuard(key))
+    || { email: key, fails: 0, lockedUntil: null };
+  const fails = (guard.fails || 0) + 1;
+  if (fails >= SOURCE_BRAKE_THRESHOLD) {
+    await store.putSigninGuard({ email: key, fails: 0, lockedUntil: nowMs + SOURCE_BRAKE_MS });
+  } else {
+    await store.putSigninGuard({ email: key, fails, lockedUntil: null });
+  }
+}
+
 /* Signs in with email + password. Every failure answers
  * one plain refusal that does not say which half was
  * wrong — and the same scrypt work is spent when there
  * is no account to match, so the door's timing does not
  * say it either. Success clears the brake count and
- * returns the same session shape verify returns. */
-export async function signInWithPassword(store, { email, password }, nowMs, sessionSecret) {
+ * returns the same session shape verify returns. When
+ * the caller names the attempt's source, the source
+ * brake (noteSourceFailure) stands beside the email
+ * brake: a cooled source waits, whichever email it
+ * asks for, and its failures count across emails. */
+export async function signInWithPassword(store, { email, password, source }, nowMs, sessionSecret) {
   if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
   if (typeof email !== "string" || typeof password !== "string") {
     return { ok: false, reason: "sign-in-failed" };
@@ -549,6 +595,15 @@ export async function signInWithPassword(store, { email, password }, nowMs, sess
   const guard = await store.getSigninGuard(normalized);
   if (guard && typeof guard.lockedUntil === "number" && nowMs < guard.lockedUntil) {
     return { ok: false, reason: "sign-in-wait", retryAfterMs: guard.lockedUntil - nowMs };
+  }
+  const fromSource = typeof source === "string" && source.length > 0 ? source : null;
+  if (fromSource) {
+    const key = sourceGuardKey(fromSource);
+    const sourceGuard = await store.getSigninGuard(key);
+    if (sourceGuard && typeof sourceGuard.lockedUntil === "number"
+        && nowMs < sourceGuard.lockedUntil) {
+      return { ok: false, reason: "sign-in-wait", retryAfterMs: sourceGuard.lockedUntil - nowMs };
+    }
   }
   const account = await store.getAccountByEmail(normalized);
   const auth = account ? await store.getPasswordAuth(account.id) : null;
@@ -560,9 +615,13 @@ export async function signInWithPassword(store, { email, password }, nowMs, sess
   }
   if (!account || !auth || !matched) {
     await noteSigninFailure(store, normalized, nowMs);
+    if (fromSource) await noteSourceFailure(store, fromSource, nowMs);
     return { ok: false, reason: "sign-in-failed" };
   }
   await store.putSigninGuard({ email: normalized, fails: 0, lockedUntil: null });
+  if (fromSource) {
+    await store.putSigninGuard({ email: sourceGuardKey(fromSource), fails: 0, lockedUntil: null });
+  }
   const session = signSession(
     { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
     sessionSecret);

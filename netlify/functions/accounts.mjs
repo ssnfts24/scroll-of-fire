@@ -60,6 +60,13 @@
  * code always answers the same success shape so it can
  * never be used to ask whether an account exists.
  *
+ * Aaron's ruling, Dec 19, 2026, names the door's final
+ * shape: password at the door (a first-class road in),
+ * the magic link kept for recovery, the app code
+ * standing as the apps' road — superseding Fork 1's
+ * magic-link-only shape. The sign-in brake counts per
+ * source as well as per email from this build.
+ *
  * Fail-closed, as every seat at this door: an unconfigured
  * store (Aaron's Atlas environment not yet set — see
  * lib/ACCOUNTS-SETUP.md) answers "unconfigured" and does
@@ -195,7 +202,7 @@ export default async function handler(request) {
       ok: true,
       accounts: storeKind !== "unconfigured",
       store: storeKind,
-      signIn: "email-magic-link",
+      signIn: "password-or-magic-link",
       note: "One account links the website and the app. Signed in, "
         + "your account holds your Spark's record, so your Spark is "
         + "there when you sign in — and signing out never deletes it.",
@@ -280,9 +287,19 @@ export default async function handler(request) {
   }
 
   if (action === "sign-in") {
+    /* The source brake's name for this attempt: the
+     * network place the request came from, as Netlify
+     * reports it (the forwarded-for chain's first hop
+     * when the direct header is absent). It is used
+     * only as the brake's key — never logged, never
+     * returned, never stored anywhere else. */
+    const source = request.headers.get("x-nf-client-connection-ip")
+      || (request.headers.get("x-forwarded-for") || "").split(",")[0].trim()
+      || null;
     const result = await signInWithPassword(store, {
       email: body.email,
       password: body.password,
+      source,
     }, nowMs, sessionSecret);
     if (!result.ok) {
       const out = { ok: false, reason: result.reason };

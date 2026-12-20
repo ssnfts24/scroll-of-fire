@@ -220,7 +220,7 @@ test("the function answers end to end against the double", async () => {
     "https://codexofreality.org/.netlify/functions/accounts"))).json();
   assert.equal(state.ok, true);
   assert.equal(state.store, "double");
-  assert.equal(state.signIn, "email-magic-link");
+  assert.equal(state.signIn, "password-or-magic-link");
 
   const noAdult = await (await post({ action: "request-link", email: "k@e.co", adultConfirmed: false })).json();
   assert.equal(noAdult.ok, false);
