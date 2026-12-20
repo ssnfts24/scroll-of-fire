@@ -920,7 +920,17 @@ export function normalizeFields(fields) {
       shelf: str(g.shelf, 80),
       price: str(g.price, 24),
       postage: str(g.postage, 24),
-      handover: str(g.handover || g.handoverKind || g.handed, 60),
+      /* the keeper's hand-over words stand first: an app
+         publish carries them as "handed" beside a
+         "handoverKind", and the kind alone can hide the
+         words — the printed calendar's kind reads "table"
+         while its own words read "in person at the table,
+         or by post", and a gate that read the kind first
+         never saw the post in it (the calendar miss,
+         Dec 19, 2026). The kind is carried beside the
+         words, and the posted check honours either. */
+      handover: str(g.handover || g.handed || g.handoverKind, 60),
+      handoverKind: str(g.handoverKind || "", 20).toLowerCase(),
       /* the good's online listing address, the road by
          which a verified listing reaches its card: read
          under whichever spelling a publish sends, kept
@@ -1215,7 +1225,7 @@ export function buyerAnswerSource() {
     "    if (x.postage) out += (out ? '. ' : '') + 'Postage ' + x.postage + ' by post.';",
     "    return out;",
     "  }",
-    "  function posted(x) { var h = ' ' + String((x && x.handover) || '').toLowerCase().replace(/[^a-z]+/g, ' ') + ' '; return h.indexOf(' post ') >= 0 || h.indexOf(' by post ') >= 0 || h.indexOf(' posted ') >= 0; }",
+    "  function posted(x) { if (!x) return false; if (x.handoverKind === 'post') return true; var h = ' ' + String(x.handover || '').toLowerCase().replace(/[^a-z]+/g, ' ') + ' '; return h.indexOf(' post ') >= 0 || h.indexOf(' posted ') >= 0; }",
     "  function storeOf(u) { var m = /^[a-z]+:\\/\\/(?:www\\.)?([^\\/.]+)/i.exec(String(u || '')); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : ''; }",
     "  function onlineWords(x) { if (x.online) { var st = storeOf(x.online) || 'its online store'; return 'Order at ' + st + ': ' + x.online + '. Sold at ' + st + ', its online store. This page does not take payment for it.'; } return 'This good is sold from its online store, not from this page. It is being placed in its online store now; ask at the table meanwhile.'; }",
     "  function describe(x) {",
@@ -1270,7 +1280,7 @@ export function buyerKnowledge(keeping) {
     assistant: k.assistant || null,
     goods: (k.goods || []).map((g) => ({
       name: g.name, line: g.line, price: g.price, postage: g.postage,
-      handover: g.handover, online: g.online || "", availability: g.availability, shelf: g.shelf,
+      handover: g.handover, ...(g.handoverKind ? { handoverKind: g.handoverKind } : {}), online: g.online || "", availability: g.availability, shelf: g.shelf,
       fresh: !!g.fresh,
       choices: (g.choices || []).map((c) => ({ name: c.name, price: c.price })),
     })),
@@ -1689,7 +1699,7 @@ function restRoadsLine(html, st) {
 }
 function restPostedCard(cardHtml, good) {
   const handed = good ? good.handover : cardHandedOf(cardHtml);
-  if (!postedWords(handed)) return cardHtml;
+  if (!postedWords(handed) && !(good && good.handoverKind === "post")) return cardHtml;
   if (good && /sold out/i.test(good.availability || "")) return cardHtml;
   const st = { rested: false };
   let out = restVariants(cardHtml, st);

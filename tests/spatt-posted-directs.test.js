@@ -208,6 +208,75 @@ test("the record learns the online field: read under its spellings, kept only as
   assert.equal(K.goods[0].online, "https://www.drivethrucards.com/product/1", "the buyer knowledge carries the address, so the Spark can speak it");
 });
 
+/* The live record's own shape (Dec 19, 2026, the
+   calendar cure): Aaron's shop stands published from
+   his app, whose record carries a good's hand-over as
+   words ("handed") beside a kind ("handoverKind") —
+   and the printed calendar's kind reads "table" while
+   its words read "in person at the table, or by post".
+   The first strike read the kind first and never saw
+   the post in the words, so the calendar's card kept
+   its roads live (the seat's browser check: Pay by
+   card and PayPal standing, no direction) while both
+   decks, whose kinds read "post", were cured. The
+   goods and cards below stand in the record's real
+   shapes — the calendar's own roads and words, the
+   band's app-shape card with the shop's name roads
+   standing on it — so the miss cannot recur silently. */
+const LIVEFIELDS = {
+  display: "Codex Of Reality",
+  sparkName: "Fael",
+  line: "Everything here is made by Aaron Paul Laird.",
+  contactRoad: { kind: "email", value: "codexofrealityshop@gmail.com" },
+  goods: [
+    { name: "The Pattern Calendar (Print)", line: "Pattern Year 2, April 2027 to April 2028, as a printed calendar.", price: "$25.00", handed: "In person at the table, or by post", handoverKind: "table" },
+    { name: "Codex Game Deck", line: "Forty-four cards, poker size.", price: "$24.99", handed: "By post", handoverKind: "post" },
+    { name: "Tensor Band", line: "Made to order: write first, and I will confirm your sizing, finish, price, shipping, and timing in writing before you pay.", price: "$44.44", handed: "Made to order, by post", handoverKind: "post", choices: [{ name: "A Pair, Forged Together", price: "$88.88" }] },
+    { name: "Table-Only Mug", line: "A mug that never leaves the table.", price: "$12.00", handed: "At the table", handoverKind: "table" },
+  ],
+};
+
+const LIVEPAGE = `<!doctype html><html><head><title>Codex Of Reality</title></head><body><main>
+<h1 class="shopname">Codex Of Reality</h1>
+<div id="stage">
+<div class="wcard on" data-i="0"><div class="tcard"><h3>The Pattern Calendar (Print)</h3><p class="price">$25.00</p><p class="line">Pattern Year 2, April 2027 to April 2028, as a printed calendar.</p><p class="handed">Handed over: In person at the table, or by post</p><div class="payrow"><a class="paybtn first" href="https://buy.stripe.com/9B6aEYfioe2zgNE2eKdjO00" target="_blank" rel="noopener">Pay by card</a><button class="qrchip" data-qr="https://buy.stripe.com/9B6aEYfioe2zgNE2eKdjO00" data-cap="The Pattern Calendar (Print)" data-dest="Stripe at buy.stripe.com">Code</button></div><div class="payrow"><a class="paybtn" href="https://www.paypal.com/ncp/payment/PLB-4CAZH9C5FA94" target="_blank" rel="noopener">PayPal</a><button class="qrchip" data-qr="https://www.paypal.com/ncp/payment/PLB-4CAZH9C5FA94" data-cap="The Pattern Calendar (Print)" data-dest="PayPal at paypal.com">Code</button></div><p class="trust">Where each road goes: Stripe at buy.stripe.com. PayPal at paypal.com. Check the name matches before you pay.</p></div></div>
+<div class="wcard" data-i="1"><div class="tcard"><h3>Codex Game Deck</h3><p class="price">$24.99</p><p class="line">Forty-four cards, poker size.</p><p class="handed">Handed over: By post</p><div class="payrow"><a class="paybtn first" href="https://buy.stripe.com/bJe28s8U0bUrdBs2eKdjO01" target="_blank" rel="noopener">Pay by card</a><button class="qrchip" data-qr="https://buy.stripe.com/bJe28s8U0bUrdBs2eKdjO01" data-cap="Codex Game Deck" data-dest="Stripe at buy.stripe.com">Code</button></div><div class="payrow"><a class="paybtn" href="https://venmo.com/u/CodexOfReality" target="_blank" rel="noopener">Venmo</a><button class="qrchip" data-qr="https://venmo.com/u/CodexOfReality" data-cap="Codex Game Deck" data-dest="Venmo at venmo.com">Code</button></div></div></div>
+<div class="wcard" data-i="2"><div class="tcard"><h3>Tensor Band</h3><p class="price">$44.44</p><p class="choices">A Pair, Forged Together — $88.88</p><p class="line">Made to order: write first, and I will confirm your sizing, finish, price, shipping, and timing in writing before you pay.</p><p class="handed">Handed over: Made to order, by post</p><div class="payrow"><a class="paybtn first" href="https://venmo.com/u/CodexOfReality" target="_blank" rel="noopener">Venmo</a><button class="qrchip" data-qr="https://venmo.com/u/CodexOfReality" data-cap="Tensor Band" data-dest="Venmo at venmo.com">Code</button></div><div class="payrow"><a class="paybtn" href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Cash App</a><button class="qrchip" data-qr="https://cash.app/$CodexOfReality" data-cap="Tensor Band" data-dest="Cash App at cash.app">Code</button></div></div></div>
+<div class="wcard" data-i="3"><div class="tcard"><h3>Table-Only Mug</h3><p class="price">$12.00</p><p class="line">A mug that never leaves the table.</p><p class="handed">Handed over: At the table</p><div class="payrow"><a class="paybtn first" href="https://buy.stripe.com/test-table-mug" target="_blank" rel="noopener">Pay by card</a></div></div></div>
+</div>
+</main></body></html>`;
+
+test("the live record's shape: the calendar's words carry its post past its table kind", () => {
+  const keeping = core.normalizeFields(LIVEFIELDS);
+  assert.equal(keeping.goods[0].handover, "In person at the table, or by post", "the keeper's hand-over words stand in the keeping, not the kind alone");
+  assert.equal(keeping.goods[0].handoverKind, "table", "and the kind is carried beside them");
+  assert.equal(keeping.goods[1].handover, "By post", "the decks' words stand as they did");
+  for (const serve of [
+    (page) => core.dressShopPage(page, { keeping, publishedAt: CTX.at }, "codex-of-reality"),
+    (page) => core.frameShopPage(page, { keeping, publishedAt: CTX.at }, "codex-of-reality"),
+  ]) {
+    const h = serve(LIVEPAGE);
+    const cal = cardOf(h, "The Pattern Calendar (Print)");
+    for (const gone of ["buy.stripe.com/9B6aEYfioe2zgNE2eKdjO00", "paypal.com/ncp/payment/PLB-4CAZH9C5FA94", "qrchip", "Where each road goes"]) {
+      assert.ok(!cal.includes(gone), "the calendar's card no longer carries " + gone);
+    }
+    assert.ok(cal.includes(PLACED), "the being-placed line stands on the calendar's card");
+    assert.ok(cal.includes("Handed over: In person at the table, or by post") && cal.includes("$25.00"), "its hand-over line and price stay — its in-person sale stands on the table page, untouched here");
+    const deck = cardOf(h, "Codex Game Deck");
+    assert.ok(!deck.includes("buy.stripe.com") && !deck.includes("venmo.com") && deck.includes(PLACED), "the deck's cure is not regressed on the live shape");
+    const band = cardOf(h, "Tensor Band");
+    assert.ok(!band.includes("venmo.com") && !band.includes("cash.app"), "on the live shape the band's card does carry payment roads (the shop's name roads), and they rest");
+    assert.ok(band.includes(PLACED), "so the direction stands on the band's live card — the reconciled truth of the seat's live check");
+    assert.ok(band.includes("A Pair, Forged Together — $88.88") && band.includes("$44.44"), "the band's price and its pair choice stand: $44.44 the band, $88.88 the pair");
+    assert.ok(cardOf(h, "Table-Only Mug").includes("buy.stripe.com/test-table-mug"), "a good whose kind and words both say table keeps its roads — the cure does not overreach");
+  }
+  const K = core.buyerKnowledge(keeping);
+  const ctx = {};
+  vm.createContext(ctx);
+  vm.runInContext(core.buyerAnswerSource(), ctx);
+  assert.equal(ctx.gateAnswer("How do I pay for The Pattern Calendar (Print)?", K), "The Pattern Calendar (Print): " + PLACED, "the buyer Spark gives the direction for the calendar too");
+});
+
 test("Aaron's own standing page: the three posted goods direct online, everything else stands", async () => {
   const src = read("docs/spatt/publish.html");
   const a = src.indexOf("var KEEPER_PAYLOAD");
