@@ -96,13 +96,82 @@
    * further, and any new touch, transition, or programmatic move
    * cancels it. Reduced-motion keepers get no glide.
    * _distTarget: the wheel's destination; tick() eases _dist to it
-   * so a notch is a smooth approach. Pinch stays direct (a pinch is
-   * the hand itself; easing it would feel like lag).
+   * so a notch is a smooth approach. Pinch DISTANCE stays direct
+   * (a pinch is the hand itself; easing it would feel like lag);
+   * the pinch's angles take the smoothed road since the Dec 18,
+   * 2026 cure — see INPUT SMOOTHING below.
    */
   let _dragSamples = [];   // recent { t, theta, phi } while dragging
   let _glide       = null; // { vTheta, vPhi } in radians per millisecond
   let _distTarget  = null;
   let _distEaseLastMs = 0;
+
+  /*
+   * INPUT SMOOTHING (Sphere cure, Fault 3 — Aaron's release word,
+   * Dec 18, 2026): a drag used to set _theta/_phi straight from
+   * the finger, so every tremor and every dropped frame printed
+   * directly onto the view. The hand now names a TARGET
+   * (_thetaTarget/_phiTarget — the finger's own angles, computed
+   * with the old direct set's exact arithmetic from the drag's
+   * start anchors) and the camera eases toward it with the wheel
+   * zoom's own shape, step = 1 − exp(−dt/110), the law already
+   * proven for wheel travel. The ease advances both in tick()
+   * and inside onPointerMove itself, so it runs at the hand's
+   * own cadence even between frames. 110 ms is a short lerp, not
+   * a chase: the view stays on the finger; the jitter does not.
+   * Pinch distance stays direct (a pinch is the hand itself;
+   * easing it would feel like lag) — only the pinch's angles
+   * take the target road: the twist arrives as setState({theta})
+   * inside a pinch, and setState routes angles to the targets
+   * while a pinch stands. Every non-gesture write of _theta/_phi
+   * writes the targets too, so a target diverges from the camera
+   * only under a hand, and isSettling() names that divergence.
+   * Release inertia is born from the SMOOTHED motion: the
+   * samples below record the eased position, never the raw
+   * finger, so the glide's velocity is the camera's own.
+   */
+  let _thetaTarget = _theta;
+  let _phiTarget   = _phi;
+  let _angleEaseLastMs = 0;
+  const ANGLE_SNAP = 0.0005;   // below this the ease lands exactly
+
+  function _anglesPending() {
+    return Math.abs(_thetaTarget - _theta) > ANGLE_SNAP
+        || Math.abs(_phiTarget - _phi) > ANGLE_SNAP;
+  }
+
+  // True while the camera is still easing onto the hand's
+  // target angles — the animation loop keeps tick() alive for
+  // it (isAnimating()'s shipped body is untouched).
+  function isSettling() { return _anglesPending(); }
+
+  // Record the SMOOTHED position in the release window, pruned
+  // to the last ~120 ms of the hand, exactly as the direct
+  // camera pruned its samples.
+  function _pushDragSample(now) {
+    _dragSamples.push({ t: now, theta: _theta, phi: _phi });
+    while (_dragSamples.length > 2 && now - _dragSamples[0].t > 120) {
+      _dragSamples.shift();
+    }
+  }
+
+  // Advance the angle ease by real elapsed time, the wheel
+  // ease's own dt clamp and shape. Returns true when the
+  // camera moved. Snaps the last fraction so the camera lands
+  // exactly on the hand's resting point.
+  function _advanceAngleEase(nowMs) {
+    if (!_anglesPending()) { _angleEaseLastMs = nowMs; return false; }
+    const dt = Math.min(Math.max(nowMs - (_angleEaseLastMs || nowMs), 0), 64);
+    _angleEaseLastMs = nowMs;
+    if (dt <= 0) return false;
+    const step = 1 - Math.exp(-dt / 110);
+    _theta += (_thetaTarget - _theta) * step;
+    _phi   += (_phiTarget - _phi) * step;
+    if (Math.abs(_thetaTarget - _theta) <= ANGLE_SNAP) _theta = _thetaTarget;
+    if (Math.abs(_phiTarget - _phi) <= ANGLE_SNAP) _phi = _phiTarget;
+    _apply();
+    return true;
+  }
 
   // Two-pointer / right-drag pan state. Pan moves the look target while
   // preserving the camera orbit around that target.
@@ -420,6 +489,8 @@
         _glide.vPhi *= decay;
         _theta += _glide.vTheta * dt;
         _phi = Math.max(-1.5, Math.min(1.5, _phi + _glide.vPhi * dt));
+        _thetaTarget = _theta;   // the glide owns the angles; targets ride along
+        _phiTarget = _phi;
         if (_phi <= -1.5 || _phi >= 1.5) _glide.vPhi = 0;
         _glide.lastMs = nowMs;
         _apply();
@@ -427,6 +498,18 @@
         if (Math.abs(_glide.vTheta) < 0.00005 && Math.abs(_glide.vPhi) < 0.00005) {
           _glide = null;
         }
+      }
+    }
+
+    // Input smoothing — ease the camera onto the hand's target
+    // angles: under a drag or pinch, and as the short closing
+    // ease after a release that earned no glide. While dragging,
+    // each advance also samples the smoothed position into the
+    // release window the glide's velocity is read from.
+    if (!_transition && (_dragging || _pinchStart != null || _anglesPending())) {
+      if (_advanceAngleEase(nowMs)) {
+        dirty = true;
+        if (_dragging) _pushDragSample(nowMs);
       }
     }
 
@@ -458,6 +541,8 @@
       _target.x = _lerpAngle(_transition.fromTargetX, _transition.toTargetX, e);
       _target.y = _lerpAngle(_transition.fromTargetY, _transition.toTargetY, e);
       _target.z = _lerpAngle(_transition.fromTargetZ, _transition.toTargetZ, e);
+      _thetaTarget = _theta;   // a named flight owns the angles; targets ride along
+      _phiTarget = _phi;
       _apply();
       dirty = true;
       if (t >= 1) _transition = null;
@@ -473,6 +558,7 @@
       _lastDriftTime = nowMs;
       if (dt > 0 && dt < 500) { // guard against tab wake-up jumps
         _theta = (_theta + _driftRate * dt) % (Math.PI * 2);
+        _thetaTarget = _theta;
         // Desktop-width corrective (Nov 20): the fit floor
         // holds DURING drift, at every aspect. The unattended
         // camera may wander in theta, but it never sits closer
@@ -526,6 +612,11 @@
     _dragStartY  = y;
     _dragPhi0    = _phi;
     _dragTheta0  = _theta;
+    // The hand's target starts where the camera stands, and the
+    // ease clock starts with the touch (input smoothing, above).
+    _thetaTarget = _theta;
+    _phiTarget   = _phi;
+    _angleEaseLastMs = performance.now();
     _transition  = null;  // cancel any in-flight transition
     _glide       = null;  // a fresh touch owns the instrument again
     _distTarget  = null;
@@ -537,15 +628,16 @@
     if (!_dragging) return false;
     const dx = x - _dragStartX;
     const dy = y - _dragStartY;
-    _theta = _dragTheta0 - dx * 0.007;
-    _phi   = Math.max(-1.5, Math.min(1.5, _dragPhi0 + dy * 0.005));
+    // The finger names the target — the old direct set's exact
+    // arithmetic — and the ease advances toward it here, at the
+    // hand's own cadence, as well as in tick() (input smoothing,
+    // above). The sample records the SMOOTHED position, so the
+    // release glide is born from the camera's own eased motion.
+    _thetaTarget = _dragTheta0 - dx * 0.007;
+    _phiTarget   = Math.max(-1.5, Math.min(1.5, _dragPhi0 + dy * 0.005));
     const now = performance.now();
-    _dragSamples.push({ t: now, theta: _theta, phi: _phi });
-    // Keep only the release window: the last ~120 ms of the hand.
-    while (_dragSamples.length > 2 && now - _dragSamples[0].t > 120) {
-      _dragSamples.shift();
-    }
-    _apply();
+    _advanceAngleEase(now);
+    _pushDragSample(now);
     return true;
   }
 
@@ -556,22 +648,48 @@
      * the oldest sample still inside the release window, so a drag
      * that slowed to a stop before lifting does not jump. Flicks are
      * clamped; a deliberate slow release produces no glide at all.
+     * The samples are the SMOOTHED positions (input smoothing,
+     * above): the glide starts from where the camera actually is,
+     * at the speed the camera was actually moving — never from
+     * the raw finger. A final sample is taken at the release
+     * instant and the window is pruned by the clock, so a hand
+     * that held still before lifting leaves only still samples
+     * in the window and earns no glide.
      */
     const reduced = typeof globalThis.matchMedia === "function"
       && globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced && _dragSamples.length > 1) {
-      const first = _dragSamples[0];
-      const last = _dragSamples[_dragSamples.length - 1];
-      const dt = last.t - first.t;
-      if (dt >= 24) {
-        const clampV = v => Math.max(-0.02, Math.min(0.02, v));
-        const vTheta = clampV((last.theta - first.theta) / dt);
-        const vPhi = clampV((last.phi - first.phi) / dt);
-        if (Math.abs(vTheta) > 0.0004 || Math.abs(vPhi) > 0.0004) {
-          _glide = { vTheta, vPhi, lastMs: performance.now() };
+    let gliding = false;
+    if (!reduced) {
+      const now = performance.now();
+      _dragSamples.push({ t: now, theta: _theta, phi: _phi });
+      while (_dragSamples.length > 1 && now - _dragSamples[0].t > 120) {
+        _dragSamples.shift();
+      }
+      if (_dragSamples.length > 1) {
+        const first = _dragSamples[0];
+        const last = _dragSamples[_dragSamples.length - 1];
+        const dt = last.t - first.t;
+        if (dt >= 24) {
+          const clampV = v => Math.max(-0.02, Math.min(0.02, v));
+          const vTheta = clampV((last.theta - first.theta) / dt);
+          const vPhi = clampV((last.phi - first.phi) / dt);
+          if (Math.abs(vTheta) > 0.0004 || Math.abs(vPhi) > 0.0004) {
+            _glide = { vTheta, vPhi, lastMs: performance.now() };
+            gliding = true;
+          }
         }
       }
     }
+    if (gliding) {
+      // The glide owns the angles from the smoothed position it
+      // starts from; the hand's targets retire to that position.
+      _thetaTarget = _theta;
+      _phiTarget = _phi;
+    }
+    // No glide: the targets stand where the finger left them and
+    // tick()'s closing ease (kept alive by isSettling()) lands
+    // the camera on them exactly — the view still comes to rest
+    // where the hand pointed, by the short lerp instead of a jump.
     _dragSamples = [];
   }
 
@@ -667,6 +785,11 @@
     _pinchDist0 = pixelDist;
     _distTarget = null; // the hand owns the distance while pinching
     _glide = null;
+    // The pinch's angles start from where the camera stands;
+    // the twist eases onto its targets from here (setState).
+    _thetaTarget = _theta;
+    _phiTarget   = _phi;
+    _angleEaseLastMs = performance.now();
   }
 
   function onPinchMove(pixelDist) {
@@ -877,6 +1000,8 @@
       _dist  = _travelClamp(dist ?? _dist);
       _phi   = phi   ?? _phi;
       _theta = theta ?? _theta;
+      _phiTarget = _phi;
+      _thetaTarget = _theta;
       _target.x = targetX ?? _target.x;
       _target.y = targetY ?? _target.y;
       _target.z = targetZ ?? _target.z;
@@ -921,8 +1046,20 @@
     _glide = null;
     _distTarget = null;
     if (s.dist  != null) _dist  = _travelClamp(s.dist);
-    if (s.phi   != null) _phi   = s.phi;
-    if (s.theta != null) _theta = s.theta;
+    // While a pinch stands, an angle written here is the hand's
+    // twist: it names the target and the camera eases onto it,
+    // exactly as a drag's angles do (Fault 3). The pinch's
+    // distance never comes through here — onPinchMove sets it
+    // direct. Outside a pinch a write is direct, as shipped,
+    // and the targets ride along.
+    if (s.phi   != null) {
+      if (_pinchStart != null) _phiTarget = s.phi;
+      else { _phi = s.phi; _phiTarget = _phi; }
+    }
+    if (s.theta != null) {
+      if (_pinchStart != null) _thetaTarget = s.theta;
+      else { _theta = s.theta; _thetaTarget = _theta; }
+    }
     if (s.targetX != null) _target.x = s.targetX;
     if (s.targetY != null) _target.y = s.targetY;
     if (s.targetZ != null) _target.z = s.targetZ;
@@ -970,6 +1107,7 @@
     setState,
     batch,
     isAnimating,
+    isSettling,
     MODE_POSITIONS,
     MIN_ZOOM,
     MAX_ZOOM,

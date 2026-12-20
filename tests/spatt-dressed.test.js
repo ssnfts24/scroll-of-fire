@@ -91,9 +91,14 @@ test("the living seat renders: the true face, lifted and alive; no static portra
   assert.ok(!h.includes('id="wSeat"'), "the old seat's anchor is gone");
   assert.ok(!h.includes('id="sfInput"'), "the duplicated shopfront box is gone");
   assert.ok(!h.includes('id="wPool"'), "the old pool is gone");
-  /* the selling machinery stands whole */
+  /* the selling machinery stands whole — with the one
+     ruled exception (Dec 19, 2026, Aaron's word: posted
+     goods direct to the online good only): the fixture's
+     mug is handed over by post, so its pay road rests
+     and the direction stands in its place */
   assert.ok(h.includes('id="stage"'), "the goods stage stands");
-  assert.ok(h.includes('data-qr="https://pay.example/mug"'), "the good's pay road stands on its card");
+  assert.ok(!h.includes('data-qr="https://pay.example/mug"'), "a posted good's pay road rests on its card");
+  assert.ok(h.includes("being placed in its online store"), "the being-placed direction stands where its roads stood");
 });
 
 test("a page carrying its own face keeps it: the seedless being never stands over a true face", async () => {
@@ -247,8 +252,7 @@ test("the buyer mind on the dressed road speaks the simplified forms", async () 
   vm.createContext(ctx);
   vm.runInContext(core.buyerAnswerSource(), ctx);
   assert.equal(ctx.gateAnswer("How do I contact the seller?", K), "Write to marta@example.com.", "the contact answer is the v10.4 short form, exactly");
-  assert.match(ctx.gateAnswer("How do I pay for the Clay Mug?", K), /Pay on Clay Mug’s own card/, "the pay answer names the good's own card");
-  assert.match(ctx.gateAnswer("How do I pay for the Clay Mug?", K), /money lands straight there/, "and where the money lands, in one line");
+  assert.equal(ctx.gateAnswer("How do I pay for the Clay Mug?", K), "Clay Mug: This good is sold from its online store, not from this page. It is being placed in its online store now; ask at the table meanwhile.", "the pay answer for a posted good gives the online-store direction (Dec 19, 2026: posted goods direct to the online good only)");
   const served = (await core.serveShop(store, "martas-pottery")).html;
   assert.ok(served.includes("gateAnswer"), "the dressed page carries the same mind");
 });

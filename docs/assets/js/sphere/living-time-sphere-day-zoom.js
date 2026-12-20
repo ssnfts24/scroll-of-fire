@@ -19,7 +19,9 @@
  * reads every other Life Atlas record stored for the pattern year
  * straight from the repository, so the day view shows the day's FULL
  * schedule — planner entries, practice sessions, and any other record
- * the calendar projection would mark on that day — and each entry
+ * the calendar projection would mark on that day. The merge stands
+ * exported as mergedRecordsForYear so the 3D day world reads the
+ * same view (Fault 8 cure, Dec 18, 2026) — and each entry
  * carries its recorded detail under the title (a planner entry's
  * intention; a session's intention, carriers, sequence, visual mode,
  * breath, materials, and the console's own Ξ estimate, labeled as the
@@ -296,22 +298,89 @@
     }
 
     /**
+     * The Atlas repository, resolved the way the day room resolves
+     * it (sphere-day-world.js): the runtime's ready repository when
+     * the runtime stands, and — when it does not — a repository
+     * built straight from the repository module. The fallback is
+     * the Fault 8 bridge cure (Dec 18, 2026): on the site page the
+     * runtime rides the deferred loader, but in the app stage that
+     * loader is reduced and the runtime script does not ride at
+     * all, so a runtime-only read silently returned nothing there
+     * and every non-planner record vanished from the day. A failed
+     * resolution is not cached: the runtime may land later, and
+     * the next read must be free to find it.
+     */
+    let repositoryPromise = null;
+
+    function resolveRepository() {
+      if (repositoryPromise) {
+        return repositoryPromise;
+      }
+
+      repositoryPromise = (async () => {
+        const runtime =
+          typeof globalThis !== "undefined"
+            ? globalThis.CodexLifeAtlasRuntime
+            : null;
+
+        if (runtime?.ready) {
+          try {
+            const repository =
+              await runtime.ready;
+
+            if (repository?.query) {
+              return repository;
+            }
+          } catch {
+            /* fall through to the direct build */
+          }
+        }
+
+        const Repository =
+          typeof globalThis !== "undefined"
+            ? globalThis.CodexLifeAtlasRepository
+            : null;
+
+        if (Repository) {
+          try {
+            if (
+              typeof Repository.createPersistentRepository === "function"
+            ) {
+              return Repository.createPersistentRepository();
+            }
+          } catch {
+            /* fall through */
+          }
+
+          try {
+            if (typeof Repository.createRepository === "function") {
+              return Repository.createRepository();
+            }
+          } catch {
+            /* no repository stands */
+          }
+        }
+
+        return null;
+      })().then(repository => {
+        if (!repository) {
+          repositoryPromise = null;
+        }
+
+        return repository;
+      });
+
+      return repositoryPromise;
+    }
+
+    /**
      * Practice sessions live in the Atlas repository but are not
      * planner records, so plansForYear never returns them. Read them
      * directly, keyed by the same patternYear the panel is showing.
      */
     async function defaultPracticeRecords(patternYear) {
-      const runtime =
-        typeof globalThis !== "undefined"
-          ? globalThis.CodexLifeAtlasRuntime
-          : null;
-
-      if (!runtime?.ready) {
-        return [];
-      }
-
       const repository =
-        await runtime.ready;
+        await resolveRepository();
 
       if (!repository?.query) {
         return [];
@@ -334,17 +403,8 @@
      * normalized copy of a record wins.
      */
     async function defaultDayRecords(patternYear) {
-      const runtime =
-        typeof globalThis !== "undefined"
-          ? globalThis.CodexLifeAtlasRuntime
-          : null;
-
-      if (!runtime?.ready) {
-        return [];
-      }
-
       const repository =
-        await runtime.ready;
+        await resolveRepository();
 
       if (!repository?.query) {
         return [];
@@ -353,6 +413,74 @@
       return repository.query({
         patternYear
       });
+    }
+
+    /**
+     * The merged three-read view of one pattern year — planner
+     * records first (their normalized copy of a record wins), then
+     * practice sessions, then every other Atlas record for the
+     * year, merged by id. This is exactly the merge refresh()
+     * builds for the panel; it stands here as its own road so the
+     * 3D day world (sphere-day-world-adapter.js) reads the SAME
+     * view instead of the planner alone (Fault 8, Dec 18, 2026:
+     * the two roads diverged by construction, and a day lived in
+     * practice or kept outside the planner showed a bare plinth).
+     */
+    async function mergedRecordsForYear(patternYear, plannerApi = null) {
+      if (
+        patternYear === null ||
+        patternYear === undefined
+      ) {
+        return [];
+      }
+
+      let plannerRecords = [];
+
+      const planApi =
+        plannerApi ||
+        (
+          typeof globalThis !== "undefined"
+            ? globalThis.CodexLivingPlanner
+            : null
+        );
+
+      if (planApi) {
+        try {
+          plannerRecords =
+            typeof planApi.plansForYear === "function"
+              ? await planApi.plansForYear(patternYear)
+              : (
+                typeof planApi.allPlans === "function"
+                  ? await planApi.allPlans()
+                  : []
+              );
+        } catch {
+          plannerRecords = [];
+        }
+      }
+
+      let practiceRecords = [];
+
+      try {
+        practiceRecords =
+          (await defaultPracticeRecords(patternYear)) || [];
+      } catch {
+        practiceRecords = [];
+      }
+
+      let dayRecords = [];
+
+      try {
+        dayRecords =
+          (await defaultDayRecords(patternYear)) || [];
+      } catch {
+        dayRecords = [];
+      }
+
+      return mergeRecords(
+        mergeRecords(plannerRecords || [], practiceRecords),
+        dayRecords
+      );
     }
 
     function mergeRecords(primary = [], extra = []) {
@@ -1758,6 +1886,10 @@
       isPracticeRecord,
       practiceKindOf,
       mergeRecords,
+      resolveRepository,
+      defaultPracticeRecords,
+      defaultDayRecords,
+      mergedRecordsForYear,
       PRACTICE_SUBTYPE,
       PRACTICE_KIND_GLYPHS,
 

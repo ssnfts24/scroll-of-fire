@@ -462,11 +462,27 @@ export function readSession(session, secret, nowMs) {
  *
  * The link road is the recovery road: a keeper signed
  * in by link can set a password (setPassword below), so
- * a forgotten password never strands an account. */
+ * a forgotten password never strands an account.
+ *
+ * Aaron's ruling, Dec 19, 2026, stands over this road
+ * and names its final shape: "Password accounts —
+ * password at the door, magic link kept for recovery."
+ * The password is a first-class road in (not a fallback),
+ * the magic link stands as the recovery road, and the
+ * app code stands as the apps' road. This supersedes
+ * the magic-link-only shape Fork 1 was ruled in on
+ * Dec 17, 2026; accounts stay optional, and no road
+ * here is ever a gate to an app's own use. The ruling
+ * also names the brake's second half: failures are
+ * counted per SOURCE as well as per email (below), so
+ * a door tried from one place against many emails
+ * cools as surely as one email tried many times. */
 
 export const PASSWORD_MIN_LENGTH = 8;
 export const SIGNIN_BRAKE_THRESHOLD = 5;
 export const SIGNIN_BRAKE_MS = 15 * 60 * 1000;
+export const SOURCE_BRAKE_THRESHOLD = 20;
+export const SOURCE_BRAKE_MS = 15 * 60 * 1000;
 const SCRYPT_KEYLEN = 64;
 
 async function hashPassword(password) {
@@ -534,13 +550,43 @@ async function noteSigninFailure(store, email, nowMs) {
   }
 }
 
+/* The brake's second half (Dec 19, 2026): failures are
+ * also counted per SOURCE — the network place the door
+ * is being tried from, named by the function and held
+ * under a "src:" key in the same guard store (no email
+ * can take that shape, so the two counts never mix).
+ * Twenty failures from one source cool the whole source
+ * for SOURCE_BRAKE_MS, whichever emails were tried;
+ * attempts inside the window are refused without the
+ * password being checked, exactly as on the email side,
+ * and a success from a source starts its count clean. */
+function sourceGuardKey(source) {
+  return `src:${source}`;
+}
+
+async function noteSourceFailure(store, source, nowMs) {
+  const key = sourceGuardKey(source);
+  const guard = (await store.getSigninGuard(key))
+    || { email: key, fails: 0, lockedUntil: null };
+  const fails = (guard.fails || 0) + 1;
+  if (fails >= SOURCE_BRAKE_THRESHOLD) {
+    await store.putSigninGuard({ email: key, fails: 0, lockedUntil: nowMs + SOURCE_BRAKE_MS });
+  } else {
+    await store.putSigninGuard({ email: key, fails, lockedUntil: null });
+  }
+}
+
 /* Signs in with email + password. Every failure answers
  * one plain refusal that does not say which half was
  * wrong — and the same scrypt work is spent when there
  * is no account to match, so the door's timing does not
  * say it either. Success clears the brake count and
- * returns the same session shape verify returns. */
-export async function signInWithPassword(store, { email, password }, nowMs, sessionSecret) {
+ * returns the same session shape verify returns. When
+ * the caller names the attempt's source, the source
+ * brake (noteSourceFailure) stands beside the email
+ * brake: a cooled source waits, whichever email it
+ * asks for, and its failures count across emails. */
+export async function signInWithPassword(store, { email, password, source }, nowMs, sessionSecret) {
   if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
   if (typeof email !== "string" || typeof password !== "string") {
     return { ok: false, reason: "sign-in-failed" };
@@ -549,6 +595,15 @@ export async function signInWithPassword(store, { email, password }, nowMs, sess
   const guard = await store.getSigninGuard(normalized);
   if (guard && typeof guard.lockedUntil === "number" && nowMs < guard.lockedUntil) {
     return { ok: false, reason: "sign-in-wait", retryAfterMs: guard.lockedUntil - nowMs };
+  }
+  const fromSource = typeof source === "string" && source.length > 0 ? source : null;
+  if (fromSource) {
+    const key = sourceGuardKey(fromSource);
+    const sourceGuard = await store.getSigninGuard(key);
+    if (sourceGuard && typeof sourceGuard.lockedUntil === "number"
+        && nowMs < sourceGuard.lockedUntil) {
+      return { ok: false, reason: "sign-in-wait", retryAfterMs: sourceGuard.lockedUntil - nowMs };
+    }
   }
   const account = await store.getAccountByEmail(normalized);
   const auth = account ? await store.getPasswordAuth(account.id) : null;
@@ -560,9 +615,13 @@ export async function signInWithPassword(store, { email, password }, nowMs, sess
   }
   if (!account || !auth || !matched) {
     await noteSigninFailure(store, normalized, nowMs);
+    if (fromSource) await noteSourceFailure(store, fromSource, nowMs);
     return { ok: false, reason: "sign-in-failed" };
   }
   await store.putSigninGuard({ email: normalized, fails: 0, lockedUntil: null });
+  if (fromSource) {
+    await store.putSigninGuard({ email: sourceGuardKey(fromSource), fails: 0, lockedUntil: null });
+  }
   const session = signSession(
     { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
     sessionSecret);
@@ -849,6 +908,155 @@ export async function verifyAppCode(store, { email, code }, nowMs, sessionSecret
     { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
     sessionSecret);
   return { ok: true, account, session };
+}
+
+/* ================= the by-code road (One Link, Dec 20, 2026) ================= */
+
+/* THE ONE LINK — Aaron's ruling, Dec 20, 2026: "Someone
+ * should be able to simply paste their full passport
+ * code and link their spark in that way." Until this
+ * road, every Spark road at the door stood behind a
+ * session: the code could only CONFIRM a seat the
+ * session carried. This road makes the code the link
+ * itself — session-less, standing beside verify-app-
+ * code before the session gate.
+ *
+ * The shape, held to exactly (one-link-design-2026-12-20
+ * §2):
+ *  - the code is normalized (trim, uppercase), judged
+ *    by its shape, then by the record engine's own
+ *    parse (Core.parsePassportCode, through the
+ *    handler's engine adapter — the same adapter the
+ *    save and seat roads take). A string that is not a
+ *    true passport is refused before any lookup.
+ *  - the brake, per SOURCE, in the password brake's
+ *    shape (one counter where the password road has
+ *    two, since no email stands here): TEN failed
+ *    tries cool the source for fifteen minutes. Inside
+ *    the cooling the code is not even looked up, and
+ *    the window does not grow. A success clears the
+ *    source's count. The source is named by the
+ *    function from the request's connection headers
+ *    and used ONLY as the brake's key — never logged,
+ *    never returned, never stored anywhere else. Its
+ *    guard rows ride the sign-in guard store under a
+ *    "bycode:" key, a shape no email can take, so the
+ *    two brakes never mix.
+ *  - the lookup is the store's standing primitive,
+ *    getSparkRecordByPassport — GOVERNING records
+ *    only. A displaced Spark RESTING under an account
+ *    is not fetched by this road: re-seating a resting
+ *    Spark stays the door's deliberate act behind a
+ *    session (seatSparkRecord), as the passport-
+ *    governs law stands.
+ *  - the answer carries the record and its passport,
+ *    and nothing else: NO session is minted (seating
+ *    is not signing in), no account id, no email, no
+ *    updated-at — nothing that names the account
+ *    behind the code. The record travels verbatim, as
+ *    readSparkRecord carries it.
+ *
+ * THE REFUSAL IS ONE REFUSAL. Malformed, unparseable,
+ * unknown, and cooling all answer "code-refused" — the
+ * door never says which, exactly as "app-code-refused"
+ * never says which half failed. A cooling answer may
+ * carry retryAfterMs: it names a wait, never a
+ * which-half — the sign-in road's standing precedent.
+ * Every failed try counts toward the brake, malformed
+ * ones included: a try at this road is a try.
+ *
+ * The code itself is never logged and never stored by
+ * this road: it is a lookup key, held for the lookup
+ * only. (The record it names carries the passport
+ * inside it, as every record does — that is the seat's
+ * own standing shape, not this road's doing.) */
+
+export const PASSPORT_SHAPE = /^SPK1-[A-Z0-9-]{4,64}$/;
+export const CODE_BRAKE_THRESHOLD = 10;
+export const CODE_BRAKE_MS = 15 * 60 * 1000;
+
+/* The by-code brake's key in the sign-in guard store.
+ * No email can take this shape (it holds no "@"), so
+ * the by-code count and the sign-in counts never mix. */
+function codeSourceGuardKey(source) {
+  return `bycode:${source}`;
+}
+
+/* One failed by-code try, counted — noteSourceFailure's
+ * twin at this road's threshold: at ten the source
+ * cools for CODE_BRAKE_MS and the count starts over
+ * behind the window; attempts inside the window are
+ * refused before this is ever reached, so the window
+ * never grows. */
+async function noteCodeFailure(store, source, nowMs) {
+  const key = codeSourceGuardKey(source);
+  const guard = (await store.getSigninGuard(key))
+    || { email: key, fails: 0, lockedUntil: null };
+  const fails = (guard.fails || 0) + 1;
+  if (fails >= CODE_BRAKE_THRESHOLD) {
+    await store.putSigninGuard({ email: key, fails: 0, lockedUntil: nowMs + CODE_BRAKE_MS });
+  } else {
+    await store.putSigninGuard({ email: key, fails, lockedUntil: null });
+  }
+}
+
+/* Fetches the governing Whole Record a passport code
+ * names — the One Link's core. The engine adapter is
+ * the handler's standing adapter (the save/seat roads'
+ * shape), here carrying the passport parse beside
+ * validate and union. When the engine cannot stand,
+ * the road fails closed the way the save road does
+ * ("spark-record-unavailable") and nothing is looked
+ * up; every failure OF THE CODE is the one refusal. */
+export async function fetchSparkRecordByPassport(store, { passport }, engine, nowMs, source) {
+  if (!engine || typeof engine.parsePassport !== "function") {
+    return { ok: false, reason: "spark-record-unavailable" };
+  }
+  const refused = { ok: false, reason: "code-refused" };
+  const fromSource = typeof source === "string" && source.length > 0 ? source : null;
+
+  /* The brake stands first: inside the cooling the
+   * code is not even looked up — not parsed, not
+   * sought — and the attempt does not count, so the
+   * window never grows. */
+  if (fromSource) {
+    const guard = await store.getSigninGuard(codeSourceGuardKey(fromSource));
+    if (guard && typeof guard.lockedUntil === "number" && nowMs < guard.lockedUntil) {
+      return { ok: false, reason: "code-refused", retryAfterMs: guard.lockedUntil - nowMs };
+    }
+  }
+  const fail = async () => {
+    if (fromSource) await noteCodeFailure(store, fromSource, nowMs);
+    return refused;
+  };
+
+  /* Judge the code: shape first, then the engine's own
+   * parse. A string that is not a true passport is
+   * refused before any lookup. */
+  if (typeof passport !== "string") return fail();
+  const normalized = passport.trim().toUpperCase();
+  if (!PASSPORT_SHAPE.test(normalized)) return fail();
+  let parsed = null;
+  try {
+    parsed = engine.parsePassport(normalized);
+  } catch {
+    parsed = null;
+  }
+  if (!parsed) return fail();
+
+  /* The lookup: governing records only — a resting
+   * Spark's code finds nothing here, by the law above. */
+  const held = await store.getSparkRecordByPassport(normalized);
+  if (!held) return fail();
+
+  /* A success clears the source's count, as a sign-in
+   * success clears its brake. */
+  if (fromSource) {
+    await store.putSigninGuard({
+      email: codeSourceGuardKey(fromSource), fails: 0, lockedUntil: null,
+    });
+  }
+  return { ok: true, record: held.text, passport: held.passport };
 }
 
 /* ================= the carrier: push / pull / end ================= */

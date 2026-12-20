@@ -52,6 +52,12 @@
      *   1. cloud density        (cheapest to lose, first to go)
      *   2. pixel ratio (DPR)    (the fragment-cost lever)
      *   3. floating label count (DOM cost) and breath/flow effects
+     *   4. label-loop cadence   (Sphere cure, Fault 3, Dec 18, 2026:
+     *      the label manager's own track/guard loops run at the
+     *      tier's labelLoopScale of their normal cadence — the
+     *      loops themselves join the shed at the deep tiers, not
+     *      just the labels they carry. Consumers read it through
+     *      the same tier accessors as every other shed item.)
      *
      * — and recovery in reverse, one tier at a time, with hysteresis so
      * the picture never flaps between tiers.
@@ -90,35 +96,46 @@
         cloudCap: 3,
         dprScale: 1,
         semanticScale: 1,
-        effects: true
+        effects: true,
+        labelLoopScale: 1
       }),
       Object.freeze({
         tier: 1,
         cloudCap: 2,
         dprScale: 1,
         semanticScale: 1,
-        effects: true
+        effects: true,
+        labelLoopScale: 1
       }),
       Object.freeze({
         tier: 2,
         cloudCap: 1,
         dprScale: 0.85,
         semanticScale: 1,
-        effects: true
+        effects: true,
+        labelLoopScale: 0.5
       }),
       Object.freeze({
         tier: 3,
         cloudCap: 1,
         dprScale: 0.7,
         semanticScale: 0.6,
-        effects: false
+        effects: false,
+        labelLoopScale: 0.25
       })
     ]);
 
     const DEFAULTS = Object.freeze({
       // Sustained frame time above this (ms, judged as excess
       // over the stream's cadence on the 60 Hz scale) sheds.
-      shedAboveMs: 24,
+      // Tightened 24 → 19 in the Sphere cure (Fault 3, Dec 18,
+      // 2026): at 24 the governor tolerated ~40 fps judder
+      // before shedding anything; 19 starts the shed while the
+      // stream is still near 50 fps. The restore line stays at
+      // 17.5, so the hysteresis band (17.5–19) keeps tiers from
+      // flapping, and a stream holding its intentional cap
+      // exactly still judges as the 16.7 base — under both lines.
+      shedAboveMs: 19,
       // Sustained frame time below this (ms, same scale) may
       // restore a tier. 17.5, not 15: the fastest cadence the
       // animation loop allows is 16.7 ms, and a restore line
@@ -305,6 +322,7 @@
       dprScale: () => activeTier().dprScale,
       semanticScale: () => activeTier().semanticScale,
       effectsEnabled: () => activeTier().effects,
+      labelLoopScale: () => activeTier().labelLoopScale,
       tier: () => (enabled ? pageGovernor.tier() : 0),
       state: () => (enabled ? pageGovernor.state() : { ...TIERS[0], emaMs: 0, samples: 0 })
     });

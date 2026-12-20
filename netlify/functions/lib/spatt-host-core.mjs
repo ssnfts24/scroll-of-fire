@@ -151,8 +151,19 @@ export const FIND_TRIGGER = 8;
    the site's silhouette aura (the two drop-shadow
    layers the presence art carries), which measured
    41,578 against the whole catalogue in its own round,
-   under the number that now stands. */
-export const DRESS_BUDGET = 48000;
+   under the number that now stands. The posted-goods
+   build (Dec 19, 2026, Aaron's word: the shop's
+   physical listings direct to the online good only)
+   grew it again the same way, by measurement: the
+   buyer mind learned the online-store direction (a
+   posted good's pay answer no longer sends a buyer to
+   the card's buttons), and the plain dressed serve
+   now nets 45,024 on the bare page while the whole
+   catalogue standing at once nets 48,759 — the worst
+   case this number now stands above. (On a real page
+   the same build takes weight away: a posted good's
+   rested roads come off its card.) */
+export const DRESS_BUDGET = 49700;
 
 /* ---------- the page-dressing catalogue (Dec 8, 2026) ---------- */
 
@@ -595,6 +606,38 @@ export function nameStateWords(own) {
  * wardrobe is read as a roster id or not at all).
  */
 function str(v, cap) { return typeof v === "string" ? v.slice(0, cap || 300) : ""; }
+/* A good's online listing address (Dec 19, 2026, Aaron's
+   word: the shop's physical listings direct to the online
+   good only): read only when it is a true web address —
+   anything else is not an address and does not stand. */
+function webAddress(v) {
+  const s = str(v, 300);
+  if (!/^https?:\/\//i.test(s)) return "";
+  try {
+    const u = new URL(s);
+    return u.protocol === "http:" || u.protocol === "https:" ? s : "";
+  } catch { return ""; }
+}
+/* The store named from its address: the first label of
+   the host, capitalised — drivethrucards.com stands as
+   Drivethrucards. A name is derived, never invented: an
+   address that does not parse names no store. */
+function storeNameOf(url) {
+  try {
+    const h = new URL(String(url || "")).hostname.replace(/^www\./i, "");
+    const first = h.split(".")[0] || "";
+    return first ? first.charAt(0).toUpperCase() + first.slice(1) : "";
+  } catch { return ""; }
+}
+/* A good is a posted good when its hand-over words say
+   so: the kind "post", or the words "by post" or
+   "posted". Tokenised, so "postage" and "printed and
+   shipped" do not trip it, and the Fourthwall goods'
+   "printed and shipped by Fourthwall" never matches. */
+function postedWords(handover) {
+  const t = " " + String(handover || "").toLowerCase().replace(/[^a-z]+/g, " ") + " ";
+  return t.includes(" post ") || t.includes(" by post ") || t.includes(" posted ");
+}
 /* The dressing a record claims, read only against the
    catalogue: an id the catalogue does not hold is dropped,
    as an unknown wardrobe is dropped. Accepts the list as
@@ -877,7 +920,24 @@ export function normalizeFields(fields) {
       shelf: str(g.shelf, 80),
       price: str(g.price, 24),
       postage: str(g.postage, 24),
-      handover: str(g.handover || g.handoverKind || g.handed, 60),
+      /* the keeper's hand-over words stand first: an app
+         publish carries them as "handed" beside a
+         "handoverKind", and the kind alone can hide the
+         words — the printed calendar's kind reads "table"
+         while its own words read "in person at the table,
+         or by post", and a gate that read the kind first
+         never saw the post in it (the calendar miss,
+         Dec 19, 2026). The kind is carried beside the
+         words, and the posted check honours either. */
+      handover: str(g.handover || g.handed || g.handoverKind, 60),
+      handoverKind: str(g.handoverKind || "", 20).toLowerCase(),
+      /* the good's online listing address, the road by
+         which a verified listing reaches its card: read
+         under whichever spelling a publish sends, kept
+         only when it is a true web address. No publish
+         sends it yet; it stands ready for the day a
+         listing stands and is verified. */
+      online: webAddress(g.online || g.orderLink || g.link),
       availability: str(g.availability || g.stockWords, 40),
       /* the new-good mark, the ceremony's occasion: the
          app marks a good new in the seller's own words
@@ -1165,6 +1225,9 @@ export function buyerAnswerSource() {
     "    if (x.postage) out += (out ? '. ' : '') + 'Postage ' + x.postage + ' by post.';",
     "    return out;",
     "  }",
+    "  function posted(x) { if (!x) return false; if (x.handoverKind === 'post') return true; var h = ' ' + String(x.handover || '').toLowerCase().replace(/[^a-z]+/g, ' ') + ' '; return h.indexOf(' post ') >= 0 || h.indexOf(' posted ') >= 0; }",
+    "  function storeOf(u) { var m = /^[a-z]+:\\/\\/(?:www\\.)?([^\\/.]+)/i.exec(String(u || '')); return m ? m[1].charAt(0).toUpperCase() + m[1].slice(1) : ''; }",
+    "  function onlineWords(x) { if (x.online) { var st = storeOf(x.online) || 'its online store'; return 'Order at ' + st + ': ' + x.online + '. Sold at ' + st + ', its online store. This page does not take payment for it.'; } return 'This good is sold from its online store, not from this page. It is being placed in its online store now; ask at the table meanwhile.'; }",
     "  function describe(x) {",
     "    var p = priceWords(x);",
     "    return x.name + ': ' + (x.line || 'the seller has not written a line about it yet.') + (x.handover ? ' Handed over: ' + x.handover + '.' : '') + (x.availability ? ' ' + x.availability + '.' : '') + (p ? ' It stands at ' + p + (p.endsWith('.') ? '' : '.') : ' Ask at the table for its price.');",
@@ -1192,7 +1255,7 @@ export function buyerAnswerSource() {
     "  if (has('what do you sell', 'what is here', 'what have you', 'show me', 'what do you have')) { if (A && A.about) return A.about + ' Standing on this page: ' + goods.map(function (x) { return x.name; }).join('; ') + '. Ask me about any one of them.'; return (K.shop || 'This shop') + ' sells: ' + goods.map(function (x) { return x.name; }).join('; ') + '. Ask me about any one of them.'; }",
     "  if (has('do you have', 'do you sell', 'have you got')) return 'What stands on this page is: ' + goods.map(function (x) { return x.name; }).join('; ') + '. If a thing is not in that list, it does not stand here, and I will not invent it.';",
     "  if (has('sold out', 'in stock', 'left')) { if (g) return g.availability ? (g.name + ': ' + g.availability + ', as the page shows.') : 'The page does not mark ' + g.name + ' sold out; what stands here is what the seller published.'; var marked = goods.filter(function (x) { return x.availability; }).map(function (x) { return x.name + ' (' + x.availability + ')'; }).join('; '); return 'The page marks these plainly: ' + (marked || 'nothing is marked sold out or few left') + '.'; }",
-    "  if (has('pay', 'checkout', 'venmo', 'paypal', 'cash app')) return 'Pay on ' + (g ? g.name + '\\u2019s' : 'the good\\u2019s') + ' own card: its buttons and codes carry you to the seller\\u2019s own account with that service, and the money lands straight there.';",
+    "  if (has('pay', 'checkout', 'venmo', 'paypal', 'cash app')) { if (g && posted(g)) return g.name + ': ' + onlineWords(g); return 'Pay on ' + (g ? g.name + '\\u2019s' : 'the good\\u2019s') + ' own card: its buttons and codes carry you to the seller\\u2019s own account with that service, and the money lands straight there.'; }",
     "  if (has('hello', 'hey', ' hi ')) { var hw = !A ? ' I am new here: this shop\\u2019s keeper has not trained me yet, so I answer from this page\\u2019s own facts alone.' : ''; if (A && A.tone === 'plain') return 'Hello. This is ' + (K.shop || 'this shop') + '. Ask me what things cost, what is in them, or how to reach the seller.'; if (A && A.tone === 'formal') return 'Good day, and welcome to ' + (K.shop || 'this shop') + '. You may ask me what things cost, what is in them, or how to reach the seller.'; return 'Hello, and welcome to ' + (K.shop || 'this shop') + '. Ask me what things cost, what is in them, or how to reach the seller.' + hw; }",
     "  if (g) return describe(g);",
     "  return 'I answer only from this page: what ' + goods.map(function (x) { return x.name; }).join(', ') + ' cost, what is in them, and how to pay. For anything past that, ' + helpTail();",
@@ -1217,7 +1280,7 @@ export function buyerKnowledge(keeping) {
     assistant: k.assistant || null,
     goods: (k.goods || []).map((g) => ({
       name: g.name, line: g.line, price: g.price, postage: g.postage,
-      handover: g.handover, availability: g.availability, shelf: g.shelf,
+      handover: g.handover, ...(g.handoverKind ? { handoverKind: g.handoverKind } : {}), online: g.online || "", availability: g.availability, shelf: g.shelf,
       fresh: !!g.fresh,
       choices: (g.choices || []).map((c) => ({ name: c.name, price: c.price })),
     })),
@@ -1415,6 +1478,270 @@ function reportScriptSource(slug) {
     + "fetch('/.netlify/functions/spatt-host',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'report',slug:slug,text:t})}).then(function(r){return r.json();}).then(function(d){note.hidden=false;note.textContent=d&&d.words?d.words:'The report did not land. Try again in a moment.';if(d&&d.ok){form.reset();}}).catch(function(){note.hidden=false;note.textContent='The report did not land. Try again in a moment.';});});}";
 }
 
+/* ---------- posted goods direct to the online good
+   (Dec 19, 2026, Aaron's word) ---------- */
+
+/*
+ * Aaron's word, over his own shop's deck page: "The
+ * codex deck and stuff on my SPATT shop should direct
+ * to the online good only." A posted good (its hand-over
+ * words say so: the kind "post", or "by post" / "posted")
+ * no longer sells through this page's own payment roads.
+ * At serve time, on both roads, each posted good's card
+ * has its payment roads rested — every pay button to
+ * Stripe, Venmo, Cash App or PayPal, every code chip
+ * beside them, the per-card "Where each road goes" line,
+ * and the same roads carried inside a card's choices
+ * (its data-variants) — and one direction stands in
+ * their place: "Order at <Store>" where the good's
+ * record carries a verified online listing address,
+ * otherwise the being-placed line, in plain words, with
+ * no date promised. A mailto road is not a payment road
+ * and stands (the Tensor Band's Write First is the
+ * standing case: no checkout stood on its card, so its
+ * card is unchanged). A sold-out card, whose roads
+ * already stand down, is left as it stands. A card with
+ * no payment road rested is returned byte for byte.
+ * The stored page is never altered: this is serve-time
+ * only, like every recomposition the gate makes.
+ */
+const ONLINE_MARK = "\u0003ONLINE\u0003";
+function htmlUnesc(s) {
+  return String(s || "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'");
+}
+function tagAttr(tag, name) {
+  const dq = new RegExp("\\b" + name + "\\s*=\\s*\"([^\"]*)\"", "i").exec(tag);
+  if (dq) return dq[1];
+  const sq = new RegExp("\\b" + name + "\\s*=\\s*'([^']*)'", "i").exec(tag);
+  return sq ? sq[1] : "";
+}
+/* One balanced <div> block from a known start, in the
+   manner of extractDiv but from an index the caller
+   already holds. */
+function divBlockFrom(html, start) {
+  const tagRe = /<div\b[^>]*>|<\/div\s*>/gi;
+  tagRe.lastIndex = start;
+  let depth = 0;
+  let t;
+  while ((t = tagRe.exec(html))) {
+    if (t[0].charAt(1) === "/") {
+      depth--;
+      if (depth === 0) return { start, end: tagRe.lastIndex, closeStart: tagRe.lastIndex - t[0].length };
+    } else depth++;
+  }
+  return null;
+}
+/* Every top-level balanced <div> block whose opening
+   tag the predicate accepts, with its inner span. */
+function divBlocksWhere(html, pred) {
+  const out = [];
+  const re = /<div\b[^>]*>/gi;
+  let m;
+  while ((m = re.exec(html))) {
+    if (!pred(m[0])) continue;
+    const blk = divBlockFrom(html, m.index);
+    if (!blk) continue;
+    out.push({ start: blk.start, end: blk.end, openTag: m[0], inner: html.slice(m.index + m[0].length, blk.closeStart) });
+    re.lastIndex = blk.end;
+  }
+  return out;
+}
+/* The anchors and buttons standing in a span of card
+   markup, with their opening tags and their words. */
+function roadElements(segment) {
+  const out = [];
+  const re = /<(a|button)\b[^>]*>[\s\S]*?<\/\1>/gi;
+  let m;
+  while ((m = re.exec(segment))) {
+    const open = /^<(a|button)\b[^>]*>/i.exec(m[0])[0];
+    out.push({ start: m.index, end: m.index + m[0].length, tag: open, label: stripTags(m[0].slice(open.length, m[0].length - (m[1].length + 3))) });
+  }
+  return out;
+}
+/* A road is a payment road when it carries a buyer to
+   Stripe, Venmo, Cash App or PayPal: by the address's
+   host, by the code chip that codes such an address, by
+   the pay-button class on a web address, or by the
+   provider's own name on the button. A mailto road is
+   never a payment road. */
+function isPaymentRoad(tag, label) {
+  const dest = htmlUnesc(tagAttr(tag, "href") || tagAttr(tag, "data-qr") || "");
+  if (!dest || /^mailto:/i.test(dest)) return false;
+  let host = "";
+  try { host = new URL(dest).hostname.toLowerCase(); } catch { host = ""; }
+  if (/(^|\.)(stripe\.com|venmo\.com|cash\.app|paypal\.com|paypal\.me)$/.test(host)) return true;
+  if (!/^https?:\/\//i.test(dest)) return false;
+  if (/\bdata-qr\s*=/i.test(tag)) return true;
+  if (/\bpaybtn\b/i.test(tagAttr(tag, "class") || "")) return true;
+  if (/^(card|venmo|cash\s?app|pay\s?pal)\b/i.test(String(label || "").trim())) return true;
+  return false;
+}
+function onlineDirectionHtml(good) {
+  const online = good ? good.online || "" : "";
+  if (online) {
+    const store = storeNameOf(online) || "its online store";
+    return '<div class="gate-online" style="margin:.7rem 0 0">'
+      + '<a href="' + htmlEsc(online) + '" target="_blank" rel="noopener" style="display:block;text-align:center;border-radius:12px;padding:14px 10px;font-size:16.5px;text-decoration:none;background:#c9a24b;color:#171204;font-weight:700">Order at ' + htmlEsc(store) + "</a>"
+      + '<p style="margin:.5rem 0 0;line-height:1.5">Sold at ' + htmlEsc(store) + ", its online store. This page does not take payment for it.</p></div>";
+  }
+  return '<div class="gate-online" style="margin:.7rem 0 0"><p style="margin:0;line-height:1.5">This good is sold from its online store, not from this page. It is being placed in its online store now; ask at the table meanwhile.</p></div>';
+}
+/* The card's own hand-over line, for a page whose record
+   carries no keeping to read (the frame road's older
+   pages): the card says how the good is handed over, and
+   that word is read where the record is silent. */
+function cardHandedOf(card) {
+  const m = /<p[^>]*class="[^"]*\bhanded\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i.exec(card);
+  if (m) return stripTags(m[1]).replace(/^handed over:\s*/i, "");
+  const t = /handed over:\s*([^<]*)/i.exec(stripTags(card));
+  return t ? t[1].trim() : "";
+}
+/* The roads carried inside a card's choices: a
+   data-variants attribute holding payment roads has
+   those roads stripped out of it, the choices' names
+   and prices kept. A variants value that will not parse
+   and yet carries a web address is dropped whole —
+   an unreadable value cannot be trusted to hold no
+   road. The direction stands before the element that
+   carried it, when this is the card's first rest. */
+function restVariants(html, st) {
+  let scanFrom = 0;
+  for (;;) {
+    const re = /<[^>]+\bdata-variants\s*=\s*("[^"]*"|'[^']*')/gi;
+    re.lastIndex = scanFrom;
+    const m = re.exec(html);
+    if (!m) return html;
+    const raw = m[1].slice(1, -1);
+    const decoded = raw.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+    let parsed = null;
+    try { parsed = JSON.parse(decoded); } catch { parsed = null; }
+    if (Array.isArray(parsed)) {
+      let changed = false;
+      for (const item of parsed) {
+        if (!item || typeof item !== "object") continue;
+        for (const key of Object.keys(item)) {
+          if (/^(roads?|dest|href|url|link|qr|code|pay|payment)$/i.test(key)) { delete item[key]; changed = true; }
+        }
+      }
+      if (!changed) { scanFrom = m.index + m[0].length; continue; }
+      const quote = m[1].charAt(0);
+      const reEscaped = JSON.stringify(parsed).replace(/&/g, "&amp;").replace(new RegExp(quote === '"' ? '"' : "'", "g"), quote === '"' ? "&quot;" : "&#39;");
+      const attrAt = m.index + m[0].indexOf("data-variants");
+      const newAttr = "data-variants=" + quote + reEscaped + quote;
+      html = html.slice(0, m.index) + (st.rested ? "" : ONLINE_MARK) + html.slice(m.index, attrAt) + newAttr + html.slice(attrAt + (m[0].length - (attrAt - m.index)));
+      st.rested = true;
+      continue;
+    }
+    if (/https?:\/\//i.test(decoded)) {
+      const bareTag = m[0].replace(/\s*\bdata-variants\s*=\s*("[^"]*"|'[^']*')/i, "");
+      html = html.slice(0, m.index) + (st.rested ? "" : ONLINE_MARK) + bareTag + html.slice(m.index + m[0].length);
+      st.rested = true;
+      continue;
+    }
+    scanFrom = m.index + m[0].length;
+  }
+}
+/* The roads containers (a pay row, a roads box): their
+   payment roads come out; a container left holding no
+   road at all comes out whole, and the direction stands
+   where the first rested road stood. */
+function restRoadContainers(html, st) {
+  for (;;) {
+    const blocks = divBlocksWhere(html, (tag) => /\b(payrow|roads|roadbox|paybox)\b/i.test(tagAttr(tag, "class") || ""));
+    let changed = false;
+    for (const b of blocks) {
+      const roads = roadElements(b.inner);
+      const pay = roads.filter((r) => isPaymentRoad(r.tag, r.label));
+      if (!pay.length) continue;
+      let inner = b.inner;
+      for (const r of [...pay].sort((x, y) => y.start - x.start)) inner = inner.slice(0, r.start) + inner.slice(r.end);
+      let replacement;
+      if (!roadElements(inner).length && !stripTags(inner).trim()) {
+        replacement = st.rested ? "" : ONLINE_MARK;
+        html = html.slice(0, b.start) + replacement + html.slice(b.end);
+      } else {
+        replacement = (st.rested ? "" : ONLINE_MARK) + b.openTag + inner + "</div>";
+        html = html.slice(0, b.start) + replacement + html.slice(b.end);
+      }
+      st.rested = true;
+      changed = true;
+      break;
+    }
+    if (!changed) return html;
+  }
+}
+/* Payment roads standing outside any container: the
+   same resting, one element at a time. */
+function restStrayRoads(html, st) {
+  for (;;) {
+    const roads = roadElements(html);
+    const hit = roads.find((r) => isPaymentRoad(r.tag, r.label));
+    if (!hit) return html;
+    html = html.slice(0, hit.start) + (st.rested ? "" : ONLINE_MARK) + html.slice(hit.end);
+    st.rested = true;
+  }
+}
+/* The per-card line that explains where each road goes:
+   it explains roads that no longer stand, so it rests
+   with them. */
+function restRoadsLine(html, st) {
+  if (!/where each road goes/i.test(html)) return html;
+  const pm = /<(p|span|li)\b[^>]*>(?:(?!<\/\1>)[\s\S])*?where each road goes(?:(?!<\/\1>)[\s\S])*?<\/\1>/i.exec(html);
+  if (pm) {
+    return html.slice(0, pm.index) + (st.rested ? "" : ONLINE_MARK) + html.slice(pm.index + pm[0].length);
+  }
+  const blocks = divBlocksWhere(html, () => true).filter((b) => /where each road goes/i.test(b.inner));
+  if (blocks.length) {
+    const b = blocks[0];
+    return html.slice(0, b.start) + (st.rested ? "" : ONLINE_MARK) + html.slice(b.end);
+  }
+  return html;
+}
+function restPostedCard(cardHtml, good) {
+  const handed = good ? good.handover : cardHandedOf(cardHtml);
+  if (!postedWords(handed) && !(good && good.handoverKind === "post")) return cardHtml;
+  if (good && /sold out/i.test(good.availability || "")) return cardHtml;
+  const st = { rested: false };
+  let out = restVariants(cardHtml, st);
+  out = restRoadContainers(out, st);
+  out = restStrayRoads(out, st);
+  if (st.rested) out = restRoadsLine(out, st);
+  if (!st.rested) return cardHtml;
+  /* a rest that stood at the card's own root (its
+     choices ride on the card tag itself) puts the
+     direction just inside the card, not before it */
+  if (out.startsWith(ONLINE_MARK)) {
+    const openEnd = out.indexOf(">", ONLINE_MARK.length) + 1;
+    if (openEnd > ONLINE_MARK.length) out = out.slice(ONLINE_MARK.length, openEnd) + ONLINE_MARK + out.slice(openEnd);
+  }
+  return out.replace(ONLINE_MARK, onlineDirectionHtml(good));
+}
+/* Every posted good's card on the page, rested: the
+   stage card and the all-goods card alike, wherever a
+   card stands. A card is matched to its good by the
+   name on its face, or by its place in the stage where
+   the record's order is the page's own. */
+export function restPostedCards(page, keeping) {
+  const goods = (keeping && keeping.goods) || [];
+  const byName = new Map();
+  for (const g of goods) if (g && g.name) byName.set(htmlUnesc(g.name).replace(/\s+/g, " ").trim().toLowerCase(), g);
+  let out = String(page || "");
+  const blocks = divBlocksWhere(out, (tag) => /\bwcard\b/.test(tagAttr(tag, "class") || ""));
+  for (const b of [...blocks].reverse()) {
+    const card = out.slice(b.start, b.end);
+    const nameM = /<h3[^>]*>([\s\S]*?)<\/h3>/i.exec(card);
+    const name = nameM ? htmlUnesc(stripTags(nameM[1])).replace(/\s+/g, " ").trim().toLowerCase() : "";
+    let good = name ? byName.get(name) || null : null;
+    if (!good) {
+      const di = /\bdata-i="(\d+)"/.exec(b.openTag);
+      if (di && goods[Number(di[1])]) good = goods[Number(di[1])];
+    }
+    const rested = restPostedCard(card, good);
+    if (rested !== card) out = out.slice(0, b.start) + rested + out.slice(b.end);
+  }
+  return out;
+}
+
 export function frameShopPage(html, rec, slug) {
   const page = String(html || "");
   const k = (rec && rec.keeping) || normalizeFields(rec && rec.fields);
@@ -1455,7 +1782,9 @@ export function frameShopPage(html, rec, slug) {
   const foot = out.join("");
   if (/<\/body>/i.test(framed)) framed = framed.replace(/<\/body>/i, foot + "</body>");
   else framed = framed + foot;
-  return framed;
+  /* a posted good's card directs to the online good
+     only, on this road as on the dressed (Dec 19, 2026) */
+  return restPostedCards(framed, k);
 }
 
 /* ---------- the dressed road: the hosted page, rebuilt
@@ -2207,6 +2536,11 @@ export function dressShopPage(html, rec, slug, opts) {
     + "})();</script>";
   if (/<\/body>/i.test(page)) page = page.replace(/<\/body>/i, foot + "</body>");
   else page = page + foot;
+  /* a posted good's card directs to the online good
+     only (Dec 19, 2026, Aaron's word): its payment
+     roads rest here, at the end of the recomposition,
+     over the composed page and the standing keeping */
+  page = restPostedCards(page, k);
   /* the pages upgrade: the goods pictures land softly —
      lazy, with their true dimensions — on every dressed
      serve, bought dressing or none. */

@@ -613,6 +613,27 @@
       }
       ensureKeeping();
 
+      /* The voice playback layer (spark-voice-playback.js)
+       * lazy-loads the same way, and early like the keeping:
+       * requested when the seat is built, so by the time the
+       * keeper opens the talk it has attached and stands
+       * ready for the greeting — the packs10 greeting in the
+       * Spark's own frequency voice, with the speaking ring
+       * on its presence, where a pack stands for this Spark.
+       * If it cannot load, the seat is exactly as it was. */
+      let voicePlaybackRequested = false;
+      function ensureVoicePlayback() {
+        if (voicePlaybackRequested || typeof SparkVoicePlayback !== "undefined") return;
+        voicePlaybackRequested = true;
+        const tag = document.querySelector('script[src*="spark-agent-seat.js"]');
+        if (!tag) return;
+        const script = document.createElement("script");
+        script.src = tag.getAttribute("src").replace(/spark-agent-seat\.js/, "spark-voice-playback.js");
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      ensureVoicePlayback();
+
       /* The Messenger shape (spark-talk-marks.js, Dec 13,
        * 2026) lazy-loads the same way: hold a line down for
        * its actions, respond with a quote, like / heart /

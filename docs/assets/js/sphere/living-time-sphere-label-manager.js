@@ -1755,6 +1755,15 @@
       if (vec) {
         for (const entry of _tracked) {
           if (!entry.el || entry.el.style.display === "none") continue;
+          // Sphere cure (Dec 18, 2026 — Fault 3, label half):
+          // during a gesture (any frame that is not a settle
+          // frame) the track projects only the standing PLATES,
+          // plus the selected Moon's pill and its connector,
+          // whose join must never break mid-drag. Every other
+          // tracked label holds its last projection until the
+          // settle frame, which projects the whole track exactly
+          // as before — rest behaviour is unchanged.
+          if (!fullGuard && entry.kind !== "plate" && !entry.selected && entry.kind !== "connector") continue;
           vec.set(entry.world[0], entry.world[1], entry.world[2]).project(camera);
           if (vec.z < -1 || vec.z > 1) {
             entry.sx = null;
@@ -1783,6 +1792,14 @@
           entry.sy = sy;
           entry.dx = sx - entry.baseX;
           entry.dy = sy - entry.baseY;
+          // A re-seated pinned plate (Fault 2 cure) keeps its
+          // reseat offset for the whole ride: its element stands
+          // at the reseat, and the ride carries the offset along
+          // instead of gliding the survivor back under the card.
+          if (entry.reseatDx || entry.reseatDy) {
+            entry.dx += entry.reseatDx || 0;
+            entry.dy += entry.reseatDy || 0;
+          }
         }
         /*
          * Labeling law (Aaron, Nov 30, 2026) — the card law in
@@ -1848,6 +1865,13 @@
             for (const entry of _tracked) {
               if (entry.sx == null || entry.sy == null) continue;
               if (entry.kind !== "pill" && entry.kind !== "plate") continue;
+              // Sphere cure (Dec 18, 2026 — Fault 2): a pinned
+              // plate — the selected day, or today when it is a
+              // different day — is a guaranteed survivor: the
+              // card ground never hides it mid-ride. The layout
+              // pass re-seats it clear of the card instead (see
+              // the rail reseat below).
+              if (entry.kind === "plate" && (entry.selected || entry.pinned || entry.today)) continue;
               if (!entry.el || entry.el.style.display === "none") continue;
               let cx;
               let cy;
@@ -1899,7 +1923,30 @@
          * under this cadence that service can wait up to
          * two frames — Aaron's A16 feel is the judge.
          */
-        const guardRuns = fullGuard || (_motionGuardTick++ % 3 === 0);
+        // Sphere cure (Dec 18, 2026 — Fault 3, label half): in
+        // motion the guard now runs every SIXTH frame instead of
+        // every third; settle frames still run the full
+        // unbudgeted guard, so rest behaviour is unchanged.
+        // The quality governor's label-loop scale (Fault 3,
+        // governor half) stretches that interval further while a
+        // device is struggling — scale 0.5 serves the guard every
+        // twelfth motion frame, 0.25 every twenty-fourth; an
+        // absent governor or a scale of 1 leaves the sixth-frame
+        // cadence exactly as cured.
+        const _labelLoopScale = Number(
+          globalThis
+            .LivingTimeSphereQualityGovernor
+            ?.labelLoopScale
+            ?.()
+        );
+        const _guardInterval = (
+          Number.isFinite(_labelLoopScale)
+          && _labelLoopScale > 0
+          && _labelLoopScale < 1
+        )
+          ? Math.min(24, Math.round(6 / _labelLoopScale))
+          : 6;
+        const guardRuns = fullGuard || (_motionGuardTick++ % _guardInterval === 0);
         /*
          * Size tracking: positions ride the anchors every frame,
          * but a plate's pitch cap is measured at layout time —
@@ -1987,6 +2034,10 @@
               * (entry.shrink ?? 1)
               * (entry.selected ? growth : entry.swell ? swell : 1);
             entry.floorFade = liveDia < PLATE_RENDER_FLOOR_PX ? 0 : 1;
+            // Sphere cure (Dec 18, 2026 — Fault 2): today's
+            // plate is a guaranteed survivor — the render floor
+            // never fades it either.
+            if (entry.today) entry.floorFade = 1;
           } else {
             entry.floorFade = 1;
           }
@@ -2433,6 +2484,26 @@
           if (ccx !== cx) entry.dx = (entry.dx || 0) + (ccx - cx);
           if (ccy !== cy) entry.dy = (entry.dy || 0) + (ccy - cy);
         }
+        // Sphere cure (Dec 18, 2026 — Fault 2): the same
+        // stage-edge clamp for PINNED plates. A non-pinned plate
+        // whose anchor rides off the stage rests until the next
+        // pass, as before; a pinned plate (selected day, or
+        // today) slides along the rim instead of leaving, so the
+        // survivor never vanishes mid-ride either.
+        for (const entry of _tracked) {
+          if (entry.kind !== "plate" || !(entry.selected || entry.pinned || entry.today)) continue;
+          if (!entry.el || entry.el.style.display === "none" || entry.sx == null) continue;
+          const side = (entry.discPx || 24) * (entry.baseScale || 1);
+          const half = Math.max(6, side / 2);
+          const minSx = offsetX + half;
+          const maxSx = Math.max(minSx, offsetX + stageW - half);
+          const minSy = offsetY + half;
+          const maxSy = Math.max(minSy, offsetY + stageH - half);
+          const csx = Math.min(Math.max(entry.sx, minSx), maxSx);
+          const csy = Math.min(Math.max(entry.sy, minSy), maxSy);
+          if (csx !== entry.sx) entry.dx = (entry.dx || 0) + (csx - entry.sx);
+          if (csy !== entry.sy) entry.dy = (entry.dy || 0) + (csy - entry.sy);
+        }
         for (const entry of _tracked) {
           if (!entry.el || entry.el.style.display === "none" || entry.sx == null) continue;
           const dx = entry.dx || 0;
@@ -2504,6 +2575,12 @@
           entry.el.style.transform = `rotate(${Math.atan2(ddy, ddx)}rad)`;
         }
       }
+      // Sphere cure (Dec 18, 2026 — Fault 4): the Almanac Lore
+      // bands ride THIS loop's cadence. Their private
+      // unthrottled rAF loop is gone; the manager calls their
+      // positioning here, once per track frame, and their full
+      // sync at each layout pass (see update's return below).
+      try { globalThis.SphereAlmanacLore?.positionBands?.(); } catch { /* the lore layer stands or falls alone */ }
       _trackRaf = requestAnimationFrame(_trackFrame);
     }
 
@@ -3355,6 +3432,21 @@
         }
       }
 
+      /*
+       * Sphere cure (Dec 18, 2026 — Fault 2): the aperture is
+       * keyed to the SELECTED Moon whenever a selection stands.
+       * frontMoon is the camera-azimuth centre from calendar
+       * disclosure; when the keeper has selected a day on a
+       * different Moon, keying the window to the azimuth centre
+       * could zero the very Moon being read. With no selection
+       * standing, the aperture keeps the disclosure centre
+       * exactly as before.
+       */
+      const apertureMoon =
+        selectedPatternPosition?.moon
+          ? Number(selectedMoon || 0) || frontMoon
+          : frontMoon;
+
       const sharedMoonWindow =
         new Set(
           suppliedMoons.length
@@ -3405,14 +3497,18 @@
            * the clutter law is unchanged for every Moon but the one
            * being faced. (Evolution directive stage names: this is
            * what makes Moon View legible.)
+           *
+           * Sphere cure (Dec 18, 2026 — Fault 2): the exempt Moon
+           * is the APERTURE Moon — the selected Moon whenever a
+           * selection stands, else the disclosure centre above.
            */
           if (
             target?.kind === "pattern-day-number"
-            && frontMoon
+            && apertureMoon
             && Number(
               target.moon
               || 0
-            ) === frontMoon
+            ) === apertureMoon
           ) {
             return 1;
           }
@@ -3650,6 +3746,11 @@
           if (
             target.selected
             || target.pinned
+            // Sphere cure (Dec 18, 2026 — Fault 2): today is a
+            // guaranteed survivor too — the gate never thins it,
+            // so the aperture and skeleton below cannot zero the
+            // plate the keeper's day actually is.
+            || target.today
           ) {
             return true;
           }
@@ -4080,6 +4181,12 @@
           for (let i = dayRailCandidates.length - 1; i >= 0; i -= 1) {
             const candidate = dayRailCandidates[i];
             if (candidate.target.kind !== "pattern-day-number") continue;
+            // Sphere cure (Dec 18, 2026 — Fault 2): the pinned
+            // plates — selected, pinned, and today — stand
+            // outside the thinning discipline entirely. The
+            // discipline still thins every non-pinned plate
+            // exactly as before.
+            if (candidate.target.selected || candidate.target.pinned || candidate.target.today) continue;
             const allows = contextDisciplineAllows({
               moon: candidate.target.moon,
               moonDay: candidate.target.moonDay,
@@ -4721,6 +4828,7 @@
           candidate._plateShed =
             !target.selected
             && !target.pinned
+            && !target.today
             && candidate._plateDiscPx > 0
             && candidate._plateRenderedPx < PLATE_RENDER_FLOOR_PX;
           if (Number.isFinite(plateCap) && plateCap > 0) {
@@ -4821,10 +4929,59 @@
           || railRectProbe.y + railRectProbe.h > offsetY + stageRect.height + 1
         );
         if (railSuppressed) {
-          _hideEl(el);
-          _hideSemanticLeader(target.id);
-          activeSemanticIds.delete(target.id);
-          continue;
+          /*
+           * Sphere cure (Dec 18, 2026 — Fault 2): the guaranteed
+           * survivors. A PINNED plate — the selected day, a
+           * keeper-pinned day, or today when it is a different
+           * day — is never hidden by this rule: it RE-SEATS
+           * instead, the day rail's equivalent of the Moon-pill
+           * fit engine above. The seat search walks a spiral of
+           * plate-sized steps out from the plate's true anchor,
+           * each candidate clamped inside the stage, and takes
+           * the first seat clear of the card and the blocked
+           * ground; if no seat is fully clear, the clamped anchor
+           * seat stands — a survivor on covered ground reads
+           * better than no survivor at all. Non-pinned plates
+           * keep the hide exactly as before.
+           */
+          const pinnedPlate = !!(target.selected || target.pinned || target.today);
+          if (!pinnedPlate) {
+            _hideEl(el);
+            _hideSemanticLeader(target.id);
+            activeSemanticIds.delete(target.id);
+            continue;
+          }
+          const clampSeatX = (cx) => clamp(cx, offsetX + w / 2, Math.max(offsetX + w / 2, offsetX + stageRect.width - w / 2));
+          const clampSeatY = (cy) => clamp(cy, offsetY + h / 2, Math.max(offsetY + h / 2, offsetY + stageRect.height - h / 2));
+          const seatClear = (cx, cy) => {
+            const rect = { x: cx - w / 2, y: cy - h / 2, w, h };
+            if (cardRect && rectsOverlap(rect, cardRect)) return false;
+            return !blockedRects.some(blocked => rectsOverlap(rect, blocked));
+          };
+          let reseat = null;
+          const stepX = w + 6;
+          const stepY = h + 6;
+          const spiral = [[0, 0]];
+          for (let ring = 1; ring <= 3 && !reseat; ring += 1) {
+            for (let gx = -ring; gx <= ring; gx += 1) {
+              for (let gy = -ring; gy <= ring; gy += 1) {
+                if (Math.max(Math.abs(gx), Math.abs(gy)) !== ring) continue;
+                spiral.push([gx, gy]);
+              }
+            }
+          }
+          for (const [gx, gy] of spiral) {
+            const cx = clampSeatX(candidate.anchorX + gx * stepX);
+            const cy = clampSeatY(candidate.anchorY + gy * stepY);
+            if (seatClear(cx, cy)) { reseat = { x: cx, y: cy }; break; }
+          }
+          if (!reseat) {
+            reseat = {
+              x: clampSeatX(candidate.anchorX),
+              y: clampSeatY(candidate.anchorY)
+            };
+          }
+          candidate._railReseat = reseat;
         }
 
         if (fixedRail) {
@@ -4842,19 +4999,26 @@
             delete el.dataset.glideRole;
           }
 
+          // A re-seated pinned plate (Fault 2 cure, above)
+          // stands at its reseat; every other plate stands at
+          // its true anchor, B7.6 exactly as before.
           const railX =
-            interactionLite
-              ? Math.round(
-                  candidate.anchorX * 2
-                ) / 2
-              : candidate.anchorX;
+            candidate._railReseat
+              ? candidate._railReseat.x
+              : interactionLite
+                ? Math.round(
+                    candidate.anchorX * 2
+                  ) / 2
+                : candidate.anchorX;
 
           const railY =
-            interactionLite
-              ? Math.round(
-                  candidate.anchorY * 2
-                ) / 2
-              : candidate.anchorY;
+            candidate._railReseat
+              ? candidate._railReseat.y
+              : interactionLite
+                ? Math.round(
+                    candidate.anchorY * 2
+                  ) / 2
+                : candidate.anchorY;
 
           el.style.left =
             `${railX}px`;
@@ -5073,6 +5237,9 @@
             baseScale: apertureScale * approachFactor,
             selected: !!target.selected,
             pinned: !!target.pinned,
+            today: !!target.today,
+            reseatDx: candidate._railReseat ? candidate._railReseat.x - candidate.anchorX : 0,
+            reseatDy: candidate._railReseat ? candidate._railReseat.y - candidate.anchorY : 0,
             swell: !!(
               !target.selected
               && frontMoon
@@ -5655,6 +5822,11 @@
       }
 
       _ensureTrackLoop();
+      // Sphere cure (Dec 18, 2026 — Fault 4): each layout pass
+      // is the Almanac bands' rebuild beat — plate visibility
+      // has just been recomputed, so the bands rebuild and
+      // re-seat with it, on the manager's cadence.
+      try { globalThis.SphereAlmanacLore?.syncBands?.(); } catch { /* the lore layer stands or falls alone */ }
       return true;
     }
 

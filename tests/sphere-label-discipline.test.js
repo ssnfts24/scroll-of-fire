@@ -83,7 +83,12 @@ test("one card seat: the fold composes the strata rule and the selected-day rule
 test("one card seat: the inspector folds the chip, and closing restores it", () => {
   assert.match(adapterJs, /function showInspector\(dom\)/);
   const openers = adapterJs.match(/showInspector\(dom\);/g) || [];
-  assert.equal(openers.length, 3, "every inspector opener goes through the seat");
+  // Sphere cure (Dec 18, 2026 — Fault 8): the count rose 3 -> 5
+  // because the day world gained openers the cure seated there —
+  // the keeper's Spark (openSparkInspector) and the merged
+  // view's read-only record road — and every one of them still
+  // goes through the one seat, which is the law this pin keeps.
+  assert.equal(openers.length, 5, "every inspector opener goes through the seat");
   const closer = adapterJs.match(/function closeInspector\(\) \{[\s\S]*?\n  \}/);
   assert.ok(closer, "closeInspector stands");
   assert.match(closer[0], /state\.chipFoldedForInspector/);

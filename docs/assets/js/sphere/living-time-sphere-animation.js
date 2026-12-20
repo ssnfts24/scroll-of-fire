@@ -69,6 +69,12 @@
     if (_passageFlow && !_reducedMotion && !_lowPower) return true;
     if (_effects.size > 0) return true;
     if (globalThis.LivingTimeSphereCamera?.isAnimating?.()) return true;
+    // Sphere cure, Fault 3 (Dec 18, 2026): the camera's input
+    // smoothing settles onto the hand's target angles for a
+    // short lerp after a release that earned no glide — those
+    // frames are continuous work too, or the ease would stall
+    // mid-approach. No cadence changes: the caps below stand.
+    if (globalThis.LivingTimeSphereCamera?.isSettling?.()) return true;
     return !!(_idleDrift && !_reducedMotion && !_lowPower &&
       globalThis.LivingTimeSphereCamera?.isDragging?.() === false &&
       globalThis.LivingTimeSphereCamera?.isDrifting?.());
@@ -131,8 +137,10 @@
         if (result) _dirty = true;
       }
 
-      // Camera transitions
-      if (globalThis.LivingTimeSphereCamera?.isAnimating?.()) {
+      // Camera transitions — and the input-smoothing settle
+      // (Fault 3, Dec 18, 2026), which lives in the same tick.
+      if (globalThis.LivingTimeSphereCamera?.isAnimating?.() ||
+          globalThis.LivingTimeSphereCamera?.isSettling?.()) {
         globalThis.LivingTimeSphereCamera.tick(nowMs);
         _dirty = true;
       }

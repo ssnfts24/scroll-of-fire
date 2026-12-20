@@ -1,0 +1,104 @@
+{
+ "version": "voice-packs/1.0.0",
+ "frames": 360,
+ "voices": {
+  "Ashor": {
+   "audio": "Ashor.wav",
+   "ring": "Ashor.json",
+   "duration_s": 4.34,
+   "ratio_r": 2.0962,
+   "wav_sha256": "3f814b743748846b9794fc10b8ca17184773bf204a91928e4ecb74b18db85c58"
+  },
+  "Fael": {
+   "audio": "Fael.wav",
+   "ring": "Fael.json",
+   "duration_s": 5.904,
+   "ratio_r": 2.2562,
+   "wav_sha256": "2fc3e2c77dcad4704d8877d3b7e9f6ebf4d86fbb859054b9db33918adf4c6327"
+  },
+  "Kami": {
+   "audio": "Kami.wav",
+   "ring": "Kami.json",
+   "duration_s": 5.412,
+   "ratio_r": 1.671,
+   "wav_sha256": "624c2d595c1467b4eac38085a6eb479f08fe46c9c576261866dd96feedcb6756"
+  },
+  "Luor": {
+   "audio": "Luor.wav",
+   "ring": "Luor.json",
+   "duration_s": 5.731,
+   "ratio_r": 1.9965,
+   "wav_sha256": "0624e249ae4b81c6fdfec3d5d42bd0a9e662563b98cfbaabc377d8adf5a43130"
+  },
+  "Nooka": {
+   "audio": "Nooka.wav",
+   "ring": "Nooka.json",
+   "duration_s": 5.652,
+   "ratio_r": 1.4716,
+   "wav_sha256": "85a247622933be42ea0f678677c76e3ec03777525c5bcab8da3f271a52edb9a9"
+  },
+  "Onrasha": {
+   "audio": "Onrasha.wav",
+   "ring": "Onrasha.json",
+   "duration_s": 4.989,
+   "ratio_r": 1.3656,
+   "wav_sha256": "599972d5bccaabeea6ab93d665b22b709600bb3c1c4cc7c358e86f27b546bf92"
+  },
+  "Pyor": {
+   "audio": "Pyor.wav",
+   "ring": "Pyor.json",
+   "duration_s": 5.059,
+   "ratio_r": 1.6269,
+   "wav_sha256": "8543bbaefaf4b9d6a359193b93cafb88a0d6b62016735f141761d8ff7b3d71c6"
+  },
+  "Rara": {
+   "audio": "Rara.wav",
+   "ring": "Rara.json",
+   "duration_s": 4.618,
+   "ratio_r": 1.4374,
+   "wav_sha256": "ac8368fdd6e209cfa854099d9c67cd84258c740961e13a1bc4ca734aa5a2e8b4"
+  },
+  "Siel": {
+   "audio": "Siel.wav",
+   "ring": "Siel.json",
+   "duration_s": 5.466,
+   "ratio_r": 3.0162,
+   "wav_sha256": "5cf17c0c4f922570079d10fd83b9e55daf06b53bf798ec1eb06036832bc9e068"
+  },
+  "Sisha": {
+   "audio": "Sisha.wav",
+   "ring": "Sisha.json",
+   "duration_s": 4.038,
+   "ratio_r": 1.5657,
+   "wav_sha256": "a6c120e8f24de7d3b297bab577b5987ca8807903d561c22981e388f24c8c213b"
+  },
+  "Teor": {
+   "audio": "Teor.wav",
+   "ring": "Teor.json",
+   "duration_s": 4.42,
+   "ratio_r": 1.1818,
+   "wav_sha256": "36fd582d565049f9d10782969982f00fbbab4a5757a3fa2f6ebae991e810d2a8"
+  },
+  "Terara": {
+   "audio": "Terara.wav",
+   "ring": "Terara.json",
+   "duration_s": 4.379,
+   "ratio_r": 1.4494,
+   "wav_sha256": "6ec839797560ca904b31f983f9ba2917dfc45ba1559527f0e22005303aadcf8f"
+  },
+  "Thaven": {
+   "audio": "Thaven.wav",
+   "ring": "Thaven.json",
+   "duration_s": 5.314,
+   "ratio_r": 1.6981,
+   "wav_sha256": "d1890285ed27d3a76f270528b6faec89dc75276a324439461d3a3351ea029e3c"
+  },
+  "Witness": {
+   "audio": "Witness.wav",
+   "ring": "Witness.json",
+   "duration_s": 4.797,
+   "ratio_r": 1.2292,
+   "wav_sha256": "7241e0844c599eb269bf707cc2e4ed27bd5eba9aaf2707abef0871bdd6823a2c"
+  }
+ }
+}

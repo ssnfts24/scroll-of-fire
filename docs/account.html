@@ -397,9 +397,13 @@
       <div class="acct-set-block" id="acct-setpass-block">
         <label for="acct-new-password">A password for this account</label>
         <input type="password" id="acct-new-password" autocomplete="new-password">
-        <p class="fine">Came in by link? Set a password here, and
-          from now on your email and password sign you in. Already
-          have one? This replaces it.</p>
+        <label for="acct-new-password-confirm">Type it once more</label>
+        <input type="password" id="acct-new-password-confirm" autocomplete="new-password">
+        <p class="fine">The rule is one line: at least 8 characters,
+          and nothing more exotic than that. Came in by link? Set
+          a password here, and from now on your email and password
+          sign you in. Already have one? This replaces it — the
+          old one stops working the moment the new one is set.</p>
         <div class="row">
           <button type="button" id="acct-setpass">Set a password</button>
         </div>
@@ -919,7 +923,7 @@
           case "account-exists":
             return "this email already has an account — sign in instead, or use Forgot your password? to set a new one";
           case "sign-in-failed":
-            return "that email and password do not match — check them and try again, or tap Forgot your password? and set a new one";
+            return "that email and password do not match — check them and try again, or tap Forgot your password? and set a new one, or use the sign-in link at the bottom of this page";
           case "sign-in-wait":
             return "too many tries in a row — the door rests this " +
               "email for a little while. Forgot your password? still works, and so does the link at the bottom";
@@ -999,10 +1003,21 @@
       });
       document.getElementById("acct-setpass").addEventListener("click", function () {
         var note = document.getElementById("acct-setpass-note");
-        api.setPassword(
-          document.getElementById("acct-new-password").value
-        ).then(function (r) {
+        var first = document.getElementById("acct-new-password").value;
+        var second = document.getElementById("acct-new-password-confirm").value;
+        /* Asked once, confirmed once: the two typings must
+         * agree before the door is asked at all — one act,
+         * and a mismatch is named here, in plain words. */
+        if (first !== second) {
+          note.textContent =
+            "The two typings do not match — type the same " +
+            "password in both fields.";
+          return;
+        }
+        api.setPassword(first).then(function (r) {
           if (r.data && r.data.ok) {
+            document.getElementById("acct-new-password").value = "";
+            document.getElementById("acct-new-password-confirm").value = "";
             note.textContent =
               "Your password is set. From here on, your email and " +
               "this password sign you in.";
