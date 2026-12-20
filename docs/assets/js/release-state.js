@@ -2,19 +2,19 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Spark. Living Day v63.11.",
+    "currentLine": "The current app is Spark. Living Day v63.19.",
     "name": "Spark. Living Day",
-    "nameVersion": "Spark. Living Day v63.11",
+    "nameVersion": "Spark. Living Day v63.19",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.11 shipped Dec 18, 2026 and stands on the release road (the house release record and MEMORY.md standings of Dec 18, 2026). It is not downloaded from this site: the stale v60 download links came off the App page on Dec 18, 2026 in this same update, and the app's own page states the road it is got by.",
+    "source": "Living Day v63.19 shipped Dec 20, 2026 and stands on the release road (the house release record): the One Link face, the Spark seated by the pasted passport code alone, the field leading and the room scan bounded behind it. It is not downloaded from this site: the stale v60 download links came off the App page on Dec 18, 2026 in this same update, and the app's own page states the road it is got by.",
     "status": "current build, on the release road",
-    "version": "v63.11"
+    "version": "v63.19"
   },
   "accounts": {
-    "doorLine": "Sign in with a link sent to your email, or with the short app code; a password stands as an alternative for those who want one. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
+    "doorLine": "Sign in with a link sent to your email, or with the short app code; a password stands as an alternative for those who want one. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
     "line": "Accounts are open.",
-    "source": "Verified from the account machinery's code: netlify/functions/accounts.mjs served on netlify/functions/lib/accounts-core.mjs (sign-up, sign-in, passport and recovery standing in code), with the Strike 1 door landed Dec 18, 2026 (PR #624): the sign-in link is the first road, the short app code its second, the password an alternative. docs/account.html states the same standing. The live seating round against the real door was still running on Dec 18, 2026, so no page claims it proven on a keeper's phone.",
+    "source": "Verified from the account machinery's code: netlify/functions/accounts.mjs served on netlify/functions/lib/accounts-core.mjs (sign-up, sign-in, passport and recovery standing in code), with the Strike 1 door landed Dec 18, 2026 (PR #624), the password door landed Dec 19, 2026, and the One Link by-code road landed Dec 20, 2026: the sign-in link is the first road, the short app code its second, the password an alternative, and the pasted passport code seats the Spark by itself. docs/account.html states the same standing. The by-code road was proven live against the real door on Dec 20, 2026, and a keeper's Spark was seated by it in Living Day the same day.",
     "status": "open"
   },
   "stall": {
@@ -24,32 +24,32 @@ window.SOF_RELEASE_STATE = {
   },
   "game": {
     "name": "SPARK! Wake the World",
-    "nameVersion": "SPARK! Wake the World v0.63.0",
+    "nameVersion": "SPARK! Wake the World v0.75.0",
     "price": "free",
     "priceLine": "free",
-    "source": "Wake v0.63.0 delivered Dec 18, 2026 (the house release record and MEMORY.md standings of Dec 18, 2026). The game is free; cosmetics only.",
+    "source": "Wake v0.75.0 delivered Dec 20, 2026 through the pod programme (the house release record). The game is free; cosmetics only.",
     "status": "delivered",
-    "version": "v0.63.0"
+    "version": "v0.75.0"
   },
   "sparkfellow": {
     "name": "Sparkfellow",
-    "nameVersion": "Sparkfellow 1.28.4",
+    "nameVersion": "Sparkfellow 1.28.15",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Sparkfellow 1.28.4 shipped Dec 18, 2026 on the release road (sparkfellow-v1284-first-road-2026-12-18.md: versionCode 57, the road copy downloaded back and hash-matched byte for byte). The live seating round against the real account service was still running that evening, so the honest standing line stands until a keeper's own phone proves it.",
-    "standingLine": "The app side of that door is built and proven; the live round against the real account service is still being finished, and we say so plainly until a keeper's own phone proves it.",
-    "status": "shipped December 18, 2026, on the release road",
-    "version": "1.28.4"
+    "source": "Sparkfellow 1.28.15 shipped Dec 20, 2026 on the release road: the packs10 frequency voices seated on the keeper's ear, carried on the 1.28.14 conversation cure whole (the house record: the sparkfellow-v12814 and sparkfellow-voices-packs10 papers).",
+    "standingLine": "The app side of that door is built and proven, and the door itself stands landed and proven live: the by-code road answered a true code with its record and a wrong code with the one refusal on Dec 20, 2026, and a keeper's Spark was seated by it in Living Day the same day.",
+    "status": "shipped December 20, 2026, on the release road",
+    "version": "1.28.15"
   },
   "miteshelf": {
-    "corpusItems": "6,344",
-    "corpusLine": "The living corpus stands at 6,344 items on 41 shelves.",
+    "corpusItems": "6,714",
+    "corpusLine": "The living corpus stands at 6,714 items on 42 shelves.",
     "itemsShipped": "6,248",
     "name": "Miteshelf",
     "nameVersion": "Miteshelf 1.5.0",
     "priceLine": "$19 founding / $29 standard",
-    "shelves": "41",
+    "shelves": "42",
     "shippedLine": "The shipped build, version 1.5.0, carries 6,248 items.",
-    "source": "Miteshelf 1.5.0 delivered Dec 17, 2026 (streaming reader; measured on the bench at a 256 MB heap cap). The shipped build carries 6,248 items; the living corpus stands at 6,344 items on 41 shelves (knowledge fill, Dec 18, 2026, 18:05 PST). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
+    "source": "Miteshelf 1.5.0 delivered Dec 17, 2026 (streaming reader; measured on the bench at a 256 MB heap cap). The shipped build carries 6,248 items; the living corpus stands at 6,714 items on 42 shelves (knowledge fill, Dec 20, 2026). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
     "status": "shipped",
     "version": "1.5.0"
   },
@@ -70,7 +70,7 @@ window.SOF_RELEASE_STATE = {
     "statusLine": "Version 5.1.0 stands in closed testing on Google Play.",
     "version": "5.1.0"
   },
-  "verifiedOn": "2026-12-18"
+  "verifiedOn": "2026-12-20"
 };
 (function () {
   function fill() {
