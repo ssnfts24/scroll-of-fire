@@ -25,6 +25,15 @@
  *                                          one-time code for
  *                                          a session of its
  *                                          own)
+ *            spark-by-code {passport}      -> {record, passport}
+ *                                          (One Link, Dec 20,
+ *                                          2026: the passport
+ *                                          code alone is the
+ *                                          link — session-less,
+ *                                          no sign-in before
+ *                                          the paste; every
+ *                                          failure the one
+ *                                          refusal)
  *            app-code     {session}          -> {code}
  *                                          (the signed-in
  *                                          keeper asks the
@@ -84,6 +93,7 @@
 
 import {
   endAccount,
+  fetchSparkRecordByPassport,
   issueAppCode,
   pullLines,
   pushLines,
@@ -117,6 +127,18 @@ function getSparkEngineAdapter() {
     sparkEngineAdapter = {
       validate: (text) => validateSparkRecordText(engine, text),
       union: (standing, incoming) => unionSparkRecordTexts(engine, standing, incoming),
+      /* The One Link (Dec 20, 2026): the engine's own
+       * judgement of a bare passport code — the parse
+       * the by-code road judges a pasted code by, the
+       * same Core.parsePassportCode the purchase merge
+       * trusts in spark-record-core. */
+      parsePassport: (text) => {
+        try {
+          return engine.Core.parsePassportCode(text);
+        } catch {
+          return null;
+        }
+      },
     };
   } catch {
     sparkEngineAdapter = null;
@@ -138,6 +160,20 @@ async function getStore() {
     })();
   }
   return storePromise;
+}
+
+/* The brake's name for an attempt: the network place
+ * the request came from, as Netlify reports it (the
+ * forwarded-for chain's first hop when the direct
+ * header is absent). It is used only as a brake's
+ * key — never logged, never returned, never stored
+ * anywhere else. The password road named it first
+ * (Dec 19, 2026); the by-code road names it the
+ * same way, exactly. */
+function sourceOf(request) {
+  return request.headers.get("x-nf-client-connection-ip")
+    || (request.headers.get("x-forwarded-for") || "").split(",")[0].trim()
+    || null;
 }
 
 function json(status, body) {
@@ -271,6 +307,29 @@ export default async function handler(request) {
     });
   }
 
+  if (action === "spark-by-code") {
+    /* The One Link (Dec 20, 2026 — Aaron's ruling:
+     * "simply paste their full passport code and link
+     * their spark in that way"): the code IS the link.
+     * Session-less, standing beside verify-app-code
+     * before the session gate — no sign-in stands
+     * before the paste. The answer carries the record
+     * and its passport and nothing else: no session is
+     * minted (seating is not signing in), no account
+     * id, no email. Every failure is the core's one
+     * refusal; a cooling answer may carry the wait.
+     * The source is named exactly as the password road
+     * names it, and serves only as the brake's key. */
+    const result = await fetchSparkRecordByPassport(
+      store, { passport: body.passport }, getSparkEngineAdapter(), nowMs, sourceOf(request));
+    if (!result.ok) {
+      const out = { ok: false, reason: result.reason };
+      if (typeof result.retryAfterMs === "number") out.retryAfterMs = result.retryAfterMs;
+      return json(400, out);
+    }
+    return json(200, { ok: true, record: result.record, passport: result.passport });
+  }
+
   if (action === "register") {
     const result = await registerWithPassword(store, {
       email: body.email,
@@ -287,15 +346,7 @@ export default async function handler(request) {
   }
 
   if (action === "sign-in") {
-    /* The source brake's name for this attempt: the
-     * network place the request came from, as Netlify
-     * reports it (the forwarded-for chain's first hop
-     * when the direct header is absent). It is used
-     * only as the brake's key — never logged, never
-     * returned, never stored anywhere else. */
-    const source = request.headers.get("x-nf-client-connection-ip")
-      || (request.headers.get("x-forwarded-for") || "").split(",")[0].trim()
-      || null;
+    const source = sourceOf(request);
     const result = await signInWithPassword(store, {
       email: body.email,
       password: body.password,
