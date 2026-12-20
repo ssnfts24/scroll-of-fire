@@ -3,14 +3,14 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 585,
-    "publicHtmlPages": 263,
-    "catalogEntries": 115,
+    "resources": 591,
+    "publicHtmlPages": 268,
+    "catalogEntries": 116,
     "issueCounts": {
-      "no-global-navigation": 124,
-      "not-linked-directly-from-homepage": 69,
+      "no-global-navigation": 129,
+      "not-linked-directly-from-homepage": 73,
       "deployed-but-unlinked": 75,
-      "unreachable-from-homepage": 12,
+      "unreachable-from-homepage": 16,
       "compatibility-redirect-page": 7,
       "not-in-sitemap": 2,
       "reachable-only-through-atlas": 7,
@@ -533,6 +533,7 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "library/index.html",
         "lineup.html",
         "living-day.html",
         "living-horizon.html",
@@ -794,7 +795,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 237,
+        "inboundPages": 242,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -932,8 +933,25 @@
       "issues": []
     },
     {
+      "id": "docs-assets:assets/audio",
+      "title": "docs/assets/audio (29 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/assets/audio",
+      "publicUrl": "https://codexofreality.org/assets/audio",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (140 files)",
+      "title": "docs/assets/css (142 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -950,7 +968,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (19 files)",
+      "title": "docs/assets/data (74 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1035,7 +1053,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (384 files)",
+      "title": "docs/assets/js (387 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1086,7 +1104,7 @@
     },
     {
       "id": "docs-assets:assets/search",
-      "title": "docs/assets/search (6 files)",
+      "title": "docs/assets/search (7 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1603,7 +1621,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 243,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2643,6 +2661,7 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "library/index.html",
         "lineup.html",
         "living-time-sphere.html",
         "map.html",
@@ -2673,10 +2692,181 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 240,
+        "inboundPages": 245,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
+    },
+    {
+      "id": "docs:library/book.html",
+      "title": "A Book · The Library · Codex of Reality",
+      "description": "One book from the house library: its provenance, its section map, and its opening laid as true turning pages.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/book.html",
+      "publicUrl": "https://codexofreality.org/library/book.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "library/books.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/book.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/book.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:library/books.html",
+      "title": "The Books · The Library · Codex of Reality",
+      "description": "The books catalogue of the house library: thirteen thousand whole books by kind and subject, each opening with its first pages laid as true pages.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/books.html",
+      "publicUrl": "https://codexofreality.org/library/books.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "library/index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/books.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/books.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:library/read.html",
+      "title": "Reading · The Library · Codex of Reality",
+      "description": "A writing from the house library, laid into true pages that turn like a book.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/read.html",
+      "publicUrl": "https://codexofreality.org/library/read.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/read.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/read.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:library/shelf.html",
+      "title": "A Shelf · The Library · Codex of Reality",
+      "description": "One shelf of the house library: its writings, each opening as true turning pages.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/shelf.html",
+      "publicUrl": "https://codexofreality.org/library/shelf.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "library/index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/shelf.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/shelf.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
     },
     {
       "id": "docs:LIVING_CODEX_STATUS.md",
@@ -14096,7 +14286,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -15088,6 +15278,47 @@
       ]
     },
     {
+      "id": "library",
+      "title": "The Library · Codex of Reality",
+      "description": "The Miteshelf library standing on the website: the house shelves of knowledge and thirteen thousand whole books, every writing opening as true turning pages, dressed by its kind.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/index.html",
+      "publicUrl": "https://codexofreality.org/library/index.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/index.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 5,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation"
+      ]
+    },
+    {
       "id": "lineup",
       "title": "The Road · Codex of Reality",
       "description": "The Road: the whole house in walking order. Everything lives on your own phone, and the wire is for talking only. The door, the Spark that travels, the day, the library, the sealed room, the family of apps, the shop and the table, and the papers at the road's end.",
@@ -15311,7 +15542,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -15621,6 +15852,7 @@
         "downloads.html",
         "hearthmind-engine.html",
         "index.html",
+        "library/index.html",
         "lineup.html",
         "living-day.html",
         "living-time-sphere.html",
@@ -15686,7 +15918,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 240,
+        "inboundPages": 245,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -16485,7 +16717,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (88 files)",
+      "title": "netlify/ (89 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -16519,7 +16751,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (56 files)",
+      "title": "scripts/ (59 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -16587,7 +16819,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (464 files)",
+      "title": "tests/ (479 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -21168,7 +21400,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 243,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -21781,11 +22013,11 @@
         "witness.html",
         "your-circle.html"
       ],
-      "canonicalUrl": "https://codexofreality.org/",
+      "canonicalUrl": "https://codexofreality.org/start.html",
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "start.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
@@ -21794,7 +22026,6 @@
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation"
       ]
     },
@@ -23033,7 +23264,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

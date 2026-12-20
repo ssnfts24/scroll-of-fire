@@ -4,11 +4,12 @@
   "engine": "living-search-bm25-v1",
   "note": "Generated from the sealed catalog and Scroll data. The index Netlify and GitHub Pages serve is this committed artifact; regenerate with npm run search:index after site:catalog.",
   "sources": {
-    "docs/data/site-catalog.json": "bf0a0221ba94a6659e69e5993b6e6661e7db4b85b121818268ef6f58ba7b5722",
+    "docs/data/site-catalog.json": "ef778deb6d110db6108b19289a62ef14bbda7fb3ea6490d35b3cdc6031fdcd44",
     "docs/scroll/data/library.json": "86370223f9bffe5fc30afc4c13767cb283f2f0cd2499321d84d166279ef24588",
     "docs/scroll/data/reader-segments.json": "2624fe5640fd4abcf63499b32f28e36a532c8253f9a7cd2983833a1aa33297dc",
     "docs/scroll/search/lexicon/lexicon-index.json": "92e4169f9a75bfa5467ab5bb57d77cca990a11cd2ab8ba8248685561a571b879",
-    "docs/scroll/evidence/claim-register.json": "3a29b4cd46eff77001e8c6d95d72f572f380a020179c3bd3a91e5201f707ac8e"
+    "docs/scroll/evidence/claim-register.json": "3a29b4cd46eff77001e8c6d95d72f572f380a020179c3bd3a91e5201f707ac8e",
+    "docs/assets/data/library/library-manifest.json": "240f09a34eeea8761b2571e85a9ab2d6cc9ff0c20793863b909db98ac5b5fe8f"
   },
   "areas": [
     {
@@ -35,25 +36,31 @@
       "id": "claims",
       "title": "Claims",
       "shard": "claims.json"
+    },
+    {
+      "id": "library",
+      "title": "Library",
+      "shard": "library.json"
     }
   ],
   "counts": {
-    "pages": 236,
-    "pagePassages": 1654,
+    "pages": 241,
+    "pagePassages": 1660,
     "scrollSections": 817,
     "scrollSegments": 1609,
     "scrolls": 2426,
-    "atlas": 115,
+    "atlas": 116,
     "lexicon": 911,
     "claims": 21,
-    "total": 5127
+    "library": 21281,
+    "total": 26415
   },
   "shards": {
     "pages": {
       "file": "pages.json",
-      "count": 1654,
-      "bytes": 2061031,
-      "sha256": "ce693e0623c810bd61babe80033c6f7c896c4b3da9e0e97045840245dae0147c"
+      "count": 1660,
+      "bytes": 2065044,
+      "sha256": "b89c23dca277feea2aa3418a83a1df1b3fc8e4a8c006f6f1c7c15692a46673fe"
     },
     "scrolls": {
       "file": "scrolls.json",
@@ -63,9 +70,9 @@
     },
     "atlas": {
       "file": "atlas.json",
-      "count": 115,
-      "bytes": 37298,
-      "sha256": "39256d355bfe7ceb11a6456374b6c0e4de3bb9d664f5093ce53077bcf3736052"
+      "count": 116,
+      "bytes": 37733,
+      "sha256": "91c3c935eec7a47a3c895933c7610399ca469a4f85573b5f033c906f8d647e08"
     },
     "lexicon": {
       "file": "lexicon.json",
@@ -78,6 +85,12 @@
       "count": 21,
       "bytes": 12523,
       "sha256": "3346d7acf76726d0d71f8e951601d41ba7c1c1f7ef3c8c3ad1ff7822d7ac1156"
+    },
+    "library": {
+      "file": "library.json",
+      "count": 21281,
+      "bytes": 40818358,
+      "sha256": "2a5bebd89cd3812b8259dc5b39024025ec12ef4fcb378ad80279e73df505ad87"
     }
   },
   "pageExclusions": {
