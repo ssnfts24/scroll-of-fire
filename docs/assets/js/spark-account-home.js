@@ -562,6 +562,305 @@
         }
       }
 
+      /* The passport card (Dec 19, 2026 — Aaron's rulings
+       * of the morning: the cards made better, and the
+       * download offered once per account). The card is
+       * drawn on the canvas in the app card's own measured
+       * layout (the same proportions, zones, and fitting:
+       * every line measured and shrunk to its zone, the
+       * square in its own tile, the fence wrapped inside
+       * the margins, the card grown taller on a narrow face
+       * rather than spilling its foot). The figure is the
+       * companion core's own drawing (renderSVG), the
+       * square the vendored writer's own modules.
+       *
+       * The download strikes the ACCOUNT's mark, here as
+       * in the app: before the strike the button serves;
+       * once struck, the button reads the strike and its
+       * date and serves no more. The words say plainly
+       * what the once is and is not: a picture can be
+       * copied like any picture; the once is the ceremony
+       * and the record of the striking, and the card's
+       * safety stands in its own line. */
+      const CARD_STRUCK_WORDS = (date) =>
+        "This card has been struck. Its one download was taken on " + date +
+        ". The picture is yours wherever you kept it. If the card is lost, " +
+        "ask support: on your word alone, the offer can be struck open " +
+        "once more.";
+      const CARD_OPEN_LINE =
+        "The card's picture is offered once on this account. Saving it " +
+        "strikes the account's mark, here as in the app; after that, this " +
+        "button reads the strike instead. The picture itself is a " +
+        "picture, copyable like any picture. The once is the ceremony " +
+        "and the record of it, and the card's safety stands in its own " +
+        "line: it shows the passport, it holds no seed, and the code " +
+        "alone moves nothing without the account door.";
+
+      let cardQrLib = null;
+      function loadCardQrLib() {
+        if (typeof root.qrcode === "function") return Promise.resolve(true);
+        if (!cardQrLib) {
+          cardQrLib = new Promise((resolve) => {
+            try {
+              const s = doc.createElement("script");
+              s.src = "assets/vendor/qrcode/qrcode.js";
+              s.onload = () => resolve(typeof root.qrcode === "function");
+              s.onerror = () => resolve(false);
+              doc.head.appendChild(s);
+            } catch (e) { resolve(false); }
+          });
+        }
+        return cardQrLib;
+      }
+
+      function drawAccountCard(rec, parsed, spark) {
+        const canvas = el("acct-home-card-canvas");
+        if (!canvas || !parsed) return;
+        const Core = root.SparkCompanion;
+        const c = (parsed && parsed.companion) || {};
+        const view = sparkView(rec, parsed, spark && spark.record);
+        const name = view ? view.name : "Your Spark";
+        const kind = c.kindName
+          ? c.kindName + " · " + (c.temperament || "") : "";
+        const sp = parsed.seedParts || {};
+        const birth = sp.patternDay
+          ? "Born Moon " + (sp.moon || "—") + ", Pattern Day " + sp.patternDay
+          : "";
+        const code = rec.passportCode || "";
+        const S = 3; // units: 1 unit = 1dp at 3x
+        const W = 340;
+        const ctx = canvas.getContext("2d");
+        const fit = (text, asked, floor, bold, italic, mono, width) => {
+          let size = asked;
+          const setF = () => {
+            ctx.font = (italic ? "italic " : "") + (bold ? "bold " : "") +
+              (size * S) + "px " + (mono ? "monospace" : "sans-serif");
+          };
+          setF();
+          if (ctx.measureText(text).width / S > width) {
+            let lo = 7.5, hi = asked;
+            for (let i = 0; i < 14; i++) {
+              const mid = (lo + hi) / 2;
+              size = mid; setF();
+              if (ctx.measureText(text).width / S <= width) lo = mid; else hi = mid;
+            }
+            size = Math.floor(lo * 10) / 10; setF();
+          }
+          return size;
+        };
+        const wrap = (sentence, size, width) => {
+          ctx.font = size * S + "px sans-serif";
+          const out = [];
+          let cur = "";
+          for (const word of sentence.split(" ")) {
+            const trial = cur ? cur + " " + word : word;
+            if (cur && ctx.measureText(trial).width / S > width) {
+              out.push(cur); cur = word;
+            } else cur = trial;
+          }
+          if (cur) out.push(cur);
+          return out;
+        };
+        // The layout, in the app layout's own numbers.
+        let H = W * 0.66;
+        const pad = Math.max(14, W * 0.047);
+        const figR = H * 0.205, figCx = pad + H * 0.245, figCy = H * 0.245;
+        const tx = figCx + figR * 1.30 + 12;
+        const textW = W - pad - tx;
+        const dividerY = H * 0.52;
+        const tile = Math.min(H - dividerY - 22, W * 0.235);
+        const tileX = W - pad - tile, tileY = dividerY + 11;
+        const bandW = tileX - 12 - pad;
+        const fenceText = ["This card shows the passport.",
+          "It holds no seed, and nothing carried."];
+        let fence = [];
+        for (const s of fenceText) fence = fence.concat(wrap(s, 10, bandW));
+        const codeBase = dividerY + 44;
+        let lastFence = codeBase + fence.length * 14.5;
+        if (lastFence > H - 8) H = lastFence + 8;
+        canvas.width = W * S;
+        canvas.height = Math.round(H * S);
+        // body
+        const grad = ctx.createLinearGradient(0, 0, 0, H * S);
+        grad.addColorStop(0, "#2E2718");
+        grad.addColorStop(1, "#1B1712");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(1, 1, W * S - 2, H * S - 2, 22 * S);
+        ctx.fill();
+        ctx.strokeStyle = "#C9A86A";
+        ctx.lineWidth = 1.2 * S;
+        ctx.stroke();
+        const draw = (text, x, base, size, color, bold, italic, mono) => {
+          ctx.font = (italic ? "italic " : "") + (bold ? "bold " : "") +
+            (size * S) + "px " + (mono ? "monospace" : "sans-serif");
+          ctx.fillStyle = color;
+          ctx.fillText(text, x * S, base * S);
+        };
+        // the figure: the companion core's own drawing
+        const finish = (figImg) => {
+          if (figImg) {
+            const d = figR * 2 * 1.35;
+            ctx.drawImage(figImg, (figCx - d / 2) * S, (figCy - d / 2) * S,
+              d * S, d * S);
+          }
+          let ty = H * 0.155;
+          draw(name, tx, ty, fit(name, 22, 14, true, false, false, textW),
+            "#F2EAD8", true, false, false);
+          ty += 23;
+          if (kind) draw(kind, tx, ty,
+            fit(kind, 13.5, 10, false, false, false, textW),
+            "#F5C86B", false, false, false);
+          ty += 20;
+          if (birth) draw(birth, tx, ty,
+            fit(birth, 12.5, 9.5, false, false, false, textW),
+            "#B8AE97", false, false, false);
+          ctx.fillStyle = "rgba(201,168,106,0.35)";
+          ctx.fillRect(pad * S, dividerY * S, (W - 2 * pad) * S, 1);
+          draw("THE PASSPORT CODE", pad, dividerY + 20,
+            fit("THE PASSPORT CODE", 10, 8.5, false, false, false, bandW),
+            "#8A8171", false, false, false);
+          draw(code, pad, codeBase,
+            fit(code, 14.5, 11, false, false, true, bandW),
+            "#F0E8D4", false, false, true);
+          let fy = codeBase;
+          for (const f of fence) {
+            fy += 14.5;
+            draw(f, pad, fy, fit(f, 10, 8.5, false, false, false, bandW),
+              "#8A8171", false, false, false);
+          }
+          // the square, in its own tile
+          loadCardQrLib().then((ok) => {
+            if (!ok || typeof root.qrcode !== "function") return;
+            try {
+              const qr = root.qrcode(0, "M");
+              qr.addData(code);
+              qr.make();
+              ctx.fillStyle = "#F7F2E6";
+              ctx.beginPath();
+              ctx.roundRect(tileX * S, tileY * S, tile * S, tile * S, 8 * S);
+              ctx.fill();
+              const n = qr.getModuleCount();
+              const sq = tile - 10;
+              const cell = sq * S / n;
+              ctx.fillStyle = "#14110B";
+              for (let r = 0; r < n; r++) {
+                for (let col = 0; col < n; col++) {
+                  if (qr.isDark(r, col)) {
+                    ctx.fillRect((tileX + 5) * S + col * cell,
+                      (tileY + 5) * S + r * cell, cell + 0.5, cell + 0.5);
+                  }
+                }
+              }
+            } catch (e) { /* the code stands in print regardless */ }
+          });
+        };
+        if (Core && typeof Core.renderSVG === "function" && spark) {
+          try {
+            const svg = Core.renderSVG(spark.companion, { stage: 0 });
+            const img = new Image();
+            img.onload = () => finish(img);
+            img.onerror = () => finish(null);
+            img.src = "data:image/svg+xml;charset=utf-8," +
+              encodeURIComponent(svg);
+          } catch (e) { finish(null); }
+        } else finish(null);
+      }
+
+      function paintCard(rec, parsed, spark) {
+        const block = el("acct-home-card");
+        if (!block) return;
+        const acct = root.SparkAccount;
+        const sessionHeld = Boolean(acct && typeof acct.session === "function"
+          && acct.session());
+        if (!rec || !rec.passportCode || !sessionHeld) {
+          block.hidden = true;
+          return;
+        }
+        block.hidden = false;
+        drawAccountCard(rec, parsed, spark);
+        const line = el("acct-home-card-line");
+        const btn = el("acct-home-card-download");
+        if (line) line.textContent = "Reading the card's mark…";
+        if (btn) {
+          btn.disabled = true;
+          btn.onclick = () => {
+            if (typeof acct.cardStrike !== "function") return;
+            btn.disabled = true;
+            acct.cardStrike().then((r) => {
+              const data = (r && r.data) || {};
+              if (!data.ok) {
+                if (line) line.textContent =
+                  "Your account could not strike the card's mark just " +
+                  "now, so the picture was not saved. Nothing was struck; " +
+                  "try again when the account answers.";
+                btn.disabled = false;
+                return;
+              }
+              if (data.alreadyStruck) {
+                if (line) line.textContent = CARD_STRUCK_WORDS(data.struckAt);
+                btn.textContent = "The card is struck";
+                return;
+              }
+              const canvas = el("acct-home-card-canvas");
+              const done = () => {
+                if (line) line.textContent =
+                  "Saved, and the card is struck. Your account carries " +
+                  "the mark from today: this was the card's one download.";
+                btn.textContent = "The card is struck";
+              };
+              if (canvas && canvas.toBlob) {
+                canvas.toBlob((blob) => {
+                  if (!blob) { done(); return; }
+                  const a = doc.createElement("a");
+                  a.href = URL.createObjectURL(blob);
+                  a.download = "passport-card.png";
+                  doc.body.appendChild(a);
+                  a.click();
+                  a.remove();
+                  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+                  done();
+                }, "image/png");
+              } else done();
+            }).catch(() => {
+              if (line) line.textContent =
+                "Your account could not strike the card's mark just " +
+                "now, so the picture was not saved. Nothing was struck; " +
+                "try again when the account answers.";
+              btn.disabled = false;
+            });
+          };
+        }
+        if (acct && typeof acct.cardStrikeGet === "function") {
+          acct.cardStrikeGet().then((r) => {
+            const data = (r && r.data) || {};
+            if (!data.ok) {
+              if (line) line.textContent =
+                "The card's mark could not be read just now. The card " +
+                "stands; the download waits for the account's answer.";
+              return;
+            }
+            if (data.struck) {
+              if (line) line.textContent = CARD_STRUCK_WORDS(data.struckAt);
+              if (btn) {
+                btn.disabled = true;
+                btn.textContent = "The card is struck";
+              }
+            } else {
+              if (line) line.textContent = CARD_OPEN_LINE;
+              if (btn) {
+                btn.disabled = false;
+                btn.textContent = "Download the card (once)";
+              }
+            }
+          }).catch(() => {
+            if (line) line.textContent =
+              "The card's mark could not be read just now. The card " +
+              "stands; the download waits for the account's answer.";
+          });
+        }
+      }
+
       /* The dealer's sync standing, in paintMode's
        * shape. Fail-soft: a missing module reads as no
        * dealer at all. */
@@ -617,6 +916,8 @@
         if (codeEl) codeEl.textContent = "";
         const sumEl = el("acct-home-passport-summary");
         if (sumEl) sumEl.textContent = "";
+        const cardBlock = el("acct-home-card");
+        if (cardBlock) cardBlock.hidden = true;
       }
 
       function render() {
@@ -644,6 +945,7 @@
         paintWallet(rec);
         loadCatalogue().then(() => paintCarries(rec));
         paintPassport(rec);
+        paintCard(rec, parsed, spark);
       }
 
       function start() {

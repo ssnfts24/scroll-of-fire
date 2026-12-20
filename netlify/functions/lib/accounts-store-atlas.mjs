@@ -101,6 +101,7 @@ export async function createAtlasStore() {
   const resetGuards = db.collection("reset_guards");
   const sparkRecords = db.collection("spark_records");
   const restingSparkRecords = db.collection("spark_records_resting");
+  const cardStrikes = db.collection("card_strikes");
   const linkCodes = db.collection("discord_link_codes");
   const linkGrants = db.collection("discord_link_grants");
   /* SPEC S0 (Dec 8, 2026): the deep mind's standing and
@@ -297,6 +298,25 @@ export async function createAtlasStore() {
           text: record.text, updatedAt: record.updatedAt,
         } },
         { upsert: true });
+    },
+    /* ---- the card strike (Dec 19, 2026): the account's
+     * mark for its passport card — struck once, with its
+     * date, beside the Spark's seat and never inside the
+     * record. One mark per account. */
+    async getCardStrike(accountId) {
+      const doc = await cardStrikes.findOne({ _id: accountId });
+      return doc
+        ? { accountId: doc._id, struckAt: doc.struckAt, struckAtMs: doc.struckAtMs }
+        : null;
+    },
+    async putCardStrike(record) {
+      await cardStrikes.updateOne(
+        { _id: record.accountId },
+        { $set: { struckAt: record.struckAt, struckAtMs: record.struckAtMs } },
+        { upsert: true });
+    },
+    async deleteCardStrike(accountId) {
+      await cardStrikes.deleteOne({ _id: accountId });
     },
     /* ---- the Discord link (Dec 15, 2026): one-time
      * link codes, stored by hash only, and the grants
@@ -509,6 +529,7 @@ export async function createAtlasStore() {
       await agentTrail.deleteMany({ accountId });
       await sparkRecords.deleteOne({ _id: accountId });
       await restingSparkRecords.deleteMany({ accountId });
+      await cardStrikes.deleteOne({ _id: accountId });
       await linkCodes.deleteMany({ accountId });
       await linkGrants.deleteMany({ accountId });
       await deepStanding.deleteOne({ _id: accountId });

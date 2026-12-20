@@ -257,6 +257,20 @@
           <div class="acct-home-passport-plate"><span id="acct-home-passport-code"></span></div>
           <p class="fine" id="acct-home-passport-summary"></p>
           <p><a class="btn" href="./companions.html#spark-passport">The passport door — move or copy your Spark</a></p>
+          <!-- The passport card (Dec 19, 2026): the card's
+               picture, offered once per account. The block
+               stands hidden until the account home paints it
+               with a Spark standing and a session held; the
+               account's struck mark governs the button, here
+               as in the app. -->
+          <div id="acct-home-card" hidden>
+            <h4 class="acct-home-sub">The passport card</h4>
+            <canvas id="acct-home-card-canvas" width="1020" height="673"
+                    style="max-width:100%;height:auto" role="img"
+                    aria-label="Your Spark's passport card"></canvas>
+            <p class="fine" id="acct-home-card-line"></p>
+            <p><button type="button" class="btn" id="acct-home-card-download">Download the card</button></p>
+          </div>
         </section>
 
         <!-- The deep mind (Boost Round 2 Phase 4, D1/D2):
