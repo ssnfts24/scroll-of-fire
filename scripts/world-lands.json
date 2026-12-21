@@ -263,7 +263,8 @@
         "genesis-restored",
         "exodus-restored",
         "journey-scroll",
-        "genesis-5-timeline"
+        "genesis-5-timeline",
+        "library"
       ],
       "id": "lore-halls",
       "name": "The Lore Halls",
@@ -311,7 +312,8 @@
         "evidence-register",
         "planned-timeline",
         "witness-method",
-        "hearthmind-scoreboard"
+        "hearthmind-scoreboard",
+        "school"
       ],
       "id": "proving-grounds",
       "name": "The Proving Grounds",

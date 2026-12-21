@@ -68,7 +68,8 @@ test("no blocking adult checkbox: a plain line carries the saying", () => {
 
 test("the link road is quiet: one line, its working folded behind it", () => {
   assert.ok(signedOut.includes('id="acct-link-line"'), "the one line stands");
-  assert.ok(signedOut.includes("Or get a sign-in link by email instead"));
+  assert.ok(signedOut.includes("Get a sign-in link by email, the first road in"),
+    "the link is named the first road, not the alternative (the settled door, Dec 18, 2026)");
   assert.ok(signedOut.includes('id="acct-link-road" hidden'),
     "the road's working waits folded behind the line");
   assert.ok(signedOut.includes('id="acct-request"'),

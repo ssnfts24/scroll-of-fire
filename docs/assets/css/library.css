@@ -1,0 +1,88 @@
+/* The reading room — Miteshelf on the website.
+   One stylesheet: the shelves, the catalogue, and the reading
+   faces, with a dress per kind driven by the corpus's own label.
+   The site's language: the dark ground, gold, Georgia serif. */
+
+.lib-shelves { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .6rem; }
+.lib-shelf { border: 1px solid #3a3f2a; border-radius: 12px; background: #0d0f14; padding: .8rem 1rem; }
+.lib-shelf a { font-size: 1.1rem; }
+.lib-shelf .lib-count { color: #9a917c; font-size: .9rem; }
+.lib-kinds { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 0; }
+.lib-chip { border: 1px solid #3a3f2a; border-radius: 999px; padding: .1rem .6rem; font-size: .78rem; color: #c9b98a; }
+.lib-kinds a.lib-chip { text-decoration: none; }
+.lib-kinds a.lib-chip:hover { border-color: #c9a24b; color: #c9a24b; }
+
+.lib-cards { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .6rem; }
+.lib-card { border: 1px solid #3a3f2a; border-left: 4px solid #c9a24b; border-radius: 8px; background: #0d0f14; padding: .7rem 1rem; }
+.lib-card a { font-size: 1.05rem; }
+.lib-card .lib-meta { color: #9a917c; font-size: .88rem; margin-top: .2rem; }
+
+.lib-search { display: flex; gap: .5rem; margin: 1rem 0; }
+.lib-search input { flex: 1; background: #0d0f14; border: 1px solid #3a3f2a; border-radius: 8px; color: #e8e2d0; padding: .55rem .8rem; font: inherit; }
+.lib-search button { background: #c9a24b; color: #05070d; border: 0; border-radius: 8px; padding: .55rem 1rem; font: inherit; cursor: pointer; }
+
+/* ---- the book: true pages, never a scroll ---- */
+.lib-book { margin: 1.2rem auto; max-width: 46rem; }
+.lib-page {
+  background: #0d0f14; border: 1px solid #3a3f2a; border-radius: 10px;
+  padding: 2rem 2.2rem 1.4rem; min-height: 24rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.45);
+}
+.lib-page p { margin: 0 0 1em; }
+.lib-page .lib-heading { color: #c9a24b; font-size: 1.15rem; margin: 0 0 1em; }
+.lib-pagenum { text-align: center; color: #9a917c; font-size: .9rem; margin-top: 1.2rem; }
+.lib-turn { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin: .8rem 0; }
+.lib-turn button {
+  background: none; border: 1px solid #3a3f2a; border-radius: 8px; color: #c9a24b;
+  padding: .5rem 1rem; font: inherit; cursor: pointer; min-width: 7rem;
+}
+.lib-turn button:disabled { opacity: .35; cursor: default; }
+.lib-turn .lib-place { color: #9a917c; font-size: .92rem; }
+.lib-contents { border: 1px solid #3a3f2a; border-radius: 12px; background: #0d0f14; padding: 1rem 1.2rem; margin: 1rem 0; }
+.lib-contents h2 { margin-top: 0; font-size: 1.1rem; }
+.lib-contents ol { margin: 0; padding-left: 1.4rem; }
+.lib-contents li { line-height: 1.7; }
+.lib-jump { display: flex; gap: .5rem; align-items: center; margin: .6rem 0; flex-wrap: wrap; }
+.lib-jump input { width: 6rem; background: #0d0f14; border: 1px solid #3a3f2a; border-radius: 8px; color: #e8e2d0; padding: .4rem .6rem; font: inherit; }
+.lib-jump button { background: none; border: 1px solid #3a3f2a; border-radius: 8px; color: #c9a24b; padding: .4rem .9rem; font: inherit; cursor: pointer; }
+.lib-source { color: #9a917c; font-size: .92rem; border-top: 1px solid #3a3f2a; margin-top: 1.4rem; padding-top: .8rem; }
+.lib-headpiece { text-align: center; margin-bottom: 1rem; }
+.lib-headpiece .lib-kind { letter-spacing: .18em; font-size: .8rem; color: #c9a24b; text-transform: uppercase; }
+
+/* Page turn: a leaf easing over. Reduced motion makes it instant. */
+.lib-page.turn-next { animation: libTurnNext .38s ease; }
+.lib-page.turn-prev { animation: libTurnPrev .38s ease; }
+@keyframes libTurnNext { from { transform: perspective(1200px) rotateY(7deg); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes libTurnPrev { from { transform: perspective(1200px) rotateY(-7deg); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .lib-page.turn-next, .lib-page.turn-prev { animation: none; }
+}
+
+/* ---- the kind-dresses ---- */
+/* SACRED TEXT — gravity and air. */
+.kind-sacred-text .lib-page { padding: 2.6rem 3rem 1.8rem; font-size: 1.14rem; line-height: 1.95; }
+.kind-sacred-text .lib-page p { margin-bottom: 1.3em; }
+/* FICTION — a novel's page. */
+.kind-fiction .lib-page { max-width: 38rem; margin: 0 auto; font-size: 1.08rem; line-height: 1.85; }
+.kind-fiction .lib-page p { text-indent: 1.6em; margin-bottom: .4em; }
+.kind-fiction .lib-page p.lib-first { text-indent: 0; }
+.kind-fiction .lib-page p.lib-first::first-letter { font-size: 2.6em; color: #c9a24b; line-height: 1; padding-right: .06em; }
+/* LORE-TRADITION — the storyteller's page: fiction's dress. */
+.kind-lore-tradition .lib-page { max-width: 38rem; margin: 0 auto; font-size: 1.08rem; line-height: 1.85; }
+.kind-lore-tradition .lib-page p { text-indent: 1.6em; margin-bottom: .4em; }
+.kind-lore-tradition .lib-page p.lib-first { text-indent: 0; }
+/* RECIPE — a cookbook's page: scannable. */
+.kind-recipe .lib-page { line-height: 1.65; }
+.kind-recipe .lib-page p { margin-bottom: .8em; }
+/* TEACHING — a lesson's page: room to breathe. */
+.kind-teaching .lib-page { line-height: 1.8; }
+.kind-teaching .lib-page p { margin-bottom: 1.1em; }
+/* FACT — a reference page: plain and strong. */
+.kind-fact .lib-page { line-height: 1.6; }
+.kind-fact .lib-page p { margin-bottom: .8em; }
+
+@media (max-width: 640px) {
+  .lib-page { padding: 1.4rem 1.1rem 1.1rem; min-height: 20rem; }
+  .kind-sacred-text .lib-page { padding: 1.6rem 1.2rem 1.2rem; }
+  .lib-turn button { min-width: 5.5rem; padding: .5rem .6rem; }
+}

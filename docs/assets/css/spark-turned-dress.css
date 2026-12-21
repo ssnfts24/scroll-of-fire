@@ -1,0 +1,188 @@
+/* The Spark-Turned Dress — the site side (design:
+ * your_files/spark-turned-dress-design-2026-12-19.md;
+ * derivation: assets/js/spark-turned-dress.js).
+ *
+ * Everything here stands behind one gate: html[data-spark-dress="on"],
+ * which the dress module stamps only when a keeper's Spark
+ * stands on this device. No Spark seated — no attribute, no
+ * variables, and every rule below is silent: the plain family
+ * dress at full strength, exactly as it stood.
+ *
+ * THE FENCE, in the sheet's own terms: the Spark channel
+ * moves hue, motif, and motion phase only. Every colour here
+ * comes from the dress module's leaned variables — the
+ * surfaces' own standing colours with their hue rotated at
+ * identical saturation and lightness — and no rule touches a
+ * text colour, a text ground, a control, or the Spark's own
+ * seed colours. The motif lives on rims, dividers, and header
+ * washes only, drawn as a quiet strip; it never sits over
+ * text. Motion: the module's durations and phases apply to
+ * the Spark layer's standing animations only — nothing new
+ * moves, and under reduced motion everything rests exactly
+ * as the standing sheets already provide. */
+
+/* ---------- the motion temperament ----------
+ * The presence's standing breath and bob, and its motes'
+ * twinkle, take the Spark's pace and phase. The flame licks
+ * keep their own drawn period (the wrap's, set where the
+ * flame is drawn) — the temperament governs the layer's
+ * standing motion, not a wrap's own breath. */
+html[data-spark-dress="on"] .spark-presence-button {
+  animation-duration: var(--std-bob-dur, 5s);
+  animation-delay: var(--std-bob-delay, 0s);
+}
+html[data-spark-dress="on"] .spark-presence-art:not(.is-walking) svg {
+  animation-duration: var(--std-breathe-dur, 4.6s);
+  animation-delay: var(--std-breathe-delay, 0s);
+}
+html[data-spark-dress="on"] .spark-mote {
+  animation-duration: var(--std-twinkle-dur, 3.4s);
+}
+
+/* ---------- the presence: rim, signature, marks ----------
+ * The bubble's rim leans; the panel's head carries the motif
+ * strip as its divider; the First Card's mark stands in the
+ * panel's line when the record says the card is held. */
+html[data-spark-dress="on"] .spark-presence-bubble {
+  border-color: var(--std-rim, rgba(217, 164, 65, 0.35));
+}
+html[data-spark-dress="on"] .spark-panel {
+  position: relative;
+  padding-top: 14px;
+}
+html[data-spark-dress="on"] .spark-panel::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 10px;
+  right: 10px;
+  height: 9px;
+  background-image: var(--std-motif);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center;
+  opacity: 0.55;
+  pointer-events: none;
+}
+html[data-spark-dress="on"][data-std-first-card="1"] .spark-panel-line strong::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  background: var(--std-rim-strong, #d9a441);
+  transform: rotate(45deg);
+  vertical-align: 1px;
+}
+
+/* ---------- the account rooms and the passport plate ----
+ * The rooms' rims lean to the Spark's gold; each room's
+ * header carries the motif as its divider. Honours step the
+ * rim's enrichment: a second hairline (tier 1), the motif
+ * inlaid on the header wash (tier 2), a doubled rim
+ * (tier 3). The First Card's mark stands in the room headers
+ * when held; a worn good lends its mark to the room's foot,
+ * at most three, in the record's order. */
+html[data-spark-dress="on"] .acct-home-room {
+  position: relative;
+  border-color: var(--std-rim-acct, rgba(243, 201, 122, 0.28));
+}
+html[data-spark-dress="on"] .acct-home-room > h3 {
+  padding-bottom: 12px;
+  background-image: var(--std-motif);
+  background-repeat: repeat-x;
+  background-size: auto 9px;
+  background-position: left bottom;
+}
+html[data-spark-dress="on"] .acct-home-passport-plate {
+  border-color: var(--std-rim-acct-strong, rgba(243, 201, 122, 0.55));
+  background-color: var(--std-wash, rgba(243, 201, 122, 0.05));
+}
+html[data-spark-dress="on"][data-std-honours="1"] .acct-home-room,
+html[data-spark-dress="on"][data-std-honours="1"] .acct-home-passport-plate {
+  box-shadow: 0 0 0 3px rgba(5, 7, 14, 0.9), 0 0 0 4px var(--std-rim-acct, rgba(243, 201, 122, 0.28));
+}
+html[data-spark-dress="on"][data-std-honours="2"] .acct-home-room > h3 {
+  background-color: var(--std-wash-strong, rgba(243, 201, 122, 0.1));
+  background-size: auto 12px;
+  padding-top: 4px;
+}
+html[data-spark-dress="on"][data-std-honours="3"] .acct-home-room,
+html[data-spark-dress="on"][data-std-honours="3"] .acct-home-passport-plate {
+  box-shadow: 0 0 0 2px rgba(5, 7, 14, 0.9), 0 0 0 3px var(--std-rim-acct, rgba(243, 201, 122, 0.28)),
+    0 0 0 5px rgba(5, 7, 14, 0.9), 0 0 0 6px var(--std-rim-acct, rgba(243, 201, 122, 0.28));
+}
+html[data-spark-dress="on"][data-std-first-card="1"] .acct-home-room > h3::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: var(--std-rim-acct-strong, #f3c97a);
+  transform: rotate(45deg);
+  vertical-align: 1px;
+}
+html[data-spark-dress="on"] .acct-home-room::after {
+  position: absolute;
+  right: 14px;
+  bottom: 8px;
+  color: var(--std-rim-acct-strong, #f3c97a);
+  font-size: 9px;
+  letter-spacing: 5px;
+  pointer-events: none;
+}
+html[data-spark-dress="on"][data-std-worn="1"] .acct-home-room::after { content: "◆"; }
+html[data-spark-dress="on"][data-std-worn="2"] .acct-home-room::after { content: "◆◆"; }
+html[data-spark-dress="on"][data-std-worn="3"] .acct-home-room::after { content: "◆◆◆"; }
+
+/* ---------- the shop's Spark seat ----------
+ * The keeper's seat at the shop takes the leaned rim and
+ * the motif strip along its head; the shop's own display
+ * Spark (a different seat, and not the keeper's) is not
+ * dressed by this sheet. */
+html[data-spark-dress="on"] .shop-spark-seat {
+  position: relative;
+  border-color: var(--std-rim-acct, rgba(243, 201, 122, 0.28));
+  padding-top: 22px;
+}
+html[data-spark-dress="on"] .shop-spark-seat::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 14px;
+  right: 14px;
+  height: 9px;
+  background-image: var(--std-motif);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- the Spark's home: the passport doors --------
+ * On companions.html the passport doors and the passport
+ * plate take the leaned rim and the motif divider, the same
+ * turning the account face wears — one Spark, one character,
+ * every surface it stands on. */
+html[data-spark-dress="on"] .spark-passport-door {
+  position: relative;
+  border-color: var(--std-rim-acct, rgba(243, 201, 122, 0.28));
+}
+html[data-spark-dress="on"] #spark-passport {
+  position: relative;
+}
+html[data-spark-dress="on"] #spark-passport::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-image: var(--std-motif);
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center;
+  opacity: 0.5;
+  pointer-events: none;
+}

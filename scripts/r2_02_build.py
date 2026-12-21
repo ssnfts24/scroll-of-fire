@@ -647,6 +647,37 @@ def main():
             emit_text(rel, txt)
     r2_02_pages.render_all(OUT, emit_text, books_meta, chapters, manifest, remnant, curated, lemma_index)
 
+    # The Road's strips (piece 7) are stamped onto subject pages by
+    # scripts/build-road-strips.mjs — including this build's own index
+    # page, which is one of the Road's stops. The two generators compose
+    # the same way the strip generator composes with itself: a strip
+    # block standing in the committed page is carried into the fresh
+    # build at the strip generator's own anchors, so a rebuild never
+    # strips the Road off a page and the check judges the build's own
+    # words, not the stamp another generator owns.
+    for rel in list(OUT):
+        if not rel.endswith(".html"):
+            continue
+        p = os.path.join(ROOT, rel)
+        if not os.path.exists(p):
+            continue
+        standing = read(p).decode("utf8")
+        text = OUT[rel].decode("utf8")
+        for kind in ("head", "foot"):
+            open_mark = f"<!-- road-strip:{kind} (generated from docs/data/road-stops.json by scripts/build-road-strips.mjs; do not edit by hand) -->"
+            close_mark = f"<!-- /road-strip:{kind} -->"
+            m = re.search(re.escape(open_mark) + r"[\s\S]*?" + re.escape(close_mark), standing)
+            if not m:
+                continue
+            block = m.group(0)
+            if kind == "head":
+                text, n = re.subn(r"(<main[^>]*>)", lambda mm: mm.group(1) + "\n  " + block, text, count=1)
+            else:
+                text, n = re.subn(r"</main>", lambda mm: "  " + block + "\n</main>", text, count=1)
+            if not n:
+                continue
+        OUT[rel] = text.encode("utf8")
+
     if check:
         bad = []
         for rel, data in sorted(OUT.items()):

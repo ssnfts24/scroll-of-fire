@@ -29,6 +29,7 @@ export function createDoubleStore() {
   const resetGuards = new Map(); // email -> {count, windowStart}
   const lines = new Map(); // accountId -> Map(lineId -> line)
   const sparkRecords = new Map(); // accountId -> {accountId, passport, text, updatedAt}
+  const cardStrikes = new Map(); // accountId -> {accountId, struckAt, struckAtMs}
   const paybackHomes = new Map(); // accountId -> {accountId, seed, text, updatedAt}
   const restingSparkRecords = new Map(); // accountId\npassport -> {accountId, passport, text, updatedAt}
   const agentGrants = new Map(); // tokenId -> grant
@@ -170,6 +171,20 @@ export function createDoubleStore() {
     async putRestingSparkRecord(record) {
       restingSparkRecords.set(record.accountId + "\n" + record.passport, { ...record });
     },
+    /* ---- the card strike (Dec 19, 2026): the account's
+     * mark for its passport card — struck once, with its
+     * date, beside the Spark's seat and never inside the
+     * record. One mark per account. */
+    async getCardStrike(accountId) {
+      const held = cardStrikes.get(accountId);
+      return held ? { ...held } : null;
+    },
+    async putCardStrike(record) {
+      cardStrikes.set(record.accountId, { ...record });
+    },
+    async deleteCardStrike(accountId) {
+      cardStrikes.delete(accountId);
+    },
     /* ---- the Discord link (Dec 15, 2026): one-time
      * link codes, stored by hash only, and the grants
      * they spend into — one grant per Discord seat, one
@@ -308,6 +323,7 @@ export function createDoubleStore() {
       const lineCount = lines.get(accountId)?.size || 0;
       lines.delete(accountId);
       sparkRecords.delete(accountId);
+      cardStrikes.delete(accountId);
       paybackHomes.delete(accountId);
       for (const key of restingSparkRecords.keys()) {
         if (key.startsWith(accountId + "\n")) restingSparkRecords.delete(key);

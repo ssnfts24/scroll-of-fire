@@ -269,6 +269,11 @@
           "id": "genesis-5-timeline",
           "title": "Walking the Long Line — Genesis 5",
           "path": "genesis-5-timeline.html"
+        },
+        {
+          "id": "library",
+          "title": "The Library: Miteshelf on the Website",
+          "path": "library/index.html"
         }
       ]
     },
@@ -397,6 +402,11 @@
           "id": "hearthmind-scoreboard",
           "title": "The Hearthmind Scoreboard",
           "path": "hearthmind-scoreboard.html"
+        },
+        {
+          "id": "school",
+          "title": "The Hearthside School",
+          "path": "school.html"
         }
       ]
     },

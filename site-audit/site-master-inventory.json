@@ -3,17 +3,17 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 582,
-    "publicHtmlPages": 262,
-    "catalogEntries": 114,
+    "resources": 591,
+    "publicHtmlPages": 268,
+    "catalogEntries": 116,
     "issueCounts": {
-      "no-global-navigation": 123,
-      "not-linked-directly-from-homepage": 69,
-      "reachable-only-through-atlas": 35,
+      "no-global-navigation": 129,
+      "not-linked-directly-from-homepage": 74,
       "deployed-but-unlinked": 75,
-      "unreachable-from-homepage": 12,
+      "unreachable-from-homepage": 16,
       "compatibility-redirect-page": 7,
       "not-in-sitemap": 2,
+      "reachable-only-through-atlas": 7,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -260,6 +260,7 @@
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
+        "mesh.html",
         "moons.html",
         "papers.html",
         "payback.html",
@@ -274,14 +275,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -533,6 +533,7 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "library/index.html",
         "lineup.html",
         "living-day.html",
         "living-horizon.html",
@@ -554,6 +555,7 @@
         "practices.html",
         "provenance.html",
         "read-your-own-day.html",
+        "school.html",
         "scripture/index.html",
         "scripture/word-studies/index.html",
         "scroll/atlas.html",
@@ -748,13 +750,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -794,7 +795,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 236,
+        "inboundPages": 242,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -872,8 +873,11 @@
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "scripture/index.html",
         "shop.html",
         "sparkfellow.html",
+        "spatt/about.html",
+        "trade-line.html",
         "wake-the-world.html",
         "witness.html"
       ],
@@ -884,14 +888,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -930,8 +933,25 @@
       "issues": []
     },
     {
+      "id": "docs-assets:assets/audio",
+      "title": "docs/assets/audio (29 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/assets/audio",
+      "publicUrl": "https://codexofreality.org/assets/audio",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (139 files)",
+      "title": "docs/assets/css (142 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -948,13 +968,30 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (18 files)",
+      "title": "docs/assets/data (74 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
       "relatedProjects": [],
       "sourcePath": "docs/assets/data",
       "publicUrl": "https://codexofreality.org/assets/data",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
+      "id": "docs-assets:assets/data-packed",
+      "title": "docs/assets/data-packed (6 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/assets/data-packed",
+      "publicUrl": "https://codexofreality.org/assets/data-packed",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [],
@@ -1016,7 +1053,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (381 files)",
+      "title": "docs/assets/js (387 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1049,8 +1086,25 @@
       "issues": []
     },
     {
+      "id": "docs-assets:assets/mind",
+      "title": "docs/assets/mind (44 files)",
+      "description": "Static assets, data and generated artifacts served from docs/.",
+      "category": "Static assets",
+      "area": null,
+      "relatedProjects": [],
+      "sourcePath": "docs/assets/mind",
+      "publicUrl": "https://codexofreality.org/assets/mind",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [],
+      "canonicalUrl": "",
+      "privacyEligibility": "supporting-asset",
+      "discoverability": null,
+      "issues": []
+    },
+    {
       "id": "docs-assets:assets/search",
-      "title": "docs/assets/search (6 files)",
+      "title": "docs/assets/search (7 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1118,7 +1172,7 @@
     },
     {
       "id": "docs-assets:data",
-      "title": "docs/data (7 files)",
+      "title": "docs/data (8 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1532,7 +1586,7 @@
     {
       "id": "docs:account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a password, or by a link sent to your email. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a link sent to your email, or with the short app code; a password stands for those who want one. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -1567,7 +1621,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 237,
+        "inboundPages": 243,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2607,6 +2661,7 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
+        "lineup.html",
         "living-time-sphere.html",
         "map.html",
         "moons.html",
@@ -2636,10 +2691,181 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 239,
+        "inboundPages": 245,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
+    },
+    {
+      "id": "docs:library/book.html",
+      "title": "A Book · The Library · Codex of Reality",
+      "description": "One book from the house library: its provenance, its section map, and its opening laid as true turning pages.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/book.html",
+      "publicUrl": "https://codexofreality.org/library/book.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "library/books.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/book.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/book.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:library/books.html",
+      "title": "The Books · The Library · Codex of Reality",
+      "description": "The books catalogue of the house library: thirteen thousand whole books by kind and subject, each opening with its first pages laid as true pages.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/books.html",
+      "publicUrl": "https://codexofreality.org/library/books.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "library/index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/books.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/books.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:library/read.html",
+      "title": "Reading · The Library · Codex of Reality",
+      "description": "A writing from the house library, laid into true pages that turn like a book.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/read.html",
+      "publicUrl": "https://codexofreality.org/library/read.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/read.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/read.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
+      "id": "docs:library/shelf.html",
+      "title": "A Shelf · The Library · Codex of Reality",
+      "description": "One shelf of the house library: its writings, each opening as true turning pages.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/shelf.html",
+      "publicUrl": "https://codexofreality.org/library/shelf.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "library/index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/shelf.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/shelf.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": null,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 0,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "unreachable-from-homepage",
+        "not-linked-directly-from-homepage"
+      ]
     },
     {
       "id": "docs:LIVING_CODEX_STATUS.md",
@@ -2800,14 +3026,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -2864,14 +3089,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -2928,14 +3152,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -2992,14 +3215,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3056,14 +3278,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3120,14 +3341,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3184,14 +3404,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -3248,14 +3467,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 4,
-        "hopsFromHomeWithoutAtlas": null,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
         "inboundPages": 1,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -14046,6 +14264,7 @@
         "install.html",
         "ledger.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
         "scripture/about.html",
         "scripture/index.html",
@@ -14066,7 +14285,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14250,8 +14469,10 @@
         "how-buying-works.html",
         "index.html",
         "ledger.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "pay.html",
         "practices.html",
         "read-your-own-day.html",
         "scripture/index.html",
@@ -14656,7 +14877,8 @@
       "relatedProjects": [
         "sparkept",
         "companions",
-        "get-the-app"
+        "get-the-app",
+        "school"
       ],
       "sourcePath": "docs/hearthmind-engine.html",
       "publicUrl": "https://codexofreality.org/hearthmind-engine.html",
@@ -14667,9 +14889,16 @@
         "companions.html",
         "downloads.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "papers.html",
+        "school.html",
         "shop.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/hearthmind-engine.html",
@@ -14679,14 +14908,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -14713,6 +14941,7 @@
         "index.html",
         "living-time-sphere.html",
         "moons.html",
+        "school.html",
         "shop.html",
         "witness.html"
       ],
@@ -14724,13 +14953,12 @@
         "inGlobalNav": false,
         "linkedFromHomepage": false,
         "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15049,9 +15277,51 @@
       ]
     },
     {
+      "id": "library",
+      "title": "The Library · Codex of Reality",
+      "description": "The Miteshelf library standing on the website: the house shelves of knowledge and thirteen thousand whole books, every writing opening as true turning pages, dressed by its kind.",
+      "category": "Reading",
+      "area": "systems",
+      "relatedProjects": [
+        "miteshelf",
+        "scroll-library"
+      ],
+      "sourcePath": "docs/library/index.html",
+      "publicUrl": "https://codexofreality.org/library/index.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/library/",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "library/index.html",
+        "inSitemap": false,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 4,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "not-in-sitemap",
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "lineup",
-      "title": "The Lineup · Codex of Reality",
-      "description": "Every subject of the Codex of Reality in one line: Sparkfellow, Living Day, Miteshelf, Sparkept, the Hearthmind, Wake the World, SPATT, PayBack, SparkSaver, StarSpark, Number Witness, Story Witness, Pip's World, Scripture Restored, Dino Goods, the Trade Line, APL C.O.R Law, and the Mesh. Each with its own page and its honest standing.",
+      "title": "The Road · Codex of Reality",
+      "description": "The Road: the whole house in walking order. Everything lives on your own phone, and the wire is for talking only. The door, the Spark that travels, the day, the library, the sealed room, the family of apps, the shop and the table, and the papers at the road's end.",
       "category": "Apps",
       "area": "systems",
       "relatedProjects": [
@@ -15078,16 +15348,21 @@
         "moons.html",
         "number-witness.html",
         "papers.html",
+        "pay.html",
         "payback.html",
         "pips-world.html",
+        "school.html",
         "scripture/index.html",
         "shop.html",
         "sparkept.html",
         "sparkfellow.html",
         "sparksaver.html",
         "spatt/about.html",
+        "spatt/index.html",
         "starspark.html",
         "story-witness.html",
+        "theory.html",
+        "timeline.html",
         "trade-line.html",
         "wake-the-world.html",
         "witness.html"
@@ -15098,22 +15373,20 @@
         "path": "lineup.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 15,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 23,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "reachable-only-through-atlas",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
       "id": "living-day",
       "title": "Spark. Living Day · Codex of Reality",
-      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.10, $19, one time.",
+      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.11, $19, one time.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -15127,12 +15400,15 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "account.html",
+        "common-hearth.html",
         "companions.html",
         "downloads.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "number-witness.html",
         "papers.html",
         "shop.html",
         "sparkfellow.html",
@@ -15145,14 +15421,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 5,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15267,14 +15542,14 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
     },
     {
       "id": "manifest",
-      "title": "Manifest · Remnant Visual Exercise · Scroll of Fire",
+      "title": "The Revenant Manifestation Exercise · Scroll of Fire",
       "description": "Manifest Remnant Visual Exercise: visual field, carrier frequency engine, harmonic sequences, breath, observer loop, coherence, drills, ethics, and witness ledger.",
       "category": "Practice",
       "area": "systems",
@@ -15380,6 +15655,7 @@
       "lastVerifiedSourceRevision": "548e858",
       "relatedPages": [
         "account.html",
+        "apl-cor-law.html",
         "companions.html",
         "downloads.html",
         "index.html",
@@ -15399,14 +15675,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 3,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15559,7 +15834,7 @@
     {
       "id": "miteshelf",
       "title": "Miteshelf · Codex of Reality",
-      "description": "Miteshelf is the Codex of Reality's house library on the phone: 40 shelves and 6,077 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. Its price is not yet ruled.",
+      "description": "Miteshelf is the Codex of Reality's house library on the phone: the shipped build carries 6,248 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. $19 founding, $29 standard.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -15577,11 +15852,14 @@
         "downloads.html",
         "hearthmind-engine.html",
         "index.html",
+        "library/index.html",
         "lineup.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "witness.html"
       ],
@@ -15592,14 +15870,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15641,7 +15918,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 239,
+        "inboundPages": 245,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -15675,6 +15952,8 @@
         "papers.html",
         "shop.html",
         "sparkfellow.html",
+        "starspark.html",
+        "story-witness.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/number-witness.html",
@@ -15684,14 +15963,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15873,14 +16151,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 1,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15910,6 +16187,9 @@
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkfellow.html",
+        "sparksaver.html",
+        "spatt/about.html",
         "trade-line.html",
         "witness.html"
       ],
@@ -15920,14 +16200,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15954,8 +16233,10 @@
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "scripture/index.html",
         "shop.html",
         "sparkfellow.html",
+        "story-witness.html",
         "wake-the-world.html",
         "witness.html"
       ],
@@ -15966,14 +16247,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -15999,8 +16279,10 @@
         "downloads.html",
         "hub.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "papers.html",
         "scroll/editorial.html",
         "scroll/index.html",
         "shop.html",
@@ -16015,9 +16297,9 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -16435,7 +16717,7 @@
     },
     {
       "id": "repo-folder:netlify",
-      "title": "netlify/ (88 files)",
+      "title": "netlify/ (89 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -16469,7 +16751,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (52 files)",
+      "title": "scripts/ (59 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -16537,7 +16819,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (458 files)",
+      "title": "tests/ (479 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -20602,6 +20884,51 @@
       "issues": []
     },
     {
+      "id": "school",
+      "title": "The Hearthside School · Codex of Reality",
+      "description": "Ten seed-born Sparks at their benches: what each is studying, what the class has yielded to the shared mind, and how the mind's training stands, all rendered from the school's own record.",
+      "category": "Systems",
+      "area": "systems",
+      "relatedProjects": [
+        "hearthmind-engine",
+        "hearthmind-scoreboard",
+        "companions",
+        "sparkfellow"
+      ],
+      "sourcePath": "docs/school.html",
+      "publicUrl": "https://codexofreality.org/school.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "hearthmind-scoreboard.html",
+        "index.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/school.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "school.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "scripture-library",
       "title": "Genesis &amp; Exodus Scripture · Scroll of Fire",
       "description": "Read Genesis 1–50 and Exodus 1–40 in Hebrew with word study, context and the Scroll&#x27;s commentary kept separate.",
@@ -20620,11 +20947,16 @@
         "account.html",
         "codex-atlas.html",
         "companions.html",
+        "dino-goods.html",
         "downloads.html",
         "genesis-5-timeline.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "papers.html",
+        "pips-world.html",
         "practices.html",
         "scripture/about.html",
         "scripture/exodus/01.html",
@@ -20736,7 +21068,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 107,
+        "inboundPages": 109,
         "pagesWithNavLinkToIt": 102
       },
       "issues": []
@@ -21046,8 +21378,10 @@
         "hub.html",
         "index.html",
         "ledger.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "pay.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -21066,7 +21400,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 237,
+        "inboundPages": 243,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -21176,7 +21510,7 @@
     {
       "id": "spark-living-day-app",
       "title": "Downloads · the App and the Game · Codex of Reality",
-      "description": "Downloads: Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game. Each file with its current build, its download, and its SHA-256 seal, on one short page.",
+      "description": "Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game: what each one is, what it costs, and where it is properly got, on one short page.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -21194,10 +21528,12 @@
         "downloads.html",
         "index.html",
         "install.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
         "sparkept.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/app.html",
@@ -21235,10 +21571,15 @@
         "account.html",
         "companions.html",
         "downloads.html",
+        "hearthmind-engine.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
+        "miteshelf.html",
         "moons.html",
+        "papers.html",
         "shop.html",
+        "sparksaver.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/sparkept.html",
@@ -21250,7 +21591,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 11,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21260,7 +21601,7 @@
     {
       "id": "sparkfellow",
       "title": "Sparkfellow · Codex of Reality",
-      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.0, $19 founding and $39 standard, once, no subscription.",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.4, $19 founding and $39 standard, once, no subscription.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -21276,6 +21617,7 @@
         "account.html",
         "companions.html",
         "downloads.html",
+        "hearthmind-engine.html",
         "index.html",
         "lineup.html",
         "living-day.html",
@@ -21283,7 +21625,9 @@
         "miteshelf.html",
         "moons.html",
         "papers.html",
+        "payback.html",
         "shop.html",
+        "spatt/about.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/sparkfellow.html",
@@ -21293,14 +21637,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 11,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 14,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21328,9 +21671,11 @@
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "payback.html",
         "shop.html",
         "sparkept.html",
         "sparkfellow.html",
+        "starspark.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/sparksaver.html",
@@ -21340,14 +21685,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21368,14 +21712,21 @@
       "relatedPages": [
         "account.html",
         "companions.html",
+        "dino-goods.html",
         "downloads.html",
         "index.html",
+        "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "papers.html",
+        "pay.html",
+        "payback.html",
         "shop.html",
         "sparkept.html",
+        "sparkfellow.html",
         "spatt/index.html",
         "spatt/rules.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spatt/about.html",
@@ -21387,7 +21738,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 6,
+        "inboundPages": 10,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21428,7 +21779,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 6,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21588,8 +21939,10 @@
         "living-day.html",
         "living-time-sphere.html",
         "moons.html",
+        "number-witness.html",
         "papers.html",
         "shop.html",
+        "sparksaver.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/starspark.html",
@@ -21599,14 +21952,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -21661,11 +22013,11 @@
         "witness.html",
         "your-circle.html"
       ],
-      "canonicalUrl": "https://codexofreality.org/",
+      "canonicalUrl": "https://codexofreality.org/start.html",
       "privacyEligibility": "approved-public",
       "discoverability": {
         "path": "start.html",
-        "inSitemap": false,
+        "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
@@ -21674,7 +22026,6 @@
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
-        "not-in-sitemap",
         "no-global-navigation"
       ]
     },
@@ -21700,8 +22051,11 @@
         "lineup.html",
         "living-time-sphere.html",
         "moons.html",
+        "number-witness.html",
         "papers.html",
+        "pips-world.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "witness.html"
       ],
@@ -21712,14 +22066,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 2,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -22243,7 +22596,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 85,
+        "inboundPages": 86,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -22637,6 +22990,7 @@
         "account.html",
         "apl-cor-law.html",
         "companions.html",
+        "dino-goods.html",
         "downloads.html",
         "index.html",
         "lineup.html",
@@ -22654,14 +23008,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -22723,7 +23076,7 @@
     {
       "id": "wake-the-world",
       "title": "SPARK! Wake the World · Codex of Reality",
-      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Version 0.60.0, The Keeping, delivered December 17, 2026. Free, with cosmetics only.",
+      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Version 0.63.0 stands delivered. Free, with cosmetics only.",
       "category": "Game",
       "area": "systems",
       "relatedProjects": [
@@ -22740,13 +23093,17 @@
         "companions.html",
         "dino-goods.html",
         "downloads.html",
+        "hearthmind-engine.html",
         "index.html",
         "lineup.html",
+        "living-day.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
+        "pips-world.html",
         "shop.html",
         "sparkfellow.html",
+        "spatt/about.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/wake-the-world.html",
@@ -22756,14 +23113,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 4,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 7,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -22808,14 +23164,13 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": null,
-        "inboundPages": 24,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 29,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "no-global-navigation",
-        "reachable-only-through-atlas",
         "not-linked-directly-from-homepage"
       ]
     },
@@ -22909,7 +23264,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 238,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

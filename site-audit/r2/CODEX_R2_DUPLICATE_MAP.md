@@ -2,7 +2,7 @@
 
 Nothing is deleted or merged by this report.
 
-## Byte-identical files (37 groups)
+## Byte-identical files (38 groups)
 
 - `9b20b4c3430d…`
   - `6_Images_and_Symbols/Living_Technology/20251015_154838.jpg`
@@ -124,6 +124,9 @@ Nothing is deleted or merged by this report.
 - `89479c75ec40…`
   - `docs/assets/img/shared/social/book-cover-still-becoming.webp`
   - `docs/assets/img/shared/social/file_000000002cfc81f798fdc89fcb61c72e.webp`
+- `9c7c6ca01b4a…`
+  - `tests/fixtures/sittings-room/good/DAILY-ACCOUNT.md`
+  - `tests/fixtures/sittings-room/unmarked/DAILY-ACCOUNT.md`
 
 ## Probable variants (same title stem, different format or copy)
 

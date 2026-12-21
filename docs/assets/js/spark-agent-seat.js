@@ -94,6 +94,27 @@
       }
     }
 
+    /* ---------- the ground answer (pure composition) ----------
+     * The wayfinding core answers from the Spark's knowledge of
+     * the house (places and topics, with their pages). The seat
+     * speaks that answer whole, with its pointer in words: the
+     * telling, then the page it stands on. Navigation shapes
+     * (journey / here) are tryNavigate's work, and the honest
+     * not-known shape is no answer at all — both return null
+     * here, so this composer never dresses a non-answer up as
+     * one. (Dec 18, 2026: the six newcomer questions — Spark-
+     * fellow, the library, a tester, the school, the account,
+     * the game — all fell past this ground to a canned
+     * deflection, because nothing in the ask path ever asked
+     * the ground. This is the asking.) */
+    function groundLine(answer, here) {
+      if (!answer || !answer.text) return null;
+      if (answer.kind === "journey" || answer.kind === "here" || answer.kind === "unknown-place") return null;
+      let line = String(answer.text).trim();
+      if (answer.href && answer.href !== here) line += ` Its page: ${answer.href}.`;
+      return line;
+    }
+
     /* ---------------- the local brain (pure) ------------------ */
 
     /**
@@ -434,6 +455,23 @@
         return "../".repeat(Math.max(0, segs.length - 1)) + href;
       }
 
+      /* The ground, asked plainly: a question the Spark's
+       * knowledge of the house covers is answered from that
+       * ground, on the device, with its pointer — before the
+       * record answers and before the door is ever considered.
+       * This is a lookup by the router's own rule (rule 3), and
+       * it is wired into the keeper mind's local chain through
+       * seatApi.groundAnswerLocally, so both ask paths speak
+       * from the same ground. */
+      async function groundAnswer(text) {
+        try {
+          if (!(await ensureWayfinding())) return null;
+          const here = window.location.pathname.replace(/^\//, "") || "index.html";
+          const a = window.SparkWayfinding.answer(text, window.SparkKnowledge, { here, today: todayContext() });
+          return groundLine(a, here);
+        } catch { return null; }
+      }
+
       async function tryNavigate(text) {
         try {
           if (!(await ensureWayfinding())) return false;
@@ -478,6 +516,11 @@
         }
         const local = answerLocally(clean, localCtx());
         if (local) { say("spark", local); return; }
+        /* The ground, on the seat's own path too (no mind
+         * attached): a house question the ground covers is
+         * answered here, not deflected to the door. */
+        const grounded = await groundAnswer(clean);
+        if (grounded) { say("spark", grounded); return; }
         if (doorState === "unknown") await checkDoor();
         if (doorState !== "open") {
           say("spark", doorState === "ceiling"
@@ -676,6 +719,7 @@
         localCtx,
         todayStamp: todayContext,
         seatAnswerLocally: (question) => answerLocally(question, localCtx()),
+        groundAnswerLocally: (question) => groundAnswer(question),
         askDoor,
         getDoorStatus: () => ({
           known: doorState !== "unknown",
@@ -727,6 +771,6 @@
       }
     }
 
-    return { VERSION, answerLocally, attach, observe, openTalkIn };
+    return { VERSION, answerLocally, groundLine, attach, observe, openTalkIn };
   }
 );

@@ -1176,6 +1176,61 @@ export async function readSparkRecord(store, accountId) {
   return { ok: true, record: held ? held.text : null };
 }
 
+/* ------------------------------------------------------------------ */
+/* THE CARD STRIKE (Dec 19, 2026 — Aaron's ruling of the   */
+/* morning: "Go — offer the download once per account").   */
+/*                                                                    */
+/* The passport card's picture is offered ONCE per         */
+/* account. The account carries the mark: struck once,     */
+/* with its date, in a small keeping beside the Spark's    */
+/* seat — never inside the Whole Record, which this road   */
+/* never reads or writes. Before the strike, the save      */
+/* stands open on the surfaces where the card lives (the   */
+/* account's card download, the app's save-its-picture);   */
+/* once struck, every surface's save reads the strike      */
+/* and its date and serves the download no more.           */
+/*                                                                    */
+/* The strike is idempotent and first-date-true: a strike  */
+/* asked over a standing strike answers with the standing  */
+/* strike's own date and alreadyStruck, and never moves    */
+/* the mark. The clearing (clearCardStrike) is the         */
+/* re-issue: it runs on the support road alone, on the     */
+/* keeper's word — no keeper-facing surface clears it —    */
+/* and restores the offer exactly once more. A lost phone  */
+/* never means a lost card forever.                        */
+/*                                                                    */
+/* The honesty fence stands in the words every surface     */
+/* speaks: the saved picture can be copied, like any       */
+/* picture. The once is the ceremony and the record of     */
+/* the striking, never a lock — and nothing here claims   */
+/* otherwise.                                              */
+/* ------------------------------------------------------------------ */
+
+export async function readCardStrike(store, accountId) {
+  const held = await store.getCardStrike(accountId);
+  return { ok: true, struck: !!held, struckAt: held ? held.struckAt : null };
+}
+
+export async function strikeCard(store, accountId, nowMs) {
+  const standing = await store.getCardStrike(accountId);
+  if (standing) {
+    return { ok: true, struck: true, struckAt: standing.struckAt, alreadyStruck: true };
+  }
+  const at = typeof nowMs === "number" ? nowMs : Date.now();
+  const struckAt = new Date(at).toISOString().slice(0, 10);
+  await store.putCardStrike({ accountId, struckAt, struckAtMs: at });
+  return { ok: true, struck: true, struckAt, alreadyStruck: false };
+}
+
+/** The re-issue clearing — the support road's act, on the
+ *  keeper's word alone. Not wired to any keeper-facing
+ *  surface: the function reaches it only behind the
+ *  support secret. */
+export async function clearCardStrike(store, accountId) {
+  await store.deleteCardStrike(accountId);
+  return { ok: true, struck: false };
+}
+
 /* The passport seating (Dec 3, 2026 — Aaron's ruling
  * after meeting the resurrection himself: an account
  * never holds two Sparks at a time; when a keeper

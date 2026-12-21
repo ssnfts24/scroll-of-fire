@@ -121,8 +121,16 @@
       const utterance = new SpeechSynthesisUtterance(String(spoken || chunk.text).replace(/\s+/g, " ").trim());
       if (options.lang) utterance.lang = options.lang;
       if (options.rate) utterance.rate = options.rate;
-      utterance.addEventListener("end", () => speakNext(gen));
-      utterance.addEventListener("error", () => speakNext(gen));
+      /* The advance rides a fresh turn of the loop, never the event
+       * itself: a speech engine that answers instantly (no voice
+       * installed, a failed engine) can fire end/error synchronously
+       * inside speak(), and a direct call would recurse once per
+       * chunk until the stack gives out — the whole chapter's Listen
+       * dying before it speaks. A scheduled advance cannot recurse,
+       * and the generation guard above still owns every late event. */
+      const advance = () => { window.setTimeout(() => speakNext(gen), 0); };
+      utterance.addEventListener("end", advance);
+      utterance.addEventListener("error", advance);
       synth.speak(utterance);
     }
 

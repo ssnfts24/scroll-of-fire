@@ -244,6 +244,55 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
         hardeningOnly = require("node:crypto").createHash("sha256").update(bytes).digest("hex") === HARDENING_SHA256;
       } catch { hardeningOnly = false; }
     }
+    // Fifth named exception, the prefix-cousin cure, by
+    // Aaron's word (Dec 18, 2026: the entire site update, in
+    // which the Guide learns the whole house): netlify/
+    // functions/lib/guide-passages.mjs may differ ONLY by
+    // that cure — the reverse cousin in scoreSentence counts
+    // only on a real stem of four or more letters, so a lone
+    // "p" (the LaTeX \mathcal{P} on the equation plates) no
+    // longer scores as "platypus" and a stranger's animal
+    // names are no longer answered from the Number pages
+    // (the numbat bridge). This is not a file exemption:
+    // the check below hashes the file as it stands and
+    // exempts it only when the bytes are exactly the cured
+    // build's. Any other change to the file — one more
+    // line, a different line — fails here again.
+    const COUSIN_CURE_FILE = "netlify/functions/lib/guide-passages.mjs";
+    const COUSIN_CURE_SHA256 = "92770f9123a56ef62779eacb7d63a72d1d2fc1c522b55198b26ab61227a77d79";
+    let cousinCureOnly = false;
+    if (changed.includes(COUSIN_CURE_FILE)) {
+      try {
+        const bytes = fs.readFileSync(path.join(root, COUSIN_CURE_FILE));
+        cousinCureOnly = require("node:crypto").createHash("sha256").update(bytes).digest("hex") === COUSIN_CURE_SHA256;
+      } catch { cousinCureOnly = false; }
+    }
+    // Sixth named exception, the mind connection, by
+    // Aaron's word (Dec 18, 2026: "our spark mind needs to
+    // start connecting to the website as well"): docs/
+    // assets/js/codex-guide.js and its new companion module
+    // docs/assets/js/codex-guide-mind.js may differ ONLY as
+    // that connection — the Guide drawing on the shared
+    // library and the standing Hearthmind yield as a
+    // swappable layer, the Dec 15 fence carried, the ground
+    // never a keeper's record. This is not a file
+    // exemption: the check below hashes both files as they
+    // stand and exempts them only when the bytes are
+    // exactly the connection build's. Any other change to
+    // either file fails here again.
+    const MIND_FILES = ["docs/assets/js/codex-guide.js", "docs/assets/js/codex-guide-mind.js", "tests/codex-guide-mind.test.js"];
+    const MIND_SHA256 = {
+      "docs/assets/js/codex-guide.js": "99f4474ec92fecdffff5291077b51d3119c058e034cfd8865c2d6cfbc5a8761b",
+      "docs/assets/js/codex-guide-mind.js": "99e5ab8f0472b43dd9025bb6ce487b81b4595a4ce7e81ddf996782e992250298",
+      "tests/codex-guide-mind.test.js": "7385cecc20a9eb74233515933f2339b29d5c401f7553bab3d2e5f4949a7bd2db",
+    };
+    let mindOnly = false;
+    if (changed.some((f) => MIND_FILES.includes(f))) {
+      try {
+        mindOnly = MIND_FILES.every((f) =>
+          require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex") === MIND_SHA256[f]);
+      } catch { mindOnly = false; }
+    }
     // Scope narrowing (Dec 9, 2026, on the seat's word for
     // PR #558's landing): the matcher below once read /guide/,
     // any path carrying the word. That word now also names a
@@ -265,7 +314,7 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
       /^netlify\/functions\/lib\/guide-/.test(f) ||
       f === "docs/guide.html";
     const guideFiles = changed
-      .filter((f) => isGuideMachinery(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE) && !(hardeningOnly && f === HARDENING_FILE))
+      .filter((f) => isGuideMachinery(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE) && !(hardeningOnly && f === HARDENING_FILE) && !(cousinCureOnly && f === COUSIN_CURE_FILE) && !(mindOnly && MIND_FILES.includes(f)))
       .sort();
     assert.deepEqual(guideFiles, [], `unexpected Guide-side changes: ${guideFiles.join(", ")}`);
     assert.ok(!changed.some((f) => f.includes("codex-guide-rulebook")), "the rulebook file is untouched");

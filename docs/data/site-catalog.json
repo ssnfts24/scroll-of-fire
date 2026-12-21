@@ -1323,7 +1323,8 @@
       "related": [
         "sparkept",
         "companions",
-        "get-the-app"
+        "get-the-app",
+        "school"
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
@@ -1342,6 +1343,25 @@
         "hearthmind-engine",
         "companions",
         "get-the-app"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "school",
+      "title": "The Hearthside School",
+      "description": "The Living School — the Hearthside School: ten seed-born Sparks, each at its own bench, learning the house's work, with the rounds' standings and the class's real counts and yields told from the record.",
+      "area": "systems",
+      "category": "Systems",
+      "resourceType": "page",
+      "status": "live",
+      "path": "school.html",
+      "url": "https://codexofreality.org/school.html",
+      "related": [
+        "hearthmind-engine",
+        "hearthmind-scoreboard",
+        "companions",
+        "sparkfellow"
       ],
       "featured": false,
       "publicationEligibility": "approved-public"
@@ -1396,6 +1416,23 @@
         "sparkfellow",
         "living-time-sphere",
         "spark-living-day-app"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
+      "id": "library",
+      "title": "The Library: Miteshelf on the Website",
+      "description": "The house library standing open on the website: forty shelves to walk and thirteen thousand whole books catalogued by kind, every writing opening as true turning pages, each page dressed by its kind — the same library the Miteshelf app carries on the phone.",
+      "area": "systems",
+      "category": "Reading",
+      "resourceType": "collection",
+      "status": "live",
+      "path": "library/index.html",
+      "url": "https://codexofreality.org/library/index.html",
+      "related": [
+        "miteshelf",
+        "scroll-library"
       ],
       "featured": false,
       "publicationEligibility": "approved-public"

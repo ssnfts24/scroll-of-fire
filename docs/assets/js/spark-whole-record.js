@@ -1071,6 +1071,13 @@
             sha256Hex(baseText(rec, core)) === rec.seal
           ? "verified" : "damaged";
       }
+      /* The stored-body reading, beside the canonical one:
+       * true when the seal stands over the record exactly
+       * as it was handed in. A "damaged" verdict with this
+       * standing true is a foreign shape, not damage (see
+       * sealStandsOverStoredBody). */
+      rec.sealOverStored = rec.seal != null &&
+        sealStandsOverStoredBody(typeof text === "string" ? text : "");
       return rec;
     }
 
@@ -1141,6 +1148,28 @@
       const base = baseText(rec, core);
       if (!base) return { ...rec, seal: null, sealState: "legacy" };
       return { ...rec, seal: sha256Hex(base), sealState: "verified" };
+    }
+
+    /* Does the seal carried in this exact text stand over
+     * the text exactly as stored — the stored body, with the
+     * seal lifted out, hashing to the seal itself? This is
+     * the distinction the canonical cure (Dec 18, 2026)
+     * stands on: a record whose seal fails over THIS
+     * surface's canonical recompose but stands over its own
+     * stored body is not damaged — it is whole, written in
+     * another surface's order (a foreign shape), and a write
+     * door that unions it re-composes it canonically, which
+     * is the heal. A record whose seal stands over neither
+     * is damaged, and is refused whole everywhere. */
+    function sealStandsOverStoredBody(text) {
+      if (typeof text !== "string") return false;
+      const work = text.trim();
+      const at = work.indexOf("#S:");
+      if (at < 0) return false;
+      const seal = work.slice(at + 3, at + 67);
+      if (!/^[0-9a-f]{64}$/i.test(seal)) return false;
+      const body = work.slice(0, at) + work.slice(at + 67);
+      return sha256Hex(body) === seal.toLowerCase();
     }
 
     /* ------------------------ the merge --------------------- */
@@ -1579,13 +1608,20 @@
       /* The seal is verified BEFORE any restore is offered:
        * a damaged seal refuses the code whole, in the
        * passport-refusal family — nothing is offered,
-       * nothing can be applied. */
-      if (sealState === "damaged") {
+       * nothing can be applied. A seal that fails over the
+       * canonical recompose but stands over the copy exactly
+       * as written is NOT damage (the canonical cure,
+       * Dec 18, 2026): the copy is whole, written in another
+       * surface's order, and it is offered — applying it
+       * unions it in and writes it back in this surface's
+       * canonical order, which is the heal. */
+      if (sealState === "damaged" && !incoming.sealOverStored) {
         return {
           incoming, readable: false, sealState,
           summary: "This copy is damaged — nothing was brought in."
         };
       }
+      const foreign = sealState === "damaged" && incoming.sealOverStored;
       const readable = incoming.passportCode ||
         Object.keys(incoming.goods).length || Object.keys(incoming.cards).length ||
         incoming.honours.length || (incoming.team || []).length ||
@@ -1599,7 +1635,12 @@
       if (sealState === "legacy") {
         summary += " This record predates the seal and cannot be checked for damage.";
       }
-      return { incoming, readable: Boolean(readable), summary, sealState };
+      if (foreign) {
+        summary += " This copy is whole — its seal stands over it exactly as"
+          + " written — but it was composed in another surface's order, so"
+          + " bringing it in writes it back in this surface's order.";
+      }
+      return { incoming, readable: Boolean(readable), summary, sealState, foreign };
     }
 
     /* Apply a confirmed incoming record, additions only:
@@ -1615,8 +1656,13 @@
       /* Defence in depth: even called directly, a record
        * whose seal does not check out is refused whole —
        * nothing is written, nothing joins the shelf or the
-       * album, and what stands here stands untouched. */
-      if (incoming && incoming.sealState === "damaged") {
+       * album, and what stands here stands untouched. A
+       * foreign-shaped record (its seal stands over the
+       * copy as written; see previewIncoming) is no
+       * exception to apply — the union below is its heal:
+       * what is written home is composed canonically. */
+      if (incoming && incoming.sealState === "damaged"
+          && !incoming.sealOverStored) {
         const standingText = readStored(storage);
         return standingText ? parse(standingText, core) : null;
       }
@@ -1690,6 +1736,7 @@
       sha256Hex,
       baseText,
       withSeal,
+      sealStandsOverStoredBody,
       voiceForSeed,
       voiceEncode,
       voiceParse,

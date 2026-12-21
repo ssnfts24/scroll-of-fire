@@ -16,6 +16,15 @@
  * its own seat); Companions is excluded (the Spark's home has
  * its own panel).
  *
+ * And the Spark-Turned Dress (spark-turned-dress.css +
+ * spark-turned-dress.js, Dec 19, 2026): the sheet after the
+ * companion sheet, the module after the presence, so wherever
+ * the Spark stands the surfaces it touches can wear its
+ * character — and where no Spark is seated the module stamps
+ * nothing and the plain dress stands. The account page and
+ * Companions are excluded from this script whole (above), so
+ * their dress tags are carried by hand in their own heads.
+ *
  * For a visitor who has adopted a Spark on that device, the
  * presence draws it in the corner and walks it with them. For a
  * visitor who has not, the presence carries the meeting to them:
@@ -48,6 +57,28 @@ const dryRun = process.argv.includes("--dry-run");
 
 const EXCLUDED_FILES = new Set([
   "living-time-sphere.html",
+  /* The Sphere's example and phone-prototype pages: they stand
+   * in the R1.7 protected set the branch's seal enumerates, so
+   * this script never edits them (the same standing as the
+   * Sphere page itself). Their standing stamps stay as they
+   * are; the Turned Dress does not stand on them. Named here
+   * Dec 19, 2026, when the dress's first run reached them and
+   * was reverted whole. */
+  "sphere-example.html",
+  "sphere-phone-prototype.html",
+  /* The Farm Board: a family tool, not a Codex surface — its
+   * own tests pin that the page carries no nav, no living
+   * layer, and no Spark figure (tests/farm-page.test.js). It
+   * stood unstamped at HEAD; the dress's first run stamped it
+   * whole and was reverted (Dec 19, 2026). Named here so no
+   * run reaches it again. */
+  "farm.html",
+  /* Hadley's birthday gift page: a utility page in the house's
+   * standing exclusion sets (tests/story-layer.test.js names
+   * it beside Aiyana's dashboard), never stamped. The dress's
+   * first run reached it and was reverted whole, as the farm's
+   * was. */
+  "hadley/index.html",
   "404.html",
   "offline.html",
   "caravan.html",
@@ -111,6 +142,15 @@ const SEAT_CSS_TAG =
   `<link rel="stylesheet" href="assets/css/spark-agent-seat.css?v=${SEAT_STAMP}">`;
 const SEAT_SCRIPT_TAG =
   `<script defer src="assets/js/spark-agent-seat.js?v=${SEAT_STAMP}"></script>`;
+/* The Turned Dress's stamps are its own, the way the relations
+ * extract's are: the dress changes when the derivation or the
+ * sheet does, not when the Spark's code does. */
+const DRESS_STAMP = "20261219-1";
+const DRESS_CSS_STAMP = "20261219-1";
+const DRESS_CSS_TAG =
+  `<link rel="stylesheet" href="assets/css/spark-turned-dress.css?v=${DRESS_CSS_STAMP}">`;
+const DRESS_SCRIPT_TAG =
+  `<script defer src="assets/js/spark-turned-dress.js?v=${DRESS_STAMP}"></script>`;
 
 function walk(dir, prefix = "") {
   const out = [];
@@ -138,6 +178,12 @@ for (const rel of walk(docsDir).sort()) {
   const file = path.join(docsDir, rel);
   let html = fs.readFileSync(file, "utf8");
   const before = html;
+  /* Whether the Spark's presence already stood on this page
+   * before this run: the Turned Dress follows the standing
+   * presence only — it is never the reason a page gains the
+   * Spark. A page this run stamps fresh takes the dress on a
+   * later run, once its presence stands. */
+  const hadPresence = html.includes("spark-presence.js");
 
   /* Depths below docs/ need ../ prefixes, the way the nav does. */
   const depth = rel.split("/").length - 1;
@@ -147,6 +193,8 @@ for (const rel of walk(docsDir).sort()) {
   const relationsTag = RELATIONS_TAG.replace('src="assets/', `src="${prefix}assets/`);
   const seatCssTag = SEAT_CSS_TAG.replace('href="assets/', `href="${prefix}assets/`);
   const seatScriptTag = SEAT_SCRIPT_TAG.replace('src="assets/', `src="${prefix}assets/`);
+  const dressCssTag = DRESS_CSS_TAG.replace('href="assets/', `href="${prefix}assets/`);
+  const dressScriptTag = DRESS_SCRIPT_TAG.replace('src="assets/', `src="${prefix}assets/`);
 
   /* The cache stamp moves with the Spark's code: an older stamp
    * on an existing tag is brought up to the current one, so a
@@ -157,7 +205,9 @@ for (const rel of walk(docsDir).sort()) {
     .replace(/spark-presence\.js\?v=[0-9A-Za-z-]+/g, `spark-presence.js?v=${STAMP}`)
     .replace(/spark-relations\.js\?v=[0-9A-Za-z-]+/g, `spark-relations.js?v=${RELATIONS_STAMP}`)
     .replace(/spark-agent-seat\.css\?v=[0-9A-Za-z-]+/g, `spark-agent-seat.css?v=${SEAT_STAMP}`)
-    .replace(/spark-agent-seat\.js\?v=[0-9A-Za-z-]+/g, `spark-agent-seat.js?v=${SEAT_STAMP}`);
+    .replace(/spark-agent-seat\.js\?v=[0-9A-Za-z-]+/g, `spark-agent-seat.js?v=${SEAT_STAMP}`)
+    .replace(/spark-turned-dress\.css\?v=[0-9A-Za-z-]+/g, `spark-turned-dress.css?v=${DRESS_CSS_STAMP}`)
+    .replace(/spark-turned-dress\.js\?v=[0-9A-Za-z-]+/g, `spark-turned-dress.js?v=${DRESS_STAMP}`);
 
   if (!html.includes("spark-companion.css")) {
     if (!html.includes("</head>")) {
@@ -191,6 +241,33 @@ for (const rel of walk(docsDir).sort()) {
   }
   if (!html.includes("spark-agent-seat.js")) {
     html = html.replace("</head>", `  ${seatScriptTag}\n</head>`);
+  }
+  /* The Turned Dress: the sheet takes its place immediately
+   * after the companion sheet, and the module immediately
+   * after the presence — the dress reads a Spark the presence
+   * has seated, and its sheet answers after the companion's.
+   * Only where the presence already stood (hadPresence,
+   * above): the dress dresses Spark-bearing surfaces, and a
+   * surface the Spark does not stand on is not one. */
+  if (hadPresence && !html.includes("spark-turned-dress.css")) {
+    const companionSheet =
+      /([ \t]*)<link rel="stylesheet" href="[^"]*spark-companion\.css\?v=[0-9A-Za-z-]+">/;
+    if (companionSheet.test(html)) {
+      html = html.replace(companionSheet,
+        (whole, indent) => `${whole}\n${indent}${dressCssTag}`);
+    } else {
+      html = html.replace("</head>", `  ${dressCssTag}\n</head>`);
+    }
+  }
+  if (hadPresence && !html.includes("spark-turned-dress.js")) {
+    const presenceScript =
+      /([ \t]*)<script defer src="[^"]*spark-presence\.js\?v=[0-9A-Za-z-]+"><\/script>/;
+    if (presenceScript.test(html)) {
+      html = html.replace(presenceScript,
+        (whole, indent) => `${whole}\n${indent}${dressScriptTag}`);
+    } else {
+      html = html.replace("</head>", `  ${dressScriptTag}\n</head>`);
+    }
   }
 
   if (html !== before) {

@@ -603,3 +603,56 @@ body.sphere-app .sphere-app-dock {
   background-image: linear-gradient(180deg, rgba(255, 214, 130, 0.05), rgba(0, 0, 0, 0.12));
   box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.25);
 }
+
+/* ── The Sphere first, in the app view (Dec 19, 2026 — the
+ * Sphere page cure, on Aaron's protected-release word) ──────
+ * The same standard as the frame's (sphere-armillary.css §6):
+ * the Sphere is the first and whole visible thing, and the
+ * reading stands below it as commentary. Measured before, on
+ * this branch at 390×844: the reading sections seated in the
+ * wrapper — the weather legend, the almanac lore legend, the
+ * Open Commons — carried no order, so they stood at the
+ * column's head, above even the top bar (~572px of reading);
+ * the canvas wrap was left 6px, and the dock ran 10px past
+ * the screen's foot. Here the column keeps its standing order
+ * (top bar, stage, day bar, dock), the reading stands after
+ * the dock, and the column scrolls inside the fixed stage so
+ * the reading is reachable below. The stage takes the screen
+ * minus the three bars' standing heights (top bar ~55px, day
+ * bar ~82px, dock ~64px at phone size — 12.5rem in all); if a
+ * bar stands taller (a larger system font), the column
+ * scrolls those few pixels and the Sphere still stands whole
+ * at the open. Layout only.
+ *
+ * Completion (Dec 19, 2026, the recovery hand): the first
+ * strike of this cure subtracted only the three bars
+ * (12.5rem) and measured short on the settled page — the
+ * column also carries the sky-phase (Moon) line's row at its
+ * head (~3rem with its margins) and the column's own 1rem
+ * separations between its four standing members (3rem). The
+ * settled column stood 942px in an 844px screen: the day bar
+ * ran 18px past the foot and the dock 98px past it, so the
+ * tray the standard protects was itself clipped at the open.
+ * The subtraction below is the whole measured budget — Moon
+ * line's row ~3rem, the three bars ~12.5rem, the separations
+ * 3rem, and a 0.25rem allowance — so the column fits the
+ * screen it stands in: top bar, stage, day bar, and dock all
+ * whole at the open, the reading below in the scroll. */
+html.living-time-sphere-page body.sphere-app .sphere-wrapper {
+  overflow-y: auto;
+}
+
+html.living-time-sphere-page body.sphere-app .sphere-canvas-wrap {
+  flex: 0 0 auto;
+  height: calc(100% - 18.75rem);
+  box-sizing: border-box;
+}
+
+/* The reading stands below the stage and its bars, in the
+ * page's own order: the weather, the lore, the commons. */
+html.living-time-sphere-page body.sphere-app .sphere-wrapper > .sphere-weather-legend,
+html.living-time-sphere-page body.sphere-app .sphere-wrapper > .sphere-almanac-lore-legend,
+html.living-time-sphere-page body.sphere-app .sphere-wrapper > .sphere-commons {
+  order: 5;
+  flex: 0 0 auto;
+}

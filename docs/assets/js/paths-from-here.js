@@ -161,12 +161,44 @@
     const slots = document.querySelectorAll("[data-paths-from-here]");
     if (!slots.length) return;
 
+    /* The packed data road (assets/js/packed-data.js): the
+     * link graph is tried in packed tiny-mark form first and
+     * falls back to the plain file on any refusal. The loader
+     * is fetched on demand from beside this file. */
+    let packedDataReady = null;
+    const packedFetch = (url, opts) => {
+      if (!/assets\/data\/[a-z0-9-]+\.json($|[?#])/.test(String(url))) return fetch(url, opts);
+      if (window.CodexPackedData) return window.CodexPackedData.fetch(url, opts);
+      if (!packedDataReady) {
+        packedDataReady = new Promise((resolve) => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; resolve(); } };
+          try {
+            let base = "";
+            const tags = document.getElementsByTagName("script");
+            for (let i = 0; i < tags.length; i++) {
+              const m = /^(.*\/assets\/js\/)/.exec(tags[i].src || "");
+              if (m) { base = m[1]; break; }
+            }
+            const s = document.createElement("script");
+            s.src = base + "packed-data.js";
+            s.onload = finish;
+            s.onerror = finish;
+            document.head.appendChild(s);
+            setTimeout(finish, 1500);
+          } catch (e) { finish(); }
+        });
+      }
+      return packedDataReady.then(() =>
+        window.CodexPackedData ? window.CodexPackedData.fetch(url, opts) : fetch(url, opts));
+    };
+
     const cache = new Map();
     for (const slot of slots) {
       const src = slot.getAttribute("data-paths-src") || "assets/data/link-graph.json";
       try {
         if (!cache.has(src)) {
-          cache.set(src, fetch(src).then((r) => (r.ok ? r.json() : null)));
+          cache.set(src, packedFetch(src).then((r) => (r.ok ? r.json() : null)));
         }
         const graph = await cache.get(src);
         if (graph) renderSlot(slot, graph);
