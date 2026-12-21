@@ -1529,7 +1529,7 @@
     },
     {
       "path": "docs/assets/data/page-registry.json",
-      "sha256": "30f9b9da9e9e73d3f2efac7ec08c44269692174f732f31e4709ccc3f69f6f6eb",
+      "sha256": "8832f5b5c25b653c4cb3b0bacb54d5a64733300cb27bd747199ff57d00ab1809",
       "publicUrl": "https://codexofreality.org/assets/data/page-registry.json",
       "status": "operational"
     },
@@ -7937,7 +7937,7 @@
     },
     {
       "path": "docs/assets/search-packed/atlas.tmk",
-      "sha256": "3beb7c142fda9f95ef2620351c2d502318b85ce3f2fbdd0095fe24f380f76f6e",
+      "sha256": "d028c6e21427807c38aa41b8202321fdb952afcce2751d1ef212d47270ddf26d",
       "publicUrl": "https://codexofreality.org/assets/search-packed/atlas.tmk",
       "status": "operational"
     },
@@ -7949,13 +7949,13 @@
     },
     {
       "path": "docs/assets/search-packed/manifest.json",
-      "sha256": "5d43b809151b34eee97e7552f7937fca6fb0fe9ff9d7623c258fd2a25c9c2ae8",
+      "sha256": "1fa559b27442368a2ac84360e51cc3f2462bf3d62118d72243e0b81a04babb55",
       "publicUrl": "https://codexofreality.org/assets/search-packed/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search-packed/pages.tmk",
-      "sha256": "ea789c336a7b408092122920f1b2582a7f0e410c5d2aede39a64ea719b55d7a3",
+      "sha256": "0f4affa41565803b04537d21a4dbc24f67971a2db991777d49558e03620f7948",
       "publicUrl": "https://codexofreality.org/assets/search-packed/pages.tmk",
       "status": "operational"
     },
@@ -15371,7 +15371,7 @@
     },
     {
       "path": "docs/start.html",
-      "sha256": "1cdcd01d156c4e2aa2dff3f331ef4d8ddc20a66b37ceface530b65f9d81be8f5",
+      "sha256": "a7d0770d48badd59058bb876eea11bb941bb7aabd606f6e9c48142fb6519ded6",
       "publicUrl": "https://codexofreality.org/start.html",
       "status": "operational"
     },
