@@ -422,7 +422,7 @@
             const growBody = () => {
               if (!(root.Spark3D && typeof root.Spark3D.mount === "function")) return;
               try {
-                const ctrl3d = root.Spark3D.mount(fig, spark.companion, { stage: 0, px: 132 });
+                const ctrl3d = root.Spark3D.mount(fig, spark.companion, { stage: visualStageOf(spark, rec), px: 132 });
                 if (ctrl3d) fig.classList.add("has-3d");
               } catch (e) { /* the drawing stands */ }
             };
