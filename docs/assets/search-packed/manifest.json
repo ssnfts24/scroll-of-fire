@@ -9,14 +9,14 @@
     "pages": {
       "file": "pages.tmk",
       "count": 1660,
-      "bytes": 1188449,
-      "sha256": "0f4affa41565803b04537d21a4dbc24f67971a2db991777d49558e03620f7948",
-      "plainBytes": 2065044,
-      "plainSha256": "b89c23dca277feea2aa3418a83a1df1b3fc8e4a8c006f6f1c7c15692a46673fe",
-      "tinyTextBytes": 1750521,
-      "recordsEarningTiny": 1175,
-      "recordsRidingStanding": 485,
-      "recordsSearchTokenGateStanding": 454,
+      "bytes": 1188257,
+      "sha256": "6c4e46b6f5a291de24d32c3bb9a14321af98e8f82644a9a540c515022c2e5d82",
+      "plainBytes": 2064926,
+      "plainSha256": "b2cc642bedec4c83d4e58324ecfbb45f2b8e8a97fbf67f8c4d0822bb44d08cac",
+      "tinyTextBytes": 1750219,
+      "recordsEarningTiny": 1176,
+      "recordsRidingStanding": 484,
+      "recordsSearchTokenGateStanding": 453,
       "recordsRoundTripStanding": 1
     },
     "scrolls": {

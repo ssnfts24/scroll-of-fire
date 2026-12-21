@@ -8,7 +8,7 @@
     "catalogEntries": 116,
     "issueCounts": {
       "no-global-navigation": 129,
-      "not-linked-directly-from-homepage": 73,
+      "not-linked-directly-from-homepage": 74,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 16,
       "compatibility-redirect-page": 7,
@@ -2661,7 +2661,6 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
-        "library/index.html",
         "lineup.html",
         "living-time-sphere.html",
         "map.html",
@@ -15307,15 +15306,16 @@
         "path": "library/index.html",
         "inSitemap": false,
         "inGlobalNav": false,
-        "linkedFromHomepage": true,
-        "hopsFromHome": 1,
-        "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 5,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": 3,
+        "inboundPages": 4,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
         "not-in-sitemap",
-        "no-global-navigation"
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {
