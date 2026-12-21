@@ -321,8 +321,8 @@
           "label": "the Downloads shelf"
         },
         {
-          "href": "mesh.html",
-          "label": "When the Towers Go Quiet: A Mesh of One's Own"
+          "href": "library/index.html",
+          "label": "The Library: Miteshelf on the Website"
         }
       ],
       "moons.html": [
