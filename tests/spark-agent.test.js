@@ -293,6 +293,41 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
           require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex") === MIND_SHA256[f]);
       } catch { mindOnly = false; }
     }
+    // Seventh named exception, the record-road cure, by
+    // Aaron's word (Dec 20, 2026: "Grant the Guide exception
+    // — apply the proven cure"): docs/assets/js/codex-guide.js
+    // and tests/codex-guide-mind.test.js may differ ONLY by
+    // that cure — the Guide's record road declines the
+    // reading room's library shard (21,281 item documents),
+    // so the books' words no longer bury the record's own
+    // directions (a newcomer asking about the Hearthside
+    // School was pointed at Sunday-school books, and the
+    // engine page that carries the school fell from third to
+    // fourteenth with the shard loaded); the library keeps
+    // speaking to the Guide through the shared mind ground,
+    // and the site search keeps the library shard whole.
+    // The cure was built and proven during PR #626's
+    // landing (guide-mind battery 18/18) and reverted there
+    // for want of this exception; docs/assets/js/
+    // codex-guide-mind.js stands at its Sixth-exception
+    // bytes, unchanged, and is pinned here at those bytes.
+    // This is not a file exemption: the check below hashes
+    // all three files as they stand and exempts them only
+    // when the bytes are exactly the cured build's. Any
+    // other change to any of them fails here again.
+    const CURE_FILES = ["docs/assets/js/codex-guide.js", "docs/assets/js/codex-guide-mind.js", "tests/codex-guide-mind.test.js"];
+    const CURE_SHA256 = {
+      "docs/assets/js/codex-guide.js": "51dfb6b054b3b6f98325f145469485a1dfe34832eaeaa4d78e5e0ef992019c30",
+      "docs/assets/js/codex-guide-mind.js": "99e5ab8f0472b43dd9025bb6ce487b81b4595a4ce7e81ddf996782e992250298",
+      "tests/codex-guide-mind.test.js": "dd299339dde919ac68d4b922f8f64399e4342d54a62cd687115b5553f9d7e3fe",
+    };
+    let cureOnly = false;
+    if (changed.some((f) => CURE_FILES.includes(f))) {
+      try {
+        cureOnly = CURE_FILES.every((f) =>
+          require("node:crypto").createHash("sha256").update(fs.readFileSync(path.join(root, f))).digest("hex") === CURE_SHA256[f]);
+      } catch { cureOnly = false; }
+    }
     // Scope narrowing (Dec 9, 2026, on the seat's word for
     // PR #558's landing): the matcher below once read /guide/,
     // any path carrying the word. That word now also names a
@@ -314,7 +349,7 @@ test("the Guide seat is untouched by the Spark seat: no Guide files differ, rule
       /^netlify\/functions\/lib\/guide-/.test(f) ||
       f === "docs/guide.html";
     const guideFiles = changed
-      .filter((f) => isGuideMachinery(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE) && !(hardeningOnly && f === HARDENING_FILE) && !(cousinCureOnly && f === COUSIN_CURE_FILE) && !(mindOnly && MIND_FILES.includes(f)))
+      .filter((f) => isGuideMachinery(f) && !/spark-agent/.test(f) && f !== "docs/guide.html" && f !== "docs/codex-guide.html" && !(pinsOnly && f === PINS_FILE) && !(hardeningOnly && f === HARDENING_FILE) && !(cousinCureOnly && f === COUSIN_CURE_FILE) && !(mindOnly && MIND_FILES.includes(f)) && !(cureOnly && CURE_FILES.includes(f)))
       .sort();
     assert.deepEqual(guideFiles, [], `unexpected Guide-side changes: ${guideFiles.join(", ")}`);
     assert.ok(!changed.some((f) => f.includes("codex-guide-rulebook")), "the rulebook file is untouched");
