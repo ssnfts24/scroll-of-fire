@@ -823,7 +823,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 106,
+   "outTotal": 107,
    "inTotal": 6
   },
   "codex-guide.html": {
@@ -2621,6 +2621,57 @@
    "outTotal": 4,
    "inTotal": 23
   },
+  "library/book.html": {
+   "title": "A Book · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
+  },
+  "library/books.html": {
+   "title": "The Books · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
+  },
+  "library/index.html": {
+   "title": "The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 2
+  },
+  "library/read.html": {
+   "title": "Reading · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
+  },
+  "library/shelf.html": {
+   "title": "A Shelf · The Library · Codex of Reality",
+   "area": "systems",
+   "out": [],
+   "in": [],
+   "outTotal": 0,
+   "inTotal": 0
+  },
   "lineup.html": {
    "title": "The Road · Codex of Reality",
    "area": "systems",
@@ -3264,6 +3315,11 @@
      "path": "hearthmind-engine.html",
      "title": "The Hearthmind Engine Experiment · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "library/index.html",
+     "title": "The Library · Codex of Reality",
+     "area": "systems"
     }
    ],
    "in": [
@@ -3313,7 +3369,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 6,
+   "outTotal": 7,
    "inTotal": 9
   },
   "moons.html": {
