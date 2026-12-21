@@ -91,14 +91,21 @@ test("the tester call is the road in, in the live words", () => {
    * testers group is the door now, and the group is the
    * testers' room for every test still to come. The v5.1.0
    * update stands in its own review and reaches testers on
-   * its own when it clears; the page does not state it. */
-  assert.ok(page.includes("The closed test is live on Google Play now. Thirteen testers wanted, and the\n      app is free to them."));
+   * its own when it clears; the page does not state it.
+   * Re-pinned again at the #626 landing (Dec 20, 2026): Aaron
+   * approved the gentler invite as the standing text that
+   * morning (08:59 PST, on Michael P Burke's advice), and the
+   * block now carries the invite's three paragraphs verbatim,
+   * the steps in the page's own numbered form, and the invite's
+   * questions line. The road itself is unchanged. */
+  assert.ok(page.includes("Take a breath. This is Sparkept"), "the gentler invite opens the call");
+  assert.ok(page.includes("It's still being finished, and that's exactly why I'm inviting testers."), "the invitation's reason stands");
   assert.ok(page.includes("https://groups.google.com/g/sparkept-testers"), "step one stands: the testers group");
   assert.ok(page.includes("https://play.google.com/apps/testing/org.codexofreality.vault"), "step two stands: the Play opt-in");
   assert.ok(!page.includes("with Google for review"), "no stale review line stands");
   assert.ok(!page.includes('id="kept-tester-form"'), "the retired email claim form is gone");
   assert.ok(!/\.apk/.test(page), "no file download is promised");
-  assert.ok(page.includes("Questions go to the testers address: codexofrealitytesters@gmail.com."), "the testers address stands as the questions line");
+  assert.ok(page.includes("Questions: codexofrealitytesters@gmail.com"), "the testers address stands as the questions line");
 });
 
 test("the joining steps and the benefits stand on the page, in the settled words", () => {
@@ -118,8 +125,17 @@ test("the joining steps and the benefits stand on the page, in the settled words
 test("no em dashes in the page's own wording", () => {
   /* The pin covers the page's own <main>: the shared footer's
    * standing line is the site's furniture, carried as app.html
-   * carries it, and is not this page's wording to rewrite. */
-  const main = page.slice(page.indexOf("<main"), page.indexOf("</main>"));
+   * carries it, and is not this page's wording to rewrite.
+   * One named exception, from the #626 landing (Dec 20, 2026):
+   * the tester-call block carries Aaron's approved exact words
+   * of that morning, dashes as he approved them; the pin stands
+   * for every other line of the page's own wording. */
+  let main = page.slice(page.indexOf("<main"), page.indexOf("</main>"));
+  const blockStart = main.indexOf('aria-labelledby="kept-testers-h"');
+  if (blockStart >= 0) {
+    const blockEnd = main.indexOf("</section>", blockStart);
+    main = main.slice(0, main.lastIndexOf("<section", blockStart)) + main.slice(blockEnd + "</section>".length);
+  }
   assert.ok(!main.includes("—"), "no em dash stands in the page's own wording");
 });
 

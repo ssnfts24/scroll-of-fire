@@ -223,13 +223,21 @@ test("query battery: packed road and plain road return identical results", () =>
 });
 
 test("deep-page query: the answer in passage 100 leads on both roads", () => {
+  /* Re-pinned at the #626 landing (Dec 20, 2026): the reading
+   * room's library now rides the index, and three library books
+   * carry the word "collaborators" too, so the answer is no
+   * longer the index's only one. The pin's heart stands: within
+   * the house record (the pages area), passage 100 of the white
+   * paper is the one answer, first among the record's results,
+   * on both roads alike, and its page group stands. */
   for (const docsByArea of [plainDocs, servingDocs]) {
     const index = buildIndex(docsByArea);
     const { results } = Core.search(index, "collaborators", { limit: 200 });
-    assert.equal(results.length, 1);
-    assert.equal(results[0].doc.i, "page:codex-white-paper.html#p100");
+    const recordResults = results.filter(r => r.doc.a === "pages");
+    assert.equal(recordResults.length, 1);
+    assert.equal(recordResults[0].doc.i, "page:codex-white-paper.html#p100");
     const groups = Core.groupResults(results);
-    assert.equal(groups[0].doc.g, "codex-white-paper.html");
+    assert.ok(groups.some(g => g.doc.g === "codex-white-paper.html"));
   }
 });
 
