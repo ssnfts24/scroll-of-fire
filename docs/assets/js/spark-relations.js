@@ -42,7 +42,7 @@
         },
         {
           "href": "episodes.html",
-          "label": "The Episode Library"
+          "label": "the Episode Library"
         },
         {
           "href": "map.html",
@@ -52,7 +52,7 @@
       "account.html": [
         {
           "href": "companions.html",
-          "label": "Companions"
+          "label": "the Hearth"
         },
         {
           "href": "index.html",
@@ -113,6 +113,38 @@
           "label": "the Theory"
         }
       ],
+      "codex-guide.html": [
+        {
+          "href": "search.html",
+          "label": "Living Search"
+        },
+        {
+          "href": "moons.html",
+          "label": "the 13 Moons page"
+        },
+        {
+          "href": "codex-atlas.html",
+          "label": "the Codex Atlas"
+        }
+      ],
+      "companions.html": [
+        {
+          "href": "living-time-sphere.html",
+          "label": "Living Time Sphere"
+        },
+        {
+          "href": "witness.html",
+          "label": "Witness's page"
+        },
+        {
+          "href": "how-buying-works.html",
+          "label": "How Buying Works"
+        },
+        {
+          "href": "your-circle.html",
+          "label": "Your Circle"
+        }
+      ],
       "downloads.html": [
         {
           "href": "systems/archive.html",
@@ -129,6 +161,24 @@
         {
           "href": "miteshelf.html",
           "label": "Miteshelf"
+        }
+      ],
+      "episodes.html": [
+        {
+          "href": "map.html",
+          "label": "The Traveller's Map"
+        },
+        {
+          "href": "companions.html",
+          "label": "the Hearth"
+        },
+        {
+          "href": "living-time-sphere.html",
+          "label": "Living Time Sphere"
+        },
+        {
+          "href": "shop.html",
+          "label": "the Shop"
         }
       ],
       "ethics.html": [
@@ -188,7 +238,7 @@
         },
         {
           "href": "companions.html",
-          "label": "Companions"
+          "label": "the Hearth"
         },
         {
           "href": "install.html",
@@ -292,7 +342,7 @@
       "meet.html": [
         {
           "href": "companions.html",
-          "label": "Companions"
+          "label": "the Hearth"
         },
         {
           "href": "hearthmind-engine.html",
@@ -361,6 +411,24 @@
           "label": "The Common Hearth"
         }
       ],
+      "pay.html": [
+        {
+          "href": "shop.html",
+          "label": "the Shop"
+        },
+        {
+          "href": "how-buying-works.html",
+          "label": "How Buying Works"
+        },
+        {
+          "href": "spatt/index.html",
+          "label": "Hosted Shops"
+        },
+        {
+          "href": "living-time-sphere.html",
+          "label": "Living Time Sphere"
+        }
+      ],
       "school.html": [
         {
           "href": "hearthmind-engine.html",
@@ -372,7 +440,7 @@
         },
         {
           "href": "companions.html",
-          "label": "Companions"
+          "label": "the Hearth"
         },
         {
           "href": "sparkfellow.html",
@@ -386,7 +454,7 @@
         },
         {
           "href": "codex-guide.html",
-          "label": "The Codex Guide"
+          "label": "the Guide"
         },
         {
           "href": "hub.html",
@@ -430,7 +498,7 @@
         },
         {
           "href": "pay.html",
-          "label": "Pay at the Table"
+          "label": "Codex Pay"
         }
       ],
       "sparkept.html": [
@@ -552,7 +620,7 @@
         },
         {
           "href": "companions.html",
-          "label": "Companions"
+          "label": "the Hearth"
         }
       ],
       "wake-the-world.html": [
@@ -584,7 +652,7 @@
         },
         {
           "href": "companions.html",
-          "label": "Companions"
+          "label": "the Hearth"
         },
         {
           "href": "theory/equations/eq02.html",

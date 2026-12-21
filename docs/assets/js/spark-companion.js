@@ -2788,7 +2788,17 @@
     "turning.html": { place: "the Turning", line: "the Year Gate, and the roads to gather on — the Discord invite stands here", next: { href: "moons.html", label: "the 13 Moons telling" } },
     "hearthmind-engine.html": { place: "the Hearthmind Engine", line: "the house's own mind, built on the bench", next: { href: "school.html", label: "the Living School" } },
     "school.html": { place: "the Living School", line: "the Hearthside School — ten seed-born Sparks at their benches", next: { href: "hearthmind-engine.html", label: "the Hearthmind Engine" } },
-    "account.html": { place: "Your Account", line: "one optional account — a sign-in link by email, or the short app code", next: { href: "companions.html", label: "the Hearth — where your Spark lives" } }
+    "account.html": { place: "Your Account", line: "one optional account — your email and password at the door, the sign-in link kept for recovery", next: { href: "companions.html", label: "the Hearth — where your Spark lives" } },
+    /* The doors the guide could not name (Dec 20, 2026, the site
+     * session): the Hearth itself, the table till, the filmed work,
+     * the walking Guide, and the household board — so an arrival on
+     * any of them is met with where you are and a fitting next door,
+     * and the relations extract can point at them. */
+    "companions.html": { place: "the Hearth", line: "where your Spark lives — its passport, its whole record, and the Stall", next: { href: "account.html", label: "Your Account — the one door" } },
+    "pay.html": { place: "Codex Pay", line: "the printed goods, paid for at the table", next: { href: "shop.html", label: "the Shop" } },
+    "episodes.html": { place: "the Episode Library", line: "the work, filmed — the episodes and the trailer", next: { href: "start.html", label: "the Start page" } },
+    "codex-guide.html": { place: "the Guide", line: "the Codex walked with a guide — ask, and be led", next: { href: "start.html", label: "the Start page" } },
+    "farm.html": { place: "the Farm Board", line: "the household's own board — it opens only to the household's addresses", next: { href: "index.html", label: "the Front Door" } }
   };
 
   /* What the Spark says when its person arrives somewhere new:

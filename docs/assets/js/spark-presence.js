@@ -1430,11 +1430,15 @@
           ["The Shop", "shop.html", "Calendars, decks, and things made by hand."],
           ["The Artifact Registry", "shop.html", "The made pieces — tensor bands, engraved stones, copper work — standing at the Shop."],
           ["The Covenant Caravan", "covenant-caravan.html", "The road of resilience: sovereignty, in plain words."],
+          ["SPATT", "spatt/about.html", "The shop that is yours: your own shop page under the Codex roof."],
+          ["Codex Pay", "pay.html", "The printed goods, paid for at the table."],
           ["Downloads", "downloads.html", "The app and the game, each one tap from its file."]
         ] },
       { name: "The Deep", line: "The Deep — the story, the library, and the roots of the work.",
         doors: [
           ["The Story and Start Here", "start.html", "What the Codex is, and the guided road in."],
+          ["The Guide", "codex-guide.html", "The Codex walked with a guide: ask, and be led."],
+          ["The Episode Library", "episodes.html", "The work, filmed: the episodes and the trailer."],
           ["The Scroll Library", "scroll/", "The writings, shelf by shelf."],
           ["The Theory", "theory.html", "The framework and the Equation, in full."],
           ["The Hebrew Lexicon", "scroll/lexicon.html", "The words and their roots."],
@@ -1448,6 +1452,7 @@
       { name: "The House", line: "The House — your place in it, and the house's own record.",
         doors: [
           ["Companions", "companions.html", "Meet the Spark, and bring yours home."],
+          ["The School", "school.html", "The Hearthside School: ten Sparks at their lessons."],
           ["Your Account", "account.html", "One account for the site and the app; what your Spark carries follows you."],
           ["Support", "https://cash.app/$CodexOfReality", "Support the work directly."],
           ["The Witness page", "witness.html", "Witness's own page, in its own voice."],
@@ -2354,35 +2359,65 @@
         button.classList.remove("name-below", "name-above");
         if (nameSide) button.classList.add(nameSide);
       }
-      if (best.score <= nw * nh * 0.3) {
-        nameNudges = 0;
-        return "";
-      }
-      /* Every side is busy: the stand itself nudges. Each
-       * short step is tried on paper — the figure's art
-       * carried with it — and the Spark walks to the first
-       * stand whose name-ground is quiet, or the quietest
-       * going. Two nudges per stand, no more: then the pool
-       * and the stronger type carry the reading. */
-      if (!canNudge || nameNudges >= 2) return "";
+      const nameCalm = best.score <= nw * nh * 0.3;
+      if (nameCalm) nameNudges = 0;
       const shifts = [
         { x: 0, y: 64 }, { x: 0, y: -64 }, { x: 0, y: 128 }, { x: 0, y: -128 },
         { x: 84, y: 0 }, { x: -84, y: 0 },
         { x: 84, y: 64 }, { x: -84, y: 64 }, { x: 84, y: -64 }, { x: -84, y: -64 },
         { x: 0, y: 196 }, { x: 0, y: -196 }
       ];
-      let chosen = null;
-      let chosenScore = best.score;
+      if (!nameCalm) {
+        /* Every side is busy: the stand itself nudges. Each
+         * short step is tried on paper — the figure's art
+         * carried with it — and the Spark walks to the first
+         * stand whose name-ground is quiet, or the quietest
+         * going. Two nudges per stand, no more: then the pool
+         * and the stronger type carry the reading. */
+        if (!canNudge || nameNudges >= 2) return "";
+        let chosen = null;
+        let chosenScore = best.score;
+        for (const d of shifts) {
+          const moved = { left: a.left + d.x, top: a.top + d.y, right: a.right + d.x, bottom: a.bottom + d.y, width: a.width, height: a.height };
+          let m = Infinity;
+          for (const s of nameStands(moved, nw, nh, lines)) if (s.score < m) m = s.score;
+          if (m <= nw * nh * 0.3) { chosen = d; chosenScore = m; break; }
+          if (m < chosenScore * 0.5) { chosen = d; chosenScore = m; }
+        }
+        if (chosen) {
+          nameNudges += 1;
+          target = clampPos({ x: pos.x + chosen.x, y: pos.y + chosen.y });
+          state = "move";
+          wake();
+          return "nudged";
+        }
+      }
+      /* The figure itself keeps calm ground (Dec 20, 2026,
+       * the site session, on Aaron’s screenshot of the Today
+       * page): the name learned to step off the words in
+       * November, but the figure’s own stand was never
+       * weighed, and the Spark came to rest across the day’s
+       * text — its plate and pool over the words it had come
+       * to explain. The same weighing now covers the stand
+       * itself: a resting Spark whose body buries the page’s
+       * lines steps by the same ladder to the first stand
+       * where its figure leaves the words clear, or the
+       * quietest going. The two-nudge bound is shared with
+       * the name’s steps, so the Spark never fidgets. */
+      const standCover = nameCover(a, lines);
+      if (!canNudge || nameNudges >= 2) return "";
+      if (standCover <= a.width * a.height * 0.45) return "";
+      let figChosen = null;
+      let figScore = standCover;
       for (const d of shifts) {
         const moved = { left: a.left + d.x, top: a.top + d.y, right: a.right + d.x, bottom: a.bottom + d.y, width: a.width, height: a.height };
-        let m = Infinity;
-        for (const s of nameStands(moved, nw, nh, lines)) if (s.score < m) m = s.score;
-        if (m <= nw * nh * 0.3) { chosen = d; chosenScore = m; break; }
-        if (m < chosenScore * 0.5) { chosen = d; chosenScore = m; }
+        const cover = nameCover(moved, lines);
+        if (cover <= a.width * a.height * 0.2) { figChosen = d; figScore = cover; break; }
+        if (cover < figScore * 0.5) { figChosen = d; figScore = cover; }
       }
-      if (!chosen) return "";
+      if (!figChosen) return "";
       nameNudges += 1;
-      target = clampPos({ x: pos.x + chosen.x, y: pos.y + chosen.y });
+      target = clampPos({ x: pos.x + figChosen.x, y: pos.y + figChosen.y });
       state = "move";
       wake();
       return "nudged";
