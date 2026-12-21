@@ -291,6 +291,34 @@
         } catch (e) { return null; }
       }
 
+      /* The account figure's stage is its Whole Record's
+       * growth stage — the same stage it stands at everywhere
+       * (Spark Visual Standard §5, the site sweep). The whole
+       * record this page already holds serves when it stands;
+       * otherwise the stored record is read through the
+       * module's own road. Any failure gives the born stage. */
+      function visualStageOf(spark, wholeHint) {
+        try {
+          const Core = root.SparkCompanion;
+          if (!Core || typeof Core.visualGrowthFor !== "function" || !spark) return 0;
+          let whole = wholeHint && wholeHint.passportCode ? wholeHint : null;
+          if (!whole) {
+            const W = root.SparkWholeRecord;
+            if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+              const text = W.readStored(root.localStorage);
+              whole = text ? W.parse(text, Core) : null;
+            }
+          }
+          let pdNow = null;
+          try {
+            const pos = root.SOFTemporalCursor && typeof root.SOFTemporalCursor.resolvePosition === "function"
+              ? root.SOFTemporalCursor.resolvePosition(new Date()) : null;
+            pdNow = pos ? pos.dayOfPatternYear : null;
+          } catch (e2) { pdNow = null; }
+          return Core.visualGrowthFor({ whole, seed: spark.record.seed, patternDayNow: pdNow }).stage;
+        } catch (e) { return 0; }
+      }
+
       function moonNameFor(n) {
         try {
           const moons = root.PatternCalendarData && root.PatternCalendarData.moons;
@@ -378,7 +406,7 @@
         if (spark && root.SparkCompanion && root.SparkCompanion.renderSVG) {
           try {
             const fig = make("div", "acct-home-figure");
-            fig.innerHTML = root.SparkCompanion.renderSVG(spark.companion, { stage: 0 });
+            fig.innerHTML = root.SparkCompanion.renderSVG(spark.companion, { stage: visualStageOf(spark, rec) });
             fig.setAttribute("role", "img");
             fig.setAttribute("aria-label", `${view.name}, a ${view.kindName} Spark`);
             box.appendChild(fig);
@@ -757,7 +785,7 @@
         };
         if (Core && typeof Core.renderSVG === "function" && spark) {
           try {
-            const svg = Core.renderSVG(spark.companion, { stage: 0 });
+            const svg = Core.renderSVG(spark.companion, { stage: visualStageOf(spark, rec) });
             const img = new Image();
             img.onload = () => finish(img);
             img.onerror = () => finish(null);

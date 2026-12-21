@@ -422,7 +422,32 @@
     if (!record) return;
     const companion = Core.generate(record.seed);
     if (!companion) return;
-    const stage = Core.stageOf(record, companion).index;
+    /* The watching figure stands at its Whole Record's
+     * growth stage — the same stage it stands at everywhere
+     * (Spark Visual Standard §5, the site sweep), read
+     * through the whole record module's own road; any
+     * failure gives the born stage. */
+    let stage = 0;
+    try {
+      if (typeof Core.visualGrowthFor === "function") {
+        let whole = null;
+        const W = window.SparkWholeRecord;
+        if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+          const wtext = W.readStored(window.localStorage);
+          whole = wtext ? W.parse(wtext, Core) : null;
+        }
+        let pdNow = null;
+        if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+          let tz = "UTC";
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+          const t = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
+          pdNow = t ? t.dayOfPatternYear : null;
+        }
+        stage = Core.visualGrowthFor({ whole, seed: record.seed, patternDayNow: pdNow }).stage;
+      } else {
+        stage = Core.stageOf(record, companion).index;
+      }
+    } catch { stage = 0; }
     document.addEventListener("fullscreenchange", () => {
       const fs = document.fullscreenElement;
       document.querySelectorAll(".spark-film-watch").forEach((el) => el.remove());

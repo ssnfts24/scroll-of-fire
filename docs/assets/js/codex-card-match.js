@@ -575,10 +575,35 @@
     var table = el("div", "match-table");
     var witness = el("div", "match-witness");
     if (companion && window.SparkCompanion) {
-      var stage = window.SparkCompanion.stageOf(companionRecord, companion);
+      /* The witness stands at its Whole Record's growth
+       * stage — the same stage it stands at everywhere
+       * (Spark Visual Standard §5, the site sweep), read
+       * through the whole record module's own road; any
+       * failure gives the born stage. */
+      var figStage = 0;
+      try {
+        if (typeof window.SparkCompanion.visualGrowthFor === "function") {
+          var whole = null;
+          var W = window.SparkWholeRecord;
+          if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+            var wtext = W.readStored(window.localStorage);
+            whole = wtext ? W.parse(wtext, window.SparkCompanion) : null;
+          }
+          var pdNow = null;
+          if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+            var tz = "UTC";
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e2) { /* UTC stands */ }
+            var t = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
+            pdNow = t ? t.dayOfPatternYear : null;
+          }
+          figStage = window.SparkCompanion.visualGrowthFor({ whole: whole, seed: companionRecord.seed, patternDayNow: pdNow }).stage;
+        } else {
+          figStage = window.SparkCompanion.stageOf(companionRecord, companion).index;
+        }
+      } catch (e) { figStage = 0; }
       var art = el("span", "match-witness__art" + (flash ? " is-delighted" : ""));
       art.innerHTML = window.SparkCompanion.renderSVG(companion, {
-        stage: stage.index,
+        stage: figStage,
         revealed: window.SparkCompanion.revealsFor({ record: companionRecord, companion: companion }).revealed,
         wrap: window.SparkCompanion.wrapFor(companionRecord)
       });

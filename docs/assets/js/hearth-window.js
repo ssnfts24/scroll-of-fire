@@ -51,7 +51,7 @@
       }
     } catch { record = null; }
     const companion = record ? Core.generate(record.seed) : null;
-    const stage = companion ? (Core.stageOf(record, companion)?.index || 0) : 0;
+    let stage = companion ? (Core.stageOf(record, companion)?.index || 0) : 0;
 
     let whole = null;
     let wholeText = null;
@@ -61,6 +61,23 @@
         if (wholeText) whole = root.SparkWholeRecord.parse(wholeText, Core);
       }
     } catch { whole = null; wholeText = null; }
+    /* The figure's stage is its Whole Record's growth stage —
+     * the same stage it stands at everywhere (Spark Visual
+     * Standard §5, the site sweep): the record's stage where
+     * a record stands, the born stage where none does — the
+     * one law every surface now reads. The window already
+     * holds the parsed record. */
+    if (companion && typeof Core.visualGrowthFor === "function") {
+      try {
+        let pdNow = null;
+        try {
+          const pos = root.SOFTemporalCursor && typeof root.SOFTemporalCursor.resolvePosition === "function"
+            ? root.SOFTemporalCursor.resolvePosition(new Date()) : null;
+          pdNow = pos ? pos.dayOfPatternYear : null;
+        } catch { pdNow = null; }
+        stage = Core.visualGrowthFor({ whole, seed: record.seed, patternDayNow: pdNow }).stage;
+      } catch { /* the ladder's stage stands */ }
+    }
     const cardCount = whole && whole.cards ? Object.keys(whole.cards).length : 0;
     const goodsCount = whole && whole.goods ? Object.keys(whole.goods).length : 0;
 

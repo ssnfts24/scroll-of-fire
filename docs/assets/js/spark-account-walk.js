@@ -74,8 +74,31 @@
     var figureEl = document.getElementById("acct-walk-figure");
     if (spark && figureEl && window.SparkCompanion.renderSVG) {
       try {
+        /* The walk's figure stands at its Whole Record's
+         * growth stage — the same stage it stands at
+         * everywhere (Spark Visual Standard §5, the site
+         * sweep), read through the module's own road; any
+         * failure gives the born stage. */
+        var figStage = 0;
+        var Core2 = window.SparkCompanion;
+        if (typeof Core2.visualGrowthFor === "function") {
+          var whole = null;
+          var W = window.SparkWholeRecord;
+          if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+            var wtext = W.readStored(window.localStorage);
+            whole = wtext ? W.parse(wtext, Core2) : null;
+          }
+          var pdNow = null;
+          if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+            var tz = "UTC";
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e2) { /* UTC stands */ }
+            var t = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
+            pdNow = t ? t.dayOfPatternYear : null;
+          }
+          figStage = Core2.visualGrowthFor({ whole: whole, seed: spark.record.seed, patternDayNow: pdNow }).stage;
+        }
         figureEl.innerHTML =
-          window.SparkCompanion.renderSVG(spark.companion, { stage: 0 });
+          window.SparkCompanion.renderSVG(spark.companion, { stage: figStage });
         figureEl.hidden = false;
       } catch (e) { /* no figure rather than a broken one */ }
     }

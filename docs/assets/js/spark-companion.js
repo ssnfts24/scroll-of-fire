@@ -2511,6 +2511,118 @@
     return stageFor(growthPoints(record), pace);
   }
 
+  /* ---- the visual growth (Spark Visual Standard §5) ----
+   * The LOOK's growth, derived from the Whole Record alone —
+   * the same measure Sparkfellow's SparkVisual carries, struck
+   * with the same numbers, so a Spark stands at the same stage
+   * on the site as in the apps: one record, one growth,
+   * everywhere.
+   *   G = E + 2·C + 3·H + 4·M
+   * E = Ember entries standing in #E, C = cards held in #C,
+   * H = honours standing in #H, M = whole Moons lived — the
+   * birth Pattern Day read from the seed against today's, the
+   * difference taken around the counted year (364) when it
+   * wraps. Stages: Ember below 6, Flame 6–23, Radiant at 24.
+   * Earned only, by the standard's law: goods (#G) and dress
+   * (#D) are never read here — bought things are presence-only
+   * and never imitate earned growth.
+   * What stands when no Whole Record can: the born growth —
+   * a record that is absent, another Spark's (its passport
+   * seed is not this seed), or damaged (its seal does not
+   * check out; a damaged record is refused whole, here as
+   * everywhere) gives the honest Ember stage, never a guess.
+   * This drives the figure's rendering only. The faithfulness
+   * ladder above (stageOf) still speaks where it always has —
+   * the voice's stages, the panel's stage words, the progress
+   * lines — the site's own customs, untouched by the look. */
+  const VISUAL_STAGE_NAMES = ["Ember", "Flame", "Radiant"];
+
+  /* The seed's visual character — the Spark Visual Standard's
+   * §4 character, derived from the seed's own ":visual"
+   * stream, in the same draw order and ranges as the
+   * Sparkfellow port (core/SparkVisual.character): the tempo
+   * of every breath, blink and twinkle; the twinkle's own
+   * period; the aura's spread; the halo ring's sweep sign; the
+   * seed's halo mote count; the depth warmth; and the halo
+   * motes' placements (nine struck, a Spark wears the first
+   * seed + growth of them). Before this port the website had
+   * no :visual stream at all: its figures breathed, blinked
+   * and twinkled at one fixed rate for every Spark, while the
+   * same Spark in Sparkfellow lived at its own tempo. This is
+   * the derivation the site's life now reads, so the being
+   * acts at the same tempo on both surfaces. Deterministic:
+   * the same seed speaks the same character everywhere. */
+  function visualCharacterFor(seed) {
+    if (!seed) return null;
+    const rand = mulberry32(hashString(String(seed) + ":visual"));
+    const tempoFactor = 0.82 + 0.40 * rand();
+    const twinklePeriodMs = 2600 + 1800 * rand();
+    const auraSpread = 0.85 + 0.45 * rand();
+    const ringSweep = rand() < 0.5 ? -1 : 1;
+    const haloCount = Math.floor(rand() * 6);
+    const depthWarmthDeg = -12 + 24 * rand();
+    const motes = [];
+    for (let i = 0; i < 9; i++) {
+      motes.push({
+        angle: rand() * Math.PI * 2,
+        radius: 1.55 + rand() * 0.75,
+        size: 0.05 + rand() * 0.05,
+        phase: rand(),
+        accent: i % 3 === 2
+      });
+    }
+    return { tempoFactor, twinklePeriodMs, auraSpread, ringSweep, haloCount, depthWarmthDeg, motes };
+  }
+
+  /* The tempo a Spark actually moves at: its seed's tempo,
+   * settled toward 1.00 by its growth — the standard's §5
+   * settled tempo, the Sparkfellow port's own formula
+   * (settledTempo). A missing character moves at 1.00; a
+   * missing growth leaves the seed's tempo unsettled. */
+  function settledTempoFor(character, growth) {
+    if (!character) return 1;
+    if (!growth) return character.tempoFactor;
+    return 1 + (character.tempoFactor - 1) * (1 - growth.tempoSettle);
+  }
+  function bornVisualGrowth() {
+    return {
+      score: 0, stage: 0, stageName: VISUAL_STAGE_NAMES[0], recordStands: false,
+      emberEntries: 0, cardsHeld: 0, honours: 0, moonsLived: 0,
+      glowBonus: 0, liftStrength: 0.8, haloBonus: 0, ringArcs: 3,
+      tempoSettle: 0, roamBonus: 0
+    };
+  }
+  function visualGrowthFor({ whole, seed, patternDayNow } = {}) {
+    if (!whole || whole.sealState === "damaged") return bornVisualGrowth();
+    const parsed = whole.passportCode ? parsePassportCode(whole.passportCode) : null;
+    if (!parsed || !seed || parsed.seed !== seed) return bornVisualGrowth();
+    const birth = parseSeed(seed);
+    if (!birth) return bornVisualGrowth();
+    const emberEntries = Array.isArray(whole.embers) ? whole.embers.length : 0;
+    const cardsHeld = whole.cards ? Object.keys(whole.cards).length : 0;
+    const honours = Array.isArray(whole.honours) ? whole.honours.length : 0;
+    let moonsLived = 0;
+    if (typeof patternDayNow === "number" && Number.isFinite(patternDayNow)) {
+      let days = patternDayNow - birth.patternDay;
+      if (days < 0) days += 364;
+      if (days < 0) days = 0;
+      moonsLived = Math.floor(days / 28);
+    }
+    const score = emberEntries + 2 * cardsHeld + 3 * honours + 4 * moonsLived;
+    const stage = score >= 24 ? 2 : score >= 6 ? 1 : 0;
+    const g40 = Math.min(1, score / 40);
+    return {
+      score, stage, stageName: VISUAL_STAGE_NAMES[stage], recordStands: true,
+      emberEntries, cardsHeld, honours, moonsLived,
+      glowBonus: 0.1 * g40,
+      liftStrength: 0.8 + 0.5 * g40,
+      haloBonus: Math.floor(4 * Math.min(1, score / 32)),
+      ringArcs: 3 + stage,
+      tempoSettle: 0.35 * g40,
+      roamBonus: 0.12 * g40
+    };
+  }
+
   /* Progress, in honest counts, for the panel: where it stands,
    * what the next stage asks, how far away that is, and the facts
    * the points came from — returns, practice, pages — so a keeper
@@ -3612,6 +3724,10 @@
     growthPoints,
     stageFor,
     stageOf,
+    VISUAL_STAGE_NAMES,
+    visualGrowthFor,
+    visualCharacterFor,
+    settledTempoFor,
     progressOf,
     growthEventFor,
     markStageSeen,

@@ -73,8 +73,27 @@
       bigCtrl3d = null;
     }
     art.classList.remove("has-3d");
+    /* Its manner at home (the behavioural unification,
+     * Dec 21, 2026): the stage's life runs at the Spark's
+     * settled tempo with its own twinkle period, and it
+     * rests in its own idle motion — the same measures as
+     * the roaming figure and as Sparkfellow's stage. */
+    try {
+      const character = typeof Core.visualCharacterFor === "function"
+        ? Core.visualCharacterFor(homeArt.companion.seed) : null;
+      if (character) {
+        const tempo = typeof Core.settledTempoFor === "function"
+          ? Core.settledTempoFor(character, homeArt.visual) : character.tempoFactor;
+        art.style.setProperty("--spark-tempo", String(Math.round(tempo * 1000) / 1000));
+        art.style.setProperty("--spark-twinkle", String(Math.round(character.twinklePeriodMs) / 1000) + "s");
+      }
+      const birthProfile = window.SparkBirth && window.SparkBirth.birthFor
+        ? window.SparkBirth.birthFor(homeArt.companion.seed, Core) : null;
+      const idle = birthProfile && birthProfile.temper ? birthProfile.temper.idleMotion : null;
+      if (idle) art.dataset.sparkIdle = idle;
+    } catch { /* the standing manner holds */ }
     art.innerHTML = Core.renderSVG(homeArt.companion, {
-      stage: homeArt.stage.index, revealed: homeArt.revealed,
+      stage: homeArt.visual.stage, revealed: homeArt.revealed,
       wrap: Core.wrapFor(homeArt.record),
       /* The widened birth profile on the main figure (Dec 7,
        * 2026, the Oracle standard), when the birth module
@@ -94,7 +113,7 @@
     if (with3d && window.Spark3D) {
       try {
         bigCtrl3d = window.Spark3D.mount(art, homeArt.companion, {
-          stage: homeArt.stage.index,
+          stage: homeArt.visual.stage,
           px: 190,
           revealed: homeArt.revealed,
           wrap: Core.wrapFor(homeArt.record)
@@ -551,6 +570,27 @@
     };
   }
 
+  /* The standing figure's growth, from the Whole Record this
+   * device holds for this Spark (Spark Visual Standard §5) —
+   * read through the module's own road, after the ledger sync
+   * above has freshened what stands. Any failure gives the
+   * born growth: the figure stands at the honest Ember stage. */
+  function storedVisualGrowth(record, today) {
+    const seed = record ? record.seed : null;
+    const patternDayNow = today ? today.dayOfPatternYear : null;
+    try {
+      const Whole = window.SparkWholeRecord;
+      if (!Whole || typeof Whole.readStored !== "function" || typeof Whole.parse !== "function") {
+        return Core.visualGrowthFor({ whole: null, seed, patternDayNow });
+      }
+      const text = Whole.readStored(window.localStorage);
+      const whole = text ? Whole.parse(text, Core) : null;
+      return Core.visualGrowthFor({ whole, seed, patternDayNow });
+    } catch {
+      return Core.visualGrowthFor({ whole: null, seed, patternDayNow });
+    }
+  }
+
   /* ---------- the companion view ---------- */
 
   async function showCompanion(today) {
@@ -578,6 +618,12 @@
 
     const companion = Core.generate(record.seed);
     const stage = Core.stageOf(record, companion);
+    /* The standing figure answers to the Whole Record's
+     * growth (Visual Standard §5) — the same stage the apps
+     * draw. The stage words below keep the local ladder's own
+     * account, and the record's line stands beside them when
+     * a record stands, so figure and words agree. */
+    const visual = storedVisualGrowth(record, today);
     const name = Core.displayName(record, companion);
 
     $("#spark-meet").hidden = true;
@@ -585,7 +631,7 @@
     view.hidden = false;
 
     const revealed = Core.revealsFor({ record, companion }).revealed;
-    homeArt = { record, companion, stage, revealed };
+    homeArt = { record, companion, stage, visual, revealed };
     /* Plainly itself when nothing is dressed — the 3D body
      * included; dressed from the record when a dressing
      * stands, the dressed figure taking the same seat. The
@@ -627,6 +673,16 @@
         : `Its name comes from its seed: the same seed speaks the same name anywhere.`;
     $("#spark-stage").textContent =
       `Stage ${stage.index + 1} of ${Core.STAGES.length}: ${stage.name} — ${stage.points} growth points`;
+    /* The figure's standing, from its Whole Record — the
+     * measure every surface shares (Visual Standard §5),
+     * named beside the local ladder's words so the figure
+     * above and the words below tell one story. */
+    if (visual.recordStands) {
+      $("#spark-stage").textContent +=
+        ` By its Whole Record it stands ${visual.stageName} — growth ${visual.score} ` +
+        `(${visual.emberEntries} ember entries, ${visual.cardsHeld} cards held, ` +
+        `${visual.honours} honours, ${visual.moonsLived} moons lived), the same stage it stands at in the apps.`;
+    }
     /* The long path (Aaron, Nov 26, 2026): the smaller stages
      * between the great arcs, generated from this Spark's own
      * seed — growth felt often, not four times in a life. */

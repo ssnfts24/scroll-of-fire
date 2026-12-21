@@ -298,9 +298,34 @@
     return !document.querySelector(".spark-encounter");
   }
 
+  /* The greeting figure's growth, from the Whole Record this
+   * device holds for this Spark (Spark Visual Standard §5) —
+   * the same stage the Spark stands at everywhere. Read
+   * through the whole record module's own road; any failure
+   * gives the born growth. */
+  function storedVisualGrowth(record) {
+    const seed = record ? record.seed : null;
+    let patternDayNow = null;
+    try {
+      const t = todayCoordinate();
+      patternDayNow = t ? t.dayOfPatternYear : null;
+    } catch { patternDayNow = null; }
+    try {
+      const W = window.SparkWholeRecord;
+      if (!W || typeof W.readStored !== "function" || typeof W.parse !== "function") {
+        return Core.visualGrowthFor({ whole: null, seed, patternDayNow });
+      }
+      const text = W.readStored(window.localStorage);
+      const whole = text ? W.parse(text, Core) : null;
+      return Core.visualGrowthFor({ whole, seed, patternDayNow });
+    } catch {
+      return Core.visualGrowthFor({ whole: null, seed, patternDayNow });
+    }
+  }
+
   function keeperFigure(record, companion, opts) {
     return Core.renderSVG(companion, {
-      stage: Core.stageOf(record, companion).index,
+      stage: storedVisualGrowth(record).stage,
       revealed: Core.revealsFor({ record, companion }).revealed,
       wrap: Core.wrapFor(record),
       ...(opts || {})
@@ -1815,8 +1840,11 @@
     dismissOffer();
     if (document.querySelector(".spark-roam.is-tour")) return;
     const name = Core.displayName(record, companion);
+    /* The offer is made by the same figure the walks bring —
+     * one being, one drawing (the unification, Dec 21, 2026):
+     * not a plainer glyph-tier sketch of it. */
     const roam = createRoamer(record, companion,
-      Core.renderSVG(companion, { stage: 0, flameTier: "glyph" }),
+      keeperFigure(record, companion),
       (r) => {
         r.whoEl.textContent = name;
         r.textEl.textContent = text;
