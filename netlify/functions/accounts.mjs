@@ -118,6 +118,8 @@ import {
   endAccount,
   fetchSparkRecordByPassport,
   issueAppCode,
+  issueHandoff,
+  redeemHandoff,
   pullLines,
   pushLines,
   readCardStrike,
@@ -332,6 +334,26 @@ export default async function handler(request) {
     });
   }
 
+  if (action === "handoff-redeem") {
+    /* The crossing's receiving door (Dec 21, 2026):
+     * the receiving app spends the hand-off token the
+     * offering app minted. Session-less, standing
+     * beside verify-app-code — the token is the proof.
+     * The answer carries the session and the crossing
+     * (from, to, room) and nothing else. Every failure
+     * is the core's one refusal. */
+    const result = await redeemHandoff(
+      store, { token: body.token }, nowMs, sessionSecret);
+    if (!result.ok) return json(400, { ok: false, reason: result.reason });
+    return json(200, {
+      ok: true,
+      session: result.session,
+      email: result.account.email,
+      accountId: result.account.id,
+      crossing: result.crossing,
+    });
+  }
+
   if (action === "spark-by-code") {
     /* The One Link (Dec 20, 2026 — Aaron's ruling:
      * "simply paste their full passport code and link
@@ -472,6 +494,19 @@ export default async function handler(request) {
      * its hash. */
     const result = await issueAppCode(store, account, nowMs);
     return json(200, result);
+  }
+  if (action === "handoff-mint") {
+    /* The crossing's offering door (Dec 21, 2026):
+     * behind the verified session, like the app code —
+     * the account the token will sign in is THIS
+     * session's account, taken from the session alone.
+     * The body names only the crossing (fromApp, toApp,
+     * room); the core refuses any crossing the house
+     * does not run, and Sparkept is never among them. */
+    const result = await issueHandoff(store, account, {
+      fromApp: body.fromApp, toApp: body.toApp, room: body.room,
+    }, nowMs);
+    return json(result.ok ? 200 : 400, result);
   }
   if (action === "whoami") {
     /* SPEC S0 (Dec 8, 2026): the caller's own identity

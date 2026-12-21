@@ -910,6 +910,124 @@ export async function verifyAppCode(store, { email, code }, nowMs, sessionSecret
   return { ok: true, account, session };
 }
 
+/* ================= the crossing hand-off (Dec 21, 2026) ================= */
+
+/* THE HAND-OFF TOKEN — the app-to-app crossing's core
+ * (spark-across-the-apps-2026-12-21 §2.3; Fork 1 RULED
+ * by Aaron, Dec 21, 2026, 06:03 PST: "Yes — the Spark
+ * may offer crossings"). The app code's sibling:
+ * purpose-named, one use, ten minutes of life, hash
+ * only at rest. A crossing names where it starts
+ * (fromApp), where it lands (toApp), and the room it
+ * aims at (room). The token carries the CROSSING and
+ * the account it was minted under — never the record
+ * itself: what travels at the receiving door is the
+ * session the redeem mints, and the record moves by
+ * the standing roads behind that session, additions
+ * only, as the Whole Record law governs.
+ *
+ * FENCES, in code, not in prose:
+ *  - Sparkept is never a crossing target and never a
+ *    crossing source: the vault receives nothing, ever.
+ *  - The mint stands behind the verified session (the
+ *    function gates it); the account is the session's
+ *    own, never the body's.
+ *  - Every redeem failure answers ONE refusal —
+ *    "handoff-refused" — for a wrong, spent, expired,
+ *    or unissued token alike.
+ *  - One outstanding token per account per crossing
+ *    (from→to): a fresh mint replaces the old whole,
+ *    as the app code replaces. */
+
+export const HANDOFF_TTL_MS = 10 * 60 * 1000;
+
+/* The house's crossing surfaces, by their road names.
+ * Sparkept is absent by law. */
+export const CROSSING_APPS = [
+  "sparkfellow", "living-day", "number-witness", "payback",
+  "miteshelf", "starspark", "spatt", "story-witness", "wake", "website",
+];
+
+function crossingNameOk(name) {
+  return typeof name === "string" && CROSSING_APPS.includes(name);
+}
+
+/* A room name: one plain word-string the receiving app
+ * maps to its own face. Short, lowercase, dashes. */
+function crossingRoomOk(room) {
+  return typeof room === "string" && /^[a-z0-9][a-z0-9-]{0,39}$/.test(room);
+}
+
+function handoffHash(flat) {
+  return sha256Hex(`handoff:${flat}`);
+}
+
+function freshHandoffToken() {
+  let flat = "";
+  for (let i = 0; i < 12; i++) {
+    flat += APP_CODE_ALPHABET[randomInt(APP_CODE_ALPHABET.length)];
+  }
+  return flat;
+}
+
+export function displayHandoffToken(flat) {
+  return `${flat.slice(0, 4)}-${flat.slice(4, 8)}-${flat.slice(8)}`;
+}
+
+/* Mint: the signed-in keeper's Spark offers a crossing;
+ * the offering app asks the door for the token. The raw
+ * token leaves in this answer and nowhere else; the
+ * door keeps only its hash, the crossing, and the
+ * account it was minted under. */
+export async function issueHandoff(store, account, { fromApp, toApp, room }, nowMs) {
+  if (!crossingNameOk(fromApp) || !crossingNameOk(toApp) || fromApp === toApp) {
+    return { ok: false, reason: "crossing-refused" };
+  }
+  if (!crossingRoomOk(room)) {
+    return { ok: false, reason: "crossing-refused" };
+  }
+  const flat = freshHandoffToken();
+  await store.putHandoff({
+    hash: handoffHash(flat),
+    accountId: account.id,
+    fromApp, toApp, room,
+    expiresAt: nowMs + HANDOFF_TTL_MS,
+    usedAt: null,
+  });
+  return { ok: true, token: displayHandoffToken(flat), expiresAt: nowMs + HANDOFF_TTL_MS };
+}
+
+/* Redeem: the receiving app's call. The token is the
+ * proof; no session rides this road. On success the
+ * token is spent and the answer is the session the
+ * link road mints, plus the crossing it carried — so
+ * the receiving app seats the same Spark and lands the
+ * keeper at the named room. */
+export async function redeemHandoff(store, { token }, nowMs, sessionSecret) {
+  if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
+  const refused = { ok: false, reason: "handoff-refused" };
+  const flat = typeof token === "string"
+    ? token.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
+  if (flat.length !== 12) return refused;
+  for (const ch of flat) {
+    if (!APP_CODE_ALPHABET.includes(ch)) return refused;
+  }
+  const record = await store.getHandoffByHash(handoffHash(flat));
+  if (!record) return refused;
+  if (record.usedAt !== null && record.usedAt !== undefined) return refused;
+  if (nowMs > record.expiresAt) return refused;
+  const account = await store.getAccountById(record.accountId);
+  if (!account) return refused;
+  await store.markHandoffUsed(record.hash, nowMs);
+  const session = signSession(
+    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
+    sessionSecret);
+  return {
+    ok: true, account, session,
+    crossing: { fromApp: record.fromApp, toApp: record.toApp, room: record.room },
+  };
+}
+
 /* ================= the by-code road (One Link, Dec 20, 2026) ================= */
 
 /* THE ONE LINK — Aaron's ruling, Dec 20, 2026: "Someone

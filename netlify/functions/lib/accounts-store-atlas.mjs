@@ -98,6 +98,7 @@ export async function createAtlasStore() {
   const signinGuards = db.collection("signin_guards");
   const resetCodes = db.collection("reset_codes");
   const appCodes = db.collection("app_codes");
+  const handoffs = db.collection("handoffs");
   const resetGuards = db.collection("reset_guards");
   const sparkRecords = db.collection("spark_records");
   const paybackHomes = db.collection("payback_homes");
@@ -221,6 +222,34 @@ export async function createAtlasStore() {
     async deleteAppCodesForAccount(accountId) {
       const r = await appCodes.deleteOne({ _id: accountId });
       return r.deletedCount;
+    },
+    /* ---- the crossing hand-off (Dec 21, 2026) ---- */
+    async putHandoff(record) {
+      await handoffs.deleteMany({
+        accountId: record.accountId, fromApp: record.fromApp, toApp: record.toApp,
+      });
+      await handoffs.updateOne(
+        { _id: record.hash },
+        { $set: {
+          accountId: record.accountId,
+          fromApp: record.fromApp,
+          toApp: record.toApp,
+          room: record.room,
+          expiresAt: record.expiresAt,
+          usedAt: record.usedAt,
+        } },
+        { upsert: true });
+    },
+    async getHandoffByHash(hash) {
+      const doc = await handoffs.findOne({ _id: hash });
+      return doc
+        ? { hash: doc._id, accountId: doc.accountId, fromApp: doc.fromApp,
+            toApp: doc.toApp, room: doc.room, expiresAt: doc.expiresAt,
+            usedAt: doc.usedAt }
+        : null;
+    },
+    async markHandoffUsed(hash, atMs) {
+      await handoffs.updateOne({ _id: hash }, { $set: { usedAt: atMs } });
     },
     async getResetGuard(email) {
       const doc = await resetGuards.findOne({ _id: email });
