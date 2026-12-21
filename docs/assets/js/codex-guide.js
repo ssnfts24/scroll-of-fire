@@ -358,19 +358,11 @@
   async function loadIndex(core, searchRoot) {
     const index = core.createIndex();
     const manifest = await fetchJson(`${searchRoot}manifest.json`);
-    /* The record road carries the house's own pages, scrolls, atlas,
-       lexicon and claims. The library shard is not loaded here: the
-       library speaks to the Guide through the shared mind ground (the
-       shelves), and its twenty-one thousand item documents would bury
-       the record's own directions under the books' words. The site
-       search keeps the library shard whole. (Landing reconciliation,
-       Dec 20, 2026.) */
-    const entries = Array.isArray(manifest.shards)
-      ? manifest.shards.map(shard => [null, shard])
-      : Object.entries(manifest.shards || {});
+    const shards = Array.isArray(manifest.shards)
+      ? manifest.shards
+      : Object.values(manifest.shards || {});
 
-    for (const [area, shard] of entries) {
-      if (area === "library") continue;
+    for (const shard of shards) {
       const file = typeof shard === "string" ? shard : shard.file;
       if (!file) continue;
       const payload = await fetchJson(searchRoot + file);

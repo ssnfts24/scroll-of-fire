@@ -278,13 +278,10 @@ function buildRecordIndex() {
     readFileSync(join(searchRoot, "manifest.json"), "utf8")
   );
   const recordIndex = core.createIndex();
-  /* Mirrors the page's loadIndex: the record road does not load the
-     library shard (the library speaks through the mind ground). */
-  const entries = Array.isArray(searchManifest.shards)
-    ? searchManifest.shards.map(shard => [null, shard])
-    : Object.entries(searchManifest.shards || {});
-  for (const [area, shard] of entries) {
-    if (area === "library") continue;
+  const shards = Array.isArray(searchManifest.shards)
+    ? searchManifest.shards
+    : Object.values(searchManifest.shards || {});
+  for (const shard of shards) {
     const file = typeof shard === "string" ? shard : shard.file;
     const payload = JSON.parse(readFileSync(join(searchRoot, file), "utf8"));
     if (Array.isArray(payload.docs)) core.addDocuments(recordIndex, payload.docs);
