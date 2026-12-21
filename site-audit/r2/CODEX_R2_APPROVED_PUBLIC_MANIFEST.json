@@ -1505,7 +1505,7 @@
     },
     {
       "path": "docs/assets/data/link-graph.json",
-      "sha256": "08da6240443e6734d1cebd4d97b651682af991be5de379268cf46520f7f79f35",
+      "sha256": "01bcc47ffbaeeca84a4c2a6d904e0fb40fdba93312771ff105901b3dc5fe3c46",
       "publicUrl": "https://codexofreality.org/assets/data/link-graph.json",
       "status": "operational"
     },
@@ -8687,7 +8687,7 @@
     },
     {
       "path": "docs/index.html",
-      "sha256": "f368e03b0fe88f1b3bebc009c087e36af497280b4ec3ee5af3b2c0f451ca2b78",
+      "sha256": "31d578cba1d8e4c4397fa399128481f536241c72dea9ee77351035ab0a488854",
       "publicUrl": "https://codexofreality.org/",
       "status": "operational"
     },
