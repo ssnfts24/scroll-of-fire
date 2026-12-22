@@ -47,6 +47,28 @@
  *                                          holds the Spark)
  *            spark-get    {session}          -> that record,
  *                                          the keeper's own only
+ *            card-strike-get {session}       -> the account's
+ *                                          passport-card mark:
+ *                                          struck, and its date
+ *                                          (Dec 19, 2026: the
+ *                                          card's picture is
+ *                                          offered once per
+ *                                          account)
+ *            card-strike  {session}          -> strike the
+ *                                          mark (idempotent;
+ *                                          a standing strike
+ *                                          answers with its
+ *                                          own date)
+ *            card-strike-clear {accountId} + the support
+ *                                          secret header
+ *                                          (x-codex-support-secret,
+ *                                          ACCOUNTS_SUPPORT_SECRET)
+ *                                          -> the re-issue: the
+ *                                          mark cleared on the
+ *                                          keeper's word alone,
+ *                                          on the support road;
+ *                                          fail-closed while
+ *                                          the secret is unset
  *            end-account  {session}          -> true deletion
  *
  * The password road (Nov 30, 2026, Aaron's direction)
@@ -76,10 +98,12 @@
  */
 
 import {
+  clearCardStrike,
   endAccount,
   issueAppCode,
   pullLines,
   pushLines,
+  readCardStrike,
   readSession,
   readSparkRecord,
   registerWithPassword,
@@ -87,6 +111,7 @@ import {
   requestPasswordReset,
   saveSparkRecord,
   seatSparkRecord,
+  strikeCard,
   setPassword,
   setPasswordWithCode,
   signInWithPassword,
@@ -336,6 +361,31 @@ export default async function handler(request) {
     });
   }
 
+  if (action === "card-strike-clear") {
+    /* THE RE-ISSUE (Dec 19, 2026): the card strike's
+     * clearing, on the support road alone. Support acts on
+     * the keeper's word — a lost phone must never mean a
+     * lost card forever — and proves itself with the
+     * support secret, never with the keeper's session (the
+     * keeper may have no session left to hold). The road
+     * fails closed while ACCOUNTS_SUPPORT_SECRET is unset,
+     * and no keeper-facing surface carries this action. */
+    const supportSecret = process.env.ACCOUNTS_SUPPORT_SECRET || null;
+    if (!supportSecret) {
+      return json(503, { ok: false, reason: "support-road-unset" });
+    }
+    if (request.headers.get("x-codex-support-secret") !== supportSecret) {
+      return json(403, { ok: false, reason: "support-secret" });
+    }
+    if (typeof body.accountId !== "string" || !body.accountId) {
+      return json(400, { ok: false, reason: "json-shape" });
+    }
+    const target = await store.getAccountById(body.accountId);
+    if (!target) return json(404, { ok: false, reason: "account-unknown" });
+    const result = await clearCardStrike(store, target.id);
+    return json(200, result);
+  }
+
   // Everything past here needs a live session over a
   // standing account.
   const session = readSession(body?.session, sessionSecret, nowMs);
@@ -412,6 +462,22 @@ export default async function handler(request) {
   }
   if (action === "spark-get") {
     const result = await readSparkRecord(store, account.id);
+    return json(200, result);
+  }
+  if (action === "card-strike-get") {
+    /* The card strike's standing (Dec 19, 2026): this
+     * session's account's mark, and nothing else's — the
+     * account id comes from the verified session, as on
+     * every road past this gate. */
+    const result = await readCardStrike(store, account.id);
+    return json(200, result);
+  }
+  if (action === "card-strike") {
+    /* Strike the mark (Dec 19, 2026): the save that asks
+     * is the striking. Idempotent at the core — a standing
+     * strike answers with its own date and alreadyStruck,
+     * and the mark never moves. */
+    const result = await strikeCard(store, account.id, nowMs);
     return json(200, result);
   }
   if (action === "spark-seat") {

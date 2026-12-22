@@ -246,6 +246,20 @@
     return call({ action: "app-code", session: session() });
   }
 
+  /* The card strike (Dec 19, 2026 — the download offered
+   * once per account): this account's passport-card mark,
+   * read and struck at the same door, behind the session
+   * this client holds. The strike is the account's, not
+   * this page's: the app's save consults the same mark,
+   * and a strike struck anywhere stands everywhere. */
+  function cardStrikeGet() {
+    return call({ action: "card-strike-get", session: session() });
+  }
+
+  function cardStrike() {
+    return call({ action: "card-strike", session: session() });
+  }
+
   function signOut() {
     var s = storage();
     if (s) {
@@ -378,6 +392,8 @@
     requestPasswordReset: requestPasswordReset,
     setPasswordWithCode: setPasswordWithCode,
     appCodeIssue: appCodeIssue,
+    cardStrikeGet: cardStrikeGet,
+    cardStrike: cardStrike,
     signOut: signOut,
     deepStanding: deepStanding,
     deepCheckout: deepCheckout,
