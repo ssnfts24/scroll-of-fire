@@ -256,6 +256,9 @@
             like a key, and share it only where you mean your Spark
             to travel.</p>
           <div class="acct-home-passport-plate"><span id="acct-home-passport-code"></span></div>
+          <div class="row">
+            <button type="button" id="acct-home-passport-copy">Copy code</button>
+          </div>
           <p class="fine" id="acct-home-passport-summary"></p>
           <p><a class="btn" href="./companions.html#spark-passport">The passport door — move or copy your Spark</a></p>
           <!-- The passport card (Dec 19, 2026): the card's
@@ -331,6 +334,9 @@
             made by your own act, never as a surprise.</p>
           <p class="fine" id="acct-discord-standing" role="status">Reading your link…</p>
           <div class="acct-home-passport-plate" id="acct-discord-code-plate" hidden><span id="acct-discord-code"></span></div>
+          <div class="row">
+            <button type="button" id="acct-discord-copy" hidden>Copy code</button>
+          </div>
           <p class="fine" id="acct-discord-code-note" role="status"></p>
           <div class="row">
             <button type="button" id="acct-discord-issue">Get a link code</button>
@@ -360,6 +366,9 @@
             for ten minutes, and signs in that app with this
             same account — nothing else.</p>
           <div class="acct-home-passport-plate" id="acct-app-code-plate" hidden><span id="acct-app-code"></span></div>
+          <div class="row">
+            <button type="button" id="acct-app-copy" hidden>Copy code</button>
+          </div>
           <p class="fine" id="acct-app-code-note" role="status"></p>
           <div class="row">
             <button type="button" id="acct-app-issue">Show my app code</button>
@@ -746,6 +755,56 @@
         deepGo(api.deepPortal(), "Opening your subscription page…");
       });
 
+      /* One-tap copy for the three code plates (Dec 21,
+       * 2026 — Aaron: "We need an easier way to copy that
+       * code"). The house pattern, as the Circle page
+       * keeps it: the clipboard when the browser hands
+       * it over, a plain word either way — "Copied"
+       * stands in the plate's own line on success, and a
+       * failure says so instead of looking dead. A plate
+       * holding no code yet says that, plainly, and
+       * copies nothing. */
+      function copyPlateCode(codeEl, lineEl, notACode) {
+        var text = codeEl
+          ? (codeEl.textContent || "").replace(/^\s+|\s+$/g, "") : "";
+        if (!text || (notACode && text === notACode)) {
+          if (lineEl) lineEl.textContent =
+            "There is no code here to copy yet.";
+          return;
+        }
+        var done = function () {
+          if (lineEl) lineEl.textContent =
+            "Copied — it is on your clipboard.";
+        };
+        var byHand = function () {
+          if (lineEl) lineEl.textContent =
+            "Copy it by hand — the code stands above.";
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, byHand);
+        } else {
+          byHand();
+        }
+      }
+
+      function wirePlateCopy(btnId, codeEl, lineEl, notACode) {
+        var btn = document.getElementById(btnId);
+        if (!btn) return null;
+        btn.addEventListener("click", function () {
+          copyPlateCode(codeEl, lineEl, notACode);
+        });
+        return btn;
+      }
+
+      /* The passport plate: its code and summary are
+       * painted by the account home; the button reads
+       * whatever stands in the plate when it is tapped,
+       * and refuses the plate's own no-passport sentence. */
+      wirePlateCopy("acct-home-passport-copy",
+        document.getElementById("acct-home-passport-code"),
+        document.getElementById("acct-home-passport-summary"),
+        "No passport stands on this device yet.");
+
       var discordStandingLine = document.getElementById("acct-discord-standing");
       var discordNote = document.getElementById("acct-discord-note");
       var discordCodePlate = document.getElementById("acct-discord-code-plate");
@@ -753,6 +812,8 @@
       var discordCodeNote = document.getElementById("acct-discord-code-note");
       var discordIssueBtn = document.getElementById("acct-discord-issue");
       var discordRevokeBtn = document.getElementById("acct-discord-revoke");
+      var discordCopyBtn = wirePlateCopy("acct-discord-copy",
+        discordCode, discordCodeNote, "");
 
       /* Reads the link back from its door and paints it
        * plainly: whether a grant stands, and the presence
@@ -796,6 +857,7 @@
           if (d.ok && d.code) {
             discordCode.textContent = d.code;
             discordCodePlate.hidden = false;
+            if (discordCopyBtn) discordCopyBtn.hidden = false;
             discordCodeNote.textContent =
               "Good for ten minutes, and one use. In Discord, say " +
               "\"spark, link\" with the code after it, like " +
@@ -825,6 +887,7 @@
           var d = r.data || {};
           if (d.ok) {
             discordCodePlate.hidden = true;
+            if (discordCopyBtn) discordCopyBtn.hidden = true;
             discordCodeNote.textContent = "";
             discordNote.textContent =
               "Revoked. The house's Spark forgets the link on " +
@@ -843,6 +906,8 @@
       var appCodeNote = document.getElementById("acct-app-code-note");
       var appNote = document.getElementById("acct-app-note");
       var appIssueBtn = document.getElementById("acct-app-issue");
+      var appCopyBtn = wirePlateCopy("acct-app-copy",
+        appCode, appCodeNote, "");
 
       /* The app code (Strike 1): one tap asks the door,
        * the plate shows what it gave, and the note under
@@ -858,6 +923,7 @@
           if (d.ok && d.code) {
             appCode.textContent = d.code;
             appCodePlate.hidden = false;
+            if (appCopyBtn) appCopyBtn.hidden = false;
             appCodeNote.textContent =
               "Type this code into the app now. It works once, " +
               "and it stops working after ten minutes.";
