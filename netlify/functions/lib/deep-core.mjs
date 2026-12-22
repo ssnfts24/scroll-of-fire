@@ -88,8 +88,29 @@ export const MODEL_RATES = {
 
 /* Output budgets by depth: Deepest reasons longer
  * (the trained-mind paper's deeper call) — carried in
- * S0 by the token budget on the same model. */
-export const MAX_TOKENS = { floor: 1024, deep: 1024, deepest: 3072, "own-key": 3072, house: 3072 };
+ * S0 by the token budget on the same model.
+ *
+ * THE EMPTY CURE (Dec 21, 2026): the chosen model is a
+ * Claude 5-generation model, and that generation
+ * THINKS BY DEFAULT — adaptive thinking runs when the
+ * request sends no thinking parameter, this call sends
+ * none, and thinking tokens are charged inside the
+ * same max_tokens as the answer (the provider's
+ * documented shape). At 1,024 the budget could be —
+ * and on Dec 21, 2026 was — spent whole on thinking:
+ * the provider answered 200 with thinking blocks only,
+ * stop_reason "max_tokens", and no text at all, which
+ * this door could only name "empty". (Dec 11's live
+ * round had already shown the shared budget biting:
+ * two of three fresh-check answers ended mid-sentence
+ * at the same 1,024.) Every tier now stands at 3,072 —
+ * the output bound the worst-rate derivation already
+ * assumes (≤3,072 out), so WORST_RATE_USD stands
+ * unchanged — and depth's distinction by budget is
+ * retired in this carrying: depth returns through the
+ * effort controls when they are wired, never again
+ * through starving the floor's answer. */
+export const MAX_TOKENS = { floor: 3072, deep: 3072, deepest: 3072, "own-key": 3072, house: 3072 };
 
 /* ================= the tiers (tiers.py, ported) ================= */
 
@@ -628,7 +649,18 @@ export async function callDeepMind({
     .map((block) => block.text)
     .join("\n")
     .trim();
-  if (!text) return { ok: false, class: "empty" };
+  if (!text) {
+    /* An empty return's one naming fact is its stop
+     * reason — a fact, never a payload: "max_tokens"
+     * (the budget spent — on a thinking-by-default
+     * model, most often spent thinking) reads apart
+     * from "refusal", and the class carries it so an
+     * empty never again arrives unexplained (the
+     * Dec 21, 2026 live empty arrived with this datum
+     * discarded at exactly this line). */
+    const stop = typeof data.stop_reason === "string" ? data.stop_reason : null;
+    return { ok: false, class: "empty", stop };
+  }
   return { ok: true, answer: capAnswer(text), figure: figureForUsage(model, data.usage) };
 }
 
@@ -742,8 +774,13 @@ export async function askDeep(store, deps, { accountId, body, ownKeyHeader }) {
   });
   if (!result.ok) {
     await meter.noteOutcome(accountId, "no_answer").catch(() => {});
-    log(`[deep] no-answer for ${accountId} at ${tier}: class ${result.class}`);
-    return { ok: false, reason: "no-answer", class: result.class, status: 200 };
+    log(`[deep] no-answer for ${accountId} at ${tier}: class ${result.class}`
+      + (result.stop ? ` (stop ${result.stop})` : ""));
+    return {
+      ok: false, reason: "no-answer", class: result.class,
+      ...(result.stop ? { stop: result.stop } : {}),
+      status: 200,
+    };
   }
 
   let counted = 0;
