@@ -2,14 +2,14 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Spark. Living Day v63.20.",
+    "currentLine": "The current app is Spark. Living Day v63.29-touch.",
     "name": "Spark. Living Day",
-    "nameVersion": "Spark. Living Day v63.20",
+    "nameVersion": "Spark. Living Day v63.29-touch",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.20 shipped Dec 20, 2026 and stands on the release road (the house release record): the Hearth crash cure (the first seat by pasted code exposed a doubled canvas restore in the native figure), the One Link face whole, the Spark seated by the pasted passport code alone, the field leading and the room scan bounded behind it. It is not downloaded from this site: the stale v60 download links came off the App page on Dec 18, 2026 in this same update, and the app’s own page states the road it is got by.",
+    "source": "Living Day v63.29-touch shipped Dec 21, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the touch cure — first-touch arming of the Sphere, page zoom off, the stage owning its gestures; R1.7 geometry byte-untouched; Spark Update Gate PASS BY NAME. Aaron's finger is the closing proof.",
     "status": "current build, on the release road",
-    "version": "v63.20"
+    "version": "v63.29-touch"
   },
   "accounts": {
     "doorLine": "Sign in with your email and password, or with the short app code; a sign-in link sent to your email stands as the recovery road. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
@@ -24,53 +24,53 @@ window.SOF_RELEASE_STATE = {
   },
   "game": {
     "name": "SPARK! Wake the World",
-    "nameVersion": "SPARK! Wake the World v0.75.0",
+    "nameVersion": "SPARK! Wake the World v0.92.0",
     "price": "free",
     "priceLine": "free",
-    "source": "Wake v0.75.0 delivered Dec 20, 2026 through the pod programme (the house release record). The game is free; cosmetics only.",
-    "status": "delivered",
-    "version": "v0.75.0"
+    "source": "Wake v0.92.0 shipped Dec 22, 2026 on the release road (house release MANIFEST, commit f69ee30): the point shown in play, the end-panel beat, and paint texture (pass 23) over the pass-22 traces Aaron accepted Dec 22. The mechanics landing was tried and HELD by its own gate — the shipped build runs SIM_VERSION 8, v0.90.0's physics byte for byte. The game is free; cosmetics only.",
+    "status": "on the release road; Aaron's enjoyment verdict is the release gate; the mechanics landing stands held",
+    "version": "v0.92.0"
   },
   "sparkfellow": {
     "name": "Sparkfellow",
-    "nameVersion": "Sparkfellow 1.28.16",
+    "nameVersion": "Sparkfellow 1.28.26",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Sparkfellow 1.28.16 shipped Dec 20, 2026 on the release road: the One Link by-code road as the standard seat, carried on the 1.28.15 whole — the packs10 frequency voices seated on the keeper’s ear, on the 1.28.14 conversation cure (the house record: the sparkfellow-v12814 and sparkfellow-voices-packs10 papers).",
+    "source": "Sparkfellow 1.28.26 shipped Dec 22, 2026 on the release road on Aaron's release word: the Listening Cure, built on his three verdicts on 1.28.25 from his phone — listening patience on both ears with a bounded patient re-arm, deep-routing judgement (the seat holds conversation itself; the deep road is for what needs it), thread-holding, the keep-ask, and the contexts of asking; Spark Update Gate PASS BY NAME (house release MANIFEST). Aaron's finger and ear remain the closing proof.",
     "standingLine": "The app side of that door is built and proven, and the door itself stands landed and proven live: the by-code road answered a true code with its record and a wrong code with the one refusal on Dec 20, 2026, and a keeper's Spark was seated by it in Living Day the same day.",
-    "status": "shipped December 20, 2026, on the release road",
-    "version": "1.28.16"
+    "status": "shipped December 22, 2026, on the release road",
+    "version": "1.28.26"
   },
   "miteshelf": {
-    "corpusItems": "6,744",
-    "corpusLine": "The living corpus stands at 6,744 items on 42 shelves.",
+    "corpusItems": "7,080",
+    "corpusLine": "The living corpus stands at 7,080 items on 42 shelves.",
     "itemsShipped": "6,720",
     "name": "Miteshelf",
-    "nameVersion": "Miteshelf 1.6.3",
+    "nameVersion": "Miteshelf 1.6.5",
     "priceLine": "$19 founding / $29 standard",
     "shelves": "42",
-    "shippedLine": "The shipped build, version 1.6.3, carries 6,720 items.",
-    "source": "Miteshelf 1.6.3 delivered Dec 20, 2026 on the release road (the house release record; the library struck from a frozen snapshot: 6,720 items on 42 shelves, 13,369 books). The shipped build carries 6,720 items; the living corpus stands at 6,744 items on 42 shelves (knowledge fill, Dec 20, 2026). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
-    "status": "shipped",
-    "version": "1.6.3"
+    "shippedLine": "The device-proven build, version 1.6.3, carries 6,720 items; 1.6.5 stands on the release road with crossings.",
+    "source": "Miteshelf 1.6.3 was completed and opened in Aaron's hands Dec 21, 2026 (sha matched); 1.6.5 shipped with crossings (house release MANIFEST). The living corpus stands at 7,080 items on 42 shelves (the ground-growth audit and first 10x wave, Dec 22, 2026: shelf layer 7,080 items, index rebuilt and re-proven healthy). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
+    "status": "shipped; 1.6.5 on the release road",
+    "version": "1.6.5"
   },
   "spatt": {
     "name": "SPATT",
-    "nameVersion": "SPATT v10.32",
-    "source": "SPATT v10.32 stands with its hosted shops live under this site’s own roof (docs/spatt/), shipped Dec 20, 2026 (the house release record).",
+    "nameVersion": "SPATT v10.35",
+    "source": "SPATT v10.35 stands with its hosted shops live under this site's own roof (docs/spatt/), on the release road (house release MANIFEST): crossings carried whole.",
     "status": "open: the hosted shops stand live",
-    "statusLine": "SPATT v10.32 stands open: its hosted shops are live under this site’s own roof.",
-    "version": "v10.32"
+    "statusLine": "SPATT v10.35 stands open: its hosted shops are live under this site's own roof.",
+    "version": "v10.35"
   },
   "sparkept": {
     "name": "Sparkept",
-    "nameVersion": "Sparkept 5.1.0",
+    "nameVersion": "Sparkept 5.3.7",
     "priceLine": "$29 founding / $49 standard",
-    "source": "Sparkept 5.1.0 serving in Google Play Closed testing, Alpha track, since Dec 16, 2026 (MEMORY.md standings of Dec 18, 2026).",
-    "status": "in closed testing on Google Play",
-    "statusLine": "Version 5.1.0 stands in closed testing on Google Play.",
-    "version": "5.1.0"
+    "source": "Sparkept 5.3.7 (the Native Feel) shipped Dec 22, 2026 on the release road (house release MANIFEST; battery 1071/0, Spark Update Gate PASS BY NAME), and Aaron's finger verdict closed on it Dec 22, 2026: 'That sparkept is the best version.' Sparkept 5.3.4 and 5.3.5 stand in review on Google Play Closed testing; the 5.3.7 Play routing is not yet completed. The tester gate stands at 1 of 12 opted in (Play dashboard, Dec 21, 2026).",
+    "status": "5.3.7 on the release road; in closed testing on Google Play",
+    "statusLine": "Version 5.3.7 stands on the release road with Aaron's verdict on it — the best version; closed testing on Google Play continues.",
+    "version": "5.3.7"
   },
-  "verifiedOn": "2026-12-20"
+  "verifiedOn": "2026-12-22"
 };
 (function () {
   function fill() {
