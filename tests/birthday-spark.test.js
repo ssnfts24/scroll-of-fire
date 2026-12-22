@@ -14,7 +14,10 @@
  * 2026): out of the Companions About room, where it sat under a
  * long explanation, and onto the home page as a scroll moment —
  * the Spark comes out partying beside one line, and goes away as
- * the visitor keeps scrolling.
+ * the visitor keeps scrolling. The home page seat turned seasonal
+ * on Aaron's word (Dec 22, 2026): the Christmas Spark holds it for
+ * the season (tests/christmas-spark.test.js), and these tests hold
+ * the sweep alongside the core and the party.
  */
 
 const { test } = require("node:test");
@@ -192,21 +195,15 @@ test("the About room no longer carries the birthday block", () => {
     "the Companions page no longer loads the hat road for a seat that is not there");
 });
 
-test("the home page carries the scroll moment: one line, the party road", () => {
-  assert.ok(indexHtml.includes('id="birthdaySparkMoment"'), "the moment's seat stands on the home page");
-  assert.ok(indexHtml.includes('class="bday-scroll-offer" href="./birthday.html"'),
-    "one link carries the whole moment to the party page");
-  assert.ok(indexHtml.includes('<span class="bday-scroll-line">Send a birthday party</span>'),
-    "the one line stands inside the link, in plain words");
-  const moment = indexHtml.slice(indexHtml.indexOf('id="birthdaySparkMoment"'), indexHtml.indexOf('id="birthdaySparkMoment"') + 700);
-  const offerAt = moment.indexOf("bday-scroll-offer");
-  const figureAt = moment.indexOf("birthdaySparkFigure");
-  const lineAt = moment.indexOf("bday-scroll-line");
-  assert.ok(offerAt > -1 && figureAt > offerAt && lineAt > figureAt,
-    "the figure and the line both stand inside the one link, so a tap on the Spark itself arrives too");
-  assert.ok(indexHtml.includes("spark-birthday-scroll.js"), "the home page loads the moment");
-  assert.ok(indexHtml.includes("spark-birthday-core.js"), "the home page loads the one hat road");
-  assert.ok(indexHtml.includes("spark-birthday-scroll.css"), "the home page loads the moment's dress");
+test("the home page seat is swept for the season: the birthday moment no longer stands there", () => {
+  assert.ok(!indexHtml.includes('id="birthdaySparkMoment"'),
+    "the birthday moment is swept off the home page (Dec 22, 2026)");
+  assert.ok(!indexHtml.includes("spark-birthday-scroll"),
+    "the home page no longer loads the birthday moment's script or dress");
+  assert.ok(!indexHtml.includes("spark-birthday-core"),
+    "the home page no longer loads the birthday hat road for a seat that is not there");
+  assert.ok(indexHtml.includes('id="christmasSparkMoment"'),
+    "the Christmas Spark holds the seat in its place");
 });
 
 test("the moment keeps its shape: out a little way down, gone as the scroll goes on, once per load", () => {
@@ -273,9 +270,6 @@ test("the Gate: the birthday scripts touch no storage and no Spark record", () =
 
 test("no em dash stands in the new pages' public wording", () => {
   assert.ok(!birthdayHtml.includes("—"), "birthday.html is dash-free");
-  const momentStart = indexHtml.indexOf('id="birthdaySparkMoment"');
-  const momentBlock = indexHtml.slice(indexHtml.lastIndexOf("<!--", momentStart), indexHtml.indexOf("</div>", momentStart));
-  assert.ok(!momentBlock.includes("—"), "the moment's own copy on the home page is dash-free");
   assert.ok(!scrollSrc.includes("—"), "the moment's script is dash-free");
   assert.ok(!scrollCss.includes("—"), "the moment's dress is dash-free");
 });

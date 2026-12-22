@@ -1,0 +1,148 @@
+/* The Christmas Spark's scroll moment on the home page.
+   A small corner seat, bottom right. The Spark rises, swaying
+   gently in its Santa hat under falling snow, and speaks one line
+   beside itself. Then it goes. The whole moment, figure and line
+   together, is one link to the shop: a tap anywhere on it arrives
+   at the offering. The seat's own Spark ember stands in the same
+   corner, so the script lifts the moment clear of it, measured at
+   show time (spark-christmas-scroll.js).
+   Calm on a phone: small figure, one short pill of a line. */
+
+.xmas-scroll {
+  position: fixed;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.xmas-scroll-offer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  pointer-events: auto;
+  text-decoration: none;
+  color: inherit;
+}
+
+.xmas-scroll[hidden] {
+  display: none;
+}
+
+.xmas-scroll.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.xmas-scroll-host {
+  position: relative;
+  flex: none;
+  width: 78px;
+}
+
+.xmas-scroll-figure {
+  display: block;
+  animation: xmas-scroll-sway 1.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.xmas-scroll-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes xmas-scroll-sway {
+  from { transform: translateY(0) rotate(-1.6deg); }
+  to { transform: translateY(-6px) rotate(1.6deg); }
+}
+
+.xmas-scroll-snow {
+  position: absolute;
+  left: 0;
+  bottom: 58px;
+  width: 92px;
+  height: 96px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.xmas-scroll-snow i {
+  position: absolute;
+  top: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.65);
+  opacity: 0;
+  animation: xmas-scroll-snow var(--t, 3.2s) linear var(--d, 0s) infinite;
+}
+
+@keyframes xmas-scroll-snow {
+  0% { transform: translate(0, -6px); opacity: 0; }
+  12% { opacity: 0.95; }
+  100% { transform: translate(var(--x, 0px), 88px); opacity: 0; }
+}
+
+.xmas-scroll-line {
+  margin-bottom: 0.9rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  border-radius: 999px;
+  background: rgba(16, 13, 7, 0.94);
+  color: #ffe9a8;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.xmas-scroll-offer:hover .xmas-scroll-line,
+.xmas-scroll-offer:focus-visible .xmas-scroll-line {
+  background: rgba(38, 30, 12, 0.97);
+  border-color: #d9a94f;
+}
+
+@media (max-width: 480px) {
+  .xmas-scroll {
+    right: 0.6rem;
+    bottom: 0.6rem;
+  }
+
+  .xmas-scroll-offer {
+    gap: 0.45rem;
+  }
+
+  .xmas-scroll-host {
+    width: 62px;
+  }
+
+  .xmas-scroll-snow {
+    bottom: 46px;
+    width: 76px;
+    height: 80px;
+  }
+
+  .xmas-scroll-line {
+    font-size: 0.88rem;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-scroll {
+    transition: opacity 0.2s ease;
+    transform: none;
+  }
+
+  .xmas-scroll-figure {
+    animation: none;
+  }
+
+  .xmas-scroll-snow {
+    display: none;
+  }
+}
