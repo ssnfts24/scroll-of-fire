@@ -74,8 +74,32 @@
         if (!companion) return null;
         let svg = "";
         try {
+          /* The standing figure wears its Whole Record's
+           * growth stage — the same stage it stands at
+           * everywhere (Spark Visual Standard §5, the site
+           * sweep), read through the module's own road; any
+           * failure gives the born stage. */
+          let figStage = 0;
+          try {
+            if (typeof Core.visualGrowthFor === "function") {
+              let whole = null;
+              const W = window.SparkWholeRecord;
+              if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+                const wtext = W.readStored(window.localStorage);
+                whole = wtext ? W.parse(wtext, Core) : null;
+              }
+              let pdNow = null;
+              if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+                let tz = "UTC";
+                try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch { /* UTC stands */ }
+                const t = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
+                pdNow = t ? t.dayOfPatternYear : null;
+              }
+              figStage = Core.visualGrowthFor({ whole, seed: record.seed, patternDayNow: pdNow }).stage;
+            }
+          } catch { figStage = 0; }
           svg = Core.renderSVG(companion, {
-            stage: 0,
+            stage: figStage,
             revealed:
               typeof Core.revealsFor === "function"
                 ? Core.revealsFor({ record, companion }).revealed

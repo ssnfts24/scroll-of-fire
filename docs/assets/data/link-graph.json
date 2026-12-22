@@ -853,13 +853,23 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
      "path": "search.html",
      "title": "Search",
      "area": "archive"
     }
    ],
    "outTotal": 3,
-   "inTotal": 2
+   "inTotal": 4
   },
   "codex-white-paper.html": {
    "title": "The Codex of Reality and the Living Sphere · A White Paper",
@@ -1557,7 +1567,7 @@
      "area": "artifacts"
     }
    ],
-   "outTotal": 24,
+   "outTotal": 26,
    "inTotal": 2
   },
   "farm.html": {
@@ -2271,6 +2281,16 @@
      "area": "living-time"
     },
     {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "codex-guide.html",
+     "title": "The Guide · Ask the Record",
+     "area": "archive"
+    },
+    {
      "path": "lineup.html",
      "title": "The Road · Codex of Reality",
      "area": "systems"
@@ -2304,11 +2324,6 @@
      "path": "sparkept.html",
      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "account.html",
-     "title": "Your Account",
-     "area": "codex"
     }
    ],
    "in": [
@@ -2358,7 +2373,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 13,
+   "outTotal": 15,
    "inTotal": 9
   },
   "install.html": {
@@ -4310,6 +4325,16 @@
      "area": "archive"
     },
     {
+     "path": "index.html",
+     "title": "Codex of Reality",
+     "area": "codex"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
      "path": "hearthmind-engine.html",
      "title": "The Hearthmind Engine Experiment · Codex of Reality",
      "area": "systems"
@@ -4326,7 +4351,7 @@
     }
    ],
    "outTotal": 2,
-   "inTotal": 4
+   "inTotal": 6
   },
   "scripture/about.html": {
    "title": "Sources, licences and limits · Scripture",

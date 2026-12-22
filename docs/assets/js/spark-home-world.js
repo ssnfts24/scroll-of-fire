@@ -1803,9 +1803,33 @@
     stage3d.classList.add("is-still");
     const Core = window.SparkCompanion;
     if (model.spark && Core && companion) {
+      /* The still figure stands at its Whole Record's growth
+       * stage — the same stage it stands at everywhere
+       * (Spark Visual Standard §5, the site sweep). The room's
+       * own dressing keeps the local ladder's derivation, as
+       * designed; the figure answers to the record. Any
+       * failure along the read gives the born stage. */
+      let figStage = 0;
+      try {
+        if (typeof Core.visualGrowthFor === "function") {
+          let whole = null;
+          const W = window.SparkWholeRecord;
+          if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+            const text = W.readStored(window.localStorage);
+            whole = text ? W.parse(text, Core) : null;
+          }
+          const t = todayCoordinate();
+          figStage = Core.visualGrowthFor({
+            whole, seed: record ? record.seed : null,
+            patternDayNow: t ? t.dayOfPatternYear : null
+          }).stage;
+        } else {
+          figStage = stage ? stage.index : 0;
+        }
+      } catch { figStage = 0; }
       const art = document.createElement("div");
       art.className = "spark-home-still-art";
-      art.innerHTML = Core.renderSVG(companion, { stage: stage ? stage.index : 0, wrap: Core.wrapFor(record) });
+      art.innerHTML = Core.renderSVG(companion, { stage: figStage, wrap: Core.wrapFor(record) });
       stage3d.appendChild(art);
     }
     const note = document.createElement("p");

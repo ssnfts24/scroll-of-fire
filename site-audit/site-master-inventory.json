@@ -8,7 +8,7 @@
     "catalogEntries": 116,
     "issueCounts": {
       "no-global-navigation": 129,
-      "not-linked-directly-from-homepage": 74,
+      "not-linked-directly-from-homepage": 72,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 16,
       "compatibility-redirect-page": 7,
@@ -660,15 +660,14 @@
         "path": "codex-guide.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
-        "inboundPages": 2,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -1586,7 +1585,7 @@
     {
       "id": "docs:account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a link sent to your email, or with the short app code; a password stands for those who want one. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with your email and password, or with the short app code; a sign-in link stands as the recovery road. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "category": "Utility",
       "area": null,
       "relatedProjects": [],
@@ -2648,6 +2647,7 @@
         "birthday.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -2666,6 +2666,7 @@
         "map.html",
         "moons.html",
         "read-your-own-day.html",
+        "school.html",
         "shop.html",
         "sparkept.html",
         "spatt/about.html",
@@ -14461,6 +14462,7 @@
         "app.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "codex-white-paper.html",
         "companions.html",
         "downloads.html",
@@ -14475,6 +14477,7 @@
         "pay.html",
         "practices.html",
         "read-your-own-day.html",
+        "school.html",
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
@@ -14952,8 +14955,8 @@
         "inSitemap": true,
         "inGlobalNav": false,
         "linkedFromHomepage": false,
-        "hopsFromHome": 3,
-        "hopsFromHomeWithoutAtlas": 3,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
         "inboundPages": 2,
         "pagesWithNavLinkToIt": 0
       },
@@ -15452,6 +15455,7 @@
         "birthday.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -15467,6 +15471,7 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "school.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "shop.html",
         "start.html",
@@ -20917,15 +20922,14 @@
         "path": "school.html",
         "inSitemap": true,
         "inGlobalNav": false,
-        "linkedFromHomepage": false,
-        "hopsFromHome": 2,
-        "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "linkedFromHomepage": true,
+        "hopsFromHome": 1,
+        "hopsFromHomeWithoutAtlas": 1,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
-        "no-global-navigation",
-        "not-linked-directly-from-homepage"
+        "no-global-navigation"
       ]
     },
     {
@@ -21984,6 +21988,7 @@
         "birthday.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -22000,6 +22005,7 @@
         "living-time-sphere.html",
         "moons.html",
         "read-your-own-day.html",
+        "school.html",
         "shop.html",
         "systems/archive.html",
         "systems/frequencies.html",

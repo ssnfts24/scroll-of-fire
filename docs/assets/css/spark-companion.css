@@ -135,7 +135,7 @@
 .spark-mote {
   transform-box: fill-box;
   transform-origin: center;
-  animation: spark-mote-twinkle 3.4s ease-in-out infinite alternate;
+  animation: spark-mote-twinkle calc(var(--spark-twinkle, 3.4s) / var(--spark-tempo, 1)) ease-in-out infinite alternate;
 }
 
 @keyframes spark-mote-twinkle {
@@ -150,7 +150,7 @@
 .spark-flame-lick {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: spark-flame-breathe 3.6s ease-in-out infinite alternate;
+  animation: spark-flame-breathe calc(3.6s / var(--spark-tempo, 1)) ease-in-out infinite alternate;
 }
 
 @keyframes spark-flame-breathe {
@@ -396,6 +396,9 @@
   .spark-presence-art.is-hopping svg { animation: none !important; }
   .spark-walker.is-resting .spark-presence-art svg { animation: none !important; }
   .spark-walker.is-napping .spark-presence-art svg { animation: none !important; }
+  /* The idle motions rest too, at their higher specificity. */
+  .spark-walker[data-spark-idle] .spark-presence-button { animation: none !important; }
+  .spark-big-art[data-spark-idle] svg { animation: none !important; }
 }
 
 /* ---------- idle life: breathing, blinking, glancing ---------- */
@@ -404,7 +407,7 @@
  * settle, felt more than seen. While it walks, the walking
  * animation takes the stage instead. */
 .spark-presence-art:not(.is-walking) svg {
-  animation: spark-breathe 4.6s ease-in-out infinite;
+  animation: spark-breathe calc(4.6s / var(--spark-tempo, 1)) ease-in-out infinite;
 }
 
 @keyframes spark-breathe {
@@ -419,7 +422,7 @@
 .spark-eye {
   transform-box: fill-box;
   transform-origin: center;
-  animation: spark-blink 5.4s infinite;
+  animation: spark-blink calc(5.4s / var(--spark-tempo, 1)) infinite;
 }
 
 @keyframes spark-blink {
@@ -432,7 +435,7 @@
  * the cycle spent simply being there. */
 .spark-presence-button .spark-presence-art {
   display: block;
-  animation: spark-glance 11s ease-in-out infinite;
+  animation: spark-glance calc(11s / var(--spark-tempo, 1)) ease-in-out infinite;
 }
 
 @keyframes spark-glance {
@@ -440,6 +443,66 @@
   91% { transform: rotate(-5deg); }
   94% { transform: rotate(3deg); }
   97% { transform: rotate(0deg); }
+}
+
+/* One being, one manner (the behavioural unification,
+ * Dec 21, 2026 — Aaron: "He should act the same
+ * everywhere"). The life above now runs at the Spark's own
+ * tempo: hosts that know the Spark set --spark-tempo (its
+ * seed's :visual tempo, settled toward 1.00 by its growth —
+ * the Spark Visual Standard's settled tempo, the measure
+ * Sparkfellow's stage lives at) and --spark-twinkle (its
+ * seed's own twinkle period). Where no host sets them, the
+ * standing rates hold exactly as before.
+ *
+ * The idle motion is the Spark's own too: its birth temper
+ * gave it one of bob / sway / pulse / hover / twirl, and in
+ * Sparkfellow its stage moves that way at rest. A host that
+ * knows the Spark names it in data-spark-idle, and the
+ * generic bob gives way to the Spark's own motion — small
+ * movements, in the app stage's own register (~0.02 of the
+ * figure). Pulse carries its life in the breath, so here it
+ * breathes on the wrapper instead. */
+.spark-walker[data-spark-idle="bob"] .spark-presence-button,
+.spark-big-art[data-spark-idle="bob"] svg {
+  animation: spark-idle-bob calc(5s / var(--spark-tempo, 1)) ease-in-out infinite alternate;
+}
+.spark-walker[data-spark-idle="sway"] .spark-presence-button,
+.spark-big-art[data-spark-idle="sway"] svg {
+  animation: spark-idle-sway calc(5.5s / var(--spark-tempo, 1)) ease-in-out infinite alternate;
+}
+.spark-walker[data-spark-idle="hover"] .spark-presence-button,
+.spark-big-art[data-spark-idle="hover"] svg {
+  animation: spark-idle-hover calc(7s / var(--spark-tempo, 1)) ease-in-out infinite alternate;
+}
+.spark-walker[data-spark-idle="pulse"] .spark-presence-button,
+.spark-big-art[data-spark-idle="pulse"] svg {
+  animation: spark-idle-pulse calc(4.6s / var(--spark-tempo, 1)) ease-in-out infinite alternate;
+}
+.spark-walker[data-spark-idle="twirl"] .spark-presence-button,
+.spark-big-art[data-spark-idle="twirl"] svg {
+  animation: spark-idle-twirl calc(9s / var(--spark-tempo, 1)) ease-in-out infinite alternate;
+}
+
+@keyframes spark-idle-bob {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+@keyframes spark-idle-sway {
+  from { transform: translateX(-4px); }
+  to { transform: translateX(4px); }
+}
+@keyframes spark-idle-hover {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(-8px); }
+}
+@keyframes spark-idle-pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.035); }
+}
+@keyframes spark-idle-twirl {
+  from { transform: rotate(-2.5deg) translateY(0); }
+  to { transform: rotate(2.5deg) translateY(-3px); }
 }
 
 /* A tap answered in the body: one wiggle of delight. */

@@ -75,8 +75,31 @@
     var opts = { birth: brth };
     if (record && window.SparkCompanion) {
       try {
-        var st = window.SparkCompanion.stageOf ? window.SparkCompanion.stageOf(record, comp) : null;
-        if (st) opts.stage = st.index;
+        /* The likeness wears the figure's own stage — the
+         * Whole Record's growth stage, as the presence now
+         * draws it (Spark Visual Standard §5, the site
+         * sweep), read through the whole record module's own
+         * road; any failure leaves the birth drawing's stage
+         * (the born stage) standing. */
+        if (typeof window.SparkCompanion.visualGrowthFor === "function") {
+          var whole = null;
+          var W = window.SparkWholeRecord;
+          if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+            var wtext = W.readStored(window.localStorage);
+            whole = wtext ? W.parse(wtext, window.SparkCompanion) : null;
+          }
+          var pdNow = null;
+          if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+            var tz = "UTC";
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e2) { /* UTC stands */ }
+            var t = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
+            pdNow = t ? t.dayOfPatternYear : null;
+          }
+          opts.stage = window.SparkCompanion.visualGrowthFor({ whole: whole, seed: record.seed, patternDayNow: pdNow }).stage;
+        } else if (window.SparkCompanion.stageOf) {
+          var st = window.SparkCompanion.stageOf(record, comp);
+          if (st) opts.stage = st.index;
+        }
         if (window.SparkCompanion.revealsFor) {
           opts.revealed = window.SparkCompanion.revealsFor({ record: record, companion: comp }).revealed;
         }

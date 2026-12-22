@@ -155,7 +155,29 @@
     var Core = window.SparkCompanion;
     var stage = 0, revealed = null, wrap = null;
     try {
-      if (Core.stageOf) stage = Core.stageOf(keeper.record, keeper.companion).index;
+      /* The dressed figure stands at its Whole Record's
+       * growth stage — the same stage it stands at everywhere
+       * (Spark Visual Standard §5, the site sweep). Read
+       * through the whole record module's own road; any
+       * failure along it leaves the born look standing. */
+      if (Core.visualGrowthFor) {
+        var whole = null;
+        var W = window.SparkWholeRecord;
+        if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+          var text = W.readStored(window.localStorage);
+          whole = text ? W.parse(text, Core) : null;
+        }
+        var patternDayNow = null;
+        if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+          var tz = "UTC";
+          try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e2) { /* UTC stands */ }
+          var today = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
+          patternDayNow = today ? today.dayOfPatternYear : null;
+        }
+        stage = Core.visualGrowthFor({ whole: whole, seed: keeper.record.seed, patternDayNow: patternDayNow }).stage;
+      } else if (Core.stageOf) {
+        stage = Core.stageOf(keeper.record, keeper.companion).index;
+      }
       if (Core.revealsFor) revealed = Core.revealsFor({ record: keeper.record, companion: keeper.companion }).revealed;
       if (Core.wrapFor) wrap = Core.wrapFor(keeper.record);
     } catch (e) { /* the born look stands */ }

@@ -351,8 +351,10 @@ test("the account page raise: the newcomer's sentence, the welcome line, and the
     "the create road is named by the newcomer's own sentence");
   assert.ok(page.includes("New here? An account is optional."),
     "the welcome line names the arrival: accounts optional, in the first breath (the settled door, Dec 18, 2026)");
-  assert.ok(page.includes("a sign-in link sent to it. One tap, and you are in."),
-    "the welcome line leads with the link road, the settled door's first road");
+  assert.ok(page.includes("your email, and a password you choose."),
+    "the welcome line leads with the password road — the Dec 19, 2026 password ruling (email + password at the door) supersedes the Dec 18 settled door's link-first line, re-struck in the open in the Dec 20, 2026 site session");
+  assert.ok(page.includes("sign-in link stands as the recovery road"),
+    "the link road stands named as what the ruling kept it for: recovery");
   assert.ok(page.includes("Already have a Spark? Bring it by its passport."),
     "the passport stands as a road at the door");
 });

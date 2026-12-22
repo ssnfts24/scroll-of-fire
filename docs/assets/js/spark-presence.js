@@ -143,6 +143,31 @@
     return null;
   }
 
+  /* The figure's growth, from the Whole Record this device
+   * holds for this Spark (Spark Visual Standard §5, the site
+   * sweep): read through the whole record module's own road,
+   * the way the hearth window reads it. Any failure along the
+   * road — no module, no stored record, a record that will
+   * not parse — gives the born growth: the figure stands at
+   * the honest Ember stage rather than borrowing a stage from
+   * this browser's local counts. Derived at drawing time,
+   * stored nowhere. */
+  function storedVisualGrowth(record, today) {
+    const seed = record ? record.seed : null;
+    const patternDayNow = today ? today.dayOfPatternYear : null;
+    try {
+      const W = window.SparkWholeRecord;
+      if (!W || typeof W.readStored !== "function" || typeof W.parse !== "function") {
+        return Core.visualGrowthFor({ whole: null, seed, patternDayNow });
+      }
+      const text = W.readStored(window.localStorage);
+      const whole = text ? W.parse(text, Core) : null;
+      return Core.visualGrowthFor({ whole, seed, patternDayNow });
+    } catch {
+      return Core.visualGrowthFor({ whole: null, seed, patternDayNow });
+    }
+  }
+
   function readRecord() {
     try {
       const raw = window.localStorage.getItem(Core.STORAGE_KEY);
@@ -417,11 +442,17 @@
    * stands in the panel at phone size. */
   function buildRecordRows(container, record, companion, today) {
     const data = Core.panelFor({ record, companion, today });
+    /* The face stands at the Whole Record's growth stage —
+     * the figure answers to the record (Visual Standard §5),
+     * while the Stage row below keeps the local ladder's own
+     * words. When a record stands, its own row says so, so
+     * face and words never tell two stories. */
+    const visual = storedVisualGrowth(record, today);
     container.innerHTML = "";
     const face = document.createElement("div");
     face.className = "spark-panel-face";
     face.innerHTML = Core.renderSVG(companion, {
-      stage: data.stageIndex,
+      stage: visual.stage,
       revealed: Core.revealsFor({ record, companion }).revealed,
       wrap: Core.wrapFor(record),
       birth: birthFor(companion)
@@ -470,6 +501,21 @@
         ? `${data.stageName} · ${data.points} points · ${prog.toGo} to ${prog.next}`
         : `${data.stageName} · fully grown`
     );
+    /* The figure's own standing, from its Whole Record — the
+     * measure every surface shares (Visual Standard §5),
+     * stated with its counts so the face above never tells a
+     * story the words don't. Only when a record stands. */
+    if (visual.recordStands) {
+      const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+      row(
+        "Record:",
+        `${visual.stageName} — growth ${visual.score} from its Whole Record: ` +
+          `${count(visual.emberEntries, "ember entry", "ember entries")} · ` +
+          `${count(visual.cardsHeld, "card", "cards")} · ` +
+          `${count(visual.honours, "honour", "honours")} · ` +
+          `${count(visual.moonsLived, "moon", "moons")} lived`
+      );
+    }
     row("Together:", `${data.daysTogether} day${data.daysTogether === 1 ? "" : "s"}`);
     if (data.mood) row("Mood:", data.mood.line);
     if (data.play) {
@@ -541,7 +587,12 @@
      * is read once (and spent) before anything else speaks. */
     const journeyLine = readArrivalLine();
     let journeyShown = false;
-    const stage = Core.stageOf(record, companion);
+    /* The figure stands at its Whole Record's growth stage —
+     * the same stage the apps draw (Visual Standard §5). The
+     * local faithfulness ladder still speaks for the voice,
+     * the panel's stage words, and the growth lines, as it
+     * always has; the LOOK answers to the record alone. */
+    const visual = storedVisualGrowth(record, today);
     /* Arriving somewhere new — or just adopted — the Spark speaks
      * as a guide with a memory: today's coordinate first, then the
      * thread it remembers, then a fitting next door. The rest of
@@ -567,9 +618,32 @@
      * pointer-events: none; only the button takes taps. */
     if (companion.shape) {
       walker.dataset.gait = companion.shape.gait;
-      const grownSize = companion.shape.size * (1 + stage.index * 0.07);
+      const grownSize = companion.shape.size * (1 + visual.stage * 0.07);
       walker.style.setProperty("--spark-size", String(Math.round(grownSize * 100) / 100));
     }
+    /* Its manner, from the same measures as its figure (the
+     * behavioural unification, Dec 21, 2026): the life in
+     * spark-companion.css runs at this Spark's settled tempo —
+     * its seed's :visual tempo pulled toward 1.00 by its
+     * growth, the measure Sparkfellow's stage lives at — with
+     * its own twinkle period, and it rests in its own idle
+     * motion (its birth temper's), named for the stylesheet.
+     * The panel lives inside the walker, so the face there
+     * keeps the same tempo and motion. Any failure along the
+     * read leaves the standing rates and the generic bob. */
+    try {
+      const character = typeof Core.visualCharacterFor === "function"
+        ? Core.visualCharacterFor(companion.seed) : null;
+      if (character) {
+        const tempo = typeof Core.settledTempoFor === "function"
+          ? Core.settledTempoFor(character, visual) : character.tempoFactor;
+        walker.style.setProperty("--spark-tempo", String(Math.round(tempo * 1000) / 1000));
+        walker.style.setProperty("--spark-twinkle", String(Math.round(character.twinklePeriodMs) / 1000) + "s");
+      }
+      const birthProfile = birthFor(companion);
+      const idle = birthProfile && birthProfile.temper ? birthProfile.temper.idleMotion : null;
+      if (idle) walker.dataset.sparkIdle = idle;
+    } catch { /* the standing manner holds */ }
     host.appendChild(walker);
     walker.innerHTML =
       `<div class="spark-presence-bubble" hidden>` +
@@ -581,7 +655,7 @@
       `<div class="spark-panel-choices" role="group" aria-label="What we can do together" hidden></div>` +
       `</div></div>` +
       `<button type="button" class="spark-presence-button" aria-expanded="false">` +
-      `<span class="spark-presence-art">${Core.renderSVG(companion, { stage: stage.index, revealed: Core.revealsFor({ record, companion }).revealed, wrap: Core.wrapFor(record), birth: birthFor(companion) })}</span>` +
+      `<span class="spark-presence-art">${Core.renderSVG(companion, { stage: visual.stage, revealed: Core.revealsFor({ record, companion }).revealed, wrap: Core.wrapFor(record), birth: birthFor(companion) })}</span>` +
       `<span class="spark-presence-name"></span></button>`;
     host.querySelector(".spark-presence-button").setAttribute(
       "aria-label",
@@ -1287,13 +1361,13 @@
         art.classList.remove("has-3d");
         ctrl = null;
       }
-      art.innerHTML = Core.renderSVG(companion, { stage: stage.index, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()), birth: birthFor(companion) });
+      art.innerHTML = Core.renderSVG(companion, { stage: visual.stage, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()), birth: birthFor(companion) });
       if (window.Spark3D) {
         const grownSize = companion.shape
-          ? companion.shape.size * (1 + stage.index * 0.07)
+          ? companion.shape.size * (1 + visual.stage * 0.07)
           : 1;
         ctrl = window.Spark3D.mount(art, companion, {
-          stage: stage.index,
+          stage: visual.stage,
           px: Math.round(48 * grownSize),
           revealed: revealedNow(),
           wrap: Core.wrapFor(getRecord())
@@ -1375,7 +1449,7 @@
       const walkerArt = host.querySelector(".spark-presence-art");
       if (walkerArt) {
         walkerArt.innerHTML = Core.renderSVG(companion, {
-          stage: stage.index,
+          stage: visual.stage,
           revealed: revealedNow(),
           wrap: next,
           birth: birthFor(companion)
@@ -1430,11 +1504,15 @@
           ["The Shop", "shop.html", "Calendars, decks, and things made by hand."],
           ["The Artifact Registry", "shop.html", "The made pieces — tensor bands, engraved stones, copper work — standing at the Shop."],
           ["The Covenant Caravan", "covenant-caravan.html", "The road of resilience: sovereignty, in plain words."],
+          ["SPATT", "spatt/about.html", "The shop that is yours: your own shop page under the Codex roof."],
+          ["Codex Pay", "pay.html", "The printed goods, paid for at the table."],
           ["Downloads", "downloads.html", "The app and the game, each one tap from its file."]
         ] },
       { name: "The Deep", line: "The Deep — the story, the library, and the roots of the work.",
         doors: [
           ["The Story and Start Here", "start.html", "What the Codex is, and the guided road in."],
+          ["The Guide", "codex-guide.html", "The Codex walked with a guide: ask, and be led."],
+          ["The Episode Library", "episodes.html", "The work, filmed: the episodes and the trailer."],
           ["The Scroll Library", "scroll/", "The writings, shelf by shelf."],
           ["The Theory", "theory.html", "The framework and the Equation, in full."],
           ["The Hebrew Lexicon", "scroll/lexicon.html", "The words and their roots."],
@@ -1448,6 +1526,7 @@
       { name: "The House", line: "The House — your place in it, and the house's own record.",
         doors: [
           ["Companions", "companions.html", "Meet the Spark, and bring yours home."],
+          ["The School", "school.html", "The Hearthside School: ten Sparks at their lessons."],
           ["Your Account", "account.html", "One account for the site and the app; what your Spark carries follows you."],
           ["Support", "https://cash.app/$CodexOfReality", "Support the work directly."],
           ["The Witness page", "witness.html", "Witness's own page, in its own voice."],
@@ -1616,10 +1695,10 @@
     let ctrl = null;
     if (window.Spark3D && art) {
       const grownSize = companion.shape
-        ? companion.shape.size * (1 + stage.index * 0.07)
+        ? companion.shape.size * (1 + visual.stage * 0.07)
         : 1;
       ctrl = window.Spark3D.mount(art, companion, {
-        stage: stage.index,
+        stage: visual.stage,
         px: Math.round(48 * grownSize),
         revealed: revealedNow(),
         wrap: Core.wrapFor(getRecord())
@@ -2354,35 +2433,65 @@
         button.classList.remove("name-below", "name-above");
         if (nameSide) button.classList.add(nameSide);
       }
-      if (best.score <= nw * nh * 0.3) {
-        nameNudges = 0;
-        return "";
-      }
-      /* Every side is busy: the stand itself nudges. Each
-       * short step is tried on paper — the figure's art
-       * carried with it — and the Spark walks to the first
-       * stand whose name-ground is quiet, or the quietest
-       * going. Two nudges per stand, no more: then the pool
-       * and the stronger type carry the reading. */
-      if (!canNudge || nameNudges >= 2) return "";
+      const nameCalm = best.score <= nw * nh * 0.3;
+      if (nameCalm) nameNudges = 0;
       const shifts = [
         { x: 0, y: 64 }, { x: 0, y: -64 }, { x: 0, y: 128 }, { x: 0, y: -128 },
         { x: 84, y: 0 }, { x: -84, y: 0 },
         { x: 84, y: 64 }, { x: -84, y: 64 }, { x: 84, y: -64 }, { x: -84, y: -64 },
         { x: 0, y: 196 }, { x: 0, y: -196 }
       ];
-      let chosen = null;
-      let chosenScore = best.score;
+      if (!nameCalm) {
+        /* Every side is busy: the stand itself nudges. Each
+         * short step is tried on paper — the figure's art
+         * carried with it — and the Spark walks to the first
+         * stand whose name-ground is quiet, or the quietest
+         * going. Two nudges per stand, no more: then the pool
+         * and the stronger type carry the reading. */
+        if (!canNudge || nameNudges >= 2) return "";
+        let chosen = null;
+        let chosenScore = best.score;
+        for (const d of shifts) {
+          const moved = { left: a.left + d.x, top: a.top + d.y, right: a.right + d.x, bottom: a.bottom + d.y, width: a.width, height: a.height };
+          let m = Infinity;
+          for (const s of nameStands(moved, nw, nh, lines)) if (s.score < m) m = s.score;
+          if (m <= nw * nh * 0.3) { chosen = d; chosenScore = m; break; }
+          if (m < chosenScore * 0.5) { chosen = d; chosenScore = m; }
+        }
+        if (chosen) {
+          nameNudges += 1;
+          target = clampPos({ x: pos.x + chosen.x, y: pos.y + chosen.y });
+          state = "move";
+          wake();
+          return "nudged";
+        }
+      }
+      /* The figure itself keeps calm ground (Dec 20, 2026,
+       * the site session, on Aaron’s screenshot of the Today
+       * page): the name learned to step off the words in
+       * November, but the figure’s own stand was never
+       * weighed, and the Spark came to rest across the day’s
+       * text — its plate and pool over the words it had come
+       * to explain. The same weighing now covers the stand
+       * itself: a resting Spark whose body buries the page’s
+       * lines steps by the same ladder to the first stand
+       * where its figure leaves the words clear, or the
+       * quietest going. The two-nudge bound is shared with
+       * the name’s steps, so the Spark never fidgets. */
+      const standCover = nameCover(a, lines);
+      if (!canNudge || nameNudges >= 2) return "";
+      if (standCover <= a.width * a.height * 0.45) return "";
+      let figChosen = null;
+      let figScore = standCover;
       for (const d of shifts) {
         const moved = { left: a.left + d.x, top: a.top + d.y, right: a.right + d.x, bottom: a.bottom + d.y, width: a.width, height: a.height };
-        let m = Infinity;
-        for (const s of nameStands(moved, nw, nh, lines)) if (s.score < m) m = s.score;
-        if (m <= nw * nh * 0.3) { chosen = d; chosenScore = m; break; }
-        if (m < chosenScore * 0.5) { chosen = d; chosenScore = m; }
+        const cover = nameCover(moved, lines);
+        if (cover <= a.width * a.height * 0.2) { figChosen = d; figScore = cover; break; }
+        if (cover < figScore * 0.5) { figChosen = d; figScore = cover; }
       }
-      if (!chosen) return "";
+      if (!figChosen) return "";
       nameNudges += 1;
-      target = clampPos({ x: pos.x + chosen.x, y: pos.y + chosen.y });
+      target = clampPos({ x: pos.x + figChosen.x, y: pos.y + figChosen.y });
       state = "move";
       wake();
       return "nudged";
@@ -3092,10 +3201,22 @@
     const gait = companion.shape ? companion.shape.gait : "stroll";
     const host = document.createElement("div");
     host.className = "spark-encounter-host";
+    /* Even at the meeting, the being lives at its own tempo
+     * (the behavioural unification, Dec 21, 2026): its seed's
+     * :visual tempo and twinkle, unsettled — it has no record
+     * yet, so nothing has settled. */
+    try {
+      const character = typeof Core.visualCharacterFor === "function"
+        ? Core.visualCharacterFor(companion.seed) : null;
+      if (character) {
+        host.style.setProperty("--spark-tempo", String(Math.round(character.tempoFactor * 1000) / 1000));
+        host.style.setProperty("--spark-twinkle", String(Math.round(character.twinklePeriodMs) / 1000) + "s");
+      }
+    } catch { /* the standing rates hold */ }
     host.innerHTML =
       `<div class="spark-encounter" role="dialog" aria-label="Meet your Spark" data-gait="${gait}">` +
       `<button type="button" class="spark-encounter-artbtn" aria-label="Say hello to ${companion.name}">` +
-      `<span class="spark-encounter-art">${Core.renderSVG(companion, { stage: 0, flameTier: "simple", birth: birthFor(companion) })}</span></button>` +
+      `<span class="spark-encounter-art">${Core.renderSVG(companion, { stage: 0, birth: birthFor(companion) })}</span></button>` +
       `<div class="spark-encounter-words">` +
       `<p class="spark-encounter-greet"></p>` +
       `<p class="spark-encounter-intro"></p>` +

@@ -75,6 +75,30 @@
 
     if (keeper) {
       var opts = { stage: 0 };
+      /* The keeper's Spark stands at its Whole Record's
+       * growth stage here as everywhere (Spark Visual
+       * Standard §5, the site sweep) — read through the whole
+       * record module's own road; any failure leaves the born
+       * stage standing. The sample below keeps stage 0: it has
+       * no record, and the born stage is its honest stage. */
+      try {
+        if (Core.visualGrowthFor) {
+          var whole = null;
+          var W = window.SparkWholeRecord;
+          if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+            var wtext = W.readStored(window.localStorage);
+            whole = wtext ? W.parse(wtext, Core) : null;
+          }
+          var pdNow = null;
+          if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+            var tz2 = "UTC";
+            try { tz2 = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e3) { /* UTC stands */ }
+            var t2 = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz2, boundaryMode: "sunset" });
+            pdNow = t2 ? t2.dayOfPatternYear : null;
+          }
+          opts.stage = Core.visualGrowthFor({ whole: whole, seed: keeper.record.seed, patternDayNow: pdNow }).stage;
+        }
+      } catch (e) { /* the born stage stands */ }
       var keeperBirth = birthOf(keeper.companion);
       if (keeperBirth) opts.birth = keeperBirth;
       try {

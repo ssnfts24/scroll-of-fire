@@ -505,7 +505,30 @@
       nospark.hidden = true;
       var fig = $("circle-spark-figure");
       try {
-        fig.innerHTML = window.SparkCompanion.renderSVG(S.spark.companion, { stage: 0 });
+        /* The seated Spark stands at its Whole Record's
+         * growth stage — the same stage it stands at
+         * everywhere (Spark Visual Standard §5, the site
+         * sweep), read through the module's own road; any
+         * failure gives the born stage. */
+        var figStage = 0;
+        var Core = window.SparkCompanion;
+        if (typeof Core.visualGrowthFor === "function") {
+          var whole = null;
+          var W = window.SparkWholeRecord;
+          if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
+            var wtext = W.readStored(window.localStorage);
+            whole = wtext ? W.parse(wtext, Core) : null;
+          }
+          var pdNow = null;
+          if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
+            var tz = "UTC";
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; } catch (e2) { /* UTC stands */ }
+            var t = window.PatternCalendar.fromCivilDate({ date: new Date(), timeZone: tz, boundaryMode: "sunset" });
+            pdNow = t ? t.dayOfPatternYear : null;
+          }
+          figStage = Core.visualGrowthFor({ whole: whole, seed: S.spark.record.seed, patternDayNow: pdNow }).stage;
+        }
+        fig.innerHTML = window.SparkCompanion.renderSVG(S.spark.companion, { stage: figStage });
       } catch (e) { fig.innerHTML = ""; }
       var who = $("circle-spark-who");
       who.hidden = false;

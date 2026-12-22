@@ -232,7 +232,7 @@
       "id": "account",
       "path": "account.html",
       "title": "Your Account | Codex of Reality",
-      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with a link sent to your email, or with the short app code; a password stands for those who want one. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
+      "description": "Your account keeps your Spark and your record, here and in the app. Sign in with your email and password, or with the short app code; a sign-in link stands as the recovery road. Accounts are optional: the apps work without one, and the account adds sync. The account holds a copy of what your Spark carries, held for your signed-in account alone.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/account.html",
@@ -264,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:496e6bc7c213",
+      "content_version": "sha256:79de8e1dbbc0",
       "maintenance_status": "active"
     },
     {
@@ -460,7 +460,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:21ae3c8022b6",
+      "content_version": "sha256:017079c4d904",
       "maintenance_status": "active"
     },
     {
@@ -1077,7 +1077,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:67216a28430d",
+      "content_version": "sha256:f17cdd0a658a",
       "maintenance_status": "active"
     },
     {
@@ -1221,6 +1221,7 @@
         "app.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "codex-white-paper.html",
         "companions.html",
         "downloads.html",
@@ -1235,6 +1236,7 @@
         "pay.html",
         "practices.html",
         "read-your-own-day.html",
+        "school.html",
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
@@ -1253,7 +1255,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d26719f09ceb",
+      "content_version": "sha256:d1b3dbc33b36",
       "maintenance_status": "active"
     },
     {
@@ -1275,7 +1277,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a8200b9b713c",
+      "content_version": "sha256:a8e9a1695672",
       "maintenance_status": "active"
     },
     {
@@ -1738,6 +1740,7 @@
         "birthday.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1751,12 +1754,12 @@
         "invoke.html",
         "lab.html",
         "ledger.html",
-        "library/index.html",
         "lineup.html",
         "living-time-sphere.html",
         "map.html",
         "moons.html",
         "read-your-own-day.html",
+        "school.html",
         "shop.html",
         "sparkept.html",
         "spatt/about.html",
@@ -1782,7 +1785,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f368e03b0fe8",
+      "content_version": "sha256:0b0994d64e5b",
       "maintenance_status": "active"
     },
     {
@@ -1814,7 +1817,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d74444800d0f",
+      "content_version": "sha256:590b07608332",
       "maintenance_status": "active"
     },
     {
@@ -2158,7 +2161,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c87262686448",
+      "content_version": "sha256:f5df2555a98d",
       "maintenance_status": "active"
     },
     {
@@ -2195,7 +2198,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e65f3f9e59e1",
+      "content_version": "sha256:3a0d5d9015ed",
       "maintenance_status": "active"
     },
     {
@@ -2215,6 +2218,7 @@
         "birthday.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -2230,6 +2234,7 @@
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
+        "school.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "shop.html",
         "start.html",
@@ -2254,7 +2259,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:937610ad29bd",
+      "content_version": "sha256:f8a1785795e2",
       "maintenance_status": "active"
     },
     {
@@ -2527,7 +2532,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9e5e5ef4a6bd",
+      "content_version": "sha256:2966f63d63ec",
       "maintenance_status": "active"
     },
     {
@@ -3024,7 +3029,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ae56575a3f08",
+      "content_version": "sha256:25486d02a7d4",
       "maintenance_status": "active"
     },
     {
@@ -12218,7 +12223,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:400614b3a962",
+      "content_version": "sha256:5df31538a02c",
       "maintenance_status": "active"
     },
     {
@@ -12357,7 +12362,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3588d078428b",
+      "content_version": "sha256:e5d237d72fa2",
       "maintenance_status": "active"
     },
     {
@@ -12686,6 +12691,7 @@
         "birthday.html",
         "card-album.html",
         "circle.html",
+        "codex-guide.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -12702,6 +12708,7 @@
         "living-time-sphere.html",
         "moons.html",
         "read-your-own-day.html",
+        "school.html",
         "shop.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -12724,7 +12731,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a7d0770d48ba",
+      "content_version": "sha256:e5aed5c6c6d1",
       "maintenance_status": "active"
     },
     {
@@ -14618,7 +14625,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c561eb21d0cd",
+      "content_version": "sha256:e2a6de456fde",
       "maintenance_status": "active"
     },
     {
@@ -14827,7 +14834,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6d097f80fac3",
+      "content_version": "sha256:784a2d6ff666",
       "maintenance_status": "active"
     },
     {

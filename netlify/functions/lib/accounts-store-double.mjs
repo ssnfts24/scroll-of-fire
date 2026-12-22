@@ -26,6 +26,7 @@ export function createDoubleStore() {
   const signinGuards = new Map(); // email -> {fails, lockedUntil}
   const resetCodes = new Map(); // email -> {hash, expiresAt, usedAt, attempts}
   const appCodes = new Map(); // accountId -> {hash, expiresAt, usedAt, attempts}
+  const handoffs = new Map(); // tokenHash -> {accountId, fromApp, toApp, room, expiresAt, usedAt}
   const resetGuards = new Map(); // email -> {count, windowStart}
   const lines = new Map(); // accountId -> Map(lineId -> line)
   const sparkRecords = new Map(); // accountId -> {accountId, passport, text, updatedAt}
@@ -112,6 +113,28 @@ export function createDoubleStore() {
     },
     async deleteAppCodesForAccount(accountId) {
       return appCodes.delete(accountId) ? 1 : 0;
+    },
+    /* ---- the crossing hand-off (Dec 21, 2026) ----
+     * Keyed by the token's hash — the redeem names no
+     * account, so the hash is the lookup. One
+     * outstanding token per account per crossing: a
+     * fresh put replaces the same crossing's old row. */
+    async putHandoff(record) {
+      for (const [hash, row] of handoffs) {
+        if (row.accountId === record.accountId
+            && row.fromApp === record.fromApp && row.toApp === record.toApp) {
+          handoffs.delete(hash);
+        }
+      }
+      handoffs.set(record.hash, { ...record });
+    },
+    async getHandoffByHash(hash) {
+      const record = handoffs.get(hash);
+      return record ? { ...record } : null;
+    },
+    async markHandoffUsed(hash, atMs) {
+      const record = handoffs.get(hash);
+      if (record) record.usedAt = atMs;
     },
     async getResetGuard(email) {
       const guard = resetGuards.get(email);

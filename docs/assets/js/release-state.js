@@ -2,19 +2,19 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Spark. Living Day v63.19.",
+    "currentLine": "The current app is Spark. Living Day v63.20.",
     "name": "Spark. Living Day",
-    "nameVersion": "Spark. Living Day v63.19",
+    "nameVersion": "Spark. Living Day v63.20",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.19 shipped Dec 20, 2026 and stands on the release road (the house release record): the One Link face, the Spark seated by the pasted passport code alone, the field leading and the room scan bounded behind it. It is not downloaded from this site: the stale v60 download links came off the App page on Dec 18, 2026 in this same update, and the app's own page states the road it is got by.",
+    "source": "Living Day v63.20 shipped Dec 20, 2026 and stands on the release road (the house release record): the Hearth crash cure (the first seat by pasted code exposed a doubled canvas restore in the native figure), the One Link face whole, the Spark seated by the pasted passport code alone, the field leading and the room scan bounded behind it. It is not downloaded from this site: the stale v60 download links came off the App page on Dec 18, 2026 in this same update, and the app’s own page states the road it is got by.",
     "status": "current build, on the release road",
-    "version": "v63.19"
+    "version": "v63.20"
   },
   "accounts": {
-    "doorLine": "Sign in with a link sent to your email, or with the short app code; a password stands as an alternative for those who want one. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
+    "doorLine": "Sign in with your email and password, or with the short app code; a sign-in link sent to your email stands as the recovery road. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
     "line": "Accounts are open.",
-    "source": "Verified from the account machinery's code: netlify/functions/accounts.mjs served on netlify/functions/lib/accounts-core.mjs (sign-up, sign-in, passport and recovery standing in code), with the Strike 1 door landed Dec 18, 2026 (PR #624), the password door landed Dec 19, 2026, and the One Link by-code road landed Dec 20, 2026: the sign-in link is the first road, the short app code its second, the password an alternative, and the pasted passport code seats the Spark by itself. docs/account.html states the same standing. The by-code road was proven live against the real door on Dec 20, 2026, and a keeper's Spark was seated by it in Living Day the same day.",
+    "source": "Verified from the account machinery’s code: netlify/functions/accounts.mjs served on netlify/functions/lib/accounts-core.mjs (sign-up, sign-in, passport and recovery standing in code), with the Strike 1 door landed Dec 18, 2026 (PR #624), the password door ruled and landed Dec 19, 2026 (email and password at the door; the sign-in link kept for recovery), and the One Link by-code road landed Dec 20, 2026: the password is the door, the short app code its second road, the sign-in link the recovery road, and the pasted passport code seats the Spark by itself. docs/account.html states the same standing. The by-code road was proven live against the real door on Dec 20, 2026, and a keeper’s Spark was seated by it in Living Day the same day.",
     "status": "open"
   },
   "stall": {
@@ -33,33 +33,33 @@ window.SOF_RELEASE_STATE = {
   },
   "sparkfellow": {
     "name": "Sparkfellow",
-    "nameVersion": "Sparkfellow 1.28.15",
+    "nameVersion": "Sparkfellow 1.28.16",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Sparkfellow 1.28.15 shipped Dec 20, 2026 on the release road: the packs10 frequency voices seated on the keeper's ear, carried on the 1.28.14 conversation cure whole (the house record: the sparkfellow-v12814 and sparkfellow-voices-packs10 papers).",
+    "source": "Sparkfellow 1.28.16 shipped Dec 20, 2026 on the release road: the One Link by-code road as the standard seat, carried on the 1.28.15 whole — the packs10 frequency voices seated on the keeper’s ear, on the 1.28.14 conversation cure (the house record: the sparkfellow-v12814 and sparkfellow-voices-packs10 papers).",
     "standingLine": "The app side of that door is built and proven, and the door itself stands landed and proven live: the by-code road answered a true code with its record and a wrong code with the one refusal on Dec 20, 2026, and a keeper's Spark was seated by it in Living Day the same day.",
     "status": "shipped December 20, 2026, on the release road",
-    "version": "1.28.15"
+    "version": "1.28.16"
   },
   "miteshelf": {
-    "corpusItems": "6,714",
-    "corpusLine": "The living corpus stands at 6,714 items on 42 shelves.",
-    "itemsShipped": "6,248",
+    "corpusItems": "6,744",
+    "corpusLine": "The living corpus stands at 6,744 items on 42 shelves.",
+    "itemsShipped": "6,720",
     "name": "Miteshelf",
-    "nameVersion": "Miteshelf 1.5.0",
+    "nameVersion": "Miteshelf 1.6.3",
     "priceLine": "$19 founding / $29 standard",
     "shelves": "42",
-    "shippedLine": "The shipped build, version 1.5.0, carries 6,248 items.",
-    "source": "Miteshelf 1.5.0 delivered Dec 17, 2026 (streaming reader; measured on the bench at a 256 MB heap cap). The shipped build carries 6,248 items; the living corpus stands at 6,714 items on 42 shelves (knowledge fill, Dec 20, 2026). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
+    "shippedLine": "The shipped build, version 1.6.3, carries 6,720 items.",
+    "source": "Miteshelf 1.6.3 delivered Dec 20, 2026 on the release road (the house release record; the library struck from a frozen snapshot: 6,720 items on 42 shelves, 13,369 books). The shipped build carries 6,720 items; the living corpus stands at 6,744 items on 42 shelves (knowledge fill, Dec 20, 2026). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
     "status": "shipped",
-    "version": "1.5.0"
+    "version": "1.6.3"
   },
   "spatt": {
     "name": "SPATT",
-    "nameVersion": "SPATT v10.30",
-    "source": "SPATT v10.30 stands with its hosted shops live under this site's own roof (docs/spatt/), per the Dec 18, 2026 site review's verified standings.",
+    "nameVersion": "SPATT v10.32",
+    "source": "SPATT v10.32 stands with its hosted shops live under this site’s own roof (docs/spatt/), shipped Dec 20, 2026 (the house release record).",
     "status": "open: the hosted shops stand live",
-    "statusLine": "SPATT v10.30 stands open: its hosted shops are live under this site's own roof.",
-    "version": "v10.30"
+    "statusLine": "SPATT v10.32 stands open: its hosted shops are live under this site’s own roof.",
+    "version": "v10.32"
   },
   "sparkept": {
     "name": "Sparkept",
