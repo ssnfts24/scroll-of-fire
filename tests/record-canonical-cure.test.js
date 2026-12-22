@@ -178,6 +178,28 @@ test("a union with a foreign side heals it into canonical compose", async () => 
   assert.equal(refused.reason, "spark-record-damaged");
 });
 
+/* The merge cure at the door (Dec 21, 2026): the union's
+ * answer carries the reckoning — contested slots named by
+ * item id — and the union's text keeps the standing item
+ * worn with the displaced item carried, never dropped. */
+test("the door's union reports contested slots by item id, and its text drops nothing", async () => {
+  const { recordCore, engine } = await server();
+  const standing = PASSPORT + "#W:hat=star-crown#D:wrap=the-hearth-wrap#R:2";
+  const incoming = PASSPORT + "#W:hat=moon-circlet#D:wrap=the-storm-wrap#R:2";
+  const union = recordCore.unionSparkRecordTexts(engine, standing, incoming);
+  assert.equal(union.ok, true);
+  /* The engine answers from its vm realm — compare by value. */
+  assert.deepEqual(JSON.parse(JSON.stringify(union.report.contested)), [
+    { section: "wardrobe", slot: "hat", kept: "star-crown", carried: "moon-circlet" },
+    { section: "dress", slot: "wrap", kept: "the-hearth-wrap", carried: "the-storm-wrap" }
+  ], "the report names what the union did, item by item");
+  const rec = Whole.parse(union.text, Core);
+  assert.equal(rec.wardrobe.hat, "star-crown", "the standing piece stays worn");
+  assert.equal(rec.dress.wrap, "the-hearth-wrap", "the standing wrap stays dressed");
+  assert.equal(rec.unknownGoods["moon-circlet"], "earned", "the displaced piece is carried");
+  assert.equal(rec.goods["the-storm-wrap"], "earned", "the displaced wrap is carried");
+});
+
 /* ------------- the disposition of a displaced copy ------------- */
 
 test("DISPOSITION: a displaced record rests whole and returns by its passport", async () => {

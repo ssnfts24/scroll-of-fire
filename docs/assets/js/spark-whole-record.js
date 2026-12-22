@@ -411,29 +411,63 @@
       return parts.join(";");
     }
 
+    /* A good id's shape: a lowercase slug, checked the way a
+     * card id's shape is checked — the shape, never the
+     * membership. */
+    function isGoodId(id) {
+      return typeof id === "string" && id.length >= 1 && id.length <= 48 &&
+        /^[a-z0-9-]+$/.test(id);
+    }
+
+    /* Stranger goods (the game's own carry, ported to this
+     * surface Dec 21, 2026): a good this surface's catalogue
+     * does not name, carried under a well-shaped id with an
+     * honest origin, is NOT dropped — it stands in the
+     * record's stranger shelf (rec.unknownGoods) in the
+     * order it arrived, the way the game's CarriedRecord
+     * carries the goods its catalogue cannot name. A good
+     * the catalogue DOES name never stands there: the known
+     * shelf takes it, so a stranger graduates the moment a
+     * surface learns its name. An entry whose origin is not
+     * an origin drops whole, stranger or not. Until this
+     * port, a read-and-rewrite on this surface silently lost
+     * every good the apps and the game had written that the
+     * site's catalogue had not yet learned — the merge
+     * cure below stands on this shelf. */
     function parseGoods(text) {
       const found = new Map();
+      const strangers = new Map();
       if (typeof text === "string") {
         for (const part of text.split(",")) {
           const eq = part.indexOf("=");
           if (eq <= 0) continue;
           const id = part.slice(0, eq).trim();
           const origin = part.slice(eq + 1).trim();
-          if (!GOOD_CHANNEL.has(id) || !isOrigin(origin)) continue;
-          found.set(id, origin);
+          if (!isOrigin(origin)) continue;
+          if (GOOD_CHANNEL.has(id)) found.set(id, origin);
+          else if (isGoodId(id)) strangers.set(id, origin);
         }
       }
       const out = {};
       for (const [id] of GOODS) if (found.has(id)) out[id] = found.get(id);
-      return out;
+      const unknownGoods = {};
+      for (const [id, origin] of strangers) unknownGoods[id] = origin;
+      return { goods: out, unknownGoods };
     }
 
-    function encodeGoods(goods) {
-      if (!goods) return "";
+    function encodeGoods(goods, unknownGoods) {
+      if (!goods && !unknownGoods) return "";
       const parts = [];
       for (const [id] of GOODS) {
-        const origin = goods[id];
+        const origin = goods ? goods[id] : null;
         if (origin && isOrigin(origin)) parts.push(`${id}=${origin}`);
+      }
+      /* The strangers stand after the known goods, in the
+       * order they arrived — the game's own order, so a
+       * record composed here reads the same everywhere. */
+      for (const [id, origin] of Object.entries(unknownGoods || {})) {
+        if (GOOD_CHANNEL.has(id)) continue;
+        if (isOrigin(origin)) parts.push(`${id}=${origin}`);
       }
       return parts.join(",");
     }
@@ -1043,11 +1077,13 @@
         }
       }
       const voiceProfile = sec[5] == null ? null : voiceParse(sec[5]);
+      const goodsRead = parseGoods(sec[1] || "");
       const rec = {
         passportCode: passportPart && passportPart.trim()
           ? canonicalCode(passportPart, core) : null,
         wardrobe: parseWardrobe(sec[0] || ""),
-        goods: parseGoods(sec[1] || ""),
+        goods: goodsRead.goods,
+        unknownGoods: goodsRead.unknownGoods,
         dress: parseDress(sec[2] || ""),
         cards: parseCards(sec[3] || ""),
         honours: parseHonours(sec[4] || ""),
@@ -1091,7 +1127,7 @@
       const code = rec.passportCode
         ? (core ? canonicalCode(rec.passportCode, core) : rec.passportCode) : null;
       const w = encodeWardrobe(rec.wardrobe);
-      const g = encodeGoods(rec.goods);
+      const g = encodeGoods(rec.goods, rec.unknownGoods);
       const dr = encodeDress(rec.dress);
       const cd = encodeCards(rec.cards);
       const hn = encodeHonours(rec.honours);
@@ -1177,23 +1213,71 @@
     /* The Link's merge: what the incoming record brings is
      * ADDED to what stands here — nothing standing is ever
      * taken away. Goods and cards keep the honester origin;
-     * the wardrobe and dressing fill only empty slots; the
-     * incoming voice stands when it carries one; unknown
-     * sections from either side survive. */
+     * the incoming voice stands when it carries one; unknown
+     * sections from either side survive.
+     *
+     * The single-valued sections (the wardrobe, the
+     * dressing) fill only empty slots — and since Dec 21,
+     * 2026 (Aaron's cure, struck from the figure-change
+     * forensic), a slot the two sides fill DIFFERENTLY no
+     * longer drops the incoming item: the standing item
+     * keeps the slot, worn, and the displaced item steps
+     * down into the carried goods with its origin kept, so
+     * the union is additions-only on EVERY section. The
+     * displaced item's origin is the honester origin either
+     * side's goods record for it; an item no goods section
+     * names stands as earned — the game's wardrobe is
+     * earned by waking, and anything a shop settled already
+     * stands in the goods as purchased, so a wardrobe or
+     * dressing item with no recorded origin arrived by an
+     * earning. A catalogue good steps onto the known shelf;
+     * any other item steps onto the stranger shelf, which
+     * carries it whole. */
     function mergedWith(standing, incoming, core) {
       if (!incoming) return standing;
       if (!standing) return incoming;
-      const wardrobe = { ...standing.wardrobe };
-      for (const [slot, id] of Object.entries(incoming.wardrobe || {})) {
-        if (!(slot in wardrobe)) wardrobe[slot] = id;
-      }
       const goods = { ...standing.goods };
       for (const [id, origin] of Object.entries(incoming.goods || {})) {
         if (!(id in goods) || originRank(origin) > originRank(goods[id])) goods[id] = origin;
       }
+      const unknownGoods = { ...(standing.unknownGoods || {}) };
+      for (const [id, origin] of Object.entries(incoming.unknownGoods || {})) {
+        if (GOOD_CHANNEL.has(id)) {
+          if (!(id in goods) || originRank(origin) > originRank(goods[id])) goods[id] = origin;
+        } else if (!(id in unknownGoods) || originRank(origin) > originRank(unknownGoods[id])) {
+          unknownGoods[id] = origin;
+        }
+      }
+      const originFor = (id) => {
+        const held = [
+          incoming.goods && incoming.goods[id],
+          incoming.unknownGoods && incoming.unknownGoods[id],
+          standing.goods && standing.goods[id],
+          standing.unknownGoods && standing.unknownGoods[id]
+        ];
+        let best = null;
+        for (const o of held) {
+          if (isOrigin(o) && (best === null || originRank(o) > originRank(best))) best = o;
+        }
+        return best || "earned";
+      };
+      const carryDisplaced = (id) => {
+        const origin = originFor(id);
+        if (GOOD_CHANNEL.has(id)) {
+          if (!(id in goods) || originRank(origin) > originRank(goods[id])) goods[id] = origin;
+        } else if (!(id in unknownGoods) || originRank(origin) > originRank(unknownGoods[id])) {
+          unknownGoods[id] = origin;
+        }
+      };
+      const wardrobe = { ...standing.wardrobe };
+      for (const [slot, id] of Object.entries(incoming.wardrobe || {})) {
+        if (!(slot in wardrobe)) wardrobe[slot] = id;
+        else if (wardrobe[slot] !== id) carryDisplaced(id);
+      }
       const dress = { ...standing.dress };
       for (const [ch, id] of Object.entries(incoming.dress || {})) {
         if (!(ch in dress)) dress[ch] = id;
+        else if (dress[ch] !== id) carryDisplaced(id);
       }
       const cards = { ...standing.cards };
       for (const [id, origin] of Object.entries(incoming.cards || {})) {
@@ -1218,7 +1302,7 @@
        * its result, whatever either side carried before. */
       return withSeal({
         passportCode: incoming.passportCode || standing.passportCode,
-        wardrobe, goods, dress, cards, honours, team, embers,
+        wardrobe, goods, unknownGoods, dress, cards, honours, team, embers,
         voice: incoming.voice || standing.voice,
         voiceProfile: (incoming.voice ? voiceParse(incoming.voice) : null) ||
           standing.voiceProfile || null,
@@ -1227,6 +1311,61 @@
         seal: null,
         sealState: "legacy"
       }, core);
+    }
+
+    /* The merge, reckoned in the open (the report cure,
+     * Dec 21, 2026): what a union of these two records
+     * holds from each side, named by ITEM ID on every
+     * section — the wardrobe and the dressing by the items
+     * they hold, never by their slot keys, so a change of
+     * dress can never again reckon as nothing. `contested`
+     * names each single-valued slot the two sides filled
+     * differently: the standing item kept (it stays worn),
+     * and the incoming item carried (it steps down into
+     * the goods — see mergedWith). `originRaised` names the
+     * goods and cards the two sides held under different
+     * origins, where the honester one stands. */
+    function mergeReport(standing, incoming) {
+      const carriedIdsOf = (rec) => {
+        const out = new Set();
+        if (!rec) return out;
+        for (const id of Object.keys(rec.goods || {})) out.add(id);
+        for (const id of Object.keys(rec.unknownGoods || {})) out.add(id);
+        for (const id of Object.keys(rec.cards || {})) out.add(id);
+        for (const h of rec.honours || []) out.add(h);
+        for (const id of Object.values(rec.wardrobe || {})) out.add(id);
+        for (const id of Object.values(rec.dress || {})) out.add(id);
+        for (const e of rec.embers || []) out.add(e);
+        return out;
+      };
+      const sIds = carriedIdsOf(standing);
+      const iIds = carriedIdsOf(incoming);
+      const contested = [];
+      for (const [section, order] of [["wardrobe", SLOTS], ["dress", CHANNELS]]) {
+        const sm = (standing && standing[section]) || {};
+        const im = (incoming && incoming[section]) || {};
+        for (const slot of order) {
+          if (sm[slot] && im[slot] && sm[slot] !== im[slot]) {
+            contested.push({ section, slot, kept: sm[slot], carried: im[slot] });
+          }
+        }
+      }
+      const originRaised = [];
+      const raisedIn = (sMap, iMap) => {
+        for (const id of Object.keys(sMap || {})) {
+          if (iMap && id in iMap && sMap[id] !== iMap[id]) originRaised.push(id);
+        }
+      };
+      raisedIn(
+        { ...((standing && standing.goods) || {}), ...((standing && standing.unknownGoods) || {}) },
+        { ...((incoming && incoming.goods) || {}), ...((incoming && incoming.unknownGoods) || {}) });
+      raisedIn(standing && standing.cards, incoming && incoming.cards);
+      return {
+        fromStanding: [...sIds].filter((id) => !iIds.has(id)).sort(),
+        fromIncoming: [...iIds].filter((id) => !sIds.has(id)).sort(),
+        contested,
+        originRaised: [...new Set(originRaised)].sort()
+      };
     }
 
     /* ---------------------- plain words --------------------- */
@@ -1242,7 +1381,8 @@
     function linkSummary(rec, core) {
       const parts = [];
       const cardCount = Object.keys(rec.cards || {}).length;
-      const goodCount = Object.keys(rec.goods || {}).length;
+      const goodCount = Object.keys(rec.goods || {}).length +
+        Object.keys(rec.unknownGoods || {}).length;
       if (cardCount) parts.push(cardCount === 1 ? "1 card" : `${cardCount} cards`);
       if (goodCount) parts.push(goodCount === 1 ? "1 thing carried" : `${goodCount} things carried`);
       if ((rec.honours || []).length) {
@@ -1291,10 +1431,17 @@
         });
       }
       const goodIds = Object.keys(rec.goods || {});
-      if (goodIds.length) {
+      const strangerIds = Object.keys(rec.unknownGoods || {});
+      if (goodIds.length || strangerIds.length) {
         out.push("THINGS CARRIED");
         for (const id of goodIds) {
           out.push(`${GOOD_NAME.get(id) || id} — ${rec.goods[id]}`);
+        }
+        /* The strangers are carried too, and the list says
+         * so — a wardrobe piece standing on the stranger
+         * shelf speaks by its wardrobe name. */
+        for (const id of strangerIds) {
+          out.push(`${GOOD_NAME.get(id) || WARDROBE_NAME.get(id) || id} — ${rec.unknownGoods[id]}`);
         }
       }
       if ((rec.honours || []).length) {
@@ -1746,6 +1893,7 @@
       channelOf,
       withDress,
       mergedWith,
+      mergeReport,
       linkSummary,
       carriesLines,
       parseTeam,

@@ -216,7 +216,13 @@ export function unionSparkRecordTexts(engine, standingText, incomingText) {
     return { ok: false, reason: "spark-record-damaged" };
   }
   const merged = Whole.mergedWith(standing, incoming, Core);
-  return { ok: true, text: Whole.compose(merged, Core), passport: standing.passportCode };
+  /* The merge reckoned in the open (Dec 21, 2026): item
+   * ids on every section, contested slots named — the
+   * report a caller may show its keeper, additive beside
+   * the standing fields. */
+  const report = typeof Whole.mergeReport === "function"
+    ? Whole.mergeReport(standing, incoming) : null;
+  return { ok: true, text: Whole.compose(merged, Core), passport: standing.passportCode, report };
 }
 
 /**

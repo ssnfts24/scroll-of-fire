@@ -155,10 +155,25 @@
     let sparkImg = null;
     if (companion) {
       try {
+        /* And what its record says it wears (the
+         * attachment law, Dec 21, 2026), read through the
+         * whole record module's own road — not plainer
+         * here than anywhere else. */
+        let dress = null;
+        try {
+          const W = root.SparkWholeRecord;
+          if (W && typeof W.readStored === "function" && typeof W.parse === "function"
+              && typeof Core.dressFor === "function") {
+            const text = W.readStored(root.localStorage);
+            const whole = text ? W.parse(text, Core) : null;
+            dress = Core.dressFor({ whole, seed: record ? record.seed : null });
+          }
+        } catch { dress = null; }
         const svg = Core.renderSVG(companion, {
           stage,
           revealed: Core.revealsFor({ record, companion }).revealed,
-          wrap: Core.wrapFor(record)
+          wrap: Core.wrapFor(record),
+          dress
         });
         const img = new root.Image();
         img.onload = () => { sparkImg = img; };

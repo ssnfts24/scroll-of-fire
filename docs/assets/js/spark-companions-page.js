@@ -53,15 +53,41 @@
    * stage's one figure road, with the keeper set from this
    * page's own record — no second dressing road. When
    * nothing is dressed, the Spark stands plainly itself,
-   * exactly as it always has, 3D body included. */
-  function readDressWhole() {
+   * exactly as it always has, 3D body included.
+   * (Dec 21, 2026: the wardrobe (#W) joined the dress the
+   * home figure wears — the plain road below now hands the
+   * record's whole dress, wardrobe and dressing together,
+   * to the one figure road, drawn the way the apps draw
+   * it; the stall road still draws the dressing in its own
+   * art when a dressing stands.) */
+  function readWholeRecord() {
     try {
       const Whole = window.SparkWholeRecord;
-      if (!Whole || !Whole.refreshStored) return {};
-      const rec = Whole.refreshStored(window.localStorage, Core);
-      return (rec && rec.dress) || {};
+      if (!Whole || !Whole.refreshStored) return null;
+      return Whole.refreshStored(window.localStorage, Core) || null;
     } catch {
-      return {};
+      return null;
+    }
+  }
+
+  function readDressWhole() {
+    const rec = readWholeRecord();
+    return (rec && rec.dress) || {};
+  }
+
+  /* The whole dress the record puts on its Spark — the
+   * dressing and the wardrobe together, through the core's
+   * own gate (Dec 21, 2026). The stall road below draws the
+   * dressing in its own per-good art; the wardrobe stands
+   * only on this page's figure road, the way the apps draw
+   * it — so a Spark whose dressing stands empty but whose
+   * wardrobe is worn is dressed here, not plain. */
+  function homeDress() {
+    try {
+      if (!homeArt || typeof Core.dressFor !== "function") return null;
+      return Core.dressFor({ whole: readWholeRecord(), seed: homeArt.record.seed });
+    } catch {
+      return null;
     }
   }
 
@@ -92,9 +118,11 @@
       const idle = birthProfile && birthProfile.temper ? birthProfile.temper.idleMotion : null;
       if (idle) art.dataset.sparkIdle = idle;
     } catch { /* the standing manner holds */ }
+    const dress = homeDress();
     art.innerHTML = Core.renderSVG(homeArt.companion, {
       stage: homeArt.visual.stage, revealed: homeArt.revealed,
       wrap: Core.wrapFor(homeArt.record),
+      dress,
       /* The widened birth profile on the main figure (Dec 7,
        * 2026, the Oracle standard), when the birth module
        * stands on the page; without it, no profile is handed
@@ -109,8 +137,11 @@
     /* Its 3D body stands here at home, where WebGL is to
      * be had — the same seed, the same stage, turning
      * gently. Where it is not, the flat drawing above
-     * stands as it always did. */
-    if (with3d && window.Spark3D) {
+     * stands as it always did. While a dress stands, the
+     * dressed flat figure takes the seat: the 3D body does
+     * not wear the dress yet (the same law the dressed
+     * road below keeps). */
+    if (with3d && !dress && window.Spark3D) {
       try {
         bigCtrl3d = window.Spark3D.mount(art, homeArt.companion, {
           stage: homeArt.visual.stage,

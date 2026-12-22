@@ -406,7 +406,14 @@
         if (spark && root.SparkCompanion && root.SparkCompanion.renderSVG) {
           try {
             const fig = make("div", "acct-home-figure");
-            fig.innerHTML = root.SparkCompanion.renderSVG(spark.companion, { stage: visualStageOf(spark, rec) });
+            /* The account's Spark wears what its record says
+             * it wears — the wardrobe and the dressing stand
+             * on the figure here as in the apps (the
+             * attachment law, Dec 21, 2026). */
+            const dress = typeof root.SparkCompanion.dressFor === "function"
+              ? root.SparkCompanion.dressFor({ whole: rec, seed: parsed && parsed.seed })
+              : null;
+            fig.innerHTML = root.SparkCompanion.renderSVG(spark.companion, { stage: visualStageOf(spark, rec), dress });
             fig.setAttribute("role", "img");
             fig.setAttribute("aria-label", `${view.name}, a ${view.kindName} Spark`);
             box.appendChild(fig);
@@ -420,6 +427,11 @@
              * Where it cannot be grown, the drawing stands,
              * honestly, as it always did. */
             const growBody = () => {
+              /* While a dress stands, the dressed flat
+               * figure takes the seat — the 3D body does
+               * not wear the dress yet (the house's standing
+               * law for a dressed figure). */
+              if (dress) return;
               if (!(root.Spark3D && typeof root.Spark3D.mount === "function")) return;
               try {
                 const ctrl3d = root.Spark3D.mount(fig, spark.companion, { stage: visualStageOf(spark, rec), px: 132 });
@@ -785,7 +797,10 @@
         };
         if (Core && typeof Core.renderSVG === "function" && spark) {
           try {
-            const svg = Core.renderSVG(spark.companion, { stage: visualStageOf(spark, rec) });
+            const cardDress = typeof Core.dressFor === "function"
+              ? Core.dressFor({ whole: rec, seed: parsed && parsed.seed })
+              : null;
+            const svg = Core.renderSVG(spark.companion, { stage: visualStageOf(spark, rec), dress: cardDress });
             const img = new Image();
             img.onload = () => finish(img);
             img.onerror = () => finish(null);

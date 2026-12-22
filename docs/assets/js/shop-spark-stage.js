@@ -108,6 +108,15 @@
         if (rev && rev.revealed) opts.revealed = rev.revealed;
         if (Core.wrapFor) opts.wrap = Core.wrapFor(keeper.record);
       } catch (e) { /* the plain figure stands */ }
+      /* And it wears what its record says it wears — the
+       * wardrobe and the dressing stand on the figure here
+       * as everywhere (the attachment law, Dec 21, 2026),
+       * read from the same whole the stage above read. */
+      try {
+        if (Core.dressFor) {
+          opts.dress = Core.dressFor({ whole: whole, seed: keeper.record.seed });
+        }
+      } catch (e) { /* the plain figure stands */ }
       art.innerHTML = Core.renderSVG(keeper.companion, opts);
       baseCaption = keeper.name
         + " — your Spark, wearing what it carries.";
