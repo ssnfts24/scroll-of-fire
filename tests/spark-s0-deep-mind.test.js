@@ -73,6 +73,41 @@ function stubProvider(behaviour) {
     if (behaviour === "empty") {
       return { status: 200, json: { content: [{ type: "text", text: "   " }] } };
     }
+    if (behaviour === "thinks-then-answers") {
+      /* The 5-generation shape: adaptive thinking rides
+       * first (its text omitted by the provider's
+       * default display), the answer after it. */
+      return {
+        status: 200,
+        json: {
+          content: [
+            { type: "thinking", thinking: "", signature: "bench-signature" },
+            { type: "text", text: "Reasoned, then answered." },
+          ],
+          stop_reason: "end_turn",
+          usage: { input_tokens: 900, output_tokens: 700 },
+        },
+      };
+    }
+    if (behaviour === "thinks-only") {
+      /* The Dec 21, 2026 live empty, replayed: the
+       * whole output budget spent thinking — 200,
+       * thinking blocks only, stop_reason max_tokens,
+       * no text at all. */
+      return {
+        status: 200,
+        json: {
+          content: [
+            { type: "thinking", thinking: "", signature: "bench-signature" },
+          ],
+          stop_reason: "max_tokens",
+          usage: {
+            input_tokens: 800, output_tokens: 1024,
+            output_tokens_details: { thinking_tokens: 1024 },
+          },
+        },
+      };
+    }
     if (behaviour === "throw") throw new TypeError("bench network down");
     if (behaviour === "hang") {
       await new Promise((r) => setTimeout(r, 300));
@@ -561,6 +596,49 @@ test("proof 17 — provider failure is a line with its class, never a fake answe
   const doc = await meter.readRaw("acct-n");
   assert.equal(doc.depth.calls, 0);
   assert.equal(doc.depth.outcomes.no_answer, cases.length);
+});
+
+test("the empty cure — thinking rides inside the budget: the floor asks for room, a thinking-then-answer return answers, a thinking-only return names its stop", async () => {
+  const store = createDoubleStore();
+  const c = clock();
+  const meter = meterFor(store, c);
+
+  /* The floor's call now carries the full standing
+   * budget — 3,072, the bound the worst-rate
+   * derivation always assumed — not the 1,024 the
+   * thinking could spend whole. */
+  const answered = stubProvider("thinks-then-answers");
+  const r1 = await askDeep(store, { env: BENCH_ENV, meter, providerTransport: answered.transport },
+    { accountId: "acct-cure", body: { question: "q" } });
+  assert.equal(r1.ok, true);
+  assert.equal(r1.answer, "Reasoned, then answered.");
+  const sent = JSON.parse(answered.calls[0].init.body);
+  assert.equal(sent.max_tokens, 3072);
+
+  /* A thinking-only return is still an empty — never
+   * a fake answer, counts nothing — but it now NAMES
+   * its stop reason, at the core and at the door's
+   * answer alike. */
+  const spent = stubProvider("thinks-only");
+  const direct = await callDeepMind({
+    transport: spent.transport, apiKey: "bench", model: "claude-sonnet-5-5",
+    tier: "floor", question: "q", ground: [],
+  });
+  assert.equal(direct.ok, false);
+  assert.equal(direct.class, "empty");
+  assert.equal(direct.stop, "max_tokens");
+
+  const r2 = await askDeep(store, { env: BENCH_ENV, meter, providerTransport: spent.transport },
+    { accountId: "acct-cure", body: { question: "q" } });
+  assert.equal(r2.ok, false);
+  assert.equal(r2.reason, "no-answer");
+  assert.equal(r2.class, "empty");
+  assert.equal(r2.stop, "max_tokens");
+  assert.equal(r2.answer, undefined);
+
+  const doc = await meter.readRaw("acct-cure");
+  assert.equal(doc.depth.calls, 1); // only the answered call counted
+  assert.equal(doc.depth.outcomes.no_answer, 1);
 });
 
 test("proof 18 — a call past the timeout counts nothing, and its late answer is dropped", async () => {
