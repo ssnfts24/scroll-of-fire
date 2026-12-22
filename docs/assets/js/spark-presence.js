@@ -168,6 +168,29 @@
     }
   }
 
+  /* The figure's dress, from the same Whole Record: what
+   * the record says this Spark wears — its wardrobe, its
+   * dressing — stands on the figure here too (the
+   * attachment law, Dec 21, 2026: what a keeper's Spark has
+   * attached on their account shows on the web Spark too,
+   * as it does in the apps). Read through the whole record
+   * module's own road and gated by the core's own gate
+   * (this Spark's record, whole); any failure along the
+   * road leaves the Spark standing as it was. Derived at
+   * drawing time, stored nowhere. */
+  function storedDress(record) {
+    try {
+      const W = window.SparkWholeRecord;
+      if (!W || typeof W.readStored !== "function" || typeof W.parse !== "function"
+          || typeof Core.dressFor !== "function") return null;
+      const text = W.readStored(window.localStorage);
+      const whole = text ? W.parse(text, Core) : null;
+      return Core.dressFor({ whole, seed: record ? record.seed : null });
+    } catch {
+      return null;
+    }
+  }
+
   function readRecord() {
     try {
       const raw = window.localStorage.getItem(Core.STORAGE_KEY);
@@ -455,7 +478,8 @@
       stage: visual.stage,
       revealed: Core.revealsFor({ record, companion }).revealed,
       wrap: Core.wrapFor(record),
-      birth: birthFor(companion)
+      birth: birthFor(companion),
+      dress: storedDress(record)
     });
     container.appendChild(face);
     const row = (label, value) => {
@@ -593,6 +617,10 @@
      * the panel's stage words, and the growth lines, as it
      * always has; the LOOK answers to the record alone. */
     const visual = storedVisualGrowth(record, today);
+    /* And it wears what its record says it wears — the
+     * dress is read once here and answered to at every
+     * drawing in this presence. */
+    const dress = storedDress(record);
     /* Arriving somewhere new — or just adopted — the Spark speaks
      * as a guide with a memory: today's coordinate first, then the
      * thread it remembers, then a fitting next door. The rest of
@@ -655,7 +683,7 @@
       `<div class="spark-panel-choices" role="group" aria-label="What we can do together" hidden></div>` +
       `</div></div>` +
       `<button type="button" class="spark-presence-button" aria-expanded="false">` +
-      `<span class="spark-presence-art">${Core.renderSVG(companion, { stage: visual.stage, revealed: Core.revealsFor({ record, companion }).revealed, wrap: Core.wrapFor(record), birth: birthFor(companion) })}</span>` +
+      `<span class="spark-presence-art">${Core.renderSVG(companion, { stage: visual.stage, revealed: Core.revealsFor({ record, companion }).revealed, wrap: Core.wrapFor(record), birth: birthFor(companion), dress })}</span>` +
       `<span class="spark-presence-name"></span></button>`;
     host.querySelector(".spark-presence-button").setAttribute(
       "aria-label",
@@ -1361,8 +1389,16 @@
         art.classList.remove("has-3d");
         ctrl = null;
       }
-      art.innerHTML = Core.renderSVG(companion, { stage: visual.stage, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()), birth: birthFor(companion) });
-      if (window.Spark3D) {
+      /* The dress is read again with the record, as the
+       * wrap is — what the Spark wears now is what stands
+       * drawn. While a dress stands, the dressed flat
+       * figure takes the seat and the 3D body waits: the
+       * house's standing law for a dressed figure (the
+       * Companions room keeps the same law), since the 3D
+       * body does not wear the dress yet. */
+      const dressNow = storedDress(getRecord());
+      art.innerHTML = Core.renderSVG(companion, { stage: visual.stage, revealed: revealedNow(), wrap: Core.wrapFor(getRecord()), birth: birthFor(companion), dress: dressNow });
+      if (window.Spark3D && !dressNow) {
         const grownSize = companion.shape
           ? companion.shape.size * (1 + visual.stage * 0.07)
           : 1;
@@ -1452,7 +1488,8 @@
           stage: visual.stage,
           revealed: revealedNow(),
           wrap: next,
-          birth: birthFor(companion)
+          birth: birthFor(companion),
+          dress: storedDress(getRecord())
         });
       }
       redrawArt();
@@ -1693,7 +1730,10 @@
      * Where WebGL is not to be had, the mount declines and the
      * drawing stands, honestly, as it always did. */
     let ctrl = null;
-    if (window.Spark3D && art) {
+    /* While a dress stands, the dressed flat figure takes
+     * the seat (see redrawArt) — the 3D body does not wear
+     * the dress yet, so it is not grown over it. */
+    if (window.Spark3D && art && !dress) {
       const grownSize = companion.shape
         ? companion.shape.size * (1 + visual.stage * 0.07)
         : 1;

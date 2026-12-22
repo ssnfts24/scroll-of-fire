@@ -2218,7 +2218,7 @@
     return { ...record, wrap: on ? WRAP_VERSION : 0 };
   }
 
-  function renderSVG(companion, { stage = 0, revealed = null, wrap = null, flameState = null, flameTier = null, birth = null } = {}) {
+  function renderSVG(companion, { stage = 0, revealed = null, wrap = null, flameState = null, flameTier = null, birth = null, dress = null } = {}) {
     if (!companion) return "";
     const rand = mulberry32(hashString(companion.seed + ":marks"));
     /* Evolution, drawn: the same seed-body at every stage — the
@@ -2279,6 +2279,87 @@
       `<stop offset="100%" stop-color="${companion.palette.glow}" stop-opacity="0"/>` +
       `</radialGradient>`;
     const { shape: moteShape, motes } = moteShapes(companion, stage);
+    /* The dress layer (Dec 21, 2026 — Aaron: what his Spark
+     * has attached on his account shows on the web Spark
+     * too). The record's wardrobe (#W) and dressing (#D),
+     * drawn the way the apps draw them: the same inputs and
+     * the same measures as the app figure's dress table
+     * (Sparkfellow's core/Figure), carried into this frame —
+     * the body stands at (50, 54) with radius 28, here as
+     * there. The drawing is chosen by the SLOT, never by an
+     * item's name, and its colours come from the Spark's own
+     * palette: the garment and the hat in the accent, the
+     * wrap band in the harmony's second accent, the trail
+     * marks and the glow ring in the glow. With no dress
+     * handed in — a visitor's Spark, a Spark with nothing
+     * attached — not one byte of the drawing differs from
+     * what stood before the layer existed. */
+    const n2 = (v) => Math.round(v * 100) / 100;
+    const dWard = dress && typeof dress === "object" && dress.wardrobe ? dress.wardrobe : {};
+    const dDress = dress && typeof dress === "object" && dress.dress ? dress.dress : {};
+    const dGarment = ["carried", "worn", "trail", "wrap", "face", "theme", "sound"].some((c) => dDress[c]);
+    const dressStands = dGarment || ["hat", "wrap", "trail", "glow"].some((s) => dWard[s]);
+    const dAccent = companion.palette.accent;
+    const dAccent2 = birth && birth.harmony && birth.harmony.accent2
+      ? birth.harmony.accent2 : companion.palette.accent;
+    const dGlow = companion.palette.glow;
+    /* The garment's mantle, behind the body. */
+    const dressMantle = dGarment
+      ? `<ellipse cx="50" cy="${n2(54 + 28 * 0.285)}" rx="${n2(28 * 1.28)}" ry="${n2(28 * 0.835)}" fill="${dAccent}" opacity="${n2(96 / 255)}"/>`
+      : "";
+    /* The bands over the body, cut to its silhouette: the
+     * garment's hem, and the worn wrap's band above it. */
+    const dressBandsStand = dGarment || Boolean(dWard.wrap);
+    const dressBands = dressBandsStand
+      ? `<g clip-path="url(#${clipId}d)">` +
+        (dGarment
+          ? `<rect x="${n2(50 - 28 * 1.3)}" y="${n2(54 + 28 * 0.42)}" width="${n2(28 * 2.6)}" height="${n2(28 * 0.3)}" fill="${dAccent}" opacity="${n2(217 / 255)}"/>`
+          : "") +
+        (dWard.wrap
+          ? `<rect x="${n2(50 - 28 * 1.3)}" y="${n2(54 + 28 * 0.06)}" width="${n2(28 * 2.6)}" height="${n2(28 * 0.24)}" fill="${dAccent2}" opacity="${n2(204 / 255)}"/>`
+          : "") +
+        `</g>`
+      : "";
+    /* The standing marks, over the body: the hat's crown
+     * band — two arcs that leave the crown's top open where
+     * the crest rises — the worn trail's marks at the lower
+     * left, and the worn glow's ring around the whole. */
+    let dressMarks = "";
+    if (dWard.hat) {
+      const rr = 28 * 0.92;
+      const pt = (deg) => {
+        const a = (deg * Math.PI) / 180;
+        return `${n2(50 + rr * Math.cos(a))} ${n2(54 + rr * Math.sin(a))}`;
+      };
+      dressMarks +=
+        `<path d="M${pt(182)} A${n2(rr)} ${n2(rr)} 0 0 1 ${pt(258)}" fill="none" stroke="${dAccent}" stroke-width="${n2(28 * 0.16)}" stroke-linecap="round" opacity="${n2(225 / 255)}"/>` +
+        `<path d="M${pt(282)} A${n2(rr)} ${n2(rr)} 0 0 1 ${pt(358)}" fill="none" stroke="${dAccent}" stroke-width="${n2(28 * 0.16)}" stroke-linecap="round" opacity="${n2(225 / 255)}"/>`;
+    }
+    if (dWard.trail) {
+      const marks = [[-1.04, 0.5, 0.13], [-1.26, 0.7, 0.1], [-1.44, 0.92, 0.075]];
+      marks.forEach((m, i) => {
+        dressMarks += `<circle cx="${n2(50 + m[0] * 28)}" cy="${n2(54 + m[1] * 28)}" r="${n2(m[2] * 28)}" fill="${dGlow}" opacity="${n2((i % 2 === 0 ? 200 : 150) / 255)}"/>`;
+      });
+    }
+    if (dWard.glow) {
+      dressMarks += `<ellipse cx="50" cy="54" rx="${n2(28 * 1.18)}" ry="${n2(28 * 1.18)}" fill="none" stroke="${dGlow}" stroke-width="1.6" opacity="${n2(110 / 255)}"/>`;
+    }
+    /* What stands worn, named on the figure itself — the
+     * slot and channel ids only, in their canonical order. */
+    let dressAttr = "";
+    if (dressStands) {
+      const slug = (v) => (typeof v === "string" && /^[a-z0-9-]+$/.test(v) ? v : null);
+      const parts = [];
+      for (const s of ["hat", "wrap", "trail", "glow"]) {
+        const id = slug(dWard[s]);
+        if (id) parts.push(`${s}=${id}`);
+      }
+      for (const c of ["carried", "worn", "trail", "wrap", "face", "theme", "sound"]) {
+        const id = slug(dDress[c]);
+        if (id) parts.push(`${c}=${id}`);
+      }
+      if (parts.length) dressAttr = ` data-spark-dress="${parts.join(" ")}"`;
+    }
     /* The flame wrap stands around the core, never in its
      * place: drawn behind the body, in front of the glowfield.
      * An explicit `wrap` from the host wins; a companion that
@@ -2319,14 +2400,16 @@
           : `<circle cx="50" cy="54" r="31" fill="#ffffff" opacity="0.20"/><circle cx="50" cy="54" r="24" fill="#ffffff" opacity="0.10"/>`
       : "";
     return (
-      `<svg viewBox="0 0 100 100" role="img" aria-label="A ${companion.kindName} Spark"${wrapOn ? ` data-spark-wrap="${WRAP_VERSION}"` : ""} data-spark-form="${companion.form}" data-spark-stage="${stage}" data-spark-size="${companion.shape ? companion.shape.size : 1}" data-spark-glow="${companion.shape ? companion.shape.glow : "soft"}" data-spark-gait="${companion.shape ? companion.shape.gait : "stroll"}" data-spark-shown="${(revealed || []).join(" ")}" data-spark-motes="${moteShape}"${birthAttrs}>` +
-      `<defs>${glowDef}${needsClip ? `<clipPath id="${clipId}">${bodyShape(companion)}</clipPath>` : ""}</defs>` +
+      `<svg viewBox="0 0 100 100" role="img" aria-label="A ${companion.kindName} Spark"${wrapOn ? ` data-spark-wrap="${WRAP_VERSION}"` : ""} data-spark-form="${companion.form}" data-spark-stage="${stage}" data-spark-size="${companion.shape ? companion.shape.size : 1}" data-spark-glow="${companion.shape ? companion.shape.glow : "soft"}" data-spark-gait="${companion.shape ? companion.shape.gait : "stroll"}" data-spark-shown="${(revealed || []).join(" ")}" data-spark-motes="${moteShape}"${dressAttr}${birthAttrs}>` +
+      `<defs>${glowDef}${needsClip ? `<clipPath id="${clipId}">${bodyShape(companion)}</clipPath>` : ""}${dressBandsStand ? `<clipPath id="${clipId}d">${bodyShape(companion)}</clipPath>` : ""}</defs>` +
       `<circle class="spark-glowfield" cx="50" cy="52" r="47" fill="url(#${glowId})"/>` +
       flame +
       `<g class="spark-motes">${motes}</g>` +
       `<g transform="${bodyTransform}">` +
+      dressMantle +
       (shown("trail") ? trailShape(companion) : "") +
       bodyShape(companion) +
+      dressBands +
       markingShapes(grown, rand) +
       (shown("pattern") ? patternLayer(companion, drand, clipId) : "") +
       (shown("ears") ? earsShape(companion) : "") +
@@ -2338,6 +2421,7 @@
       eyeShape(companion) +
       finishLayer +
       `</g>` +
+      dressMarks +
       stageCrown +
       `</svg>`
     );
@@ -2621,6 +2705,32 @@
       tempoSettle: 0.35 * g40,
       roamBonus: 0.12 * g40
     };
+  }
+
+  /* The dress a Whole Record puts on its Spark (the
+   * attachment law, Dec 21, 2026): the record's wardrobe
+   * (#W) and dressing (#D), ready to hand to renderSVG.
+   * Gated exactly the way visualGrowthFor gates the growth
+   * above: a damaged record dresses nothing, and a record
+   * whose passport names another Spark dresses nothing
+   * here. Null when nothing stands to wear — the figure
+   * then stands exactly as it always has. */
+  function dressFor({ whole, seed } = {}) {
+    if (!whole || whole.sealState === "damaged") return null;
+    const parsed = whole.passportCode ? parsePassportCode(whole.passportCode) : null;
+    if (!parsed || !seed || parsed.seed !== seed) return null;
+    const wardrobe = {};
+    for (const slot of ["hat", "wrap", "trail", "glow"]) {
+      const id = whole.wardrobe && whole.wardrobe[slot];
+      if (id) wardrobe[slot] = id;
+    }
+    const dress = {};
+    for (const ch of ["carried", "worn", "trail", "wrap", "face", "theme", "sound"]) {
+      const id = whole.dress && whole.dress[ch];
+      if (id) dress[ch] = id;
+    }
+    if (!Object.keys(wardrobe).length && !Object.keys(dress).length) return null;
+    return { wardrobe, dress };
   }
 
   /* Progress, in honest counts, for the panel: where it stands,
@@ -3726,6 +3836,7 @@
     stageOf,
     VISUAL_STAGE_NAMES,
     visualGrowthFor,
+    dressFor,
     visualCharacterFor,
     settledTempoFor,
     progressOf,

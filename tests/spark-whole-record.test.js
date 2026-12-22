@@ -141,13 +141,19 @@ test("a damaged passport refuses the Spark whole; cards, honours and voice survi
     "#C:first-card=earned#H:ember-cap#V:" + SELOR_VOICE + "#R:2");
 });
 
-test("lenient reading: unknown goods, origins, wardrobe pieces and cards drop; the known keep", () => {
+test("lenient reading: bad origins, wardrobe pieces and cards drop; the known keep — and a well-shaped stranger good is carried, not dropped", () => {
   const gunk = Whole.parse(SELOR_CODE +
     "#W:hat=moon-circlet;hat2=nope;wrap=not-a-piece" +
     "#G:the-seed-pouch=stolen,not-a-good=earned,the-north-bead=earned" +
     "#C:Bad_Card=earned,ok-card=stolen,first-card=earned,ok-card=earned", Core);
   assert.deepEqual(gunk.wardrobe, { hat: "moon-circlet" });
   assert.deepEqual(gunk.goods, { "the-north-bead": "earned" });
+  /* Re-struck Dec 21, 2026 (the stranger-goods port): an
+   * unknown good with an honest origin no longer drops —
+   * it stands on the stranger shelf, the game's own carry.
+   * The bad origin (the-seed-pouch=stolen) still drops
+   * whole, from both shelves. */
+  assert.deepEqual(gunk.unknownGoods, { "not-a-good": "earned" });
   assert.deepEqual(gunk.cards, { "first-card": "earned", "ok-card": "earned" });
   assert.equal(Whole.firstCardId(gunk), "first-card", "the record's own order keeps");
 });
@@ -169,6 +175,104 @@ test("the Link's merge is additions only, and an earning is never un-said by a p
   const again = Whole.mergedWith(merged, standing);
   assert.equal(Whole.compose(again, Core), Whole.compose(merged, Core),
     "merging what already stands changes nothing");
+});
+
+/* The merge cure (Dec 21, 2026 — the figure-change
+ * forensic): two records holding DIFFERENT items on the
+ * same single-valued slot. Before the cure, the double
+ * union dropped the displaced item out of the record
+ * whole, and the sync's report — reckoning slot keys, not
+ * item ids — read the change as nothing. The cure: the
+ * standing item keeps the slot, worn; the displaced item
+ * is carried into the goods with its origin kept; the
+ * report names the items. */
+test("UPDATE GATE, the merge cure: a contested wardrobe slot keeps the standing piece worn and carries the displaced piece", () => {
+  const standing = Whole.parse(SELOR_CODE + "#W:hat=star-crown", Core);
+  const incoming = Whole.parse(SELOR_CODE + "#W:hat=moon-circlet", Core);
+  const merged = Whole.mergedWith(standing, incoming, Core);
+  assert.deepEqual(merged.wardrobe, { hat: "star-crown" },
+    "the standing piece stays worn");
+  assert.deepEqual(merged.unknownGoods, { "moon-circlet": "earned" },
+    "the displaced piece is carried, not dropped — no goods record names an origin, so it stands as earned");
+  const text = Whole.compose(merged, Core);
+  const reread = Whole.parse(text, Core);
+  assert.deepEqual(reread.wardrobe, { hat: "star-crown" });
+  assert.deepEqual(reread.unknownGoods, { "moon-circlet": "earned" },
+    "the carried piece survives the round trip whole");
+  const again = Whole.mergedWith(merged, incoming, Core);
+  assert.equal(Whole.compose(again, Core), text,
+    "the cure is idempotent — the carried piece does not bounce");
+});
+
+test("the merge cure: a displaced item keeps the origin the goods recorded for it", () => {
+  const standing = Whole.parse(SELOR_CODE + "#W:hat=comet-crest", Core);
+  const incoming = Whole.parse(SELOR_CODE +
+    "#W:hat=moon-circlet#G:moon-circlet=purchased", Core);
+  const merged = Whole.mergedWith(standing, incoming, Core);
+  assert.deepEqual(merged.wardrobe, { hat: "comet-crest" });
+  assert.equal(merged.unknownGoods["moon-circlet"], "purchased",
+    "the origin the incoming goods recorded stands");
+  /* A catalogue good displaced from the dressing steps
+   * onto the known shelf. */
+  const dressed = Whole.parse(SELOR_CODE + "#D:worn=the-kind-scarf", Core);
+  const redress = Whole.parse(SELOR_CODE + "#D:worn=the-ember-circlet", Core);
+  const mergedDress = Whole.mergedWith(dressed, redress, Core);
+  assert.deepEqual(mergedDress.dress, { worn: "the-kind-scarf" },
+    "the standing garment stays dressed");
+  assert.equal(mergedDress.goods["the-ember-circlet"], "earned",
+    "the displaced garment is carried on the known shelf");
+});
+
+test("the merge report reckons item ids: a change of dress can never read as nothing", () => {
+  const standing = Whole.parse(SELOR_CODE +
+    "#W:hat=star-crown#D:wrap=the-hearth-wrap", Core);
+  const incoming = Whole.parse(SELOR_CODE +
+    "#W:hat=moon-circlet#D:wrap=the-storm-wrap", Core);
+  const report = Whole.mergeReport(standing, incoming);
+  assert.deepEqual(report.contested, [
+    { section: "wardrobe", slot: "hat", kept: "star-crown", carried: "moon-circlet" },
+    { section: "dress", slot: "wrap", kept: "the-hearth-wrap", carried: "the-storm-wrap" }
+  ], "every contested slot names the kept item and the carried item");
+  const named = new Set([
+    ...report.fromStanding, ...report.fromIncoming,
+    ...report.contested.flatMap((c) => [c.kept, c.carried])
+  ]);
+  for (const id of ["star-crown", "moon-circlet", "the-hearth-wrap", "the-storm-wrap"]) {
+    assert.ok(named.has(id), `the report names ${id} — the change cannot read as 0/0/0`);
+  }
+  /* And the merged record itself holds all four items:
+   * two worn, two carried. Nothing dropped. */
+  const merged = Whole.mergedWith(standing, incoming, Core);
+  assert.equal(merged.wardrobe.hat, "star-crown");
+  assert.equal(merged.dress.wrap, "the-hearth-wrap");
+  assert.equal(merged.unknownGoods["moon-circlet"], "earned");
+  assert.equal(merged.goods["the-storm-wrap"], "earned");
+});
+
+test("UPDATE GATE, strangers: a record carrying a good this catalogue cannot name round-trips identical", () => {
+  /* evergreen-wrap stands in the game's wardrobe (the
+   * Founding Christmas set) and in no site catalogue —
+   * the shape of record the apps write and this surface
+   * used to thin on a read-and-rewrite. */
+  const text = SELOR_CODE +
+    "#G:the-north-bead=earned,evergreen-wrap=earned" +
+    "#R:2";
+  const rec = Whole.parse(text, Core);
+  assert.deepEqual(rec.goods, { "the-north-bead": "earned" });
+  assert.deepEqual(rec.unknownGoods, { "evergreen-wrap": "earned" });
+  assert.equal(Whole.compose(rec, Core), text,
+    "the stranger stands after the known goods, in the game's own order — byte-identical");
+  const sealed = Whole.withSeal(rec, Core);
+  const reread = Whole.parse(Whole.compose(sealed, Core), Core);
+  assert.equal(reread.sealState, "verified", "the seal covers the stranger shelf");
+  assert.deepEqual(reread.unknownGoods, { "evergreen-wrap": "earned" });
+  const selfMerged = Whole.mergedWith(rec, rec, Core);
+  assert.equal(Whole.compose(selfMerged, Core), Whole.compose(Whole.withSeal(rec, Core), Core),
+    "a merge with itself takes nothing");
+  assert.ok(Whole.linkSummary(rec, Core).includes("2 things carried"),
+    "the permission line counts the stranger");
+  assert.ok(Whole.carriesLines(rec, Core).some((l) => l.startsWith("evergreen-wrap")),
+    "the carries list names the stranger");
 });
 
 /* ----------------------- plain words ------------------------- */

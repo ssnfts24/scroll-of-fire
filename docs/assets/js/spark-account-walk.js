@@ -97,8 +97,16 @@
           }
           figStage = Core2.visualGrowthFor({ whole: whole, seed: spark.record.seed, patternDayNow: pdNow }).stage;
         }
+        /* And it wears what its record says it wears (the
+         * attachment law, Dec 21, 2026), from the same whole. */
+        var figDress = null;
+        try {
+          if (typeof Core2.dressFor === "function") {
+            figDress = Core2.dressFor({ whole: whole, seed: spark.record.seed });
+          }
+        } catch (e3) { /* the plain figure stands */ }
         figureEl.innerHTML =
-          window.SparkCompanion.renderSVG(spark.companion, { stage: figStage });
+          window.SparkCompanion.renderSVG(spark.companion, { stage: figStage, dress: figDress });
         figureEl.hidden = false;
       } catch (e) { /* no figure rather than a broken one */ }
     }

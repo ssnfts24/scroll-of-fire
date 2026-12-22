@@ -528,7 +528,15 @@
           }
           figStage = Core.visualGrowthFor({ whole: whole, seed: S.spark.record.seed, patternDayNow: pdNow }).stage;
         }
-        fig.innerHTML = window.SparkCompanion.renderSVG(S.spark.companion, { stage: figStage });
+        /* And it wears what its record says it wears (the
+         * attachment law, Dec 21, 2026), from the same whole. */
+        var figDress = null;
+        try {
+          if (Core && typeof Core.dressFor === "function") {
+            figDress = Core.dressFor({ whole: whole, seed: S.spark.record.seed });
+          }
+        } catch (e3) { /* the plain figure stands */ }
+        fig.innerHTML = window.SparkCompanion.renderSVG(S.spark.companion, { stage: figStage, dress: figDress });
       } catch (e) { fig.innerHTML = ""; }
       var who = $("circle-spark-who");
       who.hidden = false;

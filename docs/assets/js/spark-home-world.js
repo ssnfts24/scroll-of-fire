@@ -1810,6 +1810,7 @@
        * designed; the figure answers to the record. Any
        * failure along the read gives the born stage. */
       let figStage = 0;
+      let figDress = null;
       try {
         if (typeof Core.visualGrowthFor === "function") {
           let whole = null;
@@ -1823,13 +1824,19 @@
             whole, seed: record ? record.seed : null,
             patternDayNow: t ? t.dayOfPatternYear : null
           }).stage;
+          /* And it wears what its record says it wears
+           * (the attachment law, Dec 21, 2026), from the
+           * same whole. */
+          if (typeof Core.dressFor === "function") {
+            figDress = Core.dressFor({ whole, seed: record ? record.seed : null });
+          }
         } else {
           figStage = stage ? stage.index : 0;
         }
-      } catch { figStage = 0; }
+      } catch { figStage = 0; figDress = null; }
       const art = document.createElement("div");
       art.className = "spark-home-still-art";
-      art.innerHTML = Core.renderSVG(companion, { stage: figStage, wrap: Core.wrapFor(record) });
+      art.innerHTML = Core.renderSVG(companion, { stage: figStage, wrap: Core.wrapFor(record), dress: figDress });
       stage3d.appendChild(art);
     }
     const note = document.createElement("p");
