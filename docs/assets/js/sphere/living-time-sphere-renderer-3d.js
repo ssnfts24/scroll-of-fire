@@ -8461,11 +8461,30 @@
       }
 
       // On narrow screens (< 480 px), require deliberate interact mode
-      if (window.innerWidth < 480 && !interactMode) return;
+      // — except in the app's own shell. v63.30 (the touch diagnosis,
+      // Dec 23, 2026): every total touch failure in this repair's
+      // history came through this gate standing shut with no visible
+      // word (v63.28's lost arm; the state the v63.29 armproofs
+      // reproduced — alive, turning, dead to every drag). The
+      // rebuild's standing design for the keeper's own phone is
+      // "always interactive" (the interactMode note above), so in
+      // app mode (html.sof-app-mode) a press on the Sphere's face is
+      // itself the deliberate act: it falls through to
+      // enterInteractMode() below and arms from the press. The web
+      // face keeps the gate exactly as it stood. Control handling
+      // only — no geometry, camera, motion, or label is touched.
+      if (window.innerWidth < 480 && !interactMode
+          && !document.documentElement.classList.contains("sof-app-mode")) return;
 
       enterInteractMode();
       globalThis.LivingTimeSphereCamera.onPointerDown(e.clientX, e.clientY);
-      _canvas.setPointerCapture(e.pointerId);
+      // v63.30: a capture-less pointer (synthetic, or already
+      // released by the platform) throws here — the bench's
+      // dragproof caught the throw in the open, Dec 23, 2026 —
+      // and a throw mid-handler skips the dirty mark and the
+      // preventDefault below. The capture is a courtesy; the
+      // drag must never depend on it succeeding.
+      try { _canvas.setPointerCapture(e.pointerId); } catch { /* the drag road stands without it */ }
       globalThis.LivingTimeSphereAnimation.markDirty();
       e.preventDefault();
     });
