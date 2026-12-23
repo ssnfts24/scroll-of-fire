@@ -1311,6 +1311,25 @@
       "publicationEligibility": "approved-public"
     },
     {
+      "id": "workings",
+      "title": "The Workings — Show and Tell",
+      "description": "The house's show and tell, documented as proof: the Spark and its Whole Record, the apps, Wake the World, Miteshelf, the Mites language, the Hearthmind and its school, and the films — each standing with its version, its date, and its seal where the record carries one, and its state named plainly where the proof is not ready.",
+      "area": "systems",
+      "category": "Systems",
+      "resourceType": "page",
+      "status": "live",
+      "path": "workings.html",
+      "url": "https://codexofreality.org/workings.html",
+      "related": [
+        "hearthmind-engine",
+        "sparkept",
+        "sparkfellow",
+        "school"
+      ],
+      "featured": false,
+      "publicationEligibility": "approved-public"
+    },
+    {
       "id": "hearthmind-engine",
       "title": "The Hearthmind Engine Experiment",
       "description": "A small mind raised in Mites, the tiny-mark language, so it can hold a whole packed library at once: the experiment of the Shorthand Office and the Hearthside School, told plainly, with the class live on the page and the sealed public record hashed on GitHub.",

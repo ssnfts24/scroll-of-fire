@@ -3,12 +3,12 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 591,
-    "publicHtmlPages": 268,
-    "catalogEntries": 116,
+    "resources": 592,
+    "publicHtmlPages": 269,
+    "catalogEntries": 117,
     "issueCounts": {
-      "no-global-navigation": 129,
-      "not-linked-directly-from-homepage": 72,
+      "no-global-navigation": 130,
+      "not-linked-directly-from-homepage": 73,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 16,
       "compatibility-redirect-page": 7,
@@ -277,7 +277,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -605,6 +605,7 @@
         "wake-the-world.html",
         "witness-method.html",
         "witness.html",
+        "workings.html",
         "your-circle.html"
       ],
       "canonicalUrl": "https://codexofreality.org/codex-atlas.html",
@@ -794,7 +795,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 242,
+        "inboundPages": 243,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -1620,7 +1621,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 243,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -2691,7 +2692,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 245,
+        "inboundPages": 246,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -14285,7 +14286,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 244,
+        "inboundPages": 245,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -14912,7 +14913,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 8,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15367,7 +15368,8 @@
         "timeline.html",
         "trade-line.html",
         "wake-the-world.html",
-        "witness.html"
+        "witness.html",
+        "workings.html"
       ],
       "canonicalUrl": "https://codexofreality.org/lineup.html",
       "privacyEligibility": "approved-public",
@@ -15378,7 +15380,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 23,
+        "inboundPages": 24,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15425,7 +15427,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 8,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15546,7 +15548,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 244,
+        "inboundPages": 245,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -15876,7 +15878,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 9,
+        "inboundPages": 10,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15922,7 +15924,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 245,
+        "inboundPages": 246,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -15969,7 +15971,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -16206,7 +16208,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 7,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -16253,7 +16255,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -20924,7 +20926,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 8,
+        "inboundPages": 9,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21403,7 +21405,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 243,
+        "inboundPages": 244,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -21594,7 +21596,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 11,
+        "inboundPages": 12,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21642,7 +21644,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 14,
+        "inboundPages": 15,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21690,7 +21692,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 5,
+        "inboundPages": 6,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21741,7 +21743,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 10,
+        "inboundPages": 11,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -21957,7 +21959,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -22073,7 +22075,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 4,
+        "inboundPages": 5,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -23120,7 +23122,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 7,
+        "inboundPages": 8,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -23269,7 +23271,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 244,
+        "inboundPages": 245,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -23372,6 +23374,65 @@
       },
       "issues": [
         "no-global-navigation"
+      ]
+    },
+    {
+      "id": "workings",
+      "title": "The Workings · Show and Tell · Codex of Reality",
+      "description": "The Workings: the Codex of Reality's show and tell, documented as proof. The Spark and its Whole Record, the apps, Wake the World, Miteshelf, the Mites language, the Hearthmind and its school, and the films — each standing with its version, its date, and its seal where the record carries one.",
+      "category": "Systems",
+      "area": "systems",
+      "relatedProjects": [
+        "hearthmind-engine",
+        "sparkept",
+        "sparkfellow",
+        "school"
+      ],
+      "sourcePath": "docs/workings.html",
+      "publicUrl": "https://codexofreality.org/workings.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "account.html",
+        "apl-cor-law.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "index.html",
+        "lineup.html",
+        "living-day.html",
+        "living-time-sphere.html",
+        "miteshelf.html",
+        "moons.html",
+        "number-witness.html",
+        "payback.html",
+        "pips-world.html",
+        "school.html",
+        "shop.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "sparksaver.html",
+        "spatt/about.html",
+        "starspark.html",
+        "story-witness.html",
+        "wake-the-world.html",
+        "witness.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/workings.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "workings.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 2,
+        "hopsFromHomeWithoutAtlas": 2,
+        "inboundPages": 2,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "not-linked-directly-from-homepage"
       ]
     },
     {

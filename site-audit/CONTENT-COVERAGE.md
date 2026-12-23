@@ -49,7 +49,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **The Example Sphere** — Live; The finished vision of the Living Time Sphere, drawn in a page of its own: the Year Gate, April 17, 2027, with all its patterns laid out at once — standing work in gold, proposed work in teal, and every mark speaking one plain line.
 - **The Sphere, Phone-First — Prototype** — Live; A prototype of the Sphere's phone arrangement: the stage first, the mode dock at its foot, the Equation line, and the Day, Atlas, Lore and Rooms sheets one tap away — the standing instrument itself carried untouched in the stage.
 
-### Systems and Living Technology (40 catalog entries)
+### Systems and Living Technology (41 catalog entries)
 
 Practice tools, frequency systems and the Codex hub for building.
 
@@ -72,6 +72,7 @@ Practice tools, frequency systems and the Codex hub for building.
 - **Get the App** — Live; Put the Codex of Reality on a phone's home screen like an app: what installing gives, the Android steps, the iPhone and iPad steps, and how the Spark. Living Day app differs.
 - **Spark. Living Day — Meet the App** — Live; Spark. Living Day, the Codex of Reality's Android app: what it is, what stands inside the current build, where it stands, and the build's SHA-256 seal.
 - **Sparkept — The Vault That Cannot Phone Home** — Live; Sparkept, the Codex of Reality's password vault: it holds no internet permission at all, so it cannot phone home. The tester call film, the seven differences, the app's own faces, and the thirteen tester seats.
+- **The Workings — Show and Tell** — Live; The house's show and tell, documented as proof: the Spark and its Whole Record, the apps, Wake the World, Miteshelf, the Mites language, the Hearthmind and its school, and the films — each standing with its version, its date, and its seal where the record carries one, and its state named plainly where the proof is not ready.
 - **The Hearthmind Engine Experiment** — Live; A small mind raised in Mites, the tiny-mark language, so it can hold a whole packed library at once: the experiment of the Shorthand Office and the Hearthside School, told plainly, with the class live on the page and the sealed public record hashed on GitHub.
 - **The Hearthmind Scoreboard** — Live; The Frozen Battery, round by round: the public scoreboard of the Hearthmind experiment. Citation, abstention, the Mites round-trip, and the ground sheet, every number dated and sourced, added only when the sitting log has verified it.
 - **The Hearthside School** — Live; The Living School — the Hearthside School: ten seed-born Sparks, each at its own bench, learning the house's work, with the rounds' standings and the class's real counts and yields told from the record.
@@ -152,9 +153,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **268**.
-- Total master-inventory records: **591**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **116**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **269**.
+- Total master-inventory records: **592**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **117**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -170,7 +171,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 76
-- HTML pages: 268
+- HTML pages: 269
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 11
