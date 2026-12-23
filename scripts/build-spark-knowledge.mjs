@@ -14,10 +14,17 @@
  * the Spark fetches nothing at runtime.
  *
  * The record, in its own order of trust:
- *   1. the page registry (docs/assets/data/page-registry.json)
- *      — every destination page, its title and description.
- *      A page enters the Spark's knowledge when it enters the
- *      registry; nothing about places is hand-kept at runtime.
+ *   1. the SITE MAP (docs/data/site-map.json) — every
+ *      destination page, its title and description, read from
+ *      the one map the whole site reads (the Living Site
+ *      strike, Dec 23, 2026: the knowledge used to read the
+ *      page registry directly; the registry now stands
+ *      upstream of the map, and the map is what guidance,
+ *      navigation, and the panels all read, so the Spark's
+ *      picture of the house can never drift from the house's
+ *      own). A page enters the Spark's knowledge when it
+ *      enters the map; nothing about places is hand-kept at
+ *      runtime.
  *   2. the growth record (docs/assets/data/codex-updates.json)
  *      — the newest entries, for "what's new here".
  *   3. the Moons (docs/assets/data/moons.json) — the 13 Moon
@@ -43,7 +50,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const docs = path.join(root, "docs");
-const REGISTRY = path.join(docs, "assets", "data", "page-registry.json");
+const REGISTRY = path.join(docs, "data", "site-map.json");
 const UPDATES = path.join(docs, "assets", "data", "codex-updates.json");
 const MOONS = path.join(docs, "assets", "data", "moons.json");
 const OUTPUT = path.join(docs, "assets", "js", "spark-knowledge.js");
@@ -566,7 +573,7 @@ function build() {
 
   return {
     version: 1,
-    generatedFrom: "page-registry.json + codex-updates.json + moons.json",
+    generatedFrom: "site-map.json + codex-updates.json + moons.json",
     places,
     topics: TOPICS,
     /* The Sphere walk's segment registry, as askable data
