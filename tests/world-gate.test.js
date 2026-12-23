@@ -159,7 +159,14 @@ test("the sky is not a land, the road is not a land, and the flat rooms carry th
    * beside the work it names, not a country of the map —
    * flat by design, their reasons stated in
    * scripts/world-lands.json. */
-  assert.deepEqual(flatIds, ["about-aaron", "apl-cor-law", "circle", "codex-guide", "dino-goods", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "lineup", "living-day", "mesh", "methods", "miteshelf", "number-witness", "pattern-breaker", "pay-in-person", "payback", "pips-world", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "sparkfellow", "sparksaver", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "sphere-example", "sphere-phone-prototype", "starspark", "story-witness", "trade-line", "wake-the-world", "white-papers"]);
+  /* "workings" joined the flat set Dec 22, 2026 (the
+   * show-and-tell landing): the Workings — the whole body
+   * of work documented as proof, every build with its
+   * version, date, and seal — is a record page standing
+   * beside the work it names, not a country of the map —
+   * flat by design, its reason stated in
+   * scripts/world-lands.json. */
+  assert.deepEqual(flatIds, ["about-aaron", "apl-cor-law", "circle", "codex-guide", "dino-goods", "ethics", "everything", "get-the-app", "guide", "hearthmind-engine", "how-buying-works", "lineup", "living-day", "mesh", "methods", "miteshelf", "number-witness", "pattern-breaker", "pay-in-person", "payback", "pips-world", "provenance", "repo-readme", "sending-test", "spark-living-day-app", "sparkept", "sparkfellow", "sparksaver", "spatt-about", "spatt-hosted-shops", "spatt-house-rules", "sphere-example", "sphere-phone-prototype", "starspark", "story-witness", "trade-line", "wake-the-world", "white-papers", "workings"]);
   for (const f of LandsData.flat) assert.ok(f.reason && f.reason.length > 10, `${f.id}: flat by design, with its reason stated`);
   const landPages = LandsData.lands.flatMap(l => l.pages.map(p => p.id));
   for (const id of [...flatIds, "living-time-sphere", "covenant-caravan"]) {

@@ -515,8 +515,8 @@
           "label": "SPATT: Spark, Pay at the Table"
         },
         {
-          "href": "hearthmind-engine.html",
-          "label": "the Hearthmind Engine"
+          "href": "workings.html",
+          "label": "The Workings — Show and Tell"
         }
       ],
       "sparkfellow.html": [
@@ -533,8 +533,8 @@
           "label": "Meet a Spark"
         },
         {
-          "href": "school.html",
-          "label": "the Living School"
+          "href": "workings.html",
+          "label": "The Workings — Show and Tell"
         }
       ],
       "start.html": [
