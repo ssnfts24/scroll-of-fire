@@ -941,6 +941,11 @@
    "area": "systems",
    "out": [
     {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
@@ -968,7 +973,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 3,
+   "outTotal": 4,
    "inTotal": 2
   },
   "companions.html": {
@@ -1588,6 +1593,11 @@
    "area": "systems",
    "out": [
     {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "practices.html",
      "title": "Practices · the Exercises Wing · Remnant Lab",
      "area": "systems"
@@ -1640,7 +1650,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 4,
+   "outTotal": 5,
    "inTotal": 6
   },
   "genesis-5-timeline.html": {
@@ -2942,6 +2952,11 @@
    "area": "evidence",
    "out": [
     {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "start.html",
      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
      "area": "living-time"
@@ -2969,7 +2984,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 4,
+   "outTotal": 5,
    "inTotal": 1
   },
   "living-time-sphere.html": {
@@ -3082,6 +3097,11 @@
    "area": "systems",
    "out": [
     {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "living-time-sphere.html",
      "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
@@ -3145,11 +3165,6 @@
      "path": "shop.html",
      "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
      "area": "artifacts"
-    },
-    {
-     "path": "index.html",
-     "title": "Codex of Reality",
-     "area": "codex"
     }
    ],
    "in": [
@@ -3174,7 +3189,7 @@
      "area": "codex"
     }
    ],
-   "outTotal": 16,
+   "outTotal": 17,
    "inTotal": 4
   },
   "meet.html": {
@@ -19505,6 +19520,11 @@
    "area": "living-time",
    "out": [
     {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "companions.html",
      "title": "Companions",
      "area": "living-time"
@@ -19537,7 +19557,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 5,
+   "outTotal": 6,
    "inTotal": 1
   },
   "sparkept-privacy.html": {
@@ -21679,6 +21699,11 @@
      "path": "living-time-sphere.html",
      "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
     }
    ],
    "in": [
@@ -21688,7 +21713,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 1,
+   "outTotal": 2,
    "inTotal": 1
   },
   "wake-the-world.html": {
@@ -21763,13 +21788,33 @@
      "area": "systems"
     },
     {
+     "path": "spark-echo.html",
+     "title": "Spark Echo · the Memory Game",
+     "area": "living-time"
+    },
+    {
      "path": "spatt/about.html",
      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
     },
     {
+     "path": "common-hearth.html",
+     "title": "The Common Hearth · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "hearthmind-engine.html",
      "title": "The Hearthmind Engine Experiment · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "living-horizon.html",
+     "title": "The Living Horizon — the Full Vision · Codex of Reality",
+     "area": "evidence"
+    },
+    {
+     "path": "garden.html",
+     "title": "The Pattern Garden · the Garden · Remnant Lab",
      "area": "systems"
     },
     {
@@ -21778,13 +21823,23 @@
      "area": "systems"
     },
     {
+     "path": "map.html",
+     "title": "The Traveller's Map · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "turning.html",
+     "title": "The Turning · The Year Gate · Codex of Reality",
+     "area": "living-time"
+    },
+    {
      "path": "workings.html",
      "title": "The Workings · Show and Tell · Codex of Reality",
      "area": "systems"
     }
    ],
    "outTotal": 9,
-   "inTotal": 8
+   "inTotal": 14
   },
   "witness-method.html": {
    "title": "The Witness Method · How to Check a Claim",
@@ -21905,6 +21960,11 @@
    "area": "systems",
    "out": [
     {
+     "path": "wake-the-world.html",
+     "title": "SPARK! Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
@@ -21917,11 +21977,6 @@
     {
      "path": "living-day.html",
      "title": "Spark. Living Day · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
      "area": "systems"
     },
     {

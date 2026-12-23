@@ -621,6 +621,10 @@
         {
           "href": "companions.html",
           "label": "the Hearth"
+        },
+        {
+          "href": "wake-the-world.html",
+          "label": "Wake the World"
         }
       ],
       "wake-the-world.html": [
