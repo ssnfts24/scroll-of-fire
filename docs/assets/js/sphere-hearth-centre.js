@@ -1923,8 +1923,23 @@
       birth = root.SparkBirth && typeof root.SparkBirth.birthFor === "function"
         ? root.SparkBirth.birthFor(companion.seed, Core) : null;
     } catch { birth = null; }
+    /* The keeper's portrait wears the keeper's dress: the
+     * attachment law (Dec 21, 2026) binds the Hearth centre
+     * as it binds every other surface. The dress is derived
+     * by the core's one gate from the centre's own sealed
+     * whole record (state.wholeRecord — a damaged record
+     * already stands null here and furnishes nothing), and
+     * the gate itself refuses any companion whose seed is
+     * not the record's own, so a cast member's portrait is
+     * never dressed from the keeper's record. */
+    let dress = null;
     try {
-      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0, birth }) || "");
+      if (state.wholeRecord && typeof Core.dressFor === "function") {
+        dress = Core.dressFor({ whole: state.wholeRecord, seed: companion.seed });
+      }
+    } catch { dress = null; }
+    try {
+      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0, birth, dress }) || "");
     } catch { return null; }
     const open = svg.indexOf(">");
     const close = svg.lastIndexOf("</svg>");

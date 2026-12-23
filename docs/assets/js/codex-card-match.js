@@ -605,7 +605,15 @@
       art.innerHTML = window.SparkCompanion.renderSVG(companion, {
         stage: figStage,
         revealed: window.SparkCompanion.revealsFor({ record: companionRecord, companion: companion }).revealed,
-        wrap: window.SparkCompanion.wrapFor(companionRecord)
+        wrap: window.SparkCompanion.wrapFor(companionRecord),
+        /* The attending figure wears the dress — the same
+         * whole record read above for its stage, through
+         * the core's one gate (the attachment law, Dec 21,
+         * 2026, binds the match table as it binds every
+         * other surface). */
+        dress: typeof window.SparkCompanion.dressFor === "function"
+          ? window.SparkCompanion.dressFor({ whole: typeof whole !== "undefined" ? whole : null, seed: companionRecord.seed })
+          : null
       });
       witness.appendChild(art);
       witness.appendChild(el("p", "match-witness__line",

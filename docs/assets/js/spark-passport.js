@@ -138,7 +138,29 @@
     const name = parsed.name || companion.name;
     if (preview) {
       preview.hidden = false;
-      $("spark-passport-art").innerHTML = Core.renderSVG(companion, { stage: 0 });
+      /* The preview wears the dress when the record stands
+       * on this device: a passport carries identity only —
+       * the seed and the name — so the figure it grows is
+       * the Spark as the passport alone can show it. But
+       * when this Spark's Whole Record already lives here,
+       * the preview is the keeper's own Spark arriving, and
+       * it stands as it stands everywhere — attachments
+       * and all — derived by the core's one gate, which
+       * dresses nothing when the stored record names a
+       * different Spark (the attachment law, Dec 21, 2026,
+       * binds the passport door as it binds every other
+       * surface). */
+      let previewDress = null;
+      try {
+        const W = window.SparkWholeRecord;
+        if (W && typeof W.readStored === "function" && typeof W.parse === "function"
+            && typeof Core.dressFor === "function") {
+          const wtext = W.readStored(window.localStorage);
+          const whole = wtext ? W.parse(wtext, Core) : null;
+          previewDress = Core.dressFor({ whole, seed: parsed.seed });
+        }
+      } catch { previewDress = null; }
+      $("spark-passport-art").innerHTML = Core.renderSVG(companion, { stage: 0, dress: previewDress });
       $("spark-passport-name").textContent = name;
       $("spark-passport-kind").textContent =
         `A ${companion.kindName} Spark — ${companion.temperament}, and ${companion.trait}. ${companion.kindLine}`;
