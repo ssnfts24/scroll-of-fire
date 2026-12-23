@@ -91,6 +91,12 @@ test("the card album and the match table dress their likenesses", () => {
   assert.match(match, /window\.SparkCompanion\.dressFor\(\{ whole: typeof whole !== "undefined" \? whole : null, seed: companionRecord\.seed \}\)/);
 });
 
+test("the story's widest reader rides the packed road", () => {
+  const src = read("docs/assets/js/story-layer.js");
+  assert.match(src, /function packedFetch\(url\)/);
+  assert.match(src, /const response = await packedFetch\(storyUrl\(\)\);/);
+});
+
 test("the farm and story datasets stand in the packed store, or are named plain", () => {
   const gen = read("scripts/build-packed-data.mjs");
   assert.match(gen, /\{"name": "farm-garden-teaching", "dict": "guides"\}/);
