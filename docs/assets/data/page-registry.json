@@ -264,7 +264,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:79de8e1dbbc0",
+      "content_version": "sha256:703f48407d70",
       "maintenance_status": "active"
     },
     {
@@ -460,7 +460,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:017079c4d904",
+      "content_version": "sha256:ddf86e9e0f70",
       "maintenance_status": "active"
     },
     {
@@ -790,7 +790,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2cd51c3fa044",
+      "content_version": "sha256:6d0e38823022",
       "maintenance_status": "active"
     },
     {
@@ -1077,7 +1077,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f17cdd0a658a",
+      "content_version": "sha256:183b23758ab2",
       "maintenance_status": "active"
     },
     {
@@ -1255,7 +1255,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d1b3dbc33b36",
+      "content_version": "sha256:e6b3c4c32d5f",
       "maintenance_status": "active"
     },
     {
@@ -1737,7 +1737,6 @@
         "account.html",
         "aiyanas-world.html",
         "app.html",
-        "birthday.html",
         "card-album.html",
         "circle.html",
         "codex-guide.html",
@@ -1785,7 +1784,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0b0994d64e5b",
+      "content_version": "sha256:69875bf8aa0d",
       "maintenance_status": "active"
     },
     {
@@ -1817,7 +1816,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:590b07608332",
+      "content_version": "sha256:8b4566a66a79",
       "maintenance_status": "active"
     },
     {
@@ -2161,7 +2160,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f5df2555a98d",
+      "content_version": "sha256:ada401e861f6",
       "maintenance_status": "active"
     },
     {
@@ -2198,7 +2197,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3a0d5d9015ed",
+      "content_version": "sha256:b9ddfc41e74b",
       "maintenance_status": "active"
     },
     {
@@ -2532,7 +2531,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2966f63d63ec",
+      "content_version": "sha256:3c811e36df4c",
       "maintenance_status": "active"
     },
     {
@@ -2574,7 +2573,7 @@
       "id": "number-witness",
       "path": "number-witness.html",
       "title": "Number Witness · Codex of Reality",
-      "description": "Number Witness, the Codex of Reality's number reading: the download is free and the first reading complete; a $19 unlock opens the keeping. Version 3.1, with buying closed until it is proven in the keeper's hands.",
+      "description": "Number Witness, the Codex of Reality's number reading: the first reading is complete; a $19 unlock opens the keeping. Version 3.1, with buying closed until it is proven in the keeper's hands.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/number-witness.html",
@@ -2604,7 +2603,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b895e7704ac5",
+      "content_version": "sha256:c4b6129f1a96",
       "maintenance_status": "active"
     },
     {
@@ -12223,7 +12222,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5df31538a02c",
+      "content_version": "sha256:3be340d44c5d",
       "maintenance_status": "active"
     },
     {
@@ -12324,7 +12323,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:70a455edd90f",
+      "content_version": "sha256:74ed7de89ad4",
       "maintenance_status": "active"
     },
     {
@@ -12362,7 +12361,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e5d237d72fa2",
+      "content_version": "sha256:95c4df62ebff",
       "maintenance_status": "active"
     },
     {
@@ -12440,7 +12439,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:996fe877902f",
+      "content_version": "sha256:bc8fbceab058",
       "maintenance_status": "active"
     },
     {
@@ -12472,7 +12471,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a0b534484f78",
+      "content_version": "sha256:b07a64ee2f5f",
       "maintenance_status": "active"
     },
     {
@@ -14625,7 +14624,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e2a6de456fde",
+      "content_version": "sha256:5765a434e9b3",
       "maintenance_status": "active"
     },
     {
@@ -14699,7 +14698,7 @@
       "id": "wake-the-world",
       "path": "wake-the-world.html",
       "title": "SPARK! Wake the World · Codex of Reality",
-      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Version 0.63.0 stands delivered. Free, with cosmetics only.",
+      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Free, with cosmetics only.",
       "primary_domain": "Play",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/wake-the-world.html",
@@ -14731,7 +14730,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:706353233507",
+      "content_version": "sha256:2c954e4e1987",
       "maintenance_status": "active"
     },
     {
@@ -14834,7 +14833,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:784a2d6ff666",
+      "content_version": "sha256:957c7480764e",
       "maintenance_status": "active"
     },
     {

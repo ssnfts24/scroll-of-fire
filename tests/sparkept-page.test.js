@@ -105,7 +105,7 @@ test("the tester call is the road in, in the live words", () => {
   assert.ok(!page.includes("with Google for review"), "no stale review line stands");
   assert.ok(!page.includes('id="kept-tester-form"'), "the retired email claim form is gone");
   assert.ok(!/\.apk/.test(page), "no file download is promised");
-  assert.ok(page.includes("Questions: codexofrealitytesters@gmail.com"), "the testers address stands as the questions line");
+  assert.ok(page.includes('Questions: <a href="mailto:codexofrealitytesters@gmail.com">codexofrealitytesters@gmail.com</a>'), "the testers address stands as the questions line, tappable");
 });
 
 test("the joining steps and the benefits stand on the page, in the settled words", () => {
@@ -157,7 +157,7 @@ test("the placements point to the page, in the approved words", () => {
   assert.ok(home.includes('<li><a href="sparkept.html">Sparkept</a></li>'), "the governing menu names the page");
 
   const app = read("app.html");
-  assert.ok(app.includes('href="sparkept.html"'), "the App page points to the Sparkept page");
+  assert.ok(app.includes('href="sparkept.html#kept-testers-h"'), "the App page points to the Sparkept tester section");
   assert.ok(app.includes("The closed test is live on Google Play. Thirteen testers wanted, and the"), "the App page carries the call");
 
   const homeBand = read("index.html");
