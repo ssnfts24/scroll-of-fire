@@ -702,7 +702,7 @@
     },
     {
       "id": "spark-living-day-app",
-      "title": "Spark. Living Day — Download the App",
+      "title": "Spark. Living Day — Meet the App",
       "path": "app.html",
       "reason": "The app's download door — a plain page that hands over the current build of Spark. Living Day and names its seal. A doorway, not a room of the world; flat by design."
     },
