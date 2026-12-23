@@ -265,7 +265,12 @@ body.ls-open { overflow: hidden; }
 
 @media (max-width: 560px) {
   .ls-overlay { padding: 0; }
-  .ls-panel { max-height: 100dvh; height: 100dvh; border-radius: 0; }
+  /* Bounded (the Living Site strike, Dec 23, 2026): at 100dvh
+   * the search sheet swallowed the whole phone screen — the
+   * same burying Aaron named for the drop-down. The sheet now
+   * ends at 88dvh with the page showing above it; its results
+   * list scrolls inside, as it always did. */
+  .ls-panel { max-height: 88dvh; height: 88dvh; border-radius: 18px 18px 0 0; }
   .living-search-open kbd { display: none; }
 }
 

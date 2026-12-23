@@ -1,0 +1,113 @@
+"use strict";
+
+/**
+ * The dress, the same everywhere (the Living Site strike,
+ * Dec 23, 2026).
+ *
+ * Aaron's phone, Dec 23, 09:02: Luor's dress is not the same
+ * everywhere, and does not show everything attached on every
+ * page. PR #632 wired the dress onto the surfaces it touched;
+ * the strike's audit found eight further drawings of the
+ * keeper's own Spark that handed the figure NO dress at all.
+ * Each now derives the dress by the core's one gate
+ * (SparkCompanion.dressFor — the same derivation the wired
+ * surfaces use, proven behaviourally in spark-dress.test.js)
+ * from the same Whole Record:
+ *
+ *   - the Sphere's orbit art and talk art (sphere-spark.js),
+ *     from the stored record, by the storedDress rule the
+ *     presence surface already proves;
+ *   - the Hearth centre's true-face portrait
+ *     (sphere-hearth-centre.js), from the seal-checked whole
+ *     the centre itself parsed — the gate's seed rule keeps
+ *     the sample cast undressed, as they were;
+ *   - the passport door's preview (spark-passport.js) and
+ *     the app bridge's preview (spark-app-bridge.js): a
+ *     passport alone carries identity only, so the preview
+ *     dresses only when the Spark's record already lives on
+ *     the device and the seeds agree — the gate refuses
+ *     otherwise, and the figure stands as it stood;
+ *   - the field walk's standing figure (visual-field-walk.js)
+ *     and the film watch (spark-living.js), from the record
+ *     each already holds;
+ *   - the card album's likeness (codex-card-album.js) and
+ *     the match table's witness (codex-card-match.js), from
+ *     the whole each already reads.
+ *
+ * These pins hold the wiring in place; the derivation itself
+ * is one, and it is the core's.
+ */
+
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const ROOT = path.join(__dirname, "..");
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+
+test("the Sphere's orbit and talk art dress from the stored record", () => {
+  const src = read("docs/assets/js/sphere-spark.js");
+  assert.match(src, /function dressFromStored\(record\)/);
+  assert.match(src, /Core\.dressFor\(\{ whole: record, seed: record && record\.seed \}\)/);
+  assert.match(src, /dress: dressFromStored\(snapshot\.record\)/);
+  assert.match(src, /dress: dressFromStored\(snapshot && snapshot\.record\)/);
+});
+
+test("the Hearth centre's true face dresses from the whole it parsed", () => {
+  const src = read("docs/assets/js/sphere-hearth-centre.js");
+  assert.match(src, /const dress = Core && Core\.dressFor && state\.wholeRecord/);
+  assert.match(src, /Core\.renderSVG\(seed, \{ stage, dress, label: `The true face of \$\{name\}` \}\)/);
+});
+
+test("the centre's goods catalogue rides the packed road", () => {
+  const src = read("docs/assets/js/sphere-hearth-centre.js");
+  assert.match(src, /loadScript\(root, "assets\/js\/packed-data\.js", "packed-data"\)/);
+  assert.match(src, /root\.CodexPackedData\.fetch\("assets\/data\/spark-goods\.json"\)/);
+});
+
+test("the passport and bridge previews dress only from a matching stored record", () => {
+  for (const rel of ["docs/assets/js/spark-passport.js", "docs/assets/js/spark-app-bridge.js"]) {
+    const src = read(rel);
+    assert.match(src, /function previewDress\(seed\)/, rel);
+    assert.match(src, /whole\.seed !== seed\) return null/, rel);
+    assert.match(src, /dress: previewDress\(seed\)/, rel);
+  }
+});
+
+test("the field walk and the film watch dress the figure they draw", () => {
+  const walk = read("docs/assets/js/visual-field-walk.js");
+  assert.match(walk, /const figDress = Core\.dressFor\(\{ whole, seed: whole && whole\.seed \}\)/);
+  assert.match(walk, /dress: figDress/);
+  const living = read("docs/assets/js/spark-living.js");
+  assert.match(living, /const dress = companionsCore\(\)\.dressFor\(\{ whole: wholeRecord, seed: wholeRecord && wholeRecord\.seed \}\)/);
+  assert.match(living, /dress: dress,/);
+});
+
+test("the card album and the match table dress their likenesses", () => {
+  const album = read("docs/assets/js/codex-card-album.js");
+  assert.match(album, /opts\.dress = Core\.dressFor\(\{ whole, seed: whole && whole\.seed \}\)/);
+  const match = read("docs/assets/js/codex-card-match.js");
+  assert.match(match, /dress: Core\.dressFor\(\{ whole, seed: whole && whole\.seed \}\)/);
+});
+
+test("the farm datasets stand in the packed store's surfaces", () => {
+  const gen = read("scripts/build-packed-data.mjs");
+  assert.match(gen, /\{"name": "farm-garden-teaching", "list": "guides"\}/);
+  assert.match(gen, /\{"name": "farm-western-wa", "list": "locations"\}/);
+  assert.match(gen, /\{"name": "codex-story", "list": "chapters"\}/);
+  const manifest = JSON.parse(read("docs/assets/data-packed/manifest.json"));
+  for (const name of ["farm-garden-teaching", "codex-story"]) {
+    const s = manifest.surfaces[name];
+    assert.ok(s, `${name} is struck in the packed store`);
+    assert.ok(s.packed < s.plain, `${name} packed (${s.packed}) beats plain (${s.plain})`);
+  }
+  /* farm-western-wa measured the other way — its packed
+   * store (69,149 B) does not beat its plain file
+   * (64,960 B) — so the machinery names it plainOnly and
+   * it rides plain: the measured-loss exception, recorded
+   * with its numbers, exactly as the packing law provides. */
+  const plain = (manifest.plainOnly || []).find((s) => s.name === "farm-western-wa");
+  assert.ok(plain, "farm-western-wa is named plainOnly with its measured numbers");
+  assert.ok(plain.packed > plain.plain);
+});

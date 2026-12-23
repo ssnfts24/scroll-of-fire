@@ -46,6 +46,22 @@
    "plainSha256": "6961b27c539de3ae8691a7319290a2550011d7481309e8b3a320f27ed9b9337c",
    "packed": 268941,
    "packedSha256": "e0f31796bec0fccf3ce9869bde43cb369bbcc79925327f1463fbcc2c0fb37c2b"
+  },
+  "farm-garden-teaching": {
+   "plain": 137092,
+   "items": 42,
+   "earn": 0,
+   "plainSha256": "1306bde6126fd8650d55bba7170d00d23a6422cf63c313f565ce5a9aa9b8f406",
+   "packed": 37688,
+   "packedSha256": "ce40200b15477a41dc64171971d54d7ccb7145bd0ff63c91a5ae6b212bf58172"
+  },
+  "codex-story": {
+   "plain": 62467,
+   "items": 17,
+   "earn": 0,
+   "plainSha256": "17bb10f99405baf2c6ce717f5de7d330e08ce2cd67d7475c71ef72efb88559bf",
+   "packed": 57869,
+   "packedSha256": "48a5f677e0db8f85fdacf2a2fb2b1e0c6876e6d8a7333c7325c1d4620de19c05"
   }
  },
  "plainOnly": [
@@ -57,6 +73,15 @@
    "earn": 0,
    "plainSha256": "8c0edfd5daf506dc0c481ed2be6c760e84bdd45c17aea5cd2132f75825e83a93",
    "packed": 34680
+  },
+  {
+   "name": "farm-western-wa",
+   "reason": "packed store 69149 B does not beat plain 64960 B; the surface rides plain",
+   "plain": 64960,
+   "items": 39,
+   "earn": 0,
+   "plainSha256": "8c5985221f954e7fa88e05a8887a99c1b663fc43fd7c483a944cf7a3fab241ad",
+   "packed": 69149
   }
  ]
 }

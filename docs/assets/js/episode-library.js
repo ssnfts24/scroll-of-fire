@@ -63,6 +63,34 @@
     }
   }
 
+  /* The story file rides the packed road (the Living Site
+   * strike, Dec 23, 2026): codex-story stands in the packed
+   * store, and the packed client — loaded on demand the
+   * house's way — falls back to the plain file on any
+   * refusal, so the library reads exactly as before wherever
+   * the packed road does not stand. */
+  let packedDataReady = null;
+  function packedFetch(url) {
+    if (typeof window === "undefined" || !window.document) return fetch(url);
+    if (window.CodexPackedData) return window.CodexPackedData.fetch(url);
+    if (!packedDataReady) {
+      packedDataReady = new Promise((resolve) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        try {
+          const s = window.document.createElement("script");
+          s.src = assetUrl("assets/js/packed-data.js");
+          s.onload = finish;
+          s.onerror = finish;
+          window.document.head.appendChild(s);
+          setTimeout(finish, 1500);
+        } catch { finish(); }
+      });
+    }
+    return packedDataReady.then(() =>
+      window.CodexPackedData ? window.CodexPackedData.fetch(url) : fetch(url));
+  }
+
   function marksLine(chapter) {
     const m = chapter.mark || {};
     return `of ${m.land}, under ${m.moonName}, ${m.token}`;
@@ -382,7 +410,7 @@
   async function init() {
     let story = null;
     try {
-      const response = await fetch(assetUrl("assets/data/codex-story.json"));
+      const response = await packedFetch(assetUrl("assets/data/codex-story.json"));
       if (response.ok) story = await response.json();
     } catch { /* the fallback lines below stand */ }
     if (!story) {

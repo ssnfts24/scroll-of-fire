@@ -1163,17 +1163,55 @@
       return [];
     }
 
+    /* The farm files ride the packed road (the Living Site
+     * strike, Dec 23, 2026): farm-western-wa and
+     * farm-garden-teaching stand in the packed store, and
+     * this reader fetched all three files plain — the garden
+     * page's whole data weight, 224,691 B, on every visit.
+     * The packed client loads on demand the house's way and
+     * falls back to the plain file on any refusal, so a file
+     * with no packed form (the homestead record) and an
+     * older bundled copy both keep working exactly as
+     * before. */
+    let packedDataReady = null;
+    function packedFetch(url) {
+      if (typeof window === "undefined" || !window.document) return fetch(url);
+      if (window.CodexPackedData) return window.CodexPackedData.fetch(url);
+      if (!packedDataReady) {
+        packedDataReady = new Promise((resolve) => {
+          let done = false;
+          const finish = () => { if (!done) { done = true; resolve(); } };
+          try {
+            let base = "";
+            const tags = window.document.getElementsByTagName("script");
+            for (let i = 0; i < tags.length; i++) {
+              const m = /^(.*\/assets\/js\/)/.exec(tags[i].src || "");
+              if (m) { base = m[1]; break; }
+            }
+            const s = window.document.createElement("script");
+            s.src = base + "packed-data.js";
+            s.onload = finish;
+            s.onerror = finish;
+            window.document.head.appendChild(s);
+            setTimeout(finish, 1500);
+          } catch { finish(); }
+        });
+      }
+      return packedDataReady.then(() =>
+        window.CodexPackedData ? window.CodexPackedData.fetch(url) : fetch(url));
+    }
+
     async function loadFarm() {
       if (farmData) return farmData;
       try {
         const [west, home, guideFile] = await Promise.all([
-          fetch("assets/data/farm-western-wa.json").then(r => (r.ok ? r.json() : null)),
-          fetch("assets/data/farm-homestead-western-wa.json").then(r => (r.ok ? r.json() : null)),
+          packedFetch("assets/data/farm-western-wa.json").then(r => (r.ok ? r.json() : null)),
+          packedFetch("assets/data/farm-homestead-western-wa.json").then(r => (r.ok ? r.json() : null)),
           /* The teaching layer. Absent file, absent guides — the
            * garden plants exactly as before (this is also how an
            * older bundled copy of the garden keeps working until
            * the guides file reaches it). */
-          fetch("assets/data/farm-garden-teaching.json").then(r => (r.ok ? r.json() : null)).catch(() => null)
+          packedFetch("assets/data/farm-garden-teaching.json").then(r => (r.ok ? r.json() : null)).catch(() => null)
         ]);
         const crops = [...((west && west.crops) || [])];
         /* Cover crops are real bed plantings too; the homestead
