@@ -104,7 +104,11 @@ const DOMAIN_RULES = [
     // hinge, counted live by the temporal authority.
     "turning.html",
   ].includes(p), "Observatory"],
-  [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html" || p === "hearthmind-scoreboard.html" || p === "school.html" || p === "meet.html" || p === "sparkfellow.html", "Spark"],
+  [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html" || p === "hearthmind-scoreboard.html" || p === "school.html" || p === "meet.html" || p === "sparkfellow.html"
+    // The Workings (Dec 22, 2026): the house's show-and-tell page —
+    // the Spark's whole body of work, documented as proof; it stands
+    // in the Spark domain beside the engine and the school.
+    || p === "workings.html", "Spark"],
   [p => p === "witness-world.html" || p === "spark-echo.html" || p === "pattern-breaker.html" || p === "wake-the-world.html" || p === "pips-world.html", "Play"],
   [p => [
     "about-aaron.html", "aiyanas-world.html", "aiyana-dashboard.html", "caravan.html",

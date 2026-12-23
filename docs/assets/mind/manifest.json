@@ -5,12 +5,12 @@
   "updateStep": "When a new yield is folded into the corpus as the yield shelf, re-run: npm run mind:ground — then npm run mind:ground:check — and commit the re-struck docs/assets/mind/. No code changes: the descriptor follows the shelf.",
   "corpus": {
     "repo": "ssnfts24/spark-library-corpus",
-    "commit": "efbc040ddada75557fe1cdcbf68bf711d7eb6dd8",
+    "commit": "d72a00466eba4d9b44df34980a21297493a75528",
     "shelves": 42,
-    "items": 6372,
-    "serving": 6366,
+    "items": 7140,
+    "serving": 7134,
     "nonServingHeld": 6,
-    "servingBodyBytes": 7294704
+    "servingBodyBytes": 7966514
   },
   "yield": {
     "shelf": 41,

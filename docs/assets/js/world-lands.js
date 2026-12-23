@@ -617,6 +617,12 @@
       "reason": "The experiment's own page: the Hearthmind Engine told plainly, the class live on its stage, and the sealed public record with its manifest hash printed to be checked. A record page standing beside the work it names, not story country; flat by design."
     },
     {
+      "id": "workings",
+      "title": "The Workings — Show and Tell",
+      "path": "workings.html",
+      "reason": "The Workings: the house's show and tell, documented as proof — every build standing with its version, its date, and its seal where the release record carries one. A record page standing beside the work it names, not story country; flat by design."
+    },
+    {
       "id": "sparkept",
       "title": "Sparkept — The Vault That Cannot Phone Home",
       "path": "sparkept.html",

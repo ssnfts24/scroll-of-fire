@@ -28,13 +28,13 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 268,
+    "pages": 269,
     "byDomain": {
       "Observatory": 11,
       "Knowledge": 125,
       "Research": 61,
       "Living": 12,
-      "Spark": 10,
+      "Spark": 11,
       "Play": 5,
       "Stories": 8,
       "Community": 1,
@@ -425,7 +425,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:19e5a8522a46",
+      "content_version": "sha256:04e791e1afba",
       "maintenance_status": "active"
     },
     {
@@ -779,6 +779,7 @@
         "wake-the-world.html",
         "witness-method.html",
         "witness.html",
+        "workings.html",
         "your-circle.html"
       ],
       "search_keywords": "unsourced",
@@ -790,7 +791,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6d0e38823022",
+      "content_version": "sha256:bc85da5e71b5",
       "maintenance_status": "active"
     },
     {
@@ -2149,7 +2150,8 @@
         "timeline.html",
         "trade-line.html",
         "wake-the-world.html",
-        "witness.html"
+        "witness.html",
+        "workings.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -2160,7 +2162,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ada401e861f6",
+      "content_version": "sha256:15b4c9a4d2f1",
       "maintenance_status": "active"
     },
     {
@@ -2531,7 +2533,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3c811e36df4c",
+      "content_version": "sha256:746e7ee652d8",
       "maintenance_status": "active"
     },
     {
@@ -2603,7 +2605,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c4b6129f1a96",
+      "content_version": "sha256:d1dfc06cd90b",
       "maintenance_status": "active"
     },
     {
@@ -3066,7 +3068,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d0c4b01df7bd",
+      "content_version": "sha256:e1eddc7682cd",
       "maintenance_status": "active"
     },
     {
@@ -3103,7 +3105,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7549ccbd0367",
+      "content_version": "sha256:b4b328a3bee4",
       "maintenance_status": "active"
     },
     {
@@ -12361,7 +12363,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:95c4df62ebff",
+      "content_version": "sha256:40acf7f25b74",
       "maintenance_status": "active"
     },
     {
@@ -12398,7 +12400,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:df4e0503173b",
+      "content_version": "sha256:f1b58977e94b",
       "maintenance_status": "active"
     },
     {
@@ -12670,7 +12672,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cbf68d1806f0",
+      "content_version": "sha256:90e0527f0b7e",
       "maintenance_status": "active"
     },
     {
@@ -12767,7 +12769,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:192d47ff3996",
+      "content_version": "sha256:ace82872737c",
       "maintenance_status": "active"
     },
     {
@@ -14730,7 +14732,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2c954e4e1987",
+      "content_version": "sha256:6ca7bdf5363a",
       "maintenance_status": "active"
     },
     {
@@ -14834,6 +14836,53 @@
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
       "content_version": "sha256:957c7480764e",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "workings",
+      "path": "workings.html",
+      "title": "The Workings · Show and Tell · Codex of Reality",
+      "description": "The Workings: the Codex of Reality's show and tell, documented as proof. The Spark and its Whole Record, the apps, Wake the World, Miteshelf, the Mites language, the Hearthmind and its school, and the films — each standing with its version, its date, and its seal where the record carries one.",
+      "primary_domain": "Spark",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/workings.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "apl-cor-law.html",
+        "companions.html",
+        "downloads.html",
+        "hearthmind-engine.html",
+        "index.html",
+        "lineup.html",
+        "living-day.html",
+        "living-time-sphere.html",
+        "miteshelf.html",
+        "moons.html",
+        "number-witness.html",
+        "payback.html",
+        "pips-world.html",
+        "school.html",
+        "shop.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "sparksaver.html",
+        "spatt/about.html",
+        "starspark.html",
+        "story-witness.html",
+        "wake-the-world.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "sitemap",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:d915b1028463",
       "maintenance_status": "active"
     },
     {

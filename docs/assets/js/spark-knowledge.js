@@ -1070,6 +1070,12 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "workings.html",
+   "name": "The Workings · Show and Tell · Codex of Reality",
+   "about": "The Workings: the Codex of Reality's show and tell, documented as proof.",
+   "domain": "Spark"
+  },
+  {
    "path": "your-circle.html",
    "name": "Your Circle",
    "about": "A small group with one shared day on Living Time: a shared day, a list, talk, and the animals' record.",
