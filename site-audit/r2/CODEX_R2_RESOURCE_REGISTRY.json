@@ -4,7 +4,7 @@
   "generatedFrom": "git ls-files --cached (untracked workspace files excluded; excluding this report folder and site-audit/screenshots)",
   "totals": {
     "files": 3612,
-    "bytes": 1569585630,
+    "bytes": 1569587493,
     "byGroup": {
       "tooling": 665,
       "manuscript": 17,
@@ -10196,8 +10196,8 @@
       "path": "docs/assets/data-packed/link-graph.tmk",
       "title": "link-graph.tmk",
       "format": "tmk",
-      "bytes": 267078,
-      "sha256": "2740bafcbcd296a780fac30db30fdac966332d7038ebc6ab1909a9ecdb104489",
+      "bytes": 268941,
+      "sha256": "e0f31796bec0fccf3ce9869bde43cb369bbcc79925327f1463fbcc2c0fb37c2b",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,
@@ -10221,7 +10221,7 @@
       "title": "manifest.json",
       "format": "json",
       "bytes": 2053,
-      "sha256": "cd80e2be0028e71f39a2ec6ac1fc5d87837e1e301ce851303c1a054385daefe2",
+      "sha256": "476cc1ffa30271b5b7f1995a3a1a8d7eb1ba42dd91acbb4949a09f10fe3a21b2",
       "group": "site-asset",
       "role": "Runtime stylesheet, script, data or image",
       "deployed": true,

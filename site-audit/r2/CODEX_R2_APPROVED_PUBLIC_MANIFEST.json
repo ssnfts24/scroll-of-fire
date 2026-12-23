@@ -1109,13 +1109,13 @@
     },
     {
       "path": "docs/assets/data-packed/link-graph.tmk",
-      "sha256": "2740bafcbcd296a780fac30db30fdac966332d7038ebc6ab1909a9ecdb104489",
+      "sha256": "e0f31796bec0fccf3ce9869bde43cb369bbcc79925327f1463fbcc2c0fb37c2b",
       "publicUrl": "https://codexofreality.org/assets/data-packed/link-graph.tmk",
       "status": "operational"
     },
     {
       "path": "docs/assets/data-packed/manifest.json",
-      "sha256": "cd80e2be0028e71f39a2ec6ac1fc5d87837e1e301ce851303c1a054385daefe2",
+      "sha256": "476cc1ffa30271b5b7f1995a3a1a8d7eb1ba42dd91acbb4949a09f10fe3a21b2",
       "publicUrl": "https://codexofreality.org/assets/data-packed/manifest.json",
       "status": "operational"
     },
