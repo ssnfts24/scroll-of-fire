@@ -7967,13 +7967,13 @@
     },
     {
       "path": "docs/assets/search-packed/manifest.json",
-      "sha256": "a778f70a0d3942b4661ca7ab2fee38c4358ffcef1500f037bdcd4aba8508e945",
+      "sha256": "76a3b9714f107a6593b2c8046f0329146e9d8630ba34c6395ea443a4b7e18c59",
       "publicUrl": "https://codexofreality.org/assets/search-packed/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search-packed/pages.tmk",
-      "sha256": "c5b2374e691f8c4ab169a023f612f42bb19894b524704c37885cebc6a1cd2903",
+      "sha256": "82b0fccefb4f551a5afb14baadc4a67c14df34013565ffc29c71e75b5ebe7b62",
       "publicUrl": "https://codexofreality.org/assets/search-packed/pages.tmk",
       "status": "operational"
     },
@@ -8009,13 +8009,13 @@
     },
     {
       "path": "docs/assets/search/manifest.json",
-      "sha256": "a1dd23b6e0d223ebf8bf8f2a8ba0047eb4b7f56b50428aaaf67ca5e1fb0b3268",
+      "sha256": "459e0390b758964b645835548a58c4126dcd149c954229f8e621a30277f229c4",
       "publicUrl": "https://codexofreality.org/assets/search/manifest.json",
       "status": "operational"
     },
     {
       "path": "docs/assets/search/pages.json",
-      "sha256": "5db6a19f55e818c8502ff9126c4233b7c5e8a655dbc6312fe551c45e3d69c57c",
+      "sha256": "0ebe05e2893eee71f546ebafb3953689b627788e5268e3cc89878035a99eee57",
       "publicUrl": "https://codexofreality.org/assets/search/pages.json",
       "status": "operational"
     },
@@ -15691,6 +15691,12 @@
       "path": "docs/witness.html",
       "sha256": "957c7480764ea77fa91d53f09024b9cf87fde7d9192a5983591b2b7ef6386b0b",
       "publicUrl": "https://codexofreality.org/witness.html",
+      "status": "operational"
+    },
+    {
+      "path": "docs/workings.html",
+      "sha256": "d915b10284633525fb62cff193e12acc6741a7a533c6f3108f37e8b75edd681c",
+      "publicUrl": "https://codexofreality.org/workings.html",
       "status": "operational"
     },
     {

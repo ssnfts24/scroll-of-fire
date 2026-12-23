@@ -146,14 +146,14 @@
 
 | Stylesheet | Pages |
 | --- | --- |
-| `docs/assets/css/site-mobile.css` | 238 |
-| `docs/assets/css/spark-companion.css` | 232 |
-| `docs/assets/css/living-ui.css` | 194 |
-| `docs/assets/css/animations.css` | 133 |
-| `docs/assets/css/spark-turned-dress.css` | 127 |
-| `docs/assets/css/spark-agent-seat.css` | 122 |
+| `docs/assets/css/site-mobile.css` | 239 |
+| `docs/assets/css/spark-companion.css` | 233 |
+| `docs/assets/css/living-ui.css` | 195 |
+| `docs/assets/css/animations.css` | 134 |
+| `docs/assets/css/spark-turned-dress.css` | 128 |
+| `docs/assets/css/spark-agent-seat.css` | 123 |
 | `docs/scripture/assets/scripture.css` | 102 |
-| `docs/assets/css/social-bridge.css` | 92 |
+| `docs/assets/css/social-bridge.css` | 93 |
 | `docs/assets/css/codex.css` | 91 |
 | `docs/assets/css/navigation.css` | 75 |
 | `docs/assets/css/living-moon-theme.css` | 60 |
@@ -161,18 +161,18 @@
 
 | Script | Pages |
 | --- | --- |
-| `docs/assets/js/spark-companion.js` | 235 |
-| `docs/assets/js/spark-presence.js` | 231 |
-| `docs/assets/js/site.js` | 209 |
-| `docs/assets/js/living-ui.js` | 194 |
-| `docs/assets/js/living-nav.js` | 194 |
-| `docs/assets/js/motion.js` | 130 |
-| `docs/assets/js/spark-turned-dress.js` | 127 |
-| `docs/assets/js/spark-relations.js` | 126 |
-| `docs/assets/js/spark-agent-seat.js` | 122 |
+| `docs/assets/js/spark-companion.js` | 236 |
+| `docs/assets/js/spark-presence.js` | 232 |
+| `docs/assets/js/site.js` | 210 |
+| `docs/assets/js/living-ui.js` | 195 |
+| `docs/assets/js/living-nav.js` | 195 |
+| `docs/assets/js/motion.js` | 131 |
+| `docs/assets/js/spark-turned-dress.js` | 128 |
+| `docs/assets/js/spark-relations.js` | 127 |
+| `docs/assets/js/spark-agent-seat.js` | 123 |
 | `docs/scripture/assets/scripture.js` | 102 |
-| `docs/assets/js/calendar/pattern-calendar-version.js` | 91 |
-| `docs/assets/js/calendar/pattern-calendar-data.js` | 91 |
+| `docs/assets/js/calendar/pattern-calendar-version.js` | 92 |
+| `docs/assets/js/calendar/pattern-calendar-data.js` | 92 |
 
 ## Protected systems (do not modify)
 

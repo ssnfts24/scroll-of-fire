@@ -177,6 +177,7 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/starspark.html` | codexofrealitytesters@gmail.com | — |
 | `docs/story-witness.html` | codexofrealitytesters@gmail.com | — |
 | `docs/wake-the-world.html` | codexofrealitytesters@gmail.com | — |
+| `docs/workings.html` | codexofrealitytesters@gmail.com | — |
 
 ## Not deployed but present in the public repository
 
