@@ -171,11 +171,21 @@
 
     const holdTimer = window.setTimeout(() => dismiss(false), HOLD_END_MS);
 
-    function onKeydown() {
-      dismiss(true);
-    }
+    /* Dismissal listens at the window, in the capture
+     * phase — the per-page opening's proven model
+     * (living-ui.js), brought here by the Living Site
+     * strike (Dec 23, 2026). The overlay-only listener it
+     * replaces heard only taps that landed on the overlay
+     * itself; the Spark's own furniture — its companion
+     * orb and panel, stacked above the overlay (z-index
+     * 10040+ against the overlay's 9999) — took the tap
+     * instead, and the entry stood unmoved: Aaron's
+     * "tap anywhere sometimes does nothing", on the taps
+     * a thumb most naturally makes. A tap ANYWHERE now
+     * dismisses, whatever it lands on. */
+    const DISMISS_EVENTS = ["pointerdown", "keydown"];
 
-    function onPointerdown() {
+    function onFirstGesture() {
       dismiss(true);
     }
 
@@ -184,7 +194,9 @@
       dismissed = true;
       window.clearInterval(stageTimer);
       window.clearTimeout(holdTimer);
-      document.removeEventListener("keydown", onKeydown, true);
+      for (const type of DISMISS_EVENTS) {
+        window.removeEventListener(type, onFirstGesture, { capture: true });
+      }
       if (instant) {
         // A visitor's tap or keypress is never trapped by the soft fade.
         overlay.remove();
@@ -198,8 +210,9 @@
       }, FADE_MS);
     }
 
-    overlay.addEventListener("pointerdown", onPointerdown);
-    document.addEventListener("keydown", onKeydown, true);
+    for (const type of DISMISS_EVENTS) {
+      window.addEventListener(type, onFirstGesture, { capture: true, passive: true });
+    }
   }
 
   /* ---------------------------------------------------------------- */
