@@ -145,8 +145,9 @@ Automated scan of deployed Markdown, TXT, HTML, JSON and JS (excluding Scroll Li
 | `docs/assets/data/library/shelf-8.json` | — | 3 |
 | `docs/assets/js/astronomy/sky-engine.js` | — | 4 |
 | `docs/assets/js/spark-shared-mind.js` | — | 1 |
-| `docs/assets/mind/index.json` | — | 57 |
+| `docs/assets/mind/index.json` | — | 60 |
 | `docs/assets/mind/shelf-17.json` | — | 1 |
+| `docs/assets/mind/shelf-21.json` | — | 1 |
 | `docs/assets/mind/shelf-27.json` | — | 1 |
 | `docs/assets/mind/shelf-36.json` | you@example.com, keeper@server.example.org | — |
 | `docs/assets/mind/shelf-37.json` | a@example.org, b@example.net, keeper@server.example.org | — |

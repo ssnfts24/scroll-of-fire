@@ -14874,7 +14874,7 @@
         "witness.html"
       ],
       "search_keywords": "unsourced",
-      "navigation_visibility": "linked",
+      "navigation_visibility": "sitemap",
       "available_actions": "unsourced",
       "spark_capabilities": "unsourced",
       "temporal_context": "pattern-calendar",
@@ -14882,7 +14882,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:92b7131110f7",
+      "content_version": "sha256:d915b1028463",
       "maintenance_status": "active"
     },
     {
