@@ -217,8 +217,8 @@ test("Build 3: the kept-record marks are tappable and explain themselves", () =>
 test("Build 5 (the Hearth line): true seed faces and a stated purpose at the Hearth", () => {
   const src = read("docs/assets/js/sphere-hearth-centre.js");
   assert.match(src, /buildTrueFace/);
-  assert.match(src, /renderSVG\(companion, \{ stage: stage \|\| 0, wrap: 0, birth \}\)/,
-    "the true face is drawn with its widened birth profile handed in (Dec 7, 2026)");
+  assert.match(src, /renderSVG\(companion, \{ stage: stage \|\| 0, wrap: 0, birth, dress \}\)/,
+    "the true face is drawn with its widened birth profile handed in (Dec 7, 2026) — the call's shape grew by the dress at the Living Site strike, Dec 23, 2026: Aaron's phone showed the dress missing on this portrait, and the dress now rides the same call, derived by the core's one gate from the whole the centre parsed; the birth profile stands handed in as it always did");
   assert.match(src, /hearth-true-face/);
   assert.ok(!src.includes("eyeW"), "the primitive eye still stands on a Hearth figure");
   const api = (() => {

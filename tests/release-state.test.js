@@ -10,7 +10,7 @@ const record = JSON.parse(fs.readFileSync(path.join(root, "docs/data/release-sta
 
 test("release-state: the record is complete and self-consistent", () => {
   assert.deepEqual(validateRecord(record), []);
-  assert.equal(record.app.version, "v63.29-touch", "the app truth at this record's landing is Spark. Living Day v63.29-touch, shipped Dec 21, 2026 and standing on the release road (re-struck at the release-state landing, Dec 22, 2026: the record and this pin move together)");
+  assert.equal(record.app.version, "v63.30-touch2", "the app truth at this record's landing is Spark. Living Day v63.30-touch2, shipped Dec 23, 2026 on Aaron's word and standing on the release road (re-struck at the Living Site strike, Dec 23, 2026: the record and this pin move together)");
 });
 
 test("release-state: the wired pages load the extract and carry record seats", () => {
@@ -23,7 +23,7 @@ test("release-state: the wired pages load the extract and carry record seats", (
 
 test("release-state: the extract carries the record whole", () => {
   const built = buildExtract(record);
-  assert.ok(built.includes('"v63.29-touch"'));
+  assert.ok(built.includes('"v63.30-touch2"'));
   assert.ok(built.includes("Accounts are open."));
   const committed = fs.readFileSync(path.join(root, "docs/assets/js/release-state.js"), "utf8");
   assert.equal(committed, built, "extract is regenerated, not hand-edited");
