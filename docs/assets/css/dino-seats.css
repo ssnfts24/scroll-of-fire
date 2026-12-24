@@ -1,0 +1,231 @@
+/*
+ * The Dinos' seats: the dress (Dec 23, 2026).
+ *
+ * A seat stands a Dino's figure with its name, its world and
+ * Moon, and its temper. The figure itself is grown by the seed
+ * road (dino-companion.js); what lives here is the seat's shape
+ * and the ACT of each Dino, its gait carried as motion, so the
+ * Dino is not only drawn but behaving: the measured step, the
+ * slow breathe at its own Moon's pulse, the creep of the watch,
+ * the eager hop of the sky-drawn. The ambient seats perch and
+ * peek at a page's edges, small and click-transparent, and the
+ * roaming between their spots is dealt by the glue
+ * (dino-seats.js) from each seed's own stream: never the same
+ * spot twice running, never a fixed loop. Under reduced motion
+ * every seat stands still, whole, in one true frame.
+ */
+
+.dino-seat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.75rem;
+  text-align: center;
+  vertical-align: top;
+}
+
+.dino-figure {
+  display: block;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.dino-figure svg {
+  width: auto;
+  height: 10rem;
+  max-width: 100%;
+}
+
+.dino-seat figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  max-width: 15rem;
+}
+
+.dino-name {
+  color: #c9a24b;
+  font-size: 1.05rem;
+}
+
+.dino-kind {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.dino-line {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+/* the cast, standing together on the game's page */
+.dino-cast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+}
+
+.dino-cast .dino-figure svg {
+  height: 8.5rem;
+}
+
+/* a single Dino standing in a page's own ground */
+.dino-seat.dino-standing {
+  display: flex;
+  margin: 1rem auto;
+}
+
+/* the King receiving at the foot of the front door */
+.dino-seat.dino-receiving {
+  display: flex;
+  margin: 1.25rem auto 0.5rem;
+}
+
+/* ---- the gait of each Dino, carried as motion ---- */
+
+@keyframes dino-step {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1.6px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-1.6px); }
+}
+
+@keyframes dino-breathe {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-2.5px) scale(1.012); }
+}
+
+@keyframes dino-creep {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-3px); }
+}
+
+@keyframes dino-hop {
+  0%, 100% { transform: translateY(0); }
+  12% { transform: translateY(-5px); }
+  24% { transform: translateY(0); }
+  60% { transform: translateY(0); }
+  70% { transform: translateY(-3.5px); }
+  80% { transform: translateY(0); }
+}
+
+.dino-gait-measured .dino-figure svg, .dino-figure.dino-gait-measured svg { animation: dino-step 2.4s ease-in-out infinite; }
+.dino-gait-breathe .dino-figure svg, .dino-figure.dino-gait-breathe svg { animation: dino-breathe var(--dino-pulse, 3.3s) ease-in-out infinite alternate; }
+.dino-gait-creep .dino-figure svg, .dino-figure.dino-gait-creep svg { animation: dino-creep 9s ease-in-out infinite; }
+.dino-gait-chase .dino-figure svg, .dino-figure.dino-gait-chase svg { animation: dino-hop 3.4s ease-in-out infinite; }
+
+/* ---- the ambient seats: perched and peeking, here and there ---- */
+
+.dino-ambient {
+  position: absolute;
+  z-index: 6;
+  display: block;
+  line-height: 0;
+  pointer-events: none;
+  transition: left 1.8s ease-in-out, top 1.8s ease-in-out;
+}
+
+.dino-ambient .dino-figure svg {
+  height: 4.4rem;
+}
+
+/* pacing walks its perch: the move itself takes the longer road */
+.dino-behaviour-pace {
+  transition: left 2.6s linear, top 2.6s linear;
+}
+
+.dino-behaviour-pace .dino-figure svg {
+  animation: dino-step 1.1s ease-in-out infinite;
+}
+
+/* dozing: a slow nod, down and back, at the edge of sleep */
+@keyframes dino-doze {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  45% { transform: rotate(2.4deg) translateY(1.5px); }
+  55% { transform: rotate(2.4deg) translateY(1.5px); }
+}
+
+.dino-behaviour-doze .dino-figure svg {
+  animation: dino-doze 7s ease-in-out infinite;
+  transform-origin: 50% 96%;
+}
+
+/* keeping watch: stillness with the smallest sway */
+@keyframes dino-watch {
+  from { transform: rotate(-0.7deg); }
+  to { transform: rotate(0.7deg); }
+}
+
+.dino-behaviour-watch .dino-figure svg {
+  animation: dino-watch 8s ease-in-out infinite alternate;
+  transform-origin: 50% 96%;
+}
+
+/* preening: a rocking lift and settle */
+@keyframes dino-preen {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(-2.6deg) translateY(-2px); }
+  62% { transform: rotate(1.2deg) translateY(0); }
+}
+
+.dino-behaviour-preen .dino-figure svg {
+  animation: dino-preen 5.2s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+/* peeking: the seat is a window at the edge; the figure slides
+ * between hidden and leaned-out, and the glue moves the window
+ * from edge to edge so no visitor can learn where he will be */
+.dino-behaviour-peek {
+  width: 2.5rem;
+  height: 4.6rem;
+  overflow: hidden;
+  transition: left 1.4s ease-in-out, top 1.4s ease-in-out;
+}
+
+.dino-behaviour-peek .dino-figure {
+  position: absolute;
+  bottom: 0;
+}
+
+.dino-behaviour-peek .dino-figure svg {
+  height: 4.6rem;
+}
+
+@keyframes dino-peek-left {
+  0%, 100% { transform: translateX(-62%); }
+  38% { transform: translateX(-24%); }
+  62% { transform: translateX(-24%); }
+}
+
+@keyframes dino-peek-right {
+  0%, 100% { transform: translateX(62%); }
+  38% { transform: translateX(24%); }
+  62% { transform: translateX(24%); }
+}
+
+.dino-peek-from-left .dino-figure svg { animation: dino-peek-left 6.5s ease-in-out infinite; }
+.dino-peek-from-right .dino-figure svg { animation: dino-peek-right 6.5s ease-in-out infinite; }
+
+@media (max-width: 640px) {
+  .dino-ambient .dino-figure svg { height: 3.4rem; }
+  .dino-behaviour-peek { width: 2rem; height: 3.6rem; }
+  .dino-behaviour-peek .dino-figure svg { height: 3.6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dino-figure svg,
+  .dino-ambient .dino-figure svg {
+    animation: none !important;
+  }
+  .dino-ambient {
+    transition: none !important;
+  }
+}
