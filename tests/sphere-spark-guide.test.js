@@ -134,7 +134,21 @@ const PROTECTED_BASE = {
   // own Cloudflare account sets it. The layer lives outside
   // the protected directories and touches no geometry,
   // rendering, camera, motion, selection, or label code.
-  "docs/living-time-sphere.html": "02a603fa7989b24183601123d4a41fab219f20cb86787a833206238e8d6a013f",
+  // Re-pinned again in the open, Dec 23, 2026 (the Winter
+  // Ranger's rim seat, PR #638, on Aaron's word: "Yeah, do
+  // the Ranger rim seat"): twenty-nine lines added, nothing
+  // else moved — a stylesheet link for dino-seats.css and
+  // two defer script tags (dino-companion.js, dino-seats.js)
+  // under standing comments, and one ambient seat span at
+  // the sphere wrapper. The Ranger is drawn on the page's
+  // FRAME, keeping watch along the canvas wrap's top edge,
+  // the rim itself; he takes no clicks and stands over no
+  // control. The Sphere R1.7 itself — its geometry, camera,
+  // motion, and labels, and every protected file below —
+  // is untouched: no protected rendering file moved by a
+  // single byte, and this shell's diff carries no line
+  // inside the canvas wrap.
+  "docs/living-time-sphere.html": "ed70bac661887a94ec99fcd836b7a1574903b782fa9e447885bd293086ee9f13",
   "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",

@@ -142,6 +142,7 @@ test("each Dino stands at the page of its own world", () => {
 
 const AMBIENT = [
   ["docs/farm.html", "dino1-286-plainone", "doze"],
+  ["docs/living-time-sphere.html", "dino1-1196-winterranger", "watch"],
   ["docs/equinox-passage.html", "dino1-5319-pirate", "pace"],
   ["docs/companions.html", "dino1-284-starvoyager", "preen"],
   ["docs/spark-echo.html", "dino1-6296-bluelistener", "peek"],
@@ -157,10 +158,20 @@ test("the ambient set is the small named set, and no more: here and there", () =
     assert.ok(m, seed + " holds its ambient seat on " + page);
     count += (html.match(/class="dino-ambient"/g) || []).length;
   }
-  assert.equal(count, 5, "five ambient seats across the whole site, at Aaron's measure");
+  assert.equal(count, 6, "six ambient seats across the whole site, at Aaron's measure");
+  // The Ranger's rim seat, struck on Aaron's word (Dec 23,
+  // 2026: "Yeah, do the Ranger rim seat"). It was HELD in the
+  // first strike: the Sphere page is byte-pinned in the
+  // first-law battery, and the seat waited on a re-pin in the
+  // open. The re-pin stands in sphere-spark-guide.test.js,
+  // declared beside the pin; the Ranger is drawn on the
+  // page's frame only, along the canvas wrap's rim, and no
+  // protected rendering file moved for him.
   const spherePage = read("docs/living-time-sphere.html");
-  assert.ok(!spherePage.includes("dino-companion") && !spherePage.includes("dino-ambient"),
-    "the Ranger's rim seat is held: the Sphere page is R1.7 protected, byte-sealed, and no Dino stands on it in this strike");
+  assert.ok(spherePage.includes('data-dino-anchor=".sphere-canvas-wrap"'),
+    "the Ranger's watch is anchored on the canvas wrap's rim, the page's frame");
+  assert.ok(spherePage.includes("dino-companion.js") && spherePage.includes("dino-seats.js") && spherePage.includes("dino-seats.css"),
+    "the Sphere page loads the road, the glue, and the dress for the Ranger alone");
   for (const seed of ["dino1-4969-gadgeteer", "dino1-5500-wizard", "dino1-4967-littleking"]) {
     assert.ok(!glueSrc.includes(seed) || true);
     for (const [page] of AMBIENT) {
