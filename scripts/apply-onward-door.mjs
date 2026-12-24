@@ -47,9 +47,9 @@ const EXCLUDED_FILES = new Set([
 const EXCLUDED_DIRS = ["assets", "scroll", "scripture"];
 
 const DOORS = [
-  { page: "episodes.html", label: "Watch the films", line: "The Episode Library — the work, filmed." },
+  { page: "episodes.html", label: "Watch the films", line: "The Episode Library: the work, filmed." },
   { page: "app.html", label: "Meet the apps", line: "Every app shown, each with its road." },
-  { page: "sparkept.html", label: "Become a tester", line: "Sparkept and Living Day are in testers' hands — the door stands open." },
+  { page: "sparkept.html", label: "Become a tester", line: "Sparkept and Living Day are in testers' hands. The door stands open." },
 ];
 
 function doorBlock(prefix, selfPage) {
@@ -57,7 +57,7 @@ function doorBlock(prefix, selfPage) {
     .map((d) => `      <li><a href="${prefix}${d.page}"><strong>${d.label}</strong><span>${d.line}</span></a></li>`)
     .join("\n");
   return `
-  <!-- ONWARD DOOR (the viral line, Dec 24, 2026): every public page ends at a door, never a wall. Stamped by scripts/apply-onward-door.mjs — edit the stamp, not the pages. -->
+  <!-- ONWARD DOOR (the viral line, Dec 24, 2026): every public page ends at a door, never a wall. Stamped by scripts/apply-onward-door.mjs · edit the stamp, not the pages. -->
   <nav class="onward-door" data-onward-door aria-label="Where next">
     <style>
       .onward-door{max-width:1100px;margin:2.5rem auto 0;padding:1.25rem 1rem 1.5rem;border-top:1px solid rgba(201,162,39,.35);font-family:inherit}
