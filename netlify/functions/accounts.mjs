@@ -123,7 +123,7 @@ import {
   pullLines,
   pushLines,
   readCardStrike,
-  readSession,
+  readSessionChecked,
   readSparkRecord,
   registerWithPassword,
   requestMagicLink,
@@ -137,6 +137,7 @@ import {
   verifyAppCode,
   verifyMagicLink,
 } from "./lib/accounts-core.mjs";
+import { timingSafeEqual } from "node:crypto";
 import {
   loadSparkEngine, unionSparkRecordTexts, validateSparkRecordText,
 } from "./lib/spark-record-core.mjs";
@@ -294,9 +295,15 @@ export default async function handler(request) {
     const result = await requestMagicLink(store, {
       email: body.email,
       adultConfirmed: body.adultConfirmed === true,
+      source: sourceOf(request),
     }, nowMs);
     if (!result.ok) return json(400, result);
-    const delivery = await deliverMagicLink(body.email, result.token);
+    /* Over the brake's limit the core serves no token;
+     * nothing is mailed and the answer is the same shape
+     * as a served request (security audit, Dec 24, 2026). */
+    const delivery = result.token
+      ? await deliverMagicLink(body.email, result.token)
+      : "resting";
     const out = { ok: true, delivery };
     // Aaron's own test deployments only — forbidden in
     // production by the deployment checklist.
@@ -343,8 +350,12 @@ export default async function handler(request) {
      * (from, to, room) and nothing else. Every failure
      * is the core's one refusal. */
     const result = await redeemHandoff(
-      store, { token: body.token }, nowMs, sessionSecret);
-    if (!result.ok) return json(400, { ok: false, reason: result.reason });
+      store, { token: body.token, source: sourceOf(request) }, nowMs, sessionSecret);
+    if (!result.ok) {
+      const out = { ok: false, reason: result.reason };
+      if (typeof result.retryAfterMs === "number") out.retryAfterMs = result.retryAfterMs;
+      return json(400, out);
+    }
     return json(200, {
       ok: true,
       session: result.session,
@@ -382,8 +393,13 @@ export default async function handler(request) {
       email: body.email,
       password: body.password,
       adultConfirmed: body.adultConfirmed === true,
+      source: sourceOf(request),
     }, nowMs, sessionSecret);
-    if (!result.ok) return json(400, { ok: false, reason: result.reason });
+    if (!result.ok) {
+      const out = { ok: false, reason: result.reason };
+      if (typeof result.retryAfterMs === "number") out.retryAfterMs = result.retryAfterMs;
+      return json(400, out);
+    }
     return json(200, {
       ok: true,
       session: result.session,
@@ -464,7 +480,35 @@ export default async function handler(request) {
     if (!supportSecret) {
       return json(503, { ok: false, reason: "support-road-unset" });
     }
-    if (request.headers.get("x-codex-support-secret") !== supportSecret) {
+    /* The audit's hardening (Dec 24, 2026): this road's
+     * only fence is the support secret, and the account
+     * id it acts on is a deterministic function of the
+     * email — so the secret must not be grindable. The
+     * compare is constant-time, and wrong guesses count
+     * against the source in the sign-in guard store
+     * under a "support:" key: ten misses cool the source
+     * for fifteen minutes. The true secret, presented
+     * once by support, is never slowed by this — only
+     * guessing is. */
+    const supportKey = `support:${sourceOf(request)}`;
+    const supportGuard = await store.getSigninGuard(supportKey);
+    if (supportGuard && typeof supportGuard.lockedUntil === "number"
+        && nowMs < supportGuard.lockedUntil) {
+      return json(429, { ok: false, reason: "support-wait" });
+    }
+    const offered = Buffer.from(request.headers.get("x-codex-support-secret") || "");
+    const expected = Buffer.from(supportSecret);
+    const matched = offered.length === expected.length
+      && timingSafeEqual(offered, expected);
+    if (!matched) {
+      const fails = ((supportGuard && supportGuard.fails) || 0) + 1;
+      if (fails >= 10) {
+        await store.putSigninGuard({
+          email: supportKey, fails: 0, lockedUntil: nowMs + 15 * 60 * 1000,
+        });
+      } else {
+        await store.putSigninGuard({ email: supportKey, fails, lockedUntil: null });
+      }
       return json(403, { ok: false, reason: "support-secret" });
     }
     if (typeof body.accountId !== "string" || !body.accountId) {
@@ -477,8 +521,12 @@ export default async function handler(request) {
   }
 
   // Everything past here needs a live session over a
-  // standing account.
-  const session = readSession(body?.session, sessionSecret, nowMs);
+  // standing account. The checked read (security audit,
+  // Dec 24, 2026) also demands the session's epoch
+  // stand with the account's — a session minted before
+  // the keeper's last password set/reset is dead here,
+  // where the Whole Record itself moves.
+  const session = await readSessionChecked(store, body?.session, sessionSecret, nowMs);
   if (!session) return json(401, { ok: false, reason: "session" });
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });
