@@ -488,8 +488,17 @@ body.site-menu-open {
      * box starts below BOTH top bars on pages that carry the unified
      * living nav; subtract that bar too (--living-nav-h, defined in
      * living-ui.css; 0 on pages without it) so the panel ends at the
-     * visible viewport bottom instead of overshooting it. */
-    height: calc(100dvh - var(--header-h, 72px) - var(--living-nav-h, 0px));
+     * visible viewport bottom instead of overshooting it.
+     * BOUNDED (the Living Site strike, Dec 23, 2026): Aaron's phone
+     * showed a drop-down burying the page — this panel was the one
+     * unbounded drop-down on the site, a fixed sheet hung from the
+     * header to the very bottom of the screen over an opaque
+     * near-black ground, so the page under it vanished whole. The
+     * panel now ends at seven-tenths of the screen at most: the
+     * page stays visible below it, the panel's own scroll (below)
+     * still reaches every item, and the drop-down reads as what
+     * it is — a menu over the page, not a replacement for it. */
+    height: min(70dvh, calc(100dvh - var(--header-h, 72px) - var(--living-nav-h, 0px)));
     display: flex;
     visibility: hidden;
     overflow-y: auto;

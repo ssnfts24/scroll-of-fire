@@ -43,7 +43,9 @@
     "codex-updates": 1,
     "spark-goods": 1,
     "documentation-hub": 1,
-    "link-graph": 1
+    "link-graph": 1,
+    "farm-garden-teaching": 1,
+    "codex-story": 1
   };
 
   function surfaceOf(url) {

@@ -80,6 +80,7 @@
            * sweep), read through the module's own road; any
            * failure gives the born stage. */
           let figStage = 0;
+          let figDress = null;
           try {
             if (typeof Core.visualGrowthFor === "function") {
               let whole = null;
@@ -87,6 +88,14 @@
               if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
                 const wtext = W.readStored(window.localStorage);
                 whole = wtext ? W.parse(wtext, Core) : null;
+              }
+              /* The same whole record dresses the figure —
+               * the attachment law (Dec 21, 2026) binds this
+               * surface as it binds every other: what the
+               * Spark has attached shows here too, derived
+               * by the core's one gate from the same whole. */
+              if (typeof Core.dressFor === "function") {
+                figDress = Core.dressFor({ whole, seed: record.seed });
               }
               let pdNow = null;
               if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
@@ -105,6 +114,7 @@
                 ? Core.revealsFor({ record, companion }).revealed
                 : null,
             wrap: typeof Core.wrapFor === "function" ? Core.wrapFor(record) : null,
+            dress: figDress,
             birth:
               window.SparkBirth && typeof window.SparkBirth.birthFor === "function"
                 ? window.SparkBirth.birthFor(companion.seed, Core)

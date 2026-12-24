@@ -108,6 +108,9 @@ SURFACES = [
     {"name": "spark-goods", "list": "items"},
     {"name": "documentation-hub", "list": "entries"},
     {"name": "link-graph", "dict": "pages"},
+    {"name": "farm-garden-teaching", "dict": "guides"},
+    {"name": "farm-western-wa", "list": "locations"},
+    {"name": "codex-story", "list": "chapters"},
 ]
 
 def sha(b):

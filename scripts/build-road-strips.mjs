@@ -1,33 +1,46 @@
 #!/usr/bin/env node
 /*
- * Strike the road strips into the subject pages from the one
- * road data source, docs/data/road-stops.json.
+ * Strike the road strips into the subject pages from the site
+ * map's road (docs/data/site-map.json).
  *
  * The Road (docs/lineup.html) shows the whole family in the
  * register's order. Each subject page carries a strip at its head
  * and its foot saying where it stands on that road: its place,
  * the stop before and the stop after with links, and its ties in
  * the tie map's words. The strips are generated from the one
- * source so the road cannot drift from the register silently:
- * edit docs/data/road-stops.json, run npm run road:strips, and
- * the pages follow. `--check` compares the pages against a fresh
- * strike without writing. tests/road-strips.test.js holds the
- * suite check.
+ * source so the road cannot drift from the register silently.
+ *
+ * The source is the SITE MAP (the Living Site strike, Dec 23,
+ * 2026): the strips used to read their own copy of the stops
+ * (docs/data/road-stops.json); now the stops reach this script
+ * through the one map every consumer reads, and road-stops.json
+ * stands upstream of the map alone (edit it, run
+ * npm run site:map, then npm run road:strips, and the pages
+ * follow). `--check` compares the pages against a fresh strike
+ * without writing. tests/road-strips.test.js holds the suite
+ * check.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE = path.join(root, "docs", "data", "road-stops.json");
+const SOURCE = path.join(root, "docs", "data", "site-map.json");
 
-const HEAD_OPEN = "<!-- road-strip:head (generated from docs/data/road-stops.json by scripts/build-road-strips.mjs; do not edit by hand) -->";
+const HEAD_OPEN = "<!-- road-strip:head (generated from docs/data/site-map.json by scripts/build-road-strips.mjs; do not edit by hand) -->";
 const HEAD_CLOSE = "<!-- /road-strip:head -->";
-const FOOT_OPEN = "<!-- road-strip:foot (generated from docs/data/road-stops.json by scripts/build-road-strips.mjs; do not edit by hand) -->";
+const FOOT_OPEN = "<!-- road-strip:foot (generated from docs/data/site-map.json by scripts/build-road-strips.mjs; do not edit by hand) -->";
 const FOOT_CLOSE = "<!-- /road-strip:foot -->";
 
 export function loadRoad() {
-  return JSON.parse(fs.readFileSync(SOURCE, "utf8"));
+  const map = JSON.parse(fs.readFileSync(SOURCE, "utf8"));
+  const road = map.road || {};
+  return {
+    roadName: road.name,
+    roadPage: road.page,
+    description: road.description,
+    stops: road.stops || []
+  };
 }
 
 function rel(fromPage, toPage) {
@@ -71,8 +84,17 @@ export function strike(html, road, index) {
   const head = `${HEAD_OPEN}\n  ${stripHtml(road, index, "head")}\n  ${HEAD_CLOSE}`;
   const foot = `${FOOT_OPEN}\n  ${stripHtml(road, index, "foot")}\n  ${FOOT_CLOSE}`;
   let out = html;
-  const headRe = new RegExp(`${escapeRe(HEAD_OPEN)}[\\s\\S]*?${escapeRe(HEAD_CLOSE)}`);
-  const footRe = new RegExp(`${escapeRe(FOOT_OPEN)}[\\s\\S]*?${escapeRe(FOOT_CLOSE)}`);
+  /* The block match tolerates the source named in the header:
+   * the strips' source moved once (road-stops.json → the site
+   * map, Dec 23, 2026), and a strike must REPLACE the standing
+   * block whichever source its header names — the first strike
+   * after the move duplicated every strip because the old
+   * header no longer matched. The close marker never changes,
+   * and the written header always names the current source. */
+  const headRe = new RegExp(
+    `<!-- road-strip:head \\(generated from [\\s\\S]*? by scripts/build-road-strips\\.mjs; do not edit by hand\\) -->[\\s\\S]*?${escapeRe(HEAD_CLOSE)}`);
+  const footRe = new RegExp(
+    `<!-- road-strip:foot \\(generated from [\\s\\S]*? by scripts/build-road-strips\\.mjs; do not edit by hand\\) -->[\\s\\S]*?${escapeRe(FOOT_CLOSE)}`);
   if (headRe.test(out)) out = out.replace(headRe, head);
   else out = out.replace(/(<main[^>]*>)/, `$1\n  ${head}`);
   if (footRe.test(out)) out = out.replace(footRe, foot);
@@ -102,10 +124,10 @@ function main() {
     }
   });
   if (check && bad) {
-    console.error(`${bad} page(s) disagree with docs/data/road-stops.json; run npm run road:strips`);
+    console.error(`${bad} page(s) disagree with docs/data/site-map.json; run npm run site:map && npm run road:strips`);
     process.exit(1);
   }
-  console.log(check ? "road strips agree with docs/data/road-stops.json" : "road strips struck");
+  console.log(check ? "road strips agree with docs/data/site-map.json" : "road strips struck");
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();

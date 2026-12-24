@@ -664,7 +664,7 @@ def main():
         standing = read(p).decode("utf8")
         text = OUT[rel].decode("utf8")
         for kind in ("head", "foot"):
-            open_mark = f"<!-- road-strip:{kind} (generated from docs/data/road-stops.json by scripts/build-road-strips.mjs; do not edit by hand) -->"
+            open_mark = f"<!-- road-strip:{kind} (generated from docs/data/site-map.json by scripts/build-road-strips.mjs; do not edit by hand) -->"
             close_mark = f"<!-- /road-strip:{kind} -->"
             m = re.search(re.escape(open_mark) + r"[\s\S]*?" + re.escape(close_mark), standing)
             if not m:

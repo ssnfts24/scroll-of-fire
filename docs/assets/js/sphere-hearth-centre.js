@@ -1286,8 +1286,25 @@
       }
       state.doors.whole = root.SparkWholeRecord || null;
       state.doors.cards = root.CodexCards || null;
+      /* The goods catalogue rides the packed road (the
+       * Living Site strike, Dec 23, 2026): spark-goods has
+       * stood in the packed store since the packing strike
+       * (190,740 B plain, 131,110 B packed), and every other
+       * reader of it — the shop, the shelves, the account
+       * home — fetches through the packed client, which
+       * falls back to the plain file on any refusal. This
+       * centre fetched the plain file raw, the one bypass
+       * left; it now loads the client the same on-demand
+       * way it loads its other doors and fetches through
+       * it, the plain road standing as the fallback it is
+       * everywhere else. */
+      if (!root.CodexPackedData) {
+        await loadScript(root, "assets/js/packed-data.js", "packed-data");
+      }
       try {
-        const res = await root.fetch("assets/data/spark-goods.json");
+        const res = root.CodexPackedData
+          ? await root.CodexPackedData.fetch("assets/data/spark-goods.json")
+          : await root.fetch("assets/data/spark-goods.json");
         if (res && res.ok) {
           const data = await res.json();
           const names = new Map();
@@ -1923,8 +1940,23 @@
       birth = root.SparkBirth && typeof root.SparkBirth.birthFor === "function"
         ? root.SparkBirth.birthFor(companion.seed, Core) : null;
     } catch { birth = null; }
+    /* The keeper's portrait wears the keeper's dress: the
+     * attachment law (Dec 21, 2026) binds the Hearth centre
+     * as it binds every other surface. The dress is derived
+     * by the core's one gate from the centre's own sealed
+     * whole record (state.wholeRecord — a damaged record
+     * already stands null here and furnishes nothing), and
+     * the gate itself refuses any companion whose seed is
+     * not the record's own, so a cast member's portrait is
+     * never dressed from the keeper's record. */
+    let dress = null;
     try {
-      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0, birth }) || "");
+      if (state.wholeRecord && typeof Core.dressFor === "function") {
+        dress = Core.dressFor({ whole: state.wholeRecord, seed: companion.seed });
+      }
+    } catch { dress = null; }
+    try {
+      svg = String(Core.renderSVG(companion, { stage: stage || 0, wrap: 0, birth, dress }) || "");
     } catch { return null; }
     const open = svg.indexOf(">");
     const close = svg.lastIndexOf("</svg>");

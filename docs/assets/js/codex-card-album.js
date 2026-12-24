@@ -96,6 +96,14 @@
             pdNow = t ? t.dayOfPatternYear : null;
           }
           opts.stage = window.SparkCompanion.visualGrowthFor({ whole: whole, seed: record.seed, patternDayNow: pdNow }).stage;
+          /* The likeness wears the dress too — the same
+           * whole record, the core's one gate (the
+           * attachment law, Dec 21, 2026, binds the album
+           * as it binds every other surface). */
+          if (typeof window.SparkCompanion.dressFor === "function") {
+            var dr = window.SparkCompanion.dressFor({ whole: whole, seed: record.seed });
+            if (dr) opts.dress = dr;
+          }
         } else if (window.SparkCompanion.stageOf) {
           var st = window.SparkCompanion.stageOf(record, comp);
           if (st) opts.stage = st.index;

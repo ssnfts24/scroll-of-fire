@@ -428,6 +428,7 @@
      * through the whole record module's own road; any
      * failure gives the born stage. */
     let stage = 0;
+    let dress = null;
     try {
       if (typeof Core.visualGrowthFor === "function") {
         let whole = null;
@@ -435,6 +436,12 @@
         if (W && typeof W.readStored === "function" && typeof W.parse === "function") {
           const wtext = W.readStored(window.localStorage);
           whole = wtext ? W.parse(wtext, Core) : null;
+        }
+        /* The same whole record dresses the watching
+         * figure — the attachment law (Dec 21, 2026)
+         * binds this surface as it binds every other. */
+        if (typeof Core.dressFor === "function") {
+          dress = Core.dressFor({ whole, seed: record.seed });
         }
         let pdNow = null;
         if (window.PatternCalendar && typeof window.PatternCalendar.fromCivilDate === "function") {
@@ -459,7 +466,8 @@
       watch.innerHTML = Core.renderSVG(companion, {
         stage,
         revealed: Core.revealsFor({ record, companion }).revealed,
-        wrap: Core.wrapFor(record)
+        wrap: Core.wrapFor(record),
+        dress
       });
       fs.appendChild(watch);
     });

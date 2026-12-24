@@ -82,8 +82,21 @@ test("entry plays on every visit — no session gate remains", () => {
 
 test("entry honours reduced motion and instant dismissal", () => {
   assert.match(JS, /prefers-reduced-motion/);
-  assert.match(JS, /addEventListener\("pointerdown", onPointerdown\)/);
-  assert.match(JS, /addEventListener\("keydown", onKeydown, true\)/);
+  /* RE-PINNED by the Living Site strike (Dec 23, 2026), in
+   * the open and with its reason: this test used to pin the
+   * overlay-only pointerdown listener. That listener heard
+   * only taps landing on the overlay itself; the Spark's
+   * companion furniture stacks ABOVE the overlay (z-index
+   * 10040+ against its 9999), so a tap on the Spark's orb
+   * never reached it and the entry stood unmoved — Aaron's
+   * "tap anywhere sometimes does nothing". Dismissal now
+   * listens at the window in the capture phase, the
+   * per-page opening's proven model (living-ui.js): a tap
+   * anywhere dismisses, whatever it lands on. */
+  assert.match(JS, /DISMISS_EVENTS = \["pointerdown", "keydown"\]/);
+  assert.match(JS, /window\.addEventListener\(type, onFirstGesture, \{ capture: true, passive: true \}\)/);
+  assert.ok(!JS.includes('overlay.addEventListener("pointerdown"'),
+    "the overlay-only tap listener is gone — it was the dead tap");
   assert.match(JS, /dismiss\(true\)/,
     "tap and keypress dismiss instantly, never waiting on the soft fade");
 });

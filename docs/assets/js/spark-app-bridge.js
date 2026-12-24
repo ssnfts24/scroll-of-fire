@@ -178,7 +178,24 @@
     const name = parsed.name || companion.name;
     if (preview) {
       preview.hidden = false;
-      preview.querySelector(".spark-bridge-art").innerHTML = Core.renderSVG(companion, { stage: 0 });
+      /* The preview wears the dress when the record stands
+       * on this device — the passport door's own rule
+       * (spark-passport.js), walked at this door too: a
+       * passport carries identity only, but when this
+       * Spark's Whole Record already lives here, the
+       * arriving figure stands as it stands everywhere,
+       * attachments and all, by the core's one gate. */
+      let previewDress = null;
+      try {
+        const W = window.SparkWholeRecord;
+        if (W && typeof W.readStored === "function" && typeof W.parse === "function"
+            && typeof Core.dressFor === "function") {
+          const wtext = W.readStored(window.localStorage);
+          const whole = wtext ? W.parse(wtext, Core) : null;
+          previewDress = Core.dressFor({ whole, seed: parsed.seed });
+        }
+      } catch { previewDress = null; }
+      preview.querySelector(".spark-bridge-art").innerHTML = Core.renderSVG(companion, { stage: 0, dress: previewDress });
       preview.querySelector(".spark-bridge-name").textContent = name;
       preview.querySelector(".spark-bridge-kind").textContent =
         `A ${companion.kindName} Spark — ${companion.temperament}, and ${companion.trait}. ${companion.kindLine}`;

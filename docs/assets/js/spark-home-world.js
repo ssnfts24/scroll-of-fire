@@ -1433,7 +1433,17 @@
 
     let chapters = null;
     try {
-      const response = await fetch(assetUrl("assets/data/codex-story.json"));
+      /* The story file rides the packed road (the Living
+       * Site strike, Dec 23, 2026): codex-story stands in
+       * the packed store; the packed client loads by this
+       * module's own script road and falls back to the
+       * plain file on any refusal. */
+      if (!window.CodexPackedData) {
+        try { await loadScript("assets/js/packed-data.js"); } catch { /* the plain road stands */ }
+      }
+      const response = await (window.CodexPackedData
+        ? window.CodexPackedData.fetch(assetUrl("assets/data/codex-story.json"))
+        : fetch(assetUrl("assets/data/codex-story.json")));
       if (response.ok) {
         const story = await response.json();
         chapters = Array.isArray(story?.chapters) ? story.chapters : null;

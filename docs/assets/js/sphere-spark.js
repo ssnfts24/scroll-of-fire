@@ -380,6 +380,26 @@
     } catch { return null; }
   }
 
+  /* The figure's dress, from the stored Whole Record —
+   * the presence's own road (spark-presence.js storedDress),
+   * walked here too: the attachment law (Dec 21, 2026)
+   * binds the Sphere's Spark as it binds every other
+   * surface, so what the keeper's Spark has attached
+   * stands on its figure in the Sphere as it does at the
+   * door. Derived at drawing time by the core's one gate,
+   * stored nowhere; any failure leaves the figure as it
+   * stood. */
+  function dressFromStored(record) {
+    try {
+      const W = window.SparkWholeRecord;
+      if (!W || typeof W.readStored !== "function" || typeof W.parse !== "function"
+          || typeof Core.dressFor !== "function") return null;
+      const text = W.readStored(window.localStorage);
+      const whole = text ? W.parse(text, Core) : null;
+      return Core.dressFor({ whole, seed: record ? record.seed : null });
+    } catch { return null; }
+  }
+
   function soundOff() {
     try { return window.localStorage.getItem(SOUND_KEY) === "off"; } catch { return false; }
   }
@@ -532,7 +552,7 @@
     holder.innerHTML = `
       <button type="button" class="sphere-spark-orbit" aria-label="${name}, your Spark — tap to talk">
         <span class="sphere-spark-halo" aria-hidden="true"></span>
-        <span class="sphere-spark-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record), flameTier: "simple", birth: birthFor(companion) })}</span>
+        <span class="sphere-spark-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record), flameTier: "simple", birth: birthFor(companion), dress: dressFromStored(record) })}</span>
         <span class="sphere-spark-nameplate" aria-hidden="true">
           <span class="sphere-spark-name">${name}</span>
           <span class="sphere-spark-kind">${companion.kindName || companion.kind || "Spark"} · ${stage.name}</span>
@@ -844,7 +864,7 @@
 
     section.innerHTML = `
       <div class="sphere-spark-talk-head">
-        <span class="sphere-spark-talk-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record), birth: birthFor(companion) })}</span>
+        <span class="sphere-spark-talk-art" aria-hidden="true">${Core.renderSVG(companion, { stage: stage.index, wrap: Core.wrapFor(record), birth: birthFor(companion), dress: dressFromStored(record) })}</span>
         <div>
           <h2 class="sphere-spark-talk-title">${name}</h2>
           <p class="sphere-spark-talk-stage">${companion.kindName || companion.kind || "Spark"} · ${stage.name}${growth ? ` · voice: ${growth.name}` : ""}${presence ? ` · ${presence.name}` : ""}</p>

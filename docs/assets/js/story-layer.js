@@ -295,12 +295,41 @@
     slot.appendChild(foot);
   }
 
+  /* The story file rides the packed road (the Living Site
+   * strike, Dec 23, 2026): this layer is the story's widest
+   * reader — eleven pages carry it — and it fetched the
+   * plain file while the packed store stood struck. The
+   * packed client loads on demand by a script tag resolved
+   * the way this module resolves its data, and falls back
+   * to the plain file on any refusal. */
+  let packedDataReady = null;
+  function packedFetch(url) {
+    if (typeof window === "undefined" || !window.document) return fetch(url);
+    if (window.CodexPackedData) return window.CodexPackedData.fetch(url);
+    if (!packedDataReady) {
+      packedDataReady = new Promise((resolve) => {
+        let done = false;
+        const finish = () => { if (!done) { done = true; resolve(); } };
+        try {
+          const s = window.document.createElement("script");
+          s.src = new URL("assets/js/packed-data.js", pageBase()).href;
+          s.onload = finish;
+          s.onerror = finish;
+          window.document.head.appendChild(s);
+          setTimeout(finish, 1500);
+        } catch { finish(); }
+      });
+    }
+    return packedDataReady.then(() =>
+      window.CodexPackedData ? window.CodexPackedData.fetch(url) : fetch(url));
+  }
+
   let storyPromise = null;
   function loadStory() {
     if (!storyPromise) {
       storyPromise = (async () => {
         try {
-          const response = await fetch(storyUrl());
+          const response = await packedFetch(storyUrl());
           if (response.ok) return await response.json();
         } catch { /* the story is a courtesy; the page stands without it */ }
         return null;

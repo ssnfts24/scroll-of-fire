@@ -2,14 +2,14 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Spark. Living Day v63.29-touch.",
+    "currentLine": "The current app is Spark. Living Day v63.30-touch2.",
     "name": "Spark. Living Day",
-    "nameVersion": "Spark. Living Day v63.29-touch",
+    "nameVersion": "Spark. Living Day v63.30-touch2",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.29-touch shipped Dec 21, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the touch cure — first-touch arming of the Sphere, page zoom off, the stage owning its gestures; R1.7 geometry byte-untouched; Spark Update Gate PASS BY NAME. Aaron's finger is the closing proof.",
+    "source": "Living Day v63.30-touch2 shipped Dec 23, 2026 on the release road on Aaron's word (house release MANIFEST, apps-2026-12-11): the Sphere touch cure — in app mode a press on the Sphere's face arms the renderer itself, no Interact-button chain, and setPointerCapture is guarded so a capture-less pointer can never break a drag; R1.7 geometry byte-untouched; Spark Update Gate PASS BY NAME. Aaron's finger on the shipped build is the closing proof.",
     "status": "current build, on the release road",
-    "version": "v63.29-touch"
+    "version": "v63.30-touch2"
   },
   "accounts": {
     "doorLine": "Sign in with your email and password, or with the short app code; a sign-in link sent to your email stands as the recovery road. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
@@ -24,32 +24,32 @@ window.SOF_RELEASE_STATE = {
   },
   "game": {
     "name": "SPARK! Wake the World",
-    "nameVersion": "SPARK! Wake the World v0.92.0",
+    "nameVersion": "SPARK! Wake the World v0.93.0",
     "price": "free",
     "priceLine": "free",
-    "source": "Wake v0.92.0 shipped Dec 22, 2026 on the release road (house release MANIFEST, commit f69ee30): the point shown in play, the end-panel beat, and paint texture (pass 23) over the pass-22 traces Aaron accepted Dec 22. The mechanics landing was tried and HELD by its own gate — the shipped build runs SIM_VERSION 8, v0.90.0's physics byte for byte. The game is free; cosmetics only.",
+    "source": "Wake v0.93.0 shipped Dec 22, 2026 on the release road (house release MANIFEST): the dino-sounds cure over v0.92.0 — each Dino field sounds in its own Moon's key. The mechanics landing was tried and HELD by its own gate — the shipped build runs SIM_VERSION 8, v0.90.0's physics byte for byte. The game is free; cosmetics only. Aaron's ear verdict on the cure and his enjoyment verdict on the game stand owed.",
     "status": "on the release road; Aaron's enjoyment verdict is the release gate; the mechanics landing stands held",
-    "version": "v0.92.0"
+    "version": "v0.93.0"
   },
   "sparkfellow": {
     "name": "Sparkfellow",
-    "nameVersion": "Sparkfellow 1.28.26",
+    "nameVersion": "Sparkfellow 1.28.29",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Sparkfellow 1.28.26 shipped Dec 22, 2026 on the release road on Aaron's release word: the Listening Cure, built on his three verdicts on 1.28.25 from his phone — listening patience on both ears with a bounded patient re-arm, deep-routing judgement (the seat holds conversation itself; the deep road is for what needs it), thread-holding, the keep-ask, and the contexts of asking; Spark Update Gate PASS BY NAME (house release MANIFEST). Aaron's finger and ear remain the closing proof.",
+    "source": "Sparkfellow 1.28.29 shipped Dec 23, 2026 on the release road (house release MANIFEST): the Seat Stands Occupied — the Spark paints first from the kept record on his own thread (seat occupied in 1,105 ms against the two-second bar) and the opening runs on the Connection Map, fifteen connections named with what each serves and costs, so no one slow thread can hang the house; Spark Update Gate PASS BY NAME. Aaron's cold open is the closing proof.",
     "standingLine": "The app side of that door is built and proven, and the door itself stands landed and proven live: the by-code road answered a true code with its record and a wrong code with the one refusal on Dec 20, 2026, and a keeper's Spark was seated by it in Living Day the same day.",
-    "status": "shipped December 22, 2026, on the release road",
-    "version": "1.28.26"
+    "status": "shipped December 23, 2026, on the release road",
+    "version": "1.28.29"
   },
   "miteshelf": {
-    "corpusItems": "7,080",
-    "corpusLine": "The living corpus stands at 7,080 items on 42 shelves.",
+    "corpusItems": "7,284",
+    "corpusLine": "The living corpus stands at 7,284 items on 42 shelves.",
     "itemsShipped": "6,720",
     "name": "Miteshelf",
     "nameVersion": "Miteshelf 1.6.5",
     "priceLine": "$19 founding / $29 standard",
     "shelves": "42",
     "shippedLine": "The device-proven build, version 1.6.3, carries 6,720 items; 1.6.5 stands on the release road with crossings.",
-    "source": "Miteshelf 1.6.3 was completed and opened in Aaron's hands Dec 21, 2026 (sha matched); 1.6.5 shipped with crossings (house release MANIFEST). The living corpus stands at 7,080 items on 42 shelves (the ground-growth audit and first 10x wave, Dec 22, 2026: shelf layer 7,080 items, index rebuilt and re-proven healthy). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
+    "source": "Miteshelf 1.6.3 was completed and opened in Aaron's hands Dec 21, 2026 (sha matched); 1.6.5 shipped with crossings (house release MANIFEST). The living corpus stands at 7,284 items on 42 shelves (the continuous fill's count, Dec 23, 2026: index healthy, 13,757 packs). The corpus's packs stand rebuilt in the newest Mites hybrid form (packs2, Dec 23, 2026, verified byte-exact against the corpus manifest); the shipped 1.6.5 still reads the v1 packs — the v2 loader is the packing rollout's first tranche. Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
     "status": "shipped; 1.6.5 on the release road",
     "version": "1.6.5"
   },
@@ -70,7 +70,7 @@ window.SOF_RELEASE_STATE = {
     "statusLine": "Version 5.3.7 stands on the release road with Aaron's verdict on it — the best version; closed testing on Google Play continues.",
     "version": "5.3.7"
   },
-  "verifiedOn": "2026-12-22"
+  "verifiedOn": "2026-12-23"
 };
 (function () {
   function fill() {

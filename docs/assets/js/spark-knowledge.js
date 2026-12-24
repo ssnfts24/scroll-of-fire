@@ -5,7 +5,7 @@
 "use strict";
 window.SparkKnowledge = {
  "version": 1,
- "generatedFrom": "page-registry.json + codex-updates.json + moons.json",
+ "generatedFrom": "site-map.json + codex-updates.json + moons.json",
  "places": [
   {
    "path": "13-moon-whitepaper.html",

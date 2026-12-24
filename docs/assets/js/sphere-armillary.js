@@ -1074,8 +1074,43 @@ if (typeof window !== "undefined") window.SphereReadout = SphereReadoutCore;
     return true;
   }
 
+  /* The farm file rides the packed road (the Living Site
+   * strike, Dec 23, 2026): farm-western-wa stands in the
+   * packed store, and the packed client — loaded on demand
+   * the house's way — falls back to the plain file on any
+   * refusal. Data only; no ring geometry, camera, motion,
+   * or label is touched. */
+  var packedDataReady = null;
+  function packedFetch(url) {
+    if (typeof window === "undefined" || !window.document) return fetch(url);
+    if (window.CodexPackedData) return window.CodexPackedData.fetch(url);
+    if (!packedDataReady) {
+      packedDataReady = new Promise(function (resolve) {
+        var done = false;
+        var finish = function () { if (!done) { done = true; resolve(); } };
+        try {
+          var base = "";
+          var tags = window.document.getElementsByTagName("script");
+          for (var i = 0; i < tags.length; i++) {
+            var m = /^(.*\/assets\/js\/)/.exec(tags[i].src || "");
+            if (m) { base = m[1]; break; }
+          }
+          var s = window.document.createElement("script");
+          s.src = base + "packed-data.js";
+          s.onload = finish;
+          s.onerror = finish;
+          window.document.head.appendChild(s);
+          setTimeout(finish, 1500);
+        } catch (e) { finish(); }
+      });
+    }
+    return packedDataReady.then(function () {
+      return window.CodexPackedData ? window.CodexPackedData.fetch(url) : fetch(url);
+    });
+  }
+
   function startRingData() {
-    fetch("assets/data/farm-western-wa.json")
+    packedFetch("assets/data/farm-western-wa.json")
       .then(function (res) { return res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)); })
       .then(function (data) {
         farmDataCache = data;

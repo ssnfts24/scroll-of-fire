@@ -113,8 +113,8 @@ test("the mobile menu panel is contracted to scroll fully", () => {
   assert.match(panel[1], /-webkit-overflow-scrolling:\s*touch/, "panel keeps momentum scrolling");
   assert.match(
     panel[1],
-    /height:\s*calc\(100dvh[\s\S]*?--living-nav-h/,
-    "panel height is the visible viewport: dynamic viewport height minus the bars above it"
+    /height:\s*min\(70dvh,\s*calc\(100dvh[\s\S]*?--living-nav-h/,
+    "panel height is bounded: at most seven-tenths of the screen, and never past the visible viewport (dynamic viewport height minus the bars above it) — re-pinned at the Living Site strike, Dec 23, 2026: Aaron's phone showed the drop-down burying the page whole, so the panel is contracted to leave the page visible below it, its own scroll still reaching every item"
   );
   const clearance = mobile.match(/html\.home-page\s+\.site-nav\s*\{([^}]*)\}/);
   assert.ok(clearance, "homepage rail-clearance rule exists");
