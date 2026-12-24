@@ -405,6 +405,13 @@
     </script>
     <p class="shop-registry-line">Explore handcrafted copper, stone, glass, and Living Technology pieces entered into the Artifact Registry.</p>
     <div data-story-slot data-story-chapter="the-registry-stall"></div>
+    <figure class="shop-real-captures" style="margin:1rem 0">
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <img src="assets/img/artifacts/real/bench-capture-2025-10-02-1.jpg" alt="A real copper piece in the maker's hand — the maker's own photograph" width="560" height="420" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+        <img src="assets/img/artifacts/real/bench-capture-2025-10-02-2.jpg" alt="A real copper and crystal piece held in daylight — the maker's own photograph" width="560" height="420" loading="lazy" decoding="async" style="max-width:100%;height:auto;border-radius:12px">
+      </div>
+      <figcaption style="margin-top:.5rem">The pieces are real, and so are these pictures: the maker's own photographs of the work in his hands. Where a designed poster stands for a piece, it says so by its frame; no render stands in for a piece the house has photographed.</figcaption>
+    </figure>
     <nav class="shop-chips" aria-label="The shelves — show one at a time, or all">
       <div class="shop-chips-row" role="group" aria-label="Show one shelf at a time">
         <button type="button" class="shop-chip" data-chip-show="all" aria-pressed="true">All</button>
@@ -2816,5 +2823,23 @@
   <script defer src="assets/js/display-sparks-core.js?v=20261205-1"></script>
   <script defer src="assets/js/display-sparks.js?v=20261205-1"></script>
   <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
+
+  <!-- ONWARD DOOR (the viral line, Dec 24, 2026): every public page ends at a door, never a wall. Stamped by scripts/apply-onward-door.mjs — edit the stamp, not the pages. -->
+  <nav class="onward-door" data-onward-door aria-label="Where next">
+    <style>
+      .onward-door{max-width:1100px;margin:2.5rem auto 0;padding:1.25rem 1rem 1.5rem;border-top:1px solid rgba(201,162,39,.35);font-family:inherit}
+      .onward-door-lede{margin:0 0 .9rem;font-size:1.05rem}
+      .onward-door ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+      .onward-door a{display:block;padding:.85rem 1rem;border:1px solid rgba(201,162,39,.45);border-radius:12px;text-decoration:none;color:inherit;background:rgba(201,162,39,.06)}
+      .onward-door a strong{display:block;font-size:1rem}
+      .onward-door a span{display:block;margin-top:.25rem;font-size:.9rem;opacity:.85;line-height:1.45}
+    </style>
+    <p class="onward-door-lede">This page ends at a door, not a wall. Where next?</p>
+    <ul>
+      <li><a href="./episodes.html"><strong>Watch the films</strong><span>The Episode Library — the work, filmed.</span></a></li>
+      <li><a href="./app.html"><strong>Meet the apps</strong><span>Every app shown, each with its road.</span></a></li>
+      <li><a href="./sparkept.html"><strong>Become a tester</strong><span>Sparkept and Living Day are in testers' hands — the door stands open.</span></a></li>
+    </ul>
+  </nav>
 </body>
 </html>
