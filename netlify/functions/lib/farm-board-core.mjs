@@ -52,10 +52,24 @@
 
 import { createHash, randomBytes } from "node:crypto";
 
-/* The founding address, on record (Aaron's site account
- * email). The household opens from this address first;
- * every other address is added from inside, by him. */
-export const FARM_FOUNDER_EMAIL = "l.aaronpaul24@gmail.com";
+/* The founding address (security audit, Dec 24, 2026):
+ * it used to stand written in this file — and this repo
+ * is PUBLIC, so the keeper's personal Gmail address,
+ * the very address his other doors hang on, stood where
+ * any stranger could read it, and the board's founding
+ * door was keyed to a published address forever. It now
+ * comes from the environment by name only
+ * (FARM_FOUNDER_EMAIL, set in the host's settings, like
+ * the mailer's names). Unset, the founding door fails
+ * closed: the board stands, nothing opens, and no
+ * address is written anywhere in the code. (The old
+ * address remains in this repo's history; the cure is
+ * that the standing code no longer carries it and the
+ * founding seat can move to a fresh address by a
+ * settings change alone.) */
+export const FARM_FOUNDER_EMAIL =
+  (typeof process !== "undefined" && process.env
+    && process.env.FARM_FOUNDER_EMAIL || "").trim().toLowerCase();
 
 export const FARM_EMAIL_MAX = 254;
 export const FARM_WHAT_MAX = 140;

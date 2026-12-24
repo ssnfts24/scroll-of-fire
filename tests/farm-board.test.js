@@ -10,8 +10,9 @@
  *  - an address not on the list hears the same neutral
  *    line as one that is, and nothing is sent: the door
  *    never says who stands inside;
- *  - the household is founded from the house's own address
- *    (Aaron's, on record); the other addresses are added
+ *  - the household is founded from the founding address
+ *    named in the environment (never written in code);
+ *    the other addresses are added
  *    from inside, by the founder alone, and no other
  *    address is written anywhere in the code;
  *  - the letter road is SMTP read from environment names
@@ -28,6 +29,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
+/* The founding address comes from the environment by
+ * name (security audit, Dec 24, 2026) — the suite sets a
+ * synthetic one before the core is read. */
+process.env.FARM_FOUNDER_EMAIL = "founder@example.com";
 const core = await import("../netlify/functions/lib/farm-board-core.mjs");
 const mailerMod = await import("../netlify/functions/lib/farm-board-mailer.mjs");
 const { createFarmDouble } = await import("../netlify/functions/lib/farm-board-store-double.mjs");
@@ -70,7 +75,7 @@ test("the founding claim opens the board and sends the founder his first link", 
   assert.equal(standing.json.opened, false);
   assert.equal(standing.json.mailer, true);
 
-  const r = await core.handleFarm(store, "request-link", { email: "  L.AaronPaul24@Gmail.com " }, ctx(mailer));
+  const r = await core.handleFarm(store, "request-link", { email: "  Founder@Example.com " }, ctx(mailer));
   assert.equal(r.status, 200);
   assert.equal(r.json.ok, true);
   assert.equal(r.json.words, core.NEUTRAL_WORDS);
