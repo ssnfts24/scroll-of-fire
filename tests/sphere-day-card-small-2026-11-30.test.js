@@ -122,8 +122,20 @@ test("the tap: the card opens its fuller text, and the door rides the day room's
 test("all function kept: the writers of the card's words are untouched", () => {
   assert.match(adapterJs, /dom\.chipTitle\.textContent = dayTitle\(state\.view, state\.selection\)/,
     "the day's name still comes from the cursor-fed state alone");
-  assert.match(adapterJs, /dom\.chipLine\.textContent = standingLineFor\(stage, state\.view \|\| state\.selection, state\.items\.length\)/,
-    "the standing line still comes from the stage");
+  // Reconciled in the open, Dec 23, 2026 (Aaron's word):
+  // the Sphere Cure's Fault 8 (commit 06503adfab, Dec 19,
+  // 2026, struck under his Dec 18 protected-release word)
+  // seated the keeper's Spark on the day's plinth and made
+  // the label totem's words the chip's line — the chip now
+  // writes totemLineFor, which IS standingLineFor under the
+  // totem's name ("the totem line is the standing line —
+  // one voice for the day, never two"). The writer beneath
+  // the road is the same writer this pin always held; both
+  // halves of the road are pinned now.
+  assert.match(adapterJs, /dom\.chipLine\.textContent = totemLineFor\(stage, state\.view \|\| state\.selection, state\.items\.length\)/,
+    "the standing line still comes from the stage, by the totem's road");
+  assert.match(adapterJs, /function totemLineFor\(stage, view, itemCount\) \{\s*return standingLineFor\(stage, view, itemCount\);/,
+    "the totem's line is the standing line — the same writer, one voice");
   assert.match(adapterJs, /backToYear\(\) \{/,
     "back to the year still stands");
   assert.match(adapterCss, /\.sphere-instrument-shell:has\(\.dw-chip\[data-dw-stage="immersive"\]\)/,
