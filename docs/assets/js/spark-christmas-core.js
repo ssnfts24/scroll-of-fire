@@ -65,11 +65,35 @@
     return fig;
   }
 
+  /* The season's window, struck Dec 23, 2026 on Aaron's word
+   * (the Christmas Spark "needs to show just a little bit
+   * longer"). As landed on Dec 22, the moment carried no closing
+   * date at all: it would have shown on every load, indefinitely,
+   * until swept out by hand. The window now stands in the open:
+   * the moment shows from December 1, 2026 through January 1,
+   * 2027, the New Year turn, in the visitor's own civil dates,
+   * both days included. The window is this season's, struck
+   * once; when it closes, the seat rests until its next dress
+   * is struck, the way the birthday dress rested before it. */
+  const SEASON_START = { year: 2026, month: 12, day: 1 };
+  const SEASON_END = { year: 2027, month: 1, day: 1 };
+
+  function inSeason(date) {
+    if (!(date instanceof Date) || isNaN(date.getTime())) return false;
+    const t = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+    const a = SEASON_START.year * 10000 + SEASON_START.month * 100 + SEASON_START.day;
+    const b = SEASON_END.year * 10000 + SEASON_END.month * 100 + SEASON_END.day;
+    return t >= a && t <= b;
+  }
+
   return {
     SEAT_SEED,
     RED,
     FUR,
     santaHatSVG,
-    hostFigure
+    hostFigure,
+    SEASON_START,
+    SEASON_END,
+    inSeason
   };
 });
