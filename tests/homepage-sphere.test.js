@@ -2333,6 +2333,30 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesDigitalPass = changed.has(
     "tests/digital-pass-site-aura.test.js"
   );
+  /*
+   * Winter Ranger rim-seat declaration (Dec 23, 2026 — Aaron's
+   * word on the voice call: "Yeah, do the Ranger rim seat").
+   * This change set declares itself by carrying its signature
+   * file (the Dino seats glue, docs/assets/js/dino-seats.js,
+   * which lives outside the protected directories), and its
+   * declared set names exactly one protected path: the Sphere
+   * page, changed by frame additions only — one stylesheet
+   * link and two defer script tags for the Dino seed road,
+   * and one ambient seat span at the sphere wrapper. The
+   * Ranger is drawn on the page's frame, keeping watch along
+   * the canvas wrap's rim; nothing inside the canvas wrap is
+   * touched, and no geometry, rendering, camera, motion,
+   * selection, label, calendar, service-worker, or version
+   * file moves. The page's own byte pin is re-struck in the
+   * open in the first-law battery, declared beside the pin.
+   * Every other protected path still fails this test loudly.
+   */
+  const rangerRimDeclaredProtected = new Set([
+    "docs/living-time-sphere.html"
+  ]);
+  const carriesRangerRim = changed.has(
+    "docs/assets/js/dino-seats.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2394,7 +2418,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesGrand13 && grand13DeclaredProtected.has(file)) ||
         (carriesOpenCommons && openCommonsDeclaredProtected.has(file)) ||
         (carriesBiggerStep && biggerStepDeclaredProtected.has(file)) ||
-        (carriesDigitalPass && digitalPassDeclaredProtected.has(file)),
+        (carriesDigitalPass && digitalPassDeclaredProtected.has(file)) ||
+        (carriesRangerRim && rangerRimDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

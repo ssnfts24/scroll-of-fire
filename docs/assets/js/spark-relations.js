@@ -195,6 +195,12 @@
           "label": "the practice page"
         }
       ],
+      "farm.html": [
+        {
+          "href": "wake-the-world.html",
+          "label": "Wake the World"
+        }
+      ],
       "genesis-oracle.html": [
         {
           "href": "scroll/index.html",

@@ -84,6 +84,13 @@
   <link rel="stylesheet" href="assets/css/living-time-sphere.css?v=20260819-b752&r=20260820-b758&p=20260820-b7581-labelglass&u=20260820-b7582-railalign&b=20260820-b7592a-farskeleton&d=20260821-b7592d7-unified&h=20261129-uncovered&s=20261127-stagefit&eq=20261203-1&dp=20261203-1">
   <link rel="stylesheet" href="assets/css/sphere-grand13.css?v=20261208-1">
   <link rel="stylesheet" href="assets/css/sphere-commons.css?v=20261208-1">
+  <!-- The Winter Ranger's watch (Dec 23, 2026, on Aaron's
+       word: "Yeah, do the Ranger rim seat"): the Dino seats'
+       sheet, live at boot like the commons' own. The Ranger
+       himself is a seat on this page's frame only (his span
+       stands at the sphere wrapper below); none of the page's
+       protected works is touched for him. -->
+  <link rel="stylesheet" href="assets/css/dino-seats.css?v=20261223-1">
   <link rel="stylesheet" href="assets/css/living-time-sphere-app.css?v=20261118-b761-fixes&pl=20261130-polish">
   <link rel="stylesheet" href="assets/css/sphere-app-mode.css?v=20261123-gated">
   <!-- Sphere page reorganization (Nov 29, 2026): room stylesheets
@@ -670,6 +677,18 @@
        motion, selection, or label code. -->
   <script defer src="assets/js/sphere-commons-core.js?v=20261208-1"></script>
   <script defer src="assets/js/sphere-commons.js?v=20261208-1" data-room-url=""></script>
+  <!-- The Winter Ranger's watch (Dec 23, 2026, on Aaron's
+       word): the Dino seed road and its seats glue, two defer
+       scripts beside the commons' own. They grow one Dino
+       from his seed and stand him on this page's frame, along
+       the rim of the canvas wrap; they read no Spark record
+       and touch no geometry, rendering, camera, motion,
+       selection, or label code of the Sphere's. This page's
+       pin in the first-law battery is re-struck in the open
+       over this change, in the battery's own record beside
+       the pin. -->
+  <script defer src="assets/js/dino-companion.js?v=20261223-1"></script>
+  <script defer src="assets/js/dino-seats.js?v=20261223-1"></script>
    <!-- Sphere deepening (overlay only): the Spark companion's
         presence and its Sphere layer. The Sphere engine is
         untouched; the Spark travels as its own layer over the page
@@ -1218,6 +1237,16 @@
 
       <!-- 3. Interactive sphere + sidebar -->
       <div class="sphere-wrapper">
+        <!-- The Winter Ranger keeps watch on the rim (Dec 23,
+             2026, on Aaron's word). An ambient seat on the
+             page's frame: the glue stands him along the canvas
+             wrap's top edge, the rim itself, at posts dealt by
+             his own seed's stream, never the same post twice
+             running. He takes no clicks and stands over no
+             control. He is drawn on the frame only: nothing
+             inside the canvas wrap is his, or is touched
+             for him. -->
+        <span class="dino-ambient" data-dino-seed="dino1-1196-winterranger" data-dino-anchor=".sphere-canvas-wrap" data-dino-behaviour="watch" role="img" aria-label="The Winter Ranger, keeping watch on the rim of the Sphere"></span>
         <div class="sphere-canvas-wrap">
           <nav class="sphere-year-navigator" aria-label="Year navigation">
             <button id="sphere-year-prev" class="sphere-year-nav-btn" type="button" aria-label="Previous year">‹</button>
