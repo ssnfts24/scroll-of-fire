@@ -314,25 +314,99 @@
 
   /* The arrival word (Aaron, Nov 30, 2026): when the Ask
    * leads a journey, spark-intro.js leaves one note in the
-   * session under this key — the place's name and its
-   * one-line telling — and the seat here speaks it once on
-   * arrival. The journey was the keeper's own act, so the
-   * word is lawful wherever the seat stands; it is not a
-   * greeting, and it never repeats: spent on reading,
-   * stale in two minutes, silent, as ever. */
+   * session under this key, and the seat here speaks the
+   * landing once on arrival. The journey was the keeper's
+   * own act, so the word is lawful wherever the seat
+   * stands; it is not a greeting, and it never repeats:
+   * spent on reading, stale in two minutes, silent, as ever.
+   *
+   * THE GUIDING (House App Standard §9; the One Massive
+   * Update's website strike, Dec 24, 2026): the note carries
+   * THE PLACE ONLY — page and path, no line. The landing is
+   * checked before it is spoken, and spoken by this side,
+   * the side that receives it: before the presence renders,
+   * the note is read, the guiding core is loaded beside the
+   * knowledge, and SparkGuiding.landingLineFor checks the
+   * landing (this page is the place named; the note is
+   * fresh; the place stands in the knowledge THIS side
+   * holds) and composes the line from the place's own name
+   * and telling. An unchecked landing is never spoken: the
+   * note is spent either way, and silence stands where the
+   * sender's words used to. Before this strike the note
+   * carried the sender's composed line and this seat spoke
+   * it after checking only the page and the freshness. */
   const ARRIVAL_KEY = "sof.spark.arrival.v1";
-  function readArrivalLine() {
+  let landingLine = null;
+  function peekArrivalNote() {
     try {
       const raw = window.sessionStorage.getItem(ARRIVAL_KEY);
-      if (!raw) return null;
-      window.sessionStorage.removeItem(ARRIVAL_KEY);
-      const note = JSON.parse(raw);
-      if (!note || note.page !== pageKey() || typeof note.line !== "string" || !note.line) return null;
-      if (typeof note.at !== "number" || Date.now() - note.at > 120000) return null;
-      return note.line;
+      return raw ? JSON.parse(raw) : null;
     } catch {
       return null;
     }
+  }
+  function spendArrivalNote() {
+    try { window.sessionStorage.removeItem(ARRIVAL_KEY); } catch { /* rests */ }
+  }
+  let guidingLoad = null;
+  function ensureGuiding() {
+    if (window.SparkGuiding && window.SparkKnowledge) return Promise.resolve(true);
+    if (!guidingLoad) {
+      guidingLoad = (async () => {
+        try {
+          if (!window.SparkKnowledge) await loadScript(scriptBase() + "spark-knowledge.js?v=20261130-1");
+          if (!window.SparkGuiding) await loadScript(scriptBase() + "spark-guiding.js?v=20261224-1");
+          return !!(window.SparkGuiding && window.SparkKnowledge);
+        } catch {
+          return false;
+        }
+      })();
+    }
+    return guidingLoad;
+  }
+  /* The receiving, whole: read the note, check the landing
+   * on this side, compose the line — or stand silent. The
+   * note is spent whatever the check finds, so an unchecked
+   * word can never linger into a later page and be spoken
+   * there. Called by the visit's opening, before the
+   * presence renders; readArrivalLine below only ever hands
+   * back what this check composed. */
+  async function receiveArrival() {
+    const note = peekArrivalNote();
+    if (!note) return;
+    landingLine = null;
+    try {
+      if (await ensureGuiding()) {
+        landingLine = window.SparkGuiding.landingLineFor({
+          note,
+          herePage: pageKey(),
+          places: window.SparkKnowledge.places,
+          now: Date.now()
+        });
+      }
+    } catch { landingLine = null; }
+    spendArrivalNote();
+  }
+  function readArrivalLine() {
+    return landingLine;
+  }
+  /* The sending, for the Doors below: a tap on a door is a
+   * led journey like any other, so it leaves the note in
+   * the guiding core's shape (place only), struck by
+   * SparkGuiding.noteFor when the core stands and in its
+   * exact mirrored shape when it does not — the two pinned
+   * together by test, the house convention. */
+  function leaveArrivalNote(path) {
+    try {
+      const G = window.SparkGuiding;
+      const note = G && typeof G.noteFor === "function"
+        ? G.noteFor({ href: path, at: Date.now() })
+        : (typeof path === "string" && path.endsWith(".html")
+            ? { page: path.split("/").pop(), path, at: Date.now() }
+            : null);
+      if (!note) return;
+      window.sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify(note));
+    } catch { /* the door still opens; the word rests */ }
   }
 
   function civilToday() {
@@ -1581,6 +1655,21 @@
           const a = document.createElement("a");
           a.className = "spark-panel-door";
           a.href = doorHref(d[1]);
+          /* A door taken is a journey led (§9): the tap
+           * leaves the arrival note — the place only — so
+           * the Spark on the far side checks the landing and
+           * speaks it from its own seat. Doors off the site
+           * (the Support door) leave nothing: no Spark of
+           * this house receives there. The navigation itself
+           * is never intercepted; the note rides beside it. */
+          a.addEventListener("click", () => {
+            try {
+              const url = new URL(a.href, window.location.href);
+              if (url.origin === window.location.origin) {
+                leaveArrivalNote(url.pathname.replace(/^\//, ""));
+              }
+            } catch { /* the door still opens */ }
+          });
           const name = document.createElement("strong");
           name.textContent = d[0];
           a.appendChild(name);
@@ -3201,6 +3290,11 @@
       }
     } catch { /* the purse rests; the visit stands */ }
     if (growth.grew) growthChimeWaiting = true;
+    /* A led journey's landing is received before the
+     * presence renders: the note checked on this side, the
+     * line composed here, or silence (§9 — see the arrival
+     * word's note above). */
+    await receiveArrival();
     /* On its own home page the Spark is already centre stage. */
     if (pageKey() !== "companions.html") {
       const store = {

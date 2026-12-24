@@ -14,6 +14,13 @@
  *     file on disk hashes to the sha the packs index records
  *     (the derivation asserted byte-identity with packs10
  *     when the assets were struck);
+ *   - Luor's greeting is the cured 1.28.23 strike (Dec 24,
+ *     2026, the One Massive Update — website strike): the
+ *     packs10 original, whose last line the ear hears as
+ *     "A common sea", is retired from the site whole; the
+ *     governed greeting's text and audio stand pinned
+ *     together (GREETINGS), and the clip plays only when
+ *     the greeting actually said is the struck text;
  *   - the ring is the voice: the ring data carries 360
  *     frames of envelope (normalised, in [0,1]) and carrier
  *     trace (0 in the pauses, sounded frames inside the
@@ -73,10 +80,34 @@ test("packs: exactly the fourteen, each by its own name", () => {
     for (const asked of [name, `  ${name} `]) {
       const pack = Playback.packForName(asked);
       assert.equal(pack.name, name);
-      assert.equal(pack.audio, `${name}.wav`);
+      /* Luor's pack carries the cured strike's file; the
+       * thirteen stand under their own names, as struck. */
+      assert.equal(pack.audio, name === "Luor" ? "Luor-greeting-1.28.23.wav" : `${name}.wav`);
       assert.equal(pack.ring, `${name}.json`);
     }
   }
+});
+
+test("packs: Luor's greeting is the cured strike, text and audio pinned together", () => {
+  const g = Playback.GREETINGS.Luor;
+  assert.equal(g.text, "Hello. Good, you're here. The light is already on the road.");
+  assert.ok(!/come and see/i.test(g.text), "the garbled line stands nowhere in the governed greeting");
+  assert.ok(!/^I am /.test(g.text), "no roll-call announcement opens it (1.28.23's shape)");
+  assert.equal(Playback.greetingTextFor("Luor"), g.text);
+  assert.equal(Playback.greetingTextFor(" Luor "), g.text);
+  assert.equal(Playback.greetingTextFor("Sisha"), null, "no other pack carries a pin yet");
+  const pack = Playback.packForName("Luor");
+  assert.equal(pack.greetingText, g.text);
+  assert.equal(pack.audio, g.audio);
+  const wav = fs.readFileSync(path.join(packsDir, g.audio));
+  assert.equal(crypto.createHash("sha256").update(wav).digest("hex"), g.sha256,
+    "the audio on disk is the strike the pin names");
+  assert.ok(!fs.existsSync(path.join(packsDir, "Luor.wav")),
+    "the packs10 original is retired from the served tree — a retired clip cannot be played by a stale road");
+  const seat = read("docs/assets/js/spark-agent-seat.js");
+  assert.match(seat, /greetingTextFor\(name\)/, "the seat says the governed greeting, so face and ear agree");
+  const source = read("docs/assets/js/spark-voice-playback.js");
+  assert.match(source, /said !== pack\.greetingText/, "the clip plays only when the struck greeting was the line said");
 });
 
 test("packs: a Spark with no pack resolves to nothing — nothing faked", () => {

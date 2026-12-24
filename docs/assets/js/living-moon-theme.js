@@ -124,4 +124,22 @@
   } else {
     apply();
   }
+
+  /* The House Dress Turn (house-dress-turn.js) lazy-loads the
+   * same way the seat's layers do: requested once, from this
+   * module's own address, so the Amendment 1 derivation —
+   * the Moon's thirteen lights, the day's depth, the hour's
+   * warmth and place, the Turning swell — stamps the --hdt-*
+   * variables this theme's wash reads. If it cannot load,
+   * the theme stands exactly as it was: the wash's fallbacks
+   * are the standing values. */
+  (() => {
+    if (typeof window === "undefined" || typeof window.HouseDressTurn !== "undefined") return;
+    const tag = document.querySelector('script[src*="living-moon-theme.js"]');
+    if (!tag) return;
+    const script = document.createElement("script");
+    script.src = tag.getAttribute("src").replace(/living-moon-theme\.js/, "house-dress-turn.js");
+    script.defer = true;
+    document.head.appendChild(script);
+  })();
 })();

@@ -323,11 +323,32 @@
     }
   }
 
+  /* The keeper's dress, from the Whole Record this device
+   * holds for this Spark — the core's one gate, mirrored from
+   * spark-presence.js's storedDress (the house convention).
+   * The intro at the door drew the keeper's figure bare while
+   * every seat around it dressed him (named in the dress kit's
+   * site entry, Dec 23, 2026); the One Massive Update's
+   * website strike (Dec 24, 2026) closes it here. */
+  function storedDress(record) {
+    try {
+      const W = window.SparkWholeRecord;
+      if (!W || typeof W.readStored !== "function" || typeof W.parse !== "function"
+          || typeof Core.dressFor !== "function") return null;
+      const text = W.readStored(window.localStorage);
+      const whole = text ? W.parse(text, Core) : null;
+      return Core.dressFor({ whole, seed: record ? record.seed : null });
+    } catch {
+      return null;
+    }
+  }
+
   function keeperFigure(record, companion, opts) {
     return Core.renderSVG(companion, {
       stage: storedVisualGrowth(record).stage,
       revealed: Core.revealsFor({ record, companion }).revealed,
       wrap: Core.wrapFor(record),
+      dress: storedDress(record),
       ...(opts || {})
     });
   }
@@ -2092,6 +2113,14 @@
             });
           }
           if (!window.SparkWayfinding) await loadScript(scriptBase() + "spark-wayfinding.js?v=20261130-2");
+          /* The guiding core rides beside the wayfinding:
+           * the arrival notes this module leaves are struck
+           * in its shape (place only — §9). It rests quietly
+           * if absent; leaveArrival carries the mirrored
+           * shape, pinned to the core by test. */
+          if (!window.SparkGuiding) {
+            try { await loadScript(scriptBase() + "spark-guiding.js?v=20261224-1"); } catch { /* the guiding rests; the mirror stands */ }
+          }
           return !!(window.SparkWayfinding && window.SparkKnowledge);
         } catch {
           return false;
@@ -2305,12 +2334,25 @@
 
   /* The arrival note: when the Spark leads a journey across
    * pages, it leaves one word in the session for its seat on
-   * the far side — the place's name and its one-line telling
-   * — and the presence there speaks it once, from the seat,
-   * when the keeper arrives (spark-presence.js reads the
-   * same key). A summoned journey is the keeper's own act,
-   * so the word is lawful on any page; it is spent on
-   * reading, and it stales in two minutes. */
+   * the far side — and the presence there speaks the landing
+   * once, from the seat, when the keeper arrives
+   * (spark-presence.js reads the same key). A summoned
+   * journey is the keeper's own act, so the word is lawful
+   * on any page; it is spent on reading, and it stales in
+   * two minutes.
+   *
+   * THE GUIDING (House App Standard §9; the One Massive
+   * Update's website strike, Dec 24, 2026): the note carries
+   * THE PLACE ONLY — its page and its path — and never a
+   * line of text. Each landing is checked before it is
+   * spoken, and the landing is spoken by the side that
+   * RECEIVES it, never by the side that sends: the far
+   * side checks the place against the knowledge it holds
+   * itself (spark-guiding.js) and composes the arrival line
+   * there, from the place's own name and telling. Before
+   * this strike the note carried the sender's composed line
+   * whole, and the far side spoke the sender's words; the
+   * words are the receiver's now. */
   const ARRIVAL_KEY = "sof.spark.arrival.v1";
   /* The knowledge's paths are root-relative ("shop.html",
    * "systems/frequencies.html"); a page standing in a folder
@@ -2333,13 +2375,25 @@
     const p = window.location.pathname.replace(/^\//, "");
     return p === "" ? "index.html" : p;
   }
-  function leaveArrival(href, line) {
-    if (!href || !line) return;
+  function leaveArrival(href) {
+    if (!href) return;
     try {
-      /* The far side's presence matches the note by the
-       * file's name (its pageKey), so the note carries the
-       * name, not the root-relative path. */
-      window.sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify({ page: href.split("/").pop(), line, at: Date.now() }));
+      /* The note is the guiding core's shape (place only:
+       * page, path, at), struck by SparkGuiding.noteFor
+       * when the core stands, and in its exact shape when
+       * it does not — the two are pinned together by test,
+       * the house convention for mirrored shapes. */
+      const G = window.SparkGuiding;
+      const note = G && typeof G.noteFor === "function"
+        ? G.noteFor({ href, at: Date.now() })
+        : (() => {
+            const clean = String(href).split("#")[0].split("?")[0];
+            return clean.endsWith(".html")
+              ? { page: clean.split("/").pop(), path: clean, at: Date.now() }
+              : null;
+          })();
+      if (!note) return;
+      window.sessionStorage.setItem(ARRIVAL_KEY, JSON.stringify(note));
     } catch { /* the journey still lands; the word rests */ }
     /* Every led journey also notes the road back (v2):
      * the page being left, so the far side's Ask can offer
@@ -2404,11 +2458,12 @@
     if (!p) return null;
     return (p.aliases && p.aliases[0]) || p.name;
   }
-  function arriveLineFor(path) {
-    const K = window.SparkKnowledge;
-    const p = K && (K.places || []).find((x) => x.path === path);
-    return p ? `This is ${p.name}. ${p.about}` : "This is where you were standing.";
-  }
+  /* The sender's arrival-line composer stood here until the
+   * Guiding strike (Dec 24, 2026): it is removed, not
+   * bypassed — the line is composed on the receiving side
+   * now (spark-guiding.js, landingLineFor), and a composer
+   * left standing on the sending side is how the old shape
+   * would drift back. */
 
   async function ensureLean() {
     if (window.SparkLean) return true;
@@ -2761,11 +2816,15 @@
       const stop = tourStopsNow().find((s) => s.path === tour.stops[nextIdx]);
       if (!stop) return;
       writeTour({ ...tour, idx: nextIdx, at: Date.now() });
-      const last = nextIdx === tour.stops.length - 1;
-      const line = plainSpeech(stop.line) + (last
-        ? " That's the whole place — when you're ready, open Ask and I'll take you back to where we started."
-        : " When you're ready, open Ask and tap “Go on” — or end the journey there.");
-      leaveArrival(stop.path, line);
+      /* The hop leaves the place only (§9): the far side
+       * speaks the landing from the place's own record, and
+       * the tour's thread — Go on, the road back — stands in
+       * the tour note above, which the far side's Ask reads
+       * and offers. The sender's tour line that used to ride
+       * the arrival note is retired with the note's old
+       * shape: one carrier for the thread, and it is the
+       * tour's own. */
+      leaveArrival(stop.path);
       window.location.href = rootHref(stop.path);
     }
     function startTour() {
@@ -2794,7 +2853,7 @@
         const originName = placeNameFor(tour.origin) || "where we started";
         add(`Take me back to ${originName}`, () => {
           clearTour();
-          leaveArrival(tour.origin, arriveLineFor(tour.origin));
+          leaveArrival(tour.origin);
           window.location.href = rootHref(tour.origin);
         }, true);
       }
@@ -2869,7 +2928,7 @@
       if (back && back.from !== herePath()) {
         const nm = placeNameFor(back.from) || "where you were";
         add(`Take me back to ${nm}`, () => {
-          leaveArrival(back.from, arriveLineFor(back.from));
+          leaveArrival(back.from);
           window.location.href = rootHref(back.from);
         }, true);
       }
@@ -2909,7 +2968,7 @@
       for (const road of roads) {
         if (!road || !road.href) continue;
         add(road.label || "Go", () => {
-          leaveArrival(road.href, road.arriveLine);
+          leaveArrival(road.href);
           window.location.href = rootHref(road.href);
         }, true);
       }
@@ -3069,7 +3128,7 @@
       if (a.lead && a.href) {
         window.setTimeout(() => {
           if (over) return;
-          leaveArrival(a.href, a.arriveLine);
+          leaveArrival(a.href);
           window.location.href = rootHref(a.href);
         }, 2800);
       }

@@ -91,6 +91,30 @@ test("the card album and the match table dress their likenesses", () => {
   assert.match(match, /window\.SparkCompanion\.dressFor\(\{ whole: typeof whole !== "undefined" \? whole : null, seed: companionRecord\.seed \}\)/);
 });
 
+/* The One Massive Update's website strike (Dec 24, 2026)
+ * closed the audit's last two bare drawings of the keeper's
+ * own Spark: the goods shelf's stage figure, whose own
+ * comment claimed the dressed look while handing the figure
+ * no dress, and the intro at the door — one of the flat,
+ * bare surfaces the dress kit's site entry named. Both now
+ * derive by the same one gate, from the whole each already
+ * reads. Every other renderSVG drawing of record was
+ * re-audited for this strike: the remaining dress-less
+ * drawings are other Sparks (the school ten, the teachers,
+ * the sample cast, companions' own Sparks, the Birthday
+ * host) or a Spark with no record yet (the meeting's ember
+ * and encounter) — the gate has nothing of the keeper's to
+ * derive there, and they stand as they were. */
+test("the goods stage and the intro at the door dress the keeper's figure", () => {
+  const goods = read("docs/assets/js/spark-goods.js");
+  assert.match(goods, /if \(Core\.dressFor\) dress = Core\.dressFor\(\{ whole: whole, seed: keeper\.record\.seed \}\)/);
+  assert.match(goods, /birth: birthOf\(keeper\.companion\), dress: dress/);
+  const intro = read("docs/assets/js/spark-intro.js");
+  assert.match(intro, /function storedDress\(record\)/);
+  assert.match(intro, /return Core\.dressFor\(\{ whole, seed: record \? record\.seed : null \}\)/);
+  assert.match(intro, /dress: storedDress\(record\),/);
+});
+
 test("the story's widest reader rides the packed road", () => {
   const src = read("docs/assets/js/story-layer.js");
   assert.match(src, /function packedFetch\(url\)/);

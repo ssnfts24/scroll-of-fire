@@ -24,22 +24,35 @@ test("the Ask loads the wayfinding lazily and consults it for typed questions", 
 
 test("the Ask leads a journey the keeper's words asked for, and leaves the arrival word", () => {
   assert.match(intro, /if \(a\.lead && a\.href\)/);
-  assert.match(intro, /leaveArrival\(a\.href, a\.arriveLine\)/);
+  /* Re-pinned in the open (Dec 24, 2026, the Guiding
+   * strike): the note carries the place only — the call
+   * takes the href alone, and the landing line is composed
+   * on the far side. The pin's reason stands in
+   * spark-guiding.js's header and in
+   * tests/spark-guiding.test.js, which pins the new shape. */
+  assert.match(intro, /leaveArrival\(a\.href\);/);
   assert.match(intro, /const ARRIVAL_KEY = "sof\.spark\.arrival\.v1"/);
-  const leaveIdx = intro.indexOf("leaveArrival(a.href, a.arriveLine)");
+  const leaveIdx = intro.indexOf("leaveArrival(a.href);");
   const navIdx = intro.indexOf("window.location.href = rootHref(a.href)", leaveIdx);
   assert.ok(leaveIdx > -1 && navIdx > leaveIdx, "the word is left before the road is taken");
 });
 
 test("offered roads leave their arrival word too", () => {
-  assert.match(intro, /leaveArrival\(road\.href, road\.arriveLine\)/);
+  assert.match(intro, /leaveArrival\(road\.href\);/);
 });
 
 test("the seat reads the arrival word once, for its own page, while it is fresh", () => {
   assert.match(presence, /const ARRIVAL_KEY = "sof\.spark\.arrival\.v1"/);
   assert.match(presence, /window\.sessionStorage\.removeItem\(ARRIVAL_KEY\)/, "spent on reading");
-  assert.match(presence, /note\.page !== pageKey\(\)/, "only the page it was left for");
-  assert.match(presence, /Date\.now\(\) - note\.at > 120000/, "stale words rest");
+  /* The page and freshness checks themselves moved into
+   * the guiding core at the same strike (Dec 24, 2026):
+   * the seat delegates the check whole — pinned here by
+   * the delegation, and in the core by spark-guiding's
+   * own battery. */
+  assert.match(presence, /SparkGuiding\.landingLineFor\(/, "the check and the composing are the receiving core's");
+  const guiding = read("docs/assets/js/spark-guiding.js");
+  assert.match(guiding, /note\.page !== herePage/, "only the page it was left for");
+  assert.match(guiding, /now - note\.at > FRESH_MS/, "stale words rest");
 });
 
 test("the arrival word stands first in the seat's conversation, once", () => {
