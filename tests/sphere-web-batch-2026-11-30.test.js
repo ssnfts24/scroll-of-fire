@@ -86,7 +86,20 @@ test("batch item 1: the calendar-face stylesheet rule itself is unchanged", () =
 
 test("batch item 2: the cadence gates both correction passes together", () => {
   assert.match(labels, /let _motionGuardTick = 0;/);
-  assert.match(labels, /const guardRuns = fullGuard \|\| \(_motionGuardTick\+\+ % 3 === 0\);/);
+  // Reconciled in the open, Dec 23, 2026 (Aaron's word):
+  // the Sphere Cure's Fault 3 (commit 06503adfab, Dec 19,
+  // 2026, struck under his Dec 18 protected-release word)
+  // made the motion cadence governor-scaled — every sixth
+  // frame unscaled, stretched by the quality governor's
+  // label-loop scale while a device struggles (0.5 →
+  // every twelfth frame, 0.25 → every twenty-fourth, cap
+  // 24) — so the fixed every-third pin is now the cure's
+  // shape: the interval is derived, not a bare 3. Settle
+  // frames still run the full unbudgeted guard, exactly
+  // as the settle-truth pin below holds.
+  assert.match(labels, /LivingTimeSphereQualityGovernor\s*\?\.\s*labelLoopScale\s*\?\.\s*\(\)/);
+  assert.match(labels, /const _guardInterval = \(\s*Number\.isFinite\(_labelLoopScale\)\s*&& _labelLoopScale > 0\s*&& _labelLoopScale < 1\s*\)\s*\? Math\.min\(24, Math\.round\(6 \/ _labelLoopScale\)\)\s*: 6;/);
+  assert.match(labels, /const guardRuns = fullGuard \|\| \(_motionGuardTick\+\+ % _guardInterval === 0\);/);
   assert.match(labels, /if \(guardRuns\) \{\n        for \(const entry of plateEntries\)/);
   assert.match(labels, /if \(guardRuns && pillEntries\.length && plateEntries\.length\) \{/);
 });

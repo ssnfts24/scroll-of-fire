@@ -1,0 +1,149 @@
+/*
+ * The Noods' seats: the dress (Dec 23, 2026).
+ *
+ * A seat stands a Nood's figure with its name, kind, and own
+ * line. The figure itself is grown by the seed road; what lives
+ * here is the seat's shape and the ACT of each element — the
+ * kind's gait carried as motion, so the element is not only
+ * drawn but behaving: fire darts, water flows, shadow slips,
+ * wind drifts, earth settles, light breathes, metal marches.
+ * Under reduced motion every seat stands still, whole.
+ */
+
+.nood-seat {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.75rem;
+  text-align: center;
+  vertical-align: top;
+}
+
+.nood-figure {
+  display: block;
+  line-height: 0;
+}
+
+.nood-figure svg {
+  width: auto;
+  height: 10.5rem;
+  max-width: 100%;
+}
+
+.nood-seat figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  max-width: 15rem;
+}
+
+.nood-name {
+  color: #c9a24b;
+  font-size: 1.05rem;
+}
+
+.nood-kind {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.nood-line {
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  opacity: 0.9;
+}
+
+/* the cast, standing together on the game's page */
+.nood-cast {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+}
+
+.nood-cast .nood-figure svg {
+  height: 9rem;
+}
+
+.nood-folk .nood-figure svg {
+  height: 6.5rem;
+}
+
+.nood-folk .nood-name {
+  font-size: 0.95rem;
+}
+
+/* a single elder standing in a page's own ground */
+.nood-seat.nood-standing {
+  display: flex;
+  margin: 1rem auto;
+}
+
+/* ---- the act of the element, one gait per kind ---- */
+
+@keyframes nood-dart {
+  0%, 100% { transform: translateY(0); }
+  7% { transform: translateY(-4px); }
+  14% { transform: translateY(0); }
+  52% { transform: translateY(0); }
+  59% { transform: translateY(-3px); }
+  66% { transform: translateY(0); }
+}
+
+@keyframes nood-flow {
+  from { transform: rotate(-1.1deg) translateY(0); }
+  to { transform: rotate(1.1deg) translateY(-2px); }
+}
+
+@keyframes nood-slip {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  45% { transform: translateX(-3px); opacity: 0.88; }
+  55% { transform: translateX(-3px); opacity: 0.88; }
+}
+
+@keyframes nood-drift {
+  from { transform: translate(2px, -1px) rotate(0.6deg); }
+  to { transform: translate(-3px, -4px) rotate(-0.6deg); }
+}
+
+@keyframes nood-settle {
+  0%, 72%, 100% { transform: translateY(0); }
+  86% { transform: translateY(1.5px); }
+}
+
+@keyframes nood-breathe {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2.5px); }
+}
+
+@keyframes nood-march {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(-1.6px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(-1.6px); }
+}
+
+@keyframes nood-stand {
+  from { transform: scale(1); }
+  to { transform: scale(1.012); }
+}
+
+.nood-kind-fire .nood-figure svg, .nood-figure.nood-kind-fire svg { animation: nood-dart 2.8s ease-in-out infinite; }
+.nood-kind-water .nood-figure svg, .nood-figure.nood-kind-water svg { animation: nood-flow 6s ease-in-out infinite alternate; transform-origin: 50% 92%; }
+.nood-kind-shadow .nood-figure svg, .nood-figure.nood-kind-shadow svg { animation: nood-slip 7s ease-in-out infinite; }
+.nood-kind-wind .nood-figure svg, .nood-figure.nood-kind-wind svg { animation: nood-drift 4.6s ease-in-out infinite alternate; }
+.nood-kind-earth .nood-figure svg, .nood-figure.nood-kind-earth svg { animation: nood-settle 9s ease-in-out infinite; }
+.nood-kind-light .nood-figure svg, .nood-figure.nood-kind-light svg { animation: nood-breathe 8s ease-in-out infinite alternate; }
+.nood-kind-metal .nood-figure svg, .nood-figure.nood-kind-metal svg { animation: nood-march 2s linear infinite; }
+.nood-guardian .nood-figure svg, .nood-figure.nood-guardian svg { animation: nood-stand 10s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nood-figure svg {
+    animation: none !important;
+  }
+}

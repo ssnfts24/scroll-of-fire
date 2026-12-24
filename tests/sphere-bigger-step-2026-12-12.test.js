@@ -58,7 +58,17 @@ const renderer = read("docs/assets/js/sphere/living-time-sphere-renderer-3d.js")
 test("bigger step: the globe rides the taller pin, a full flame of open air beneath it", () => {
   const radius = Number(/globeRadius:\s*([0-9.]+)/.exec(materials)[1]);
   const height = Number(/globeHeight:\s*([0-9.]+)/.exec(materials)[1]);
-  assert.equal(height, 0.17, "the taller pin stands in the materials");
+  // Reconciled in the open, Dec 23, 2026 (Aaron's word):
+  // the Sphere Cure's Fault 1 (commit 06503adfab, Dec 19,
+  // 2026, struck under his Dec 18 protected-release word)
+  // raised the one constant again — globeHeight 0.17 →
+  // 0.185 — so the lifted globe clears the flame ring's
+  // reach in projection at low cameras as well as in the
+  // open band below it. The band arithmetic is untouched
+  // by the raise: 0.185 − 0.08 = 0.105 still stands a
+  // full flame tall and more, so the assertion below
+  // stands exactly as it stood.
+  assert.equal(height, 0.185, "the taller pin stands in the materials, at the cure's raise");
   const cone = /new THREE\.ConeGeometry\(([0-9.]+), ([0-9.]+), 5\)/.exec(hearth);
   assert.ok(cone, "the flame cone stands in the hearth source");
   assert.ok(height - radius >= Number(cone[2]),

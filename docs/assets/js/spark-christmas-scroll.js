@@ -34,6 +34,14 @@
     var root = document.getElementById("christmasSparkMoment");
     if (!root) return;
 
+    /* The season's window (the core's inSeason): outside it the
+     * moment does not come out at all. The window stands through
+     * January 1, 2027, the New Year turn. If the hat road is
+     * missing the window cannot be read, and the moment keeps
+     * its best-effort shape rather than dying in silence. */
+    var XmasCore = window.SparkChristmas;
+    if (XmasCore && XmasCore.inSeason && !XmasCore.inSeason(new Date())) return;
+
     /* The greeter and its snow are drawn best-effort. The line
      * stands in the page's own HTML, so if the hat road is missing
      * or the drawing fails, the moment still comes out and the

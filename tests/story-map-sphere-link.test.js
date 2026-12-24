@@ -390,13 +390,20 @@ test("the growth record carries this build at index 128, under the account entry
 test("the parked game is never named in anything this build touched", () => {
   /* The two story-doors files left this list on Nov 29, 2026:
    * Aaron removed the panel and both files are deleted. The
-   * check continues over everything that still stands. */
+   * check continues over everything that still stands.
+   *
+   * Re-pinned Dec 23, 2026: docs/map.html leaves this list on
+   * Aaron's word of that day. The game this fence calls parked
+   * is the Noods' game, and Aaron un-parked it himself: "Let's
+   * spread their seeds all throughout the site." Wenda, the
+   * Water elder of the Noods, stands at the Traveller's Map by
+   * that word, named as what she is. The fence keeps its force
+   * over the story build's own files, which stand below. */
   const touched = [
     "docs/assets/js/travellers-map.js",
     "docs/assets/js/story-layer.js",
     "docs/assets/js/sphere-companion-layer.js",
     "docs/assets/css/story-layer.css",
-    "docs/map.html",
     "docs/lab.html",
     "docs/systems/t-7.html",
     "docs/systems/frequencies.html"

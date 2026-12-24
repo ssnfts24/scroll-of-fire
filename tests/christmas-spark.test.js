@@ -92,6 +92,22 @@ test("the whole moment is the link, and a failed drawing never kills the offerin
     "only a missing seat itself stops the moment; the drawing is best-effort around the standing line");
 });
 
+/* ---- the season's window (Aaron, Dec 23, 2026: the Christmas
+ * Spark "needs to show just a little bit longer") ---- */
+
+test("the season's window stands through the New Year turn, January 1, 2027", () => {
+  assert.deepEqual(Xmas.SEASON_END, { year: 2027, month: 1, day: 1 }, "the window closes at the season's own turn");
+  assert.deepEqual(Xmas.SEASON_START, { year: 2026, month: 12, day: 1 });
+  assert.equal(Xmas.inSeason(new Date(2026, 11, 22)), true, "the day it landed stands inside");
+  assert.equal(Xmas.inSeason(new Date(2026, 11, 25)), true, "Christmas Day stands inside");
+  assert.equal(Xmas.inSeason(new Date(2027, 0, 1)), true, "New Year's Day stands inside, the last day");
+  assert.equal(Xmas.inSeason(new Date(2027, 0, 2)), false, "January 2 the seat rests");
+  assert.equal(Xmas.inSeason(new Date(2026, 10, 30)), false, "before the season, the seat rests");
+  assert.equal(Xmas.inSeason(new Date(2027, 11, 25)), false, "the window is this season's, struck once; it does not recur on its own");
+  assert.equal(Xmas.inSeason(null), false, "no date, no showing");
+  assert.ok(scrollSrc.includes("inSeason"), "the scroll moment reads the window before it comes out");
+});
+
 /* ---- the Update Gate: no Spark record is read or written ---- */
 
 test("the Gate: the Christmas scripts touch no storage and no Spark record", () => {
