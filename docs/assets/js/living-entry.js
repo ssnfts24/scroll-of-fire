@@ -128,6 +128,13 @@
 
   function showEntry() {
     if (reducedMotion) return;
+    /* The Gate Guard's word (site.js, Dec 25, 2026): if the
+     * visitor already knocked — a tap or keypress landed while
+     * this page's scripts were still loading — the promise is
+     * never painted at all. A gate raised in the face of a
+     * visitor who already knocked is the trap Aaron reported:
+     * his first tap must enter, not summon the door. */
+    if (window.__gateEntered) return;
 
     const { civil, coordinate } = livingCoordinateLine();
 

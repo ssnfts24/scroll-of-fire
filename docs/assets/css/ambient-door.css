@@ -61,6 +61,7 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: #d9b878;
+  min-height: 1.2em;
 }
 
 .ambient-title {
@@ -70,6 +71,11 @@
   font-weight: 600;
   color: #fdf3da;
   text-wrap: balance;
+  /* Its place is held (Dec 25, 2026): the coordinate lands
+   * here when the calendar engine runs; the title's ground
+   * stands at its full two-line measure from the first paint,
+   * so the door never jumps when the day arrives. */
+  min-height: 2.24em;
 }
 
 .ambient-pattern {
@@ -77,6 +83,7 @@
   font-size: clamp(1rem, 3vw, 1.2rem);
   letter-spacing: 0.06em;
   color: #e8cfa0;
+  min-height: 1.5em;
 }
 
 .ambient-telling {
@@ -85,6 +92,11 @@
   font-size: clamp(1rem, 2.8vw, 1.13rem);
   line-height: 1.65;
   color: #efe0c2;
+  /* Its place is held: the day's telling stands three lines
+   * at the door's measure; the placeholder line stands in a
+   * ground already that tall, honestly on its way, and the
+   * page below never shifts when the telling lands. */
+  min-height: 4.95em;
 }
 
 .ambient-practice {
@@ -93,6 +105,7 @@
   font-size: 0.98rem;
   line-height: 1.6;
   color: #cdbb96;
+  min-height: 3.2em;
 }
 
 .ambient-film {

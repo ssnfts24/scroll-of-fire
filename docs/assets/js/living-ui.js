@@ -192,6 +192,11 @@
   }
 
   function initPageOpening() {
+    /* The Gate Guard's word (site.js, Dec 25, 2026): a visitor
+     * who already knocked while the page loaded is never met
+     * by a gate raised after his knock. The promise stands
+     * down; he is already through. */
+    if (window.__gateEntered) return;
     if (reducedMotion) return;
     if (lpoSeenThisSession()) return;
 

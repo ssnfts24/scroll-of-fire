@@ -58,6 +58,22 @@ body.le-lock {
   opacity: 1;
   transition: opacity 0.75s ease-in-out;
   cursor: pointer;
+  /* The hard stand-down (Dec 25, 2026): the overlay retires on
+   * its OWN timeline — hold 3.2s, fade 0.75s, the JS pacing in
+   * living-entry.js — ending invisible, unseen, and unable to
+   * take a tap, with the end state held. CSS animations do not
+   * wait on the page's script timers, so the gate can never
+   * outlive its designed span the way Aaron's stood for about
+   * a minute while the main thread was busy elsewhere. */
+  animation: le-stand-down 0.75s ease-in-out 3.2s forwards;
+}
+
+@keyframes le-stand-down {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .le-overlay.le-leaving {
@@ -532,6 +548,27 @@ body.le-lock {
 #main > .le-path-lead.le-reveal-pending {
   opacity: 0;
   transform: translateY(26px);
+}
+
+/* The blank-standing backstop (Dec 25, 2026): a veiled section
+ * retires its own veil on the CSS timeline — 2.2s after the
+ * veil lands it stands whole, whether or not the observer and
+ * the sweep (main-thread machinery, starved by the same script
+ * storm as the enter gate) got a turn. Aaron's report was
+ * content below the fold standing blank; under this rule
+ * nothing on the front page can stand blank longer than the
+ * backstop, and the JS release still lands first wherever the
+ * road is clear. */
+#main > section.le-reveal-pending,
+#main > .le-path-lead.le-reveal-pending {
+  animation: le-reveal-backstop 0.6s ease-out 2.2s forwards;
+}
+
+@keyframes le-reveal-backstop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Snapped whole by living-entry.js's sweep when the

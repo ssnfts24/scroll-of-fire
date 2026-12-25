@@ -26,6 +26,64 @@
     event.preventDefault();
   });
 
+  /* The Gate Guard — the enter gate can never trap (Dec 25, 2026,
+   * Aaron's device report: the "CLICK OR PRESS ANY KEY TO ENTER"
+   * overlay stood for about a minute and his taps did nothing).
+   * The true cause, read in the code and measured on the bench:
+   * both gates — the homepage entry (living-entry.js) and the
+   * per-page opening (living-ui.js) — paint their overlay AND
+   * register their dismissal listeners AND start their auto-
+   * dismiss timers inside deferred scripts at the end of a long
+   * defer chain, so the promise, its dismissal, and its own
+   * stand-down timer all sit on the same main thread as the
+   * page's whole opening script storm. On a phone that storm
+   * runs long: the tap handler and the 3.2s timer alike wait
+   * behind it, and the gate stands unmoved — a promise painted
+   * before the road that honours it is ready.
+   * The cure stands here, in the first deferred script every
+   * gated page carries, registered before DOMContentLoaded and
+   * before either gate can paint: the first tap or keypress
+   * anywhere removes a standing gate overlay and its scroll
+   * lock in the same instant, and the knock is remembered on
+   * window.__gateEntered so a gate script that runs afterwards
+   * stands its promise down instead of raising the gate in the
+   * face of a visitor who already knocked. The guard paints
+   * nothing, decides nothing, and touches nothing when no gate
+   * stands. The gates' own listeners remain as the second belt,
+   * and each overlay's CSS carries a hard stand-down on its own
+   * timeline (living-entry.css / living-ui.css), so no gate can
+   * outlive its designed span even if every timer is starved. */
+  window.__gateEntered = false;
+  function gateGuardDismiss() {
+    var overlay = document.querySelector(".le-overlay, .lpo-overlay");
+    if (!overlay) return;
+    window.__gateEntered = true;
+    overlay.remove();
+    document.body.classList.remove("le-lock");
+    document.body.classList.remove("lpo-opening");
+  }
+  window.addEventListener("pointerdown", gateGuardDismiss, { capture: true, passive: true });
+  window.addEventListener("keydown", gateGuardDismiss, { capture: true, passive: true });
+
+  /* The stuck-lock release: if the gate's own JS removal is
+   * starved past the overlay's designed span, the CSS
+   * stand-down has already retired the overlay (invisible,
+   * taking no taps) but the scroll lock waits on JS that has
+   * not had a turn. The gates never dismiss on scroll while
+   * they play, by design; this fires only once the overlay
+   * already stands retired, when the visitor's first attempt
+   * to move frees the lock instead of meeting a frozen page. */
+  function gateGuardFreeStuck() {
+    var overlay = document.querySelector(".le-overlay, .lpo-overlay");
+    if (!overlay) return;
+    var cs = window.getComputedStyle(overlay);
+    if (cs.pointerEvents === "none" || cs.visibility === "hidden" || cs.opacity === "0") {
+      gateGuardDismiss();
+    }
+  }
+  window.addEventListener("wheel", gateGuardFreeStuck, { capture: true, passive: true });
+  window.addEventListener("touchmove", gateGuardFreeStuck, { capture: true, passive: true });
+
   const MOBILE_BREAKPOINT = 760;
 
   document.documentElement.classList.add("js-ready");

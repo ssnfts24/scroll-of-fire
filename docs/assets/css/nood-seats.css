@@ -142,6 +142,19 @@
 .nood-kind-metal .nood-figure svg, .nood-figure.nood-kind-metal svg { animation: nood-march 2s linear infinite; }
 .nood-guardian .nood-figure svg, .nood-figure.nood-guardian svg { animation: nood-stand 10s ease-in-out infinite alternate; }
 
+/* His answer to a tap (Dec 25, 2026): a quick nod, then his
+ * kind's gait resumes. */
+@keyframes nood-answer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(3px) rotate(2deg); }
+  60% { transform: translateY(3px) rotate(2deg); }
+}
+
+.nood-answering .nood-figure svg, .nood-figure.nood-answering svg {
+  animation: nood-answer 0.9s ease-in-out 1;
+  transform-origin: 50% 92%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nood-figure svg {
     animation: none !important;
