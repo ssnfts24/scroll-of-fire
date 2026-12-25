@@ -67,6 +67,7 @@
   <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
+  <script defer src="assets/js/methods-pattern-day.js?v=20261225-1"></script>
   <script defer src="assets/js/calendar-cor.js"></script>
   <script defer src="assets/js/living-codex.js"></script>
   <link rel="icon" type="image/png" href="assets/img/shared/branding/favicon.png">
@@ -86,6 +87,11 @@
   <script defer src="assets/js/spark-agent-seat.js?v=20261120-2"></script>
 
   <style>
+    .meth-converter{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+    .meth-converter label{flex-basis:100%;font-weight:600}
+    .meth-converter input,.meth-converter button{font:inherit;padding:.45rem .7rem;border-radius:8px;border:1px solid var(--line);background:var(--panel,transparent);color:inherit}
+    .meth-converter button{cursor:pointer}
+    .meth-result{flex-basis:100%;margin:.2rem 0 0}
     .src-table{width:100%;border-collapse:collapse;margin:10px 0 4px}
     .src-table th,.src-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;font-size:.95em}
     .src-table th{width:11.5em;color:var(--muted);font-weight:600}
@@ -144,6 +150,12 @@
     <h2>How a date becomes a Pattern Day</h2>
     <p>The Pattern Calendar counts a year of thirteen moons, twenty-eight days each: 13 × 28 = 364 days. Those are the Pattern Days, numbered 1 to 364. One more day stands outside the count — the <strong>Day Out of Time</strong>, which belongs to no moon and no week — and in the fuller reckoning a second outside day, the <strong>Deep Time Day</strong>, stands with it. A leap arrangement keeps the count true against the civil year.</p>
     <p>To turn a civil date into its Pattern Day, the calendar counts from a fixed anchor — April 17, 2026 is Moon 1, Day 1, Pattern Day 1 — and the count is pinned by fixtures: agreed dates (July 17, 2026 = Pattern Day 92; September 15, 2026 = Pattern Day 152) that every implementation, site and app alike, must reproduce, tested against a shared set of dates both must pass. If a copy of the calendar ever disagrees with a fixture, the copy is wrong, and the fixture is how we know.</p>
+    <div class="meth-converter">
+      <label for="meth-date">Run the count on a date of your own:</label>
+      <input type="date" id="meth-date">
+      <button type="button" id="meth-convert">Turn the date</button>
+      <p class="meth-result" id="meth-result" role="status" aria-live="polite">Pick a date and the count runs here.</p>
+    </div>
   </section>
 
   <section class="card" aria-label="How the sky is computed">
