@@ -144,7 +144,7 @@ const AMBIENT = [
   ["docs/farm.html", "dino1-286-plainone", "doze"],
   ["docs/living-time-sphere.html", "dino1-1196-winterranger", "watch"],
   ["docs/equinox-passage.html", "dino1-5319-pirate", "pace"],
-  ["docs/companions.html", "dino1-284-starvoyager", "preen"],
+  ["docs/companions.html", "dino1-284-starvoyager", "peek"],
   ["docs/spark-echo.html", "dino1-6296-bluelistener", "peek"],
   ["docs/map.html", "dino1-4968-scout", "peek"],
 ];
@@ -167,6 +167,24 @@ test("the ambient set is the small named set, and no more: here and there", () =
   // declared beside the pin; the Ranger is drawn on the
   // page's frame only, along the canvas wrap's rim, and no
   // protected rendering file moved for him.
+  // The Star-Voyager's seat, re-struck at the I-1 carries
+  // strike (Dec 25, 2026). He was dealt as a preen perch on
+  // main.spark-wrap's top edge, "on the header's edge" in
+  // the placement map; bench frames at phone and desktop
+  // measure convicted the seat twice over: his spots were
+  // dealt from the unsettled page head and never re-weighed
+  // (he stood a full figure-height into the lede, over the
+  // words "companion" and "picked"), and even at the true
+  // measure the head's band is occupied ground, the account
+  // strip's own words at both measures. He now peeks around
+  // the companions' picture (figure.cartoon-scene), the one
+  // edge at the page's head with no words on either side,
+  // still grown from his seed and still roaming. The glue's
+  // settle re-weigh (load, fonts, resize) stands in
+  // dino-seats.js beside this re-pin.
+  const companionsPage = read("docs/companions.html");
+  assert.ok(companionsPage.includes('data-dino-anchor="figure.cartoon-scene"'),
+    "the Star-Voyager peeks around the companions' picture, clear of the page's words");
   const spherePage = read("docs/living-time-sphere.html");
   assert.ok(spherePage.includes('data-dino-anchor=".sphere-canvas-wrap"'),
     "the Ranger's watch is anchored on the canvas wrap's rim, the page's frame");
