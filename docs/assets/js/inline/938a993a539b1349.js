@@ -1,0 +1,1 @@
+location.replace("covenant-caravan.html" + location.search + location.hash);

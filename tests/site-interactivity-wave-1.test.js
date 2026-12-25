@@ -108,10 +108,14 @@ test("the 404 gate names today from the one calendar and offers the day's doors"
   for (const f of ["pattern-calendar-version", "pattern-calendar-data", "pattern-calendar-format", "pattern-calendar-boundary", "pattern-calendar"]) {
     assert.ok(html.includes(`assets/js/calendar/${f}.js`), `404 loads ${f} from the canonical calendar stack`);
   }
-  assert.ok(html.includes("PatternCalendar.fromCivilDate"), "coordinate comes from the canonical engine");
+  // CSP cure (Dec 25, 2026): the 404 page's own script moved to an
+  // external file under assets/js/inline/; the computation rides there.
+  const htmlScripts = [...html.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
+  assert.ok((html + htmlScripts).includes("PatternCalendar.fromCivilDate"), "coordinate comes from the canonical engine");
   assert.ok(html.includes('href="moons.html"'), "door to the moons");
   assert.ok(html.includes('href="living-time-sphere.html"'), "door to the Sphere");
-  assert.ok(html.includes("This page is missing, but the day is not."), "fallback copy keeps the meaning");
+  assert.ok((html + htmlScripts).includes("This page is missing, but the day is not."), "fallback copy keeps the meaning");
 });
 
 test("the canonical calendar still answers the recorded fixtures", () => {

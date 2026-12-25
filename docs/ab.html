@@ -3,7 +3,7 @@
 <head>
   <!-- Resolve all relative URLs from the project root on GitHub Pages -->
   <base href="./">
-  <script>if(location.hostname==="ssnfts24.github.io"){const base=document.querySelector("base");if(base)base.setAttribute("href","/scroll-of-fire/");}</script>
+  <script src="assets/js/inline/da91bdaaf6c1b366.js"></script>
 
   <meta charset="utf-8" />
   <title>A/B Carrier Protocol · Scroll of Fire</title>
@@ -35,32 +35,7 @@
         imagesizes="100vw" fetchpriority="low">
 
   <!-- Lazy MathJax (triggers when .eq enters viewport) -->
-  <script>
-  (function(){
-    function loadMJ(){
-      if (window.MathJax) return;
-      window.MathJax = {
-        tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},
-        svg:{fontCache:'global',linebreaks:{automatic:true,width:'container'}},
-        startup:{typeset:false}
-      };
-      const s=document.createElement('script');
-      s.src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js";
-      s.defer = true;
-      s.onload = () => window.MathJax.typeset && window.MathJax.typeset();
-      document.head.appendChild(s);
-    }
-    addEventListener('DOMContentLoaded', ()=>{
-      const tgt = document.querySelector('.eq') || document.body;
-      if ('IntersectionObserver' in window){
-        const io = new IntersectionObserver((e)=>{
-          if (e.some(x=>x.isIntersecting)){ io.disconnect(); loadMJ(); }
-        }, {rootMargin:'800px 0px'});
-        io.observe(tgt);
-      } else loadMJ();
-    });
-  })();
-  </script>
+  <script src="assets/js/inline/9814cc2b24f28fe5.js"></script>
 
   <style>
     :root{ --maxw:1180px }
@@ -252,120 +227,11 @@
   </footer>
 </main>
 
-<script>
-/* Year + external hardening */
-(function(){
-  const y=document.getElementById('yr'); if(y) y.textContent=String(new Date().getFullYear());
-  document.querySelectorAll('a[target="_blank"]').forEach(a=>{
-    const rel = new Set((a.getAttribute("rel")||"").toLowerCase().split(/\s+/).filter(Boolean));
-    rel.add("noopener"); rel.add("noreferrer"); a.setAttribute("rel", Array.from(rel).join(" "));
-  });
-})();
-</script>
+<script src="assets/js/inline/cc5f1e99a2bfb397.js"></script>
 
-<script>
-/* Lab logic */
-(function(){
-  const $ = (s,r=document)=>r.querySelector(s);
-  const pick = (a)=>a[Math.floor(Math.random()*a.length)];
-  const pool = [432,528,369];
-  let A=null,B=null,best=null;
+<script src="assets/js/inline/e776f0b20c12a0bc.js"></script>
 
-  const labA=$("#labA"), labB=$("#labB"), blind=$("#blindNow");
-  const btnRand=$("#btnRand"), btnReveal=$("#btnReveal"), btnToLedger=$("#btnToLedger");
-  const xiA=$("#xiA"), xiB=$("#xiB"), witA=$("#witA"), witB=$("#witB");
-  const chooseA=$("#btnChooseA"), chooseB=$("#btnChooseB");
-
-  btnRand.addEventListener('click', ()=>{
-    const first=pick(pool), second=pick(pool.filter(x=>x!==first));
-    A=first; B=second;
-    blind.textContent="Use “Sample A” first: "+A+" Hz";
-    labA.textContent="Hidden"; labB.textContent="Hidden";
-    btnReveal.disabled=false; btnToLedger.disabled=true; best=null;
-  });
-
-  btnReveal.addEventListener('click', ()=>{
-    if(A==null||B==null) return;
-    labA.textContent=A+" Hz"; labB.textContent=B+" Hz"; blind.textContent="—";
-  });
-
-  chooseA.addEventListener('click', ()=>{ best='A'; btnToLedger.disabled=false; });
-  chooseB.addEventListener('click', ()=>{ best='B'; btnToLedger.disabled=false; });
-
-  btnToLedger.addEventListener('click', ()=>{
-    if(!best) return;
-    const freq = best==='A'?A:B;
-    const xi = parseFloat((best==='A'?xiA.value:xiB.value)||"");
-    const wit = (best==='A'?witA.value:witB.value)||"";
-    try{
-      const payload = {
-        intent:"A/B selection",
-        carrier:String(freq),
-        quality: isFinite(xi)?(xi>=0.7?"High":xi>=0.5?"Medium":"Low"):"",
-        tags:"#ab,#carrier",
-        witness:`${best} (${freq} Hz): ${wit}`,
-        xi: isFinite(xi)?xi:null,
-        t: Date.now()
-      };
-      localStorage.setItem("codex_ledger_inbox", JSON.stringify(payload));
-      alert("Sent to Ledger. Open the Witness Ledger tab to add.");
-    }catch(_){ alert("Save failed — copy your note: "+wit); }
-  });
-})();
-</script>
-
-<script>
-/* Card reveal + tilt (keeps animations consistent across pages) */
-(function(){
-  "use strict";
-  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
-  const raf = (fn) => (window.requestAnimationFrame||setTimeout)(fn,16);
-  const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const hasIO = "IntersectionObserver" in window;
-
-  function revealOnScroll(){
-    const cards = $$(".card"); if (!cards.length) return;
-    if (!prefersReduced && hasIO){
-      const io = new IntersectionObserver((entries)=>{
-        for (const e of entries){
-          if (e.isIntersecting){ e.target.classList.add("visible"); io.unobserve(e.target); }
-        }
-      }, {root:null, rootMargin:"0px 0px -12%", threshold:0.08});
-      cards.forEach(el=>io.observe(el)); return;
-    }
-    const tick=()=>cards.forEach(el=>{
-      const r=el.getBoundingClientRect(); const vh=innerHeight||document.documentElement.clientHeight;
-      if (r.top < vh*0.92 && r.bottom > 0) el.classList.add("visible");
-    });
-    addEventListener("scroll",()=>raf(tick),{passive:true}); addEventListener("load",tick); tick();
-  }
-
-  function tiltCards(){
-    if (prefersReduced) return;
-    $$(".card").forEach(card=>{
-      const reset=()=>{ card.style.transform=""; };
-      card.addEventListener("mousemove",(e)=>{
-        const r=card.getBoundingClientRect();
-        const x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
-        raf(()=>{ card.style.transform=`perspective(900px) rotateX(${(0.5-y)*4}deg) rotateY(${(x-0.5)*6}deg)`; });
-      });
-      ["mouseleave","blur","touchstart"].forEach(ev=>card.addEventListener(ev, reset, {passive:true}));
-    });
-  }
-
-  // Warm-up for low-power / save-data
-  document.body.classList.add('performance-warming');
-  const lowCore = (navigator.hardwareConcurrency||4) <= 4;
-  const saveData = navigator.connection && navigator.connection.saveData;
-  if (lowCore || saveData) document.body.classList.add('perf-fast');
-  setTimeout(()=>document.body.classList.remove('performance-warming'), 900);
-
-  document.addEventListener("DOMContentLoaded", ()=>{
-    revealOnScroll();
-    tiltCards();
-  });
-})();
-</script>
+<script src="assets/js/inline/f6f885df474600ca.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-data.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>

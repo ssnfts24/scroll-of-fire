@@ -721,7 +721,11 @@ test("ledger.html includes codex-memory.js", () => {
 });
 
 test("ledger.html addEntry calls CodexMemory.recordWitness", () => {
-  const html = read("docs/ledger.html");
+  const htmlPage = read("docs/ledger.html");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external
+  // file under assets/js/inline/; the call rides there now.
+  const html = htmlPage + "\n" + [...htmlPage.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.ok(html.includes("CodexMemory") && html.includes("recordWitness"),
     "ledger.html should call CodexMemory.recordWitness on save");
 });

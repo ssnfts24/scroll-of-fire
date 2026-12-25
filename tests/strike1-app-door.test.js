@@ -499,7 +499,11 @@ test("THE WORDS: the sign-in letter names the app step; the page carries the app
   assert.ok(message.text.includes("the app is signed in with the same account"));
   assert.ok(message.text.includes("It works once, and it stops working after 15 minutes."));
 
-  const page = read("docs/account.html");
+  const pageHtml = read("docs/account.html");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external file under
+  // assets/js/inline/; read it with the page.
+  const page = pageHtml + "\n" + [...pageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.ok(page.includes('id="acct-home-app"'), "the app room stands on the account page");
   assert.ok(page.includes("Sign in inside an app"));
   assert.ok(page.includes("Show my app code"));

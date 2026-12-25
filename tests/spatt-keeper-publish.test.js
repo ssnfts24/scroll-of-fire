@@ -65,7 +65,14 @@ const CTX = { houseKeyOk: false, at: "2026-12-09T19:50:00.000Z" };
 const BENCH_KEY = "spatt-pub-bench-publish-page-key";
 
 function scriptBlocks(html) {
-  return [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  /* CSP cure (Dec 25, 2026): the page's own scripts moved to external
+   * files under assets/js/inline/; a block's body is read from the file
+   * its tag names, byte for byte what the tag carried inline before. */
+  return [...html.matchAll(/<script(?:\s+src="([^"]+)")?\s*>([\s\S]*?)<\/script>/g)].map((m) => {
+    if (!m[1]) return m[2];
+    const rel = path.posix.normalize(path.posix.join("spatt", m[1]));
+    return fs.readFileSync(path.join(ROOT, "docs", rel), "utf8");
+  });
 }
 function payloadOf(html) {
   const def = scriptBlocks(html).find((s) => s.includes("var KEEPER_PAYLOAD"));

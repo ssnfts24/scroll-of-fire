@@ -723,7 +723,11 @@ test("Sphere page: shared mount initializer is used", () => {
 });
 
 test("Equinox Passage page: shared mount initializer is used", () => {
-  const html = read("docs/equinox-passage.html");
+  const pageHtml = read("docs/equinox-passage.html");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external file under
+  // assets/js/inline/; read it with the page.
+  const html = pageHtml + "\n" + [...pageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.ok(html.includes("equinox-sphere-preview"), "passage sphere preview present");
   assert.ok(html.includes("LivingTimeSphere.mount"), "passage page uses shared mount initializer");
 });

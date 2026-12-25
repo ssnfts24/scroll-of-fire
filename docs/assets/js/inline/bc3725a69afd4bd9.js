@@ -1,0 +1,1 @@
+location.replace("../systems/frequencies.html" + location.search + location.hash);

@@ -1,0 +1,1 @@
+location.replace("codex-white-paper.html#part-ii-remnant-whitepaper" + location.search);

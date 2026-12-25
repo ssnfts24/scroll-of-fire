@@ -3,34 +3,8 @@
 <head>
 
   <base href="./">
-  <script>
-    if (location.hostname === "ssnfts24.github.io") {
-      const base = document.querySelector("base");
-      if (base) base.setAttribute("href", "/scroll-of-fire/");
-    }
-  </script>
-  <script>
-    /* Discord Activity entry (Dec 4, 2026): Discord launches
-       an Activity at the application's mapped root — this
-       page — inside its sandboxed iframe, carrying launch
-       params (frame_id, instance_id, platform). When those
-       exact params are present, hand the visit straight to
-       the Living Time Sphere, the Activity this house
-       launches; the params ride along so the Sphere's own
-       Discord bridge can complete the Embedded App SDK
-       handshake there. No ordinary visit carries these
-       params, so the open web never takes this path. */
-    try {
-      var sofDiscordLaunch = new URLSearchParams(location.search);
-      if (sofDiscordLaunch.has("frame_id")
-          && sofDiscordLaunch.has("instance_id")
-          && sofDiscordLaunch.has("platform")) {
-        location.replace(
-          "living-time-sphere.html" + location.search + location.hash
-        );
-      }
-    } catch (e) { /* the homepage stands */ }
-  </script>
+  <script src="assets/js/inline/269f210fa9884b75.js"></script>
+  <script src="assets/js/inline/611c5ac1c8216aee.js"></script>
 
   <meta charset="utf-8">
   <title>The Living Horizon — the Full Vision · Codex of Reality</title>
@@ -217,16 +191,7 @@
   <script defer src="assets/js/environment/providers/open-meteo-forecast.js?v=20260731-1"></script>
   <script defer src="assets/js/environment/open-meteo-adapter.js?v=20260731-1"></script>
   <script defer src="assets/js/environment/location-command.js?v=20260731-1"></script>
-  <script>
-    window.__homeSphereBoot = {
-      mode: "IntersectionObserver",
-      mount: "LivingTimeSphere.mount"
-    };
-    document.addEventListener("DOMContentLoaded", function () {
-      window.HomeObservatoryInstrument?.bootstrap?.();
-      window.HomeLivingInterface?.bootstrap?.();
-    });
-  </script>
+  <script src="assets/js/inline/e1acb20154da437f.js"></script>
   <!-- Homepage Observatory: a sphere-first, progressive 3D instrument. -->
 
 
