@@ -357,22 +357,69 @@ function tokenHash(token) {
   return sha256Hex(`magic:${token}`);
 }
 
+/* The link road's brake (security audit, Dec 24, 2026):
+ * this road stood with NO rate limit — every request
+ * mailed a sign-in letter to whatever address was named
+ * and wrote a token row, so a stranger could mail-bomb
+ * any inbox through the house's own mailer and fill the
+ * store with token rows. The counters ride the reset
+ * guard store under "link:" / "linksrc:" keys (a shape
+ * no email can take): at most LINK_LIMIT letters per
+ * email per hour and LINK_SOURCE_LIMIT per source per
+ * hour. Past a limit the road answers exactly as a
+ * served request answers, with token null — the limit
+ * itself cannot be used to enumerate, and the function
+ * mails nothing. */
+export const LINK_LIMIT = 5;
+export const LINK_SOURCE_LIMIT = 30;
+export const LINK_WINDOW_MS = 60 * 60 * 1000;
+
+async function linkCount(store, key, nowMs) {
+  const guard = await store.getResetGuard(key);
+  if (!guard || typeof guard.windowStart !== "number"
+      || nowMs - guard.windowStart >= LINK_WINDOW_MS) {
+    return { count: 0, windowStart: nowMs };
+  }
+  return { count: guard.count || 0, windowStart: guard.windowStart };
+}
+
 /* Issues a magic-link token for an email, under the
  * adults-only rule. The store keeps only the token's
  * hash; the raw token leaves with the caller (the
  * function mails it; it is never logged or stored). */
-export async function requestMagicLink(store, { email, adultConfirmed }, nowMs) {
+export async function requestMagicLink(store, { email, adultConfirmed, source }, nowMs) {
   if (adultConfirmed !== true) return { ok: false, reason: "adults-only" };
   if (typeof email !== "string" || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return { ok: false, reason: "email-shape" };
   }
+  const normalized = email.toLowerCase();
+  const perEmail = await linkCount(store, `link:${normalized}`, nowMs);
+  if (perEmail.count >= LINK_LIMIT) return { ok: true, token: null };
+  const fromSource = typeof source === "string" && source.length > 0 ? source : null;
+  let perSource = null;
+  if (fromSource) {
+    perSource = await linkCount(store, `linksrc:${fromSource}`, nowMs);
+    if (perSource.count >= LINK_SOURCE_LIMIT) return { ok: true, token: null };
+  }
   const token = randomBytes(32).toString("base64url");
   await store.putMagicToken({
     hash: tokenHash(token),
-    email: email.toLowerCase(),
+    email: normalized,
     expiresAt: nowMs + MAGIC_TTL_MS,
     usedAt: null,
   });
+  await store.putResetGuard({
+    email: `link:${normalized}`,
+    count: perEmail.count + 1,
+    windowStart: perEmail.windowStart,
+  });
+  if (fromSource && perSource) {
+    await store.putResetGuard({
+      email: `linksrc:${fromSource}`,
+      count: perSource.count + 1,
+      windowStart: perSource.windowStart,
+    });
+  }
   return { ok: true, token };
 }
 
@@ -401,9 +448,7 @@ export async function verifyMagicLink(store, { token }, nowMs, sessionSecret) {
     };
     await store.putAccount(account);
   }
-  const session = signSession(
-    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
-    sessionSecret);
+  const session = mintSession(account, nowMs, sessionSecret);
   return { ok: true, account, session };
 }
 
@@ -432,6 +477,60 @@ export function readSession(session, secret, nowMs) {
   if (!payload || typeof payload.accountId !== "string") return null;
   if (typeof payload.exp !== "number" || nowMs > payload.exp) return null;
   return payload;
+}
+
+/* ================= session epochs (security audit, Dec 24, 2026) ================= */
+
+/* The audit's finding: sessions were stateless 30-day
+ * bearer tokens, so a stolen session survived a password
+ * reset for up to thirty days — changing the password
+ * locked the door but not the copies of the key already
+ * out. The cure is an epoch: every account carries a
+ * sessionEpoch (absent reads as 0); every minted session
+ * carries it as `sv`; setting or resetting the password
+ * bumps the epoch, and every session minted before the
+ * bump is dead on its next checked use.
+ *
+ * readSession above stays the pure shape/signature/expiry
+ * check the other doors use. readSessionChecked adds the
+ * epoch: the payload's sv must equal the account's
+ * standing epoch. Sessions minted before this cure carry
+ * no sv and read as epoch 0 — they live until the
+ * account's first password set/reset bumps it, and die
+ * then, exactly like any epoch-0 session. */
+export function sessionEpochOf(account) {
+  return account && typeof account.sessionEpoch === "number"
+    ? account.sessionEpoch : 0;
+}
+
+function mintSession(account, nowMs, sessionSecret) {
+  return signSession(
+    {
+      accountId: account.id,
+      email: account.email,
+      exp: nowMs + SESSION_TTL_MS,
+      sv: sessionEpochOf(account),
+    },
+    sessionSecret);
+}
+
+export async function readSessionChecked(store, session, secret, nowMs) {
+  const payload = readSession(session, secret, nowMs);
+  if (!payload) return null;
+  const account = await store.getAccountById(payload.accountId);
+  if (!account) return null;
+  const sv = typeof payload.sv === "number" ? payload.sv : 0;
+  if (sv !== sessionEpochOf(account)) return null;
+  return payload;
+}
+
+/* Bump the epoch and persist the account; returns the
+ * account as it now stands, so the caller mints the
+ * keeper's fresh session against the new epoch. */
+async function bumpSessionEpoch(store, account) {
+  const next = { ...account, sessionEpoch: sessionEpochOf(account) + 1 };
+  await store.putAccount(next);
+  return next;
 }
 
 /* ================= accounts: the password road ================= */
@@ -505,9 +604,27 @@ async function passwordMatches(password, auth) {
  * emails themselves a link). On success the keeper is
  * signed in, with the same session shape the link road
  * returns. */
-export async function registerWithPassword(store, { email, password, adultConfirmed }, nowMs, sessionSecret) {
+/* The register road's brake (security audit, Dec 24,
+ * 2026): account creation stood with no brake and no bot
+ * check, so one source could mint accounts (and account
+ * rows) without limit. At most REGISTER_SOURCE_LIMIT
+ * creations per source per hour; the counter rides the
+ * reset guard store under a "regsrc:" key. A bot check
+ * (a challenge at the page) stays a named follow-up —
+ * this brake bounds the flood either way. */
+export const REGISTER_SOURCE_LIMIT = 10;
+
+export async function registerWithPassword(store, { email, password, adultConfirmed, source }, nowMs, sessionSecret) {
   if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
   if (adultConfirmed !== true) return { ok: false, reason: "adults-only" };
+  const fromSource = typeof source === "string" && source.length > 0 ? source : null;
+  let regCount = null;
+  if (fromSource) {
+    regCount = await linkCount(store, `regsrc:${fromSource}`, nowMs);
+    if (regCount.count >= REGISTER_SOURCE_LIMIT) {
+      return { ok: false, reason: "register-wait", retryAfterMs: LINK_WINDOW_MS };
+    }
+  }
   if (typeof email !== "string" || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return { ok: false, reason: "email-shape" };
   }
@@ -526,9 +643,14 @@ export async function registerWithPassword(store, { email, password, adultConfir
   await store.putAccount(account);
   const { salt, hash } = await hashPassword(password);
   await store.putPasswordAuth({ accountId: account.id, salt, hash, updatedAt: nowMs });
-  const session = signSession(
-    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
-    sessionSecret);
+  if (fromSource && regCount) {
+    await store.putResetGuard({
+      email: `regsrc:${fromSource}`,
+      count: regCount.count + 1,
+      windowStart: regCount.windowStart,
+    });
+  }
+  const session = mintSession(account, nowMs, sessionSecret);
   return { ok: true, account, session };
 }
 
@@ -622,9 +744,7 @@ export async function signInWithPassword(store, { email, password, source }, now
   if (fromSource) {
     await store.putSigninGuard({ email: sourceGuardKey(fromSource), fails: 0, lockedUntil: null });
   }
-  const session = signSession(
-    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
-    sessionSecret);
+  const session = mintSession(account, nowMs, sessionSecret);
   return { ok: true, account, session };
 }
 
@@ -640,6 +760,12 @@ export async function setPassword(store, account, { password }, nowMs) {
   const { salt, hash } = await hashPassword(password);
   await store.putPasswordAuth({ accountId: account.id, salt, hash, updatedAt: nowMs });
   await store.putSigninGuard({ email: account.email, fails: 0, lockedUntil: null });
+  /* A password set is a security act: every session
+   * minted before it dies (session epochs, above). The
+   * keeper signs in again with the new password — the
+   * plain price of knowing no old copy of the key
+   * still opens the door. */
+  await bumpSessionEpoch(store, account);
   return { ok: true };
 }
 
@@ -765,10 +891,13 @@ export async function setPasswordWithCode(store, { email, code, newPassword }, n
   const { salt, hash } = await hashPassword(newPassword);
   await store.putPasswordAuth({ accountId: account.id, salt, hash, updatedAt: nowMs });
   await store.putSigninGuard({ email: account.email, fails: 0, lockedUntil: null });
-  const session = signSession(
-    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
-    sessionSecret);
-  return { ok: true, account, session };
+  /* The reset is the compromise road: if a session was
+   * stolen, this is the act that must kill it. Bump the
+   * epoch first, then mint the keeper's fresh session
+   * against the new epoch (session epochs, above). */
+  const bumped = await bumpSessionEpoch(store, account);
+  const session = mintSession(bumped, nowMs, sessionSecret);
+  return { ok: true, account: bumped, session };
 }
 
 /* ================= the app code (Strike 1, Dec 17, 2026) ================= */
@@ -904,9 +1033,7 @@ export async function verifyAppCode(store, { email, code }, nowMs, sessionSecret
     return refused;
   }
   await store.markAppCodeUsed(account.id, nowMs);
-  const session = signSession(
-    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
-    sessionSecret);
+  const session = mintSession(account, nowMs, sessionSecret);
   return { ok: true, account, session };
 }
 
@@ -1003,25 +1130,54 @@ export async function issueHandoff(store, account, { fromApp, toApp, room }, now
  * link road mints, plus the crossing it carried — so
  * the receiving app seats the same Spark and lands the
  * keeper at the named room. */
-export async function redeemHandoff(store, { token }, nowMs, sessionSecret) {
+/* The redeem brake (security audit, Dec 24, 2026): the
+ * token itself is a ~59-bit secret, so guessing was
+ * already infeasible; this brake is defense in depth,
+ * mirroring the by-code road's shape — HANDOFF limits
+ * failed redeems per source, then the source cools and
+ * even a true token waits (the keeper re-mints in ten
+ * minutes; the token's own life is ten minutes). Misses
+ * ride the sign-in guard store under a "handoff:" key. */
+export const HANDOFF_SOURCE_LIMIT = 20;
+
+export async function redeemHandoff(store, { token, source }, nowMs, sessionSecret) {
   if (!sessionSecret) return { ok: false, reason: "door-unconfigured" };
   const refused = { ok: false, reason: "handoff-refused" };
+  const fromSource = typeof source === "string" && source.length > 0 ? source : null;
+  if (fromSource) {
+    const guard = await store.getSigninGuard(sourceGuardKey(`handoff:${fromSource}`));
+    if (guard && typeof guard.lockedUntil === "number" && nowMs < guard.lockedUntil) {
+      return { ok: false, reason: "handoff-wait", retryAfterMs: guard.lockedUntil - nowMs };
+    }
+  }
+  const miss = async () => {
+    if (fromSource) {
+      const key = sourceGuardKey(`handoff:${fromSource}`);
+      const guard = (await store.getSigninGuard(key))
+        || { email: key, fails: 0, lockedUntil: null };
+      const fails = (guard.fails || 0) + 1;
+      if (fails >= HANDOFF_SOURCE_LIMIT) {
+        await store.putSigninGuard({ email: key, fails: 0, lockedUntil: nowMs + SIGNIN_BRAKE_MS });
+      } else {
+        await store.putSigninGuard({ email: key, fails, lockedUntil: null });
+      }
+    }
+    return refused;
+  };
   const flat = typeof token === "string"
     ? token.toUpperCase().replace(/[^A-Z0-9]/g, "") : "";
-  if (flat.length !== 12) return refused;
+  if (flat.length !== 12) return miss();
   for (const ch of flat) {
-    if (!APP_CODE_ALPHABET.includes(ch)) return refused;
+    if (!APP_CODE_ALPHABET.includes(ch)) return miss();
   }
   const record = await store.getHandoffByHash(handoffHash(flat));
-  if (!record) return refused;
+  if (!record) return miss();
   if (record.usedAt !== null && record.usedAt !== undefined) return refused;
   if (nowMs > record.expiresAt) return refused;
   const account = await store.getAccountById(record.accountId);
   if (!account) return refused;
   await store.markHandoffUsed(record.hash, nowMs);
-  const session = signSession(
-    { accountId: account.id, email: account.email, exp: nowMs + SESSION_TTL_MS },
-    sessionSecret);
+  const session = mintSession(account, nowMs, sessionSecret);
   return {
     ok: true, account, session,
     crossing: { fromApp: record.fromApp, toApp: record.toApp, room: record.room },
