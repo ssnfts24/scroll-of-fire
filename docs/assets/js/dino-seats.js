@@ -29,12 +29,49 @@
 (function () {
   var PACE_DELAY = { measured: 9000, breathe: 12000, creep: 14000, chase: 7000 };
 
+  /* The sketched figure's road (Dec 25, 2026, the Seed Life
+   * ruling's first application). The house's dinos are the real
+   * sketched nine: each seat's figure is that Dino's own front
+   * as it stands in his house sheet, whose front is the NFT
+   * original itself, lifted pixel-for-pixel (the sheets' own
+   * records, Dec 20, 2026; the Wizard's front was lifted from
+   * his NFT original by the same dark-outline-wall road, his
+   * sheet being a restyled turnaround). The assets stand at
+   * assets/media/dino-<token>-<slug>-sketch.webp; the road to
+   * them is derived from this script's own address on the page,
+   * so every seat, the door's King first, the Sphere rim's
+   * Ranger (whose page is R1.7-protected and is NOT edited by
+   * this strike) included, is reached from outside its page.
+   * The seed still governs the seat: the record the seed grows
+   * deals the pulse, the gait, and the acts, and if the sketched
+   * figure cannot be fetched the seed-grown drawing stands in
+   * its place, so a seat never stands empty. */
+  function sketchURL(fig) {
+    var script = document.querySelector('script[src*="dino-seats.js"]');
+    var base = "assets/";
+    if (script) {
+      var src = script.getAttribute("src") || "";
+      var cut = src.indexOf("assets/");
+      if (cut > -1) base = src.slice(0, cut) + "assets/";
+    }
+    return base + "media/dino-" + fig.token + "-" + fig.seed.split("-")[2] + "-sketch.webp";
+  }
+
   function grow(Core, el, height) {
     var fig = Core.generate(el.getAttribute("data-dino-seed"));
     if (!fig) return null;
     var svg = Core.renderSVG(fig, { height: height });
+    var drawn = '<img class="dino-sketch" src="' + sketchURL(fig) + '" alt="" ' +
+      'data-seed="' + fig.seed + '" data-token="' + fig.token + '">';
     el.innerHTML = el.classList.contains("dino-ambient")
-      ? '<span class="dino-figure">' + svg + "</span>" : svg;
+      ? '<span class="dino-figure">' + drawn + "</span>" : drawn;
+    var img = el.querySelector("img.dino-sketch");
+    if (img) {
+      img.addEventListener("error", function () {
+        el.innerHTML = el.classList.contains("dino-ambient")
+          ? '<span class="dino-figure">' + svg + "</span>" : svg;
+      });
+    }
     el.classList.add("dino-gait-" + fig.gait);
     el.style.setProperty("--dino-pulse", (1 / fig.pulseRate).toFixed(2) + "s");
     var host = el.closest(".dino-seat");
@@ -43,6 +80,40 @@
       host.style.setProperty("--dino-pulse", (1 / fig.pulseRate).toFixed(2) + "s");
     }
     return fig;
+  }
+
+  /* A standing Dino is about his business, and answers touch
+   * (Dec 25, 2026, the Seed Life ruling). His acts are his
+   * record's own four (dino-companion.js); the glue deals them
+   * one at a time from his seed's stream at his own idle
+   * offset, each act carried as a motion class on his seat
+   * (dino-seats.css). A tap on his figure is answered with a
+   * bow, at once. Ambient seats keep their roaming road and
+   * stay click-transparent at the page's edges; the standing
+   * seats, the door's King at their head, hold their ground
+   * and live on it. Under reduced motion none of this runs:
+   * the figure stands whole in one true frame. */
+  function liveStanding(Core, el, fig, reduced) {
+    if (reduced || !fig) return;
+    var host = el.closest(".dino-seat") || el;
+    var stream = Core.mulberry32(Core.hashString(fig.seed + ":business"));
+    var actIndex = Math.floor(stream() * fig.acts.length);
+    function dealAct() {
+      for (var i = 0; i < fig.acts.length; i++) {
+        host.classList.remove("dino-act-" + i);
+      }
+      host.classList.add("dino-act-" + actIndex);
+      host.setAttribute("data-dino-act", fig.acts[actIndex]);
+      actIndex = (actIndex + 1 + Math.floor(stream() * (fig.acts.length - 1))) % fig.acts.length;
+      window.setTimeout(dealAct, 5200 + stream() * 4600);
+    }
+    dealAct();
+    el.addEventListener("pointerdown", function () {
+      host.classList.remove("dino-answering");
+      void host.offsetWidth;
+      host.classList.add("dino-answering");
+      window.setTimeout(function () { host.classList.remove("dino-answering"); }, 950);
+    });
   }
 
   function shuffledOrder(count, stream) {
@@ -147,7 +218,10 @@
     if (!Core) return;
     var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     document.querySelectorAll("[data-dino-seed]:not(.dino-ambient)").forEach(function (seat) {
-      try { grow(Core, seat, 150); } catch (err) { /* the caption still speaks */ }
+      try {
+        var fig = grow(Core, seat, 150);
+        liveStanding(Core, seat, fig, reduced);
+      } catch (err) { /* the caption still speaks */ }
     });
     document.querySelectorAll(".dino-ambient[data-dino-seed]").forEach(function (seat) {
       try { seatAmbient(Core, seat, reduced); } catch (err) { seat.style.display = "none"; }

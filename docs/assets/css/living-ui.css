@@ -161,6 +161,23 @@ body.living-ui main > section.lui-reveal-pending {
   transform: translateY(26px);
 }
 
+/* The blank-standing backstop (Dec 25, 2026), the front door's
+ * cure carried site-wide: a veiled section or card retires its
+ * own veil on the CSS timeline, so no content can stand blank
+ * behind a starved observer — sections stand whole by 2.2s,
+ * cards by 2.8s (past the longest armed stagger), and the JS
+ * release still lands first wherever the road is clear. */
+body.living-ui main > section.lui-reveal-pending {
+  animation: lui-reveal-backstop 0.6s ease-out 2.2s forwards;
+}
+
+@keyframes lui-reveal-backstop {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Unified site navigation — one persistent bar on every content page  */
 /*                                                                     */
@@ -471,6 +488,20 @@ body.living-ui main > section.lui-reveal-pending {
   opacity: 1;
   transition: opacity 0.75s ease-in-out;
   cursor: pointer;
+  /* The hard stand-down (Dec 25, 2026), the homepage entry's
+   * own cure carried here: the opening retires on its own CSS
+   * timeline — hold 3.4s, fade 0.75s, the JS pacing in
+   * living-ui.js — ending invisible and unable to take a tap,
+   * whether or not the page's script timers got a turn. */
+  animation: lpo-stand-down 0.75s ease-in-out 3.4s forwards;
+}
+
+@keyframes lpo-stand-down {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
 }
 
 .lpo-overlay.lpo-leaving {
@@ -679,6 +710,10 @@ body.living-ui main :is(
 ).lui-card-pending {
   opacity: 0;
   transform: translateY(14px);
+  /* The blank-standing backstop for cards (Dec 25, 2026):
+   * see the section rule above — no card stands blank past
+   * its own CSS timeline. */
+  animation: lui-reveal-backstop 0.6s ease-out 2.8s forwards;
 }
 
 @keyframes lui-soft-in {

@@ -31,7 +31,31 @@
   pointer-events: none;
 }
 
+/* A standing seat's figure answers touch (Dec 25, 2026): the
+ * visitor's tap lands on the Dino himself, and he bows. The
+ * ambient seats stay click-transparent (below). */
+.dino-seat .dino-figure {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
 .dino-figure svg {
+  width: auto;
+  height: 10rem;
+  max-width: 100%;
+}
+
+/* The sketched figure (Dec 25, 2026): the real sketched Dino,
+ * his own front from his house sheet, standing at the same
+ * measure the seed-grown drawing stood at. */
+.dino-figure img.dino-sketch,
+.dino-figure > img.dino-sketch {
+  width: auto;
+  height: 10rem;
+  max-width: 100%;
+}
+
+.dino-seat > img.dino-sketch {
   width: auto;
   height: 10rem;
   max-width: 100%;
@@ -73,6 +97,10 @@
 }
 
 .dino-cast .dino-figure svg {
+  height: 8.5rem;
+}
+
+.dino-cast .dino-figure img.dino-sketch {
   height: 8.5rem;
 }
 
@@ -121,6 +149,49 @@
 .dino-gait-creep .dino-figure svg, .dino-figure.dino-gait-creep svg { animation: dino-creep 9s ease-in-out infinite; }
 .dino-gait-chase .dino-figure svg, .dino-figure.dino-gait-chase svg { animation: dino-hop 3.4s ease-in-out infinite; }
 
+/* the sketched figures breathe and step on the same gaits */
+.dino-gait-measured .dino-figure img.dino-sketch, .dino-figure.dino-gait-measured img.dino-sketch { animation: dino-step 2.4s ease-in-out infinite; }
+.dino-gait-breathe .dino-figure img.dino-sketch, .dino-figure.dino-gait-breathe img.dino-sketch { animation: dino-breathe var(--dino-pulse, 3.3s) ease-in-out infinite alternate; }
+.dino-gait-creep .dino-figure img.dino-sketch, .dino-figure.dino-gait-creep img.dino-sketch { animation: dino-creep 9s ease-in-out infinite; }
+.dino-gait-chase .dino-figure img.dino-sketch, .dino-figure.dino-gait-chase img.dino-sketch { animation: dino-hop 3.4s ease-in-out infinite; }
+
+/* ---- the standing Dino's business, and his answer to touch ----
+ * The glue (dino-seats.js) deals his record's acts one at a
+ * time; each act is a motion. A tap is answered with a bow. */
+
+@keyframes dino-act-bow {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  30% { transform: rotate(2.6deg) translateY(3px); }
+  60% { transform: rotate(2.6deg) translateY(3px); }
+}
+
+@keyframes dino-act-lift {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-4px) scale(1.015); }
+}
+
+@keyframes dino-act-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes dino-act-nod {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(2.5px); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(2.5px); }
+}
+
+.dino-seat.dino-act-0 .dino-figure svg, .dino-seat.dino-act-0 .dino-figure img.dino-sketch { animation: dino-act-bow 5.5s ease-in-out infinite; transform-origin: 50% 96%; }
+.dino-seat.dino-act-1 .dino-figure svg, .dino-seat.dino-act-1 .dino-figure img.dino-sketch { animation: dino-act-lift 6.5s ease-in-out infinite; }
+.dino-seat.dino-act-2 .dino-figure svg, .dino-seat.dino-act-2 .dino-figure img.dino-sketch { animation: dino-act-sway 7.5s ease-in-out infinite; transform-origin: 50% 96%; }
+.dino-seat.dino-act-3 .dino-figure svg, .dino-seat.dino-act-3 .dino-figure img.dino-sketch { animation: dino-act-nod 4.5s ease-in-out infinite; }
+
+.dino-seat.dino-answering .dino-figure svg, .dino-seat.dino-answering .dino-figure img.dino-sketch {
+  animation: dino-act-bow 0.9s ease-in-out 1;
+  transform-origin: 50% 96%;
+}
+
 /* ---- the ambient seats: perched and peeking, here and there ---- */
 
 .dino-ambient {
@@ -136,12 +207,20 @@
   height: 4.4rem;
 }
 
+.dino-ambient .dino-figure img.dino-sketch {
+  height: 4.4rem;
+}
+
 /* pacing walks its perch: the move itself takes the longer road */
 .dino-behaviour-pace {
   transition: left 2.6s linear, top 2.6s linear;
 }
 
 .dino-behaviour-pace .dino-figure svg {
+  animation: dino-step 1.1s ease-in-out infinite;
+}
+
+.dino-behaviour-pace .dino-figure img.dino-sketch {
   animation: dino-step 1.1s ease-in-out infinite;
 }
 
@@ -157,6 +236,11 @@
   transform-origin: 50% 96%;
 }
 
+.dino-behaviour-doze .dino-figure img.dino-sketch {
+  animation: dino-doze 7s ease-in-out infinite;
+  transform-origin: 50% 96%;
+}
+
 /* keeping watch: stillness with the smallest sway */
 @keyframes dino-watch {
   from { transform: rotate(-0.7deg); }
@@ -164,6 +248,11 @@
 }
 
 .dino-behaviour-watch .dino-figure svg {
+  animation: dino-watch 8s ease-in-out infinite alternate;
+  transform-origin: 50% 96%;
+}
+
+.dino-behaviour-watch .dino-figure img.dino-sketch {
   animation: dino-watch 8s ease-in-out infinite alternate;
   transform-origin: 50% 96%;
 }
@@ -176,6 +265,11 @@
 }
 
 .dino-behaviour-preen .dino-figure svg {
+  animation: dino-preen 5.2s ease-in-out infinite;
+  transform-origin: 50% 92%;
+}
+
+.dino-behaviour-preen .dino-figure img.dino-sketch {
   animation: dino-preen 5.2s ease-in-out infinite;
   transform-origin: 50% 92%;
 }
@@ -199,6 +293,10 @@
   height: 4.6rem;
 }
 
+.dino-behaviour-peek .dino-figure img.dino-sketch {
+  height: 4.6rem;
+}
+
 @keyframes dino-peek-left {
   0%, 100% { transform: translateX(-62%); }
   38% { transform: translateX(-24%); }
@@ -213,16 +311,22 @@
 
 .dino-peek-from-left .dino-figure svg { animation: dino-peek-left 6.5s ease-in-out infinite; }
 .dino-peek-from-right .dino-figure svg { animation: dino-peek-right 6.5s ease-in-out infinite; }
+.dino-peek-from-left .dino-figure img.dino-sketch { animation: dino-peek-left 6.5s ease-in-out infinite; }
+.dino-peek-from-right .dino-figure img.dino-sketch { animation: dino-peek-right 6.5s ease-in-out infinite; }
 
 @media (max-width: 640px) {
   .dino-ambient .dino-figure svg { height: 3.4rem; }
+  .dino-ambient .dino-figure img.dino-sketch { height: 3.4rem; }
   .dino-behaviour-peek { width: 2rem; height: 3.6rem; }
   .dino-behaviour-peek .dino-figure svg { height: 3.6rem; }
+  .dino-behaviour-peek .dino-figure img.dino-sketch { height: 3.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dino-figure svg,
-  .dino-ambient .dino-figure svg {
+  .dino-figure img.dino-sketch,
+  .dino-ambient .dino-figure svg,
+  .dino-ambient .dino-figure img.dino-sketch {
     animation: none !important;
   }
   .dino-ambient {

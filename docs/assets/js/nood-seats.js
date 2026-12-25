@@ -36,6 +36,21 @@
           var nameEl = document.querySelector('[data-nood-name-for="' + seat.getAttribute("data-nood-seed") + '"]');
           if (nameEl) nameEl.textContent = nood.seedName;
         }
+        /* A Nood answers touch (Dec 25, 2026, the Seed Life
+         * ruling): a tap on his figure is answered with a nod,
+         * at once, over his kind's own gait. Under reduced
+         * motion he stands whole and still, as before. */
+        var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        if (!reduced) {
+          seat.style.cursor = "pointer";
+          seat.addEventListener("pointerdown", function () {
+            var host2 = seat.closest(".nood-seat") || seat;
+            host2.classList.remove("nood-answering");
+            void host2.offsetWidth;
+            host2.classList.add("nood-answering");
+            window.setTimeout(function () { host2.classList.remove("nood-answering"); }, 950);
+          });
+        }
       } catch (err) {
         /* The drawing failed. The seat's caption still speaks. */
       }
