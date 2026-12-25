@@ -82,8 +82,13 @@ test("the homepage's script stack is deferred, in its own order", () => {
    * 56 from Dec 19, 2026: the Spark-Turned Dress joins the
    * stack (spark-turned-dress.js, after the presence) — where
    * a keeper's Spark stands, the door wears its character.
+   * 58 from Dec 23, 2026: the Dino seed road joins the stack
+   * (dino-companion.js and dino-seats.js, after the motion
+   * layer), on Aaron's word the same day: the Little King
+   * receives at the foot of the front door, grown from his
+   * seed as he stands in the game.
    * The remaining stack is the door's whole deferred stack. */
-  assert.equal(tags.length, 56, "the slim door's stack is whole");
+  assert.equal(tags.length, 58, "the slim door's stack is whole");
   assert.ok(tags.every((t) => /\bdefer\b/.test(t)), "every script in the stack defers");
   const start = read("start.html");
   assert.ok(start.includes("homepage-sphere.js"), "the hero's sphere script stands on Start Here");

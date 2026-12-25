@@ -740,6 +740,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/common-hearth.html",
@@ -831,6 +832,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/covenant-caravan.html",
@@ -951,7 +953,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (143 files)",
+      "title": "docs/assets/css (145 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -985,7 +987,7 @@
     },
     {
       "id": "docs-assets:assets/data-packed",
-      "title": "docs/assets/data-packed (6 files)",
+      "title": "docs/assets/data-packed (8 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1053,7 +1055,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (389 files)",
+      "title": "docs/assets/js (393 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1172,7 +1174,7 @@
     },
     {
       "id": "docs-assets:data",
-      "title": "docs/data (8 files)",
+      "title": "docs/data (9 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2584,7 +2586,9 @@
       "publicUrl": "https://codexofreality.org/farm.html",
       "publicationStatus": "live",
       "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
+      "relatedPages": [
+        "wake-the-world.html"
+      ],
       "canonicalUrl": "https://codexofreality.org/farm.html",
       "privacyEligibility": "utility",
       "discoverability": {
@@ -14374,6 +14378,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/equinox-passage.html",
@@ -14543,6 +14548,7 @@
         "theory/living-technology.html",
         "theory/operators.html",
         "theory/thirteen-moons.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/systems/frequencies.html",
@@ -15485,6 +15491,7 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
+        "wake-the-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -15913,6 +15920,7 @@
         "read-your-own-day.html",
         "shop.html",
         "systems/frequencies.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/moons.html",
@@ -16106,6 +16114,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/garden.html",
@@ -16757,7 +16766,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (59 files)",
+      "title": "scripts/ (60 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -16825,7 +16834,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (484 files)",
+      "title": "tests/ (488 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -21492,6 +21501,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/spark-echo.html",
@@ -21948,6 +21958,7 @@
         "papers.html",
         "shop.html",
         "sparksaver.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/starspark.html",
@@ -22200,6 +22211,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/turning.html",
@@ -23062,6 +23074,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "canonicalUrl": "https://codexofreality.org/map.html",
@@ -23122,7 +23135,7 @@
         "linkedFromHomepage": false,
         "hopsFromHome": 2,
         "hopsFromHomeWithoutAtlas": 2,
-        "inboundPages": 8,
+        "inboundPages": 21,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -23260,7 +23273,8 @@
         "theory.html",
         "theory/equations/eq02.html",
         "theory/memory.html",
-        "theory/operators.html"
+        "theory/operators.html",
+        "wake-the-world.html"
       ],
       "canonicalUrl": "https://codexofreality.org/witness.html",
       "privacyEligibility": "approved-public",

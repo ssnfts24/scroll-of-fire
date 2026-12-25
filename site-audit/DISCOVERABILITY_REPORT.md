@@ -698,7 +698,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `timeline.html` | 2 | 2 | no | yes | 4 |
 | `trade-line.html` | 2 | 2 | no | yes | 5 |
 | `turning.html` | 3 | — | no | yes | 1 |
-| `wake-the-world.html` | 2 | 2 | no | yes | 8 |
+| `wake-the-world.html` | 2 | 2 | no | yes | 21 |
 | `witness-method.html` | 3 | 3 | no | yes | 2 |
 | `witness-world.html` | — | — | no | no | 0 |
 | `witness.html` | 1 | 1 | no | yes | 245 |

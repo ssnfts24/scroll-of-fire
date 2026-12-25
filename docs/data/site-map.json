@@ -917,7 +917,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:04e791e1afba",
+      "content_version": "sha256:a05a27adeda0",
       "maintenance_status": "active",
       "road": {
         "stop": 17,
@@ -984,7 +984,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ddf86e9e0f70",
+      "content_version": "sha256:244c9d5f5346",
       "maintenance_status": "active",
       "road": null
     },
@@ -1418,6 +1418,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1429,7 +1430,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3d321ed6650e",
+      "content_version": "sha256:37f434d17960",
       "maintenance_status": "active",
       "road": null
     },
@@ -1464,7 +1465,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:18687c6a7c5e",
+      "content_version": "sha256:43f336e50c60",
       "maintenance_status": "active",
       "road": null
     },
@@ -1493,6 +1494,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1504,7 +1506,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:03215dda1c4c",
+      "content_version": "sha256:d998dcc047ad",
       "maintenance_status": "active",
       "road": null
     },
@@ -1569,7 +1571,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6ac7599ae2c9",
+      "content_version": "sha256:be3f2ec4a5ed",
       "maintenance_status": "active",
       "road": {
         "stop": 15,
@@ -1648,7 +1650,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:183b23758ab2",
+      "content_version": "sha256:731ca5782b3d",
       "maintenance_status": "active",
       "road": null
     },
@@ -1720,6 +1722,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1734,7 +1737,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9f42a040a874",
+      "content_version": "sha256:23d85966d195",
       "maintenance_status": "active",
       "road": null
     },
@@ -1830,7 +1833,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e6b3c4c32d5f",
+      "content_version": "sha256:77d74fc0cfe5",
       "maintenance_status": "active",
       "road": null
     },
@@ -1843,7 +1846,9 @@
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/farm.html",
       "parent": "index.html",
-      "related_pages": [],
+      "related_pages": [
+        "wake-the-world.html"
+      ],
       "search_keywords": "unsourced",
       "navigation_visibility": "unlisted",
       "available_actions": "unsourced",
@@ -1853,7 +1858,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a8e9a1695672",
+      "content_version": "sha256:a068c366158a",
       "maintenance_status": "active",
       "road": null
     },
@@ -1885,6 +1890,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1896,7 +1902,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4993ef23b552",
+      "content_version": "sha256:16a924dee52c",
       "maintenance_status": "active",
       "road": null
     },
@@ -2188,7 +2194,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7bcbda904c5d",
+      "content_version": "sha256:e974770243f9",
       "maintenance_status": "active",
       "road": {
         "stop": 5,
@@ -2412,7 +2418,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:69875bf8aa0d",
+      "content_version": "sha256:e88ed9365d99",
       "maintenance_status": "active",
       "road": null
     },
@@ -2445,7 +2451,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8b4566a66a79",
+      "content_version": "sha256:92d69bc1ab28",
       "maintenance_status": "active",
       "road": null
     },
@@ -2799,7 +2805,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:15b4c9a4d2f1",
+      "content_version": "sha256:b34c63163e8f",
       "maintenance_status": "active",
       "road": null
     },
@@ -2837,7 +2843,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b9ddfc41e74b",
+      "content_version": "sha256:568c53520803",
       "maintenance_status": "active",
       "road": {
         "stop": 2,
@@ -2927,6 +2933,7 @@
         "teach.html",
         "theory.html",
         "theory/canon.html",
+        "wake-the-world.html",
         "witness.html",
         "your-circle.html"
       ],
@@ -2939,7 +2946,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f8a1785795e2",
+      "content_version": "sha256:d49dd7a65689",
       "maintenance_status": "active",
       "road": null
     },
@@ -2978,7 +2985,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:02a603fa7989",
+      "content_version": "sha256:ed70bac66188",
       "maintenance_status": "r17-protected-terms",
       "road": null
     },
@@ -3015,6 +3022,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3026,7 +3034,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:87b8e15d4e19",
+      "content_version": "sha256:05862f00298f",
       "maintenance_status": "active",
       "road": null
     },
@@ -3096,7 +3104,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1d120fb8b90d",
+      "content_version": "sha256:56928d6d0780",
       "maintenance_status": "active",
       "road": {
         "stop": 18,
@@ -3252,7 +3260,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:746e7ee652d8",
+      "content_version": "sha256:13dfa952a1a6",
       "maintenance_status": "active",
       "road": {
         "stop": 3,
@@ -3317,6 +3325,7 @@
         "read-your-own-day.html",
         "shop.html",
         "systems/frequencies.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3328,7 +3337,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e22a4d4dc1fc",
+      "content_version": "sha256:7ca1ac71ea18",
       "maintenance_status": "active",
       "road": null
     },
@@ -3366,7 +3375,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d1dfc06cd90b",
+      "content_version": "sha256:345885514db4",
       "maintenance_status": "active",
       "road": {
         "stop": 11,
@@ -3874,7 +3883,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e1eddc7682cd",
+      "content_version": "sha256:ad134e10cc84",
       "maintenance_status": "active",
       "road": {
         "stop": 8,
@@ -3952,7 +3961,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b4b328a3bee4",
+      "content_version": "sha256:7b0b2fbee144",
       "maintenance_status": "active",
       "road": {
         "stop": 13,
@@ -12154,7 +12163,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7b01754f9d42",
+      "content_version": "sha256:93dd70f2cded",
       "maintenance_status": "active",
       "road": {
         "stop": 14,
@@ -13286,6 +13295,7 @@
         "systems/frequencies.html",
         "teach.html",
         "theory.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -13297,7 +13307,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e26e998c3201",
+      "content_version": "sha256:37a510e228c3",
       "maintenance_status": "active",
       "road": null
     },
@@ -13359,7 +13369,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:74ed7de89ad4",
+      "content_version": "sha256:cbb5148ae908",
       "maintenance_status": "active",
       "road": {
         "stop": 4,
@@ -13429,7 +13439,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:40acf7f25b74",
+      "content_version": "sha256:912780404800",
       "maintenance_status": "active",
       "road": {
         "stop": 1,
@@ -13512,7 +13522,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f1b58977e94b",
+      "content_version": "sha256:07fa4b684ab1",
       "maintenance_status": "active",
       "road": {
         "stop": 9,
@@ -13585,7 +13595,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bc8fbceab058",
+      "content_version": "sha256:23d3f4663a2b",
       "maintenance_status": "active",
       "road": {
         "stop": 7,
@@ -13852,6 +13862,7 @@
         "papers.html",
         "shop.html",
         "sparksaver.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -13863,7 +13874,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:90e0527f0b7e",
+      "content_version": "sha256:6022c160d922",
       "maintenance_status": "active",
       "road": {
         "stop": 10,
@@ -13993,7 +14004,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ace82872737c",
+      "content_version": "sha256:99c4aee9aa86",
       "maintenance_status": "active",
       "road": {
         "stop": 12,
@@ -14105,6 +14116,7 @@
         "theory/living-technology.html",
         "theory/operators.html",
         "theory/thirteen-moons.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -14116,7 +14128,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f589b10c7789",
+      "content_version": "sha256:dfb57c7d5fcb",
       "maintenance_status": "active",
       "road": null
     },
@@ -15961,7 +15973,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ffd4a44ab0d4",
+      "content_version": "sha256:ee0589a869d2",
       "maintenance_status": "active",
       "road": {
         "stop": 16,
@@ -16013,6 +16025,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "wake-the-world.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -16024,7 +16037,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:aa221d92a64e",
+      "content_version": "sha256:411fd531abb0",
       "maintenance_status": "active",
       "road": null
     },
@@ -16064,7 +16077,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6ca7bdf5363a",
+      "content_version": "sha256:7a996a44826a",
       "maintenance_status": "active",
       "road": {
         "stop": 6,
@@ -16199,7 +16212,8 @@
         "theory.html",
         "theory/equations/eq02.html",
         "theory/memory.html",
-        "theory/operators.html"
+        "theory/operators.html",
+        "wake-the-world.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -16210,7 +16224,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:957c7480764e",
+      "content_version": "sha256:2cf7fb064cf2",
       "maintenance_status": "active",
       "road": null
     },
@@ -16258,7 +16272,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d915b1028463",
+      "content_version": "sha256:28d3d6a43cf1",
       "maintenance_status": "active",
       "road": null
     },

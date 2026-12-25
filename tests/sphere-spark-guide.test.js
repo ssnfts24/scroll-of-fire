@@ -55,17 +55,48 @@ const PROTECTED_BASE = {
   "docs/assets/js/sphere/living-time-calendar-workbench.js": "0883d150c6158f47a1f2d81816e61ba98b15c6f32e2ac5e15dc3777b7f02a3aa",
   "docs/assets/js/sphere/living-time-observatory-workspace.js": "e88dad3b8bec7940562090c7a71a296ae4c807e1b50771ce22bd31b4e55a18ea",
   "docs/assets/js/sphere/living-time-sphere-accessibility.js": "5ea98b61f2762ce7e70b3c1f58676f52fbaf086ba9004273082c4275937c73a8",
-  "docs/assets/js/sphere/living-time-sphere-animation.js": "32dfa3eb69fb402edb222a7c327e364645de861d4bb5e2b2b4098280bc339960",
+  // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
+  // reconciliation, on Aaron's word given this day): the
+  // Sphere Cure (commit 06503adfab, Dec 19, 2026, struck
+  // under his Dec 18 protected-release word) moved this
+  // file — Fault 3: the loop also ticks while the camera's
+  // input smoothing settles after a release (+10/−2); no
+  // cadence cap moved. The cure landed without re-pinning;
+  // this pin now seals the cured bytes as they stand.
+  "docs/assets/js/sphere/living-time-sphere-animation.js": "e5c97ab835ce30dd455d73d398158e4986b284740c4ab64b339e444205a1041e",
   "docs/assets/js/sphere/living-time-sphere-calendar-geometry.js": "8e4c370e8e6e6b98a2e6cf9cb1e00744c656b7ecb9437aa42037e94eef242ff5",
-  "docs/assets/js/sphere/living-time-sphere-camera.js": "e794ed1a0d2ac6d892e8212789cac82376cb64f60fa83a9d8d06645cc1577b5f",
+  // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
+  // reconciliation, on Aaron's word given this day): the
+  // Sphere Cure (commit 06503adfab, Dec 19, 2026) moved
+  // this file — Fault 3: input smoothing, drag/pinch
+  // angles eased on the wheel's own law, with the settle
+  // the animation file now ticks with. Seals the cured
+  // bytes as they stand.
+  "docs/assets/js/sphere/living-time-sphere-camera.js": "c16248eaa1d3b5756c86a852f6bc13c693ff72ed5f0b89458de335d814c07576",
   "docs/assets/js/sphere/living-time-sphere-connections.js": "790789c21016bfb608db30cd87f3295aa75d28546cbe609fb766c68e054f76b3",
-  "docs/assets/js/sphere/living-time-sphere-day-zoom.js": "c63e9ed57b7dc757371eec938617acce24f5f04c30757d7a4aeb5a49733abb8f",
+  // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
+  // reconciliation, on Aaron's word given this day): the
+  // Sphere Cure (commit 06503adfab, Dec 19, 2026) moved
+  // this file — Fault 8's bridge: the day view now reads
+  // the merged three-read view (planner + practice + day
+  // records) instead of the planner alone. Seals the
+  // cured bytes as they stand.
+  "docs/assets/js/sphere/living-time-sphere-day-zoom.js": "1cd4d1c41e3ef4e83a663793c73687f0a34a0dc8a5b4271dfb47f5cfc0383ac0",
   "docs/assets/js/sphere/living-time-sphere-effects.js": "a210603af108ccec6aa6b52fd276950ba2addf6a85002672f378d2522c3399e0",
   "docs/assets/js/sphere/living-time-sphere-everyday.js": "e237a20e4458706a50f92b46facaaa7c7c7afb9e8fce7274c2837ea46240e09c",
   "docs/assets/js/sphere/living-time-sphere-export.js": "ed247f27fa84c890f37257f8b19ed49822910b5f73e9c31a48388fd2594b4bf2",
   "docs/assets/js/sphere/living-time-sphere-extension-host.js": "06bf27100d7f0f281728abaacf169440c851dc0231e0fa48c763e722e7196cc7",
   "docs/assets/js/sphere/living-time-sphere-interaction.js": "8e630536e23591869877c13a78ad304b93f7f642d7a9650a3a7d0fb46b8fc9da",
-  "docs/assets/js/sphere/living-time-sphere-label-manager.js": "a7e68c2021a845165d74f1425c2aba400c28d3f5dabaea495a89d0c507f5fd3b",
+  // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
+  // reconciliation, on Aaron's word given this day): the
+  // Sphere Cure (commit 06503adfab, Dec 19, 2026) moved
+  // this file — Fault 2 (pinned plates re-seat instead of
+  // hiding; the selected day and today can never be
+  // suppressed), Fault 3's label half (the guard cadence
+  // is governor-scaled), and Fault 4 (the Almanac bands
+  // ride this manager's cadence). Seals the cured bytes
+  // as they stand.
+  "docs/assets/js/sphere/living-time-sphere-label-manager.js": "1eebce65d462f64d95ab9ddc8758d39b5b80bc71dce6e472c6cc88c4336487dc",
   "docs/assets/js/sphere/living-time-sphere-layout.js": "1f2ece9d4c3b4090c10d5af6723febca1fbe11c248f5c3d608a452ba09175f4d",
   "docs/assets/js/sphere/living-time-sphere-live-data.js": "0dcd1d55d2bbb047f5172fcc6643dd8bf042e50946742845e6fcfbad12cd1edd",
   // Re-pinned in the open, Dec 12, 2026 (the bigger step, on
@@ -74,15 +105,38 @@ const PROTECTED_BASE = {
   // Hearth's fire stands in the open beneath the lifted
   // globe. The pin, collar, and globe derive from that
   // constant alone; nothing else in the file moved.
-  "docs/assets/js/sphere/living-time-sphere-materials.js": "9062584d575863a3b16e3181544e3cf63a12045567e75e9abfc830acef7b8d68",
+  // Re-pinned again in the open, Dec 23, 2026 (the R1.7
+  // pin reconciliation, on Aaron's word given this day):
+  // the Sphere Cure (commit 06503adfab, Dec 19, 2026)
+  // moved this file — Fault 1: ONE constant again,
+  // globeHeight 0.17 → 0.185, so the lifted globe clears
+  // the flame ring's reach in projection at low cameras
+  // too; the reason stands in the file beside the
+  // constant. Seals the cured bytes as they stand.
+  "docs/assets/js/sphere/living-time-sphere-materials.js": "c79f613e110ed14e9019debbcfd73c0c17ea80fb7b22dfb5a44d817f0abdc8c8",
   "docs/assets/js/sphere/living-time-sphere-metrics.js": "da9fa262f12706ebc63b4c9a8a47aef20517dd1d0c136597658142feb7a88ea7",
   "docs/assets/js/sphere/living-time-sphere-model.js": "42dee0f8e21076388af077152f73c75a723d98411f126419753d952e4d10b4c4",
   "docs/assets/js/sphere/living-time-sphere-mount.js": "4495eee81a1bc68188d28fd9a6b6e71ca90e2a74a78a30ab3290c501c9cb5462",
   "docs/assets/js/sphere/living-time-sphere-planetary-positions.js": "ce8078b98b0f6a7e7d7fbed3fdc25b888d31ae29385c11af2267d6de0b95c32d",
-  "docs/assets/js/sphere/living-time-sphere-renderer-3d.js": "1aca6c404e1adfdda4a29f244e36a1448911ef87e50108d08ebc706fb83b5217",
+  // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
+  // reconciliation, on Aaron's word given this day): the
+  // Sphere Cure (commit 06503adfab, Dec 19, 2026) moved
+  // this file — Fault 1 (the centre's occluders take low
+  // render orders, so the flame ring draws last) and
+  // Fault 6 (the Solar Axis and its progress arc are
+  // band-gated together, off at far). Seals the cured
+  // bytes as they stand.
+  "docs/assets/js/sphere/living-time-sphere-renderer-3d.js": "3712e319c67ab370db4aef401e535383ea7892d18a82629ae9cf25c3430665c7",
   "docs/assets/js/sphere/living-time-sphere-renderer-canvas.js": "410928620e44f7868dc79a4fbb37e1326d1050f54f7aff4b49ee861ffa315c20",
   "docs/assets/js/sphere/living-time-sphere-renderer-svg.js": "af542feac92c6109ba969a227ee053d6306dc8b3b24fcd410bdac0c9c9a1a6a4",
-  "docs/assets/js/sphere/living-time-sphere-semantic-zoom.js": "37c6fa8b777d7b158a72f3c6a87bff5da77c6569668c0106c1412339caf4e346",
+  // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
+  // reconciliation, on Aaron's word given this day): the
+  // Sphere Cure (commit 06503adfab, Dec 19, 2026) moved
+  // this file — Fault 4: the Almanac band gate
+  // (almanacBandStands): a planting band stands only on
+  // the faced Moon, and only in the medium or near band
+  // (+18/−0). Seals the cured bytes as they stand.
+  "docs/assets/js/sphere/living-time-sphere-semantic-zoom.js": "ba01e402a041f4e38ee4ef15ec9947339495833326d7146cc9b3feb9e3f9c0c0",
   "docs/assets/js/sphere/living-time-sphere-state.js": "b5f98fe1a1f560faf9bc8078eb35ae3fe3d5a37efa3710064f43e09001ceb743",
   "docs/assets/js/sphere/living-time-sphere-temporal-legibility.js": "340170f388fbc25fcda9e7ac4fdc2dd615a6ad35f0861d9b882976b338ec36fa",
   "docs/assets/js/sphere/living-time-sphere-temporal-strata.js": "051401a4591df0bd52debf1d43bb325acdbee5e32271eb5ff8ebdace41ad9ad5",
@@ -134,7 +188,21 @@ const PROTECTED_BASE = {
   // own Cloudflare account sets it. The layer lives outside
   // the protected directories and touches no geometry,
   // rendering, camera, motion, selection, or label code.
-  "docs/living-time-sphere.html": "02a603fa7989b24183601123d4a41fab219f20cb86787a833206238e8d6a013f",
+  // Re-pinned again in the open, Dec 23, 2026 (the Winter
+  // Ranger's rim seat, PR #638, on Aaron's word: "Yeah, do
+  // the Ranger rim seat"): twenty-nine lines added, nothing
+  // else moved — a stylesheet link for dino-seats.css and
+  // two defer script tags (dino-companion.js, dino-seats.js)
+  // under standing comments, and one ambient seat span at
+  // the sphere wrapper. The Ranger is drawn on the page's
+  // FRAME, keeping watch along the canvas wrap's top edge,
+  // the rim itself; he takes no clicks and stands over no
+  // control. The Sphere R1.7 itself — its geometry, camera,
+  // motion, and labels, and every protected file below —
+  // is untouched: no protected rendering file moved by a
+  // single byte, and this shell's diff carries no line
+  // inside the canvas wrap.
+  "docs/living-time-sphere.html": "ed70bac661887a94ec99fcd836b7a1574903b782fa9e447885bd293086ee9f13",
   "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",
