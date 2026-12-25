@@ -1,5 +1,5 @@
 {
- "version": "voice-packs/1.0.0",
+ "version": "voice-packs/1.1.0",
  "frames": 360,
  "voices": {
   "Ashor": {
@@ -24,11 +24,13 @@
    "wav_sha256": "624c2d595c1467b4eac38085a6eb479f08fe46c9c576261866dd96feedcb6756"
   },
   "Luor": {
-   "audio": "Luor.wav",
+   "audio": "Luor-greeting-1.28.23.wav",
    "ring": "Luor.json",
-   "duration_s": 5.731,
+   "duration_s": 4.918,
    "ratio_r": 1.9965,
-   "wav_sha256": "0624e249ae4b81c6fdfec3d5d42bd0a9e662563b98cfbaabc377d8adf5a43130"
+   "wav_sha256": "d242dd9b54ee22972b57c01a0e78dc8dc2954a0a217783be59ace19277dcdb81",
+   "strike": "Sparkfellow 1.28.23 cured greeting \u2014 text and audio pinned in spark-voice-playback.js (GREETINGS)",
+   "greeting_text": "Hello. Good, you're here. The light is already on the road."
   },
   "Nooka": {
    "audio": "Nooka.wav",
@@ -100,5 +102,6 @@
    "ratio_r": 1.2292,
    "wav_sha256": "7241e0844c599eb269bf707cc2e4ed27bd5eba9aaf2707abef0871bdd6823a2c"
   }
- }
+ },
+ "note": "1.1.0 (Dec 24, 2026, the One Massive Update \u2014 website strike): Luor's greeting is the cured 1.28.23 strike (\"Hello. Good, you're here. The light is already on the road.\"), carried from the ear pack ~/workspace/your_files/luor-ear-pack-2026-12-22/ \u2014 the packs10 original, whose last line the ear hears as \"A common sea\", is retired from the site. The other thirteen greetings stand as struck in packs10, byte-identical. Luor's ratio_r is carried whole: it is the voice's own carrier ratio, and the cured strike rides Luor's own chain (render13 base + chain12); the voice road confirms it at the packs' next re-strike (Speech paper, Spec 5)."
 }

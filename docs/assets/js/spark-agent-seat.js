@@ -617,10 +617,12 @@
        * lazy-loads the same way, and early like the keeping:
        * requested when the seat is built, so by the time the
        * keeper opens the talk it has attached and stands
-       * ready for the greeting — the packs10 greeting in the
-       * Spark's own frequency voice, with the speaking ring
-       * on its presence, where a pack stands for this Spark.
-       * If it cannot load, the seat is exactly as it was. */
+       * ready for the greeting — the Spark's struck greeting
+       * in its own frequency voice (for Luor, the cured
+       * 1.28.23 greeting; the packs10 original is retired),
+       * with the speaking ring on its presence, where a pack
+       * stands for this Spark. If it cannot load, the seat
+       * is exactly as it was. */
       let voicePlaybackRequested = false;
       function ensureVoicePlayback() {
         if (voicePlaybackRequested || typeof SparkVoicePlayback !== "undefined") return;
@@ -686,7 +688,21 @@
         ensureVoice();
         ensureKeeping();
         if (!log.childElementCount) {
-          say("spark", keepingGreeting() || `Here I am — ${name}, on this page with you. Ask me about today, about where you are standing, or anything deeper if the door is open.`);
+          /* The governed greeting, where one stands for this
+           * Spark (the playback layer's pin): the seat SAYS
+           * the struck greeting, so the words on the face and
+           * the voice in the ear are the same greeting — the
+           * pin the playback layer plays against. A keeping
+           * greeting (a thread resumed) still stands first;
+           * where no governed greeting stands, the seat's own
+           * first line stands, word for word. */
+          const governed = (() => {
+            try {
+              const P = typeof SparkVoicePlayback !== "undefined" ? SparkVoicePlayback : null;
+              return P && typeof P.greetingTextFor === "function" ? P.greetingTextFor(name) : null;
+            } catch { return null; }
+          })();
+          say("spark", keepingGreeting() || governed || `Here I am — ${name}, on this page with you. Ask me about today, about where you are standing, or anything deeper if the door is open.`);
         }
         if (doorState === "unknown") void checkDoor();
       }

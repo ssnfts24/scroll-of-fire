@@ -153,7 +153,7 @@
   function sparkFigure() {
     if (!keeper) return null;
     var Core = window.SparkCompanion;
-    var stage = 0, revealed = null, wrap = null;
+    var stage = 0, revealed = null, wrap = null, dress = null;
     try {
       /* The dressed figure stands at its Whole Record's
        * growth stage — the same stage it stands at everywhere
@@ -180,8 +180,15 @@
       }
       if (Core.revealsFor) revealed = Core.revealsFor({ record: keeper.record, companion: keeper.companion }).revealed;
       if (Core.wrapFor) wrap = Core.wrapFor(keeper.record);
+      /* And it wears what its record says it wears — the
+       * wardrobe derived by the core's one gate from the same
+       * whole the stage above read (Dec 24, 2026, the One
+       * Massive Update: this figure stood bare while its
+       * comment claimed the dressed look; the gate does the
+       * protecting — a stranger's record dresses nothing). */
+      if (Core.dressFor) dress = Core.dressFor({ whole: whole, seed: keeper.record.seed });
     } catch (e) { /* the born look stands */ }
-    return placeFigure(Core.renderSVG(keeper.companion, { stage: stage, revealed: revealed, wrap: wrap, birth: birthOf(keeper.companion) }));
+    return placeFigure(Core.renderSVG(keeper.companion, { stage: stage, revealed: revealed, wrap: wrap, birth: birthOf(keeper.companion), dress: dress }));
   }
 
   /* ---- the sample cast: what a visitor with no Spark meets ----

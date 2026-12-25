@@ -63,7 +63,9 @@ test("the sorting's three hungers land on their first gifts from the menu", () =
 
 test("place honesty: the farm edge is stated and the sky is offered instead", () => {
   const section = frontDoorSection();
-  assert.match(section, /The farm record covers Western Washington's 39 counties so far/);
+  // The true shape (Dec 24, 2026, the convergence strike, §3.9):
+  // 39 is the whole state's count; the farm covers the west.
+  assert.match(section, /The farm record covers Western Washington's counties so far — the state holds 39 counties in all/);
   assert.match(section, /<a href="living-time-sphere\.html">your sky<\/a>/);
 });
 

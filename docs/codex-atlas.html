@@ -124,7 +124,7 @@
       <label>Status <select name="status"><option value="">All statuses</option><option value="live">Live</option><option value="source-only">Source only</option><option value="prototype">Prototype</option><option value="archived">Archived</option><option value="planned">Planned</option></select></label>
       <button type="reset" class="btn">Clear filters</button>
     </form>
-    <p class="atlas-count" role="status" aria-live="polite" data-atlas-count>117 resources in 6 areas</p>
+    <p class="atlas-count" role="status" aria-live="polite" data-atlas-count>119 resources in 6 areas</p>
     <p class="atlas-empty" data-atlas-empty hidden>No resources match these filters. Clear a filter or search for a different word.</p>
     <section class="atlas-area" id="area-scroll-scripture" data-atlas-area="scroll-scripture" aria-labelledby="area-scroll-scripture-title">
       <header>
@@ -547,6 +547,18 @@
           <p>SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 1.8.0, holding no internet permission. The watch is a witness, not a wall. Its price is not yet ruled.</p>
           <p class="atlas-related"><strong>Related pages:</strong> <a href="sparkept.html">Sparkept — The Vault That Cannot Phone Home</a> · <a href="sparkfellow.html">Sparkfellow: The One Door</a> · <a href="papers.html">The White Papers</a></p>
         </li>
+        <li class="atlas-card" data-atlas-card data-id="sparkboard" data-area="systems" data-category="App" data-type="tool" data-status="live">
+          <h3><a class="atlas-card-title" href="sparkboard.html">Sparkboard: The House Keyboard</a></h3>
+          <p class="atlas-meta"><span class="atlas-badge atlas-badge--live">Live</span><span>tool</span><span>App</span></p>
+          <p>Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark, under the Mend Law — a word you finished is never replaced. Its fault ledger lives on the phone alone, under its own switch. Version 1.7.14. $9.99 founding / $19.99 standard. Depicted on the site; handed out only when its road opens.</p>
+          <p class="atlas-related"><strong>Related pages:</strong> <a href="sparkfellow.html">Sparkfellow: The One Door</a> · <a href="sparkworks.html">Sparkworks: The Private Studio</a> · <a href="sparkept.html">Sparkept — The Vault That Cannot Phone Home</a></p>
+        </li>
+        <li class="atlas-card" data-atlas-card data-id="sparkworks" data-area="systems" data-category="App" data-type="tool" data-status="live">
+          <h3><a class="atlas-card-title" href="sparkworks.html">Sparkworks: The Private Studio</a></h3>
+          <p class="atlas-meta"><span class="atlas-badge atlas-badge--live">Live</span><span>tool</span><span>App</span></p>
+          <p>Sparkworks, the Codex of Reality's private studio: record and make on your own phone, with no internet permission at all, so what you make cannot leave the phone through it. Version 1.2.0. $19 founding / $29 standard. Depicted on the site; handed out only when its road opens.</p>
+          <p class="atlas-related"><strong>Related pages:</strong> <a href="sparkfellow.html">Sparkfellow: The One Door</a> · <a href="sparkboard.html">Sparkboard: The House Keyboard</a></p>
+        </li>
         <li class="atlas-card" data-atlas-card data-id="starspark" data-area="systems" data-category="App" data-type="tool" data-status="live">
           <h3><a class="atlas-card-title" href="starspark.html">StarSpark Astrology: The Living Birth Chart</a></h3>
           <p class="atlas-meta"><span class="atlas-badge atlas-badge--live">Live</span><span>tool</span><span>App</span></p>
@@ -909,9 +921,28 @@
   <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-3"></script>
   <script defer src="assets/js/day-telling.js?v=20261119-1"></script>
   <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+  <script defer src="assets/js/release-state.js?v=20261224-1"></script>
   <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
   <script src="assets/js/living-trail.js?v=20261120-1"></script>
   <script src="assets/js/story-layer.js?v=20261120-1"></script>
   <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
+
+  <!-- ONWARD DOOR (the viral line, Dec 24, 2026): every public page ends at a door, never a wall. Stamped by scripts/apply-onward-door.mjs · edit the stamp, not the pages. -->
+  <nav class="onward-door" data-onward-door aria-label="Where next">
+    <style>
+      .onward-door{max-width:1100px;margin:2.5rem auto 0;padding:1.25rem 1rem 1.5rem;border-top:1px solid rgba(201,162,39,.35);font-family:inherit}
+      .onward-door-lede{margin:0 0 .9rem;font-size:1.05rem}
+      .onward-door ul{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+      .onward-door a{display:block;padding:.85rem 1rem;border:1px solid rgba(201,162,39,.45);border-radius:12px;text-decoration:none;color:inherit;background:rgba(201,162,39,.06)}
+      .onward-door a strong{display:block;font-size:1rem}
+      .onward-door a span{display:block;margin-top:.25rem;font-size:.9rem;opacity:.85;line-height:1.45}
+    </style>
+    <p class="onward-door-lede">This page ends at a door, not a wall. Where next?</p>
+    <ul>
+      <li><a href="./episodes.html"><strong>Watch the films</strong><span>The Episode Library: the work, filmed.</span></a></li>
+      <li><a href="./app.html"><strong>Meet the apps</strong><span>Every app shown, each with its road.</span></a></li>
+      <li><a href="./sparkept.html"><strong>Become a tester</strong><span>Sparkept and Living Day are in testers' hands. The door stands open.</span></a></li>
+    </ul>
+  </nav>
 </body>
 </html>

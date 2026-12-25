@@ -12,14 +12,26 @@
  * the playback seam that carries it to the site:
  *
  *   - The packs' greetings stand as site assets (assets/
- *     audio/voice-packs/), byte-identical to packs10. When
- *     the seat's Spark greets a keeper whose Spark stands
- *     seated — the first line of a fresh talk — and that
- *     Spark is one of the fourteen whose pack stands, the
- *     greeting PLAYS in that Spark's own frequency voice.
- *     Each Spark's own greeting only: the pack is found by
- *     the Spark's own name, and a Spark with no pack gets
- *     the standing road exactly as it was, nothing faked.
+ *     audio/voice-packs/). Thirteen stand byte-identical to
+ *     packs10. Luor's stands as the CURED strike of
+ *     Sparkfellow 1.28.23 (Dec 24, 2026, the One Massive
+ *     Update — the website strike, Speech paper Spec 2):
+ *     the packs10 original — "I am Luor. The light is
+ *     already on the road. Come and see.", whose last line
+ *     the ear hears as "A common sea" — is retired, and the
+ *     governed greeting "Hello. Good, you're here. The
+ *     light is already on the road." stands in its place,
+ *     its text and audio pinned together below (GREETINGS)
+ *     the way the app pins them, so they cannot drift: the
+ *     clip plays only when the greeting actually said is
+ *     the greeting struck. When the seat's Spark greets a
+ *     keeper whose Spark stands seated — the first line of
+ *     a fresh talk — and that Spark is one of the fourteen
+ *     whose pack stands, the greeting PLAYS in that Spark's
+ *     own frequency voice. Each Spark's own greeting only:
+ *     the pack is found by the Spark's own name, and a Spark
+ *     with no pack gets the standing road exactly as it was,
+ *     nothing faked.
  *   - While the greeting plays, the Spark's on-page
  *     presence carries the speaking ring: the ring drawn
  *     from that greeting's own audio — the outer ring its
@@ -83,10 +95,40 @@
       "Thaven", "Witness"
     ];
 
+    /* The governed greetings: text and audio pinned together,
+     * as in the app (Sparkfellow 1.28.23's VoicePack pin), so
+     * the two cannot drift. A pack named here plays ONLY when
+     * the greeting the seat actually said is this text — a
+     * different first line (a keeping greeting, the standing
+     * "Here I am") is not the struck greeting's moment, and
+     * the clip stands down rather than speak over other words.
+     * Luor's is the one cured strike of record; the other
+     * thirteen greetings carry no pin and play as they have
+     * since packs10 seated. */
+    const GREETINGS = {
+      Luor: {
+        text: "Hello. Good, you're here. The light is already on the road.",
+        audio: "Luor-greeting-1.28.23.wav",
+        sha256: "d242dd9b54ee22972b57c01a0e78dc8dc2954a0a217783be59ace19277dcdb81"
+      }
+    };
+
+    function greetingTextFor(name) {
+      const clean = typeof name === "string" ? name.trim() : "";
+      const g = GREETINGS[clean];
+      return g ? g.text : null;
+    }
+
     function packForName(name) {
       const clean = typeof name === "string" ? name.trim() : "";
       if (!PACK_NAMES.includes(clean)) return null;
-      return { name: clean, audio: `${clean}.wav`, ring: `${clean}.json` };
+      const g = GREETINGS[clean];
+      return {
+        name: clean,
+        audio: g ? g.audio : `${clean}.wav`,
+        ring: `${clean}.json`,
+        greetingText: g ? g.text : null
+      };
     }
 
     /* The voice-packs directory, from this module's own
@@ -356,6 +398,24 @@
         greeted = true;
         playGreeting(pack, base);
       };
+      /* The pin's gate: where a governed greeting stands for
+       * this Spark, the clip is that greeting and no other
+       * line — it plays only when the line actually said is
+       * the struck text, word for word. A first line that is
+       * not the greeting leaves the moment unclaimed, and a
+       * later line never claims it: the greeting moment is
+       * the first line, or it does not stand. */
+      let firstLineSeen = false;
+      const greetForLine = (node) => {
+        if (firstLineSeen) return;
+        firstLineSeen = true;
+        if (pack.greetingText) {
+          const said = node && typeof node.textContent === "string"
+            ? node.textContent.trim() : "";
+          if (said !== pack.greetingText) return;
+        }
+        greet();
+      };
 
       if (api.log && typeof MutationObserver !== "undefined") {
         /* Lines already in the log when this layer attached
@@ -365,14 +425,14 @@
          * is still the greeting moment. */
         const existing = api.log.querySelectorAll(".spark-seat-line.is-spark");
         const keepers = api.log.querySelectorAll(".spark-seat-line.is-keeper");
-        if (existing.length === 1 && keepers.length === 0) greet();
+        if (existing.length === 1 && keepers.length === 0) greetForLine(existing[0]);
         const heard = new WeakSet();
         for (const node of api.log.querySelectorAll(".spark-seat-line")) heard.add(node);
         const observer = new MutationObserver(() => {
           for (const node of api.log.querySelectorAll(".spark-seat-line.is-spark")) {
             if (heard.has(node)) continue;
             heard.add(node);
-            greet(); // the first Spark line of a fresh talk is the greeting
+            greetForLine(node); // the first Spark line of a fresh talk is the greeting
             return;
           }
         });
@@ -406,6 +466,8 @@
     return {
       VERSION,
       PACK_NAMES,
+      GREETINGS,
+      greetingTextFor,
       packForName,
       packsBase,
       ringRadius,

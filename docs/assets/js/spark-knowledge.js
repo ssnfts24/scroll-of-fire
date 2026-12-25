@@ -623,7 +623,7 @@ window.SparkKnowledge = {
   {
    "path": "pay.html",
    "name": "Pay at the Table · Codex of Reality",
-   "about": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venm…",
+   "about": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, by card, Venmo, Cash App, or PayPal.",
    "domain": "Products"
   },
   {
@@ -782,6 +782,12 @@ window.SparkKnowledge = {
    "domain": "Play"
   },
   {
+   "path": "sparkboard.html",
+   "name": "Sparkboard · Codex of Reality",
+   "about": "Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark.",
+   "domain": "Products"
+  },
+  {
    "path": "sparkept-privacy.html",
    "name": "Sparkept Privacy · Codex of Reality",
    "about": "Sparkept privacy, in plain words: an offline password vault that collects nothing, shares nothing, and connects to nothing.",
@@ -814,6 +820,12 @@ window.SparkKnowledge = {
    "path": "sparksaver.html",
    "name": "SparkSaver · Codex of Reality",
    "about": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust stand…",
+   "domain": "Products"
+  },
+  {
+   "path": "sparkworks.html",
+   "name": "Sparkworks · Codex of Reality",
+   "about": "Sparkworks, the Codex of Reality's private studio: record and make on your own phone, with no internet permission at all.",
    "domain": "Products"
   },
   {

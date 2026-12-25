@@ -1196,9 +1196,9 @@ body.shop-page.shop-good-view-open .spark-presence-bubble{
 .shop-chip{
   flex:none;
   padding:.42rem .8rem;
-  border:1px solid rgba(255,255,255,.2);
+  border:1px solid rgba(243,201,122,.45);
   border-radius:999px;
-  background:rgba(255,255,255,.04);
+  background:#05070d;
   color:var(--text);
   font:inherit;
   font-size:.86rem;

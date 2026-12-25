@@ -38,12 +38,30 @@ html[data-lmt="on"] {
   --moon-accent: var(--lmt-accent-day);
   --day-accent: var(--lmt-accent-day);
 }
+/* The House Dress Turn (Amendment 1, landed Dec 24, 2026 by
+   the One Massive Update's website strike): when the dress-
+   turn layer stands (html[data-hdt="on"], stamped by
+   house-dress-turn.js from the canonical calendar), the
+   wash wears the amendment's numbers — the Moon's light
+   leans the accent at three-quarters (the surface's own
+   tint keeps the remaining quarter, so the family
+   resemblance holds and the Moon speaks first), the glow
+   sits where the hour puts it and warms or cools on the
+   rim's lerp, the Moon wash's depth rides the day's depth,
+   and the ground lifts toward the wash at full depth.
+   Every --hdt-* fallback below is the standing value, so
+   a page the layer never reaches is byte-for-byte the
+   face it was. Identity never turns: the family-gold
+   marks are not read from these variables, anywhere. */
+html[data-hdt="on"] {
+  --lmt-accent-day: color-mix(in oklab, color-mix(in oklab, var(--lmt-accent) 25%, var(--hdt-wash) 75%) calc(100% - var(--lmt-day-shift, 0%)), #ffffff);
+}
 html[data-lmt="on"] body {
   background-color: var(--lmt-bg) !important;
   background-image:
-    radial-gradient(120% 55% at 50% -10%, color-mix(in oklab, var(--lmt-daypart-tint, #ffffff) calc(var(--lmt-glow-strength, .12) * 100%), transparent), transparent 62%),
-    radial-gradient(90% 50% at 85% 110%, color-mix(in oklab, var(--lmt-accent) 7%, transparent), transparent 60%),
-    linear-gradient(180deg, var(--lmt-bg), var(--lmt-bg2)) !important;
+    radial-gradient(120% 55% at var(--hdt-glow-x, 50%) var(--hdt-glow-y, -10%), color-mix(in oklab, var(--hdt-rim-color, var(--lmt-daypart-tint, #ffffff)) calc((var(--lmt-glow-strength, .12) + var(--hdt-glow-boost, 0)) * 100%), transparent), transparent 62%),
+    radial-gradient(90% 50% at 85% 110%, color-mix(in oklab, var(--hdt-wash, var(--lmt-accent)) calc(var(--hdt-wash-alpha, .07) * 100%), transparent), transparent 60%),
+    linear-gradient(180deg, var(--lmt-bg), color-mix(in oklab, var(--lmt-bg2) calc((1 - var(--hdt-lift, 0)) * 100%), var(--hdt-wash, var(--lmt-bg2)))) !important;
 }
 
 /* ---- Day line + today's one thing ---- */
@@ -51,7 +69,13 @@ html[data-lmt="on"] body {
   display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .9rem;
   padding: .45rem 1rem .55rem;
   background: color-mix(in oklab, var(--lmt-bg2, #0a0a0a) 82%, #000000);
-  border-bottom: 1px solid color-mix(in oklab, var(--lmt-accent, #f3c97a) 45%, transparent);
+  /* The day line's rim is the site's own place for the
+     dress's rim channel (Amendment 2 — the light worn where
+     the surface carries light): its colour is the hour's
+     rim lerp and its strength scales with the day's depth
+     and the Turning swell, through the --hdt-* variables;
+     the fallbacks are the standing colour and strength. */
+  border-bottom: 1px solid color-mix(in oklab, var(--hdt-rim-color, var(--lmt-accent, #f3c97a)) calc(var(--hdt-rim-strength, 1) * 45%), transparent);
   color: #eae7df; font-size: .86rem; line-height: 1.35;
   position: relative; z-index: 60;
 }

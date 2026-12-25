@@ -120,6 +120,11 @@ const DOMAIN_RULES = [
     "shop.html", "downloads.html", "install.html", "app.html", "pay.html", "how-buying-works.html", "common-hearth.html",
     "sparkept.html",
     "miteshelf.html", "payback.html", "sparksaver.html", "starspark.html", "number-witness.html", "story-witness.html", "dino-goods.html", "trade-line.html", "apl-cor-law.html",
+    // Sparkboard and Sparkworks (Dec 24, 2026): the keyboard and
+    // the studio take their own pages beside their brothers in
+    // Products — depicted, priced, and handed out only when
+    // their roads open (the One Spark, Everywhere site strike).
+    "sparkboard.html", "sparkworks.html",
     "assets/data/downloads-archive.html",
   ].includes(p), "Products"],
   [p => [

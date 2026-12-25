@@ -70,13 +70,21 @@ export function stripHtml(road, index, kind) {
   else parts.push(`It opens the road.`);
   if (next) parts.push(`After it: <a href="${rel(stop.page, next.page)}">${next.name}</a>.`);
   else parts.push(`It closes the road's family; the papers stand beyond it.`);
+  /* The head strip is the one-line place card (the Striking
+   * Appearance wiring, Dec 24, 2026): stop, name, neighbours —
+   * nothing more stands between the door and the page's own
+   * headline. The whole telling (the tie line and every tie)
+   * stands once, at the foot. */
+  if (kind === "head") {
+    return `<aside class="road-strip" data-road-strip="head" aria-label="Where this stop stands on the Road"><p>${parts.join(" ")}</p></aside>`;
+  }
   let ties = `Ties: ${stop.tieLine}`;
   const groups = [];
   if (stop.dependsOn.length) groups.push(`Depends on ${linkList(stop.page, stop.dependsOn)}`);
   if (stop.dependedOnBy.length) groups.push(`depended on by ${linkList(stop.page, stop.dependedOnBy)}`);
   if (stop.sharesGround.length) groups.push(`shares ground with ${linkList(stop.page, stop.sharesGround)}`);
   if (groups.length) ties += ` ${groups.join("; ")}.`;
-  const label = kind === "head" ? "Where this stop stands on the Road" : "The Road, from this stop";
+  const label = "The Road, from this stop";
   return `<aside class="road-strip" data-road-strip="${kind}" aria-label="${label}"><p>${parts.join(" ")} ${ties}</p></aside>`;
 }
 
