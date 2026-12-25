@@ -62,7 +62,14 @@ test("no-install-prompting: the install event lives in exactly two files", () =>
     .filter((p) => read(p).toLowerCase().includes("beforeinstallprompt"))
     .map(rel)
     .sort();
+  /* CSP cure (Dec 25, 2026): pay.html's own scripts moved under
+   * assets/js/inline/, so the Pay page's install seat — which meets
+   * the event, prevents it, and fires it only on the seat button's
+   * own tap (a deliberate visitor act, the road this law allows) —
+   * now stands inside this walk's scope and is named here. At the
+   * law's pinning it rode inline in the page, outside the walk. */
   assert.deepEqual(mentioning, [
+    "docs/assets/js/inline/5b43603652bf1559.js",
     "docs/assets/js/pwa.js",
     "docs/assets/js/site.js",
   ]);
@@ -72,8 +79,14 @@ test("no-install-prompting: no prompt() call on any install path, anywhere", () 
   const withPrompt = allJs
     .filter((p) => read(p).includes(".prompt("))
     .map(rel);
-  assert.deepEqual(withPrompt, ["docs/assets/js/spark-keeper-mind.js"],
-    "the only .prompt( on the site is the keeper-words dialog");
+  /* CSP cure (Dec 25, 2026): the second .prompt( is the Pay seat's
+   * deferredPrompt.prompt() — the captured install event fired only
+   * by the visitor's own tap on the seat's button, never uninvited. */
+  assert.deepEqual(withPrompt, [
+    "docs/assets/js/inline/5b43603652bf1559.js",
+    "docs/assets/js/spark-keeper-mind.js",
+  ],
+    "the only .prompt( calls are the keeper-words dialog and the Pay seat's deliberate-act install prompt");
   const keeperMind = read(path.join(jsRoot, "spark-keeper-mind.js"));
   assert.ok(!keeperMind.includes("beforeinstallprompt"),
     "the keeper-words dialog has nothing to do with installing");

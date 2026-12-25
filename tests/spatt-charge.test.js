@@ -343,7 +343,11 @@ test("the frame's own controls carry the focus rule too", async () => {
 });
 
 test("the directory page: the filter stands, and its focus is visible", () => {
-  const page = read("docs/spatt/index.html");
+  const pageHtml = read("docs/spatt/index.html");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external file under
+  // assets/js/inline/; read it with the page.
+  const page = pageHtml + "\n" + [...pageHtml.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.ok(page.includes('id="shopFind"'), "the directory's find field stands");
   assert.ok(page.includes("data-find"), "the shop cards carry what the filter reads");
   assert.ok(page.includes("FIND_TRIGGER"), "the filter wakes at its standing count");

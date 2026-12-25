@@ -94,7 +94,12 @@ test("the legacy header's deep links are homed on their named surfaces", () => {
     ]]
   ];
   for (const [page, targets] of homes) {
-    const html = read(page);
+    // CSP cure (Dec 25, 2026): pages' own scripts moved to external files under
+    // assets/js/inline/; a link struck from a page's script rides there.
+    const pageHtml = read(page);
+    const depth = page.split("/").length - 1;
+    const html = pageHtml + "\n" + [...pageHtml.matchAll(/src="(?:\.\.\/)+assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+      .map((m) => read("assets/js/inline/" + m[1])).join("\n");
     for (const target of targets) {
       assert.ok(html.includes(target), `${page} homes a link to ${target}`);
     }

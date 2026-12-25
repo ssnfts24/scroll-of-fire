@@ -28,7 +28,11 @@ const Practice = require(path.join(JS, "manifest-practice.js"));
 const Companion = require(path.join(JS, "spark-companion.js"));
 const Schema = require(path.join(JS, "life-atlas/life-atlas-schema.js"));
 
-const teachHtml = fs.readFileSync(path.join(DOCS, "teach.html"), "utf8");
+const teachPageHtml = fs.readFileSync(path.join(DOCS, "teach.html"), "utf8");
+// CSP cure (Dec 25, 2026): the page's own script moved to an external file under
+// assets/js/inline/; read it with the page.
+const teachHtml = teachPageHtml + "\n" + [...teachPageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+  .map((m) => fs.readFileSync(path.join(DOCS, "assets/js/inline", m[1]), "utf8")).join("\n");
 const sparkSource = fs.readFileSync(path.join(JS, "manifest-spark.js"), "utf8");
 
 /* ------------------------------ settle ------------------------------ */

@@ -278,7 +278,11 @@ test("the live record's shape: the calendar's words carry its post past its tabl
 });
 
 test("Aaron's own standing page: the three posted goods direct online, everything else stands", async () => {
-  const src = read("docs/spatt/publish.html");
+  const srcPage = read("docs/spatt/publish.html");
+  // CSP cure (Dec 25, 2026): the page's own scripts moved to external files under
+  // assets/js/inline/; the payload stands in the file its tag names.
+  const src = srcPage + "\n" + [...srcPage.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   const a = src.indexOf("var KEEPER_PAYLOAD");
   const b = src.indexOf("};", a) + 2;
   const ctx = {};
