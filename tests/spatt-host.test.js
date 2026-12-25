@@ -265,7 +265,11 @@ test("the founding list keeps its own roads, and publish no longer reads it", as
 });
 
 test("the site pages stand: directory, rules confirmed, keeper readout", () => {
-  const dir = read("docs/spatt/index.html");
+  const dirPage = read("docs/spatt/index.html");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external
+  // file under assets/js/inline/; the directory call rides there now.
+  const dir = dirPage + "\n" + [...dirPage.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.match(dir, /Hosted Shops/);
   assert.match(dir, /spatt-host\?action=directory/);
   const rules = read("docs/spatt/rules.html");
@@ -283,7 +287,9 @@ test("the site pages stand: directory, rules confirmed, keeper readout", () => {
      promising the founding circle): no staging language in
      the page or its preview words, while the founding list's
      own road — the form and its button — stands untouched. */
-  const about = read("docs/spatt/about.html");
+  const aboutPage = read("docs/spatt/about.html");
+  const about = aboutPage + "\n" + [...aboutPage.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.match(about, /Whoever holds the app may stand a shop here/);
   assert.doesNotMatch(about, /founding circle/);
   assert.doesNotMatch(about, /[Rr]aise your hand/);
@@ -306,7 +312,9 @@ test("the site pages stand: directory, rules confirmed, keeper readout", () => {
   assert.match(about, /Claim my seat/);
   assert.doesNotMatch(about, /Sign me up/);
   assert.match(about, /The first thirteen are the testers/);
-  const keeper = read("docs/spatt/keeper.html");
+  const keeperPage = read("docs/spatt/keeper.html");
+  const keeper = keeperPage + "\n" + [...keeperPage.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.match(keeper, /X-Spatt-House-Key/);
   assert.match(keeper, /founding-add/);
   assert.match(keeper, /keeper-unpublish/);
@@ -594,7 +602,11 @@ test("v10: multi-shop: one seller, several shops, the directory showing them as 
   const r = await core.handleSpatt(store, "directory", {}, CTX);
   assert.equal(r.json.shops.length, 2);
   assert.ok(r.json.shops.every((s) => s.seller === "Marta Ellison"), "both shops carry the one seller");
-  const dir = read("docs/spatt/index.html");
+  const dirPage = read("docs/spatt/index.html");
+  // CSP cure (Dec 25, 2026): the directory script moved to an external
+  // file under assets/js/inline/; its words ride there now.
+  const dir = dirPage + "\n" + [...dirPage.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.match(dir, /Shops of /, "the directory groups them under the seller's name");
   assert.match(dir, /FIND_TRIGGER = 8/, "the find box stands ready on its trigger");
   assert.equal(core.FIND_TRIGGER, 8);
