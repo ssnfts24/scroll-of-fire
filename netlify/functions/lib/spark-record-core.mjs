@@ -49,10 +49,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
 const CORE_FILE = "docs/assets/js/spark-companion.js";
 const WHOLE_FILE = "docs/assets/js/spark-whole-record.js";
+const PACKED_FILE = "docs/assets/js/spark-packed-record.js";
 
 /* A Whole Record is a short code, not a document. The
  * cap is generous headroom over the richest record the
@@ -123,9 +125,61 @@ export function isForeignShaped(engine, rec, text) {
     && engine.Whole.sealStandsOverStoredBody(text);
 }
 
+/* ============ the packed travelling twin (Dec 24, 2026) ============
+ * The Whole Record's Mites-packed form (spark-packed-record.js,
+ * the PKR1 envelope under the "SPK2-" head) travels BESIDE the
+ * plain form. This door accepts both: a packed text is opened
+ * to the plain record it carries before any judgement is made,
+ * and everything downstream — validation, union, storage —
+ * only ever holds the plain canonical record. A packed form
+ * that does not open whole (drift, truncation, a foreign
+ * envelope) opens to nothing and is refused whole by the same
+ * refusals the plain form meets. When the packed module itself
+ * cannot be read, a packed text fails closed the way an
+ * unavailable engine does; a plain text is never affected. */
+
+let packedCache = undefined;
+
+/** The packed-record module, loaded once per process, or
+ *  null when its file cannot be read on this road. */
+export function loadPackedRecord() {
+  if (packedCache !== undefined) return packedCache;
+  const require = createRequire(import.meta.url);
+  for (const rootDir of candidateRoots(import.meta.url)) {
+    try {
+      const packed = require(path.join(rootDir, PACKED_FILE));
+      if (packed && typeof packed.openRecord === "function"
+          && typeof packed.packRecord === "function") {
+        packedCache = packed;
+        return packedCache;
+      }
+    } catch { /* try the next candidate root */ }
+  }
+  packedCache = null;
+  return packedCache;
+}
+
+/** A travelling form opened to the plain record it carries.
+ *  A plain text returns as it stands; a packed text returns
+ *  its plain record, or null when it does not open whole. */
+export function openRecordText(text) {
+  if (typeof text !== "string") return text;
+  if (!text.trim().startsWith("SPK2-")) return text;
+  const packed = loadPackedRecord();
+  if (!packed) return null;
+  try {
+    return packed.openRecord(text);
+  } catch {
+    return null;
+  }
+}
+
 /** The passport code a record text carries, or null
- *  when the text does not parse to a verified Spark. */
+ *  when the text does not parse to a verified Spark. A
+ *  packed text is judged by the record it opens to. */
 export function passportOfRecordText(engine, text) {
+  if (typeof text !== "string" || !text) return null;
+  text = openRecordText(text);
   if (typeof text !== "string" || !text) return null;
   try {
     const rec = engine.Whole.parse(text, engine.Core);
@@ -149,6 +203,13 @@ export function passportOfRecordText(engine, text) {
  * { ok:false, reason }.
  */
 export function validateSparkRecordText(engine, text) {
+  if (typeof text !== "string" || !text) {
+    return { ok: false, reason: "spark-record-shape" };
+  }
+  /* The packed twin is judged by the plain record it opens
+   * to; a packed form that does not open whole is refused
+   * whole, as shape. The cap judges the opened record. */
+  text = openRecordText(text);
   if (typeof text !== "string" || !text) {
     return { ok: false, reason: "spark-record-shape" };
   }
@@ -193,6 +254,16 @@ export function validateSparkRecordText(engine, text) {
  */
 export function unionSparkRecordTexts(engine, standingText, incomingText) {
   const { Core, Whole } = engine;
+  /* Either side may arrive in its packed travelling form;
+   * both are opened to their plain records first, and a
+   * side that does not open whole refuses the union whole.
+   * The result is composed plain, as it always has been. */
+  standingText = openRecordText(standingText);
+  incomingText = openRecordText(incomingText);
+  if (typeof standingText !== "string" || !standingText
+      || typeof incomingText !== "string" || !incomingText) {
+    return { ok: false, reason: "spark-record-shape" };
+  }
   let standing = null;
   let incoming = null;
   try {
