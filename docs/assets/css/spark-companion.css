@@ -880,15 +880,15 @@
 .spark-encounter::before {
   content: "";
   position: absolute;
-  left: 58px;
-  right: -18px;
-  top: -18px;
-  bottom: -18px;
+  left: 40px;
+  right: -4px;
+  top: -10px;
+  bottom: -10px;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(ellipse 88% 86% at 50% 50%,
-    rgba(3, 5, 10, 0.94) 0%, rgba(3, 5, 10, 0.9) 52%,
-    rgba(3, 5, 10, 0.62) 78%, rgba(3, 5, 10, 0) 100%);
+  background: radial-gradient(ellipse 92% 90% at 50% 50%,
+    rgba(3, 5, 10, 0.94) 0%, rgba(3, 5, 10, 0.9) 48%,
+    rgba(3, 5, 10, 0.62) 74%, rgba(3, 5, 10, 0) 100%);
   pointer-events: none;
 }
 
@@ -963,6 +963,38 @@
   color: var(--spark-dim);
   font-size: 0.9rem;
   cursor: pointer;
+}
+
+/* The meeting at a phone's measure (the I-1 panel cure,
+ * Dec 25, 2026): the pool once ran 18px past the panel on
+ * every side but one, so at phone width the disc crossed
+ * the screen's edge and read as a vast dark disc over the
+ * door, the panel's own scroll width 18px wider than the
+ * panel. The pool now hugs the words — 4px of fade past
+ * them at most, inside the host's own 12px stand-off from
+ * the screen edge — and the panel itself takes the
+ * phone's full measure less its stand-off, its words at
+ * a phone's reading size. The figure beside the words
+ * keeps the shared presence measure; only the panel's
+ * layout is struck here. */
+@media (max-width: 480px) {
+  .spark-encounter {
+    max-width: calc(100vw - 20px);
+    gap: 10px;
+    padding: 6px 2px;
+  }
+
+  .spark-encounter::before {
+    left: 32px;
+    right: -2px;
+    top: -12px;
+    bottom: -10px;
+  }
+
+  .spark-encounter-words p {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
 }
 
 /* After "Not now": the same Spark, waiting as a small ember at the

@@ -121,24 +121,43 @@
     }
 
     place(0);
+
+    /* The spots are dealt from the anchor's measure at birth,
+     * but a page's head is still settling then: fonts land,
+     * bars above the anchor find their height, and a spot
+     * dealt from the unsettled measure stands where the page
+     * no longer is (the Companions cure, Dec 25, 2026: the
+     * Star-Voyager stood a full figure-height into the lede
+     * because the strip above his anchor shrank after his
+     * spots were dealt). So the ground is re-weighed as the
+     * page settles: at load, when the fonts land, and on
+     * resize, and the Dino steps to the same spot's true
+     * place. The order he walks is untouched: same shuffle,
+     * same stream, only the ground made honest. */
+    function reweigh() {
+      var fresh = spotsFor(anchor, el, behaviour);
+      if (fresh.length === spots.length) {
+        spots = fresh;
+        var idx = order.indexOf(current);
+        if (idx > -1) {
+          var spot = spots[current];
+          el.style.left = Math.round(spot.left) + "px";
+          el.style.top = Math.round(spot.top) + "px";
+        }
+      }
+    }
+
+    if (document.readyState === "complete") reweigh();
+    else window.addEventListener("load", reweigh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reweigh);
+
     if (reduced || spots.length < 2) return;
     timer = setTimeout(next, (PACE_DELAY[fig.gait] || 9000) * (0.75 + stream() * 0.5));
 
     var resizeTimer = null;
     window.addEventListener("resize", function () {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(function () {
-        var fresh = spotsFor(anchor, el, behaviour);
-        if (fresh.length === spots.length) {
-          spots = fresh;
-          var idx = order.indexOf(current);
-          if (idx > -1) {
-            var spot = spots[current];
-            el.style.left = Math.round(spot.left) + "px";
-            el.style.top = Math.round(spot.top) + "px";
-          }
-        }
-      }, 250);
+      resizeTimer = setTimeout(reweigh, 250);
     });
   }
 
