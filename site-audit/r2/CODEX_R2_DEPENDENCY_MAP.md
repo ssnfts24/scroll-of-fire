@@ -32,8 +32,8 @@
 | `r2:inventory:check:branch` | `node scripts/build-r2-inventory.mjs --check=branch` |
 | `site:seal` | `npm run release:state && npm run site:catalog && npm run search:index && python3 scripts/r2-extract-documents.py && npm run r2:inventory` |
 | `land:one-push` | `node scripts/land-one-push.mjs` |
-| `validate` | `npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run search:packed:check && npm run pages:registry:check && npm run r2:inventory:check:branch && npm run audit` |
-| `validate:landing` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run search:packed:check && npm run pages:registry:check && npm run r2:inventory:check && npm run audit` |
+| `validate` | `npm run test && npm run release:state:check && npm run site:catalog:check && npm run search:index:check && npm run search:packed:check && npm run pages:registry:check && npm run site:map:check && npm run r2:inventory:check:branch && npm run audit` |
+| `validate:landing` | `npm run test && npm run site:catalog:check && npm run search:index:check && npm run search:packed:check && npm run pages:registry:check && npm run site:map:check && npm run r2:inventory:check && npm run audit` |
 | `spark:mind` | `node scripts/build-shared-mind.mjs` |
 | `spark:mind:check` | `node scripts/build-shared-mind.mjs --check` |
 | `school:sittings` | `node scripts/build-sittings-room.mjs` |
@@ -49,6 +49,8 @@
 | `spark:shelves:check` | `node scripts/build-spark-shelves.mjs --check` |
 | `release:state` | `node scripts/build-release-state.mjs` |
 | `release:state:check` | `node scripts/build-release-state.mjs --check` |
+| `site:map` | `node scripts/build-site-map.mjs` |
+| `site:map:check` | `node scripts/build-site-map.mjs --check` |
 | `road:strips` | `node scripts/build-road-strips.mjs` |
 | `road:strips:check` | `node scripts/build-road-strips.mjs --check` |
 | `library` | `node scripts/build-library.mjs` |
@@ -92,6 +94,7 @@
 | `scripts/apply-living-nav.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html` |
 | `scripts/apply-motion.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/account.html` |
 | `scripts/apply-one-nav.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/aiyanas-world.html` |
+| `scripts/apply-onward-door.mjs` | `docs/living-time-sphere.html`, `docs/aiyanas-world.html`, `docs/aiyana-dashboard.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html`, `docs/sphere-example.html`, `docs/sphere-phone-prototype.html` |
 | `scripts/apply-site-mobile.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html` |
 | `scripts/apply-spark-presence.mjs` | `docs/living-time-sphere.html`, `docs/404.html`, `docs/offline.html`, `docs/caravan.html`, `docs/companions.html` |
 | `scripts/apply-theory-work.mjs` | `docs/theory.html` |
@@ -107,7 +110,7 @@
 | `scripts/build-page-registry.mjs` | `docs/assets/data/page-registry.json`, `site-audit/site-master-inventory.json`, `docs/assets/data/link-graph.json` |
 | `scripts/build-r2-inventory.mjs` | `site-audit/r2/document-extracts.json`, `docs/scroll/archive/Full_Scroll_Unsealed.txt`, `docs/development/TEMPORAL-AUTHORITY-CONTRACT.md`, `site-audit/r2/CODEX_R2_RESOURCE_REGISTRY.json` |
 | `scripts/build-release-state.mjs` | `docs/data/release-state.json` |
-| `scripts/build-road-strips.mjs` | `docs/data/road-stops.json`, `docs/lineup.html` |
+| `scripts/build-road-strips.mjs` | `docs/data/site-map.json`, `docs/lineup.html`, `docs/data/road-stops.json` |
 | `scripts/build-salmon-bonneville.py` | `docs/assets/data/sphere-test-salmon-bonneville.json` |
 | `scripts/build-scroll-editorial.mjs` | `docs/scroll/data/editorial-edition.json`, `docs/scroll/evidence/claim-register.json`, `docs/scroll/evidence/register.md` |
 | `scripts/build-scroll-library.mjs` | `docs/scroll/data/library.json`, `archive/Full_Scroll_Unsealed.txt`, `archive/edition.json` |
@@ -116,8 +119,9 @@
 | `scripts/build-search-index.mjs` | `docs/data/site-catalog.json`, `docs/scroll/data/library.json`, `docs/scroll/data/reader-segments.json`, `docs/scroll/search/lexicon/lexicon-index.json`, `docs/scroll/evidence/claim-register.json`, `docs/assets/data/library/library-manifest.json` |
 | `scripts/build-shared-mind.mjs` | — |
 | `scripts/build-site-catalog.mjs` | `site-audit/pr5a-body.md`, `docs/downloads.html`, `docs/data/site-catalog.json` |
+| `scripts/build-site-map.mjs` | `docs/data/site-map.json` |
 | `scripts/build-sittings-room.mjs` | `docs/assets/data/school-sittings.json` |
-| `scripts/build-spark-knowledge.mjs` | `docs/assets/data/page-registry.json`, `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json` |
+| `scripts/build-spark-knowledge.mjs` | `docs/data/site-map.json`, `docs/assets/data/codex-updates.json`, `docs/assets/data/moons.json` |
 | `scripts/build-spark-relations.mjs` | `docs/data/site-catalog.json` |
 | `scripts/build-spark-shelves.mjs` | `docs/assets/data/spark-shelves.json` |
 | `scripts/build-tinymark-stores.mjs` | — |
@@ -131,7 +135,7 @@
 | `scripts/land-one-push.mjs` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2-extract-documents.py` | `site-audit/r2/document-extracts.json` |
 | `scripts/r2_02_acquire_sources.py` | — |
-| `scripts/r2_02_build.py` | `docs/scripture/data/lemma-index.json`, `docs/scripture/data/context.json`, `docs/scripture/data/manifest.json`, `docs/data/road-stops.json` |
+| `scripts/r2_02_build.py` | `docs/scripture/data/lemma-index.json`, `docs/scripture/data/context.json`, `docs/scripture/data/manifest.json`, `docs/data/site-map.json` |
 | `scripts/r2_02_lib.py` | — |
 | `scripts/r2_02_pages.py` | `docs/scripture/index.html`, `docs/scripture/about.html`, `docs/scripture/lemma.html` |
 | `scripts/r2_02_reports.py` | — |

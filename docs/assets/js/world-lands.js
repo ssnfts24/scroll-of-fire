@@ -785,6 +785,18 @@
       "reason": "SparkSaver's own page: the guardian told plainly, a witness and not a wall, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
     },
     {
+      "id": "sparkboard",
+      "title": "Sparkboard: The House Keyboard",
+      "path": "sparkboard.html",
+      "reason": "Sparkboard's own page: the house keyboard told plainly, its Mend Law and its fault ledger, and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
+      "id": "sparkworks",
+      "title": "Sparkworks: The Private Studio",
+      "path": "sparkworks.html",
+      "reason": "Sparkworks' own page: the private studio told plainly, its no-internet build and where the build stands tonight. A product door standing beside the work it names, not story country; flat by design."
+    },
+    {
       "id": "starspark",
       "title": "StarSpark Astrology: The Living Birth Chart",
       "path": "starspark.html",

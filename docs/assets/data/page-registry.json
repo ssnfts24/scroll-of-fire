@@ -28,7 +28,7 @@
   ],
   "unsourcedNote": "Fields named in unsourcedFields carry the marker \"unsourced\" in every entry: no truthful source exists for them yet, and no value was invented. Filling them is ULS-002 slice-2 work.",
   "summary": {
-    "pages": 269,
+    "pages": 271,
     "byDomain": {
       "Observatory": 11,
       "Knowledge": 125,
@@ -39,7 +39,7 @@
       "Stories": 8,
       "Community": 1,
       "Tools": 12,
-      "Products": 23
+      "Products": 25
     }
   },
   "pages": [
@@ -54,9 +54,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "equinox-passage.html",
         "ethics.html",
         "genesis-oracle.html",
@@ -67,6 +69,7 @@
         "moons.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -82,7 +85,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:792e9cb2761d",
+      "content_version": "sha256:92a9048397c2",
       "maintenance_status": "active"
     },
     {
@@ -153,9 +156,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -164,6 +169,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -179,7 +185,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f7bb69996f75",
+      "content_version": "sha256:4f8e6a9d91f5",
       "maintenance_status": "active"
     },
     {
@@ -193,6 +199,7 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
@@ -208,6 +215,7 @@
         "moons.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -225,7 +233,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3010131a51aa",
+      "content_version": "sha256:9a41e8e482fe",
       "maintenance_status": "active"
     },
     {
@@ -238,9 +246,11 @@
       "canonical_url": "https://codexofreality.org/account.html",
       "parent": "index.html",
       "related_pages": [
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -249,6 +259,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -264,7 +275,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:703f48407d70",
+      "content_version": "sha256:1895002cc143",
       "maintenance_status": "active"
     },
     {
@@ -363,9 +374,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -374,6 +387,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -389,7 +403,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bbbc31f7194f",
+      "content_version": "sha256:93a6dc30f5d4",
       "maintenance_status": "active"
     },
     {
@@ -403,8 +417,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -413,6 +429,7 @@
         "papers.html",
         "payback.html",
         "shop.html",
+        "sparkept.html",
         "trade-line.html",
         "witness.html"
       ],
@@ -425,14 +442,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a05a27adeda0",
+      "content_version": "sha256:64d53e7cda79",
       "maintenance_status": "active"
     },
     {
       "id": "spark-living-day-app",
       "path": "app.html",
       "title": "Downloads · the App and the Game · Codex of Reality",
-      "description": "Spark. Living Day, the Codex of Reality's Android app, and SPARK! Wake the World, its game: what each one is, what it costs, and where it is properly got, on one short page.",
+      "description": "Living Day, the Codex of Reality's Android app, and Wake the World, its game: what each one is, what it costs, and where it is properly got, on one short page.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/app.html",
@@ -441,6 +458,7 @@
         "account.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "install.html",
         "living-day.html",
@@ -460,7 +478,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:244c9d5f5346",
+      "content_version": "sha256:d4bdc48cb7e0",
       "maintenance_status": "active"
     },
     {
@@ -498,7 +516,10 @@
       "canonical_url": "https://codexofreality.org/birthday.html",
       "parent": "index.html",
       "related_pages": [
-        "index.html"
+        "app.html",
+        "episodes.html",
+        "index.html",
+        "sparkept.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "linked",
@@ -509,7 +530,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:9391a9202b33",
+      "content_version": "sha256:b1b85c24a09f",
       "maintenance_status": "active"
     },
     {
@@ -547,9 +568,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -558,6 +581,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -573,7 +597,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a8c8af3da345",
+      "content_version": "sha256:c40a13a73ff0",
       "maintenance_status": "active"
     },
     {
@@ -587,9 +611,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -598,6 +624,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -614,7 +641,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:036da188d62e",
+      "content_version": "sha256:d41d371c9d95",
       "maintenance_status": "active"
     },
     {
@@ -628,9 +655,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hub.html",
         "index.html",
         "living-time-sphere.html",
@@ -639,6 +668,7 @@
         "scroll/index.html",
         "search.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/archive.html",
         "theory.html",
@@ -657,7 +687,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e7bebcd2102c",
+      "content_version": "sha256:c5e9bb3df39a",
       "maintenance_status": "active"
     },
     {
@@ -742,9 +772,11 @@
         "sending-test.html",
         "shop.html",
         "spark-echo.html",
+        "sparkboard.html",
         "sparkept.html",
         "sparkfellow.html",
         "sparksaver.html",
+        "sparkworks.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -791,7 +823,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bc85da5e71b5",
+      "content_version": "sha256:9c65ff5c73ca",
       "maintenance_status": "active"
     },
     {
@@ -805,9 +837,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hub.html",
         "index.html",
         "living-time-sphere.html",
@@ -815,6 +849,7 @@
         "scroll/index.html",
         "search.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "theory.html",
         "witness.html"
@@ -828,7 +863,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:df344e61b48a",
+      "content_version": "sha256:e11e3ad1357d",
       "maintenance_status": "active"
     },
     {
@@ -843,14 +878,17 @@
       "related_pages": [
         "13-moon-whitepaper.html",
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "methods.html",
         "moons.html",
         "provenance.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "witness.html"
       ],
@@ -863,7 +901,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4ac59e1a97e6",
+      "content_version": "sha256:1b3b291a8c1f",
       "maintenance_status": "active"
     },
     {
@@ -880,10 +918,12 @@
         "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "wake-the-world.html",
         "witness.html"
       ],
@@ -896,7 +936,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:37f434d17960",
+      "content_version": "sha256:e40004adbb68",
       "maintenance_status": "active"
     },
     {
@@ -911,13 +951,16 @@
       "related_pages": [
         "account.html",
         "aiyanas-world.html",
+        "app.html",
         "card-album.html",
         "downloads.html",
+        "episodes.html",
         "how-buying-works.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "teach.html",
         "witness.html"
       ],
@@ -930,7 +973,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:43f336e50c60",
+      "content_version": "sha256:39dce4602119",
       "maintenance_status": "active"
     },
     {
@@ -944,8 +987,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -954,6 +999,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -970,7 +1016,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d998dcc047ad",
+      "content_version": "sha256:b6281da93565",
       "maintenance_status": "active"
     },
     {
@@ -984,7 +1030,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
-        "privacy-policy.html"
+        "app.html",
+        "episodes.html",
+        "privacy-policy.html",
+        "sparkept.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -995,7 +1044,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:791efbfc728c",
+      "content_version": "sha256:4fd001ed800a",
       "maintenance_status": "active"
     },
     {
@@ -1009,8 +1058,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -1018,6 +1069,7 @@
         "papers.html",
         "scripture/index.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "spatt/about.html",
         "trade-line.html",
@@ -1033,7 +1085,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:be3f2ec4a5ed",
+      "content_version": "sha256:9614727dab30",
       "maintenance_status": "active"
     },
     {
@@ -1048,11 +1100,13 @@
       "related_pages": [
         "13-moon-whitepaper.html",
         "account.html",
+        "app.html",
         "assets/data/downloads-archive.html",
         "codex-atlas.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
+        "episodes.html",
         "ethics.html",
         "hub.html",
         "index.html",
@@ -1067,6 +1121,7 @@
         "scroll/index.html",
         "scroll/search.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "theory.html",
         "witness.html"
@@ -1080,7 +1135,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:731ca5782b3d",
+      "content_version": "sha256:69b37e49cde9",
       "maintenance_status": "active"
     },
     {
@@ -1094,6 +1149,7 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -1105,6 +1161,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1120,7 +1177,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:68cf1e47267d",
+      "content_version": "sha256:a3fd1d64d246",
       "maintenance_status": "active"
     },
     {
@@ -1135,9 +1192,11 @@
       "related_pages": [
         "account.html",
         "alignment-ledger.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -1146,6 +1205,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1165,7 +1225,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:23d85966d195",
+      "content_version": "sha256:ce32f232c3bd",
       "maintenance_status": "active"
     },
     {
@@ -1179,9 +1239,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "genesis-oracle.html",
         "hub.html",
         "index.html",
@@ -1189,6 +1251,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1206,7 +1269,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8f2f58386bfe",
+      "content_version": "sha256:305080fe3692",
       "maintenance_status": "active"
     },
     {
@@ -1244,7 +1307,9 @@
         "scripture/index.html",
         "scroll/index.html",
         "shop.html",
+        "sparkboard.html",
         "sparkept.html",
+        "sparkworks.html",
         "spatt/about.html",
         "theory.html",
         "witness.html",
@@ -1259,7 +1324,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:77d74fc0cfe5",
+      "content_version": "sha256:83a14e50eaa6",
       "maintenance_status": "active"
     },
     {
@@ -1272,6 +1337,9 @@
       "canonical_url": "https://codexofreality.org/farm.html",
       "parent": "index.html",
       "related_pages": [
+        "app.html",
+        "episodes.html",
+        "sparkept.html",
         "wake-the-world.html"
       ],
       "search_keywords": "unsourced",
@@ -1283,7 +1351,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:a068c366158a",
+      "content_version": "sha256:593ca2b9e1ac",
       "maintenance_status": "active"
     },
     {
@@ -1297,9 +1365,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -1310,6 +1380,7 @@
         "moons.html",
         "practices.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1326,7 +1397,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:16a924dee52c",
+      "content_version": "sha256:b740d95d8444",
       "maintenance_status": "active"
     },
     {
@@ -1340,9 +1411,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -1354,6 +1427,7 @@
         "scripture/index.html",
         "scripture/word-studies/index.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1369,7 +1443,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7ce960b4c789",
+      "content_version": "sha256:4850e361dbd1",
       "maintenance_status": "active"
     },
     {
@@ -1383,14 +1457,17 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "theory.html",
         "witness.html"
@@ -1404,7 +1481,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bc0bb5f4ba92",
+      "content_version": "sha256:189f5a893570",
       "maintenance_status": "active"
     },
     {
@@ -1418,10 +1495,12 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "equinox-passage.html",
         "ethics.html",
         "genesis-oracle.html",
@@ -1437,6 +1516,7 @@
         "one-word.html",
         "scroll/lexicon.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1470,7 +1550,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7b61ff91dd52",
+      "content_version": "sha256:e0378003abf3",
       "maintenance_status": "active"
     },
     {
@@ -1484,9 +1564,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "glossary.html",
@@ -1496,6 +1578,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1511,7 +1594,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:139d4063201b",
+      "content_version": "sha256:6ced47404177",
       "maintenance_status": "active"
     },
     {
@@ -1525,9 +1608,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -1536,6 +1621,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1551,7 +1637,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:84e2ea6f061c",
+      "content_version": "sha256:464e9b32046f",
       "maintenance_status": "active"
     },
     {
@@ -1563,7 +1649,11 @@
       "page_type": "index",
       "canonical_url": "https://codexofreality.org/hadley/",
       "parent": "index.html",
-      "related_pages": [],
+      "related_pages": [
+        "app.html",
+        "episodes.html",
+        "sparkept.html"
+      ],
       "search_keywords": "unsourced",
       "navigation_visibility": "unlisted",
       "available_actions": "unsourced",
@@ -1573,7 +1663,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b3457c786eea",
+      "content_version": "sha256:f45799158813",
       "maintenance_status": "unlisted-gift-page"
     },
     {
@@ -1587,8 +1677,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -1611,7 +1703,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e974770243f9",
+      "content_version": "sha256:49c4dc4b5311",
       "maintenance_status": "active"
     },
     {
@@ -1625,14 +1717,17 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "school.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1646,7 +1741,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:59a6b6ae977f",
+      "content_version": "sha256:015911d0b7d9",
       "maintenance_status": "active"
     },
     {
@@ -1660,12 +1755,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1677,7 +1775,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:af8d615e1579",
+      "content_version": "sha256:df775ec694ee",
       "maintenance_status": "active"
     },
     {
@@ -1691,11 +1789,13 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "index.html",
@@ -1705,6 +1805,7 @@
         "scroll/index.html",
         "search.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -1727,7 +1828,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6deaeea6b0d4",
+      "content_version": "sha256:6b19f141660e",
       "maintenance_status": "active"
     },
     {
@@ -1791,14 +1892,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e88ed9365d99",
+      "content_version": "sha256:6d0e0a62f4a0",
       "maintenance_status": "active"
     },
     {
       "id": "get-the-app",
       "path": "install.html",
       "title": "Get the App · Put the Codex on Your Home Screen · Codex of Reality",
-      "description": "Put the Codex of Reality on your phone's home screen like an app: what installing gives you, the Android steps, the iPhone and iPad steps, and how the Spark. Living Day app differs.",
+      "description": "Put the Codex of Reality on your phone's home screen like an app: what installing gives you, the Android steps, the iPhone and iPad steps, and how the Living Day app differs.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/install.html",
@@ -1808,10 +1909,12 @@
         "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1823,7 +1926,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:92d69bc1ab28",
+      "content_version": "sha256:013c795fde0b",
       "maintenance_status": "active"
     },
     {
@@ -1837,9 +1940,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -1848,6 +1953,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1863,7 +1969,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cf3fda9fe5e3",
+      "content_version": "sha256:f29fc0435abe",
       "maintenance_status": "active"
     },
     {
@@ -1878,10 +1984,12 @@
       "related_pages": [
         "ab.html",
         "account.html",
+        "app.html",
         "circle.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "garden.html",
         "genesis-oracle.html",
@@ -1897,6 +2005,7 @@
         "practices.html",
         "sending-test.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1912,7 +2021,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f3102c7b9eda",
+      "content_version": "sha256:ec1de3a013bc",
       "maintenance_status": "active"
     },
     {
@@ -1926,9 +2035,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "glossary.html",
@@ -1939,6 +2050,7 @@
         "moons.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -1954,7 +2066,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d04a6fc9974b",
+      "content_version": "sha256:3465aea37007",
       "maintenance_status": "active"
     },
     {
@@ -1968,13 +2080,16 @@
       "parent": "library/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "library/books.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -1986,7 +2101,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:974df5a8440e",
+      "content_version": "sha256:703a887bc22e",
       "maintenance_status": "active"
     },
     {
@@ -2000,13 +2115,16 @@
       "parent": "library/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "library/index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2018,7 +2136,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:297064248bcb",
+      "content_version": "sha256:e9408fb52092",
       "maintenance_status": "active"
     },
     {
@@ -2032,12 +2150,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2049,7 +2170,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:73c17f798d2b",
+      "content_version": "sha256:f92144eedec3",
       "maintenance_status": "active"
     },
     {
@@ -2063,12 +2184,15 @@
       "parent": "library/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2080,7 +2204,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0c0d22f9232e",
+      "content_version": "sha256:b6e175386b3f",
       "maintenance_status": "active"
     },
     {
@@ -2094,13 +2218,16 @@
       "parent": "library/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "library/index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2112,7 +2239,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6d52c7b4a70e",
+      "content_version": "sha256:60e8c4905c32",
       "maintenance_status": "active"
     },
     {
@@ -2127,9 +2254,11 @@
       "related_pages": [
         "account.html",
         "apl-cor-law.html",
+        "app.html",
         "companions.html",
         "dino-goods.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "index.html",
         "living-day.html",
@@ -2145,9 +2274,11 @@
         "school.html",
         "scripture/index.html",
         "shop.html",
+        "sparkboard.html",
         "sparkept.html",
         "sparkfellow.html",
         "sparksaver.html",
+        "sparkworks.html",
         "spatt/about.html",
         "spatt/index.html",
         "starspark.html",
@@ -2168,23 +2299,25 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b34c63163e8f",
+      "content_version": "sha256:c26692f0a04c",
       "maintenance_status": "active"
     },
     {
       "id": "living-day",
       "path": "living-day.html",
-      "title": "Spark. Living Day · Codex of Reality",
-      "description": "Spark. Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.11, $19, one time.",
+      "title": "Living Day · Codex of Reality",
+      "description": "Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.34, $19, one time.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/living-day.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "common-hearth.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -2193,6 +2326,7 @@
         "number-witness.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "witness.html"
       ],
@@ -2205,7 +2339,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:568c53520803",
+      "content_version": "sha256:bf5be2499c3f",
       "maintenance_status": "active"
     },
     {
@@ -2244,6 +2378,7 @@
         "school.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/archive.html",
         "systems/frequencies.html",
@@ -2267,7 +2402,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d49dd7a65689",
+      "content_version": "sha256:6259cb3c2632",
       "maintenance_status": "active"
     },
     {
@@ -2320,6 +2455,7 @@
       "related_pages": [
         "account.html",
         "aiyanas-world.html",
+        "app.html",
         "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
@@ -2337,6 +2473,7 @@
         "practices.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -2353,7 +2490,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:05862f00298f",
+      "content_version": "sha256:f738aeedd1fe",
       "maintenance_status": "active"
     },
     {
@@ -2367,8 +2504,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
@@ -2385,7 +2524,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1945efe9546e",
+      "content_version": "sha256:c8d7c79d6d67",
       "maintenance_status": "active"
     },
     {
@@ -2400,8 +2539,10 @@
       "related_pages": [
         "account.html",
         "apl-cor-law.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -2409,6 +2550,7 @@
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "witness.html"
       ],
@@ -2421,7 +2563,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:56928d6d0780",
+      "content_version": "sha256:33064d59b20b",
       "maintenance_status": "active"
     },
     {
@@ -2435,9 +2577,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -2447,6 +2591,7 @@
         "moons.html",
         "provenance.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -2462,7 +2607,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5df547106d6c",
+      "content_version": "sha256:0fe69e083057",
       "maintenance_status": "active"
     },
     {
@@ -2476,9 +2621,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -2488,6 +2635,7 @@
         "moons.html",
         "practices.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -2503,7 +2651,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3ded90effc2f",
+      "content_version": "sha256:7a6224b962d7",
       "maintenance_status": "active"
     },
     {
@@ -2517,8 +2665,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "index.html",
         "library/index.html",
@@ -2541,7 +2691,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:13dfa952a1a6",
+      "content_version": "sha256:cdcbe26eab01",
       "maintenance_status": "active"
     },
     {
@@ -2555,8 +2705,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "genesis-oracle.html",
         "index.html",
         "ledger.html",
@@ -2564,6 +2716,7 @@
         "provenance.html",
         "read-your-own-day.html",
         "shop.html",
+        "sparkept.html",
         "systems/frequencies.html",
         "wake-the-world.html",
         "witness.html"
@@ -2577,22 +2730,24 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7ca1ac71ea18",
+      "content_version": "sha256:00f9bca33186",
       "maintenance_status": "active"
     },
     {
       "id": "number-witness",
       "path": "number-witness.html",
       "title": "Number Witness · Codex of Reality",
-      "description": "Number Witness, the Codex of Reality's number reading: the first reading is complete; a $19 unlock opens the keeping. Version 3.1, with buying closed until it is proven in the keeper's hands.",
+      "description": "Number Witness, the Codex of Reality's number reading: the first reading is complete; a $19 unlock opens the keeping. Version 3.9, with buying closed until it is proven in the keeper's hands.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/number-witness.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-day.html",
@@ -2600,6 +2755,7 @@
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "starspark.html",
         "story-witness.html",
@@ -2614,7 +2770,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:345885514db4",
+      "content_version": "sha256:b7a7fd1d49dc",
       "maintenance_status": "active"
     },
     {
@@ -2652,9 +2808,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "glossary.html",
@@ -2666,6 +2824,7 @@
         "scripture/lemma.html",
         "scroll/lexicon.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -2681,7 +2840,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:77bbd381120e",
+      "content_version": "sha256:c776c3bf85ca",
       "maintenance_status": "active"
     },
     {
@@ -2695,8 +2854,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
@@ -2709,6 +2870,7 @@
         "papers/07-codex-pay.html",
         "papers/08-the-spark-at-work.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2720,7 +2882,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:85f12d7274bd",
+      "content_version": "sha256:de13f760a54b",
       "maintenance_status": "active"
     },
     {
@@ -2734,13 +2896,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2752,7 +2917,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c9a1dd864ca9",
+      "content_version": "sha256:c2106c85bba3",
       "maintenance_status": "active"
     },
     {
@@ -2766,13 +2931,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2784,7 +2952,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:821b469e4726",
+      "content_version": "sha256:e09f9cae5f38",
       "maintenance_status": "active"
     },
     {
@@ -2798,13 +2966,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2816,7 +2987,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c6ba18cb205d",
+      "content_version": "sha256:44499ca33224",
       "maintenance_status": "active"
     },
     {
@@ -2830,13 +3001,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2848,7 +3022,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8007da8b1800",
+      "content_version": "sha256:b063e426cf71",
       "maintenance_status": "active"
     },
     {
@@ -2862,13 +3036,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2880,7 +3057,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1fc8526efb60",
+      "content_version": "sha256:f2b901143f4c",
       "maintenance_status": "active"
     },
     {
@@ -2894,13 +3071,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2912,7 +3092,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:24d8d990c8ee",
+      "content_version": "sha256:29bb4bb6eed3",
       "maintenance_status": "active"
     },
     {
@@ -2926,13 +3106,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2944,7 +3127,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:11e12d788c63",
+      "content_version": "sha256:a4a0403fc2ab",
       "maintenance_status": "active"
     },
     {
@@ -2958,13 +3141,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -2976,7 +3162,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8fff02b9ee9d",
+      "content_version": "sha256:d1ea12767a77",
       "maintenance_status": "active"
     },
     {
@@ -2990,12 +3176,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3007,27 +3196,30 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:828caecaf38e",
+      "content_version": "sha256:d844be7abffd",
       "maintenance_status": "active"
     },
     {
       "id": "pay-in-person",
       "path": "pay.html",
       "title": "Pay at the Table · Codex of Reality",
-      "description": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, the Codex game deck, and the Codex tarot deck, by card, Venmo, Cash App, or PayPal. The calendar downloads stand at the shop.",
+      "description": "Pay Aaron Paul Laird in person for Codex of Reality goods: the printed Pattern Calendar, by card, Venmo, Cash App, or PayPal. The Codex decks stand prepared for their launch and are not paid for here yet. The calendar downloads stand at the shop.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/pay.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "how-buying-works.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3039,14 +3231,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:25486d02a7d4",
+      "content_version": "sha256:2c70c6480ae0",
       "maintenance_status": "active"
     },
     {
       "id": "payback",
       "path": "payback.html",
       "title": "PayBack · Codex of Reality",
-      "description": "PayBack, the Codex of Reality's paycheck checker: a pay stub read against the rules it names, with the keeper's name and employer kept out of what syncs by construction. Version 0.4.0. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime.",
+      "description": "PayBack, the Codex of Reality's paycheck checker: a pay stub read against the rules it names, with the keeper's name and employer kept out of what syncs by construction. Version 0.5.7. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/payback.html",
@@ -3054,14 +3246,17 @@
       "related_pages": [
         "account.html",
         "apl-cor-law.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
         "moons.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "sparksaver.html",
         "spatt/about.html",
@@ -3077,22 +3272,24 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ad134e10cc84",
+      "content_version": "sha256:aac58d01a10a",
       "maintenance_status": "active"
     },
     {
       "id": "pips-world",
       "path": "pips-world.html",
       "title": "Pip's World · Codex of Reality",
-      "description": "Pip’s World, the Codex of Reality’s world for a child: free through the grown-ups’ door, with nothing in it to buy. Version 1.13.",
+      "description": "Pip’s World, the Codex of Reality’s world for a child: free through the grown-ups’ door, with nothing in it to buy. Version 1.18.",
       "primary_domain": "Play",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/pips-world.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -3100,6 +3297,7 @@
         "papers.html",
         "scripture/index.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "story-witness.html",
         "wake-the-world.html",
@@ -3114,7 +3312,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7b0b2fbee144",
+      "content_version": "sha256:2e1f8c6b6a24",
       "maintenance_status": "active"
     },
     {
@@ -3128,9 +3326,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "garden.html",
         "genesis-oracle.html",
@@ -3146,6 +3346,7 @@
         "scripture/word-studies/index.html",
         "sending-test.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "systems/mind-renewal.html",
@@ -3162,7 +3363,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7bea13f7ddf7",
+      "content_version": "sha256:bef5099d4822",
       "maintenance_status": "active"
     },
     {
@@ -3176,14 +3377,17 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hub.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "spatt/rules.html",
         "start.html",
         "theory.html",
@@ -3198,7 +3402,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bd1868ae63e4",
+      "content_version": "sha256:61cd9b50d855",
       "maintenance_status": "active"
     },
     {
@@ -3212,9 +3416,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -3224,6 +3430,7 @@
         "methods.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -3239,7 +3446,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:00da9ca94d32",
+      "content_version": "sha256:60ec972cf3bb",
       "maintenance_status": "active"
     },
     {
@@ -3253,9 +3460,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -3265,6 +3474,7 @@
         "moons.html",
         "practices.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -3280,7 +3490,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5652bc0f2843",
+      "content_version": "sha256:4323deb04a72",
       "maintenance_status": "active"
     },
     {
@@ -3294,14 +3504,17 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "hearthmind-scoreboard.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -3313,7 +3526,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dbec156c3a85",
+      "content_version": "sha256:804341f48d2f",
       "maintenance_status": "active"
     },
     {
@@ -11192,7 +11405,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:93dd70f2cded",
+      "content_version": "sha256:cdd68990a718",
       "maintenance_status": "active"
     },
     {
@@ -11672,7 +11885,10 @@
       "parent": "index.html",
       "related_pages": [
         "13-moon-whitepaper.html",
-        "codex-white-paper.html"
+        "app.html",
+        "codex-white-paper.html",
+        "episodes.html",
+        "sparkept.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "linked",
@@ -11683,7 +11899,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4a85a8223fff",
+      "content_version": "sha256:83672c3be2ca",
       "maintenance_status": "active"
     },
     {
@@ -12120,11 +12336,13 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "codex-guide.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hub.html",
         "index.html",
         "living-time-sphere.html",
@@ -12132,6 +12350,7 @@
         "scroll/index.html",
         "scroll/search.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/archive.html",
         "theory.html",
@@ -12146,7 +12365,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:24076d452ef4",
+      "content_version": "sha256:385252ff70b5",
       "maintenance_status": "active"
     },
     {
@@ -12160,9 +12379,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -12171,6 +12392,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -12186,7 +12408,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b3a55eb4d359",
+      "content_version": "sha256:2e50ef751fda",
       "maintenance_status": "test-page"
     },
     {
@@ -12200,6 +12422,7 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
@@ -12215,6 +12438,7 @@
         "living-time-sphere.html",
         "moons.html",
         "pay.html",
+        "sparkept.html",
         "spatt/about.html",
         "spatt/index.html",
         "spatt/rules.html",
@@ -12233,7 +12457,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3be340d44c5d",
+      "content_version": "sha256:d07a91061006",
       "maintenance_status": "active"
     },
     {
@@ -12247,9 +12471,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -12259,6 +12485,7 @@
         "moons.html",
         "scripture/word-studies/index.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -12275,7 +12502,44 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:37a510e228c3",
+      "content_version": "sha256:2d548c3b77bc",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "sparkboard",
+      "path": "sparkboard.html",
+      "title": "Sparkboard · Codex of Reality",
+      "description": "Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark. A word you finished is never replaced. Version 1.7.14, $9.99 founding, $19.99 standard.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/sparkboard.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "app.html",
+        "companions.html",
+        "downloads.html",
+        "episodes.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "sparkworks.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "linked",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:84e5d92ef952",
       "maintenance_status": "active"
     },
     {
@@ -12288,7 +12552,10 @@
       "canonical_url": "https://codexofreality.org/sparkept-privacy.html",
       "parent": "index.html",
       "related_pages": [
-        "privacy-policy.html"
+        "app.html",
+        "episodes.html",
+        "privacy-policy.html",
+        "sparkept.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "sitemap",
@@ -12299,7 +12566,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:76c18a9f6298",
+      "content_version": "sha256:dce7e27a1c1d",
       "maintenance_status": "active"
     },
     {
@@ -12313,8 +12580,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "index.html",
         "lineup.html",
@@ -12335,22 +12604,24 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:cbb5148ae908",
+      "content_version": "sha256:17902fc7925d",
       "maintenance_status": "active"
     },
     {
       "id": "sparkfellow",
       "path": "sparkfellow.html",
       "title": "Sparkfellow · Codex of Reality",
-      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which every other app connects. Version 1.28.4, $19 founding and $39 standard, once, no subscription.",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which the house's other apps connect — every one but Sparkept, the sealed vault, which connects to nothing. Version 1.28.41, $19 founding and $39 standard, once, no subscription.",
       "primary_domain": "Spark",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparkfellow.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "index.html",
         "lineup.html",
@@ -12361,6 +12632,7 @@
         "papers.html",
         "payback.html",
         "shop.html",
+        "sparkept.html",
         "spatt/about.html",
         "witness.html"
       ],
@@ -12373,22 +12645,24 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:912780404800",
+      "content_version": "sha256:3f339945780d",
       "maintenance_status": "active"
     },
     {
       "id": "sparksaver",
       "path": "sparksaver.html",
       "title": "SparkSaver · Codex of Reality",
-      "description": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 1.8.0. It holds no internet permission.",
+      "description": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 2.5.0. It holds no internet permission.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparksaver.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -12410,7 +12684,44 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:07fa4b684ab1",
+      "content_version": "sha256:3de8e6edc2f6",
+      "maintenance_status": "active"
+    },
+    {
+      "id": "sparkworks",
+      "path": "sparkworks.html",
+      "title": "Sparkworks · Codex of Reality",
+      "description": "Sparkworks, the Codex of Reality's private studio: record and make on your own phone, with no internet permission at all. Version 1.2.0, $19 founding, $29 standard.",
+      "primary_domain": "Products",
+      "page_type": "page",
+      "canonical_url": "https://codexofreality.org/sparkworks.html",
+      "parent": "index.html",
+      "related_pages": [
+        "account.html",
+        "app.html",
+        "companions.html",
+        "downloads.html",
+        "episodes.html",
+        "index.html",
+        "lineup.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "shop.html",
+        "sparkboard.html",
+        "sparkept.html",
+        "sparkfellow.html",
+        "witness.html"
+      ],
+      "search_keywords": "unsourced",
+      "navigation_visibility": "linked",
+      "available_actions": "unsourced",
+      "spark_capabilities": "unsourced",
+      "temporal_context": "pattern-calendar",
+      "data_dependencies": [],
+      "permissions": "unsourced",
+      "offline_capabilities": "unsourced",
+      "mobile_behavior": "unsourced",
+      "content_version": "sha256:19ac4ea5b6b0",
       "maintenance_status": "active"
     },
     {
@@ -12424,9 +12735,11 @@
       "parent": "spatt/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "dino-goods.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -12451,7 +12764,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:23d3f4663a2b",
+      "content_version": "sha256:5bdd857d81ba",
       "maintenance_status": "active"
     },
     {
@@ -12465,12 +12778,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "spatt/rules.html",
         "witness.html"
       ],
@@ -12483,7 +12799,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b07a64ee2f5f",
+      "content_version": "sha256:8650d7b8f87a",
       "maintenance_status": "active"
     },
     {
@@ -12497,12 +12813,15 @@
       "parent": "spatt/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "spatt/index.html",
         "spatt/rules.html",
         "witness.html"
@@ -12516,7 +12835,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:76c733c5fd35",
+      "content_version": "sha256:131ce3012971",
       "maintenance_status": "active"
     },
     {
@@ -12530,12 +12849,15 @@
       "parent": "spatt/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "spatt/index.html",
         "spatt/rules.html",
         "witness.html"
@@ -12549,7 +12871,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6c4b0cfe6f76",
+      "content_version": "sha256:8e467320406d",
       "maintenance_status": "active"
     },
     {
@@ -12563,12 +12885,15 @@
       "parent": "spatt/index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "spatt/about.html",
         "spatt/index.html",
         "witness.html"
@@ -12582,7 +12907,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1e9e34a403bd",
+      "content_version": "sha256:ea7506f216e6",
       "maintenance_status": "active"
     },
     {
@@ -12653,15 +12978,17 @@
       "id": "starspark",
       "path": "starspark.html",
       "title": "StarSpark Astrology · Codex of Reality",
-      "description": "StarSpark Astrology, the Codex of Reality's living birth chart: an exact sky in the Living Sphere's visual language, with today's transits and a journal beside the sky. Version 3.1. Zero permissions.",
+      "description": "StarSpark Astrology, the Codex of Reality's living birth chart: an exact sky in the Living Sphere's visual language, with today's transits and a journal beside the sky. Version 3.14. Zero permissions.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/starspark.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-day.html",
@@ -12670,6 +12997,7 @@
         "number-witness.html",
         "papers.html",
         "shop.html",
+        "sparkept.html",
         "sparksaver.html",
         "wake-the-world.html",
         "witness.html"
@@ -12683,7 +13011,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6022c160d922",
+      "content_version": "sha256:99e64c13ff12",
       "maintenance_status": "active"
     },
     {
@@ -12722,6 +13050,7 @@
         "read-your-own-day.html",
         "school.html",
         "shop.html",
+        "sparkept.html",
         "systems/archive.html",
         "systems/frequencies.html",
         "systems/mind-renewal.html",
@@ -12743,22 +13072,24 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:e5aed5c6c6d1",
+      "content_version": "sha256:0bf40414cd2d",
       "maintenance_status": "active"
     },
     {
       "id": "story-witness",
       "path": "story-witness.html",
       "title": "Story Witness · Codex of Reality",
-      "description": "Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, and the printed book waits for the teller's approval of the exact text. The telling never syncs. Version 1.1.",
+      "description": "Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, and the printed book waits for the teller's approval of the exact text. The telling never syncs. Version 1.10.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/story-witness.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -12780,7 +13111,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:99c4aee9aa86",
+      "content_version": "sha256:afd895374645",
       "maintenance_status": "active"
     },
     {
@@ -12794,10 +13125,12 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "claims-atlas.html",
         "codex-atlas.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "hub.html",
         "index.html",
@@ -12806,6 +13139,7 @@
         "moons.html",
         "search.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "theory.html",
@@ -12820,7 +13154,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f7a23b605bfd",
+      "content_version": "sha256:a503027ec089",
       "maintenance_status": "active"
     },
     {
@@ -12834,8 +13168,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -12844,6 +13180,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/t-7.html",
         "theory.html",
@@ -12871,7 +13208,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dfb57c7d5fcb",
+      "content_version": "sha256:023f24d2df4d",
       "maintenance_status": "active"
     },
     {
@@ -12885,8 +13222,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "hub.html",
         "index.html",
@@ -12894,6 +13233,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "systems/witness.html",
@@ -12909,7 +13249,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:32f2f9557eaf",
+      "content_version": "sha256:256347a70cc8",
       "maintenance_status": "active"
     },
     {
@@ -12923,8 +13263,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "hub.html",
         "index.html",
@@ -12932,6 +13274,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "systems/mind-renewal.html",
@@ -12947,7 +13290,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d7735e2b0393",
+      "content_version": "sha256:fcfdf5186492",
       "maintenance_status": "active"
     },
     {
@@ -12961,8 +13304,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "hub.html",
         "index.html",
@@ -12970,6 +13315,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "systems/recoder.html",
@@ -12985,7 +13331,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:eec13f78377b",
+      "content_version": "sha256:17113dd59828",
       "maintenance_status": "active"
     },
     {
@@ -12999,8 +13345,10 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "hub.html",
         "index.html",
@@ -13009,6 +13357,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "theory.html",
@@ -13023,7 +13372,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:032b608eaed4",
+      "content_version": "sha256:3854220b7ada",
       "maintenance_status": "active"
     },
     {
@@ -13037,9 +13386,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -13048,6 +13399,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "theory.html",
@@ -13062,7 +13414,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:83bc98ecd535",
+      "content_version": "sha256:f1a4359aaf9a",
       "maintenance_status": "active"
     },
     {
@@ -13077,10 +13429,12 @@
       "related_pages": [
         "13-moon-whitepaper.html",
         "account.html",
+        "app.html",
         "codex-white-paper.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -13090,6 +13444,7 @@
         "moons.html",
         "scroll-of-fire-codex-of-reality-remnant-whitepaper.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -13138,7 +13493,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d9b21bf5073e",
+      "content_version": "sha256:7a0c8e4d821d",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13152,13 +13507,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq01.html",
@@ -13184,7 +13542,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:77d5a52e2ded",
+      "content_version": "sha256:a330e7e68f1b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13198,13 +13556,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -13234,7 +13595,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:94bf2f647d3f",
+      "content_version": "sha256:2945065a4026",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13248,12 +13609,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/bibliography.html",
@@ -13299,7 +13663,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0a6c6b3d29cb",
+      "content_version": "sha256:af7b2abb93e5",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13313,13 +13677,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -13354,7 +13721,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:45bf1a03fdde",
+      "content_version": "sha256:ce15ec67151b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13368,13 +13735,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/delta-framework.html",
@@ -13400,7 +13770,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:88aba425d93d",
+      "content_version": "sha256:f009096ba1e9",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13414,13 +13784,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq00.html",
@@ -13444,7 +13817,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6ec60a6a3386",
+      "content_version": "sha256:1b2c9d93c3a5",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13458,13 +13831,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq00.html",
@@ -13489,7 +13865,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:d03c72634a90",
+      "content_version": "sha256:b6ada4922688",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13503,13 +13879,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "systems/frequencies.html",
         "theory.html",
         "theory/canon.html",
@@ -13534,7 +13913,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:38972beb772f",
+      "content_version": "sha256:b908c67d684e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13548,13 +13927,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "systems/frequencies.html",
         "theory.html",
         "theory/artifact-theory.html",
@@ -13579,7 +13961,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5302d6b5b70e",
+      "content_version": "sha256:00bc0e3f05d8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13593,13 +13975,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -13624,7 +14009,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:6db1fe57a22e",
+      "content_version": "sha256:58727927bcc1",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13638,13 +14023,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -13668,7 +14056,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bff14b07ee23",
+      "content_version": "sha256:aa17c38825ae",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13682,13 +14070,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "systems/frequencies.html",
         "theory.html",
         "theory/artifact-theory.html",
@@ -13715,7 +14106,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3b1c4355901f",
+      "content_version": "sha256:1b22a0102744",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13729,12 +14120,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/bibliography.html",
         "theory/canon.html",
@@ -13756,7 +14150,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:0ceb1c29ab83",
+      "content_version": "sha256:7c1c813613cc",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13770,12 +14164,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/bibliography.html",
         "theory/canon.html",
@@ -13797,7 +14194,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1f1a51078bde",
+      "content_version": "sha256:a45cab9fa810",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13811,13 +14208,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq00.html",
@@ -13841,7 +14241,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3079dc747bfd",
+      "content_version": "sha256:a3a4bae5e38f",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13855,13 +14255,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq02.html",
@@ -13885,7 +14288,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:adbd3eff70af",
+      "content_version": "sha256:10abc039bfe9",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13899,13 +14302,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq00.html",
@@ -13930,7 +14336,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:91548469723d",
+      "content_version": "sha256:5f36531789bf",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13944,13 +14350,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq02.html",
@@ -13975,7 +14384,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ee151166037d",
+      "content_version": "sha256:e683e95a7ca0",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -13989,13 +14398,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq01.html",
@@ -14019,7 +14431,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:09dfcd3a86f7",
+      "content_version": "sha256:018f93345861",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14033,13 +14445,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq02.html",
@@ -14063,7 +14478,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:459b61398854",
+      "content_version": "sha256:d5a053372787",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14077,13 +14492,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq02.html",
@@ -14107,7 +14525,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b0a094e4e3c9",
+      "content_version": "sha256:248a145eaa24",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14121,13 +14539,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq02.html",
@@ -14151,7 +14572,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:269180ed0c21",
+      "content_version": "sha256:1f43c64f7791",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14165,13 +14586,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/canon.html",
         "theory/equations/eq02.html",
@@ -14196,7 +14620,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c44a16a6e4ca",
+      "content_version": "sha256:92379c5ae1d8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14209,7 +14633,10 @@
       "canonical_url": "https://codexofreality.org/ethics.html",
       "parent": "index.html",
       "related_pages": [
-        "ethics.html"
+        "app.html",
+        "episodes.html",
+        "ethics.html",
+        "sparkept.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "linked",
@@ -14220,7 +14647,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:28eb866da6f0",
+      "content_version": "sha256:8774511f99d8",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14233,6 +14660,9 @@
       "canonical_url": "https://codexofreality.org/systems/frequencies.html",
       "parent": "index.html",
       "related_pages": [
+        "app.html",
+        "episodes.html",
+        "sparkept.html",
         "systems/frequencies.html"
       ],
       "search_keywords": "unsourced",
@@ -14244,7 +14674,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3885fae5f36c",
+      "content_version": "sha256:b71bd36d87e5",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14257,7 +14687,10 @@
       "canonical_url": "https://codexofreality.org/glossary.html",
       "parent": "index.html",
       "related_pages": [
-        "glossary.html"
+        "app.html",
+        "episodes.html",
+        "glossary.html",
+        "sparkept.html"
       ],
       "search_keywords": "unsourced",
       "navigation_visibility": "linked",
@@ -14268,7 +14701,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8af8c65aaa22",
+      "content_version": "sha256:78613e095ce6",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14282,13 +14715,16 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -14314,7 +14750,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:979cd97c8ba3",
+      "content_version": "sha256:a12574230aee",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14328,12 +14764,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -14364,7 +14803,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:4a55ee1d4ee7",
+      "content_version": "sha256:62fe31f2668b",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14378,12 +14817,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/equations/eq16.html",
         "theory/witness.html",
@@ -14398,7 +14840,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f324b81195c6",
+      "content_version": "sha256:ef17a7970196",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14412,12 +14854,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/bibliography.html",
@@ -14436,7 +14881,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3738acde13ab",
+      "content_version": "sha256:b64d2c0a3320",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14450,12 +14895,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/delta-framework.html",
         "theory/equations/eq01.html",
@@ -14471,7 +14919,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1c8b4169f93f",
+      "content_version": "sha256:33d3178943d0",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14486,14 +14934,17 @@
       "related_pages": [
         "13-moon-whitepaper.html",
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "genesis-oracle.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -14519,7 +14970,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:c218faffc7df",
+      "content_version": "sha256:1e5ec6d92f6e",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14533,14 +14984,17 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "genesis-oracle.html",
         "index.html",
         "ledger.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "theory.html",
         "theory/artifact-theory.html",
         "theory/canon.html",
@@ -14575,7 +15029,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:53a9ad855300",
+      "content_version": "sha256:d53fa9f4864d",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14588,6 +15042,9 @@
       "canonical_url": "https://codexofreality.org/witness.html",
       "parent": "index.html",
       "related_pages": [
+        "app.html",
+        "episodes.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -14599,7 +15056,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:32e81100a54a",
+      "content_version": "sha256:a81c15d17fae",
       "maintenance_status": "deferred-by-aarons-word"
     },
     {
@@ -14613,9 +15070,11 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "claims-atlas.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hub.html",
         "index.html",
         "lineup.html",
@@ -14625,6 +15084,7 @@
         "scroll/editorial.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "theory.html",
         "witness.html"
@@ -14638,7 +15098,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:5765a434e9b3",
+      "content_version": "sha256:db486cb51f6d",
       "maintenance_status": "active"
     },
     {
@@ -14653,9 +15113,11 @@
       "related_pages": [
         "account.html",
         "apl-cor-law.html",
+        "app.html",
         "companions.html",
         "dino-goods.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "lineup.html",
         "living-time-sphere.html",
@@ -14663,6 +15125,7 @@
         "papers.html",
         "payback.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -14674,7 +15137,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ee0589a869d2",
+      "content_version": "sha256:22bc895614ce",
       "maintenance_status": "active"
     },
     {
@@ -14688,12 +15151,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "wake-the-world.html",
         "witness.html"
       ],
@@ -14706,23 +15172,25 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:411fd531abb0",
+      "content_version": "sha256:4bb2005dcaa6",
       "maintenance_status": "active"
     },
     {
       "id": "wake-the-world",
       "path": "wake-the-world.html",
-      "title": "SPARK! Wake the World · Codex of Reality",
-      "description": "SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. Free, with cosmetics only.",
+      "title": "Wake the World · Codex of Reality",
+      "description": "Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with your own Spark. $3.33, paid once; throwables $1.99, cosmetics $0.99, presence only.",
       "primary_domain": "Play",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/wake-the-world.html",
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "dino-goods.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "index.html",
         "lineup.html",
@@ -14732,6 +15200,7 @@
         "papers.html",
         "pips-world.html",
         "shop.html",
+        "sparkept.html",
         "sparkfellow.html",
         "spatt/about.html",
         "witness.html"
@@ -14745,7 +15214,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:7a996a44826a",
+      "content_version": "sha256:0b2c7063d6c1",
       "maintenance_status": "active"
     },
     {
@@ -14759,10 +15228,12 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "claims-atlas.html",
         "companions.html",
         "covenant-caravan.html",
         "downloads.html",
+        "episodes.html",
         "ethics.html",
         "genesis-oracle.html",
         "hub.html",
@@ -14771,6 +15242,7 @@
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "systems/frequencies.html",
         "teach.html",
@@ -14787,7 +15259,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:dae689f9b9f9",
+      "content_version": "sha256:fb46b7dde155",
       "maintenance_status": "active"
     },
     {
@@ -14800,6 +15272,9 @@
       "canonical_url": "https://codexofreality.org/witness.html",
       "parent": "index.html",
       "related_pages": [
+        "app.html",
+        "episodes.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -14811,7 +15286,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:bab916bbf18e",
+      "content_version": "sha256:1f0c0bfaf96d",
       "maintenance_status": "active"
     },
     {
@@ -14825,14 +15300,17 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hub.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "scroll/index.html",
         "shop.html",
+        "sparkept.html",
         "start.html",
         "theory.html",
         "theory/equations/eq02.html",
@@ -14849,7 +15327,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2cf7fb064cf2",
+      "content_version": "sha256:9a9e7c373ed2",
       "maintenance_status": "active"
     },
     {
@@ -14864,8 +15342,10 @@
       "related_pages": [
         "account.html",
         "apl-cor-law.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "hearthmind-engine.html",
         "index.html",
         "lineup.html",
@@ -14896,7 +15376,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:28d3d6a43cf1",
+      "content_version": "sha256:3653031627e7",
       "maintenance_status": "active"
     },
     {
@@ -14910,12 +15390,15 @@
       "parent": "index.html",
       "related_pages": [
         "account.html",
+        "app.html",
         "companions.html",
         "downloads.html",
+        "episodes.html",
         "index.html",
         "living-time-sphere.html",
         "moons.html",
         "shop.html",
+        "sparkept.html",
         "witness.html"
       ],
       "search_keywords": "unsourced",
@@ -14927,7 +15410,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:f0e0eb9d77b0",
+      "content_version": "sha256:f55b73ac6c4b",
       "maintenance_status": "active"
     }
   ]

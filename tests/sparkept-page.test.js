@@ -109,11 +109,15 @@ test("the tester call is the road in, in the live words", () => {
 });
 
 test("the joining steps and the benefits stand on the page, in the settled words", () => {
-  assert.ok(page.includes("Joining takes two steps:"), "the steps stand");
+  // Re-pinned at the convergence strike (Dec 24, 2026): the
+  // joining road is three steps — join the group, become a
+  // tester, install — with the Chrome / same-account line
+  // standing before the steps, never counted as one.
+  assert.ok(page.includes("Joining takes three steps:"), "the steps stand");
   assert.ok(page.includes("The app free through the whole test."), "the free line stands");
   assert.ok(page.includes("the thirteen are the First Thirteen"), "the founders line stands");
   assert.ok(page.includes("The group is the testers' room, and future tests are announced there first."), "the room line stands");
-  assert.ok(page.includes("Twelve testers in for fourteen days opens the public door."), "the gate line stands");
+  assert.ok(page.includes("the gate is twelve testers in for fourteen days, and meeting it opens the public door"), "the gate line stands, labelled as the gate beside the First Thirteen call");
   assert.ok(page.includes("After the thirteen, the founding price of $29 stands, then the standard price of $49."), "the order line stands in Sparkept's prices");
   assert.ok(!page.includes('src="assets/js/sparkept-testers.js'), "the retired claim road is not loaded");
   assert.ok(fs.existsSync(path.join(docs, "assets/js/sparkept-testers.js")), "the retired claim script stands in the tree, unloaded");

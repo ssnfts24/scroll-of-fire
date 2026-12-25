@@ -626,7 +626,8 @@
         "This card has been struck. Its one download was taken on " + date +
         ". The picture is yours wherever you kept it. If the card is lost, " +
         "ask support: on your word alone, the offer can be struck open " +
-        "once more.";
+        "once more. That road stands closed today, waiting on its key; " +
+        "it opens when the key is set.";
       const CARD_OPEN_LINE =
         "The card's picture is offered once on this account. Saving it " +
         "strikes the account's mark, here as in the app; after that, this " +

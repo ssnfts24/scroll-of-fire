@@ -49,7 +49,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **The Example Sphere** — Live; The finished vision of the Living Time Sphere, drawn in a page of its own: the Year Gate, April 17, 2027, with all its patterns laid out at once — standing work in gold, proposed work in teal, and every mark speaking one plain line.
 - **The Sphere, Phone-First — Prototype** — Live; A prototype of the Sphere's phone arrangement: the stage first, the mode dock at its foot, the Equation line, and the Day, Atlas, Lore and Rooms sheets one tap away — the standing instrument itself carried untouched in the stage.
 
-### Systems and Living Technology (41 catalog entries)
+### Systems and Living Technology (43 catalog entries)
 
 Practice tools, frequency systems and the Codex hub for building.
 
@@ -84,6 +84,8 @@ Practice tools, frequency systems and the Codex hub for building.
 - **SPARK! Wake the World: The Keeping** — Live; SPARK! Wake the World, the Codex of Reality's gentle game of waking sleeping worlds with the keeper's own Spark: an earned-only coin, nine grown dinosaur keepers, and fences that refuse every gambling shape. Version 0.60.0, The Keeping, delivered December 17, 2026. Free, with cosmetics only; its release waits on the keeper's enjoyment verdict.
 - **PayBack: The Paycheck Checker** — Live; PayBack, the Codex of Reality's paycheck checker: a pay stub read line by line against the rules it names, educational only, with the keeper's name and employer kept out of what syncs by construction. Version 0.4.0. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime, with buying not yet switched on. Not Codex Pay.
 - **SparkSaver: The Battery Companion and the Guardian Watch** — Live; SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 1.8.0, holding no internet permission. The watch is a witness, not a wall. Its price is not yet ruled.
+- **Sparkboard: The House Keyboard** — Live; Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark, under the Mend Law — a word you finished is never replaced. Its fault ledger lives on the phone alone, under its own switch. Version 1.7.14. $9.99 founding / $19.99 standard. Depicted on the site; handed out only when its road opens.
+- **Sparkworks: The Private Studio** — Live; Sparkworks, the Codex of Reality's private studio: record and make on your own phone, with no internet permission at all, so what you make cannot leave the phone through it. Version 1.2.0. $19 founding / $29 standard. Depicted on the site; handed out only when its road opens.
 - **StarSpark Astrology: The Living Birth Chart** — Live; StarSpark Astrology, the Codex of Reality's living birth chart in the Living Sphere's visual language: an exact sky checked against the Swiss Ephemeris fixtures, today's transits, and a journal beside the sky. Version 3.1, zero permissions. Astronomy is fact; interpretations are tradition, never fate-telling. Its price is not yet ruled.
 - **Number Witness: The First Reading Complete** — Live; Number Witness, the Codex of Reality's number reading: the download is free and the first reading complete, and a $19 unlock opens the keeping, with buying closed until the app is proven in the keeper's own hands. Version 3.1. Solra's seat stands as it stands; the app connects by road, not by seat.
 - **Story Witness: A Life Told by Chapters** — Live; Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, photographs join their chapters, and the printed book is made only after the teller approves the exact text. The telling never syncs, proven by construction. Version 1.1. Its price is not yet ruled.
@@ -153,9 +155,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **269**.
-- Total master-inventory records: **592**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **117**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **271**.
+- Total master-inventory records: **595**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **119**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -171,9 +173,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 76
-- HTML pages: 269
+- HTML pages: 271
 - Numbered archive file: 141
 - Numbered archive folder: 7
-- Repository folder: 11
+- Repository folder: 12
 - Repository root file: 58
 - Static assets: 30

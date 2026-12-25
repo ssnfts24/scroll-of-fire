@@ -255,7 +255,9 @@ test("battery, Library: natural variants, follow-ups, widening, the archive, an 
   assert.equal(blocksItems(res)[0].name, "The Scroll Library");
   // A follow-up leans on the last subject.
   res = Mind.answer(kb, "the app", {});
-  assert.equal(blocksItems(res)[0].name, "Spark. Living Day — the Android app");
+  // The name canon (Dec 24, 2026, the convergence strike): the app
+  // is Living Day; the downloads heading carries the canon name.
+  assert.equal(blocksItems(res)[0].name, "Living Day — the Android app");
   res = Mind.answer(kb, "where is it?", res.memory);
   assert.ok(blocksText(res).includes("stands on the top shelf"), blocksText(res));
   res = Mind.answer(kb, "the moons", {});
@@ -265,7 +267,7 @@ test("battery, Library: natural variants, follow-ups, widening, the archive, an 
   res = Mind.answer(kb, "the white paper, the moons, scripture", {});
   res = Mind.answer(kb, "what else is on the shelf?", res.memory);
   assert.deepEqual(blocksItems(res).map(i => i.name),
-    ["Spark. Living Day — the Android app", "The Scroll Library"]);
+    ["Living Day — the Android app", "The Scroll Library"]);
   // The whole shelf, and the archive by both its roads.
   res = Mind.answer(kb, "show me everything", {});
   assert.equal(blocksItems(res).length, 5);

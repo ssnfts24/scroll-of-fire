@@ -467,12 +467,12 @@
    "out": [
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -828,7 +828,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 108,
+   "outTotal": 110,
    "inTotal": 6
   },
   "codex-guide.html": {
@@ -942,7 +942,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -969,7 +969,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -1077,7 +1077,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -1185,24 +1185,24 @@
      "area": "systems"
     },
     {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "spatt/about.html",
      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
-    },
-    {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
-    },
-    {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
@@ -1217,11 +1217,6 @@
      "area": "scroll-scripture"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "spatt/about.html",
      "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
      "area": "artifacts"
@@ -1234,6 +1229,11 @@
     {
      "path": "trade-line.html",
      "title": "The Trade Line · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -1381,7 +1381,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -1565,14 +1565,14 @@
      "area": "systems"
     },
     {
-     "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "path": "sparkboard.html",
+     "title": "Sparkboard · Codex of Reality",
      "area": "systems"
     },
     {
-     "path": "shop.html",
-     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
-     "area": "artifacts"
+     "path": "sparkworks.html",
+     "title": "Sparkworks · Codex of Reality",
+     "area": "systems"
     }
    ],
    "in": [
@@ -1587,7 +1587,7 @@
      "area": "artifacts"
     }
    ],
-   "outTotal": 26,
+   "outTotal": 28,
    "inTotal": 2
   },
   "farm.html": {
@@ -1596,7 +1596,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -1610,7 +1610,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -1993,7 +1993,12 @@
     },
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "school.html",
+     "title": "The Hearthside School · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2010,11 +2015,6 @@
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "school.html",
-     "title": "The Hearthside School · Codex of Reality",
-     "area": "systems"
     }
    ],
    "in": [
@@ -2026,11 +2026,6 @@
     {
      "path": "miteshelf.html",
      "title": "Miteshelf · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2061,6 +2056,11 @@
     {
      "path": "workings.html",
      "title": "The Workings · Show and Tell · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -2744,7 +2744,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2769,7 +2769,7 @@
     },
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2835,6 +2835,11 @@
      "area": "evidence"
     },
     {
+     "path": "living-day.html",
+     "title": "Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "miteshelf.html",
      "title": "Miteshelf · Codex of Reality",
      "area": "systems"
@@ -2855,13 +2860,8 @@
      "area": "systems"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "path": "sparkboard.html",
+     "title": "Sparkboard · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2870,11 +2870,11 @@
      "area": "systems"
     }
    ],
-   "outTotal": 26,
-   "inTotal": 24
+   "outTotal": 28,
+   "inTotal": 26
   },
   "living-day.html": {
-   "title": "Spark. Living Day · Codex of Reality",
+   "title": "Living Day · Codex of Reality",
    "area": "systems",
    "out": [
     {
@@ -2935,11 +2935,6 @@
      "area": "systems"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
@@ -2958,6 +2953,11 @@
      "path": "workings.html",
      "title": "The Workings · Show and Tell · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "Wake the World · Codex of Reality",
+     "area": "systems"
     }
    ],
    "outTotal": 7,
@@ -2969,7 +2969,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3075,6 +3075,11 @@
      "area": "evidence"
     },
     {
+     "path": "living-day.html",
+     "title": "Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "pattern-breaker.html",
      "title": "Pattern Breaker · the Daily Puzzle",
      "area": "living-time"
@@ -3098,11 +3103,6 @@
      "path": "spark-echo.html",
      "title": "Spark Echo · the Memory Game",
      "area": "living-time"
-    },
-    {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
     }
    ],
    "outTotal": 5,
@@ -3114,7 +3114,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3354,7 +3354,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3401,7 +3401,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3444,7 +3444,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3578,14 +3578,14 @@
      "area": "systems"
     },
     {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Living Day · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "sparkfellow.html",
@@ -3601,7 +3601,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3749,6 +3749,11 @@
      "area": "evidence"
     },
     {
+     "path": "living-day.html",
+     "title": "Living Day · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "miteshelf.html",
      "title": "Miteshelf · Codex of Reality",
      "area": "systems"
@@ -3769,16 +3774,6 @@
      "area": "systems"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "sparkept.html",
      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
@@ -3792,6 +3787,11 @@
      "path": "sparksaver.html",
      "title": "SparkSaver · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "spatt/about.html",
+     "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
+     "area": "artifacts"
     }
    ],
    "outTotal": 8,
@@ -4019,11 +4019,6 @@
      "area": "archive"
     },
     {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "trade-line.html",
      "title": "The Trade Line · Codex of Reality",
      "area": "systems"
@@ -4031,6 +4026,11 @@
     {
      "path": "apl-cor-law.html",
      "title": "APL C.O.R Law · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -4105,7 +4105,7 @@
     },
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -4126,11 +4126,6 @@
      "area": "scroll-scripture"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "story-witness.html",
      "title": "Story Witness · Codex of Reality",
      "area": "systems"
@@ -4143,6 +4138,11 @@
     {
      "path": "workings.html",
      "title": "The Workings · Show and Tell · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -17979,16 +17979,6 @@
      "area": "systems"
     },
     {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
-    },
-    {
-     "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "scripture/about.html",
      "title": "Sources, licences and limits · Scripture",
      "area": "scroll-scripture"
@@ -18031,6 +18021,16 @@
     {
      "path": "scripture/genesis/06.html",
      "title": "Genesis 6 · Scripture",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "scripture/genesis/07.html",
+     "title": "Genesis 7 · Scripture",
+     "area": "scroll-scripture"
+    },
+    {
+     "path": "scripture/genesis/08.html",
+     "title": "Genesis 8 · Scripture",
      "area": "scroll-scripture"
     }
    ],
@@ -19542,7 +19542,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19580,6 +19580,56 @@
    ],
    "outTotal": 6,
    "inTotal": 1
+  },
+  "sparkboard.html": {
+   "title": "Sparkboard · Codex of Reality",
+   "area": "systems",
+   "out": [
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkworks.html",
+     "title": "Sparkworks · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkept.html",
+     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "sparkworks.html",
+     "title": "Sparkworks · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "outTotal": 4,
+   "inTotal": 4
   },
   "sparkept-privacy.html": {
    "title": "Sparkept Privacy · Codex of Reality",
@@ -19657,6 +19707,11 @@
      "area": "systems"
     },
     {
+     "path": "sparkboard.html",
+     "title": "Sparkboard · Codex of Reality",
+     "area": "systems"
+    },
+    {
      "path": "sparksaver.html",
      "title": "SparkSaver · Codex of Reality",
      "area": "systems"
@@ -19688,7 +19743,7 @@
     }
    ],
    "outTotal": 5,
-   "inTotal": 12
+   "inTotal": 13
   },
   "sparkfellow.html": {
    "title": "Sparkfellow · Codex of Reality",
@@ -19701,13 +19756,18 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "papers.html",
      "title": "The White Papers · Codex of Reality",
      "area": "archive"
+    },
+    {
+     "path": "miteshelf.html",
+     "title": "Miteshelf · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "spatt/about.html",
@@ -19717,11 +19777,6 @@
     {
      "path": "payback.html",
      "title": "PayBack · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19739,6 +19794,11 @@
     {
      "path": "dino-goods.html",
      "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "living-day.html",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19762,18 +19822,18 @@
      "area": "systems"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "path": "sparkboard.html",
+     "title": "Sparkboard · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "sparksaver.html",
      "title": "SparkSaver · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkworks.html",
+     "title": "Sparkworks · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19795,15 +19855,10 @@
      "path": "lineup.html",
      "title": "The Road · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "workings.html",
-     "title": "The Workings · Show and Tell · Codex of Reality",
-     "area": "systems"
     }
    ],
    "outTotal": 7,
-   "inTotal": 15
+   "inTotal": 17
   },
   "sparksaver.html": {
    "title": "SparkSaver · Codex of Reality",
@@ -19875,6 +19930,51 @@
    "outTotal": 6,
    "inTotal": 6
   },
+  "sparkworks.html": {
+   "title": "Sparkworks · Codex of Reality",
+   "area": "systems",
+   "out": [
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "sparkboard.html",
+     "title": "Sparkboard · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    },
+    {
+     "path": "everything.html",
+     "title": "Everything · One Door",
+     "area": "living-time"
+    },
+    {
+     "path": "sparkboard.html",
+     "title": "Sparkboard · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "lineup.html",
+     "title": "The Road · Codex of Reality",
+     "area": "systems"
+    }
+   ],
+   "outTotal": 3,
+   "inTotal": 4
+  },
   "spatt/about.html": {
    "title": "SPATT · Spark, Pay at the Table · Codex of Reality",
    "area": "artifacts",
@@ -19886,32 +19986,12 @@
     },
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "payback.html",
      "title": "PayBack · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "papers.html",
-     "title": "The White Papers · Codex of Reality",
-     "area": "archive"
-    },
-    {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "pay.html",
-     "title": "Pay at the Table · Codex of Reality",
-     "area": "artifacts"
-    },
-    {
-     "path": "dino-goods.html",
-     "title": "Dino Goods and the Marketplace · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19933,6 +20013,26 @@
      "path": "index.html",
      "title": "Codex of Reality",
      "area": "codex"
+    },
+    {
+     "path": "papers.html",
+     "title": "The White Papers · Codex of Reality",
+     "area": "archive"
+    },
+    {
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "pay.html",
+     "title": "Pay at the Table · Codex of Reality",
+     "area": "artifacts"
+    },
+    {
+     "path": "dino-goods.html",
+     "title": "Dino Goods and the Marketplace · Codex of Reality",
+     "area": "systems"
     }
    ],
    "in": [
@@ -19967,11 +20067,6 @@
      "area": "systems"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
-     "area": "systems"
-    },
-    {
      "path": "sparkfellow.html",
      "title": "Sparkfellow · Codex of Reality",
      "area": "systems"
@@ -19989,6 +20084,11 @@
     {
      "path": "workings.html",
      "title": "The Workings · Show and Tell · Codex of Reality",
+     "area": "systems"
+    },
+    {
+     "path": "wake-the-world.html",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -20188,9 +20288,9 @@
      "area": "systems"
     },
     {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
+     "path": "wake-the-world.html",
+     "title": "Wake the World · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "papers.html",
@@ -20198,14 +20298,14 @@
      "area": "archive"
     },
     {
-     "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "path": "living-day.html",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {
-     "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
-     "area": "systems"
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
     }
    ],
    "in": [
@@ -20474,7 +20574,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -21734,7 +21834,7 @@
     },
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -21749,7 +21849,7 @@
    "inTotal": 1
   },
   "wake-the-world.html": {
-   "title": "SPARK! Wake the World · Codex of Reality",
+   "title": "Wake the World · Codex of Reality",
    "area": "systems",
    "out": [
     {
@@ -21773,14 +21873,19 @@
      "area": "archive"
     },
     {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
+     "path": "sparkfellow.html",
+     "title": "Sparkfellow · Codex of Reality",
+     "area": "systems"
     },
     {
      "path": "dino-goods.html",
      "title": "Dino Goods and the Marketplace · Codex of Reality",
      "area": "systems"
+    },
+    {
+     "path": "living-time-sphere.html",
+     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
+     "area": "living-time"
     },
     {
      "path": "pips-world.html",
@@ -21789,12 +21894,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
-     "area": "systems"
-    },
-    {
-     "path": "sparkfellow.html",
-     "title": "Sparkfellow · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -21993,7 +22093,7 @@
    "out": [
     {
      "path": "wake-the-world.html",
-     "title": "SPARK! Wake the World · Codex of Reality",
+     "title": "Wake the World · Codex of Reality",
      "area": "systems"
     },
     {
@@ -22008,7 +22108,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Spark. Living Day · Codex of Reality",
+     "title": "Living Day · Codex of Reality",
      "area": "systems"
     },
     {

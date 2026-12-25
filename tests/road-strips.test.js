@@ -54,6 +54,12 @@ test("every subject page carries a head and foot strip agreeing with the source"
       const next = road.stops[i + 1];
       if (prev) assert.ok(strip.includes(`href="${rel(stop.page, prev.page)}">${prev.name}<`), `${stop.page} strip names the stop before`);
       if (next) assert.ok(strip.includes(`href="${rel(stop.page, next.page)}">${next.name}<`), `${stop.page} strip names the stop after`);
+      /* The head strip is the one-line place card (Dec 24, 2026):
+       * the whole telling stands once, at the foot. */
+      if (kind === "head") {
+        assert.ok(!strip.includes(stop.tieLine), `${stop.page} head strip is the slim place card, without the tie line`);
+        continue;
+      }
       assert.ok(strip.includes(stop.tieLine), `${stop.page} strip carries its tie line from the source`);
       for (const group of ["dependsOn", "dependedOnBy", "sharesGround"]) {
         for (const tie of stop[group]) {

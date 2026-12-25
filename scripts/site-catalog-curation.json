@@ -1403,6 +1403,37 @@
       "featured": false
     },
     {
+      "id": "sparkboard",
+      "title": "Sparkboard: The House Keyboard",
+      "description": "Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark, under the Mend Law — a word you finished is never replaced. Its fault ledger lives on the phone alone, under its own switch. Version 1.7.14. $9.99 founding / $19.99 standard. Depicted on the site; handed out only when its road opens.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "sparkboard.html",
+      "related": [
+        "sparkfellow",
+        "sparkworks",
+        "sparkept"
+      ],
+      "featured": false
+    },
+    {
+      "id": "sparkworks",
+      "title": "Sparkworks: The Private Studio",
+      "description": "Sparkworks, the Codex of Reality's private studio: record and make on your own phone, with no internet permission at all, so what you make cannot leave the phone through it. Version 1.2.0. $19 founding / $29 standard. Depicted on the site; handed out only when its road opens.",
+      "area": "systems",
+      "category": "App",
+      "resourceType": "tool",
+      "status": "live",
+      "path": "sparkworks.html",
+      "related": [
+        "sparkfellow",
+        "sparkboard"
+      ],
+      "featured": false
+    },
+    {
       "id": "starspark",
       "title": "StarSpark Astrology: The Living Birth Chart",
       "description": "StarSpark Astrology, the Codex of Reality's living birth chart in the Living Sphere's visual language: an exact sky checked against the Swiss Ephemeris fixtures, today's transits, and a journal beside the sky. Version 3.1, zero permissions. Astronomy is fact; interpretations are tradition, never fate-telling. Its price is not yet ruled.",

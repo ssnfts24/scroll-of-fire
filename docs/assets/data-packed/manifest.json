@@ -40,12 +40,12 @@
    "packedSha256": "7ff7a791d4be31b52f5f389527c3d4f9987168e221fabb982d44fe5498d37dce"
   },
   "link-graph": {
-   "plain": 537048,
-   "items": 269,
+   "plain": 538824,
+   "items": 271,
    "earn": 0,
-   "plainSha256": "ddd633442ce4cb63742797ec047c434c749b4240e22f131a8de58caa3ecb4230",
-   "packed": 270013,
-   "packedSha256": "5e7f4f22065afd3d036ce4847dab1eb8633e727b9dee577fa96a5e0f8437d100"
+   "plainSha256": "af72a56d9d56da2e0d74c2f9085e170d9515fdd9b239363a654c3fd54aaa3edd",
+   "packed": 270608,
+   "packedSha256": "c78758f3e0b25f4b083135bec1aa4888dadff2464af6188ce533954596162f55"
   },
   "farm-garden-teaching": {
    "plain": 137092,
