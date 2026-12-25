@@ -1227,7 +1227,8 @@
               "now. Try again in a little while.";
           } else {
             note.textContent =
-              "No link was made just now. Try again in a little while.";
+              "No link was made: " +
+              doorWords(r.data && r.data.reason) + ".";
           }
         }).catch(function () {
           note.textContent = "The door did not answer just now.";
@@ -1248,6 +1249,9 @@
       document.getElementById("acct-signout").addEventListener("click", function () {
         api.signOut();
         render();
+        document.getElementById("acct-password-note").textContent =
+          "You are signed out. Nothing was deleted: your Spark " +
+          "and its record stand exactly as they stood.";
       });
       document.getElementById("acct-end").addEventListener("click", function () {
         api.endAccount().then(function (r) {
@@ -1256,7 +1260,11 @@
               ? "The account is ended, and the door's copy is deleted."
               : "The account was not ended just now. Try again.";
           render();
-        }).catch(function () {});
+        }).catch(function () {
+          document.getElementById("acct-end-note").textContent =
+            "The account was not ended: the door did not answer " +
+            "just now. Your account stands as it stood; try again.";
+        });
       });
       /* An arrival greeting, only a greeting: an app may
        * send ?from= its own name, and the welcome line
@@ -1275,6 +1283,25 @@
           ". " + welcome.textContent;
       }
 
+      /* A sign-in link that does not land — spent, expired, or
+       * mistyped — must say so in one plain line and name the
+       * next step (Dec 25, 2026, site surge Hound 6: this was
+       * the door's one silent state; the page simply showed
+       * the form again and a stranger could not tell whether
+       * anything had happened). */
+      function linkDidNotLand() {
+        render();
+        var note = document.getElementById("acct-password-note");
+        if (note) {
+          note.textContent =
+            "That sign-in link did not sign you in. A link works " +
+            "once, for fifteen minutes, so a link already used or " +
+            "left waiting will not work again. Sign in with your " +
+            "password above, or ask for a fresh link at the bottom " +
+            "of this page.";
+        }
+      }
+
       var token = new URLSearchParams(location.search).get("signin");
       if (token && api) {
         api.verify(token).then(function () {
@@ -1287,7 +1314,12 @@
           if (api.carry()) {
             syncNow();
           }
-        }).catch(render);
+          if (!api.email()) {
+            linkDidNotLand();
+          }
+        }).catch(function () {
+          linkDidNotLand();
+        });
       } else if (api) {
         render();
       }

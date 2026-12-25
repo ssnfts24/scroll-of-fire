@@ -41,10 +41,16 @@
    * (Everything, One Door round): YouTube points at the Scroll of
    * Fire channel — @The-Codex-Of-Reality, Aaron's settled channel
    * (his ruling, Nov 30, 2026) — not the small second channel;
-   * TikTok, Threads, and the Pattern Keepers group are doors now. */
+   * TikTok, Threads, and the Pattern Keepers group are doors now.
+   * Corrected Dec 25, 2026 (site surge, Hound 6): the Facebook
+   * follow door pointed at a share link (facebook.com/share/…),
+   * which lands a stranger on a shared post, not on the profile
+   * they can follow. It now points at Aaron's profile itself —
+   * the same link the front door's "Follow the daily shares"
+   * and the Everything page's follow doors carry. */
   const FOLLOW = Object.freeze([
     { label: "Instagram", href: "https://www.instagram.com/theremnentrising" },
-    { label: "Facebook", href: "https://www.facebook.com/share/1GAyMTSX2g/" },
+    { label: "Facebook", href: "https://www.facebook.com/aaron.laird.7" },
     { label: "Pattern Keepers", href: "https://www.facebook.com/groups/2704442666569712" },
     { label: "X", href: "https://x.com/SS_NFTs" },
     { label: "YouTube", href: "https://www.youtube.com/@The-Codex-Of-Reality" },

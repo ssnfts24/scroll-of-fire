@@ -476,6 +476,30 @@
 
   function renderRoom(rec, sit) {
     if (!sit.days || !sit.days.length) return;
+    /* The room's standing, read from the struck asset itself
+     * (Dec 25, 2026, site surge Hound 6): the pace line names
+     * how a round travels here, but publishing new rounds into
+     * the room stands OFF, so the face must also say how far
+     * the standing record runs — counted from the asset, never
+     * from a date typed beside it, so the line cannot drift
+     * from the record it describes. */
+    var standingEl = document.querySelector("[data-room-standing]");
+    if (standingEl && sit.asOf) {
+      var total = 0;
+      sit.days.forEach(function (d) { total += (d.sittings || []).length; });
+      var dp = String(sit.asOf.date || "").split("-").map(Number);
+      var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      var dateWords = (dp.length === 3 && dp[1] >= 1 && dp[1] <= 12)
+        ? months[dp[1] - 1] + " " + dp[2] + ", " + dp[0] : String(sit.asOf.date || "");
+      standingEl.textContent =
+        "The record standing in this room runs to Sitting " + sit.asOf.sitting +
+        ", struck " + dateWords + " — " + total + " sittings in " +
+        sit.days.length + (sit.days.length === 1 ? " day" : " days") +
+        ". The class has sat many rounds since, and they stand struck " +
+        "and verified on the bench, but publishing new rounds into this " +
+        "room stands off: the room opens further on the keeper's word, " +
+        "and not before. What stands here is whole and true, as far as it runs.";
+    }
     var byName = {};
     rec.students.forEach(function (st) { byName[st.name] = st.id; });
     roomState = {
