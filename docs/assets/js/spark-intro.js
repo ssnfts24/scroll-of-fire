@@ -438,6 +438,7 @@
      * that is where it glides back to. */
     roam.home = cornerPoint();
     placeRoam(roam, roam.home, true, { ceil: 4 });
+    watchRoamGround(roam);
     window.requestAnimationFrame(() => el.classList.add("is-here"));
     return roam;
   }
@@ -638,12 +639,25 @@
     return { sw, sh, parts };
   }
 
+  /* The pool's measure (the Unification, Dec 24, 2026):
+   * the speech's pool of shadow bleeds 44px past the words
+   * on every side (spark-intro.css, .spark-roam-speech::
+   * before, inset: -44px), and the visual it holds up wears
+   * the same pool. The calm sense once weighed only the
+   * words' own boxes, so a stand could score quiet while
+   * the pool's dense heart lay across the page's headline —
+   * Aaron's SPATT screenshot: the H1 under the pool's upper
+   * reach. Every scored box now carries the pool with it:
+   * the stand is weighed as the page actually receives it.
+   * If the CSS inset ever changes, this number changes
+   * with it — they are one measure in two files. */
+  const POOL_PAD = 44;
   function speechBoxes(roam, box, tpl) {
     tpl = tpl || speechTemplate(roam);
     if (!tpl) return [{ x: box.x, y: box.y, w: box.w, h: box.h }];
     const ox = box.flip ? box.x : box.x + box.w - tpl.sw;
     const oy = box.y + box.h - tpl.sh;
-    const out = tpl.parts.map((p) => ({ x: ox + p.dx, y: oy + p.dy, w: p.w, h: p.h }));
+    const out = tpl.parts.map((p) => ({ x: ox + p.dx - POOL_PAD, y: oy + p.dy - POOL_PAD, w: p.w + POOL_PAD * 2, h: p.h + POOL_PAD * 2 }));
     if (roam.visualEl && !roam.visualEl.hidden) {
       const vw2 = roam.visualEl.offsetWidth || 148;
       const vh2 = roam.visualEl.offsetHeight || 0;
@@ -651,7 +665,7 @@
         const fig = figureOffset(roam);
         const btnH = roam.figureBtn ? roam.figureBtn.offsetHeight || 100 : 100;
         const bottom = box.y + fig.dy - btnH / 2 - 4;
-        out.push({ x: box.x + fig.dx - vw2 / 2, y: bottom - vh2, w: vw2, h: vh2 });
+        out.push({ x: box.x + fig.dx - vw2 / 2 - POOL_PAD, y: bottom - vh2 - POOL_PAD, w: vw2 + POOL_PAD * 2, h: vh2 + POOL_PAD * 2 });
       }
     }
     return out;
@@ -920,6 +934,29 @@
         r1.right > window.innerWidth - 2 || r1.bottom > window.innerHeight - 2;
       if (outside && (tries || 0) < 2) reweigh(roam, opts, guard, (tries || 0) + 1);
     }, tries ? 900 : 1100);
+  }
+
+  /* The ground can change under a standing Spark long
+   * after its stand was weighed: a card the page opens on
+   * its own errand — the glint card on the Companions
+   * page — can rise beneath a roam that settled minutes
+   * earlier, and its buttons end up under the Spark's
+   * words (the Unification, Dec 24, 2026; Aaron's World
+   * Gate screenshot is the same defect on the walker's
+   * face). The presence walker re-weighs its rest on a
+   * slow beat; the roam now keeps the same watch: while
+   * it stands, its ground is re-weighed every few
+   * seconds, and reweigh steps it to calm ground nearby
+   * when the ground has gone busy. The watch ends with
+   * the roam, and never fires while it travels. */
+  function watchRoamGround(roam) {
+    const timer = window.setInterval(() => {
+      if (roam.gone) { window.clearInterval(timer); return; }
+      if (document.hidden) return;
+      if (!roam.el.classList.contains("is-here")) return;
+      if (roam.el.classList.contains("is-leaving") || roam.el.classList.contains("is-travelling")) return;
+      reweigh(roam, { floor: window.innerHeight - 88 }, () => !roam.gone);
+    }, 2800);
   }
 
   function placeRoam(roam, point, instant, opts) {

@@ -2498,6 +2498,14 @@
     function nameBusyLines() {
       const out = [];
       const els = document.querySelectorAll("h1, h2, h3, p, li, blockquote, figcaption");
+      /* The Unification (Dec 24, 2026): the page's controls
+       * stand in the weighing too. Aaron's front-door
+       * screenshot showed the Spark standing over the World
+       * Gate card's buttons — the calm sense once weighed
+       * only text, so a button under the figure or the name
+       * weighed nothing at all. nameCover has always carried
+       * a control's heavier weight (×4); until now no line
+       * ever bore it. A control's box is its line. */
       const range = document.createRange();
       for (const el of els) {
         if (el.closest(".spark-presence, .spark-roam, .spark-encounter-host, .spark-ember-host")) continue;
@@ -2508,6 +2516,15 @@
           out.push(r);
           if (out.length >= 600) return out;
         }
+      }
+      const ctrls = document.querySelectorAll("button, a, input, select, textarea, [role='button']");
+      for (const el of ctrls) {
+        if (el.closest(".spark-presence, .spark-roam, .spark-encounter-host, .spark-ember-host")) continue;
+        const r = el.getBoundingClientRect();
+        if (r.width < 4 || r.height < 4) continue;
+        if (r.bottom < 0 || r.top > window.innerHeight || r.right < 0 || r.left > window.innerWidth) continue;
+        out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height, control: true });
+        if (out.length >= 900) break;
       }
       return out;
     }
@@ -2556,8 +2573,18 @@
       /* A buried name steps; a merely shaded one stays —
        * the step is taken only when its own ground is truly
        * busy and the calm side truly calmer, so the name
-       * never fidgets as the Spark travels. */
-      if (best.cls !== nameSide && here.score > nw * nh * 0.3 && best.score < here.score * 0.5) {
+       * never fidgets as the Spark travels. The Unification
+       * (Dec 24, 2026): "truly calmer" once demanded the
+       * calm side carry less than half the burden — on a
+       * text-dense page every side is busy, the best side
+       * rarely halves the worst, and Aaron's screenshot
+       * showed the name left lying over the very word it
+       * stood beside ("keeps", under the name on the front
+       * door). The step is now taken for any real relief —
+       * the calm side carrying less than 85% of the burden
+       * — while the 30% trigger still keeps a merely shaded
+       * name from fidgeting. */
+      if (best.cls !== nameSide && here.score > nw * nh * 0.3 && best.score < here.score * 0.85) {
         nameSide = best.cls;
         button.classList.remove("name-below", "name-above");
         if (nameSide) button.classList.add(nameSide);
