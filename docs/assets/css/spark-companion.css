@@ -113,10 +113,20 @@
   display: block;
 }
 
+/* The one standing measure (the Unification, Dec 24, 2026):
+ * the Spark who stands loose on a web page stands at the
+ * same measure he walks at in the roam — 76px of figure,
+ * scaled by his own seed size — on every face: the corner
+ * walker, the panel he opens, the encounters. He stood at
+ * 38px here while the roam stood at 76, and at half measure
+ * his dress, his crest, and his eye could not be read: the
+ * same Spark, two sizes, on the same page. Portrait seats
+ * (the big stage, the shop stage) keep their own larger
+ * measure; a Spark standing loose has one. */
 .spark-presence-art svg {
   display: block;
-  width: calc(38px * var(--spark-size, 1));
-  height: calc(38px * var(--spark-size, 1));
+  width: calc(76px * var(--spark-size, 1));
+  height: calc(76px * var(--spark-size, 1));
 }
 
 /* They light up like a spark: a soft warm aura stands around
