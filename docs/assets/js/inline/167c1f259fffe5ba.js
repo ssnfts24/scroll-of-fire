@@ -1,0 +1,1 @@
+location.replace("../glossary.html" + location.search + location.hash);

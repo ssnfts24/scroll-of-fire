@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <base href="../">
-  <script>if(location.hostname==="ssnfts24.github.io"){const base=document.querySelector("base");if(base)base.setAttribute("href","/scroll-of-fire/");}</script>
+  <script src="../assets/js/inline/da91bdaaf6c1b366.js"></script>
   <meta charset="utf-8"><title>Mind-Renewal Protocol · Scroll of Fire</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="A seven-day local-first Mind-Renewal practice for stillness, alignment, gratitude, constructive speech, forgiveness, service, rest, and witness.">
@@ -138,38 +138,7 @@
       <li><label class="mr-day"><input type="checkbox" data-mr-day="7"> <span>Day 7 — Rest, reflect, record witness.</span></label></li>
     </ol>
     <p><button type="button" id="mr-reset">Start the seven days again</button></p>
-    <script>
-    (function () {
-      var KEY = "codex.mindRenewal.v1";
-      var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-mr-day]"));
-      var line = document.getElementById("mr-progress");
-      var saved = {};
-      try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
-      function render() {
-        var done = 0;
-        boxes.forEach(function (b) {
-          b.checked = !!saved[b.getAttribute("data-mr-day")];
-          if (b.checked) done += 1;
-        });
-        line.textContent = done === 7
-          ? "All 7 days checked — the round is complete. Rest, reflect, and record your witness below; start again whenever you are ready."
-          : done + " of 7 days checked. Tick each day as you complete it — your ticks are saved on this device only, and you can pause or stop whenever the practice is not supportive.";
-      }
-      boxes.forEach(function (b) {
-        b.addEventListener("change", function () {
-          saved[b.getAttribute("data-mr-day")] = b.checked;
-          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
-          render();
-        });
-      });
-      document.getElementById("mr-reset").addEventListener("click", function () {
-        saved = {};
-        try { localStorage.removeItem(KEY); } catch (e) {}
-        render();
-      });
-      render();
-    })();
-    </script>
+    <script src="../assets/js/inline/4b97ed49706d454b.js"></script>
   
     <div class="section-shell">
       <div class="record-witness-band" data-witness-context>

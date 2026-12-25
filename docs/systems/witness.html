@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <base href="../">
-  <script>if(location.hostname==="ssnfts24.github.io"){const base=document.querySelector("base");if(base)base.setAttribute("href","/scroll-of-fire/");}</script>
+  <script src="../assets/js/inline/da91bdaaf6c1b366.js"></script>
   <meta charset="utf-8"><title>Remnant Witness Hash — Scroll of Fire</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="A local SHA-256 witness utility for turning chosen testimony into a reproducible integrity hash without uploading the testimony.">
@@ -150,14 +150,7 @@
     </section>
   </main>
 
-  <script>
-  const o=document.getElementById('out');
-  document.getElementById('hashBtn').onclick=async()=>{
-    const msg=document.getElementById('input').value;
-    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(msg));
-    o.textContent=Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
-  };
-  </script>
+  <script src="../assets/js/inline/1b7d1b8e11933acf.js"></script>
   <footer class="site-footer">
     <nav aria-label="Footer navigation">
       <a href="../start.html">Start</a>

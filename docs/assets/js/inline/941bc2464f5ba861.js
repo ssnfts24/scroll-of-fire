@@ -1,0 +1,1 @@
+location.replace("witness.html#witness-world" + location.search);

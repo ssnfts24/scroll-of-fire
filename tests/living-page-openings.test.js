@@ -328,7 +328,11 @@ test("the living line never invents a coordinate", () => {
   const gate = read("docs/404.html");
   assert.ok(gate.includes("pattern-calendar"),
     "404.html carries the PatternCalendar, so its day line may show the coordinate");
-  assert.ok(gate.includes("PatternCalendar.fromCivilDate"),
+  // CSP cure (Dec 25, 2026): the 404 page's own script moved to an
+  // external file under assets/js/inline/; the computation rides there.
+  const gateScripts = [...gate.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
+  assert.ok((gate + gateScripts).includes("PatternCalendar.fromCivilDate"),
     "the 404 day line is computed by the canonical engine, never written by hand");
   // A page that does carry the calendar gets the full coordinate.
   const moons = read("docs/moons.html");
