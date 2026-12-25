@@ -86,3 +86,20 @@ test("the standing asset is internally consistent", () => {
     assert.equal(day.spokenLines, lines, `${day.date}: the day's count agrees with its sittings`);
   }
 });
+
+test("the room's standing line names how far the record runs and that publishing stands off (Dec 25, 2026, site surge Hound 6)", () => {
+  /* Publish stands OFF: the struck asset still runs to
+   * Sitting 9 (Dec 19, 2026) while the class has sat far
+   * beyond it, so a face that only carried the pace line
+   * implied a currency the room does not have. The standing
+   * line stands on the page in static words, and the room's
+   * script re-counts it from the asset's own asOf, so the
+   * line can never drift from the record it describes. */
+  const page = read("school.html");
+  assert.ok(page.includes('data-room-standing'), "the standing line stands on the room's face");
+  assert.ok(page.includes("publishing new rounds into this room stands off"), "the off state is named on the face");
+  assert.ok(page.includes("the room opens further on the keeper's word"), "the opening is the keeper's word, never implied open");
+  const js = read("assets/js/living-school.js");
+  assert.ok(js.includes("[data-room-standing]"), "the script paints the standing line");
+  assert.ok(js.includes("sit.asOf.sitting"), "the standing is counted from the asset itself");
+});

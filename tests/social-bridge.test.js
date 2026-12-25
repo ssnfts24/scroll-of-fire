@@ -198,3 +198,28 @@ test("compose doors open the platforms' own composers with the words ready", () 
   assert.ok(decodeURIComponent(links.x).includes("Pattern Day 217"));
   assert.ok(links.email.startsWith("mailto:?subject="));
 });
+
+test("the Facebook follow door lands on Aaron's profile, not a share link (Dec 25, 2026, site surge Hound 6)", () => {
+  /* The front door promises: "Follow the daily shares … follow
+   * it or drop it in one tap." A follow door pointing at
+   * facebook.com/share/… lands a stranger on a shared post,
+   * where there is nothing to follow. The door — here and on
+   * the About page it is checked against — is the profile
+   * itself, the same link the front door and the Everything
+   * page carry. */
+  const context = { Date, Intl, URL, URLSearchParams, document: undefined };
+  context.globalThis = context;
+  context.window = context;
+  const sandbox = {
+    Date, Intl, URL, URLSearchParams,
+    document: { querySelector: () => null, body: null },
+    navigator: {}
+  };
+  sandbox.globalThis = sandbox;
+  sandbox.window = sandbox;
+  vm.runInNewContext(source, sandbox);
+  const fb = sandbox.CodexSocialBridge.follow.find((d) => d.label === "Facebook");
+  assert.ok(fb, "the Facebook follow door stands");
+  assert.equal(fb.href, "https://www.facebook.com/aaron.laird.7", "the follow door is the profile a stranger can follow in one tap");
+  assert.ok(!JSON.stringify(sandbox.CodexSocialBridge.follow).includes("facebook.com/share/"), "no follow door is a share link");
+});
