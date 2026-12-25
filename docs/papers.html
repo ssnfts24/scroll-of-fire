@@ -32,6 +32,11 @@
     .paper h2 { margin-top: 0; }
     .seal { font-family: 'Courier New', monospace; font-size: .78rem; color: #9a917c; word-break: break-all; }
     .fine { color: #9a917c; font-size: .95rem; }
+    .papers-tools { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin: 1.4rem 0 .4rem; }
+    .papers-tools label { font-weight: 600; }
+    .papers-tools input { font: inherit; padding: .45rem .7rem; border-radius: 8px; border: 1px solid #3a3f2a; background: #0d0f14; color: inherit; flex: 1 1 14rem; }
+    .papers-count { color: #9a917c; font-size: .95rem; margin: .2rem 0 0; flex-basis: 100%; }
+    .papers-empty { color: #9a917c; }
   </style>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="The White Papers · Codex of Reality">
@@ -43,6 +48,7 @@
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
   <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
   <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
+  <script defer src="assets/js/papers-filter.js?v=20261225-1"></script>
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
   <link rel="stylesheet" href="assets/css/spark-turned-dress.css?v=20261219-1">
   <script defer src="assets/js/spark-companion.js?v=20261126-8"></script>
@@ -110,6 +116,13 @@
   <p>The papers of the Codex of Reality, kept as one tied whole. Each paper is a chapter of one account: one Spark, one record, one door, one language, one calendar, and one rule about evidence, that nothing stands taller than what proves it. The rooms below follow the house's own map, and every entry names the papers it ties to, so the set can be entered at any point and walked in any direction.</p>
   <p>Eight papers stand sealed. A sealed paper stands three ways here: a reading page carrying its whole text, the sealed PDF for download, and its editable source beside it. The long number under each paper is its SHA-256 seal, computed over the very PDF you download: if a single word of the paper changes, the seal changes, and the register shows the succession. Nothing here is edited silently, ever.</p>
   <p>Papers still in preparation stand as entries only: their name, their line, and their state. A paper's words stand on this site in full only when Aaron has approved its exact text and sealed it. The queue stands in its own section, each paper with its gate in plain words. Every line on this page is drawn from the house's register of the papers, the spine the whole set is bound by; how the seals are kept stands <a href="#seals">at the foot of the room</a>.</p>
+
+  <div class="papers-tools">
+    <label for="papers-search">Find a paper:</label>
+    <input type="search" id="papers-search" inputmode="search" placeholder="A word from a paper's name or line" autocomplete="off">
+    <p class="papers-count" id="papers-count" role="status" aria-live="polite"></p>
+    <p class="papers-empty" id="papers-empty" hidden>No paper in the room carries that word. Clear the box and the whole room stands again.</p>
+  </div>
 
   <div class="paper" id="paper-capstone">
     <h2>The Whole House: A Capstone</h2>
