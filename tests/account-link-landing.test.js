@@ -16,7 +16,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
 
-const page = fs.readFileSync(path.join(__dirname, "..", "docs", "account.html"), "utf8");
+const pageHtml = fs.readFileSync(path.join(__dirname, "..", "docs", "account.html"), "utf8");
+// Merge train (Dec 25, 2026): the CSP cure moved the page's own
+// wiring script to an external file under assets/js/inline/; page
+// assertions read the page together with the script files it
+// loads, as the browser does — the same teaching the CSP strike
+// gave the other account tests. Assertions unchanged in meaning.
+const page = pageHtml + "\n" + [...pageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+  .map((m) => fs.readFileSync(path.join(__dirname, "..", "docs", "assets", "js", "inline", m[1]), "utf8"))
+  .join("\n");
 
 test("a sign-in link that does not land says so, in one plain line", () => {
   assert.ok(page.includes("function linkDidNotLand()"), "the landing-failure line stands");
