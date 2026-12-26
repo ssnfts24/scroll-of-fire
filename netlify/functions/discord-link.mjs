@@ -60,7 +60,7 @@
  */
 
 import {
-  readSession,
+  readSessionChecked,
 } from "./lib/accounts-core.mjs";
 import {
   issueLinkCode,
@@ -172,7 +172,7 @@ export default async function handler(request) {
    * their session: the account id comes from the
    * verified session, never from the body. */
   const sessionSecret = process.env.ACCOUNTS_SESSION_SECRET || null;
-  const session = readSession(body?.session, sessionSecret, nowMs);
+  const session = await readSessionChecked(store, body?.session, sessionSecret, nowMs);
   if (!session) return json(401, { ok: false, reason: "session" });
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });

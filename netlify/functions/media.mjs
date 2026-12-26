@@ -20,7 +20,7 @@
  * a job.
  */
 
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 import { createDeepMeter } from "./lib/deep-core.mjs";
 import { enqueueJob, getJob, listKeepings, JOB_KINDS } from "./lib/media-core.mjs";
 
@@ -93,9 +93,9 @@ export default async (request) => {
    * travels in the body, proven under the door's
    * secret. */
   const sessionSecret = process.env.ACCOUNTS_SESSION_SECRET || null;
-  const session = readSession(body?.session, sessionSecret, Date.now());
-  if (!session) return json(401, { ok: false, reason: "session" });
   const store = await getStore();
+  const session = await readSessionChecked(store, body?.session, sessionSecret, Date.now());
+  if (!session) return json(401, { ok: false, reason: "session" });
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });
   const accountId = account.id;

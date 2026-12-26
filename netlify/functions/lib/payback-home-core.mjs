@@ -50,7 +50,7 @@
  * envelope text, verbatim as this module struck it.
  */
 
-import { readSession } from "./accounts-core.mjs";
+import { readSessionChecked } from "./accounts-core.mjs";
 
 export const PAYBACK_FORMAT = "payback-home-sync";
 export const PAYBACK_FORMAT_VERSION = 1;
@@ -815,7 +815,7 @@ export async function handlePaybackSync(store, request, ctx) {
   if (!sessionSecret) {
     return { status: 503, json: { ok: false, error: "payback-door-unset" } };
   }
-  const session = readSession(request && request.session, sessionSecret, nowMs);
+  const session = await readSessionChecked(store, request && request.session, sessionSecret, nowMs);
   if (!session) return { status: 401, json: { ok: false, error: "session" } };
   const account = await store.getAccountById(session.accountId);
   if (!account) return { status: 401, json: { ok: false, error: "session" } };

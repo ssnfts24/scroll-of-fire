@@ -48,7 +48,7 @@
  * app, at granting.
  */
 
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 import {
   AGENT_SCOPES,
   createGrant,
@@ -135,7 +135,7 @@ export default async function handler(request) {
    * accounts session: granting, revoking, reading the
    * trail — the grant surface's own road. */
   const sessionSecret = process.env.ACCOUNTS_SESSION_SECRET || null;
-  const session = readSession(body?.session, sessionSecret, nowMs);
+  const session = await readSessionChecked(store, body?.session, sessionSecret, nowMs);
   if (!session) return json(401, { ok: false, reason: "session" });
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });

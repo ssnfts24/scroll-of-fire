@@ -72,7 +72,7 @@ import {
 } from "./lib/stall-core.mjs";
 import { composeStallDiscount } from "./lib/stall-discount-core.mjs";
 import { NOT_CONNECTED_WORDS, PREVIEW_WORDS } from "./lib/stripe-core.mjs";
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 import {
   loadSparkEngine, mergePurchaseIntoStoredRecord,
 } from "./lib/spark-record-core.mjs";
@@ -104,6 +104,25 @@ async function getAccountsStore() {
     })();
   }
   return accountsStorePromise;
+}
+
+/* The checked session read (the F3 follow-up,
+ * Dec 25, 2026): the stall's session gates prove the
+ * session's epoch against the account's standing
+ * epoch, exactly as the accounts door does, so a
+ * session minted before a password reset is refused
+ * here too. Fail-soft in this function's standing
+ * shape: no store reads as no verified session —
+ * my-orders refuses, and checkout simply records
+ * no account. */
+async function readAccountSession(session, secret, nowMs) {
+  const store = await getAccountsStore();
+  if (!store) return null;
+  try {
+    return await readSessionChecked(store, session, secret, nowMs);
+  } catch {
+    return null;
+  }
 }
 
 /* A completed order's goods join the buyer's stored
@@ -238,13 +257,13 @@ export default async function handler(req) {
   if (body.action === "my-orders") {
     /* Stage B (purchases-reach-the-spark): the keeper's
      * own orders, read back. The session is verified
-     * exactly the accounts way — the same readSession,
-     * the same secret — and an invalid session is
-     * refused in the accounts shape, 401
+     * exactly the accounts way — the same checked
+     * read, the same secret — and an invalid session
+     * is refused in the accounts shape, 401
      * {ok:false, reason:"session"}. Unlike checkout,
      * this road serves no guest: there is nothing to
      * answer without knowing whose orders are asked. */
-    const accountSession = readSession(
+    const accountSession = await readAccountSession(
       body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
     if (!accountSession) return json({ ok: false, reason: "session" }, 401);
     const store = await createProductionOrderStore();
@@ -259,7 +278,7 @@ export default async function handler(req) {
   if (body.action === "checkout") {
     /* Stage A (purchases-reach-the-spark): when the
      * page holds the keeper's account session, verify
-     * it the accounts way — the same readSession the
+     * it the accounts way — the same checked read the
      * accounts function uses, over the same secret —
      * and stamp the account id on the Stripe session.
      * A bad, absent or expired session never refuses
@@ -267,7 +286,7 @@ export default async function handler(req) {
      * no account, and guest checkout is unchanged. */
     let accountId = "";
     try {
-      const accountSession = readSession(
+      const accountSession = await readAccountSession(
         body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
       if (accountSession && typeof accountSession.accountId === "string") {
         accountId = accountSession.accountId;

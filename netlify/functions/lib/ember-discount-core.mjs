@@ -67,7 +67,7 @@
  * their roads are their own, and the page says so.
  */
 
-import { readSession } from "./accounts-core.mjs";
+import { readSessionChecked } from "./accounts-core.mjs";
 import {
   appendEmberSpendToRecordText, emberBalanceOfRecordText,
 } from "./spark-record-core.mjs";
@@ -161,7 +161,7 @@ export function emberRoadStanding(env) {
 }
 
 async function readKeeper(engine, store, session, sessionSecret, nowMs) {
-  const payload = readSession(session, sessionSecret, nowMs);
+  const payload = await readSessionChecked(store, session, sessionSecret, nowMs);
   if (!payload) return { ok: false, reason: "session" };
   const seat = typeof store.getSparkRecord === "function"
     ? await store.getSparkRecord(payload.accountId)

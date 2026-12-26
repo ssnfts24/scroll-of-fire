@@ -46,7 +46,7 @@
  * record, and names the place only as the bench.
  */
 
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 import { frameJob, approveJob, refuseJob, listJobs } from "./lib/maker-core.mjs";
 
 function json(status, body) {
@@ -122,9 +122,9 @@ export default async (request) => {
   /* The session gate — the account door's own, exactly
    * as circles.mjs and media.mjs stand behind it. */
   const sessionSecret = process.env.ACCOUNTS_SESSION_SECRET || null;
-  const session = readSession(body?.session, sessionSecret, Date.now());
-  if (!session) return json(401, { ok: false, reason: "session" });
   const store = await getStore();
+  const session = await readSessionChecked(store, body?.session, sessionSecret, Date.now());
+  if (!session) return json(401, { ok: false, reason: "session" });
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });
   const accountId = account.id;

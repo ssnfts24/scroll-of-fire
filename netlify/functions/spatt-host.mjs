@@ -53,7 +53,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash, timingSafeEqual } from "node:crypto";
 import { resolveCname, resolve4 } from "node:dns/promises";
 import { handleSpatt } from "./lib/spatt-host-core.mjs";
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 import { MAILER_SECRET_HEADER, SUGGESTION_PURPOSE } from "./lib/accounts-mailer-core.mjs";
 
 const CORS = {
@@ -152,7 +152,7 @@ async function resolveName(name, type) {
  * v10.25): a keeper's Codex account session may ride a
  * request in the body, exactly as it rides to deep,
  * circles and maker. It is proven here — accounts-core's
- * readSession under the door's secret, then the account
+ * readSessionChecked under the door's secret, then the account
  * read from the accounts store — and handed to the core
  * as ctx.account, in the shape of the DNS resolver the
  * core already receives: the core itself holds no session
@@ -176,10 +176,10 @@ async function getAccountsStore() {
 
 async function resolveAccount(session) {
   const secret = process.env.ACCOUNTS_SESSION_SECRET || null;
-  const payload = readSession(session, secret, Date.now());
-  if (!payload) return null;
   try {
     const store = await getAccountsStore();
+    const payload = await readSessionChecked(store, session, secret, Date.now());
+    if (!payload) return null;
     const account = await store.getAccountById(payload.accountId);
     return account ? { id: account.id, email: account.email } : null;
   } catch { return null; }
