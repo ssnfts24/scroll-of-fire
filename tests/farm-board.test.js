@@ -100,6 +100,51 @@ test("before the founding claim, another address is told the board is not opened
   assert.equal(standing.json.opened, false);
 });
 
+test("the founder's plus-tagged seat is the founder: it founds the board, under his plain address", async () => {
+  const store = createFarmDouble();
+  const mailer = mailerMod.createCaptureMailer();
+  const r = await core.handleFarm(store, "request-link",
+    { email: "founder+live-seat@example.com" }, ctx(mailer));
+  assert.equal(r.status, 200);
+  assert.equal(r.json.ok, true);
+  assert.equal(mailer.sent.length, 1);
+  /* The letter goes to the founder's plain address —
+   * the tagged form is carried as the plain address
+   * from the door on. */
+  assert.equal(mailer.sent[0].to, FOUNDER);
+  const standing = await core.handleFarm(store, "standing", {}, ctx(mailer));
+  assert.equal(standing.json.opened, true);
+  /* And the plain address itself is inside afterwards:
+   * a fresh ask from it is a member's ask, link sent. */
+  const again = await core.handleFarm(store, "request-link", { email: FOUNDER }, ctx(mailer));
+  assert.equal(again.status, 200);
+  assert.equal(mailer.sent.length, 2);
+  /* The tagged seat likewise, on the opened board. */
+  const tagged = await core.handleFarm(store, "request-link",
+    { email: "founder+live-seat@example.com" }, ctx(mailer));
+  assert.equal(tagged.status, 200);
+  assert.equal(mailer.sent.length, 3);
+});
+
+test("a stranger's tagged address does not open the board, and no tag widens another address", async () => {
+  const store = createFarmDouble();
+  const mailer = mailerMod.createCaptureMailer();
+  for (const email of [
+    "stranger+tag@example.com",
+    "member+tag@example.com",
+    "founder+tag@other.example.com",
+    "foundertag@example.com",
+  ]) {
+    const r = await core.handleFarm(store, "request-link", { email }, ctx(mailer));
+    assert.equal(r.status, 200, email);
+    assert.equal(r.json.opened, false, email);
+    assert.match(r.json.words, /not been opened yet/, email);
+  }
+  assert.equal(mailer.sent.length, 0);
+  const standing = await core.handleFarm(store, "standing", {}, ctx(mailer));
+  assert.equal(standing.json.opened, false);
+});
+
 test("an unlisted address hears the neutral line and nothing is sent", async () => {
   const { store, mailer } = await openedBoard();
   const before = mailer.sent.length;

@@ -120,6 +120,29 @@ export function normaliseFarmEmail(raw) {
   return EMAIL_SHAPE.test(email) ? email : null;
 }
 
+/* The founder's tagged seat (the founder test, Dec 25,
+ * 2026): the founder's own site account stands under a
+ * plus-tagged form of his address (name+tag@…), while
+ * FARM_FOUNDER_EMAIL names the plain address — and the
+ * founding comparison read the two as strangers, so the
+ * door stayed shut to its own founder. The tag is
+ * normalised away FOR THE FOUNDER COMPARISON ONLY: an
+ * address whose tag-stripped form is the founder's own
+ * address is the founder, and is carried under the
+ * founder's plain address from there on. No other
+ * address's matching widens — this answers one question
+ * only: is this the founder? */
+export function founderSeatOf(email) {
+  if (!email || !FARM_FOUNDER_EMAIL) return null;
+  const at = email.lastIndexOf("@");
+  if (at < 1) return null;
+  const local = email.slice(0, at);
+  const plus = local.indexOf("+");
+  if (plus < 0) return null;
+  const stripped = local.slice(0, plus) + email.slice(at);
+  return stripped === FARM_FOUNDER_EMAIL ? FARM_FOUNDER_EMAIL : null;
+}
+
 /* Clean a line of household text: trim, drop control
  * characters, fold runs of whitespace to one space, cap. */
 export function cleanLine(raw, max) {
@@ -294,11 +317,16 @@ export async function requestLink(store, body, ctx) {
   if (body && typeof body.door === "string" && body.door.trim() !== "") {
     return { status: 200, json: { ok: true, fenced: true, words: NEUTRAL_WORDS } };
   }
-  const email = normaliseFarmEmail(body && body.email);
+  let email = normaliseFarmEmail(body && body.email);
   if (!email) {
     return refused(400, "email-shape",
       "That does not read as an email address. Check it and try again. Nothing was stored.");
   }
+  /* The founder's tagged seat is the founder (above):
+   * carried under his plain address from this door on,
+   * so the founding claim, the household list, and every
+   * later ask read one address for him. */
+  email = founderSeatOf(email) || email;
   if (!store) {
     return refused(503, "store-unconfigured",
       "The board is not standing yet, and nothing was stored.");

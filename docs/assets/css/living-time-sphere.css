@@ -805,6 +805,24 @@
 
 .living-time-sphere-3d-canvas:active { cursor: grabbing; }
 
+/* ── The clarity law, carried to the web (Dec 25, 2026) ─────────────
+   The app's sheet law (§v of its clarity sheet) names the container
+   and every face the instrument can stand under the Sphere's own
+   touch word; the site's sheet named only the SVG, and the 2D canvas
+   face — the fallback road — carried no touch-action rule anywhere,
+   so a drag born on it belonged to the page's scroll and died by
+   pointercancel. The law now names every face here too, scoped to
+   the stage alone: the page's own scroll outside the stage is
+   untouched. The 3D renderer's inline word still governs its
+   deliberate still state (Exit remains a door, as the app's §v note
+   provides); this rule is the sheet's standing word beneath it. */
+#sphere-container,
+.living-time-sphere-svg,
+.living-time-sphere-canvas,
+.living-time-sphere-3d-canvas {
+  touch-action: none;
+}
+
 /* Camera control buttons (shown in 3D mode) */
 .sphere-camera-controls {
   display: flex;

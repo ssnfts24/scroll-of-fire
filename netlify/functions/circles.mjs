@@ -31,14 +31,14 @@
  *
  * Everything past the status needs a live door session
  * over a standing account — the accounts door's own
- * session, proven by accounts-core's readSession under
+ * session, proven by accounts-core's readSessionChecked under
  * ACCOUNTS_SESSION_SECRET. Fail-closed throughout: an
  * unconfigured store answers "unconfigured" and does
  * nothing. No credential is ever logged, returned, or
  * stored in this repo.
  */
 
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 import {
   createCircle,
   joinCircle,
@@ -88,7 +88,7 @@ export function createHandler({ accountsStore, circlesStore }) {
 
     // Everything past here needs a live session over a
     // standing account — the accounts door's own gate.
-    const session = readSession(body?.session, sessionSecret, nowMs);
+    const session = await readSessionChecked(accountsStore, body?.session, sessionSecret, nowMs);
     if (!session) return json(401, { ok: false, reason: "session" });
     const account = await accountsStore.getAccountById(session.accountId);
     if (!account) return json(401, { ok: false, reason: "session" });

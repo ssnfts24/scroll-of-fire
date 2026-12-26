@@ -135,8 +135,8 @@ test("the protected stylesheet is byte-unchanged by this pass", () => {
   const hash = crypto.createHash("sha256").update(bytes).digest("hex");
   assert.equal(
     hash,
-    "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
-    "living-time-sphere.css as it stands since the Label Discipline build's named declaration (Dec 3, 2026: the semantic labels' face made solid rgb(5, 12, 20), was rgba(5, 12, 20, .88) — a standing card is opaque, the ghosting Aaron named; the Day-Plus build's live-today card rules stand in the sheet beside it; it follows the Equation build's declaration (the ≤620px Moon-pill ellipsis cap removed, so a pill takes its name's true width and this suite's own fit law measures the truth; nothing else in the sheet changed); any future change must update this hash under its own named declaration; the days-visibility build's named declaration (Dec 6, 2026) appends the wave and enter-fade rules at the sheet's end, no standing rule edited"
+    "7629c4fa8b25dbd31a618d9673bb4ace820f11f580d7405cf0dd13954802c327",
+    "living-time-sphere.css as it stands since the Label Discipline build's named declaration (Dec 3, 2026: the semantic labels' face made solid rgb(5, 12, 20), was rgba(5, 12, 20, .88) — a standing card is opaque, the ghosting Aaron named; the Day-Plus build's live-today card rules stand in the sheet beside it; it follows the Equation build's declaration (the ≤620px Moon-pill ellipsis cap removed, so a pill takes its name's true width and this suite's own fit law measures the truth; nothing else in the sheet changed); any future change must update this hash under its own named declaration; the days-visibility build's named declaration (Dec 6, 2026) appends the wave and enter-fade rules at the sheet's end, no standing rule edited; the Site Successor's named declaration (Dec 25, 2026) adds the clarity §v touch law — the container and its three faces under touch-action: none after the 3D canvas's own rule, the 2D canvas face named for the first time; no standing rule edited"
   );
 });
 

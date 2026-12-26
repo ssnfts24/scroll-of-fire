@@ -94,6 +94,16 @@ function env(lit = true) {
 
 async function storeWith(events) {
   const store = createDoubleStore();
+  /* The account itself stands in the store, as it does
+   * on every production road (a spark record exists only
+   * for an account that stands). The F3 follow-up's
+   * checked read proves the session against the account's
+   * standing epoch, so the fixture stands the account up
+   * beside its record — the assertions below are
+   * unchanged in meaning. */
+  await store.putAccount({
+    id: ACCOUNT, email: "keeper@example.test", createdAt: NOW,
+  });
   await store.putSparkRecord({
     accountId: ACCOUNT, passport: SELOR_CODE,
     text: recordText(events), updatedAt: NOW,
@@ -214,7 +224,14 @@ test("a quote refuses a bad session, an unknown good, and a missing record", asy
   assert.equal((await emberQuoteFor(engine, store, env(), {
     session: sessionFor(), slug: "no-such-good",
   }, NOW)).reason, "unknown-good");
+  /* The missing-record case: the account stands, the
+   * record does not — under the checked read an account
+   * that does not stand at all is a session refusal
+   * before the record is ever asked after. */
   const empty = createDoubleStore();
+  await empty.putAccount({
+    id: ACCOUNT, email: "keeper@example.test", createdAt: NOW,
+  });
   assert.equal((await emberQuoteFor(engine, empty, env(), {
     session: sessionFor(), slug: "the-resonance-mug",
   }, NOW)).reason, "no-record");
@@ -225,6 +242,9 @@ test("a damaged seal is refused whole, on quote and claim alike", async () => {
   const good = recordText(EVENTS_75);
   const damaged = good.replace("w1", "w9");
   assert.notEqual(damaged, good);
+  await store.putAccount({
+    id: ACCOUNT, email: "keeper@example.test", createdAt: NOW,
+  });
   await store.putSparkRecord({
     accountId: ACCOUNT, passport: SELOR_CODE, text: damaged, updatedAt: NOW,
   });

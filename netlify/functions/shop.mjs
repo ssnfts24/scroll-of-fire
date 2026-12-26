@@ -66,11 +66,48 @@ import {
 import {
   createProductionOrderStore, recordOrder,
 } from "./lib/stall-core.mjs";
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 
 /** The shop's own order store name — its own shelf
  *  in Blobs, never the stall's. */
 const SHOP_ORDER_STORE = "codex-shop-orders";
+
+/* The accounts store, for the checked session read
+ * (the F3 follow-up, Dec 25, 2026): the shop's session
+ * gates prove the session's epoch against the account's
+ * standing epoch, exactly as the accounts door does, so
+ * a session minted before a password reset is refused
+ * here too. Fail-soft in the stall's shape: no store
+ * reads as no verified session — my-orders refuses, and
+ * checkout simply records no account. */
+let accountsStorePromise = null;
+async function getAccountsStore() {
+  if (!accountsStorePromise) {
+    accountsStorePromise = (async () => {
+      try {
+        if (process.env.ACCOUNTS_STORE === "double") {
+          const { createDoubleStore } = await import("./lib/accounts-store-double.mjs");
+          return createDoubleStore();
+        }
+        const { createAtlasStore } = await import("./lib/accounts-store-atlas.mjs");
+        return createAtlasStore();
+      } catch {
+        return null;
+      }
+    })();
+  }
+  return accountsStorePromise;
+}
+
+async function readAccountSession(session, secret, nowMs) {
+  const store = await getAccountsStore();
+  if (!store) return null;
+  try {
+    return await readSessionChecked(store, session, secret, nowMs);
+  } catch {
+    return null;
+  }
+}
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -156,12 +193,12 @@ export default async function handler(req) {
     /* Stage E (purchases-reach-the-spark): the keeper's
      * own shop orders, read back. The session is
      * verified exactly the accounts way — the same
-     * readSession, the same secret — and an invalid
+     * checked read, the same secret — and an invalid
      * session is refused in the accounts shape, 401
      * {ok:false, reason:"session"}. This road serves
      * no guest: there is nothing to answer without
      * knowing whose orders are asked. */
-    const accountSession = readSession(
+    const accountSession = await readAccountSession(
       body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
     if (!accountSession) return json({ ok: false, reason: "session" }, 401);
     const store = await createProductionOrderStore(SHOP_ORDER_STORE);
@@ -179,7 +216,7 @@ export default async function handler(req) {
    * checkout is unchanged. */
   let accountId = "";
   try {
-    const accountSession = readSession(
+    const accountSession = await readAccountSession(
       body.session, env.ACCOUNTS_SESSION_SECRET || null, Date.now());
     if (accountSession && typeof accountSession.accountId === "string") {
       accountId = accountSession.accountId;

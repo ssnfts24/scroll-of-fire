@@ -41,7 +41,7 @@
  * copy of the site never spends the credit).
  */
 
-import { readSession } from "./lib/accounts-core.mjs";
+import { readSessionChecked } from "./lib/accounts-core.mjs";
 import {
   verifyWebhook, deepStripeConfig, createDeepCheckoutSession,
   DEEP_WEBHOOK_SECRET_ENV,
@@ -198,12 +198,12 @@ export default async (request) => {
   /* The session gate — the account door's own, before
    * every action on this function (spec §2.5): the
    * session travels in the body and is proven by
-   * accounts-core's readSession under the door's
+   * accounts-core's readSessionChecked under the door's
    * secret, exactly as circles.mjs stands behind it. */
   const sessionSecret = process.env.ACCOUNTS_SESSION_SECRET || null;
-  const session = readSession(body?.session, sessionSecret, Date.now());
-  if (!session) return json(401, { ok: false, reason: "session" });
   const store = await getStore();
+  const session = await readSessionChecked(store, body?.session, sessionSecret, Date.now());
+  if (!session) return json(401, { ok: false, reason: "session" });
   const account = await store.getAccountById(session.accountId);
   if (!account) return json(401, { ok: false, reason: "session" });
   const accountId = account.id;
