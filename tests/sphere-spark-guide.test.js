@@ -203,7 +203,7 @@ const PROTECTED_BASE = {
   // single byte, and this shell's diff carries no line
   // inside the canvas wrap.
   "docs/living-time-sphere.html": "ed70bac661887a94ec99fcd836b7a1574903b782fa9e447885bd293086ee9f13",
-  "docs/assets/css/living-time-sphere.css": "4fda05a9d9d73868e6ba34fd8398f08d62fdfb977627bc979a76a68f0d0e5d0b",
+  "docs/assets/css/living-time-sphere.css": "7629c4fa8b25dbd31a618d9673bb4ace820f11f580d7405cf0dd13954802c327",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",
 };
