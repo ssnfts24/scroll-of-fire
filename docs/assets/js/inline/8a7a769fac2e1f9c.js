@@ -1,0 +1,1 @@
+location.replace("../witness.html" + location.search + location.hash);

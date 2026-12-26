@@ -48,7 +48,11 @@ test("the downloads archive rides behind its door, seals intact", () => {
 test("the Recoder dictionary is data now, whole and in its own file", () => {
   const page = read("systems/recoder.html");
   assert.ok(fs.statSync(path.join(docs, "systems/recoder.html")).size < 60_000, "recoder page back under 60 KB");
-  assert.ok(page.includes("const DICTIONARY = window.RECODER_DICTIONARY || [];"), "the page reads the split dictionary");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external
+  // file under assets/js/inline/; the dictionary line rides there now.
+  const pageScripts = [...page.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("assets/js/inline/" + m[1])).join("\n");
+  assert.ok((page + pageScripts).includes("const DICTIONARY = window.RECODER_DICTIONARY || [];"), "the page reads the split dictionary");
   assert.ok(page.includes('<script src="../assets/js/recoder-dictionary.js"></script>'), "the data file loads before the page script");
   global.window = {};
   require(path.join(docs, "assets/js/recoder-dictionary.js"));

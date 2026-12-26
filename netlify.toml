@@ -25,11 +25,23 @@
     "docs/assets/data/spark-goods.json",
     "docs/assets/js/spark-companion.js",
     "docs/assets/js/spark-whole-record.js",
+    "docs/assets/js/spark-packed-record.js",
     "netlify/functions/lib/assets/pattern-calendar-2027-2028.pdf",
     "netlify/functions/lib/assets/pattern-calendar-2026-2027.pdf",
     "docs/data/sunday-letter-current.json"
   ]
 
+# CSP cure (Security Audit F7, Dec 25, 2026): MathJax is self-hosted
+# (docs/assets/vendor/mathjax, v3.2.2) and every executable inline script
+# outside the two named remainder paths was moved to an external file
+# (docs/assets/js/inline/), so the site-wide script-src is 'self' only —
+# no 'unsafe-inline', no CDN. Named remainders keeping 'unsafe-inline'
+# in their per-path overrides below: "/" + "/index.html" (the front
+# door's inline boot/Discord-Activity scripts — the gate strike's file,
+# cured there or by hash next) and "/living-time-sphere.html" (the
+# protected R1.7 Sphere page — its inline scripts move only under an
+# R1.7 release). Inline <script type="application/ld+json"> data blocks
+# are not executable and are not governed by script-src.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -38,7 +50,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(self), microphone=(self), camera=()"
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
 
 [[headers]]
   for = "/assets/*"
@@ -80,19 +92,19 @@
 [[headers]]
   for = "/"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
     X-Frame-Options = "ALLOW-FROM https://discord.com"
 
 [[headers]]
   for = "/index.html"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
     X-Frame-Options = "ALLOW-FROM https://discord.com"
 
 [[headers]]
   for = "/living-time-sphere.html"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
     X-Frame-Options = "ALLOW-FROM https://discord.com"
 
 # Hosted SPATT shops (Dec 6, 2026): /spatt/<name> serves the

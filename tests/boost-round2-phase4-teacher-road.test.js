@@ -97,7 +97,13 @@ async function standingDoc(store, accountId, fields) {
   });
 }
 
-const accountHtml = readFileSync(new URL("../docs/account.html", import.meta.url), "utf8");
+const accountPageHtml = readFileSync(new URL("../docs/account.html", import.meta.url), "utf8");
+// CSP cure (Dec 25, 2026): the page's own wiring script moved to an
+// external file under assets/js/inline/; page assertions read the page
+// together with the script files it loads, as the browser does.
+const accountHtml = accountPageHtml + "\n" + [...accountPageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+  .map((m) => readFileSync(new URL("../docs/assets/js/inline/" + m[1], import.meta.url), "utf8"))
+  .join("\n");
 const sparkAccountJs = readFileSync(new URL("../docs/assets/js/spark-account.js", import.meta.url), "utf8");
 
 /* ---------- D1: the purchase control stands on the page ---------- */

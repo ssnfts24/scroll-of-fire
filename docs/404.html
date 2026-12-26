@@ -2,7 +2,7 @@
 <html lang="en" dir="ltr" class="sof carrier-432">
 <head>
   <base href="/">
-  <script>if(location.hostname==="ssnfts24.github.io"){const base=document.querySelector("base");if(base)base.setAttribute("href","/scroll-of-fire/");}</script>
+  <script src="assets/js/inline/da91bdaaf6c1b366.js"></script>
 
   <meta charset="utf-8">
   <title>404 · Broken Gate | Scroll of Fire</title>
@@ -198,22 +198,7 @@
   <script defer src="assets/js/calendar/pattern-calendar-format.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar-boundary.js?v=20260722-4"></script>
   <script defer src="assets/js/calendar/pattern-calendar.js?v=20260722-4"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var line = document.getElementById("sof-404-day");
-      if (!line || !window.PatternCalendar) return;
-      try {
-        var t = window.PatternCalendar.fromCivilDate({ date: new Date() });
-        if (t && t.isDayOutOfTime) {
-          line.textContent = "Today is the Day Out of Time — the one day of the year that belongs to no moon. The moons are still there when you are ready.";
-        } else if (t && t.isDeepTimeDay) {
-          line.textContent = "Today is a Deep Time day in the living calendar. The moons are still there when you are ready.";
-        } else if (t && t.moon && t.day) {
-          line.textContent = "Today is Moon " + t.moon + (t.moonName ? " (" + t.moonName + ")" : "") + ", Day " + t.day + " — Pattern Day " + t.dayOfPatternYear + " of the living year. This page is missing, but the day is not.";
-        }
-      } catch (e) { /* the static line above still serves */ }
-    });
-  </script>
+  <script src="assets/js/inline/8e0f310edd6f0f88.js"></script>
   <script defer src="assets/js/display-sparks-core.js?v=20261205-1"></script>
   <script defer src="assets/js/display-sparks.js?v=20261205-1"></script>
 </body>

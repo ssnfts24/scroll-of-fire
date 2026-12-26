@@ -49,7 +49,11 @@ test("the five maps carry their order on their faces", () => {
 });
 
 test("mind-renewal is a check-off now, saved on the device", () => {
-  const html = read("systems/mind-renewal.html");
+  const pageHtml = read("systems/mind-renewal.html");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external file under
+  // assets/js/inline/; read it with the page.
+  const html = pageHtml + "\n" + [...pageHtml.matchAll(/src="\.\.\/assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("assets/js/inline/" + m[1])).join("\n");
   assert.equal((html.match(/data-mr-day=/g) || []).length, 7, "seven day check-offs");
   assert.ok(html.includes("codex.mindRenewal.v1"), "ticks persist locally");
   assert.ok(html.includes('href="witness.html"'), "the witness door points at the real page");

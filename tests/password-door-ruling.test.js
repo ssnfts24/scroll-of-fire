@@ -211,7 +211,12 @@ test("the ruling wired through the function: source header, and recovery by link
 });
 
 test("the set face: asked once, confirmed once, the rule in one plain line", async () => {
-  const page = await readFile(new URL("../docs/account.html", import.meta.url), "utf8");
+  const pageHtml = await readFile(new URL("../docs/account.html", import.meta.url), "utf8");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external file under
+  // assets/js/inline/; read it with the page.
+  const pageScripts = await Promise.all([...pageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => readFile(new URL("../docs/assets/js/inline/" + m[1], import.meta.url), "utf8")));
+  const page = pageHtml + "\n" + pageScripts.join("\n");
   // Two fields, one act.
   assert.ok(page.includes('id="acct-new-password"'));
   assert.ok(page.includes('id="acct-new-password-confirm"'));

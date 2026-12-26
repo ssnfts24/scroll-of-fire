@@ -176,3 +176,23 @@ test("the placements point to the page, in the approved words", () => {
   const spattAbout = read("spatt/about.html");
   assert.ok(spattAbout.includes('href="../sparkept.html"'), "the SPATT page points to its sibling vault");
 });
+
+test("the road's counts stand labelled, and no step sends a stranger to the store page (Dec 25, 2026, site surge Hound 6)", () => {
+  /* The W5 law (the tester road, Dec 23, 2026): the ordinary
+   * Play store page 404s for anyone not opted in, so no house
+   * surface may send a joiner there. Step 3 now installs from
+   * the Step 2 page's own offer, on the phone, and says why
+   * searching the store strands a joiner. The two counts a
+   * stranger meets — testers opted in, and the 12 x 14-day
+   * gate — stand labelled as two counts, beside the First
+   * Thirteen call, whose words are Aaron's and untouched. */
+  assert.ok(!page.includes("play.google.com/store"), "no store-page link stands on the page");
+  assert.ok(page.includes("Do not search the Play Store for Sparkept instead"), "the store-search fence stands in Step 3");
+  assert.ok(page.includes("Steps 1 and 2 can be done on a computer; this step happens on the phone"), "the desktop half-wall is named in Step 3");
+  assert.ok(page.includes("Joining is direct: there is no approval wait"), "Step 1 names direct joining");
+  assert.ok(page.includes("The counts, labelled, so the two numbers never blur"), "the counts block stands labelled");
+  assert.ok(page.includes("testers opted in stand at <strong>1 of 12</strong>"), "the opted-in count stands, sourced to the Play Console read");
+  assert.ok(page.includes("12 testers, each opted in without a break for 14 days"), "the gate count stands labelled as its own count");
+  assert.ok(page.includes("Leaving the group or uninstalling restarts your own 14 days"), "the stay rule stands before a joiner starts");
+  assert.ok(page.includes('class="install-button" href="https://groups.google.com/g/sparkept-testers">Start at Step 1'), "the road has a working start button at Step 1");
+});

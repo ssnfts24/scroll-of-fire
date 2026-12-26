@@ -60,7 +60,7 @@ test('Living Sphere loads import center and record projection modules', () => {
 
 test('unknown Android picker filename is content-sniffed as iCalendar', () => {
   const ics = 'BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:android-test\nDTSTART:20260817T120000Z\nSUMMARY:Android picker event\nEND:VEVENT\nEND:VCALENDAR';
-  const result = Importers.parseText({ text: ics, filename: 'l.aaronpaul24' });
+  const result = Importers.parseText({ text: ics, filename: 'keeper-phone-export' });
   assert.equal(result.sourceType, 'calendar-ics');
   assert.equal(result.candidates.length, 1);
   assert.equal(result.candidates[0].title, 'Android picker event');

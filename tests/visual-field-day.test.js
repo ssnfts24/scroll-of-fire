@@ -186,7 +186,11 @@ test("the seal's dayField block is cleaned, bounded, and honest", () => {
 });
 
 test("teach.html carries the Living Seed wiring", () => {
-  const html = fs.readFileSync(path.join(DOCS, "teach.html"), "utf8");
+  const pageHtml = fs.readFileSync(path.join(DOCS, "teach.html"), "utf8");
+  // CSP cure (Dec 25, 2026): the page's own script moved to an external file under
+  // assets/js/inline/; read it with the page.
+  const html = pageHtml + "\n" + [...pageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => fs.readFileSync(path.join(DOCS, "assets/js/inline", m[1]), "utf8")).join("\n");
   assert.match(html, /id="hudDay"/, "the Day chip stands in the HUD");
   assert.match(html, /id="todayBtn"/, "the Today control stands beside Seed");
   assert.match(html, /visual-field-day\.js\?v=20261209-vfd1/, "the module is loaded, stamped");

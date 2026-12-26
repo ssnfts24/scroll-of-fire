@@ -118,7 +118,12 @@ test("the reset round trip: wrong code refused, right code sets, old password di
   // The same success shape a password sign-in returns,
   // for the same account the identity law names.
   assert.equal(set.account.id, reg.account.id);
-  assert.deepEqual(Object.keys(set.account).sort(), ["createdAt", "email", "id"]);
+  // The security cures' session epochs (F3, Dec 24, 2026) ride the
+  // record lawfully: a reset bumps the epoch so every session
+  // minted before it dies — the record's keys are exactly these
+  // four now (merge train, Dec 25, 2026; the epoch's own behaviour
+  // is pinned in security-audit-cures.test.js).
+  assert.deepEqual(Object.keys(set.account).sort(), ["createdAt", "email", "id", "sessionEpoch"]);
   const payload = readSession(set.session, SECRET, NOW + 5);
   assert.equal(payload.accountId, reg.account.id);
 

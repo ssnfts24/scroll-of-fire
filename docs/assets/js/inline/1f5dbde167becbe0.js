@@ -1,0 +1,1 @@
+location.replace("../ethics.html" + location.search + location.hash);

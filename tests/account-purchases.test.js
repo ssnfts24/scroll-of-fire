@@ -289,7 +289,11 @@ test("the page: both books answer with nothing bought — the plain line stands"
 /* --------------------------- wiring pins --------------------------- */
 
 test("wiring: the account page loads the script, seats the section in the signed-in block, and calls load on render", () => {
-  const html = read("docs/account.html");
+  const htmlPage = read("docs/account.html");
+  // CSP cure (Dec 25, 2026): the page's own wiring script moved to an
+  // external file under assets/js/inline/; read it with the page.
+  const html = htmlPage + "\n" + [...htmlPage.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+    .map((m) => read("docs/assets/js/inline/" + m[1])).join("\n");
   assert.match(html, /spark-account-purchases\.js/);
   const signedIn = html.indexOf('id="signed-in"');
   const purchases = html.indexOf('id="acct-purchases"');

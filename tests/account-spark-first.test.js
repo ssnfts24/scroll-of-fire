@@ -23,8 +23,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 
-const page = fs.readFileSync(
+const pageHtml = fs.readFileSync(
   path.join(__dirname, "..", "docs", "account.html"), "utf8");
+// CSP cure (Dec 25, 2026): the page's own wiring script moved to an
+// external file under assets/js/inline/; page assertions read the page
+// together with the script files it loads, as the browser does.
+const page = pageHtml + "\n" + [...pageHtml.matchAll(/src="assets\/js\/inline\/([a-f0-9]+\.js)"/g)]
+  .map((m) => fs.readFileSync(path.join(__dirname, "..", "docs", "assets", "js", "inline", m[1]), "utf8"))
+  .join("\n");
 
 test("spark-first: the creation block names the standing Spark and offers the carry choice", () => {
   const signedOut = page.slice(
