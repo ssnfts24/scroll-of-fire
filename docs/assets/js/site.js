@@ -52,8 +52,11 @@
    * stands. The gates' own listeners remain as the second belt,
    * and each overlay's CSS carries a hard stand-down on its own
    * timeline (living-entry.css / living-ui.css), so no gate can
-   * outlive its designed span even if every timer is starved. */
-  window.__gateEntered = false;
+   * outlive its designed span even if every timer is starved.
+   * The inline door guard (the page's head, Dec 26, 2026) may
+   * already have heard the knock before this deferred script
+   * ran; its record stands — this init keeps a true true. */
+  window.__gateEntered = window.__gateEntered === true;
   function gateGuardDismiss() {
     var overlay = document.querySelector(".le-overlay, .lpo-overlay");
     if (!overlay) return;

@@ -197,6 +197,19 @@
      * by a gate raised after his knock. The promise stands
      * down; he is already through. */
     if (window.__gateEntered) return;
+    /* The late gate stands down (Dec 26, 2026, the Site
+     * Organization strike — the homepage entry's law, carried
+     * here): a gate may only rise over a page not yet painted.
+     * If a first contentful paint already stands, or the road
+     * from the door's birth has run past six seconds, the page
+     * has painted and the visitor is already reading; a gate
+     * raised now stands over a living page. It never rises. */
+    if (window.__doorPaintedBeforeGate && window.__doorPaintedBeforeGate()) return;
+    if (window.__doorAt && Date.now() - window.__doorAt > 6000) return;
+    /* One door, one gate (Dec 26, 2026): where the entry
+     * gate stands or stood (the homepage and its kin), this
+     * opening stands down — the two never stack. */
+    if (window.__leGateStood || document.querySelector(".le-overlay")) return;
     if (reducedMotion) return;
     if (lpoSeenThisSession()) return;
 
