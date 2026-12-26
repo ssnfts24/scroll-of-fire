@@ -2,14 +2,14 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Living Day v63.35.",
+    "currentLine": "The current app is Living Day v63.36.",
     "name": "Living Day",
-    "nameVersion": "Living Day v63.35",
+    "nameVersion": "Living Day v63.36",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.35 shipped Dec 24, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Wallpaper's Luor, dressed whole — the seated Spark on the wallpaper carries everything equipped to him, as on every other surface. R1.7 geometry byte-untouched. Aaron's device proofs are the closing proof.",
+    "source": "Living Day v63.36 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark lands in Living Day — the keeper's Spark stands on every face in his own seat, and a tap on him raises the talk: the day's own ground answered in simple words, settings walked one at a time and never switched for the keeper, the Sphere's marks explaining themselves beside the stage. R1.7 untouched: the Sphere's own stage carries no tap in this build, named in the open, and lands only with Aaron's protected release. Spark Update Gate PASS BY NAME. Aaron's device proofs are the closing proof.",
     "status": "current build, on the release road",
-    "version": "v63.35"
+    "version": "v63.36"
   },
   "accounts": {
     "doorLine": "Sign in with your email and password, or with the short app code; a sign-in link sent to your email stands as the recovery road. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
@@ -33,23 +33,23 @@ window.SOF_RELEASE_STATE = {
   },
   "sparkfellow": {
     "name": "Sparkfellow",
-    "nameVersion": "Sparkfellow 1.28.44",
+    "nameVersion": "Sparkfellow 1.28.46",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Sparkfellow 1.28.44 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the backup fence — allowBackup stands false and every backup domain is excluded on both roads, so no backup is a second road for the keeper's record; the Spark's road to a new phone is the keeper's own passport. Spark Update Gate PASS BY NAME. Aaron's device proofs stand owed.",
+    "source": "Sparkfellow 1.28.46 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the sheet made whole — the figure striking now carries everything the record carries with a figure form: the goods at his side, the brass tag on what was bought, one star per honour on the crown arc, and the First Card's mark, all struck from the Whole Record alone. Spark Update Gate PASS BY NAME. Aaron's device proofs stand owed.",
     "standingLine": "The app side of that door is built and proven, and the door itself stands landed and proven live: the by-code road answered a true code with its record and a wrong code with the one refusal on Dec 20, 2026.",
     "status": "shipped December 25, 2026, on the release road",
-    "version": "1.28.44"
+    "version": "1.28.46"
   },
   "miteshelf": {
-    "corpusItems": "7,584",
-    "corpusLine": "The living corpus stands at 7,584 items on 42 shelves.",
+    "corpusItems": "7,674",
+    "corpusLine": "The living corpus stands at 7,674 items on 42 shelves.",
     "itemsShipped": "6,720",
     "name": "Miteshelf",
     "nameVersion": "Miteshelf 1.11.0",
     "priceLine": "$19 founding / $29 standard",
     "shelves": "42",
     "shippedLine": "Version 1.11.0 stands on the release road, in three road parts to join before install; the living corpus has grown past the device-proven build's carry of 6,720 items.",
-    "source": "Miteshelf 1.11.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), in three road parts, and carries the Automatic Seating road whole. The living corpus stands at 7,584 items on 42 shelves (the continuous fill's count, Dec 25, 2026: index HEALTHY). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
+    "source": "Miteshelf 1.11.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), in three road parts, and carries the Automatic Seating road whole. The living corpus stands at 7,674 items on 42 shelves (the continuous fill's count, Dec 25, 2026: index HEALTHY). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
     "status": "shipped; 1.11.0 on the release road",
     "version": "1.11.0"
   },
@@ -63,76 +63,76 @@ window.SOF_RELEASE_STATE = {
   },
   "sparkept": {
     "name": "Sparkept",
-    "nameVersion": "Sparkept 5.4.3",
+    "nameVersion": "Sparkept 5.4.5",
     "priceLine": "$29 founding / $49 standard",
-    "source": "Sparkept 5.4.3 stands on the release road (house release MANIFEST, apps-2026-12-11): the vault-face parity cures of the keyboard programme, with screenshot protection absolute and the vault's own keyboard at the master-password door. On Google Play, 5.3.5 stands ACTIVE on Closed testing (Alpha), released Dec 21, 2026; the production gate stands at 1 of 12 testers opted in (Play Console read, Dec 24, 2026). Aaron's device verdict is the closing proof.",
-    "status": "5.4.3 on the release road; in closed testing on Google Play",
-    "statusLine": "Version 5.4.3 stands on the release road; closed testing on Google Play continues.",
-    "version": "5.4.3"
+    "source": "Sparkept 5.4.5 stands on the release road (house release MANIFEST, apps-2026-12-11): the door board is the app's board — the census taken from the shipped package proved one board, one field class, and one construction site behind the master-password door and every in-app secret field, and cured the one intruder (the password maker's name field) onto the vault's own board; screenshot protection absolute. On Google Play, 5.3.5 stands ACTIVE on Closed testing (Alpha), released Dec 21, 2026; the production gate stands at 1 of 12 testers opted in (Play Console read, Dec 25, 2026: the account clean, trader status declared, the package name registered). 5.4.5's bundle stands ready to upload. Aaron's device verdict is the closing proof.",
+    "status": "5.4.5 on the release road; in closed testing on Google Play",
+    "statusLine": "Version 5.4.5 stands on the release road; closed testing on Google Play continues.",
+    "version": "5.4.5"
   },
   "starspark": {
     "name": "StarSpark",
-    "nameVersion": "StarSpark v3.16",
+    "nameVersion": "StarSpark v3.17",
     "priceLine": "$19 founding / $29 standard",
-    "source": "StarSpark v3.16 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), carrying the Automatic Seating road whole. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard.",
+    "source": "StarSpark v3.17 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark in StarSpark — on every page the Spark is an agent, and a tap on him raises the talk, grounded in the app's own ground. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard.",
     "status": "on the release road",
-    "version": "v3.16"
+    "version": "v3.17"
   },
   "story": {
     "name": "Story Witness",
-    "nameVersion": "Story Witness v1.12",
+    "nameVersion": "Story Witness v1.13",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Story Witness v1.12 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), carrying the Automatic Seating road whole; the telling never syncs. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $39 standard.",
+    "source": "Story Witness v1.13 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark — a tap on the Spark raises the talk, grounded in the app's own ground; the telling never syncs. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $39 standard.",
     "status": "on the release road",
-    "version": "v1.12"
+    "version": "v1.13"
   },
   "number": {
     "name": "Number Witness",
-    "nameVersion": "Number Witness v3.11",
+    "nameVersion": "Number Witness v3.12",
     "priceLine": "Free, with a $19 unlock",
-    "source": "Number Witness v3.11 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), carrying the Automatic Seating road whole. The download is free and the first reading complete; the $19 unlock opens the keeping, with buying closed until the app is proven in the keeper's own hands. Solra's record stands preserved, never built.",
+    "source": "Number Witness v3.12 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark in Number Witness — a tap on the Spark raises the talk, grounded in the app's own readings, in simple words. The download is free and the first reading complete; the $19 unlock opens the keeping, with buying closed until the app is proven in the keeper's own hands. Solra's record stands preserved, never built.",
     "status": "on the release road",
-    "version": "v3.11"
+    "version": "v3.12"
   },
   "payback": {
     "name": "PayBack",
-    "nameVersion": "PayBack v0.5.9",
+    "nameVersion": "PayBack v0.5.10",
     "priceLine": "Basic free; Pro $9.99 and Trade and Union $19.99, lifetime, with buying not yet switched on",
-    "source": "PayBack v0.5.9 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), carrying the Automatic Seating road whole; purchases OFF. The tiers are ruled: Basic free, Pro $9.99 for life, Trade and Union $19.99 for life. PayBack is not Codex Pay.",
+    "source": "PayBack v0.5.10 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark in PayBack — a tap on the Spark raises the talk, grounded in the app's own ground; purchases OFF. The tiers are ruled: Basic free, Pro $9.99 for life, Trade and Union $19.99 for life. PayBack is not Codex Pay.",
     "status": "on the release road; buying not yet switched on",
-    "version": "v0.5.9"
+    "version": "v0.5.10"
   },
   "pips": {
     "name": "Pip's World",
-    "nameVersion": "Pip's World v1.19",
+    "nameVersion": "Pip's World v1.20",
     "priceLine": "Free",
-    "source": "Pip's World v1.19 shipped Dec 24, 2026 on the release road (house release MANIFEST, apps-2026-12-11); the paste seat stands in the grown-ups' room only. Free through the grown-ups' door, with nothing in it to buy.",
+    "source": "Pip's World v1.20 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark, Pip's face — a tap on the child's Spark raises the child's talk, in the child's own true form; a child's seated Spark is never overwritten. Free through the grown-ups' door, with nothing in it to buy.",
     "status": "on the release road",
-    "version": "v1.19"
+    "version": "v1.20"
   },
   "sparksaver": {
     "name": "SparkSaver",
-    "nameVersion": "SparkSaver 2.7.0",
+    "nameVersion": "SparkSaver 2.8.0",
     "priceLine": "$9.99 founding / $19.99 standard",
-    "source": "SparkSaver 2.7.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), carrying the Automatic Seating road whole; the quiet law stands — purposeful notices only, and pause pauses everything. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard.",
+    "source": "SparkSaver 2.8.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark's first landing — a tap on the Spark raises the talk, grounded in the app's own readings; customizations walked one at a time and switched only by the keeper's tap; the quiet law stands — purposeful notices only, and pause pauses everything. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard.",
     "status": "on the release road",
-    "version": "2.7.0"
+    "version": "2.8.0"
   },
   "sparkworks": {
     "name": "Sparkworks",
-    "nameVersion": "Sparkworks 1.4.0",
+    "nameVersion": "Sparkworks 1.11.0",
     "priceLine": "$19 founding / $29 standard",
-    "source": "Sparkworks 1.4.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), carrying the Automatic Seating road whole; no INTERNET. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard. Depicted on this site; handed out only when its road opens.",
+    "source": "Sparkworks 1.11.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Big Build complete — the face made true, the Mites library struck in with its citations, the studio completed from scenes to shots to whole films, sound struck in, the keeping raised, and exports at their best; no INTERNET. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard. Depicted on this site; handed out only when its road opens.",
     "status": "on the release road",
-    "version": "1.4.0"
+    "version": "1.11.0"
   },
   "sparkboard": {
     "name": "Sparkboard",
-    "nameVersion": "Sparkboard 1.7.27",
+    "nameVersion": "Sparkboard 1.7.31",
     "priceLine": "$9.99 founding / $19.99 standard",
-    "source": "Sparkboard 1.7.27 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Guiding leads on the board, and the keyboard programme's cures stand whole in it. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard. Depicted on this site; handed out only when its road opens.",
+    "source": "Sparkboard 1.7.31 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Spacious form — one board, two forms, the keeper's choice in Settings, measured from his own phone's standing keyboard; the dress, the engine, and the laws unchanged. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard. Depicted on this site; handed out only when its road opens.",
     "status": "on the release road",
-    "version": "1.7.27"
+    "version": "1.7.31"
   },
   "apl": {
     "name": "APL C.O.R Law",

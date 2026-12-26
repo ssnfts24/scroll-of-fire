@@ -1094,7 +1094,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (395 files)",
+      "title": "docs/assets/js (455 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1111,7 +1111,7 @@
     },
     {
       "id": "docs-assets:assets/media",
-      "title": "docs/assets/media (192 files)",
+      "title": "docs/assets/media (201 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1196,7 +1196,7 @@
     },
     {
       "id": "docs-assets:assets/vendor",
-      "title": "docs/assets/vendor (4 files)",
+      "title": "docs/assets/vendor (30 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -15631,7 +15631,7 @@
     {
       "id": "living-day",
       "title": "Living Day · Codex of Reality",
-      "description": "Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.34, $19, one time.",
+      "description": "Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.35, $19, one time.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -16203,7 +16203,7 @@
     {
       "id": "number-witness",
       "title": "Number Witness · Codex of Reality",
-      "description": "Number Witness, the Codex of Reality's number reading: the first reading is complete; a $19 unlock opens the keeping. Version 3.9, with buying closed until it is proven in the keeper's hands.",
+      "description": "Number Witness, the Codex of Reality's number reading: the first reading is complete; a $19 unlock opens the keeping. Version 3.11, with buying closed until it is proven in the keeper's hands.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -16455,7 +16455,7 @@
     {
       "id": "payback",
       "title": "PayBack · Codex of Reality",
-      "description": "PayBack, the Codex of Reality's paycheck checker: a pay stub read against the rules it names, with the keeper's name and employer kept out of what syncs by construction. Version 0.5.7. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime.",
+      "description": "PayBack, the Codex of Reality's paycheck checker: a pay stub read against the rules it names, with the keeper's name and employer kept out of what syncs by construction. Version 0.5.9. Basic free; Pro $9.99 and Trade and Union $19.99, lifetime.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -16507,7 +16507,7 @@
     {
       "id": "pips-world",
       "title": "Pip's World · Codex of Reality",
-      "description": "Pip’s World, the Codex of Reality’s world for a child: free through the grown-ups’ door, with nothing in it to buy. Version 1.18.",
+      "description": "Pip’s World, the Codex of Reality’s world for a child: free through the grown-ups’ door, with nothing in it to buy. Version 1.19.",
       "category": "Game",
       "area": "systems",
       "relatedProjects": [
@@ -17148,7 +17148,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (492 files)",
+      "title": "tests/ (500 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -21899,7 +21899,7 @@
     {
       "id": "sparkboard",
       "title": "Sparkboard · Codex of Reality",
-      "description": "Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark. A word you finished is never replaced. Version 1.7.14, $9.99 founding, $19.99 standard.",
+      "description": "Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark. A word you finished is never replaced. Version 1.7.31, $9.99 founding, $19.99 standard.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -21996,7 +21996,7 @@
     {
       "id": "sparkfellow",
       "title": "Sparkfellow · Codex of Reality",
-      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which the house's other apps connect — every one but Sparkept, the sealed vault, which connects to nothing. Version 1.28.41, $19 founding and $39 standard, once, no subscription.",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which the house's other apps connect — every one but Sparkept, the sealed vault, which connects to nothing. Version 1.28.46, $19 founding and $39 standard, once, no subscription.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -22048,7 +22048,7 @@
     {
       "id": "sparksaver",
       "title": "SparkSaver · Codex of Reality",
-      "description": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 2.5.0. It holds no internet permission.",
+      "description": "SparkSaver, the Codex of Reality's battery companion: advice the Spark keeps a ledger of, and the Guardian Watch, a census of the phone's trust standings read at every opening. Version 2.8.0. It holds no internet permission.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -22098,7 +22098,7 @@
     {
       "id": "sparkworks",
       "title": "Sparkworks · Codex of Reality",
-      "description": "Sparkworks, the Codex of Reality's private studio: record and make on your own phone, with no internet permission at all. Version 1.2.0, $19 founding, $29 standard.",
+      "description": "Sparkworks, the Codex of Reality's private studio: record and make on your own phone, with no internet permission at all. Version 1.11.0, $19 founding, $29 standard.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -22374,7 +22374,7 @@
     {
       "id": "starspark",
       "title": "StarSpark Astrology · Codex of Reality",
-      "description": "StarSpark Astrology, the Codex of Reality's living birth chart: an exact sky in the Living Sphere's visual language, with today's transits and a journal beside the sky. Version 3.14. Zero permissions.",
+      "description": "StarSpark Astrology, the Codex of Reality's living birth chart: an exact sky in the Living Sphere's visual language, with today's transits and a journal beside the sky. Version 3.16. Zero permissions.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
@@ -22495,7 +22495,7 @@
     {
       "id": "story-witness",
       "title": "Story Witness · Codex of Reality",
-      "description": "Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, and the printed book waits for the teller's approval of the exact text. The telling never syncs. Version 1.10.",
+      "description": "Story Witness, the Codex of Reality's life-story app: the Spark interviews the teller by chapters, voice first, and the printed book waits for the teller's approval of the exact text. The telling never syncs. Version 1.12.",
       "category": "App",
       "area": "systems",
       "relatedProjects": [
