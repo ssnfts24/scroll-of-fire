@@ -86,7 +86,21 @@ const EXCLUDED = new Set([
   "aiyana-dashboard.html",
   "birthday.html",
   "hadley/index.html",
-  "assets/data/downloads-archive.html"
+  "assets/data/downloads-archive.html",
+  // The Dec 14–15 utility pages (added to the census in
+  // tests/living-nav.test.js when they were built, with their
+  // reasons): the Farm Board (the household's private board,
+  // reached only through its email door), the Sparkept privacy
+  // page (written for the Play Console's reviewers), and the
+  // Delete Your Account page (the Play data-safety address).
+  // Each carries no nav on purpose. The stamper's set had
+  // drifted from the census again — the Dec 26, 2026 site
+  // organization strike seated the bar on all three before the
+  // census caught it; the gains were reverted and the sets
+  // agree again.
+  "farm.html",
+  "sparkept-privacy.html",
+  "delete-account.html"
 ]);
 
 /* The main rooms, in travel order (Aaron's one-travel-bar direction,

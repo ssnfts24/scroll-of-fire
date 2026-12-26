@@ -58,6 +58,14 @@ const EXCLUDED = new Set([
   "404.html",
   "offline.html",
   "caravan.html",
+  // The Birthday Spark page (Dec 2, 2026): an unlisted utility
+  // page whose build law is dash-free public wording
+  // (tests/birthday-spark.test.js) — the front door's directory
+  // carries Aaron's standing em dashes in its closing lines, so
+  // the stamp does not land there. Excluded Dec 26, 2026, when
+  // the strike's first run carried the dashes onto it and the
+  // pin caught them.
+  "birthday.html",
 ]);
 
 const indexHtml = fs.readFileSync(path.join(docsDir, "index.html"), "utf8");
