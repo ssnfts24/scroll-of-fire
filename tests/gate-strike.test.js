@@ -33,7 +33,12 @@ const read = (p) => fs.readFileSync(path.join(root, p), "utf8");
 
 test("the Gate Guard stands in site.js, ahead of both gates", () => {
   const js = read("docs/assets/js/site.js");
-  assert.match(js, /window\.__gateEntered = false;/);
+  // The init preserves a knock the inline door guard (the page's
+  // head, Dec 26, 2026 — the site organization strike's charge 1)
+  // may already have heard before this deferred script ran; a
+  // plain `= false` here would erase that record and let a gate
+  // rise in the face of a visitor who already knocked.
+  assert.match(js, /window\.__gateEntered = window\.__gateEntered === true;/);
   assert.match(js, /querySelector\("\.le-overlay, \.lpo-overlay"\)/);
   assert.match(js, /window\.addEventListener\("pointerdown", gateGuardDismiss, \{ capture: true, passive: true \}\)/);
   assert.match(js, /window\.addEventListener\("keydown", gateGuardDismiss, \{ capture: true, passive: true \}\)/);

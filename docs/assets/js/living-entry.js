@@ -135,6 +135,24 @@
      * visitor who already knocked is the trap Aaron reported:
      * his first tap must enter, not summon the door. */
     if (window.__gateEntered) return;
+    /* The late gate stands down (Dec 26, 2026, the Site
+     * Organization strike): this script rides ~40th in the
+     * front door's deferred queue, and on a slow road the
+     * page has long painted and the visitor is already
+     * reading when the queue finally arrives. A gate raised
+     * then stands over a living page — the trap in its
+     * purest form, however politely it later retires. So
+     * the gate may only rise over a page not yet painted:
+     * if a first contentful paint already stands, or the
+     * road from the door's birth (stamped inline in the
+     * head, before any external file) has run past six
+     * seconds, the gate never rises. The door stands open,
+     * and the Spark station greets from the page's standing
+     * text. Where the gate genuinely arrives first — a
+     * blank page still loading — the ceremony plays
+     * exactly as designed. */
+    if (window.__doorPaintedBeforeGate && window.__doorPaintedBeforeGate()) return;
+    if (window.__doorAt && Date.now() - window.__doorAt > 6000) return;
 
     const { civil, coordinate } = livingCoordinateLine();
 
@@ -158,6 +176,11 @@
 
     document.body.appendChild(overlay);
     document.body.classList.add("le-lock");
+    /* The one-gate mark (Dec 26, 2026): the entry gate has
+     * stood on this page, so the per-page opening in
+     * living-ui.js stands down — one door, one gate, never
+     * two standing over each other. */
+    window.__leGateStood = true;
 
     const status = overlay.querySelector(".le-status");
     let stageIndex = 0;
