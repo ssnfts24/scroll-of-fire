@@ -11,6 +11,14 @@
  *
  * It is a greeter, never a keeper's Spark. No Spark record is read
  * or written by any of it, and the dress is presence only.
+ *
+ * Swept (Dec 26, 2026, on Aaron's word): the Returning Light took
+ * the seat for the deep winter. The Christmas moment no longer
+ * stands on the home page and its assets are no longer loaded;
+ * the files stand in the repo as the season's record, the way the
+ * birthday files stood before them. The pins below that read the
+ * core and the scroll script stand as that record; the page pins
+ * now read the sweeping.
  */
 
 const { test } = require("node:test");
@@ -49,21 +57,11 @@ test("the greeter wears the Santa hat, drawn inside the figure's own frame", () 
 
 /* ---- the door's place: the home page seat, swept for the season ---- */
 
-test("the home page carries the Christmas scroll moment: one line, the shop road", () => {
-  assert.ok(indexHtml.includes('id="christmasSparkMoment"'), "the moment's seat stands on the home page");
-  assert.ok(indexHtml.includes('class="xmas-scroll-offer" href="./shop.html"'),
-    "one link carries the whole moment to the shop");
-  assert.ok(indexHtml.includes('<span class="xmas-scroll-line">Merry Christmas. The shop is open.</span>'),
-    "the one line stands inside the link, in plain words");
-  const moment = indexHtml.slice(indexHtml.indexOf('id="christmasSparkMoment"'), indexHtml.indexOf('id="christmasSparkMoment"') + 700);
-  const offerAt = moment.indexOf("xmas-scroll-offer");
-  const figureAt = moment.indexOf("christmasSparkFigure");
-  const lineAt = moment.indexOf("xmas-scroll-line");
-  assert.ok(offerAt > -1 && figureAt > offerAt && lineAt > figureAt,
-    "the figure and the line both stand inside the one link, so a tap on the Spark itself arrives too");
-  assert.ok(indexHtml.includes("spark-christmas-scroll.js"), "the home page loads the moment");
-  assert.ok(indexHtml.includes("spark-christmas-core.js"), "the home page loads the one hat road");
-  assert.ok(indexHtml.includes("spark-christmas-scroll.css"), "the home page loads the moment's dress");
+test("the Christmas moment is swept off the home page, and its assets with it", () => {
+  assert.ok(!indexHtml.includes("christmasSparkMoment"), "the Christmas seat no longer stands on the home page");
+  assert.ok(!indexHtml.includes("spark-christmas-scroll"), "the Christmas moment's script and dress are no longer loaded");
+  assert.ok(!indexHtml.includes("spark-christmas-core"), "the Christmas hat road is no longer loaded for a seat that is not there");
+  assert.ok(indexHtml.includes("returningLightMoment"), "the Returning Light stands in the seat for the deep winter");
 });
 
 test("the birthday moment is swept off the home page, and its assets with it", () => {
@@ -119,10 +117,7 @@ test("the Gate: the Christmas scripts touch no storage and no Spark record", () 
   }
 });
 
-test("no em dash stands in the moment's public wording", () => {
-  const momentStart = indexHtml.indexOf('id="christmasSparkMoment"');
-  const momentBlock = indexHtml.slice(indexHtml.lastIndexOf("<!--", momentStart), indexHtml.indexOf("</div>", momentStart));
-  assert.ok(!momentBlock.includes("—"), "the moment's own copy on the home page is dash-free");
+test("no em dash stands in the moment's standing wording", () => {
   assert.ok(!coreSrc.includes("—"), "the moment's core is dash-free");
   assert.ok(!scrollSrc.includes("—"), "the moment's script is dash-free");
   assert.ok(!scrollCss.includes("—"), "the moment's dress is dash-free");

@@ -1,0 +1,148 @@
+/* The Returning Light's scroll moment on the home page.
+   A small corner seat, bottom right. The Spark rises, swaying
+   gently over the dawn it carries, motes of first light drifting
+   up around it, and speaks one line beside itself. Then it goes.
+   The whole moment, figure and line together, is one link to the
+   shop: a tap anywhere on it arrives at the offering. The seat's
+   own Spark ember stands in the same corner, so the script lifts
+   the moment clear of it, measured at show time
+   (spark-returning-light-scroll.js).
+   Calm on a phone: small figure, one short pill of a line. */
+
+.rlight-scroll {
+  position: fixed;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  z-index: 55;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.rlight-scroll-offer {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  pointer-events: auto;
+  text-decoration: none;
+  color: inherit;
+}
+
+.rlight-scroll[hidden] {
+  display: none;
+}
+
+.rlight-scroll.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rlight-scroll-host {
+  position: relative;
+  flex: none;
+  width: 78px;
+}
+
+.rlight-scroll-figure {
+  display: block;
+  animation: rlight-scroll-sway 1.8s ease-in-out infinite alternate;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+
+.rlight-scroll-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes rlight-scroll-sway {
+  from { transform: translateY(0) rotate(-1.6deg); }
+  to { transform: translateY(-6px) rotate(1.6deg); }
+}
+
+.rlight-scroll-motes {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  width: 92px;
+  height: 96px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.rlight-scroll-motes i {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50%;
+  background: #e8b33a;
+  box-shadow: 0 0 5px rgba(232, 179, 58, 0.65);
+  opacity: 0;
+  animation: rlight-scroll-motes var(--t, 4s) linear var(--d, 0s) infinite;
+}
+
+@keyframes rlight-scroll-motes {
+  0% { transform: translate(0, 6px); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translate(var(--x, 0px), -84px); opacity: 0; }
+}
+
+.rlight-scroll-line {
+  margin-bottom: 0.9rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid rgba(212, 175, 55, 0.65);
+  border-radius: 999px;
+  background: rgba(16, 13, 7, 0.94);
+  color: #ffe9a8;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.rlight-scroll-offer:hover .rlight-scroll-line,
+.rlight-scroll-offer:focus-visible .rlight-scroll-line {
+  background: rgba(38, 30, 12, 0.97);
+  border-color: #d9a94f;
+}
+
+@media (max-width: 480px) {
+  .rlight-scroll {
+    right: 0.6rem;
+    bottom: 0.6rem;
+  }
+
+  .rlight-scroll-offer {
+    gap: 0.45rem;
+  }
+
+  .rlight-scroll-host {
+    width: 62px;
+  }
+
+  .rlight-scroll-motes {
+    width: 76px;
+    height: 80px;
+  }
+
+  .rlight-scroll-line {
+    font-size: 0.88rem;
+    padding: 0.5rem 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rlight-scroll {
+    transition: opacity 0.2s ease;
+    transform: none;
+  }
+
+  .rlight-scroll-figure {
+    animation: none;
+  }
+
+  .rlight-scroll-motes {
+    display: none;
+  }
+}

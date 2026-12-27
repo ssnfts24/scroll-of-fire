@@ -202,8 +202,8 @@ test("the home page seat is swept for the season: the birthday moment no longer 
     "the home page no longer loads the birthday moment's script or dress");
   assert.ok(!indexHtml.includes("spark-birthday-core"),
     "the home page no longer loads the birthday hat road for a seat that is not there");
-  assert.ok(indexHtml.includes('id="christmasSparkMoment"'),
-    "the Christmas Spark holds the seat in its place");
+  assert.ok(indexHtml.includes('id="returningLightMoment"'),
+    "the Returning Light holds the seat in its place (the Christmas Spark held it Dec 22-26, 2026, and was swept in its turn)");
 });
 
 test("the moment keeps its shape: out a little way down, gone as the scroll goes on, once per load", () => {
