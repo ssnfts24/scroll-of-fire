@@ -6,7 +6,7 @@
  * your_files/miteshelf-on-the-website-2026-12-18.md).
  *
  * The corpus is the text; this generator only carries it. It reads
- * the corpus repo's working copy (~/workspace/spark-at-work/data —
+ * the corpus repo's working copy (~/workspace/spark-library-corpus/data —
  * shelves-manifest.json, one shelf-*.json per shelf, packs/*.txt for
  * the bulk books) and writes the reading room's data layer:
  *
@@ -21,12 +21,12 @@
  * Law carried by this generator, named in the open:
  *   - The vaccine/booster fence (Aaron, Dec 15, 2026): every item
  *     or book the corpus marks non_serving is excluded, by count.
- *   - Two shelves never stand on a public page (the standing import
- *     law, scripts/import-spark-shelves.mjs): shelf 3, the House
- *     Roster (RECORD — the Sparks' identity records), and shelf 4,
- *     the Keeper's Own Shelf (SCHEMA — shapes a keeper's private
- *     data fills at runtime). They stand below as a named exclusion
- *     list; Aaron's word lifts it with no other change.
+ *   - Six shelves never stand on a public page. They stand below
+ *     as a named exclusion list with reasons: shelf 3, the House
+ *     Roster, and shelf 4, the Keeper's Own Shelf (the standing
+ *     import law, scripts/import-spark-shelves.mjs); shelf 14,
+ *     Training; shelf 39, the House Bench; shelf 41, the
+ *     Hearthmind Yield; and shelf 44, the Maps.
  *   - The secret screen is the import script's own: any hit refuses
  *     the whole build and nothing is written.
  *
@@ -40,7 +40,7 @@
  * bulk limit, §8 of the design paper).
  *
  * Usage: node scripts/build-library.mjs [--check] [source-dir]
- *   source-dir defaults to ~/workspace/spark-at-work/data.
+ *   source-dir defaults to ~/workspace/spark-library-corpus/data.
  *   --check regenerates in memory and compares byte-for-byte.
  */
 import crypto from "node:crypto";
@@ -52,7 +52,7 @@ import { fileURLToPath } from "node:url";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2).filter(a => a !== "--check");
 const check = process.argv.includes("--check");
-const SRC = args[0] || path.join(os.homedir(), "workspace", "spark-at-work", "data");
+const SRC = args[0] || path.join(os.homedir(), "workspace", "spark-library-corpus", "data");
 const OUT = path.join(root, "docs", "assets", "data", "library");
 
 const sha = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
@@ -62,17 +62,38 @@ const sha = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
  * text in memory behind a few kept lines. */
 const flat = str => Buffer.from(str, "utf8").toString("utf8");
 
-/* Shelves the house law keeps off public pages — see the header. */
+/* Shelves kept off public pages — see the header. Each stands
+ * here as a named exclusion with its reason, in the open. */
 const EXCLUDED_SHELVES = new Map([
-  [3, "The House Roster — RECORD: the Sparks' own identity records; record, not a visitor's shelf."],
-  [4, "The Keeper's Own Shelf — SCHEMA: shapes a keeper's private data fills at runtime; nothing of it may ever stand on a public page."]
+  [3, "The House Roster — standing import law: the Sparks' own identity records; record, not a visitor's shelf."],
+  [4, "The Keeper's Own Shelf — standing import law: keeper-private schemas; shapes a keeper's private data fills at runtime, nothing of it may ever stand on a public page."],
+  [14, "Training — the mind's training-pipeline intake shelf."],
+  [39, "The House Bench — the bench's working record: builders' manuals, engine papers, build records."],
+  [41, "The Hearthmind Yield — the training programme's yield record."],
+  [44, "The Maps — the mind's internal atlas records."]
+]);
+
+/* Display names for shelves whose corpus manifest name is a file
+ * slug or a bare number. No public face may show a slug or a bare
+ * number as a shelf name. Keyed by shelf number; these override
+ * the manifest name exactly. */
+const DISPLAY_NAMES = new Map([
+  [6, "Sacred Text"],
+  [7, "The Classics"],
+  [8, "The Working World"],
+  [9, "Science and Number"],
+  [10, "Language"],
+  [40, "The Law Core"],
+  [41, "The Hearthmind Yield"]
 ]);
 
 /* The import script's secret screen, carried whole — with one
  * named allowance on the email pattern, recorded here in the open:
  * the corpus's only email-shaped strings are the house's own public
  * shop address (codexofrealityshop@gmail.com, which already stands
- * published on this site's own pages) and textbook example
+ * published on this site's own pages), git@github.com (GitHub's
+ * public SSH remote user, taught by shelf 43 — an endpoint, not a
+ * mailbox), and textbook example
  * addresses (example.com / .org / .net, server.example.org). Those
  * are public by design, not secrets; any OTHER email-shaped string
  * refuses the build, as do all the screen's other patterns.
@@ -92,7 +113,7 @@ const SECRET_SCREEN = [
   /(?:\/[\w.@-]+)+\.(?:keystore|jks)\b/i
 ];
 const EMAIL_PATTERN = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const PUBLIC_EMAIL = /^(codexofreality(shop|support|testers)@gmail\.com)$/i;
+const PUBLIC_EMAIL = /^(codexofreality(shop|support|testers)@gmail\.com|git@github\.com)$/i;
 const EXAMPLE_EMAIL = /@([a-z0-9-]+\.)*example\.(com|org|net)$/i;
 /* For a book's own public-domain text, the name patterns take the
  * case's shape — "Cassidy Lester", "Snohomish County" — because the
@@ -101,10 +122,26 @@ const EXAMPLE_EMAIL = /@([a-z0-9-]+\.)*example\.(com|org|net)$/i;
  * history, not the case. Shelf items and book metadata take the
  * bare-word screen whole. */
 const CASE_SHAPED = [/Cassidy\s+Lester/i, /Snohomish\s+County/i];
+/* One more named allowance, in the open (Dec 28, 2026): the
+ * cert/signer-fingerprint pattern also catches the corpus's
+ * sha256sum lesson (shelf 36), whose only long hex strings are
+ * the two FIPS 180-4 known-answer vectors — the SHA-256 of the
+ * empty input and of "abc" — printed in every textbook beside
+ * the generic word "fingerprint" for a file checksum. Those two
+ * public constants, and only those, are lifted before that one
+ * pattern is tested; any other hex string still refuses. */
+const PUBLIC_HASH_VECTORS = [
+  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+];
 function screen(text, where, opts = {}) {
   const patterns = opts.caseShaped ? SECRET_SCREEN.filter(p => !/Cassidy\|Snohomish/.test(p.source)).concat(CASE_SHAPED) : SECRET_SCREEN;
   for (const pat of patterns) {
-    if (pat.test(text)) {
+    let hay = text;
+    if (/cert\|signer\|fingerprint/.test(pat.source)) {
+      for (const v of PUBLIC_HASH_VECTORS) hay = hay.split(v).join("");
+    }
+    if (pat.test(hay)) {
       console.error(`REFUSED: ${where} trips the secret screen (${pat}). Nothing written.`);
       process.exit(1);
     }
@@ -186,13 +223,18 @@ function paginate(body, label) {
   return { pages: pages.length ? pages : [""], contents };
 }
 
-/* A display name from the corpus's own marks: a proper "N — Name"
- * shelf title where the corpus carries one, else the shelf file's
- * slug title-cased (shelf-6-sacred-text -> "Sacred Text"). */
+/* A display name: the DISPLAY_NAMES table overrides the manifest
+ * name for the shelves it keys; every other shelf takes its
+ * manifest name with the "N — " prefix stripped. A manifest name
+ * that is not a string (a bare number) and carries no override
+ * falls back to the shelf file's slug title-cased. */
 function shelfName(entry) {
-  const fromFile = entry.file.replace(/^shelf-\d+-/, "").replace(/\.json$/, "")
+  if (DISPLAY_NAMES.has(entry.n)) return DISPLAY_NAMES.get(entry.n);
+  if (typeof entry.name === "string" && entry.name.trim()) {
+    return entry.name.replace(/^\d+\s*—\s*/, "").trim();
+  }
+  return entry.file.replace(/^shelf-\d+-/, "").replace(/\.json$/, "")
     .split("-").map(w => w ? w[0].toUpperCase() + w.slice(1) : w).join(" ");
-  return fromFile;
 }
 
 /* ---------------- shelves ---------------- */
@@ -300,14 +342,19 @@ for (const pack of packsByKind) {
   const opening = paginate(bodyText.slice(0, 5600), pack.label);
   opening.pages = opening.pages.map(flat);
   /* Screen exactly what this build publishes of a book. Name and
-   * provenance take the full screen. The section headings and the
+   * provenance take the full screen except the case names, which
+   * take the case's shape there too (Dec 28, 2026): a book title
+   * may carry the bare surname as a work of fiction — "Hopalong
+   * Cassidy" (gutenberg-2546) is a 1900s Western character, not
+   * Aaron's case — while "Cassidy Lester" still refuses. The
+   * section headings and the
    * opening pages are the book's own public-domain text — screened
    * for every hard pattern (codes, seeds, case numbers, signer
    * fingerprints, the fenced names, keystore paths), but not for
    * email-shaped strings: a transcriber's credit printed in the
    * book itself a century ago is the book's text, not a house
    * secret, and the corpus is the text, unaltered. */
-  screen([pack.name, pack.provenance || ""].join("\n"), `book ${pack.id}`);
+  screen([pack.name, pack.provenance || ""].join("\n"), `book ${pack.id}`, { caseShaped: true });
   screen([...sections, ...opening.pages].join("\n"), `book ${pack.id}`, { email: false, caseShaped: true });
   const slug = BOOK_KIND_SLUG[pack.label] || "fact";
   if (!currentKind || currentKind.slug !== slug) { flushKind(); shardPart = 0; currentKind = { slug, label: pack.label }; }
@@ -326,13 +373,13 @@ bookShards.sort((a, b) => a.file.localeCompare(b.file));
 const libraryManifest = {
   schemaVersion: 1,
   generator: "scripts/build-library.mjs",
-  note: "Generated from the corpus repo's working copy (spark-at-work/data). The corpus is the text; this layer only carries it. Regenerate with npm run library after a corpus landing.",
+  note: "Generated from the corpus repo's working copy (spark-library-corpus/data). The corpus is the text; this layer only carries it. Regenerate with npm run library after a corpus landing.",
   /* No hash of the source manifest: the corpus is alive (the
    * stocking job rewrites its manifest without changing the
    * shelves), and a hash of it would make this layer's own --check
    * drift on a rewrite that changed nothing it carries. The seals
    * that matter stand per file, in shelves[] and bookShards[]. */
-  sourceManifest: "shelves-manifest.json (spark-at-work/data)",
+  sourceManifest: "shelves-manifest.json (spark-library-corpus/data)",
   totals: {
     shelvesServed: shelfSummaries.length,
     itemsServed: servedItems,
@@ -343,7 +390,7 @@ const libraryManifest = {
     shelves: [...EXCLUDED_SHELVES.entries()].map(([n, reason]) => ({ n, reason })),
     nonServingItems: excludedNonServingItems,
     nonServingBooks: excludedNonServingBooks,
-    note: "The vaccine/booster fence (Aaron, Dec 15, 2026) excludes every corpus item or book marked non_serving; shelves 3 and 4 stand off public pages under the standing import law."
+    note: "The vaccine/booster fence (Aaron, Dec 15, 2026) excludes every corpus item or book marked non_serving; shelves 3, 4, 14, 39, 41 and 44 stand off public pages for the reasons named above."
   },
   shelves: shelfSummaries,
   bookShards
