@@ -63,7 +63,19 @@ const PROTECTED_BASE = {
   // input smoothing settles after a release (+10/−2); no
   // cadence cap moved. The cure landed without re-pinning;
   // this pin now seals the cured bytes as they stand.
-  "docs/assets/js/sphere/living-time-sphere-animation.js": "e5c97ab835ce30dd455d73d398158e4986b284740c4ab64b339e444205a1041e",
+  // Re-pinned in the open, Dec 29, 2026 (the centre-disc
+  // cure's regression road, sealing PR #650's own move
+  // under its own release): the web loop cure (commit
+  // 0bcf4f12, PR #650, struck under Aaron's word of Dec 28,
+  // 2026 — "Go ahead in the scroll-of-fire tree despite the
+  // flag — web Sphere copy too") moved this file — one
+  // frame error no longer stops the loop; the error is
+  // counted and reported, the frame rescheduled, and only
+  // thirty consecutive failures stop it, in the app cure's
+  // (v63.45) exact discipline. The cure landed without
+  // re-pinning; this pin now seals the cured bytes as they
+  // stand.
+  "docs/assets/js/sphere/living-time-sphere-animation.js": "2e8da63a312081b0f43f0a09f04ce400887a3548a77e9f8fe20b4b2a809824ff",
   "docs/assets/js/sphere/living-time-sphere-calendar-geometry.js": "8e4c370e8e6e6b98a2e6cf9cb1e00744c656b7ecb9437aa42037e94eef242ff5",
   // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
   // reconciliation, on Aaron's word given this day): the
@@ -126,7 +138,22 @@ const PROTECTED_BASE = {
   // Fault 6 (the Solar Axis and its progress arc are
   // band-gated together, off at far). Seals the cured
   // bytes as they stand.
-  "docs/assets/js/sphere/living-time-sphere-renderer-3d.js": "3712e319c67ab370db4aef401e535383ea7892d18a82629ae9cf25c3430665c7",
+  // Re-pinned in the open, Dec 29, 2026 (the centre-disc
+  // cure, on Aaron's protected release given this day, in
+  // his words: "Release it — cure the centre disc"): ONE
+  // turn inside ONE function — _drawArmillaryHubPlate now
+  // draws the hub plate's inscription turned half a circle
+  // in its own canvas, so the words stand on the standing
+  // camera's half of the plate, upright, instead of the far
+  // half, upside down behind the globe (the Dec 28 sweep's
+  // D-03). The plate's parchment and rings are centred and
+  // read identically; no geometry, camera, motion, or other
+  // label moved. The pin had also stood stale since the
+  // Dec 23, 2026 touch cure (commit 7f7ae4a6, struck under
+  // Aaron's word of that day) moved this file without its
+  // re-pin; that move is named here with this one, and the
+  // pin now seals the cured bytes as they stand.
+  "docs/assets/js/sphere/living-time-sphere-renderer-3d.js": "bcbc1df9c7be947d6847ede9b4dda6f52b72401f3b84731192f08951806d2f3c",
   "docs/assets/js/sphere/living-time-sphere-renderer-canvas.js": "410928620e44f7868dc79a4fbb37e1326d1050f54f7aff4b49ee861ffa315c20",
   "docs/assets/js/sphere/living-time-sphere-renderer-svg.js": "af542feac92c6109ba969a227ee053d6306dc8b3b24fcd410bdac0c9c9a1a6a4",
   // Re-pinned in the open, Dec 23, 2026 (the R1.7 pin
@@ -202,7 +229,26 @@ const PROTECTED_BASE = {
   // is untouched: no protected rendering file moved by a
   // single byte, and this shell's diff carries no line
   // inside the canvas wrap.
-  "docs/living-time-sphere.html": "ed70bac661887a94ec99fcd836b7a1574903b782fa9e447885bd293086ee9f13",
+  // Re-pinned in the open, Dec 29, 2026 (the centre-disc
+  // cure's regression road, sealing PR #650's own move
+  // under its own release): PR #650 (commit 0bcf4f12,
+  // struck under Aaron's word of Dec 28, 2026, named
+  // above) moved this page — the nine inline scripts and
+  // one onclick extracted to files under assets/js/inline/,
+  // and the CSP header block mirrored onto the page's
+  // pretty-URL road, so the page's own guard no longer
+  // refuses its own scripts (the sweep's D-03, page half).
+  // The cure landed without re-pinning; this pin now seals
+  // the page as it stands.
+  // Re-pinned again in the open, Dec 29, 2026 (the
+  // centre-disc cure, on Aaron's protected release given
+  // this day): exactly two lines — the cache mark
+  // &cd=20261229-1 appended to the renderer-3d preload and
+  // script tags, the standing seam, so the centre-disc
+  // cure's renderer reaches returning visitors instead of a
+  // cached copy of the upside-down plate. No content,
+  // geometry, or control moved; the diff is two lines.
+  "docs/living-time-sphere.html": "b21e838fd1a814abba4e79cfe4b5f516b75ce802d0b895e01bcef6686b167739",
   "docs/assets/css/living-time-sphere.css": "7629c4fa8b25dbd31a618d9673bb4ace820f11f580d7405cf0dd13954802c327",
   "docs/service-worker.js": "7d4cd70e8fa5185d0935b1e0dc80d4b4d40133d9bc9d90a36d9892227b9beda8",
   "docs/assets/js/moons-version.js": "fd4681fa4fdfed125efd3d35b0b41c3376f84de35d451a40e7aefe99caec7358",

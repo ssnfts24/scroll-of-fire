@@ -2393,6 +2393,45 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesLoopCure = changed.has(
     "docs/assets/js/inline/db743154b0655d96.js"
   );
+  /*
+   * Centre-disc cure declaration (Dec 29, 2026 — Aaron's
+   * protected release, tapped in the main chat in his words:
+   * "Release it — cure the centre disc"). This change set
+   * declares itself by carrying its signature file (its own
+   * measurement suite, tests/sphere-centre-disc-cure-2026-12-29
+   * .test.js, which lives outside the protected directories),
+   * and its declared set names exactly the two protected paths
+   * it touches:
+   *   - the 3D renderer (ONE turn inside ONE function:
+   *     _drawArmillaryHubPlate draws the hub plate's
+   *     inscription turned half a circle in its own canvas —
+   *     save / translate / rotate(π) / translate, restored
+   *     after — so the words stand on the standing camera's
+   *     half of the plate, upright, instead of the far half,
+   *     upside down behind the globe: the Dec 28 sweep's
+   *     D-03. The parchment and rings are centred and read
+   *     identically; no geometry, camera, motion, or other
+   *     label line moves. Proven by measurement over the real
+   *     function in the signature suite: every line lands at
+   *     its half-turn place, turned π, the rings unmoved);
+   *   - the page (exactly two lines: the cache mark
+   *     &cd=20261229-1 appended to the renderer-3d preload and
+   *     script tags, the standing seam, so the cured renderer
+   *     reaches returning visitors).
+   * The renderer's byte pin is re-struck in the open in the
+   * first-law battery, declared beside the pin; the same
+   * sitting seals PR #650's two un-pinned moves (the
+   * animation module and this page's CSP extraction) under
+   * their own declarations beside their pins. Every other
+   * protected path still fails this test loudly.
+   */
+  const centreDiscDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-renderer-3d.js"
+  ]);
+  const carriesCentreDisc = changed.has(
+    "tests/sphere-centre-disc-cure-2026-12-29.test.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2456,7 +2495,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesBiggerStep && biggerStepDeclaredProtected.has(file)) ||
         (carriesDigitalPass && digitalPassDeclaredProtected.has(file)) ||
         (carriesRangerRim && rangerRimDeclaredProtected.has(file)) ||
-        (carriesLoopCure && loopCureDeclaredProtected.has(file)),
+        (carriesLoopCure && loopCureDeclaredProtected.has(file)) ||
+        (carriesCentreDisc && centreDiscDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }
