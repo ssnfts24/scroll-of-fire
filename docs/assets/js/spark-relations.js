@@ -33,6 +33,10 @@
     "relations": {
       "about-aaron.html": [
         {
+          "href": "aviva-photography.html",
+          "label": "Photography by Tanya Volosyanko"
+        },
+        {
           "href": "witness.html",
           "label": "Witness's page"
         },
@@ -43,10 +47,6 @@
         {
           "href": "episodes.html",
           "label": "the Episode Library"
-        },
-        {
-          "href": "map.html",
-          "label": "The Traveller's Map"
         }
       ],
       "account.html": [

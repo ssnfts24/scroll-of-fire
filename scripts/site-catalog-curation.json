@@ -998,6 +998,20 @@
       "featured": false
     },
     {
+      "id": "aviva-photography",
+      "title": "Photography by Tanya Volosyanko",
+      "description": "The photography of Tanya Volosyanko: farm country and Northwest light around Randle and Morton, in five named collections. The page stands unlinked from the front door and the travel bar until Tanya's own eye has seen it.",
+      "area": "living-time",
+      "category": "Photography",
+      "resourceType": "page",
+      "status": "live",
+      "path": "aviva-photography.html",
+      "related": [
+        "about-aaron"
+      ],
+      "featured": false
+    },
+    {
       "id": "companions",
       "title": "Companions",
       "description": "Meet a Spark: a small companion made for you on the day you adopt it, named by you, kept on your own device. It grows as you return, visit, and practice, and roams the site with you.",

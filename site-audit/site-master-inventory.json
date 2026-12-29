@@ -3,17 +3,17 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 596,
-    "publicHtmlPages": 272,
-    "catalogEntries": 120,
+    "resources": 597,
+    "publicHtmlPages": 273,
+    "catalogEntries": 121,
     "issueCounts": {
-      "no-global-navigation": 133,
-      "not-linked-directly-from-homepage": 75,
+      "no-global-navigation": 134,
+      "not-linked-directly-from-homepage": 76,
+      "reachable-only-through-atlas": 8,
       "deployed-but-unlinked": 75,
       "unreachable-from-homepage": 16,
       "compatibility-redirect-page": 7,
       "not-in-sitemap": 4,
-      "reachable-only-through-atlas": 7,
       "not-published-in-catalog": 30,
       "unnamed-image-needs-descriptive-title": 21
     }
@@ -157,7 +157,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 91,
+        "inboundPages": 92,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -229,7 +229,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 90,
+        "inboundPages": 91,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -388,6 +388,80 @@
       ]
     },
     {
+      "id": "aviva-photography",
+      "title": "Photography by Tanya Volosyanko · Codex of Reality",
+      "description": "The photography of Tanya Volosyanko: farm country and Northwest light around Randle and Morton. Moons over still water, golden hour skies, small things held to the sun, and the household cat.",
+      "category": "Photography",
+      "area": "living-time",
+      "relatedProjects": [
+        "about-aaron"
+      ],
+      "sourcePath": "docs/aviva-photography.html",
+      "publicUrl": "https://codexofreality.org/aviva-photography.html",
+      "publicationStatus": "live",
+      "lastVerifiedSourceRevision": "548e858",
+      "relatedPages": [
+        "about-aaron.html",
+        "account.html",
+        "aiyanas-world.html",
+        "app.html",
+        "card-album.html",
+        "circle.html",
+        "codex-guide.html",
+        "companions.html",
+        "covenant-caravan.html",
+        "downloads.html",
+        "episodes.html",
+        "ethics.html",
+        "everything.html",
+        "genesis-oracle.html",
+        "glossary.html",
+        "hub.html",
+        "index.html",
+        "install.html",
+        "invoke.html",
+        "lab.html",
+        "ledger.html",
+        "living-time-sphere.html",
+        "moons.html",
+        "school.html",
+        "scroll/index.html",
+        "shop.html",
+        "sparkept.html",
+        "spatt/about.html",
+        "start.html",
+        "systems/archive.html",
+        "systems/frequencies.html",
+        "systems/mind-renewal.html",
+        "systems/recoder.html",
+        "systems/t-7.html",
+        "systems/witness.html",
+        "teach.html",
+        "theory.html",
+        "theory/canon.html",
+        "tour.html",
+        "witness.html",
+        "your-circle.html"
+      ],
+      "canonicalUrl": "https://codexofreality.org/aviva-photography.html",
+      "privacyEligibility": "approved-public",
+      "discoverability": {
+        "path": "aviva-photography.html",
+        "inSitemap": true,
+        "inGlobalNav": false,
+        "linkedFromHomepage": false,
+        "hopsFromHome": 3,
+        "hopsFromHomeWithoutAtlas": null,
+        "inboundPages": 1,
+        "pagesWithNavLinkToIt": 0
+      },
+      "issues": [
+        "no-global-navigation",
+        "reachable-only-through-atlas",
+        "not-linked-directly-from-homepage"
+      ]
+    },
+    {
       "id": "card-album",
       "title": "The Card Album · Codex of Reality",
       "description": "The Codex card album: cards found around the site through real acts, witnessing a day, hearing a word, meeting a Spark, kept on this device, each with its collection face and its game face.",
@@ -452,7 +526,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 89,
+        "inboundPages": 90,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -523,7 +597,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 91,
+        "inboundPages": 92,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -680,6 +754,7 @@
         "alignment-ledger.html",
         "apl-cor-law.html",
         "app.html",
+        "aviva-photography.html",
         "card-album.html",
         "circle.html",
         "claims-atlas.html",
@@ -871,7 +946,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 89,
+        "inboundPages": 90,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -1097,7 +1172,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 252,
+        "inboundPages": 253,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -1169,7 +1244,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 92,
+        "inboundPages": 93,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -1310,7 +1385,7 @@
     },
     {
       "id": "docs-assets:assets/css",
-      "title": "docs/assets/css (147 files)",
+      "title": "docs/assets/css (148 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1327,7 +1402,7 @@
     },
     {
       "id": "docs-assets:assets/data",
-      "title": "docs/assets/data (75 files)",
+      "title": "docs/assets/data (76 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -1412,7 +1487,7 @@
     },
     {
       "id": "docs-assets:assets/js",
-      "title": "docs/assets/js (468 files)",
+      "title": "docs/assets/js (469 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -2004,7 +2079,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 252,
+        "inboundPages": 253,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -3201,7 +3276,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 0,
         "hopsFromHomeWithoutAtlas": 0,
-        "inboundPages": 249,
+        "inboundPages": 250,
         "pagesWithNavLinkToIt": 0
       },
       "issues": []
@@ -15206,7 +15281,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 254,
+        "inboundPages": 255,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -15279,7 +15354,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 149,
+        "inboundPages": 150,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15425,7 +15500,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 98,
+        "inboundPages": 99,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -15508,7 +15583,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 89,
+        "inboundPages": 90,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15571,7 +15646,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 101,
+        "inboundPages": 102,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -15719,7 +15794,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 95,
+        "inboundPages": 96,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -15791,7 +15866,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 89,
+        "inboundPages": 90,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -15884,7 +15959,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 97,
+        "inboundPages": 98,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -16393,7 +16468,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 97,
+        "inboundPages": 98,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -16464,7 +16539,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 91,
+        "inboundPages": 92,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -16546,7 +16621,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 92,
+        "inboundPages": 93,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -16618,7 +16693,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 121,
+        "inboundPages": 122,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -16968,7 +17043,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 254,
+        "inboundPages": 255,
         "pagesWithNavLinkToIt": 1
       },
       "issues": []
@@ -17037,7 +17112,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 91,
+        "inboundPages": 92,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -17391,7 +17466,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 93,
+        "inboundPages": 94,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -17548,7 +17623,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 255,
+        "inboundPages": 256,
         "pagesWithNavLinkToIt": 105
       },
       "issues": [
@@ -18451,7 +18526,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 93,
+        "inboundPages": 94,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -18780,7 +18855,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (502 files)",
+      "title": "tests/ (503 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -22913,7 +22988,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 89,
+        "inboundPages": 90,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -23208,7 +23283,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 200,
+        "inboundPages": 201,
         "pagesWithNavLinkToIt": 105
       },
       "issues": []
@@ -23443,7 +23518,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 253,
+        "inboundPages": 254,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -23670,7 +23745,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 149,
+        "inboundPages": 150,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -23827,7 +23902,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 149,
+        "inboundPages": 150,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -24119,7 +24194,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 91,
+        "inboundPages": 92,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -24518,7 +24593,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 97,
+        "inboundPages": 98,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -24649,7 +24724,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 92,
+        "inboundPages": 93,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -24699,7 +24774,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 93,
+        "inboundPages": 94,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -24975,7 +25050,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 120,
+        "inboundPages": 121,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -25209,7 +25284,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 128,
+        "inboundPages": 129,
         "pagesWithNavLinkToIt": 3
       },
       "issues": [
@@ -25677,7 +25752,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 252,
+        "inboundPages": 253,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -26150,7 +26225,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 248,
+        "inboundPages": 249,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [
@@ -26276,7 +26351,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 92,
+        "inboundPages": 93,
         "pagesWithNavLinkToIt": 2
       },
       "issues": [
@@ -26437,7 +26512,7 @@
         "linkedFromHomepage": true,
         "hopsFromHome": 1,
         "hopsFromHomeWithoutAtlas": 1,
-        "inboundPages": 89,
+        "inboundPages": 90,
         "pagesWithNavLinkToIt": 0
       },
       "issues": [

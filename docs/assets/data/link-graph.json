@@ -540,6 +540,20 @@
    "outTotal": 0,
    "inTotal": 1
   },
+  "aviva-photography.html": {
+   "title": "Photography by Tanya Volosyanko · Codex of Reality",
+   "area": "living-time",
+   "out": [],
+   "in": [
+    {
+     "path": "codex-atlas.html",
+     "title": "Codex Atlas",
+     "area": "archive"
+    }
+   ],
+   "outTotal": 0,
+   "inTotal": 1
+  },
   "birthday.html": {
    "title": "The Birthday Spark",
    "area": "codex",
@@ -828,7 +842,7 @@
      "area": "archive"
     }
    ],
-   "outTotal": 111,
+   "outTotal": 112,
    "inTotal": 6
   },
   "codex-guide.html": {
