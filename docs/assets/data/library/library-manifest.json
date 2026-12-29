@@ -5,12 +5,12 @@
   "sourceManifest": "shelves-manifest.json (spark-library-corpus/data)",
   "totals": {
     "shelvesServed": 38,
-    "itemsServed": 7868,
+    "itemsServed": 8018,
     "booksServed": 20514,
     "kinds": {
-      "TEACHING": 2467,
-      "FACT": 3777,
-      "RECIPE": 648,
+      "TEACHING": 2519,
+      "FACT": 3869,
+      "RECIPE": 654,
       "SACRED TEXT": 775,
       "LORE-TRADITION": 20,
       "FICTION": 181
@@ -205,26 +205,26 @@
       "n": 16,
       "name": "Geography and Places",
       "file": "shelf-16.json",
-      "items": 318,
+      "items": 324,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "381934f6f0e87082d9210376b70b11c9e1c5228c5833fed8a964eb393532f0b3",
-      "bytes": 337054
+      "sha256": "55468e86817eeffc1d6d0d09a06f55f2967d65454ed959f9754573f4dc5b539e",
+      "bytes": 343656
     },
     {
       "n": 17,
       "name": "The Natural World",
       "file": "shelf-17.json",
-      "items": 318,
+      "items": 324,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "f9aaa99e4e431585d7506ce6271c15d29372f75e6d0d83b9744bf4b1f9199ccd",
-      "bytes": 394418
+      "sha256": "0e3c5bbb239f2088f98ee55711d317bb2565a717f8b9acc912d93df07e03ef4b",
+      "bytes": 401735
     },
     {
       "n": 18,
@@ -244,295 +244,295 @@
       "n": 19,
       "name": "Philosophy and Ethics",
       "file": "shelf-19.json",
-      "items": 307,
+      "items": 313,
       "kinds": [
         "FACT",
         "FICTION",
         "LORE-TRADITION",
         "TEACHING"
       ],
-      "sha256": "bf7a896b8ce0109bdbd3148be1133acc47a03e1ac63bf1790b83c6a4fc0f2235",
-      "bytes": 419323
+      "sha256": "7a31c29789c3632fbc3b56f6c11e632db5e091ea297c449de60291cd5b17b252",
+      "bytes": 425764
     },
     {
       "n": 20,
       "name": "Law and Civics Basics",
       "file": "shelf-20.json",
-      "items": 390,
+      "items": 396,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "ab2e00a757b966ce461a2f8491f357302f0733e03f9309338e68395a56fd3737",
-      "bytes": 552712
+      "sha256": "72c8b20b40d40191cfd954255d1d9de72d56243946771d9d5945398d53e738e1",
+      "bytes": 558515
     },
     {
       "n": 21,
       "name": "Money and Trade",
       "file": "shelf-21.json",
-      "items": 391,
+      "items": 397,
       "kinds": [
         "FACT",
         "LORE-TRADITION",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "56f195e1a726476263de6a544dd91bca406a6ff5ec0bb06f9ae0cf90ba4fba52",
-      "bytes": 493146
+      "sha256": "eedcf0608054f039091821c2db901e2172bb14626e06f5ba3c0a00ed993c44a6",
+      "bytes": 499951
     },
     {
       "n": 22,
       "name": "Farming and Food",
       "file": "shelf-22.json",
-      "items": 318,
+      "items": 324,
       "kinds": [
         "FACT",
         "LORE-TRADITION",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "b8f94195617b9ea3aca0aefe0a6c77230dac734dc8a835bf4f48476c9771765f",
-      "bytes": 411586
+      "sha256": "085c2c46c01a882d7e23f6524b033f6ac069a4b848cdcab5a407c95c47f83b68",
+      "bytes": 421175
     },
     {
       "n": 23,
       "name": "The Arts",
       "file": "shelf-23.json",
-      "items": 318,
+      "items": 324,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "d9dfa362194e055970b774f833c790d0843faf97b1ea98a263061bd50cf19f94",
-      "bytes": 356606
+      "sha256": "4f283e6e613bd47f1d5d0e3d27bb2d9c00cac3d34de8f8e5a4ee1f55daa220ef",
+      "bytes": 365168
     },
     {
       "n": 24,
       "name": "Technology",
       "file": "shelf-24.json",
-      "items": 314,
+      "items": 320,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "3b56aa8bc9addacb367ee1112465c454598a06cf6a0b8ea5d1b5140341b8b6d4",
-      "bytes": 399751
+      "sha256": "54a98e8c7e5a2db1b723b2a900acf3696b58a020c1eea432139fb3880aca98d7",
+      "bytes": 406877
     },
     {
       "n": 25,
       "name": "Exploration",
       "file": "shelf-25.json",
-      "items": 318,
+      "items": 324,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "e8b0b81437f33a3a889b860904f6b2249164b639ca8480b2340f5e7d82cbb239",
-      "bytes": 380137
+      "sha256": "d54f9e06b978a0530d7242276f72067f17007b67701dab5584e3903a2a4ba119",
+      "bytes": 386921
     },
     {
       "n": 26,
       "name": "Everyday Practical Knowledge",
       "file": "shelf-26.json",
-      "items": 321,
+      "items": 327,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "6ca3d9baa494c83ef75c84ae4bfd87010f4ff3e2e00dbbb034369160cac1628f",
-      "bytes": 374033
+      "sha256": "c4c38506c73ca12d6f404ddf7338f1b24dc0b902113de28368b4d86e10f88f1c",
+      "bytes": 381546
     },
     {
       "n": 27,
       "name": "Body and Medicine Recognition",
       "file": "shelf-27.json",
-      "items": 321,
+      "items": 327,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "c91c5c57c31e594254c5724b459e203871dbf091647774c644e80109e4f9411f",
-      "bytes": 414254
+      "sha256": "c95581fbe2c22f06aab5595cae6b0dff51820c7ef678abfa918c239f6dec7aaa",
+      "bytes": 425695
     },
     {
       "n": 28,
       "name": "Python",
       "file": "shelf-28.json",
-      "items": 102,
+      "items": 108,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "0cd930f664aa776cc7277393b593cd60a995b543d404a7119c8cc1fa035081b8",
-      "bytes": 116879
+      "sha256": "8446d2f5c4e2c04bd62a4b871366516a6a26ce8aa1ae8628b91ea1f051a0308e",
+      "bytes": 124743
     },
     {
       "n": 29,
       "name": "JavaScript and the Web",
       "file": "shelf-29.json",
-      "items": 99,
+      "items": 105,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "8a49168e007c2069ddd8a190f06516e5a816af703360fc78e34745cbe512acde",
-      "bytes": 110250
+      "sha256": "f7d48cea66c70b2e7513d77b1704434037426bd96a50de7752c48586aee407c4",
+      "bytes": 117563
     },
     {
       "n": 30,
       "name": "Rust",
       "file": "shelf-30.json",
-      "items": 96,
+      "items": 102,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "d6225da7b6d277a2469dc228c40725f52cd2530853baa1539ed22bf327fe756a",
-      "bytes": 117865
+      "sha256": "9581d88a870cf2d5c9292f41ab91a80267a85cb75de4dd82f1f54943de66f74c",
+      "bytes": 125659
     },
     {
       "n": 31,
       "name": "Go",
       "file": "shelf-31.json",
-      "items": 96,
+      "items": 102,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "26148e6ab468ddd580cbc23cbde0d2dbce759fb5079405c4a44c2a0e16839468",
-      "bytes": 128761
+      "sha256": "e4cc49829d80aeba84a79de73c24a0d6dae587563fecd37cdec09239cf9405dc",
+      "bytes": 138252
     },
     {
       "n": 32,
       "name": "C and Systems",
       "file": "shelf-32.json",
-      "items": 96,
+      "items": 102,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "59355a7fc2ada8486b0ef3fff29f2ab419611260d541866f7d14b50f06ac1488",
-      "bytes": 109134
+      "sha256": "d4be222cf34631b7bbdbea7634f10b615716398e3f01e837734f16253f24250c",
+      "bytes": 117418
     },
     {
       "n": 33,
       "name": "Kotlin and Android",
       "file": "shelf-33.json",
-      "items": 96,
+      "items": 102,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "0d2f0442aed0eb7eccf83018e96f958f8e3c4902f355c75594c8f07b1b0858aa",
-      "bytes": 119778
+      "sha256": "2d870f451dcfb00a1d929aaea616f1f13584a1170271f0e9daf8fbc5f19b83e7",
+      "bytes": 129064
     },
     {
       "n": 34,
       "name": "Data and SQL",
       "file": "shelf-34.json",
-      "items": 97,
+      "items": 103,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "d25a38b7aa572b12f7568b8cdeaf6492e22a82da15a140411a2eec16e0fb9394",
-      "bytes": 118825
+      "sha256": "f0ac85de7cd427928e85e187a4076aa69c9784a6fff4b153d5b61c65a3c59098",
+      "bytes": 126747
     },
     {
       "n": 35,
       "name": "The CS Core",
       "file": "shelf-35.json",
-      "items": 96,
+      "items": 102,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "1f85003734fbfd9f971054f33a9157ca2d5e64210d399c88c1fb44fe24c4db47",
-      "bytes": 107965
+      "sha256": "f4d3f35c53671794339519b692fd721edde95a1d014bbfdf35df7122376408cb",
+      "bytes": 116882
     },
     {
       "n": 36,
       "name": "Tools of the Trade",
       "file": "shelf-36.json",
-      "items": 96,
+      "items": 102,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "e0513119235323a21fddbfa95be227422ea2fa36c375c23b385b7142744f88dd",
-      "bytes": 128641
+      "sha256": "f5372798d403182cc14d2797ebaaa52be14e44247e54adeec84df4b286dc4d49",
+      "bytes": 136334
     },
     {
       "n": 37,
       "name": "Protocols and Formats",
       "file": "shelf-37.json",
-      "items": 96,
+      "items": 102,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "f6b4db9c4894a754daa6fb64c359318c5435130644fee48e43fd14eff92302a8",
-      "bytes": 103769
+      "sha256": "004b556905cbf987906c382c77c0179ff2c82246b3299e7d1cc0158be3b4e49f",
+      "bytes": 111378
     },
     {
       "n": 38,
       "name": "Electronics and Embedded",
       "file": "shelf-38.json",
-      "items": 99,
+      "items": 105,
       "kinds": [
         "FACT",
         "RECIPE",
         "TEACHING"
       ],
-      "sha256": "dadedd608f626e220ac7db804111ec959ab4bfc1823db0d03f2406fad9ed5b27",
-      "bytes": 120103
+      "sha256": "610dfea076d782d53168e563977f7709fd4b503f2a1fbafed1add4f40da65c74",
+      "bytes": 129508
     },
     {
       "n": 40,
       "name": "The Law Core",
       "file": "shelf-40.json",
-      "items": 193,
+      "items": 199,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "082baa0eded2afc772537435e3754a465ae7dfac3137dd1dedcfe50ab04f5c20",
-      "bytes": 218461
+      "sha256": "089bd924558b12469b2e7e08e4b3453efc728600229bcc5f3c01ff9ce3a30815",
+      "bytes": 228085
     },
     {
       "n": 42,
       "name": "Games and Play",
       "file": "shelf-42.json",
-      "items": 72,
+      "items": 78,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "9abfaa7a5f0170a74e78d41f7db3d12016c4d62869e16b098189b66e0fb3b835",
-      "bytes": 63023
+      "sha256": "9630d6dfa9d6c87bf1d2030813895c396abf7cd236ec0f8fb57db29b2cfc6686",
+      "bytes": 68485
     },
     {
       "n": 43,
       "name": "The Terminal Road: Termux, Git, and GitHub",
       "file": "shelf-43.json",
-      "items": 43,
+      "items": 49,
       "kinds": [
         "FACT",
         "TEACHING"
       ],
-      "sha256": "6b039609e357bcb883b6ef860cb94e80578ae3106d956c4822e3bdbfe54440ac",
-      "bytes": 50648
+      "sha256": "e9db2d0cba0f5e7d90d38a8c02810ea1d6e79b9767ae8eb3636182cf1f8d877a",
+      "bytes": 59463
     }
   ],
   "bookShards": [

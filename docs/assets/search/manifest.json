@@ -9,7 +9,7 @@
     "docs/scroll/data/reader-segments.json": "2624fe5640fd4abcf63499b32f28e36a532c8253f9a7cd2983833a1aa33297dc",
     "docs/scroll/search/lexicon/lexicon-index.json": "92e4169f9a75bfa5467ab5bb57d77cca990a11cd2ab8ba8248685561a571b879",
     "docs/scroll/evidence/claim-register.json": "3a29b4cd46eff77001e8c6d95d72f572f380a020179c3bd3a91e5201f707ac8e",
-    "docs/assets/data/library/library-manifest.json": "2254966bf771b1d3982bb2fbdcc312d79874e52b2ae9425663285177bf891140"
+    "docs/assets/data/library/library-manifest.json": "580f20b3f68a234ecfc2ce66125a3a17d435dd273403009d250ce97369a67e9f"
   },
   "areas": [
     {
@@ -52,8 +52,8 @@
     "atlas": 120,
     "lexicon": 911,
     "claims": 21,
-    "library": 29767,
-    "total": 34944
+    "library": 29917,
+    "total": 35094
   },
   "shards": {
     "pages": {
@@ -88,9 +88,9 @@
     },
     "library": {
       "file": "library.json",
-      "count": 29767,
-      "bytes": 59193176,
-      "sha256": "25fd5b882c4e1d06fc769bcba8bd63cb53015c2c2120b6610c43543a022e39dd"
+      "count": 29917,
+      "bytes": 59394437,
+      "sha256": "bc96c8fde7a5e224d670076b45646586cb048ebabe5192d62ac32feb54548e01"
     }
   },
   "pageExclusions": {

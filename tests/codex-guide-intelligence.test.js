@@ -308,8 +308,18 @@ test("not covered: a question the record does not hold earns the rulebook's sent
   const provider = stubProvider();
   const { guide } = await talkingGuide(provider);
 
+  /* The probe words must be words the record truly does not
+   * hold. The original probe ("quokka wombat platypus numbat")
+   * expired on Dec 29, 2026: the knowledge fill carried real
+   * quokka and platypus items onto the Natural World shelf,
+   * so that question IS covered now and the Guide rightly
+   * answers it. (A Carroll probe failed too — RFC 527,
+   * "ARPAWOCKY", stands among the books.) These four invented
+   * words stand verified absent from every ground the Guide
+   * consults: the library index, the books, and the site's
+   * search shards. */
   const result = await guide.ask({
-    question: "quokka wombat platypus numbat",
+    question: "qwixotic blorple snizzle quavver",
     visitorKey: "battery-off-record"
   });
 

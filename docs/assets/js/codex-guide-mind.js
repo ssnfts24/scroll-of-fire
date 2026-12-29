@@ -242,14 +242,41 @@
 
       let matched = 0;
       let score = 0;
+      const matchedTokens = [];
 
       for (const token of tokens) {
         if (titleTokens.has(token)) {
           matched += 1;
           score += 4;
+          matchedTokens.push(token);
         } else if (bodyTokens.has(token)) {
           matched += 1;
           score += 1;
+          matchedTokens.push(token);
+        }
+      }
+
+      /* The cluster bonus (Dec 29, 2026): the index's token
+       * stream keeps first-appearance order, so a question
+       * whose words stand CLOSE together in an item — a phrase
+       * the item actually speaks, like "the Day Out of Time" —
+       * is the item the question is about, while the same words
+       * scattered across a psalm or a cousin are not. A tight
+       * cluster (window of six tokens or less, two or more
+       * matched words) earns a title-weight bonus. */
+      if (matchedTokens.length >= 2) {
+        const stream = String(entry.tok || "").split(" ");
+        /* Body positions only: the stream opens with the
+         * title's own tokens, so a title's words always look
+         * clustered — the cluster must be measured in the
+         * body, past the title's prefix. */
+        const positions = matchedTokens
+          .map((t) => stream.indexOf(t))
+          .filter((p) => p >= titleTokens.size);
+        if (positions.length >= 2) {
+          const window = Math.max(...positions) - Math.min(...positions);
+          if (window <= 4 && matched >= 3) score += 6;
+          else if (window <= 6) score += 4;
         }
       }
 
@@ -257,7 +284,16 @@
        * speaks only when at least two of the question's words
        * stand in the item, or a title word matches outright. */
       if (matched >= 2 || score >= 4) {
-        scored.push({ entry, score, matched });
+        /* A title that LEADS with the question's subject (its
+         * first word, "The" aside) is the item the question is
+         * about; a title that merely mentions the subject is a
+         * cousin of it. The lead breaks ties before the shelf
+         * and the alphabet do (Dec 29, 2026: the corpus's
+         * MOSFET item — a transistor among its words — outranked
+         * the transistor item itself on an alphabetical tie). */
+        const lead = [...titleTokens].find((t) => t !== "the");
+        const leadMatch = lead && tokens.includes(lead) ? 1 : 0;
+        scored.push({ entry, score, matched, leadMatch });
       }
     }
 
@@ -265,6 +301,7 @@
       (a, b) =>
         b.score - a.score ||
         b.matched - a.matched ||
+        b.leadMatch - a.leadMatch ||
         a.entry.s - b.entry.s ||
         a.entry.t.localeCompare(b.entry.t)
     );

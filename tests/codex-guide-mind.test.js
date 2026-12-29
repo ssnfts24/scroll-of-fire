@@ -102,7 +102,14 @@ test("ground: the screen — no record-shaped pattern stands in the ground", () 
     /SPK1-[A-Z0-9-]+/i,
     /spark1-[0-9a-z-]{10,}/i,
     /\b\d{2}-\d-\d{5}-\d{2}\b/,
-    /\b[0-9a-f]{32,}\b[^.]*\b(cert|signer|fingerprint)/i,
+    /* Bounded proximity, as in build-mind-ground.mjs (Dec 29,
+     * 2026): the unbounded sentence span matched a checksum
+     * TEACHING item in the token index (the FIPS empty hash
+     * and the word "fingerprint" 418 characters apart) — a
+     * false positive on the library's own teaching. The
+     * bounded span still catches a hash standing beside its
+     * own label, as a leaked record prints it. */
+    /\b[0-9a-f]{32,}\b[^.]{0,120}\b(cert|signer|fingerprint)/i,
     /Cassidy|Snohomish/i,
     /sk-ant-[A-Za-z0-9_-]+/
   ];

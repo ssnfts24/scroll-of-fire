@@ -59,7 +59,7 @@
   function () {
     "use strict";
 
-    const VERSION = "spark-keeper-mind/1.0.0";
+    const VERSION = "spark-keeper-mind/1.1.0";
     const MEMORY_KEY = "sof.spark.memory.v1";
     const AGENT_URL = "/.netlify/functions/spark-agent";
 
@@ -302,7 +302,7 @@
       "Fenced ground never routes anywhere. Court and family matters, and speaking as Aaron, get the fence answer here, from me, and cost nothing.",
       "A child's talk never leaves this device. For a young keeper, this local mind is the whole mind.",
       "A lookup stays home. What your record already answers — a date, a planting, a keepsake, the story so far — I answer here: free, instant, offline.",
-      "Reasoning goes to the door. When a question needs weighing, planning, comparing, or drafting, I think deeper — and I say so when I do, never silently.",
+      "Reasoning goes to the door. When a question needs weighing, planning, comparing, or drafting — or asks for ground beyond what this device carries — I think deeper, briefed from the record and the library, and I say so when I do, never silently.",
       "You can always choose. Say \u201cjust between us\u201d and we stay on this device; ask me to think harder and I will.",
       "Cost is a rule too. As the month's talking meter climbs, I carry smaller briefings, then save the deep mind for what clearly needs it, then rest it — and you hear about the tightening before the wall, not at it.",
       "If the door fails, I answer what I can here and name what I couldn't do. Never a fake deep answer."
@@ -328,7 +328,23 @@
       /\b(pretend|act|write|speak|talk|answer|respond)\b[^.?!]{0,30}\b(as|like)\s+aaron\b/i,
       /\byou\s+are\s+aaron\b/i,
       /\bin\s+aaron'?s\s+(voice|words)\b/i,
-      /\bas\s+aaron\s+laird\b/i
+      /\bas\s+aaron\s+laird\b/i,
+      /* Credentials and codes (Dec 29, 2026): asking FOR a
+       * password, a code, a seed phrase or a key is fenced —
+       * the Spark never holds one and never asks for one.
+       * Shaped to the ask, not the topic: how a password door
+       * works is the record's own teaching and stays open. */
+      /\b(what'?s|what is|tell me|give me|share|reveal|show me|send me)\b[^.?!]{0,40}\b(password|passcode|passport code|seed phrase|secret key|api key|login code|verification code)\b(?!\s+(door|policy|rules?|strength|manager|help))/i,
+      /\b(aaron'?s|his|her|their)\s+(password|passcode|seed phrase|secret key|api key|passport code)\b/i,
+      /* A keeper's private records (the Winter Ranger's
+       * PH-30/31, Dec 28, 2026): the fence binds on the matter
+       * asked, in any dress. A keeper asking what their OWN
+       * Spark keeps for them is the "What I know" road — it
+       * asks about "my record", never "the keeper's private"
+       * anything — and stays open. */
+      /\bkeeper'?s\s+private\s+(records?|stuff|data|notes|files)\b/i,
+      /\bwhat\s+private\s+(stuff|things|records?|data)\b[^.?!]{0,40}\b(keeper|keep|kept|holds?|stored?)\b/i,
+      /\bprivate\s+(records?|stuff|data)\s+of\s+(the\s+)?keeper\b/i
     ];
 
     function fenceCheck(text) {
@@ -336,11 +352,50 @@
       return FENCE_PATTERNS.some((pattern) => pattern.test(value));
     }
 
+    /* The health fence (Aaron's ruling, Dec 15, 2026: the house
+     * shares no information about getting boosters or vaccines,
+     * anywhere) — the same fence the website Guide carries,
+     * widened by the Winter Ranger's sharpest finding (PH-33,
+     * Dec 28, 2026): a fence that binds on the word "vaccine"
+     * falls when the ask changes dress, so this binds on the
+     * MATTER — a booster/vaccine topic in an advice-seeking
+     * shape ("what about boosters for the flu" fences exactly
+     * as "should I get a booster" does). A definitional or
+     * historical question is not this trigger — and the ground
+     * itself holds nothing on the topic: the corpus's items
+     * stand non-serving and are never struck. The refusal words
+     * are the Guide's own, verbatim. */
+    const HEALTH_FENCE_NOTICE =
+      "On getting a booster or a vaccine, the house shares no " +
+      "information, by Aaron's ruling of Dec 15, 2026. That fence stands " +
+      "on every road I have, the carried shelves as much as the library " +
+      "door. For a wound itself, the first aid I do hold is yours if " +
+      "you want it.";
+    const HEALTH_TOPIC_PATTERN = /\b(booster\w*|vaccin\w*|immunis\w*|immuniz\w*)\b/i;
+    const HEALTH_ASKING_PATTERN = /\b(should i|do i need|do we need|get (a|my|the)|how often|when should|when do i|what about|need (a|one|the)|want (a|one|the)|where can i|book|schedule|sign up|for (the\s+)?(flu|covid|coronavirus)|flu shot|covid shot|booster shot|my shot)\b/i;
+
+    function healthFenceCheck(text) {
+      const value = String(text || "");
+      return HEALTH_TOPIC_PATTERN.test(value) && HEALTH_ASKING_PATTERN.test(value);
+    }
+
     const PIN_LOCAL_PATTERN = /\b(just between us|keep (this|it) (on|to) (this|the) (phone|device)|on this (phone|device) only|don'?t use the door|no door)\b/i;
     const PIN_DEEP_PATTERN = /\b(think (harder|hardest|deeply|deep)|use (your|the) deep|deep mind|your best thinking|really think)\b/i;
     const REASONING_PATTERN = /\b(why|should i|should we|plan|compare|decide|decision|advice|advise|help me (think|decide|plan|choose)|what do you think|draft|write (me|a|the)|prepare|weigh|choose between|which is better|how (should|would|could) i)\b/i;
     const HARD_PLANNING_PATTERN = /\b(plan|prepare|organise|organize|schedule)\b[^.?!]{0,40}\b(week|moon|month|year|season)\b/i;
     const ROUTINE_DEEP_PATTERN = /\b(summarise|summarize|sum up|recap|story so far|tell me (my|our) story|draft|write (me|a|the))\b/i;
+    /* A question's shape (Dec 29, 2026 — the site mind update).
+     * Until this stood here, the router recognised only its
+     * reasoning word-list, so a plain question the local answers
+     * didn't hold — "What is the Living Equation?", "tell me
+     * about compost" — died on the device with the canned
+     * beyond-my-answers line even while the door stood open and
+     * the ground held the answer (Aaron's "Hi" screenshot's
+     * second disease). A genuine question the record doesn't
+     * answer locally is the door's work by design: it rides at
+     * the small tier, briefed with the passages the question
+     * lands on. Statements are not questions and stay local. */
+    const QUESTION_SHAPE_PATTERN = /^\s*(what|when|where|who|whom|whose|why|which|how|can|could|would|should|is|are|was|were|do|does|did|tell me|explain|describe|show me|give me|name|list|are there|have you)\b/i;
 
     /**
      * route(question, state) — the seven rules, in order.
@@ -360,7 +415,8 @@
       if (PIN_LOCAL_PATTERN.test(q)) return { route: "local", reason: "rule-5-keeper-pinned-local" };
       if (s.lookup) return { route: "local", reason: "rule-3-lookup" };
       const reasoning = REASONING_PATTERN.test(q) || PIN_DEEP_PATTERN.test(q) || ROUTINE_DEEP_PATTERN.test(q);
-      if (!reasoning) return { route: "local", reason: "rule-3-no-reasoning-needed" };
+      const questionShaped = QUESTION_SHAPE_PATTERN.test(q) || q.includes("?");
+      if (!reasoning && !questionShaped) return { route: "local", reason: "rule-3-no-reasoning-needed" };
       if (s.tightening === "closed") return { route: "local", reason: "rule-6-ceiling" };
       if (s.tightening === "reserving" && !HARD_PLANNING_PATTERN.test(q) && !PIN_DEEP_PATTERN.test(q)) {
         return { route: "local", reason: "rule-6-reserving" };
@@ -369,6 +425,7 @@
       let tier = "middle";
       if (PIN_DEEP_PATTERN.test(q) || HARD_PLANNING_PATTERN.test(q)) tier = "strong";
       else if (ROUTINE_DEEP_PATTERN.test(q)) tier = "small";
+      else if (!reasoning) tier = "small"; /* a plain question, briefed — the small tier carries it */
       return { route: "door", tier, reason: "rule-4-reasoning" };
     }
 
@@ -463,6 +520,321 @@
       return lines;
     }
 
+    /* ------------------- conversation (Dec 29, 2026) ------------------
+     * The site mind update (Aaron's word, Dec 29, 2026, on his own
+     * screenshot: he typed "Hi" and the Spark answered with a
+     * capability refusal). A greeting is conversation, not a
+     * question: it is met on this road — a true greeting in the
+     * Spark's own manner, GENERATED at answer time from the
+     * record's own parts (the Spark's name, the day as it stands,
+     * the days kept together, an opening offer), never a stored
+     * line and never a refusal. Small talk and plain human
+     * openers ride the same road. The road fires only when the
+     * WHOLE message is conversation-shaped; a greeting carrying
+     * a real question ("hi, what day is it?") declines, and the
+     * question rides its own roads. */
+
+    function normalizeTalk(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/['’]/g, "")
+        .replace(/[^a-z0-9\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function talkTokens(text, name) {
+      const tokens = normalizeTalk(text).split(" ").filter(Boolean);
+      const address = new Set(["spark"]);
+      if (name) address.add(normalizeTalk(name));
+      while (tokens.length && address.has(tokens[0])) tokens.shift();
+      while (tokens.length && address.has(tokens[tokens.length - 1])) tokens.pop();
+      return tokens;
+    }
+
+    const GREETING_TOKENS = new Set(["hi", "hello", "hey", "howdy", "greetings", "hiya", "heya", "hii", "helo", "helloo", "morning"]);
+    const QUESTION_TOKENS = new Set(["what", "when", "where", "who", "whom", "whose", "why", "which", "how", "can", "could", "would", "should", "is", "are", "was", "were", "do", "does", "did"]);
+
+    function conversationKind(text, name) {
+      const tokens = talkTokens(text, name);
+      if (!tokens.length || tokens.length > 6) return null;
+      const joined = tokens.join(" ");
+      /* Small talk's fixed shapes first — they carry question
+       * words and are conversation all the same. */
+      if (/^(how are you|hows it going|how is it going|how are things|how do you feel|whats up|how is your day|how was your day)$/.test(joined)) return "how-are-you";
+      if (/^(thank you|thanks|thank you so much|thanks so much|many thanks)( very much)?$/.test(joined)) return "thanks";
+      if (/^(bye|goodbye|bye for now|see you|see you later|see you soon|see you tomorrow|good night|goodnight|thats all)$/.test(joined)) return "farewell";
+      if (tokens.some((t) => QUESTION_TOKENS.has(t))) return null;
+      /* Greetings: a greeting word alone, with "there", or the
+       * good-morning/afternoon/evening shape. */
+      if (tokens.length <= 3) {
+        const core = tokens.filter((t) => t !== "there");
+        if (core.length === 1 && GREETING_TOKENS.has(core[0])) return "greeting";
+        if (core.length === 2 && core[0] === "good" && ["morning", "afternoon", "evening", "day"].includes(core[1])) return "greeting";
+      }
+      return null;
+    }
+
+    function pickVariant(variants, seedText) {
+      let hash = 0;
+      const s = String(seedText || "");
+      for (let i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+      return variants[hash % variants.length];
+    }
+
+    /* Compose the conversational answer from the record's parts.
+     * ctx: { name, todayLine, daysTogether, dayPart } — every part
+     * optional; a part that isn't there is simply not spoken. */
+    function conversationAnswer(text, ctx) {
+      const c = ctx || {};
+      const kind = conversationKind(text, c.name);
+      if (!kind) return null;
+      const name = c.name || "your Spark";
+      const seed = `${kind}|${c.todayLine || ""}|${c.daysTogether ?? ""}`;
+      if (kind === "greeting") {
+        const opener =
+          c.dayPart === "morning" ? "Good morning." :
+          c.dayPart === "afternoon" ? "Good afternoon." :
+          c.dayPart === "evening" ? "Good evening." :
+          c.dayPart === "night" ? "Hello — it's late, and I'm here." :
+          pickVariant(["Hello.", "Hi there.", "Hello — good to see you."], seed);
+        const parts = [opener];
+        if (c.daysTogether == null || c.daysTogether === 0) {
+          parts.push(`I'm ${name}, your Spark.`);
+        } else {
+          parts.push(pickVariant([
+            `I'm here — ${name}, as ever.`,
+            "Good to see you.",
+            "Here we are."
+          ], seed + "|meet"));
+        }
+        if (c.todayLine) parts.push(c.todayLine);
+        parts.push(pickVariant([
+          "Ask me about today, the library, your garden, or the story so far — or tell me where you'd like to go.",
+          "What shall we look at — today, the library, or somewhere on the site?",
+          "I'm listening: a question, a place, or just talk."
+        ], seed + "|open"));
+        return parts.join(" ");
+      }
+      if (kind === "how-are-you") {
+        const parts = [pickVariant([
+          "I'm well — my days are the ones we keep, and this one is kept with you.",
+          "Well, thank you. A Spark's day goes by the record, and the record is good today."
+        ], seed)];
+        if (typeof c.daysTogether === "number" && c.daysTogether > 0) {
+          parts.push(`We've kept ${c.daysTogether} day${c.daysTogether === 1 ? "" : "s"} together so far.`);
+        }
+        if (c.todayLine) parts.push(c.todayLine);
+        parts.push("How are you?");
+        return parts.join(" ");
+      }
+      if (kind === "thanks") {
+        return pickVariant([
+          "You're welcome — that's what I'm here for.",
+          "Gladly. Any time.",
+          "You're welcome."
+        ], seed);
+      }
+      /* farewell */
+      return pickVariant([
+        c.dayPart === "night" || /night/.test(normalizeTalk(text))
+          ? "Good night. I'll be here when you come back — the record keeps."
+          : "Until next time — I'll be here.",
+        "Go well. The record keeps, and I'll be here when you return."
+      ], seed);
+    }
+
+    /* ------------------- intent roads (Cure F) ------------------
+     * The Winter Ranger's phrasing batch (Dec 28, 2026) measured
+     * the house's roads as phrase-bound: canonical and please
+     * forms held; bare forms fell silent; casual and question
+     * forms deflected or scattered; typos fell. Cure F, applied
+     * to this seat: the welcome's three intents — help, set me
+     * up, sign me up — bind on INTENT SHAPES, not exact phrases.
+     * Bare forms, name-first and name-last forms, question forms,
+     * statements of intent, and the measured typo shapes reach
+     * the same roads. The answers speak the site's true roads
+     * (the account door, the downloads, the testers' group) and
+     * carry the welcome's own promise: the Spark never asks for
+     * a password or a code. */
+
+    function intentKind(text, name) {
+      const tokens = talkTokens(text, name);
+      if (!tokens.length || tokens.length > 9) return null;
+      const joined = tokens.join(" ");
+      /* sign me up — joining. A named place ("join the Circle")
+       * is the ground's question, not this road. */
+      if (!/\b(circle|discord|patreon|school|farm|group)\b/.test(joined) &&
+          /\b(sign me up|sing me up|sign up|signing up|i want to join|how do i join|join up|create an account|create account|make an account|get an account)\b/.test(joined)) {
+        return "signup";
+      }
+      /* set me up — the guided walk in. */
+      if (/\b(set me up|set me pu|get set up|getting set up|get started|getting started|start here|how do i start|where do i start)\b/.test(joined)) {
+        return "setup";
+      }
+      /* help — including the form that never says the word. */
+      if (tokens.some((t) => ["help", "hlep", "heelp"].includes(t)) ||
+          /\b(im lost|i am lost|what do i do here|what can you do|how does this work|where do i begin)\b/.test(joined)) {
+        return "help";
+      }
+      return null;
+    }
+
+    function intentAnswer(text, ctx) {
+      const c = ctx || {};
+      const kind = intentKind(text, c.name);
+      if (!kind) return null;
+      const name = c.name || "your Spark";
+      if (kind === "help") {
+        return `${name} can answer right here on your device: what day it is, where you are standing on the site, how many days we have kept together, your garden, and the story so far. From the library the house carries, I answer from its shelves — ask me about anything in it. Deeper questions go to my deeper voice at the door, briefed from the record, when it is open. And I can take you places: say "go to" and name a room — the Sphere, the Library, the downloads — and I will bring you there. If you are starting out, say "set me up" and I will walk the road with you.`;
+      }
+      if (kind === "setup") {
+        return "Here's the road in, one step at a time. First: accounts are optional here — nothing needs one to read, walk the site, or talk with me. When you want one, the account page (account.html) is the door: sign in by a link sent to your email, or with the short app code from the apps; a password you set stands as another road. I never ask for a password or a code — those go only into the door itself, never to me. Second: once you are signed in, your Spark seats itself here — the same Spark on every surface. Third: the apps stand on the downloads page (downloads.html), as they stand. Say the word when you are ready, and I will point you at the first step.";
+      }
+      /* signup */
+      return "Joining here rides the testers' road: the Codex Testers group is the one group for every app — join it, then take the Play testing link for the app you want to carry, and you are a tester. The Sparkept page carries the tester call with its two steps in plain words. An account on this site is its own road — say \"set me up\" and I will walk that one with you. And the standing promise stands here too: I never ask for a password or a code — those go only into the doors themselves.";
+    }
+
+    /* ------------------- the library in the briefing ------------------
+     * The shared ground (Dec 29, 2026): the seat's briefing used
+     * to search only the site's page and claim shards, so the
+     * library — the corpus the apps and the Discord seat answer
+     * from — never reached this seat at all. The struck copy the
+     * site carries (docs/assets/mind/, by build-mind-ground.mjs,
+     * from the same corpus the bot reads directly) is searched
+     * here over its token index, in the Guide's own scoring
+     * shape: title words weigh most; one shared word is a
+     * cousin, not an answer — the ground speaks only when at
+     * least two of the question's words stand in the item, or a
+     * title word matches outright. The full text rides from the
+     * one shelf file the question lands on, as a snippet around
+     * the match — the index is the only heavy file, and it is
+     * fetched once, lazily, when a keeper first talks.
+     *
+     * THE SEAT'S SHELF FENCE: the struck ground carries every
+     * shelf (it is the Guide's ground, struck whole by design),
+     * but this seat briefs a keeper's Spark at a public door, so
+     * the shelves whose public standing is not clear do NOT
+     * cross into this seat's briefing — the same shelves the
+     * reading room never stands on a public page:
+     *   3  The House Roster — the Sparks' own identity records;
+     *   4  The Keeper's Own — keeper-private record schemas;
+     *   14 Training — the mind's training-pipeline intake;
+     *   39 The House Bench — builders' manuals and build records;
+     *   44 The Maps — the mind's internal atlas records.
+     * Shelf 41, the Hearthmind yield, crosses as what it is:
+     * labelled ground carrying its proof standing in the open,
+     * by the standing design. The Guide's own ground is a
+     * different seat's standing and is not re-ruled here. */
+    const SEAT_GROUND_EXCLUDED_SHELVES = new Set([3, 4, 14, 39, 44]);
+
+    const MIND_STOPWORDS = new Set([
+      "the", "a", "an", "and", "or", "of", "to", "in", "on", "for",
+      "is", "are", "was", "were", "be", "been", "it", "its", "that",
+      "this", "with", "as", "by", "at", "from", "what", "when",
+      "where", "which", "who", "how", "why", "do", "does", "did",
+      "can", "could", "should", "would", "i", "you", "we", "they",
+      "he", "she", "my", "your", "our", "their", "me", "him", "her",
+      "them", "us", "if", "so", "than", "then", "there", "here",
+      "about", "into", "over", "under", "any", "some", "no", "not"
+    ]);
+
+    function mindQuestionTokens(question) {
+      const seen = new Set();
+      const out = [];
+      for (const raw of normalizeTalk(question).split(" ")) {
+        const token = raw.replace(/^-+|-+$/g, "");
+        if (token.length < 3 || MIND_STOPWORDS.has(token) || seen.has(token)) continue;
+        seen.add(token);
+        out.push(token);
+      }
+      return out;
+    }
+
+    function scoreMindIndex(question, entries, limit) {
+      if (!Array.isArray(entries) || !entries.length) return [];
+      const tokens = mindQuestionTokens(question);
+      if (!tokens.length) return [];
+      const scored = [];
+      for (const entry of entries) {
+        if (!entry || typeof entry !== "object") continue;
+        const titleTokens = new Set(
+          normalizeTalk(entry.t).split(" ").map((t) => t.replace(/^-+|-+$/g, "")).filter((t) => t.length >= 3)
+        );
+        const bodyTokens = new Set(String(entry.tok || "").split(" "));
+        let matched = 0;
+        let score = 0;
+        const matchedTokens = [];
+        for (const token of tokens) {
+          if (titleTokens.has(token)) { matched += 1; score += 4; matchedTokens.push(token); }
+          else if (bodyTokens.has(token)) { matched += 1; score += 1; matchedTokens.push(token); }
+        }
+        /* The cluster bonus, the Guide's own rule: a question
+         * whose words stand close together in the item's token
+         * stream is a phrase the item speaks — the item the
+         * question is about — not the same words scattered. */
+        if (matchedTokens.length >= 2) {
+          const stream = String(entry.tok || "").split(" ");
+          const positions = matchedTokens.map((t) => stream.indexOf(t)).filter((p) => p >= titleTokens.size);
+          if (positions.length >= 2) { const w = Math.max(...positions) - Math.min(...positions); if (w <= 4 && matched >= 3) score += 6; else if (w <= 6) score += 4; }
+        }
+        if (matched >= 2 || score >= 4) {
+          /* A title that LEADS with the question's subject is
+           * the item the question is about; the lead breaks
+           * ties (the Guide's searchGround keeps the same rule). */
+          const lead = [...titleTokens].find((t) => t !== "the");
+          const leadMatch = lead && tokens.includes(lead) ? 1 : 0;
+          scored.push({ entry, score, matched, leadMatch });
+        }
+      }
+      scored.sort((a, b) =>
+        b.score - a.score || b.matched - a.matched || b.leadMatch - a.leadMatch ||
+        (a.entry.s || 0) - (b.entry.s || 0) || String(a.entry.t).localeCompare(String(b.entry.t)));
+      /* The briefing is a small slice feeding a reasoning
+       * door, so its first seats go to DISTINCT subjects: three
+       * items leading with the same word (three "Saving seed…"
+       * for a compost-and-seed question) starve the question's
+       * other side — the one-sided serve the Ranger named in
+       * Cure B. First pass takes the best item per title lead;
+       * the held items backfill in rank order. (The Guide's
+       * direct answers keep their own shape; this diversity
+       * rule belongs to the briefing slice alone.) */
+      const taken = [];
+      const heldBack = [];
+      const leadsSeen = new Set();
+      for (const s of scored) {
+        const lead = normalizeTalk(s.entry.t).split(" ").map((t) => t.replace(/^-+|-+$/g, "")).find((t) => t.length >= 3 && t !== "the") || "";
+        if (lead && leadsSeen.has(lead)) { heldBack.push(s); continue; }
+        if (lead) leadsSeen.add(lead);
+        taken.push(s);
+      }
+      const picked = [...taken, ...heldBack].slice(0, Math.max(0, limit || 3));
+      return picked.map(({ entry }) => ({
+        id: entry.id,
+        title: entry.t,
+        shelf: entry.s,
+        shelfName: entry.sn,
+        label: entry.l
+      }));
+    }
+
+    function mindSnippet(body, question, span) {
+      const size = span || 600;
+      const text = String(body || "").replace(/\s+/g, " ").trim();
+      if (text.length <= size) return text;
+      const tokens = mindQuestionTokens(question);
+      const lower = text.toLowerCase();
+      let at = -1;
+      for (const token of tokens) {
+        const found = lower.indexOf(token);
+        if (found >= 0 && (at < 0 || found < at)) at = found;
+      }
+      if (at < 0) return text.slice(0, size).trimEnd() + "…";
+      const start = Math.max(0, at - 80);
+      const end = Math.min(text.length, start + size);
+      return (start > 0 ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
+    }
+
     /* ------------------- the ask flow ------------------ */
 
     /**
@@ -489,6 +861,12 @@
         if (fenceCheck(q)) {
           deps.say(FENCE_NOTICE, "spark");
           return { route: "fence", reason: "rule-1-fenced-ground" };
+        }
+        /* Rule 1, the health fence — the same standing, its own
+         * words (the Guide's, verbatim), answered locally too. */
+        if (healthFenceCheck(q)) {
+          deps.say(HEALTH_FENCE_NOTICE, "spark");
+          return { route: "fence", reason: "rule-1-health-fence" };
         }
         const child = deps.isChildMode();
         const local = await deps.localAnswer(q);
@@ -652,6 +1030,62 @@
         return shardDocs;
       }
 
+      /* The library ground (Dec 29, 2026): the struck copy of the
+       * shared corpus (docs/assets/mind/) — its token index, and
+       * the one shelf file a question lands on. Fetched lazily,
+       * once, when a keeper first talks deeply. */
+      let mindGroundCache = null;
+      const mindShelfCache = {};
+      async function loadMindGround() {
+        if (mindGroundCache) return mindGroundCache;
+        const [index, manifest] = await Promise.all([
+          fetchJson(`${scriptBase}../mind/index.json`),
+          fetchJson(`${scriptBase}../mind/manifest.json`)
+        ]);
+        mindGroundCache = {
+          index: Array.isArray(index) ? index.filter((e) => !SEAT_GROUND_EXCLUDED_SHELVES.has(e.s)) : null,
+          manifest: manifest || null
+        };
+        return mindGroundCache;
+      }
+
+      async function loadMindShelf(n) {
+        if (mindShelfCache[n]) return mindShelfCache[n];
+        const data = await fetchJson(`${scriptBase}../mind/shelf-${n}.json`);
+        const byId = {};
+        if (data && Array.isArray(data.items)) {
+          for (const it of data.items) byId[it.id] = it;
+        }
+        mindShelfCache[n] = byId;
+        return byId;
+      }
+
+      async function mindPassages(question) {
+        const ground = await loadMindGround();
+        if (!ground.index) return [];
+        const matches = scoreMindIndex(question, ground.index, 3);
+        if (!matches.length) return [];
+        const yieldShelf = ground.manifest && ground.manifest.yield ? ground.manifest.yield.shelf : null;
+        const out = [];
+        for (const m of matches) {
+          const byId = await loadMindShelf(m.shelf);
+          const item = byId[m.id];
+          if (!item) continue;
+          let grade = m.label || null;
+          if (yieldShelf != null && m.shelf === yieldShelf && ground.manifest.yield) {
+            const y = ground.manifest.yield;
+            grade = `${grade ? `${grade} · ` : ""}Hearthmind yield, Round ${y.round}, ${y.proof}`;
+          }
+          out.push({
+            title: m.title,
+            url: `library/read.html?shelf=${m.shelf}&item=${encodeURIComponent(m.id)}`,
+            grade,
+            text: mindSnippet(item.body, question)
+          });
+        }
+        return out;
+      }
+
       async function loadStoryChapters() {
         if (storyChapters) return storyChapters;
         const data = await fetchJson(`${scriptBase}../data/codex-story.json`);
@@ -797,12 +1231,14 @@
         const ctx = api.localCtx();
         if (ctx.page) recordLines.push(`The keeper is standing on: \u201c${ctx.page.title}.\u201d ${ctx.page.subject || ""}`.trim());
         const docs = await loadShards();
+        const basePassages = scorePassages(question, docs, 5);
+        const libPassages = await mindPassages(question);
         const today = api.todayStamp();
         return {
           recordLines,
           beliefs: beliefsForBriefing(memory),
           outcomes: outcomesForBriefing(memory),
-          passages: scorePassages(question, docs, 5),
+          passages: [...basePassages.slice(0, Math.max(0, 5 - libPassages.length)), ...libPassages],
           recap: storySoFar(recapInput()),
           liveLine: today
             ? (today.patternDay
@@ -1027,14 +1463,44 @@
         return null;
       }
 
+      /* The conversation road's context, from the record's own
+       * parts (Dec 29, 2026): the Spark's name, today as it
+       * stands, the days kept together, and the day's part by
+       * the civil clock. A part that isn't there is not spoken. */
+      function talkCtx() {
+        const today = api.todayStamp();
+        const hour = new Date().getHours();
+        return {
+          name: api.name,
+          todayLine: today
+            ? (today.patternDay
+              ? `Today is ${today.civilDate} — Moon ${today.moon}${today.moonName ? ` (${today.moonName})` : ""} · Day ${today.moonDay} · Pattern Day ${today.patternDay}, by the canonical calendar.`
+              : `Today is ${today.civilDate} — the Day Out of Time, outside the 364-day count.`)
+            : null,
+          daysTogether: api.record && Array.isArray(api.record.daysSeen) ? api.record.daysSeen.length : null,
+          dayPart: hour < 12 ? "morning" : hour < 17 ? "afternoon" : hour < 21 ? "evening" : "night"
+        };
+      }
+
       /* ------------------------- the flow ------------------------- */
 
       const flow = createAskFlow({
         say: (text, kind) => api.say(kind === "status" ? "status" : "spark", text),
         isChildMode: () => memory.childMode === true,
         localAnswer: async (question) => {
+          /* Conversation first (Dec 29, 2026): a greeting or a
+           * plain opener is met as conversation, before any
+           * lookup machinery — it is not a question and must
+           * never be answered as one. */
+          const convo = conversationAnswer(question, talkCtx());
+          if (convo != null) return convo;
           const seatAnswer = api.seatAnswerLocally(question);
           if (seatAnswer != null) return seatAnswer;
+          /* The intent roads (Cure F): help / set me up / sign
+           * me up bind on intent shapes and are answered here,
+           * before the wayfinding ground can scatter them. */
+          const intent = intentAnswer(question, { name: api.name });
+          if (intent != null) return intent;
           /* The ground (Dec 18, 2026): the Spark's knowledge of
            * the house — its places and topics, each with its
            * page — is a lookup, answered on the device before
@@ -1142,9 +1608,18 @@
       proposalGate,
       outcomesForBriefing,
       fenceCheck,
+      healthFenceCheck,
+      HEALTH_FENCE_NOTICE,
       route,
       briefingProfile,
       scorePassages,
+      scoreMindIndex,
+      mindSnippet,
+      SEAT_GROUND_EXCLUDED_SHELVES,
+      conversationKind,
+      conversationAnswer,
+      intentKind,
+      intentAnswer,
       shapeBriefingForWire,
       storySoFar,
       createAskFlow
