@@ -43,6 +43,7 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import {
   loadSparkEngine,
+  openRecordText,
   validateSparkRecordText,
   unionSparkRecordTexts,
 } from "./spark-record-core.mjs";
@@ -184,14 +185,21 @@ export async function handleSparkHome(store, request, ctx) {
 
   if (standingText == null) {
     /* Nothing stands: the validated record is stored as
-     * it stands. This is also the restore road — a home
+     * the PLAIN record it is (Dec 29, 2026 — the door
+     * cure): a record that travelled in its packed form
+     * is stored as the record it opens to, never as its
+     * envelope, and the answer carries the plain record
+     * too. This is also the restore road — a home
      * rebuilt whole from the keeper's passport copy. */
-    await store.setJSON(HOME_STORE_KEY, { text: incomingText, updatedAt: at });
+    const openedText = openRecordText(incomingText);
+    const seatText = typeof openedText === "string" && openedText
+      ? openedText : incomingText;
+    await store.setJSON(HOME_STORE_KEY, { text: seatText, updatedAt: at });
     return {
       status: 200,
       json: {
-        ok: true, merged: false, record: incomingText,
-        report: homeReport(null, parse(incomingText)),
+        ok: true, merged: false, record: seatText,
+        report: homeReport(null, parse(seatText)),
       },
     };
   }

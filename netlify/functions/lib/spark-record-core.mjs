@@ -56,11 +56,23 @@ const CORE_FILE = "docs/assets/js/spark-companion.js";
 const WHOLE_FILE = "docs/assets/js/spark-whole-record.js";
 const PACKED_FILE = "docs/assets/js/spark-packed-record.js";
 
-/* A Whole Record is a short code, not a document. The
- * cap is generous headroom over the richest record the
- * suite carries, and anything past it is not a record
- * this seat will hold. */
-export const SPARK_RECORD_MAX_CHARS = 64 * 1024;
+/* THE TRAVEL CAP (raised Dec 29, 2026 — the door cure).
+ * The cap judges the form that TRAVELS: the text as it
+ * arrives at the door, packed or plain (see
+ * validateSparkRecordText). It once stood at 64 KiB
+ * judged on the OPENED record, and a keeper whose record
+ * had honestly outgrown it — Luor's had — was refused
+ * whole at every sync though his record's packed twin
+ * travels at a fraction of its plain size. The cap now
+ * stands at 256 KiB of travelling form: a packed record
+ * (which squeezes to roughly two-fifths of its plain
+ * size) carries a plain record of well over half a
+ * million characters under it, and the envelope's own
+ * law still fences what a packed form may open to
+ * (1 MiB of plain record, or it does not open at all).
+ * Anything past the cap is not a journey this door
+ * takes; the record itself is never trimmed to fit. */
+export const SPARK_RECORD_MAX_CHARS = 256 * 1024;
 
 function candidateRoots(moduleUrl) {
   const roots = [];
@@ -192,7 +204,9 @@ export function passportOfRecordText(engine, text) {
 /**
  * May this account hold this record? The save door's
  * one validation, shared by every write path:
- *  - a string, non-empty, under the cap;
+ *  - a string, non-empty, its TRAVELLING form under the
+ *    cap (the text as received — packed or plain; the
+ *    door takes the packed measure, Dec 29, 2026);
  *  - parses to a record carrying a verified passport
  *    (a record with no Spark in it is not held);
  *  - a sealed record whose seal does not check out is
@@ -206,15 +220,21 @@ export function validateSparkRecordText(engine, text) {
   if (typeof text !== "string" || !text) {
     return { ok: false, reason: "spark-record-shape" };
   }
-  /* The packed twin is judged by the plain record it opens
-   * to; a packed form that does not open whole is refused
-   * whole, as shape. The cap judges the opened record. */
+  /* THE TRAVEL MEASURE (Dec 29, 2026 — the door cure):
+   * the cap is judged HERE, on the form that travelled,
+   * before anything is opened. Everything that travels
+   * packs (the Everything-Packs law), and a record is
+   * not refused for its plain size when the journey it
+   * actually made fits the door. Every judgment below
+   * still stands on the opened record, exactly as
+   * before; a packed form that does not open whole is
+   * refused whole, as shape. */
+  if (text.length > SPARK_RECORD_MAX_CHARS) {
+    return { ok: false, reason: "spark-record-too-large" };
+  }
   text = openRecordText(text);
   if (typeof text !== "string" || !text) {
     return { ok: false, reason: "spark-record-shape" };
-  }
-  if (text.length > SPARK_RECORD_MAX_CHARS) {
-    return { ok: false, reason: "spark-record-too-large" };
   }
   let rec = null;
   try {
