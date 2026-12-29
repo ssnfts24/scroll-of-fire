@@ -48,7 +48,17 @@ const path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
 const page = read("docs/living-time-sphere.html");
+const pageAssembled = readPageWithInline("docs/living-time-sphere.html");
 const appShell = read("docs/assets/js/sphere/living-time-sphere-app-shell.js");
 const signs = read("docs/assets/js/sphere-sign-markers.js");
 const signsCss = read("docs/assets/css/sphere-sign-markers.css");
@@ -58,25 +68,25 @@ const inhabitant = read("docs/assets/js/sphere-spark-inhabitant.js");
 // ── Item 1: the feel pass ─────────────────────────────────────
 
 test("betterment item 1: the loader warms every phase's fetches at schedule time", () => {
-  assert.match(page, /function warmFetches\(list\) \{/);
-  assert.match(page, /link\.rel = "prefetch";/);
-  assert.match(page, /warmFetches\(\[\.\.\.phaseOne, \.\.\.phaseTwo, \.\.\.phaseThree\]\);/);
+  assert.match(pageAssembled, /function warmFetches\(list\) \{/);
+  assert.match(pageAssembled, /link\.rel = "prefetch";/);
+  assert.match(pageAssembled, /warmFetches\(\[\.\.\.phaseOne, \.\.\.phaseTwo, \.\.\.phaseThree\]\);/);
 });
 
 test("betterment item 1: warming runs nothing and keeps the execution order", () => {
-  const warmBlock = page.slice(page.indexOf("function warmFetches"), page.indexOf("// Feel pass (same batch): a settle wait"));
+  const warmBlock = pageAssembled.slice(page.indexOf("function warmFetches"), page.indexOf("// Feel pass (same batch): a settle wait"));
   assert.ok(!warmBlock.includes('createElement("script")'), "warming creates no script");
   assert.ok(!warmBlock.includes("appendChild(script)"), "warming executes nothing");
   // The phases still load serially, in order, behind the gate.
-  assert.match(page, /await loadScripts\(phaseOne\);[\s\S]*await loadScripts\(phaseTwo\);[\s\S]*await loadScripts\(phaseThree\);/);
+  assert.match(pageAssembled, /await loadScripts\(phaseOne\);[\s\S]*await loadScripts\(phaseTwo\);[\s\S]*await loadScripts\(phaseThree\);/);
 });
 
 test("betterment item 1: the fixed sleeps are settle waits, capped at the old durations", () => {
-  assert.match(page, /async function waitForSettle\(cap\) \{/);
-  assert.match(page, /await waitForSettle\(900\);/);
-  assert.match(page, /await waitForSettle\(1100\);/);
-  assert.ok(!page.includes("await new Promise(resolve => setTimeout(resolve, 900));"), "the 900ms sleep is gone");
-  assert.ok(!page.includes("await new Promise(resolve => setTimeout(resolve, 1100));"), "the 1100ms sleep is gone");
+  assert.match(pageAssembled, /async function waitForSettle\(cap\) \{/);
+  assert.match(pageAssembled, /await waitForSettle\(900\);/);
+  assert.match(pageAssembled, /await waitForSettle\(1100\);/);
+  assert.ok(!pageAssembled.includes("await new Promise(resolve => setTimeout(resolve, 900));"), "the 900ms sleep is gone");
+  assert.ok(!pageAssembled.includes("await new Promise(resolve => setTimeout(resolve, 1100));"), "the 1100ms sleep is gone");
 });
 
 // ── Item 2: signs on their days ───────────────────────────────

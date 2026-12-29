@@ -110,6 +110,7 @@ const AREAS = [
   { id: "moons", label: "13 Moons", target: "moons.html" },
   { id: "library", label: "Library", target: "downloads.html" },
   { id: "shop", label: "Shop", target: "shop.html" },
+  { id: "tour", label: "Tour", target: "tour.html" },
   { id: "witness", label: "Witness", target: "witness.html" }
 ];
 
@@ -191,6 +192,7 @@ function areaOf(rel) {
   if (rel === "moons.html") return "moons";
   if (rel === "downloads.html") return "library";
   if (rel === "shop.html") return "shop";
+  if (rel === "tour.html") return "tour";
   if (rel === "witness.html") return "witness";
   return null;
 }

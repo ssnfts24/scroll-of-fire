@@ -66,6 +66,30 @@
   <link rel="stylesheet" href="assets/css/dino-seats.css?v=20261223-1">
   <script defer src="assets/js/dino-companion.js?v=20261223-1"></script>
   <script defer src="assets/js/dino-seats.js?v=20261223-1"></script>
+  <style>
+    /* D-06 cure (Dec 28, 2026 visual sweep): the Scout's peek seat
+       (dino-seats.js) stands 30% of the peek window's width past the
+       panel's right edge by design; on this page the panel reaches
+       the screen's edge, so a right-edge seat pushed the page 10px
+       (360px screen) / 12px (1440px screen) sideways into a real
+       horizontal scroll. Pull a right-edge seat back by exactly that
+       30% share — 0.3 × the window's 2.5rem width (2rem under 640px,
+       per dino-seats.css) — so the window's right edge stands at the
+       panel's edge and the page cannot scroll sideways. Page-scoped:
+       the shared dino-seats.css and dino-seats.js are untouched.
+       The margin rides the seat's own 1.4s transition: when the
+       Scout flips from a right-edge seat to a left-edge one, the
+       pull-back releases over the same travel as the left/top
+       move, so the window's right edge never passes the panel's
+       edge mid-journey either. */
+    .dino-ambient.dino-peek-from-right { margin-left: -0.75rem; }
+    .dino-ambient.dino-behaviour-peek {
+      transition: left 1.4s ease-in-out, top 1.4s ease-in-out, margin-left 1.4s ease-in-out;
+    }
+    @media (max-width: 640px) {
+      .dino-ambient.dino-peek-from-right { margin-left: -0.6rem; }
+    }
+  </style>
 </head>
 
 <body class="living-ui">
@@ -83,6 +107,7 @@
         <li><a href="moons.html">13 Moons</a></li>
         <li><a href="downloads.html">Library</a></li>
         <li><a href="shop.html">Shop</a></li>
+        <li><a href="tour.html">Tour</a></li>
         <li><a href="witness.html">Witness</a></li>
         <li><a class="living-nav-support" href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Support the Codex</a></li>
       </ul>
@@ -232,6 +257,7 @@
         <strong>About</strong>
         <a href="./start.html#first-visit">Start Here</a>
         <a href="./codex-guide.html">The Guide</a>
+        <a href="./tour.html">Tour</a>
         <a href="./covenant-caravan.html">Covenant Caravan</a>
         <a href="./teach.html">Manifest</a>
         <a href="./ethics.html">Ethics</a>

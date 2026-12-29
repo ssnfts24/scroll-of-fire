@@ -8,6 +8,15 @@ const vm = require("node:vm");
 
 const root = path.resolve(__dirname, "..");
 const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
 
 function loadWorkbench() {
   const context = {
@@ -133,7 +142,7 @@ test("private notes validate locally and round-trip through iCalendar", () => {
 });
 
 test("standalone Sphere ships the interactive Atlas as an offline app-shell feature", () => {
-  const html = read("docs/living-time-sphere.html");
+  const html = readPageWithInline("docs/living-time-sphere.html");
   const sw = read("docs/service-worker.js");
   assert.ok(html.includes('id="calendar-workbench"'));
   assert.ok(html.includes('id="calendar-civil-date"'));
@@ -277,5 +286,16 @@ test("still animation renders on demand, quiesces when clean, and stops on error
   animation.markDirty();
   queue.shift()(160);
   assert.match(String(reportedError), /frame-boom/);
-  assert.equal(animation.isRunning(), false);
+  // Loop cure (Dec 28, 2026 — Aaron's released word; the Living Day
+  // v63.45 discipline struck into the web copy): one frame error is
+  // reported and the loop reschedules — it no longer dies on the
+  // first bad frame. Only 30 consecutive failures stop it.
+  assert.equal(animation.isRunning(), true);
+  assert.equal(queue.length, 1, "the loop rescheduled after the frame error");
+  for (let i = 0; i < 29; i += 1) {
+    animation.markDirty();
+    assert.equal(queue.length, 1, "the loop stays scheduled while failures are consecutive but under the stop count");
+    queue.shift()(260 + i * 100);
+  }
+  assert.equal(animation.isRunning(), false, "30 consecutive frame errors stop the loop");
 });

@@ -50,7 +50,17 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
 const page = read("docs/living-time-sphere.html");
+const pageAssembled = readPageWithInline("docs/living-time-sphere.html");
 const materials = read("docs/assets/js/sphere/living-time-sphere-materials.js");
 const hearth = read("docs/assets/js/sphere-hearth-centre.js");
 const renderer = read("docs/assets/js/sphere/living-time-sphere-renderer-3d.js");
@@ -106,6 +116,6 @@ test("bigger step: the Equation view stays at boot — the centre's standing dre
 });
 
 test("bigger step: the late loader still stands at the end of the body", () => {
-  assert.ok(page.includes('script[data-sphere-late][data-src]'));
-  assert.ok(page.includes("__sphereLateLoaded"));
+  assert.ok(pageAssembled.includes('script[data-sphere-late][data-src]'));
+  assert.ok(pageAssembled.includes("__sphereLateLoaded"));
 });

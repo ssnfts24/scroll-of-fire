@@ -8,6 +8,15 @@ const Ingestion = require('../docs/assets/js/life-atlas/life-atlas-ingestion.js'
 const Repository = require('../docs/assets/js/life-atlas/life-atlas-repository.js');
 
 const root = path.resolve(__dirname, '..');
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = fs.readFileSync(path.join(root, relative), 'utf8');
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${fs.readFileSync(path.join(root, 'docs', src), 'utf8')}\n</script>`);
+};
 
 test('ICS import produces dated private-ready event candidates', () => {
   const ics = `BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:abc-1\nDTSTART:20260817T150000Z\nDTEND:20260817T160000Z\nSUMMARY:Visit the coast\nLOCATION:La Push, WA\nEND:VEVENT\nEND:VCALENDAR`;
@@ -50,7 +59,7 @@ test('ingestion is deterministic, private, and duplicate-safe', async () => {
 });
 
 test('Living Sphere loads import center and record projection modules', () => {
-  const html = fs.readFileSync(path.join(root, 'docs/living-time-sphere.html'), 'utf8');
+  const html = readPageWithInline('docs/living-time-sphere.html');
   assert.match(html, /Build My Life Atlas/);
   assert.match(html, /life-atlas-importers\.js/);
   assert.match(html, /life-atlas-ingestion\.js/);

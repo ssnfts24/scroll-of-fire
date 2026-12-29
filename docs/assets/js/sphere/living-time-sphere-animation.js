@@ -63,6 +63,14 @@
   // ── Frame loop ────────────────────────────────────────────────────
 
   let _lastFrameMs = 0;
+  // Sphere loop cure (Dec 28, 2026 — the web copy of the Living
+  // Day v63.45 cure, struck under Aaron's release of that cure for
+  // the site tree): consecutive frame errors are counted beside
+  // the frame timestamp; a lone frame error no longer stops the
+  // loop forever. Only 30 consecutive failures stop it, exactly
+  // as the old law stopped it on the first. Control handling
+  // only — no geometry, camera, motion, or label line moves.
+  let _consecutiveFrameErrors = 0;
 
   function _needsContinuousFrames() {
     if (_breathing && !_reducedMotion && !_lowPower) return true;
@@ -150,11 +158,18 @@
         _dirty = false;
         if (_onRender) _onRender(nowMs);
       }
+      _consecutiveFrameErrors = 0;
     } catch (error) {
-      _running = false;
-      _dirty = false;
-      console.error("[LivingTimeSphere] Animation loop stopped after a frame error.", error);
+      _consecutiveFrameErrors++;
+      console.error("[LivingTimeSphere] Animation frame failed.", error);
       try { _onError?.(error); } catch { /* fallback notification is best-effort */ }
+      if (_consecutiveFrameErrors >= 30) {
+        _running = false;
+        _dirty = false;
+        console.error("[LivingTimeSphere] Animation loop stopped after 30 consecutive frame errors.", error);
+        return;
+      }
+      _scheduleFrame();
       return;
     }
 

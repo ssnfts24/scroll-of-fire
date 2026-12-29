@@ -3408,14 +3408,16 @@
     const card = host.querySelector(".spark-encounter");
     const artBtn = host.querySelector(".spark-encounter-artbtn");
     const art = host.querySelector(".spark-encounter-art");
-    /* The meeting, in 3D where this device can grow it: the same
-     * seed standing in three dimensions. Where it cannot, the
-     * flat drawing stands, as it always did. */
+    /* The meeting stands in the canonical faceted figure —
+     * SparkCompanion.renderSVG's drawing, the One Spark Look
+     * road every other surface uses (the D-01 cure, Dec 28,
+     * 2026). The 3D mount used to take this seat and hide the
+     * drawing, and what it grew read in the sweep's frames as
+     * a tiny gold ball/diamond at the panel's edge — a token,
+     * not the being. The drawing stands; no 3D controller is
+     * mounted here, and the tap/celebration answers below
+     * already guard on its absence. */
     let encounterCtrl = null;
-    if (window.Spark3D && art) {
-      encounterCtrl = window.Spark3D.mount(art, companion, { stage: 0, px: 84 });
-      if (encounterCtrl) art.classList.add("has-3d");
-    }
     /* Before adoption, a tap on the Spark itself is answered:
      * its greeting chirp, and a wiggle of delight. */
     artBtn.addEventListener("click", () => {
@@ -3486,7 +3488,14 @@
       "aria-label",
       `A Spark is waiting to meet you — ${companion.name}. Tap to say hello.`
     );
-    button.innerHTML = `<span class="spark-ember-art">${Core.renderSVG(companion, { stage: 0, flameTier: "glyph", birth: birthFor(companion) })}</span>`;
+    /* The full figure, by the same renderSVG road as the
+     * meeting and the roam (the D-11 cure, Dec 28, 2026):
+     * the glyph flame tier used to strip this drawing to a
+     * small diamond — the Spark's whole presence on the
+     * description pages read as a clipped bubble corner.
+     * The waiting Spark now stands whole, at the standing
+     * presence measure the stylesheet gives it. */
+    button.innerHTML = `<span class="spark-ember-art">${Core.renderSVG(companion, { stage: 0, birth: birthFor(companion) })}</span>`;
     button.addEventListener("click", () => {
       host.remove();
       renderEncounter(companion, seed, today);

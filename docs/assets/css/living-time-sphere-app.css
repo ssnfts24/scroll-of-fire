@@ -161,6 +161,15 @@ body.sphere-app .sphere-app-topbar {
   padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.8rem 0.45rem;
   border-bottom: 1px solid var(--sphere-app-line);
   background: var(--sphere-app-panel);
+  /* D-03 fit cure (Dec 28, 2026): the Winter Ranger perches on the
+   * canvas rim (dino-seats deals his spots a figure-height above
+   * the wrap's top edge), and at the rim's right end he stood over
+   * this bar, clipping the "Full page" button. The bar is 0.97
+   * opaque; giving it its own stacking place above the ambient
+   * seats (z-index 6) lets him pass behind the chrome instead of
+   * over it. He is not moved; the bar simply paints first. */
+  position: relative;
+  z-index: 8;
 }
 
 .sphere-app-identity {
@@ -232,6 +241,21 @@ body.sphere-app .sphere-app-topbar {
 
   body.sphere-app .sphere-app-coordinate {
     font-size: 0.78rem;
+  }
+
+  /* D-03 fit cure (Dec 28, 2026): at phone width the single row
+   * starved the coordinate to an ellipsis ("13×28 Ali…" on the
+   * A16) — the way back, the sigil, and both actions together
+   * leave it almost no room. The bar wraps instead: the first
+   * row keeps home, sigil, and actions, and the coordinate takes
+   * a full-width second line where its whole text fits. */
+  body.sphere-app .sphere-app-topbar {
+    flex-wrap: wrap;
+  }
+
+  body.sphere-app .sphere-app-coordinate {
+    order: 5;
+    flex: 1 1 100%;
   }
 }
 

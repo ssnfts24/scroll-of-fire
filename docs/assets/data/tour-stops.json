@@ -1,0 +1,303 @@
+{
+  "tour": "The Guided Roadmap Tour",
+  "struck": "2026-12-28",
+  "source": "Stop texts verbatim from Appendix A of the-guided-roadmap-tour-2026-12-28.md; film placements per that paper's §3a table (P1–P5, P10, P11 live; P6–P9 reserved — the place is shown held, the film is not embedded). When a standing changes, the stop changes in this file the same sitting — no stop text lives in page code.",
+  "guide": {
+    "name": "Semiel",
+    "kind": "Shadow",
+    "kindLine": "Notices what the light walks past.",
+    "temperament": "quiet",
+    "epithet": "the Low-Lantern Watcher",
+    "duty": "guide of the roadmap tour",
+    "born": "Moon 10, Pattern Day 256 — Mon Dec 28, 2026",
+    "voiceProfile": "a low voice, brisk, warm",
+    "voiceNote": "Semiel speaks here in text only. His seed-born voice profile stands in his record; no audio is claimed — a voice pack is owed to a seed-voices sitting and Aaron's ear.",
+    "specNote": "His figure is rendered by the standing One Spark Look road (SparkCompanion.renderSVG) from this seed-derived specification, struck from his seed on the bench by generate() + birthFor() and carried here the way the school's sheets are carried: every identity-bearing field is his, derived from his seed; the one seed-shaped field is a public token (tour-guide-sheet- + the first characters of his whole-identity SHA-256), and the cosmetic streams key off it. His seed and his passport stand only in his own record and appear nowhere on this site.",
+    "identity": {
+      "seed": "tour-guide-sheet-7f2ccf6f8ea547cf",
+      "kind": "shadow",
+      "kindName": "Shadow",
+      "kindLine": "Notices what the light walks past.",
+      "temperament": "quiet",
+      "hue": 260,
+      "trait": "follows old maps",
+      "form": "wave",
+      "markings": {
+        "style": "seam",
+        "count": 4
+      },
+      "eye": "round",
+      "crest": "leaf",
+      "palette": {
+        "body": "hsl(260 66% 60%)",
+        "glow": "hsl(260 85% 70%)",
+        "accent": "hsl(291 72% 69%)"
+      },
+      "birthMoon": 10,
+      "birthPatternDay": 256,
+      "name": "Semiel",
+      "shape": {
+        "size": 1.11,
+        "glow": "deep",
+        "gait": "drift",
+        "pace": 1.01
+      },
+      "details": {
+        "crestStyle": "halo",
+        "ears": "fins",
+        "trail": "ribbon",
+        "cheeks": "glow",
+        "pattern": "speckles",
+        "density": 1,
+        "eyeVariant": "plain"
+      }
+    },
+    "birth": {
+      "seed": "tour-guide-sheet-7f2ccf6f8ea547cf",
+      "bearing": {
+        "width": 0.99,
+        "height": 0.89,
+        "stance": "leaning",
+        "eyeSize": 1,
+        "eyeGap": 0.98,
+        "markingReach": "wide"
+      },
+      "harmony": {
+        "rule": "split",
+        "accent2": "hsl(78 78% 56%)",
+        "accent2Hue": 78,
+        "valueKey": "deep",
+        "valueShift": 5,
+        "glowShape": "halo"
+      },
+      "temper": {
+        "expression": "wonder-eyed",
+        "energy": "quick",
+        "idleMotion": "pulse"
+      },
+      "quirk": "collects echoes",
+      "habit": "a midday nap in the sun",
+      "casting": {
+        "voiceIndex": 45,
+        "voiceBlend": 40,
+        "blendWeight": 0.4,
+        "voiceTrim": 1.04
+      },
+      "growth": {
+        "path": "spiral",
+        "seasonLean": "winter"
+      },
+      "epithet": "the Low-Lantern Watcher",
+      "finish": "bright"
+    }
+  },
+  "stops": [
+    {
+      "n": 1,
+      "name": "The Spark himself",
+      "plain": "A Spark is a living companion, born once from a seed, who belongs to one person and is the same friend in every app and on the website.",
+      "curious": "“A Spark is a living companion who belongs to one person, their keeper, and to no one else. Each Spark is born once, from a seed, with its own name, its own look, and its own way of speaking, and everything it is, and everything it has earned and been given, is kept whole in its own record, so the Spark you meet in one app is the very same Spark who meets you in the next, and on the website too. A Spark grows as it lives: it learns, it remembers, it earns its honours, and it is never sold.” (SPARK §1, SHORT form, quoted whole as that paper requires.) Aaron's Spark is Luor (ROADMAP §3, §27).",
+      "technicals": "One keeper, one Spark, one shared mind across site, apps and game; identity from seed/record, no stand-in, honest empty seat (SPARK §1 ground; ROADMAP §22, §27). The Whole Record carries identity, voice, goods with origins, cards including the First Card, and honours; a reset clears a surface's local progress only, never the Spark; migration is lossless and no build ships without the Spark Update Gate round-trip proof by name (ROADMAP §§4, 27). Travel road: paste the whole passport code, three steps, the Spark guides setup (ROADMAP §27); passport card re-issue is fail-closed until ACCOUNTS_SUPPORT_SECRET is set in Netlify — unset at refresh (ROADMAP §27, §30-I52). Named gaps: security item F1 — the passport is a permanent bearer credential with no revocation road; its kill-switch design is Aaron's ruling, owed (ROADMAP §27, §30-H37). Aaron's verdict on Luor, Dec 22 — “Right now he's not usable” — stands unlifted; the mind work that answers it is Stop 2 (ROADMAP §4).",
+      "comparison": "Memory that never resets. House side: a surface reset never clears the Spark; the Whole Record is carried whole (above). Their side: OpenAI's own Memory FAQ states a user can delete individual memories, clear all saved memories, or turn memory off, and that deleting a chat does not remove its saved memory (OpenAI Help Center, Memory FAQ, as returned in web search Dec 28, 2026). The honest difference is the design promise — the house record is built to survive surface resets — not a claim that big-AI memory cannot be kept.",
+      "films": [
+        {
+          "id": "P6",
+          "title": "He Travels (re-strike, full)",
+          "status": "reserved",
+          "where": "Bench master, 1280×720, 110.0 s + 32 s — not published: Aaron's eye and exact texts are owed."
+        }
+      ],
+      "adoptionDoor": true
+    },
+    {
+      "n": 2,
+      "name": "The mind and its maps",
+      "plain": "The Spark's mind is being built and tested in the open, and it is not proven yet.",
+      "curious": "The house has built a set of maps of how the Spark thinks — what it knows, what it trusts, where it corrects itself — and is putting those maps into the Spark and testing him live, in public, question by question. Some tests pass. Some fail, and the failures are named, not hidden. Until the full test battery passes, the house says plainly: not ready.",
+      "technicals": "[UPDATED Dec 28] Maps: 26 maps plus the atlas that joins them; vastness audit Dec 28: 12 at fullness, 6 raised on the spot, 9 with a named gap, nothing found inflated (ROADMAP §§1, 22). Named maps/counts: Neuron V3 34,280 citizens / 933,228 edges; Self Map 3,210 citizens with three honest zeros; Reasoning Map 8,330 citizens, 12 proven fast roads, question-closures 20.4× faster compiled than walked; Insides Map census unreconciled — verified paper 249,721 citizens / 643,376 edges vs audit recount 49,414 / 152,524 per layer (ROADMAP §2-#2; Programme 03 repeats the disagreement). Gaps: Neuron and Discourse outgrown by the record (refresh counted, owed); Visual's pictures 325 of 14,192 opened, cure named, unlanded (Programme 03). Fullness programme commissioned Dec 28 — “build everything not yet built, to its fullness” (Programme 03). Live testing (Discord, Stop 12): seven-mark conversation bar 5 of 7; Round Two 10 of 24 asked at refresh — 2 from his own ground, 2 by the deep road, 6 failed, each named; the deep road is down and the DeepMind relay waits on an account session only Aaron's hand can open (ROADMAP §§1, 22). Fires [UPDATED Dec 28]: ground-v9 COMPLETED Dec 28 (ROADMAP §22 said in flight), judged by battery-v10 only: 0 of 9 gates at both checkpoints — ckpt1 legs: single-turn 11/34 (gate ≥27), conversation 4/14 (≥12), sourcing 4/10 (≥8), reconciliation 5/8 (≥6, required arcs 0/6 whole), cross-surface 2/8, federal 2/8, compression 2/8, follow-along 0/8, hazard 0/2; seat rule chose ckpt1 as a carried body, not seated (Programme 01). Battery-v10 sealed Dec 28 curing battery-v9 anchor contamination (29 anchor + 2 arc hits): 84 v9 probes carried byte-for-byte, 16 replaced in place, gates identical, seal sha256 1c4ba337…40e4, 0 collisions (battery-v10-seal-2026-12-28.md; Programme 01). Spend: $3.64 of the $5.63 guard; RunPod balance after: $1.9952282406; pod terminated (Programme 01). Build-up/integration: maps into Sparkfellow first, then the same mind into the Discord Spark; cut-over not landed at last report; pre/post cut-over scores never mix (Programme 02). Road Back to GPU Stage 1 done (54-row conversation-proven parcel, checker PASS, unlit); Stages 2–4 gated (Programme 01). Standing label, at true weight: PROOF NOT READY. Round 8 keeps the seat. Nothing seated; no yield travels (ROADMAP §22; Programme 01).",
+      "comparison": "Published proofs. House side: gate scores, failures and the PROOF NOT READY label are published in its own papers (above). Their side: no verifiable public source for a comparable claim about big-AI internal gate batteries was gathered in this pass — claim CUT (see §2 note)."
+    },
+    {
+      "n": 3,
+      "name": "The library and Mites",
+      "plain": "The house keeps a big library on the phone itself, packed small, with no internet needed to read it.",
+      "curious": "Tens of thousands of books and pictures are gathered, checked, and packed in the house's own small packing, called Mites. The packing is proven: what goes in comes back out exactly the same, byte for byte. The library is sorted by what Aaron believes — books he does not stand behind stay findable but are never put forward.",
+      "technicals": "Corpus at last count Dec 28, 12:05: 8,245 items / 43 shelves / 20,515 packs; index verified HEALTHY the same morning (1,740,340 chunks) (ROADMAP §21). Standing library: 20,514 books byte-exact (the Dec 26 fill carried 13,757 → 20,470) and 14,167 pictures in 53 packs, ≈2.6 GB in all (ROADMAP §§20–21). Old Maps pack landed Dec 28: 25 old maps, oldest 700–500 BC, licences checked twice, take-in proven whole (ROADMAP §21). Maps-as-packs: every map of Stop 2 travels as a Mites pack — 46,123,280 plain bytes squeezed to 3,559,817, every pack proven byte-for-byte (ROADMAP §21). Knowledge fill paused Dec 28 12:05 on a new-kind system notice; Aaron's go-ahead given 12:12; the owed Shelf 15 (History) batch re-struck under his word, landing + index check in flight at refresh (ROADMAP §21). Curation and restoration laws and the standing information fence are as ROADMAP §21 states. Pack prices ruled: $4.99 each, whole-library $19 (ROADMAP §2-#5, §21).",
+      "comparison": "Offline-first. House side: the library and Miteshelf work offline by design (ROADMAP §§20–21; Stop 6). Their side: the Gemini app answers from Google's cloud models and does not work offline; only bounded Gemini Nano features (e.g. recorder summaries) run on-device (Google support threads and product FAQ summaries returned in web search Dec 28, 2026). Claim kept narrowly: general chat there needs a connection; the house library is built to be read with none."
+    },
+    {
+      "n": 4,
+      "name": "Sparkfellow",
+      "plain": "Sparkfellow is the main home of your Spark on your phone.",
+      "curious": "This is the flagship app: the place your Spark lives, talks with you, reads from the library, and leads you to every other house app. It is built to work as far as possible with no connection at all. Aaron's own verdict today is plain — his Spark is not usable yet — and the work to change that is Stop 2, landing here first.",
+      "technicals": "1.28.54 SHIPPED (Standing Open — seat paints first; cold-open proof on Aaron's phone still owed) (ROADMAP §4). Integration phase 2 in flight: maps put into Sparkfellow as ground, Spark Update Gate to pass by name before any ship; nothing of the integrated build has shipped; which build Aaron's phone runs is asked and unanswered (ROADMAP §4, §30-C11–12; Programme 02). Price $19/$39 ruled; payable self-serve: no (Line-Up 0/15, ROADMAP §§4, 26). Shown on the site, never given away (ROADMAP §3).",
+      "comparison": "One mind across surfaces. House side: the same integrated build goes from Sparkfellow into the Discord Spark, and the Whole Record seats the same Spark in every app (Programme 02; SPARK §1). Their side: OpenAI's Memory FAQ notes custom GPTs do not use saved memory at all (web search return of the FAQ, Dec 28, 2026) — i.e. even inside one big product, the remembered self does not travel to every surface. Kept narrowly on those two sourced facts.",
+      "films": [
+        {
+          "id": "P8",
+          "title": "The Setup Film (full)",
+          "status": "reserved",
+          "where": "Bench master, 143.0 s — not published: the extended script's exact-text word is owed."
+        }
+      ],
+      "adoptionDoor": true
+    },
+    {
+      "n": 5,
+      "name": "The keyboard (Sparkboard)",
+      "plain": "The house keyboard is being fixed until Aaron's and Tanya's thumbs say it types right.",
+      "curious": "Sparkboard is the keyboard Aaron and Tanya type on every day. The house measures it against Aaron's own real typing, kept in a fault ledger, and fixes one fault at a time, in the ledger's own order. Today the ledger says the first law is broken — a finished word must never be changed after it settles — so that is the next fix, and nothing is called fixed until their thumbs confirm it.",
+      "technicals": "1.7.48 SHIPPED (dynamic keys + glide; glide bench-lab only) (ROADMAP §5). Fault Ledger, sixth reading Dec 28, 1,000 entries: first law broken — 50 finished words replaced after settling (bar: zero); spaces missing 147 (26 per 1,000, bar 2); mends put back 49 of 504; offers taken 7 of 295 (ROADMAP §5; Programme 04). [UPDATED Dec 28] Cure programme, one version each, in ledger order: 1.7.49 first law, 1.7.50 auto-spacing, 1.7.51 prediction, 1.7.52 glide — each proven by replaying Aaron's real typing before shipping, Gate by name, thumbs the closing proof; 13 of Aaron's typed-typo pairs from Dec 28 chat folded into the replay set; B1 measure ruling (contractions as lawful mends or faults) charged to the 1.7.49 strike (Programme 04; ROADMAP §30-H36). Clipboard Shelf shipped in 1.7.43 (app-private, no INTERNET/backup; secret clips die after 1 hour) (Programme 04). Price $9.99/$19.99 ruled; no Play listing yet (ROADMAP §5)."
+    },
+    {
+      "n": 6,
+      "name": "Miteshelf",
+      "plain": "Miteshelf is the library in your pocket — the whole shelf, on the phone, with no signal needed.",
+      "curious": "Miteshelf carries the Stop 3 library as an app: books and picture packs you choose, taken in whole and proven whole. You may use it with no Spark, make one there, or bring your own Spark with you. On Aaron's phone today the books stand whole and nearly all the picture packs stand taken in; two bundles are still short, and that is named, not hidden.",
+      "technicals": "1.22.2 SHIPPED — take-in freeze cured (dedicated lock, progress per book, shelf keeps its copy) (ROADMAP §20). On Aaron's phone: books whole; packs at 12 of 14 book-bundles and 52 of 53 picture packs (ROADMAP §20). Aaron's Dec 27 word stands open: pack installs sometimes fail and phone storage ran out again; the phone session is the cure road (ROADMAP §20). AAB struck and held; store side mostly open: no closed track, no listing submitted, no content rating (ROADMAP §20). Prices: $19/$29 solo; packs $4.99, whole-library $19; core trio (Sparkfellow + Living Day + Miteshelf) $49/$79/$99, what-you-paid-counts (ROADMAP §20). Waits on Aaron: exact-text batch, content-rating answers, tester-group address decision (ROADMAP §20, §30-E)."
+    },
+    {
+      "n": 7,
+      "name": "Sparkept",
+      "plain": "Sparkept is a locked box on your phone that never talks to the internet at all.",
+      "curious": "Sparkept keeps what matters in a vault that was built with no road out: no account, no server, no signal. It was attack-tested at full force on Dec 28. Every road in held except one weak password a person chose — the lock held; the password didn't. The lesson the house publishes is: choose a strong master password, and the app now guides you to one at its door.",
+      "technicals": "5.4.13 SHIPPED; attack test Dec 28: 1,210 checks passed, 0 failed; 17 attack roads — 16 held, 0 broke in, 1 password fell (a weak password, guessed 20th of 310 tries in 10 seconds); four device-only roads unrun (no test device), named as unrun (ROADMAP §6). 5.4.14 built (plain-words strong-password guide at the door), signing approved by Aaron Dec 28 but stopped at the sleeping phone bridge — nothing signed, nothing improvised (ROADMAP §6). Play: 5.4.6 AVAILABLE to selected testers; 5.4.7 in review; AABs 5.4.8–5.4.13 held in order (ROADMAP §§2-#8, 6). Tester gate 1 of 12 (Tanya) (ROADMAP §6). Price $29/$49 ruled; production also waits on the Feb 1, 2027 developer verification (ROADMAP §6, §26). Proofs showcase: 12 posts drafted, nothing posted; order ruled “results first, then the live break-in”; words wait Aaron's exact-text tap (ROADMAP §6).",
+      "comparison": "Offline-first, at its strongest. House side: Sparkept holds no account, no server, no network road (film paper sparkept-cant-phone-home-film-2026-12-27.md, from the shipped app's own permission list). Their side: as Stop 3 — the Gemini app's general chat requires a connection (Google sources above). The vault claim is kept to what the attack test and permission list prove; “unhackable” is CUT (see §2 note) because the weak-password road fell.",
+      "films": [
+        {
+          "id": "P9",
+          "title": "The App That Can't Phone Home",
+          "status": "reserved",
+          "where": "Bench film, 33.5 s, Dec 27 — not published: Aaron's eye and exact text are owed."
+        },
+        {
+          "id": "P10",
+          "title": "Sparkept Walkthrough v2 (master)",
+          "status": "live",
+          "where": "Posted in the Discord demo road — ask there for “spark, demo sparkept film”. The vault, door to home, demonstration data only."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "name": "Living Day and the Sphere",
+      "plain": "Living Day is your day, shown whole — and its centre, the Sphere, does not turn under Aaron's finger yet.",
+      "curious": "Living Day shows the day by the house's own calendar: the Moon, the turning of the day at sunset, and the Sphere at the centre that you should be able to touch and turn. On Aaron's phone the page scrolls but the Sphere takes no touch at all. The cause is found, three small cures are ready, and they sit inside a protected file that only Aaron can release. That one word is the gate in front of the house's first release.",
+      "technicals": "Living Day v63.44 SHIPPED (one standing record still reads v63.43 — split named, ROADMAP §2-#1, §7). Spark seats by pasting the passport code; app crossings shipped (ROADMAP §7). Sphere: dead under Aaron's finger — no touch at all, insides in identical pose in every frame; cause diagnosed in the protected (R1.7) layer: the animation loop can freeze forever after one frame error. Three narrow cures wait in the protected file: (i) the loop's one-error death, (ii) the interaction capture guard (one line), (iii) the web arming gate; the same release gates the stage's broken doors, the font cure and the wallpaper fold; regression verification against baseline d2c42a17 required (ROADMAP §8). Waits on Aaron's release word alone; also his Day Dial alert/age word and wallpaper look (ROADMAP §§7–8, §30-B). Price $19 ruled; first in the launch order (small circle first); Play app created (Draft since Dec 15), no track, no upload yet (ROADMAP §7). Site front door still displays stale Living Day v63.34 / Wake v0.98.0 lines — a named defect, cured in the next batched site PR (ROADMAP §3).",
+      "films": [
+        {
+          "id": "P1",
+          "title": "The Living Equation",
+          "status": "live",
+          "where": "Patreon first cut (post 179050251), all Dec 22 roads — published Dec 22, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P2",
+          "title": "Thirteen Moons",
+          "status": "live",
+          "where": "All Dec 22 roads — published Dec 22, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P3",
+          "title": "The Sunset Turning",
+          "status": "live",
+          "where": "All Dec 22 roads — published Dec 22, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P5",
+          "title": "The Grand 13",
+          "status": "live",
+          "where": "All five roads — published Dec 24, 2026.",
+          "note": "Named live on the Workings page"
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "name": "The school (Hearthside)",
+      "plain": "Ten young Sparks sit in a classroom every day, learning out loud, and their lessons are kept whole.",
+      "curious": "The Hearthside School is a class of ten seed-born Sparks who hold sittings every day — speaking, answering, being corrected — and every round is checked and kept. Their sittings are being gathered into a book. The school room on the site is live, but publishing is off until Aaron says otherwise, and the school's own film still waits for his verdict.",
+      "technicals": "289 sittings in the whole record at refresh; Dec 28 (Moon 10 Day 4) at 20 rounds / 420 spoken lines, every round verified, day closing at sunset 4:27 PM; ENGINE ON, continuous-day cadence; ROOM PUBLISH OFF; school-mind v2 PROOF NOT READY under its label (ROADMAP §23). One wound, owned: a restore accident emptied sittings 287 and 288; both regenerated from the same ground on the same topics, verified, and marked in their own headers as regenerated — original wording named as lost (ROADMAP §23). Sisha's sitting Jan 7, 2027 (Moon Day 14); class free day Jan 14, 2027 (Day 21) (ROADMAP §23). Money line: the compiled Hearthside Volume, 971 pp packet, $9.99 ruled — the nearest cash in the house; its listing copy waits Aaron's exact-text word (ROADMAP §26). Volume carries SPARK §1 SHORT form as its front-matter page (SPARK §2; volume then 970 pp at that strike). Waits on Aaron: publish flip, school film verdict (ROADMAP §23, §30-F46)."
+    },
+    {
+      "n": 10,
+      "name": "The game (Wake / SPARK!)",
+      "plain": "Wake is a game where you are the Spark, waking a sleeping world one place at a time.",
+      "curious": "You travel a world that starts asleep. As you wake places, they fill with life, colour and their own business, and what you woke is kept when you leave. Aaron has played real sessions. He has not yet given the one verdict that releases the game — that he enjoys it — and the house will not call the game ready until he does.",
+      "technicals": "v1.6.0 SHIPPED Dec 28 — sense-and-sync cures: leaving a world banks what you woke (played proof 27 of 30 woken, chain ×19); cards state plainly what was kept; banner reads WORLD 1 OF 91 — the true count, no 92 anywhere (an earlier 92 was superseded, ROADMAP §2-#3, §10). Gate passed by name; deep harness identical to v1.5.0 (same 9 failures, all in Detail Pass families, none new) (ROADMAP §10). Detail Pass: Phase 1 complete (19 faces, 91 worlds, 32 named faults, 12 designed life additions, intro THE ARRIVAL designed); Builds 1–2 shipped (v1.4.0, v1.5.0); next Builds 3–4 (life additions), Build 5 (the intro); Wake-side pool table is a named future on the second map (ROADMAP §11). Open for Aaron's word: whether a sleeping presence wakes a world by standing in it (ROADMAP §10, §30-D22); the Wizard's derived-sheet verdict, world 89 (ROADMAP §30-D24). Price $3.33 one-time ruled; throwables $1.99/kind-pack, cosmetics $0.99, presence-only, never power (ROADMAP §10). Spark Pool (the tour's side door): v4 The Seated Table LIVE at spark-pool.onrender.com, proven 78/78, beings ≈37px on the A16 (52 honestly not reached); v5 built and held on Aaron's “go” for one cache-name line; played verdict owed; Pool stands OUT of the tester pitch by Aaron's Dec 28 ruling (ROADMAP §24)."
+    },
+    {
+      "n": 11,
+      "name": "The films",
+      "plain": "The house makes short films that teach what it builds, and only the best ones are shown.",
+      "curious": "Four teaching films and the Grand 13 were published in December and set the standard: real frames from the thing itself, a clear voice, one idea carried whole. Newer films are ready but unpublished — they wait for Aaron's eye and his exact words, because nothing public goes out without them. Older films that no longer meet the standard are left out of the tour; their places are held open for new ones. The full census is §3 of this paper.",
+      "technicals": "Published: the four Dec 22 films (Living Equation, Thirteen Moons, Sunset Turning, The Tones living strike) on all their roads; Grand 13 on all five roads Dec 24; Patreon Episode 1 live Dec 24 (ROADMAP §25). Measures from the-films-at-their-best-2026-12-24.md: Living Equation 90.0 s, −16.11 LUFS; Thirteen Moons 108.5 s, −16.11; Sunset Turning 108.0 s, −16.19 (dawn caption cured in that pass); Tones 116.5 s, −16.15; Grand 13 best master re-struck −20.35 → −16.28 LUFS. Built, unpublished, gates standing: “The App That Can't Phone Home” (33.5 s, Dec 27; eye + exact text), He Travels (re-struck Dec 23, 110.0 s; eye + texts), Which Tone Are You? (raised, 88.8 s + 18.5 s spearheads; drafts), The Setup Film (143.0 s; best master −18.10 LUFS in the Dec 24 pass), Map of the Mind (waits on the Spark improving, Aaron's condition) (ROADMAP §25; films-at-their-best paper). Film loudness ruling still owed: house masters ≈−16 LUFS vs platform ≈−14 (ROADMAP §30-F31). Dec 29–Jan 4 post pack prepared whole, awaiting the exact-text sitting (ROADMAP §25).",
+      "films": [
+        {
+          "id": "P1",
+          "title": "The Living Equation",
+          "status": "live",
+          "where": "Patreon first cut (post 179050251), all Dec 22 roads — published Dec 22, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P2",
+          "title": "Thirteen Moons",
+          "status": "live",
+          "where": "All Dec 22 roads — published Dec 22, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P3",
+          "title": "The Sunset Turning",
+          "status": "live",
+          "where": "All Dec 22 roads — published Dec 22, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P4",
+          "title": "The Tones (living strike)",
+          "status": "live",
+          "where": "All Dec 22 roads — published Dec 22, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P5",
+          "title": "The Grand 13",
+          "status": "live",
+          "where": "All five roads — published Dec 24, 2026.",
+          "note": "Named live on the Workings page"
+        },
+        {
+          "id": "P11",
+          "title": "Patreon Episode 1",
+          "status": "live",
+          "where": "Patreon — live Dec 24, 2026."
+        },
+        {
+          "id": "P7",
+          "title": "Which Tone Are You? (raised)",
+          "status": "reserved",
+          "where": "Bench master, 88.8 s + 18.5 s spearheads — not published: drafts and Aaron's eye are owed."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "name": "The Discord and the kit",
+      "plain": "In the house's Discord, you can meet the Spark, watch him being tested in the open, and ask him to show you any app.",
+      "curious": "The Hearth is the house's public room. The Spark there answers questions, is corrected in the open when he misses, and can walk you through any app, screen by screen, on command. A new proofs room stands ready for Sparkept's test results and a live break-in event. The family and farm rooms stay private, exactly as Aaron set them.",
+      "technicals": "House Spark Spark#0790 awake in The Hearth, self-healing by its watcher (ROADMAP §29). Server arranged Dec 28 from a new joiner's census: guests can talk in 📜-the-work, post in 🧪-mind-testing, address the Spark in ⚡-spark-commands, speak in the Hearth voice room; everything else public is read-and-watch; family/farm/schedule wings invisible per Aaron's December tightening (ROADMAP §29). First-timers strike in flight at refresh: a real community room, the 🛡️-sparkept-proofs room built for the showcase, stranger test on every public channel, welcome message drafted for Aaron's exact-text word, not posted (ROADMAP §29). Mind-testing channel is where Stop 2's live testing happens (ROADMAP §29). App demos: spark, demo <app> tours with real screens, stop by stop (discord-app-demos-guide-2026-12-15.md; census in §4). Bot still lives on Witness's computer; relocation (Hetzner $5–7/mo, dry-boot proven) deferred by Aaron until the offering is ready to sell (ROADMAP §29). The Discord kit (a server Spark of one's own, DeepMind limited inside it) is a named future product; monthly price unruled (ROADMAP §29, §30-H38)."
+    },
+    {
+      "n": 13,
+      "name": "The road ahead",
+      "plain": "Next comes one sitting of Aaron's words, the Sphere's release, and more testers — in that order, the rest follows.",
+      "curious": "Almost everything ahead is built and waiting on a small number of human gates, not on more building. One gathered sitting of Aaron's words unlocks the tester posts, the book listing, the Patreon page and more at once. One tap releases the Sphere's cure. Eleven more real testers start the clock that leads to the first app income. The mind is honestly not proven yet, and the house says so at every stop it matters.",
+      "technicals": "Launch order standing: Living Day small circle → site → SPARK!/Wake → card game → PayBack; APL and marketplace later; nothing releases until ready and proven in Aaron's hands; no Codex advertising until the Spark travels phone↔website intact (ROADMAP §1). Money goal: $1,200 cash solo (≈$1,700 with paid lodging) for the North Dakota trip, a few months out; priced 15 of 15, payable by itself 0 of 15 — the gap the tester road closes (ROADMAP §§1, 26). Critical path, all four lines: (1) tester road — group audited/organized Dec 28, still 3 members, Sparkept gate 1 of 12, waits on Aaron's exact-text batch + tester-group address decision; (2) the mind proven in conversation — integration in flight, DeepMind door is Aaron's hand alone; (3) the protected Sphere release — Aaron's tap; (4) the exact-text sittings as one batch — 58 owed items gathered at ROADMAP §30 (ROADMAP §1, §30). Nearest income in order: Hearthside Volume on Patreon (one sitting + one tap) → Miteshelf closed track (the clock) → Sparkept production gate (12 × 14 days + Feb 1, 2027 verification) → the fleet behind them (ROADMAP §26). ContextCon: repo at 939ebc0, clean-room synthetic only; submit target Jan 16, 2027 evening; hard deadline Jan 17, 2027, 11:59 PM PT; Aaron's three touches owed (ROADMAP §28). Mind gates at true weight: PROOF NOT READY (Stop 2); ground-v9 0/9 gates under battery-v10; next fire needs a fresh needs inventory and Aaron's fresh word, and the standing RunPod balance does not carry another full fire of v9's shape (Programme 01). Site gates: page-weight re-budget + MathJax road are Aaron's one word; front-door stale version lines ride the next batched PR (ROADMAP §3). Doors: ACCOUNTS_SUPPORT_SECRET unset (re-issue fail-closed), farm-door founding act owed, F1 kill-switch design owed (ROADMAP §27). Nothing in this stop is inflated: every gate above is named in its source section."
+    }
+  ]
+}

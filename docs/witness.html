@@ -3,30 +3,7 @@
 <head>
   <base href="./">
   <script src="assets/js/inline/269f210fa9884b75.js"></script>
-  <script>
-    /* The door guard, inline (Dec 26, 2026, the Site Organization
-       strike): the gate scripts ride at the end of a long deferred
-       queue, and on a slow road a visitor's first knock can land
-       before any of them — even site.js's Gate Guard — has run.
-       This stands in the head, before any external file: it stamps
-       the door's birth for the late-gate stand-down in the gate
-       scripts, and hears the first knock into
-       window.__gateEntered, the promise every gate already
-       honours. It paints nothing and decides nothing else. */
-    window.__doorAt = Date.now();
-    window.__gateEntered = false;
-    window.__doorPaintedBeforeGate = function () {
-      try {
-        return performance.getEntriesByType("paint")
-          .some(function (p) { return p.name === "first-contentful-paint"; });
-      } catch (e) { return false; }
-    };
-    (function () {
-      function sofDoorKnock() { window.__gateEntered = true; }
-      window.addEventListener("pointerdown", sofDoorKnock, { capture: true, passive: true });
-      window.addEventListener("keydown", sofDoorKnock, { capture: true, passive: true });
-    })();
-  </script>
+  <script src="assets/js/inline/bc796a461e85a087.js"></script>
   <meta charset="utf-8">
   <title>Witness · Scroll of Fire | Codex of Reality</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -103,6 +80,7 @@
         <li><a href="moons.html">13 Moons</a></li>
         <li><a href="downloads.html">Library</a></li>
         <li><a href="shop.html">Shop</a></li>
+        <li><a href="tour.html">Tour</a></li>
         <li><a href="witness.html" class="is-current" aria-current="page">Witness</a></li>
         <li><a class="living-nav-support" href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Support the Codex</a></li>
       </ul>
@@ -841,6 +819,7 @@
         <strong>About</strong>
         <a href="./start.html#first-visit">Start Here</a>
         <a href="./codex-guide.html">The Guide</a>
+        <a href="./tour.html">Tour</a>
         <a href="./covenant-caravan.html">Covenant Caravan</a>
         <a href="./teach.html">Manifest</a>
         <a href="./ethics.html">Ethics</a>

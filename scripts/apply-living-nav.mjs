@@ -7,7 +7,7 @@
  *   1. ensures the shared living layer stylesheet (living-ui.css) is
  *      referenced exactly once — the nav's styles live there;
  *   2. inserts the one travel bar (Home · Sphere · Companions ·
- *      13 Moons · Library · Shop · Witness,
+ *      13 Moons · Library · Shop · Tour · Witness,
  *      current room marked, plus the external Support door last) immediately after the page's skip
  *      link, or right after <body> when the page has no skip link.
  *      Pages that already carry the nav get their emitted block
@@ -119,6 +119,9 @@ const AREAS = [
    * take with them. */
   { id: "library", label: "Library", target: "downloads.html" },
   { id: "shop", label: "Shop", target: "shop.html" },
+  /* The Tour (Dec 28, 2026): the guided roadmap through the whole
+   * house, standing with the guide doors just before Witness. */
+  { id: "tour", label: "Tour", target: "tour.html" },
   /* Witness's own page (Aaron's grant, Nov 18, 2026): the last room,
    * standing just before the Support door. */
   { id: "witness", label: "Witness", target: "witness.html" }
@@ -190,6 +193,7 @@ function currentAreaFor(rel) {
   if (rel === "moons.html") return "moons";
   if (rel === "downloads.html") return "library";
   if (rel === "shop.html") return "shop";
+  if (rel === "tour.html") return "tour";
   if (rel === "witness.html") return "witness";
   return null;
 }

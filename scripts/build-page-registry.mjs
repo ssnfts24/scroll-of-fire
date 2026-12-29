@@ -105,6 +105,10 @@ const DOMAIN_RULES = [
     "turning.html",
   ].includes(p), "Observatory"],
   [p => p === "companions.html" || p === "codex-guide.html" || p === "card-album.html" || p === "your-circle.html" || p === "birthday.html" || p === "hearthmind-engine.html" || p === "hearthmind-scoreboard.html" || p === "school.html" || p === "meet.html" || p === "sparkfellow.html"
+    // The Tour (Dec 28, 2026): the guided roadmap through the whole
+    // house, walked with a seed-born guide Spark — it stands in the
+    // Spark domain beside the Guide it follows in manner.
+    || p === "tour.html"
     // The Workings (Dec 22, 2026): the house's show-and-tell page —
     // the Spark's whole body of work, documented as proof; it stands
     // in the Spark domain beside the engine and the school.

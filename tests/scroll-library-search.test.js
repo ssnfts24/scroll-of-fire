@@ -296,7 +296,17 @@ test("the archive and protected runtime files are unchanged by the search phase"
     // Painted run (Dec 1, 2026): the Sound Observatory land's card
     // painting — a card asset named for its land, not the observatory
     // workspace; the card tests pin it under its own gates.
-    "docs/assets/img/cards/land-sound-observatory.jpg"
+    "docs/assets/img/cards/land-sound-observatory.jpg",
+    // Site sweep landing (Dec 28, 2026): three paths match the
+    // pattern by name only. The papers page is a record page whose
+    // sole change is the Tour line in its travel bar, stamped
+    // house-wide under the living-nav battery; the two test files
+    // are gates, not runtime — they carry the assembled-page read
+    // for the Sphere page's CSP extraction.
+    "docs/papers/05-living-sphere-and-pattern-calendar.html",
+    "tests/advanced-observatory-rebuild.test.js",
+    "tests/living-time-calendar-workbench.test.js",
+    "tests/sphere-observatory-verdict-2026-11-30.test.js"
   ]);
   for (const file of changed) {
     if (declaredPhaseFiles.has(file)) continue;

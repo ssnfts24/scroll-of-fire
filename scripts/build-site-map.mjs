@@ -59,6 +59,7 @@ const ROOMS = [
   { href: "moons.html", label: "13 Moons" },
   { href: "downloads.html", label: "Library" },
   { href: "shop.html", label: "Shop" },
+  { href: "tour.html", label: "Tour" },
   { href: "witness.html", label: "Witness" }
 ];
 

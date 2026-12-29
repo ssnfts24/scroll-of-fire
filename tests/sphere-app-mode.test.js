@@ -42,22 +42,29 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const PAGE = fs.readFileSync(
   path.join(root, "docs/living-time-sphere.html"), "utf8");
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page carries before first paint must read the page as the browser
+// assembles it — each extracted file's content standing where its
+// script tag stands.
+const PAGE_ASSEMBLED = PAGE.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+  (tag, src) => `<script src="${src}"></script><script>\n${fs.readFileSync(path.join(root, "docs", src), "utf8")}\n</script>`);
 const MODULE = fs.readFileSync(
   path.join(root, "docs/assets/js/sphere-app-mode.js"), "utf8");
 const CSS = fs.readFileSync(
   path.join(root, "docs/assets/css/sphere-app-mode.css"), "utf8");
 
 test("the page carries the boot mark, set before first paint, app context only", () => {
-  assert.match(PAGE, /classList\.add\("sof-app-mode"\)/);
-  assert.match(PAGE, /URLSearchParams\(location\.search\)\.has\("sofapp"\)/);
-  assert.match(PAGE, /sessionStorage\.getItem\("sofAppMode"\)/);
+  assert.match(PAGE_ASSEMBLED, /classList\.add\("sof-app-mode"\)/);
+  assert.match(PAGE_ASSEMBLED, /URLSearchParams\(location\.search\)\.has\("sofapp"\)/);
+  assert.match(PAGE_ASSEMBLED, /sessionStorage\.getItem\("sofAppMode"\)/);
   // The boot script stands in the head, before the charset and
   // before every stylesheet — the class must exist before the
   // first paint for the framing to be the page's own.
-  const bootAt = PAGE.indexOf('classList.add("sof-app-mode")');
-  assert.ok(bootAt > -1 && bootAt < PAGE.indexOf('<meta charset'),
+  const bootAt = PAGE_ASSEMBLED.indexOf('classList.add("sof-app-mode")');
+  assert.ok(bootAt > -1 && bootAt < PAGE_ASSEMBLED.indexOf('<meta charset'),
     "the app-mode boot script precedes the charset declaration");
-  assert.ok(bootAt < PAGE.indexOf('rel="stylesheet"'),
+  assert.ok(bootAt < PAGE_ASSEMBLED.indexOf('rel="stylesheet"'),
     "the app-mode boot script precedes the first stylesheet");
 });
 
