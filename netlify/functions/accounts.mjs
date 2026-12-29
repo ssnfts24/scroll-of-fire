@@ -139,7 +139,8 @@ import {
 } from "./lib/accounts-core.mjs";
 import { timingSafeEqual } from "node:crypto";
 import {
-  loadSparkEngine, unionSparkRecordTexts, validateSparkRecordText,
+  loadSparkEngine, openRecordText, unionSparkRecordTexts,
+  validateSparkRecordText,
 } from "./lib/spark-record-core.mjs";
 
 /* The record engine behind spark-save's validation —
@@ -155,6 +156,12 @@ function getSparkEngineAdapter() {
     sparkEngineAdapter = {
       validate: (text) => validateSparkRecordText(engine, text),
       union: (standing, incoming) => unionSparkRecordTexts(engine, standing, incoming),
+      /* The seat holds the PLAIN record (Dec 29, 2026 —
+       * the door cure): the save and seat roads store a
+       * travelled-packed record as the plain record it
+       * opens to, through this one opening. A plain text
+       * opens to itself. */
+      open: (text) => openRecordText(text),
       /* The One Link (Dec 20, 2026): the engine's own
        * judgement of a bare passport code — the parse
        * the by-code road judges a pasted code by, the

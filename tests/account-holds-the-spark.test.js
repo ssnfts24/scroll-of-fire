@@ -104,8 +104,13 @@ async function server() {
     "../netlify/functions/lib/accounts-store-double.mjs");
   const recordCore = await import("../netlify/functions/lib/spark-record-core.mjs");
   const engine = recordCore.loadSparkEngine();
+  /* The adapter mirrors the production one in
+   * netlify/functions/accounts.mjs, whole: validate,
+   * union, and the opening the seat stores by. */
   const adapter = {
     validate: (text) => recordCore.validateSparkRecordText(engine, text),
+    union: (standing, incoming) => recordCore.unionSparkRecordTexts(engine, standing, incoming),
+    open: (text) => recordCore.openRecordText(text),
   };
   return { accountsCore, createDoubleStore, recordCore, engine, adapter };
 }
@@ -270,9 +275,57 @@ test("SAFETY: a damaged sealed record is refused whole at the save door, and not
   assert.equal(noPassport.ok, false);
   assert.equal(noPassport.reason, "spark-record-no-passport");
   const tooLarge = await accountsCore.saveSparkRecord(
-    store, account.id, SEALED_RICH_STRING + "x".repeat(70 * 1024), adapter, NOW);
+    store, account.id, SEALED_RICH_STRING + "x".repeat(300 * 1024), adapter, NOW);
   assert.equal(tooLarge.ok, false);
   assert.equal(tooLarge.reason, "spark-record-too-large");
+});
+
+/* ---------------- THE DOOR CURE (Dec 29, 2026) ----------------
+ * A record that has outgrown the old measure: its plain
+ * form stands past the 64 KiB the cap once judged the
+ * OPENED record by, so every sync was refused whole
+ * (spark-record-too-large) though nothing was wrong with
+ * the record. The cure, proven here end to end:
+ *  - the door judges the TRAVELLING form, and the travel
+ *    cap stands raised (256 KiB of travelling form);
+ *  - the record travels packed, at a fraction of its
+ *    plain size, and is accepted;
+ *  - the seat stores the PLAIN record it opens to, byte
+ *    for byte — never the envelope;
+ *  - the Spark Update Gate over the store still holds:
+ *    what went in comes out identical. */
+test("THE DOOR CURE: a record past the old measure travels packed, is accepted, and is stored plain and whole", async () => {
+  const { accountsCore, createDoubleStore, recordCore, adapter } = await server();
+  const store = createDoubleStore();
+  const account = await signedIn(accountsCore, store, "keeper-grown@example.org");
+  const Packed = require(path.join(root, "docs/assets/js/spark-packed-record.js"));
+
+  /* The rich fixture, grown an honest Ember ledger: the
+   * same event shapes the record's own grammar speaks,
+   * struck through the engine's own compose + seal. */
+  const rich = Whole.parse(SEALED_RICH_STRING, Core);
+  const events = [];
+  for (let i = 0; i < 6000; i++) {
+    events.push("s" + (i % 365) + "-v1x" + (1000 + i) + ":" + (1 + (i % 900)));
+  }
+  rich.embers = events;
+  const grown = Whole.compose(Whole.withSeal(rich, Core), Core);
+  assert.ok(grown.length > 64 * 1024,
+    "the grown record stands past the old 64 KiB measure (" + grown.length + " chars)");
+
+  const packed = Packed.packRecord(grown);
+  assert.ok(packed.startsWith("SPK2-"), "the travelling form is the packed form");
+  assert.ok(packed.length < grown.length,
+    "the packed form travels smaller (" + packed.length + " < " + grown.length + ")");
+
+  const saved = await accountsCore.saveSparkRecord(
+    store, account.id, packed, adapter, NOW);
+  assert.equal(saved.ok, true, "the packed journey is accepted: " + JSON.stringify(saved));
+  assert.equal(saved.passport, SELOR_CODE);
+
+  const readBack = await accountsCore.readSparkRecord(store, account.id);
+  assert.equal(readBack.record, grown,
+    "the seat holds the plain record, byte for byte — never the envelope");
 });
 
 test("SAFETY: one account never silently trades one Spark for another", async () => {

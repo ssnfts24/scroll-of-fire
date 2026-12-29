@@ -286,7 +286,7 @@ test("shape, passport, and size refusals carry their own names at 400", async ()
   const noPassport = await call(store, "POST", TEST_KEY, { record: "a plain sentence, no spark in it" });
   assert.equal(noPassport.status, 400);
   assert.equal(noPassport.json.error, "spark-record-no-passport");
-  const tooLarge = await call(store, "POST", TEST_KEY, { record: "x".repeat(64 * 1024 + 1) });
+  const tooLarge = await call(store, "POST", TEST_KEY, { record: "x".repeat(256 * 1024 + 1) });
   assert.equal(tooLarge.status, 400);
   assert.equal(tooLarge.json.error, "spark-record-too-large");
   const after = await call(store, "GET", TEST_KEY, null);

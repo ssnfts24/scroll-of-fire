@@ -1407,6 +1407,24 @@ export async function pullLines(store, accountId) {
 /* carries is lost in the trade. Nothing here overwrites in silence.  */
 /* ------------------------------------------------------------------ */
 
+/* The plain record a presented text carries (Dec 29,
+ * 2026 — the door cure): through the injected engine's
+ * opening when the adapter carries one; the presented
+ * text itself when it does not. A plain text opens to
+ * itself either way; a packed text the validation has
+ * already proven opens whole — and an opening that
+ * somehow failed falls back to the presented text
+ * rather than storing nothing. The seat only ever
+ * holds plain records: an envelope is a travelling
+ * form, never a standing one. */
+function openedSeatText(engine, text) {
+  if (engine && typeof engine.open === "function") {
+    const opened = engine.open(text);
+    if (typeof opened === "string" && opened) return opened;
+  }
+  return text;
+}
+
 export async function saveSparkRecord(store, accountId, text, engine, nowMs) {
   if (!engine || typeof engine.validate !== "function") {
     return { ok: false, reason: "spark-record-unavailable" };
@@ -1429,9 +1447,13 @@ export async function saveSparkRecord(store, accountId, text, engine, nowMs) {
    * read, the presented record stands alone: a damaged
    * copy is refused whole, and the valid record is the
    * heal, as it has always been.) A save into an empty
-   * seat is stored verbatim — the Update Gate's
-   * byte-identical road is untouched. */
-  let seatText = text;
+   * seat is stored as the record it presents — for a
+   * plain save, verbatim, the Update Gate's
+   * byte-identical road untouched; for a save that
+   * travelled packed, as the plain record it opens to
+   * (Dec 29, 2026 — the door cure): the seat holds
+   * records, never envelopes. */
+  let seatText = openedSeatText(engine, text);
   if (standing && typeof engine.union === "function") {
     const union = engine.union(standing.text, text);
     if (union.ok) seatText = union.text;
@@ -1571,8 +1593,11 @@ export async function seatSparkRecord(store, accountId, text, engine, nowMs, pre
   if (standing && standing.passport !== verdict.passport) {
     /* A seat change: work out the incoming Spark's full
      * record BEFORE anything is written, so a refusal
-     * leaves every seat exactly as it stood. */
-    let seatText = text;
+     * leaves every seat exactly as it stood. The seat
+     * takes the PLAIN record (Dec 29, 2026 — the door
+     * cure): a Spark seated from its packed travelling
+     * form is seated as the record it opens to. */
+    let seatText = openedSeatText(engine, text);
     let restingRefused = false;
     const resting = await store.getRestingSparkRecord(accountId, verdict.passport);
     if (resting && resting.text) {
@@ -1608,7 +1633,7 @@ export async function seatSparkRecord(store, accountId, text, engine, nowMs, pre
     await store.putSparkRecord({
       accountId,
       passport: verdict.passport,
-      text: union.ok ? union.text : text,
+      text: union.ok ? union.text : openedSeatText(engine, text),
       updatedAt: at,
     });
     return { ok: true, passport: verdict.passport, merged: union.ok };
@@ -1617,7 +1642,7 @@ export async function seatSparkRecord(store, accountId, text, engine, nowMs, pre
   await store.putSparkRecord({
     accountId,
     passport: verdict.passport,
-    text,
+    text: openedSeatText(engine, text),
     updatedAt: at,
   });
   return { ok: true, passport: verdict.passport, seated: true };
