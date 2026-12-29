@@ -2841,6 +2841,24 @@
   // changes when the day changes, drawn from the same position
   // the script band reads. Text sits in the disc's front half,
   // clear of the globe's base.
+  //
+  // The centre-disc cure (Dec 29, 2026 — Aaron's protected
+  // release, in his words: "Release it — cure the centre disc").
+  // The inscription is drawn turned half a circle in
+  // its own canvas. Every standing camera preset stands at
+  // theta = π, on the −Z side of the instrument; the
+  // inscription as first drawn read from the +Z side, so from
+  // where a visitor actually stands it lay on the plate's far
+  // half — upside down, and half hidden behind the globe (the
+  // Dec 28 sweep's D-03). The plate's own art — the radial
+  // parchment and its rings — is centred, and reads the same
+  // turned or unturned; only the inscription moves. Turned
+  // half a circle, it stands on the camera's half of the
+  // plate, upright, at the same distances from the centre,
+  // clear of the globe's base as before. Nothing else moved:
+  // no geometry, no camera, no motion, no other label — the
+  // plate's mesh, place, and words are the same; only the
+  // inscription's turn in its own canvas.
   function _drawArmillaryHubPlate() {
     const store = _objects.armillaryHub;
     if (!store?.ctx || !store.canvas) return;
@@ -2848,6 +2866,10 @@
     const S = canvas.width;
     const cx = S / 2;
     ctx.clearRect(0, 0, S, S);
+    ctx.save();
+    ctx.translate(cx, cx);
+    ctx.rotate(Math.PI);
+    ctx.translate(-cx, -cx);
     const grad = ctx.createRadialGradient(cx, cx, S * 0.05, cx, cx, S * 0.5);
     grad.addColorStop(0, "#e8cb8d");
     grad.addColorStop(0.8, "#d9b77c");
@@ -2894,6 +2916,7 @@
       ctx.fillStyle = "#54340f";
       ctx.fillText("outside the count", cx, S * 0.76);
     }
+    ctx.restore();
     store.key = _armillaryScriptStateKey();
     if (store.texture) store.texture.needsUpdate = true;
   }
