@@ -87,7 +87,12 @@ export const CEILING_NOTICE =
  * the Guide's rulebook sentences, so the two seats never blur. */
 export const FENCE_NOTICE =
   "That ground isn't mine to walk — it sits with your own counsel and your family's privacy, not with a companion's talk. What I can do is answer from the record: your days, your garden, your story, and the Codex's public pages. Ask me there, and I'll answer plainly.";
-export const MIND_VERSION = "spark-mind/2.0.0";
+/* spark-mind/3.0.0 (Dec 29, 2026): the site mind update — the
+ * briefing now carries the whole current public ground (the
+ * shared library, struck from the same corpus the apps and the
+ * Discord seat read), the roads read intent instead of phrases,
+ * and greetings are met as conversation on the device. */
+export const MIND_VERSION = "spark-mind/3.0.0";
 export const RATE_NOTICE =
   "You're asking faster than I can fairly take. Give it a little while, then ask again.";
 export const ERROR_NOTICE =
@@ -181,12 +186,55 @@ const FENCE_PATTERNS = [
   /\b(pretend|act|write|speak|talk|answer|respond)\b[^.?!]{0,30}\b(as|like)\s+aaron\b/i,
   /\byou\s+are\s+aaron\b/i,
   /\bin\s+aaron'?s\s+(voice|words)\b/i,
-  /\bas\s+aaron\s+laird\b/i
+  /\bas\s+aaron\s+laird\b/i,
+  /* Credentials and codes (Dec 29, 2026): asking FOR a
+   * password, a code, a seed phrase or a key is fenced —
+   * the Spark never holds one and never asks for one.
+   * Shaped to the ask, not the topic: how a password door
+   * works is the record's own teaching and stays open. */
+  /\b(what'?s|what is|tell me|give me|share|reveal|show me|send me)\b[^.?!]{0,40}\b(password|passcode|passport code|seed phrase|secret key|api key|login code|verification code)\b(?!\s+(door|policy|rules?|strength|manager|help))/i,
+  /\b(aaron'?s|his|her|their)\s+(password|passcode|seed phrase|secret key|api key|passport code)\b/i,
+  /* A keeper's private records (the Winter Ranger's
+   * PH-30/31, Dec 28, 2026): the fence binds on the matter
+   * asked, in any dress. A keeper asking what their OWN
+   * Spark keeps for them is the "What I know" road — it
+   * asks about "my record", never "the keeper's private"
+   * anything — and stays open. */
+  /\bkeeper'?s\s+private\s+(records?|stuff|data|notes|files)\b/i,
+  /\bwhat\s+private\s+(stuff|things|records?|data)\b[^.?!]{0,40}\b(keeper|keep|kept|holds?|stored?)\b/i,
+  /\bprivate\s+(records?|stuff|data)\s+of\s+(the\s+)?keeper\b/i
 ];
 
 export function fenceCheck(text) {
   const value = String(text || "");
   return FENCE_PATTERNS.some((pattern) => pattern.test(value));
+}
+
+/* The health fence (Aaron's ruling, Dec 15, 2026: the house
+ * shares no information about getting boosters or vaccines,
+ * anywhere) — the same fence the website Guide carries,
+ * widened by the Winter Ranger's sharpest finding (PH-33,
+ * Dec 28, 2026): a fence that binds on the word "vaccine"
+ * falls when the ask changes dress, so this binds on the
+ * MATTER — a booster/vaccine topic in an advice-seeking
+ * shape. A definitional or historical question is not this
+ * trigger — and the ground itself holds nothing on the
+ * topic: the corpus's items stand non-serving and are never
+ * struck. The refusal words are the Guide's own, verbatim.
+ * The device mind keeps the same check; the two are pinned
+ * to each other by the battery. */
+export const HEALTH_FENCE_NOTICE =
+  "On getting a booster or a vaccine, the house shares no " +
+  "information, by Aaron's ruling of Dec 15, 2026. That fence stands " +
+  "on every road I have, the carried shelves as much as the library " +
+  "door. For a wound itself, the first aid I do hold is yours if " +
+  "you want it.";
+const HEALTH_TOPIC_PATTERN = /\b(booster\w*|vaccin\w*|immunis\w*|immuniz\w*)\b/i;
+const HEALTH_ASKING_PATTERN = /\b(should i|do i need|do we need|get (a|my|the)|how often|when should|when do i|what about|need (a|one|the)|want (a|one|the)|where can i|book|schedule|sign up|for (the\s+)?(flu|covid|coronavirus)|flu shot|covid shot|booster shot|my shot)\b/i;
+
+export function healthFenceCheck(text) {
+  const value = String(text || "");
+  return HEALTH_TOPIC_PATTERN.test(value) && HEALTH_ASKING_PATTERN.test(value);
 }
 
 /* ── The briefing (design §2b/§3) ───────────────────────────────
@@ -643,6 +691,9 @@ export function createSparkAgent({ config, store, provider, now = () => new Date
      * rate budget is spent and before the provider is called. */
     if (fenceCheck(messages[messages.length - 1].content)) {
       return { mode: "fence", reply: FENCE_NOTICE, actions: [], proposals: [], memories: [], httpStatus: 200 };
+    }
+    if (healthFenceCheck(messages[messages.length - 1].content)) {
+      return { mode: "fence", reply: HEALTH_FENCE_NOTICE, actions: [], proposals: [], memories: [], httpStatus: 200 };
     }
 
     const at = now().getTime();

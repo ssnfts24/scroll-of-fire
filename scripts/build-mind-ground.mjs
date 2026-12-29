@@ -89,7 +89,17 @@ const SECRET_SCREEN = [
   /SPK1-[A-Z0-9-]+/i,
   /spark1-[0-9a-z-]{10,}/i,
   /\b\d{2}-\d-\d{5}-\d{2}\b/,
-  /\b[0-9a-f]{32,}\b[^.]*\b(cert|signer|fingerprint)/i,
+  /* The proximity is bounded (Dec 29, 2026): the pattern's
+   * sentence span [^.]* was written for prose, but the struck
+   * index.json is a token stream with no sentence boundaries,
+   * so the unbounded span matched a checksum TEACHING item
+   * (shelf 36, tool-checksums-sha256sum: the FIPS 180-4 empty
+   * hash and the word "fingerprint" 418 characters apart, in
+   * different sentences) and refused the whole re-strike.
+   * Bounded to 120 characters the pattern still catches its
+   * true shape — a hash standing beside its own label, as a
+   * leaked record prints it — and the teaching item passes. */
+  /\b[0-9a-f]{32,}\b[^.]{0,120}\b(cert|signer|fingerprint)/i,
   /Cassidy|Snohomish/i,
   /sk-ant-[A-Za-z0-9_-]+/,
   /DEEP_MIND_API_KEY\s*[:=]\s*\S+/
