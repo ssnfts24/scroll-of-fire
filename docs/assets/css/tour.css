@@ -1,0 +1,458 @@
+/* The Tour — the Guided Roadmap (Dec 28, 2026).
+ * One Vibe with the house: the dark ground, the family gold, and the
+ * guide's own violet (Semiel's seed-derived hue, 260) carried as his
+ * accent wherever he stands. The road is drawn, not implied: a golden
+ * path runs the page's length and the thirteen stops stand on it. */
+
+.tour-wrap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.tour-visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tour-lede {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  opacity: 0.92;
+  max-width: 42rem;
+}
+
+/* ---------- the guide's stage ---------- */
+
+.tour-stage {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin: 1.75rem 0 1rem;
+  padding: 1.1rem 1.1rem 1.25rem;
+  border: 1px solid rgba(150, 120, 255, 0.38);
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 140% at 12% 0%, rgba(124, 92, 255, 0.16), transparent 55%),
+    rgba(124, 92, 255, 0.05);
+}
+
+.tour-stage-figures {
+  display: flex;
+  gap: 0.9rem;
+  flex: 0 0 auto;
+}
+
+.tour-guide-figure {
+  margin: 0;
+  text-align: center;
+  width: 118px;
+}
+
+.tour-guide-figure figcaption strong {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.tour-guide-figure figcaption span {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+.tour-figure {
+  width: 118px;
+  height: 118px;
+  animation: tour-hover 4.2s ease-in-out infinite;
+}
+
+.tour-figure svg { width: 100%; height: 100%; display: block; }
+
+.tour-figure--visitor { animation-delay: -2.1s; }
+
+@keyframes tour-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.tour-speech { flex: 1 1 auto; min-width: 0; }
+
+.tour-speech-label {
+  margin: 0 0 0.3rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c9b8ff;
+}
+
+.tour-speech-text {
+  margin: 0;
+  font-size: 1.06rem;
+  line-height: 1.55;
+}
+
+.tour-speech-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  opacity: 0.82;
+}
+
+.tour-ask { margin-top: 1rem; }
+
+.tour-ask-label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.tour-ask-row { display: flex; gap: 0.5rem; }
+
+.tour-ask-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  background: rgba(5, 7, 13, 0.65);
+  color: inherit;
+  font: inherit;
+}
+
+.tour-ask-btn {
+  flex: 0 0 auto;
+  padding: 0.6rem 1.1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(201, 162, 39, 0.65);
+  background: rgba(201, 162, 39, 0.14);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tour-ask-btn:hover, .tour-ask-btn:focus-visible {
+  background: rgba(201, 162, 39, 0.26);
+}
+
+.tour-ask-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  opacity: 0.75;
+}
+
+/* ---------- progress ---------- */
+
+.tour-progress { margin: 1.25rem 0 0.5rem; }
+
+.tour-progress-line { margin: 0 0 0.4rem; font-size: 0.95rem; }
+
+.tour-progress-track {
+  height: 8px;
+  border-radius: 99px;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background: rgba(201, 162, 39, 0.08);
+  overflow: hidden;
+}
+
+.tour-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.75), #f3c97a);
+  transition: width 0.5s ease;
+}
+
+/* ---------- the road ---------- */
+
+.tour-road {
+  position: relative;
+  margin-top: 1rem;
+  padding-left: 2.4rem;
+}
+
+.tour-road::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 6px;
+  bottom: 6px;
+  width: 4px;
+  border-radius: 99px;
+  background:
+    repeating-linear-gradient(180deg, #c9a227 0 14px, rgba(201, 162, 39, 0.35) 14px 22px);
+  opacity: 0.85;
+}
+
+.tour-traveller {
+  position: absolute;
+  right: 10px;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  z-index: 3;
+  pointer-events: none;
+  transition: top 0.9s ease;
+  filter: drop-shadow(0 0 10px rgba(150, 120, 255, 0.55));
+}
+
+.tour-traveller svg { width: 100%; height: 100%; display: block; }
+
+.tour-stops {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.tour-stop {
+  position: relative;
+  border: 1px solid rgba(201, 162, 39, 0.32);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.tour-stop[data-active="true"] {
+  border-color: rgba(150, 120, 255, 0.65);
+  background: rgba(124, 92, 255, 0.06);
+}
+
+.tour-stop-node {
+  position: absolute;
+  left: -2.4rem;
+  top: 1.05rem;
+  width: 34px;
+  height: 34px;
+  margin-left: 0;
+  transform: translateX(0);
+  border-radius: 50%;
+  border: 2px solid #c9a227;
+  background: #05070d;
+  color: #f3c97a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.tour-stop[data-visited="true"] .tour-stop-node {
+  background: #c9a227;
+  color: #05070d;
+}
+
+.tour-stop-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.tour-stop-name {
+  margin: 0;
+  font-size: 1.22rem;
+}
+
+.tour-stop-count {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.tour-stop-plain {
+  margin: 0.5rem 0 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.tour-depth-btn {
+  margin-top: 0.7rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 99px;
+  border: 1px solid rgba(201, 162, 39, 0.55);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.tour-depth-btn:hover, .tour-depth-btn:focus-visible {
+  background: rgba(201, 162, 39, 0.14);
+}
+
+.tour-depth-btn[aria-expanded="true"] {
+  background: rgba(201, 162, 39, 0.18);
+}
+
+.tour-depth { margin-top: 0.7rem; }
+
+.tour-depth p {
+  margin: 0 0 0.7rem;
+  line-height: 1.62;
+  font-size: 0.99rem;
+}
+
+.tour-depth-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin: 0.9rem 0 0.3rem;
+}
+
+.tour-depth--technicals p {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  opacity: 0.94;
+}
+
+.tour-comparison {
+  border-left: 3px solid rgba(150, 120, 255, 0.6);
+  padding-left: 0.8rem;
+}
+
+/* ---------- films at a stop ---------- */
+
+.tour-films {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.tour-film {
+  border: 1px solid rgba(201, 162, 39, 0.28);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.tour-film strong { display: block; font-size: 0.97rem; }
+
+.tour-film .tour-film-state {
+  display: inline-block;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.08rem 0.5rem;
+  border-radius: 99px;
+  margin-bottom: 0.3rem;
+}
+
+.tour-film[data-status="live"] .tour-film-state {
+  background: rgba(201, 162, 39, 0.2);
+  color: #f3c97a;
+}
+
+.tour-film[data-status="reserved"] {
+  border-style: dashed;
+  opacity: 0.88;
+}
+
+.tour-film[data-status="reserved"] .tour-film-state {
+  background: rgba(150, 120, 255, 0.16);
+  color: #c9b8ff;
+}
+
+.tour-film a { color: #f3c97a; }
+
+/* ---------- the adoption door at stops 1 and 4 ---------- */
+
+.tour-door {
+  margin-top: 0.9rem;
+  border: 1px solid rgba(150, 120, 255, 0.5);
+  border-radius: 12px;
+  padding: 0.8rem 0.95rem;
+  background: rgba(124, 92, 255, 0.07);
+  line-height: 1.55;
+  font-size: 0.97rem;
+}
+
+.tour-door a { color: #c9b8ff; font-weight: 600; }
+
+/* ---------- the road's end ---------- */
+
+.tour-end {
+  margin: 2rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(201, 162, 39, 0.5);
+  border-radius: 14px;
+  background: rgba(201, 162, 39, 0.07);
+  line-height: 1.6;
+}
+
+.tour-footer-line {
+  max-width: 880px;
+  margin: 1rem auto 0;
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  line-height: 1.5;
+}
+
+/* ---------- onward door (standing pattern, styled here) ---------- */
+
+.onward-door {
+  max-width: 1100px;
+  margin: 2.5rem auto 0;
+  padding: 1.25rem 1rem 1.5rem;
+  border-top: 1px solid rgba(201, 162, 39, 0.35);
+}
+
+.onward-door-lede { margin: 0 0 0.9rem; font-size: 1.05rem; }
+
+.onward-door ul {
+  list-style: none;
+  margin: 0; padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.onward-door a {
+  display: block;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(201, 162, 39, 0.06);
+}
+
+.onward-door a strong { display: block; font-size: 1rem; }
+
+.onward-door a span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  opacity: 0.85;
+  line-height: 1.45;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 640px) {
+  .tour-stage { flex-direction: column; }
+  .tour-stage-figures { align-self: center; }
+  .tour-road { padding-left: 2.1rem; }
+  .tour-road::before { left: 12px; }
+  .tour-stop-node { left: -2.1rem; width: 30px; height: 30px; font-size: 0.82rem; }
+  .tour-traveller { width: 40px; height: 40px; right: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-figure { animation: none; }
+  .tour-traveller { transition: none; }
+  .tour-progress-fill { transition: none; }
+}
