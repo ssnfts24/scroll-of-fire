@@ -117,6 +117,11 @@ const DOMAIN_RULES = [
   [p => [
     "about-aaron.html", "aiyanas-world.html", "aiyana-dashboard.html", "caravan.html",
     "covenant-caravan.html", "episodes.html", "map.html", "hadley/index.html",
+    // Aviva Photography (Dec 29, 2026): Tanya's photography page —
+    // her own room among the people's pages. It stands unlinked from
+    // the front door and the travel bar until Tanya's own eye has
+    // seen it; the registry names it so the page stands whole.
+    "aviva-photography.html",
   ].includes(p), "Stories"],
   [p => p === "witness.html", "Community"],
   [p => p.startsWith("spatt/"), "Products"],

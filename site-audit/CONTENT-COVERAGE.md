@@ -23,7 +23,7 @@ Read the Scroll, search its text, study Hebrew roots and follow Genesis 1–50.
 - **Exodus Restored** — Source only; Root-level restored Exodus text, published through the Downloads catalog.
 - **Walking the Long Line — Genesis 5** — Live; Genesis 5 drawn to scale: walk the line from Adam to Noah, feel how long these lives were, run the count of years yourself, and stop at Enoch — whose 365 years match the year itself. Three readings of that match, side by side; the page takes no side.
 
-### Living Time and Observatory (21 catalog entries)
+### Living Time and Observatory (22 catalog entries)
 
 The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 
@@ -35,6 +35,7 @@ The Pattern Calendar, 13 Moons, Living Time Sphere and witnessed days.
 - **The Codex of Reality and the Living Sphere — A White Paper** — Live; The whole work in one paper: the framework and its method, the 13 Moons, the Living Sphere and its layer programme, the Spark, and the Living Phone — as designed and as built, with the state of each part stated honestly.
 - **13 Moons Rollout Whitepaper** — Live; Phased rollout plan for the 13 Moons Living Time Observatory.
 - **Witness Ledger** — Live; Browser-local record of witnessed days and SHA-256 hashes. Entries stay on this device and do not sync.
+- **Photography by Tanya Volosyanko** — Live; The photography of Tanya Volosyanko: farm country and Northwest light around Randle and Morton, in five named collections. The page stands unlinked from the front door and the travel bar until Tanya's own eye has seen it.
 - **Companions** — Live; Meet a Spark: a small companion made for you on the day you adopt it, named by you, kept on your own device. It grows as you return, visit, and practice, and roams the site with you.
 - **Your Circle** — Live; A Circle is a small group with one shared day on Living Time: the shared day, talk carried by each keeper's Spark, and one list on its face, with the animals, the garden, the projects, the people, the money, the equipment, and maintenance in their places. Held by the keeper's account; its record travels sealed.
 - **The Card Album** — Live; The Codex card album: cards found around the site through real acts — witnessing a day, hearing a word, meeting a Spark — kept on this device, each with its collection face and its game face.
@@ -156,9 +157,9 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 
 ## Repository and deployed-content coverage
 
-- Public HTML pages inspected: **272**.
-- Total master-inventory records: **596**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
-- Public-facing catalog entries: **120**; only explicitly curated entries appear on the Atlas.
+- Public HTML pages inspected: **273**.
+- Total master-inventory records: **597**, including public pages, deployed files, repository-root items, numbered archive files, and planned discovery work.
+- Public-facing catalog entries: **121**; only explicitly curated entries appear on the Atlas.
 - Numbered archive folders are inventoried file-by-file, while downloads snapshot differences are kept separate from historical integrity data.
 - Root files not already published through the archive or explicitly approved remain classified as development-only; no such file is automatically linked from the public catalog.
 
@@ -174,7 +175,7 @@ Integrity-sealed downloads, preserved originals and the interactive archive.
 ## Current resource-type counts
 
 - Deployed Markdown documents: 76
-- HTML pages: 272
+- HTML pages: 273
 - Numbered archive file: 141
 - Numbered archive folder: 7
 - Repository folder: 12
