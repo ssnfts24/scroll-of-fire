@@ -272,6 +272,106 @@
   color: var(--aviva-amber);
 }
 
+/* ---------- the prints (her store) ---------- */
+
+.aviva-prints {
+  padding: 4.5rem 0 1.5rem;
+  border-top: 1px solid var(--aviva-hairline);
+  margin-top: 3.5rem;
+}
+
+.aviva-prints-name {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  margin: 0 0 0.7rem;
+}
+
+.aviva-prints .aviva-room-note { max-width: 44rem; }
+
+.aviva-print-list {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+
+.aviva-print-card { margin: 0; }
+
+.aviva-print-mat {
+  padding: 14px;
+  background: var(--aviva-cream);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+}
+
+.aviva-print-mat img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.aviva-print-card figcaption { padding: 1.1rem 0.25rem 0; }
+
+.aviva-print-title {
+  display: block;
+  font-size: 1.18rem;
+  letter-spacing: 0.025em;
+}
+
+.aviva-print-line {
+  display: block;
+  margin-top: 0.35rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--aviva-cream-dim);
+}
+
+.aviva-print-price {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  color: var(--aviva-amber);
+}
+
+.aviva-print-pending {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--aviva-cream-dim);
+}
+
+.aviva-print-buy {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.7rem 1.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--aviva-amber);
+  color: var(--aviva-amber);
+  text-decoration: none;
+  letter-spacing: 0.08em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aviva-print-buy { transition: background 0.3s ease, color 0.3s ease; }
+  .aviva-print-mat { transition: transform 0.45s ease, box-shadow 0.45s ease; }
+  .aviva-print-card:hover .aviva-print-mat {
+    transform: translateY(-4px);
+    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.6);
+  }
+}
+.aviva-print-buy:hover,
+.aviva-print-buy:focus-visible {
+  background: var(--aviva-amber);
+  color: #262019;
+}
+
 /* ---------- about ---------- */
 
 .aviva-about {
@@ -541,7 +641,7 @@
 @media print {
   body { background: #fff !important; }
   .living-nav, .site-footer, .onward-door, .aviva-hero,
-  .aviva-river, .aviva-room, .aviva-seat, .aviva-contact,
+  .aviva-river, .aviva-room, .aviva-prints, .aviva-seat, .aviva-contact,
   .aviva-lightbox, .skip-link { display: none !important; }
   .aviva-wrap { background: #fff !important; }
   .aviva-main { padding: 0; max-width: none; }

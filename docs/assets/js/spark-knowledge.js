@@ -100,6 +100,12 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "aviva-photography.html",
+   "name": "Photography by Tanya Volosyanko · Codex of Reality",
+   "about": "The photography of Tanya Volosyanko: farm country and Northwest light around Randle and Morton.",
+   "domain": "Stories"
+  },
+  {
    "path": "birthday.html",
    "name": "The Birthday Spark",
    "about": "The Birthday Spark puts a birthday party together for a kid you name: candles, games, and a whole page party, different every time.",

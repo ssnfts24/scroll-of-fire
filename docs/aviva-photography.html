@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101216">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="The photography of Tanya Volosyanko: farm country and Northwest light around Randle and Morton. Moons over still water, golden hour skies, small things held to the sun, and the household cat.">
+  <meta name="description" content="The photography of Tanya Volosyanko: farm country and Northwest light around Randle and Morton. Moons over still water, golden hour skies, small things held to the sun, and cats in good light.">
   <link rel="canonical" href="https://codexofreality.org/aviva-photography.html">
 
   <meta property="og:title" content="Photography by Tanya Volosyanko">
@@ -36,7 +36,12 @@
   <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
   <link rel="stylesheet" href="assets/css/aviva.css?v=20261229-1">
   <script defer src="assets/js/site.js"></script>
-  <script defer src="assets/js/aviva.js?v=20261229-1"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-version.js"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-data.js"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-format.js"></script>
+  <script defer src="assets/js/calendar/pattern-calendar-boundary.js"></script>
+  <script defer src="assets/js/calendar/pattern-calendar.js"></script>
+  <script defer src="assets/js/aviva.js?v=20261229-2"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
   <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
@@ -76,7 +81,7 @@
 
   <div class="aviva-wrap">
     <header class="aviva-hero">
-      <img class="aviva-hero-img" data-hero-img src="assets/img/aviva/lake-and-moon/lake-and-moon-01.jpg" alt="A mountain lake at dusk: a full moon rising over peaks that still glow orange, their light reflected in still water">
+      <img class="aviva-hero-img" data-hero-img src="assets/img/aviva/lake-and-moon/lake-and-moon-01.jpg" width="2048" height="1536" alt="A mountain lake at dusk: a full moon rising over peaks that still glow orange, their light reflected in still water">
       <div class="aviva-hero-shade" aria-hidden="true"></div>
       <div class="aviva-hero-text">
         <h1 class="aviva-hero-name" data-studio-name>Photography</h1>
@@ -93,6 +98,13 @@
       </section>
 
       <div data-rooms></div>
+
+      <section class="aviva-prints" id="prints" aria-labelledby="aviva-prints-h">
+        <p class="aviva-eyebrow">Her Own Store</p>
+        <h2 id="aviva-prints-h" class="aviva-prints-name"><span data-studio-name>Photography</span> Prints</h2>
+        <p class="aviva-room-note" data-prints-note></p>
+        <ul class="aviva-print-list" data-prints-list></ul>
+      </section>
 
       <section class="aviva-about" id="about" aria-labelledby="aviva-about-h">
         <p class="aviva-eyebrow">The Photographer</p>
@@ -128,7 +140,7 @@
   <div class="aviva-lightbox" data-aviva-lightbox role="dialog" aria-modal="true" aria-hidden="true" aria-label="Photograph viewer">
     <div class="aviva-lightbox-inner">
       <div class="aviva-lightbox-mat">
-        <img data-lb-img src="assets/img/aviva/lake-and-moon/lake-and-moon-01.jpg" alt="">
+        <img data-lb-img src="assets/img/aviva/lake-and-moon/lake-and-moon-01.jpg" width="2048" height="1536" alt="">
       </div>
       <div class="aviva-lightbox-caption">
         <div class="aviva-lightbox-title" data-lb-title></div>

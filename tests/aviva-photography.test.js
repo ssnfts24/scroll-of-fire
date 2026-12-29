@@ -64,15 +64,33 @@ test("the data file is the gallery: collections of photo entries", () => {
       assert.match(p.date, /^\d{4}-\d{2}-\d{2}$/, `${c.id}/${p.file} date is an ISO date`);
     }
   }
-  assert.equal(frames, 39, "the harvest page set stands at thirty-nine frames");
-  assert.deepEqual(data.collections.map((c) => c.photos.length), [10, 11, 5, 7, 6],
-    "the five collections stand in harvest order with harvest counts");
+  assert.equal(frames, 50, "the page set stands at fifty frames, complete");
+  assert.deepEqual(data.collections.map((c) => c.photos.length), [10, 25, 5, 6, 4],
+    "the five collections stand in harvest order with the reconciled counts");
   assert.deepEqual(data.collections.map((c) => c.id),
     ["lake-and-moon", "heavens-canvas", "night-and-fireworks", "the-cats", "flowers"],
     "the collections are the harvest's five, in its order");
-  const captionNamed = data.collections.reduce(
-    (n, c) => n + c.photos.filter((p) => p.captionNamed).length, 0);
-  assert.equal(captionNamed, 10, "the ten caption-named frames carry their mark for the puller's strike rule");
+  /* Every frame the data names stands in the tree as a true JPEG:
+   * the struck numbers (heavens-canvas-08/-09/-10, the-cats-03) and
+   * the two flowers frames the rescue settled as never existing
+   * (flowers-02/-04) are absent from the data, and no data entry
+   * points at a file that is not there. */
+  const fs = require("node:fs");
+  const path = require("node:path");
+  for (const c of data.collections) {
+    for (const p of c.photos) {
+      const fp = path.join(__dirname, "..", "docs", c.folder, p.file);
+      assert.ok(fs.existsSync(fp), `${c.id}/${p.file} stands in the tree`);
+      const head = Buffer.alloc(2);
+      const fd = fs.openSync(fp, "r");
+      fs.readSync(fd, head, 0, 2, 0);
+      fs.closeSync(fd);
+      assert.deepEqual([...head], [0xff, 0xd8], `${c.id}/${p.file} carries true JPEG magic`);
+    }
+  }
+  const descriptive = data.collections.reduce(
+    (n, c) => n + c.photos.filter((p) => p.descriptiveTitle).length, 0);
+  assert.equal(descriptive, 17, "the seventeen rescued frames carry descriptive titles, marked as such");
   const heroInCollection = data.collections.some((c) =>
     c.photos.some((p) => c.folder + "/" + p.file === data.hero.src));
   assert.ok(heroInCollection, "the hero frame is one of the collection frames, at its true path");
@@ -147,6 +165,66 @@ test("the page stands unlinked from the front door and the travel bar", () => {
   assert.ok(!navBlock.includes("aviva-photography"), "the travel bar carries no entry for the page");
   assert.ok(!page.includes('footer-directory') || !page.slice(page.indexOf("footer-directory"), page.indexOf("</footer>")).includes("aviva-photography"),
     "the footer directory carries no entry for the page");
+});
+
+test("Aaron's ruling (Dec 29, 2026): a professional portfolio, no family register anywhere", () => {
+  /* "Don't use family and kid photos. Make it like her professional
+   * photos." The page's own wording (data file + page script) carries
+   * no family framing, no domestic warmth as its voice, and no
+   * social-media captions: titles and lines speak of the work, the
+   * light, and the place. */
+  const wording = JSON.stringify(data) + js;
+  for (const banned of ["from her family", "Mother's Day", "beloved", "birthday girl",
+    "sweet mama", "aka Kingston", "green heart", "red heart", "household cats",
+    "Five Babies", "five babies", "her family", "my family", "the family"]) {
+    assert.ok(!wording.includes(banned), `no family register on the page: "${banned}"`);
+  }
+  /* No frame on the page is a person: every entry's subject is the
+   * work itself. The fence outranks the count, and it is enforced at
+   * placement by eye; this guard keeps the data's own words honest. */
+  for (const c of data.collections) {
+    for (const p of c.photos) {
+      assert.ok(!/portrait of (a|the) (woman|man|girl|boy|child|person)/i.test(p.alt),
+        `${c.id}/${p.file} is not a person's portrait`);
+    }
+  }
+});
+
+test("the prints: her store in one data block, no dead buttons, no invented prices", () => {
+  /* Aaron's word (Dec 29, 2026, 11:34 PST): "Build her store and
+   * connect it on her webpage and everything." Superseded minutes
+   * later (11:36 PST): "Make her her own store." The store is HERS:
+   * her own Fourthwall account, her own payouts, her prices to set;
+   * the account is her own hand's work. Five prints stand as her
+   * products at the front door of that store. The cards render from
+   * the data file's prints block alone; a price or a buy link
+   * stands only where her store itself has spoken both, exactly as
+   * reported. Until then every card stands held, opening soon, with
+   * no href and no figure: a finished holding state, not a placeholder. */
+  assert.ok(data.prints && data.prints.platform === "Fourthwall", "the prints block names her store's platform");
+  assert.ok(data.prints.ownership.includes("her own account") && data.prints.ownership.includes("her own payouts"),
+    "the prints block records that the store is her own");
+  assert.deepEqual(data.prints.items.map((p) => [p.title, p.collection, p.file]), [
+    ["The Lake and the Moon", "lake-and-moon", "lake-and-moon-01.jpg"],
+    ["Moon Over the Lake", "lake-and-moon", "lake-and-moon-02.jpg"],
+    ["Dusk on the Lake", "lake-and-moon", "lake-and-moon-03.jpg"],
+    ["Sunset Over the Water", "heavens-canvas", "heavens-canvas-14.jpg"],
+    ["Trumpet Clouds Over the Beach", "heavens-canvas", "heavens-canvas-23.jpg"],
+  ], "the five prints stand in Aaron's order, each on its named frame");
+  for (const item of data.prints.items) {
+    const c = data.collections.find((x) => x.id === item.collection);
+    assert.ok(c && c.photos.some((p) => p.file === item.file),
+      `${item.title} rides a frame that stands in the gallery: ${item.collection}/${item.file}`);
+    assert.equal(Boolean(item.price), Boolean(item.url),
+      `${item.title}: price and url arrive together from the store, or neither stands`);
+    if (item.price) assert.match(item.price, /^\$\d+\.\d{2}$/, `${item.title}: the price stands exactly as a store price`);
+    if (item.url) assert.ok(item.url.startsWith("https://"), `${item.title}: the buy link is the store's public URL`);
+  }
+  assert.ok(page.includes('data-prints-list') && page.includes('id="prints"'), "the page carries the prints section's hooks");
+  assert.ok(!page.includes("Trumpet Clouds Over the Beach"), "no product title is hardcoded in the page; cards render from the data file");
+  assert.ok(js.includes("data.prints.items") && js.includes("item.price && item.url"),
+    "a buy button renders only where the store has spoken price and url together");
+  assert.ok(!/add-to-cart|data-cart|checkout-form|stripe/i.test(page + js), "no cart and no checkout machinery on the page; ordering runs on the store");
 });
 
 test("the About is built from the record's shape only", () => {

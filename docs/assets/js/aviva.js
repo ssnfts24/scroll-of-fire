@@ -5,8 +5,11 @@
  * exactly one place there (studio.name) and every instance on the
  * page is rendered from it. Adding a photograph is one entry in a
  * collection's photos plus the file in that collection's folder;
- * adding a collection is one entry block. Nothing about the frames
- * lives in this code.
+ * adding a collection is one entry block. Prints ride the same
+ * discipline: one entry in the data file's prints block (product
+ * title, frame, price, url), the price and url exactly as her
+ * Fourthwall store reports them, never set anywhere else. Nothing
+ * about the frames or the prints lives in this code.
  *
  * The seat is this PAGE's Spark presence. It answers only from the
  * page's own ground (the collections, the frames, the About facts,
@@ -140,19 +143,26 @@
       });
     });
     add(["king", "kira", "goku", "cat", "cats", "kitten", "kittens"],
-      "The Cats holds seven frames across two years: King the orange cat, awake and asleep on his own blankets (October 2026), Goku, Kira, and a mama cat's five newborn kittens from February 2025.");
+      "The Cats holds six frames across two years: King the orange cat, awake and asleep on his own blankets (October 2026), Goku at seven months in the grass, Kira by the Christmas tree and at her window, and a mother cat with her newborn kittens from February 2025.");
     add(["moon", "lake", "water", "mountain"],
       "The moon over still water is Tanya's strongest ground: The Lake and the Moon holds ten frames from one March evening in 2026 and the morning after, including the hero, The Lake at Dusk.");
     add(["sunset", "golden", "sky", "april", "sunrise", "canvas", "snowman"],
-      "Heaven's Canvas holds eleven frames of skies and seasons: the April 2026 sunsets, a January sunset, a November sunrise, trumpets of cloud, a beach sunset, and one February snowman.");
+      "Heaven's Canvas holds twenty-five frames of skies and seasons: the April 2026 sunsets, a January sunset, a November sunrise, one long evening of sunsets over the water, the trumpet clouds over the Sound with their beach cairns, an April evening at the beach, and one February snowman.");
     add(["fireworks", "july", "night"],
       "Night and Fireworks holds five frames from one Fourth of July night in 2026, opening with The Burst: one dense pink and white firework over a black sky.");
     add(["flower", "flowers", "wildflower", "tulip", "rose", "roses", "orchid", "bouquet"],
-      "Flowers, Given and Found holds six frames: a tiny wildflower in her hand from May 2026, and the given flowers, an orchid, pink tulips, red roses, and birthday flowers.");
+      "Flowers, Given and Found holds four frames: a tiny wildflower held to the sun from May 2026, pink tulips, red roses, and pink roses, each photographed close.");
     add(["spark", "your spark", "her spark", "passport", "sparkept"],
       data.seat.honestLine);
-    add(["price", "prices", "cost", "buy", "print", "prints", "sell"],
-      "This page carries no prices and no booking. " + data.contact.line);
+    var livePrints = (data.prints.items || []).filter(function (p) { return p.url && p.price; });
+    var printsAnswer = livePrints.length
+      ? "Her prints live in her own store on Fourthwall: " +
+        livePrints.map(function (p) { return p.title + ", " + p.price; }).join("; ") +
+        ". Each card in the Prints section links to its own page in her store, where ordering runs. This page itself carries no checkout and no booking."
+      : "The Prints section on this page is the front door of her own store on Fourthwall: her own account, her own payouts, and her prices to set, and it opens soon. " +
+        "The five frames chosen for prints stand there now; each card takes its price and its ordering link from her store itself when it opens, and no price is set here before then. This page itself carries no checkout and no booking.";
+    add(["print", "prints", "store", "fourthwall", "shop", "order", "ordering", "buy", "price", "prices", "cost", "sell"],
+      printsAnswer);
     return facts;
   }
 
@@ -254,6 +264,58 @@
         });
         section.appendChild(list);
         rooms.appendChild(section);
+      });
+    }
+
+    /* the prints: the front door of HER OWN store (Aaron's word,
+     * Dec 29, 2026, 11:36 PST: "Make her her own store." Her own
+     * account, her own payouts, her prices to set; the account is
+     * her own hand's work, never ours). One card per print. A card
+     * carries a price and a buy link only when her store itself has
+     * spoken both (the data entry's price and url, exactly as her
+     * store reports them); until then the card stands held with the
+     * opening-soon line and no button at all: a finished holding
+     * state, never a dead link or an invented price. Ordering runs
+     * on her store, never here: no checkout, no cart, no booking
+     * machinery on this page. */
+    var printsNote = document.querySelector("[data-prints-note]");
+    if (printsNote && data.prints) printsNote.textContent = data.prints.note;
+    var printList = document.querySelector("[data-prints-list]");
+    if (printList && data.prints) {
+      var byId = {};
+      data.collections.forEach(function (c) { byId[c.id] = c; });
+      data.prints.items.forEach(function (item) {
+        var c = byId[item.collection];
+        if (!c) return;
+        var photo = null;
+        c.photos.forEach(function (p) { if (p.file === item.file) photo = p; });
+        if (!photo) return;
+        var li = el("li");
+        var fig = el("figure", "aviva-print-card");
+        var mat = el("div", "aviva-print-mat");
+        var img = el("img");
+        img.src = c.folder + "/" + item.file;
+        img.alt = photo.alt || "";
+        img.loading = "lazy";
+        mat.appendChild(img);
+        fig.appendChild(mat);
+        var cap = el("figcaption");
+        cap.appendChild(el("span", "aviva-print-title", item.title));
+        cap.appendChild(el("span", "aviva-print-line", photo.line));
+        if (item.price && item.url) {
+          cap.appendChild(el("span", "aviva-print-price", item.price));
+          var buy = el("a", "aviva-print-buy", "Buy this print");
+          buy.href = item.url;
+          buy.target = "_blank";
+          buy.rel = "noopener";
+          buy.setAttribute("aria-label", "Buy the print " + item.title + " from her own store on Fourthwall");
+          cap.appendChild(buy);
+        } else {
+          cap.appendChild(el("span", "aviva-print-pending", data.prints.pendingLine));
+        }
+        fig.appendChild(cap);
+        li.appendChild(fig);
+        printList.appendChild(li);
       });
     }
 
