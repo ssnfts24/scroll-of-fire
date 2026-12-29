@@ -22,6 +22,15 @@ const test = require("node:test");
 
 const root = path.resolve(__dirname, "..");
 const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
 
 test("the Archive console section is off the Sphere page", () => {
   const page = read("docs/living-time-sphere.html");
@@ -34,7 +43,7 @@ test("the Archive console section is off the Sphere page", () => {
 });
 
 test("the archive kernel stands in the day room, under its existing ids", () => {
-  const page = read("docs/living-time-sphere.html");
+  const page = readPageWithInline("docs/living-time-sphere.html");
   assert.ok(page.includes('id="sphere-day-archive"'), "the day-room archive block stands");
   for (const id of ["obs-record-count", "obs-export", "obs-import", "obs-import-file"]) {
     assert.ok(page.includes(`id="${id}"`), `the archive tool keeps its id: ${id}`);

@@ -9,6 +9,15 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const read = relative => fs.readFileSync(path.join(root, relative), "utf8");
 
+// CSP cure (Dec 28, 2026): the sphere page's own scripts moved to external
+// files under assets/js/inline/; read each one in place of its tag so the
+// page reads whole, in true document order.
+function readPageWithInline(relative) {
+  const pageHtml = read(relative);
+  return pageHtml.replace(/<script[^>]*src="(assets\/js\/inline\/[a-f0-9]+\.js)"[^>]*>/g,
+    (tag, src) => read("docs/" + src));
+}
+
 function workspaceContext() {
   const context = { console, Date, Intl, Math, setTimeout, clearTimeout };
   context.globalThis = context;
@@ -55,7 +64,7 @@ test("shared mount reports baseline, upgrade, fallback, and active renderer stat
 });
 
 test("Observatory workspace exposes local-first records, quests, recurrence, import, and map wiring", () => {
-  const html = read("docs/living-time-sphere.html");
+  const html = readPageWithInline("docs/living-time-sphere.html");
   const code = read("docs/assets/js/sphere/living-time-observatory-workspace.js");
   const css = read("docs/assets/css/observatory-workspace.css");
   assert.ok(html.includes("living-time-observatory-workspace.js"));

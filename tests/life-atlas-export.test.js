@@ -9,6 +9,15 @@ const Repository = require('../docs/assets/js/life-atlas/life-atlas-repository.j
 
 const root = path.resolve(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
 
 function stripRelationIds(records) {
   return records.map(record => ({
@@ -119,7 +128,7 @@ test('backup filename is dated and JSON', () => {
 });
 
 test('Living Sphere Life Atlas panel offers the backup download and restore path', () => {
-  const html = read('docs/living-time-sphere.html');
+  const html = readPageWithInline('docs/living-time-sphere.html');
   assert.match(html, /life-atlas-export\.js\?v=/);
   assert.match(html, /id="life-atlas-export-backup"/);
   assert.match(html, /Download Backup \(JSON\)/);

@@ -42,6 +42,13 @@ const page = fs.readFileSync(
   path.join(root, "docs/living-time-sphere.html"),
   "utf8"
 );
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const pageAssembled = page.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+  (tag, src) => `<script src="${src}"></script><script>\n${fs.readFileSync(path.join(root, "docs", src), "utf8")}\n</script>`);
+
 
 const FAMILY = [
   "assets/js/spark-companion.js",
@@ -67,12 +74,23 @@ test("online-perf: the Spark family rides the late set, in order", () => {
   }
 });
 
-test("online-perf: no parser-blocking script stands in the head", () => {
+test("online-perf: no parser-blocking script stands in the head beyond the named boot set", () => {
   const head = page.slice(0, page.indexOf("</head>"));
   const blocking = [...head.matchAll(/<script(?![^>]*\bdefer\b)[^>]*\ssrc="([^"]+)"/g)]
     .map((m) => m[1])
     .filter((src) => !src.startsWith("data:"));
-  assert.deepEqual(blocking, []);
+  // The named boot set (Dec 28, 2026): the base-href setter, the
+  // app-mode boot mark, the Discord gate, and the phase loader.
+  // These four must run before first paint; until the CSP cure
+  // they stood inline, invisible to this regex. The cure moved
+  // them verbatim into external files — same boot order, same
+  // blocking, now named. Any further blocking head script fails.
+  assert.deepEqual(blocking, [
+    "assets/js/inline/269f210fa9884b75.js",
+    "assets/js/inline/18b885c4a72e8727.js",
+    "assets/js/inline/db87a00c20ad6df4.js",
+    "assets/js/inline/db743154b0655d96.js",
+  ]);
 });
 
 test("online-perf: the midnight layer and the schedule core stay at boot", () => {
@@ -87,8 +105,8 @@ test("online-perf: the midnight layer and the schedule core stay at boot", () =>
 });
 
 test("online-perf: the late loader still stands at the end of the body", () => {
-  assert.ok(page.includes('script[data-sphere-late][data-src]'));
-  assert.ok(page.includes("__sphereLateLoaded"));
+  assert.ok(pageAssembled.includes('script[data-sphere-late][data-src]'));
+  assert.ok(pageAssembled.includes("__sphereLateLoaded"));
 });
 
 test("online-perf: item H — the zoom furniture stands lighter at phone width (the chip's face made opaque by the Label Discipline law, Dec 3, 2026)", () => {

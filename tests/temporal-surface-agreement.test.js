@@ -367,7 +367,13 @@ test(
 
     // The Sphere page (Today card + day view) loads the cursor, and
     // its Today module resolves positions through it.
-    const spherePage = read("docs/living-time-sphere.html");
+    // The Sphere page's inline scripts were extracted to
+    // assets/js/inline/ under the house CSP road (Dec 28, 2026);
+    // read the page as the browser assembles it — each extracted
+    // file's content standing where its script tag stands.
+    const spherePage = read("docs/living-time-sphere.html").replace(
+      /<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+      (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
     assert.match(spherePage, /temporal-cursor-controller\.js/);
     assert.match(spherePage, /living-time-sphere-day-zoom\.js/);
 

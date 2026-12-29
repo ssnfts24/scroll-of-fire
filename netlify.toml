@@ -35,13 +35,18 @@
 # (docs/assets/vendor/mathjax, v3.2.2) and every executable inline script
 # outside the two named remainder paths was moved to an external file
 # (docs/assets/js/inline/), so the site-wide script-src is 'self' only —
-# no 'unsafe-inline', no CDN. Named remainders keeping 'unsafe-inline'
-# in their per-path overrides below: "/" + "/index.html" (the front
+# no 'unsafe-inline', no CDN. Named remainder keeping 'unsafe-inline'
+# in its per-path overrides below: "/" + "/index.html" (the front
 # door's inline boot/Discord-Activity scripts — the gate strike's file,
-# cured there or by hash next) and "/living-time-sphere.html" (the
-# protected R1.7 Sphere page — its inline scripts move only under an
-# R1.7 release). Inline <script type="application/ld+json"> data blocks
-# are not executable and are not governed by script-src.
+# cured there or by hash next). "/living-time-sphere.html" left the
+# remainder list Dec 28, 2026: under Aaron's release of the Sphere
+# loop cure for the site tree ("fix it all"), the Sphere page's nine
+# inline scripts and its one inline click handler moved to external
+# files under docs/assets/js/inline/ like every other page, so its
+# override below now carries script-src 'self' too — only its
+# Discord-Activity frame-ancestors widening remains. Inline
+# <script type="application/ld+json"> data blocks are not
+# executable and are not governed by script-src.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -104,7 +109,17 @@
 [[headers]]
   for = "/living-time-sphere.html"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
+    X-Frame-Options = "ALLOW-FROM https://discord.com"
+
+# The pretty URL is the road visitors actually walk (Dec 28, 2026):
+# the .html rule above never matched it, so the site-wide rule governed
+# and refused the page's own scripts. Same values, both forms — the
+# front door's "/" + "/index.html" pattern.
+[[headers]]
+  for = "/living-time-sphere"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com https://historical-forecast-api.open-meteo.com https://air-quality-api.open-meteo.com https://services.swpc.noaa.gov; frame-ancestors 'self' https://discord.com https://*.discord.com https://*.discordsays.com; base-uri 'self'; form-action 'self'; object-src 'none'; worker-src 'self'"
     X-Frame-Options = "ALLOW-FROM https://discord.com"
 
 # Hosted SPATT shops (Dec 6, 2026): /spatt/<name> serves the

@@ -2357,6 +2357,42 @@ test("no R1.7 protected file is touched by this branch", () => {
   const carriesRangerRim = changed.has(
     "docs/assets/js/dino-seats.js"
   );
+  /*
+   * Web loop-cure + CSP extraction declaration (Dec 28, 2026 —
+   * Aaron's named word in the main chat: "Go ahead in the
+   * scroll-of-fire tree despite the flag — web Sphere copy too",
+   * the same word that released the Living Day v63.45 Sphere loop
+   * cure earlier that night). This change set declares itself by
+   * carrying its signature file (the Sphere page's boot/phase
+   * loader, extracted from the page's inline scripts to
+   * docs/assets/js/inline/ under the house CSP road — it lives
+   * outside the protected directories), and its declared set
+   * names exactly the two protected paths it touches, each
+   * flagged in the PR in capital terms with regression proof:
+   *   - the animation module (the loop cure only, struck in the
+   *     v63.45 discipline: the catch counts the frame error,
+   *     reports it, still fires the error callback, and
+   *     reschedules; only 30 consecutive failures stop the loop;
+   *     a successful frame resets the count. Control handling
+   *     only — no geometry, camera, motion, or label line
+   *     moves. Proven by fault injection over the real file:
+   *     one error → alive; 30 in a row → stopped; 29 + success
+   *     + 29 → alive; the pre-cure file fails as diagnosed);
+   *   - the page (its nine inline scripts extracted verbatim to
+   *     external files and one inline onclick moved to its own
+   *     file, so the page's own CSP stops refusing its scripts;
+   *     tags and load order otherwise as they stood).
+   * PatternCalendar and the rest of the canonical pipeline are
+   * byte-untouched. Every other protected path still fails this
+   * test loudly.
+   */
+  const loopCureDeclaredProtected = new Set([
+    "docs/living-time-sphere.html",
+    "docs/assets/js/sphere/living-time-sphere-animation.js"
+  ]);
+  const carriesLoopCure = changed.has(
+    "docs/assets/js/inline/db743154b0655d96.js"
+  );
   for (const file of changed) {
     if (!protectedPaths.has(file)) continue;
     assert.ok(
@@ -2419,7 +2455,8 @@ test("no R1.7 protected file is touched by this branch", () => {
         (carriesOpenCommons && openCommonsDeclaredProtected.has(file)) ||
         (carriesBiggerStep && biggerStepDeclaredProtected.has(file)) ||
         (carriesDigitalPass && digitalPassDeclaredProtected.has(file)) ||
-        (carriesRangerRim && rangerRimDeclaredProtected.has(file)),
+        (carriesRangerRim && rangerRimDeclaredProtected.has(file)) ||
+        (carriesLoopCure && loopCureDeclaredProtected.has(file)),
       `R1.7 protected file changed: ${file}`
     );
   }

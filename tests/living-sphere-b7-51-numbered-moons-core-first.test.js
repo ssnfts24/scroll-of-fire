@@ -4,6 +4,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
+
 
 test('B7.51/B7.55 keeps all 13 Pattern Moons distinct while Moon identity is label-driven', () => {
   const src = read('docs/assets/js/sphere/living-time-sphere-renderer-3d.js');
@@ -68,7 +78,7 @@ test('B7.51/B7.55 mobile calendar keeps adjacent Moons available for a flowing s
 
 test('B7.51 defers non-critical planner/import/workspace code until first Sphere frame', () => {
   const renderer = read('docs/assets/js/sphere/living-time-sphere-renderer-3d.js');
-  const sphere = read('docs/living-time-sphere.html');
+  const sphere = readPageWithInline('docs/living-time-sphere.html');
   assert.match(renderer, /sof:sphere-first-frame/);
   assert.match(sphere, /B7\.(?:51|52) CORE-FIRST BOOT/);
   assert.match(sphere, /document\.addEventListener\("sof:sphere-first-frame"/);

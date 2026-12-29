@@ -5,6 +5,15 @@ const path = require('node:path');
 
 const root = path.join(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
 const Importers = require(path.join(root, 'docs/assets/js/life-atlas/life-atlas-importers.js'));
 const Ingestion = require(path.join(root, 'docs/assets/js/life-atlas/life-atlas-ingestion.js'));
 const Repository = require(path.join(root, 'docs/assets/js/life-atlas/life-atlas-repository.js'));
@@ -92,7 +101,7 @@ test('B7.49 preserves B7.48 single GPU symbol atlas rather than returning to spr
 });
 
 test('B7.49/B7.52 planner startup authorities remain cache-busted without forcing 3D projection into ambient Moons', () => {
-  const sphere = read('docs/living-time-sphere.html');
+  const sphere = readPageWithInline('docs/living-time-sphere.html');
   const moons = read('docs/moons.html');
   for (const asset of [
     'life-atlas-repository.js','life-atlas-indexeddb.js','life-atlas-planner.js'

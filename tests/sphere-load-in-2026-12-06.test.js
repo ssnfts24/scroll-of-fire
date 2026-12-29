@@ -13,6 +13,16 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const read = (rel) => fs.readFileSync(path.join(__dirname, "..", rel), "utf8");
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
+
 
 test("the hub plate follows the shown day on the lightweight path", () => {
   const renderer = read("docs/assets/js/sphere/living-time-sphere-renderer-3d.js");
@@ -100,7 +110,7 @@ test("the sky line is one element, adopted and re-seated, never twinned", () => 
 });
 
 test("the cursor rides its own lane from DOMContentLoaded", () => {
-  const page = read("docs/living-time-sphere.html");
+  const page = readPageWithInline("docs/living-time-sphere.html");
   assert.match(page, /const cursorLaneSrcs = \[/, "the lane stands in the boot script");
   const lane = page.slice(page.indexOf("const cursorLaneSrcs = ["), page.indexOf("];", page.indexOf("const cursorLaneSrcs = [")));
   assert.ok(lane.indexOf("temporal-coordinate-engine.js") >= 0 &&

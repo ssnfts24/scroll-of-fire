@@ -2,52 +2,9 @@
 <html lang="en" dir="ltr" class="sof living-time-sphere-page" data-day-boundary="sunset">
 <head>
   <base href="./">
-  <script>
-    if (location.hostname === "ssnfts24.github.io") {
-      const base = document.querySelector("base");
-      if (base) base.setAttribute("href", "/scroll-of-fire/");
-    }
-  </script>
-  <script>
-    /* Gate D app mode (prepared Nov 23, 2026 — design v3 §3.2/§14
-       call 4): when the Sphere is opened inside the Spark. Living
-       Day app (?sofapp=1, latched for the session), the page marks
-       itself before first paint so its own app-mode stylesheet —
-       not an injected one — carries the framing. On the open web
-       this sets nothing. */
-    try {
-      if (new URLSearchParams(location.search).has("sofapp")
-        || sessionStorage.getItem("sofAppMode") === "1") {
-        sessionStorage.setItem("sofAppMode", "1");
-        document.documentElement.classList.add("sof-app-mode");
-        document.documentElement.dataset.sofApp = "1";
-      }
-    } catch (e) { /* storage unavailable: the web face stands */ }
-  </script>
-  <script>
-    /* Discord Activity mode (Dec 4, 2026): when Discord
-       launches the Sphere as an Activity it loads the site's
-       mapped root in its sandboxed iframe carrying launch
-       params (frame_id, instance_id, platform), and the
-       homepage hands the visit — params and all — to this
-       page. Mark the mode before first paint, the same gated
-       pattern as the app mode above, so the mode's own shell
-       stylesheet (woken by sphere-discord-activity.js, never
-       loaded on the open web) carries the framing, and the
-       bridge can run the Embedded App SDK handshake. On the
-       open web this sets nothing. */
-    try {
-      var sofDiscordParams = new URLSearchParams(location.search);
-      if ((sofDiscordParams.has("frame_id")
-            && sofDiscordParams.has("instance_id")
-            && sofDiscordParams.has("platform"))
-          || sessionStorage.getItem("sofDiscordMode") === "1") {
-        sessionStorage.setItem("sofDiscordMode", "1");
-        document.documentElement.classList.add("sof-discord-mode");
-        document.documentElement.dataset.sofDiscord = "1";
-      }
-    } catch (e) { /* storage unavailable: the web face stands */ }
-  </script>
+  <script src="assets/js/inline/269f210fa9884b75.js"></script>
+  <script src="assets/js/inline/18b885c4a72e8727.js"></script>
+  <script src="assets/js/inline/db87a00c20ad6df4.js"></script>
   <meta charset="utf-8">
   <title>Living Time Sphere · The 13 Moons Remnant Living Time Observatory</title>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -330,232 +287,7 @@
   <!-- B7.52 CORE-FIRST BOOT: keep the interactive instrument ahead of
        planner/import/workspace parsing. Small planner controls join first;
        import/runtime/workspace tools are spread across later idle slices. -->
-  <script>
-  (() => {
-    "use strict";
-    const phaseOne = [
-      // Protected repair (Aaron's word, Nov 22, 2026): the canonical cursor
-      // and the everyday toolbar bindings are established in the FIRST
-      // deferred phase, not the last. They sat in phase three, so the
-      // toolbar's Today/prev/next buttons were inert and the Day World's
-      // door stood disabled until the whole idle queue drained — dead
-      // controls on the page's own first screen. The cursor is the head of
-      // the canonical pipeline and the toolbar is static first-screen HTML;
-      // neither has a late dependency (the cursor degrades gracefully
-      // without its engine and re-emits when the engine lands).
-      // Load-in fix (Dec 6, 2026): the cursor pair no longer rides this
-      // phase. Even phase one starts only after the first frame plus an
-      // idle queue, so the header stood at "Aligning Living Time…" for
-      // the whole visible load and the cursor's boot reconciliation
-      // landed mid-viewing as a visible day flip. The pair now loads in
-      // its own lane the moment DOMContentLoaded fires (see
-      // loadCursorLane below) — after every defer script has registered
-      // its listeners, before the phased queue begins. The toolbar
-      // bindings stay in this phase, as the repair placed them.
-      "assets/js/sphere/living-time-sphere-everyday.js?v=20260819-b731",
-      "assets/js/life-atlas/life-atlas-planner-ui.js?v=20260819-b750",
-      "assets/js/life-atlas/living-command-window.js?v=20260819-b750"
-    ];
-    const phaseTwo = [
-      "assets/js/life-atlas/life-atlas-zip.js?v=20260817-2",
-      "assets/js/life-atlas/life-atlas-importers.js?v=20260819-b750",
-      "assets/js/life-atlas/life-atlas-ingestion.js?v=20260819-b750",
-      "assets/js/life-atlas/life-atlas-runtime.js?v=20260819-b750",
-      "assets/js/life-atlas/life-atlas-export.js?v=20260819-b750",
-      "assets/js/life-atlas/life-atlas-import-ui.js?v=20260817-2",
-      "assets/js/sphere/living-time-observatory-workspace.js?v=20261122-1"
-    ];
-    const phaseThree = [
-      // Environment and below-the-instrument tools are useful, but they do not
-      // get to compete with first WebGL paint or the first user gesture.
-      "assets/js/environment/environment-state.js",
-      "assets/js/environment/providers/open-meteo-forecast.js",
-      "assets/js/environment/providers/open-meteo-history.js?v=20260820-b757",
-      "assets/js/environment/providers/open-meteo-air-quality.js?v=20260820-b757",
-      "assets/js/environment/providers/space-weather-provider.js?v=20260820-b757",
-      "assets/js/environment/open-meteo-adapter.js?v=20260815-6",
-      "assets/js/environment/environment-authority.js?v=20260820-b757",
-      "assets/js/environment/location-command.js",
-      "assets/js/environment/unit-preferences.js?v=20260816-1",
-      "assets/js/calendar/calendar-data-safety.js?v=20260819-b731",
-      "assets/js/calendar/temporal-coordinate-ui.js?v=20260816-2",
-      "assets/js/sphere/living-time-calendar-workbench.js?v=20260819-b750"
-    ];
-    let scheduled = false;
-    let loading = false;
-
-    // Load-in fix (Dec 6, 2026): the cursor lane. The canonical cursor
-    // is the head of the pipeline (cursor → PatternCalendar → canonical
-    // state → projection bus → Sphere), and the page's first screen is
-    // incomplete until it publishes: the app header stands at
-    // "Aligning Living Time…" and the Sphere's boot selection is not
-    // reconciled with Live Today until cursor-ready lands. The lane
-    // loads the engine, then the controller, back to back with no idle
-    // or quiet waits, starting at DOMContentLoaded — the first moment
-    // every defer script has registered its cursor listeners, so the
-    // controller's boot publication reaches the same audience it
-    // reached from the phase queue, only far earlier in page time.
-    const cursorLaneSrcs = [
-      "assets/js/calendar/temporal-coordinate-engine.js?v=20260816-2",
-      "assets/js/calendar/temporal-cursor-controller.js?v=20261117-1"
-    ];
-    let cursorLaneStarted = false;
-    function loadCursorLane() {
-      if (cursorLaneStarted) return;
-      cursorLaneStarted = true;
-      let index = 0;
-      const next = () => {
-        if (index >= cursorLaneSrcs.length) return;
-        const src = cursorLaneSrcs[index++];
-        if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) { next(); return; }
-        const script = document.createElement("script");
-        script.src = src;
-        script.dataset.sofDeferredSrc = src;
-        script.onload = next;
-        script.onerror = next;
-        document.head.appendChild(script);
-      };
-      next();
-    }
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", loadCursorLane, { once: true });
-    } else {
-      loadCursorLane();
-    }
-
-    // Sphere page reorganization (Nov 29, 2026): the first-frame
-    // gate. Phases two and three wait for the instrument's first
-    // frame when the load-event fallback started this loader
-    // early, so the heavy room machinery never competes with the
-    // first paint. On the ordinary road the frame lands first and
-    // opens the gate before the loader even starts. A frame that
-    // never comes releases the gate on a timer in
-    // loadDeferredSphereTools — the rooms still arrive, after the
-    // stage instead of against it.
-    let releaseFirstFrameGate = null;
-    const firstFrameGate = new Promise(resolve => { releaseFirstFrameGate = resolve; });
-    const openFirstFrameGate = () => {
-      if (!releaseFirstFrameGate) return;
-      const release = releaseFirstFrameGate;
-      releaseFirstFrameGate = null;
-      release();
-    };
-
-    const sphereBusy = () =>
-      !!document.querySelector(".sphere-instrument-shell.is-camera-gesture-active") ||
-      !!navigator?.scheduling?.isInputPending?.();
-
-    const yieldMain = () =>
-      globalThis.scheduler?.yield
-        ? globalThis.scheduler.yield()
-        : new Promise(resolve => setTimeout(resolve, 0));
-
-    async function waitForQuiet(maxWait = 1800) {
-      const started = performance.now();
-      while (sphereBusy() && performance.now() - started < maxWait) {
-        await new Promise(resolve => setTimeout(resolve, 120));
-      }
-    }
-
-    // Feel pass (Sphere betterment batch, Nov 30, 2026): the
-    // fetches warm ahead of the execution queue. The phases
-    // execute exactly as they did — serially, in order, each
-    // behind its quiet window — but a script's fetch no longer
-    // waits for the script before it to finish executing: at
-    // schedule time every phase's files are asked for at
-    // prefetch priority, so on a real network the queue drains
-    // at execution speed, not at fetch-plus-execution speed.
-    // Prefetch changes no order and runs nothing.
-    const warmed = new Set();
-    function warmFetches(list) {
-      for (const src of list) {
-        if (warmed.has(src)) continue;
-        warmed.add(src);
-        if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) continue;
-        const link = document.createElement("link");
-        link.rel = "prefetch";
-        link.as = "script";
-        link.href = src;
-        document.head.appendChild(link);
-      }
-    }
-
-    // Feel pass (same batch): a settle wait in place of the
-    // two fixed sleeps between phases. The sleeps gave the
-    // heavy phases a quiet window; on an idle page they were
-    // pure dead time in front of the Calendar's machinery
-    // (900ms + 1100ms, measured standing in the road to
-    // `sof:sphere-deferred-tools-ready`). A settle wait keeps
-    // a short floor so the frame that opened the gate lands,
-    // then waits only while the page is actually busy, capped
-    // at the old sleep's own duration — a busy page waits
-    // exactly as long as it did, an idle page no longer waits
-    // at all beyond the floor.
-    async function waitForSettle(cap) {
-      await new Promise(resolve => setTimeout(resolve, 150));
-      await waitForQuiet(Math.max(0, cap - 150));
-    }
-
-    async function loadScripts(list) {
-      for (const src of list) {
-        if (document.querySelector(`script[data-sof-deferred-src="${src}"]`)) continue;
-        await waitForQuiet();
-        await new Promise(resolve => {
-          const script = document.createElement("script");
-          script.src = src;
-          script.async = false;
-          script.dataset.sofDeferredSrc = src;
-          script.onload = script.onerror = () => resolve();
-          document.head.appendChild(script);
-        });
-        await yieldMain();
-      }
-    }
-
-    async function loadDeferredSphereTools() {
-      if (loading || globalThis.__SOF_SPHERE_DEFERRED_TOOLS_READY__) return;
-      loading = true;
-      await loadScripts(phaseOne);
-      // First-frame gate (see above): phases two and three follow
-      // the frame, never race it. The timer is the fallback road's
-      // release, not the ordinary path.
-      await Promise.race([
-        firstFrameGate,
-        new Promise(resolve => setTimeout(resolve, 45000))
-      ]);
-      // Give the calendar another quiet window before heavy import/runtime code.
-      await waitForSettle(900);
-      await loadScripts(phaseTwo);
-      await waitForSettle(1100);
-      await loadScripts(phaseThree);
-      // Scripts loaded after DOMContentLoaded cannot rely on their original
-      // one-shot DOMContentLoaded hooks, so explicitly complete their mounts.
-      globalThis.SofLocationCommand?.mountAll?.();
-      globalThis.LivingTimeCalendarWorkbench?.init?.();
-      globalThis.SOFTemporalCoordinateUI?.refresh?.();
-      globalThis.__SOF_SPHERE_DEFERRED_TOOLS_READY__ = true;
-      document.dispatchEvent(new CustomEvent("sof:sphere-deferred-tools-ready"));
-    }
-
-    function scheduleDeferredTools() {
-      if (scheduled) return;
-      scheduled = true;
-      warmFetches([...phaseOne, ...phaseTwo, ...phaseThree]);
-      const start = () => void loadDeferredSphereTools();
-      if (typeof requestIdleCallback === "function") {
-        requestIdleCallback(start, { timeout: 2600 });
-      } else {
-        setTimeout(start, 1200);
-      }
-    }
-
-    document.addEventListener("sof:sphere-first-frame", () => {
-      openFirstFrameGate();
-      setTimeout(scheduleDeferredTools, 850);
-    }, { once: true });
-    window.addEventListener("load", () => setTimeout(scheduleDeferredTools, 2600), { once: true });
-  })();
-  </script>
+  <script src="assets/js/inline/db743154b0655d96.js"></script>
   <script defer src="assets/js/codex-state.js"></script>
   <script defer src="assets/js/astronomy/astronomy-version.js"></script>
   <script defer src="assets/js/astronomy/astronomy-sources.js"></script>
@@ -813,28 +545,7 @@
         build touches, nothing else. Declared in
         tests/sphere-symbols.test.js. -->
    <script data-sphere-late data-src="assets/js/sphere-symbols.js?v=20261209-1"></script>
-   <script defer>
-     document.addEventListener("DOMContentLoaded", () => {
-       const container = document.getElementById("sphere-container");
-       if (!container) return;
-
-       if (globalThis.LivingTimeSphere?.mount) {
-         const mounted = globalThis.LivingTimeSphere.mount({
-           container,
-           fullPage: true,
-           mode: "today",
-           renderer: "auto"
-         });
-         if (!mounted && globalThis.LivingTimeSphereUi) {
-           globalThis.LivingTimeSphereUi.init();
-         }
-       } else if (globalThis.LivingTimeSphereUi) {
-         globalThis.LivingTimeSphereUi.init();
-       } else {
-         container.innerHTML = '<p class="sphere-load-error">The Living Time Sphere could not initialize. Reload the page or use the text view.</p>';
-       }
-     }, { once: true });
-   </script>
+   <script defer src="assets/js/inline/4da33cd907bb6eec.js"></script>
   <link data-sphere-late-css data-href="assets/css/story-layer.css?v=20261120-1">
   <link data-sphere-late-css data-href="assets/css/sphere-live-play.css?v=20261206-1">
   <link data-sphere-late-css data-href="assets/css/sphere-symbols.css?v=20261209-1">
@@ -2314,8 +2025,7 @@
       <section aria-labelledby="sphereExportHeading">
         <h2 id="sphereExportHeading">Exports and sharing</h2>
         <div class="sphere-actions">
-          <button id="sphere-export-png-2"  class="sphere-btn sphere-btn-primary" type="button"
-            onclick="document.getElementById('sphere-export-png')?.click()">Export PNG (square)</button>
+          <button id="sphere-export-png-2"  class="sphere-btn sphere-btn-primary" type="button">Export PNG (square)</button>
           <a href="alignment-ledger.html" class="sphere-btn">Open Alignment Ledger</a>
           <a href="equinox-passage.html"  class="sphere-btn">Open Equinox Passage</a>
         </div>
@@ -2493,98 +2203,7 @@
   <script defer src="assets/js/sphere/living-time-sphere-metrics.js?v=20260814-1"></script>
 
 <!-- B7.42 OPTIONAL LIFE ATLAS WORLD BOOT START -->
-<script>
-(() => {
-  "use strict";
-
-  const optionalWorldScripts = [
-    "assets/js/life-atlas/life-atlas-world-model.js?v=20260816-1",
-    "assets/js/life-atlas/life-atlas-scene-graph.js?v=20260816-1",
-    "assets/js/life-atlas/life-atlas-world-builder.js?v=20260816-1",
-    "assets/js/life-atlas/life-atlas-world-navigation.js?v=20260816-1",
-    "assets/js/life-atlas/life-atlas-render-projection.js?v=20260816-1"
-  ];
-
-  async function loadOptionalWorld() {
-    if (globalThis.__SOF_OPTIONAL_WORLD_LOADING__) {
-      return;
-    }
-
-    globalThis.__SOF_OPTIONAL_WORLD_LOADING__ = true;
-
-    for (const src of optionalWorldScripts) {
-      if (
-        document.querySelector(
-          `script[src="${src}"]`
-        )
-      ) {
-        continue;
-      }
-
-      await new Promise(resolve => {
-        const script =
-          document.createElement("script");
-
-        script.src = src;
-        script.async = false;
-
-        script.onload =
-          () => resolve();
-
-        script.onerror =
-          () => resolve();
-
-        document.body.appendChild(
-          script
-        );
-      });
-    }
-
-    globalThis.__SOF_OPTIONAL_WORLD_READY__ =
-      true;
-  }
-
-  function scheduleOptionalWorld() {
-    const start = () => {
-      if (
-        typeof requestIdleCallback ===
-        "function"
-      ) {
-        requestIdleCallback(
-          () => loadOptionalWorld(),
-          { timeout: 4200 }
-        );
-      } else {
-        setTimeout(
-          loadOptionalWorld,
-          2200
-        );
-      }
-    };
-
-    /*
-     * Never compete with the initial calendar/WebGL boot.
-     */
-    setTimeout(
-      start,
-      1800
-    );
-  }
-
-  if (
-    document.readyState ===
-    "complete"
-  ) {
-    scheduleOptionalWorld();
-  } else {
-    window.addEventListener(
-      "load",
-      scheduleOptionalWorld,
-      { once: true }
-    );
-  }
-})();
-</script>
+<script src="assets/js/inline/155ca3fd9b0b1d6a.js"></script>
 <!-- B7.42 OPTIONAL LIFE ATLAS WORLD BOOT END -->
 
   <script data-sphere-late data-src="assets/js/living-trail.js?v=20261120-1"></script>
@@ -2597,55 +2216,7 @@
        panel below the stage, and Living Day goes to the app
        bridge mount below the stage. A door whose machinery is
        still landing retries briefly until the room answers. -->
-  <script>
-    (function () {
-      function $(sel) { return document.querySelector(sel); }
-      function scrollBehavior() {
-        return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
-      }
-      function pressUntil(controlSel, isOpen) {
-        var tries = 0;
-        (function attempt() {
-          var control = $(controlSel);
-          if (control) control.click();
-          if (isOpen()) return;
-          tries += 1;
-          if (tries < 10) window.setTimeout(attempt, 500);
-        })();
-      }
-      function bindDoors() {
-        var row = $(".sphere-doors-row");
-        if (!row || row.dataset.sphereDoorsBound) return;
-        row.dataset.sphereDoorsBound = "1";
-        row.addEventListener("click", function (event) {
-          var btn = event.target && event.target.closest ? event.target.closest("[data-sphere-door]") : null;
-          if (!btn) return;
-          var door = btn.getAttribute("data-sphere-door");
-          if (door === "atlas") {
-            pressUntil("#calendar-atlas-open", function () {
-              return document.body.classList.contains("calendar-atlas-modal-open");
-            });
-          } else if (door === "planner") {
-            pressUntil("#living-planner-open", function () {
-              return document.body.classList.contains("living-planner-modal-open");
-            });
-          } else if (door === "seeing") {
-            var panel = $("#sphere-what-am-i-seeing");
-            if (panel) {
-              panel.open = true;
-              panel.scrollIntoView({ block: "start", behavior: scrollBehavior() });
-            }
-          } else if (door === "living-day") {
-            var bridge = $("#spark-app-bridge");
-            if (bridge) bridge.scrollIntoView({ block: "start", behavior: scrollBehavior() });
-          }
-        });
-      }
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bindDoors, { once: true });
-      } else { bindDoors(); }
-    })();
-  </script>
+  <script src="assets/js/inline/7e96bef9d8fcd299.js"></script>
   <!-- The Day Desk (Sphere page reorganization, Nov 29, 2026):
        the desk's heading, its no-dash guard, and its Archive
        door. The heading reads the canonical temporal cursor —
@@ -2657,75 +2228,7 @@
        never a bare dash — the observatory workspace writes real
        values over the words the moment it wakes, and its own
        dash fallbacks are translated the same way. -->
-  <script>
-    (function () {
-      var heading = document.getElementById("sphere-day-desk-heading");
-      var grid = document.querySelector(".sphere-sidebar-section .obs-current-grid");
-      var door = document.getElementById("sphere-day-desk-archive-door");
-      var todayIso = null;
-
-      var EMPTY_WORDS = {
-        "obs-current-pattern": "No reading yet",
-        "obs-current-day": "Outside the 364 count",
-        "obs-current-lunar": "No reading yet",
-        "obs-current-passage": "No reading yet",
-        "obs-current-season": "No reading yet",
-        "obs-current-daylight": "No reading yet"
-      };
-      function wordsFor(el) {
-        var text = (el.textContent || "").trim();
-        if (text === "" || text === "—" || text === "–" || text === "-") {
-          el.textContent = EMPTY_WORDS[el.id] || "No reading yet";
-        }
-      }
-      function guardGrid() {
-        if (!grid) return;
-        grid.querySelectorAll("strong[id]").forEach(wordsFor);
-      }
-      if (grid && window.MutationObserver) {
-        new MutationObserver(guardGrid).observe(grid, { subtree: true, characterData: true, childList: true });
-      }
-      guardGrid();
-
-      function updateHeading() {
-        if (!heading) return;
-        var cursor = window.SOFTemporalCursor;
-        var coordinate = cursor && cursor.getCoordinate ? cursor.getCoordinate() : null;
-        if (!coordinate) return;
-        var iso = coordinate.gregorian && coordinate.gregorian.isoDate;
-        if (iso && todayIso === null) todayIso = iso;
-        var r = coordinate.remnant13Moons || {};
-        var label = iso && todayIso && iso !== todayIso ? "Selected" : "Today";
-        var text;
-        if (r.patternDay != null && r.moon != null && r.moonDay != null) {
-          text = label + " — Pattern Day " + r.patternDay + " · Moon " + r.moon + ", Day " + r.moonDay;
-        } else if (r.patternDay != null) {
-          text = label + " — Pattern Day " + r.patternDay;
-        } else if (iso) {
-          text = label + " — " + iso + " · outside the Pattern count";
-        } else {
-          text = label;
-        }
-        heading.textContent = text;
-      }
-      // The cursor controller dispatches on window.
-      window.addEventListener("sof:temporal-cursor-ready", updateHeading);
-      window.addEventListener("sof:temporal-cursor-change", updateHeading);
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", updateHeading, { once: true });
-      } else { updateHeading(); }
-      window.setTimeout(updateHeading, 1500);
-
-      if (door) {
-        door.addEventListener("click", function () {
-          var archive = document.getElementById("sphere-day-archive");
-          if (archive) {
-            archive.scrollIntoView({ block: "start", behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-          }
-        });
-      }
-    })();
-  </script>
+  <script src="assets/js/inline/f622952e66df38c1.js"></script>
   <!-- Sphere Performance Pass 3: the late loader. Once the
        Sphere's first frame has landed, it loads the data-sphere-late
        scripts in their original document order — async=false
@@ -2748,64 +2251,8 @@
        forty-five-second hard cap remains for a page whose
        renderer never reports at all; a failed renderer reports
        within seconds, so the cap governs only silence. -->
-  <script>
-    (function () {
-      var started = false;
-      var frameEventSeen = false;
-      document.addEventListener("sof:sphere-first-frame", function () { frameEventSeen = true; }, { once: true });
-      function loadLate() {
-        if (started) return;
-        started = true;
-        var sheets = Array.prototype.slice.call(document.querySelectorAll("link[data-sphere-late-css][data-href]"));
-        sheets.forEach(function (tag) {
-          var l = document.createElement("link");
-          l.rel = "stylesheet";
-          l.href = tag.getAttribute("data-href");
-          document.head.appendChild(l);
-        });
-        var tags = Array.prototype.slice.call(document.querySelectorAll("script[data-sphere-late][data-src]"));
-        tags.forEach(function (tag) {
-          var s = document.createElement("script");
-          s.src = tag.getAttribute("data-src");
-          s.async = false;
-          document.head.appendChild(s);
-        });
-        window.__sphereLateLoaded = true;
-      }
-      function firstFrameSeen() {
-        // The page's own first-frame event only — the renderer's
-        // internal timestamp flips earlier, while the scene is
-        // still completing, and the late set used to drain into
-        // that gap. The listener above is registered while this
-        // script is parsed, before the mount's DOMContentLoaded
-        // handler can fire, so the event cannot be missed.
-        return frameEventSeen;
-      }
-      function fallbackStanding() {
-        // Terminal signals only. The renderer's stage reads
-        // "failed" once its first-frame attempt has failed (the
-        // event is never dispatched on that road), and the
-        // fallback pill stands un-hidden only after the page has
-        // settled into the accessible view. The container's SVG
-        // is NOT a signal — it stands in the container during
-        // ordinary 3D initialization.
-        try {
-          var pill = document.getElementById("sphere-renderer-fallback-pill");
-          if (pill && !pill.hidden) return true;
-          var d = window.LivingTimeSphereRenderer3d && window.LivingTimeSphereRenderer3d.getDiagnostics && window.LivingTimeSphereRenderer3d.getDiagnostics();
-          return !!(d && d.rendererState === "failed");
-        } catch (e) { return false; }
-      }
-      function ready() { return firstFrameSeen() || fallbackStanding(); }
-      var poll = window.setInterval(function () {
-        if (ready()) { window.clearInterval(poll); loadLate(); }
-      }, 200);
-      window.setTimeout(function () { window.clearInterval(poll); loadLate(); }, 45000);
-      window.addEventListener("load", function () {
-        window.setTimeout(function () { if (!started && ready()) { window.clearInterval(poll); loadLate(); } }, 1500);
-      });
-    })();
-  </script>
+  <script src="assets/js/inline/a617dc014e6467d7.js"></script>
+  <script src="assets/js/inline/0c3058a252fca32b.js"></script>
   <script defer src="assets/js/display-sparks-core.js?v=20261205-1"></script>
   <script defer src="assets/js/display-sparks.js?v=20261205-1"></script>
 </body>

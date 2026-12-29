@@ -9,6 +9,16 @@ const vm     = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const read = rel => fs.readFileSync(path.join(root, rel), "utf8");
 
+// CSP cure (Dec 28, 2026): the sphere page's own scripts moved to external
+// files under assets/js/inline/; read each one in place of its tag so the
+// page reads whole, in true document order (the equinox-passage pattern,
+// in place rather than appended).
+function readPageWithInline(rel) {
+  const pageHtml = read(rel);
+  return pageHtml.replace(/<script[^>]*src="(assets\/js\/inline\/[a-f0-9]+\.js)"[^>]*>/g,
+    (tag, src) => read("docs/" + src));
+}
+
 // ── Shared context builder ────────────────────────────────────────────
 
 function loadSphereContext() {
@@ -571,7 +581,7 @@ test("Moons page: no Sphere mount stands (retired by the redo)", () => {
 // ── Sphere page: Phase 03 scripts and UI controls ─────────────────────
 
 test("Sphere page: 3D module scripts included", () => {
-  const html = read("docs/living-time-sphere.html");
+  const html = readPageWithInline("docs/living-time-sphere.html");
   assert.ok(html.includes("living-time-sphere-semantic-zoom.js"), "semantic zoom module loaded");
   assert.ok(html.includes("living-time-sphere-materials.js"),  "materials loaded");
   assert.ok(html.includes("living-time-sphere-camera.js"),     "camera loaded");
@@ -689,7 +699,7 @@ test("Sphere page: observatory and live field headings are separate elements", (
 });
 
 test("Sphere page: environment scripts load after renderer core and before UI", () => {
-  const html = read("docs/living-time-sphere.html");
+  const html = readPageWithInline("docs/living-time-sphere.html");
   const iRenderer = html.indexOf("living-time-sphere-renderer-3d.js");
   const iEnvState = html.indexOf("environment/environment-state.js");
   const iProvider = html.indexOf("environment/providers/open-meteo-forecast.js");
@@ -718,7 +728,7 @@ test("UI selected-date authority: selected-day and live snapshots share configur
 });
 
 test("Sphere page: shared mount initializer is used", () => {
-  const html = read("docs/living-time-sphere.html");
+  const html = readPageWithInline("docs/living-time-sphere.html");
   assert.ok(html.includes("LivingTimeSphere.mount"), "full sphere page uses shared mount initializer");
 });
 

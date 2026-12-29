@@ -22,7 +22,16 @@ const path = require("node:path");
 const root = path.join(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
-const spherePage = read("docs/living-time-sphere.html");
+// The Sphere page's inline scripts were extracted to assets/js/inline/
+// under the house CSP road (Dec 28, 2026); assertions about what the
+// page loads must read the page as the browser assembles it — each
+// extracted file's content standing where its script tag stands.
+const readPageWithInline = relative => {
+  const html = read(relative);
+  return html.replace(/<script src="(assets\/js\/inline\/[0-9a-f]+\.js)"><\/script>/g,
+    (tag, src) => `<script src="${src}"></script><script>\n${read(`docs/${src}`)}\n</script>`);
+};
+const spherePage = readPageWithInline("docs/living-time-sphere.html");
 const homepage = read("docs/index.html");
 const bridge = read("docs/assets/js/sphere-discord-activity.js");
 const modeSheet = read("docs/assets/css/sphere-discord-mode.css");
@@ -119,7 +128,11 @@ test("framing headers widen for exactly the two Activity pages", () => {
   const blocks = netlify.split("[[headers]]").slice(1);
   const widened = blocks.filter((b) => /frame-ancestors[^"]*discordsays/.test(b));
   const paths = widened.map((b) => (b.match(/for = "([^"]+)"/) || [])[1]).sort();
-  assert.deepEqual(paths, ["/", "/index.html", "/living-time-sphere.html"]);
+  // The Sphere page's pretty form stands beside its .html form
+  // (Dec 28, 2026): the pretty URL is the road visitors walk, and
+  // the CSP cure found the override never governed it — the same
+  // two Activity pages, each in the forms the site serves.
+  assert.deepEqual(paths, ["/", "/index.html", "/living-time-sphere", "/living-time-sphere.html"]);
   for (const block of widened) {
     assert.match(block, /frame-ancestors 'self' https:\/\/discord\.com https:\/\/\*\.discord\.com https:\/\/\*\.discordsays\.com/);
   }
