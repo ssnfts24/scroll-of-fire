@@ -54,13 +54,13 @@ No chain of links leads to these pages from `index.html`.
 
 Reachable after this PR only because the Atlas lists them; no other route from the homepage.
 
-- `aviva-photography.html`
 - `living-horizon.html`
 - `meet.html`
 - `pattern-breaker.html`
 - `spark-echo.html`
 - `sphere-example.html`
 - `sphere-phone-prototype.html`
+- `tanya-volosyanko-photography.html`
 - `turning.html`
 
 ## Pages without global navigation (134)
@@ -71,7 +71,6 @@ These pages have no shared header navigation; readers cannot move to other secti
 - `about-aaron.html`
 - `alignment-ledger.html`
 - `apl-cor-law.html`
-- `aviva-photography.html`
 - `card-album.html`
 - `circle.html`
 - `claims-atlas.html`
@@ -176,6 +175,7 @@ These pages have no shared header navigation; readers cannot move to other secti
 - `story-witness.html`
 - `systems/archive.html`
 - `systems/t-7.html`
+- `tanya-volosyanko-photography.html`
 - `turning.html`
 - `theory/artifact-theory.html`
 - `theory/bibliography.html`
@@ -209,7 +209,6 @@ These pages remain discoverable through the Atlas or linked pages, but are not l
 - `ab.html`
 - `alignment-ledger.html`
 - `apl-cor-law.html`
-- `aviva-photography.html`
 - `claims-atlas.html`
 - `codex-atlas.html`
 - `codex-white-paper.html`
@@ -265,6 +264,7 @@ These pages remain discoverable through the Atlas or linked pages, but are not l
 - `sphere-phone-prototype.html`
 - `starspark.html`
 - `story-witness.html`
+- `tanya-volosyanko-photography.html`
 - `turning.html`
 - `theory/artifact-theory.html`
 - `theory/bibliography.html`
@@ -455,7 +455,6 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `apl-cor-law.html` | 2 | 2 | no | yes | 6 |
 | `app.html` | 1 | 1 | no | yes | 150 |
 | `assets/data/downloads-archive.html` | 2 | 2 | no | yes | 1 |
-| `aviva-photography.html` | 3 | — | no | yes | 1 |
 | `birthday.html` | 2 | 2 | no | no | 2 |
 | `caravan.html` | — | — | no | no | 0 |
 | `card-album.html` | 1 | 1 | no | yes | 90 |
@@ -671,6 +670,7 @@ The page itself was not changed. Full lists are in `downloads-reconciliation.jso
 | `systems/recoder.html` | 1 | 1 | yes | yes | 94 |
 | `systems/t-7.html` | 1 | 1 | yes | yes | 94 |
 | `systems/witness.html` | 1 | 1 | yes | yes | 93 |
+| `tanya-volosyanko-photography.html` | 3 | — | no | yes | 1 |
 | `teach.html` | 1 | 1 | yes | yes | 92 |
 | `theory.html` | 1 | 1 | yes | yes | 129 |
 | `theory/artifact-theory.html` | 2 | 2 | no | yes | 16 |

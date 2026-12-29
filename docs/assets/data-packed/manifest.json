@@ -40,12 +40,12 @@
    "packedSha256": "7ff7a791d4be31b52f5f389527c3d4f9987168e221fabb982d44fe5498d37dce"
   },
   "link-graph": {
-   "plain": 539386,
+   "plain": 539397,
    "items": 273,
    "earn": 0,
-   "plainSha256": "5c21f8dd52f998b112a05698fab3c575f8b681574bcaf0130119a20abe3e37e0",
-   "packed": 270886,
-   "packedSha256": "25522933dcb75ffaa543006e45a6ad75e03f29a878cf440c8c548aa5479dfb4f"
+   "plainSha256": "1e2ce42404ba153e3f00fba596bc3f1ca5df3cde8442983bc6aaab647a8de649",
+   "packed": 270888,
+   "packedSha256": "18c6bbb944aab29f7d87ca037fb4a9a3cba97210b430c5af8aecfc57d71e5408"
   },
   "farm-garden-teaching": {
    "plain": 137092,
@@ -56,12 +56,12 @@
    "packedSha256": "a9d7fb22cc20bad29ed73f7bfec9e41e877d517435a299f43fa4a1345d46ad82"
   },
   "codex-story": {
-   "plain": 62648,
+   "plain": 62659,
    "items": 17,
    "earn": 0,
-   "plainSha256": "7cc1028405fcdbe3f11108b61d0cd2f297a987a84a09af1815ebaf7e36b86666",
-   "packed": 57935,
-   "packedSha256": "1ed5136e0897a6ae2d385420bad352f006c0c83069e984de9f511c42b5e1a739"
+   "plainSha256": "2619dd078f0f1008e8c48eeae20559e4112f5eb4df6f40a655ece8db40270c60",
+   "packed": 57942,
+   "packedSha256": "ef5c322f09450b0076bfaf748f1337a0452e2015a3f4c06f7b5635e4fa253328"
   }
  },
  "plainOnly": [

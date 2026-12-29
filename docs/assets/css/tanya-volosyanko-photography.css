@@ -6,27 +6,27 @@
  * stands entirely inside a reduced-motion guard (house law). */
 
 :root {
-  --aviva-ink: #101216;
-  --aviva-slate: #1a1d24;
-  --aviva-cream: #f4ecdc;
-  --aviva-cream-dim: #cfc4ab;
-  --aviva-amber: #d9a45b;
-  --aviva-rose: #d9a08c;
-  --aviva-moon: #a9c3d9;
-  --aviva-evergreen: #7d9b84;
-  --aviva-hairline: rgba(217, 164, 91, 0.35);
-  --aviva-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --tanya-ink: #101216;
+  --tanya-slate: #1a1d24;
+  --tanya-cream: #f4ecdc;
+  --tanya-cream-dim: #cfc4ab;
+  --tanya-amber: #d9a45b;
+  --tanya-rose: #d9a08c;
+  --tanya-moon: #a9c3d9;
+  --tanya-evergreen: #7d9b84;
+  --tanya-hairline: rgba(217, 164, 91, 0.35);
+  --tanya-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
 }
 
-.aviva-wrap {
+.tanya-wrap {
   background:
     radial-gradient(120% 60% at 50% 0%, rgba(169, 195, 217, 0.07), transparent 60%),
-    var(--aviva-ink);
-  color: var(--aviva-cream);
-  font-family: var(--aviva-serif);
+    var(--tanya-ink);
+  color: var(--tanya-cream);
+  font-family: var(--tanya-serif);
 }
 
-.aviva-visually-hidden {
+.tanya-visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
   overflow: hidden;
@@ -34,27 +34,27 @@
   white-space: nowrap;
 }
 
-.aviva-eyebrow {
+.tanya-eyebrow {
   font-family: inherit;
   font-size: 0.78rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--aviva-amber);
+  color: var(--tanya-amber);
   margin: 0 0 1rem;
 }
 
 /* ---------- the hero ---------- */
 
-.aviva-hero {
+.tanya-hero {
   position: relative;
   min-height: 92vh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: var(--aviva-slate);
+  background: var(--tanya-slate);
 }
 
-.aviva-hero-img {
+.tanya-hero-img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -62,13 +62,13 @@
   object-fit: cover;
 }
 
-.aviva-hero-shade {
+.tanya-hero-shade {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(10, 11, 14, 0.88) 0%, rgba(10, 11, 14, 0.25) 42%, rgba(10, 11, 14, 0) 70%);
 }
 
-.aviva-hero-text {
+.tanya-hero-text {
   position: relative;
   width: 100%;
   max-width: 1200px;
@@ -76,50 +76,50 @@
   padding: 0 1.5rem 4.5rem;
 }
 
-.aviva-hero-name {
+.tanya-hero-name {
   font-size: clamp(2.6rem, 7vw, 5.2rem);
   font-weight: 400;
   letter-spacing: 0.045em;
   line-height: 1.04;
   margin: 0 0 1.1rem;
-  color: var(--aviva-cream);
+  color: var(--tanya-cream);
 }
 
-.aviva-hero-line {
+.tanya-hero-line {
   font-size: clamp(1.05rem, 2.2vw, 1.35rem);
   font-style: italic;
   letter-spacing: 0.02em;
-  color: var(--aviva-cream-dim);
+  color: var(--tanya-cream-dim);
   margin: 0;
   max-width: 34rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aviva-hero-img { animation: aviva-hero-settle 2.4s ease-out both; }
-  .aviva-hero-text { animation: aviva-rise 1.6s ease-out 0.3s both; }
+  .tanya-hero-img { animation: tanya-hero-settle 2.4s ease-out both; }
+  .tanya-hero-text { animation: tanya-rise 1.6s ease-out 0.3s both; }
 }
-@keyframes aviva-hero-settle {
+@keyframes tanya-hero-settle {
   from { transform: scale(1.04); }
   to { transform: scale(1); }
 }
-@keyframes aviva-rise {
+@keyframes tanya-rise {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* ---------- the river (index of collections) ---------- */
 
-.aviva-main {
+.tanya-main {
   max-width: 1200px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-.aviva-river {
+.tanya-river {
   padding: 4.5rem 0 1rem;
 }
 
-.aviva-river-list {
+.tanya-river-list {
   list-style: none;
   margin: 2rem 0 0;
   padding: 0;
@@ -128,38 +128,38 @@
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
 }
 
-.aviva-river-card a {
+.tanya-river-card a {
   display: block;
   text-decoration: none;
   color: inherit;
 }
 
-.aviva-river-card figure {
+.tanya-river-card figure {
   margin: 0;
-  background: var(--aviva-cream);
+  background: var(--tanya-cream);
   padding: 10px 10px 0;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
-.aviva-river-card img {
+.tanya-river-card img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-.aviva-river-card figcaption {
+.tanya-river-card figcaption {
   padding: 0.8rem 0.2rem 0.95rem;
   color: #262019;
 }
 
-.aviva-river-card .aviva-river-name {
+.tanya-river-card .tanya-river-name {
   display: block;
   font-size: 1.12rem;
   letter-spacing: 0.03em;
 }
 
-.aviva-river-card .aviva-river-count {
+.tanya-river-card .tanya-river-count {
   display: block;
   margin-top: 0.25rem;
   font-size: 0.82rem;
@@ -169,9 +169,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aviva-river-card figure { transition: transform 0.45s ease, box-shadow 0.45s ease; }
-  .aviva-river-card a:hover figure,
-  .aviva-river-card a:focus-visible figure {
+  .tanya-river-card figure { transition: transform 0.45s ease, box-shadow 0.45s ease; }
+  .tanya-river-card a:hover figure,
+  .tanya-river-card a:focus-visible figure {
     transform: translateY(-5px);
     box-shadow: 0 26px 52px rgba(0, 0, 0, 0.55);
   }
@@ -179,33 +179,33 @@
 
 /* ---------- the collection rooms ---------- */
 
-.aviva-room {
+.tanya-room {
   padding: 4.5rem 0 1.5rem;
-  border-top: 1px solid var(--aviva-hairline);
+  border-top: 1px solid var(--tanya-hairline);
   margin-top: 3.5rem;
 }
 
-.aviva-room-head {
+.tanya-room-head {
   max-width: 44rem;
   margin-bottom: 2.5rem;
 }
 
-.aviva-room-name {
+.tanya-room-name {
   font-size: clamp(1.9rem, 4vw, 2.7rem);
   font-weight: 400;
   letter-spacing: 0.035em;
   margin: 0 0 0.7rem;
 }
 
-.aviva-room-note {
+.tanya-room-note {
   font-style: italic;
   font-size: 1.08rem;
   line-height: 1.65;
-  color: var(--aviva-cream-dim);
+  color: var(--tanya-cream-dim);
   margin: 0;
 }
 
-.aviva-frames {
+.tanya-frames {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -215,21 +215,21 @@
   align-items: start;
 }
 
-.aviva-frame {
+.tanya-frame {
   margin: 0;
 }
 
-.aviva-frame-mat {
+.tanya-frame-mat {
   display: block;
   width: 100%;
   padding: 14px;
-  background: var(--aviva-cream);
+  background: var(--tanya-cream);
   border: 0;
   cursor: pointer;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
 }
 
-.aviva-frame-mat img {
+.tanya-frame-mat img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -237,59 +237,59 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aviva-frame-mat { transition: transform 0.45s ease, box-shadow 0.45s ease; }
-  .aviva-frame-mat:hover,
-  .aviva-frame-mat:focus-visible {
+  .tanya-frame-mat { transition: transform 0.45s ease, box-shadow 0.45s ease; }
+  .tanya-frame-mat:hover,
+  .tanya-frame-mat:focus-visible {
     transform: translateY(-4px);
     box-shadow: 0 28px 56px rgba(0, 0, 0, 0.6);
   }
 }
 
-.aviva-frame figcaption {
+.tanya-frame figcaption {
   padding: 1.1rem 0.25rem 0;
 }
 
-.aviva-frame-title {
+.tanya-frame-title {
   display: block;
   font-size: 1.18rem;
   letter-spacing: 0.025em;
 }
 
-.aviva-frame-line {
+.tanya-frame-line {
   display: block;
   margin-top: 0.35rem;
   font-style: italic;
   line-height: 1.55;
-  color: var(--aviva-cream-dim);
+  color: var(--tanya-cream-dim);
 }
 
-.aviva-frame-date {
+.tanya-frame-date {
   display: block;
   margin-top: 0.55rem;
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--aviva-amber);
+  color: var(--tanya-amber);
 }
 
 /* ---------- the prints (her store) ---------- */
 
-.aviva-prints {
+.tanya-prints {
   padding: 4.5rem 0 1.5rem;
-  border-top: 1px solid var(--aviva-hairline);
+  border-top: 1px solid var(--tanya-hairline);
   margin-top: 3.5rem;
 }
 
-.aviva-prints-name {
+.tanya-prints-name {
   font-size: clamp(1.9rem, 4vw, 2.7rem);
   font-weight: 400;
   letter-spacing: 0.035em;
   margin: 0 0 0.7rem;
 }
 
-.aviva-prints .aviva-room-note { max-width: 44rem; }
+.tanya-prints .tanya-room-note { max-width: 44rem; }
 
-.aviva-print-list {
+.tanya-print-list {
   list-style: none;
   margin: 2.5rem 0 0;
   padding: 0;
@@ -299,91 +299,91 @@
   align-items: start;
 }
 
-.aviva-print-card { margin: 0; }
+.tanya-print-card { margin: 0; }
 
-.aviva-print-mat {
+.tanya-print-mat {
   padding: 14px;
-  background: var(--aviva-cream);
+  background: var(--tanya-cream);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
 }
 
-.aviva-print-mat img {
+.tanya-print-mat img {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-.aviva-print-card figcaption { padding: 1.1rem 0.25rem 0; }
+.tanya-print-card figcaption { padding: 1.1rem 0.25rem 0; }
 
-.aviva-print-title {
+.tanya-print-title {
   display: block;
   font-size: 1.18rem;
   letter-spacing: 0.025em;
 }
 
-.aviva-print-line {
+.tanya-print-line {
   display: block;
   margin-top: 0.35rem;
   font-style: italic;
   line-height: 1.55;
-  color: var(--aviva-cream-dim);
+  color: var(--tanya-cream-dim);
 }
 
-.aviva-print-price {
+.tanya-print-price {
   display: block;
   margin-top: 0.7rem;
   font-size: 1.05rem;
   letter-spacing: 0.14em;
-  color: var(--aviva-amber);
+  color: var(--tanya-amber);
 }
 
-.aviva-print-pending {
+.tanya-print-pending {
   display: block;
   margin-top: 0.7rem;
   font-size: 0.82rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--aviva-cream-dim);
+  color: var(--tanya-cream-dim);
 }
 
-.aviva-print-buy {
+.tanya-print-buy {
   display: inline-block;
   margin-top: 0.9rem;
   padding: 0.7rem 1.7rem;
   border-radius: 999px;
-  border: 1px solid var(--aviva-amber);
-  color: var(--aviva-amber);
+  border: 1px solid var(--tanya-amber);
+  color: var(--tanya-amber);
   text-decoration: none;
   letter-spacing: 0.08em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aviva-print-buy { transition: background 0.3s ease, color 0.3s ease; }
-  .aviva-print-mat { transition: transform 0.45s ease, box-shadow 0.45s ease; }
-  .aviva-print-card:hover .aviva-print-mat {
+  .tanya-print-buy { transition: background 0.3s ease, color 0.3s ease; }
+  .tanya-print-mat { transition: transform 0.45s ease, box-shadow 0.45s ease; }
+  .tanya-print-card:hover .tanya-print-mat {
     transform: translateY(-4px);
     box-shadow: 0 28px 56px rgba(0, 0, 0, 0.6);
   }
 }
-.aviva-print-buy:hover,
-.aviva-print-buy:focus-visible {
-  background: var(--aviva-amber);
+.tanya-print-buy:hover,
+.tanya-print-buy:focus-visible {
+  background: var(--tanya-amber);
   color: #262019;
 }
 
 /* ---------- about ---------- */
 
-.aviva-about {
+.tanya-about {
   max-width: 46rem;
   margin: 5.5rem auto 0;
   padding: 3rem 2.25rem;
-  background: var(--aviva-cream);
+  background: var(--tanya-cream);
   color: #262019;
   box-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
 }
 
-.aviva-about h2 {
+.tanya-about h2 {
   font-size: 2rem;
   font-weight: 400;
   letter-spacing: 0.03em;
@@ -391,26 +391,26 @@
   color: #262019;
 }
 
-.aviva-about p {
+.tanya-about p {
   font-size: 1.1rem;
   line-height: 1.75;
   margin: 0 0 1.2rem;
 }
 
-.aviva-about p:last-child { margin-bottom: 0; }
+.tanya-about p:last-child { margin-bottom: 0; }
 
-.aviva-about .aviva-eyebrow { color: #8a6a2f; }
+.tanya-about .tanya-eyebrow { color: #8a6a2f; }
 
 /* ---------- the seat ---------- */
 
-.aviva-seat {
+.tanya-seat {
   max-width: 46rem;
   margin: 5.5rem auto 0;
   padding: 1rem 0.5rem 0;
   text-align: left;
 }
 
-.aviva-seat-pool {
+.tanya-seat-pool {
   position: relative;
   padding: 2.25rem 2rem 2rem;
   border-radius: 24px;
@@ -421,135 +421,135 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(217, 164, 91, 0.22);
 }
 
-.aviva-seat-mark {
+.tanya-seat-mark {
   width: 54px;
   height: 54px;
   border-radius: 50%;
   margin-bottom: 1.1rem;
-  background: radial-gradient(circle at 38% 34%, #fdf6e3 0%, var(--aviva-amber) 42%, var(--aviva-rose) 78%, rgba(217, 160, 140, 0) 100%);
+  background: radial-gradient(circle at 38% 34%, #fdf6e3 0%, var(--tanya-amber) 42%, var(--tanya-rose) 78%, rgba(217, 160, 140, 0) 100%);
   box-shadow: 0 0 34px rgba(217, 164, 91, 0.55);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aviva-seat-mark { animation: aviva-seat-breathe 7s ease-in-out infinite; }
+  .tanya-seat-mark { animation: tanya-seat-breathe 7s ease-in-out infinite; }
 }
-@keyframes aviva-seat-breathe {
+@keyframes tanya-seat-breathe {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.06); }
 }
 
-.aviva-seat-name {
+.tanya-seat-name {
   font-size: 1.3rem;
   letter-spacing: 0.03em;
   margin: 0 0 0.8rem;
 }
 
-.aviva-seat-speech {
+.tanya-seat-speech {
   font-size: 1.08rem;
   line-height: 1.65;
   margin: 0 0 1rem;
 }
 
-.aviva-seat-honest {
+.tanya-seat-honest {
   font-size: 0.98rem;
   line-height: 1.6;
-  color: var(--aviva-cream-dim);
+  color: var(--tanya-cream-dim);
   margin: 0 0 1.4rem;
 }
 
-.aviva-ask-row {
+.tanya-ask-row {
   display: flex;
   gap: 0.6rem;
   flex-wrap: wrap;
 }
 
-.aviva-ask-label {
+.tanya-ask-label {
   display: block;
   font-size: 0.8rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--aviva-amber);
+  color: var(--tanya-amber);
   margin-bottom: 0.6rem;
 }
 
-.aviva-ask-input {
+.tanya-ask-input {
   flex: 1 1 260px;
   padding: 0.75rem 1rem;
   border-radius: 999px;
-  border: 1px solid var(--aviva-hairline);
+  border: 1px solid var(--tanya-hairline);
   background: rgba(16, 18, 22, 0.65);
-  color: var(--aviva-cream);
-  font-family: var(--aviva-serif);
+  color: var(--tanya-cream);
+  font-family: var(--tanya-serif);
   font-size: 1rem;
 }
 
-.aviva-ask-btn {
+.tanya-ask-btn {
   padding: 0.75rem 1.6rem;
   border-radius: 999px;
-  border: 1px solid var(--aviva-amber);
+  border: 1px solid var(--tanya-amber);
   background: transparent;
-  color: var(--aviva-amber);
-  font-family: var(--aviva-serif);
+  color: var(--tanya-amber);
+  font-family: var(--tanya-serif);
   font-size: 1rem;
   letter-spacing: 0.08em;
   cursor: pointer;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aviva-ask-btn { transition: background 0.3s ease, color 0.3s ease; }
+  .tanya-ask-btn { transition: background 0.3s ease, color 0.3s ease; }
 }
-.aviva-ask-btn:hover,
-.aviva-ask-btn:focus-visible {
-  background: var(--aviva-amber);
+.tanya-ask-btn:hover,
+.tanya-ask-btn:focus-visible {
+  background: var(--tanya-amber);
   color: #262019;
 }
 
 /* ---------- contact ---------- */
 
-.aviva-contact {
+.tanya-contact {
   max-width: 46rem;
   margin: 5rem auto 5.5rem;
   text-align: center;
   padding: 0 0.5rem;
 }
 
-.aviva-contact h2 {
+.tanya-contact h2 {
   font-size: 1.7rem;
   font-weight: 400;
   letter-spacing: 0.03em;
   margin: 0 0 1rem;
 }
 
-.aviva-contact p {
+.tanya-contact p {
   font-size: 1.06rem;
   line-height: 1.65;
-  color: var(--aviva-cream-dim);
+  color: var(--tanya-cream-dim);
   margin: 0 auto 1.6rem;
   max-width: 36rem;
 }
 
-.aviva-contact-btn {
+.tanya-contact-btn {
   display: inline-block;
   padding: 0.8rem 2rem;
   border-radius: 999px;
-  border: 1px solid var(--aviva-amber);
-  color: var(--aviva-amber);
+  border: 1px solid var(--tanya-amber);
+  color: var(--tanya-amber);
   text-decoration: none;
   letter-spacing: 0.08em;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .aviva-contact-btn { transition: background 0.3s ease, color 0.3s ease; }
+  .tanya-contact-btn { transition: background 0.3s ease, color 0.3s ease; }
 }
-.aviva-contact-btn:hover,
-.aviva-contact-btn:focus-visible {
-  background: var(--aviva-amber);
+.tanya-contact-btn:hover,
+.tanya-contact-btn:focus-visible {
+  background: var(--tanya-amber);
   color: #262019;
 }
 
 /* ---------- the lightbox ---------- */
 
-.aviva-lightbox {
+.tanya-lightbox {
   position: fixed;
   inset: 0;
   z-index: 90;
@@ -560,9 +560,9 @@
   padding: 1.25rem;
 }
 
-.aviva-lightbox.is-open { display: flex; }
+.tanya-lightbox.is-open { display: flex; }
 
-.aviva-lightbox-inner {
+.tanya-lightbox-inner {
   max-width: min(1060px, 100%);
   max-height: 100%;
   display: flex;
@@ -570,14 +570,14 @@
   align-items: center;
 }
 
-.aviva-lightbox-mat {
-  background: var(--aviva-cream);
+.tanya-lightbox-mat {
+  background: var(--tanya-cream);
   padding: 14px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
   max-width: 100%;
 }
 
-.aviva-lightbox-mat img {
+.tanya-lightbox-mat img {
   display: block;
   max-width: 100%;
   max-height: 68vh;
@@ -586,24 +586,24 @@
   margin: 0 auto;
 }
 
-.aviva-lightbox-caption {
+.tanya-lightbox-caption {
   text-align: center;
   margin-top: 1.2rem;
-  color: var(--aviva-cream);
-  font-family: var(--aviva-serif);
+  color: var(--tanya-cream);
+  font-family: var(--tanya-serif);
 }
 
-.aviva-lightbox-title { font-size: 1.25rem; letter-spacing: 0.025em; }
-.aviva-lightbox-line { font-style: italic; color: var(--aviva-cream-dim); margin-top: 0.3rem; }
-.aviva-lightbox-count {
+.tanya-lightbox-title { font-size: 1.25rem; letter-spacing: 0.025em; }
+.tanya-lightbox-line { font-style: italic; color: var(--tanya-cream-dim); margin-top: 0.3rem; }
+.tanya-lightbox-count {
   margin-top: 0.5rem;
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--aviva-amber);
+  color: var(--tanya-amber);
 }
 
-.aviva-lightbox-bar {
+.tanya-lightbox-bar {
   display: flex;
   gap: 0.6rem;
   margin-top: 1.3rem;
@@ -611,46 +611,46 @@
   justify-content: center;
 }
 
-.aviva-lightbox-btn {
+.tanya-lightbox-btn {
   padding: 0.65rem 1.4rem;
   border-radius: 999px;
-  border: 1px solid var(--aviva-hairline);
+  border: 1px solid var(--tanya-hairline);
   background: transparent;
-  color: var(--aviva-cream);
-  font-family: var(--aviva-serif);
+  color: var(--tanya-cream);
+  font-family: var(--tanya-serif);
   font-size: 0.98rem;
   letter-spacing: 0.06em;
   cursor: pointer;
 }
 
-.aviva-lightbox-btn:hover,
-.aviva-lightbox-btn:focus-visible {
-  border-color: var(--aviva-amber);
-  color: var(--aviva-amber);
+.tanya-lightbox-btn:hover,
+.tanya-lightbox-btn:focus-visible {
+  border-color: var(--tanya-amber);
+  color: var(--tanya-amber);
 }
 
 @media (max-width: 640px) {
-  .aviva-about { padding: 2.25rem 1.4rem; }
-  .aviva-seat-pool { padding: 1.75rem 1.25rem 1.5rem; }
-  .aviva-hero-text { padding-bottom: 3rem; }
-  .aviva-frames { gap: 2rem; }
+  .tanya-about { padding: 2.25rem 1.4rem; }
+  .tanya-seat-pool { padding: 1.75rem 1.25rem 1.5rem; }
+  .tanya-hero-text { padding-bottom: 3rem; }
+  .tanya-frames { gap: 2rem; }
 }
 
 /* ---------- print: the About prints as a gallery card ---------- */
 
 @media print {
   body { background: #fff !important; }
-  .living-nav, .site-footer, .onward-door, .aviva-hero,
-  .aviva-river, .aviva-room, .aviva-prints, .aviva-seat, .aviva-contact,
-  .aviva-lightbox, .skip-link { display: none !important; }
-  .aviva-wrap { background: #fff !important; }
-  .aviva-main { padding: 0; max-width: none; }
-  .aviva-about {
+  .living-nav, .site-footer, .onward-door, .tanya-hero,
+  .tanya-river, .tanya-room, .tanya-prints, .tanya-seat, .tanya-contact,
+  .tanya-lightbox, .skip-link { display: none !important; }
+  .tanya-wrap { background: #fff !important; }
+  .tanya-main { padding: 0; max-width: none; }
+  .tanya-about {
     margin: 12mm auto;
     max-width: 150mm;
     box-shadow: none;
     border: 1px solid #b49b5e;
-    outline: 4px solid var(--aviva-cream);
+    outline: 4px solid var(--tanya-cream);
     outline-offset: 6px;
     page-break-inside: avoid;
   }

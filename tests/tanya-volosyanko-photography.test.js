@@ -1,7 +1,7 @@
 "use strict";
 
 /*
- * Aviva Photography (Dec 29, 2026): Tanya Volosyanko's photography
+ * Tanya Volosyanko Photography (Dec 29, 2026): Tanya Volosyanko's photography
  * page. The pins:
  *  - the whole gallery renders from ONE data file; the studio name
  *    stands in exactly one place in the tree (studio.name there)
@@ -30,10 +30,10 @@ const test = require("node:test");
 const root = path.resolve(__dirname, "..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
-const page = read("docs/aviva-photography.html");
-const js = read("docs/assets/js/aviva.js");
-const css = read("docs/assets/css/aviva.css");
-const data = JSON.parse(read("docs/assets/data/aviva-photography.json"));
+const page = read("docs/tanya-volosyanko-photography.html");
+const js = read("docs/assets/js/tanya-volosyanko-photography.js");
+const css = read("docs/assets/css/tanya-volosyanko-photography.css");
+const data = JSON.parse(read("docs/assets/data/tanya-volosyanko-photography.json"));
 
 test("the studio name stands in exactly one place and renders from it", () => {
   const name = data.studio.name;
@@ -99,22 +99,22 @@ test("the data file is the gallery: collections of photo entries", () => {
 test("no foreign imagery: only her frames' true tree paths are referenced", () => {
   for (const [label, text] of [["page", page], ["script", js], ["stylesheet", css]]) {
     assert.ok(!/unsplash|picsum|placehold\.co|dummyimage|loremflickr|stock photo/i.test(text), `${label} names no stock or placeholder source`);
-    assert.ok(!/https?:\/\/[^"'\s]+\.(?:jpg|jpeg|png|webp|gif)/i.test(text.replace(/https:\/\/codexofreality\.org\/assets\/img\/aviva\/[^\s"']+/g, "")),
+    assert.ok(!/https?:\/\/[^"'\s]+\.(?:jpg|jpeg|png|webp|gif)/i.test(text.replace(/https:\/\/codexofreality\.org\/assets\/img\/tanya-volosyanko-photography\/[^\s"']+/g, "")),
       `${label} references no external image files`);
   }
   const srcs = [...page.matchAll(/(?:src|content)="([^"]+\.(?:jpg|jpeg|png))"/g)].map((m) => m[1]);
   for (const s of srcs) {
-    assert.ok(s.includes("assets/img/aviva/") || s.includes("assets/img/shared/branding/favicon.png"),
+    assert.ok(s.includes("assets/img/tanya-volosyanko-photography/") || s.includes("assets/img/shared/branding/favicon.png"),
       `page image reference is one of her frames or the house favicon: ${s}`);
   }
-  assert.ok(page.includes('property="og:image" content="https://codexofreality.org/assets/img/aviva/lake-and-moon/lake-and-moon-01.jpg"'),
+  assert.ok(page.includes('property="og:image" content="https://codexofreality.org/assets/img/tanya-volosyanko-photography/lake-and-moon/lake-and-moon-01.jpg"'),
     "the share card is her hero frame");
 });
 
 test("the lightbox walks within a collection and never across rooms", () => {
   assert.ok(js.includes("lightbox.open(photos, i, c.name, btn)"), "frames open the lightbox with their own collection's photos");
   assert.ok(js.includes("(this.index + dir + this.photos.length) % this.photos.length"), "prev and next wrap inside the one collection");
-  assert.ok(page.includes('data-aviva-lightbox') && page.includes('role="dialog"'), "the lightbox stands as a dialog");
+  assert.ok(page.includes('data-tanya-lightbox') && page.includes('role="dialog"'), "the lightbox stands as a dialog");
   assert.ok(js.includes('ev.key === "Escape"') && js.includes('"ArrowLeft"') && js.includes('"ArrowRight"'),
     "escape and arrow keys walk the lightbox");
 });
@@ -142,7 +142,7 @@ test("no prices, no booking, no personal email anywhere on the page", () => {
 test("no em dashes in the page's own wording (site law)", () => {
   const own = JSON.stringify(data) + js.replace(/\/\*[\s\S]*?\*\//g, "");
   assert.ok(!own.includes("—"), "the data file and the script carry no em dashes");
-  const bodyStart = page.indexOf('<div class="aviva-wrap">');
+  const bodyStart = page.indexOf('<div class="tanya-wrap">');
   const bodyEnd = page.indexOf('<footer class="site-footer">');
   const ownPage = page.slice(bodyStart, bodyEnd);
   assert.ok(!ownPage.includes("—"), "the page's own sections carry no em dashes");
@@ -154,16 +154,16 @@ test("motion is guarded and the About prints as a gallery card", () => {
   assert.ok((css.match(/prefers-reduced-motion: no-preference/g) || []).length >= animations.length - 1,
     "every animation stands behind a reduced-motion guard");
   assert.ok(css.includes("@media print"), "a print stylesheet stands");
-  assert.ok(/@media print[\s\S]*\.aviva-about/.test(css), "the print stylesheet strikes the About as a card");
-  assert.ok(/@media print[\s\S]*\.aviva-hero[\s\S]*display: none/.test(css), "the print stylesheet clears the page furniture");
+  assert.ok(/@media print[\s\S]*\.tanya-about/.test(css), "the print stylesheet strikes the About as a card");
+  assert.ok(/@media print[\s\S]*\.tanya-hero[\s\S]*display: none/.test(css), "the print stylesheet clears the page furniture");
 });
 
 test("the page stands unlinked from the front door and the travel bar", () => {
   const home = read("docs/index.html");
-  assert.ok(!home.includes("aviva-photography"), "the front door does not link the page yet");
+  assert.ok(!home.includes("tanya-volosyanko-photography"), "the front door does not link the page yet");
   const navBlock = page.slice(page.indexOf("data-travel-bar"), page.indexOf("</nav>"));
-  assert.ok(!navBlock.includes("aviva-photography"), "the travel bar carries no entry for the page");
-  assert.ok(!page.includes('footer-directory') || !page.slice(page.indexOf("footer-directory"), page.indexOf("</footer>")).includes("aviva-photography"),
+  assert.ok(!navBlock.includes("tanya-volosyanko-photography"), "the travel bar carries no entry for the page");
+  assert.ok(!page.includes('footer-directory') || !page.slice(page.indexOf("footer-directory"), page.indexOf("</footer>")).includes("tanya-volosyanko-photography"),
     "the footer directory carries no entry for the page");
 });
 
@@ -230,6 +230,7 @@ test("the prints: her store in one data block, no dead buttons, no invented pric
 test("the About is built from the record's shape only", () => {
   const about = data.about.paragraphs.join(" ");
   assert.ok(about.includes("Randle and Morton"), "the About names her ground");
-  assert.ok(about.includes("Aviva, means spring"), "the About carries her Codex name and its meaning");
+  assert.ok(about.includes("keeps shooting through every season"), "the About speaks of her work and the light, and carries no house-given name (Aaron's correction, Dec 29, 2026)");
+  assert.equal(data.studio.name, "Tanya Volosyanko Photography", "the studio stands in her own name until she picks her own");
   assert.ok(about.includes("starting her photography in earnest"), "the About names where she stands, plainly");
 });

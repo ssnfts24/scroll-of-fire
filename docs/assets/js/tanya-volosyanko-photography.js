@@ -1,7 +1,7 @@
 /* The photography page (Dec 29, 2026).
  *
  * The whole page renders from one data file,
- * assets/data/aviva-photography.json: the studio name stands in
+ * assets/data/tanya-volosyanko-photography.json: the studio name stands in
  * exactly one place there (studio.name) and every instance on the
  * page is rendered from it. Adding a photograph is one entry in a
  * collection's photos plus the file in that collection's folder;
@@ -22,7 +22,7 @@
 (function () {
   "use strict";
 
-  var DATA_URL = "assets/data/aviva-photography.json";
+  var DATA_URL = "assets/data/tanya-volosyanko-photography.json";
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -50,7 +50,7 @@
     photos: [], index: 0, roomName: "", lastFocus: null,
 
     init: function () {
-      this.root = document.querySelector("[data-aviva-lightbox]");
+      this.root = document.querySelector("[data-tanya-lightbox]");
       if (!this.root) return;
       this.img = this.root.querySelector("[data-lb-img]");
       this.title = this.root.querySelector("[data-lb-title]");
@@ -115,9 +115,9 @@
     function add(keywords, answer) {
       facts.push({ keywords: keywords, answer: answer });
     }
-    add(["studio", "name", "called", "aviva"],
+    add(["studio", "name", "called", "tanya volosyanko photography"],
       "The studio is " + data.studio.name + ", the photography of " + data.studio.photographer + ". " + data.studio.line);
-    add(["tanya", "photographer", "who", "about", "spring", "aviva name", "randle", "morton", "farm", "season"],
+    add(["tanya", "photographer", "who", "about", "randle", "morton", "farm", "season", "light"],
       data.about.paragraphs.join(" "));
     add(["contact", "enquiry", "enquiries", "write", "email", "hire", "book", "reach"],
       data.contact.line);
@@ -199,7 +199,7 @@
     if (river) {
       data.collections.forEach(function (c) {
         var first = c.photos[0];
-        var li = el("li", "aviva-river-card");
+        var li = el("li", "tanya-river-card");
         var a = el("a");
         a.href = "#" + c.id;
         a.setAttribute("aria-label", "Step into the " + c.name + " collection");
@@ -209,8 +209,8 @@
         img.alt = first.alt || "";
         img.loading = "lazy";
         var cap = el("figcaption");
-        cap.appendChild(el("span", "aviva-river-name", c.name));
-        cap.appendChild(el("span", "aviva-river-count",
+        cap.appendChild(el("span", "tanya-river-name", c.name));
+        cap.appendChild(el("span", "tanya-river-count",
           c.photos.length + (c.photos.length === 1 ? " frame" : " frames")));
         fig.appendChild(img);
         fig.appendChild(cap);
@@ -224,25 +224,25 @@
     var rooms = document.querySelector("[data-rooms]");
     if (rooms) {
       data.collections.forEach(function (c) {
-        var section = el("section", "aviva-room");
+        var section = el("section", "tanya-room");
         section.id = c.id;
         section.setAttribute("aria-labelledby", c.id + "-h");
-        var head = el("div", "aviva-room-head");
-        head.appendChild(el("p", "aviva-eyebrow", "Collection"));
-        var h = el("h2", "aviva-room-name", c.name);
+        var head = el("div", "tanya-room-head");
+        head.appendChild(el("p", "tanya-eyebrow", "Collection"));
+        var h = el("h2", "tanya-room-name", c.name);
         h.id = c.id + "-h";
         head.appendChild(h);
-        head.appendChild(el("p", "aviva-room-note", c.note));
+        head.appendChild(el("p", "tanya-room-note", c.note));
         section.appendChild(head);
 
-        var list = el("ul", "aviva-frames");
+        var list = el("ul", "tanya-frames");
         var photos = c.photos.map(function (p) {
           return { src: c.folder + "/" + p.file, title: p.title, line: p.line, alt: p.alt };
         });
         c.photos.forEach(function (p, i) {
           var li = el("li");
-          var fig = el("figure", "aviva-frame");
-          var btn = el("button", "aviva-frame-mat");
+          var fig = el("figure", "tanya-frame");
+          var btn = el("button", "tanya-frame-mat");
           btn.type = "button";
           btn.setAttribute("aria-label", "Open " + p.title + " in the lightbox");
           var img = el("img");
@@ -254,9 +254,9 @@
             lightbox.open(photos, i, c.name, btn);
           });
           var cap = el("figcaption");
-          cap.appendChild(el("span", "aviva-frame-title", p.title));
-          cap.appendChild(el("span", "aviva-frame-line", p.line));
-          cap.appendChild(el("span", "aviva-frame-date", prettyDate(p.date)));
+          cap.appendChild(el("span", "tanya-frame-title", p.title));
+          cap.appendChild(el("span", "tanya-frame-line", p.line));
+          cap.appendChild(el("span", "tanya-frame-date", prettyDate(p.date)));
           fig.appendChild(btn);
           fig.appendChild(cap);
           li.appendChild(fig);
@@ -291,8 +291,8 @@
         c.photos.forEach(function (p) { if (p.file === item.file) photo = p; });
         if (!photo) return;
         var li = el("li");
-        var fig = el("figure", "aviva-print-card");
-        var mat = el("div", "aviva-print-mat");
+        var fig = el("figure", "tanya-print-card");
+        var mat = el("div", "tanya-print-mat");
         var img = el("img");
         img.src = c.folder + "/" + item.file;
         img.alt = photo.alt || "";
@@ -300,18 +300,18 @@
         mat.appendChild(img);
         fig.appendChild(mat);
         var cap = el("figcaption");
-        cap.appendChild(el("span", "aviva-print-title", item.title));
-        cap.appendChild(el("span", "aviva-print-line", photo.line));
+        cap.appendChild(el("span", "tanya-print-title", item.title));
+        cap.appendChild(el("span", "tanya-print-line", photo.line));
         if (item.price && item.url) {
-          cap.appendChild(el("span", "aviva-print-price", item.price));
-          var buy = el("a", "aviva-print-buy", "Buy this print");
+          cap.appendChild(el("span", "tanya-print-price", item.price));
+          var buy = el("a", "tanya-print-buy", "Buy this print");
           buy.href = item.url;
           buy.target = "_blank";
           buy.rel = "noopener";
           buy.setAttribute("aria-label", "Buy the print " + item.title + " from her own store on Fourthwall");
           cap.appendChild(buy);
         } else {
-          cap.appendChild(el("span", "aviva-print-pending", data.prints.pendingLine));
+          cap.appendChild(el("span", "tanya-print-pending", data.prints.pendingLine));
         }
         fig.appendChild(cap);
         li.appendChild(fig);
@@ -334,11 +334,11 @@
     if (honest) honest.textContent = data.seat.honestLine;
 
     var facts = buildGround(data);
-    var form = document.querySelector("[data-aviva-ask]");
+    var form = document.querySelector("[data-tanya-ask]");
     if (form && speech) {
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        var input = form.querySelector("[data-aviva-ask-input]");
+        var input = form.querySelector("[data-tanya-ask-input]");
         var q = input ? input.value.trim() : "";
         if (!q) return;
         var answer = answerFromGround(facts, q);

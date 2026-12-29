@@ -683,9 +683,9 @@
       "reason": "A life story. No play in it — it stands as a written page, reached with respect from the Gate."
     },
     {
-      "id": "aviva-photography",
+      "id": "tanya-volosyanko-photography",
       "title": "Photography by Tanya Volosyanko",
-      "path": "aviva-photography.html",
+      "path": "tanya-volosyanko-photography.html",
       "reason": "Tanya's photography: a gallery page, her own frames in five named collections, standing unlinked until her own eye has seen it. A person's page, like About Aaron's beside it — not story country; flat by design."
     },
     {

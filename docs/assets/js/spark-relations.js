@@ -33,7 +33,7 @@
     "relations": {
       "about-aaron.html": [
         {
-          "href": "aviva-photography.html",
+          "href": "tanya-volosyanko-photography.html",
           "label": "Photography by Tanya Volosyanko"
         },
         {

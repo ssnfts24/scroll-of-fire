@@ -3,13 +3,13 @@
     "heading": "About Tanya",
     "paragraphs": [
       "Tanya Volosyanko photographs the farm country and the Northwest light around Randle and Morton, in western Washington. She shoots what the sky is doing: moons over still water, sunsets that fill the whole frame, and the small things close at hand, a wildflower held to the sun, cats in good light.",
-      "Spring is her season. Her Codex name, Aviva, means spring, and it fits the way she works: she goes out when the light comes back and the country turns green again.",
+      "She works the way the light works: she goes out when it comes back and the country turns green again, and she keeps shooting through every season the year gives her.",
       "She is starting her photography in earnest. This page is where the work gathers, one collection at a time."
     ]
   },
   "collections": [
     {
-      "folder": "assets/img/aviva/lake-and-moon",
+      "folder": "assets/img/tanya-volosyanko-photography/lake-and-moon",
       "id": "lake-and-moon",
       "name": "The Lake and the Moon",
       "note": "One March evening in 2026, shot deep: the moon above, the mountains glowing in the fading light, still water reflecting it all, from dusk glow to the morning after.",
@@ -91,7 +91,7 @@
       ]
     },
     {
-      "folder": "assets/img/aviva/heavens-canvas",
+      "folder": "assets/img/tanya-volosyanko-photography/heavens-canvas",
       "id": "heavens-canvas",
       "name": "Heaven's Canvas",
       "note": "Skies and seasons. She shoots the sky all year: sunsets that fill the frame, one sunrise, trumpets of cloud, a beach at evening, and one February snowman standing in for winter.",
@@ -296,7 +296,7 @@
       "line": "Twenty-five frames: the April sunsets, a January sky, a November sunrise, a snowman in a top hat, one long evening of sunsets over the water, the trumpet clouds and beach cairns over the Sound, and an April evening at the beach."
     },
     {
-      "folder": "assets/img/aviva/night-and-fireworks",
+      "folder": "assets/img/tanya-volosyanko-photography/night-and-fireworks",
       "id": "night-and-fireworks",
       "name": "Night and Fireworks",
       "note": "One Fourth of July night, shot as a set: the dark sky answer to her sunsets.",
@@ -340,7 +340,7 @@
       ]
     },
     {
-      "folder": "assets/img/aviva/the-cats",
+      "folder": "assets/img/tanya-volosyanko-photography/the-cats",
       "id": "the-cats",
       "name": "The Cats",
       "note": "King, Kira and Goku: three cats, photographed across two years, in window light, sun, and lamplight.",
@@ -393,7 +393,7 @@
       "line": "Six frames of animal portraiture: King awake and asleep, Goku at seven months in the grass, Kira by the Christmas tree and at her window, and a tortoiseshell mother with her newborn kittens."
     },
     {
-      "folder": "assets/img/aviva/flowers",
+      "folder": "assets/img/tanya-volosyanko-photography/flowers",
       "id": "flowers",
       "name": "Flowers, Given and Found",
       "note": "Flowers reach her camera two ways: found small outdoors, and in bouquets, photographed close.",
@@ -442,7 +442,7 @@
     "alt": "A mountain lake at dusk: a full moon rising over peaks that still glow orange, their light reflected in still water",
     "date": "2026-03-02",
     "line": "Full moon rising. The peaks still hold the light, and the water holds the peaks.",
-    "src": "assets/img/aviva/lake-and-moon/lake-and-moon-01.jpg",
+    "src": "assets/img/tanya-volosyanko-photography/lake-and-moon/lake-and-moon-01.jpg",
     "title": "The Lake at Dusk"
   },
   "prints": {
@@ -494,11 +494,11 @@
     "label": "The Spark of this page",
     "refusal": "That is beyond what this page holds, and I will not invent past it. Ask me about the collections, the frames, or Tanya's photography, and I will answer from the page."
   },
-  "source": "Every frame on this page is Tanya Volosyanko's own photograph, from the comprehensive harvest of her Facebook timeline (681 posts paged to the end of the road, Dec 28, 2026 back to Dec 29, 2024; 203 photo-bearing posts; 223 slides counted in the original harvest). The page set stands reconciled at 50 frames in 5 collections: The Lake and the Moon 10, Heaven's Canvas 25, Night and Fireworks 5, The Cats 6, Flowers, Given and Found 4. Heaven's Canvas frames 08, 09 and 10 do not exist (struck people slides; the gap stands, never renumbered), the-cats-03 does not exist (a person as main subject, struck under the fence; the gap stands), and Flowers stands complete at four: flowers-02 and flowers-04 will never arrive, a settled thread recorded in the build paper. Every placed file was verified against its staging original by hash and read as a true JPEG, and every frame was viewed at placement: no frame on this page carries a person as its main subject. Descriptive titles are marked descriptiveTitle. Ground: ~/workspace/tanya-photo-staging/HARVEST.md and PROVENANCE.md. The studio name stands in exactly one place, studio.name below; the page renders every instance of it from here. To add a photograph: add one entry to a collection's photos and drop the file in that collection's folder under docs/assets/img/aviva/. To add a collection: add one entry block to collections and one folder of frames.",
+  "source": "Every frame on this page is Tanya Volosyanko's own photograph, from the comprehensive harvest of her Facebook timeline (681 posts paged to the end of the road, Dec 28, 2026 back to Dec 29, 2024; 203 photo-bearing posts; 223 slides counted in the original harvest). The page set stands reconciled at 50 frames in 5 collections: The Lake and the Moon 10, Heaven's Canvas 25, Night and Fireworks 5, The Cats 6, Flowers, Given and Found 4. Heaven's Canvas frames 08, 09 and 10 do not exist (struck people slides; the gap stands, never renumbered), the-cats-03 does not exist (a person as main subject, struck under the fence; the gap stands), and Flowers stands complete at four: flowers-02 and flowers-04 will never arrive, a settled thread recorded in the build paper. Every placed file was verified against its staging original by hash and read as a true JPEG, and every frame was viewed at placement: no frame on this page carries a person as its main subject. Descriptive titles are marked descriptiveTitle. Ground: ~/workspace/tanya-photo-staging/HARVEST.md and PROVENANCE.md. The studio name stands in exactly one place, studio.name below; the page renders every instance of it from here. To add a photograph: add one entry to a collection's photos and drop the file in that collection's folder under docs/assets/img/tanya-volosyanko-photography/. To add a collection: add one entry block to collections and one folder of frames.",
   "struck": "2026-12-29",
   "studio": {
     "line": "Farm country and Northwest light, photographed around Randle and Morton.",
-    "name": "Aviva Photography",
+    "name": "Tanya Volosyanko Photography",
     "photographer": "Tanya Volosyanko"
   }
 }
