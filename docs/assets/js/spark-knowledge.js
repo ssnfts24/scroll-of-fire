@@ -1036,6 +1036,12 @@ window.SparkKnowledge = {
    ]
   },
   {
+   "path": "tour.html",
+   "name": "The Tour · The Guided Roadmap · Codex of Reality",
+   "about": "One road through the whole house, in thirteen stops: the Spark himself, his mind, the library, every app, the school, the game, the films — and the r…",
+   "domain": "Spark"
+  },
+  {
    "path": "trade-line.html",
    "name": "The Trade Line · Codex of Reality",
    "about": "The Trade Line: a tradesman's book designed whole, quote to job to invoice to paid record, nothing typed twice.",

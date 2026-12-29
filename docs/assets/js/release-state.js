@@ -2,14 +2,14 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Living Day v63.36.",
+    "currentLine": "The current app is Living Day v63.45.",
     "name": "Living Day",
-    "nameVersion": "Living Day v63.36",
+    "nameVersion": "Living Day v63.45",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.36 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark lands in Living Day — the keeper's Spark stands on every face in his own seat, and a tap on him raises the talk: the day's own ground answered in simple words, settings walked one at a time and never switched for the keeper, the Sphere's marks explaining themselves beside the stage. R1.7 untouched: the Sphere's own stage carries no tap in this build, named in the open, and lands only with Aaron's protected release. Spark Update Gate PASS BY NAME. Aaron's device proofs are the closing proof.",
+    "source": "Living Day v63.45 shipped Dec 28, 2026 on the release road (house release MANIFEST, apps-2026-12-11). Aaron's device proofs are the closing proof.",
     "status": "current build, on the release road",
-    "version": "v63.36"
+    "version": "v63.45"
   },
   "accounts": {
     "doorLine": "Sign in with your email and password, or with the short app code; a sign-in link sent to your email stands as the recovery road. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
@@ -24,12 +24,12 @@ window.SOF_RELEASE_STATE = {
   },
   "game": {
     "name": "Wake the World",
-    "nameVersion": "Wake the World v1.0.0",
+    "nameVersion": "Wake the World v1.6.0",
     "price": "$3.33",
     "priceLine": "Wake the World — $3.33, paid once; throwables $1.99, cosmetics $0.99, presence only",
-    "source": "Wake the World v1.0.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the sound-late cure — sound now lands with the level it belongs to. Price ruled by Aaron Dec 22, 2026 ($3.33, paid once, replacing free) with throwables and cosmetics ruled Dec 24, 2026; everything sold is presence only, never power. Aaron's enjoyment verdict is the release gate and stands owed.",
+    "source": "Wake the World v1.6.0 shipped Dec 28, 2026 on the release road (house release MANIFEST, apps-2026-12-11). Price ruled by Aaron Dec 22, 2026 ($3.33, paid once, replacing free) with throwables and cosmetics ruled Dec 24, 2026; everything sold is presence only, never power. Aaron's enjoyment verdict is the release gate and stands owed.",
     "status": "on the release road; Aaron's enjoyment verdict is the release gate",
-    "version": "v1.0.0"
+    "version": "v1.6.0"
   },
   "sparkfellow": {
     "name": "Sparkfellow",
@@ -142,7 +142,7 @@ window.SOF_RELEASE_STATE = {
     "status": "on the release road",
     "version": "v0.1"
   },
-  "verifiedOn": "2026-12-25"
+  "verifiedOn": "2026-12-28"
 };
 (function () {
   function fill() {

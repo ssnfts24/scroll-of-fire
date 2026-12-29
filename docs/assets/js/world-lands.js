@@ -653,6 +653,12 @@
       "reason": "The Codex Guide is record-only by its approved rulebook and carries no story (bible §8 rule 12). A quiet room off the Gate, plainly the Guide's."
     },
     {
+      "id": "tour",
+      "title": "The Tour · The Guided Roadmap",
+      "path": "tour.html",
+      "reason": "The Tour is a guided walk over the record — thirteen stops read off the house's own pages, led by Semiel. It crosses the lands without being one; the Road is the Caravan's alone. Flat by design."
+    },
+    {
       "id": "guide",
       "title": "Practice Playbook",
       "path": "guide.html",

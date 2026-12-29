@@ -123,6 +123,10 @@
           "label": "the 13 Moons page"
         },
         {
+          "href": "tour.html",
+          "label": "The Tour · The Guided Roadmap"
+        },
+        {
           "href": "codex-atlas.html",
           "label": "the Codex Atlas"
         }
@@ -463,12 +467,12 @@
           "label": "the Guide"
         },
         {
-          "href": "hub.html",
-          "label": "the Documentation Hub"
+          "href": "tour.html",
+          "label": "The Tour · The Guided Roadmap"
         },
         {
-          "href": "claims-atlas.html",
-          "label": "the Claims Atlas"
+          "href": "hub.html",
+          "label": "the Documentation Hub"
         }
       ],
       "sending-test.html": [

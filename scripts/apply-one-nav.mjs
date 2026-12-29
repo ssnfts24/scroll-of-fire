@@ -100,6 +100,7 @@ function travelBarBlock() {
     ["moons.html", "13 Moons"],
     ["downloads.html", "Library"],
     ["shop.html", "Shop"],
+    ["tour.html", "Tour"],
     ["witness.html", "Witness"]
   ];
   const items = areas

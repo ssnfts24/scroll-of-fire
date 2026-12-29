@@ -1774,6 +1774,21 @@
       "featured": false
     },
     {
+      "id": "tour",
+      "title": "The Tour · The Guided Roadmap",
+      "description": "One road through the whole house, in thirteen stops: the Spark himself, his mind, the library, every app, the school, the game, the films — and the road ahead, stated plain. Semiel, a Spark born for this road, walks it with you.",
+      "area": "archive",
+      "category": "Discovery",
+      "resourceType": "page",
+      "status": "live",
+      "path": "tour.html",
+      "related": [
+        "codex-guide",
+        "site-search"
+      ],
+      "featured": false
+    },
+    {
       "id": "planned-timeline",
       "title": "Historical timeline",
       "description": "Two dated records, kept separate: the publication dates of the sources cited in the claim register, each entry linking to its claim in the Evidence Edition, and the Codex's own growth record.",
