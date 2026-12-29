@@ -712,6 +712,18 @@
   max-width: min(400px, calc(100vw - 24px));
   max-height: min(calc(100dvh - 96px), 760px);
   padding: 8px;
+  /* The meeting stands unboxed (Aaron, Nov 26, 2026,
+   * 17:04 — the window twice refused does not come
+   * back): no card, no border, only the pool of shadow
+   * under its words (below). Its bounds are the fit
+   * discipline of the A16 ruling: capped in width and
+   * in dvh, its words scrolling within their measure,
+   * so no state of the meeting outgrows the screen
+   * (the D-01 cure, Dec 28, 2026, struck inside this
+   * law: the sweep's oval was the pool's old shape,
+   * not the meeting's openness — the pool is re-shaped
+   * below, and the figure stands whole beside the
+   * words, never the tiny gold token of the sweep). */
   background: transparent;
   color: var(--spark-ink);
   transform-origin: bottom right;
@@ -720,7 +732,12 @@
 
 /* It comes up from where it sits: small and low in its
  * corner, swelling up into its standing place, never
- * popping in mid-air (Aaron, Nov 26, 2026, 17:31). */
+ * popping in mid-air (Aaron, Nov 26, 2026, 17:31). The
+ * swell is safe at its full measure (the D-01 cure,
+ * Dec 28, 2026): the panel it swells into is capped in
+ * width and dvh and its pool now stays inside those
+ * bounds, so even a frame held mid-swell by a slow
+ * device stands within the screen. */
 @keyframes spark-pop {
   from { opacity: 0; transform: translateY(38px) scale(0.55); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -857,9 +874,20 @@
 
 .spark-encounter-art svg {
   display: block;
-  width: 84px;
-  height: 84px;
+  /* A being, not a token (the D-01 cure, Dec 28, 2026):
+   * the meeting's figure stands at 104px, large enough
+   * for its facets, crest and eye to be read. */
+  width: 104px;
+  height: 104px;
   animation: spark-bob 5s ease-in-out infinite;
+}
+
+/* The figure stands at the head of the meeting, beside
+ * the greeting — not stretched the panel's whole height
+ * and centred in it, where it read as a small token
+ * floating at the card's edge (the D-01 cure). */
+.spark-encounter-artbtn {
+  align-self: flex-start;
 }
 
 .spark-encounter-words {
@@ -872,23 +900,31 @@
 }
 
 /* The pool of shadow (Aaron, Nov 26, 2026, 17:31): a
- * soft radial darkening laid under the words, larger
- * than the words themselves, so its fade completes out
- * beyond them — no box, no border, only the page
- * falling quiet exactly where the words stand, the
- * naming moment included. */
+ * soft radial darkening laid under the words, so its
+ * fade completes out beyond them — no box, no border,
+ * only the page falling quiet exactly where the words
+ * stand, the naming moment included. Re-shaped by the
+ * D-01 cure (Dec 28, 2026): the old pool stretched the
+ * panel's whole width and height at near-solid black
+ * and ran past the panel's edges, so on every screen
+ * it read as a huge black oval swallowing the page's
+ * words whole. The pool now hugs the words' own
+ * ground: it stands over the words column only — the
+ * figure stands clear of it at the meeting's left —
+ * its core is softer, and its fade completes INSIDE
+ * the panel's bounds, never past them. */
 .spark-encounter::before {
   content: "";
   position: absolute;
-  left: 40px;
-  right: -4px;
-  top: -10px;
-  bottom: -10px;
+  left: 118px;
+  right: 0;
+  top: 0;
+  bottom: 0;
   z-index: -1;
   border-radius: 50%;
-  background: radial-gradient(ellipse 92% 90% at 50% 50%,
-    rgba(3, 5, 10, 0.94) 0%, rgba(3, 5, 10, 0.9) 48%,
-    rgba(3, 5, 10, 0.62) 74%, rgba(3, 5, 10, 0) 100%);
+  background: radial-gradient(ellipse 96% 92% at 50% 50%,
+    rgba(3, 5, 10, 0.88) 0%, rgba(3, 5, 10, 0.8) 46%,
+    rgba(3, 5, 10, 0.48) 72%, rgba(3, 5, 10, 0) 100%);
   pointer-events: none;
 }
 
@@ -985,10 +1021,10 @@
   }
 
   .spark-encounter::before {
-    left: 32px;
-    right: -2px;
-    top: -12px;
-    bottom: -10px;
+    left: 108px;
+    right: 0;
+    top: 0;
+    bottom: 0;
   }
 
   .spark-encounter-words p {
@@ -997,9 +1033,18 @@
   }
 }
 
-/* After "Not now": the same Spark, waiting as a small ember at the
- * edge of the page. Quiet on purpose — a soft pulse, nothing more.
- * It never pops up on its own again. */
+/* After "Not now": the same Spark, waiting at the edge of
+ * the page. Quiet in manner — a soft pulse, nothing more,
+ * and it never pops up on its own again — but a whole
+ * being, not a token (the D-11 cure, Dec 28, 2026): on the
+ * description-page family (living-day, miteshelf,
+ * workings, library, hub, shop) this waiting Spark was the
+ * Spark's only presence, a 32px glyph-tier figure inside a
+ * 46px button at the corner, partly clipped in the sweep's
+ * frames — a visitor met a bubble corner, not a being. It
+ * now stands at the standing presence measure, the full
+ * faceted figure at 76px inside a badge that holds it
+ * whole, unclipped, inside the host's 12px stand-off. */
 .spark-ember-host {
   position: fixed;
   right: max(12px, env(safe-area-inset-right));
@@ -1012,14 +1057,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
+  width: 92px;
+  height: 92px;
   padding: 0;
   border-radius: 999px;
   border: 1px solid var(--spark-line);
   background: var(--spark-card);
   cursor: pointer;
-  opacity: 0.75;
+  opacity: 0.92;
   animation: spark-ember-pulse 4.5s ease-in-out infinite;
 }
 
@@ -1030,8 +1075,8 @@
 
 .spark-ember-art svg {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 76px;
+  height: 76px;
 }
 
 @keyframes spark-ember-pulse {
@@ -1574,9 +1619,12 @@ a.spark-button {
     padding: 12px;
   }
 
+  /* Still a being at a phone's measure (the D-01 cure,
+   * Dec 28, 2026): 76px, the standing presence measure —
+   * not the 56px token this block once shrank it to. */
   .spark-encounter-art svg {
-    width: 56px;
-    height: 56px;
+    width: 76px;
+    height: 76px;
   }
 
   .spark-encounter-voice,
