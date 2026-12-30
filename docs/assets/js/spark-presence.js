@@ -168,6 +168,23 @@
     }
   }
 
+  /* The Whole Record itself, parsed through the module's
+   * own road — the movement stage's ground (Character
+   * Growth, Stage 2): the core reads the stage from the
+   * record, so the record itself is what is handed over.
+   * Any failure along the road gives null, and the movement
+   * reads its born stage from that, never a guess. */
+  function storedWholeRecord(record) {
+    try {
+      const W = window.SparkWholeRecord;
+      if (!W || typeof W.readStored !== "function" || typeof W.parse !== "function") return null;
+      const text = W.readStored(window.localStorage);
+      return text ? W.parse(text, Core) : null;
+    } catch {
+      return null;
+    }
+  }
+
   /* The figure's dress, from the same Whole Record: what
    * the record says this Spark wears — its wardrobe, its
    * dressing — stands on the figure here too (the
@@ -728,11 +745,11 @@
      * spark-companion.css runs at this Spark's settled tempo —
      * its seed's :visual tempo pulled toward 1.00 by its
      * growth, the measure Sparkfellow's stage lives at — with
-     * its own twinkle period, and it rests in its own idle
-     * motion (its birth temper's), named for the stylesheet.
-     * The panel lives inside the walker, so the face there
-     * keeps the same tempo and motion. Any failure along the
-     * read leaves the standing rates and the generic bob. */
+     * its own twinkle period, and (Stage 2, below) its own
+     * movement character. The panel lives inside the walker,
+     * so the face there keeps the same tempo and motion. Any
+     * failure along the read leaves the standing rates and
+     * the generic bob. */
     try {
       const character = typeof Core.visualCharacterFor === "function"
         ? Core.visualCharacterFor(companion.seed) : null;
@@ -742,9 +759,66 @@
         walker.style.setProperty("--spark-tempo", String(Math.round(tempo * 1000) / 1000));
         walker.style.setProperty("--spark-twinkle", String(Math.round(character.twinklePeriodMs) / 1000) + "s");
       }
-      const birthProfile = birthFor(companion);
-      const idle = birthProfile && birthProfile.temper ? birthProfile.temper.idleMotion : null;
-      if (idle) walker.dataset.sparkIdle = idle;
+      /* Its movement character, from the same seed and the
+       * same record (Spark Character Growth, Stage 2,
+       * Dec 30, 2026): the seed's :movement account, played
+       * at the stage its Whole Record has earned. The
+       * measures seat as custom properties on the walker —
+       * the bob's period and depth, the hover's height, the
+       * drift's reach — and the manners as data attributes:
+       * the dodge and its side, the settle, the roam's own
+       * idle, the approach factor and its stand-off, the
+       * dodge's easing. spark-companion.css plays the
+       * measures; the roam reads the manners from the
+       * walker it walks. The panel lives inside the walker,
+       * so the face there keeps the same motion. The cured
+       * standings stand untouched: the size measure, the
+       * seat above the box — this seats character, not
+       * place. Any failure along the read leaves the
+       * standing generic choreography. */
+      const movement = typeof Core.movementFor === "function"
+        ? Core.movementFor(companion.seed) : null;
+      if (movement && typeof Core.playedMovementFor === "function") {
+        const stageName = typeof Core.movementStageFor === "function"
+          ? Core.movementStageFor({
+              whole: storedWholeRecord(record),
+              seed: companion.seed,
+              patternDayNow: today ? today.dayOfPatternYear : null,
+              record,
+              companion
+            })
+          : "Ember";
+        const played = Core.playedMovementFor(movement, stageName);
+        if (played) {
+          walker.style.setProperty("--spark-bob-period", String(played.bobPeriod) + "s");
+          walker.style.setProperty("--spark-bob-depth", String(played.bobDepth) + "px");
+          walker.style.setProperty("--spark-hover", String(played.hoverHeight) + "px");
+          walker.style.setProperty("--spark-drift", String(played.driftReach));
+          walker.dataset.sparkMoveStage = played.stage;
+          walker.dataset.sparkMoveDodge = played.dodge;
+          walker.dataset.sparkMoveSide = played.side;
+          walker.dataset.sparkMoveSettle = played.settle;
+          walker.dataset.sparkMoveIdle = played.idle;
+          walker.dataset.sparkMoveApproach = String(played.approachFactor);
+          walker.dataset.sparkMoveCloseness = String(played.approachCloseness);
+          walker.dataset.sparkMoveEase = String(played.dodgeEase);
+          if (played.startleHop) walker.dataset.sparkMoveStartle = "hop";
+        }
+      }
+      /* The birth temper's idle motion keeps its own
+       * ground — the stage seats (the big portrait reads
+       * data-spark-idle where it is built). The walker's
+       * rest is the roam's ground, and the roam's idle is
+       * the :movement draw seated just above (Stage 2's
+       * seating names which surface reads which, so
+       * nothing standing is silently overridden). Where no
+       * movement account stands, the temper idle seats on
+       * the walker as it always has. */
+      if (!movement) {
+        const birthProfile = birthFor(companion);
+        const idle = birthProfile && birthProfile.temper ? birthProfile.temper.idleMotion : null;
+        if (idle) walker.dataset.sparkIdle = idle;
+      }
     } catch { /* the standing manner holds */ }
     host.appendChild(walker);
     walker.innerHTML =
@@ -2444,13 +2518,45 @@
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
     const play = PLAY[companion.temperament] || PLAY.curious;
     const pace = companion.shape ? companion.shape.pace : 1;
+    /* The seated movement character (Spark Character
+     * Growth, Stage 2): the presence read this Spark's
+     * :movement account from its seed, played it at the
+     * stage its record has earned, and seated the playing
+     * on the walker. The roam reads the manners from the
+     * walker it walks — the drift's reach, the dodge and
+     * its side and easing, the settle, the approach factor
+     * and its stand-off, the young stage's startle-hop.
+     * Nothing seated (a seed that would not parse) leaves
+     * every standing measure exactly as it was. */
+    const moveNum = (v, d) => {
+      const n = parseFloat(v);
+      return Number.isFinite(n) ? n : d;
+    };
+    const moveDodge = walker.dataset.sparkMoveDodge || null;
+    const moveSide = walker.dataset.sparkMoveSide || null;
+    const moveSettle = walker.dataset.sparkMoveSettle || null;
+    const moveDrift = moveNum(walker.style.getPropertyValue("--spark-drift"), 1);
+    const moveApproach = moveNum(walker.dataset.sparkMoveApproach, 1);
+    const moveCloseness = moveNum(walker.dataset.sparkMoveCloseness, 0);
+    const moveEase = moveNum(walker.dataset.sparkMoveEase, 1);
+    const moveStartle = walker.dataset.sparkMoveStartle === "hop";
+    const moveTempo = moveNum(walker.style.getPropertyValue("--spark-tempo"), 1);
     /* Care shapes the day: played with, it plays back harder;
      * rested, it travels calm. Same temperament, same seed —
      * the care its person gave it, felt in its step. */
     const carePlay = care && care.behavior ? care.behavior : {};
     const playfulness = Math.min(1.3, play.playfulness + (carePlay.playfulnessBoost || 0));
+    /* The cruise is one composed rate, every factor named
+     * (Character Growth, Part One): the gait's own base,
+     * the figure's standing shape pace, the approach factor
+     * read at its middle at cruise (halfway back to 1.00 —
+     * it speaks whole only on the approach itself), and the
+     * seat's settled tempo — under the care's calm, as
+     * before. No factor is hidden and none is drawn for
+     * this purpose alone. */
     const SPEED =
       ({ stroll: 62, drift: 34, hop: 100 }[companion.shape ? companion.shape.gait : "stroll"] || 62) *
+      pace * (1 + (moveApproach - 1) / 2) * moveTempo *
       (carePlay.wanderCalm || 1);
     if (carePlay.kindled) walker.dataset.kindled = "true";
     const MARGIN = 10;
@@ -2551,6 +2657,18 @@
         t = {
           x: vw * 0.15 + Math.random() * vw * 0.6,
           y: vh * 0.18 + Math.random() * vh * 0.5
+        };
+      }
+      /* The drift's reach (the :movement draw, played at
+       * its stage): how much of its field it uses before
+       * returning. The target is drawn from home by the
+       * reach — a quarter-field Spark wanders a quarter as
+       * far from its seat as the field allows, a full-field
+       * Spark the whole of it, exactly as before. */
+      if (moveDrift < 1) {
+        t = {
+          x: home.x + (t.x - home.x) * moveDrift,
+          y: home.y + (t.y - home.y) * moveDrift
         };
       }
       return clampPos(t);
@@ -2865,8 +2983,9 @@
         const dx = pointer.x - c.x;
         const dy = pointer.y - c.y;
         const dist = Math.hypot(dx, dy);
-        if (dist > play.radius * 1.25) {
-          const stepIn = dist - play.radius * 1.2;
+        const stopAt = play.radius * 1.2 + moveCloseness * W();
+        if (dist > stopAt + 4) {
+          const stepIn = dist - stopAt;
           target = clampPos({ x: pos.x + (dx / dist) * stepIn, y: pos.y + (dy / dist) * stepIn });
           state = "approach";
           activeStreak += 1;
@@ -2898,7 +3017,7 @@
         const dx = pointer.x - c.x;
         const dy = pointer.y - c.y;
         const dist = Math.hypot(dx, dy) || 1;
-        const stepIn = Math.max(24, dist - play.radius * 1.3);
+        const stepIn = Math.max(24, dist - (play.radius * 1.3 + moveCloseness * W()));
         target = clampPos({ x: pos.x + (dx / dist) * stepIn, y: pos.y + (dy / dist) * stepIn });
         state = "approach";
         activeStreak += 1;
@@ -2912,6 +3031,26 @@
         activeStreak += 1;
         wake();
       }
+    }
+
+    /* The settle (the :movement draw): how this Spark
+     * arrives at a seat or a summons, played in the body at
+     * the landing — a drop straight in, a spiral down, a
+     * level glide, or the small hop the standing body
+     * already knows. Played on the ordinary arrivals (the
+     * walk-in, the wander, the approach); the chase, the
+     * toss, and the investigation keep their own landings. */
+    function playSettle() {
+      if (!art || !moveSettle) return;
+      const cls = {
+        "drops-in": "is-settle-drop",
+        "spirals-down": "is-settle-spiral",
+        "glides-in": "is-settle-glide",
+        "small-hop": "is-hopping"
+      }[moveSettle];
+      if (!cls) return;
+      art.classList.add(cls);
+      window.setTimeout(() => art && art.classList.remove(cls), 950);
     }
 
     function arrive() {
@@ -2967,8 +3106,10 @@
           }
           if (ctrl) ctrl.celebrate();
         }
+        playSettle();
         goIdle((2500 + Math.random() * 3500) / pace);
       } else {
+        playSettle();
         goIdle((3500 + Math.random() * 8000) / pace);
       }
       state = "idle";
@@ -2994,7 +3135,11 @@
       const dist = Math.hypot(dx, dy);
       if (dist > play.radius) return false;
       if (Math.random() < play.approach && state === "idle") {
-        const stepIn = dist - play.radius * 0.85;
+        /* The approach's stand-off (measured from its
+         * boldness): a holding-back Spark comes partway and
+         * waits to be met; first through the door comes
+         * close, as close as it ever did. */
+        const stepIn = dist - (play.radius * 0.85 + moveCloseness * W());
         if (stepIn < 8) return false;
         const ux = dx / (dist || 1);
         const uy = dy / (dist || 1);
@@ -3006,10 +3151,37 @@
       }
       const away = dist > 1 ? { x: dx / dist, y: dy / dist } : { x: -1, y: 0 };
       const far = play.scoot[0] + Math.random() * (play.scoot[1] - play.scoot[0]);
-      target = clampPos({
-        x: pos.x + away.x * far,
-        y: pos.y + away.y * far * 0.7 - far * 0.18
-      });
+      if (moveDodge) {
+        /* Its own way out (the :movement draw): how this
+         * Spark leaves a reader's way is its character, not
+         * the generic dart — over, aside to its favoured
+         * side, under, or back and up. The distance is the
+         * temperament's scoot, as it always was; the shape
+         * of the leaving is the seed's. */
+        const sideSign = moveSide === "left" ? -1 : 1;
+        if (moveDodge === "rises-over") {
+          target = clampPos({ x: pos.x + away.x * far * 0.35, y: pos.y - far * 0.9 });
+        } else if (moveDodge === "slips-aside") {
+          target = clampPos({ x: pos.x + sideSign * far, y: pos.y + away.y * far * 0.25 - far * 0.1 });
+        } else if (moveDodge === "dips-under") {
+          target = clampPos({ x: pos.x + away.x * far * 0.4, y: pos.y + far * 0.55 });
+        } else {
+          /* steps back and up */
+          target = clampPos({ x: pos.x + away.x * far * 0.55, y: pos.y - far * 0.45 });
+        }
+        /* The young stage's startle-hop rides the dart: a
+         * small hop in the body as it goes (Ember's playing
+         * of any dodge). */
+        if (moveStartle && art) {
+          art.classList.add("is-hopping");
+          window.setTimeout(() => art && art.classList.remove("is-hopping"), 700);
+        }
+      } else {
+        target = clampPos({
+          x: pos.x + away.x * far,
+          y: pos.y + away.y * far * 0.7 - far * 0.18
+        });
+      }
       /* First the crouch — anticipation — then the dart. */
       state = "anticipate";
       anticipateUntil = now + 110;
@@ -3074,8 +3246,13 @@
       const dx = target.x - pos.x;
       const dy = target.y - pos.y;
       const dist = Math.hypot(dx, dy);
+      /* The dodge runs at its stage's easing (a Guardian's
+       * dodge is a step aside, never a flinch — its speed
+       * eased by the stage's measure), and the approach at
+       * the approach factor whole: the draw speaks at its
+       * full rate only here, on the way to its keeper. */
       const maxSpeed =
-        state === "dodge" ? SPEED * 3.4 : state === "toss" ? SPEED * 3.1 : state === "play" ? SPEED * 2.6 : state === "enter" ? SPEED * 1.15 : state === "approach" ? SPEED * 0.7 : SPEED;
+        state === "dodge" ? SPEED * 3.4 * moveEase : state === "toss" ? SPEED * 3.1 : state === "play" ? SPEED * 2.6 : state === "enter" ? SPEED * 1.15 : state === "approach" ? SPEED * 0.7 * moveApproach : SPEED;
       const maxForce = state === "dodge" ? 1500 : state === "toss" ? 1200 : state === "play" ? 900 : 280;
       const arriveRadius = state === "dodge" || state === "toss" ? 0 : 90;
       const speedNow = dist < arriveRadius ? maxSpeed * Math.max(0.12, dist / arriveRadius) : maxSpeed;
@@ -3164,7 +3341,7 @@
               const dx = pointer.x - c.x;
               const dy = pointer.y - c.y;
               const dist = Math.hypot(dx, dy) || 1;
-              const stepIn = dist - play.radius * 1.15;
+              const stepIn = dist - (play.radius * 1.15 + moveCloseness * W());
               if (stepIn > 6) {
                 target = clampPos({
                   x: pos.x + (dx / dist) * stepIn,

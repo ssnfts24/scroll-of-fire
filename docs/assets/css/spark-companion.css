@@ -84,7 +84,11 @@
   background: transparent;
   color: var(--spark-ink);
   cursor: pointer;
-  animation: spark-bob 5s ease-in-out infinite;
+  /* The bob's period is the Spark's own where a host seats
+   * it (--spark-bob-period, from its :movement draw, played
+   * at its stage); the standing five seconds hold where
+   * none is seated. */
+  animation: spark-bob var(--spark-bob-period, 5s) ease-in-out infinite;
 }
 
 .spark-presence-button .spark-presence-name {
@@ -371,9 +375,17 @@
   color: var(--spark-teal);
 }
 
+/* The bob breathes from the Spark's own hover line: its
+ * rest stands --spark-hover above its seat line (measured
+ * from its gravity, played at its stage) and the breath
+ * falls --spark-bob-depth from there (its own draw). Both
+ * measures are struck at reference size and scale by the
+ * figure's own size, as the design names them. Where
+ * neither is seated the standing bob stands exactly as it
+ * always has: from the line, four deep. */
 @keyframes spark-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  0%, 100% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1))); }
+  50% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - var(--spark-bob-depth, 4px) * var(--spark-size, 1))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -414,6 +426,13 @@
   /* The idle motions rest too, at their higher specificity. */
   .spark-walker[data-spark-idle] .spark-presence-button { animation: none !important; }
   .spark-big-art[data-spark-idle] svg { animation: none !important; }
+  /* The movement character rests too: the roam's idle and
+   * the settles are still under reduced motion, and the
+   * bob stands on its line, breathing nothing. */
+  .spark-walker[data-spark-move-idle] .spark-presence-button { animation: none !important; }
+  .spark-presence-art.is-settle-drop svg { animation: none !important; }
+  .spark-presence-art.is-settle-spiral svg { animation: none !important; }
+  .spark-presence-art.is-settle-glide svg { animation: none !important; }
 }
 
 /* ---------- idle life: breathing, blinking, glancing ---------- */
@@ -518,6 +537,87 @@
 @keyframes spark-idle-twirl {
   from { transform: rotate(-2.5deg) translateY(0); }
   to { transform: rotate(2.5deg) translateY(-3px); }
+}
+
+/* The roam's own idle (Spark Character Growth, Stage 2):
+ * the :movement stream's seventh draw, seated on the
+ * walker as data-spark-move-idle. The birth temper's idle
+ * above keeps the stage seats (the big portrait); the
+ * walker's rest is this ground, as the design names the
+ * split, so the two never silently override one another.
+ * Each manner breathes from the Spark's own hover line at
+ * its own bob period and depth, scaled by its size — the
+ * same measures the generic bob reads, so a Spark rests
+ * in its character, not beside it. */
+.spark-walker[data-spark-move-idle="still-watchful"] .spark-presence-button {
+  animation: spark-move-still var(--spark-bob-period, 5s) ease-in-out infinite;
+}
+.spark-walker[data-spark-move-idle="slow-orbit"] .spark-presence-button {
+  animation: spark-move-orbit var(--spark-bob-period, 5s) ease-in-out infinite;
+}
+.spark-walker[data-spark-move-idle="small-loops"] .spark-presence-button {
+  animation: spark-move-loops var(--spark-bob-period, 5s) ease-in-out infinite;
+}
+.spark-walker[data-spark-move-idle="rests-low"] .spark-presence-button {
+  animation: spark-move-restlow calc(var(--spark-bob-period, 5s) * 1.6) ease-in-out infinite;
+}
+.spark-walker[data-spark-move-idle="turns-slowly"] .spark-presence-button {
+  animation: spark-move-turns calc(var(--spark-bob-period, 5s) * 1.4) ease-in-out infinite;
+}
+
+@keyframes spark-move-still {
+  0%, 100% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1))); }
+  50% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - var(--spark-bob-depth, 4px) * var(--spark-size, 1) * 0.35)); }
+}
+@keyframes spark-move-orbit {
+  0% { transform: translate(0, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1))); }
+  25% { transform: translate(3px, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - 2px)); }
+  50% { transform: translate(0, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - 3px)); }
+  75% { transform: translate(-3px, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - 2px)); }
+  100% { transform: translate(0, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1))); }
+}
+@keyframes spark-move-loops {
+  0%, 100% { transform: translate(0, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1))) rotate(0deg); }
+  25% { transform: translate(4px, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - 3px)) rotate(2deg); }
+  50% { transform: translate(0, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - 5px)) rotate(0deg); }
+  75% { transform: translate(-4px, calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - 3px)) rotate(-2deg); }
+}
+@keyframes spark-move-restlow {
+  0%, 100% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) + 5px)); }
+  50% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) + 5px - var(--spark-bob-depth, 4px) * var(--spark-size, 1) * 0.7)); }
+}
+@keyframes spark-move-turns {
+  0%, 100% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1))) rotate(-4deg); }
+  50% { transform: translateY(calc(-1 * var(--spark-hover, 0px) * var(--spark-size, 1) - var(--spark-bob-depth, 4px) * var(--spark-size, 1) * 0.5)) rotate(4deg); }
+}
+
+/* The settle, played in the body at a landing (the
+ * :movement draw, seated by the roam): a drop straight
+ * in, a spiral down, a level glide. The fourth manner —
+ * a small hop at the end — rides the standing is-hopping
+ * the body already knows. */
+.spark-presence-art.is-settle-drop svg {
+  animation: spark-settle-drop 0.9s ease-out;
+}
+.spark-presence-art.is-settle-spiral svg {
+  animation: spark-settle-spiral 0.95s ease-out;
+}
+.spark-presence-art.is-settle-glide svg {
+  animation: spark-settle-glide 0.9s ease-out;
+}
+
+@keyframes spark-settle-drop {
+  0% { transform: translateY(-12px); }
+  60% { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
+@keyframes spark-settle-spiral {
+  0% { transform: rotate(-14deg) translateY(-8px) scale(0.96); }
+  100% { transform: rotate(0deg) translateY(0) scale(1); }
+}
+@keyframes spark-settle-glide {
+  0% { transform: translateX(10px); opacity: 0.85; }
+  100% { transform: translateX(0); opacity: 1; }
 }
 
 /* A tap answered in the body: one wiggle of delight. */
