@@ -70,8 +70,8 @@ test("the data file is the gallery: collections of photo entries", () => {
       assert.match(p.date, /^\d{4}-\d{2}-\d{2}$/, `${c.id}/${p.file} date is an ISO date`);
     }
   }
-  assert.equal(frames, 51, "the page set stands at fifty-one frames: the reconciled fifty plus Heaven's Canvas 29, the December sunset the third archive batch filed");
-  assert.deepEqual(data.collections.map((c) => c.photos.length), [10, 26, 5, 6, 4],
+  assert.equal(frames, 54, "the page set stands at fifty-four frames: the reconciled fifty-one plus the deep pull's three (the April 2025 magnolia and rhododendron, and the 2018 snowman by night)");
+  assert.deepEqual(data.collections.map((c) => c.photos.length), [10, 27, 5, 6, 6],
     "the five collections stand in harvest order with the reconciled counts");
   assert.deepEqual(data.collections.map((c) => c.id),
     ["lake-and-moon", "heavens-canvas", "night-and-fireworks", "the-cats", "flowers"],
@@ -240,6 +240,42 @@ test("Heaven's Canvas 29: the December sunset, her own caption as its title", ()
   assert.equal(f.title, "Sunshine after the Storm", "its title is her own caption line, not a description");
   assert.ok(!f.descriptiveTitle, "her caption needs no descriptive-title mark");
   assert.equal(f.date, "2025-12-17", "the frame carries its post's date");
+});
+
+test("the deep pull's three frames: April's flowers in Flowers, the night snowman in Heaven's Canvas", () => {
+  /* Aaron's word (Dec 29, 2026): "Get them all." The deep pull
+   * filed three professional frames the page did not hold. The
+   * magnolia and the rhododendron are flowers found outdoors, so
+   * they stand in Flowers, Given and Found (flowers-02 and
+   * flowers-04 remain the settled gaps; the new frames take the
+   * next numbers, never the gaps'). The snowman is a night scene,
+   * but Night and Fireworks is one Fourth of July night shot as a
+   * set, and The Lake and the Moon is one March evening on one
+   * lake; neither room can honestly take a 2018 yard. Heaven's
+   * Canvas already stands a February snowman for winter, so
+   * winter's night face stands beside it there. */
+  const fl = data.collections.find((c) => c.id === "flowers");
+  const mag = fl.photos.find((p) => p.file === "flowers-07.jpg");
+  assert.ok(mag, "the magnolia stands in Flowers as flowers-07");
+  assert.equal(mag.title, "Hello April", "its title is her own lettering on the frame");
+  assert.equal(mag.date, "2025-04-01", "the magnolia carries its post's date");
+  const rho = fl.photos.find((p) => p.file === "flowers-08.jpg");
+  assert.ok(rho, "the rhododendron stands in Flowers as flowers-08");
+  assert.equal(rho.date, "2025-04-01", "the rhododendron carries its post's date, the same April day");
+  assert.ok(!fl.photos.some((p) => p.file === "flowers-02.jpg" || p.file === "flowers-04.jpg"),
+    "the settled flowers gaps stand unfilled");
+  const hc = data.collections.find((c) => c.id === "heavens-canvas");
+  const snow = hc.photos.find((p) => p.file === "heavens-canvas-30.jpg");
+  assert.ok(snow, "the snowman by night stands in Heaven's Canvas as heavens-canvas-30");
+  assert.equal(snow.date, "2018-02-20", "the snowman carries its true date, older than the timeline road");
+  const night = data.collections.find((c) => c.id === "night-and-fireworks");
+  assert.equal(night.photos.length, 5, "Night and Fireworks stays the one July night, five frames");
+  /* The turning is fed from the data file, so the three frames
+   * turn with the rest: the hero's walk and each room's stage
+   * count from the collections themselves, pinned by the shape
+   * test above and by the counts here. */
+  const total = data.collections.reduce((n, c) => n + c.photos.length, 0);
+  assert.equal(total, 54, "the turning's feed stands at every frame on the page");
 });
 
 test("the turning: the page breathes through every frame, stillable and still on request", () => {

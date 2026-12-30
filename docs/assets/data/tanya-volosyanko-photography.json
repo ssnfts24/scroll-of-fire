@@ -94,7 +94,7 @@
       "folder": "assets/img/tanya-volosyanko-photography/heavens-canvas",
       "id": "heavens-canvas",
       "name": "Heaven's Canvas",
-      "note": "Skies and seasons. She shoots the sky all year: sunsets that fill the frame, one sunrise, trumpets of cloud, a beach at evening, one February snowman standing in for winter, and a December sunset that came after a storm.",
+      "note": "Skies and seasons. She shoots the sky all year: sunsets that fill the frame, one sunrise, trumpets of cloud, a beach at evening, two February snowmen standing in for winter (one of them photographed by night in 2018), and a December sunset that came after a storm.",
       "photos": [
         {
           "alt": "A golden sunset sky with a bright orange cloud formation over dark treetops",
@@ -299,9 +299,17 @@
           "date": "2025-12-17",
           "alt": "A December sunset: the sun sinking behind a bank of cloud, gold light along its edge, evergreen trees and two transmission towers in silhouette under a deep blue sky",
           "palette": "Deep blue, gold, black-green silhouettes"
+        },
+        {
+          "file": "heavens-canvas-30.jpg",
+          "title": "The Snowman by Night",
+          "line": "Winter by night: a tall snowman standing in a dark yard, flat hat, stick arms, February 2018, seven years before the snowman in the top hat.",
+          "date": "2018-02-20",
+          "alt": "A tall three-tier snowman photographed at night: flat dark hat, stick arms, snow buttons, standing on a board in a snowy yard",
+          "palette": "Snow white, night black, grey"
         }
       ],
-      "line": "Twenty-six frames: the April sunsets, a January sky, a November sunrise, a December sunset after a storm, a snowman in a top hat, one long evening of sunsets over the water, the trumpet clouds and beach cairns over the Sound, and an April evening at the beach."
+      "line": "Twenty-seven frames: the April sunsets, a January sky, a November sunrise, a December sunset after a storm, two snowmen (one in a top hat, one standing in a dark yard by night in 2018), one long evening of sunsets over the water, the trumpet clouds and beach cairns over the Sound, and an April evening at the beach."
     },
     {
       "folder": "assets/img/tanya-volosyanko-photography/night-and-fireworks",
@@ -404,7 +412,7 @@
       "folder": "assets/img/tanya-volosyanko-photography/flowers",
       "id": "flowers",
       "name": "Flowers, Given and Found",
-      "note": "Flowers reach her camera two ways: found small outdoors, and in bouquets, photographed close.",
+      "note": "Flowers reach her camera two ways: found outdoors, one stem held to the sun or a whole tree in bloom, and in bouquets, photographed close.",
       "photos": [
         {
           "alt": "A tiny wildflower held between thumb and forefinger, sunlit green park soft behind it",
@@ -436,9 +444,25 @@
           "file": "flowers-06.jpg",
           "line": "A bouquet of pink roses, photographed close.",
           "title": "Pink Roses"
+        },
+        {
+          "alt": "A magnolia tree covered in pink blossom against a pale sky, the words HELLO APRIL lettered in white capitals across the frame",
+          "date": "2025-04-01",
+          "file": "flowers-07.jpg",
+          "line": "A magnolia tree in full bloom, her own greeting lettered across it in white: HELLO APRIL, April 2025.",
+          "palette": "Pink, blush white, dark branch, pale sky blue",
+          "title": "Hello April"
+        },
+        {
+          "alt": "Rhododendron blossoms in vivid magenta pink, close up among glossy green leaves, the petals wet",
+          "date": "2025-04-01",
+          "file": "flowers-08.jpg",
+          "line": "A rhododendron in full magenta bloom the same April day, photographed close, its petals still wet.",
+          "palette": "Magenta pink, deep green",
+          "title": "Rhododendron, Close"
         }
       ],
-      "line": "Four frames: a tiny wildflower held to the sun, tulips, and roses photographed close."
+      "line": "Six frames: a tiny wildflower held to the sun, tulips, and roses photographed close, and April found outdoors: a magnolia tree under her own HELLO APRIL, and a rhododendron close and wet from the same day."
     }
   ],
   "contact": {
@@ -502,7 +526,7 @@
     "label": "The Spark of this page",
     "refusal": "That is beyond what this page holds, and I will not invent past it. Ask me about the collections, the frames, or Tanya's photography, and I will answer from the page."
   },
-  "source": "Every frame on this page is Tanya Volosyanko's own photograph, from the comprehensive harvest of her Facebook timeline (681 posts paged to the end of the road, Dec 28, 2026 back to Dec 29, 2024; 203 photo-bearing posts; 223 slides counted in the original harvest). The page set stands reconciled at 51 frames in 5 collections: The Lake and the Moon 10, Heaven's Canvas 26, Night and Fireworks 5, The Cats 6, Flowers, Given and Found 4. The fifty-first frame, Heaven's Canvas 29 (the December 17, 2025 sunset, her post “Sunshine after the storm”), reached the page from the archive's skies-and-light folder, where the third archive batch filed it, under Aaron's word of Dec 29, 2026: get them all, and let the page turn through them. Heaven's Canvas frames 08, 09 and 10 do not exist (struck people slides; the gap stands, never renumbered), the-cats-03 does not exist (a person as main subject, struck under the fence; the gap stands), and Flowers stands complete at four: flowers-02 and flowers-04 will never arrive, a settled thread recorded in the build paper. Every placed file was verified against its staging original by hash and read as a true JPEG, and every frame was viewed at placement: no frame on this page carries a person as its main subject. Descriptive titles are marked descriptiveTitle. Ground: ~/workspace/tanya-photo-staging/HARVEST.md and PROVENANCE.md. The studio name stands in exactly one place, studio.name below; the page renders every instance of it from here. To add a photograph: add one entry to a collection's photos and drop the file in that collection's folder under docs/assets/img/tanya-volosyanko-photography/. To add a collection: add one entry block to collections and one folder of frames.",
+  "source": "Every frame on this page is Tanya Volosyanko's own photograph, from the comprehensive harvest of her Facebook timeline (681 posts paged to the end of the road, Dec 28, 2026 back to Dec 29, 2024; 203 photo-bearing posts; 223 slides counted in the original harvest). The page set stands reconciled at 54 frames in 5 collections: The Lake and the Moon 10, Heaven's Canvas 27, Night and Fireworks 5, The Cats 6, Flowers, Given and Found 6. The fifty-first frame, Heaven's Canvas 29 (the December 17, 2025 sunset, her post “Sunshine after the storm”), reached the page from the archive's skies-and-light folder, where the third archive batch filed it, under Aaron's word of Dec 29, 2026: get them all, and let the page turn through them. Frames fifty-two through fifty-four came in on the deep pull Aaron ordered the same evening: the magnolia and the rhododendron of April 1, 2025, filed by that pull in the archive's skies-and-light folder, and a snowman photographed at night on February 20, 2018, which the pull's album sweep found in her albums, older than the timeline road itself. Heaven's Canvas frames 08, 09 and 10 do not exist (struck people slides; the gap stands, never renumbered), the-cats-03 does not exist (a person as main subject, struck under the fence; the gap stands), and Flowers stands complete at four: flowers-02 and flowers-04 will never arrive, a settled thread recorded in the build paper. Every placed file was verified against its staging original by hash and read as a true JPEG, and every frame was viewed at placement: no frame on this page carries a person as its main subject. Descriptive titles are marked descriptiveTitle. Ground: ~/workspace/tanya-photo-staging/HARVEST.md and PROVENANCE.md. The studio name stands in exactly one place, studio.name below; the page renders every instance of it from here. To add a photograph: add one entry to a collection's photos and drop the file in that collection's folder under docs/assets/img/tanya-volosyanko-photography/. To add a collection: add one entry block to collections and one folder of frames.",
   "struck": "2026-12-29",
   "studio": {
     "line": "Farm country and Northwest light, photographed around Randle and Morton.",

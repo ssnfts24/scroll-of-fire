@@ -205,11 +205,11 @@
     add(["moon", "lake", "water", "mountain"],
       "The moon over still water is Tanya's strongest ground: The Lake and the Moon holds ten frames from one March evening in 2026 and the morning after, including the hero, The Lake at Dusk.");
     add(["sunset", "golden", "sky", "april", "sunrise", "canvas", "snowman"],
-      "Heaven's Canvas holds twenty-six frames of skies and seasons: the April 2026 sunsets, a January sunset, a November sunrise, a December sunset that came after a storm, one long evening of sunsets over the water, the trumpet clouds over the Sound with their beach cairns, an April evening at the beach, and one February snowman.");
+      "Heaven's Canvas holds twenty-seven frames of skies and seasons: the April 2026 sunsets, a January sunset, a November sunrise, a December sunset that came after a storm, one long evening of sunsets over the water, the trumpet clouds over the Sound with their beach cairns, an April evening at the beach, and two February snowmen, one of them standing in a dark yard by night in 2018.");
     add(["fireworks", "july", "night"],
       "Night and Fireworks holds five frames from one Fourth of July night in 2026, opening with The Burst: one dense pink and white firework over a black sky.");
     add(["flower", "flowers", "wildflower", "tulip", "rose", "roses", "orchid", "bouquet"],
-      "Flowers, Given and Found holds four frames: a tiny wildflower held to the sun from May 2026, pink tulips, red roses, and pink roses, each photographed close.");
+      "Flowers, Given and Found holds six frames: a tiny wildflower held to the sun from May 2026, pink tulips, red roses, and pink roses, each photographed close, and April 2025 found outdoors: a magnolia tree under her own HELLO APRIL, and a rhododendron photographed close, its petals still wet.");
     add(["spark", "your spark", "her spark", "passport", "sparkept"],
       data.seat.honestLine);
     var livePrints = (data.prints.items || []).filter(function (p) { return p.url && p.price; });
