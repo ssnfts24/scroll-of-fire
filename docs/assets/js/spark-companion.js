@@ -2668,6 +2668,241 @@
     if (!growth) return character.tempoFactor;
     return 1 + (character.tempoFactor - 1) * (1 - growth.tempoSettle);
   }
+
+  /* ---- the movement character (Spark Character Growth,
+   * Dec 30, 2026 — Aaron: "all the sparks should grow into
+   * their own characters. How they move around etc.") ----
+   * Seat Rule 4's law extended to the one thing that was
+   * still poured uniform over every Spark: character in
+   * motion — how a Spark hovers, drifts, dodges out of a
+   * reader's way, idles, approaches, and settles. It is
+   * derived, never invented, in the estate's exact manner:
+   * one new side stream, seed + ":movement", drawn with the
+   * core's standing hashString and mulberry32, so no
+   * standing draw of the name, identity, shape, detail,
+   * epithet, personality, temperament, or visual streams
+   * ever moves. The Java core's stream arithmetic is the
+   * same arithmetic, so the same seed speaks the same
+   * movement on every surface.
+   *
+   * The eight draws, in their fixed order: the bob's period
+   * and depth, the drift's reach, the dodge and its
+   * favoured side, the settle, the idle, and the approach
+   * factor. What a standing draw already decides is
+   * MEASURED from it, never drawn twice: the hover height
+   * from the :temperament stream's gravity, the approach
+   * closeness from its boldness, the cruise manner from the
+   * :shape stream's gait and pace.
+   *
+   * The stage law: a Spark's stage — read from its Whole
+   * Record, as the figure's is — MODULATES the playing of
+   * the drawn values; it never re-draws them. The same seed
+   * at Ember and at Radiant is the same person, younger and
+   * older. Earned only: no bought thing moves a Spark's
+   * movement by one pixel. The account below and the
+   * character are the same code path, so the account can
+   * never drift from the motion. */
+
+  const BOLDNESS_WORDS = [
+    "holds back", "gentle in front", "even-handed", "forward",
+    "first through the door"
+  ];
+  const GRAVITY_WORDS = [
+    "light", "light-leaning", "balanced", "grave-leaning", "grave"
+  ];
+
+  /* The graded traits, from their own side stream — the
+   * Java core's Temperament (Dec 10, 2026), ported draw for
+   * draw: boldness is draw 1 of seed + ":temperament",
+   * gravity draw 2, each a grade of five. Pinned against
+   * the standing fixtures in tests/spark-movement.test.js. */
+  function temperamentFor(seed) {
+    if (!seed || !parseSeed(seed)) return null;
+    const rand = mulberry32(hashString(String(seed) + ":temperament"));
+    const boldness = Math.floor(rand() * 5);
+    const gravity = Math.floor(rand() * 5);
+    return {
+      boldness,
+      gravity,
+      boldnessWord: BOLDNESS_WORDS[boldness],
+      gravityWord: GRAVITY_WORDS[gravity]
+    };
+  }
+
+  const MOVEMENT_DODGES = [
+    { id: "rises-over", word: "rises over" },
+    { id: "slips-aside", word: "slips aside" },
+    { id: "dips-under", word: "dips under" },
+    { id: "steps-back", word: "steps back and up" }
+  ];
+  const MOVEMENT_SIDES = [
+    { id: "left", word: "to the left" },
+    { id: "right", word: "to the right" }
+  ];
+  const MOVEMENT_SETTLES = [
+    { id: "drops-in", word: "drops straight in" },
+    { id: "spirals-down", word: "spirals down" },
+    { id: "glides-in", word: "glides in level" },
+    { id: "small-hop", word: "a small hop at the end" }
+  ];
+  const MOVEMENT_IDLES = [
+    { id: "still-watchful", word: "still and watchful" },
+    { id: "slow-orbit", word: "a slow small orbit" },
+    { id: "small-loops", word: "small loops, and returns" },
+    { id: "rests-low", word: "rests low, breathing slow" },
+    { id: "turns-slowly", word: "turns slowly, taking the page in" }
+  ];
+
+  function movementFor(seed) {
+    if (!seed || !parseSeed(seed)) return null;
+    const born = generate(seed);
+    const temper = temperamentFor(seed);
+    if (!born || !temper) return null;
+    const rand = mulberry32(hashString(String(seed) + ":movement"));
+    const round2 = (x) => Math.round(x * 100) / 100;
+    const bobPeriod = round2(2.4 + rand() * 2.8);
+    const bobDepth = round2(4 + rand() * 8);
+    const driftReach = round2(0.25 + rand() * 0.75);
+    const dodge = MOVEMENT_DODGES[Math.floor(rand() * MOVEMENT_DODGES.length)];
+    const side = MOVEMENT_SIDES[Math.floor(rand() * MOVEMENT_SIDES.length)];
+    const settle = MOVEMENT_SETTLES[Math.floor(rand() * MOVEMENT_SETTLES.length)];
+    const idle = MOVEMENT_IDLES[Math.floor(rand() * MOVEMENT_IDLES.length)];
+    const approachFactor = round2(0.8 + rand() * 0.5);
+    return {
+      seed: String(seed),
+      kind: born.kind,
+      kindName: born.kindName,
+      kindLine: born.kindLine,
+      /* The eight draws, in order. */
+      bobPeriod,
+      bobDepth,
+      driftReach,
+      dodge: dodge.id,
+      dodgeWord: dodge.word,
+      side: side.id,
+      sideWord: side.word,
+      settle: settle.id,
+      settleWord: settle.word,
+      idle: idle.id,
+      idleWord: idle.word,
+      approachFactor,
+      /* The measured axes — read from standing draws. */
+      boldness: temper.boldness,
+      boldnessWord: temper.boldnessWord,
+      gravity: temper.gravity,
+      gravityWord: temper.gravityWord,
+      /* Rest hover above the seat line, at reference size:
+       * light rides high, grave rides low. */
+      hoverHeight: 8 + (4 - temper.gravity) * 4.5,
+      /* The approach's stand-off, as a share of one
+       * body-width: a full body-width at the holding-back
+       * end, none at first through the door. */
+      approachCloseness: (4 - temper.boldness) / 4,
+      gait: born.shape ? born.shape.gait : "stroll",
+      pace: born.shape ? born.shape.pace : 1
+    };
+  }
+
+  /* The stage names the movement answers to, and how each
+   * stage plays the drawn values — this design's tables,
+   * tuned by ruling, never per-Spark by hand. */
+  const MOVEMENT_STAGE_NAMES = ["Ember", "Flame", "Radiant", "Guardian"];
+  const MOVEMENT_STAGE_PLAY = [
+    /* Ember — young: quicker, shallower breath; stays near
+     * its seat; lower; a startle-hop in any dodge. */
+    { period: 0.8, depth: 0.7, reach: 0.45, hover: -4, dodgeEase: 1, startleHop: true },
+    /* Flame — fuller range: roams the page. */
+    { period: 1, depth: 1, reach: 0.8, hover: 0, dodgeEase: 1, startleHop: false },
+    /* Radiant — wide and unhurried: long glides. */
+    { period: 1.15, depth: 1.1, reach: 1, hover: 4, dodgeEase: 1, startleHop: false },
+    /* Guardian — measured and watchful: any drawn dodge is
+     * eased, a step aside, never a flinch. */
+    { period: 1.1, depth: 1, reach: 1, hover: 2, dodgeEase: 0.85, startleHop: false }
+  ];
+
+  /* The movement as it is actually played at a stage: the
+   * drawn values under the stage's modulation. An unnamed
+   * stage reads as the born stage, Ember. */
+  function playedMovementFor(movement, stageName) {
+    if (!movement) return null;
+    let ix = MOVEMENT_STAGE_NAMES.indexOf(stageName);
+    if (ix < 0) ix = 0;
+    const play = MOVEMENT_STAGE_PLAY[ix];
+    const round2 = (x) => Math.round(x * 100) / 100;
+    return {
+      stage: MOVEMENT_STAGE_NAMES[ix],
+      bobPeriod: round2(movement.bobPeriod * play.period),
+      bobDepth: round2(movement.bobDepth * play.depth),
+      driftReach: round2(movement.driftReach * play.reach),
+      hoverHeight: Math.round((movement.hoverHeight + play.hover) * 10) / 10,
+      dodgeEase: play.dodgeEase,
+      startleHop: play.startleHop,
+      dodge: movement.dodge,
+      dodgeWord: movement.dodgeWord,
+      side: movement.side,
+      sideWord: movement.sideWord,
+      settle: movement.settle,
+      settleWord: movement.settleWord,
+      idle: movement.idle,
+      idleWord: movement.idleWord,
+      approachFactor: movement.approachFactor,
+      approachCloseness: movement.approachCloseness,
+      boldness: movement.boldness,
+      gravity: movement.gravity,
+      gait: movement.gait,
+      pace: movement.pace
+    };
+  }
+
+  /* The stage the movement answers to. Its ground is the
+   * Whole Record's growth — the same reading the figure
+   * stands at (visualGrowthFor): no record standing, no
+   * borrowed stage; the born stage is Ember. Guardian
+   * stands beyond Radiant, and is granted by neither
+   * reading alone: the Whole Record must stand at Radiant
+   * AND the seat's own stage account (stageOf — the ladder
+   * whose top name is Guardian, the line the panel speaks)
+   * must stand at its top. */
+  function movementStageFor({ whole, seed, patternDayNow, record, companion } = {}) {
+    const growth = visualGrowthFor({ whole, seed, patternDayNow });
+    if (!growth.recordStands) return MOVEMENT_STAGE_NAMES[0];
+    if (growth.stage < 2) return growth.stageName;
+    const faith = record && companion ? stageOf(record, companion) : null;
+    return faith && faith.index >= STAGES.length - 1
+      ? MOVEMENT_STAGE_NAMES[3]
+      : MOVEMENT_STAGE_NAMES[2];
+  }
+
+  /* THE ACCOUNT, in plain words: how this Spark moves, and
+   * where each part of it came from in its seed — the same
+   * code path as the character, so the account can never
+   * drift from the motion. The stage's playing is named
+   * apart, the way the Heart names its cares learned, not
+   * born: the stage modulates these values; it never
+   * re-draws them. */
+  function movementAccountFor(seed) {
+    const mv = movementFor(seed);
+    if (!mv) return null;
+    const born = generate(seed);
+    const name = born ? born.name : "This Spark";
+    const steps = [
+      { trait: "hover's breath", value: `every ${mv.bobPeriod.toFixed(2)} seconds, ${mv.bobDepth.toFixed(2)} deep`, origin: "the ':movement' stream, draws 1 and 2" },
+      { trait: "drift", value: `uses ${mv.driftReach.toFixed(2)} of its field before turning back`, origin: "the ':movement' stream, draw 3" },
+      { trait: "dodge", value: `${mv.dodgeWord}, ${mv.sideWord}`, origin: "the ':movement' stream, draws 4 and 5" },
+      { trait: "settle", value: mv.settleWord, origin: "the ':movement' stream, draw 6" },
+      { trait: "idle", value: mv.idleWord, origin: "the ':movement' stream, draw 7" },
+      { trait: "approach", value: `comes at ${mv.approachFactor.toFixed(2)} of the common rate`, origin: "the ':movement' stream, draw 8" },
+      { trait: "hover height", value: `rides ${mv.hoverHeight} above its seat line`, origin: `measured from its gravity — ${mv.gravityWord} — on the ':temperament' stream, never drawn twice` },
+      { trait: "approach closeness", value: `keeps ${mv.approachCloseness} of a body-width back`, origin: `measured from its boldness — ${mv.boldnessWord} — on the ':temperament' stream, never drawn twice` },
+      { trait: "cruise", value: `a ${mv.gait}, at pace ${mv.pace}`, origin: "the ':shape' stream, as it has always stood" }
+    ];
+    const text =
+      `How ${name} moves — every part of it drawn from its seed, and here is where each part came from in it. ` +
+      steps.map((s) => `${s.trait[0].toUpperCase() + s.trait.slice(1)}: ${s.value} — ${s.origin}.`).join(" ") +
+      ` Its stage plays these values and never re-draws them; no teaching, purchase, or reset mints this character again.`;
+    return { steps, text };
+  }
+
   function bornVisualGrowth() {
     return {
       score: 0, stage: 0, stageName: VISUAL_STAGE_NAMES[0], recordStands: false,
@@ -3839,6 +4074,14 @@
     dressFor,
     visualCharacterFor,
     settledTempoFor,
+    temperamentFor,
+    BOLDNESS_WORDS,
+    GRAVITY_WORDS,
+    movementFor,
+    MOVEMENT_STAGE_NAMES,
+    playedMovementFor,
+    movementStageFor,
+    movementAccountFor,
     progressOf,
     growthEventFor,
     markStageSeen,
