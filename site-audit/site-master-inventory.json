@@ -18712,7 +18712,7 @@
     },
     {
       "id": "repo-folder:scripts",
-      "title": "scripts/ (62 files)",
+      "title": "scripts/ (63 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
@@ -18780,7 +18780,7 @@
     },
     {
       "id": "repo-folder:tests",
-      "title": "tests/ (504 files)",
+      "title": "tests/ (505 files)",
       "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
       "category": "Repository folder",
       "area": null,
