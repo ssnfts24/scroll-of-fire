@@ -3,7 +3,7 @@
   "purpose": "Development-only master inventory. Do not publish; the public catalog is docs/data/site-catalog.json.",
   "baseRevision": "548e858",
   "summary": {
-    "resources": 597,
+    "resources": 596,
     "publicHtmlPages": 273,
     "catalogEntries": 121,
     "issueCounts": {
@@ -1396,7 +1396,7 @@
     },
     {
       "id": "docs-assets:assets/img",
-      "title": "docs/assets/img (502 files)",
+      "title": "docs/assets/img (503 files)",
       "description": "Static assets, data and generated artifacts served from docs/.",
       "category": "Static assets",
       "area": null,
@@ -18467,23 +18467,6 @@
       "area": null,
       "relatedProjects": [],
       "sourcePath": ".github",
-      "publicUrl": null,
-      "publicationStatus": "source-only",
-      "lastVerifiedSourceRevision": "548e858",
-      "relatedPages": [],
-      "canonicalUrl": "",
-      "privacyEligibility": "development-only",
-      "discoverability": null,
-      "issues": []
-    },
-    {
-      "id": "repo-folder:.packed-strike",
-      "title": ".packed-strike/ (2 files)",
-      "description": "Repository folder in the source tree; inventoried but not linked publicly without explicit curation.",
-      "category": "Repository folder",
-      "area": null,
-      "relatedProjects": [],
-      "sourcePath": ".packed-strike",
       "publicUrl": null,
       "publicationStatus": "source-only",
       "lastVerifiedSourceRevision": "548e858",

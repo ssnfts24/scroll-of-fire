@@ -98,6 +98,70 @@
   .tanya-hero-img { animation: tanya-hero-settle 2.4s ease-out both; }
   .tanya-hero-text { animation: tanya-rise 1.6s ease-out 0.3s both; }
 }
+
+/* ---------- the turning: the hero breathes through every frame ---------- */
+
+.tanya-hero-img-top {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tanya-hero-img-top { transition: opacity 2.2s ease-in-out; }
+  .tanya-stage-img-top { transition: opacity 2.2s ease-in-out; }
+}
+.tanya-hero-img-top.is-shown,
+.tanya-stage-img-top.is-shown { opacity: 1; }
+
+.tanya-hero-turn {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  max-width: min(24rem, 70vw);
+  text-align: right;
+}
+
+.tanya-hero-now {
+  margin: 0;
+  font-size: 1.02rem;
+  letter-spacing: 0.03em;
+  color: var(--tanya-cream);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.8);
+}
+
+.tanya-hero-now-room {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--tanya-amber);
+}
+
+.tanya-turn-btn {
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--tanya-hairline);
+  background: rgba(16, 18, 22, 0.55);
+  color: var(--tanya-cream);
+  font-family: var(--tanya-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.tanya-turn-btn:hover,
+.tanya-turn-btn:focus-visible {
+  border-color: var(--tanya-amber);
+  color: var(--tanya-amber);
+}
+
+@media (max-width: 640px) {
+  .tanya-hero-turn { bottom: 1.25rem; right: 1rem; }
+}
 @keyframes tanya-hero-settle {
   from { transform: scale(1.04); }
   to { transform: scale(1); }
@@ -203,6 +267,61 @@
   line-height: 1.65;
   color: var(--tanya-cream-dim);
   margin: 0;
+}
+
+/* ---------- the room stage: a room's frames turn while a visitor dwells ---------- */
+
+.tanya-stage {
+  margin: 0 0 2.5rem;
+  background: var(--tanya-cream);
+  padding: 14px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+}
+
+.tanya-stage-view {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background: var(--tanya-slate);
+}
+
+.tanya-stage-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tanya-stage-img-top { opacity: 0; }
+
+.tanya-stage-cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.85rem 0.2rem 0.3rem;
+  color: #262019;
+}
+
+.tanya-stage-eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #6d5c3d;
+}
+
+.tanya-stage-now { font-size: 1.05rem; letter-spacing: 0.025em; }
+.tanya-stage-count {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6d5c3d;
+}
+
+@media (max-width: 640px) {
+  .tanya-stage-view { aspect-ratio: 4 / 3; }
 }
 
 .tanya-frames {

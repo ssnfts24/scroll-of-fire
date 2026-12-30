@@ -34,14 +34,14 @@
   <link rel="stylesheet" href="assets/css/living-ui.css?v=20261129-navfit">
   <link rel="stylesheet" href="assets/css/social-bridge.css">
   <link rel="stylesheet" href="assets/css/living-moon-theme.css?v=20261119-1">
-  <link rel="stylesheet" href="assets/css/tanya-volosyanko-photography.css?v=20261229-1">
+  <link rel="stylesheet" href="assets/css/tanya-volosyanko-photography.css?v=20261229-2">
   <script defer src="assets/js/site.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-version.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-data.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-format.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar-boundary.js"></script>
   <script defer src="assets/js/calendar/pattern-calendar.js"></script>
-  <script defer src="assets/js/tanya-volosyanko-photography.js?v=20261229-2"></script>
+  <script defer src="assets/js/tanya-volosyanko-photography.js?v=20261229-3"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
   <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
@@ -80,12 +80,17 @@
   </div>
 
   <div class="tanya-wrap">
-    <header class="tanya-hero">
+    <header class="tanya-hero" data-hero>
       <img class="tanya-hero-img" data-hero-img src="assets/img/tanya-volosyanko-photography/lake-and-moon/lake-and-moon-01.jpg" width="2048" height="1536" alt="A mountain lake at dusk: a full moon rising over peaks that still glow orange, their light reflected in still water">
+      <img class="tanya-hero-img tanya-hero-img-top" data-hero-img-top src="assets/img/tanya-volosyanko-photography/lake-and-moon/lake-and-moon-01.jpg" width="2048" height="1536" alt="" aria-hidden="true">
       <div class="tanya-hero-shade" aria-hidden="true"></div>
       <div class="tanya-hero-text">
         <h1 class="tanya-hero-name" data-studio-name>Photography</h1>
         <p class="tanya-hero-line" data-hero-line>Farm country and Northwest light, photographed around Randle and Morton.</p>
+      </div>
+      <div class="tanya-hero-turn">
+        <p class="tanya-hero-now" aria-live="off"><span data-hero-now-title>The Lake at Dusk</span><span class="tanya-hero-now-room" data-hero-now-room>The Lake and the Moon</span></p>
+        <button type="button" class="tanya-turn-btn" data-turn-toggle aria-pressed="false">Still the turning</button>
       </div>
     </header>
 
@@ -93,7 +98,7 @@
       <section class="tanya-river" aria-labelledby="tanya-river-h">
         <p class="tanya-eyebrow">The Collections</p>
         <h2 id="tanya-river-h" class="tanya-visually-hidden">Wander the collections</h2>
-        <p class="tanya-room-note">The whole body of work, one room at a time. Step into any collection, or walk them in order.</p>
+        <p class="tanya-room-note">The whole body of work, one room at a time. Step into any collection, or walk them in order. The opening frame turns through every photograph on the page, the way the day turns at sunset: slowly, and in order. Linger in a room and its frames turn too.</p>
         <ul class="tanya-river-list" data-river-list></ul>
       </section>
 

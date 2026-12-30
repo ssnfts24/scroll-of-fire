@@ -19,7 +19,13 @@
  *  - every animation stands behind a reduced-motion guard, and the
  *    About carries its print stylesheet (gallery card);
  *  - the page stands UNLINKED from the front door and the travel
- *    bar until Tanya's own eye has seen it.
+ *    bar until Tanya's own eye has seen it;
+ *  - the page TURNS through its frames (Aaron's word, Dec 29,
+ *    2026): the hero crossfades through every frame on the page,
+ *    the lake first, and each room's stage turns through its own
+ *    frames while the room stands in view; the turning stills on
+ *    the hero's button, rests off screen, and never starts for a
+ *    reduced-motion visitor.
  */
 
 const assert = require("node:assert/strict");
@@ -64,8 +70,8 @@ test("the data file is the gallery: collections of photo entries", () => {
       assert.match(p.date, /^\d{4}-\d{2}-\d{2}$/, `${c.id}/${p.file} date is an ISO date`);
     }
   }
-  assert.equal(frames, 50, "the page set stands at fifty frames, complete");
-  assert.deepEqual(data.collections.map((c) => c.photos.length), [10, 25, 5, 6, 4],
+  assert.equal(frames, 51, "the page set stands at fifty-one frames: the reconciled fifty plus Heaven's Canvas 29, the December sunset the third archive batch filed");
+  assert.deepEqual(data.collections.map((c) => c.photos.length), [10, 26, 5, 6, 4],
     "the five collections stand in harvest order with the reconciled counts");
   assert.deepEqual(data.collections.map((c) => c.id),
     ["lake-and-moon", "heavens-canvas", "night-and-fireworks", "the-cats", "flowers"],
@@ -225,6 +231,38 @@ test("the prints: her store in one data block, no dead buttons, no invented pric
   assert.ok(js.includes("data.prints.items") && js.includes("item.price && item.url"),
     "a buy button renders only where the store has spoken price and url together");
   assert.ok(!/add-to-cart|data-cart|checkout-form|stripe/i.test(page + js), "no cart and no checkout machinery on the page; ordering runs on the store");
+});
+
+test("Heaven's Canvas 29: the December sunset, her own caption as its title", () => {
+  const hc = data.collections.find((c) => c.id === "heavens-canvas");
+  const f = hc.photos.find((p) => p.file === "heavens-canvas-29.jpg");
+  assert.ok(f, "the fifty-first frame stands in Heaven's Canvas");
+  assert.equal(f.title, "Sunshine after the Storm", "its title is her own caption line, not a description");
+  assert.ok(!f.descriptiveTitle, "her caption needs no descriptive-title mark");
+  assert.equal(f.date, "2025-12-17", "the frame carries its post's date");
+});
+
+test("the turning: the page breathes through every frame, stillable and still on request", () => {
+  assert.ok(page.includes("data-hero-img-top"), "the hero carries its crossfade layer");
+  assert.ok(page.includes("data-hero-now-title") && page.includes("data-hero-now-room"),
+    "the hero names the frame it stands on and its room");
+  assert.ok(page.includes("data-turn-toggle") && page.includes("Still the turning"),
+    "the hero carries the stilling button in the house's words");
+  assert.ok(js.includes("makeTurning"), "one turning engine drives the hero and the room stages");
+  assert.ok(js.includes("allFrames.push"), "the hero's turning is fed every frame on the page");
+  assert.ok(js.includes("Turning through "), "each room's stage announces its turning by the room's name");
+  assert.ok(js.includes("tanya-stage"), "the script builds a stage in every room");
+  assert.ok(js.includes("IntersectionObserver"), "a room's stage turns only while the room stands in view");
+  assert.ok(js.includes("pageStilled"), "the button stills the whole page's turning");
+  assert.ok(js.includes('matchMedia("(prefers-reduced-motion: reduce)")'),
+    "the script reads the visitor's reduced-motion ask and never starts the turning under it");
+  assert.ok(css.includes(".tanya-hero-img-top") && css.includes(".is-shown"),
+    "the crossfade layer stands in the stylesheet");
+  assert.ok(css.includes(".tanya-stage-view"), "the room stage stands in the stylesheet");
+  const guardStart = css.indexOf(".tanya-hero-img-top { transition");
+  assert.ok(guardStart > -1 && css.lastIndexOf("prefers-reduced-motion: no-preference", guardStart) > -1
+    && css.lastIndexOf("prefers-reduced-motion: no-preference", guardStart) > css.lastIndexOf("@media print", guardStart),
+    "the crossfade transition stands behind the reduced-motion guard");
 });
 
 test("the About is built from the record's shape only", () => {

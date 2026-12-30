@@ -388,7 +388,6 @@ Everything under `docs/` is served by Netlify. These Markdown files are fetchabl
 ## Repository root and folders not published in the catalog
 
 - `.github`
-- `.packed-strike`
 - `assets`
 - `cloudflare`
 - `netlify`

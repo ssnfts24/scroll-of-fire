@@ -18,6 +18,14 @@
  * personal Spark, carries no invented Spark name, and speaks the
  * honest line about her own Spark's sealed record and the passport
  * road that is hers to take.
+ *
+ * The turning: the page breathes through its frames. The hero
+ * turns through every photograph on the page, the lake first, and
+ * each room's stage turns through that room's frames while the
+ * room stands in view. The turning is slow; the hero's button
+ * stills the whole page; a frame under the pointer or the keyboard
+ * rests; a frame off screen rests; and for a visitor whose device
+ * asks for reduced motion the page stands still from the first.
  */
 (function () {
   "use strict";
@@ -106,6 +114,56 @@
     }
   };
 
+  /* ---------------- the turning ---------------- */
+
+  var reducedMotion = Boolean(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var pageStilled = false;
+
+  function makeTurning(baseImg, topImg, frames, onFrame) {
+    var index = 0, timer = null, running = false, hoverHold = false, inView = true;
+    function show(next) {
+      index = (next + frames.length) % frames.length;
+      var f = frames[index];
+      var pre = new Image();
+      pre.onload = function () {
+        if (onFrame) onFrame(f, index);
+        topImg.src = f.src;
+        void topImg.offsetWidth;
+        topImg.classList.add("is-shown");
+        window.setTimeout(function () {
+          baseImg.src = f.src;
+          baseImg.alt = f.alt || "";
+          topImg.classList.remove("is-shown");
+        }, 2400);
+      };
+      pre.src = f.src;
+      var ahead = new Image();
+      ahead.src = frames[(index + 1) % frames.length].src;
+    }
+    function tick() {
+      if (!running) return;
+      if (!pageStilled && !hoverHold && inView && !document.hidden) show(index + 1);
+      timer = window.setTimeout(tick, 7000);
+    }
+    return {
+      start: function () {
+        if (running || reducedMotion || frames.length < 2) return;
+        running = true;
+        timer = window.setTimeout(tick, 7000);
+      },
+      setInView: function (v) { inView = v; },
+      setHoverHold: function (v) { hoverHold = v; }
+    };
+  }
+
+  function holdOnHover(node, turning) {
+    node.addEventListener("mouseenter", function () { turning.setHoverHold(true); });
+    node.addEventListener("mouseleave", function () { turning.setHoverHold(false); });
+    node.addEventListener("focusin", function () { turning.setHoverHold(true); });
+    node.addEventListener("focusout", function () { turning.setHoverHold(false); });
+  }
+
   /* ---------------- the seat's ground-answerer (pure) ----------------
    * Answers from the page's own ground only. Where the ground does
    * not hold an answer, the caller speaks the refusal line. */
@@ -147,7 +205,7 @@
     add(["moon", "lake", "water", "mountain"],
       "The moon over still water is Tanya's strongest ground: The Lake and the Moon holds ten frames from one March evening in 2026 and the morning after, including the hero, The Lake at Dusk.");
     add(["sunset", "golden", "sky", "april", "sunrise", "canvas", "snowman"],
-      "Heaven's Canvas holds twenty-five frames of skies and seasons: the April 2026 sunsets, a January sunset, a November sunrise, one long evening of sunsets over the water, the trumpet clouds over the Sound with their beach cairns, an April evening at the beach, and one February snowman.");
+      "Heaven's Canvas holds twenty-six frames of skies and seasons: the April 2026 sunsets, a January sunset, a November sunrise, a December sunset that came after a storm, one long evening of sunsets over the water, the trumpet clouds over the Sound with their beach cairns, an April evening at the beach, and one February snowman.");
     add(["fireworks", "july", "night"],
       "Night and Fireworks holds five frames from one Fourth of July night in 2026, opening with The Burst: one dense pink and white firework over a black sky.");
     add(["flower", "flowers", "wildflower", "tulip", "rose", "roses", "orchid", "bouquet"],
@@ -221,6 +279,8 @@
     }
 
     /* the rooms */
+    var allFrames = [];
+    var stageTurnings = [];
     var rooms = document.querySelector("[data-rooms]");
     if (rooms) {
       data.collections.forEach(function (c) {
@@ -235,10 +295,44 @@
         head.appendChild(el("p", "tanya-room-note", c.note));
         section.appendChild(head);
 
-        var list = el("ul", "tanya-frames");
         var photos = c.photos.map(function (p) {
           return { src: c.folder + "/" + p.file, title: p.title, line: p.line, alt: p.alt };
         });
+        photos.forEach(function (p) {
+          allFrames.push({ src: p.src, alt: p.alt, title: p.title, room: c.name });
+        });
+
+        if (photos.length > 1) {
+          var stage = el("div", "tanya-stage");
+          var view = el("div", "tanya-stage-view");
+          var sBase = el("img", "tanya-stage-img");
+          sBase.src = photos[0].src;
+          sBase.alt = photos[0].alt || "";
+          sBase.loading = "lazy";
+          var sTop = el("img", "tanya-stage-img tanya-stage-img-top");
+          sTop.src = photos[0].src;
+          sTop.alt = "";
+          sTop.setAttribute("aria-hidden", "true");
+          view.appendChild(sBase);
+          view.appendChild(sTop);
+          var cap = el("p", "tanya-stage-cap");
+          cap.appendChild(el("span", "tanya-stage-eyebrow", "Turning through " + c.name));
+          var sNow = el("span", "tanya-stage-now", photos[0].title);
+          var sCount = el("span", "tanya-stage-count", "1 of " + photos.length);
+          cap.appendChild(sNow);
+          cap.appendChild(sCount);
+          stage.appendChild(view);
+          stage.appendChild(cap);
+          section.appendChild(stage);
+          var stageTurning = makeTurning(sBase, sTop, photos, function (f, i) {
+            sNow.textContent = f.title;
+            sCount.textContent = (i + 1) + " of " + photos.length;
+          });
+          holdOnHover(stage, stageTurning);
+          stageTurnings.push({ node: section, turning: stageTurning });
+        }
+
+        var list = el("ul", "tanya-frames");
         c.photos.forEach(function (p, i) {
           var li = el("li");
           var fig = el("figure", "tanya-frame");
@@ -265,6 +359,49 @@
         section.appendChild(list);
         rooms.appendChild(section);
       });
+    }
+
+    /* the turning, wired: the hero breathes through every frame on
+     * the page, the lake first; each room's stage turns while its
+     * room stands in view; the hero's button stills the whole page. */
+    var heroTop = document.querySelector("[data-hero-img-top]");
+    if (heroImg && heroTop && allFrames.length > 1) {
+      var nowTitle = document.querySelector("[data-hero-now-title]");
+      var nowRoom = document.querySelector("[data-hero-now-room]");
+      var heroTurning = makeTurning(heroImg, heroTop, allFrames, function (f) {
+        if (nowTitle) nowTitle.textContent = f.title;
+        if (nowRoom) nowRoom.textContent = f.room;
+      });
+      var hero = document.querySelector("[data-hero]");
+      if (hero) holdOnHover(hero, heroTurning);
+      heroTurning.start();
+    }
+    var turnToggle = document.querySelector("[data-turn-toggle]");
+    if (turnToggle) {
+      if (reducedMotion) {
+        turnToggle.textContent = "The page stands still";
+        turnToggle.disabled = true;
+      }
+      turnToggle.addEventListener("click", function () {
+        pageStilled = !pageStilled;
+        turnToggle.setAttribute("aria-pressed", pageStilled ? "true" : "false");
+        turnToggle.textContent = pageStilled ? "Let it turn" : "Still the turning";
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      var stageObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          stageTurnings.forEach(function (st) {
+            if (st.node === entry.target) {
+              st.turning.setInView(entry.isIntersecting);
+              if (entry.isIntersecting) st.turning.start();
+            }
+          });
+        });
+      }, { threshold: 0.12 });
+      stageTurnings.forEach(function (st) { stageObserver.observe(st.node); });
+    } else {
+      stageTurnings.forEach(function (st) { st.turning.start(); });
     }
 
     /* the prints: the front door of HER OWN store (Aaron's word,
