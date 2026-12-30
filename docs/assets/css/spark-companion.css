@@ -115,18 +115,23 @@
 
 /* The one standing measure (the Unification, Dec 24, 2026):
  * the Spark who stands loose on a web page stands at the
- * same measure he walks at in the roam — 76px of figure,
- * scaled by his own seed size — on every face: the corner
- * walker, the panel he opens, the encounters. He stood at
- * 38px here while the roam stood at 76, and at half measure
- * his dress, his crest, and his eye could not be read: the
- * same Spark, two sizes, on the same page. Portrait seats
- * (the big stage, the shop stage) keep their own larger
- * measure; a Spark standing loose has one. */
+ * same measure he walks at in the roam — scaled by his own
+ * seed size — on every face: the corner walker, the panel
+ * he opens, the encounters. He stood at 38px here while
+ * the roam stood at 76, and at half measure his dress, his
+ * crest, and his eye could not be read: the same Spark,
+ * two sizes, on the same page. Portrait seats (the big
+ * stage, the shop stage) keep their own larger measure;
+ * a Spark standing loose has one.
+ * The measure itself steps down a little (Aaron's eye,
+ * Dec 30, 2026 — "just a little too big"): 76px → 68px,
+ * one modest step, the same figure at the same seed scale.
+ * The 3D body's base steps with it in spark-presence.js
+ * (48 → 43), so both bodies keep the one measure. */
 .spark-presence-art svg {
   display: block;
-  width: calc(76px * var(--spark-size, 1));
-  height: calc(76px * var(--spark-size, 1));
+  width: calc(68px * var(--spark-size, 1));
+  height: calc(68px * var(--spark-size, 1));
 }
 
 /* They light up like a spark: a soft warm aura stands around
@@ -1043,7 +1048,8 @@
  * 46px button at the corner, partly clipped in the sweep's
  * frames — a visitor met a bubble corner, not a being. It
  * now stands at the standing presence measure, the full
- * faceted figure at 76px inside a badge that holds it
+ * faceted figure (76px then; 68px since Aaron's step
+ * down, Dec 30, 2026) inside a badge that holds it
  * whole, unclipped, inside the host's 12px stand-off. */
 .spark-ember-host {
   position: fixed;
@@ -1075,8 +1081,8 @@
 
 .spark-ember-art svg {
   display: block;
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
 }
 
 @keyframes spark-ember-pulse {
@@ -1620,11 +1626,12 @@ a.spark-button {
   }
 
   /* Still a being at a phone's measure (the D-01 cure,
-   * Dec 28, 2026): 76px, the standing presence measure —
-   * not the 56px token this block once shrank it to. */
+   * Dec 28, 2026): the standing presence measure (68px
+   * since Aaron's step down, Dec 30, 2026) — not the 56px
+   * token this block once shrank it to. */
   .spark-encounter-art svg {
-    width: 76px;
-    height: 76px;
+    width: 68px;
+    height: 68px;
   }
 
   .spark-encounter-voice,
