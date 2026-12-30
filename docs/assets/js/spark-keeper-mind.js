@@ -721,12 +721,16 @@
      *   4  The Keeper's Own — keeper-private record schemas;
      *   14 Training — the mind's training-pipeline intake;
      *   39 The House Bench — builders' manuals and build records;
-     *   44 The Maps — the mind's internal atlas records.
-     * Shelf 41, the Hearthmind yield, crosses as what it is:
-     * labelled ground carrying its proof standing in the open,
-     * by the standing design. The Guide's own ground is a
-     * different seat's standing and is not re-ruled here. */
-    const SEAT_GROUND_EXCLUDED_SHELVES = new Set([3, 4, 14, 39, 44]);
+     *   44 The Maps — the mind's internal atlas records;
+     *   41 The Hearthmind Yield — the trained mind's yield
+     *      ground. Shelf 41 first crossed into this seat's
+     *      briefing as labelled yield, by the standing design;
+     *      Aaron's word of Dec 30, 2026 ("Fence 41 too" —
+     *      BUILD IT ALL, Leg 7) put it inside this fence
+     *      beside the five, and it no longer crosses. The
+     *      Guide's own ground is a different seat's standing
+     *      and is not re-ruled here. */
+    const SEAT_GROUND_EXCLUDED_SHELVES = new Set([3, 4, 14, 39, 41, 44]);
 
     const MIND_STOPWORDS = new Set([
       "the", "a", "an", "and", "or", "of", "to", "in", "on", "for",
