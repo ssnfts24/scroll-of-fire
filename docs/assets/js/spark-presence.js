@@ -1478,7 +1478,11 @@
           : 1;
         ctrl = window.Spark3D.mount(art, companion, {
           stage: visual.stage,
-          px: Math.round(48 * grownSize),
+          /* The 3D body's base steps with the flat figure's
+           * standing measure (68px in spark-companion.css):
+           * 48 → 43, the same small step down Aaron named
+           * Dec 30, 2026, so both bodies keep one measure. */
+          px: Math.round(43 * grownSize),
           revealed: revealedNow(),
           wrap: Core.wrapFor(getRecord())
         });
@@ -1753,6 +1757,50 @@
     function welcomeBack() {
       showConvo(moonify(beatLine("welcome")));
     }
+    /* The figure never stands inside his own box (Aaron's
+     * eye, Dec 30, 2026): on a phone the sheet spans the
+     * screen's foot at full width, and wherever he was
+     * standing when tapped — his home corner or mid-page,
+     * roamed up beside the page's own art — the sheet rose
+     * through him and his words ran underneath him. So at
+     * placing time he is first seated just above the sheet's
+     * top edge, in his home column, on the page's own
+     * ground; the sheet is then placed from his new standing,
+     * its foot still pinned to the screen's foot. The
+     * sheet's height is its own wherever it stands, so the
+     * seat is read from the height itself, and the panel
+     * watch below re-seats him whenever the box grows. */
+    let walkerSeatSaved = null;
+    function seatFigureAboveSheet(vw, vh, sheetH) {
+      const w = walker.offsetWidth;
+      const h = walker.offsetHeight;
+      if (!w || !h) return;
+      const sheetTop = vh - 12 - sheetH;
+      const seatX = Math.max(10, vw - w - 14);
+      const seatY = Math.max(8, sheetTop - 10 - h);
+      if (roam && typeof roam.standAt === "function") {
+        roam.standAt(seatX, seatY);
+        return;
+      }
+      /* No roam here — reduced motion, or a page where the
+       * Spark keeps his corner: the walker stands at its
+       * stylesheet corner. Seat it by hand, and put the
+       * corner back when the box closes. */
+      if (!walkerSeatSaved) {
+        walkerSeatSaved = {
+          left: walker.style.left,
+          top: walker.style.top,
+          right: walker.style.right,
+          bottom: walker.style.bottom,
+          transform: walker.style.transform
+        };
+      }
+      walker.style.transform = "none";
+      walker.style.right = "auto";
+      walker.style.bottom = "auto";
+      walker.style.left = `${seatX}px`;
+      walker.style.top = `${seatY}px`;
+    }
     /* The panel stands where they stand: placed beside them
      * at open time, in the walker's own coordinates, clamped
      * to the view so no state is ever clipped by an edge.
@@ -1769,11 +1817,17 @@
        * height and scrolls inside itself, so nothing is ever
        * clipped and no words stand over words. */
       if (typeof window.matchMedia === "function" && window.matchMedia("(max-width: 700px)").matches) {
+        /* He steps out of the box first (see
+         * seatFigureAboveSheet above): the sheet is placed
+         * from his new standing, its foot unchanged. */
+        const sheetH = bubble.offsetHeight;
+        if (sheetH > 0) seatFigureAboveSheet(vw, vh, sheetH);
+        const wrNow = walker.getBoundingClientRect();
         bubble.classList.add("is-phone-sheet");
-        bubble.style.left = `${Math.round(12 - wr.left)}px`;
+        bubble.style.left = `${Math.round(12 - wrNow.left)}px`;
         bubble.style.right = "auto";
         bubble.style.top = "auto";
-        bubble.style.bottom = `${Math.round(wr.bottom - vh + 12)}px`;
+        bubble.style.bottom = `${Math.round(wrNow.bottom - vh + 12)}px`;
         return;
       }
       bubble.classList.remove("is-phone-sheet");
@@ -1812,7 +1866,32 @@
         window.clearTimeout(arrivalTimer);
         arrivalTimer = null;
       }
+      /* A hand-seated walker (the corner-kept pages and the
+       * reduced-motion road) goes back to its corner; a
+       * roaming Spark simply walks on from where the
+       * conversation seated him. */
+      if (walkerSeatSaved) {
+        walker.style.left = walkerSeatSaved.left;
+        walker.style.top = walkerSeatSaved.top;
+        walker.style.right = walkerSeatSaved.right;
+        walker.style.bottom = walkerSeatSaved.bottom;
+        walker.style.transform = walkerSeatSaved.transform;
+        walkerSeatSaved = null;
+      }
     };
+    /* The box grows as the conversation does — the talk seat
+     * mounting, replies landing, the record's rows — and on a
+     * phone each growth moves the sheet's top edge. Watch the
+     * box and re-place on every change of its size, so he
+     * stays seated above it, never under it. Placing moves
+     * the box and the walker, never the box's size, so the
+     * watching cannot chase itself. */
+    if (typeof ResizeObserver === "function") {
+      const panelWatch = new ResizeObserver(() => {
+        if (!bubble.hasAttribute("hidden")) placePanel();
+      });
+      panelWatch.observe(bubble);
+    }
     const art = host.querySelector(".spark-presence-art");
     /* Its 3D body, where this device can grow one: the same seed
      * in three dimensions, standing in the flat drawing's place.
@@ -1828,7 +1907,9 @@
         : 1;
       ctrl = window.Spark3D.mount(art, companion, {
         stage: visual.stage,
-        px: Math.round(48 * grownSize),
+        /* 43: the standing measure's small step down, kept
+         * with the flat figure's (see redrawArt). */
+        px: Math.round(43 * grownSize),
         revealed: revealedNow(),
         wrap: Core.wrapFor(getRecord())
       });
@@ -3231,6 +3312,32 @@
         state = "toss";
         window.clearTimeout(idleTimer);
         wake();
+      },
+      /* A deliberate seat, asked for from outside: the
+       * conversation seats him above his own box so he never
+       * stands inside it (Aaron's eye, Dec 30, 2026). The
+       * chase owns him while it runs, and a held Spark is in
+       * his keeper's hand — those standings stand. Every
+       * other standing yields: he is set down at the seat
+       * with no drift of his own, and his ordinary life
+       * resumes from there — while the box stands open the
+       * hold it already keeps does the keeping, and when it
+       * closes he walks on from the seat. His paths, speeds,
+       * and behaviours are untouched; only the standing is
+       * given. */
+      standAt(x, y) {
+        if (state === "play" || state === "playwait" || state === "held") return;
+        if (resting || napping) {
+          leaveRest();
+          window.clearTimeout(idleTimer);
+          idleTimer = window.setTimeout(nextBehavior, 1200);
+        }
+        pos = clampPos({ x, y });
+        vel.x = 0;
+        vel.y = 0;
+        target = null;
+        if (state !== "idle" && state !== "hold") state = "idle";
+        apply();
       },
       /* Rest: dims, curls, breathes — until woken. */
       rest() {

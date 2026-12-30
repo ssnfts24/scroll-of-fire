@@ -9,8 +9,12 @@
  *     walker and the panel he opens) rendered at 38px while
  *     the roam — the same Spark, the same page — stood at
  *     76px. At half measure the dress, the crest, and the
- *     eye could not be read. One loose-standing measure now:
- *     76px of figure, scaled by his own seed size.
+ *     eye could not be read. One loose-standing measure now,
+ *     scaled by his own seed size. The measure itself was
+ *     76px from Dec 24, 2026 until Aaron's eye stepped it
+ *     down a little on Dec 30, 2026 ("just a little too
+ *     big"): 68px now. The oneness is the law this test
+ *     pins; the number follows the standing measure.
  *  2. THE BUTTONS WEIGHED NOTHING. The presence's calm
  *     sense weighed the page's text lines only, so the
  *     Spark came to rest over the World Gate card's buttons
@@ -35,16 +39,16 @@ const path = require("node:path");
 const DOCS = path.join(__dirname, "..", "docs");
 const read = (p) => fs.readFileSync(path.join(DOCS, p), "utf8");
 
-test("unification: one standing measure — the presence art stands at the roam's 76px", () => {
+test("unification: one standing measure — the presence art stands at the roam's 68px", () => {
   const css = read("assets/css/spark-companion.css");
   assert.match(
     css,
-    /\.spark-presence-art svg \{\s*display: block;\s*width: calc\(76px \* var\(--spark-size, 1\)\);/,
+    /\.spark-presence-art svg \{\s*display: block;\s*width: calc\(68px \* var\(--spark-size, 1\)\);/,
     "the standing figure takes the walking figure's measure"
   );
   assert.ok(!/calc\(38px \* var\(--spark-size/.test(css), "the half measure is gone");
   const introCss = read("assets/css/spark-intro.css");
-  assert.match(introCss, /\.spark-roam-art svg \{ width: 76px;/, "the roam's own measure stands as the reference");
+  assert.match(introCss, /\.spark-roam-art svg \{ width: 68px;/, "the roam's own measure stands as the reference");
 });
 
 test("unification: the calm sense weighs the page's controls", () => {

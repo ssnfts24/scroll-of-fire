@@ -73,7 +73,7 @@ body.spark-roam-open .spark-ember-host {
   filter: drop-shadow(0 0 10px rgba(255, 226, 160, 0.5)) drop-shadow(0 0 22px rgba(240, 190, 90, 0.3));
 }
 .spark-roam-art { display: block; }
-.spark-roam-art svg { width: 76px; height: auto; display: block; }
+.spark-roam-art svg { width: 68px; height: auto; display: block; }
 
 /* While it travels it moves the way its seed taught it:
  * a hopper bounces along, a drifter floats, a stroller
