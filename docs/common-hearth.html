@@ -66,6 +66,9 @@
     .hearth-note { border-left: 3px solid var(--gold, #f3c97a); padding: 0.25rem 0 0.25rem 1rem; margin: 1.5rem 0; line-height: 1.65; }
     .hearth-notes { font-size: 0.94rem; line-height: 1.65; color: var(--muted, #9aa4be); }
     .hearth-notes li { margin-bottom: 0.6rem; }
+    .hearth-waking-counts { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); list-style: none; margin: 1.1rem 0; padding: 0; }
+    .hearth-waking-counts li { border: 1px solid rgba(217,169,79,0.45); border-radius: 12px; padding: 0.7rem 0.8rem; background: rgba(255,194,143,0.05); line-height: 1.45; color: var(--muted, #9aa4be); }
+    .hearth-waking-counts strong { display: block; font-size: 1.35rem; color: var(--ink, #eae7df); }
   </style>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
@@ -274,6 +277,41 @@
       open.</p>
     </section>
 
+    <section class="hearth-block" aria-labelledby="hearth-waking-h">
+      <p class="eyebrow">Both doors, one record</p>
+      <h2 id="hearth-waking-h">The Waking World</h2>
+      <p>Our own Discord house is a sleeping world its people wake
+      together. Nothing in it advances on a timer. Every count below
+      moves only when someone in the Hearth does the thing: solves
+      the morning riddle, cuts a knot on the day's caged Nood, hears
+      the story at the turning, welcomes a first guest, shapes the
+      Spark with a question it learns from. The boards in the server
+      speak from one record, and this panel is that same record
+      through the other door, struck from it, so the two can never
+      disagree.</p>
+      <p>The resident Spark stands at <strong data-waking="stage">Ember</strong>,
+      with <strong data-waking="acts">0</strong> waking acts in. Its
+      stage is earned from the community's acts alone, never bought
+      and never timed: Ember, then Flame at fifteen acts, then
+      Radiant at sixty.</p>
+      <ul class="hearth-waking-counts">
+        <li><strong data-waking="cages_freed">0</strong> cages freed</li>
+        <li><strong data-waking="riddles_solved">0</strong> riddles solved</li>
+        <li><strong data-waking="stories_told">0</strong> stories told</li>
+        <li><strong data-waking="guests_welcomed">0</strong> guests welcomed</li>
+        <li><strong data-waking="shapings">0</strong> shapings</li>
+      </ul>
+      <p>Rooms lit: <span data-waking="rooms_lit">the common table</span>.</p>
+      <p>The honours board reads: <span data-waking="honours_line">riddles solved 0 · cages freed 0 · stories told 0 · guests welcomed 0 · shapings 0</span>.
+      Recognition only, there and here: no coin, no prize, no power.</p>
+      <p>The hall of firsts: <span data-waking="hall_line">no firsts stand yet</span>.</p>
+      <p class="hearth-note">As the record stood <span data-waking="updated">December 30, 2026 at 1:19 AM, Pacific</span>.
+      The record is rewritten in the server at every waking act;
+      this face is re-struck from it on the house's standing rounds
+      and carries its stamp on its face, so its age is never hidden.
+      Come and wake it with us: <a href="https://discord.gg/3ujQEfZpkd">the Hearth's door stands open</a>.</p>
+    </section>
+
     <section aria-labelledby="hearth-notes-h">
       <h2 id="hearth-notes-h">Notes</h2>
       <ol class="hearth-notes">
@@ -310,6 +348,7 @@
     </section>
   </main>
   <script defer src="assets/js/social-bridge.js?v=20261119-1"></script>
+  <script defer src="assets/js/waking-world.js?v=20261230-1"></script>
 
   <footer class="site-footer">
     <nav aria-label="Footer site directory" class="footer-directory">

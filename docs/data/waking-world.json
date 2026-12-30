@@ -1,0 +1,18 @@
+{
+ "kind": "hearth-waking-world",
+ "updated": "2026-12-30T09:19:18.941722+00:00",
+ "world": {
+  "cages_freed": 0,
+  "riddles_solved": 0,
+  "stories_told": 0,
+  "guests_welcomed": 0,
+  "shapings": 0,
+  "rooms_lit": [
+   "the common table"
+  ]
+ },
+ "acts": 0,
+ "stage": "Ember",
+ "honours_line": "riddles solved 0 · cages freed 0 · stories told 0 · guests welcomed 0 · shapings 0",
+ "hall_line": "no firsts stand yet"
+}

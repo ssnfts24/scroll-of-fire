@@ -126,6 +126,74 @@ test("wiring: the Moon theme loads the turn, and its wash reads the turn's varia
     "the Moon leans the accent at three-quarters; the surface's tint keeps the quarter");
 });
 
+test("the season: the register's turnings, in the season paper's order and names", () => {
+  assert.equal(Turn.SEASON_TURNINGS.length, 13);
+  const opens = Turn.SEASON_TURNINGS.map((t) => t.opens);
+  assert.equal(opens.join(","), ["winter", "spring", "summer", "autumn", "winter", "spring",
+    "summer", "autumn", "winter", "spring", "summer", "autumn", "winter"].join(","));
+  /* The 2026 turnings stand at the register's USNO instants. */
+  const at = (iso) => Turn.SEASON_TURNINGS.find((t) => t.at === iso);
+  assert.equal(at("2026-03-20T14:46:00Z").opens, "spring");
+  assert.equal(at("2026-06-21T08:24:00Z").opens, "summer");
+  assert.equal(at("2026-09-23T00:05:00Z").opens, "autumn");
+  assert.equal(at("2026-12-21T20:50:00Z").opens, "winter");
+  assert.equal(at("2027-03-20T20:24:00Z").opens, "spring");
+  assert.equal(Turn.SEASONS.spring.name, "the Return");
+  assert.equal(Turn.SEASONS.summer.name, "the Fullness");
+  assert.equal(Turn.SEASONS.autumn.name, "the Lowering");
+  assert.equal(Turn.SEASONS.winter.name, "the Deep");
+});
+
+test("the season: at its hearts the leans stand at Amendment 4's numbers", () => {
+  const heart = (a, b) => (Date.parse(a) + Date.parse(b)) / 2;
+  const winter = Turn.seasonAt(heart("2026-12-21T20:50:00Z", "2027-03-20T20:24:00Z"));
+  assert.equal(winter.season, "winter");
+  assert.equal(winter.name, "the Deep");
+  assert.ok(Math.abs(winter.tempLean - -0.24) < 0.001, "winter's temperature lean at its heart");
+  assert.ok(Math.abs(winter.groundLean - -0.07) < 0.001, "winter's ground lean at its heart");
+  assert.ok(Math.abs(winter.fraction - 0.5) < 0.01, "the heart is the season's middle");
+  const summer = Turn.seasonAt(heart("2026-06-21T08:24:00Z", "2026-09-23T00:05:00Z"));
+  assert.equal(summer.season, "summer");
+  assert.ok(Math.abs(summer.tempLean - 0.26) < 0.001, "summer's temperature lean at its heart");
+  assert.ok(Math.abs(summer.groundLean - 0.07) < 0.001, "summer's ground lean at its heart");
+  const spring = Turn.seasonAt(heart("2026-03-20T14:46:00Z", "2026-06-21T08:24:00Z"));
+  assert.ok(Math.abs(spring.tempLean - 0.12) < 0.001);
+  const autumn = Turn.seasonAt(heart("2026-09-23T00:05:00Z", "2026-12-21T20:50:00Z"));
+  assert.ok(Math.abs(autumn.tempLean - 0.03) < 0.001);
+  assert.ok(Math.abs(autumn.groundLean - -0.015) < 0.001);
+});
+
+test("the season: at a turning the lean is the mean of the hearts it joins, and the swell peaks", () => {
+  const at = Turn.seasonAt(Date.parse("2026-12-21T20:50:00Z"));
+  assert.equal(at.season, "winter", "the December solstice opens winter");
+  assert.ok(Math.abs(at.tempLean - (0.03 + -0.24) / 2) < 0.01, "the lean at the turning is the joining hearts' mean");
+  assert.ok(Math.abs(at.swell.s - 1) < 1e-9, "the turning-day swell peaks at the instant");
+  assert.ok(Math.abs(at.swell.rimAlphaBoost - 0.18) < 1e-9);
+  assert.ok(Math.abs(at.swell.glowBoost - 0.22) < 1e-9);
+  assert.ok(Math.abs(at.swell.rimWarmthBoost - 0.5) < 1e-9);
+  const dayAfter = Turn.seasonAt(Date.parse("2026-12-22T20:50:00Z"));
+  assert.equal(dayAfter.swell, null, "a full day past the turning, the swell has left");
+  const before = Turn.seasonAt(Date.parse("2026-12-21T08:50:00Z"));
+  assert.equal(before.season, "autumn", "twelve hours before the solstice, autumn still stands");
+  assert.ok(before.swell && before.swell.s < 1e-9, "at the window's edge the swell stands at zero");
+});
+
+test("the season: it fails down whole outside the table, and composes into the standing", () => {
+  assert.equal(Turn.seasonAt(Date.parse("2020-06-01T00:00:00Z")), null);
+  assert.equal(Turn.seasonAt(Date.parse("2030-06-01T00:00:00Z")), null);
+  assert.equal(Turn.seasonAt("not a time"), null);
+  const heart = (a, b) => (Date.parse(a) + Date.parse(b)) / 2;
+  const winter = Turn.seasonAt(heart("2026-12-21T20:50:00Z", "2027-03-20T20:24:00Z"));
+  const plain = Turn.standingFor({ moon: 7, day: 14, hourFloat: 13 });
+  const seasoned = Turn.standingFor({ moon: 7, day: 14, hourFloat: 13, season: winter });
+  assert.equal(seasoned.season.name, "the Deep");
+  assert.ok(seasoned.groundLift < plain.groundLift, "winter's ground lean deepens the ground");
+  assert.notEqual(seasoned.rimColor, plain.rimColor, "winter's temperature lean moves the rim");
+  const summer = Turn.seasonAt(heart("2026-06-21T08:24:00Z", "2026-09-23T00:05:00Z"));
+  const highSummer = Turn.standingFor({ moon: 7, day: 14, hourFloat: 13, season: summer });
+  assert.ok(highSummer.groundLift > plain.groundLift, "summer's ground lean lifts the ground");
+});
+
 test("fences: the turn fetches nothing, stores nothing, and touches no identity gold", () => {
   const src = read("docs/assets/js/house-dress-turn.js");
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage/.test(src),

@@ -45,6 +45,32 @@
  * .498) on the dress hue's arc), so the site and the apps
  * stand in the same moment.
  *
+ * The Season Turn (Amendment 4, Dec 29, 2026) landed on the
+ * site in the Massive Update's combined site PR (Dec 30,
+ * 2026), in the same numbers the apps carry: a fourth
+ * signal on its own terms. The season moves the light's
+ * temperature and the ground's seasonal depth, as slow
+ * biases laid under the hour's own swing: the temperature
+ * lean at the season hearts (Spring the Return +0.12,
+ * Summer the Fullness +0.26, Autumn the Lowering +0.03,
+ * Winter the Deep −0.24) added to the hour's warmth in the
+ * rim lerp, cosine-interpolated between hearts so the lean
+ * at a turning is the mean of the two hearts it joins; the
+ * ground lean at the same hearts (+0.03 / +0.07 / −0.015 /
+ * −0.07) added to the lifted ground; and the turning-day
+ * swell, cos²(π·Δ/24h) within twelve hours of a turning —
+ * rim +0.18·s, glow +0.22·s, rim colour +0.5·s toward
+ * bright gold. The season of a day is read off the turning
+ * table struck below (the season paper's register: the
+ * 2026 turnings and Spring 2027 at the U.S. Naval
+ * Observatory's instants; the flanking years carried by the
+ * register's own drift measure, about 5¾ hours a year; the
+ * table is re-struck yearly, as the register is). Outside
+ * the table's hearts the season channel fails down whole —
+ * no lean, no swell — and the other channels stand exactly
+ * as they stood. The Sphere page's renderer is not touched
+ * by this layer, here or anywhere.
+ *
  * The fences, by construction:
  *   - Presentation only. The core is pure: numbers in,
  *     numbers out; no calendar math of its own (the browser
@@ -69,7 +95,7 @@
   function () {
     "use strict";
 
-    const VERSION = "house-dress-turn/1.0.0";
+    const VERSION = "house-dress-turn/1.1.0";
 
     /* THE MOON — the thirteen named lights (Amendment 1,
      * A1.2): moon hue = 13 + (Moon − 1) × 5.5°; the dress hue
@@ -202,29 +228,135 @@
       };
     }
 
+    /* THE SEASON — the fourth turning (Amendment 4): the
+     * temperature lean and the ground lean, figured from
+     * the true turnings at the moment the face is drawn.
+     * The turning table is the season paper's register:
+     * the 2026 turnings and Spring 2027 stand at the U.S.
+     * Naval Observatory's instants; the flanking years are
+     * carried by the register's own drift measure (Mar
+     * 5.75 h, Jun 5.70 h, Sep 5.77 h, Dec 5.78 h a year).
+     * The dress reads days, not minutes — at the measure
+     * the dress keeps, the table is exact. A season's heart
+     * is the midpoint between its two turnings; between
+     * hearts the leans are cosine-interpolated, so at every
+     * turning the lean stands at the mean of the two hearts
+     * it joins: continuous, no snap, no step. Outside the
+     * hearts the table covers, the season fails down whole
+     * (null) and the standing keeps its unseasoned values. */
+    const SEASON_TURNINGS = [
+      { at: "2024-12-21T09:16:00Z", opens: "winter" },
+      { at: "2025-03-20T09:01:00Z", opens: "spring" },
+      { at: "2025-06-21T02:42:00Z", opens: "summer" },
+      { at: "2025-09-22T18:19:00Z", opens: "autumn" },
+      { at: "2025-12-21T15:03:00Z", opens: "winter" },
+      { at: "2026-03-20T14:46:00Z", opens: "spring" },
+      { at: "2026-06-21T08:24:00Z", opens: "summer" },
+      { at: "2026-09-23T00:05:00Z", opens: "autumn" },
+      { at: "2026-12-21T20:50:00Z", opens: "winter" },
+      { at: "2027-03-20T20:24:00Z", opens: "spring" },
+      { at: "2027-06-21T14:06:00Z", opens: "summer" },
+      { at: "2027-09-23T05:51:00Z", opens: "autumn" },
+      { at: "2027-12-22T02:37:00Z", opens: "winter" }
+    ];
+
+    const SEASONS = {
+      spring: { name: "the Return", tempLean: 0.12, groundLean: 0.03 },
+      summer: { name: "the Fullness", tempLean: 0.26, groundLean: 0.07 },
+      autumn: { name: "the Lowering", tempLean: 0.03, groundLean: -0.015 },
+      winter: { name: "the Deep", tempLean: -0.24, groundLean: -0.07 }
+    };
+
+    const TURNING_MS = SEASON_TURNINGS.map((t) => ({ at: Date.parse(t.at), opens: t.opens }));
+    const SEASON_HEARTS = [];
+    for (let i = 0; i < TURNING_MS.length - 1; i++) {
+      SEASON_HEARTS.push({
+        at: (TURNING_MS[i].at + TURNING_MS[i + 1].at) / 2,
+        season: TURNING_MS[i].opens
+      });
+    }
+
+    function seasonAt(instantMs) {
+      const t = Number(instantMs);
+      if (!Number.isFinite(t)) return null;
+      if (SEASON_HEARTS.length < 2) return null;
+      if (t < SEASON_HEARTS[0].at || t > SEASON_HEARTS[SEASON_HEARTS.length - 1].at) return null;
+      /* The season standing at t: the last turning at or
+       * before it opens it; the next turning ends it. */
+      let span = null;
+      for (let i = 0; i < TURNING_MS.length - 1; i++) {
+        if (t >= TURNING_MS[i].at && t < TURNING_MS[i + 1].at) { span = i; break; }
+      }
+      if (span === null) return null;
+      const season = TURNING_MS[span].opens;
+      const start = TURNING_MS[span].at;
+      const end = TURNING_MS[span + 1].at;
+      /* The leans ride between the hearts that bound t. */
+      let h = 0;
+      while (h < SEASON_HEARTS.length - 2 && t > SEASON_HEARTS[h + 1].at) h++;
+      const h1 = SEASON_HEARTS[h];
+      const h2 = SEASON_HEARTS[h + 1];
+      const u = (t - h1.at) / (h2.at - h1.at);
+      const blend = (a, b) => a + (b - a) * ((1 - Math.cos(Math.PI * u)) / 2);
+      const lean1 = SEASONS[h1.season];
+      const lean2 = SEASONS[h2.season];
+      /* The turning-day swell: within twelve hours either
+       * side of a turning, s = cos²(π·Δ/24h), peaking at
+       * the instant itself. */
+      let swell = null;
+      for (const turning of TURNING_MS) {
+        const deltaH = Math.abs(t - turning.at) / 3600000;
+        if (deltaH <= 12) {
+          const s = Math.cos((Math.PI * deltaH) / 24) ** 2;
+          swell = { s, rimAlphaBoost: 0.18 * s, rimWarmthBoost: 0.5 * s, glowBoost: 0.22 * s };
+          break;
+        }
+      }
+      const round4 = (v) => Math.round(v * 10000) / 10000;
+      return {
+        season,
+        name: SEASONS[season].name,
+        fraction: round4((t - start) / (end - start)),
+        tempLean: round4(blend(lean1.tempLean, lean2.tempLean)),
+        groundLean: round4(blend(lean1.groundLean, lean2.groundLean)),
+        swell
+      };
+    }
+
     /* The whole standing, in one call: the theme stamps
      * these as the --hdt-* variables its wash reads. Any
      * input the calendar did not honestly give leaves the
-     * whole standing null — the layer stamps nothing. */
-    function standingFor({ moon, day, hourFloat, secondsSinceCross, crossKind } = {}) {
+     * whole standing null — the layer stamps nothing. The
+     * season (Amendment 4) rides as its own input: figured
+     * by seasonAt at the drawing moment and passed in, or
+     * left out, in which case the standing is unseasoned. */
+    function standingFor({ moon, day, hourFloat, secondsSinceCross, crossKind, season } = {}) {
       const light = moonLight(moon);
       const depth = dayDepth(day);
       const warmth = warmthAt(hourFloat);
       const place = glowPlaceAt(hourFloat);
       if (!light || depth === null || warmth === null || !place) return null;
       const swell = secondsSinceCross == null ? null : swellAt(secondsSinceCross, crossKind);
-      const rimT = Math.min(1, Math.max(0, (warmth + 1) / 2 + (swell ? swell.rimWarmthBoost : 0)));
+      const tempLean = season && Number.isFinite(season.tempLean) ? season.tempLean : 0;
+      const groundLean = season && Number.isFinite(season.groundLean) ? season.groundLean : 0;
+      const seasonSwell = season ? season.swell : null;
+      const rimT = Math.min(1, Math.max(0, (warmth + tempLean + 1) / 2
+        + (swell ? swell.rimWarmthBoost : 0)
+        + (seasonSwell ? seasonSwell.rimWarmthBoost : 0)));
       return {
         light,
         depth,
         wash: light.wash,
         washAlpha: washAlpha(depth),
-        groundLift: groundLift(depth),
-        rimStrength: rimStrength(depth) + (swell ? swell.rimAlphaBoost : 0),
+        groundLift: groundLift(depth) + groundLean,
+        rimStrength: rimStrength(depth)
+          + (swell ? swell.rimAlphaBoost : 0)
+          + (seasonSwell ? seasonSwell.rimAlphaBoost : 0),
         rimColor: lerpColor(COOL, WARM, rimT),
         glowPlace: place,
-        glowBoost: swell ? swell.glowBoost : 0,
-        swell
+        glowBoost: (swell ? swell.glowBoost : 0) + (seasonSwell ? seasonSwell.glowBoost : 0),
+        swell,
+        season: season || null
       };
     }
 
@@ -274,12 +406,14 @@
           day: summary.day,
           hourFloat,
           secondsSinceCross: inCross ? cross.since : null,
-          crossKind: cross.kind
+          crossKind: cross.kind,
+          season: seasonAt(now.getTime())
         });
         if (!standing) return;
         const root = document.documentElement;
         root.dataset.hdt = "on";
         root.dataset.hdtLight = standing.light.name;
+        if (standing.season) root.dataset.hdtSeason = standing.season.name;
         root.style.setProperty("--hdt-wash", standing.wash);
         root.style.setProperty("--hdt-wash-alpha", standing.washAlpha.toFixed(3));
         root.style.setProperty("--hdt-lift", standing.groundLift.toFixed(3));
@@ -322,6 +456,9 @@
       rimColorAt,
       glowPlaceAt,
       swellAt,
+      SEASON_TURNINGS,
+      SEASONS,
+      seasonAt,
       standingFor
     };
   }
