@@ -2,14 +2,14 @@
  * Do not edit by hand: edit the record and run npm run release:state. */
 window.SOF_RELEASE_STATE = {
   "app": {
-    "currentLine": "The current app is Living Day v63.45.",
+    "currentLine": "The current app is Living Day v63.48.",
     "name": "Living Day",
-    "nameVersion": "Living Day v63.45",
+    "nameVersion": "Living Day v63.48",
     "price": "$19",
     "priceLine": "$19, paid once",
-    "source": "Living Day v63.45 shipped Dec 28, 2026 on the release road (house release MANIFEST, apps-2026-12-11). Aaron's device proofs are the closing proof.",
+    "source": "Living Day v63.48 shipped Dec 29, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Packet Pop-up Cure — the day packet opens only by its own door now, while the widget, the bridge and the Calendar select the day — carrying v63.47 (the Season Turn) and v63.46 (the centre-disc app plate) whole. Battery 3,380 PASS / 0 FAIL; Spark Update Gate PASS BY NAME; the protected renderer untouched. Aaron's device proofs are the closing proof.",
     "status": "current build, on the release road",
-    "version": "v63.45"
+    "version": "v63.48"
   },
   "accounts": {
     "doorLine": "Sign in with your email and password, or with the short app code; a sign-in link sent to your email stands as the recovery road. A Spark seats anywhere by its passport code, pasted whole. Accounts are optional: every app works without one, and the account adds sync when the keeper chooses.",
@@ -24,115 +24,115 @@ window.SOF_RELEASE_STATE = {
   },
   "game": {
     "name": "Wake the World",
-    "nameVersion": "Wake the World v1.6.0",
+    "nameVersion": "Wake the World v1.7.1",
     "price": "$3.33",
     "priceLine": "Wake the World — $3.33, paid once; throwables $1.99, cosmetics $0.99, presence only",
-    "source": "Wake the World v1.6.0 shipped Dec 28, 2026 on the release road (house release MANIFEST, apps-2026-12-11). Price ruled by Aaron Dec 22, 2026 ($3.33, paid once, replacing free) with throwables and cosmetics ruled Dec 24, 2026; everything sold is presence only, never power. Aaron's enjoyment verdict is the release gate and stands owed.",
+    "source": "Wake the World v1.7.1 shipped Dec 29, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the NFT cure — the map's dinos stand in each kind's own traced art from the NFT source, keepers and babies alike, babies re-proportioned from the trace's own measures, and a purpose stands on every portal. GateHarness 9,765 PASS with the carried fail set unchanged. Price ruled by Aaron Dec 22, 2026 ($3.33, paid once, replacing free) with throwables and cosmetics ruled Dec 24, 2026; everything sold is presence only, never power. Aaron's enjoyment verdict is the release gate and stands owed.",
     "status": "on the release road; Aaron's enjoyment verdict is the release gate",
-    "version": "v1.6.0"
+    "version": "v1.7.1"
   },
   "sparkfellow": {
     "name": "Sparkfellow",
-    "nameVersion": "Sparkfellow 1.28.46",
+    "nameVersion": "Sparkfellow 1.28.59",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Sparkfellow 1.28.46 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the sheet made whole — the figure striking now carries everything the record carries with a figure form: the goods at his side, the brass tag on what was bought, one star per honour on the crown arc, and the First Card's mark, all struck from the Whole Record alone. Spark Update Gate PASS BY NAME. Aaron's device proofs stand owed.",
+    "source": "Sparkfellow 1.28.59 shipped Dec 30, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Season Turn — the dress takes the season's lean and the turning-day swell in the kit's numbers — carrying 1.28.58 whole (the hang cured, heavy work off the answering thread; the door cure of PR #653, sync travelling packed). The owed tail suite ran whole: 3,411 PASS, its 21 failures classified, cured or named in the build paper. Spark Update Gate PASS BY NAME. Aaron's device proofs stand owed.",
     "standingLine": "The app side of that door is built and proven, and the door itself stands landed and proven live: the by-code road answered a true code with its record and a wrong code with the one refusal on Dec 20, 2026.",
-    "status": "shipped December 25, 2026, on the release road",
-    "version": "1.28.46"
+    "status": "shipped December 30, 2026, on the release road",
+    "version": "1.28.59"
   },
   "miteshelf": {
-    "corpusItems": "7,674",
-    "corpusLine": "The living corpus stands at 7,674 items on 42 shelves.",
-    "itemsShipped": "6,720",
+    "corpusItems": "8,581",
+    "corpusLine": "The living corpus stands at 8,581 items on 44 shelves.",
+    "itemsShipped": "8,581",
     "name": "Miteshelf",
-    "nameVersion": "Miteshelf 1.11.0",
+    "nameVersion": "Miteshelf 1.22.5",
     "priceLine": "$19 founding / $29 standard",
-    "shelves": "42",
-    "shippedLine": "Version 1.11.0 stands on the release road, in three road parts to join before install; the living corpus has grown past the device-proven build's carry of 6,720 items.",
-    "source": "Miteshelf 1.11.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11), in three road parts, and carries the Automatic Seating road whole. The living corpus stands at 7,674 items on 42 shelves (the continuous fill's count, Dec 25, 2026: index HEALTHY). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
-    "status": "shipped; 1.11.0 on the release road",
-    "version": "1.11.0"
+    "shelves": "44",
+    "shippedLine": "Version 1.22.5 stands on the release road; its carry of 8,581 items stands whole against the living corpus at the struck ground, lag zero, proven against the road's own downloaded-back copies (14 of 14 book packs, 54 of 54 picture packs).",
+    "source": "Miteshelf 1.22.5 shipped Dec 30, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the carry struck whole in the newest Mites discipline, the books byte-exact against the corpus, and the carried catalogue's order cured to the corpus's own curation order. The living corpus stands at 8,581 items on 44 shelves (the continuous fill's count at the carry's struck ground, Dec 30, 2026: index HEALTHY). Price ruled Dec 18, 2026: $19 founding / $29 standard, solo and in the core trio with the credit rule.",
+    "status": "shipped; 1.22.5 on the release road",
+    "version": "1.22.5"
   },
   "spatt": {
     "name": "SPATT",
-    "nameVersion": "SPATT v10.42",
-    "source": "SPATT v10.42 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the roam alive — the Spark moves on the table, visibly, on long journeys. Its hosted shops stand live under this site's own roof (docs/spatt/).",
+    "nameVersion": "SPATT v10.49",
+    "source": "SPATT v10.49 stands on the release road (house release MANIFEST, apps-2026-12-11), verified whole Dec 30, 2026: the roam alive, the back-button law proven on the bench, the goods links exact against the record and no link invented. Its hosted shops stand live under this site's own roof (docs/spatt/).",
     "status": "open: the hosted shops stand live",
-    "statusLine": "SPATT v10.42 stands open: its hosted shops are live under this site's own roof.",
-    "version": "v10.42"
+    "statusLine": "SPATT v10.49 stands open: its hosted shops are live under this site's own roof.",
+    "version": "v10.49"
   },
   "sparkept": {
     "name": "Sparkept",
-    "nameVersion": "Sparkept 5.4.5",
+    "nameVersion": "Sparkept 5.4.15",
     "priceLine": "$29 founding / $49 standard",
-    "source": "Sparkept 5.4.5 stands on the release road (house release MANIFEST, apps-2026-12-11): the door board is the app's board — the census taken from the shipped package proved one board, one field class, and one construction site behind the master-password door and every in-app secret field, and cured the one intruder (the password maker's name field) onto the vault's own board; screenshot protection absolute. On Google Play, 5.3.5 stands ACTIVE on Closed testing (Alpha), released Dec 21, 2026; the production gate stands at 1 of 12 testers opted in (Play Console read, Dec 25, 2026: the account clean, trader status declared, the package name registered). 5.4.5's bundle stands ready to upload. Aaron's device verdict is the closing proof.",
-    "status": "5.4.5 on the release road; in closed testing on Google Play",
-    "statusLine": "Version 5.4.5 stands on the release road; closed testing on Google Play continues.",
-    "version": "5.4.5"
+    "source": "Sparkept 5.4.15 stands on the release road (house release MANIFEST, apps-2026-12-11): Word Help at the Door — the EFF Large Wordlist (7,776 words) offered as help on the password-making fields only, and by Aaron's Dec 28, 2026 ruling word help is all it is: the password stays the only door. Battery 1,227 PASS / 0 FAIL; the attack battery held 13, broke 0; screenshot protection absolute. Store updating stands held after 5.4.14 on Aaron's Dec 28, 2026 word, and 5.4.15's bundle does not queue. On Google Play, 5.3.5 stands ACTIVE on Closed testing (Alpha); the production gate stands at 1 of 12 testers opted in. Aaron's device verdict is the closing proof.",
+    "status": "5.4.15 on the release road; store hold after 5.4.14 standing; in closed testing on Google Play",
+    "statusLine": "Version 5.4.15 stands on the release road; store updating stands held after 5.4.14 on Aaron's word; closed testing on Google Play continues.",
+    "version": "5.4.15"
   },
   "starspark": {
     "name": "StarSpark",
-    "nameVersion": "StarSpark v3.17",
+    "nameVersion": "StarSpark v3.22",
     "priceLine": "$19 founding / $29 standard",
-    "source": "StarSpark v3.17 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark in StarSpark — on every page the Spark is an agent, and a tap on him raises the talk, grounded in the app's own ground. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard.",
+    "source": "StarSpark v3.22 stands on the release road (house release MANIFEST, apps-2026-12-11), verified whole Dec 30, 2026: harness 536 PASS / 0 FAIL, the ephemeris exact against its fixtures, interpretations labelled TRADITION and the fate-fence standing. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard.",
     "status": "on the release road",
-    "version": "v3.17"
+    "version": "v3.22"
   },
   "story": {
     "name": "Story Witness",
-    "nameVersion": "Story Witness v1.13",
+    "nameVersion": "Story Witness v1.20",
     "priceLine": "$19 founding / $39 standard",
-    "source": "Story Witness v1.13 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark — a tap on the Spark raises the talk, grounded in the app's own ground; the telling never syncs. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $39 standard.",
-    "status": "on the release road",
-    "version": "v1.13"
-  },
-  "number": {
-    "name": "Number Witness",
-    "nameVersion": "Number Witness v3.12",
-    "priceLine": "Free, with a $19 unlock",
-    "source": "Number Witness v3.12 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark in Number Witness — a tap on the Spark raises the talk, grounded in the app's own readings, in simple words. The download is free and the first reading complete; the $19 unlock opens the keeping, with buying closed until the app is proven in the keeper's own hands. Solra's record stands preserved, never built.",
-    "status": "on the release road",
-    "version": "v3.12"
-  },
-  "payback": {
-    "name": "PayBack",
-    "nameVersion": "PayBack v0.5.10",
-    "priceLine": "Basic free; Pro $9.99 and Trade and Union $19.99, lifetime, with buying not yet switched on",
-    "source": "PayBack v0.5.10 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark in PayBack — a tap on the Spark raises the talk, grounded in the app's own ground; purchases OFF. The tiers are ruled: Basic free, Pro $9.99 for life, Trade and Union $19.99 for life. PayBack is not Codex Pay.",
-    "status": "on the release road; buying not yet switched on",
-    "version": "v0.5.10"
-  },
-  "pips": {
-    "name": "Pip's World",
-    "nameVersion": "Pip's World v1.20",
-    "priceLine": "Free",
-    "source": "Pip's World v1.20 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark, Pip's face — a tap on the child's Spark raises the child's talk, in the child's own true form; a child's seated Spark is never overwritten. Free through the grown-ups' door, with nothing in it to buy.",
+    "source": "Story Witness v1.20 shipped Dec 30, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Season Turn in the same numbers as the fleet, over v1.19 whole — the seating road bench-walked end to end, the back-button law proven. Battery 290 PASS / 0 FAIL; Spark Update Gate PASS BY NAME. The telling never syncs. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $39 standard.",
     "status": "on the release road",
     "version": "v1.20"
   },
+  "number": {
+    "name": "Number Witness",
+    "nameVersion": "Number Witness v3.18",
+    "priceLine": "Free, with a $19 unlock",
+    "source": "Number Witness v3.18 stands on the release road (house release MANIFEST, apps-2026-12-11), verified whole Dec 30, 2026: battery 306 PASS / 0 FAIL, Gate PASS BY NAME — the Talking Spark in Number Witness, grounded in the app's own readings, in simple words. The download is free and the first reading complete; the $19 unlock opens the keeping, with buying closed until the app is proven in the keeper's own hands. Solra's record stands preserved, never built.",
+    "status": "on the release road",
+    "version": "v3.18"
+  },
+  "payback": {
+    "name": "PayBack",
+    "nameVersion": "PayBack v0.5.15",
+    "priceLine": "Basic free; Pro $9.99 and Trade and Union $19.99, lifetime, with buying not yet switched on",
+    "source": "PayBack v0.5.15 stands on the release road (house release MANIFEST, apps-2026-12-11), verified whole Dec 30, 2026: 215 tests OK, and purchases OFF proven in the shipped bytes — the buying road stands unreachable in the build itself. The tiers are ruled: Basic free, Pro $9.99 for life, Trade and Union $19.99 for life. PayBack is not Codex Pay.",
+    "status": "on the release road; buying not yet switched on",
+    "version": "v0.5.15"
+  },
+  "pips": {
+    "name": "Pip's World",
+    "nameVersion": "Pip's World v1.22",
+    "priceLine": "Free",
+    "source": "Pip's World v1.22 stands on the release road (house release MANIFEST, apps-2026-12-11), verified whole Dec 30, 2026: battery 418 PASS / 0 FAIL, Gate PASS BY NAME — the Talking Spark, Pip's face; a child's seated Spark is never overwritten. Free through the grown-ups' door, with nothing in it to buy.",
+    "status": "on the release road",
+    "version": "v1.22"
+  },
   "sparksaver": {
     "name": "SparkSaver",
-    "nameVersion": "SparkSaver 2.8.0",
+    "nameVersion": "SparkSaver 2.15.0",
     "priceLine": "$9.99 founding / $19.99 standard",
-    "source": "SparkSaver 2.8.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Talking Spark's first landing — a tap on the Spark raises the talk, grounded in the app's own readings; customizations walked one at a time and switched only by the keeper's tap; the quiet law stands — purposeful notices only, and pause pauses everything. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard.",
+    "source": "SparkSaver 2.15.0 stands on the release road (house release MANIFEST, apps-2026-12-11), verified whole Dec 30, 2026: battery 665 PASS / 0 FAIL — the Talking Spark landed, customizations walked one at a time and switched only by the keeper's tap; the quiet law stands: purposeful notices only, and pause pauses everything. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard.",
     "status": "on the release road",
-    "version": "2.8.0"
+    "version": "2.15.0"
   },
   "sparkworks": {
     "name": "Sparkworks",
-    "nameVersion": "Sparkworks 1.11.0",
+    "nameVersion": "Sparkworks 1.23.0",
     "priceLine": "$19 founding / $29 standard",
-    "source": "Sparkworks 1.11.0 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Big Build complete — the face made true, the Mites library struck in with its citations, the studio completed from scenes to shots to whole films, sound struck in, the keeping raised, and exports at their best; no INTERNET. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard. Depicted on this site; handed out only when its road opens.",
+    "source": "Sparkworks 1.23.0 stands on the release road (house release MANIFEST, apps-2026-12-11), verified whole Dec 30, 2026: battery 326 PASS / 0 FAIL — the door's cert gate proven (a wrong signer and a wrong package both refused cold) and both named refusals standing: filming starts only with consent in person, and Sparkept is refused by name. No INTERNET. Price ruled Dec 24, 2026 under Aaron's delegation: $19 founding / $29 standard. Depicted on this site; handed out only when its road opens.",
     "status": "on the release road",
-    "version": "1.11.0"
+    "version": "1.23.0"
   },
   "sparkboard": {
     "name": "Sparkboard",
-    "nameVersion": "Sparkboard 1.7.31",
+    "nameVersion": "Sparkboard 1.7.62",
     "priceLine": "$9.99 founding / $19.99 standard",
-    "source": "Sparkboard 1.7.31 shipped Dec 25, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the Spacious form — one board, two forms, the keeper's choice in Settings, measured from his own phone's standing keyboard; the dress, the engine, and the laws unchanged. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard. Depicted on this site; handed out only when its road opens.",
+    "source": "Sparkboard 1.7.62 shipped Dec 30, 2026 on the release road (house release MANIFEST, apps-2026-12-11): the auto-spacing strike, fourth of the ledger cures struck against Aaron's handed fault ledger (385 entries, 975 words watched) — the mend, glide, offer and space cures carried whole from 1.7.59 through 1.7.62; the laws hold (finished words, capitals and his own words untouched); battery 6,324 PASS / 0 FAIL; Spark Update Gate PASS BY NAME. Aaron's and Tanya's thumbs are the closing proof. Price ruled Dec 24, 2026 under Aaron's delegation: $9.99 founding / $19.99 standard. Depicted on this site; handed out only when its road opens.",
     "status": "on the release road",
-    "version": "1.7.31"
+    "version": "1.7.62"
   },
   "apl": {
     "name": "APL C.O.R Law",
@@ -142,7 +142,7 @@ window.SOF_RELEASE_STATE = {
     "status": "on the release road",
     "version": "v0.1"
   },
-  "verifiedOn": "2026-12-28"
+  "verifiedOn": "2026-12-30"
 };
 (function () {
   function fill() {

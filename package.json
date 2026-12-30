@@ -47,6 +47,7 @@
     "spark:shelves": "node scripts/build-spark-shelves.mjs",
     "spark:knowledge:check": "node scripts/build-spark-knowledge.mjs --check",
     "spark:shelves:check": "node scripts/build-spark-shelves.mjs --check",
+    "waking:sync": "node scripts/sync-waking-world.mjs",
     "release:state": "node scripts/build-release-state.mjs",
     "release:state:check": "node scripts/build-release-state.mjs --check",
     "site:map": "node scripts/build-site-map.mjs",
