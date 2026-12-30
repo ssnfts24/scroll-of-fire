@@ -1,7 +1,7 @@
 "use strict";
 
 /*
- * Tanya Volosyanko Photography (Dec 29, 2026): Tanya Volosyanko's photography
+ * Tanya Photography (Dec 29, 2026): Tanya Volosyanko's photography
  * page. The pins:
  *  - the whole gallery renders from ONE data file; the studio name
  *    stands in exactly one place in the tree (studio.name there)
@@ -305,6 +305,6 @@ test("the About is built from the record's shape only", () => {
   const about = data.about.paragraphs.join(" ");
   assert.ok(about.includes("Randle and Morton"), "the About names her ground");
   assert.ok(about.includes("keeps shooting through every season"), "the About speaks of her work and the light, and carries no house-given name (Aaron's correction, Dec 29, 2026)");
-  assert.equal(data.studio.name, "Tanya Volosyanko Photography", "the studio stands in her own name until she picks her own");
+  assert.equal(data.studio.name, "Tanya Photography", "the studio stands in her own name until she picks her own");
   assert.ok(about.includes("starting her photography in earnest"), "the About names where she stands, plainly");
 });
