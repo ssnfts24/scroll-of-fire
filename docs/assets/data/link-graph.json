@@ -9,7 +9,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -74,7 +74,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -123,7 +123,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -178,12 +178,12 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
      "path": "episodes.html",
-     "title": "The Episode Library · Codex of Reality",
+     "title": "The Episode Library · The Films",
      "area": "living-time"
     },
     {
@@ -467,7 +467,7 @@
    "out": [
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
@@ -477,7 +477,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -847,7 +847,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -969,7 +969,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     }
    ],
@@ -987,7 +987,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1082,7 +1082,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1251,7 +1251,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -1331,20 +1331,9 @@
    "inTotal": 5
   },
   "episodes.html": {
-   "title": "The Episode Library · Codex of Reality",
+   "title": "The Episode Library · The Films",
    "area": "living-time",
-   "out": [
-    {
-     "path": "living-time-sphere.html",
-     "title": "Living Time Sphere · The 13 Moons Remnant Living Time Observatory",
-     "area": "living-time"
-    },
-    {
-     "path": "shop.html",
-     "title": "The Shop · Pattern Calendar, Tensor Bands, Spark Goods & Clothing",
-     "area": "artifacts"
-    }
-   ],
+   "out": [],
    "in": [
     {
      "path": "about-aaron.html",
@@ -1372,7 +1361,7 @@
      "area": "systems"
     }
    ],
-   "outTotal": 2,
+   "outTotal": 0,
    "inTotal": 5
   },
   "equinox-passage.html": {
@@ -1396,7 +1385,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -1511,7 +1500,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1536,7 +1525,7 @@
     },
     {
      "path": "episodes.html",
-     "title": "The Episode Library · Codex of Reality",
+     "title": "The Episode Library · The Films",
      "area": "living-time"
     },
     {
@@ -1690,7 +1679,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1736,6 +1725,11 @@
    ],
    "in": [
     {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "ab.html",
      "title": "A/B Carrier Protocol",
      "area": "systems"
@@ -1763,11 +1757,6 @@
     {
      "path": "start.html",
      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1810,7 +1799,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -1988,7 +1977,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2008,7 +1997,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -2025,12 +2014,12 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2358,7 +2347,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -2599,6 +2588,11 @@
    ],
    "in": [
     {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "ab.html",
      "title": "A/B Carrier Protocol",
      "area": "systems"
@@ -2662,11 +2656,6 @@
      "path": "start.html",
      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
      "area": "living-time"
-    },
-    {
-     "path": "hub.html",
-     "title": "Systems Hub",
-     "area": "systems"
     }
    ],
    "outTotal": 4,
@@ -2700,7 +2689,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     }
    ],
@@ -2744,17 +2733,17 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -2836,12 +2825,12 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -2866,7 +2855,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -2874,7 +2863,7 @@
    "inTotal": 26
   },
   "living-day.html": {
-   "title": "Living Day · Codex of Reality",
+   "title": "Living Day · The 13 Moons Living Calendar App",
    "area": "systems",
    "out": [
     {
@@ -2889,7 +2878,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -2926,7 +2915,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -3009,7 +2998,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3034,6 +3023,11 @@
     }
    ],
    "in": [
+    {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
     {
      "path": "404.html",
      "title": "404 · Broken Gate",
@@ -3076,7 +3070,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
@@ -3098,15 +3092,10 @@
      "path": "13-moon-whitepaper.html",
      "title": "Remnant Rollout Whitepaper | The 13 Moons Remnant Living Time Observatory",
      "area": "living-time"
-    },
-    {
-     "path": "spark-echo.html",
-     "title": "Spark Echo · the Memory Game",
-     "area": "living-time"
     }
    ],
    "outTotal": 5,
-   "inTotal": 29
+   "inTotal": 28
   },
   "map.html": {
    "title": "The Traveller's Map · Codex of Reality",
@@ -3129,7 +3118,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -3214,7 +3203,7 @@
    "out": [
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -3249,7 +3238,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -3344,7 +3333,7 @@
    "inTotal": 3
   },
   "miteshelf.html": {
-   "title": "Miteshelf · Codex of Reality",
+   "title": "Miteshelf · The Offline Library of Old Books",
    "area": "systems",
    "out": [
     {
@@ -3354,12 +3343,12 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3401,12 +3390,12 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3439,7 +3428,7 @@
    "inTotal": 10
   },
   "moons.html": {
-   "title": "The 13 Moons · The Pattern Calendar",
+   "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
    "area": "living-time",
    "out": [
     {
@@ -3584,7 +3573,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
@@ -3601,7 +3590,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
@@ -3634,7 +3623,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -3750,12 +3739,12 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -3775,7 +3764,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -3915,7 +3904,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -4291,6 +4280,11 @@
    ],
    "in": [
     {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
      "area": "archive"
@@ -4299,11 +4293,6 @@
      "path": "methods.html",
      "title": "How the Sphere Knows · Methods",
      "area": "evidence"
-    },
-    {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
-     "area": "living-time"
     },
     {
      "path": "codex-white-paper.html",
@@ -4330,7 +4319,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -4345,6 +4334,11 @@
     }
    ],
    "in": [
+    {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
     {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
@@ -4363,11 +4357,6 @@
     {
      "path": "start.html",
      "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-     "area": "living-time"
-    },
-    {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
      "area": "living-time"
     }
    ],
@@ -19422,7 +19411,7 @@
     },
     {
      "path": "episodes.html",
-     "title": "The Episode Library · Codex of Reality",
+     "title": "The Episode Library · The Films",
      "area": "living-time"
     },
     {
@@ -19462,6 +19451,11 @@
     }
    ],
    "in": [
+    {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
     {
      "path": "ab.html",
      "title": "A/B Carrier Protocol",
@@ -19518,23 +19512,18 @@
      "area": "living-time"
     },
     {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
-     "area": "living-time"
-    },
-    {
      "path": "covenant-caravan.html",
      "title": "The Covenant Caravan",
      "area": "artifacts"
     },
     {
-     "path": "episodes.html",
-     "title": "The Episode Library · Codex of Reality",
-     "area": "living-time"
+     "path": "teach.html",
+     "title": "The Revenant Manifestation Exercise",
+     "area": "systems"
     }
    ],
    "outTotal": 12,
-   "inTotal": 18
+   "inTotal": 17
   },
   "spark-echo.html": {
    "title": "Spark Echo · the Memory Game",
@@ -19597,7 +19586,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19646,7 +19635,7 @@
    "inTotal": 0
   },
   "sparkept.html": {
-   "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+   "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
    "area": "systems",
    "out": [
     {
@@ -19656,7 +19645,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -19703,7 +19692,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -19756,7 +19745,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
@@ -19766,7 +19755,7 @@
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -19798,12 +19787,12 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {
@@ -19886,7 +19875,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -19908,7 +19897,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -20001,7 +19990,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
@@ -20299,7 +20288,7 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
@@ -20344,7 +20333,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -20479,7 +20468,7 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     }
    ],
@@ -20580,6 +20569,11 @@
    ],
    "in": [
     {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
+    {
      "path": "ab.html",
      "title": "A/B Carrier Protocol",
      "area": "systems"
@@ -20618,11 +20612,6 @@
      "path": "hub.html",
      "title": "Systems Hub",
      "area": "systems"
-    },
-    {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
-     "area": "living-time"
     },
     {
      "path": "teach.html",
@@ -20746,7 +20735,7 @@
     },
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -21635,7 +21624,7 @@
    "out": [
     {
      "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
      "area": "living-time"
     },
     {
@@ -21908,11 +21897,16 @@
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     }
    ],
    "in": [
+    {
+     "path": "moons.html",
+     "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar",
+     "area": "living-time"
+    },
     {
      "path": "codex-atlas.html",
      "title": "Codex Atlas",
@@ -21957,11 +21951,6 @@
      "path": "starspark.html",
      "title": "StarSpark Astrology · Codex of Reality",
      "area": "systems"
-    },
-    {
-     "path": "moons.html",
-     "title": "The 13 Moons · The Pattern Calendar",
-     "area": "living-time"
     },
     {
      "path": "common-hearth.html",
@@ -22117,17 +22106,17 @@
     },
     {
      "path": "sparkept.html",
-     "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
+     "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
      "area": "systems"
     },
     {
      "path": "living-day.html",
-     "title": "Living Day · Codex of Reality",
+     "title": "Living Day · The 13 Moons Living Calendar App",
      "area": "systems"
     },
     {
      "path": "miteshelf.html",
-     "title": "Miteshelf · Codex of Reality",
+     "title": "Miteshelf · The Offline Library of Old Books",
      "area": "systems"
     },
     {

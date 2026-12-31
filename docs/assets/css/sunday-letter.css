@@ -1,0 +1,39 @@
+/* The Sunday Letter signup — the shared form styles
+ * (Dec 31, 2026, the activity legs strike).
+ *
+ * The letter's form first stood on the shop page, styled
+ * in shop.css. These are the same rules, carried into one
+ * shared sheet so the form renders the same on every page
+ * that carries it: the front door, the Episode Library,
+ * Miteshelf, Sparkept, and the Road. The shop page keeps
+ * its own copy in shop.css; the values here match it rule
+ * for rule, so the form has one face everywhere.
+ */
+
+.sunday-letter-form{
+  display:grid;
+  gap:.6rem;
+  max-width:560px;
+}
+
+.sunday-letter-row{
+  display:flex;
+  gap:.6rem;
+  flex-wrap:wrap;
+}
+
+.sunday-letter-row input{
+  flex:1 1 240px;
+  padding:.65rem .8rem;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+  color:var(--text, #e8e2d0);
+  font:inherit;
+}
+
+.sunday-letter-status{
+  margin:0;
+  color:var(--muted, #9a917c);
+  min-height:1.2em;
+}
