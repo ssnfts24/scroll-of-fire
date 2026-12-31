@@ -5,11 +5,11 @@
   <script src="assets/js/inline/da91bdaaf6c1b366.js"></script>
 
   <meta charset="utf-8">
-  <title>Sparkept · The Vault That Cannot Phone Home · Codex of Reality</title>
+  <title>Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05070d">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. The closed test is live on Google Play: thirteen testers wanted, and the app is free to them.">
+  <meta name="description" content="Sparkept is an offline password vault with no internet permission at all: it cannot phone home, keeps no account and no server, and opens only to your master password. Other apps ask you to trust them with your keys. Sparkept asks you to check. The closed test is live on Google Play: thirteen testers wanted, and the app is free to them.">
   <link rel="canonical" href="https://codexofreality.org/sparkept.html">
 
   <meta property="og:title" content="Sparkept · The Vault That Cannot Phone Home">
@@ -78,6 +78,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
   <link rel="stylesheet" href="assets/css/social-bridge.css?v=20261119-1">
+  <link rel="stylesheet" href="assets/css/sunday-letter.css?v=20261231-1">
   <link rel="stylesheet" href="assets/css/presence.css?v=20261118-lw1">
   <script defer src="assets/js/calendar/pattern-calendar-version.js?v=20260722-4"></script>
   <script defer src="assets/js/release-state.js?v=20261207-1"></script>
@@ -294,6 +295,21 @@
       <p>Questions: <a href="mailto:codexofrealitytesters@gmail.com">codexofrealitytesters@gmail.com</a></p>
     </section>
 
+    <section class="install-step-block" aria-labelledby="kept-letter-h">
+      <p class="eyebrow">One True Line a Week</p>
+      <h2 id="kept-letter-h">The Sunday Letter</h2>
+      <p>Sparkept's tester call travels by this letter too. The vault itself never phones home; the letter is how the call reaches you. Get the tester call and the turning of the Moons, by email. No noise. Unsubscribe any time, one click, from any letter.</p>
+      <form class="sunday-letter-form" id="sunday-letter-form">
+        <label for="sunday-letter-email">Your email</label>
+        <div class="sunday-letter-row">
+          <input type="email" id="sunday-letter-email" autocomplete="email" placeholder="you@email.example" required>
+          <button type="submit" class="btn primary" id="sunday-letter-button">Join the Letter</button>
+        </div>
+        <p class="sunday-letter-status" id="sunday-letter-status" role="status" aria-live="polite"></p>
+      </form>
+      <p>A confirmation letter comes first, so you know the road works. Every line of the letter passes Aaron's eye before it travels.</p>
+    </section>
+
     <section class="install-step-block" aria-labelledby="kept-comments-h">
       <p class="eyebrow">Comments</p>
       <h2 id="kept-comments-h">Answer the call in public</h2>
@@ -423,6 +439,7 @@
   <script src="assets/js/living-trail.js?v=20261120-1"></script>
   <script defer src="assets/js/living-moon-theme.js?v=20261119-1"></script>
   <script defer src="assets/js/sparkept-comments.js?v=20261212-1"></script>
+  <script defer src="assets/js/sunday-letter-signup.js?v=20261231-1"></script>
   <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
 
   <!-- ONWARD DOOR (the viral line, Dec 24, 2026): every public page ends at a door, never a wall. Stamped by scripts/apply-onward-door.mjs · edit the stamp, not the pages. -->

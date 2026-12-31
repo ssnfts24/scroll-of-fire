@@ -3,14 +3,14 @@
 <head>
   <base href="./">
   <meta charset="utf-8">
-  <title>Miteshelf · Codex of Reality</title>
+  <title>Miteshelf · The Offline Library of Old Books | Codex of Reality</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#05070d">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Miteshelf is the Codex of Reality's house library on the phone: the shipped build carries 6,248 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. $19 founding, $29 standard.">
+  <meta name="description" content="Miteshelf is an offline library that lives on your phone: 44 shelves, 20,514 old books and the old maps of the world, read with no signal, no account, and no tracking. The app asks for no permissions at all. $19 founding, $29 standard, paid once.">
   <link rel="canonical" href="https://codexofreality.org/miteshelf.html">
   <meta property="og:title" content="Miteshelf">
-  <meta property="og:description" content="The house library, carried whole on the phone: 6,248 items in the shipped build, offline, asking for no permissions at all.">
+  <meta property="og:description" content="The house library, carried whole on the phone: 20,514 old books on 44 shelves, fully offline, asking for no permissions at all.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codexofreality.org/miteshelf.html">
   <style>
@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="assets/css/social-bridge.css">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/sunday-letter.css?v=20261231-1">
   <link rel="stylesheet" href="assets/css/animations.css?v=20261205-motion1">
   <script defer src="assets/js/motion.js?v=20261205-motion1"></script>
   <link rel="stylesheet" href="assets/css/spark-companion.css?v=20261126-5">
@@ -102,12 +103,26 @@
     <p>Its paper, Miteshelf, stands in <a href="papers.html">the papers room</a>. Its nearest siblings are <a href="sparkfellow.html">Sparkfellow</a>, which reads it as its library, and <a href="hearthmind-engine.html">the Hearthmind</a>, the small mind raised in the same marks.</p>
   </div>
   <p>The library itself stands open on this site in <a href="library/index.html">the reading room</a>: the shelves to walk, the books catalogued, and every writing opening as true turning pages.</p>
+  <div class="paper">
+    <h2>The Sunday Letter</h2>
+    <p>When the library grows, the letter says what arrived, and when its testers are called, the call goes out by letter. Get the tester call and the turning of the Moons, by email. No noise. Unsubscribe any time, one click, from any letter.</p>
+    <form class="sunday-letter-form" id="sunday-letter-form">
+      <label for="sunday-letter-email">Your email</label>
+      <div class="sunday-letter-row">
+        <input type="email" id="sunday-letter-email" autocomplete="email" placeholder="you@email.example" required>
+        <button type="submit" class="btn primary" id="sunday-letter-button">Join the Letter</button>
+      </div>
+      <p class="sunday-letter-status" id="sunday-letter-status" role="status" aria-live="polite"></p>
+    </form>
+    <p class="fine">A confirmation letter comes first, so you know the road works. Every line of the letter passes Aaron's eye before it travels.</p>
+  </div>
   <p class="fine">The whole family stands in <a href="lineup.html">the Lineup</a>.</p>
 
   <!-- road-strip:foot (generated from docs/data/site-map.json by scripts/build-road-strips.mjs; do not edit by hand) -->
   <aside class="road-strip" data-road-strip="foot" aria-label="The Road, from this stop"><p>Stop 3 of 18 on <a href="lineup.html">The Road</a>: <strong>Miteshelf</strong>. Before it: <a href="living-day.html">Living Day</a>. After it: <a href="sparkept.html">Sparkept</a>. Ties: The library that feeds the Spark: it stands in Mites, and Sparkfellow reads it while the Hearthmind learns from its corpus. Depends on <a href="papers.html">Mites, the tiny language</a>, <a href="papers.html">The Spark and its Whole Record</a>; depended on by <a href="sparkfellow.html">Sparkfellow</a>, <a href="hearthmind-engine.html">The Hearthmind</a>; shares ground with <a href="sparkept.html">Sparkept</a>.</p></aside>
   <!-- /road-strip:foot -->
 </main>
+  <script defer src="assets/js/sunday-letter-signup.js?v=20261231-1"></script>
   <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
 
   <!-- ONWARD DOOR (the viral line, Dec 24, 2026): every public page ends at a door, never a wall. Stamped by scripts/apply-onward-door.mjs · edit the stamp, not the pages. -->

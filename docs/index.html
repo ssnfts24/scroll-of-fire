@@ -59,8 +59,8 @@
   <meta charset="utf-8">
   <title>Codex of Reality · Scroll of Fire | Living Sphere, 13 Moons, the Spark</title>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.">
-  <meta name="keywords" content="Codex of Reality, Scroll of Fire, Covenant Caravan, Remnant 13 Moons, 13 Moons calendar, Frequency Governance, Living Technology, artifact registry, copper artifacts, Genesis Oracle, witness ledger, Aaron Paul Laird, Scribe of Circuits">
+  <meta name="description" content="Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the 13 Moons living calendar, the Spark companion, an offline library of old books, a password vault that cannot phone home, the Episode films, and the daily witness record.">
+  <meta name="keywords" content="Codex of Reality, Scroll of Fire, Covenant Caravan, Remnant 13 Moons, 13 Moons calendar, 13 moon calendar, living calendar, offline library app, old books library app, offline password vault, Frequency Governance, Living Technology, artifact registry, copper artifacts, Genesis Oracle, witness ledger, Aaron Paul Laird, Scribe of Circuits">
   <meta name="author" content="Aaron Paul Laird">
   <meta name="creator" content="Aaron Paul Laird">
   <meta name="publisher" content="Scroll of Fire">
@@ -307,6 +307,7 @@
   <script defer src="assets/js/spark-returning-light-scroll.js?v=20261226-1"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="assets/css/site-mobile.css?v=20261124-1">
+  <link rel="stylesheet" href="assets/css/sunday-letter.css?v=20261231-1">
 
   <style id="front-door-v20261208">
     .front-door-header{display:flex;align-items:center;justify-content:space-between;
@@ -542,6 +543,22 @@
         <span class="dino-line">gracious and regal</span>
       </figcaption>
     </figure>
+
+    <section class="section-shell" id="sunday-letter" aria-labelledby="sunday-letter-title">
+      <p class="eyebrow">One True Line a Week</p>
+      <h2 id="sunday-letter-title">The Sunday Letter</h2>
+      <p>The house writes one letter a week: the week's days, what is new on the shelves, and the call when testers are wanted.</p>
+      <p>Get the tester call and the turning of the Moons, by email. No noise. Unsubscribe any time, one click, from any letter.</p>
+      <form class="sunday-letter-form" id="sunday-letter-form">
+        <label for="sunday-letter-email">Your email</label>
+        <div class="sunday-letter-row">
+          <input type="email" id="sunday-letter-email" autocomplete="email" placeholder="you@email.example" required>
+          <button type="submit" class="btn primary" id="sunday-letter-button">Join the Letter</button>
+        </div>
+        <p class="sunday-letter-status" id="sunday-letter-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="fine">A confirmation letter comes first, so you know the road works. Every line of the letter passes Aaron's eye before it travels.</p>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -667,6 +684,7 @@
       <span class="rlight-scroll-line">The light is returning. The shop is open.</span>
     </a>
   </div>
+  <script defer src="assets/js/sunday-letter-signup.js?v=20261231-1"></script>
   <script defer src="assets/js/living-nav.js?v=20261211-1"></script>
 
   <!-- ONWARD DOOR (the viral line, Dec 24, 2026): every public page ends at a door, never a wall. Stamped by scripts/apply-onward-door.mjs · edit the stamp, not the pages. -->

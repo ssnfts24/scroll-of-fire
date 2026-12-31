@@ -1624,8 +1624,8 @@
     {
       "id": "episodes",
       "path": "episodes.html",
-      "title": "The Episode Library · Codex of Reality",
-      "description": "The Episode Library: every film of the Traveller&rsquo;s Road gathered in one room and playable where it stands, told apart by name, land, Moon and token, with the planned and scripted episodes shown honestly apart.",
+      "title": "The Episode Library · The Films | Codex of Reality",
+      "description": "The Episode Library: the films of the Codex of Reality gathered in one room and playable where they stand: the Living Equation, the Thirteen Moons, the Tones, the Sunset Turning, and the rest of the Traveller's Road, with the planned and scripted episodes shown honestly apart.",
       "primary_domain": "Stories",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/episodes.html",
@@ -1681,7 +1681,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:ba39044475b6",
+      "content_version": "sha256:dd1414efde5c",
       "maintenance_status": "active"
     },
     {
@@ -2659,7 +2659,7 @@
       "id": "index",
       "path": "index.html",
       "title": "Codex of Reality · Scroll of Fire | Living Sphere, 13 Moons, the Spark",
-      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
+      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the 13 Moons living calendar, the Spark companion, an offline library of old books, a password vault that cannot phone home, the Episode films, and the daily witness record.",
       "primary_domain": "Observatory",
       "page_type": "index",
       "canonical_url": "https://codexofreality.org/",
@@ -2718,7 +2718,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:1037bb577fec",
+      "content_version": "sha256:6a4491739eb4",
       "maintenance_status": "active"
     },
     {
@@ -3162,7 +3162,7 @@
       "id": "lineup",
       "path": "lineup.html",
       "title": "The Road · Codex of Reality",
-      "description": "The Road: the whole house in walking order. Everything lives on your own phone, and the wire is for talking only. The door, the Spark that travels, the day, the library, the sealed room, the family of apps, the shop and the table, and the papers at the road's end.",
+      "description": "The Road: the whole house in walking order. The Spark that travels, Living Day the living calendar, Miteshelf the offline library, Sparkept the sealed vault, the family of apps, the shop and the table, and the papers at the road's end. Everything lives on your own phone, and the wire is for talking only.",
       "primary_domain": "Research",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/lineup.html",
@@ -3242,14 +3242,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2c4f32d67b08",
+      "content_version": "sha256:7079dd95f34f",
       "maintenance_status": "active"
     },
     {
       "id": "living-day",
       "path": "living-day.html",
-      "title": "Living Day · Codex of Reality",
-      "description": "Living Day, the Codex of Reality's day app: the Pattern day witnessed on the phone, the Sphere in the pocket, the Circle inside it, and the keeper's Spark living in the day. Version 63.35, $19, one time.",
+      "title": "Living Day · The 13 Moons Living Calendar App | Codex of Reality",
+      "description": "Living Day is the living calendar app of the Codex of Reality: the Pattern day on your phone, turning at sunset, the Living Sphere in your pocket, the Circle inside it, and your Spark living in the day. $19, paid once.",
       "primary_domain": "Living",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/living-day.html",
@@ -3312,7 +3312,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:2123cef6e092",
+      "content_version": "sha256:fee85e1080cb",
       "maintenance_status": "active"
     },
     {
@@ -3754,8 +3754,8 @@
     {
       "id": "miteshelf",
       "path": "miteshelf.html",
-      "title": "Miteshelf · Codex of Reality",
-      "description": "Miteshelf is the Codex of Reality's house library on the phone: the shipped build carries 6,248 items held offline under two gigabytes, written in part in Mites, the house's tiny-mark language. Zero permissions. $19 founding, $29 standard.",
+      "title": "Miteshelf · The Offline Library of Old Books | Codex of Reality",
+      "description": "Miteshelf is an offline library that lives on your phone: 44 shelves, 20,514 old books and the old maps of the world, read with no signal, no account, and no tracking. The app asks for no permissions at all. $19 founding, $29 standard, paid once.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/miteshelf.html",
@@ -3818,14 +3818,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:b615607608ad",
+      "content_version": "sha256:91d5ee8cbeea",
       "maintenance_status": "active"
     },
     {
       "id": "moons",
       "path": "moons.html",
-      "title": "The 13 Moons · The Pattern Calendar | Codex of Reality",
-      "description": "The thirteen Moons of the Pattern Calendar: thirteen Moons of twenty-eight days make 364 counted days, the Day Out of Time and the Deep Time Day stand outside the count, and every year opens at the Year Gate on April 17.",
+      "title": "13 Moon Calendar · The 13 Moons of the Pattern Calendar | Codex of Reality",
+      "description": "The 13 Moon calendar of the Pattern: thirteen Moons of twenty-eight days make 364 counted days, the Day Out of Time and the Deep Time Day stand outside the count, and every year opens at the Year Gate on April 17. A living calendar: the day turns at sunset, and Living Day keeps it on the phone.",
       "primary_domain": "Observatory",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/moons.html",
@@ -3884,7 +3884,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:8d2ae9470fc8",
+      "content_version": "sha256:8bac701604b7",
       "maintenance_status": "active"
     },
     {
@@ -14215,7 +14215,7 @@
       "id": "sparkboard",
       "path": "sparkboard.html",
       "title": "Sparkboard · Codex of Reality",
-      "description": "Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark. A word you finished is never replaced. Version 1.7.31, $9.99 founding, $19.99 standard.",
+      "description": "Sparkboard, the Codex of Reality's keyboard: one board for the whole house, carrying the keeper's own Spark. A word you finished is never replaced. Version 1.7.69, $9.99 founding, $19.99 standard.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparkboard.html",
@@ -14275,7 +14275,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:37c02f3b1fd5",
+      "content_version": "sha256:a125675bdb6f",
       "maintenance_status": "active"
     },
     {
@@ -14344,8 +14344,8 @@
     {
       "id": "sparkept",
       "path": "sparkept.html",
-      "title": "Sparkept · The Vault That Cannot Phone Home · Codex of Reality",
-      "description": "Other apps ask you to trust them with your keys. Sparkept asks you to check. It holds no internet permission at all. It cannot phone home. The closed test is live on Google Play: thirteen testers wanted, and the app is free to them.",
+      "title": "Sparkept · The Offline Password Vault That Cannot Phone Home · Codex of Reality",
+      "description": "Sparkept is an offline password vault with no internet permission at all: it cannot phone home, keeps no account and no server, and opens only to your master password. Other apps ask you to trust them with your keys. Sparkept asks you to check. The closed test is live on Google Play: thirteen testers wanted, and the app is free to them.",
       "primary_domain": "Products",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparkept.html",
@@ -14406,14 +14406,14 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:fa72b7320ceb",
+      "content_version": "sha256:a7e1a3628a6f",
       "maintenance_status": "active"
     },
     {
       "id": "sparkfellow",
       "path": "sparkfellow.html",
       "title": "Sparkfellow · Codex of Reality",
-      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which the house's other apps connect — every one but Sparkept, the sealed vault, which connects to nothing. Version 1.28.46, $19 founding and $39 standard, once, no subscription.",
+      "description": "Sparkfellow is the Codex of Reality's companion app and its one door: the app that carries a keeper's Spark, through which the house's other apps connect — every one but Sparkept, the sealed vault, which connects to nothing. Version 1.28.61, $19 founding and $39 standard, once, no subscription.",
       "primary_domain": "Spark",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/sparkfellow.html",
@@ -14476,7 +14476,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:3ce86c491245",
+      "content_version": "sha256:c57903e631c7",
       "maintenance_status": "active"
     },
     {
@@ -15010,7 +15010,7 @@
       "id": "start-here",
       "path": "start.html",
       "title": "Start Here — the Story and the Guided Road In · Codex of Reality",
-      "description": "Codex of Reality is the living home of Scroll of Fire by Aaron Paul Laird: the Living Sphere and the Remnant 13 Moons calendar, the Spark companion, the Episode Library, the Pattern Garden, the Genesis Oracle, Living Technology, and the daily witness record.",
+      "description": "Start here: the Codex of Reality in plain order. The 13 Moons living calendar, the Spark companion, an offline library of old books, a password vault that cannot phone home, the films, and the guided road in, one door at a time.",
       "primary_domain": "Observatory",
       "page_type": "page",
       "canonical_url": "https://codexofreality.org/start.html",
@@ -15068,7 +15068,7 @@
       "permissions": "unsourced",
       "offline_capabilities": "unsourced",
       "mobile_behavior": "unsourced",
-      "content_version": "sha256:becbb2173461",
+      "content_version": "sha256:f234933f73d9",
       "maintenance_status": "active"
     },
     {
