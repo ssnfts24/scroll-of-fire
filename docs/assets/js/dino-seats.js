@@ -36,7 +36,12 @@
    * original itself, lifted pixel-for-pixel (the sheets' own
    * records, Dec 20, 2026; the Wizard's front was lifted from
    * his NFT original by the same dark-outline-wall road, his
-   * sheet being a restyled turnaround). The assets stand at
+   * sheet being a restyled turnaround. That road lost
+   * his head's sage to darkness, so on Jan 1, 2027, on
+   * Aaron's word, his figure was re-struck from the NFT
+   * original itself by azure segmentation, the NFT's own
+   * pixels, his sage restored: see the paper
+   * site-dino-cure-2027-01-01.md). The assets stand at
    * assets/media/dino-<token>-<slug>-sketch.webp; the road to
    * them is derived from this script's own address on the page,
    * so every seat, the door's King first, the Sphere rim's
@@ -46,6 +51,13 @@
    * deals the pulse, the gait, and the acts, and if the sketched
    * figure cannot be fetched the seed-grown drawing stands in
    * its place, so a seat never stands empty. */
+  /* The sketched figures' cache mark (Jan 1, 2027, the
+   * Wizard cure): a cured figure must reach returning
+   * visitors instead of a cached copy of the figure it
+   * replaces, so the asset road carries a version mark,
+   * bumped whenever a figure is re-struck. */
+  var SKETCH_VERSION = "20270101-1";
+
   function sketchURL(fig) {
     var script = document.querySelector('script[src*="dino-seats.js"]');
     var base = "assets/";
@@ -54,7 +66,8 @@
       var cut = src.indexOf("assets/");
       if (cut > -1) base = src.slice(0, cut) + "assets/";
     }
-    return base + "media/dino-" + fig.token + "-" + fig.seed.split("-")[2] + "-sketch.webp";
+    return base + "media/dino-" + fig.token + "-" + fig.seed.split("-")[2] +
+      "-sketch.webp?v=" + SKETCH_VERSION;
   }
 
   function grow(Core, el, height) {
