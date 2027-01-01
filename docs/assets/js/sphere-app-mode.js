@@ -286,3 +286,19 @@
     observer.observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+/* The touch arm rides with the mode file (Jan 1, 2027): the
+ * Sphere's page is R1.7-protected and gains no new script tag,
+ * so the mode file — the very file whose class the renderer's
+ * gate keys on — carries the press-arming guard in beside it.
+ * The guard stands whether or not the mode itself stands: that
+ * is its whole purpose. See sphere-touch-arm.js. */
+(function () {
+  "use strict";
+  if (window.__sphereTouchArm || window.__sphereTouchArmLoading) return;
+  window.__sphereTouchArmLoading = true;
+  var script = document.createElement("script");
+  script.src = "assets/js/sphere-touch-arm.js?v=20270101-1";
+  script.defer = true;
+  (document.head || document.documentElement).appendChild(script);
+})();
