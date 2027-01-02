@@ -290,13 +290,17 @@
       <p><strong>How buying works:</strong></p>
       <ol>
         <li><strong>Pay $29 by one of the three roads below.</strong>
-        In the payment note, write the word Sparkept and the email
-        the download should go to.</li>
-        <li><strong>The download comes to that email, sent by the
-        house.</strong> It is a person's hand, not a machine, so
-        allow up to a day. It carries the newest build, Sparkept
-        5.4.15, signed with the house key, the same build that
-        stands on the release road.</li>
+        By card or by PayPal, your download waits on the very next
+        page. By Cash App, write the word Sparkept and your email
+        in the payment note.</li>
+        <li><strong>Download it from the page your payment lands
+        on.</strong> A card or PayPal payment brings you straight
+        back to a download page here, and the file comes down from
+        that page: the newest build, Sparkept 5.4.15, signed with
+        the house key. The link on that page is yours for a day.
+        Cash App has no checkout to bring you back, so a Cash App
+        download comes by email instead, sent by the house: allow
+        up to a day. It is a person's hand, not a machine.</li>
         <li><strong>Open the file on your Android phone and install
         it.</strong> Android asks once to allow installs from your
         browser. That ask is normal for a download got outside a
@@ -306,16 +310,30 @@
       </ol>
       <p><strong>The three roads:</strong></p>
       <p>Cash App: send $29 to $CodexOfReality, with the note
-      above.</p>
+      above. Your download comes to the email in the note.</p>
       <p><a class="install-button" href="https://cash.app/$CodexOfReality" target="_blank" rel="noopener">Pay by Cash App</a></p>
-      <p>PayPal: send $29 to codexofrealityshop@gmail.com, the
-      shop's PayPal, with the same note: Sparkept, and your
-      email.</p>
-      <p>Card, by Stripe: the card road is being connected, and it
-      opens on this page soon. Until it opens, Cash App and PayPal
-      carry the sale.</p>
-      <p>If a payment note cannot carry your email, write to
-      codexofrealityshop@gmail.com from the email you want the
+      <!-- AARON: PAYPAL_CHECKOUT_LINK. When the PayPal checkout
+      link exists, it drops in here as a button like the Cash App
+      one above, and its return address is set to:
+      https://codexofreality.org/sparkept/thanks?road=paypal
+      (PayPal adds its own order token to that address itself.) -->
+      <p>PayPal: pay $29 through PayPal's own checkout, and the
+      download page opens the moment your payment stands, the
+      same as card. The PayPal road is being readied, and it
+      opens on this page beside the card road.</p>
+      <!-- AARON: STRIPE_PAYMENT_LINK. When the $29 Stripe payment
+      link exists, it drops in here as a button like the Cash App
+      one above, and its after-payment redirect is set to:
+      https://codexofreality.org/sparkept/thanks?road=stripe&session_id={CHECKOUT_SESSION_ID}
+      (The session placeholder is Stripe's own; Stripe replaces
+      it with the real session when a buyer pays.) -->
+      <p>Card, by Stripe: pay $29 by card through Stripe's own
+      checkout, and the download page opens the moment your
+      payment stands. The card road is being connected, and it
+      opens on this page soon.</p>
+      <p>Until the card and PayPal roads open, Cash App carries
+      the sale. If a payment note cannot carry your email, write
+      to codexofrealityshop@gmail.com from the email you want the
       download sent to, and give the name the payment stands
       under.</p>
       <p><strong>The terms, said before you pay:</strong></p>
