@@ -28,7 +28,8 @@
     "docs/assets/js/spark-packed-record.js",
     "netlify/functions/lib/assets/pattern-calendar-2027-2028.pdf",
     "netlify/functions/lib/assets/pattern-calendar-2026-2027.pdf",
-    "docs/data/sunday-letter-current.json"
+    "docs/data/sunday-letter-current.json",
+    "netlify/functions/lib/assets/sparkept-v5.4.15.apk"
   ]
 
 # CSP cure (Security Audit F7, Dec 25, 2026): MathJax is self-hosted
@@ -170,4 +171,29 @@
 [[redirects]]
   from = "/spatt/:name"
   to = "/.netlify/functions/spatt-serve?name=:name"
+  status = 200
+
+# Sparkept's direct-sale road (Jan 1, 2027): the
+# download a buyer receives right after purchase.
+# The package itself stands nowhere public — its
+# bytes ride in the sparkept-download function's
+# bundle (the included_files line above), and the
+# seat serves them only to a signed token the return
+# seat minted for a payment that stands proven.
+# /sparkept/thanks is the return seat's pretty
+# address: the address a card or PayPal payment
+# sends the buyer back to, and the address Aaron
+# pastes into the processors as the after-payment
+# redirect (the build paper names the exact forms).
+# The query string rides through both rewrites, as
+# the token and the processors' own parameters
+# travel in it.
+[[redirects]]
+  from = "/sparkept/thanks"
+  to = "/.netlify/functions/sparkept-return"
+  status = 200
+
+[[redirects]]
+  from = "/sparkept/download"
+  to = "/.netlify/functions/sparkept-download"
   status = 200
